@@ -98,6 +98,7 @@ const QUESTIONS: Question[] = [
 type Answer = string | string[];
 
 function Quiz() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [done, setDone] = useState(false);
@@ -181,8 +182,12 @@ function Quiz() {
             <button
               className="inline-flex items-center gap-2 rounded-full bg-ember px-8 py-4 text-sm font-medium text-primary-foreground glow transition hover:scale-[1.02]"
               onClick={() => {
-                console.log("Soul Direction answers:", answers);
-                alert("Your answers are captured. The AI Soul Coach reading is coming next.");
+                const payload = {
+                  answers,
+                  questions: QUESTIONS.map((qq) => ({ id: qq.id, theme: qq.theme, prompt: qq.prompt })),
+                };
+                sessionStorage.setItem("soulDirection", JSON.stringify(payload));
+                navigate({ to: "/reading" });
               }}
             >
               Reveal my direction <Sparkles className="h-4 w-4" />
