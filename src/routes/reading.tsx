@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Sparkles, RotateCw } from "lucide-react";
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/reading")({
 function renderMarkdown(md: string) {
   // Tiny, dependency-free markdown for headings, bold, italics, lists.
   const lines = md.split("\n");
-  const out: JSX.Element[] = [];
+  const out: React.ReactElement[] = [];
   let list: string[] = [];
   const flushList = () => {
     if (list.length) {
