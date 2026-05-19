@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ReadingRouteImport } from './routes/reading'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ReadingIdRouteImport } from './routes/reading.$id'
 import { Route as ApiReadingRouteImport } from './routes/api/reading'
 
 const ReadingRoute = ReadingRouteImport.update({
@@ -24,10 +27,25 @@ const QuizRoute = QuizRouteImport.update({
   path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ReadingIdRoute = ReadingIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ReadingRoute,
 } as any)
 const ApiReadingRoute = ApiReadingRouteImport.update({
   id: '/api/reading',
@@ -37,35 +55,68 @@ const ApiReadingRoute = ApiReadingRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
-  '/reading': typeof ReadingRoute
+  '/reading': typeof ReadingRouteWithChildren
   '/api/reading': typeof ApiReadingRoute
+  '/reading/$id': typeof ReadingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
-  '/reading': typeof ReadingRoute
+  '/reading': typeof ReadingRouteWithChildren
   '/api/reading': typeof ApiReadingRoute
+  '/reading/$id': typeof ReadingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
-  '/reading': typeof ReadingRoute
+  '/reading': typeof ReadingRouteWithChildren
   '/api/reading': typeof ApiReadingRoute
+  '/reading/$id': typeof ReadingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/quiz' | '/reading' | '/api/reading'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/profile'
+    | '/quiz'
+    | '/reading'
+    | '/api/reading'
+    | '/reading/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/quiz' | '/reading' | '/api/reading'
-  id: '__root__' | '/' | '/quiz' | '/reading' | '/api/reading'
+  to:
+    | '/'
+    | '/auth'
+    | '/profile'
+    | '/quiz'
+    | '/reading'
+    | '/api/reading'
+    | '/reading/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/profile'
+    | '/quiz'
+    | '/reading'
+    | '/api/reading'
+    | '/reading/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ProfileRoute: typeof ProfileRoute
   QuizRoute: typeof QuizRoute
-  ReadingRoute: typeof ReadingRoute
+  ReadingRoute: typeof ReadingRouteWithChildren
   ApiReadingRoute: typeof ApiReadingRoute
 }
 
@@ -85,12 +136,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/reading/$id': {
+      id: '/reading/$id'
+      path: '/$id'
+      fullPath: '/reading/$id'
+      preLoaderRoute: typeof ReadingIdRouteImport
+      parentRoute: typeof ReadingRoute
     }
     '/api/reading': {
       id: '/api/reading'
@@ -102,10 +174,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ReadingRouteChildren {
+  ReadingIdRoute: typeof ReadingIdRoute
+}
+
+const ReadingRouteChildren: ReadingRouteChildren = {
+  ReadingIdRoute: ReadingIdRoute,
+}
+
+const ReadingRouteWithChildren =
+  ReadingRoute._addFileChildren(ReadingRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ProfileRoute: ProfileRoute,
   QuizRoute: QuizRoute,
-  ReadingRoute: ReadingRoute,
+  ReadingRoute: ReadingRouteWithChildren,
   ApiReadingRoute: ApiReadingRoute,
 }
 export const routeTree = rootRouteImport

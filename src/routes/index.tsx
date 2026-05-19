@@ -69,12 +69,21 @@ function Index() {
           <span className="inline-block h-2 w-2 rounded-full bg-ember animate-glow" />
           <span className="tracking-wide">Soul Direction</span>
         </Link>
-        <Link
-          to="/quiz"
-          className="rounded-full border border-border bg-card/40 px-5 py-2 text-sm backdrop-blur-md transition hover:bg-card/70"
-        >
-          Begin
-        </Link>
+        <nav className="flex items-center gap-2">
+          <Link
+            to="/profile"
+            className="rounded-full px-4 py-2 text-sm text-muted-foreground transition hover:text-foreground"
+          >
+            My readings
+          </Link>
+          <Link
+            to="/quiz"
+            className="rounded-full border border-border bg-card/40 px-5 py-2 text-sm backdrop-blur-md transition hover:bg-card/70"
+          >
+            Begin
+          </Link>
+        </nav>
+
       </header>
 
       {/* Hero */}

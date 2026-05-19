@@ -1,7 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Sparkles, RotateCw } from "lucide-react";
+import { ArrowLeft, Sparkles, RotateCw, BookmarkPlus, Check } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
 
 export const Route = createFileRoute("/reading")({
   component: Reading,
@@ -71,12 +73,53 @@ function Reading() {
   const [text, setText] = useState("");
   const [status, setStatus] = useState<"loading" | "streaming" | "done" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [isAuthed, setIsAuthed] = useState(false);
   const startedRef = useRef(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setIsAuthed(!!data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setIsAuthed(!!session));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  async function handleSave() {
+    setSaveState("saving");
+    setSaveError(null);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        sessionStorage.setItem("pendingReading", JSON.stringify({ content: text }));
+        navigate({ to: "/auth" });
+        return;
+      }
+      const raw = sessionStorage.getItem("soulDirection");
+      const payload = raw ? JSON.parse(raw) : { answers: {}, questions: [] };
+      const title = (text.split("\n").find((l) => l.startsWith("# "))?.slice(2) ?? "Your Soul Direction").trim();
+      const { error } = await supabase.from("readings").insert({
+        user_id: sessionData.session.user.id,
+        title,
+        content: text,
+        answers: payload.answers,
+        questions: payload.questions,
+      });
+      if (error) throw error;
+      setSaveState("saved");
+    } catch (e) {
+      setSaveState("error");
+      setSaveError(e instanceof Error ? e.message : "Could not save.");
+    }
+  }
+
 
   async function generate() {
     setText("");
     setError(null);
+    setSaveState("idle");
+    setSaveError(null);
     setStatus("loading");
+
 
     let payload: { answers: unknown; questions: unknown } | null = null;
     try {
@@ -187,15 +230,32 @@ function Reading() {
         </article>
 
         {status === "done" && (
-          <div className="mt-10 flex flex-col items-center gap-3">
-            <Link
-              to="/quiz"
-              className="text-sm text-muted-foreground hover:text-foreground"
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <button
+              onClick={handleSave}
+              disabled={saveState === "saving" || saveState === "saved"}
+              className="inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3 text-sm font-medium text-primary-foreground glow transition hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
             >
+              {saveState === "saved" ? (
+                <><Check className="h-4 w-4" /> Saved to your profile</>
+              ) : saveState === "saving" ? (
+                "Saving…"
+              ) : (
+                <><BookmarkPlus className="h-4 w-4" /> {isAuthed ? "Save to my profile" : "Sign in to save"}</>
+              )}
+            </button>
+            {saveError && <p className="text-sm text-destructive">{saveError}</p>}
+            {saveState === "saved" && (
+              <Link to="/profile" className="text-sm text-gold hover:underline">
+                View your readings →
+              </Link>
+            )}
+            <Link to="/quiz" className="text-sm text-muted-foreground hover:text-foreground">
               Begin a new reflection
             </Link>
           </div>
         )}
+
       </div>
     </main>
   );
