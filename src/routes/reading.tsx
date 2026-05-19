@@ -116,7 +116,10 @@ function Reading() {
   async function generate() {
     setText("");
     setError(null);
+    setSaveState("idle");
+    setSaveError(null);
     setStatus("loading");
+
 
     let payload: { answers: unknown; questions: unknown } | null = null;
     try {
