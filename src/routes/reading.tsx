@@ -230,15 +230,32 @@ function Reading() {
         </article>
 
         {status === "done" && (
-          <div className="mt-10 flex flex-col items-center gap-3">
-            <Link
-              to="/quiz"
-              className="text-sm text-muted-foreground hover:text-foreground"
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <button
+              onClick={handleSave}
+              disabled={saveState === "saving" || saveState === "saved"}
+              className="inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3 text-sm font-medium text-primary-foreground glow transition hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
             >
+              {saveState === "saved" ? (
+                <><Check className="h-4 w-4" /> Saved to your profile</>
+              ) : saveState === "saving" ? (
+                "Saving…"
+              ) : (
+                <><BookmarkPlus className="h-4 w-4" /> {isAuthed ? "Save to my profile" : "Sign in to save"}</>
+              )}
+            </button>
+            {saveError && <p className="text-sm text-destructive">{saveError}</p>}
+            {saveState === "saved" && (
+              <Link to="/profile" className="text-sm text-gold hover:underline">
+                View your readings →
+              </Link>
+            )}
+            <Link to="/quiz" className="text-sm text-muted-foreground hover:text-foreground">
               Begin a new reflection
             </Link>
           </div>
         )}
+
       </div>
     </main>
   );
