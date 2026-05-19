@@ -73,7 +73,45 @@ function Reading() {
   const [text, setText] = useState("");
   const [status, setStatus] = useState<"loading" | "streaming" | "done" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [isAuthed, setIsAuthed] = useState(false);
   const startedRef = useRef(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setIsAuthed(!!data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setIsAuthed(!!session));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  async function handleSave() {
+    setSaveState("saving");
+    setSaveError(null);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        sessionStorage.setItem("pendingReading", JSON.stringify({ content: text }));
+        navigate({ to: "/auth" });
+        return;
+      }
+      const raw = sessionStorage.getItem("soulDirection");
+      const payload = raw ? JSON.parse(raw) : { answers: {}, questions: [] };
+      const title = (text.split("\n").find((l) => l.startsWith("# "))?.slice(2) ?? "Your Soul Direction").trim();
+      const { error } = await supabase.from("readings").insert({
+        user_id: sessionData.session.user.id,
+        title,
+        content: text,
+        answers: payload.answers,
+        questions: payload.questions,
+      });
+      if (error) throw error;
+      setSaveState("saved");
+    } catch (e) {
+      setSaveState("error");
+      setSaveError(e instanceof Error ? e.message : "Could not save.");
+    }
+  }
+
 
   async function generate() {
     setText("");
