@@ -3,6 +3,7 @@ import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Sparkles, RotateCw, BookmarkPlus, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { savePendingReading, consumePendingReading } from "@/lib/pendingReading";
 
 
 export const Route = createFileRoute("/reading")({
@@ -90,27 +91,42 @@ function Reading() {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData.session) {
-        sessionStorage.setItem("pendingReading", JSON.stringify({ content: text }));
+        savePendingReading({ content: text });
         navigate({ to: "/auth" });
         return;
       }
       const raw = sessionStorage.getItem("soulDirection");
       const payload = raw ? JSON.parse(raw) : { answers: {}, questions: [] };
       const title = (text.split("\n").find((l) => l.startsWith("# "))?.slice(2) ?? "Your Soul Direction").trim();
-      const { error } = await supabase.from("readings").insert({
-        user_id: sessionData.session.user.id,
-        title,
-        content: text,
-        answers: payload.answers,
-        questions: payload.questions,
-      });
+      const { data, error } = await supabase
+        .from("readings")
+        .insert({
+          user_id: sessionData.session.user.id,
+          title,
+          content: text,
+          answers: payload.answers,
+          questions: payload.questions,
+        })
+        .select("id")
+        .single();
       if (error) throw error;
       setSaveState("saved");
+      if (data?.id) navigate({ to: "/reading/$id", params: { id: data.id } });
     } catch (e) {
       setSaveState("error");
       setSaveError(e instanceof Error ? e.message : "Could not save.");
     }
   }
+
+  // Defensive: if user arrives here already authed with a pendingReading, consume it.
+  useEffect(() => {
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return;
+      const id = await consumePendingReading(data.session.user.id);
+      if (id) navigate({ to: "/reading/$id", params: { id } });
+    })();
+  }, [navigate]);
 
 
   async function generate() {
