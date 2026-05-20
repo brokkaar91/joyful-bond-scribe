@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroAura from "@/assets/hero-aura.jpg";
 import { Sparkles, Compass, Heart, Moon, Sun, Star } from "lucide-react";
+import { AuthMenu } from "@/components/AuthMenu";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -70,12 +71,7 @@ function Index() {
           <span className="tracking-wide">Soul Direction</span>
         </Link>
         <nav className="flex items-center gap-2">
-          <Link
-            to="/profile"
-            className="rounded-full px-4 py-2 text-sm text-muted-foreground transition hover:text-foreground"
-          >
-            My readings
-          </Link>
+          <AuthMenu />
           <Link
             to="/quiz"
             className="rounded-full border border-border bg-card/40 px-5 py-2 text-sm backdrop-blur-md transition hover:bg-card/70"

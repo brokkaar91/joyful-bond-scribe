@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReadingRouteImport } from './routes/reading'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -16,7 +17,13 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ReadingIdRouteImport } from './routes/reading.$id'
 import { Route as ApiReadingRouteImport } from './routes/api/reading'
+import { Route as ApiCoachRouteImport } from './routes/api/coach'
 
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReadingRoute = ReadingRouteImport.update({
   id: '/reading',
   path: '/reading',
@@ -52,6 +59,11 @@ const ApiReadingRoute = ApiReadingRouteImport.update({
   path: '/api/reading',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCoachRoute = ApiCoachRouteImport.update({
+  id: '/api/coach',
+  path: '/api/coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +71,8 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
   '/reading': typeof ReadingRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/coach': typeof ApiCoachRoute
   '/api/reading': typeof ApiReadingRoute
   '/reading/$id': typeof ReadingIdRoute
 }
@@ -68,6 +82,8 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
   '/reading': typeof ReadingRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/coach': typeof ApiCoachRoute
   '/api/reading': typeof ApiReadingRoute
   '/reading/$id': typeof ReadingIdRoute
 }
@@ -78,6 +94,8 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/quiz': typeof QuizRoute
   '/reading': typeof ReadingRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/coach': typeof ApiCoachRoute
   '/api/reading': typeof ApiReadingRoute
   '/reading/$id': typeof ReadingIdRoute
 }
@@ -89,6 +107,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/quiz'
     | '/reading'
+    | '/reset-password'
+    | '/api/coach'
     | '/api/reading'
     | '/reading/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +118,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/quiz'
     | '/reading'
+    | '/reset-password'
+    | '/api/coach'
     | '/api/reading'
     | '/reading/$id'
   id:
@@ -107,6 +129,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/quiz'
     | '/reading'
+    | '/reset-password'
+    | '/api/coach'
     | '/api/reading'
     | '/reading/$id'
   fileRoutesById: FileRoutesById
@@ -117,11 +141,20 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   QuizRoute: typeof QuizRoute
   ReadingRoute: typeof ReadingRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiCoachRoute: typeof ApiCoachRoute
   ApiReadingRoute: typeof ApiReadingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reading': {
       id: '/reading'
       path: '/reading'
@@ -171,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReadingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/coach': {
+      id: '/api/coach'
+      path: '/api/coach'
+      fullPath: '/api/coach'
+      preLoaderRoute: typeof ApiCoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -191,18 +231,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   QuizRoute: QuizRoute,
   ReadingRoute: ReadingRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ApiCoachRoute: ApiCoachRoute,
   ApiReadingRoute: ApiReadingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
