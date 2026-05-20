@@ -57,8 +57,8 @@ export async function consumePendingReading(userId: string): Promise<string | nu
       user_id: userId,
       title,
       content: pending.content,
-      answers: answers ?? {},
-      questions: questions ?? [],
+      answers: (answers ?? {}) as never,
+      questions: (questions ?? []) as never,
     })
     .select("id")
     .single();
