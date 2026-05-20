@@ -40,7 +40,7 @@ export function AuthMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card/60 text-sm font-medium text-foreground/90 transition hover:bg-card glow-sm"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card/60 text-sm font-medium text-foreground/90 transition hover:bg-card"
           aria-label="Open profile menu"
         >
           {label}
