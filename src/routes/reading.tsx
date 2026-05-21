@@ -261,6 +261,12 @@ function Reading() {
                 <><BookmarkPlus className="h-4 w-4" /> {isAuthed ? "Save to my profile" : "Sign in to save"}</>
               )}
             </button>
+            <button
+              onClick={() => exportReadingPdf(text)}
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <Download className="h-4 w-4" /> Download as PDF
+            </button>
             {saveError && <p className="text-sm text-destructive">{saveError}</p>}
             {saveState === "saved" && (
               <Link to="/profile" className="text-sm text-gold hover:underline">

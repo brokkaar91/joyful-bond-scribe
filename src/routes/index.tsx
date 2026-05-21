@@ -45,17 +45,17 @@ const features = [
   {
     icon: Moon,
     title: "AI Soul Coach",
-    body: "A gentle, intuitive guide offering personalized insights and reflective prompts whenever you need them.",
+    body: "A conversational guide that grounds every follow-up in your reading — go deeper whenever you need to.",
+  },
+  {
+    icon: Sun,
+    title: "Today's Practice",
+    body: "Each day, a small invitation drawn from your reading. Sit with it. Build a quiet streak.",
   },
   {
     icon: Compass,
-    title: "Daily Direction",
-    body: "Morning rituals, intentions, and small practices that keep you walking toward your highest path.",
-  },
-  {
-    icon: Heart,
-    title: "Soul Journal",
-    body: "A private space to capture dreams, signs, and synchronicities — patterns of the universe revealed.",
+    title: "Your Journey",
+    body: "A timeline of every reading, conversation, and check-in — see how your soul's direction unfolds.",
   },
 ];
 
