@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, BookHeart, User as UserIcon } from "lucide-react";
+import { LogOut, BookHeart, User as UserIcon, Compass } from "lucide-react";
 import { useAuth } from "@/lib/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -49,6 +49,11 @@ export function AuthMenu() {
       <DropdownMenuContent align="end" className="w-56">
         <div className="px-2 py-1.5 text-xs text-muted-foreground truncate">{user.email}</div>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/journey" className="flex items-center gap-2">
+            <Compass className="h-4 w-4" /> Your journey
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/profile" className="flex items-center gap-2">
             <BookHeart className="h-4 w-4" /> My sanctuary

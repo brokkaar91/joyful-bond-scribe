@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Sparkles, RotateCw, BookmarkPlus, Check } from "lucide-react";
+import { ArrowLeft, Sparkles, RotateCw, BookmarkPlus, Check, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { savePendingReading, consumePendingReading } from "@/lib/pendingReading";
+import { exportReadingPdf } from "@/lib/exportReadingPdf";
 
 
 export const Route = createFileRoute("/reading")({
@@ -259,6 +260,12 @@ function Reading() {
               ) : (
                 <><BookmarkPlus className="h-4 w-4" /> {isAuthed ? "Save to my profile" : "Sign in to save"}</>
               )}
+            </button>
+            <button
+              onClick={() => exportReadingPdf(text)}
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <Download className="h-4 w-4" /> Download as PDF
             </button>
             {saveError && <p className="text-sm text-destructive">{saveError}</p>}
             {saveState === "saved" && (
