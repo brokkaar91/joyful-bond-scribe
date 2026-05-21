@@ -1,60 +1,91 @@
-## Part 1 — Polish the auth flow
 
-**Goal:** make signing in feel solid and lose nothing along the way.
+# What to build next
 
-1. **Global header auth state**
-   - Add a small auth widget to the home/landing header (`src/routes/index.tsx`) and the quiz/reading shells: when signed out → "Sign in" link; when signed in → avatar/initial with dropdown (My sanctuary, Sign out).
-   - Drive it off a tiny `useAuth()` hook that subscribes to `supabase.auth.onAuthStateChange` so it updates everywhere without refresh.
+Three things, in priority order. Each is shipped end-to-end before moving to the next so you always have a working app.
 
-2. **Password reset**
-   - Add "Forgot password?" link on `/auth` (signin mode) that calls `supabase.auth.resetPasswordForEmail(email, { redirectTo: origin + "/reset-password" })`.
-   - New public route `src/routes/reset-password.tsx` that detects the recovery session and calls `supabase.auth.updateUser({ password })`, then redirects to `/profile`.
+---
 
-3. **Finish the "pending reading" handoff**
-   - Today `reading.tsx` writes `pendingReading` to sessionStorage before sending the user to `/auth`, but nothing consumes it after sign-in.
-   - On successful sign-in (email/password and Google return), check `sessionStorage.pendingReading`; if present, insert it into `readings` and redirect to the new reading's detail page. Clear the key after.
-   - Also handle this when arriving back at `/reading` already authed (defensive).
+## 1. Progress Timeline (primary)
 
-4. **Email verification UX**
-   - On sign-up, show a "Check your email to confirm" state instead of dropping the user on a blank screen. Keep `auto_confirm_email` off (current setting).
+A visual journey of everything the user has done in Soul Direction — readings, coach conversations, and (later) daily check-ins — on a single chronological canvas.
 
-## Part 2 — Conversational Soul Coach
+**Where:** new route `/journey` (linked from the home header AuthMenu and from `/profile`).
 
-**Goal:** after the initial reading streams in, the user can keep asking the Coach follow-up questions about their direction, with the original reading as context.
+**What's shown:**
+- A vertical timeline, newest at top, grouped by month.
+- Each node is one of:
+  - **Reading** — title, date, 2-line excerpt, "Open" link to `/reading/$id`.
+  - **Coach conversation** — "You spoke with your Soul Coach about *{reading title}*" + count of messages + last message timestamp. Links to the same reading (chat is in-page).
+  - **Daily check-in** (placeholder until step 3).
+- A small header card on top: total readings, total coach messages, days active, first reading date → "You've been walking this path for X days."
+- Empty state nudges them to take the quiz.
 
-1. **Data model** (one migration)
-   - Add `coach_messages` table: `id uuid pk`, `reading_id uuid → readings.id on delete cascade`, `user_id uuid`, `role text check in ('user','assistant')`, `content text`, `created_at timestamptz default now()`.
-   - RLS: user can select/insert/delete only their own rows (`auth.uid() = user_id`).
-   - Index on `(reading_id, created_at)`.
+**Data:** no new table needed yet. Loader pulls `readings` and `coach_messages` (RLS already scopes to user), groups by reading + month on the client.
 
-2. **Chat backend** — new server function `src/lib/coach.functions.ts`
-   - `sendCoachMessage({ readingId, message })` protected by `requireSupabaseAuth`.
-   - Loads the reading (title + content + original answers/questions) and the prior `coach_messages` for that reading.
-   - Calls Lovable AI Gateway (`google/gemini-3-flash-preview`) via AI SDK `streamText` with a system prompt that re-establishes the Soul Coach persona and pins the original reading as grounding context. Returns `toUIMessageStreamResponse({ originalMessages, onFinish })` and in `onFinish` writes the user+assistant messages to `coach_messages`.
-   - Wire `attachSupabaseAuth` in `src/start.ts` is already present — no change.
+**Design:** same starfield / ember / gold tokens. Timeline = vertical gold line with glowing dots, each card sliding in. Reuse existing card styles.
 
-3. **Chat UI on the reading page**
-   - In `src/routes/reading.$id.tsx` (saved reading view), below the reading add a "Continue with your Soul Coach" section using AI Elements (`Conversation`, `Message`, `MessageResponse`, `PromptInput`, `PromptInputTextarea`, `PromptInputFooter`, `PromptInputSubmit`, `Shimmer`).
-   - Use `useChat` with `id = readingId`, `transport = DefaultChatTransport` pointing to the server fn, and `initialMessages` from the loader (prior `coach_messages` converted to `UIMessage`).
-   - Optimistic user bubble + shimmer while `status === "submitted"`. Auto-focus textarea on mount, after send, after stream end.
-   - One conversation per reading (no thread sidebar). Persistent in DB.
+---
 
-4. **Entry point from the streaming page**
-   - After the initial `/reading` stream finishes and the user saves, redirect to `/reading/$id` as today; the chat section is right there.
-   - For unsaved sessions, show a soft prompt: "Save this reading to keep chatting with your Coach."
+## 2. Export reading as PDF
 
-## Technical details (for reference)
+A "Download as PDF" button on `/reading/$id` (and on the streaming `/reading` page once it finishes), so people can save or print their reading.
 
-- `src/lib/useAuth.ts` — shared hook: returns `{ user, loading }`, subscribes to `onAuthStateChange`, unsubscribes on unmount.
-- `src/components/AuthMenu.tsx` — header widget (avatar + dropdown via existing shadcn `DropdownMenu`).
-- New route file: `src/routes/reset-password.tsx` (public, no auth gate).
-- New file: `src/lib/coach.functions.ts` (`sendCoachMessage`), new server route is NOT needed — `useChat` can call the server fn via its fetch transport.
-- New file: `src/lib/pendingReading.ts` — helper `consumePendingReading(userId)` used by `auth.tsx` post-signin and by `reading.tsx` on mount when authed.
-- AI Elements install: `bun x ai-elements@latest add conversation message prompt-input shimmer`.
-- Migration: `coach_messages` table + RLS policies + index. No changes to existing tables.
+**Approach:** client-side, no server work, no new deps to wrangle on the worker.
+- Add `jspdf` + `html2canvas` (or `html-to-image`) via `bun add`.
+- Render a hidden, print-styled version of the reading into a PDF: dark background, Cormorant Garamond title, plain prose, footer "Soul Direction — generated {date}".
+- Filename: `soul-direction-{yyyy-mm-dd}.pdf`.
+- Also wire a plain "Print" link (`window.print()` + a small `@media print` block in styles.css) as a zero-dep fallback.
 
-## Out of scope (not building now)
+**Not in scope:** server-rendered PDF, shareable links, social cards.
 
-- Soul Journal feature
-- Daily Direction feature
-- Custom auth email templates (default Lovable emails are fine)
+---
+
+## 3. Daily practice hooks (light first pass)
+
+Just enough to make the app feel like a daily companion without building the full Daily Direction engine yet.
+
+a. **"Today" card on `/profile`** — top of the page shows:
+   - A short, deterministic daily prompt drawn from the user's most recent reading's "Three Next Steps" section (parsed client-side from markdown — no AI call, no cost). Rotates by day-of-year so each day shows a different step.
+   - Below it: "I sat with this today" button that records a check-in.
+
+b. **`daily_checkins` table** — minimal:
+   - `id`, `user_id`, `reading_id` (nullable), `prompt` (text), `created_at`.
+   - RLS: owner-only select/insert/delete (mirrors `readings`).
+   - One check-in per user per day (unique index on `(user_id, date(created_at))`).
+
+c. **Streak indicator** on profile and timeline header: "🔥 4-day streak". Computed client-side from `daily_checkins`.
+
+d. **Timeline integration** — check-ins appear as small nodes ("You sat with: *{prompt}*").
+
+This lays the foundation for a future full Daily Direction (AI-generated each morning, push notifications, etc.) without committing to it now.
+
+---
+
+## Out of scope (explicitly)
+
+- Soul Journal (separate freeform journaling)
+- AI-generated daily readings (deferred to a follow-up after we see usage)
+- Email reminders / push notifications
+- Shareable public reading links
+
+---
+
+## Technical details
+
+- **New route:** `src/routes/journey.tsx` — uses `useAuth`, fetches both tables in parallel, derives stats + groups client-side.
+- **Profile additions:** new `TodayCard` component at top of `src/routes/profile.tsx`, parses latest reading's `## Three Next Steps` block with the same tiny markdown helper.
+- **PDF:** new `src/lib/exportReadingPdf.ts` helper. Add `jspdf` and `html-to-image` via `bun add`. Button lives in `reading.$id.tsx` next to the back link and on `reading.tsx` after `status === "done"`.
+- **Migration:** `daily_checkins` table + RLS + unique partial index `(user_id, (created_at::date))`.
+- **AuthMenu:** add "Your journey" link above "Your sanctuary".
+- **Home page:** swap the "Soul Journal" / "Daily Direction" feature cards' CTAs so they link to `/journey` and the Today card respectively, instead of advertising features that don't fully exist.
+- **No edge functions, no cron, no new secrets.** All work is client + one migration.
+
+## Build order
+
+1. Migration for `daily_checkins`.
+2. `/journey` route + AuthMenu link.
+3. `TodayCard` + check-in flow on `/profile`, plus streak badge.
+4. PDF export.
+5. Update home page feature cards to reflect what actually exists.
+
+Total scope: ~1 focused build session.
