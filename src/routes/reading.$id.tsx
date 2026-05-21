@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Sparkles, Send } from "lucide-react";
+import { ArrowLeft, Sparkles, Send, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { exportReadingPdf } from "@/lib/exportReadingPdf";
 
 export const Route = createFileRoute("/reading/$id")({
   component: SavedReading,
@@ -68,9 +69,19 @@ function SavedReading() {
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 starfield opacity-50 pointer-events-none" />
       <div className="relative z-10 mx-auto max-w-2xl px-6 py-12">
-        <Link to="/profile" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" /> Back to your readings
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link to="/profile" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" /> Back to your readings
+          </Link>
+          {content && (
+            <button
+              onClick={() => exportReadingPdf(content, createdAt)}
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <Download className="h-4 w-4" /> PDF
+            </button>
+          )}
+        </div>
 
         <div className="mt-10 text-center">
           <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-full bg-ember glow">
