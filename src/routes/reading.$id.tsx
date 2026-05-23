@@ -67,12 +67,14 @@ function SavedReading() {
   const navigate = useNavigate();
   const [content, setContent] = useState<string | null>(null);
   const [createdAt, setCreatedAt] = useState<string>("");
+  const [profile, setProfile] = useState<SoulProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   return (
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 starfield opacity-50 pointer-events-none" />
-      <div className="relative z-10 mx-auto max-w-2xl px-6 py-12">
+      <div className="relative z-10 mx-auto max-w-3xl px-6 py-12">
+
         <div className="flex items-center justify-between">
           <Link to="/profile" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Back to your readings
