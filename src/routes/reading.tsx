@@ -5,6 +5,9 @@ import { ArrowLeft, Sparkles, RotateCw, BookmarkPlus, Check, Download } from "lu
 import { supabase } from "@/integrations/supabase/client";
 import { savePendingReading, consumePendingReading } from "@/lib/pendingReading";
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
+import { SoulInfographic } from "@/components/SoulInfographic";
+import { CareerDirections } from "@/components/CareerDirections";
+import type { SoulProfile } from "@/lib/soulProfile";
 
 
 export const Route = createFileRoute("/reading")({
@@ -12,17 +15,20 @@ export const Route = createFileRoute("/reading")({
   head: () => ({
     meta: [
       { title: "Your Soul Direction Reading" },
-      { name: "description", content: "A personalized AI-crafted reading of your soul's direction." },
+      { name: "description", content: "A personalized AI-crafted reading of your soul's direction with archetype, traits, and career directions." },
     ],
   }),
 });
 
 function renderMarkdown(md: string) {
-  // Tiny, dependency-free markdown for headings, bold, italics, lists.
   const lines = md.split("\n");
   const out: React.ReactElement[] = [];
   let list: string[] = [];
-  const flushList = () => {
+  const inline = (s: string) =>
+    s
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground">$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em class="text-gold">$1</em>');
+  const flush = () => {
     if (list.length) {
       out.push(
         <ul key={`ul-${out.length}`} className="my-4 space-y-2 pl-5 list-disc marker:text-gold/70">
@@ -34,39 +40,23 @@ function renderMarkdown(md: string) {
       list = [];
     }
   };
-  const inline = (s: string) =>
-    s
-      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground">$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em class="text-gold">$1</em>');
-
   for (const raw of lines) {
     const line = raw.trimEnd();
-    if (!line.trim()) { flushList(); continue; }
+    if (!line.trim()) { flush(); continue; }
     if (line.startsWith("# ")) {
-      flushList();
-      out.push(
-        <h1 key={out.length} className="font-display text-4xl md:text-5xl mt-2 mb-4 text-gradient-aurora">
-          {line.slice(2)}
-        </h1>,
-      );
+      flush();
+      out.push(<h1 key={out.length} className="font-display text-4xl md:text-5xl mt-2 mb-4 text-gradient-aurora">{line.slice(2)}</h1>);
     } else if (line.startsWith("## ")) {
-      flushList();
-      out.push(
-        <h2 key={out.length} className="font-display text-2xl md:text-3xl mt-8 mb-3 text-foreground">
-          {line.slice(3)}
-        </h2>,
-      );
+      flush();
+      out.push(<h2 key={out.length} className="font-display text-2xl md:text-3xl mt-8 mb-3 text-foreground">{line.slice(3)}</h2>);
     } else if (/^[-*]\s+/.test(line)) {
       list.push(line.replace(/^[-*]\s+/, ""));
     } else {
-      flushList();
-      out.push(
-        <p key={out.length} className="my-3 leading-relaxed text-foreground/90"
-           dangerouslySetInnerHTML={{ __html: inline(line) }} />,
-      );
+      flush();
+      out.push(<p key={out.length} className="my-3 leading-relaxed text-foreground/90" dangerouslySetInnerHTML={{ __html: inline(line) }} />);
     }
   }
-  flushList();
+  flush();
   return out;
 }
 
@@ -75,6 +65,8 @@ function Reading() {
   const [text, setText] = useState("");
   const [status, setStatus] = useState<"loading" | "streaming" | "done" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
+  const [profile, setProfile] = useState<SoulProfile | null>(null);
+  const [profileStatus, setProfileStatus] = useState<"loading" | "done" | "error">("loading");
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isAuthed, setIsAuthed] = useState(false);
@@ -98,7 +90,11 @@ function Reading() {
       }
       const raw = sessionStorage.getItem("soulDirection");
       const payload = raw ? JSON.parse(raw) : { answers: {}, questions: [] };
-      const title = (text.split("\n").find((l) => l.startsWith("# "))?.slice(2) ?? "Your Soul Direction").trim();
+      const title = (
+        profile?.archetype?.name ??
+        text.split("\n").find((l) => l.startsWith("# "))?.slice(2) ??
+        "Your Soul Direction"
+      ).trim();
       const { data, error } = await supabase
         .from("readings")
         .insert({
@@ -107,6 +103,7 @@ function Reading() {
           content: text,
           answers: payload.answers,
           questions: payload.questions,
+          profile: profile as unknown as never,
         })
         .select("id")
         .single();
@@ -119,7 +116,6 @@ function Reading() {
     }
   }
 
-  // Defensive: if user arrives here already authed with a pendingReading, consume it.
   useEffect(() => {
     (async () => {
       const { data } = await supabase.auth.getSession();
@@ -136,6 +132,8 @@ function Reading() {
     setSaveState("idle");
     setSaveError(null);
     setStatus("loading");
+    setProfile(null);
+    setProfileStatus("loading");
 
 
     let payload: { answers: unknown; questions: unknown } | null = null;
@@ -149,6 +147,20 @@ function Reading() {
       setError("We couldn't find your quiz answers. Please take the quiz first.");
       return;
     }
+
+    // Fire profile request in parallel
+    fetch("/api/profile", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`profile ${r.status}`);
+        const p = (await r.json()) as SoulProfile;
+        setProfile(p);
+        setProfileStatus("done");
+      })
+      .catch(() => setProfileStatus("error"));
 
     try {
       const res = await fetch("/api/reading", {
@@ -182,10 +194,12 @@ function Reading() {
     generate();
   }, []);
 
+  const readingReady = status === "done" || status === "streaming";
+
   return (
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 starfield opacity-50 pointer-events-none" />
-      <div className="relative z-10 mx-auto max-w-2xl px-6 py-12">
+      <div className="relative z-10 mx-auto max-w-3xl px-6 py-12">
         <div className="flex items-center justify-between">
           <Link to="/quiz" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Back to quiz
@@ -206,7 +220,17 @@ function Reading() {
           <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">AI Soul Coach</p>
         </div>
 
-        <article className="mt-10 rounded-3xl border border-border bg-card/40 p-8 md:p-10 backdrop-blur-md min-h-[40vh]">
+        {/* Infographic */}
+        {profileStatus === "loading" && (
+          <div className="mt-10 rounded-3xl border border-border bg-card/40 p-12 backdrop-blur-md text-center">
+            <div className="mx-auto h-10 w-10 animate-glow rounded-full bg-ember/60" />
+            <p className="mt-5 font-display italic text-muted-foreground">Mapping your inner constellation…</p>
+          </div>
+        )}
+        {profile && <SoulInfographic profile={profile} />}
+
+        {/* Reading */}
+        <article className="mt-10 rounded-3xl border border-border bg-card/40 p-8 md:p-10 backdrop-blur-md min-h-[30vh]">
           {status === "loading" && (
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="h-10 w-10 animate-glow rounded-full bg-ember/60" />
@@ -236,7 +260,7 @@ function Reading() {
             </div>
           )}
 
-          {(status === "streaming" || status === "done") && (
+          {readingReady && (
             <div className="prose-soul">
               {renderMarkdown(text)}
               {status === "streaming" && (
@@ -246,8 +270,11 @@ function Reading() {
           )}
         </article>
 
+        {/* Career directions */}
+        {profile && <CareerDirections profile={profile} />}
+
         {status === "done" && (
-          <div className="mt-10 flex flex-col items-center gap-4">
+          <div className="mt-12 flex flex-col items-center gap-4">
             <button
               onClick={handleSave}
               disabled={saveState === "saving" || saveState === "saved"}
@@ -262,7 +289,7 @@ function Reading() {
               )}
             </button>
             <button
-              onClick={() => exportReadingPdf(text)}
+              onClick={() => exportReadingPdf(text, undefined, profile)}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <Download className="h-4 w-4" /> Download as PDF
