@@ -81,7 +81,7 @@ function SavedReading() {
           </Link>
           {content && (
             <button
-              onClick={() => exportReadingPdf(content, createdAt)}
+              onClick={() => exportReadingPdf(content, createdAt, profile)}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <Download className="h-4 w-4" /> PDF
@@ -100,16 +100,21 @@ function SavedReading() {
           )}
         </div>
 
+        {profile && <SoulInfographic profile={profile} />}
+
         <ReadingBody
           id={id}
           content={content}
           error={error}
-          onLoad={(c, t) => { setContent(c); setCreatedAt(t); }}
+          onLoad={(c, t, p) => { setContent(c); setCreatedAt(t); setProfile(p); }}
           onError={(e) => setError(e)}
           onAuthMissing={() => navigate({ to: "/auth" })}
         />
 
+        {profile && <CareerDirections profile={profile} />}
+
         {content && <CoachChat readingId={id} />}
+
       </div>
     </main>
   );
