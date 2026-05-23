@@ -131,7 +131,7 @@ function ReadingBody({
   id: string;
   content: string | null;
   error: string | null;
-  onLoad: (content: string, createdAt: string) => void;
+  onLoad: (content: string, createdAt: string, profile: SoulProfile | null) => void;
   onError: (e: string) => void;
   onAuthMissing: () => void;
 }) {
@@ -144,15 +144,16 @@ function ReadingBody({
       }
       const { data, error } = await supabase
         .from("readings")
-        .select("content,created_at")
+        .select("content,created_at,profile")
         .eq("id", id)
         .maybeSingle();
       if (error || !data) {
         onError("We couldn't find that reading.");
         return;
       }
-      onLoad(data.content, data.created_at);
+      onLoad(data.content, data.created_at, (data.profile as unknown as SoulProfile) ?? null);
     })();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
