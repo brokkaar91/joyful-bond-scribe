@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Sparkles, Send, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
+import { SoulInfographic } from "@/components/SoulInfographic";
+import { CareerDirections } from "@/components/CareerDirections";
+import type { SoulProfile } from "@/lib/soulProfile";
+
 
 export const Route = createFileRoute("/reading/$id")({
   component: SavedReading,
