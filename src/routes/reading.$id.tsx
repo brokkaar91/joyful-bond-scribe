@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Sparkles, Send, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
+import { SoulInfographic } from "@/components/SoulInfographic";
+import { CareerDirections } from "@/components/CareerDirections";
+import type { SoulProfile } from "@/lib/soulProfile";
+
 
 export const Route = createFileRoute("/reading/$id")({
   component: SavedReading,
@@ -63,19 +67,21 @@ function SavedReading() {
   const navigate = useNavigate();
   const [content, setContent] = useState<string | null>(null);
   const [createdAt, setCreatedAt] = useState<string>("");
+  const [profile, setProfile] = useState<SoulProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   return (
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 starfield opacity-50 pointer-events-none" />
-      <div className="relative z-10 mx-auto max-w-2xl px-6 py-12">
+      <div className="relative z-10 mx-auto max-w-3xl px-6 py-12">
+
         <div className="flex items-center justify-between">
           <Link to="/profile" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Back to your readings
           </Link>
           {content && (
             <button
-              onClick={() => exportReadingPdf(content, createdAt)}
+              onClick={() => exportReadingPdf(content, createdAt, profile)}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <Download className="h-4 w-4" /> PDF
@@ -94,16 +100,21 @@ function SavedReading() {
           )}
         </div>
 
+        {profile && <SoulInfographic profile={profile} />}
+
         <ReadingBody
           id={id}
           content={content}
           error={error}
-          onLoad={(c, t) => { setContent(c); setCreatedAt(t); }}
+          onLoad={(c, t, p) => { setContent(c); setCreatedAt(t); setProfile(p); }}
           onError={(e) => setError(e)}
           onAuthMissing={() => navigate({ to: "/auth" })}
         />
 
+        {profile && <CareerDirections profile={profile} />}
+
         {content && <CoachChat readingId={id} />}
+
       </div>
     </main>
   );
@@ -120,7 +131,7 @@ function ReadingBody({
   id: string;
   content: string | null;
   error: string | null;
-  onLoad: (content: string, createdAt: string) => void;
+  onLoad: (content: string, createdAt: string, profile: SoulProfile | null) => void;
   onError: (e: string) => void;
   onAuthMissing: () => void;
 }) {
@@ -133,15 +144,16 @@ function ReadingBody({
       }
       const { data, error } = await supabase
         .from("readings")
-        .select("content,created_at")
+        .select("content,created_at,profile")
         .eq("id", id)
         .maybeSingle();
       if (error || !data) {
         onError("We couldn't find that reading.");
         return;
       }
-      onLoad(data.content, data.created_at);
+      onLoad(data.content, data.created_at, (data.profile as unknown as SoulProfile) ?? null);
     })();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
