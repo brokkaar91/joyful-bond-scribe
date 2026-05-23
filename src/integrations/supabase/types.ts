@@ -105,6 +105,7 @@ export type Database = {
           content: string
           created_at: string
           id: string
+          profile: Json | null
           questions: Json
           title: string | null
           user_id: string
@@ -114,6 +115,7 @@ export type Database = {
           content: string
           created_at?: string
           id?: string
+          profile?: Json | null
           questions: Json
           title?: string | null
           user_id: string
@@ -123,6 +125,7 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
+          profile?: Json | null
           questions?: Json
           title?: string | null
           user_id?: string
