@@ -7,6 +7,7 @@ import { savePendingReading, consumePendingReading } from "@/lib/pendingReading"
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
 import { SoulInfographic } from "@/components/SoulInfographic";
 import { CareerDirections } from "@/components/CareerDirections";
+import { CareerFitBreakdown } from "@/components/CareerFitBreakdown";
 import type { SoulProfile } from "@/lib/soulProfile";
 
 
