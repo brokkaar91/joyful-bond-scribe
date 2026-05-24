@@ -273,6 +273,7 @@ function Reading() {
 
         {/* Career directions */}
         {profile && <CareerDirections profile={profile} />}
+        {profile && <CareerFitBreakdown profile={profile} />}
 
         {status === "done" && (
           <div className="mt-12 flex flex-col items-center gap-4">
