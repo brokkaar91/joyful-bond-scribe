@@ -113,6 +113,7 @@ function SavedReading() {
         />
 
         {profile && <CareerDirections profile={profile} />}
+        {profile && <CareerFitBreakdown profile={profile} />}
 
         {content && <CoachChat readingId={id} />}
 
