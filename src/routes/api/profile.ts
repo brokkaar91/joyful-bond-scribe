@@ -40,6 +40,15 @@ const profileSchema = z.object({
         why: z.string().describe("Two specific sentences explaining why this fits THIS person, referencing their answers."),
         day_in_life: z.string().describe("One vivid sentence painting a day-in-the-life."),
         first_step: z.string().describe("One concrete first step they could take this month."),
+        trait_drivers: z
+          .array(
+            z.object({
+              trait: z.string().describe("Must match one of the trait names listed above exactly."),
+              weight: z.number().min(10).max(60).describe("Percentage contribution to the fit, 10-60."),
+            })
+          )
+          .length(3)
+          .describe("The THREE traits from the traits array that most drive this direction's fit. Weights should sum to roughly 100."),
       })
     )
     .length(4)

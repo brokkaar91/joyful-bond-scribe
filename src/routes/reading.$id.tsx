@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
 import { SoulInfographic } from "@/components/SoulInfographic";
 import { CareerDirections } from "@/components/CareerDirections";
+import { CareerFitBreakdown } from "@/components/CareerFitBreakdown";
 import type { SoulProfile } from "@/lib/soulProfile";
 
 
@@ -112,6 +113,7 @@ function SavedReading() {
         />
 
         {profile && <CareerDirections profile={profile} />}
+        {profile && <CareerFitBreakdown profile={profile} />}
 
         {content && <CoachChat readingId={id} />}
 

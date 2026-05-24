@@ -17,7 +17,30 @@ export interface SoulProfile {
     why: string;
     day_in_life: string;
     first_step: string;
+    trait_drivers?: { trait: string; weight: number }[];
   }[];
+}
+
+/** Derive top trait drivers per career when the AI omitted them. */
+export function deriveTraitDrivers(
+  career: SoulProfile["career_directions"][number],
+  traits: SoulProfile["traits"],
+): { trait: string; weight: number }[] {
+  if (career.trait_drivers && career.trait_drivers.length) return career.trait_drivers;
+  const hay = `${career.why} ${career.day_in_life} ${career.first_step}`.toLowerCase();
+  const scored = traits
+    .map((t) => ({
+      trait: t.name,
+      score: t.score,
+      mentioned: hay.includes(t.name.toLowerCase()),
+    }))
+    .sort((a, b) => Number(b.mentioned) - Number(a.mentioned) || b.score - a.score)
+    .slice(0, 3);
+  const total = scored.reduce((s, x) => s + x.score, 0) || 1;
+  return scored.map((s) => ({
+    trait: s.trait,
+    weight: Math.round((s.score / total) * 100),
+  }));
 }
 
 export const ELEMENT_META: Record<Element, { color: string; glyph: string; hue: string }> = {

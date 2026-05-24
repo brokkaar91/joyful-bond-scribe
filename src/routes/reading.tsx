@@ -7,6 +7,7 @@ import { savePendingReading, consumePendingReading } from "@/lib/pendingReading"
 import { exportReadingPdf } from "@/lib/exportReadingPdf";
 import { SoulInfographic } from "@/components/SoulInfographic";
 import { CareerDirections } from "@/components/CareerDirections";
+import { CareerFitBreakdown } from "@/components/CareerFitBreakdown";
 import type { SoulProfile } from "@/lib/soulProfile";
 
 
@@ -272,6 +273,7 @@ function Reading() {
 
         {/* Career directions */}
         {profile && <CareerDirections profile={profile} />}
+        {profile && <CareerFitBreakdown profile={profile} />}
 
         {status === "done" && (
           <div className="mt-12 flex flex-col items-center gap-4">
