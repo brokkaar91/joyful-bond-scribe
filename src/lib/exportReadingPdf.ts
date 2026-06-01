@@ -386,28 +386,46 @@ export function exportReadingPdf(
       return { title: c.title, fit: c.fit, segments };
     });
 
-    // Chart area
-    const labelW = 130;
-    const chartX = margin + labelW;
-    const chartW = maxW - labelW - 30; // reserve space for fit %
-    const barH = 18;
-    const rowGap = 22;
+    // Chart area — sized to page width with safe reserves
+    const fitColW = 38; // reserve for "100%" label
+    const labelW = Math.min(140, Math.max(96, maxW * 0.28));
+    const chartX = margin + labelW + 8;
+    const chartW = maxW - labelW - 8 - fitColW;
+    const barH = 16;
+    const rowGap = 14;
+    const labelFont = 10;
+    const labelLineH = 12;
 
     for (const row of rows) {
-      ensure(barH + rowGap + 28); // bar + tooltip lines space
-      // label
+      // Pre-wrap title so the row height fits multi-line labels
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
+      doc.setFontSize(labelFont);
+      const titleLines = doc.splitTextToSize(row.title, labelW - 4) as string[];
+      const labelBlockH = titleLines.length * labelLineH;
+      const rowTopH = Math.max(barH, labelBlockH);
+
+      // Tooltip wraps to chart width
+      doc.setFontSize(8);
+      const tipText = row.segments.map((s) => `${s.trait} ${s.value} pts`).join("  ·  ");
+      const tipLines = doc.splitTextToSize(tipText, chartW) as string[];
+      const tipBlockH = tipLines.length * 11;
+
+      ensure(rowTopH + 6 + tipBlockH + rowGap);
+
+      // Center bar vertically against label block
+      const barY = y + (rowTopH - barH) / 2;
+      // Label, top-aligned
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(labelFont);
       doc.setTextColor(...TEXT);
-      const titleLines = doc.splitTextToSize(row.title, labelW - 8) as string[];
-      const labelYOffset = barH / 2 + 3 - ((titleLines.length - 1) * 5);
       titleLines.forEach((l, idx) => {
-        doc.text(l, margin, y + labelYOffset + idx * 10);
+        doc.text(l, margin, y + labelLineH - 2 + idx * labelLineH);
       });
+
       // bar background
       doc.setFillColor(255, 255, 255);
       doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 0.06 }));
-      doc.roundedRect(chartX, y, chartW, barH, 4, 4, "F");
+      doc.roundedRect(chartX, barY, chartW, barH, 4, 4, "F");
       doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 1 }));
       // segments (scale 0..100 → chartW)
       let sx = chartX;
@@ -416,22 +434,21 @@ export function exportReadingPdf(
         if (segW <= 0) continue;
         const color = colorByTrait[seg.trait] ?? TRAIT_PALETTE[0];
         doc.setFillColor(...color);
-        doc.rect(sx, y, segW, barH, "F");
+        doc.rect(sx, barY, segW, barH, "F");
         sx += segW;
       }
       // fit % to right of bar
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10);
       doc.setTextColor(...GOLD);
-      doc.text(`${row.fit}%`, pageW - margin, y + barH / 2 + 3, { align: "right" });
-      y += barH + 6;
-      // per-trait contribution (the tooltip content)
+      doc.text(`${row.fit}%`, pageW - margin, barY + barH / 2 + 3, { align: "right" });
+
+      y += rowTopH + 6;
+      // tooltip lines
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(...MUTED);
-      const tip = row.segments.map((s) => `${s.trait} ${s.value} pts`).join("  ·  ");
-      for (const l of doc.splitTextToSize(tip, chartW) as string[]) {
-        ensure(11);
+      for (const l of tipLines) {
         doc.text(l, chartX, y);
         y += 11;
       }
@@ -456,23 +473,39 @@ export function exportReadingPdf(
 
     hr();
 
-    // Legend
+    // Legend — auto-scale font down so every chip fits within page width
     text("TRAITS", { size: 8, color: MUTED, family: "helvetica", font: "bold", gap: 8 });
     const traitKeys = Array.from(usedTraits);
+    const swatch = 9;
+    const chipPadX = swatch + 5; // text starts after swatch + gap
+    const chipGap = 10;
+    const measure = (size: number) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(size);
+      return traitKeys.map((t) => chipPadX + doc.getTextWidth(t) + chipGap);
+    };
+    let legendFont = 10;
+    while (legendFont > 7) {
+      const widths = measure(legendFont);
+      if (Math.max(...widths, 0) <= maxW) break;
+      legendFont -= 1;
+    }
+    const widths = measure(legendFont);
+    const lineH = legendFont + 8;
     let lx = margin;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    for (const trait of traitKeys) {
-      const tw = doc.getTextWidth(trait) + 22;
-      if (lx + tw > pageW - margin) { lx = margin; y += 18; ensure(20); }
+    doc.setFontSize(legendFont);
+    for (let i = 0; i < traitKeys.length; i++) {
+      const trait = traitKeys[i];
+      const tw = widths[i];
+      if (lx + tw > pageW - margin) { lx = margin; y += lineH; ensure(lineH + 4); }
       const color = colorByTrait[trait] ?? TRAIT_PALETTE[0];
       doc.setFillColor(...color);
-      doc.roundedRect(lx, y - 7, 9, 9, 2, 2, "F");
+      doc.roundedRect(lx, y - swatch + 1, swatch, swatch, 2, 2, "F");
       doc.setTextColor(...TEXT);
-      doc.text(trait, lx + 14, y);
-      lx += tw + 6;
+      doc.text(trait, lx + swatch + 5, y);
+      lx += tw;
     }
-    y += 20;
+    y += lineH + 4;
   }
 
   // footers on all pages
