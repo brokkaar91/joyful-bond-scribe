@@ -1,5 +1,15 @@
 import { jsPDF } from "jspdf";
 import type { SoulProfile } from "@/lib/soulProfile";
+import { deriveTraitDrivers } from "@/lib/soulProfile";
+
+const TRAIT_PALETTE: [number, number, number][] = [
+  [230, 200, 140], // gold
+  [200, 130, 210], // violet
+  [120, 200, 220], // cyan
+  [230, 130, 110], // ember
+  [150, 210, 170], // sage
+  [195, 165, 230], // lilac
+];
 
 const BG: [number, number, number] = [15, 12, 28];
 const BG_SOFT: [number, number, number] = [24, 20, 44];
