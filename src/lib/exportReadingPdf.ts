@@ -349,6 +349,132 @@ export function exportReadingPdf(
     }
   }
 
+  // -------- CAREER FIT BREAKDOWN --------
+  if (profile?.career_directions?.length && profile.traits?.length) {
+    newPage();
+    y = margin;
+    text("Career fit breakdown", { size: 9, color: GOLD_SOFT, font: "bold", family: "helvetica", gap: 4 });
+    text("What drives each direction", { size: 22, color: GOLD, font: "bold", gap: 6 });
+    text(
+      "The traits that pull you toward each path — segments sum to the overall fit score.",
+      { size: 10, color: MUTED, family: "helvetica", gap: 10 },
+    );
+    hr();
+
+    // Stable color per trait
+    const colorByTrait: Record<string, [number, number, number]> = {};
+    profile.traits.forEach((t, i) => {
+      colorByTrait[t.name] = TRAIT_PALETTE[i % TRAIT_PALETTE.length];
+    });
+
+    // Build rows mirroring CareerFitBreakdown.tsx
+    const usedTraits = new Set<string>();
+    const rows = profile.career_directions.map((c) => {
+      const drivers = deriveTraitDrivers(c, profile.traits);
+      const weighted = drivers.map((d) => {
+        const t = profile.traits.find((x) => x.name.toLowerCase() === d.trait.toLowerCase());
+        const traitScore = t?.score ?? 70;
+        const raw = (d.weight / 100) * c.fit * (0.6 + (traitScore / 100) * 0.6);
+        return { trait: d.trait, value: raw };
+      });
+      const sum = weighted.reduce((s, x) => s + x.value, 0) || 1;
+      const segments = weighted.map((w) => ({
+        trait: w.trait,
+        value: Math.round((w.value / sum) * c.fit),
+      }));
+      segments.forEach((s) => usedTraits.add(s.trait));
+      return { title: c.title, fit: c.fit, segments };
+    });
+
+    // Chart area
+    const labelW = 130;
+    const chartX = margin + labelW;
+    const chartW = maxW - labelW - 30; // reserve space for fit %
+    const barH = 18;
+    const rowGap = 22;
+
+    for (const row of rows) {
+      ensure(barH + rowGap + 28); // bar + tooltip lines space
+      // label
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(...TEXT);
+      const titleLines = doc.splitTextToSize(row.title, labelW - 8) as string[];
+      const labelYOffset = barH / 2 + 3 - ((titleLines.length - 1) * 5);
+      titleLines.forEach((l, idx) => {
+        doc.text(l, margin, y + labelYOffset + idx * 10);
+      });
+      // bar background
+      doc.setFillColor(255, 255, 255);
+      doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 0.06 }));
+      doc.roundedRect(chartX, y, chartW, barH, 4, 4, "F");
+      doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 1 }));
+      // segments (scale 0..100 → chartW)
+      let sx = chartX;
+      for (const seg of row.segments) {
+        const segW = (seg.value / 100) * chartW;
+        if (segW <= 0) continue;
+        const color = colorByTrait[seg.trait] ?? TRAIT_PALETTE[0];
+        doc.setFillColor(...color);
+        doc.rect(sx, y, segW, barH, "F");
+        sx += segW;
+      }
+      // fit % to right of bar
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(...GOLD);
+      doc.text(`${row.fit}%`, pageW - margin, y + barH / 2 + 3, { align: "right" });
+      y += barH + 6;
+      // per-trait contribution (the tooltip content)
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(...MUTED);
+      const tip = row.segments.map((s) => `${s.trait} ${s.value} pts`).join("  ·  ");
+      for (const l of doc.splitTextToSize(tip, chartW) as string[]) {
+        ensure(11);
+        doc.text(l, chartX, y);
+        y += 11;
+      }
+      y += rowGap - 6;
+    }
+
+    // X axis ticks
+    ensure(28);
+    doc.setDrawColor(...MUTED);
+    doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 0.4 }));
+    doc.setLineWidth(0.4);
+    doc.line(chartX, y, chartX + chartW, y);
+    doc.setGState(new (doc as unknown as { GState: new (o: { opacity: number }) => unknown }).GState({ opacity: 1 }));
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(...MUTED);
+    [0, 25, 50, 75, 100].forEach((tick) => {
+      const tx = chartX + (tick / 100) * chartW;
+      doc.text(`${tick}`, tx, y + 11, { align: "center" });
+    });
+    y += 22;
+
+    hr();
+
+    // Legend
+    text("TRAITS", { size: 8, color: MUTED, family: "helvetica", font: "bold", gap: 8 });
+    const traitKeys = Array.from(usedTraits);
+    let lx = margin;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    for (const trait of traitKeys) {
+      const tw = doc.getTextWidth(trait) + 22;
+      if (lx + tw > pageW - margin) { lx = margin; y += 18; ensure(20); }
+      const color = colorByTrait[trait] ?? TRAIT_PALETTE[0];
+      doc.setFillColor(...color);
+      doc.roundedRect(lx, y - 7, 9, 9, 2, 2, "F");
+      doc.setTextColor(...TEXT);
+      doc.text(trait, lx + 14, y);
+      lx += tw + 6;
+    }
+    y += 20;
+  }
+
   // footers on all pages
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) {
