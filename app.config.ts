@@ -1,0 +1,57 @@
+import type { ExpoConfig } from 'expo/config';
+
+/**
+ * PauseLoop8 — Expo config.
+ * The Android manifest entries the native module needs (accessibility service,
+ * foreground service, overlay permission, <queries>) are added by the config
+ * plugin in modules/pauseloop-native/plugin.
+ */
+const config: ExpoConfig = {
+  name: 'PauseLoop8',
+  slug: 'pauseloop8',
+  scheme: 'pauseloop8',
+  version: '0.1.0',
+  orientation: 'portrait',
+  userInterfaceStyle: 'automatic',
+  backgroundColor: '#F6EEF4',
+  icon: './assets/icon.png',
+  splash: {
+    image: './assets/splash.png',
+    resizeMode: 'contain',
+    backgroundColor: '#F6EEF4',
+  },
+  android: {
+    package: 'app.pauseloop8',
+    versionCode: 1,
+    compileSdkVersion: 36,
+    targetSdkVersion: 36,
+    minSdkVersion: 28,
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundColor: '#F6EEF4',
+    },
+    // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
+    permissions: [
+      'android.permission.PACKAGE_USAGE_STATS',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.FOREGROUND_SERVICE',
+      'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+      'android.permission.VIBRATE',
+    ],
+    blockedPermissions: ['android.permission.QUERY_ALL_PACKAGES'],
+  },
+  plugins: [
+    'expo-router',
+    './modules/pauseloop-native/plugin/withPauseLoopNative',
+    [
+      'expo-notifications',
+      { color: '#6A4CE0', defaultChannel: 'pauseloop8-nudges' },
+    ],
+  ],
+  experiments: { typedRoutes: true },
+  extra: { eas: { projectId: '00000000-0000-0000-0000-000000000000' } },
+};
+
+export default config;

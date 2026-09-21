@@ -1,0 +1,77 @@
+import type { AppCategory } from '@/lib/pauseDecision';
+
+/**
+ * Known packages, so a fresh install can pre-select the usual suspects in O4
+ * without ever needing QUERY_ALL_PACKAGES (CLAUDE.md rule 4). Anything not
+ * listed here is category "other" until the user selects it.
+ */
+export const SCROLL_PACKAGES: Record<string, string> = {
+  'com.instagram.android': 'Instagram',
+  'com.zhiliaoapp.musically': 'TikTok',
+  'com.ss.android.ugc.trill': 'TikTok',
+  'com.google.android.youtube': 'YouTube',
+  'com.snapchat.android': 'Snapchat',
+  'com.twitter.android': 'X',
+  'com.facebook.katana': 'Facebook',
+  'com.reddit.frontpage': 'Reddit',
+  'com.pinterest': 'Pinterest',
+  'tv.twitch.android.app': 'Twitch',
+  'com.linkedin.android': 'LinkedIn',
+};
+
+export const AI_PACKAGES: Record<string, string> = {
+  'com.openai.chatgpt': 'ChatGPT',
+  'com.google.android.apps.bard': 'Gemini',
+  'com.anthropic.claude': 'Claude',
+  'com.microsoft.copilot': 'Copilot',
+  'ai.perplexity.app.android': 'Perplexity',
+  'com.facebook.stella': 'Meta AI',
+};
+
+/** Browsers whose URL bar the Browser AI module may read (SPEC.md §3). */
+export const BROWSER_PACKAGES = [
+  'com.android.chrome',
+  'com.sec.android.app.sbrowser',
+  'org.mozilla.firefox',
+  'com.brave.browser',
+  'com.microsoft.emmx',
+] as const;
+
+/** AI sites the Browser AI module looks for, in the URL bar only. */
+export const AI_HOSTS = [
+  'chatgpt.com',
+  'chat.openai.com',
+  'gemini.google.com',
+  'claude.ai',
+  'copilot.microsoft.com',
+  'perplexity.ai',
+] as const;
+
+/**
+ * Never paused and never blocked, whatever the user selects: the phone has to
+ * stay a phone (SPEC.md §7, design copy on H1).
+ */
+export const NEVER_PAUSED_PACKAGES = [
+  'com.android.dialer',
+  'com.google.android.dialer',
+  'com.samsung.android.dialer',
+  'com.android.mms',
+  'com.google.android.apps.messaging',
+  'com.samsung.android.messaging',
+  'com.google.android.apps.maps',
+  'com.android.settings',
+] as const;
+
+export function categoryFor(packageName: string): AppCategory {
+  if (packageName in AI_PACKAGES) return 'ai';
+  if (packageName in SCROLL_PACKAGES) return 'scroll';
+  return 'other';
+}
+
+export function knownLabel(packageName: string): string | undefined {
+  return SCROLL_PACKAGES[packageName] ?? AI_PACKAGES[packageName];
+}
+
+export function isNeverPaused(packageName: string): boolean {
+  return (NEVER_PAUSED_PACKAGES as readonly string[]).includes(packageName);
+}
