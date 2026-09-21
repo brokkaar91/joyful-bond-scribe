@@ -23,9 +23,8 @@ const config: ExpoConfig = {
   android: {
     package: 'app.pauseloop8',
     versionCode: 1,
-    compileSdkVersion: 36,
-    targetSdkVersion: 36,
-    minSdkVersion: 28,
+    // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
+    // which is where Expo expects gradle-level values to come from.
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       backgroundColor: '#F6EEF4',

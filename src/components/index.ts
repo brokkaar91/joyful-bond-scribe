@@ -6,5 +6,7 @@ export { default as FactCard } from './FactCard';
 export { default as BreathPills } from './BreathPills';
 export { default as TabBar } from './TabBar';
 export { default as AppChip } from './AppChip';
+export { default as OnboardingStep } from './OnboardingStep';
+export { default as SettingsScreen } from './SettingsScreen';
 export { PrimaryButton, GlassButton, HoldButton, TextButton } from './Buttons';
 export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primitives';

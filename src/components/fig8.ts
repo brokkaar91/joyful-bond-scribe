@@ -86,6 +86,25 @@ export function evenPoints(w: number, h: number, pad: number, steps = 240): Poin
 }
 
 /**
+ * The real length, in points, of the polyline `path()` produces.
+ *
+ * The stroke is animated with strokeDasharray / strokeDashoffset in user units,
+ * so we need the actual length rather than SVG's `pathLength` attribute (which
+ * react-native-svg does not expose). Dash offsets are measured along the curve,
+ * which is what makes a linear offset a constant-speed draw.
+ */
+export function pathLength(w: number, h: number, pad: number, n = 240): number {
+  const pts = points(w, h, pad, n);
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]!;
+    const b = pts[i]!;
+    total += Math.hypot(b.x - a.x, b.y - a.y);
+  }
+  return total;
+}
+
+/**
  * The point at the top of the upper loop — where the logo's dot sits.
  * fig8.py uses `points()[60]` of 240 samples, a quarter of the way round.
  */

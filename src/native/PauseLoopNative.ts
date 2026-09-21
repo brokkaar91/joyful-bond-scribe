@@ -1,0 +1,172 @@
+import { requireNativeModule } from 'expo-modules-core';
+import { Platform } from 'react-native';
+import type { EventSubscription } from 'expo-modules-core';
+
+/**
+ * TypeScript face of modules/pauseloop-native. Keep the native side thin: it
+ * reports what is on screen and shows the pause, and all decisions are made
+ * here in TypeScript (CLAUDE.md rule 10).
+ */
+
+export type ForegroundEvent = {
+  packageName: string;
+  /** 'accessibility' is fast; 'usage-stats' is the slower fallback path. */
+  source: 'accessibility' | 'usage-stats';
+  timestamp: number;
+};
+
+export type FeedViewEvent = {
+  packageName: string;
+  /** Which endless surface was recognised, for the Feed filter module. */
+  view: 'reels' | 'shorts' | 'explore' | 'for-you' | 'home-feed';
+  timestamp: number;
+};
+
+export type BrowserUrlEvent = {
+  packageName: string;
+  /** The URL bar text only — never page content (CLAUDE.md rule 2). */
+  host: string;
+  timestamp: number;
+};
+
+export type PermissionStatus = {
+  accessibility: boolean;
+  usageStats: boolean;
+  overlay: boolean;
+  notifications: boolean;
+  /** True when the accessibility service was killed by the OEM or an update. */
+  serviceHealthy: boolean;
+};
+
+export type InstalledApp = {
+  packageName: string;
+  label: string;
+  /** PNG, base64. Only launcher apps, listed via <queries>. */
+  iconBase64: string | null;
+};
+
+export type UsageTotals = Record<string, number>;
+
+type NativeModuleShape = {
+  start(): Promise<void>;
+  stop(): Promise<void>;
+  getPermissionStatus(): Promise<PermissionStatus>;
+  openAccessibilitySettings(): Promise<void>;
+  openUsageAccessSettings(): Promise<void>;
+  openOverlaySettings(): Promise<void>;
+  openNotificationSettings(): Promise<void>;
+  openOemAutostartSettings(): Promise<boolean>;
+  getInstalledApps(): Promise<InstalledApp[]>;
+  getUsageTotals(startMs: number, endMs: number): Promise<UsageTotals>;
+  goHome(): Promise<void>;
+  closePause(): Promise<void>;
+  setWatchedPackages(packages: string[]): Promise<void>;
+  setContentReadingPackages(packages: string[]): Promise<void>;
+  scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
+  cancelDeepPause(id: string): Promise<void>;
+  getOemName(): Promise<string>;
+  addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
+};
+
+/**
+ * The module is absent on a simulator, in a bare Expo Go client and on any
+ * non-Android platform. The app must still run — degraded, without detection —
+ * rather than crash on import, so we fall back to a stub.
+ */
+function load(): NativeModuleShape | null {
+  if (Platform.OS !== 'android') return null;
+  try {
+    return requireNativeModule<NativeModuleShape>('PauseLoopNative');
+  } catch {
+    return null;
+  }
+}
+
+const native = load();
+
+export const isNativeAvailable = native !== null;
+
+const NO_PERMISSIONS: PermissionStatus = {
+  accessibility: false,
+  usageStats: false,
+  overlay: false,
+  notifications: false,
+  serviceHealthy: false,
+};
+
+export const PauseLoopNative = {
+  available: isNativeAvailable,
+
+  async start(): Promise<void> {
+    await native?.start();
+  },
+  async stop(): Promise<void> {
+    await native?.stop();
+  },
+  async getPermissionStatus(): Promise<PermissionStatus> {
+    return (await native?.getPermissionStatus()) ?? NO_PERMISSIONS;
+  },
+  async openAccessibilitySettings(): Promise<void> {
+    await native?.openAccessibilitySettings();
+  },
+  async openUsageAccessSettings(): Promise<void> {
+    await native?.openUsageAccessSettings();
+  },
+  async openOverlaySettings(): Promise<void> {
+    await native?.openOverlaySettings();
+  },
+  async openNotificationSettings(): Promise<void> {
+    await native?.openNotificationSettings();
+  },
+  /** False when we have no deep link for this OEM; the UI then shows steps. */
+  async openOemAutostartSettings(): Promise<boolean> {
+    return (await native?.openOemAutostartSettings()) ?? false;
+  },
+  async getInstalledApps(): Promise<InstalledApp[]> {
+    return (await native?.getInstalledApps()) ?? [];
+  },
+  async getUsageTotals(start: Date, end: Date): Promise<UsageTotals> {
+    return (await native?.getUsageTotals(start.getTime(), end.getTime())) ?? {};
+  },
+  /** "Let it go" sends the user home; it never kills the other app. */
+  async goHome(): Promise<void> {
+    await native?.goHome();
+  },
+  async closePause(): Promise<void> {
+    await native?.closePause();
+  },
+  /** The packages the service should react to at all. */
+  async setWatchedPackages(packages: string[]): Promise<void> {
+    await native?.setWatchedPackages(packages);
+  },
+  /**
+   * The ONLY packages whose window content may be read, and only while Feed
+   * filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the
+   * service reads nothing but the foreground package name.
+   */
+  async setContentReadingPackages(packages: string[]): Promise<void> {
+    await native?.setContentReadingPackages(packages);
+  },
+  async scheduleDeepPause(id: string, start: Date, end: Date): Promise<void> {
+    await native?.scheduleDeepPause(id, start.getTime(), end.getTime());
+  },
+  async cancelDeepPause(id: string): Promise<void> {
+    await native?.cancelDeepPause(id);
+  },
+  async getOemName(): Promise<string> {
+    return (await native?.getOemName()) ?? 'unknown';
+  },
+
+  onForeground(listener: (e: ForegroundEvent) => void): EventSubscription | null {
+    return native?.addListener('onForeground', (p) => listener(p as ForegroundEvent)) ?? null;
+  },
+  onFeedView(listener: (e: FeedViewEvent) => void): EventSubscription | null {
+    return native?.addListener('onFeedView', (p) => listener(p as FeedViewEvent)) ?? null;
+  },
+  onBrowserUrl(listener: (e: BrowserUrlEvent) => void): EventSubscription | null {
+    return native?.addListener('onBrowserUrl', (p) => listener(p as BrowserUrlEvent)) ?? null;
+  },
+  onPermissionChange(listener: (s: PermissionStatus) => void): EventSubscription | null {
+    return native?.addListener('onPermissionChange', (p) => listener(p as PermissionStatus)) ?? null;
+  },
+};

@@ -1,0 +1,203 @@
+import React, { useEffect, useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+
+import { GlassCard, OnboardingStep, SelectPill } from '@/components';
+import { categoryFor, SCROLL_PACKAGES } from '@/data/apps';
+import { upsertApp } from '@/db/repositories';
+import { budgetOptions, suggestedBudget } from '@/lib/budget';
+import { lastDays } from '@/lib/day';
+import { formatBudgetLabel, formatMinutes } from '@/lib/format';
+import { PauseLoopNative, type InstalledApp, type UsageTotals } from '@/native/PauseLoopNative';
+import { useSettings } from '@/store/settings';
+import { useUsage } from '@/store/usage';
+import { radius, space, useTheme } from '@/theme';
+
+type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
+
+/**
+ * O4 — Apps & budget.
+ *
+ * The list comes from the launcher-intent <queries> block, with real icons and
+ * the phone's own 7-day average. Top scrollers and AI apps are preselected, and
+ * the budget suggestion is about 20 % below what they use now.
+ */
+export default function Apps() {
+  const { c, t } = useTheme();
+  const setBudgetMin = useSettings((s) => s.setBudgetMin);
+  const saveBudget = useUsage((s) => s.saveBudget);
+  const refresh = useUsage((s) => s.refresh);
+
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [budget, setBudget] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    void (async () => {
+      const days = lastDays(7);
+      const first = days[0];
+      const last = days[days.length - 1];
+      const [installed, totals] = await Promise.all([
+        PauseLoopNative.getInstalledApps(),
+        first && last
+          ? PauseLoopNative.getUsageTotals(first.start, last.end)
+          : Promise.resolve<UsageTotals>({}),
+      ]);
+
+      const rows: Candidate[] = installed
+        .map((app) => {
+          const weekMs = totals[app.packageName] ?? 0;
+          const dailyMinutes = Math.round(weekMs / 60_000 / 7);
+          const known = app.packageName in SCROLL_PACKAGES || categoryFor(app.packageName) === 'ai';
+          return { ...app, dailyMinutes, selected: known && dailyMinutes > 0 };
+        })
+        .filter((a) => a.dailyMinutes > 0 || a.packageName in SCROLL_PACKAGES)
+        .sort((a, b) => b.dailyMinutes - a.dailyMinutes)
+        .slice(0, 12);
+
+      // Nothing measured yet (a fresh phone, or usage access not granted):
+      // fall back to the apps we know about so the screen is never empty.
+      const fallback: Candidate[] =
+        rows.length > 0
+          ? rows
+          : Object.entries(SCROLL_PACKAGES)
+              .slice(0, 6)
+              .map(([packageName, label]) => ({
+                packageName,
+                label,
+                iconBase64: null,
+                dailyMinutes: 0,
+                selected: true,
+              }));
+
+      setCandidates(fallback);
+      setLoading(false);
+    })();
+  }, []);
+
+  const totalSelected = candidates
+    .filter((a) => a.selected)
+    .reduce((sum, a) => sum + a.dailyMinutes, 0);
+  const suggestion = suggestedBudget(totalSelected);
+  const options = budgetOptions(totalSelected);
+  const chosen = budget ?? suggestion;
+
+  function toggle(packageName: string) {
+    setCandidates((prev) =>
+      prev.map((a) => (a.packageName === packageName ? { ...a, selected: !a.selected } : a)),
+    );
+  }
+
+  async function save() {
+    for (const a of candidates) {
+      await upsertApp({
+        package: a.packageName,
+        label: a.label,
+        category: categoryFor(a.packageName) === 'ai' ? 'ai' : 'scroll',
+        selected: a.selected,
+      });
+    }
+    await setBudgetMin(chosen);
+    await saveBudget(chosen);
+    await refresh();
+    router.push('/onboarding/years');
+  }
+
+  const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
+
+  return (
+    <OnboardingStep
+      step={6}
+      title="Which apps take too much of your time?"
+      subtitle={loading ? 'Reading your own screen-time data…' : 'Daily average, last week.'}
+      onContinue={() => void save()}
+      ctaDisabled={loading}
+    >
+      {candidates.map((a) => (
+        <Pressable
+          key={a.packageName}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: a.selected }}
+          accessibilityLabel={`${a.label}, ${formatMinutes(a.dailyMinutes)} a day`}
+          onPress={() => toggle(a.packageName)}
+        >
+          <GlassCard
+            style={[
+              styles.app,
+              { borderColor: a.selected ? c.accentViolet : c.glassBorder },
+            ]}
+          >
+            <View style={styles.appRow}>
+              {a.iconBase64 ? (
+                <Image
+                  source={{ uri: `data:image/png;base64,${a.iconBase64}` }}
+                  style={styles.icon}
+                  accessibilityIgnoresInvertColors
+                />
+              ) : (
+                <View style={[styles.icon, styles.letter, { backgroundColor: c.tint }]}>
+                  <Text style={[t.heading, { color: c.accentViolet }]}>{a.label.charAt(0)}</Text>
+                </View>
+              )}
+              <View style={styles.appText}>
+                <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{a.label}</Text>
+                <View style={[styles.bar, { backgroundColor: c.track }]}>
+                  <View
+                    style={[
+                      styles.barFill,
+                      {
+                        backgroundColor: c.gradientFrom,
+                        width: `${Math.round((a.dailyMinutes / maxMinutes) * 100)}%`,
+                      },
+                    ]}
+                  />
+                </View>
+              </View>
+              <Text style={[t.caption, { color: c.textSecondary }]}>
+                {a.dailyMinutes > 0 ? formatMinutes(a.dailyMinutes) : '—'}
+              </Text>
+            </View>
+          </GlassCard>
+        </Pressable>
+      ))}
+
+      <GlassCard style={styles.budget}>
+        <Text style={[t.label, { color: c.textMuted }]}>
+          Daily budget · currently {formatMinutes(totalSelected)}
+        </Text>
+        <View style={styles.pills}>
+          {options.map((m) => (
+            <SelectPill
+              key={m}
+              label={formatBudgetLabel(m)}
+              {...(m === suggestion ? { tag: 'suggested' } : {})}
+              selected={chosen === m}
+              onPress={() => setBudget(m)}
+            />
+          ))}
+          <SelectPill
+            label="Measure first"
+            tag="1 week"
+            selected={chosen === 0}
+            onPress={() => setBudget(0)}
+          />
+        </View>
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          Suggested: about 20% less than now. Change it anytime.
+        </Text>
+      </GlassCard>
+    </OnboardingStep>
+  );
+}
+
+const styles = StyleSheet.create({
+  app: { paddingVertical: space.md, paddingHorizontal: space.base, borderRadius: radius.lg },
+  appRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  icon: { width: 40, height: 40, borderRadius: radius.sm },
+  letter: { alignItems: 'center', justifyContent: 'center' },
+  appText: { flex: 1, gap: space.sm },
+  bar: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  barFill: { height: 6, borderRadius: 3 },
+  budget: { gap: space.md },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+});

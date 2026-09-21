@@ -14,7 +14,7 @@ import Svg, { Defs, LinearGradient, Path, RadialGradient, Stop } from 'react-nat
 
 import { FIG8_GRADIENT, ORB_STOPS } from '@/theme/colors';
 import { LOOP_MS } from '@/config/constants';
-import { evenPoints, path as fig8Path } from './fig8';
+import { evenPoints, path as fig8Path, pathLength } from './fig8';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -65,6 +65,9 @@ export default function Figure8({
   const pad = dotSize / 2 + 4;
 
   const d = useMemo(() => fig8Path(width, height, pad), [width, height, pad]);
+  /** The stroke's dash units are real path length, so a linear offset draws at
+      a constant speed no matter how the curve is sampled. */
+  const length = useMemo(() => pathLength(width, height, pad), [width, height, pad]);
   /** Equal-spaced samples: index i is exactly i/N of the way round. */
   const pts = useMemo(() => evenPoints(width, height, pad, 240), [width, height, pad]);
   const xs = useMemo(() => pts.map((p) => p.x), [pts]);
@@ -106,12 +109,12 @@ export default function Figure8({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loops, reducedMotion]);
 
-  /** The gradient stroke draws itself: dashoffset 100 → 0 over one loop. */
+  /** The gradient stroke draws itself: dashoffset length → 0 over one loop. */
   const strokeProps = useAnimatedProps(() => {
     // At the very end the clock sits on a whole number and `% 1` is 0; the 8
     // must read as complete there, not as empty.
     const p = reducedMotion || clock.value >= loops ? 1 : clock.value % 1;
-    return { strokeDashoffset: 100 * (1 - p) };
+    return { strokeDashoffset: length * (1 - p) };
   });
 
   /** The orb walks the equal-spaced samples, so its speed is constant. */
@@ -194,15 +197,12 @@ export default function Figure8({
         <Path d={d} fill="none" stroke={track} strokeWidth={strokeWidth} strokeLinejoin="round" />
         <AnimatedPath
           d={d}
-          // pathLength normalises the dash units to 100, so a linear offset is
-          // a constant-speed draw regardless of the curve's real length.
-          pathLength={100}
           fill="none"
           stroke={`url(#${gid})`}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeDasharray="100 100"
+          strokeDasharray={`${length} ${length}`}
           animatedProps={strokeProps}
         />
       </Svg>

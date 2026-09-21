@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
 import { radius, space, useTheme } from '@/theme';
 
@@ -13,7 +13,7 @@ export default function GlassCard({
   style,
   padded = true,
   ...rest
-}: ViewProps & { padded?: boolean; style?: ViewStyle }) {
+}: ViewProps & { padded?: boolean; style?: StyleProp<ViewStyle> }) {
   const { c } = useTheme();
   return (
     <View

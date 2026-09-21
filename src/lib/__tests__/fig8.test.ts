@@ -1,4 +1,11 @@
-import { arcLengths, evenPoints, path, points, topOfUpperLoop } from '@/components/fig8';
+import {
+  arcLengths,
+  evenPoints,
+  path,
+  pathLength,
+  points,
+  topOfUpperLoop,
+} from '@/components/fig8';
 
 const W = 180;
 const H = 272;
@@ -62,6 +69,33 @@ describe('the 8 geometry (design/fig8.py)', () => {
     const top = topOfUpperLoop(W, H, PAD);
     expect(top.y).toBeLessThan(H / 4);
     expect(top.x).toBeCloseTo(W / 2, 0);
+  });
+});
+
+describe('pathLength', () => {
+  it('is the polyline length the stroke dash units are measured in', () => {
+    const pts = points(W, H, PAD, 240);
+    let manual = 0;
+    for (let i = 1; i < pts.length; i++) {
+      manual += Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y);
+    }
+    expect(pathLength(W, H, PAD)).toBeCloseTo(manual, 6);
+  });
+
+  it('is longer than a circle drawn in the same box, as an 8 must be', () => {
+    // A rough sanity bound: the 8 crosses the box twice, so it is well over the
+    // perimeter of a circle of the box's smaller half-dimension.
+    expect(pathLength(W, H, PAD)).toBeGreaterThan(2 * Math.PI * (W / 2 - PAD));
+  });
+
+  it('scales with the box', () => {
+    expect(pathLength(W * 2, H * 2, PAD)).toBeGreaterThan(pathLength(W, H, PAD));
+  });
+
+  it('is finite and positive for a tiny logo mark', () => {
+    const len = pathLength(18, 28, 2);
+    expect(Number.isFinite(len)).toBe(true);
+    expect(len).toBeGreaterThan(0);
   });
 });
 
