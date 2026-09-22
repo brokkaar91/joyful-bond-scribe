@@ -10,26 +10,27 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.1.2",
     "expo": "~53.0.9",
-    "expo-constants": "~17.1.6",
+    "expo-constants": "~17.1.8",
     "expo-haptics": "~14.1.4",
-    "expo-linking": "~7.1.5",
-    "expo-localization": "~16.1.5",
-    "expo-notifications": "~0.31.2",
-    "expo-router": "~5.0.7",
-    "expo-sqlite": "~15.2.9",
+    "expo-linking": "~7.1.7",
+    "expo-localization": "~16.1.6",
+    "expo-notifications": "~0.31.5",
+    "expo-router": "~5.1.11",
+    "expo-sqlite": "~15.2.14",
     "expo-status-bar": "~2.2.3",
-    "expo-system-ui": "~5.0.7",
+    "expo-system-ui": "~5.0.11",
     "react": "19.0.0",
-    "react-native": "0.79.2",
+    "react-native": "0.79.6",
     "react-native-gesture-handler": "~2.24.0",
     "react-native-reanimated": "~3.17.4",
     "react-native-safe-area-context": "5.4.0",
-    "react-native-screens": "~4.10.0",
+    "react-native-screens": "~4.11.1",
     "react-native-svg": "15.11.2",
     "zustand": "^5.0.3"
   },
@@ -46,7 +47,11 @@
   "jest": {
     "preset": "ts-jest",
     "testEnvironment": "node",
-    "testMatch": ["<rootDir>/src/lib/__tests__/**/*.test.ts"],
-    "moduleNameMapper": { "^@/(.*)$": "<rootDir>/src/$1" }
+    "testMatch": [
+      "<rootDir>/src/lib/__tests__/**/*.test.ts"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
   }
 }

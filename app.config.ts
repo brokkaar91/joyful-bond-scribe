@@ -23,6 +23,9 @@ const config: ExpoConfig = {
   android: {
     package: 'app.pauseloop8',
     versionCode: 1,
+    // Android 16 (targetSdk 36) always draws edge-to-edge; opting out is no
+    // longer possible, so we declare it rather than be surprised by it.
+    edgeToEdgeEnabled: true,
     // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
     // which is where Expo expects gradle-level values to come from.
     adaptiveIcon: {
