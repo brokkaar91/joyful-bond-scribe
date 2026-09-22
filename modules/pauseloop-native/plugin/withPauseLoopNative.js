@@ -1,0 +1,107 @@
+const {
+  AndroidConfig,
+  withAndroidManifest,
+  withGradleProperties,
+  withStringsXml,
+} = require('expo/config-plugins');
+
+/**
+ * Config plugin for modules/pauseloop-native.
+ *
+ * Expo regenerates android/ on every prebuild, so everything the native module
+ * needs in the app's own manifest has to be added here rather than edited by
+ * hand. The module's own manifest (modules/pauseloop-native/android/src/main/
+ * AndroidManifest.xml) declares the services and receivers; this plugin adds the
+ * app-level entries and the SDK levels.
+ *
+ * Deliberately NOT added, per CLAUDE.md rule 4: QUERY_ALL_PACKAGES, Device
+ * Admin, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS.
+ */
+
+const LAUNCHER_QUERY = {
+  intent: [
+    {
+      action: [{ $: { 'android:name': 'android.intent.action.MAIN' } }],
+      category: [{ $: { 'android:name': 'android.intent.category.LAUNCHER' } }],
+    },
+  ],
+};
+
+/** targetSdk 36 / minSdk 28, per CLAUDE.md "Tech stack". */
+function withSdkVersions(config) {
+  return withGradleProperties(config, (cfg) => {
+    const set = (key, value) => {
+      const existing = cfg.modResults.find((p) => p.type === 'property' && p.key === key);
+      if (existing) existing.value = value;
+      else cfg.modResults.push({ type: 'property', key, value });
+    };
+    set('android.compileSdkVersion', '36');
+    set('android.targetSdkVersion', '36');
+    set('android.minSdkVersion', '28');
+    return cfg;
+  });
+}
+
+/**
+ * The `<queries>` block. This is how the app lists the user's launcher apps
+ * without QUERY_ALL_PACKAGES.
+ */
+function withLauncherQueries(config) {
+  return withAndroidManifest(config, (cfg) => {
+    const manifest = cfg.modResults.manifest;
+    if (!Array.isArray(manifest.queries)) manifest.queries = [];
+    const alreadyThere = manifest.queries.some((q) =>
+      (q.intent ?? []).some((i) =>
+        (i.action ?? []).some((a) => a.$?.['android:name'] === 'android.intent.action.MAIN'),
+      ),
+    );
+    if (!alreadyThere) manifest.queries.push(LAUNCHER_QUERY);
+    return cfg;
+  });
+}
+
+/**
+ * The main activity has to be reachable over another app and must not leave a
+ * card in recents when it was opened as a pause.
+ */
+function withPauseActivityFlags(config) {
+  return withAndroidManifest(config, (cfg) => {
+    const application = AndroidConfig.Manifest.getMainApplicationOrThrow(cfg.modResults);
+    const activity = (application.activity ?? []).find(
+      (a) => a.$?.['android:name'] === '.MainActivity',
+    );
+    if (activity) {
+      // singleTask so a pause brings the existing instance forward instead of
+      // stacking a second copy on top of the first.
+      activity.$['android:launchMode'] = 'singleTask';
+      activity.$['android:showWhenLocked'] = 'false';
+      activity.$['android:turnScreenOn'] = 'false';
+      activity.$['android:excludeFromRecents'] = 'false';
+    }
+    return cfg;
+  });
+}
+
+/** The accessibility disclosure string, so Play review can find it in the APK. */
+function withAccessibilityStrings(config) {
+  return withStringsXml(config, (cfg) => {
+    cfg.modResults = AndroidConfig.Strings.setStringItem(
+      [
+        {
+          $: { name: 'pauseloop_accessibility_label', translatable: 'false' },
+          _: 'PauseLoop8',
+        },
+      ],
+      cfg.modResults,
+    );
+    return cfg;
+  });
+}
+
+module.exports = function withPauseLoopNative(config) {
+  config = withSdkVersions(config);
+  config = withLauncherQueries(config);
+  config = withPauseActivityFlags(config);
+  config = withAccessibilityStrings(config);
+  return config;
+};

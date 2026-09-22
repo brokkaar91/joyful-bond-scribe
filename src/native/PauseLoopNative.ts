@@ -13,6 +13,12 @@ export type ForegroundEvent = {
   /** 'accessibility' is fast; 'usage-stats' is the slower fallback path. */
   source: 'accessibility' | 'usage-stats';
   timestamp: number;
+  /**
+   * True when the user selected this app. Every app switch is reported, not just
+   * the watched ones, because closing the previous app's usage session depends
+   * on knowing the user left it.
+   */
+  watched: boolean;
 };
 
 export type FeedViewEvent = {
@@ -58,6 +64,7 @@ type NativeModuleShape = {
   openOemAutostartSettings(): Promise<boolean>;
   getInstalledApps(): Promise<InstalledApp[]>;
   getUsageTotals(startMs: number, endMs: number): Promise<UsageTotals>;
+  showPause(packageName: string, route: string): Promise<boolean>;
   goHome(): Promise<void>;
   closePause(): Promise<void>;
   setWatchedPackages(packages: string[]): Promise<void>;
@@ -127,6 +134,13 @@ export const PauseLoopNative = {
   },
   async getUsageTotals(start: Date, end: Date): Promise<UsageTotals> {
     return (await native?.getUsageTotals(start.getTime(), end.getTime())) ?? {};
+  },
+  /**
+   * Bring the pause UI to the front, over the app the user just opened. Returns
+   * false when there is nothing to bring forward (the app was killed).
+   */
+  async showPause(packageName: string, route: string): Promise<boolean> {
+    return (await native?.showPause(packageName, route)) ?? false;
   },
   /** "Let it go" sends the user home; it never kills the other app. */
   async goHome(): Promise<void> {

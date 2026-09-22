@@ -109,6 +109,13 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     return;
   }
 
+  // An app the user did not select is still recorded as the current app — that
+  // is how the previous app's session gets closed — but it is never paused.
+  if (!event.watched) {
+    current = { packageName, since: event.timestamp };
+    return;
+  }
+
   // Our own pause coming to the front is not a new app to react to.
   if (pauseOnScreen) return;
 
@@ -183,6 +190,9 @@ async function beginPause(
   if (decision.kind === 'hard-block') {
     pauseOnScreen = true;
     const unlocksLeft = 1 - (await emergencyUnlocksToday(now));
+    // Bring our own UI forward first; routing alone would leave the user looking
+    // at the app they just opened.
+    await PauseLoopNative.showPause(packageName, 'hard-block');
     router.push({
       pathname: '/pause/hard-block',
       params: {
@@ -207,6 +217,14 @@ async function beginPause(
   });
 
   pauseOnScreen = true;
+  const route = decision.kind === 'think-first' ? 'think-first' : 'pause';
+  const brought = await PauseLoopNative.showPause(packageName, route);
+  if (!brought && PauseLoopNative.available) {
+    // We cannot show anything, so do not leave a half-finished pause recorded.
+    pauseOnScreen = false;
+    await pause.resolve('opened');
+    return;
+  }
   router.push(decision.kind === 'think-first' ? '/pause/think-first' : '/pause/pause');
 }
 
