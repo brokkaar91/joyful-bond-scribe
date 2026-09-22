@@ -11,6 +11,43 @@ fase 0 niet klopt, heeft de rest testen geen zin.
 
 ## Eerst: de app op je telefoon krijgen
 
+Er zijn twee wegen. **Weg A is de makkelijkste** en heeft geen Android Studio
+nodig.
+
+### Weg A — Expo bouwt de APK in de cloud (aanbevolen)
+
+Expo bouwt de app op hun servers en geeft je een link. Je hebt alleen Node en
+een gratis Expo-account nodig; geen Android Studio, geen kabel.
+
+```sh
+npm install
+npx eas login          # gratis account aanmaken kan op expo.dev
+npx eas init           # koppelt deze map aan een Expo-project
+npx eas build --platform android --profile preview
+```
+
+De `preview`-versie is een **APK die op zichzelf draait**: geen laptop nodig om
+hem te starten. De build duurt 10–25 minuten (in de gratis wachtrij soms langer).
+Als hij klaar is krijg je een link en een QR-code.
+
+Op je telefoon:
+
+1. Open de link (of scan de QR-code)
+2. Download het `.apk`-bestand
+3. Android vraagt om "installeren uit onbekende bron" toe te staan — dat moet,
+   want de app staat nog niet in de Play Store
+4. Installeren, openen
+
+Een nieuwe versie testen? Zelfde commando opnieuw. Je hoeft de oude niet eerst
+te verwijderen.
+
+**Loopt de build vast?** De foutmelding staat volledig in de logs op de link die
+EAS je geeft. Plak die in de chat — daar kan ik mee werken.
+
+### Weg B — zelf bouwen met Android Studio
+
+Alleen nodig als je snel wilt kunnen wijzigen en direct resultaat zien.
+
 1. Zet **Ontwikkelaarsopties** en **USB-debugging** aan op je telefoon
    (Instellingen → Over de telefoon → 7× op "Buildnummer" tikken).
 2. Sluit de telefoon met een kabel aan op de computer.
@@ -21,8 +58,9 @@ fase 0 niet klopt, heeft de rest testen geen zin.
    npx expo run:android
    ```
 
-Dit duurt de eerste keer lang (10–20 minuten): hij bouwt een echte app, geen
-Expo Go. Daarna is `npm start` genoeg.
+Dit duurt de eerste keer lang (10–20 minuten). Daarna is `npm start` genoeg.
+Hiervoor moet Android Studio met de Android SDK 36 geïnstalleerd zijn en moet
+`ANDROID_HOME` goed staan.
 
 **Wat er automatisch wordt gecontroleerd** (draait op elke computer, geen
 telefoon nodig):

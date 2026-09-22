@@ -1,0 +1,37 @@
+{
+  "cli": {
+    "version": ">= 5.9.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "//": "Android only: iOS cannot support the core mechanic (see README).",
+
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleDebug"
+      }
+    },
+
+    "preview": {
+      "//": "The one to use for testing on a real phone. A self-contained APK you can sideload — no Metro server, no Android Studio, no cable.",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+
+    "production": {
+      "//": "An .aab for the Play Store. Not needed until phase 6.",
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

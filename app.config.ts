@@ -12,6 +12,7 @@ const config: ExpoConfig = {
   scheme: 'pauseloop8',
   version: '0.1.0',
   orientation: 'portrait',
+  platforms: ['android'],
   userInterfaceStyle: 'automatic',
   backgroundColor: '#F6EEF4',
   icon: './assets/icon.png',
@@ -49,11 +50,17 @@ const config: ExpoConfig = {
     './modules/pauseloop-native/plugin/withPauseLoopNative',
     [
       'expo-notifications',
-      { color: '#6A4CE0', defaultChannel: 'pauseloop8-nudges' },
+      {
+        icon: './assets/notification-icon.png',
+        color: '#6A4CE0',
+        defaultChannel: 'pauseloop8-nudges',
+      },
     ],
   ],
   experiments: { typedRoutes: true },
-  extra: { eas: { projectId: '00000000-0000-0000-0000-000000000000' } },
+  // `eas init` writes the real projectId here on first use. It is deliberately
+  // absent rather than a placeholder, because a fake id makes EAS fail with a
+  // confusing "project not found" instead of offering to create one.
 };
 
 export default config;

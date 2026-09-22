@@ -58,6 +58,18 @@ can be tested.
 You need a real Android phone. The core mechanic cannot work on a simulator or
 in Expo Go, because it depends on the accessibility service.
 
+The quickest route needs no Android SDK locally — EAS builds it in the cloud and
+gives you an installable APK:
+
+```sh
+npm install
+npx eas login
+npx eas init
+npx eas build --platform android --profile preview
+```
+
+Building locally instead (needs Android Studio with SDK 36 and `ANDROID_HOME`):
+
 ```sh
 npm install
 npx expo run:android      # builds a development build and installs it
