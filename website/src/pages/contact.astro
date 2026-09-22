@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+
+/**
+ * Contact and imprint. The company details are placeholders until the entity is
+ * registered — they must be real before launch, because the EU DSA requires
+ * verified trader details in the Play listing (SPEC.md "Google Play readiness").
+ */
+const IMPRINT = [
+  { label: 'Responsible for this site', value: 'PauseLoop8 (sole trader — registration pending)' },
+  { label: 'Country', value: 'The Netherlands' },
+  { label: 'Chamber of Commerce (KvK)', value: 'To be added before launch' },
+  { label: 'VAT number', value: 'To be added before launch' },
+  { label: 'General', value: 'hello@pauseloop8.app' },
+  { label: 'Privacy and deletion', value: 'privacy@pauseloop8.app' },
+];
+---
+
+<Base title="Contact — PauseLoop8" description="How to reach the people who make PauseLoop8.">
+  <section>
+    <div class="wrap prose">
+      <p class="label">Contact</p>
+      <h1>Say something</h1>
+
+      <p>
+        PauseLoop8 is made in the Netherlands by a very small team. There is no support ticket system
+        and no chatbot; you get a person.
+      </p>
+
+      <dl class="imprint">
+        {IMPRINT.map((row) => (
+          <div class="imprint__row">
+            <dt class="label">{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h2>Reporting something</h2>
+      <p>
+        If you find a security problem, please email
+        <a href="mailto:privacy@pauseloop8.app">privacy@pauseloop8.app</a> before posting about it
+        publicly, and we will credit you once it is fixed.
+      </p>
+
+      <p class="muted">
+        There is no contact form on this page on purpose: a form would mean a server, and a server
+        would mean logs.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .imprint {
+    margin: calc(var(--space) * 3) 0;
+    max-width: var(--measure);
+  }
+
+  .imprint__row {
+    padding: calc(var(--space) * 1.5) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .imprint dd {
+    margin: 4px 0 0;
+  }
+</style>

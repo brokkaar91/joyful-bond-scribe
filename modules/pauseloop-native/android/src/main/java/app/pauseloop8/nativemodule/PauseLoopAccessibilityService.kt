@@ -1,0 +1,124 @@
+package app.pauseloop8.nativemodule
+
+import android.accessibilityservice.AccessibilityService
+import android.util.Log
+import android.view.accessibility.AccessibilityEvent
+
+/**
+ * The fast detector.
+ *
+ * TYPE_WINDOW_STATE_CHANGED tells us which package came to the front, which is
+ * all PauseLoop8 needs for the pause. Window CONTENT is only looked at for the
+ * handful of packages in ForegroundBus.contentReadingPackages, which is empty
+ * unless the user switched on Feed filter or Browser AI (CLAUDE.md rule 2).
+ *
+ * What this service never does: read text the user types, read messages, tap,
+ * scroll or type in another app, or send anything anywhere.
+ */
+class PauseLoopAccessibilityService : AccessibilityService() {
+
+  companion object {
+    /** Set while the system has this service connected and running. */
+    @Volatile
+    var isRunning: Boolean = false
+      private set
+
+    /** Window classes that are never "the user opened an app". */
+    private val NON_WINDOW_CLASSES = listOf(
+      "Toast",
+      "PopupWindow",
+      "InputMethod",
+      "android.widget.FrameLayout",
+    )
+  }
+
+  override fun onServiceConnected() {
+    super.onServiceConnected()
+    isRunning = true
+    ForegroundBus.reset()
+    Log.i(ForegroundBus.TAG, "Accessibility service connected")
+  }
+
+  override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+    val e = event ?: return
+    val packageName = e.packageName?.toString() ?: return
+
+    when (e.eventType) {
+      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
+        // A picture-in-picture window or a toast is not the user opening an app.
+        if (!isRealWindow(e)) return
+        ForegroundBus.publishForeground(packageName, "accessibility")
+        if (ForegroundBus.mayReadContent(packageName)) {
+          inspectContent(packageName)
+        }
+      }
+
+      AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> {
+        // Content events are frequent and only ever useful for the two modules
+        // that need them, so everything else leaves immediately.
+        if (!ForegroundBus.mayReadContent(packageName)) return
+        inspectContent(packageName)
+      }
+
+      else -> Unit
+    }
+  }
+
+  /**
+   * Look at the open screen of an app the user asked us to watch closely.
+   *
+   * Two things are read and nothing else: whether an endless feed surface is on
+   * screen (Feed filter) and the host in a browser's URL bar (Browser AI). The
+   * node tree is walked to a bounded depth and every node is recycled.
+   */
+  private fun inspectContent(packageName: String) {
+    val root = rootInActiveWindow ?: return
+    try {
+      if (BrowserUrlReader.isBrowser(packageName)) {
+        BrowserUrlReader.readHost(root, packageName)?.let { host ->
+          ForegroundBus.publishBrowserUrl(packageName, host)
+        }
+        return
+      }
+      FeedFilterReader.detect(root, packageName)?.let { view ->
+        ForegroundBus.publishFeedView(packageName, view)
+      }
+    } catch (t: Throwable) {
+      // A node tree can disappear mid-walk; that is normal, not an error worth
+      // crashing an accessibility service over.
+      Log.d(ForegroundBus.TAG, "content inspect failed for $packageName: ${t.message}")
+    } finally {
+      @Suppress("DEPRECATION")
+      root.recycle()
+    }
+  }
+
+  /**
+   * Filter out windows that are not the user switching app.
+   *
+   * A toast, a popup or an input method can fire TYPE_WINDOW_STATE_CHANGED
+   * without anything having actually come to the foreground; pausing on those
+   * would mean showing the 8 while the user is still in the app they were in.
+   * Picture-in-picture is caught by the same check, since a PiP window is a
+   * popup-class window rather than a full activity.
+   */
+  private fun isRealWindow(event: AccessibilityEvent): Boolean {
+    val className = event.className?.toString() ?: return true
+    return NON_WINDOW_CLASSES.none { className.contains(it, ignoreCase = true) }
+  }
+
+  override fun onInterrupt() {
+    // Nothing to interrupt: this service never speaks or acts.
+  }
+
+  override fun onUnbind(intent: android.content.Intent?): Boolean {
+    isRunning = false
+    Log.i(ForegroundBus.TAG, "Accessibility service unbound")
+    return super.onUnbind(intent)
+  }
+
+  override fun onDestroy() {
+    isRunning = false
+    super.onDestroy()
+  }
+}

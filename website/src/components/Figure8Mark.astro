@@ -1,0 +1,37 @@
+---
+/** The logo mark: the static 8 with the dot on top of the upper loop. */
+import { path, topOfUpperLoop } from '../lib/fig8';
+
+interface Props {
+  size?: number;
+  id?: string;
+}
+
+const { size = 32, id = 'mark' } = Astro.props;
+
+const h = size;
+const w = Math.round(size * 0.62);
+const stroke = Math.max(2.2, size / 9);
+const pad = stroke / 2 + 0.5;
+const d = path(w, h, pad);
+const top = topOfUpperLoop(w, h, pad);
+const r = Math.max(2.2, size / 8);
+---
+
+<svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label="PauseLoop8" style="overflow: visible">
+  <defs>
+    <linearGradient id={`mark-${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9E80"></stop>
+      <stop offset="1" stop-color="#7A5CFA"></stop>
+    </linearGradient>
+  </defs>
+  <path d={d} fill="none" stroke={`url(#mark-${id})`} stroke-width={stroke.toFixed(1)} stroke-linejoin="round"></path>
+  <circle
+    cx={top.x.toFixed(1)}
+    cy={top.y.toFixed(1)}
+    r={r.toFixed(1)}
+    fill="#FFFFFF"
+    stroke="#7A5CFA"
+    stroke-width={Math.max(1.2, r / 2.2).toFixed(1)}
+  ></circle>
+</svg>

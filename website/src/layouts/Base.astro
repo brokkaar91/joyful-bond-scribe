@@ -1,0 +1,145 @@
+---
+/**
+ * The shared shell. No trackers, no third-party requests, no cookies
+ * (SPEC.md §12) — which is also why there is no cookie banner to dismiss.
+ */
+import Figure8Mark from '../components/Figure8Mark.astro';
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const NAV = [
+  { href: '/science', label: 'The science' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/#download', label: 'Download' },
+];
+
+const FOOTER = [
+  { href: '/privacy', label: 'Privacy policy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/science', label: 'Sources' },
+  { href: '/delete-account', label: 'Delete your account' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F6EEF4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="wrap header__inner">
+        <a class="header__brand" href="/">
+          <Figure8Mark size={28} id="nav" />
+          <span>PauseLoop8</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="header__nav">
+            {NAV.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p class="muted">
+          PauseLoop8 — use your phone, don&apos;t let it use you. 18+. Not a medical device, and no
+          medical claims.
+        </p>
+        <ul class="footer__nav">
+          {FOOTER.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+        <p class="muted">
+          This site is static, hosted in the EU, and sets no cookies. There is no analytics on it —
+          which is why there is nothing here for you to consent to.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .header {
+    padding: calc(var(--space) * 2) 0;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--space) * 2);
+    flex-wrap: wrap;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space);
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .header__nav,
+  .footer__nav {
+    display: flex;
+    gap: calc(var(--space) * 2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .header__nav a,
+  .footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .header__nav a:hover,
+  .footer__nav a:hover {
+    color: var(--violet);
+    text-decoration: underline;
+  }
+
+  .footer {
+    border-top: 1px solid var(--hairline);
+    padding: calc(var(--space) * 5) 0 calc(var(--space) * 8);
+    margin-top: calc(var(--space) * 6);
+  }
+
+  .footer__nav {
+    margin: calc(var(--space) * 2) 0;
+  }
+</style>

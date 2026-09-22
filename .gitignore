@@ -2,8 +2,11 @@ node_modules/
 .expo/
 dist/
 web-build/
-android/
-ios/
+# Expo prebuild output at the REPO ROOT only. These must stay anchored with a
+# leading slash: an unanchored `android/` also matches
+# modules/pauseloop-native/android/, which is hand-written source, not output.
+/android/
+/ios/
 *.orig.*
 *.jks
 *.p8

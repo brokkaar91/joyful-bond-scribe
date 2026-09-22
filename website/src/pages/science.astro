@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import facts from '../data/facts.json';
+
+/**
+ * Every fact the app can show, grouped by theme, with its source.
+ *
+ * This page is generated from the app's own src/data/facts.json (see
+ * scripts/sync-website-facts.py), so the site and the app can never cite the
+ * same study differently.
+ */
+const themes = [...new Set(facts.map((f) => f.theme))];
+const byBadge = {
+  strong: facts.filter((f) => f.badge.startsWith('Strong')).length,
+  study: facts.filter((f) => f.badge.startsWith('Study')).length,
+  early: facts.filter((f) => f.badge.startsWith('Early')).length,
+};
+---
+
+<Base
+  title="The science — PauseLoop8"
+  description="Every fact PauseLoop8 shows, with its source, its year and how strong the evidence is."
+>
+  <section>
+    <div class="wrap prose">
+      <p class="label">The science</p>
+      <h1>Every claim, with its receipt</h1>
+      <p>
+        PauseLoop8 shows one short fact per pause. Each one is labelled with how strong the evidence
+        behind it actually is, because &quot;a randomised trial found&quot; and &quot;two things go
+        together&quot; are not the same claim.
+      </p>
+
+      <div class="badges">
+        <p class="chip"><strong>Strong</strong> · randomised trial · {byBadge.strong}</p>
+        <p class="chip"><strong>Study</strong> · association, not cause · {byBadge.study}</p>
+        <p class="chip"><strong>Early</strong> · small study or preprint · {byBadge.early}</p>
+      </div>
+
+      <p class="muted">
+        None of this is medical advice, and none of it is a statement about you personally. It is
+        research about groups of people.
+      </p>
+
+      {themes.map((theme) => (
+        <div class="theme">
+          <h2>{theme}</h2>
+          {facts
+            .filter((f) => f.theme === theme)
+            .map((fact) => (
+              <article class="card fact">
+                <p class="chip">{fact.badge}</p>
+                <p>{fact.text}</p>
+                <p class="muted">
+                  <a href={fact.url} rel="noopener noreferrer">{fact.source}, {fact.year}</a>
+                </p>
+              </article>
+            ))}
+        </div>
+      ))}
+
+      <h2>How we choose them</h2>
+      <ul>
+        <li>A randomised trial beats a correlation, and we say which one it is.</li>
+        <li>
+          We do not round a finding up. If a study says 17%, the app says 17%, not &quot;nearly a
+          fifth&quot;.
+        </li>
+        <li>
+          We include the findings that complicate the story — for example that an AI giving hints
+          instead of answers did <em>not</em> hurt exam results. How you use a thing matters.
+        </li>
+        <li>No fact is shown twice within a week, so the app cannot nag with one number.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .badges {
+    display: flex;
+    gap: var(--space);
+    flex-wrap: wrap;
+    margin-bottom: calc(var(--space) * 3);
+  }
+
+  .theme {
+    margin-top: calc(var(--space) * 5);
+  }
+
+  .fact {
+    margin-bottom: calc(var(--space) * 2);
+  }
+
+  .fact p:last-child {
+    margin-bottom: 0;
+  }
+</style>
