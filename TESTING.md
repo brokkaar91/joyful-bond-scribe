@@ -23,8 +23,15 @@ een gratis Expo-account nodig; geen Android Studio, geen kabel.
 npm install
 npx eas login          # gratis account aanmaken kan op expo.dev
 npx eas init           # koppelt deze map aan een Expo-project
-npx eas build --platform android --profile preview
+npm run build:apk      # bouwt de APK
 ```
+
+> Let op: het gereedschap heet **`eas-cli`**, niet `eas`. Er bestaat op npm een
+> onverwant pakketje dat toevallig `eas` heet en niets doet, dus `npx eas` werkt
+> alleen als `eas-cli` echt geïnstalleerd is. Daarom staat het in dit project bij
+> de dev-dependencies: na `npm install` werkt `npx eas` vanzelf. Buiten deze map
+> gebruik je `npx eas-cli@latest ...` of installeer je het één keer met
+> `npm install -g eas-cli`.
 
 De `preview`-versie is een **APK die op zichzelf draait**: geen laptop nodig om
 hem te starten. De build duurt 10–25 minuten (in de gratis wachtrij soms langer).

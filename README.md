@@ -62,11 +62,15 @@ The quickest route needs no Android SDK locally — EAS builds it in the cloud a
 gives you an installable APK:
 
 ```sh
-npm install
+npm install            # eas-cli is a devDependency, so `npx eas` resolves
 npx eas login
-npx eas init
-npx eas build --platform android --profile preview
+npx eas init           # writes the real projectId into app.config.ts
+npm run build:apk      # = eas build --platform android --profile preview
 ```
+
+`eas-cli` is pinned as a devDependency deliberately: the bare name `eas` is an
+unrelated, empty package on npm, so `npx eas` outside this project fetches that
+instead and fails with "could not determine executable to run".
 
 Building locally instead (needs Android Studio with SDK 36 and `ANDROID_HOME`):
 
