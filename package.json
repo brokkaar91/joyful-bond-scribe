@@ -11,10 +11,11 @@
     "test:watch": "jest --watch",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "ios": "expo run:ios",
+    "check:bundle": "expo export --platform android --output-dir .bundle-check",
+    "prebuild:apk": "npm run check:bundle",
     "build:apk": "eas build --platform android --profile preview",
     "build:apk:local": "eas build --platform android --profile preview --local",
-    "check:bundle": "expo export --platform android --output-dir .bundle-check"
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.1.2",
