@@ -115,8 +115,11 @@ class ForegroundPollService : Service() {
       .setSmallIcon(android.R.drawable.ic_menu_recent_history)
       .setOngoing(true)
       // The ongoing notification is required by Android and should be as quiet
-      // as possible: it is not a nudge.
-      .setSilent(true)
+      // as possible: it is not a nudge. The IMPORTANCE_MIN channel is what makes
+      // it silent (no sound, vibration or status-bar icon on API 26+);
+      // setSilent() exists only on androidx NotificationCompat, not on this
+      // platform builder.
+      .setOnlyAlertOnce(true)
       .build()
 
   private fun createChannel() {
