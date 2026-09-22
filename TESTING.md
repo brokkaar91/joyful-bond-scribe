@@ -22,7 +22,7 @@ een gratis Expo-account nodig; geen Android Studio, geen kabel.
 ```sh
 npm install
 npx eas login          # gratis account aanmaken kan op expo.dev
-npx eas init           # koppelt deze map aan een Expo-project
+npx eas init           # maakt het Expo-project aan (eenmalig)
 npm run build:apk      # bouwt de APK
 ```
 

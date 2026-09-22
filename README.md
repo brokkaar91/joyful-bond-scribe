@@ -64,13 +64,20 @@ gives you an installable APK:
 ```sh
 npm install            # eas-cli is a devDependency, so `npx eas` resolves
 npx eas login
-npx eas init           # writes the real projectId into app.config.ts
+npx eas init           # creates the EAS project (see note below)
 npm run build:apk      # = eas build --platform android --profile preview
 ```
 
-`eas-cli` is pinned as a devDependency deliberately: the bare name `eas` is an
-unrelated, empty package on npm, so `npx eas` outside this project fetches that
-instead and fails with "could not determine executable to run".
+Two things that bite here:
+
+- `eas-cli` is pinned as a devDependency deliberately: the bare name `eas` is an
+  unrelated, empty package on npm, so `npx eas` outside this project fetches
+  that instead and fails with "could not determine executable to run".
+- `eas init` **cannot** write the project id into `app.config.ts`, because EAS
+  only edits static `app.json`. `owner` and `extra.eas.projectId` are therefore
+  committed by hand. If the project is ever recreated under a different account,
+  update both by hand too — `eas init` will print the new id and then fail to
+  save it.
 
 Building locally instead (needs Android Studio with SDK 36 and `ANDROID_HOME`):
 

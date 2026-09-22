@@ -58,9 +58,13 @@ const config: ExpoConfig = {
     ],
   ],
   experiments: { typedRoutes: true },
-  // `eas init` writes the real projectId here on first use. It is deliberately
-  // absent rather than a placeholder, because a fake id makes EAS fail with a
-  // confusing "project not found" instead of offering to create one.
+  // EAS cannot write into a dynamic (.ts) config, so the ids it hands out on
+  // `eas init` are filled in here by hand. Neither is a secret: both appear in
+  // the public expo.dev project URL.
+  owner: 'brokkaar91',
+  extra: {
+    eas: { projectId: 'fa377303-4521-4cfb-b312-c796a2a3480f' },
+  },
 };
 
 export default config;
