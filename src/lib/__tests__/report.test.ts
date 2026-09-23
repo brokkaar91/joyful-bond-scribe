@@ -66,6 +66,19 @@ describe('buildWeeklyReport', () => {
     expect(budget.headline).toBe('2 of 3 days under');
   });
 
+  it('counts a day with no use of the chosen apps as a kept day, not a missing one', () => {
+    const r = buildWeeklyReport(
+      input({
+        dailyMinutes: [0, 300, 200, 0, 0, 0, 0],
+        phoneUsed: [true, true, true, false, false, false, false],
+        budgetMin: 240,
+      }),
+    );
+    // Three measured days; the 0-minute day is the best of them.
+    expect(r.sections.find((s) => s.id === 'budget')!.headline).toBe('2 of 3 days under');
+    expect(r.sections.find((s) => s.id === 'screen-time')!.headline).toBe('167 min a day');
+  });
+
   it('has nothing to say about a budget nobody set', () => {
     const r = buildWeeklyReport(input({ budgetMin: 0 }));
     expect(r.sections.find((s) => s.id === 'budget')!.insufficientData).toBe(true);

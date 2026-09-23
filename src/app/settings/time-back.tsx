@@ -2,72 +2,65 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { GlassCard, Segmented, SettingsScreen } from '@/components';
-import { getDb } from '@/db';
-import { usageForLastDays } from '@/db/repositories';
 import { formatDuration } from '@/lib/format';
+import { averageDaily, timeBack } from '@/lib/usage';
 import { formatYears, yearsWonBack } from '@/lib/years';
+import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
+import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
 type Period = 'week' | 'month' | 'all';
 
+const PERIOD_DAYS: Record<Period, number> = { week: 7, month: 30, all: 90 };
+
 /**
  * A6 — Time back.
  *
- * "Time back" is the difference between the user's first week on record and now.
- * If there is no baseline week yet we say that, rather than inventing one: a
- * number the user cannot trust is worse than no number.
+ * Measured against the baseline taken from Android's own log during onboarding:
+ * the chosen apps' daily average in the 7 full days BEFORE PauseLoop8. Each full
+ * day since install counts how far those apps stayed under it. Nothing here is
+ * estimated, and without a full day since install the screen says so.
  */
 export default function TimeBack() {
   const { c, t } = useTheme();
   const settings = useSettings();
+  const apps = useUsage((s) => s.apps);
   const [period, setPeriod] = useState<Period>('week');
-  const [baselineDaily, setBaselineDaily] = useState<number | null>(null);
-  const [currentDaily, setCurrentDaily] = useState(0);
-  const [days, setDays] = useState(0);
+  const [result, setResult] = useState<{
+    total: number;
+    perDay: number;
+    days: number;
+    current: number;
+  } | null>(null);
+
+  const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  const baseline = settings.baseline;
+  const baselineDaily = baseline
+    ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)
+    : 0;
 
   useEffect(() => {
-    void (async () => {
-      const db = getDb();
-      const first = await db.getFirstAsync<{ first: string | null; days: number }>(
-        'SELECT MIN(day_key) AS first, COUNT(DISTINCT day_key) AS days FROM usage_events',
-      );
-      setDays(first?.days ?? 0);
+    void systemUsage.daysSince(settings.startedAt, PERIOD_DAYS[period]).then((days) => {
+      const back = timeBack(baselineDaily, days, chosen);
+      setResult({
+        total: back.totalMinutes,
+        perDay: back.perDayMinutes,
+        days: back.days,
+        current: averageDaily(days, chosen).minutes,
+      });
+    });
+    // `chosen` is derived from `apps`, which is in the dependency list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [period, settings.startedAt, baselineDaily, apps]);
 
-      if (first?.first && (first.days ?? 0) >= 7) {
-        const row = await db.getFirstAsync<{ ms: number; n: number }>(
-          `SELECT SUM(COALESCE(end, start) - start) AS ms, COUNT(DISTINCT day_key) AS n
-             FROM usage_events WHERE day_key >= ? AND day_key < date(?, '+7 days')`,
-          [first.first, first.first],
-        );
-        if (row && row.n > 0) setBaselineDaily(Math.round(row.ms / 60_000 / row.n));
-      }
-    })();
-  }, []);
-
-  useEffect(() => {
-    void (async () => {
-      const window = period === 'week' ? 7 : period === 'month' ? 30 : 365;
-      const rows = await usageForLastDays(window);
-      const withData = rows.filter((r) => r.total > 0);
-      setCurrentDaily(
-        withData.length === 0
-          ? 0
-          : Math.round(withData.reduce((a, r) => a + r.total, 0) / withData.length),
-      );
-    })();
-  }, [period]);
-
-  const savedPerDay = baselineDaily === null ? 0 : Math.max(0, baselineDaily - currentDaily);
-  const periodDays = period === 'week' ? 7 : period === 'month' ? 30 : days;
-  const totalSaved = savedPerDay * periodDays;
-  const years = yearsWonBack(savedPerDay / 60, settings.age);
+  const years = result ? yearsWonBack(result.perDay / 60, settings.age) : 0;
 
   return (
     <SettingsScreen
       backLabel="Today"
       title="Time back"
-      subtitle="Compared with your first week on this phone."
+      subtitle="The apps you chose, compared with the week before you started."
     >
       <Segmented
         options={[
@@ -79,26 +72,35 @@ export default function TimeBack() {
         onChange={setPeriod}
       />
 
-      {baselineDaily === null ? (
+      {!baseline || baseline.daysMeasured === 0 ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>No baseline yet</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>No “before” to compare with</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            We compare against your first full week. {days} {days === 1 ? 'day' : 'days'} measured so
-            far — after seven, this page fills in with your own numbers.
+            When you set up PauseLoop8 there was no screen-time history on this phone to measure,
+            so there is no honest baseline. Grant usage access and your chosen apps will be
+            compared from here on.
+          </Text>
+        </GlassCard>
+      ) : !result || result.days === 0 ? (
+        <GlassCard style={styles.card}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>Measuring your first full day</Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>
+            Before PauseLoop8, the apps you chose took {formatDuration(baselineDaily)} a day. From
+            tomorrow, this page shows how far under that you stay.
           </Text>
         </GlassCard>
       ) : (
         <>
           <GlassCard style={styles.hero}>
-            <Text style={[t.display, { color: c.textPrimary }]}>{formatDuration(totalSaved)}</Text>
+            <Text style={[t.display, { color: c.textPrimary }]}>{formatDuration(result.total)}</Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
-              {savedPerDay > 0
-                ? `about ${savedPerDay} minutes back, every day`
-                : 'level with your first week — that is still a win over drifting up'}
+              {result.total > 0
+                ? `back over ${result.days} full ${result.days === 1 ? 'day' : 'days'} — about ${result.perDay} minutes a day`
+                : `level with your "before" over ${result.days} full ${result.days === 1 ? 'day' : 'days'}`}
             </Text>
           </GlassCard>
 
-          {savedPerDay > 0 ? (
+          {result.perDay > 0 ? (
             <GlassCard style={styles.card}>
               <Text style={[t.label, { color: c.textMuted }]}>At this pace</Text>
               <Text style={[t.display, { color: c.textPrimary }]}>{formatYears(years)} years</Text>
@@ -111,7 +113,7 @@ export default function TimeBack() {
           <GlassCard style={styles.card}>
             <Text style={[t.label, { color: c.textMuted }]}>Before and now</Text>
             <View style={styles.row}>
-              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Your first week</Text>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Before PauseLoop8</Text>
               <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                 {formatDuration(baselineDaily)} a day
               </Text>
@@ -119,7 +121,7 @@ export default function TimeBack() {
             <View style={styles.row}>
               <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Now</Text>
               <Text style={[t.bodyMedium, { color: c.accentViolet }]}>
-                {formatDuration(currentDaily)} a day
+                {formatDuration(result.current)} a day
               </Text>
             </View>
           </GlassCard>
@@ -127,8 +129,9 @@ export default function TimeBack() {
       )}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        Projection assumes today&apos;s pace, 16 waking hours a day and your age range. Based on your
-        phone&apos;s own usage data, and never sent anywhere.
+        Measured by your phone for the apps you chose; a day above your “before” counts as zero,
+        not as a loss. The projection assumes 16 waking hours a day and your age range. Nothing is
+        sent anywhere.
       </Text>
     </SettingsScreen>
   );

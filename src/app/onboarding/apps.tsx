@@ -6,10 +6,11 @@ import { GlassCard, OnboardingStep, SelectPill } from '@/components';
 import { categoryFor, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
-import { lastDays } from '@/lib/day';
 import { formatBudgetLabel, formatMinutes } from '@/lib/format';
-import { PauseLoopNative, type InstalledApp, type UsageTotals } from '@/native/PauseLoopNative';
-import { useSettings } from '@/store/settings';
+import { averageDaily, perPackageDaily } from '@/lib/usage';
+import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
+import * as systemUsage from '@/services/usage';
+import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { radius, space, useTheme } from '@/theme';
 
@@ -25,29 +26,36 @@ type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 export default function Apps() {
   const { c, t } = useTheme();
   const setBudgetMin = useSettings((s) => s.setBudgetMin);
+  const existingBaseline = useSettings((s) => s.baseline);
+  const setBaseline = useSettings((s) => s.setBaseline);
   const saveBudget = useUsage((s) => s.saveBudget);
   const refresh = useUsage((s) => s.refresh);
 
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [budget, setBudget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [measured, setMeasured] = useState<Baseline | null>(null);
 
   useEffect(() => {
     void (async () => {
-      const days = lastDays(7);
-      const first = days[0];
-      const last = days[days.length - 1];
-      const [installed, totals] = await Promise.all([
+      // The 7 COMPLETE days before today, from Android's own usage log. A
+      // half-finished today would drag every average down.
+      const [installed, days] = await Promise.all([
         PauseLoopNative.getInstalledApps(),
-        first && last
-          ? PauseLoopNative.getUsageTotals(first.start, last.end)
-          : Promise.resolve<UsageTotals>({}),
+        systemUsage.completeDays(7),
       ]);
+      const perApp = perPackageDaily(days);
+      const phone = averageDaily(days);
+      setMeasured({
+        capturedAt: Date.now(),
+        phoneDailyMinutes: phone.minutes,
+        perAppDailyMinutes: perApp,
+        daysMeasured: phone.days,
+      });
 
       const rows: Candidate[] = installed
         .map((app) => {
-          const weekMs = totals[app.packageName] ?? 0;
-          const dailyMinutes = Math.round(weekMs / 60_000 / 7);
+          const dailyMinutes = perApp[app.packageName] ?? 0;
           const known = app.packageName in SCROLL_PACKAGES || categoryFor(app.packageName) === 'ai';
           return { ...app, dailyMinutes, selected: known && dailyMinutes > 0 };
         })
@@ -97,6 +105,12 @@ export default function Apps() {
         selected: a.selected,
       });
     }
+    // The baseline is "before PauseLoop8". It is kept once measured; it is only
+    // replaced if the first attempt had nothing to measure (usage access was
+    // not granted yet), so a later return to this screen cannot move it.
+    if (measured && (!existingBaseline || existingBaseline.daysMeasured === 0)) {
+      await setBaseline(measured);
+    }
     await setBudgetMin(chosen);
     await saveBudget(chosen);
     await refresh();
@@ -109,7 +123,13 @@ export default function Apps() {
     <OnboardingStep
       step={6}
       title="Which apps take too much of your time?"
-      subtitle={loading ? 'Reading your own screen-time data…' : 'Daily average, last week.'}
+      subtitle={
+        loading
+          ? 'Reading your own screen-time data…'
+          : measured && measured.daysMeasured > 0
+            ? `Daily average over the last ${measured.daysMeasured} full ${measured.daysMeasured === 1 ? 'day' : 'days'}, measured by your phone.`
+            : 'No screen-time history yet. Grant usage access, or pick your apps and measure first.'
+      }
       onContinue={() => void save()}
       ctaDisabled={loading}
     >

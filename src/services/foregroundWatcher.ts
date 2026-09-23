@@ -8,14 +8,15 @@ import {
   emergencyUnlocksToday,
   getApp,
   getBudget,
+  listApps,
   listHardBlockRules,
   loadLabArms,
-  recordUsage,
   saveLabArms,
-  selectedUsageMinutesToday,
   updatePauseOutcome,
 } from '@/db/repositories';
 import { budgetStatus } from '@/lib/budget';
+import { sumPackages } from '@/lib/usage';
+import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { usePause } from '@/store/pause';
@@ -143,11 +144,17 @@ async function beginPause(
   const pause = usePause.getState();
 
   const app = await getApp(packageName);
-  const [usedMin, budgetMin, rules] = await Promise.all([
-    selectedUsageMinutesToday(),
+  const [todayUsage, apps, budgetMin, rules] = await Promise.all([
+    systemUsage.today(),
+    listApps(),
     getBudget(),
     listHardBlockRules(),
   ]);
+  // The budget counts Android's own screen time for the chosen apps today.
+  const usedMin = sumPackages(
+    todayUsage,
+    new Set(apps.filter((a) => a.selected).map((a) => a.package)),
+  );
 
   const now = new Date();
   const deep = activePackages(null, [], now);
@@ -234,8 +241,12 @@ async function openCountForToday(packageName: string): Promise<number> {
 }
 
 /**
- * Write the finished session to the database, and — for a pause the user chose
- * to open — tell the lab whether they were out again within 2 minutes.
+ * The previous app lost the foreground. For a pause the user chose to open,
+ * tell the lab whether they were out again within 2 minutes.
+ *
+ * Screen time itself is not recorded here: Android's usage log is the source of
+ * truth (src/services/usage.ts). Recording it from these events used to miss
+ * everything while the app's JavaScript was not running.
  */
 async function closeCurrent(at: Date): Promise<void> {
   if (!current) return;
@@ -243,9 +254,6 @@ async function closeCurrent(at: Date): Promise<void> {
   current = null;
 
   const duration = at.getTime() - since;
-  if (duration > 1000) {
-    await recordUsage(packageName, new Date(since), at);
-  }
 
   const active = usePause.getState().active;
   if (active && active.packageName === packageName && active.arm) {

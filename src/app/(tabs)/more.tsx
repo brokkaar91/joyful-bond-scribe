@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, ScreenBackground, Toggle } from '@/components';
 import { deleteAllData, exportAllData } from '@/db';
+import { clearUsageCache } from '@/services/usage';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
 import { useSettings } from '@/store/settings';
@@ -119,6 +120,7 @@ export default function More() {
           onPress: () => {
             void (async () => {
               await deleteAllData();
+              clearUsageCache();
               await settings.load();
               await usage.refresh();
               router.replace('/onboarding/welcome');

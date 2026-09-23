@@ -51,7 +51,7 @@ export default function AppsSettings() {
                   <View style={styles.rowText}>
                     <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
                     <Text style={[t.caption, { color: c.textMuted }]}>
-                      {formatMinutes(usage.today[app.package] ?? 0)} today
+                      {formatMinutes(usage.today.perPackage[app.package] ?? 0)} today
                     </Text>
                   </View>
                   <Chip

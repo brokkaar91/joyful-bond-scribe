@@ -1,5 +1,9 @@
 # PauseLoop8 — project context for Claude Code
 
+> **Read `docs/DECISIONS.md` first.** On 2026-09-23 the product direction changed
+> (blocking is the core, new UI, AppBlock-style onboarding). Where it conflicts
+> with this file or SPEC.md, DECISIONS.md wins.
+
 ## What we are building
 PauseLoop8 is an Android-first awareness app about phone and AI overuse for young adults (18–29) in the Netherlands and Flanders.
 Tagline: "Use your phone. Don't let it use you." Subline: "Pause before you scroll. Think before you prompt."

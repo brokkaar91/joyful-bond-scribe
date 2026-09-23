@@ -5,6 +5,22 @@ import { getSetting, setSetting } from '@/db/repositories';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
 
+/**
+ * Screen time in the 7 complete days before PauseLoop8 was set up, read from
+ * Android's own log during onboarding. "Time back" is measured against this —
+ * never against an estimate — and the onboarding numbers all come from it, so
+ * the apps screen and the years screen can no longer disagree.
+ */
+export type Baseline = {
+  capturedAt: number;
+  /** Whole phone, minutes per day (launcher and keyboards excluded). */
+  phoneDailyMinutes: number;
+  /** Minutes per day for every app that was used, by package. */
+  perAppDailyMinutes: Record<string, number>;
+  /** How many of the 7 days had any use; fewer on a new phone. */
+  daysMeasured: number;
+};
+
 export type SettingsState = {
   loaded: boolean;
   onboardingDone: boolean;
@@ -21,8 +37,10 @@ export type SettingsState = {
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
   startedAt: number;
+  baseline: Baseline | null;
 
   load: () => Promise<void>;
+  setBaseline: (baseline: Baseline) => Promise<void>;
   setModule: (key: ModuleKey, value: boolean) => Promise<void>;
   setFirmness: (which: 'scroll' | 'ai', value: Firmness) => Promise<void>;
   setBudgetMin: (min: number) => Promise<void>;
@@ -48,9 +66,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
   nightModeEnabled: true,
   hapticsEnabled: true,
   startedAt: Date.now(),
+  baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt] =
+    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -62,6 +81,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('nightModeEnabled', true),
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
+        getSetting<Baseline | null>('baseline', null),
       ]);
 
     // A module added in a later release must default sensibly, not undefined.
@@ -78,8 +98,14 @@ export const useSettings = create<SettingsState>((set, get) => ({
       nightModeEnabled: night,
       hapticsEnabled: haptics,
       startedAt,
+      baseline,
     });
     await setSetting('startedAt', startedAt);
+  },
+
+  async setBaseline(baseline) {
+    set({ baseline });
+    await setSetting('baseline', baseline);
   },
 
   async setModule(key, value) {

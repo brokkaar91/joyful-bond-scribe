@@ -16,7 +16,8 @@ export default function BudgetSettings() {
   const usage = useUsage();
   const [budget, setBudget] = useState(settings.budgetMin);
 
-  const average = usage.dailyAverage7d;
+  // Average of the chosen apps over the last 7 full days, from Android's log.
+  const average = usage.selectedDailyAvg;
   const suggestion = suggestedBudget(average);
   const options = budgetOptions(average);
 

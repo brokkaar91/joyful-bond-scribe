@@ -10,5 +10,4 @@ export type {
   ForegroundEvent,
   InstalledApp,
   PermissionStatus,
-  UsageTotals,
 } from '../../src/native/PauseLoopNative';

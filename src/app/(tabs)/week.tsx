@@ -17,6 +17,8 @@ import {
   dayInitials,
   formatWeekRange,
 } from '@/lib/week';
+import { averageDaily, sumPackages } from '@/lib/usage';
+import * as systemUsage from '@/services/usage';
 import { useUsage } from '@/store/usage';
 import { radius, space, useTheme } from '@/theme';
 
@@ -28,7 +30,8 @@ export default function Week() {
 
   const [heat, setHeat] = useState(buildHeatmap([]));
   const [needs, setNeeds] = useState<Record<string, number>>({});
-  const [prevWeekTotal, setPrevWeekTotal] = useState(0);
+  /** Chosen-apps daily average: last 7 full days, and the 7 before that. */
+  const [dailyAvg, setDailyAvg] = useState<{ current: number; previous: number } | null>(null);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -50,17 +53,22 @@ export default function Week() {
       setHeat(buildHeatmap(rows));
       setNeeds(await needCounts(first.key));
 
-      // The week before, for the "compared with last week" line.
-      const prev = await getDb().getFirstAsync<{ ms: number }>(
-        `SELECT SUM(COALESCE(end, start) - start) AS ms FROM usage_events
-           WHERE day_key < ? AND day_key >= ?`,
-        [first.key, lastDays(14)[0]?.key ?? first.key],
+      // Compare like with like: daily averages over two full weeks from
+      // Android's log, not a half-finished week against a full one.
+      const fourteen = await systemUsage.completeDays(14);
+      const chosenNow = new Set(
+        useUsage.getState().apps.filter((a) => a.selected).map((a) => a.package),
       );
-      setPrevWeekTotal(Math.round((prev?.ms ?? 0) / 60_000));
+      setDailyAvg({
+        current: averageDaily(fourteen.slice(7), chosenNow).minutes,
+        previous: averageDaily(fourteen.slice(0, 7), chosenNow).minutes,
+      });
     })();
   }, []);
 
-  const weekTotal = usage.week.reduce((a, d) => a + d.total, 0);
+  // "In your chosen apps" — so count only the chosen apps, not the whole phone.
+  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+  const weekTotal = usage.week.reduce((a, d) => a + sumPackages(d, chosen), 0);
   const perApp = aggregatePerApp(usage.week);
   const maxApp = Math.max(1, ...perApp.map((a) => a.minutes));
   const busiest = busiestBand(heat.cells);
@@ -83,8 +91,10 @@ export default function Week() {
         <GlassCard style={styles.hero}>
           <Text style={[t.display, { color: c.textPrimary }]}>{formatMinutes(weekTotal)}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            in your chosen apps this week
-            {prevWeekTotal > 0 ? ` · ${formatDelta(weekTotal, prevWeekTotal)} vs last week` : ''}
+            in your chosen apps over the last 7 days
+            {dailyAvg && dailyAvg.previous > 0
+              ? ` · ${formatDelta(dailyAvg.current, dailyAvg.previous)} a day vs the week before`
+              : ''}
           </Text>
         </GlassCard>
 

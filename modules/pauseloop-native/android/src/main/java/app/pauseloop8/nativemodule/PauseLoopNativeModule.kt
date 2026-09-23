@@ -118,8 +118,23 @@ class PauseLoopNativeModule : Module() {
       }
     }
 
-    AsyncFunction("getUsageTotals") { startMs: Double, endMs: Double ->
-      usage.totals(startMs.toLong(), endMs.toLong()).mapValues { it.value.toDouble() }
+    /**
+     * The raw events behind screen time. The minutes are worked out in
+     * TypeScript (src/lib/usage.ts), where the rules are unit-tested; see
+     * UsageReader.events for why the arithmetic no longer lives here.
+     * `ignored` lists the launcher, system UI, keyboards and this app, which
+     * never count as screen time.
+     */
+    AsyncFunction("getUsageEvents") { startMs: Double, endMs: Double ->
+      val raw = usage.events(startMs.toLong(), endMs.toLong())
+      mapOf(
+        "names" to raw.names,
+        "p" to raw.packageIndex,
+        "c" to raw.component,
+        "k" to raw.kind,
+        "t" to raw.time,
+        "ignored" to ForegroundBus.ignoredPackages.toList(),
+      )
     }
 
     /**

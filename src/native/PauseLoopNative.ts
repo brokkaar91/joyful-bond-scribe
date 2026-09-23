@@ -2,6 +2,8 @@ import { requireNativeModule } from 'expo-modules-core';
 import { Platform } from 'react-native';
 import type { EventSubscription } from 'expo-modules-core';
 
+import type { UsageEvent, UsageEventKind } from '@/lib/usage';
+
 /**
  * TypeScript face of modules/pauseloop-native. Keep the native side thin: it
  * reports what is on screen and shows the pause, and all decisions are made
@@ -51,7 +53,17 @@ export type InstalledApp = {
   iconBase64: string | null;
 };
 
-export type UsageTotals = Record<string, number>;
+/** The compact form the native side sends; decoded by getUsageEvents. */
+type RawUsageEvents = {
+  names: string[];
+  p: number[];
+  c: number[];
+  k: number[];
+  t: number[];
+  ignored: string[];
+};
+
+const KINDS: Record<number, UsageEventKind> = { 1: 'resume', 2: 'pause', 3: 'screenOff' };
 
 type NativeModuleShape = {
   start(): Promise<void>;
@@ -63,7 +75,7 @@ type NativeModuleShape = {
   openNotificationSettings(): Promise<void>;
   openOemAutostartSettings(): Promise<boolean>;
   getInstalledApps(): Promise<InstalledApp[]>;
-  getUsageTotals(startMs: number, endMs: number): Promise<UsageTotals>;
+  getUsageEvents(startMs: number, endMs: number): Promise<RawUsageEvents>;
   showPause(packageName: string, route: string): Promise<boolean>;
   goHome(): Promise<void>;
   closePause(): Promise<void>;
@@ -132,8 +144,24 @@ export const PauseLoopNative = {
   async getInstalledApps(): Promise<InstalledApp[]> {
     return (await native?.getInstalledApps()) ?? [];
   },
-  async getUsageTotals(start: Date, end: Date): Promise<UsageTotals> {
-    return (await native?.getUsageTotals(start.getTime(), end.getTime())) ?? {};
+  /**
+   * Android's own usage events for a time range. Turn them into minutes with
+   * src/lib/usage.ts — or, more simply, use src/services/usage.ts.
+   */
+  async getUsageEvents(
+    start: Date,
+    end: Date,
+  ): Promise<{ events: UsageEvent[]; ignored: Set<string> }> {
+    const raw = await native?.getUsageEvents(start.getTime(), end.getTime());
+    if (!raw) return { events: [], ignored: new Set() };
+    const events: UsageEvent[] = [];
+    for (let i = 0; i < raw.t.length; i++) {
+      const kind = KINDS[raw.k[i] ?? 0];
+      const pkg = raw.names[raw.p[i] ?? -1];
+      if (!kind || pkg === undefined) continue;
+      events.push({ pkg, component: raw.c[i] ?? 0, kind, t: raw.t[i] ?? 0 });
+    }
+    return { events, ignored: new Set(raw.ignored) };
   },
   /**
    * Bring the pause UI to the front, over the app the user just opened. Returns

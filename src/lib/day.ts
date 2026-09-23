@@ -66,6 +66,16 @@ export function lastDays(n: number, now = new Date()): { key: string; start: Dat
 }
 
 /**
+ * The last `n` COMPLETE local days, oldest first, ending with yesterday.
+ * Averages must use these: today is only partly over, so including it drags
+ * every "per day" figure down.
+ */
+export function lastCompleteDays(n: number, now = new Date()): { key: string; start: Date; end: Date }[] {
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12);
+  return lastDays(n, yesterday);
+}
+
+/**
  * Split a usage event that crosses midnight into per-day slices, so a session
  * from 23:40 to 00:20 counts 20 minutes against each day.
  */

@@ -1,0 +1,90 @@
+import { dayKey, lastCompleteDays, lastDays, startOfDay } from '@/lib/day';
+import { dailyUsage, foregroundIntervals, type DayUsage } from '@/lib/usage';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
+
+/**
+ * The one place screen time comes from: Android's own usage log.
+ *
+ * The app used to rebuild usage from the foreground events it saw itself, which
+ * misses everything while its JavaScript is not running and started empty on
+ * install — the years screen read that empty table. Every screen now reads the
+ * same numbers from here.
+ */
+
+type DayWindow = { key: string; start: Date; end: Date };
+
+/**
+ * Events are fetched from this long before the first day, so a session already
+ * running at midnight keeps its real start instead of being cut at 00:00.
+ * The extra hours are never counted: only the requested days are returned.
+ */
+const LOOKBACK_MS = 6 * 60 * 60 * 1000;
+
+/** Complete days never change again, so they are cached until the date moves on. */
+const completeCache = new Map<string, DayUsage>();
+let cacheDay = '';
+
+async function read(days: DayWindow[], now: Date): Promise<DayUsage[]> {
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (!first || !last) return [];
+  const from = first.start.getTime() - LOOKBACK_MS;
+  const to = Math.min(last.end.getTime(), now.getTime());
+  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
+  const intervals = foregroundIntervals(events, from, to, ignored);
+  return dailyUsage(intervals, days);
+}
+
+/**
+ * The last `n` complete days, oldest first. Cached per day: only days not seen
+ * before are asked of Android.
+ */
+export async function completeDays(n: number, now = new Date()): Promise<DayUsage[]> {
+  const today = dayKey(now);
+  if (cacheDay !== today) {
+    completeCache.clear();
+    cacheDay = today;
+  }
+  const days = lastCompleteDays(n, now);
+  const missing = days.filter((d) => !completeCache.has(d.key));
+  if (missing.length > 0) {
+    // One query covering the whole missing range, from its first to last day.
+    const firstMissing = missing[0]!;
+    const lastMissing = missing[missing.length - 1]!;
+    const range = days.filter((d) => d.key >= firstMissing.key && d.key <= lastMissing.key);
+    for (const day of await read(range, now)) completeCache.set(day.key, day);
+  }
+  return days.map((d) => completeCache.get(d.key) ?? { key: d.key, perPackage: {}, total: 0 });
+}
+
+/** Today so far. Never cached — it changes every minute. */
+export async function today(now = new Date()): Promise<DayUsage> {
+  const [day] = await read(lastDays(1, now), now);
+  return day ?? { key: dayKey(now), perPackage: {}, total: 0 };
+}
+
+/** The last seven days including today, oldest first — the week view. */
+export async function week(now = new Date()): Promise<DayUsage[]> {
+  const [past, current] = await Promise.all([completeDays(6, now), today(now)]);
+  return [...past, current];
+}
+
+/**
+ * Complete days since `since` (the install), capped at `maxDays`. These are the
+ * days "time back" is measured over; the day of install itself is partial and
+ * left out.
+ */
+export async function daysSince(since: number, maxDays: number, now = new Date()): Promise<DayUsage[]> {
+  const firstFull = startOfDay(new Date(since)).getTime() + 24 * 60 * 60 * 1000;
+  const days = await completeDays(maxDays, now);
+  return days.filter((d) => {
+    const [y, m, dd] = d.key.split('-').map(Number);
+    return new Date(y!, m! - 1, dd!).getTime() >= firstFull;
+  });
+}
+
+/** For tests and "Delete everything": forget what was cached. */
+export function clearUsageCache(): void {
+  completeCache.clear();
+  cacheDay = '';
+}

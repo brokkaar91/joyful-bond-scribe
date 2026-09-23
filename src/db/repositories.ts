@@ -1,4 +1,4 @@
-import { dayKey, lastDays, splitByDay, startOfDay } from '@/lib/day';
+import { dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
 import type { HardBlockFirmness, HardBlockRule, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
@@ -45,82 +45,10 @@ export async function getApp(packageName: string): Promise<AppRow | null> {
 
 /* ---------------------------------------------------------- usage events */
 
-/**
- * Record a finished foreground stretch. A session that crosses midnight is
- * stored once per day it touches, so daily totals never double-count and never
- * lose the minutes on either side of the boundary.
- */
-export async function recordUsage(packageName: string, start: Date, end: Date): Promise<void> {
-  const slices = splitByDay(start, end);
-  if (slices.length === 0) return;
-  const db = getDb();
-  let cursor = start.getTime();
-  await db.withTransactionAsync(async () => {
-    for (const slice of slices) {
-      const sliceEnd = cursor + slice.ms;
-      await db.runAsync(
-        'INSERT INTO usage_events (package, start, end, day_key) VALUES (?, ?, ?, ?)',
-        [packageName, cursor, sliceEnd, slice.key],
-      );
-      cursor = sliceEnd;
-    }
-  });
-}
-
-/** Minutes per package for one local day. */
-export async function usageForDay(date: Date): Promise<Record<string, number>> {
-  const rows = await getDb().getAllAsync<{ package: string; ms: number }>(
-    `SELECT package, SUM(COALESCE(end, ?) - start) AS ms
-       FROM usage_events WHERE day_key = ? GROUP BY package`,
-    [Date.now(), dayKey(date)],
-  );
-  const out: Record<string, number> = {};
-  for (const r of rows) out[r.package] = Math.round(r.ms / 60_000);
-  return out;
-}
-
-/** Minutes used today across the apps the user selected — the budget number. */
-export async function selectedUsageMinutesToday(now = new Date()): Promise<number> {
-  const [usage, apps] = await Promise.all([usageForDay(now), selectedApps()]);
-  return apps.reduce((total, a) => total + (usage[a.package] ?? 0), 0);
-}
-
-/** Per-day, per-package minutes for the last `n` days (A2, O4, reports). */
-export async function usageForLastDays(
-  n: number,
-  now = new Date(),
-): Promise<{ key: string; perPackage: Record<string, number>; total: number }[]> {
-  const days = lastDays(n, now);
-  const first = days[0];
-  if (!first) return [];
-  const rows = await getDb().getAllAsync<{ day_key: string; package: string; ms: number }>(
-    `SELECT day_key, package, SUM(COALESCE(end, ?) - start) AS ms
-       FROM usage_events WHERE day_key >= ? GROUP BY day_key, package`,
-    [Date.now(), first.key],
-  );
-  return days.map((d) => {
-    const perPackage: Record<string, number> = {};
-    let total = 0;
-    for (const r of rows.filter((x) => x.day_key === d.key)) {
-      const min = Math.round(r.ms / 60_000);
-      perPackage[r.package] = min;
-      total += min;
-    }
-    return { key: d.key, perPackage, total };
-  });
-}
-
-/**
- * The 7-day daily average used by the budget suggestion (O4) and the years
- * projection (O4b). Days with no data at all are left out rather than counted
- * as zero, so a fresh install does not halve the user's real average.
- */
-export async function dailyAverageMinutes(days = 7, now = new Date()): Promise<number> {
-  const rows = await usageForLastDays(days, now);
-  const withData = rows.filter((r) => r.total > 0);
-  if (withData.length === 0) return 0;
-  return Math.round(withData.reduce((a, r) => a + r.total, 0) / withData.length);
-}
+// Screen time is no longer stored here. Android's usage log is the source of
+// truth and is read through src/services/usage.ts. The `usage_events` table
+// stays in the schema only because migrations are append-only; nothing writes
+// to it or reads from it any more.
 
 /* ---------------------------------------------------------------- pauses */
 

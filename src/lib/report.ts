@@ -15,6 +15,13 @@ export type WeeklyReportInput = {
   /** Minutes per day in the chosen apps, Monday first. */
   dailyMinutes: number[];
   previousWeekDailyMinutes: number[];
+  /**
+   * Per day: was the phone used at all? When given, a day counts as measured
+   * even if `dailyMinutes` is 0 — which, for the chosen apps, is a perfect day,
+   * not a missing one. Without it, a 0 is read as "no data".
+   */
+  phoneUsed?: boolean[];
+  previousPhoneUsed?: boolean[];
   /** Minutes per package over the week. */
   perPackage: Record<string, number>;
   previousPerPackage: Record<string, number>;
@@ -53,11 +60,11 @@ const MIN_DAYS_FOR_REPORT = 3;
 const MIN_TRIALS_PER_ARM = 8;
 
 export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
-  const days = input.dailyMinutes.filter((m) => m > 0);
+  const days = measured(input.dailyMinutes, input.phoneUsed);
   const daysWithData = days.length;
   const average = daysWithData === 0 ? 0 : Math.round(sum(days) / daysWithData);
 
-  const prevDays = input.previousWeekDailyMinutes.filter((m) => m > 0);
+  const prevDays = measured(input.previousWeekDailyMinutes, input.previousPhoneUsed);
   const prevAverage = prevDays.length === 0 ? 0 : Math.round(sum(prevDays) / prevDays.length);
 
   const thin = daysWithData < MIN_DAYS_FOR_REPORT;
@@ -65,7 +72,8 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
   const sections: ReportSection[] = [
     {
       id: 'screen-time',
-      title: 'Screen time',
+      // Counted for the apps the user chose — the same apps the budget covers.
+      title: 'Your chosen apps',
       headline: `${average} min a day`,
       ...(prevAverage > 0
         ? { detail: `${formatDelta(average, prevAverage)} vs last week` }
@@ -211,7 +219,7 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
       detail: 'No budget set yet',
     };
   }
-  const withData = input.dailyMinutes.filter((m) => m > 0);
+  const withData = measured(input.dailyMinutes, input.phoneUsed);
   const kept = withData.filter((m) => m <= input.budgetMin).length;
   return {
     id: 'budget',
@@ -259,6 +267,11 @@ function suggestionFor(input: WeeklyReportInput): string {
     if (over >= 3) return 'Your budget may be a little tight. Try half an hour more and keep it.';
   }
   return 'Keep going. One more week gives the lab enough to pick your best pause.';
+}
+
+/** The days that were actually measured; see WeeklyReportInput.phoneUsed. */
+function measured(minutes: number[], phoneUsed?: boolean[]): number[] {
+  return phoneUsed ? minutes.filter((_, i) => phoneUsed[i]) : minutes.filter((m) => m > 0);
 }
 
 function sum(values: number[]): number {

@@ -13,17 +13,19 @@ import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
 import {
   getBudget,
+  listApps,
   loadLabArms,
   loadWeeklyReport,
   needCounts,
   saveWeeklyReport,
-  usageForLastDays,
 } from '@/db/repositories';
 import { startOfWeek } from '@/lib/day';
 import { pickFact } from '@/lib/facts';
 import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/report';
+import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
-import { useSettings } from '@/store/settings';
+import * as systemUsage from '@/services/usage';
+import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /** A7 — the weekly report. A long, honest scroll. */
@@ -42,7 +44,7 @@ export default function WeeklyReportScreen() {
         setLoading(false);
         return;
       }
-      const built = await buildFromDatabase(key, settings.age);
+      const built = await buildFromDatabase(key, settings.age, settings.baseline);
       setReport(built);
       await saveWeeklyReport(key, built);
       setLoading(false);
@@ -120,7 +122,7 @@ export default function WeeklyReportScreen() {
               void (async () => {
                 setLoading(true);
                 const key = weekKey(new Date());
-                const built = await buildFromDatabase(key, settings.age);
+                const built = await buildFromDatabase(key, settings.age, settings.baseline);
                 await saveWeeklyReport(key, built);
                 setReport(built);
                 setLoading(false);
@@ -137,12 +139,23 @@ export default function WeeklyReportScreen() {
   );
 }
 
-/** Gather the week's rows and hand them to the pure report builder. */
-async function buildFromDatabase(key: string, age: number): Promise<WeeklyReport> {
+/**
+ * Gather the week and hand it to the pure report builder.
+ *
+ * Screen time comes from Android's own log, over complete days, and is counted
+ * for the apps the user CHOSE — the same apps the budget applies to. Comparing
+ * whole-phone time against a chosen-apps budget made "days under budget" wrong.
+ */
+async function buildFromDatabase(
+  key: string,
+  age: number,
+  baseline: Baseline | null,
+): Promise<WeeklyReport> {
   const db = getDb();
-  const thisWeek = await usageForLastDays(7);
-  const twoWeeks = await usageForLastDays(14);
-  const previous = twoWeeks.slice(0, 7);
+  const [twoWeeks, apps] = await Promise.all([systemUsage.completeDays(14), listApps()]);
+  const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  const previous = onlyChosen(twoWeeks.slice(0, 7), chosen);
+  const thisWeek = onlyChosen(twoWeeks.slice(7), chosen);
 
   const firstDay = thisWeek[0]?.key ?? key;
   const prevFirstDay = previous[0]?.key ?? key;
@@ -170,26 +183,20 @@ async function buildFromDatabase(key: string, age: number): Promise<WeeklyReport
     [firstDay],
   );
 
-  // The very first week on record is the baseline for "time back".
-  const firstWeek = await db.getFirstAsync<{ first: string | null }>(
-    'SELECT MIN(day_key) AS first FROM usage_events',
-  );
-  let firstWeekDailyAverage = 0;
-  if (firstWeek?.first) {
-    const row = await db.getFirstAsync<{ ms: number; days: number }>(
-      `SELECT SUM(COALESCE(end, start) - start) AS ms, COUNT(DISTINCT day_key) AS days
-         FROM usage_events WHERE day_key >= ? AND day_key < date(?, '+7 days')`,
-      [firstWeek.first, firstWeek.first],
-    );
-    if (row && row.days > 0) {
-      firstWeekDailyAverage = Math.round(row.ms / 60_000 / row.days);
-    }
-  }
+  // "Time back" is measured against the week BEFORE PauseLoop8, for the same
+  // chosen apps — never against an estimate.
+  const firstWeekDailyAverage = baseline
+    ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)
+    : 0;
 
   return buildWeeklyReport({
     weekStart: key,
     dailyMinutes: thisWeek.map((d) => d.total),
     previousWeekDailyMinutes: previous.map((d) => d.total),
+    // Whether the phone was used at all, so a day without the chosen apps
+    // counts as a perfect day instead of a missing one.
+    phoneUsed: twoWeeks.slice(7).map((d) => d.total > 0),
+    previousPhoneUsed: twoWeeks.slice(0, 7).map((d) => d.total > 0),
     perPackage: mergePackages(thisWeek),
     previousPerPackage: mergePackages(previous),
     budgetMin: await getBudget(),
@@ -204,6 +211,17 @@ async function buildFromDatabase(key: string, age: number): Promise<WeeklyReport
     labArms: await loadLabArms(),
     age,
     firstWeekDailyAverage,
+  });
+}
+
+/** Keep only the chosen apps, with each day's total recomputed from them. */
+function onlyChosen(days: DayUsage[], chosen: ReadonlySet<string>): DayUsage[] {
+  return days.map((d) => {
+    const perPackage: Record<string, number> = {};
+    for (const pkg of chosen) {
+      if (d.perPackage[pkg]) perPackage[pkg] = d.perPackage[pkg]!;
+    }
+    return { key: d.key, perPackage, total: sumPackages(d, chosen) };
   });
 }
 

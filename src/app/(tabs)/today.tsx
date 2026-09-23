@@ -11,12 +11,15 @@ import {
   ProgressRing,
   ScreenBackground,
 } from '@/components';
+import { knownLabel } from '@/data/apps';
 import { FACTS, type Fact } from '@/data/facts';
 import { listFactsSeen, loadLabArms } from '@/db/repositories';
 import { budgetProgress, budgetRemaining } from '@/lib/budget';
 import { pickFact } from '@/lib/facts';
 import { formatDuration, formatMinutes } from '@/lib/format';
 import { armTrials, bestArm, LAB_ARM_META } from '@/lib/lab';
+import { timeBack } from '@/lib/usage';
+import * as systemUsage from '@/services/usage';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -33,6 +36,8 @@ export default function Today() {
   const [fact, setFact] = useState<Fact | null>(null);
   const [labLine, setLabLine] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  /** Real minutes won back since install, or null while there is no full day yet. */
+  const [wonBack, setWonBack] = useState<number | null>(null);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -40,6 +45,22 @@ export default function Today() {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
+
+  // Time back = how far the chosen apps stayed under their pre-install average,
+  // on each full day since install. Measured, never estimated.
+  useEffect(() => {
+    const baseline = settings.baseline;
+    if (!baseline) return;
+    const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+    const baselineDaily = [...chosen].reduce(
+      (sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0),
+      0,
+    );
+    void systemUsage.daysSince(settings.startedAt, 30).then((days) => {
+      const result = timeBack(baselineDaily, days, chosen);
+      setWonBack(result.days > 0 ? result.totalMinutes : null);
+    });
+  }, [settings.baseline, settings.startedAt, usage.apps]);
 
   useEffect(() => {
     void (async () => {
@@ -62,7 +83,7 @@ export default function Today() {
   const used = usage.selectedMinutesToday;
   const budget = usage.budgetMin;
   const left = budgetRemaining(used, budget);
-  const topApps = Object.entries(usage.today)
+  const topApps = Object.entries(usage.today.perPackage)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4);
 
@@ -131,7 +152,10 @@ export default function Today() {
             <Stat label="pauses" value={String(usage.pauseStats.total)} />
             <Stat label="let go" value={`${usage.pauseStats.letGo}×`} />
             <Pressable onPress={() => router.push('/settings/time-back')}>
-              <Stat label="time back ›" value={formatDuration(estimateTimeBack(usage.pauseStats.letGo))} />
+              <Stat
+                label="time back ›"
+                value={wonBack === null ? 'from tomorrow' : formatDuration(wonBack)}
+              />
             </Pressable>
           </View>
 
@@ -149,7 +173,9 @@ export default function Today() {
               const app = usage.apps.find((a) => a.package === pkg);
               return (
                 <View key={pkg} style={styles.row}>
-                  <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app?.label ?? pkg}</Text>
+                  <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
+                    {app?.label ?? knownLabel(pkg) ?? pkg}
+                  </Text>
                   <Text style={[t.caption, { color: c.textSecondary }]}>{formatMinutes(min)}</Text>
                 </View>
               );
@@ -199,15 +225,6 @@ function dayLabel(date: Date): string {
   const h = date.getHours();
   const part = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
   return `${day} ${part}`;
-}
-
-/**
- * A deliberately conservative estimate: each pause the user let go is counted as
- * five minutes not spent. We would rather understate this than sell the user a
- * number we cannot stand behind.
- */
-function estimateTimeBack(letGoCount: number): number {
-  return letGoCount * 5;
 }
 
 const styles = StyleSheet.create({
