@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "motion": {
+      "type": "http",
+      "url": "https://mcp.motion.dev"
+    },
+    "motion-plus": {
+      "type": "http",
+      "url": "https://mcp.motion.dev/plus"
+    },
+    "shadcn": {
+      "command": "npm",
+      "args": [
+        "run",
+        "--silent",
+        "--prefix",
+        "website",
+        "mcp:shadcn"
+      ]
+    }
+  }
+}

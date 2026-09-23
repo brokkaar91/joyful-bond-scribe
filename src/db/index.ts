@@ -1,0 +1,65 @@
+import * as SQLite from 'expo-sqlite';
+
+import { ALL_TABLES, MIGRATIONS, SCHEMA_VERSION } from './schema';
+
+const DB_NAME = 'pauseloop8.db';
+
+let db: SQLite.SQLiteDatabase | null = null;
+
+/** Open the database and bring it up to the current schema version. */
+export async function openDb(): Promise<SQLite.SQLiteDatabase> {
+  if (db) return db;
+  const handle = await SQLite.openDatabaseAsync(DB_NAME);
+  await handle.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  await migrate(handle);
+  db = handle;
+  return handle;
+}
+
+async function migrate(handle: SQLite.SQLiteDatabase): Promise<void> {
+  const row = await handle.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const from = row?.user_version ?? 0;
+  if (from >= SCHEMA_VERSION) return;
+
+  for (const migration of MIGRATIONS) {
+    if (migration.version <= from) continue;
+    await handle.withTransactionAsync(async () => {
+      for (const statement of migration.statements) {
+        await handle.execAsync(statement);
+      }
+    });
+  }
+  // PRAGMA does not accept a bound parameter, and the value is our own constant.
+  await handle.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+}
+
+export function getDb(): SQLite.SQLiteDatabase {
+  if (!db) throw new Error('Database not open yet — call openDb() first');
+  return db;
+}
+
+/**
+ * "Delete all data" in Settings (A4). Drops every row we own, then restores the
+ * empty schema, so the app is exactly as it was on first install.
+ */
+export async function deleteAllData(): Promise<void> {
+  const handle = await openDb();
+  await handle.withTransactionAsync(async () => {
+    for (const table of ALL_TABLES) {
+      await handle.execAsync(`DELETE FROM ${table}`);
+    }
+  });
+}
+
+/** Data export (A4, and a Play requirement). Plain JSON, nothing hashed. */
+export async function exportAllData(): Promise<Record<string, unknown[]>> {
+  const handle = await openDb();
+  const out: Record<string, unknown[]> = {};
+  for (const table of ALL_TABLES) {
+    out[table] = await handle.getAllAsync(`SELECT * FROM ${table}`);
+  }
+  return out;
+}
+
+export * from './schema';
+export * from './repositories';

@@ -1,0 +1,82 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <!-- Reading the user's OWN screen-time totals. Granted by the user in
+       Settings; there is no runtime dialog for it. -->
+  <uses-permission
+    android:name="android.permission.PACKAGE_USAGE_STATS"
+    tools:ignore="ProtectedPermissions" />
+
+  <!-- Showing the pause over the app the user just opened. -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+  <!-- The fallback detector, for when the accessibility service is off or
+       blocked (Advanced Protection Mode). specialUse, because none of the
+       predefined types describes "notice which app came to the front". -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+  <!-- Deliberately NOT declared, per CLAUDE.md rule 4:
+       QUERY_ALL_PACKAGES, BIND_DEVICE_ADMIN, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. -->
+
+  <!-- Listing the user's launcher apps without QUERY_ALL_PACKAGES. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+
+  <application>
+    <!-- The pause itself. A separate task, excluded from recents, so it never
+         shows up as a card the user has to dismiss. -->
+    <activity
+      android:name=".PauseActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:launchMode="singleInstance"
+      android:taskAffinity="app.pauseloop8.pause"
+      android:noHistory="true"
+      android:theme="@style/PauseLoopTransparent"
+      android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+
+    <service
+      android:name=".PauseLoopAccessibilityService"
+      android:exported="true"
+      android:label="@string/pauseloop_accessibility_label"
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/pauseloop_accessibility_service" />
+    </service>
+
+    <service
+      android:name=".ForegroundPollService"
+      android:exported="false"
+      android:foregroundServiceType="specialUse">
+      <property
+        android:name="android.app.PROPERTY_SPECIAL_USE_FOREGROUND_SERVICE_SUBTYPE"
+        android:value="Detects which app is in the foreground so a user-configured pause can be shown. Used only when the accessibility service is unavailable." />
+    </service>
+
+    <receiver
+      android:name=".BootReceiver"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+
+    <receiver
+      android:name=".ScheduleReceiver"
+      android:exported="false" />
+  </application>
+</manifest>

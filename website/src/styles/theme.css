@@ -1,0 +1,221 @@
+/*
+ * The Dawn theme, the same tokens the app uses
+ * (see design/source/Dawn-DS-Designsystem.dc.html).
+ */
+:root {
+  --bg: #f6eef4;
+  --tint-peach: #ffd9c7;
+  --tint-lilac: #d9ccff;
+  --tint-mint: #c9ece4;
+
+  --text: #2e2a3d;
+  --text-secondary: #5f5973;
+  --text-muted: #726c88;
+
+  --violet: #6a4ce0;
+  --gradient-from: #7a5cfa;
+  --gradient-to: #5a3fd8;
+  --peach: #ff9e80;
+  --amber: #b25e12;
+
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --hairline: rgba(46, 42, 61, 0.08);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --space: 8px;
+  --measure: 68ch;
+}
+
+/* Lexend is self-hosted rather than loaded from a font CDN, so visiting the site
+   does not tell a third party anything about the visitor. */
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/lexend-variable.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 12% 8%, var(--tint-peach) 0%, transparent 70%),
+    radial-gradient(55% 45% at 92% 26%, var(--tint-lilac) 0%, transparent 70%),
+    radial-gradient(65% 35% at 20% 94%, var(--tint-mint) 0%, transparent 70%);
+  opacity: 0.75;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 calc(var(--space) * 2);
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 calc(var(--space) * 2);
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--violet);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Visible focus for keyboard users, on every interactive thing. */
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 calc(var(--space) * 3);
+}
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: calc(var(--space) * 3);
+  box-shadow: 0 10px 30px rgba(90, 63, 216, 0.14);
+  backdrop-filter: blur(24px);
+}
+
+.grid {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 3);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button--glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(122, 92, 250, 0.1);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+section {
+  padding: calc(var(--space) * 8) 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--space);
+  top: var(--space);
+  z-index: 10;
+  padding: var(--space) calc(var(--space) * 2);
+  background: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.prose h2 {
+  margin-top: calc(var(--space) * 5);
+}
+
+.prose ul {
+  max-width: var(--measure);
+  padding-left: calc(var(--space) * 3);
+}
+
+.prose li {
+  margin-bottom: var(--space);
+}

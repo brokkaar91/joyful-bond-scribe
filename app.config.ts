@@ -1,0 +1,70 @@
+import type { ExpoConfig } from 'expo/config';
+
+/**
+ * PauseLoop8 — Expo config.
+ * The Android manifest entries the native module needs (accessibility service,
+ * foreground service, overlay permission, <queries>) are added by the config
+ * plugin in modules/pauseloop-native/plugin.
+ */
+const config: ExpoConfig = {
+  name: 'PauseLoop8',
+  slug: 'pauseloop8',
+  scheme: 'pauseloop8',
+  version: '0.1.0',
+  orientation: 'portrait',
+  platforms: ['android'],
+  userInterfaceStyle: 'automatic',
+  backgroundColor: '#F6EEF4',
+  icon: './assets/icon.png',
+  splash: {
+    image: './assets/splash.png',
+    resizeMode: 'contain',
+    backgroundColor: '#F6EEF4',
+  },
+  android: {
+    package: 'app.pauseloop8',
+    versionCode: 1,
+    // Android 16 (targetSdk 36) always draws edge-to-edge; opting out is no
+    // longer possible, so we declare it rather than be surprised by it.
+    edgeToEdgeEnabled: true,
+    // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
+    // which is where Expo expects gradle-level values to come from.
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundColor: '#F6EEF4',
+    },
+    // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
+    permissions: [
+      'android.permission.PACKAGE_USAGE_STATS',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.FOREGROUND_SERVICE',
+      'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+      'android.permission.VIBRATE',
+    ],
+    blockedPermissions: ['android.permission.QUERY_ALL_PACKAGES'],
+  },
+  plugins: [
+    'expo-router',
+    './modules/pauseloop-native/plugin/withPauseLoopNative',
+    [
+      'expo-notifications',
+      {
+        icon: './assets/notification-icon.png',
+        color: '#6A4CE0',
+        defaultChannel: 'pauseloop8-nudges',
+      },
+    ],
+  ],
+  experiments: { typedRoutes: true },
+  // EAS cannot write into a dynamic (.ts) config, so the ids it hands out on
+  // `eas init` are filled in here by hand. Neither is a secret: both appear in
+  // the public expo.dev project URL.
+  owner: 'brokkaar91',
+  extra: {
+    eas: { projectId: 'fa377303-4521-4cfb-b312-c796a2a3480f' },
+  },
+};
+
+export default config;

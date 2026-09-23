@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import UiSmoke from '../components/ui-smoke/UiSmoke';
+import '../styles/ui.css';
+
+/**
+ * Dev-only page at /dev/ui-smoke. It lives outside src/pages and is injected
+ * by astro.config.mjs only for `astro dev`, so it never enters a build.
+ */
+---
+
+<Base title="UI stack smoke test (dev only)" description="KokonutUI, Bklit UI and Motion on the site tokens.">
+  <section>
+    <div class="wrap">
+      <p class="label">Dev only</p>
+      <h1>UI stack smoke test</h1>
+      <!-- client:only: Bklit charts measure the DOM and use a web component
+           (NumberFlow), so they render in the browser only. -->
+      <UiSmoke client:only="react" />
+    </div>
+  </section>
+</Base>

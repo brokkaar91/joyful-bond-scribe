@@ -1,0 +1,85 @@
+# PauseLoop8 — project context for Claude Code
+
+> **Read `docs/DECISIONS.md` first.** On 2026-09-23 the product direction changed
+> (blocking is the core, new UI, AppBlock-style onboarding). Where it conflicts
+> with this file or SPEC.md, DECISIONS.md wins.
+
+## What we are building
+PauseLoop8 is an Android-first awareness app about phone and AI overuse for young adults (18–29) in the Netherlands and Flanders.
+Tagline: "Use your phone. Don't let it use you." Subline: "Pause before you scroll. Think before you prompt."
+
+Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok, ChatGPT), PauseLoop8 shows an 8-second pause
+in the shape of a figure 8 — THE core idea and the reason for the name: a light travels the 8 once (top loop = breathe in 4 s,
+bottom loop = breathe out 4 s) with a sourced awareness fact, then lets the user choose: "Let it go" or "Open anyway".
+For AI apps the question is "Can you do this without AI?" ("Think first").
+
+The app UI language is English. The owner (Geoff) communicates in Dutch — explain decisions to him in Dutch, in plain language.
+
+## Tech stack (decided)
+- React Native with Expo (development build, NOT Expo Go), TypeScript strict.
+- Native Android code in Kotlin, exposed through Expo Modules (`modules/pauseloop-native`), with a config plugin for manifest entries.
+- Local storage: SQLite (expo-sqlite) for usage events, settings and pause outcomes. Everything stays on the device.
+- State: Zustand. Navigation: Expo Router.
+- Subscriptions: RevenueCat (Google Play Billing).
+- Backend ONLY for "Your circle": Supabase in the EU (Frankfurt), auth + Postgres with row-level security + FCM push.
+- Website: separate folder `/website`, static Astro site, same Dawn theme.
+- Target: `targetSdkVersion 36`, `minSdkVersion 28` (Android 9).
+
+## Hard rules
+1. Privacy first: no analytics SDKs, no ad SDKs, no trackers. Usage data never leaves the device. The only network traffic is
+   RevenueCat (purchases) and, when the user joins a circle, the minimal circle data described in SPEC.md §9.
+2. AccessibilityService detects which app is in the foreground (TYPE_WINDOW_STATE_CHANGED → package name).
+   Window content is read ONLY when the user enabled Feed filter or Browser AI, and only for those apps' packages and only the
+   views/URL needed. Never read messages, never type into other apps, never let AI/automation drive other apps autonomously
+   (Google Play policy, Jan 2026). `isAccessibilityTool` must NOT be set to true (we are not an accessibility tool).
+3. Always build the fallback path: if the accessibility service is off or blocked (Android Advanced Protection Mode),
+   detection falls back to UsageStatsManager polling from a foreground service. The app must work — slower — without accessibility.
+4. Do NOT use: QUERY_ALL_PACKAGES, Device Admin, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, anything that blocks uninstall.
+   Use a `<queries>` block for launcher intents to list installed apps.
+5. Every pause must be escapable ("Open anyway"). The hard block (later) is opt-in and always has an emergency unlock.
+6. Awareness facts are data (JSON), each with source, year and evidence badge (Strong / Study / Early). No medical or therapeutic claims.
+7. Respect `prefers-reduced-motion` / Android "Remove animations": the 8 is shown fully drawn, the dot rests at the crossing, with a countdown.
+8. Accessibility of our own UI: real touch targets ≥ 48dp, contentDescription on icons, contrast ≥ 4.5:1, TalkBack-tested flows.
+9. The full scope is in SPEC.md. Build strictly in its phase order (0 → 6); finish and test a phase before starting the next.
+   Every module gets a user toggle AND a build-time feature flag (`src/config/features.ts`) so a risky module can be shipped disabled.
+   Do not add features that are not in SPEC.md without asking.
+10. Write tests for the pure logic (budget, years formula, day boundaries, pause decision). Keep native code thin; logic in TypeScript where possible.
+
+## Design reference
+The folder `design/` holds the full design canvas: `design/screens/*.jpg` (what each screen must look like) and
+`design/source/*.dc.html` (exact colors, sizes, spacing and copy). `design/README.md` maps every screen ID in SPEC.md
+to its file. Match these designs closely when building a screen; ask before deviating.
+
+## Design system (Dawn theme)
+- Font: Lexend (300/400/500/600/700).
+- Background #F6EEF4 with soft radial gradients (peach #FFD9C7, lilac #D9CCFF, mint #C9ECE4).
+- Glass cards: rgba(255,255,255,0.72), blur 24, border rgba(255,255,255,0.9), radius 18–28.
+- Text #2E2A3D, secondary #5F5973, muted #726C88.
+- Accent violet #6A4CE0; primary gradient linear 135deg #7A5CFA → #5A3FD8; peach #FF9E80; warning amber #B25E12 (never red).
+- Orb: radial #FFFFFF → #FFE3D6 → #E4D4FF → #A993F5.
+- NEW: a dark "night" variant of the pause screen (after 22:00 or system dark mode) — bright screens in bed are a known problem.
+- The 8 (see SPEC.md §0): vertical figure 8; gradient stroke draws itself in 8 s linear; orb-dot travels the path once in 8 s; top lobe glows on IN, bottom on OUT.
+  Longer pauses = more loops (16 s, 24 s). Logo = the static 8 with a dot on top. Get this animation perfect: it is the brand.
+- Tone of voice: warm, inviting, never shaming. Nudges are invitations, not reproaches.
+
+## Web UI stack (website/ only) — full rules in docs/UI-STACK.md
+The website (`website/`, Astro + React islands) uses shadcn registries and Motion. These are DOM libraries and
+never go into the React Native app (app animation = Reanimated, app UI = `src/components`).
+When building new web UI, in this order:
+1. Check KokonutUI (`@kokonutui`) for a fitting component: premium, interactive, animated UI, hero, buttons, AI interfaces.
+2. Charts, dashboards, KPIs, data visualisation: check Bklit UI (`@bklit`) first (skill: `.claude/skills/bklit-ui`).
+3. Animation: Motion, imported only from `motion/react` (skill: `.claude/skills/motion`). Never `framer-motion`.
+   Functional, fast (150–250 ms), `<MotionConfig reducedMotion="user">`, no over-animation.
+4. Otherwise a shadcn primitive. 5. Custom components only when nothing fits.
+6. One design system: use the token classes from `website/src/styles/ui.css` (mapped to Dawn), not a component's own palette.
+7. No other external UI library without asking Geoff. Install components one at a time, never in bulk.
+Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shadcn MCP is already scoped there.
+
+## Key formulas
+- Years projection: daily_hours × (80 − age) ÷ 16  (waking hours per day = 16).
+- Daily budget warning at 80 %, pause gets longer (2 loops = 16 s) when the budget is used up.
+
+## How to work with Geoff
+- He is an entrepreneur, not a developer. Before big steps, explain in 2–3 Dutch sentences what you will do and why.
+- After each milestone: tell him exactly how to test it on his phone.
+- Commit small, with clear messages. Never commit secrets or keystores.

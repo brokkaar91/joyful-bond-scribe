@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseLoop8 — what do you want back?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6EEF4}
+a{color:inherit}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; width: 390px; height: 1000px; box-sizing: border-box; background-color: #F6EEF4; background-image: radial-gradient(circle at 10% 8%, #FFD9C7 0%, rgba(255,217,199,0) 45%), radial-gradient(circle at 92% 28%, #D9CCFF 0%, rgba(217,204,255,0) 45%), radial-gradient(circle at 40% 100%, #C9ECE4 0%, rgba(201,236,228,0) 50%); color: #2E2A3D; font-family: 'Lexend', system-ui, sans-serif; padding: 52px 24px 32px; display: flex; flex-direction: column; gap: 24px;">
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 13px; color: #726C88;">Step 1 of 5</span>
+<div style="height: 4px; border-radius: 2px; background: rgba(46,42,61,0.08);"><div style="width: 20%; height: 4px; border-radius: 2px; background: linear-gradient(135deg, #7A5CFA 0%, #5A3FD8 100%);"></div></div>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px;"><h1 style="margin: 0; font-family: 'Lexend', system-ui, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.12; letter-spacing: -0.01em;">What do you want back?</h1><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5F5973;">Tap what matters to you. Pick as many as you like.</p></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><button type="button" onClick="{{o.slaap.toggle}}" aria-pressed="{{o.slaap.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.slaap.bg}}; border: 1.5px solid {{o.slaap.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.slaap.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.slaap.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Sleep</span></button><button type="button" onClick="{{o.focus.toggle}}" aria-pressed="{{o.focus.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.focus.bg}}; border: 1.5px solid {{o.focus.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.focus.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.focus.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Focus</span></button><button type="button" onClick="{{o.rust.toggle}}" aria-pressed="{{o.rust.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.rust.bg}}; border: 1.5px solid {{o.rust.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.rust.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.rust.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0"></path><path d="M3 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">A quiet mind</span></button><button type="button" onClick="{{o.mensen.toggle}}" aria-pressed="{{o.mensen.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.mensen.bg}}; border: 1.5px solid {{o.mensen.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.mensen.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.mensen.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.2c2.9.4 5 2.7 5 5.8"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Time with people</span></button><button type="button" onClick="{{o.energie.toggle}}" aria-pressed="{{o.energie.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.energie.bg}}; border: 1.5px solid {{o.energie.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.energie.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.energie.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Energy</span></button><button type="button" onClick="{{o.fitness.toggle}}" aria-pressed="{{o.fitness.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.fitness.bg}}; border: 1.5px solid {{o.fitness.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.fitness.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.fitness.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"></circle><path d="M7 21l3-6 3 2v5"></path><path d="M6 12l3-4 4 1 2 3 3 1"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Fitness</span></button><button type="button" onClick="{{o.creatief.toggle}}" aria-pressed="{{o.creatief.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.creatief.bg}}; border: 1.5px solid {{o.creatief.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.creatief.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.creatief.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Creativity</span></button><button type="button" onClick="{{o.aanwezig.toggle}}" aria-pressed="{{o.aanwezig.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.aanwezig.bg}}; border: 1.5px solid {{o.aanwezig.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.aanwezig.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.aanwezig.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Being present</span></button><button type="button" onClick="{{o.denken.toggle}}" aria-pressed="{{o.denken.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.denken.bg}}; border: 1.5px solid {{o.denken.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.denken.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.denken.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 10.3 3 3 0 0 0 5 15a3 3 0 0 0 3 4h1V4z"></path><path d="M15 4a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 2.8 3 3 0 0 1-1 4.7 3 3 0 0 1-3 4h-1V4z"></path><path d="M9 12h6"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">My own thinking</span></button><button type="button" onClick="{{o.ochtend.toggle}}" aria-pressed="{{o.ochtend.pressed}}" style="height: 92px; padding: 12px 14px; border-radius: 20px; background: {{o.ochtend.bg}}; border: 1.5px solid {{o.ochtend.border}}; color: #2E2A3D; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; cursor: pointer;">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{o.ochtend.ibg}}; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{o.ochtend.stroke}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600; text-align: left;">Calm mornings</span></button></div>
+<div style="flex-grow: 1;"></div>
+<a href="Dawn-O2-Tijd.dc.html" style="position: relative; width: 100%; height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 29px; background: #2E2A3D; color: #FFFFFF; font-size: 17px; font-weight: 500; text-decoration: none; box-shadow: 0 12px 30px rgba(46,42,61,0.25);">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: { slaap: true, mensen: true } }; }
+renderVals() {
+var self = this; var sel = (this.state && this.state.sel) || {};
+function opt(key) { var on = !!sel[key]; return {
+bg: on ? 'rgba(122,92,250,0.10)' : 'rgba(255,255,255,0.55)', border: on ? '#6A4CE0' : 'rgba(46,42,61,0.08)',
+ibg: on ? 'linear-gradient(135deg, #7A5CFA 0%, #5A3FD8 100%)' : 'rgba(46,42,61,0.06)', stroke: on ? '#FFFFFF' : '#6A4CE0',
+pressed: on ? 'true' : 'false',
+toggle: function () { var s = Object.assign({}, sel); s[key] = !s[key]; self.setState({ sel: s }); } }; }
+return { o: { slaap: opt('slaap'), focus: opt('focus'), rust: opt('rust'), mensen: opt('mensen'), energie: opt('energie'), fitness: opt('fitness'), creatief: opt('creatief'), aanwezig: opt('aanwezig'), denken: opt('denken'), ochtend: opt('ochtend') } };
+}
+}
+</script>
+</body>
+</html>

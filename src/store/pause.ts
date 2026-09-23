@@ -1,0 +1,167 @@
+import { create } from 'zustand';
+
+import {
+  insertPause,
+  listFactsSeen,
+  listGoals,
+  loadLabArms,
+  markFactSeen,
+  openCountToday,
+  saveLabArms,
+  updatePauseOutcome,
+  type PauseOutcome,
+} from '@/db/repositories';
+import { FACTS, type Fact } from '@/data/facts';
+import type { NeedKey } from '@/data/goals';
+import { alternativeFor } from '@/data/goals';
+import { pickFact, themeForContext } from '@/lib/facts';
+import type { Firmness, PauseShape } from '@/lib/firmness';
+import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
+import { graceUntil } from '@/lib/pauseDecision';
+
+import { useSettings } from './settings';
+
+/** The pause currently on screen. One at a time, by construction. */
+export type ActivePause = {
+  /** Row id in `pauses`, so the outcome can be written to the same row. */
+  id: number;
+  packageName: string;
+  appLabel: string;
+  category: 'scroll' | 'ai';
+  shape: PauseShape;
+  arm: LabArmId | null;
+  fact: Fact | null;
+  openCountToday: number;
+  overBudget: boolean;
+  startedAt: number;
+};
+
+export type PauseState = {
+  active: ActivePause | null;
+  /** Per package: when the grace window ends. Kept in memory, not on disk. */
+  grace: Record<string, number>;
+
+  begin: (params: {
+    packageName: string;
+    appLabel: string;
+    category: 'scroll' | 'ai';
+    shape: PauseShape;
+    overBudget: boolean;
+    isNight: boolean;
+  }) => Promise<ActivePause>;
+
+  /** Record what the user did and, if the lab is on, teach the arm. */
+  resolve: (
+    outcome: PauseOutcome,
+    extra?: { need?: NeedKey; alternative?: string; intentionMin?: number },
+  ) => Promise<void>;
+
+  graceUntilFor: (packageName: string) => Date | null;
+  suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
+  clear: () => void;
+};
+
+export const usePause = create<PauseState>((set, get) => ({
+  active: null,
+  grace: {},
+
+  async begin({ packageName, appLabel, category, shape, overBudget, isNight }) {
+    const settings = useSettings.getState();
+    const firmness: Firmness =
+      category === 'ai' ? settings.firmness.ai : settings.firmness.scroll;
+
+    // Which pause the lab wants to try (SPEC.md §10). Off ⇒ no arm at all.
+    let arm: LabArmId | null = null;
+    if (settings.isModuleOn('lab')) {
+      const arms = await loadLabArms();
+      const days = Math.floor((Date.now() - settings.startedAt) / (24 * 60 * 60 * 1000));
+      arm = chooseArm(arms, days);
+    }
+
+    // At most one fact per pause, never repeated within 7 days.
+    let fact: Fact | null = null;
+    if (settings.isModuleOn('facts')) {
+      const seen = await listFactsSeen();
+      fact = pickFact(FACTS, seen, new Date(), {
+        ...(themeForContext({ isNight, category }) ? { theme: themeForContext({ isNight, category })! } : {}),
+      });
+      if (fact) await markFactSeen(fact.id);
+    }
+
+    const count = await openCountToday(packageName);
+    const id = await insertPause({
+      package: packageName,
+      ts: Date.now(),
+      arm,
+      firmness,
+      loops: shape.loops,
+      outcome: null,
+      need: null,
+      alternative: null,
+      intentionMin: null,
+      openDurationMs: null,
+    });
+
+    const active: ActivePause = {
+      id,
+      packageName,
+      appLabel,
+      category,
+      shape,
+      arm,
+      fact,
+      openCountToday: count + 1,
+      overBudget,
+      startedAt: Date.now(),
+    };
+    set({ active });
+    return active;
+  },
+
+  async resolve(outcome, extra) {
+    const active = get().active;
+    if (!active) return;
+
+    await updatePauseOutcome(active.id, {
+      outcome,
+      ...(extra?.need ? { need: extra.need } : {}),
+      ...(extra?.alternative ? { alternative: extra.alternative } : {}),
+      ...(extra?.intentionMin ? { intentionMin: extra.intentionMin } : {}),
+    });
+
+    // Opening starts a grace window, so the user is not paused again at once.
+    if (outcome === 'opened' || outcome === 'intention') {
+      const until = graceUntil(new Date(), extra?.intentionMin);
+      set({ grace: { ...get().grace, [active.packageName]: until.getTime() } });
+    }
+
+    // Teach the lab. "Opened" is only judged once we know how long they stayed,
+    // which the foreground watcher fills in later, so we skip it here.
+    // 'opened'/'intention' are judged later, once we know how long they stayed;
+    // 'blocked' is not an arm outcome at all — the user never saw a pause.
+    if (active.arm && outcome !== 'opened' && outcome !== 'intention' && outcome !== 'blocked') {
+      const arms = await loadLabArms();
+      const next = arms.map((a) => (a.id === active.arm ? updateArm(a, isSuccess(outcome)) : a));
+      await saveLabArms(next);
+    }
+
+    set({ active: null });
+  },
+
+  graceUntilFor(packageName) {
+    const until = get().grace[packageName];
+    return until ? new Date(until) : null;
+  },
+
+  async suggestAlternative(need) {
+    const goals = await listGoals();
+    return alternativeFor(
+      need,
+      goals.filter((g) => g.mini).map((g) => ({ goalKey: g.goalKey, mini: g.mini })),
+    );
+  },
+
+  clear() {
+    set({ active: null });
+  },
+}));

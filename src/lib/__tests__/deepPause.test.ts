@@ -1,0 +1,110 @@
+import {
+  activePackages,
+  isScheduleActive,
+  isSessionActive,
+  remainingMs,
+  startSession,
+  type DeepPauseSchedule,
+} from '../deepPause';
+
+const NOW = new Date(2026, 8, 21, 10, 0); // Monday
+
+describe('sessions', () => {
+  it('starts a session of the chosen length', () => {
+    const s = startSession({
+      label: 'Study session',
+      minutes: 50,
+      packages: ['com.instagram.android'],
+      unbreakable: true,
+      now: NOW,
+    });
+    expect(s.endsAt - s.startedAt).toBe(50 * 60_000);
+    expect(isSessionActive(s, NOW)).toBe(true);
+    expect(isSessionActive(s, new Date(NOW.getTime() + 51 * 60_000))).toBe(false);
+    expect(remainingMs(s, new Date(NOW.getTime() + 10 * 60_000))).toBe(40 * 60_000);
+  });
+
+  it('never reports negative time left', () => {
+    const s = startSession({ label: 'x', minutes: 25, packages: [], unbreakable: false, now: NOW });
+    expect(remainingMs(s, new Date(NOW.getTime() + 60 * 60_000))).toBe(0);
+  });
+
+  it('treats no session as inactive', () => {
+    expect(isSessionActive(null, NOW)).toBe(false);
+  });
+});
+
+describe('schedules', () => {
+  const studyMornings: DeepPauseSchedule = {
+    id: 's1',
+    label: 'Study mornings',
+    days: [1, 2, 3, 4, 5],
+    fromHour: 9,
+    toHour: 12,
+    packages: ['com.instagram.android'],
+    unbreakable: false,
+    enabled: true,
+  };
+
+  const sleep: DeepPauseSchedule = {
+    id: 's2',
+    label: 'Sleep',
+    days: [0, 1, 2, 3, 4, 5, 6],
+    fromHour: 23,
+    toHour: 7,
+    packages: ['com.tiktok'],
+    unbreakable: true,
+    enabled: true,
+  };
+
+  it('is active inside its window on its own days', () => {
+    expect(isScheduleActive(studyMornings, NOW)).toBe(true);
+    expect(isScheduleActive(studyMornings, new Date(2026, 8, 21, 13))).toBe(false);
+    // 2026-09-25 is a Friday, the 26th a Saturday, the 27th a Sunday.
+    expect(isScheduleActive(studyMornings, new Date(2026, 8, 25, 10))).toBe(true);
+    expect(isScheduleActive(studyMornings, new Date(2026, 8, 26, 10))).toBe(false);
+    expect(isScheduleActive(studyMornings, new Date(2026, 8, 27, 10))).toBe(false);
+  });
+
+  it('is off when disabled', () => {
+    expect(isScheduleActive({ ...studyMornings, enabled: false }, NOW)).toBe(false);
+  });
+
+  it('handles a window that runs past midnight', () => {
+    expect(isScheduleActive(sleep, new Date(2026, 8, 21, 23, 30))).toBe(true);
+    expect(isScheduleActive(sleep, new Date(2026, 8, 22, 3, 0))).toBe(true);
+    expect(isScheduleActive(sleep, new Date(2026, 8, 22, 8, 0))).toBe(false);
+  });
+
+  it('attributes a wrapped window to the day it started on', () => {
+    // A Saturday-only night schedule must still block at 02:00 on Sunday.
+    const satNight: DeepPauseSchedule = { ...sleep, days: [6] };
+    expect(isScheduleActive(satNight, new Date(2026, 8, 26, 23, 30))).toBe(true);
+    expect(isScheduleActive(satNight, new Date(2026, 8, 27, 2, 0))).toBe(true);
+    expect(isScheduleActive(satNight, new Date(2026, 8, 25, 23, 30))).toBe(false);
+  });
+
+  it('collects the packages covered right now', () => {
+    const session = startSession({
+      label: 'now',
+      minutes: 25,
+      packages: ['com.youtube'],
+      unbreakable: false,
+      now: NOW,
+    });
+    const out = activePackages(session, [studyMornings, sleep], NOW);
+    expect([...out.packages].sort()).toEqual(['com.instagram.android', 'com.youtube']);
+    // Nothing unbreakable is running at 10:00 on a Monday.
+    expect(out.unbreakable).toBe(false);
+  });
+
+  it('is unbreakable as soon as one active source is', () => {
+    const out = activePackages(null, [sleep], new Date(2026, 8, 21, 23, 30));
+    expect(out.unbreakable).toBe(true);
+  });
+
+  it('covers nothing when nothing is running', () => {
+    const out = activePackages(null, [studyMornings], new Date(2026, 8, 21, 20));
+    expect(out.packages.size).toBe(0);
+  });
+});

@@ -1,0 +1,107 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+
+import { Chip, GlassCard, Segmented, SettingsScreen, Toggle } from '@/components';
+import { FEATURES, MODULE_META, MODULE_ORDER } from '@/config/features';
+import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { useSettings } from '@/store/settings';
+import { space, useTheme } from '@/theme';
+
+/**
+ * A5 — Modules.
+ *
+ * A module the build disabled is not shown at all; a module the user switches
+ * off stops doing anything at once. This is the promise: PauseLoop8 only does
+ * what you asked it to.
+ */
+export default function Modules() {
+  const { c, t } = useTheme();
+  const settings = useSettings();
+
+  // Only modules this build actually ships.
+  const visible = MODULE_ORDER.filter((key) => FEATURES[key]);
+
+  return (
+    <SettingsScreen
+      backLabel="Settings"
+      title="What PauseLoop8 does for you"
+      subtitle="Switch any part on or off. PauseLoop8 only does what you want."
+      saveLabel="Done"
+      onSave={() => {
+        void syncNativeWatchLists();
+        router.back();
+      }}
+    >
+      <GlassCard padded={false}>
+        {visible.map((key, i) => (
+          <View
+            key={key}
+            style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
+          >
+            <View style={styles.rowText}>
+              <View style={styles.titleRow}>
+                <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
+                  {MODULE_META[key].title}
+                </Text>
+                {MODULE_META[key].premium ? <Chip label="Premium" tone="tint" /> : null}
+              </View>
+              <Text style={[t.caption, { color: c.textMuted }]}>
+                {MODULE_META[key].description}
+              </Text>
+            </View>
+            <Toggle
+              value={settings.modules[key]}
+              onChange={(v) => void settings.setModule(key, v)}
+              label={MODULE_META[key].title}
+            />
+          </View>
+        ))}
+      </GlassCard>
+
+      <GlassCard style={styles.card}>
+        <Text style={[t.label, { color: c.textMuted }]}>How firm should PauseLoop8 be?</Text>
+
+        <Text style={[t.caption, { color: c.textSecondary }]}>Scroll control</Text>
+        <Segmented
+          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
+            value: f,
+            label: FIRMNESS_META[f].label,
+          }))}
+          value={settings.firmness.scroll}
+          onChange={(v) => void settings.setFirmness('scroll', v)}
+        />
+
+        <Text style={[t.caption, { color: c.textSecondary }]}>AI control</Text>
+        <Segmented
+          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
+            value: f,
+            label: FIRMNESS_META[f].label,
+          }))}
+          value={settings.firmness.ai}
+          onChange={(v) => void settings.setFirmness('ai', v)}
+        />
+
+        <Text style={[t.caption, { color: c.textMuted }]}>
+          Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause,
+          hold to open
+        </Text>
+      </GlassCard>
+    </SettingsScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: space.base,
+    paddingVertical: space.md,
+    minHeight: 64,
+  },
+  rowText: { flex: 1, gap: 2 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  card: { gap: space.sm },
+});

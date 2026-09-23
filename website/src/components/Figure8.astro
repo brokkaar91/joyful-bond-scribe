@@ -1,0 +1,238 @@
+---
+/**
+ * THE 8, for the web (SPEC.md §0).
+ *
+ * Same curve, same 8-second clock, same gradient as the app. Here it is pure CSS
+ * — a dash animation for the stroke and offset-path for the orb — which keeps the
+ * page free of JavaScript. Under prefers-reduced-motion the 8 is shown fully
+ * drawn with the dot at rest at the crossing, exactly as in the app.
+ */
+import { path, pathLength } from '../lib/fig8';
+
+interface Props {
+  width?: number;
+  height?: number;
+  id?: string;
+}
+
+const { width = 180, height = 272, id = 'hero' } = Astro.props;
+
+const pad = 14;
+const d = path(width, height, pad);
+const length = pathLength(width, height, pad);
+const lobe = Math.min(width * 0.9, height * 0.52);
+---
+
+<div
+  class="fig8"
+  style={`--w:${width}px; --h:${height}px; --len:${length.toFixed(1)}; --lobe:${lobe.toFixed(0)}px; --restX:${(width / 2 - 10).toFixed(1)}px; --restY:${(height / 2 - 10).toFixed(1)}px;`}
+  role="img"
+  aria-label="A figure-8 loop: breathe in on the top loop, out on the bottom loop."
+>
+  <div class="fig8__lobe fig8__lobe--top" aria-hidden="true"></div>
+  <div class="fig8__lobe fig8__lobe--bottom" aria-hidden="true"></div>
+
+  <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    <defs>
+      <linearGradient id={`grad-${id}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF9E80"></stop>
+        <stop offset="1" stop-color="#7A5CFA"></stop>
+      </linearGradient>
+    </defs>
+    <path d={d} fill="none" stroke="rgba(46,42,61,0.08)" stroke-width="4" stroke-linejoin="round"></path>
+    <path
+      class="fig8__stroke"
+      d={d}
+      fill="none"
+      stroke={`url(#grad-${id})`}
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+
+  <div class="fig8__orb" style={`offset-path: path('${d}');`} aria-hidden="true"></div>
+</div>
+
+<div class="fig8__pills" aria-hidden="true">
+  <span class="fig8__pill fig8__pill--in">In 4</span>
+  <span class="fig8__pill fig8__pill--out">Out 4</span>
+</div>
+
+<style>
+  .fig8 {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    flex-shrink: 0;
+  }
+
+  .fig8 svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fig8__stroke {
+    stroke-dasharray: var(--len) var(--len);
+    stroke-dashoffset: var(--len);
+    animation: f8-draw 8s linear infinite;
+  }
+
+  .fig8__orb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      #ffffff 0%,
+      #ffe3d6 18%,
+      #e4d4ff 52%,
+      #a993f5 85%
+    );
+    box-shadow:
+      0 0 20px rgba(122, 92, 250, 0.55),
+      0 0 0 3px rgba(255, 255, 255, 0.7);
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    animation: f8-move 8s linear infinite;
+  }
+
+  .fig8__lobe {
+    position: absolute;
+    left: calc(50% - var(--lobe) / 2);
+    width: var(--lobe);
+    height: var(--lobe);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(228, 212, 255, 0.95) 0%, rgba(228, 212, 255, 0) 70%);
+    opacity: 0.2;
+  }
+
+  /* Top lobe peaks at 2 s (breathe in), bottom at 6 s (breathe out). */
+  .fig8__lobe--top {
+    top: calc(27% - var(--lobe) / 2);
+    animation: f8-top 8s ease-in-out infinite;
+  }
+
+  .fig8__lobe--bottom {
+    top: calc(73% - var(--lobe) / 2);
+    animation: f8-bottom 8s ease-in-out infinite;
+  }
+
+  .fig8__pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .fig8__pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .fig8__pill--in {
+    animation: f8-in 8s linear infinite;
+  }
+
+  .fig8__pill--out {
+    animation: f8-out 8s linear infinite;
+  }
+
+  @keyframes f8-draw {
+    from {
+      stroke-dashoffset: var(--len);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes f8-move {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes f8-top {
+    0% {
+      opacity: 0.2;
+    }
+    25% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes f8-bottom {
+    0%,
+    50% {
+      opacity: 0.2;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes f8-in {
+    0%,
+    47% {
+      background-color: rgba(122, 92, 250, 0.14);
+      font-weight: 700;
+    }
+    53%,
+    100% {
+      background-color: rgba(122, 92, 250, 0);
+      font-weight: 400;
+    }
+  }
+
+  @keyframes f8-out {
+    0%,
+    47% {
+      background-color: rgba(122, 92, 250, 0);
+      font-weight: 400;
+    }
+    53%,
+    100% {
+      background-color: rgba(122, 92, 250, 0.14);
+      font-weight: 700;
+    }
+  }
+
+  /* Fully drawn 8, dot at rest at the crossing (CLAUDE.md rule 7). */
+  @media (prefers-reduced-motion: reduce) {
+    .fig8__stroke,
+    .fig8__orb,
+    .fig8__lobe,
+    .fig8__pill {
+      animation: none;
+    }
+
+    .fig8__stroke {
+      stroke-dashoffset: 0;
+    }
+
+    .fig8__orb {
+      offset-path: none;
+      transform: translate(var(--restX), var(--restY));
+    }
+
+    .fig8__lobe {
+      opacity: 0.35;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+import { create } from 'zustand';
+
+import {
+  getBudget,
+  listApps,
+  pauseStatsForDay,
+  setBudget,
+  upsertApp,
+  type AppRow,
+  type PauseStats,
+} from '@/db/repositories';
+import { budgetStatus, type BudgetState } from '@/lib/budget';
+import { averageDaily, sumPackages, type DayUsage } from '@/lib/usage';
+import * as systemUsage from '@/services/usage';
+
+/**
+ * Every screen-time number the UI shows comes from this store, and the store
+ * gets them from Android's own usage log (src/services/usage.ts). Nothing here
+ * is estimated.
+ */
+export type UsageState = {
+  apps: AppRow[];
+  /** Today so far: minutes per package, and the whole-phone total. */
+  today: DayUsage;
+  /** Minutes today in the apps the user chose — what the budget counts. */
+  selectedMinutesToday: number;
+  budgetMin: number;
+  budget: BudgetState;
+  pauseStats: PauseStats;
+  /** The last 7 days including today, oldest first. */
+  week: DayUsage[];
+  /** Average minutes a day in the chosen apps, over the last 7 complete days. */
+  selectedDailyAvg: number;
+  /** Average minutes a day on the whole phone, over the last 7 complete days. */
+  phoneDailyAvg: number;
+  loading: boolean;
+
+  refresh: () => Promise<void>;
+  setApps: (apps: AppRow[]) => Promise<void>;
+  toggleApp: (packageName: string) => Promise<void>;
+  saveBudget: (min: number) => Promise<void>;
+};
+
+const EMPTY_DAY: DayUsage = { key: '', perPackage: {}, total: 0 };
+
+export const useUsage = create<UsageState>((set, get) => ({
+  apps: [],
+  today: EMPTY_DAY,
+  selectedMinutesToday: 0,
+  budgetMin: 0,
+  budget: 'under',
+  pauseStats: { total: 0, letGo: 0, alternatives: 0 },
+  week: [],
+  selectedDailyAvg: 0,
+  phoneDailyAvg: 0,
+  loading: false,
+
+  async refresh() {
+    set({ loading: true });
+    try {
+      const [apps, budgetMin, pauseStats, week, complete] = await Promise.all([
+        listApps(),
+        getBudget(),
+        pauseStatsForDay(),
+        systemUsage.week(),
+        systemUsage.completeDays(7),
+      ]);
+      const selected = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+      const today = week[week.length - 1] ?? EMPTY_DAY;
+      const selectedMinutesToday = sumPackages(today, selected);
+
+      set({
+        apps,
+        today,
+        selectedMinutesToday,
+        budgetMin,
+        budget: budgetStatus(selectedMinutesToday, budgetMin),
+        pauseStats,
+        week,
+        selectedDailyAvg: averageDaily(complete, selected).minutes,
+        phoneDailyAvg: averageDaily(complete).minutes,
+      });
+    } finally {
+      set({ loading: false });
+    }
+  },
+
+  async setApps(apps) {
+    await Promise.all(apps.map(upsertApp));
+    set({ apps });
+  },
+
+  async toggleApp(packageName) {
+    const app = get().apps.find((a) => a.package === packageName);
+    if (!app) return;
+    const next = { ...app, selected: !app.selected };
+    await upsertApp(next);
+    set({ apps: get().apps.map((a) => (a.package === packageName ? next : a)) });
+    await get().refresh();
+  },
+
+  async saveBudget(min) {
+    await setBudget(min);
+    set({ budgetMin: min, budget: budgetStatus(get().selectedMinutesToday, min) });
+  },
+}));

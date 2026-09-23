@@ -1,0 +1,230 @@
+package app.pauseloop8.nativemodule
+
+import android.content.Context
+import expo.modules.kotlin.modules.Module
+import expo.modules.kotlin.modules.ModuleDefinition
+
+/**
+ * The Expo module: the only thing JavaScript talks to.
+ *
+ * It stays deliberately thin (CLAUDE.md rule 10). It reports which app came to
+ * the front, reads the user's own usage totals, opens settings screens and puts
+ * the pause UI on screen. It decides nothing: whether to pause, how long for,
+ * and what the budget means are all answered in TypeScript.
+ */
+class PauseLoopNativeModule : Module() {
+
+  private val context: Context
+    get() = requireNotNull(appContext.reactContext) { "React context is not available" }
+
+  private val permissions by lazy { PermissionStatus(context) }
+  private val settings by lazy { SettingsLauncher(context) }
+  private val usage by lazy { UsageReader(context) }
+  private val apps by lazy { AppList(context) }
+  private val scheduler by lazy { Scheduler(context) }
+
+  override fun definition() = ModuleDefinition {
+    Name("PauseLoopNative")
+
+    Events("onForeground", "onFeedView", "onBrowserUrl", "onPermissionChange")
+
+    OnCreate {
+      // Never react to ourselves, the launcher, system UI or a keyboard.
+      ForegroundBus.ignoredPackages = buildIgnoredPackages()
+    }
+
+    OnStartObserving {
+      ForegroundBus.setListener { event ->
+        sendEvent(
+          "onForeground",
+          mapOf(
+            "packageName" to event.packageName,
+            "source" to event.source,
+            "timestamp" to event.timestamp,
+            "watched" to event.watched,
+          ),
+        )
+      }
+      ForegroundBus.setFeedListener { event ->
+        sendEvent(
+          "onFeedView",
+          mapOf(
+            "packageName" to event.packageName,
+            "view" to event.view,
+            "timestamp" to event.timestamp,
+          ),
+        )
+      }
+      ForegroundBus.setUrlListener { event ->
+        sendEvent(
+          "onBrowserUrl",
+          mapOf(
+            "packageName" to event.packageName,
+            "host" to event.host,
+            "timestamp" to event.timestamp,
+          ),
+        )
+      }
+    }
+
+    OnStopObserving {
+      ForegroundBus.setListener(null)
+      ForegroundBus.setFeedListener(null)
+      ForegroundBus.setUrlListener(null)
+    }
+
+    /**
+     * Start detecting. The fallback poll service only runs when the fast path is
+     * unavailable, so a healthy install carries no extra battery cost.
+     */
+    AsyncFunction("start") {
+      ForegroundBus.reset()
+      if (!PauseLoopAccessibilityService.isRunning && permissions.read().usageStats) {
+        ForegroundPollService.start(context)
+      }
+      emitPermissions()
+    }
+
+    AsyncFunction("stop") {
+      ForegroundPollService.stop(context)
+      ForegroundBus.setListener(null)
+    }
+
+    AsyncFunction("getPermissionStatus") {
+      val status = permissions.read()
+      mapOf(
+        "accessibility" to status.accessibility,
+        "usageStats" to status.usageStats,
+        "overlay" to status.overlay,
+        "notifications" to status.notifications,
+        "serviceHealthy" to status.serviceHealthy,
+      )
+    }
+
+    AsyncFunction("openAccessibilitySettings") { settings.openAccessibility() }
+    AsyncFunction("openUsageAccessSettings") { settings.openUsageAccess() }
+    AsyncFunction("openOverlaySettings") { settings.openOverlay() }
+    AsyncFunction("openNotificationSettings") { settings.openNotifications() }
+    AsyncFunction("openOemAutostartSettings") { settings.openOemAutostart() }
+    AsyncFunction("getOemName") { settings.manufacturer() }
+
+    AsyncFunction("getInstalledApps") {
+      apps.launcherApps().map {
+        mapOf(
+          "packageName" to it.packageName,
+          "label" to it.label,
+          "iconBase64" to it.iconBase64,
+        )
+      }
+    }
+
+    /**
+     * The raw events behind screen time. The minutes are worked out in
+     * TypeScript (src/lib/usage.ts), where the rules are unit-tested; see
+     * UsageReader.events for why the arithmetic no longer lives here.
+     * `ignored` lists the launcher, system UI, keyboards and this app, which
+     * never count as screen time.
+     */
+    AsyncFunction("getUsageEvents") { startMs: Double, endMs: Double ->
+      val raw = usage.events(startMs.toLong(), endMs.toLong())
+      mapOf(
+        "names" to raw.names,
+        "p" to raw.packageIndex,
+        "c" to raw.component,
+        "k" to raw.kind,
+        "t" to raw.time,
+        "ignored" to ForegroundBus.ignoredPackages.toList(),
+      )
+    }
+
+    /**
+     * Bring the pause UI to the front, over the app the user just opened.
+     * Without this the TypeScript side would navigate to the pause route while
+     * our app is still in the background, and the user would see nothing.
+     *
+     * Returns false when our own launch intent cannot be resolved, which means
+     * the app was killed and there is nothing to bring forward.
+     */
+    AsyncFunction("showPause") { packageName: String, route: String ->
+      PauseActivity.show(context, packageName, route)
+    }
+
+    /** "Let it go": send the user home. The other app is never force-stopped. */
+    AsyncFunction("goHome") { PauseActivity.goHome(context) }
+
+    AsyncFunction("closePause") { PauseActivity.markClosed() }
+
+    /**
+     * The packages the user selected. Anything else is not reported at all, so
+     * an app the user never chose never reaches JavaScript.
+     */
+    AsyncFunction("setWatchedPackages") { packages: List<String> ->
+      ForegroundBus.watchedPackages = packages.toSet()
+    }
+
+    /**
+     * The ONLY packages whose window content may be inspected, and only while
+     * Feed filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the
+     * service reads nothing but the foreground package name.
+     */
+    AsyncFunction("setContentReadingPackages") { packages: List<String> ->
+      ForegroundBus.contentReadingPackages = packages.toSet()
+    }
+
+    AsyncFunction("scheduleDeepPause") { id: String, startMs: Double, endMs: Double ->
+      scheduler.scheduleDeepPause(id, startMs.toLong(), endMs.toLong())
+    }
+
+    AsyncFunction("cancelDeepPause") { id: String -> scheduler.cancelDeepPause(id) }
+
+    /**
+     * HealthCheck: an OS update or an OEM can switch the accessibility service
+     * off silently. Re-reading on resume is what lets the app say so rather than
+     * appear broken.
+     */
+    OnActivityEntersForeground {
+      emitPermissions()
+      val status = permissions.read()
+      if (!status.serviceHealthy && status.usageStats && !ForegroundPollService.isRunning) {
+        // The fast path died; bring the fallback up so detection keeps working.
+        ForegroundPollService.start(context)
+      }
+    }
+  }
+
+  private fun emitPermissions() {
+    val status = permissions.read()
+    sendEvent(
+      "onPermissionChange",
+      mapOf(
+        "accessibility" to status.accessibility,
+        "usageStats" to status.usageStats,
+        "overlay" to status.overlay,
+        "notifications" to status.notifications,
+        "serviceHealthy" to status.serviceHealthy,
+      ),
+    )
+  }
+
+  /**
+   * Packages that are never "the user opened an app": ourselves, the home
+   * screen, the system UI and the keyboard.
+   */
+  private fun buildIgnoredPackages(): Set<String> {
+    val ignored = mutableSetOf(context.packageName, "com.android.systemui", "android")
+
+    val home = android.content.Intent(android.content.Intent.ACTION_MAIN)
+      .addCategory(android.content.Intent.CATEGORY_HOME)
+    context.packageManager
+      .resolveActivity(home, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+      ?.activityInfo
+      ?.packageName
+      ?.let { ignored.add(it) }
+
+    val inputManager =
+      context.getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager
+    inputManager?.enabledInputMethodList?.forEach { ignored.add(it.packageName) }
+
+    return ignored
+  }
+}

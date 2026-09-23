@@ -1,0 +1,144 @@
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { GlassCard, Segmented, SettingsScreen } from '@/components';
+import { formatDuration } from '@/lib/format';
+import { averageDaily, timeBack } from '@/lib/usage';
+import { formatYears, yearsWonBack } from '@/lib/years';
+import * as systemUsage from '@/services/usage';
+import { useSettings } from '@/store/settings';
+import { useUsage } from '@/store/usage';
+import { space, useTheme } from '@/theme';
+
+type Period = 'week' | 'month' | 'all';
+
+const PERIOD_DAYS: Record<Period, number> = { week: 7, month: 30, all: 90 };
+
+/**
+ * A6 — Time back.
+ *
+ * Measured against the baseline taken from Android's own log during onboarding:
+ * the chosen apps' daily average in the 7 full days BEFORE PauseLoop8. Each full
+ * day since install counts how far those apps stayed under it. Nothing here is
+ * estimated, and without a full day since install the screen says so.
+ */
+export default function TimeBack() {
+  const { c, t } = useTheme();
+  const settings = useSettings();
+  const apps = useUsage((s) => s.apps);
+  const [period, setPeriod] = useState<Period>('week');
+  const [result, setResult] = useState<{
+    total: number;
+    perDay: number;
+    days: number;
+    current: number;
+  } | null>(null);
+
+  const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  const baseline = settings.baseline;
+  const baselineDaily = baseline
+    ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)
+    : 0;
+
+  useEffect(() => {
+    void systemUsage.daysSince(settings.startedAt, PERIOD_DAYS[period]).then((days) => {
+      const back = timeBack(baselineDaily, days, chosen);
+      setResult({
+        total: back.totalMinutes,
+        perDay: back.perDayMinutes,
+        days: back.days,
+        current: averageDaily(days, chosen).minutes,
+      });
+    });
+    // `chosen` is derived from `apps`, which is in the dependency list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [period, settings.startedAt, baselineDaily, apps]);
+
+  const years = result ? yearsWonBack(result.perDay / 60, settings.age) : 0;
+
+  return (
+    <SettingsScreen
+      backLabel="Today"
+      title="Time back"
+      subtitle="The apps you chose, compared with the week before you started."
+    >
+      <Segmented
+        options={[
+          { value: 'week' as Period, label: 'Week' },
+          { value: 'month' as Period, label: 'Month' },
+          { value: 'all' as Period, label: 'Since start' },
+        ]}
+        value={period}
+        onChange={setPeriod}
+      />
+
+      {!baseline || baseline.daysMeasured === 0 ? (
+        <GlassCard style={styles.card}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>No “before” to compare with</Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>
+            When you set up PauseLoop8 there was no screen-time history on this phone to measure,
+            so there is no honest baseline. Grant usage access and your chosen apps will be
+            compared from here on.
+          </Text>
+        </GlassCard>
+      ) : !result || result.days === 0 ? (
+        <GlassCard style={styles.card}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>Measuring your first full day</Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>
+            Before PauseLoop8, the apps you chose took {formatDuration(baselineDaily)} a day. From
+            tomorrow, this page shows how far under that you stay.
+          </Text>
+        </GlassCard>
+      ) : (
+        <>
+          <GlassCard style={styles.hero}>
+            <Text style={[t.display, { color: c.textPrimary }]}>{formatDuration(result.total)}</Text>
+            <Text style={[t.body, { color: c.textSecondary }]}>
+              {result.total > 0
+                ? `back over ${result.days} full ${result.days === 1 ? 'day' : 'days'} — about ${result.perDay} minutes a day`
+                : `level with your "before" over ${result.days} full ${result.days === 1 ? 'day' : 'days'}`}
+            </Text>
+          </GlassCard>
+
+          {result.perDay > 0 ? (
+            <GlassCard style={styles.card}>
+              <Text style={[t.label, { color: c.textMuted }]}>At this pace</Text>
+              <Text style={[t.display, { color: c.textPrimary }]}>{formatYears(years)} years</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>
+                of waking life back by age 80
+              </Text>
+            </GlassCard>
+          ) : null}
+
+          <GlassCard style={styles.card}>
+            <Text style={[t.label, { color: c.textMuted }]}>Before and now</Text>
+            <View style={styles.row}>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Before PauseLoop8</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
+                {formatDuration(baselineDaily)} a day
+              </Text>
+            </View>
+            <View style={styles.row}>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Now</Text>
+              <Text style={[t.bodyMedium, { color: c.accentViolet }]}>
+                {formatDuration(result.current)} a day
+              </Text>
+            </View>
+          </GlassCard>
+        </>
+      )}
+
+      <Text style={[t.caption, { color: c.textMuted }]}>
+        Measured by your phone for the apps you chose; a day above your “before” counts as zero,
+        not as a loss. The projection assumes 16 waking hours a day and your age range. Nothing is
+        sent anywhere.
+      </Text>
+    </SettingsScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  hero: { gap: space.xs },
+  card: { gap: space.sm },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+});

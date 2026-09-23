@@ -1,0 +1,152 @@
+[
+  {
+    "id": "bmc-2025-sleep-mood",
+    "theme": "sleep",
+    "text": "Students who kept their phone under 2 hours a day for 3 weeks slept 18% better and had 27% fewer depressive symptoms.",
+    "highlight": "27% fewer",
+    "source": "BMC Medicine",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://bmcmedicine.biomedcentral.com/"
+  },
+  {
+    "id": "plos-2020-sleep-onset",
+    "theme": "sleep",
+    "text": "Students who put their phone away 30 min before bed fell asleep about 12 min faster.",
+    "highlight": "about 12 min faster",
+    "source": "PLOS One",
+    "year": 2020,
+    "badge": "early",
+    "url": "https://journals.plos.org/plosone/"
+  },
+  {
+    "id": "plos-2024-steps",
+    "theme": "mood",
+    "text": "People who cut their phone use by about 2 hours a day walked around 800 more steps.",
+    "highlight": "800 more steps",
+    "source": "PLOS One",
+    "year": 2024,
+    "badge": "study",
+    "url": "https://journals.plos.org/plosone/"
+  },
+  {
+    "id": "pnas-nexus-2025-attention",
+    "theme": "attention",
+    "text": "Two weeks without mobile internet improved attention as much as winding back 10 years of age-related decline.",
+    "highlight": "winding back 10 years",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "id": "pnas-nexus-2025-wellbeing",
+    "theme": "mood",
+    "text": "People who blocked mobile internet for 2 weeks felt better and focused better. An hour offline tonight?",
+    "highlight": "felt better and focused better",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "id": "pnas-nexus-2025-people",
+    "theme": "time",
+    "text": "When people cut their phone use, the gains came from more time with people, moving and being outside.",
+    "highlight": "more time with people",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "id": "meta-2025-cutting-back",
+    "theme": "mood",
+    "text": "Cutting back on social media helped mental health about as much as quitting completely.",
+    "highlight": "about as much as quitting completely",
+    "source": "Meta-analysis",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/"
+  },
+  {
+    "id": "aer-2022-habit",
+    "theme": "scroll",
+    "text": "About a third of social media use comes from habit and self-control, not free choice.",
+    "highlight": "a third",
+    "source": "American Economic Review",
+    "year": 2022,
+    "badge": "strong",
+    "url": "https://www.aeaweb.org/journals/aer"
+  },
+  {
+    "id": "aer-2022-own-limits",
+    "theme": "scroll",
+    "text": "People who could set their own limits in advance used social media noticeably less.",
+    "highlight": "their own limits",
+    "source": "American Economic Review",
+    "year": 2022,
+    "badge": "strong",
+    "url": "https://www.aeaweb.org/journals/aer"
+  },
+  {
+    "id": "pnas-2023-pause-app",
+    "theme": "scroll",
+    "text": "In research, people using a pause app opened their apps 57% less often after 6 weeks.",
+    "highlight": "57% less often",
+    "source": "PNAS",
+    "year": 2023,
+    "badge": "strong",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "id": "pnas-2025-maths-drop",
+    "theme": "ai",
+    "text": "Students who practised maths with ChatGPT scored 17% worse on the exam once it was taken away.",
+    "highlight": "17% worse",
+    "source": "PNAS",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "id": "pnas-2025-hints",
+    "theme": "ai",
+    "text": "An AI tutor that gave hints instead of answers did not cause that drop. How you use AI matters.",
+    "highlight": "hints instead of answers",
+    "source": "PNAS",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "id": "societies-2025-offloading",
+    "theme": "ai",
+    "text": "Frequent AI use goes together with weaker critical thinking, through handing off the thinking.",
+    "highlight": "weaker critical thinking",
+    "source": "Societies",
+    "year": 2025,
+    "badge": "study",
+    "url": "https://www.mdpi.com/journal/societies"
+  },
+  {
+    "id": "msr-2025-trust",
+    "theme": "ai",
+    "text": "The more people trusted AI, the less critically they thought. Self-confidence worked the other way.",
+    "highlight": "the less critically they thought",
+    "source": "Microsoft Research",
+    "year": 2025,
+    "badge": "study",
+    "url": "https://www.microsoft.com/en-us/research/"
+  },
+  {
+    "id": "mit-2025-essays",
+    "theme": "ai",
+    "text": "People who wrote essays with ChatGPT could barely quote their own work.",
+    "highlight": "could barely quote their own work",
+    "source": "MIT Media Lab",
+    "year": 2025,
+    "badge": "early",
+    "url": "https://www.media.mit.edu/"
+  }
+]

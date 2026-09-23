@@ -1,0 +1,122 @@
+[
+  {
+    "theme": "Sleep",
+    "text": "Students who kept their phone under 2 hours a day for 3 weeks slept 18% better and had 27% fewer depressive symptoms.",
+    "source": "BMC Medicine",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://bmcmedicine.biomedcentral.com/"
+  },
+  {
+    "theme": "Sleep",
+    "text": "Students who put their phone away 30 min before bed fell asleep about 12 min faster.",
+    "source": "PLOS One",
+    "year": 2020,
+    "badge": "Early · small study",
+    "url": "https://journals.plos.org/plosone/"
+  },
+  {
+    "theme": "Mood & body",
+    "text": "People who cut their phone use by about 2 hours a day walked around 800 more steps.",
+    "source": "PLOS One",
+    "year": 2024,
+    "badge": "Study · association",
+    "url": "https://journals.plos.org/plosone/"
+  },
+  {
+    "theme": "Attention",
+    "text": "Two weeks without mobile internet improved attention as much as winding back 10 years of age-related decline.",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "theme": "Mood & body",
+    "text": "People who blocked mobile internet for 2 weeks felt better and focused better. An hour offline tonight?",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "theme": "Time",
+    "text": "When people cut their phone use, the gains came from more time with people, moving and being outside.",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://academic.oup.com/pnasnexus"
+  },
+  {
+    "theme": "Mood & body",
+    "text": "Cutting back on social media helped mental health about as much as quitting completely.",
+    "source": "Meta-analysis",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/"
+  },
+  {
+    "theme": "Scrolling & habit",
+    "text": "About a third of social media use comes from habit and self-control, not free choice.",
+    "source": "American Economic Review",
+    "year": 2022,
+    "badge": "Strong · randomised trial",
+    "url": "https://www.aeaweb.org/journals/aer"
+  },
+  {
+    "theme": "Scrolling & habit",
+    "text": "People who could set their own limits in advance used social media noticeably less.",
+    "source": "American Economic Review",
+    "year": 2022,
+    "badge": "Strong · randomised trial",
+    "url": "https://www.aeaweb.org/journals/aer"
+  },
+  {
+    "theme": "Scrolling & habit",
+    "text": "In research, people using a pause app opened their apps 57% less often after 6 weeks.",
+    "source": "PNAS",
+    "year": 2023,
+    "badge": "Strong · randomised trial",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "theme": "AI & your thinking",
+    "text": "Students who practised maths with ChatGPT scored 17% worse on the exam once it was taken away.",
+    "source": "PNAS",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "theme": "AI & your thinking",
+    "text": "An AI tutor that gave hints instead of answers did not cause that drop. How you use AI matters.",
+    "source": "PNAS",
+    "year": 2025,
+    "badge": "Strong · randomised trial",
+    "url": "https://www.pnas.org/"
+  },
+  {
+    "theme": "AI & your thinking",
+    "text": "Frequent AI use goes together with weaker critical thinking, through handing off the thinking.",
+    "source": "Societies",
+    "year": 2025,
+    "badge": "Study · association",
+    "url": "https://www.mdpi.com/journal/societies"
+  },
+  {
+    "theme": "AI & your thinking",
+    "text": "The more people trusted AI, the less critically they thought. Self-confidence worked the other way.",
+    "source": "Microsoft Research",
+    "year": 2025,
+    "badge": "Study · association",
+    "url": "https://www.microsoft.com/en-us/research/"
+  },
+  {
+    "theme": "AI & your thinking",
+    "text": "People who wrote essays with ChatGPT could barely quote their own work.",
+    "source": "MIT Media Lab",
+    "year": 2025,
+    "badge": "Early · small study",
+    "url": "https://www.media.mit.edu/"
+  }
+]

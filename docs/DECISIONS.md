@@ -1,0 +1,114 @@
+# Product decisions
+
+Decisions Geoff made after using the first build. Where these conflict with
+SPEC.md, **these win**. Newest first.
+
+---
+
+## 2026-09-23 — Visual direction: Aurora Glass
+
+Geoff chose **Aurora Glass** out of 11 options (6 palettes, 5 premium styles). It
+replaces both the Dawn theme and the interim "Ink & Lime" mockup style. The whole
+mockup (all 16 screens) is now in Aurora; it is the reference for the app build.
+
+Tokens (dark-first; the app has no light theme for now):
+
+| Role | Value |
+|------|-------|
+| Background | `#070A12` with three soft glows: sky `rgba(56,189,248,.5)` top-left, violet `rgba(168,85,247,.45)` right, emerald `rgba(16,185,129,.4)` bottom |
+| Glass card | `rgba(255,255,255,.06)`, border `rgba(255,255,255,.13)`, blur 22, shadow `0 10 40 rgba(0,0,0,.35)` |
+| Text / secondary | `#F3F6FF` / `#A7B0C8` |
+| Hairline | `rgba(255,255,255,.12)` |
+| Primary action | gradient 135° `#34D399 → #38BDF8`, text `#04121A` |
+| Active / on | emerald `#34D399` (switches, selected chips, progress) |
+| Links, status | sky `#7DD3FC` |
+| Think first (AI) | violet gradient `#A855F7 → #6366F1`, tint `rgba(168,85,247,.14–.18)` |
+| Feed filter card | emerald tint `rgba(52,211,153,.14)`, border `rgba(52,211,153,.4)` |
+| Warning / emergency | amber `#F3B37A` (never red) |
+| Fonts | Bricolage Grotesque (headings), DM Sans (body) |
+
+On Android, glass blur needs `expo-blur` (or a flat fallback on low-end devices)
+and gradients need `expo-linear-gradient`; both are Expo SDK packages. App icons
+in lists come from the phone itself (PackageManager), not bundled logos.
+
+---
+
+## 2026-09-23 — New name: Screenlimit
+
+The product is renamed **Screenlimit**, and the figure 8 is dropped as brand name
+and logo. New mark (in the mockup): a phone outline with a horizontal limit line
+and a fill that stays below it. Applied to the design mockup so far; the app
+code, package id, website and store listing still say PauseLoop8 and need a
+separate, planned rename. Check the name's availability (Play Store, domain,
+trademark) before that rename.
+
+---
+
+## 2026-09-23 — Pivot to blocking, new UI, honest numbers
+
+Geoff installed the first APK and found it unspectacular: the features that
+mattered (feed filter) were hidden, the onboarding numbers were wrong, and the
+look and onboarding did not convince. Decisions:
+
+### 1. The core is blocking, not the 8
+
+PauseLoop8 becomes a blocker in the AppBlock mould. The figure-8 pause is no
+longer the core mechanic.
+
+First-version blocking features, in Geoff's words and order:
+
+- **Feed filter** — "strong"; it must be prominent, not buried in settings.
+- **Soft block with time** — opening a blocked app shows a screen with the
+  option not to open it, or to open it for a chosen time.
+- **Schedules** — block apps on a schedule.
+- **Websites** — block sites in the browser, not only apps.
+- **Strict mode** — a block that cannot be switched off mid-session.
+
+### 2. The USP is AI cognitive retention
+
+"Think first" for AI apps — can you do this without AI? — is what sets the app
+apart from AppBlock, and stays.
+
+### 3. New visual direction, supplied by Geoff
+
+Geoff will supply the visual direction (examples / moodboard). The Dawn theme is
+superseded once that arrives. Quality bar: AppBlock's level or better.
+
+### 4. Onboarding modelled on AppBlock's flow
+
+Roughly the same flow structure as AppBlock's onboarding, with our own copy,
+visuals and UI. Their screens, text and artwork are not copied. Waiting on
+screenshots of AppBlock's current onboarding to work from the real flow.
+
+### 5. Screen time comes from Android, never estimated
+
+Fixed in this change (see "What was wrong" below). Every screen-time number the
+app shows is computed from Android's own usage log in `src/services/usage.ts`,
+with the rules unit-tested in `src/lib/usage.ts`. "Time back" is measured
+against a baseline taken during onboarding — the 7 full days before install —
+never estimated.
+
+**What was wrong**
+
+- The native reader counted the STOPPED that Android sends after every PAUSED as
+  a second close, measured from the start of the 7-day window. Each app switch
+  could add days of phantom use.
+- The years screen read the app's own database, which is empty on install, so
+  it could never agree with the apps screen.
+- "Time back" on Today was 5 minutes per "let it go" — an estimate, not a
+  measurement.
+- Week and the weekly report compared whole-phone time against a chosen-apps
+  budget, and a partial week against a full one.
+
+### Open — needs Geoff's call
+
+- **Strict mode and the rules in CLAUDE.md.** Rule 5 says every block has an
+  emergency unlock; rule 4 forbids blocking uninstall. AppBlock's strict mode
+  does both. Until Geoff decides otherwise, both rules stand: strict mode will
+  have no in-session off switch but keep the once-a-day emergency unlock, and
+  will never block uninstalling.
+- **Website blocking widens what the accessibility service reads.** Today the
+  browser URL bar is read only for Browser AI. Blocking any website means
+  reading the host in supported browsers whenever website blocking is on. The
+  prominent disclosure (O3a) and the Play accessibility declaration must say so
+  before this ships.

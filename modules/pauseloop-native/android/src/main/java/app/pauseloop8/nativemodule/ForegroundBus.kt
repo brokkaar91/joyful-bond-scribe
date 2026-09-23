@@ -1,0 +1,113 @@
+package app.pauseloop8.nativemodule
+
+import android.util.Log
+
+/**
+ * The single place foreground information flows through.
+ *
+ * Both detectors — the accessibility service and the polling fallback — publish
+ * here, and the Expo module subscribes. That keeps "which app is in front"
+ * answered in exactly one way, whichever path produced it, and lets the module
+ * debounce once instead of twice.
+ */
+object ForegroundBus {
+
+  const val TAG = "PauseLoop8"
+
+  /** Ignore a repeat of the same package inside this window. */
+  private const val DEBOUNCE_MS = 700L
+
+  data class Foreground(
+    val packageName: String,
+    val source: String,
+    val timestamp: Long,
+    /** True when the user selected this app; false for any other app switch. */
+    val watched: Boolean,
+  )
+  data class FeedView(val packageName: String, val view: String, val timestamp: Long)
+  data class BrowserUrl(val packageName: String, val host: String, val timestamp: Long)
+
+  private var listener: ((Foreground) -> Unit)? = null
+  private var feedListener: ((FeedView) -> Unit)? = null
+  private var urlListener: ((BrowserUrl) -> Unit)? = null
+
+  private var lastPackage: String? = null
+  private var lastAt = 0L
+
+  /**
+   * Packages the user selected. Anything else is dropped here, so a package the
+   * user never chose is not even reported to JavaScript.
+   */
+  @Volatile
+  var watchedPackages: Set<String> = emptySet()
+
+  /**
+   * The ONLY packages whose window content may be inspected, and only while the
+   * Feed filter or Browser AI module is on (CLAUDE.md rule 2). Empty by default.
+   */
+  @Volatile
+  var contentReadingPackages: Set<String> = emptySet()
+
+  /** Never reported: our own UI, the launcher, system UI, keyboards. */
+  @Volatile
+  var ignoredPackages: Set<String> = emptySet()
+
+  fun setListener(block: ((Foreground) -> Unit)?) {
+    listener = block
+  }
+
+  fun setFeedListener(block: ((FeedView) -> Unit)?) {
+    feedListener = block
+  }
+
+  fun setUrlListener(block: ((BrowserUrl) -> Unit)?) {
+    urlListener = block
+  }
+
+  fun mayReadContent(packageName: String): Boolean =
+    contentReadingPackages.contains(packageName)
+
+  /**
+   * Report that `packageName` came to the foreground. Returns true when the
+   * event was passed on, which the caller uses for logging only.
+   *
+   * EVERY app switch is reported, not only the watched ones. The TypeScript side
+   * needs to know when the user left an app in order to close its usage session
+   * and to tell the lab how long they stayed; if we dropped unwatched packages
+   * here, a session would never end. `watched` says whether this is an app the
+   * user asked us to pause, and the decision itself is made in TypeScript.
+   */
+  fun publishForeground(packageName: String, source: String, now: Long = System.currentTimeMillis()): Boolean {
+    if (packageName.isEmpty()) return false
+    if (ignoredPackages.contains(packageName)) return false
+
+    // Both detectors can see the same switch; only the first one counts.
+    if (packageName == lastPackage && now - lastAt < DEBOUNCE_MS) return false
+    lastPackage = packageName
+    lastAt = now
+
+    val target = listener
+    if (target == null) {
+      Log.d(TAG, "foreground $packageName from $source, but nothing is listening yet")
+      return false
+    }
+    target(Foreground(packageName, source, now, watchedPackages.contains(packageName)))
+    return true
+  }
+
+  fun publishFeedView(packageName: String, view: String) {
+    if (!mayReadContent(packageName)) return
+    feedListener?.invoke(FeedView(packageName, view, System.currentTimeMillis()))
+  }
+
+  fun publishBrowserUrl(packageName: String, host: String) {
+    if (!mayReadContent(packageName)) return
+    urlListener?.invoke(BrowserUrl(packageName, host, System.currentTimeMillis()))
+  }
+
+  /** Clears the debounce, so the next event is always reported. */
+  fun reset() {
+    lastPackage = null
+    lastAt = 0L
+  }
+}

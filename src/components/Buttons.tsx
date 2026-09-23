@@ -1,0 +1,180 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type PressableProps,
+  type ViewStyle,
+} from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+
+import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+
+type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
+
+/** Primary button: the 135° violet gradient, white label. */
+export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
+  const { c, t } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      style={({ pressed }) => [
+        styles.btn,
+        style,
+        { opacity: disabled ? 0.45 : pressed ? 0.88 : 1 },
+      ]}
+      {...rest}
+    >
+      <Svg style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={c.gradientFrom} />
+            <Stop offset="1" stopColor={c.gradientTo} />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" rx={radius.pill} fill="url(#btn-primary)" />
+      </Svg>
+      <Text style={[t.button, { color: c.textOnAccent }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** Secondary button: glass fill, dark label. */
+export function GlassButton({ label, style, disabled, ...rest }: Base) {
+  const { c, t } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      style={({ pressed }) => [
+        styles.btn,
+        {
+          backgroundColor: c.glass,
+          borderWidth: 1,
+          borderColor: c.glassBorder,
+          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
+        },
+        style,
+      ]}
+      {...rest}
+    >
+      <Text style={[t.button, { color: c.textPrimary }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/**
+ * Hold-to-confirm button. Used where opening should cost a deliberate moment:
+ * "Open anyway · hold 3 s" (P2), the intention confirm (P5) and the emergency
+ * unlock (P6, 5 s). Releasing early cancels; nothing is ever locked shut.
+ */
+export function HoldButton({
+  label,
+  seconds,
+  onConfirm,
+  variant = 'glass',
+  style,
+  disabled,
+}: {
+  label: string;
+  seconds: number;
+  onConfirm: () => void;
+  variant?: 'glass' | 'primary';
+  style?: ViewStyle;
+  disabled?: boolean;
+}) {
+  const { c, t } = useTheme();
+  const [held, setHeld] = useState(0);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+    setHeld(0);
+  };
+
+  useEffect(() => stop, []);
+
+  const start = () => {
+    if (disabled) return;
+    const step = 50;
+    const total = seconds * 1000;
+    let elapsed = 0;
+    timer.current = setInterval(() => {
+      elapsed += step;
+      setHeld(Math.min(1, elapsed / total));
+      if (elapsed >= total) {
+        stop();
+        onConfirm();
+      }
+    }, step);
+  };
+
+  const isPrimary = variant === 'primary';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${label}. Hold for ${seconds} seconds.`}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPressIn={start}
+      onPressOut={stop}
+      style={[
+        styles.btn,
+        {
+          overflow: 'hidden',
+          backgroundColor: isPrimary ? c.gradientFrom : c.glass,
+          borderWidth: 1,
+          borderColor: isPrimary ? 'transparent' : c.glassBorder,
+          opacity: disabled ? 0.45 : 1,
+        },
+        style,
+      ]}
+    >
+      <View
+        style={[
+          StyleSheet.absoluteFillObject,
+          { backgroundColor: c.tint, width: `${held * 100}%` },
+        ]}
+      />
+      <Text style={[t.button, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** A plain text link, used for "Skip", "Not now", "Never mind". */
+export function TextButton({ label, style, ...rest }: Base) {
+  const { c, t } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[styles.textBtn, style]}
+      {...rest}
+    >
+      <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  btn: {
+    minHeight: 56,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: space.xl,
+  },
+  textBtn: {
+    minHeight: MIN_TOUCH,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: space.base,
+  },
+});

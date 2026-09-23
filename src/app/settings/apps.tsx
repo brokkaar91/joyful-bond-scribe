@@ -1,0 +1,86 @@
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+
+import { Chip, GlassCard, SettingsScreen } from '@/components';
+import { formatMinutes } from '@/lib/format';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { useUsage } from '@/store/usage';
+import { space, useTheme } from '@/theme';
+
+/** Settings → Apps: which apps get a pause, and which get Think first. */
+export default function AppsSettings() {
+  const { c, t } = useTheme();
+  const usage = useUsage();
+
+  const groups: { label: string; category: 'scroll' | 'ai' }[] = [
+    { label: 'Pause before these', category: 'scroll' },
+    { label: 'Think first before these', category: 'ai' },
+  ];
+
+  return (
+    <SettingsScreen
+      backLabel="Settings"
+      title="Your apps"
+      subtitle="Tap an app to switch its pause on or off."
+      saveLabel="Done"
+      onSave={() => {
+        void syncNativeWatchLists();
+        router.back();
+      }}
+    >
+      {groups.map((group) => {
+        const apps = usage.apps.filter((a) => a.category === group.category);
+        if (apps.length === 0) return null;
+        return (
+          <View key={group.category} style={styles.group}>
+            <Text style={[t.label, { color: c.textMuted }]}>{group.label}</Text>
+            <GlassCard padded={false}>
+              {apps.map((app, i) => (
+                <Pressable
+                  key={app.package}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: app.selected }}
+                  accessibilityLabel={app.label}
+                  onPress={() => void usage.toggleApp(app.package)}
+                  style={[
+                    styles.row,
+                    i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
+                  ]}
+                >
+                  <View style={styles.rowText}>
+                    <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
+                    <Text style={[t.caption, { color: c.textMuted }]}>
+                      {formatMinutes(usage.today.perPackage[app.package] ?? 0)} today
+                    </Text>
+                  </View>
+                  <Chip
+                    label={app.selected ? 'On' : 'Off'}
+                    tone={app.selected ? 'tint' : 'neutral'}
+                  />
+                </Pressable>
+              ))}
+            </GlassCard>
+          </View>
+        );
+      })}
+
+      <Text style={[t.caption, { color: c.textMuted }]}>
+        Messages, calls, maps and banking are never paused, whatever you pick here.
+      </Text>
+    </SettingsScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  group: { gap: space.sm },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: space.base,
+    paddingVertical: space.md,
+    minHeight: 60,
+  },
+  rowText: { flex: 1, gap: 2 },
+});

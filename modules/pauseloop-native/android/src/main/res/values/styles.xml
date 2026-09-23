@@ -1,0 +1,12 @@
+<resources>
+  <!-- The pause draws its own background, so the window itself is transparent
+       and has no title bar or animation of its own. -->
+  <style name="PauseLoopTransparent" parent="Theme.AppCompat.NoActionBar">
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowIsTranslucent">true</item>
+    <item name="android:windowContentOverlay">@null</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:backgroundDimEnabled">false</item>
+  </style>
+</resources>
