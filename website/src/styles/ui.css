@@ -1,0 +1,112 @@
+/*
+ * Tailwind + shadcn tokens for React islands (KokonutUI, Bklit UI, Motion).
+ *
+ * One design system: every shadcn token below points at a Dawn token from
+ * theme.css (light) or at the app's night palette (src/theme/colors.ts, dark),
+ * so registry components pick up our colours, font and radii instead of
+ * shipping their own. Import this file only on pages that render islands; the
+ * existing pages do not load Tailwind at all. It expects theme.css, which the
+ * Base layout already imports.
+ */
+/* The usual `@import 'tailwindcss'`, split so utilities are NOT in a cascade
+   layer: theme.css is unlayered, and unlayered rules always beat layered ones,
+   so its global h1/h2/p rules would otherwise override classes like text-sm.
+   Unlayered, a utility class wins over an element selector on specificity. */
+@layer theme, base;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: var(--radius-md);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--glass);
+  --card-foreground: var(--text);
+  --popover: #ffffff;
+  --popover-foreground: var(--text);
+  --primary: var(--violet);
+  --primary-foreground: #ffffff;
+  --secondary: var(--glass);
+  --secondary-foreground: var(--text);
+  --muted: var(--hairline);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--tint-lilac);
+  --accent-foreground: var(--text);
+  /* Warnings are amber, never red (CLAUDE.md design system). */
+  --destructive: var(--amber);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--violet);
+
+  --chart-1: var(--violet);
+  --chart-2: var(--peach);
+  --chart-3: var(--text-secondary);
+  --chart-4: var(--amber);
+  --chart-5: #a993f5; /* the orb's outer stop */
+
+  /* Bklit UI chart surfaces (see .claude/skills/bklit-ui/rules/theming.md). */
+  --chart-background: transparent;
+  --chart-foreground: var(--text);
+  --chart-foreground-muted: var(--text-muted);
+  --chart-label: var(--text-secondary);
+  --chart-grid: var(--hairline);
+}
+
+/* The night palette from src/theme/colors.ts. The site has no dark mode yet;
+   this only applies inside an element with class="dark". */
+.dark {
+  --background: #15122a;
+  --foreground: #f4f1ff;
+  --card: rgba(255, 255, 255, 0.07);
+  --card-foreground: #f4f1ff;
+  --popover: #15122a;
+  --popover-foreground: #f4f1ff;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-foreground: #f4f1ff;
+  --muted: rgba(255, 255, 255, 0.12);
+  --muted-foreground: #9c93bc;
+  --accent: rgba(122, 92, 250, 0.1);
+  --accent-foreground: #f4f1ff;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.14);
+  --chart-3: #c3bbdf;
+  --chart-foreground: #f4f1ff;
+  --chart-foreground-muted: #9c93bc;
+  --chart-label: #c3bbdf;
+  --chart-grid: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  /* No radius entries on purpose: Tailwind's rounded-sm/md/lg/xl read
+     --radius-sm … --radius-xl, which theme.css already defines as the Dawn
+     radii (12/16/22/28 px) and which win over Tailwind's layered defaults. */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

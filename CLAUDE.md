@@ -62,6 +62,19 @@ to its file. Match these designs closely when building a screen; ask before devi
   Longer pauses = more loops (16 s, 24 s). Logo = the static 8 with a dot on top. Get this animation perfect: it is the brand.
 - Tone of voice: warm, inviting, never shaming. Nudges are invitations, not reproaches.
 
+## Web UI stack (website/ only) — full rules in docs/UI-STACK.md
+The website (`website/`, Astro + React islands) uses shadcn registries and Motion. These are DOM libraries and
+never go into the React Native app (app animation = Reanimated, app UI = `src/components`).
+When building new web UI, in this order:
+1. Check KokonutUI (`@kokonutui`) for a fitting component: premium, interactive, animated UI, hero, buttons, AI interfaces.
+2. Charts, dashboards, KPIs, data visualisation: check Bklit UI (`@bklit`) first (skill: `.claude/skills/bklit-ui`).
+3. Animation: Motion, imported only from `motion/react` (skill: `.claude/skills/motion`). Never `framer-motion`.
+   Functional, fast (150–250 ms), `<MotionConfig reducedMotion="user">`, no over-animation.
+4. Otherwise a shadcn primitive. 5. Custom components only when nothing fits.
+6. One design system: use the token classes from `website/src/styles/ui.css` (mapped to Dawn), not a component's own palette.
+7. No other external UI library without asking Geoff. Install components one at a time, never in bulk.
+Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shadcn MCP is already scoped there.
+
 ## Key formulas
 - Years projection: daily_hours × (80 − age) ÷ 16  (waking hours per day = 16).
 - Daily budget warning at 80 %, pause gets longer (2 loops = 16 s) when the budget is used up.
