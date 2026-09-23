@@ -9,7 +9,7 @@ import ShimmerText from '@/components/kokonutui/shimmer-text';
 /**
  * Dev-only smoke test for the web UI stack (docs/UI-STACK.md): one KokonutUI
  * component, one Bklit UI chart and one Motion interaction, all on the site's
- * own tokens. Rendered only by src/pages/dev/[page].astro in `astro dev`.
+ * own tokens. Rendered only by src/dev/ui-smoke.astro, which exists in `astro dev` only.
  */
 
 /** Sample numbers for the demo only — not measured data. */
