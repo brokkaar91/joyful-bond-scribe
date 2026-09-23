@@ -22,6 +22,8 @@ export type PauseInput = {
   hardBlocked?: boolean;
   /** A Deep Pause session is running and covers this app (SPEC.md §6 F3). */
   deepPauseActive?: boolean;
+  /** When today's emergency unlock for this app runs out, if one is running. */
+  unlockedUntil?: Date | null;
   now: Date;
 };
 
@@ -43,6 +45,12 @@ export function decidePause(input: PauseInput): PauseDecision {
 
   if (category === 'other') return { kind: 'none', reason: 'other-app' };
   if (!selected) return { kind: 'none', reason: 'not-selected' };
+
+  // An emergency unlock is the escape from a hard block (CLAUDE.md rule 5): for
+  // its duration the app opens without a block or a pause.
+  if (input.unlockedUntil && input.unlockedUntil.getTime() > now.getTime()) {
+    return { kind: 'none', reason: 'grace' };
+  }
 
   // A hard block or an unbreakable Deep Pause replaces the pause entirely (P6).
   if (modules.hard && input.hardBlocked) return { kind: 'hard-block', source: 'rule' };
@@ -73,4 +81,20 @@ export function decidePause(input: PauseInput): PauseDecision {
 export function graceUntil(now: Date, intentionMin?: number): Date {
   const minutes = intentionMin && intentionMin > 0 ? intentionMin : GRACE_WINDOW_MIN;
   return new Date(now.getTime() + minutes * 60_000);
+}
+
+/**
+ * How long after our pause came up a foreground event is still part of the app
+ * launch it interrupted, rather than the user leaving the pause.
+ */
+export const PAUSE_SETTLE_MS = 2000;
+
+/**
+ * Our own package is never reported, so any foreground event that arrives while
+ * a pause is showing means the user went somewhere else (home, recents, a
+ * notification) without choosing. Without this, that pause would count as
+ * "still on screen" forever and no app would ever be paused again.
+ */
+export function isPauseAbandoned(shownAt: number | null, eventAt: number): boolean {
+  return shownAt !== null && eventAt - shownAt > PAUSE_SETTLE_MS;
 }

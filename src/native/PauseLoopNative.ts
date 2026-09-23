@@ -79,6 +79,7 @@ type NativeModuleShape = {
   showPause(packageName: string, route: string): Promise<boolean>;
   goHome(): Promise<void>;
   closePause(): Promise<void>;
+  consumePendingPause(): Promise<string | null>;
   setWatchedPackages(packages: string[]): Promise<void>;
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
@@ -174,8 +175,19 @@ export const PauseLoopNative = {
   async goHome(): Promise<void> {
     await native?.goHome();
   },
+  /**
+   * Close the pause and step out of the way, back to the app the user chose to
+   * open. It is still open behind us: we never close another app.
+   */
   async closePause(): Promise<void> {
     await native?.closePause();
+  },
+  /**
+   * The watched app that was opened while this JavaScript was not running, if
+   * any. The native side brought our UI up for it; we decide what it gets.
+   */
+  async consumePendingPause(): Promise<string | null> {
+    return (await native?.consumePendingPause()) ?? null;
   },
   /** The packages the service should react to at all. */
   async setWatchedPackages(packages: string[]): Promise<void> {

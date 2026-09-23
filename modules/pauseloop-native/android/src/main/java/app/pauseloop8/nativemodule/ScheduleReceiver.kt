@@ -22,6 +22,7 @@ class ScheduleReceiver : BroadcastReceiver() {
     ForegroundBus.reset()
 
     if (action == Scheduler.ACTION_DEEP_PAUSE_START && context != null) {
+      ForegroundBus.attach(context)
       // Re-evaluate the app in front right now, so a Deep Pause that begins
       // while the user is already scrolling takes effect immediately.
       val current = UsageReader(context).currentForegroundPackage()

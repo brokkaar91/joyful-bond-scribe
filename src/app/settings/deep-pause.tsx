@@ -11,6 +11,7 @@ import {
   Toggle,
 } from '@/components';
 import { getDb } from '@/db';
+import { currentDeepPauseSession, listDeepPauseSchedules } from '@/db/repositories';
 import {
   DEEP_PAUSE_DURATIONS_MIN,
   isSessionActive,
@@ -41,52 +42,12 @@ export default function DeepPauseSettings() {
   }, []);
 
   async function loadState() {
-    const db = getDb();
-    const rows = await db.getAllAsync<{
-      id: string;
-      label: string;
-      days: string;
-      from_hour: number;
-      to_hour: number;
-      packages: string;
-      unbreakable: number;
-      enabled: number;
-    }>('SELECT * FROM deep_pause_schedules');
-    setSchedules(
-      rows.map((r) => ({
-        id: r.id,
-        label: r.label,
-        days: JSON.parse(r.days) as number[],
-        fromHour: r.from_hour,
-        toHour: r.to_hour,
-        packages: JSON.parse(r.packages) as string[],
-        unbreakable: r.unbreakable === 1,
-        enabled: r.enabled === 1,
-      })),
-    );
-
-    const active = await db.getFirstAsync<{
-      id: string;
-      label: string;
-      started_at: number;
-      ends_at: number;
-      packages: string;
-      unbreakable: number;
-    }>('SELECT * FROM deep_pause_sessions WHERE ends_at > ? ORDER BY ends_at DESC LIMIT 1', [
-      Date.now(),
+    const [nextSchedules, active] = await Promise.all([
+      listDeepPauseSchedules(),
+      currentDeepPauseSession(),
     ]);
-    setSession(
-      active
-        ? {
-            id: active.id,
-            label: active.label,
-            startedAt: active.started_at,
-            endsAt: active.ends_at,
-            packages: JSON.parse(active.packages) as string[],
-            unbreakable: active.unbreakable === 1,
-          }
-        : null,
-    );
+    setSchedules(nextSchedules);
+    setSession(active);
   }
 
   async function start() {

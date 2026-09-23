@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 
 import { Figure8Mark, GlassButton, PrimaryButton, ScreenBackground } from '@/components';
 import { knownLabel } from '@/data/apps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { allowFeedFor, leavePause } from '@/services/foregroundWatcher';
 import { space, useTheme } from '@/theme';
 
 const VIEW_LABELS: Record<string, string> = {
@@ -30,16 +29,18 @@ export default function FeedBlockedScreen() {
   const appLabel = params.package ? (knownLabel(params.package) ?? 'this app') : 'this app';
   const viewLabel = VIEW_LABELS[params.view ?? ''] ?? 'that feed';
 
-  // Send the user back out of the feed as soon as the overlay is up.
+  // Send the user back out of the feed shortly after the overlay is up. It goes
+  // through leavePause, like the buttons, so the overlay does not stay behind
+  // and the next pause is not blocked by it.
   useEffect(() => {
-    const id = setTimeout(() => void PauseLoopNative.goHome(), 2500);
+    const id = setTimeout(() => void leavePause('home'), 2500);
     return () => clearTimeout(id);
   }, []);
 
-  async function close() {
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+  async function carryOn() {
+    // Otherwise the next content change on the same feed shows this again.
+    if (params.package) allowFeedFor(params.package);
+    await leavePause('app');
   }
 
   return (
@@ -53,8 +54,8 @@ export default function FeedBlockedScreen() {
           The rest of {appLabel} still works — messages, search and profiles. You can change this in
           Settings → Feed filter.
         </Text>
-        <PrimaryButton label="Back to home" onPress={() => void PauseLoopNative.goHome()} />
-        <GlassButton label="Let me carry on" onPress={() => void close()} />
+        <PrimaryButton label="Back to home" onPress={() => void leavePause('home')} />
+        <GlassButton label="Let me carry on" onPress={() => void carryOn()} />
       </View>
     </ScreenBackground>
   );

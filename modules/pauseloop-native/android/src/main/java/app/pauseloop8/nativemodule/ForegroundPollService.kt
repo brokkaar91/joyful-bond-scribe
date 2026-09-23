@@ -59,6 +59,7 @@ class ForegroundPollService : Service() {
   override fun onCreate() {
     super.onCreate()
     reader = UsageReader(this)
+    ForegroundBus.attach(this)
     createChannel()
   }
 
@@ -79,14 +80,18 @@ class ForegroundPollService : Service() {
     var lastSeen: String? = null
     while (scope?.isActive == true) {
       try {
-        // While the fast path is alive there is nothing for us to do; we stay
-        // running so a service that dies mid-session is covered immediately.
-        if (!PauseLoopAccessibilityService.isRunning) {
-          val current = reader.currentForegroundPackage()
-          if (current != null && current != lastSeen) {
-            lastSeen = current
-            ForegroundBus.publishForeground(current, "usage-stats")
-          }
+        // While the fast path is alive there is nothing for us to do, and an
+        // idle service would only keep its notification up. The accessibility
+        // service starts us again if it is switched off.
+        if (PauseLoopAccessibilityService.isRunning) {
+          Log.i(ForegroundBus.TAG, "Accessibility service is running; poll service no longer needed")
+          stopSelf()
+          return
+        }
+        val current = reader.currentForegroundPackage()
+        if (current != null && current != lastSeen) {
+          lastSeen = current
+          ForegroundBus.publishForeground(current, "usage-stats")
         }
       } catch (t: Throwable) {
         Log.w(ForegroundBus.TAG, "poll failed: ${t.message}")

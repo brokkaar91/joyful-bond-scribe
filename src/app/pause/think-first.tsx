@@ -5,8 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppChip, FactCard, GlassCard, ScreenBackground, TextButton } from '@/components';
 import { ordinal } from '@/lib/format';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { radius, space, useTheme } from '@/theme';
 
@@ -26,9 +25,7 @@ export default function ThinkFirstScreen() {
   const open = useCallback(
     async (need?: string) => {
       await resolve('opened', need ? { alternative: need } : undefined);
-      pauseScreenClosed();
-      await PauseLoopNative.closePause();
-      router.dismissAll();
+      await leavePause('app');
     },
     [resolve],
   );
@@ -37,9 +34,7 @@ export default function ThinkFirstScreen() {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       void (async () => {
         await resolve('let-go');
-        pauseScreenClosed();
-        await PauseLoopNative.goHome();
-        router.dismissAll();
+        await leavePause('home');
       })();
       return true;
     });

@@ -1,16 +1,22 @@
 import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
-import { activeRule } from '@/lib/hardBlock';
+import { GRACE_WINDOW_MIN } from '@/config/constants';
+import { EMERGENCY_UNLOCK_MIN, activeRule } from '@/lib/hardBlock';
 import { activePackages } from '@/lib/deepPause';
-import { decidePause } from '@/lib/pauseDecision';
+import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
+import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import {
+  currentDeepPauseSession,
   emergencyUnlocksToday,
   getApp,
   getBudget,
+  getSetting,
   listApps,
+  listDeepPauseSchedules,
   listHardBlockRules,
   loadLabArms,
+  recordEmergencyUnlock,
   saveLabArms,
   updatePauseOutcome,
 } from '@/db/repositories';
@@ -41,36 +47,74 @@ let current: Current = null;
 let lastHandledAt = 0;
 let lastHandledPackage = '';
 let subscriptions: { remove: () => void }[] = [];
-/** Set while a pause we opened is still on screen. */
-let pauseOnScreen = false;
+/** When a pause or overlay we opened came up; null while none is on screen. */
+let pauseShownAt: number | null = null;
+/**
+ * Set from the moment we start deciding until the pause is up. Deciding reads
+ * the database, so without this two quick events could open two pauses.
+ */
+let pausePending = false;
+/** Browser AI: when each browser was last handled, since its URL repeats. */
+const lastBrowserAt: Record<string, number> = {};
+/** Feed filter: the surfaces switched on, and per app the overlay state. */
+let feedEnabled: FeedFilterEnabled = {};
+const feedShownAt: Record<string, number> = {};
+const feedGraceUntil: Record<string, number> = {};
+
+function busy(): boolean {
+  return pausePending || pauseShownAt !== null;
+}
 
 export async function startForegroundWatcher(): Promise<void> {
-  stopForegroundWatcher();
+  // Only drop our own subscriptions. Stopping the native side here would take
+  // the fallback detector (and its notification) down and up on every restart.
+  removeSubscriptions();
 
   await syncNativeWatchLists();
   await PauseLoopNative.start();
 
-  const foreground = PauseLoopNative.onForeground(handleForeground);
+  const foreground = PauseLoopNative.onForeground((e) => void handleForeground(e));
   if (foreground) subscriptions.push(foreground);
 
-  const feed = PauseLoopNative.onFeedView((e) => {
-    if (!useSettings.getState().isModuleOn('feed')) return;
-    router.push({ pathname: '/pause/feed-blocked', params: { package: e.packageName, view: e.view } });
-  });
+  const feed = PauseLoopNative.onFeedView((e) => void handleFeedView(e.packageName, e.view));
   if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
     if (!useSettings.getState().isModuleOn('browserAi')) return;
     if (!AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`))) return;
+    // The URL bar is read on every content change; one question per visit.
+    const last = lastBrowserAt[e.packageName] ?? 0;
+    if (busy() || e.timestamp - last < DEBOUNCE_MS) return;
+    lastBrowserAt[e.packageName] = e.timestamp;
     // A browser tab on an AI site gets the same Think first question as the app.
-    void beginPause(e.packageName, 'ai');
+    void beginPause(e.packageName, 'ai', undefined, { fromBrowser: true });
   });
   if (browser) subscriptions.push(browser);
+
+  // A watched app was opened while this JavaScript was not running (after a
+  // reboot, or once Android had closed the app). The native side brought the
+  // app up for it and left the package here for us to decide on.
+  const pending = await PauseLoopNative.consumePendingPause();
+  if (pending) {
+    await handleForeground({
+      packageName: pending,
+      source: 'accessibility',
+      timestamp: Date.now(),
+      watched: true,
+    });
+    // Nothing to show after all (a grace window, a module switched off): step
+    // back out of the way to the app the user opened.
+    if (!busy()) await PauseLoopNative.closePause();
+  }
+}
+
+function removeSubscriptions(): void {
+  subscriptions.forEach((s) => s.remove());
+  subscriptions = [];
 }
 
 export function stopForegroundWatcher(): void {
-  subscriptions.forEach((s) => s.remove());
-  subscriptions = [];
+  removeSubscriptions();
   void PauseLoopNative.stop();
 }
 
@@ -86,9 +130,12 @@ export async function syncNativeWatchLists(): Promise<void> {
   const watched = apps.filter((a) => a.selected).map((a) => a.package);
   await PauseLoopNative.setWatchedPackages(watched);
 
+  // Only the apps with a surface switched on in Settings → Feed filter have
+  // their screen read; every other app is never looked into.
+  feedEnabled = await getSetting<FeedFilterEnabled>('feedFilter', {});
   const contentPackages: string[] = [];
   if (settings.isModuleOn('feed')) {
-    contentPackages.push(...apps.filter((a) => a.selected && a.category === 'scroll').map((a) => a.package));
+    contentPackages.push(...filteredPackages(feedEnabled));
   }
   if (settings.isModuleOn('browserAi')) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
@@ -99,6 +146,11 @@ export async function syncNativeWatchLists(): Promise<void> {
 
 async function handleForeground(event: ForegroundEvent): Promise<void> {
   const { packageName } = event;
+
+  // Our own app is never reported, so an app switch while our pause is up means
+  // the user left it without choosing. Forget that pause, or no app would ever
+  // be paused again.
+  if (isPauseAbandoned(pauseShownAt, event.timestamp)) abandonPause();
 
   // Close the books on whatever was open before.
   if (current && current.packageName !== packageName) {
@@ -118,7 +170,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   }
 
   // Our own pause coming to the front is not a new app to react to.
-  if (pauseOnScreen) return;
+  if (busy()) return;
 
   const now = event.timestamp;
   if (packageName === lastHandledPackage && now - lastHandledAt < DEBOUNCE_MS) return;
@@ -139,16 +191,34 @@ async function beginPause(
   packageName: string,
   category: 'scroll' | 'ai',
   label?: string,
+  opts: { fromBrowser?: boolean } = {},
+): Promise<void> {
+  if (busy()) return;
+  pausePending = true;
+  try {
+    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false);
+  } finally {
+    pausePending = false;
+  }
+}
+
+async function decideAndShow(
+  packageName: string,
+  category: 'scroll' | 'ai',
+  label: string | undefined,
+  fromBrowser: boolean,
 ): Promise<void> {
   const settings = useSettings.getState();
   const pause = usePause.getState();
 
   const app = await getApp(packageName);
-  const [todayUsage, apps, budgetMin, rules] = await Promise.all([
+  const [todayUsage, apps, budgetMin, rules, session, schedules] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
     listHardBlockRules(),
+    currentDeepPauseSession(),
+    listDeepPauseSchedules(),
   ]);
   // The budget counts Android's own screen time for the chosen apps today.
   const usedMin = sumPackages(
@@ -157,7 +227,7 @@ async function beginPause(
   );
 
   const now = new Date();
-  const deep = activePackages(null, [], now);
+  const deep = activePackages(session, schedules, now);
   const deepCoversThis = deep.packages.has(packageName) && deep.unbreakable;
 
   const hardRule = settings.isModuleOn('hard')
@@ -174,8 +244,9 @@ async function beginPause(
   const decision = decidePause({
     packageName,
     category,
-    // A browser on an AI site has no `apps` row of its own.
-    selected: app?.selected ?? category === 'ai',
+    // A browser on an AI site is paused because Browser AI is on, whether or
+    // not the browser itself is one of the chosen apps.
+    selected: fromBrowser || (app?.selected ?? false),
     modules: {
       scroll: settings.isModuleOn('scroll'),
       ai: settings.isModuleOn('ai'),
@@ -187,6 +258,7 @@ async function beginPause(
     budget: budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
     graceUntil: pause.graceUntilFor(packageName),
+    unlockedUntil: pause.unlockedUntilFor(packageName),
     hardBlocked: hardRule !== null,
     deepPauseActive: deepCoversThis,
     now,
@@ -195,11 +267,13 @@ async function beginPause(
   if (decision.kind === 'none') return;
 
   if (decision.kind === 'hard-block') {
-    pauseOnScreen = true;
     const unlocksLeft = 1 - (await emergencyUnlocksToday(now));
     // Bring our own UI forward first; routing alone would leave the user looking
     // at the app they just opened.
-    await PauseLoopNative.showPause(packageName, 'hard-block');
+    if (!(await PauseLoopNative.showPause(packageName, 'hard-block')) && PauseLoopNative.available) {
+      return;
+    }
+    pauseShownAt = Date.now();
     router.push({
       pathname: '/pause/hard-block',
       params: {
@@ -223,16 +297,66 @@ async function beginPause(
     isNight,
   });
 
-  pauseOnScreen = true;
   const route = decision.kind === 'think-first' ? 'think-first' : 'pause';
   const brought = await PauseLoopNative.showPause(packageName, route);
   if (!brought && PauseLoopNative.available) {
     // We cannot show anything, so do not leave a half-finished pause recorded.
-    pauseOnScreen = false;
     await pause.resolve('opened');
     return;
   }
+  pauseShownAt = Date.now();
   router.push(decision.kind === 'think-first' ? '/pause/think-first' : '/pause/pause');
+}
+
+/**
+ * F1 — an endless surface the user switched off came on screen. Show the
+ * friendly overlay once per visit, over the app, and only for the surfaces the
+ * user chose in Settings → Feed filter.
+ */
+async function handleFeedView(packageName: string, view: string): Promise<void> {
+  if (!useSettings.getState().isModuleOn('feed')) return;
+  const now = Date.now();
+  // A feed on screen while our overlay is up means the user left the overlay.
+  if (isPauseAbandoned(pauseShownAt, now)) abandonPause();
+  if (
+    !shouldBlockFeed({
+      enabled: feedEnabled,
+      packageName,
+      view,
+      graceUntil: feedGraceUntil[packageName] ?? null,
+      lastShownAt: feedShownAt[packageName] ?? null,
+      busy: busy(),
+      now,
+    })
+  ) {
+    return;
+  }
+  feedShownAt[packageName] = now;
+  pausePending = true;
+  try {
+    const brought = await PauseLoopNative.showPause(packageName, 'feed-blocked');
+    if (!brought && PauseLoopNative.available) return;
+    pauseShownAt = Date.now();
+    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view } });
+  } finally {
+    pausePending = false;
+  }
+}
+
+/** "Let me carry on" on the Feed filter overlay: no overlay for a while. */
+export function allowFeedFor(packageName: string): void {
+  feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
+}
+
+/**
+ * The emergency unlock on a hard block (SPEC.md §7): recorded against today's
+ * allowance, and the app stays open for EMERGENCY_UNLOCK_MIN minutes.
+ */
+export async function emergencyUnlock(packageName: string): Promise<void> {
+  await recordEmergencyUnlock();
+  usePause
+    .getState()
+    .grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
 }
 
 async function openCountForToday(packageName: string): Promise<number> {
@@ -268,6 +392,37 @@ async function closeCurrent(at: Date): Promise<void> {
 
 /** The pause screens call this when they close, so detection resumes. */
 export function pauseScreenClosed(): void {
-  pauseOnScreen = false;
+  pauseShownAt = null;
   lastHandledAt = Date.now();
+}
+
+/**
+ * Close whatever pause screen is up and hand the phone back: 'home' for "Let it
+ * go", 'app' for every way of opening the app anyway.
+ *
+ * `router.dismissAll()` is not enough here: the pause screens are a stack of
+ * their own, and from a later step (need → alternative, the think timer) it
+ * only goes back to the first pause screen, which then stays behind, empty,
+ * for the next time the user opens PauseLoop8.
+ */
+export async function leavePause(to: 'home' | 'app'): Promise<void> {
+  pauseScreenClosed();
+  if (to === 'home') await PauseLoopNative.goHome();
+  else await PauseLoopNative.closePause();
+  closePauseRoutes();
+}
+
+function closePauseRoutes(): void {
+  try {
+    router.dismissTo(useSettings.getState().onboardingDone ? '/(tabs)/today' : '/');
+  } catch {
+    // Navigation not mounted yet: there is no pause screen to close either.
+  }
+}
+
+/** The user walked away from a pause without choosing. Nothing is recorded. */
+function abandonPause(): void {
+  pauseShownAt = null;
+  usePause.getState().clear();
+  closePauseRoutes();
 }

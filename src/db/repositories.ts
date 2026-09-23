@@ -1,5 +1,6 @@
 import { dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
+import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
 import type { HardBlockFirmness, HardBlockRule, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
@@ -374,4 +375,53 @@ function safeParseArray(raw: string): string[] {
   } catch {
     return [];
   }
+}
+
+/* ----------------------------------------------------------- deep pause */
+
+export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
+  const rows = await getDb().getAllAsync<{
+    id: string;
+    label: string;
+    days: string;
+    from_hour: number;
+    to_hour: number;
+    packages: string;
+    unbreakable: number;
+    enabled: number;
+  }>('SELECT * FROM deep_pause_schedules');
+  return rows.map((r) => ({
+    id: r.id,
+    label: r.label,
+    days: JSON.parse(r.days) as number[],
+    fromHour: r.from_hour,
+    toHour: r.to_hour,
+    packages: JSON.parse(r.packages) as string[],
+    unbreakable: r.unbreakable === 1,
+    enabled: r.enabled === 1,
+  }));
+}
+
+/** The session that is running now or still to end, if any. */
+export async function currentDeepPauseSession(now = new Date()): Promise<DeepPauseSession | null> {
+  const row = await getDb().getFirstAsync<{
+    id: string;
+    label: string;
+    started_at: number;
+    ends_at: number;
+    packages: string;
+    unbreakable: number;
+  }>('SELECT * FROM deep_pause_sessions WHERE ends_at > ? ORDER BY ends_at DESC LIMIT 1', [
+    now.getTime(),
+  ]);
+  return row
+    ? {
+        id: row.id,
+        label: row.label,
+        startedAt: row.started_at,
+        endsAt: row.ends_at,
+        packages: JSON.parse(row.packages) as string[],
+        unbreakable: row.unbreakable === 1,
+      }
+    : null;
 }

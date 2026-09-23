@@ -11,8 +11,7 @@ import {
   TextButton,
 } from '@/components';
 import { scheduleIntentionCheck } from '@/services/notifications';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { space, useTheme } from '@/theme';
 
@@ -35,9 +34,7 @@ export default function IntentionScreen() {
   async function confirm() {
     await resolve('intention', { intentionMin: minutes });
     await scheduleIntentionCheck(active?.appLabel ?? 'that app', minutes);
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+    await leavePause('app');
   }
 
   return (

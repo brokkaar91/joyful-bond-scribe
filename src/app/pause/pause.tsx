@@ -18,8 +18,7 @@ import {
 import { FIG8_HEIGHT, FIG8_WIDTH, LOOP_MS } from '@/config/constants';
 import { formatClock, ordinal } from '@/lib/format';
 import { loopPillLabel } from '@/lib/firmness';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -79,27 +78,21 @@ export default function PauseScreen() {
 
   const letItGo = useCallback(async () => {
     await resolve('let-go');
-    pauseScreenClosed();
-    await PauseLoopNative.goHome();
-    router.dismissAll();
+    await leavePause('home');
   }, [resolve]);
 
   const openAnyway = useCallback(async () => {
     await resolve('opened');
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+    await leavePause('app');
   }, [resolve]);
 
   const askNeed = useCallback(() => {
     router.push('/pause/need');
   }, []);
 
-  if (!active) {
-    // The store was cleared under us (a stale screen after a restart).
-    pauseScreenClosed();
-    return null;
-  }
+  // Only for the moment between the choice being recorded and the screen
+  // closing (see leavePause).
+  if (!active) return null;
 
   const overBudget = active.overBudget;
   const headline = isNight

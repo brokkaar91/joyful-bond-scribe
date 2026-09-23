@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
@@ -12,6 +12,10 @@ import { space, useTheme } from '@/theme';
 export default function AppsSettings() {
   const { c, t } = useTheme();
   const usage = useUsage();
+
+  // Toggles save as they are tapped, so leaving by Back must update the
+  // detector too, not only the Done button.
+  useEffect(() => () => void syncNativeWatchLists(), []);
 
   const groups: { label: string; category: 'scroll' | 'ai' }[] = [
     { label: 'Pause before these', category: 'scroll' },

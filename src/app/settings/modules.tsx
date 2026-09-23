@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
@@ -19,6 +19,10 @@ import { space, useTheme } from '@/theme';
 export default function Modules() {
   const { c, t } = useTheme();
   const settings = useSettings();
+
+  // Toggles save as they are tapped, so leaving by Back must update the
+  // detector too, not only the Done button.
+  useEffect(() => () => void syncNativeWatchLists(), []);
 
   // Only modules this build actually ships.
   const visible = MODULE_ORDER.filter((key) => FEATURES[key]);

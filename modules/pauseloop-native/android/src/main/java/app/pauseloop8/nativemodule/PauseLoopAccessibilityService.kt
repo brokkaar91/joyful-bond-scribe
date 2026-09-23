@@ -23,6 +23,12 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     var isRunning: Boolean = false
       private set
 
+    /**
+     * Content changes arrive many times a second while a feed scrolls; the
+     * screen is looked at no more often than this.
+     */
+    private const val INSPECT_INTERVAL_MS = 500L
+
     /** Window classes that are never "the user opened an app". */
     private val NON_WINDOW_CLASSES = listOf(
       "Toast",
@@ -32,11 +38,21 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     )
   }
 
+  private var lastInspectAt = 0L
+
   override fun onServiceConnected() {
     super.onServiceConnected()
     isRunning = true
+    ForegroundBus.attach(this)
     ForegroundBus.reset()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
+    // The fast path is up, so the fallback (and its notification) can go. After
+    // a reboot the boot receiver often starts it before this service connects.
+    try {
+      ForegroundPollService.stop(this)
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not stop poll service: ${t.message}")
+    }
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -57,6 +73,9 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         // Content events are frequent and only ever useful for the two modules
         // that need them, so everything else leaves immediately.
         if (!ForegroundBus.mayReadContent(packageName)) return
+        val now = System.currentTimeMillis()
+        if (now - lastInspectAt < INSPECT_INTERVAL_MS) return
+        lastInspectAt = now
         inspectContent(packageName)
       }
 
@@ -114,6 +133,14 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   override fun onUnbind(intent: android.content.Intent?): Boolean {
     isRunning = false
     Log.i(ForegroundBus.TAG, "Accessibility service unbound")
+    // Switched off (by the user, an update or the OEM): hand over to the
+    // fallback right away (CLAUDE.md rule 3). Android may refuse to start a
+    // foreground service from here; the app then starts it on its next launch.
+    try {
+      if (PermissionStatus(this).read().usageStats) ForegroundPollService.start(this)
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not start poll service: ${t.message}")
+    }
     return super.onUnbind(intent)
   }
 

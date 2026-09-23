@@ -110,6 +110,8 @@ export function scheduleRuleChange(
 /** One emergency unlock a day, held for 5 seconds (SPEC.md §7). */
 export const EMERGENCY_UNLOCK_HOLD_SEC = 5;
 export const EMERGENCY_UNLOCKS_PER_DAY = 1;
+/** How long an emergency unlock keeps the app open before the block returns. */
+export const EMERGENCY_UNLOCK_MIN = 15;
 
 export function canEmergencyUnlock(usedToday: number): boolean {
   return usedToday < EMERGENCY_UNLOCKS_PER_DAY;

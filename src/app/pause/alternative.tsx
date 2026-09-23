@@ -13,8 +13,7 @@ import {
   TextButton,
 } from '@/components';
 import { NEEDS, goalByKey, type NeedKey } from '@/data/goals';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { space, useTheme } from '@/theme';
 
@@ -44,16 +43,12 @@ export default function AlternativeScreen() {
 
   async function doIt() {
     await resolve('alternative', { need, ...(alternative ? { alternative: alternative.mini } : {}) });
-    pauseScreenClosed();
-    await PauseLoopNative.goHome();
-    router.dismissAll();
+    await leavePause('home');
   }
 
   async function openAnyway() {
     await resolve('opened', { need });
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+    await leavePause('app');
   }
 
   return (

@@ -40,6 +40,8 @@ export type PauseState = {
   active: ActivePause | null;
   /** Per package: when the grace window ends. Kept in memory, not on disk. */
   grace: Record<string, number>;
+  /** Per package: when an emergency unlock from a hard block runs out. */
+  unlocked: Record<string, number>;
 
   begin: (params: {
     packageName: string;
@@ -57,6 +59,8 @@ export type PauseState = {
   ) => Promise<void>;
 
   graceUntilFor: (packageName: string) => Date | null;
+  grantUnlock: (packageName: string, until: Date) => void;
+  unlockedUntilFor: (packageName: string) => Date | null;
   suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
   clear: () => void;
 };
@@ -64,6 +68,7 @@ export type PauseState = {
 export const usePause = create<PauseState>((set, get) => ({
   active: null,
   grace: {},
+  unlocked: {},
 
   async begin({ packageName, appLabel, category, shape, overBudget, isNight }) {
     const settings = useSettings.getState();
@@ -150,6 +155,15 @@ export const usePause = create<PauseState>((set, get) => ({
 
   graceUntilFor(packageName) {
     const until = get().grace[packageName];
+    return until ? new Date(until) : null;
+  },
+
+  grantUnlock(packageName, until) {
+    set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+  },
+
+  unlockedUntilFor(packageName) {
+    const until = get().unlocked[packageName];
     return until ? new Date(until) : null;
   },
 

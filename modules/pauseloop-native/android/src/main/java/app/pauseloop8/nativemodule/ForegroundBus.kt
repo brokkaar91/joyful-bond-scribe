@@ -1,5 +1,6 @@
 package app.pauseloop8.nativemodule
 
+import android.content.Context
 import android.util.Log
 
 /**
@@ -16,6 +17,15 @@ object ForegroundBus {
 
   /** Ignore a repeat of the same package inside this window. */
   private const val DEBOUNCE_MS = 700L
+
+  private const val PREFS = "pauseloop_native"
+  private const val KEY_WATCHED = "watched_packages"
+
+  /** Without JavaScript, bring the app up at most this often for one package. */
+  private const val FALLBACK_REPEAT_MS = 10_000L
+
+  /** A pending pause older than this is stale: the user has long moved on. */
+  private const val PENDING_TTL_MS = 60_000L
 
   data class Foreground(
     val packageName: String,
@@ -34,6 +44,15 @@ object ForegroundBus {
   private var lastPackage: String? = null
   private var lastAt = 0L
 
+  @Volatile
+  private var appContext: Context? = null
+
+  @Volatile
+  private var pendingPackage: String? = null
+  private var pendingAt = 0L
+  private var lastFallbackPackage: String? = null
+  private var lastFallbackAt = 0L
+
   /**
    * Packages the user selected. Anything else is dropped here, so a package the
    * user never chose is not even reported to JavaScript.
@@ -51,6 +70,44 @@ object ForegroundBus {
   /** Never reported: our own UI, the launcher, system UI, keyboards. */
   @Volatile
   var ignoredPackages: Set<String> = emptySet()
+
+  /**
+   * Called by everything that can run without the app's JavaScript: the
+   * accessibility service, the poll service, the receivers and the module. It
+   * gives the bus a context for the no-JavaScript path below, and restores the
+   * watched packages, which would otherwise be empty after a reboot.
+   */
+  fun attach(context: Context) {
+    if (appContext != null) return
+    val app = context.applicationContext
+    appContext = app
+    if (watchedPackages.isEmpty()) {
+      watchedPackages = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getStringSet(KEY_WATCHED, null)
+        ?.toSet()
+        ?: emptySet()
+    }
+  }
+
+  /** Set, and keep on disk, the packages the user selected. */
+  fun saveWatchedPackages(context: Context, packages: Set<String>) {
+    watchedPackages = packages
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_WATCHED, HashSet(packages))
+      .apply()
+  }
+
+  /**
+   * The watched package that was opened while nothing was listening, if it is
+   * recent. JavaScript asks for it once it has started, and decides what the
+   * user gets; asking clears it.
+   */
+  fun consumePendingPause(now: Long = System.currentTimeMillis()): String? {
+    val pkg = pendingPackage ?: return null
+    pendingPackage = null
+    return if (now - pendingAt <= PENDING_TTL_MS) pkg else null
+  }
 
   fun setListener(block: ((Foreground) -> Unit)?) {
     listener = block
@@ -88,7 +145,11 @@ object ForegroundBus {
 
     val target = listener
     if (target == null) {
-      Log.d(TAG, "foreground $packageName from $source, but nothing is listening yet")
+      if (watchedPackages.contains(packageName)) {
+        showWithoutListener(packageName, now)
+      } else {
+        Log.d(TAG, "foreground $packageName from $source, but nothing is listening yet")
+      }
       return false
     }
     target(Foreground(packageName, source, now, watchedPackages.contains(packageName)))
@@ -103,6 +164,28 @@ object ForegroundBus {
   fun publishBrowserUrl(packageName: String, host: String) {
     if (!mayReadContent(packageName)) return
     urlListener?.invoke(BrowserUrl(packageName, host, System.currentTimeMillis()))
+  }
+
+  /**
+   * A watched app came to the front while the app's JavaScript is not running:
+   * after a reboot, or once Android closed the app to free memory. The
+   * accessibility service still runs then, but nobody is listening, and without
+   * this no pause would appear until the user opened PauseLoop8 themselves.
+   * Bring the app up and leave the package for JavaScript to decide on.
+   */
+  private fun showWithoutListener(packageName: String, now: Long) {
+    val ctx = appContext ?: return
+    if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
+    lastFallbackPackage = packageName
+    lastFallbackAt = now
+    pendingPackage = packageName
+    pendingAt = now
+    Log.i(TAG, "foreground $packageName with nothing listening; starting the app for it")
+    try {
+      PauseActivity.show(ctx, packageName, "pending")
+    } catch (t: Throwable) {
+      Log.w(TAG, "Could not start the app for $packageName: ${t.message}")
+    }
   }
 
   /** Clears the debounce, so the next event is always reported. */

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -12,11 +12,10 @@ import {
   PrimaryButton,
   ScreenBackground,
 } from '@/components';
-import { listGoals, listHardBlockRules, recordEmergencyUnlock } from '@/db/repositories';
+import { listGoals, listHardBlockRules } from '@/db/repositories';
 import { EMERGENCY_UNLOCK_HOLD_SEC, opensAgainAt, type HardBlockRule } from '@/lib/hardBlock';
 import { formatClock, formatDuration } from '@/lib/format';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { emergencyUnlock, leavePause } from '@/services/foregroundWatcher';
 import { space, useTheme } from '@/theme';
 
 /**
@@ -30,6 +29,7 @@ export default function HardBlockScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{
+    package?: string;
     label?: string;
     source?: string;
     rule?: string;
@@ -61,16 +61,14 @@ export default function HardBlockScreen() {
   const remaining = opensAt ? Math.max(0, opensAt.getTime() - Date.now()) : 0;
 
   async function done() {
-    pauseScreenClosed();
-    await PauseLoopNative.goHome();
-    router.dismissAll();
+    await leavePause('home');
   }
 
   async function unlock() {
-    await recordEmergencyUnlock();
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+    // Without an unlock window the app would be blocked again the moment it
+    // came back to the front.
+    if (params.package) await emergencyUnlock(params.package);
+    await leavePause('app');
   }
 
   const reason =

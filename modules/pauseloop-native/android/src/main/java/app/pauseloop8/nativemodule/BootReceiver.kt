@@ -23,10 +23,12 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     Log.i(ForegroundBus.TAG, "Restarting detection after $action")
+    ForegroundBus.attach(ctx)
     try {
-      // Only start the fallback when it is actually needed; if the accessibility
-      // service comes back we do not want a second detector polling forever.
-      if (!PauseLoopAccessibilityService.isRunning) {
+      // Only start the fallback when it is needed and can work: without usage
+      // access it would poll nothing and just show a notification. If the
+      // accessibility service connects later, it stops the fallback again.
+      if (!PauseLoopAccessibilityService.isRunning && PermissionStatus(ctx).read().usageStats) {
         ForegroundPollService.start(ctx)
       }
     } catch (t: Throwable) {

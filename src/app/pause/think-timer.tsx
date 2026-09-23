@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -12,8 +11,7 @@ import {
   ScreenBackground,
 } from '@/components';
 import { THINK_TIMER_SEC } from '@/config/constants';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { space, useTheme } from '@/theme';
 
@@ -39,16 +37,12 @@ export default function ThinkTimerScreen() {
 
   async function solvedIt() {
     await resolve('let-go', { alternative: 'thought-first' });
-    pauseScreenClosed();
-    await PauseLoopNative.goHome();
-    router.dismissAll();
+    await leavePause('home');
   }
 
   async function openAnyway() {
     await resolve('opened', { alternative: 'thought-first' });
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+    await leavePause('app');
   }
 
   const mins = Math.floor(left / 60);
