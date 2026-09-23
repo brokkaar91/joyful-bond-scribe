@@ -5,6 +5,34 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-23 — Visual direction: Aurora Glass
+
+Geoff chose **Aurora Glass** out of 11 options (6 palettes, 5 premium styles). It
+replaces both the Dawn theme and the interim "Ink & Lime" mockup style. The whole
+mockup (all 16 screens) is now in Aurora; it is the reference for the app build.
+
+Tokens (dark-first; the app has no light theme for now):
+
+| Role | Value |
+|------|-------|
+| Background | `#070A12` with three soft glows: sky `rgba(56,189,248,.5)` top-left, violet `rgba(168,85,247,.45)` right, emerald `rgba(16,185,129,.4)` bottom |
+| Glass card | `rgba(255,255,255,.06)`, border `rgba(255,255,255,.13)`, blur 22, shadow `0 10 40 rgba(0,0,0,.35)` |
+| Text / secondary | `#F3F6FF` / `#A7B0C8` |
+| Hairline | `rgba(255,255,255,.12)` |
+| Primary action | gradient 135° `#34D399 → #38BDF8`, text `#04121A` |
+| Active / on | emerald `#34D399` (switches, selected chips, progress) |
+| Links, status | sky `#7DD3FC` |
+| Think first (AI) | violet gradient `#A855F7 → #6366F1`, tint `rgba(168,85,247,.14–.18)` |
+| Feed filter card | emerald tint `rgba(52,211,153,.14)`, border `rgba(52,211,153,.4)` |
+| Warning / emergency | amber `#F3B37A` (never red) |
+| Fonts | Bricolage Grotesque (headings), DM Sans (body) |
+
+On Android, glass blur needs `expo-blur` (or a flat fallback on low-end devices)
+and gradients need `expo-linear-gradient`; both are Expo SDK packages. App icons
+in lists come from the phone itself (PackageManager), not bundled logos.
+
+---
+
 ## 2026-09-23 — New name: Screenlimit
 
 The product is renamed **Screenlimit**, and the figure 8 is dropped as brand name
