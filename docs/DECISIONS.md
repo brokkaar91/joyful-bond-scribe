@@ -5,6 +5,17 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-23 — New name: Screenlimit
+
+The product is renamed **Screenlimit**, and the figure 8 is dropped as brand name
+and logo. New mark (in the mockup): a phone outline with a horizontal limit line
+and a fill that stays below it. Applied to the design mockup so far; the app
+code, package id, website and store listing still say PauseLoop8 and need a
+separate, planned rename. Check the name's availability (Play Store, domain,
+trademark) before that rename.
+
+---
+
 ## 2026-09-23 — Pivot to blocking, new UI, honest numbers
 
 Geoff installed the first APK and found it unspectacular: the features that
