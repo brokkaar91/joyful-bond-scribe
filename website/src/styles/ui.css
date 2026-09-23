@@ -48,12 +48,36 @@
   --chart-4: var(--amber);
   --chart-5: #a993f5; /* the orb's outer stop */
 
-  /* Bklit UI chart surfaces (see .claude/skills/bklit-ui/rules/theming.md). */
+  /* Bklit UI chart tokens, all mapped to Dawn. Keep every key here: the
+     shadcn CLI adds Bklit's grey defaults for any key that is missing. */
   --chart-background: transparent;
   --chart-foreground: var(--text);
   --chart-foreground-muted: var(--text-muted);
   --chart-label: var(--text-secondary);
   --chart-grid: var(--hairline);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: var(--violet);
+  --chart-brush-border: var(--chart-grid);
+  --chart-indicator-color: var(--violet);
+  --chart-indicator-secondary-color: var(--peach);
+  --chart-segment-background: rgba(122, 92, 250, 0.1); /* Dawn tint */
+  --chart-segment-line: var(--violet);
+  --chart-tooltip-background: rgba(46, 42, 61, 0.92); /* Dawn text colour */
+  --chart-tooltip-foreground: #ffffff;
+  --chart-tooltip-muted: #c3bbdf;
+  --chart-marker-background: #ffffff;
+  --chart-marker-border: var(--hairline);
+  --chart-marker-foreground: var(--text);
+  --chart-marker-badge-background: var(--violet);
+  --chart-marker-badge-foreground: #ffffff;
+  /* Sequential scale (heatmaps): white → orb lilac → violet gradient. */
+  --chart-scale-01: #ffffff;
+  --chart-scale-02: #e4d4ff;
+  --chart-scale-03: #a993f5;
+  --chart-scale-04: #7a5cfa;
+  --chart-scale-05: #5a3fd8;
+  --chart-scale-pattern-color: var(--bg);
 }
 
 /* The night palette from src/theme/colors.ts. The site has no dark mode yet;
@@ -73,11 +97,40 @@
   --accent-foreground: #f4f1ff;
   --border: rgba(255, 255, 255, 0.12);
   --input: rgba(255, 255, 255, 0.14);
+
+  /* Same series colours as light; only the neutral one lightens. */
+  --chart-1: var(--violet);
+  --chart-2: var(--peach);
   --chart-3: #c3bbdf;
+  --chart-4: var(--amber);
+  --chart-5: #a993f5;
+  --chart-background: transparent;
   --chart-foreground: #f4f1ff;
   --chart-foreground-muted: #9c93bc;
   --chart-label: #c3bbdf;
   --chart-grid: rgba(255, 255, 255, 0.12);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: #c3bbdf;
+  --chart-brush-border: var(--chart-grid);
+  --chart-indicator-color: #a993f5;
+  --chart-indicator-secondary-color: var(--peach);
+  --chart-segment-background: rgba(255, 255, 255, 0.07);
+  --chart-segment-line: #a993f5;
+  --chart-tooltip-background: rgba(21, 18, 42, 0.92);
+  --chart-tooltip-foreground: #f4f1ff;
+  --chart-tooltip-muted: #9c93bc;
+  --chart-marker-background: #15122a;
+  --chart-marker-border: rgba(255, 255, 255, 0.14);
+  --chart-marker-foreground: #f4f1ff;
+  --chart-marker-badge-background: #a993f5;
+  --chart-marker-badge-foreground: #15122a;
+  --chart-scale-01: #15122a;
+  --chart-scale-02: #5a3fd8;
+  --chart-scale-03: #6a4ce0;
+  --chart-scale-04: #7a5cfa;
+  --chart-scale-05: #a993f5;
+  --chart-scale-pattern-color: #15122a;
 }
 
 @theme inline {
@@ -109,4 +162,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  /* Used as classes by Bklit (text-chart-label, bg-chart-tooltip-background …). */
+  --color-chart-label: var(--chart-label);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
 }

@@ -1,10 +1,16 @@
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
+import { Area } from '@/components/charts/area';
+import { AreaChart } from '@/components/charts/area-chart';
+import { Grid } from '@/components/charts/grid';
 import { Ring } from '@/components/charts/ring';
 import { RingCenter } from '@/components/charts/ring-center';
 import { RingChart } from '@/components/charts/ring-chart';
+import { ChartTooltip } from '@/components/charts/tooltip';
+import { XAxis } from '@/components/charts/x-axis';
 import ShimmerText from '@/components/kokonutui/shimmer-text';
+import { curveNatural } from '@visx/curve';
 
 /**
  * Dev-only smoke test for the web UI stack (docs/UI-STACK.md): one KokonutUI
@@ -17,6 +23,17 @@ const SAMPLE_LIMITS = [
   { label: 'Instagram', value: 52, maxValue: 60 },
   { label: 'TikTok', value: 38, maxValue: 45 },
   { label: 'YouTube', value: 18, maxValue: 30 },
+];
+
+/** Sample numbers for the demo only — not measured data. */
+const SAMPLE_WEEK = [
+  { date: new Date(2026, 8, 14), minutes: 131 },
+  { date: new Date(2026, 8, 15), minutes: 118 },
+  { date: new Date(2026, 8, 16), minutes: 96 },
+  { date: new Date(2026, 8, 17), minutes: 104 },
+  { date: new Date(2026, 8, 18), minutes: 82 },
+  { date: new Date(2026, 8, 19), minutes: 90 },
+  { date: new Date(2026, 8, 20), minutes: 71 },
 ];
 
 const APPS = ['Instagram', 'TikTok', 'YouTube', 'Snapchat', 'Reddit'];
@@ -56,6 +73,20 @@ export default function UiSmoke() {
               ))}
               <RingCenter defaultLabel="Minutes used" />
             </RingChart>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-border bg-card p-6" aria-labelledby="a-title">
+          <h2 id="a-title" className="m-0 text-sm font-semibold text-muted-foreground">
+            2b · Bklit UI — area-chart (sample data: minutes a day)
+          </h2>
+          <div className="pt-4">
+            <AreaChart data={SAMPLE_WEEK} animationDuration={1100}>
+              <Grid horizontal />
+              <Area dataKey="minutes" curve={curveNatural} strokeWidth={2.5} fillOpacity={0.4} />
+              <XAxis />
+              <ChartTooltip />
+            </AreaChart>
           </div>
         </section>
 

@@ -70,6 +70,19 @@ import '../styles/ui.css'; // Tailwind + tokens, only on pages that need them
 - `@visx/*` (Bklit's dependency) is bundled for the server render through
   `vite.ssr.noExternal` in `astro.config.mjs`.
 
+## After every `shadcn add @bklit/…`
+
+Bklit's `chart-context` item ships grey default colours, and the shadcn CLI
+writes them into `ui.css` for every chart token that isn't set yet. It also
+writes broken `var(----chart-…)` lines into `@theme inline`. `ui.css` therefore
+sets **every** Bklit chart token in both `:root` and `.dark`. After an add:
+
+1. Run `git diff src/styles/ui.css`. Remove anything with `oklch(` or `----`,
+   and map any genuinely new token onto a Dawn colour in both blocks.
+2. Run `npx astro check`. The area-chart item imports `../components/shimmering-text`
+   (a path from Bklit's own repo); in this project that import must read
+   `@/components/shimmering-text`.
+
 ## Animation rules (Motion)
 
 - Only `motion/react`. `framer-motion` appears in `node_modules` only as
