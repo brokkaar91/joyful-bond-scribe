@@ -122,12 +122,12 @@ export default function Apps() {
   return (
     <OnboardingStep
       step={7}
-      title="Which apps take too much of your time?"
+      title="What pulls you in?"
       subtitle={
         loading
           ? 'Reading your own screen-time data…'
           : measured && measured.daysMeasured > 0
-            ? `Daily average over the last ${measured.daysMeasured} full ${measured.daysMeasured === 1 ? 'day' : 'days'}, measured by your phone.`
+            ? `Your daily average per app over the last ${measured.daysMeasured} full ${measured.daysMeasured === 1 ? 'day' : 'days'}, measured by your phone. Pick what to block.`
             : 'No screen-time history yet. Grant usage access, or pick your apps and measure first.'
       }
       onContinue={() => void save()}

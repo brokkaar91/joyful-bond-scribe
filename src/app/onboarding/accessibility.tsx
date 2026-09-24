@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, OnboardingStep } from '@/components';
+import { GlassCard, Icon, OnboardingStep, type IconName } from '@/components';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 /**
  * O3a — the Google Play prominent disclosure for the AccessibilityService.
@@ -15,17 +15,19 @@ import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
  * not an accessibility tool and do not claim to be one.
  */
 const ROWS = [
-  { label: 'WHAT SCREENLIMIT SEES', body: 'Which app you open, and when.' },
+  { icon: 'eye' as IconName, label: 'WHAT SCREENLIMIT SEES', body: 'Which app you open, and when.' },
   {
+    icon: 'filter' as IconName,
     label: 'ONLY IF YOU SWITCH IT ON',
     body: 'Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block and AI sites: only the address in your browser, never the page.',
   },
   {
+    icon: 'lock' as IconName,
     label: 'WHAT SCREENLIMIT NEVER DOES',
     body: 'Read your messages or what you type, tap or type for you, or send anything anywhere.',
   },
-  { label: 'WHY', body: 'Only to step in at the right moment, the way you set it up.' },
-  { label: 'WHERE IT STAYS', body: 'Only on your phone. Nothing is shared or sold.' },
+  { icon: 'bulb' as IconName, label: 'WHY', body: 'Only to step in at the right moment, the way you set it up.' },
+  { icon: 'shield' as IconName, label: 'WHERE IT STAYS', body: 'Only on your phone. Nothing is shared or sold.' },
 ];
 
 export default function AccessibilityDisclosure() {
@@ -46,12 +48,19 @@ export default function AccessibilityDisclosure() {
       skipLabel="Not now (blocks may come a little later)"
       onSkip={() => router.push('/onboarding/permissions')}
     >
-      {ROWS.map((r) => (
-        <GlassCard key={r.label} style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>{r.label}</Text>
-          <Text style={[t.body, { color: c.textPrimary }]}>{r.body}</Text>
-        </GlassCard>
-      ))}
+      <GlassCard padded={false} style={styles.list}>
+        {ROWS.map((r, i) => (
+          <View key={r.label} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
+            <View style={[styles.tile, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
+              <Icon name={r.icon} size={20} color={c.link} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{r.label}</Text>
+              <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{r.body}</Text>
+            </View>
+          </View>
+        ))}
+      </GlassCard>
 
       <Pressable
         accessibilityRole="checkbox"
@@ -69,7 +78,7 @@ export default function AccessibilityDisclosure() {
             },
           ]}
         >
-          {checked ? <Text style={styles.tick}>✓</Text> : null}
+          {checked ? <Icon name="check" size={18} color={c.textOnAccent} strokeWidth={2.6} /> : null}
         </View>
         <Text style={[t.body, styles.consentText, { color: c.textPrimary }]}>
           I understand, and I allow Screenlimit to use the Accessibility Service.
@@ -80,7 +89,9 @@ export default function AccessibilityDisclosure() {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.xs },
+  list: { paddingHorizontal: space.base, borderRadius: 24 },
+  row: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, paddingVertical: space.md },
+  tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   consent: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -89,13 +100,12 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm,
   },
   box: {
-    width: 26,
-    height: 26,
-    borderRadius: radius.sm / 2,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tick: { color: '#04121A', fontSize: 16, fontWeight: '700' },
   consentText: { flex: 1 },
 });

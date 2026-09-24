@@ -39,7 +39,7 @@ export default function Goals() {
     <OnboardingStep
       step={2}
       title="What do you want more time for?"
-      subtitle="These become your alternatives during a pause."
+      subtitle="Pick what you would rather do. It shows up on the block screen and in your nudges, so there is something better to reach for."
       onContinue={() => void save()}
     >
       <View style={styles.grid}>
@@ -74,8 +74,8 @@ export default function Goals() {
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  tile: { flexGrow: 1, flexBasis: '45%' },
+  grid: { gap: 10 },
+  tile: {},
   card: { gap: space.md },
   minis: { gap: space.sm },
 });

@@ -66,26 +66,29 @@ export function SelectPill({
   );
 }
 
-/** Multi-select tile, used for goals (O1), needs (P3) and reaches (N2). */
+/** Multi-select tile (v2): a label and a check circle, for goals and AI apps. */
 export function Tile({
   label,
   sublabel,
   selected,
   onPress,
   style,
+  leading,
 }: {
   label: string;
   sublabel?: string;
   selected: boolean;
   onPress: () => void;
   style?: ViewStyle;
+  /** Shown before the label, e.g. an app's icon. */
+  leading?: React.ReactNode;
 }) {
   const { c, t } = useTheme();
   return (
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
-      accessibilityLabel={label}
+      accessibilityLabel={sublabel ? `${label}. ${sublabel}` : label}
       onPress={onPress}
       style={[
         styles.tile,
@@ -96,8 +99,19 @@ export function Tile({
         style,
       ]}
     >
-      <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{label}</Text>
-      {sublabel ? <Text style={[t.caption, { color: c.textMuted }]}>{sublabel}</Text> : null}
+      {leading}
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[t.heading, { color: c.textPrimary }]}>{label}</Text>
+        {sublabel ? <Text style={[t.caption, { color: c.textSecondary }]}>{sublabel}</Text> : null}
+      </View>
+      <View
+        style={[
+          styles.check,
+          { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : 'rgba(255,255,255,0.3)' },
+        ]}
+      >
+        {selected ? <Text style={[styles.tick, { color: c.textOnAccent }]}>✓</Text> : null}
+      </View>
     </Pressable>
   );
 }
@@ -248,13 +262,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tile: {
-    minHeight: MIN_TOUCH,
+    minHeight: 56,
     paddingHorizontal: space.base,
-    paddingVertical: space.md,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    justifyContent: 'center',
+    paddingVertical: space.sm,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
   },
+  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  tick: { fontSize: 15, fontWeight: '800', lineHeight: 18 },
   segmented: {
     flexDirection: 'row',
     borderRadius: 18,
