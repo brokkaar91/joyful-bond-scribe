@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
-import { Chip, Figure8Mark, GlassCard, GlassButton, SettingsScreen } from '@/components';
+import { Chip, GlassCard, GlassButton, Logo, SettingsScreen } from '@/components';
 import { space, useTheme } from '@/theme';
 
 const SITE = 'https://pauseloop8.app';
@@ -43,7 +43,7 @@ export default function About() {
 
   return (
     <SettingsScreen backLabel="Settings" title="About & privacy">
-      <Figure8Mark size={56} id="about" />
+      <Logo height={56} />
       <Text style={[t.body, { color: c.textSecondary }]}>
         Screenlimit is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
         you.

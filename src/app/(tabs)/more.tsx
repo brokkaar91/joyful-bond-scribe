@@ -63,7 +63,7 @@ export default function More() {
         },
         { icon: 'msg' as IconName, title: 'Nudges', value: 'When and how often', href: '/settings/nudges' },
         ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: 'Deep Pause', value: 'Protect the hours that matter', href: '/settings/deep-pause' }] : []),
-        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: 'Hard block', value: 'A firm stop, set in advance', href: '/settings/hard-block' }] : []),
+        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: 'Strict mode', value: 'A block you can’t stop halfway', href: '/settings/hard-block' }] : []),
         ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: 'Feed filter', value: 'Keep the app, lose the feed', href: '/settings/feed-filter' }] : []),
       ],
     },

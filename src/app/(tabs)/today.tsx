@@ -142,7 +142,8 @@ export default function Today() {
   }
 
   async function endFocus() {
-    if (!session) return;
+    // A strict block is not cancellable — that is what the user asked for.
+    if (!session || session.unbreakable) return;
     await deleteDeepPauseSession(session.id);
     await PauseLoopNative.cancelDeepPause(session.id);
     setSession(null);
@@ -181,7 +182,7 @@ export default function Today() {
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
-        kicker: 'Focus',
+        kicker: session.unbreakable ? 'Strict' : 'Focus',
         big: formatDuration(Math.ceil(remainingMs(session, now) / 60_000)),
         small: `until ${formatClock(new Date(session.endsAt))}`,
       }
@@ -246,8 +247,8 @@ export default function Today() {
     },
     {
       title: 'Strict mode',
-      detail: 'no stopping mid-block',
-      badge: settings.isModuleOn('hard') && strictOn ? 'On' : 'Off',
+      detail: running && session.unbreakable ? `on until ${formatClock(new Date(session.endsAt))}` : 'no stopping mid-block',
+      badge: (running && session.unbreakable) || (settings.isModuleOn('hard') && strictOn) ? 'On' : 'Off',
       icon: 'lock',
       href: '/settings/hard-block',
       tone: 'glass',
@@ -332,7 +333,14 @@ export default function Today() {
             )}
           </View>
 
-          {running ? (
+          {running && session.unbreakable ? (
+            <View style={styles.row}>
+              <Icon name="lock" size={18} color={c.accent} />
+              <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
+                Strict mode: it ends on its own. Only the daily emergency unlock opens an app.
+              </Text>
+            </View>
+          ) : running ? (
             <View style={styles.row}>
               <Pressable
                 accessibilityRole="button"

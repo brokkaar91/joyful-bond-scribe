@@ -41,8 +41,6 @@ export type Palette = {
   hairline: string;
   track: string;
   shadow: string;
-  /** The 8's warm end, still used by the figure-8 components. */
-  peach: string;
 };
 
 export const aurora: Palette = {
@@ -82,7 +80,6 @@ export const aurora: Palette = {
   hairline: 'rgba(255,255,255,0.12)',
   track: 'rgba(255,255,255,0.1)',
   shadow: 'rgba(0,0,0,0.35)',
-  peach: '#FF9E80',
 };
 
 /** The pause screens at night: the same palette, glows dimmed further. */
@@ -90,9 +87,3 @@ export const night: Palette = { ...aurora };
 
 /** Kept for compatibility with older imports; the app has one palette. */
 export const light = aurora;
-
-/** The 8's gradient, in Aurora colours. */
-export const FIG8_GRADIENT = { from: '#34D399', to: '#38BDF8' } as const;
-
-/** The orb: white core fading into sky and emerald. */
-export const ORB_STOPS = ['#FFFFFF', '#D6F5FF', '#9BE7D0', '#34D399'] as const;
