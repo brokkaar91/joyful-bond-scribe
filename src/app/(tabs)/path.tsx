@@ -81,7 +81,7 @@ export default function Path() {
       >
         <Text style={[t.title, { color: c.textPrimary }]}>Your path</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          Screenlimit gets lighter as you do it on your own.
+          ScreenLimit gets lighter as you do it on your own.
         </Text>
 
         {state ? (

@@ -108,7 +108,7 @@ export default function Apps() {
         selected: a.selected,
       });
     }
-    // The baseline is "before Screenlimit". It is kept once measured; it is only
+    // The baseline is "before ScreenLimit". It is kept once measured; it is only
     // replaced if the first attempt had nothing to measure (usage access was
     // not granted yet), so a later return to this screen cannot move it.
     if (measured && (!existingBaseline || existingBaseline.daysMeasured === 0)) {

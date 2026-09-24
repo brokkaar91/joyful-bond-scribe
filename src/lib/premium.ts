@@ -105,7 +105,7 @@ type AppLike = { package: string; category: string; selected: boolean };
 /**
  * The chosen apps that are actually paused. With Premium, all of them. Free,
  * every chosen AI app (Think first stays free) plus three other apps: the ones
- * used most before Screenlimit, so the limit keeps the apps that matter most.
+ * used most before ScreenLimit, so the limit keeps the apps that matter most.
  */
 export function activeApps(
   apps: AppLike[],

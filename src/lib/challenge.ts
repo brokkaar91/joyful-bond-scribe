@@ -3,7 +3,7 @@ import type { DayUsage } from './usage';
 
 /**
  * The 7-day challenge: a week of winning time back, measured against the week
- * before Screenlimit. When it starts from the paywall it runs alongside the
+ * before ScreenLimit. When it starts from the paywall it runs alongside the
  * free trial, and the honest reminder two days before the first payment is
  * part of it (docs/DECISIONS.md, 2026-09-24). It can also be started again
  * later, for free, without any purchase.
@@ -21,7 +21,7 @@ export type Challenge = {
   withTrial: boolean;
   /** The apps it counts: the ones being paused when it started. */
   packages: string[];
-  /** Minutes a day in those apps in the week before Screenlimit. */
+  /** Minutes a day in those apps in the week before ScreenLimit. */
   baselineDaily: number;
   /** The result screen has been seen, so Today stops showing the card. */
   resultSeen: boolean;
@@ -115,7 +115,7 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
       id: 'day1',
       at: at(addDays(start, 1), 20),
       title: 'Day 1 of your challenge',
-      body: 'How did today go? Your first numbers are in Screenlimit.',
+      body: 'How did today go? Your first numbers are in ScreenLimit.',
     },
     {
       id: 'day3',

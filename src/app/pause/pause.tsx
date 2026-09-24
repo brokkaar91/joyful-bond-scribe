@@ -146,7 +146,7 @@ export default function BlockScreen() {
           <View style={styles.reason}>
             <Icon name={block ? (isNight ? 'moon' : 'shield') : 'shield'} size={16} color={c.textSecondary} />
             <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-              {block ? `${block.label} · until ${until}` : 'Screenlimit'}
+              {block ? `${block.label} · until ${until}` : 'ScreenLimit'}
             </Text>
           </View>
           {active.openCountToday > 1 ? (

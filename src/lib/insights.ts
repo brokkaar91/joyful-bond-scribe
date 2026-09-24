@@ -2,7 +2,7 @@ import type { TimeBand } from './week';
 
 /**
  * Insights (A5): the week's story, from real numbers only — Android's usage
- * log for minutes, and Screenlimit's own pause records for urges. Pure, so
+ * log for minutes, and ScreenLimit's own pause records for urges. Pure, so
  * every figure the screen shows is unit-tested.
  */
 

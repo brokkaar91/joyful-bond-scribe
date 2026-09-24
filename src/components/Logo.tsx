@@ -2,7 +2,7 @@ import React from 'react';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 /**
- * The Screenlimit mark: a phone outline with a limit line and a fill that
+ * The ScreenLimit mark: a phone outline with a limit line and a fill that
  * stays below it (docs/DECISIONS.md).
  */
 export default function Logo({ height = 26 }: { height?: number }) {

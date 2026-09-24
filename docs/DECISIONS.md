@@ -5,6 +5,28 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-24 — Name ScreenLimit, package id, domain, website analytics
+
+- **Name: ScreenLimit** (capital L) everywhere users see it: app, Android
+  settings, notifications, website, store listing.
+- **Package id: `com.getscreenlimit.app`.** Permanent once published on Google
+  Play. The EAS slug stays `pauseloop8` (it only links the EAS project), and so
+  do internal ids nobody sees (database file, notification channel ids, the
+  Kotlin module's namespace).
+- **Domain: getscreenlimit.com.** E-mail addresses come later; until then the
+  website and docs use `[CONTACT EMAIL]` / `[PRIVACY EMAIL]` placeholders.
+- **Icon:** the in-app logo (phone with a limit line), on the Aurora ground.
+  Geoff declined the two sets of new logo options.
+- **Website analytics:** cookieless Cloudflare Web Analytics is allowed on the
+  website (no cookies, no banner, no personal data). This replaces the "never
+  any analytics on the site" line in SPEC.md §12. The app itself stays free of
+  any analytics (CLAUDE.md rule 1).
+- **Dutch:** the app gets a Dutch translation (device language nl → Dutch,
+  everything else → English). This replaces "The app UI language is English"
+  in CLAUDE.md for Dutch-speaking users.
+
+---
+
 ## 2026-09-24 — Premium, free version and the 7-day challenge
 
 Geoff approved the "Screenlimit verdienmodel" advice and asked to build it.

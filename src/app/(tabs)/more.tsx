@@ -52,7 +52,7 @@ export default function More() {
     {
       label: 'Pause',
       rows: [
-        { icon: 'gear' as IconName, title: 'Modules', value: 'Choose what Screenlimit does', href: '/settings/modules' },
+        { icon: 'gear' as IconName, title: 'Modules', value: 'Choose what ScreenLimit does', href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: 'Apps',
           value: selected.map((a) => a.label).join(', ') || 'None chosen',

@@ -41,9 +41,9 @@ export default function Permissions() {
   const pages: Page[] = [
     {
       key: 'accessibility',
-      title: 'Let Screenlimit notice which app you open',
+      title: 'Let ScreenLimit notice which app you open',
       body: 'This is how a block can step in the moment you open an app — not a minute later.',
-      result: 'Screenlimit steps in right away',
+      result: 'ScreenLimit steps in right away',
       resultIcon: 'shield',
       cta: 'Open settings',
       open: () => PauseLoopNative.openAccessibilitySettings(),
@@ -51,7 +51,7 @@ export default function Permissions() {
     {
       key: 'usageStats',
       title: 'Show your screen time honestly',
-      body: 'Usage access lets Screenlimit read Android’s own screen-time numbers. It is also the backup if detection is ever switched off.',
+      body: 'Usage access lets ScreenLimit read Android’s own screen-time numbers. It is also the backup if detection is ever switched off.',
       result: 'Blocks keep working, even as backup',
       resultIcon: 'bars',
       cta: 'Allow usage access',
@@ -109,7 +109,7 @@ export default function Permissions() {
       onSkip={next}
       footnote={
         last && !perms.canDetect()
-          ? 'Without one of the first two, Screenlimit cannot tell when an app opens.'
+          ? 'Without one of the first two, ScreenLimit cannot tell when an app opens.'
           : undefined
       }
     >
@@ -141,7 +141,7 @@ export default function Permissions() {
           onPress={() => setShowSees((v) => !v)}
           style={styles.seesHead}
         >
-          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>What can Screenlimit see?</Text>
+          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>What can ScreenLimit see?</Text>
           <View style={{ transform: [{ rotate: showSees ? '90deg' : '0deg' }] }}>
             <Icon name="chev" size={18} color={c.textSecondary} />
           </View>

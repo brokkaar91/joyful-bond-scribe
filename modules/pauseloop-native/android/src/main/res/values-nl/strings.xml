@@ -1,0 +1,5 @@
+<resources>
+  <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat het op het juiste moment met je pauze kan komen. Het ziet alleen de naam van de app die open is. Het leest nooit wat je typt of je berichten, tikt nooit voor je, en er gaat niets van je telefoon af. Alleen als je Feed filter, Browser AI of het blokkeren van websites aanzet, kijkt het ook welk scherm van die apps open is, of welk adres in je browser, en alleen voor de apps en sites die je koos.</string>
+  <string name="pauseloop_service_channel">ScreenLimit let op</string>
+  <string name="pauseloop_service_notification">Klaar om je gekozen apps te pauzeren.</string>
+</resources>

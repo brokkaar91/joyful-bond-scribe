@@ -34,7 +34,7 @@ export type PauseDecision =
   | { kind: 'hard-block'; source: 'rule' | 'deep-pause' };
 
 /**
- * What PauseLoop8 should do when `packageName` comes to the foreground.
+ * What ScreenLimit should do when `packageName` comes to the foreground.
  *
  * Order matters: a hard block wins over everything, the grace window wins over
  * a new pause (otherwise the user would be paused again one second after they

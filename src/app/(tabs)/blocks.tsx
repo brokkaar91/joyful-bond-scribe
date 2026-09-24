@@ -471,7 +471,7 @@ function WebsitesPanel() {
       <View style={[styles.row, { alignItems: 'flex-start' }]}>
         <Icon name="eye" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          To do this, Screenlimit reads only the address in Chrome, Samsung Internet, Firefox, Brave
+          To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave
           and Edge — never the page — and only while something is on this list. It never leaves your
           phone.
         </Text>

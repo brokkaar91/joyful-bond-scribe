@@ -4,7 +4,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 import { Chip, GlassCard, GlassButton, Logo, SettingsScreen } from '@/components';
 import { space, useTheme } from '@/theme';
 
-const SITE = 'https://pauseloop8.app';
+const SITE = 'https://getscreenlimit.com';
 
 /** About & privacy — the promises, in plain words. */
 export default function About() {
@@ -25,7 +25,7 @@ export default function About() {
     },
     {
       title: 'We never type or tap for you',
-      body: 'Screenlimit shows a screen and gets out of the way. It does not drive other apps.',
+      body: 'ScreenLimit shows a screen and gets out of the way. It does not drive other apps.',
     },
     {
       title: 'Every pause is escapable',
@@ -37,7 +37,7 @@ export default function About() {
     },
     {
       title: 'Facts, not advice',
-      body: 'Every fact shows its source, its year and how strong the evidence is. Screenlimit makes no medical or therapeutic claims.',
+      body: 'Every fact shows its source, its year and how strong the evidence is. ScreenLimit makes no medical or therapeutic claims.',
     },
   ];
 
@@ -45,7 +45,7 @@ export default function About() {
     <SettingsScreen backLabel="Settings" title="About & privacy">
       <Logo height={56} />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        Screenlimit is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
+        ScreenLimit is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
         you.
       </Text>
 

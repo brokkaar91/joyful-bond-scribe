@@ -55,13 +55,13 @@ export default function AiStep() {
     <OnboardingStep
       step={3}
       title="AI is great. Autopilot isn’t."
-      subtitle="When you open ChatGPT, Gemini or another AI app, Screenlimit asks one question first: can you do this without AI?"
+      subtitle="When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?"
       onContinue={() => void save()}
       footnote="You can change or switch this off anytime in Settings."
     >
       <View style={[styles.badge, { backgroundColor: c.violetTint }]}>
         <Icon name="bulb" size={16} color={c.link} />
-        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>Only in Screenlimit</Text>
+        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>Only in ScreenLimit</Text>
       </View>
 
       <GlassCard

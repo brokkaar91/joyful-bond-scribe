@@ -287,7 +287,7 @@ export default function Today() {
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         <View style={styles.brand}>
           <Logo height={26} />
-          <Text style={[t.title, { fontSize: 18, lineHeight: 22, color: c.textPrimary }]}>Screenlimit</Text>
+          <Text style={[t.title, { fontSize: 18, lineHeight: 22, color: c.textPrimary }]}>ScreenLimit</Text>
         </View>
         <View style={styles.headerRight}>
           <StatusPill status={protection} />

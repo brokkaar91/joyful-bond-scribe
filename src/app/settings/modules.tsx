@@ -15,7 +15,7 @@ import { space, useTheme } from '@/theme';
  * A5 — Modules.
  *
  * A module the build disabled is not shown at all; a module the user switches
- * off stops doing anything at once. This is the promise: Screenlimit only does
+ * off stops doing anything at once. This is the promise: ScreenLimit only does
  * what you asked it to.
  */
 /** The paywall headline for each Premium module. */
@@ -43,8 +43,8 @@ export default function Modules() {
   return (
     <SettingsScreen
       backLabel="Settings"
-      title="What Screenlimit does for you"
-      subtitle="Switch any part on or off. Screenlimit only does what you want."
+      title="What ScreenLimit does for you"
+      subtitle="Switch any part on or off. ScreenLimit only does what you want."
       saveLabel="Done"
       onSave={() => {
         void syncNativeWatchLists();
@@ -82,7 +82,7 @@ export default function Modules() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How firm should Screenlimit be?</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>How firm should ScreenLimit be?</Text>
 
         <Text style={[t.caption, { color: c.textSecondary }]}>Scroll control</Text>
         <Segmented

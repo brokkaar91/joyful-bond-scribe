@@ -23,7 +23,7 @@ function formatDay(ms: number): string {
 
 /**
  * The 7-day challenge: where the week stands, and on day 7 the result. The
- * numbers are the chosen apps against the week before Screenlimit, from
+ * numbers are the chosen apps against the week before ScreenLimit, from
  * Android's own usage log. A week over the "before" is never shown as a loss.
  */
 export default function ChallengeScreen() {
@@ -44,7 +44,7 @@ export default function ChallengeScreen() {
 
   if (!challenge) {
     return (
-      <SettingsScreen backLabel="Back" title="7-day challenge" subtitle="Seven days of winning time back, measured against your week before Screenlimit.">
+      <SettingsScreen backLabel="Back" title="7-day challenge" subtitle="Seven days of winning time back, measured against your week before ScreenLimit.">
         <PrimaryButton label="Start a 7-day challenge" onPress={() => void startMyChallenge({})} />
       </SettingsScreen>
     );
@@ -62,7 +62,7 @@ export default function ChallengeScreen() {
       title={over ? 'Your week is done' : `Day ${day} of ${CHALLENGE_DAYS}`}
       subtitle={
         over
-          ? 'Here is what you won back, against the week before Screenlimit.'
+          ? 'Here is what you won back, against the week before ScreenLimit.'
           : 'Every day under your “before” counts. A day over is just a day, not a debt.'
       }
     >
@@ -92,7 +92,7 @@ export default function ChallengeScreen() {
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
             {challenge.baselineDaily > 0
               ? `Your first full day counts from tomorrow. Your “before”: ${formatDuration(challenge.baselineDaily)} a day.`
-              : 'There is no week before Screenlimit to compare with yet, so this week sets your starting point.'}
+              : 'There is no week before ScreenLimit to compare with yet, so this week sets your starting point.'}
           </Text>
         )}
       </GlassCard>

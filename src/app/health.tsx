@@ -53,7 +53,7 @@ export default function Health() {
               {fixed ? 'You’re protected again' : 'You’re protected'}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
-              Screenlimit notices which app you open and steps in right away.
+              ScreenLimit notices which app you open and steps in right away.
             </Text>
             <Privacy />
             <PrimaryButton label={fixed ? 'Back to Today' : 'Close'} onPress={() => router.back()} />
@@ -69,11 +69,11 @@ export default function Health() {
                 ? 'The fast detector is off, so a block can arrive a second or two late. It often switches off after an Android update.'
                 : status === 'unavailable'
                   ? 'This build has no app detection, so nothing can be blocked here.'
-                  : 'Screenlimit can’t see which app is open, so blocked apps open without a pause. It often switches off after an Android update.'}
+                  : 'ScreenLimit can’t see which app is open, so blocked apps open without a pause. It often switches off after an Android update.'}
             </Text>
             {status !== 'unavailable' ? (
               <>
-                <Step n={1} text="Tap Turn back on, then Screenlimit" />
+                <Step n={1} text="Tap Turn back on, then ScreenLimit" />
                 <Step n={2} text="Switch it on and come back here" />
                 <Privacy />
                 <PrimaryButton

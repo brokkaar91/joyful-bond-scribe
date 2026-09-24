@@ -22,7 +22,7 @@ type Measured = Baseline & { top: { pkg: string; minutes: number }[] };
  * Every number here is read from Android's own usage log on this phone, and
  * only after the user allowed usage access on the screen before. Without it the
  * screen asks for it and shows no numbers at all — nothing is ever estimated.
- * This is also where the "before Screenlimit" baseline is taken.
+ * This is also where the "before ScreenLimit" baseline is taken.
  */
 export default function ScreenTime() {
   const { c, t } = useTheme();
@@ -88,7 +88,7 @@ export default function ScreenTime() {
       <OnboardingStep
         step={6}
         title="See your real screen time"
-        subtitle="Screenlimit reads Android’s own screen-time log on this phone. Nothing is estimated, and nothing leaves your phone."
+        subtitle="ScreenLimit reads Android’s own screen-time log on this phone. Nothing is estimated, and nothing leaves your phone."
         ctaLabel="Allow usage access"
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
         skipLabel="Not now — measure from today"
@@ -121,7 +121,7 @@ export default function ScreenTime() {
           ? 'From Android’s own screen-time log, on this phone.'
           : hasData
             ? `Average of the last ${measured!.daysMeasured} full ${measured!.daysMeasured === 1 ? 'day' : 'days'}, read from Android’s own screen-time log on this phone.`
-            : 'This phone has no screen-time history yet. Screenlimit measures from today, so your numbers will be real ones.'
+            : 'This phone has no screen-time history yet. ScreenLimit measures from today, so your numbers will be real ones.'
       }
       onContinue={() => void next()}
       ctaDisabled={loading}

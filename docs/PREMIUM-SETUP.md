@@ -33,8 +33,8 @@ Tip: laat Google de prijzen voor andere landen automatisch omrekenen.
 ## 2. RevenueCat — account en koppeling
 
 1. Maak een account op revenuecat.com. Beginnen is gratis; ze rekenen pas een klein percentage boven een omzetgrens (zie hun prijspagina).
-2. Maak een project **Screenlimit** en voeg een **Google Play**-app toe met
-   pakketnaam `app.pauseloop8`.
+2. Maak een project **ScreenLimit** en voeg een **Google Play**-app toe met
+   pakketnaam `com.getscreenlimit.app`.
 3. Koppel Google Play via een *service account* (RevenueCat legt dit stap voor
    stap uit onder "Service Account Credentials").
 4. **Entitlement:** maak er één met ID `premium` en koppel alle drie de

@@ -514,7 +514,7 @@ export function pauseScreenClosed(): void {
  * `router.dismissAll()` is not enough here: the pause screens are a stack of
  * their own, and from a later step (need → alternative, the think timer) it
  * only goes back to the first pause screen, which then stays behind, empty,
- * for the next time the user opens PauseLoop8.
+ * for the next time the user opens ScreenLimit.
  */
 export async function leavePause(to: 'home' | 'app'): Promise<void> {
   pauseScreenClosed();

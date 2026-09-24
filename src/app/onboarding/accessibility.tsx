@@ -37,7 +37,7 @@ export default function AccessibilityDisclosure() {
   return (
     <OnboardingStep
       step={4}
-      title="How Screenlimit knows when you open an app"
+      title="How ScreenLimit knows when you open an app"
       subtitle="For this we use Android's Accessibility Service. Here's what that means:"
       ctaLabel={checked ? 'Open settings' : 'Tick the box first'}
       ctaDisabled={!checked}
@@ -65,7 +65,7 @@ export default function AccessibilityDisclosure() {
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
-        accessibilityLabel="I understand, and I allow Screenlimit to use the Accessibility Service."
+        accessibilityLabel="I understand, and I allow ScreenLimit to use the Accessibility Service."
         onPress={() => setChecked((v) => !v)}
         style={styles.consent}
       >
@@ -81,7 +81,7 @@ export default function AccessibilityDisclosure() {
           {checked ? <Icon name="check" size={18} color={c.textOnAccent} strokeWidth={2.6} /> : null}
         </View>
         <Text style={[t.body, styles.consentText, { color: c.textPrimary }]}>
-          I understand, and I allow Screenlimit to use the Accessibility Service.
+          I understand, and I allow ScreenLimit to use the Accessibility Service.
         </Text>
       </Pressable>
     </OnboardingStep>

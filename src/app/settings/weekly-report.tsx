@@ -188,7 +188,7 @@ async function buildFromDatabase(
     [firstDay],
   );
 
-  // "Time back" is measured against the week BEFORE Screenlimit, for the same
+  // "Time back" is measured against the week BEFORE ScreenLimit, for the same
   // chosen apps — never against an estimate.
   const firstWeekDailyAverage = baseline
     ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)

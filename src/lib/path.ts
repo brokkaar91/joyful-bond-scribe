@@ -1,7 +1,7 @@
 /**
  * A3 — Your path: the training wheels come off.
  *
- * PauseLoop8 is meant to make itself less necessary. The phases are decided from
+ * ScreenLimit is meant to make itself less necessary. The phases are decided from
  * what the user actually does, not from how long they have had the app: someone
  * who lets go most of the time gets lighter pauses, and someone who stops does
  * not get quietly promoted.

@@ -1,6 +1,6 @@
 <resources>
-  <string name="pauseloop_accessibility_label">PauseLoop8</string>
-  <string name="pauseloop_accessibility_description">PauseLoop8 needs to know which app you open, so it can show your 8-second pause at the right moment. It sees the name of the app in front and nothing else. It never reads what you type, never reads your messages, never taps for you, and nothing leaves your phone. If you switch on Feed filter or Browser AI, it also checks which screen of those specific apps is open — only for the apps you chose.</string>
-  <string name="pauseloop_service_channel">PauseLoop8 is watching</string>
+  <string name="pauseloop_accessibility_label">ScreenLimit</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit needs to know which app you open, so it can step in with your pause at the right moment. It sees the name of the app in front and nothing else. It never reads what you type or your messages, never taps for you, and nothing leaves your phone. Only if you switch on Feed filter, Browser AI or website blocking does it also check which screen of those apps is open, or the address in your browser, and only for the apps and sites you chose.</string>
+  <string name="pauseloop_service_channel">ScreenLimit is watching</string>
   <string name="pauseloop_service_notification">Ready to pause your chosen apps.</string>
 </resources>

@@ -59,9 +59,9 @@ export default function Done() {
       subtitle={
         ready
           ? 'Your first blocks are on. Open one of your apps and see what happens.'
-          : 'Everything is set, but Screenlimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.'
+          : 'Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.'
       }
-      ctaLabel="Go to Screenlimit"
+      ctaLabel="Go to ScreenLimit"
       onContinue={() => void finish()}
     >
       <View style={styles.badge}>
@@ -99,7 +99,7 @@ export default function Done() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>How firm should Screenlimit be?</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>How firm should ScreenLimit be?</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,

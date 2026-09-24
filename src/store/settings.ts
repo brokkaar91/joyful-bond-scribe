@@ -8,7 +8,7 @@ import { moduleAllowed } from '@/lib/premium';
 import { isPremium } from '@/store/premium';
 
 /**
- * Screen time in the 7 complete days before PauseLoop8 was set up, read from
+ * Screen time in the 7 complete days before ScreenLimit was set up, read from
  * Android's own log during onboarding. "Time back" is measured against this —
  * never against an estimate — and the onboarding numbers all come from it, so
  * the apps screen and the years screen can no longer disagree.

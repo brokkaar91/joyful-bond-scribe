@@ -32,7 +32,7 @@ export async function setupNotifications(): Promise<boolean> {
       importance: Notifications.AndroidImportance.DEFAULT,
       sound: null,
       vibrationPattern: [0, 120],
-      lightColor: '#6A4CE0',
+      lightColor: '#34D399',
     });
     // The intention timer must not be louder than the thing it interrupts.
     await Notifications.setNotificationChannelAsync(CHANNEL_QUIET, {
@@ -152,7 +152,7 @@ export async function cancelWeeklyReport(): Promise<void> {
 export async function notifyServiceStopped(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'Screenlimit has stopped watching.',
+      title: 'ScreenLimit has stopped watching.',
       body: 'Android switched the service off. Tap to turn it back on.',
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },

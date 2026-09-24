@@ -37,7 +37,7 @@ const CHART_H = 140;
 /**
  * A5 — Your week (v2). The week's story from real numbers only: Android's
  * usage log for minutes, measured against the "before" baseline, and
- * Screenlimit's own records for urges and Think first.
+ * ScreenLimit's own records for urges and Think first.
  */
 export default function Week() {
   const needsUsage = useNeedsUsageAccess();
@@ -136,7 +136,7 @@ export default function Week() {
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
             {hasBefore
-              ? `Against your ${formatDuration(before)} a day before Screenlimit, over the last ${days.length} full days.`
+              ? `Against your ${formatDuration(before)} a day before ScreenLimit, over the last ${days.length} full days.`
               : `Over the last ${days.length} full days, measured on this phone.`}
           </Text>
           <View style={styles.pills}>
@@ -264,7 +264,7 @@ export default function Week() {
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />
         <Text style={[t.caption, { color: c.textMuted }]}>
-          Measured on this phone from Android’s screen-time log and Screenlimit’s own counts. “Before” is
+          Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is
           your daily average in the 7 days before you started. Nothing leaves your phone.
         </Text>
       </ScrollView>

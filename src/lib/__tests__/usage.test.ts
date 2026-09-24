@@ -104,7 +104,7 @@ describe('foregroundIntervals', () => {
     expect(minutes(iv)).toBe(15);
   });
 
-  it('leaves out ignored packages (launcher, keyboard, PauseLoop8 itself)', () => {
+  it('leaves out ignored packages (launcher, keyboard, ScreenLimit itself)', () => {
     const iv = foregroundIntervals(
       [ev('launcher', 'resume', DAY0), ev('launcher', 'pause', DAY0 + 30 * MIN)],
       DAY0,

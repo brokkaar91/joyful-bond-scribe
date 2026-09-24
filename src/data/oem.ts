@@ -19,25 +19,25 @@ export const OEM_GUIDES: OemGuide[] = [
     name: 'Samsung',
     steps: [
       'Settings → Battery → Background usage limits',
-      'Make sure Screenlimit is NOT in "Sleeping apps" or "Deep sleeping apps"',
-      'Settings → Apps → Screenlimit → Battery → Unrestricted',
+      'Make sure ScreenLimit is NOT in "Sleeping apps" or "Deep sleeping apps"',
+      'Settings → Apps → ScreenLimit → Battery → Unrestricted',
     ],
   },
   {
     match: ['xiaomi', 'redmi', 'poco'],
     name: 'Xiaomi / Redmi / POCO',
     steps: [
-      'Settings → Apps → Manage apps → Screenlimit → Autostart: on',
+      'Settings → Apps → Manage apps → ScreenLimit → Autostart: on',
       'Same screen → Battery saver → No restrictions',
-      'Recent apps → hold Screenlimit → the padlock, so it is not swiped away',
+      'Recent apps → hold ScreenLimit → the padlock, so it is not swiped away',
     ],
   },
   {
     match: ['oppo', 'oneplus', 'realme'],
     name: 'OPPO / OnePlus / realme',
     steps: [
-      'Settings → Battery → Battery optimisation → Screenlimit → Don’t optimise',
-      'Settings → Apps → Screenlimit → Allow auto-launch',
+      'Settings → Battery → Battery optimisation → ScreenLimit → Don’t optimise',
+      'Settings → Apps → ScreenLimit → Allow auto-launch',
       'Settings → Battery → More → Sleep standby optimisation: off',
     ],
   },
@@ -45,7 +45,7 @@ export const OEM_GUIDES: OemGuide[] = [
     match: ['huawei', 'honor'],
     name: 'Huawei / HONOR',
     steps: [
-      'Settings → Battery → App launch → Screenlimit → Manage manually',
+      'Settings → Battery → App launch → ScreenLimit → Manage manually',
       'Switch on Auto-launch, Secondary launch and Run in background',
     ],
   },

@@ -49,7 +49,7 @@ export default function RootLayout() {
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);
       if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
-      console.error('Screenlimit failed to start', e);
+      console.error('ScreenLimit failed to start', e);
       // The app must still open, even without detection, so the user can read
       // the health check and fix permissions.
       if (!cancelled) setReady(true);

@@ -2,7 +2,7 @@
 <!--
   The accessibility service configuration.
 
-  isAccessibilityTool is NOT set: PauseLoop8 is not an accessibility tool and
+  isAccessibilityTool is NOT set: ScreenLimit is not an accessibility tool and
   must not claim to be one (CLAUDE.md rule 2).
 
   flagRetrieveInteractiveWindows and canRetrieveWindowContent are needed for the

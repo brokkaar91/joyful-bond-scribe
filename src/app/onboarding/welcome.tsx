@@ -46,12 +46,12 @@ export default function Welcome() {
       >
         <View style={styles.brand}>
           <Logo height={30} />
-          <Text style={[t.title, { fontSize: 20, lineHeight: 24, color: c.textPrimary }]}>Screenlimit</Text>
+          <Text style={[t.title, { fontSize: 20, lineHeight: 24, color: c.textPrimary }]}>ScreenLimit</Text>
         </View>
 
         <View
           accessible
-          accessibilityLabel="Example: when you open Instagram at bedtime, Screenlimit shows a block screen with a Close Instagram button."
+          accessibilityLabel="Example: when you open Instagram at bedtime, ScreenLimit shows a block screen with a Close Instagram button."
           style={styles.hero}
         >
           <GlassCard style={[styles.preview, { backgroundColor: 'rgba(17,22,36,0.9)' }]}>

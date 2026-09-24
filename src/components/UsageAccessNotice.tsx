@@ -29,7 +29,7 @@ export default function UsageAccessNotice({ what = 'your screen time' }: { what?
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>Allow usage access to see {what}</Text>
       </View>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-        Screenlimit reads Android’s own screen-time log on this phone. Without that permission there
+        ScreenLimit reads Android’s own screen-time log on this phone. Without that permission there
         is nothing real to show, so we show nothing rather than guess.
       </Text>
       <PrimaryButton label="Allow usage access" onPress={() => void PauseLoopNative.openUsageAccessSettings()} />

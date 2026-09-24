@@ -44,7 +44,7 @@ export default function FeedFilterSettings() {
     <SettingsScreen
       backLabel="Settings"
       title="Feed filter"
-      subtitle="Keep the parts of an app you need. When a hidden part opens, Screenlimit covers it and takes you back out."
+      subtitle="Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out."
       headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label="Feed filter" />}
     >
       {FEED_FILTER_APPS.map((app) => (
@@ -95,7 +95,7 @@ export default function FeedFilterSettings() {
       <View style={styles.privacy}>
         <Icon name="eye" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          {NEVER_FILTERED_LABELS.join(', ')} always stay. To do this, Screenlimit checks which screen
+          {NEVER_FILTERED_LABELS.join(', ')} always stay. To do this, ScreenLimit checks which screen
           of these apps is open — only for the apps with something switched on. It never reads posts
           or messages, and nothing leaves your phone. The rules ship with the app and are updated
           through app updates.

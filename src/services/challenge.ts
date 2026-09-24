@@ -8,7 +8,7 @@ import { useUsage } from '@/store/usage';
 
 /**
  * Start a 7-day challenge over the apps that are paused right now, measured
- * against the week before Screenlimit, and schedule its notifications.
+ * against the week before ScreenLimit, and schedule its notifications.
  */
 export async function startMyChallenge(params: {
   trialEndsAt?: number | null;

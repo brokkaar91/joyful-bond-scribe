@@ -79,7 +79,7 @@ export default function Subscription() {
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and Screenlimit keeps pausing your{' '}
+        When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and ScreenLimit keeps pausing your{' '}
         {FREE_LIMITS.scrollApps} most-used apps. Your settings stay, so Premium picks up where you left off.
       </Text>
     </SettingsScreen>
