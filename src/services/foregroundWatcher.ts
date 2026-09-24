@@ -6,6 +6,7 @@ import { EMERGENCY_UNLOCK_MIN, activeRule } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
+import { matchSite } from '@/lib/sites';
 import {
   currentDeepPauseSession,
   emergencyUnlocksToday,
@@ -25,7 +26,7 @@ import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { usePause } from '@/store/pause';
+import { graceKey, usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
@@ -58,6 +59,8 @@ let pausePending = false;
 const lastBrowserAt: Record<string, number> = {};
 /** Feed filter: the surfaces switched on, and per app the overlay state. */
 let feedEnabled: FeedFilterEnabled = {};
+/** Website blocking: the sites on the user's list. */
+let blockedSites: string[] = [];
 const feedShownAt: Record<string, number> = {};
 const feedGraceUntil: Record<string, number> = {};
 
@@ -80,14 +83,23 @@ export async function startForegroundWatcher(): Promise<void> {
   if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
-    if (!useSettings.getState().isModuleOn('browserAi')) return;
-    if (!AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`))) return;
+    const isAi =
+      useSettings.getState().isModuleOn('browserAi') &&
+      AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
+    const site = isAi ? null : matchSite(e.host, blockedSites);
+    if (!isAi && !site) return;
     // The URL bar is read on every content change; one question per visit.
-    const last = lastBrowserAt[e.packageName] ?? 0;
+    const key = `${e.packageName}|${site ?? 'ai'}`;
+    const last = lastBrowserAt[key] ?? 0;
     if (busy() || e.timestamp - last < DEBOUNCE_MS) return;
-    lastBrowserAt[e.packageName] = e.timestamp;
-    // A browser tab on an AI site gets the same Think first question as the app.
-    void beginPause(e.packageName, 'ai', undefined, { fromBrowser: true });
+    lastBrowserAt[key] = e.timestamp;
+    if (isAi) {
+      // A browser tab on an AI site gets the same Think first question as the app.
+      void beginPause(e.packageName, 'ai', undefined, { fromBrowser: true });
+    } else if (site) {
+      // A site the user blocked gets the block screen, like an app.
+      void beginPause(e.packageName, 'scroll', site, { fromBrowser: true, site });
+    }
   });
   if (browser) subscriptions.push(browser);
 
@@ -141,7 +153,10 @@ export async function syncNativeWatchLists(): Promise<void> {
   if (settings.isModuleOn('feed')) {
     contentPackages.push(...filteredPackages(feedEnabled));
   }
-  if (settings.isModuleOn('browserAi')) {
+  // The browsers' address bar is read only for AI sites (Browser AI) or while
+  // there are websites on the block list.
+  blockedSites = await getSetting<string[]>('blockedSites', []);
+  if (settings.isModuleOn('browserAi') || blockedSites.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
   }
@@ -198,12 +213,12 @@ async function beginPause(
   packageName: string,
   category: 'scroll' | 'ai',
   label?: string,
-  opts: { fromBrowser?: boolean } = {},
+  opts: { fromBrowser?: boolean; site?: string } = {},
 ): Promise<void> {
   if (busy()) return;
   pausePending = true;
   try {
-    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false);
+    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false, opts.site ?? null);
   } finally {
     pausePending = false;
   }
@@ -214,6 +229,7 @@ async function decideAndShow(
   category: 'scroll' | 'ai',
   label: string | undefined,
   fromBrowser: boolean,
+  site: string | null,
 ): Promise<void> {
   const settings = useSettings.getState();
   const pause = usePause.getState();
@@ -235,9 +251,10 @@ async function decideAndShow(
 
   const now = new Date();
   const deep = activePackages(session, schedules, now);
-  const deepCoversThis = deep.packages.has(packageName) && deep.unbreakable;
+  // Blocks and hard-block rules are about apps; a website has its own list.
+  const deepCoversThis = !site && deep.packages.has(packageName) && deep.unbreakable;
 
-  const hardRule = settings.isModuleOn('hard')
+  const hardRule = !site && settings.isModuleOn('hard')
     ? activeRule(rules, {
         now,
         packageName,
@@ -265,7 +282,7 @@ async function decideAndShow(
     firmness: settings.firmness,
     budget: budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
-    graceUntil: pause.graceUntilFor(packageName),
+    graceUntil: pause.graceUntilFor(graceKey(packageName, site)),
     unlockedUntil: pause.unlockedUntilFor(packageName),
     hardBlocked: hardRule !== null,
     deepPauseActive: deepCoversThis,
@@ -296,8 +313,9 @@ async function decideAndShow(
   }
 
   // Name the block this open falls in, for the block screen's first line.
-  const block =
-    session && isSessionActive(session, now) && session.packages.includes(packageName)
+  const block = site
+    ? null
+    : session && isSessionActive(session, now) && session.packages.includes(packageName)
       ? { label: session.label, until: session.endsAt }
       : (() => {
           const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
@@ -308,6 +326,7 @@ async function decideAndShow(
   const isNight = settings.nightModeEnabled && isNightHour(now);
   await pause.begin({
     block,
+    site,
     packageName,
     appLabel: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
     category,

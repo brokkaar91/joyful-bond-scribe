@@ -67,17 +67,20 @@ export default function Today() {
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const [feedOn, setFeedOn] = useState(0);
   const [strictOn, setStrictOn] = useState(false);
+  const [siteCount, setSiteCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   /** Real minutes won back since install, or null while there is no full day yet. */
   const [wonBack, setWonBack] = useState<number | null>(null);
 
   const load = useCallback(async () => {
-    const [s, sch, feed, rules] = await Promise.all([
+    const [s, sch, feed, rules, sites] = await Promise.all([
       currentDeepPauseSession(),
       listDeepPauseSchedules(),
       getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
+      getSetting<string[]>('blockedSites', []),
     ]);
+    setSiteCount(sites.length);
     setSession(s);
     setSchedules(sch);
     // Surfaces switched on, counted only for apps the filter can actually read.
@@ -224,10 +227,13 @@ export default function Today() {
     },
     {
       title: 'Websites',
-      detail: 'AI sites in your browser',
-      badge: settings.isModuleOn('browserAi') ? 'On' : 'Off',
+      detail:
+        siteCount > 0
+          ? `${siteCount} ${siteCount === 1 ? 'site' : 'sites'} blocked`
+          : 'Block sites in your browser',
+      badge: siteCount > 0 || settings.isModuleOn('browserAi') ? 'On' : 'Off',
       icon: 'globe',
-      href: '/settings/modules',
+      href: '/blocks',
       tone: 'glass',
     },
     {

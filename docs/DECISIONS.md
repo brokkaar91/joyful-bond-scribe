@@ -128,8 +128,8 @@ never estimated.
   does both. Until Geoff decides otherwise, both rules stand: strict mode will
   have no in-session off switch but keep the once-a-day emergency unlock, and
   will never block uninstalling.
-- **Website blocking widens what the accessibility service reads.** Today the
-  browser URL bar is read only for Browser AI. Blocking any website means
-  reading the host in supported browsers whenever website blocking is on. The
-  prominent disclosure (O3a) and the Play accessibility declaration must say so
-  before this ships.
+- **Website blocking widens what the accessibility service reads.** Built on
+  2026-09-24 at Geoff's request: the host in the address bar of the supported
+  browsers is read while the block list is non-empty or Browser AI is on,
+  never the page. The in-app disclosure (O3a) says so; the Play accessibility
+  declaration must say the same before release.

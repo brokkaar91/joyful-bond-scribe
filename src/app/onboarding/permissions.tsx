@@ -151,6 +151,7 @@ export default function Permissions() {
             {[
               'Which app is open. That is all a block needs.',
               'Only with Feed filter on: whether Reels or Shorts is on screen.',
+              'Only for websites you block: the address in your browser.',
               'Never messages, never what you type. Nothing leaves your phone.',
             ].map((line) => (
               <View key={line} style={styles.bullet}>

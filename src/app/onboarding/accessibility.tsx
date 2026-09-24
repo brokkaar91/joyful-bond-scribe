@@ -18,7 +18,7 @@ const ROWS = [
   { label: 'WHAT SCREENLIMIT SEES', body: 'Which app you open, and when.' },
   {
     label: 'ONLY IF YOU SWITCH IT ON',
-    body: 'Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. AI sites: the address of the site in your browser.',
+    body: 'Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block and AI sites: only the address in your browser, never the page.',
   },
   {
     label: 'WHAT SCREENLIMIT NEVER DOES',

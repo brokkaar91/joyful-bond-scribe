@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -14,7 +14,7 @@ import {
   type IconName,
 } from '@/components';
 import { knownLabel } from '@/data/apps';
-import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled } from '@/db/repositories';
+import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
   daySegments,
   describeWindow,
@@ -23,6 +23,7 @@ import {
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock } from '@/lib/format';
+import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -297,35 +298,147 @@ export default function Blocks() {
           </>
         ) : null}
 
-        {tab === 'websites' ? (
-          <>
-            <GlassCard style={[styles.row, styles.card]}>
-              <Icon name="globe" size={22} color={c.link} />
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[t.heading, { color: c.textPrimary }]}>AI sites in your browser</Text>
-                <Text style={[t.caption, { color: c.textSecondary }]}>
-                  ChatGPT, Gemini and others get the same Think first question as the apps.
-                </Text>
-              </View>
-              <Toggle
-                value={settings.isModuleOn('browserAi')}
-                label="Think first on AI sites"
-                onChange={(v) => {
-                  void settings.setModule('browserAi', v).then(() => syncNativeWatchLists());
-                }}
-              />
-            </GlassCard>
-            <GlassCard style={styles.card}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>Blocking any website is coming</Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>
-                It needs Screenlimit to read the address in your browser, so we will ask you first and
-                explain exactly what is read. It never leaves your phone.
-              </Text>
-            </GlassCard>
-          </>
-        ) : null}
+        {tab === 'websites' ? <WebsitesPanel /> : null}
       </ScrollView>
     </ScreenBackground>
+  );
+}
+
+/**
+ * Websites: the user's own block list, plus the AI-sites switch. Only the
+ * address in the browser is read, and only while there is something here.
+ */
+function WebsitesPanel() {
+  const { c, t } = useTheme();
+  const settings = useSettings();
+  const [sites, setSites] = useState<string[]>([]);
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      void getSetting<string[]>('blockedSites', []).then(setSites);
+    }, []),
+  );
+
+  async function save(next: string[]) {
+    setSites(next);
+    await setSetting('blockedSites', next);
+    await syncNativeWatchLists();
+  }
+
+  function add(input: string) {
+    const site = normalizeSite(input);
+    if (!site) {
+      setError('That doesn’t look like a website address, like reddit.com');
+      return;
+    }
+    setError(null);
+    setDraft('');
+    if (!sites.includes(site)) void save([...sites, site]);
+  }
+
+  const suggestions = SITE_SUGGESTIONS.filter((s) => !sites.includes(s));
+
+  return (
+    <>
+      <GlassCard style={styles.card}>
+        <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>Block a website</Text>
+        <View style={styles.row}>
+          <TextInput
+            accessibilityLabelledBy="add-site"
+            value={draft}
+            onChangeText={(v) => {
+              setDraft(v);
+              setError(null);
+            }}
+            onSubmitEditing={() => add(draft)}
+            placeholder="reddit.com"
+            placeholderTextColor={c.textMuted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+            returnKeyType="done"
+            style={[t.body, styles.input, { color: c.textPrimary, borderColor: c.glassBorder }]}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Add website"
+            onPress={() => add(draft)}
+            style={[styles.addBtn, { backgroundColor: c.accent }]}
+          >
+            <Icon name="plus" size={20} color={c.textOnAccent} strokeWidth={2.4} />
+          </Pressable>
+        </View>
+        {error ? (
+          <Text accessibilityLiveRegion="polite" style={[t.caption, { color: c.amber }]}>{error}</Text>
+        ) : null}
+        {suggestions.length > 0 ? (
+          <View style={styles.templates}>
+            {suggestions.map((s) => (
+              <Pressable
+                key={s}
+                accessibilityRole="button"
+                accessibilityLabel={`Block ${s}`}
+                onPress={() => add(s)}
+                style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+              >
+                <Icon name="plus" size={14} color={c.accent} strokeWidth={2.4} />
+                <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{s}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+      </GlassCard>
+
+      {sites.length > 0 ? (
+        <GlassCard padded={false} style={styles.siteList}>
+          {sites.map((site, i) => (
+            <View key={site} style={[styles.siteRow, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
+              <AppIcon packageName="" label={site} size={36} site />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[t.heading, { color: c.textPrimary }]}>{site}</Text>
+                <Text style={[t.caption, { color: c.textSecondary }]}>Always · every browser listed below</Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Stop blocking ${site}`}
+                onPress={() => void save(sites.filter((x) => x !== site))}
+                style={styles.remove}
+              >
+                <Icon name="close" size={18} color={c.textSecondary} />
+              </Pressable>
+            </View>
+          ))}
+        </GlassCard>
+      ) : null}
+
+      <GlassCard style={[styles.row, styles.card]}>
+        <Icon name="bulb" size={22} color="#D8B4FE" />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>AI sites in your browser</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            ChatGPT, Gemini and others get the same Think first question as the apps.
+          </Text>
+        </View>
+        <Toggle
+          value={settings.isModuleOn('browserAi')}
+          label="Think first on AI sites"
+          onChange={(v) => {
+            void settings.setModule('browserAi', v).then(() => syncNativeWatchLists());
+          }}
+        />
+      </GlassCard>
+
+      <View style={[styles.row, { alignItems: 'flex-start' }]}>
+        <Icon name="eye" size={16} color={c.textSecondary} />
+        <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
+          To do this, Screenlimit reads only the address in Chrome, Samsung Internet, Firefox, Brave
+          and Edge — never the page — and only while something is on this list. It never leaves your
+          phone.
+        </Text>
+      </View>
+    </>
   );
 }
 
@@ -373,4 +486,9 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   appCard: { borderRadius: 20, paddingVertical: space.md },
+  input: { flex: 1, minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: 14, paddingHorizontal: space.md },
+  addBtn: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  siteList: { paddingHorizontal: space.base, borderRadius: 22 },
+  siteRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64 },
+  remove: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
 });
