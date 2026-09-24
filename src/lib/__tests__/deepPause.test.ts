@@ -1,6 +1,8 @@
 import {
   activePackages,
   daySegments,
+  scheduleProblem,
+  windowHours,
   describeWindow,
   nextWindow,
   isScheduleActive,
@@ -173,5 +175,25 @@ describe('daySegments', () => {
 
   it('leaves out schedules that are off', () => {
     expect(daySegments([{ ...bedtime, enabled: false }], new Date(2026, 8, 22))).toEqual([]);
+  });
+});
+
+describe('scheduleProblem and windowHours', () => {
+  const ok = { label: 'Study', days: [1], fromHour: 9, toHour: 12, packages: ['a'] };
+
+  it('accepts a complete block', () => {
+    expect(scheduleProblem(ok)).toBeNull();
+  });
+
+  it('names the first thing missing', () => {
+    expect(scheduleProblem({ ...ok, label: '  ' })).toBe('Give it a name');
+    expect(scheduleProblem({ ...ok, days: [] })).toBe('Pick at least one day');
+    expect(scheduleProblem({ ...ok, toHour: 9 })).toBe('Start and end are the same time');
+    expect(scheduleProblem({ ...ok, packages: [] })).toBe('Pick at least one app');
+  });
+
+  it('counts night windows across midnight', () => {
+    expect(windowHours(9, 17)).toBe(8);
+    expect(windowHours(22, 7)).toBe(9);
   });
 });

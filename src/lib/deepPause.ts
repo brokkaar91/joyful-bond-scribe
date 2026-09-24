@@ -163,3 +163,27 @@ export function daySegments(
   }
   return out;
 }
+
+/** Ready-made blocks for "Or start from" on the Blocks tab. */
+export const SCHEDULE_TEMPLATES: Record<
+  'study' | 'sleep' | 'work',
+  Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour'>
+> = {
+  study: { label: 'Study', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 12 },
+  sleep: { label: 'Bedtime', days: [0, 1, 2, 3, 4, 5, 6], fromHour: 22, toHour: 7 },
+  work: { label: 'Deep work', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 17 },
+};
+
+/** Why a block cannot be saved yet, in the words the editor shows; null when fine. */
+export function scheduleProblem(s: Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour' | 'packages'>): string | null {
+  if (s.label.trim().length === 0) return 'Give it a name';
+  if (s.days.length === 0) return 'Pick at least one day';
+  if (s.fromHour === s.toHour) return 'Start and end are the same time';
+  if (s.packages.length === 0) return 'Pick at least one app';
+  return null;
+}
+
+/** Length of a window in hours, counting a night window across midnight. */
+export function windowHours(fromHour: number, toHour: number): number {
+  return (toHour - fromHour + 24) % 24 || 24;
+}

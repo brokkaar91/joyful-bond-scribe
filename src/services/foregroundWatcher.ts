@@ -127,8 +127,12 @@ export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();
   const apps = useUsage.getState().apps;
 
-  const watched = apps.filter((a) => a.selected).map((a) => a.package);
-  await PauseLoopNative.setWatchedPackages(watched);
+  // The chosen apps, plus any app a block (schedule or focus session) covers.
+  const [schedules, session] = await Promise.all([listDeepPauseSchedules(), currentDeepPauseSession()]);
+  const watched = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
+  session?.packages.forEach((p) => watched.add(p));
+  await PauseLoopNative.setWatchedPackages([...watched]);
 
   // Only the apps with a surface switched on in Settings → Feed filter have
   // their screen read; every other app is never looked into.
@@ -180,8 +184,11 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   current = { packageName, since: now };
 
   const app = await getApp(packageName);
-  const category = app?.category ?? categoryFor(packageName);
-  if (category === 'other') return;
+  const known = app?.category ?? categoryFor(packageName);
+  // An app that is neither a scroll nor an AI app is still blocked when the
+  // user put it in a block; it then gets the regular block screen.
+  const category = known === 'other' ? ((await blockCovers(packageName)) ? 'scroll' : null) : known;
+  if (!category) return;
 
   await beginPause(packageName, category, app?.label);
 }
@@ -244,9 +251,10 @@ async function decideAndShow(
   const decision = decidePause({
     packageName,
     category,
-    // A browser on an AI site is paused because Browser AI is on, whether or
-    // not the browser itself is one of the chosen apps.
-    selected: fromBrowser || (app?.selected ?? false),
+    // A browser on an AI site is paused because Browser AI is on, and an app
+    // in a running block is paused because the user put it there, whether or
+    // not either is one of the chosen apps.
+    selected: fromBrowser || (app?.selected ?? false) || deep.packages.has(packageName),
     modules: {
       scroll: settings.isModuleOn('scroll'),
       ai: settings.isModuleOn('ai'),
@@ -357,6 +365,12 @@ export async function emergencyUnlock(packageName: string): Promise<void> {
   usePause
     .getState()
     .grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
+}
+
+/** True when a running focus session or schedule covers this app now. */
+async function blockCovers(packageName: string): Promise<boolean> {
+  const [session, schedules] = await Promise.all([currentDeepPauseSession(), listDeepPauseSchedules()]);
+  return activePackages(session, schedules, new Date()).packages.has(packageName);
 }
 
 async function openCountForToday(packageName: string): Promise<number> {
