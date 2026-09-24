@@ -1,46 +1,53 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  Chip,
   GlassCard,
+  Icon,
   PrimaryButton,
   ScreenBackground,
   TAB_BAR_HEIGHT,
   UsageAccessNotice,
   useNeedsUsageAccess,
 } from '@/components';
-import { NEEDS } from '@/data/goals';
+import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
-import { needCounts } from '@/db/repositories';
-import { formatDelta, formatMinutes } from '@/lib/format';
 import { lastDays, startOfWeek } from '@/lib/day';
-import {
-  BAND_LABELS,
-  BANDS,
-  buildHeatmap,
-  busiestBand,
-  dayInitials,
-  formatWeekRange,
-} from '@/lib/week';
+import { formatDelta, formatDuration } from '@/lib/format';
+import { daysUnder, resistRate, savedByDay, thinkFirstRate, tipFor } from '@/lib/insights';
 import { averageDaily, sumPackages } from '@/lib/usage';
+import { BAND_LABELS, BANDS, buildHeatmap, busiestBand, dayInitials, formatWeekRange } from '@/lib/week';
+import { formatYears, yearsWonBack } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
+import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { radius, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 
-/** A2 — Week: the KPI hero, the 7×4 trigger map, per-app bars and the needs. */
+type Row = { ts: number; package: string; outcome: string | null; alternative: string | null };
+type Day = { key: string; initial: string; minutes: number };
+
+/** Sequential sky ramp for the heatmap: more tries, brighter. */
+const RAMP = ['rgba(255,255,255,0.05)', '#075985', '#0284C7', '#38BDF8', '#BAE6FD'];
+
+const CHART_H = 140;
+
+/**
+ * A5 — Your week (v2). The week's story from real numbers only: Android's
+ * usage log for minutes, measured against the "before" baseline, and
+ * Screenlimit's own records for urges and Think first.
+ */
 export default function Week() {
   const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const usage = useUsage();
+  const settings = useSettings();
 
-  const [heat, setHeat] = useState(buildHeatmap([]));
-  const [needs, setNeeds] = useState<Record<string, number>>({});
-  /** Chosen-apps daily average: last 7 full days, and the 7 before that. */
-  const [dailyAvg, setDailyAvg] = useState<{ current: number; previous: number } | null>(null);
+  const [rows, setRows] = useState<Row[]>([]);
+  const [days, setDays] = useState<Day[]>([]);
+  const [previousAvg, setPreviousAvg] = useState(0);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -51,49 +58,58 @@ export default function Week() {
 
   useEffect(() => {
     void (async () => {
-      const days = lastDays(7);
-      const first = days[0];
+      const first = lastDays(7)[0];
       if (!first) return;
-
-      const rows = await getDb().getAllAsync<{ ts: number }>(
-        'SELECT ts FROM pauses WHERE day_key >= ?',
-        [first.key],
+      setRows(
+        await getDb().getAllAsync<Row>(
+          'SELECT ts, package, outcome, alternative FROM pauses WHERE day_key >= ?',
+          [first.key],
+        ),
       );
-      setHeat(buildHeatmap(rows));
-      setNeeds(await needCounts(first.key));
 
-      // Compare like with like: daily averages over two full weeks from
-      // Android's log, not a half-finished week against a full one.
+      // Like with like: two full weeks of complete days from Android's log.
       const fourteen = await systemUsage.completeDays(14);
-      const chosenNow = new Set(
-        useUsage.getState().apps.filter((a) => a.selected).map((a) => a.package),
-      );
-      setDailyAvg({
-        current: averageDaily(fourteen.slice(7), chosenNow).minutes,
-        previous: averageDaily(fourteen.slice(0, 7), chosenNow).minutes,
-      });
+      const chosen = new Set(useUsage.getState().apps.filter((a) => a.selected).map((a) => a.package));
+      const recent = fourteen.slice(7);
+      const initials = dayInitials(recent.map((d) => d.key));
+      setDays(recent.map((d, i) => ({ key: d.key, initial: initials[i] ?? '', minutes: sumPackages(d, chosen) })));
+      setPreviousAvg(averageDaily(fourteen.slice(0, 7), chosen).minutes);
     })();
   }, []);
-
-  // "In your chosen apps" — so count only the chosen apps, not the whole phone.
-  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-  const weekTotal = usage.week.reduce((a, d) => a + sumPackages(d, chosen), 0);
-  const perApp = aggregatePerApp(usage.week);
-  const maxApp = Math.max(1, ...perApp.map((a) => a.minutes));
-  const busiest = busiestBand(heat.cells);
-  const initials = dayInitials(heat.days);
-  const totalNeeds = Object.values(needs).reduce((a, b) => a + b, 0);
 
   if (needsUsage) {
     return (
       <ScreenBackground>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
-          <Text style={[t.title, { color: c.textPrimary }]}>Your week</Text>
+          <Text style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>Your week</Text>
           <UsageAccessNotice what="your week" />
         </ScrollView>
       </ScreenBackground>
     );
   }
+
+  // "Before" = the chosen apps' daily average in the 7 days before install.
+  const chosen = usage.apps.filter((a) => a.selected).map((a) => a.package);
+  const before = settings.baseline
+    ? chosen.reduce((sum, p) => sum + (settings.baseline?.perAppDailyMinutes[p] ?? 0), 0)
+    : 0;
+  const minutes = days.map((d) => d.minutes);
+  const saved = savedByDay(minutes, before);
+  const savedTotal = saved.reduce((a, b) => a + b, 0);
+  const weekTotal = minutes.reduce((a, b) => a + b, 0);
+  const currentAvg = days.length ? Math.round(weekTotal / days.length) : 0;
+  const under = daysUnder(minutes, before);
+  const years = savedTotal > 0 ? yearsWonBack(savedTotal / 7 / 60, settings.age) : 0;
+
+  const resist = resistRate(rows);
+  const think = thinkFirstRate(rows, (p) => categoryFor(p) === 'ai');
+  const heat = buildHeatmap(rows);
+  const busiest = busiestBand(heat.cells);
+  const tip = tipFor(busiest?.band ?? null);
+  const initials = dayInitials(heat.days);
+
+  const max = Math.max(1, before, ...minutes);
+  const hasBefore = before > 0;
 
   return (
     <ScreenBackground>
@@ -103,164 +119,174 @@ export default function Week() {
           { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <Text style={[t.caption, { color: c.textMuted }]}>
-          {formatWeekRange(startOfWeek(new Date()))}
-        </Text>
-        <Text style={[t.title, { color: c.textPrimary }]}>Your week</Text>
+        <View style={{ gap: 2 }}>
+          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
+            {formatWeekRange(startOfWeek(new Date()))}
+          </Text>
+          <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+            Your week
+          </Text>
+        </View>
 
         <GlassCard style={styles.hero}>
-          <Text style={[t.display, { color: c.textPrimary }]}>{formatMinutes(weekTotal)}</Text>
-          <Text style={[t.body, { color: c.textSecondary }]}>
-            in your chosen apps over the last 7 days
-            {dailyAvg && dailyAvg.previous > 0
-              ? ` · ${formatDelta(dailyAvg.current, dailyAvg.previous)} a day vs the week before`
-              : ''}
+          <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? 'Time back this week' : 'In your chosen apps'}</Text>
+          <Text style={[t.display, { fontSize: 44, lineHeight: 48, color: hasBefore ? c.accent : c.textPrimary }]}>
+            {formatDuration(hasBefore ? savedTotal : weekTotal)}
           </Text>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+            {hasBefore
+              ? `Against your ${formatDuration(before)} a day before Screenlimit, over the last ${days.length} full days.`
+              : `Over the last ${days.length} full days, measured on this phone.`}
+          </Text>
+          <View style={styles.pills}>
+            {previousAvg > 0 ? (
+              <View style={[styles.pill, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
+                <Icon name="wave" size={14} color={c.link} />
+                <Text style={[t.caption, { fontWeight: '700', color: c.textPrimary }]}>
+                  {formatDelta(currentAvg, previousAvg)} a day vs the week before
+                </Text>
+              </View>
+            ) : null}
+            {years > 0 ? (
+              <View style={[styles.pill, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                <Text style={[t.caption, { fontWeight: '700', color: c.accent }]}>
+                  ≈ {formatYears(years)} years back by 80 at this pace
+                </Text>
+              </View>
+            ) : null}
+          </View>
         </GlassCard>
 
+        {days.length > 0 ? (
+          <GlassCard style={styles.card}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>
+              {hasBefore ? (under === days.length ? 'Every day under your “before”' : `${under} of ${days.length} days under your “before”`) : 'Day by day'}
+            </Text>
+            <View
+              accessible
+              accessibilityLabel={days.map((d) => `${d.initial}: ${formatDuration(d.minutes)}`).join(', ')}
+              style={[styles.chart, { height: CHART_H }]}
+            >
+              {hasBefore ? (
+                <View style={[styles.beforeLine, { bottom: (before / max) * CHART_H, borderColor: c.textSecondary }]}>
+                  <Text style={[t.caption, styles.beforeText, { color: c.textSecondary }]}>Before · {formatDuration(before)}</Text>
+                </View>
+              ) : null}
+              {days.map((d) => (
+                <View key={d.key} style={styles.barCol}>
+                  <View
+                    style={[
+                      styles.barFill,
+                      {
+                        height: Math.max(4, (d.minutes / max) * CHART_H),
+                        backgroundColor: !hasBefore || d.minutes < before ? c.accent : c.amber,
+                      },
+                    ]}
+                  />
+                </View>
+              ))}
+            </View>
+            <View style={styles.dayRow} importantForAccessibility="no-hide-descendants">
+              {days.map((d) => (
+                <Text key={d.key} style={[t.caption, styles.dayLabel, { color: c.textSecondary }]}>{d.initial}</Text>
+              ))}
+            </View>
+          </GlassCard>
+        ) : null}
+
+        <View style={styles.tiles}>
+          <GlassCard style={styles.tile}>
+            <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>Urges resisted</Text>
+            <Text style={[t.numeric, { color: c.textPrimary }]}>{resist.total === 0 ? '—' : `${resist.pct}%`}</Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>
+              {resist.total === 0 ? 'No block screens yet' : `${resist.resisted} of ${resist.total} times you didn’t open it`}
+            </Text>
+          </GlassCard>
+          <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
+            <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>Think first</Text>
+            <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : `${think.thought}/${think.total}`}</Text>
+            <Text style={[t.caption, { color: c.violetText }]}>
+              {think.total === 0 ? 'No AI opens this week' : 'times you tried it yourself first'}
+            </Text>
+          </GlassCard>
+        </View>
+
         <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>When you reach · trigger map</Text>
-          <View style={styles.heatHeader}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>When the pull is strongest</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>Times you tried to open a blocked app.</Text>
+          <View style={styles.heatRow}>
             <View style={styles.bandLabel} />
             {initials.map((d, i) => (
-              <Text
-                key={`${d}-${i}`}
-                style={[t.caption, styles.heatCol, { color: c.textMuted }]}
-              >
-                {d}
-              </Text>
+              <Text key={`${d}-${i}`} style={[t.caption, styles.heatCol, { color: c.textSecondary }]}>{d}</Text>
             ))}
           </View>
           {BANDS.map((band) => (
             <View key={band} style={styles.heatRow}>
-              <Text style={[t.caption, styles.bandLabel, { color: c.textMuted }]}>
-                {BAND_LABELS[band]}
-              </Text>
+              <Text style={[t.caption, styles.bandLabel, { color: c.textSecondary }]}>{BAND_LABELS[band]}</Text>
               {heat.days.map((day) => {
-                const cell = heat.cells.find((x) => x.day === day && x.band === band);
-                const intensity = heat.max === 0 ? 0 : (cell?.count ?? 0) / heat.max;
+                const count = heat.cells.find((x) => x.day === day && x.band === band)?.count ?? 0;
+                const level = heat.max === 0 || count === 0 ? 0 : Math.min(4, Math.ceil((count / heat.max) * 4));
                 return (
                   <View
                     key={`${day}-${band}`}
                     accessible
-                    accessibilityLabel={`${BAND_LABELS[band]}, ${cell?.count ?? 0} reaches`}
-                    style={[
-                      styles.heatCell,
-                      {
-                        backgroundColor:
-                          intensity === 0 ? c.track : `rgba(52,211,153,${0.18 + intensity * 0.72})`,
-                      },
-                    ]}
+                    accessibilityLabel={`${BAND_LABELS[band]}: ${count} ${count === 1 ? 'try' : 'tries'}`}
+                    style={[styles.heatCell, { backgroundColor: RAMP[level] }]}
                   />
                 );
               })}
             </View>
           ))}
           {busiest ? (
-            <Text style={[t.caption, { color: c.textSecondary }]}>
-              You reach mostly {BAND_LABELS[busiest.band].toLowerCase()}.
+            <Text style={[t.body, { fontSize: 15, color: c.textPrimary }]}>
+              Strongest {BAND_LABELS[busiest.band].toLowerCase()}: {busiest.count} {busiest.count === 1 ? 'try' : 'tries'} this week.
             </Text>
           ) : null}
         </GlassCard>
 
-        {perApp.length > 0 ? (
-          <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>Where your time went</Text>
-            {perApp.map((a) => (
-              <View key={a.package} style={styles.appRow}>
-                <Text style={[t.bodyMedium, styles.appName, { color: c.textPrimary }]}>
-                  {usage.apps.find((x) => x.package === a.package)?.label ?? a.package}
-                </Text>
-                <View style={[styles.bar, { backgroundColor: c.track }]}>
-                  <View
-                    style={[
-                      styles.barFill,
-                      {
-                        backgroundColor: c.gradientFrom,
-                        width: `${Math.round((a.minutes / maxApp) * 100)}%`,
-                      },
-                    ]}
-                  />
-                </View>
-                <Text style={[t.caption, { color: c.textSecondary }]}>
-                  {formatMinutes(a.minutes)}
-                </Text>
-              </View>
-            ))}
+        {tip ? (
+          <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+            <View style={styles.tipHead}>
+              <Icon name="bulb" size={20} color={c.accent} />
+              <Text style={[t.label, { color: c.accent }]}>Try this next week</Text>
+            </View>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textPrimary }]}>{tip.text}</Text>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/blocks')} style={styles.tipBtn}>
+              <Text style={[t.button, { color: c.link }]}>{tip.action}</Text>
+              <Icon name="chev" size={16} color={c.link} />
+            </Pressable>
           </GlassCard>
         ) : null}
 
-        <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>Pauses & let go</Text>
-          <View style={styles.row}>
-            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
-              {usage.pauseStats.total} pauses today
-            </Text>
-            <Chip
-              label={
-                usage.pauseStats.total === 0
-                  ? 'no pauses yet'
-                  : `${Math.round((usage.pauseStats.letGo / usage.pauseStats.total) * 100)}% let go`
-              }
-              tone="tint"
-            />
-          </View>
-        </GlassCard>
-
-        {totalNeeds > 0 ? (
-          <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>Why you reach</Text>
-            {Object.entries(needs)
-              .sort((a, b) => b[1] - a[1])
-              .map(([need, count]) => (
-                <View key={need} style={styles.row}>
-                  <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
-                    {NEEDS.find((n) => n.key === need)?.label ?? need}
-                  </Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>
-                    {Math.round((count / totalNeeds) * 100)}%
-                  </Text>
-                </View>
-              ))}
-          </GlassCard>
-        ) : null}
-
-        <PrimaryButton
-          label="Open your weekly report"
-          onPress={() => router.push('/settings/weekly-report')}
-        />
+        <PrimaryButton label="Open your weekly report" onPress={() => router.push('/settings/weekly-report')} />
+        <Text style={[t.caption, { color: c.textMuted }]}>
+          Measured on this phone from Android’s screen-time log and Screenlimit’s own counts. “Before” is
+          your daily average in the 7 days before you started. Nothing leaves your phone.
+        </Text>
       </ScrollView>
     </ScreenBackground>
   );
 }
 
-function aggregatePerApp(
-  week: { perPackage: Record<string, number> }[],
-): { package: string; minutes: number }[] {
-  const totals = new Map<string, number>();
-  for (const day of week) {
-    for (const [pkg, min] of Object.entries(day.perPackage)) {
-      totals.set(pkg, (totals.get(pkg) ?? 0) + min);
-    }
-  }
-  return [...totals.entries()]
-    .map(([pkg, minutes]) => ({ package: pkg, minutes }))
-    .sort((a, b) => b.minutes - a.minutes)
-    .slice(0, 6);
-}
-
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.base, gap: space.base },
-  hero: { gap: space.xs },
-  card: { gap: space.sm },
-  heatHeader: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  heatRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  bandLabel: { width: 72 },
+  content: { paddingHorizontal: space.lg, gap: space.base },
+  hero: { gap: space.sm, borderRadius: 28 },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, borderWidth: 1 },
+  card: { gap: space.md, borderRadius: 24 },
+  chart: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  barCol: { flex: 1, height: '100%', justifyContent: 'flex-end' },
+  barFill: { borderRadius: 6 },
+  beforeLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 1.5, borderStyle: 'dashed' },
+  beforeText: { position: 'absolute', right: 0, top: -18, fontSize: 11 },
+  dayRow: { flexDirection: 'row', gap: 8 },
+  dayLabel: { flex: 1, textAlign: 'center' },
+  tiles: { flexDirection: 'row', gap: 10 },
+  tile: { flex: 1, gap: 4, borderRadius: 22 },
+  heatRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  bandLabel: { width: 76 },
   heatCol: { flex: 1, textAlign: 'center' },
-  heatCell: { flex: 1, height: 22, borderRadius: radius.sm / 2 },
-  appRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  appName: { width: 84 },
-  bar: { flex: 1, height: 8, borderRadius: 4, overflow: 'hidden' },
-  barFill: { height: 8, borderRadius: 4 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  heatCell: { flex: 1, height: 22, borderRadius: 6 },
+  tipHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  tipBtn: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 4 },
 });
