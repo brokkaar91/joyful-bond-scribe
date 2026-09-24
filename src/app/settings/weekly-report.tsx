@@ -204,6 +204,7 @@ async function buildFromDatabase(
     previousPhoneUsed: twoWeeks.slice(0, 7).map((d) => d.total > 0),
     perPackage: mergePackages(thisWeek),
     previousPerPackage: mergePackages(previous),
+    labels: Object.fromEntries(apps.map((a) => [a.package, a.label])),
     budgetMin: await getBudget(),
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     previousPauses: { total: prevPauses?.total ?? 0, letGo: prevPauses?.letGo ?? 0 },

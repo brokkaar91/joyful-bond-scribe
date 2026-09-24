@@ -24,8 +24,10 @@ export default function GlassCard({
           backgroundColor: c.glass,
           borderColor: c.glassBorder,
           shadowColor: c.shadow,
-          padding: padded ? space.lg : 0,
         },
+        // Unpadded cards set their own edges; a padding of 0 here would win
+        // over their paddingHorizontal on some renderers.
+        padded && { padding: space.lg },
         style,
       ]}
     >

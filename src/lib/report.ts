@@ -25,6 +25,8 @@ export type WeeklyReportInput = {
   /** Minutes per package over the week. */
   perPackage: Record<string, number>;
   previousPerPackage: Record<string, number>;
+  /** Display names per package; a package without one is shown as is. */
+  labels?: Record<string, string>;
   budgetMin: number;
   pauses: { total: number; letGo: number };
   previousPauses: { total: number; letGo: number };
@@ -117,7 +119,7 @@ function appsSection(input: WeeklyReportInput): ReportSection {
   return {
     id: 'apps',
     title: 'Your apps',
-    headline: `${top[0]} · ${Math.round(top[1] / 7)} min/day`,
+    headline: `${input.labels?.[top[0]] ?? top[0]} · ${Math.round(top[1] / 7)} min/day`,
     ...(prev > 0 ? { detail: `${formatDelta(top[1], prev)} vs last week` } : {}),
   };
 }

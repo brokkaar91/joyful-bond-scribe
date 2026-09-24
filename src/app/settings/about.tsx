@@ -21,7 +21,7 @@ export default function About() {
     },
     {
       title: 'We never read your messages',
-      body: 'The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or Browser AI, and then only at the parts those features need.',
+      body: 'The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.',
     },
     {
       title: 'We never type or tap for you',

@@ -52,6 +52,7 @@ export default function GoalsSettings() {
             label={g.label}
             selected={selected.includes(g.key)}
             onPress={() => toggle(g.key)}
+            compact
             style={styles.tile}
           />
         ))}

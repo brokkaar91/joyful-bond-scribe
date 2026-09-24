@@ -39,6 +39,14 @@ describe('buildWeeklyReport', () => {
     expect(screen.insufficientData).toBe(false);
   });
 
+  it('names the top app by its label, not its package', () => {
+    const apps = (over: Partial<WeeklyReportInput>) =>
+      buildWeeklyReport(input(over)).sections.find((s) => s.id === 'apps')!.headline;
+    expect(apps({ labels: { 'com.instagram.android': 'Instagram' } })).toBe('Instagram · 52 min/day');
+    // Without a label the package is still better than nothing.
+    expect(apps({})).toBe('com.instagram.android · 52 min/day');
+  });
+
   it('calls a quieter week what it is', () => {
     expect(buildWeeklyReport(input()).headline).toBe('Your calmest week so far.');
   });

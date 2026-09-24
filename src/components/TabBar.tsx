@@ -22,7 +22,7 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
     <View
       style={[
         styles.bar,
-        { backgroundColor: 'rgba(7,10,18,0.92)', borderTopColor: c.hairline, paddingBottom: insets.bottom + space.sm },
+        { backgroundColor: 'rgba(7,10,18,0.98)', borderTopColor: c.hairline, paddingBottom: insets.bottom + space.sm },
       ]}
     >
       {state.routes.map((route, index) => {

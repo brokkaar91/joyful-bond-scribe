@@ -138,7 +138,7 @@ export function stopForegroundWatcher(): void {
 /**
  * Tell the native side which packages to react to, and — separately — the far
  * smaller list whose window content it may read. Content reading happens only
- * while Feed filter or Browser AI is on (CLAUDE.md rule 2).
+ * while Feed filter, Browser AI or website blocking is on (CLAUDE.md rule 2).
  */
 export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();

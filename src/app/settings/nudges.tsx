@@ -85,6 +85,7 @@ export default function NudgeSettings() {
                   prev.includes(r.key) ? prev.filter((k) => k !== r.key) : [...prev, r.key],
                 )
               }
+              compact
               style={styles.tile}
             />
           ))}

@@ -74,6 +74,7 @@ export function Tile({
   onPress,
   style,
   leading,
+  compact = false,
 }: {
   label: string;
   sublabel?: string;
@@ -82,6 +83,8 @@ export function Tile({
   style?: ViewStyle;
   /** Shown before the label, e.g. an app's icon. */
   leading?: React.ReactNode;
+  /** Tighter padding and a smaller check, for two tiles side by side. */
+  compact?: boolean;
 }) {
   const { c, t } = useTheme();
   return (
@@ -92,6 +95,7 @@ export function Tile({
       onPress={onPress}
       style={[
         styles.tile,
+        compact && styles.tileCompact,
         {
           backgroundColor: selected ? c.accentTint : c.glass,
           borderColor: selected ? c.accent : c.glassBorder,
@@ -101,12 +105,13 @@ export function Tile({
     >
       {leading}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[t.heading, { color: c.textPrimary }]}>{label}</Text>
+        <Text style={[t.heading, { color: c.textPrimary }, compact && { fontSize: 15 }]}>{label}</Text>
         {sublabel ? <Text style={[t.caption, { color: c.textSecondary }]}>{sublabel}</Text> : null}
       </View>
       <View
         style={[
           styles.check,
+          compact && styles.checkCompact,
           { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : 'rgba(255,255,255,0.3)' },
         ]}
       >
@@ -271,6 +276,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.md,
   },
+  tileCompact: { paddingHorizontal: space.md, gap: space.sm },
+  checkCompact: { width: 22, height: 22, borderRadius: 11 },
   check: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   tick: { fontSize: 15, fontWeight: '800', lineHeight: 18 },
   segmented: {

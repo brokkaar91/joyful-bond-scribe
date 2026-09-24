@@ -10,7 +10,7 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
  * O3a — the Google Play prominent disclosure for the AccessibilityService.
  *
  * This wording is a Play requirement AND a promise. Window content is only read
- * when the user switches on Feed filter or Browser AI, and then only for those
+ * when the user switches on Feed filter, Browser AI or blocks a website, and then only for those
  * apps' packages (CLAUDE.md rule 2). `isAccessibilityTool` is not set: we are
  * not an accessibility tool and do not claim to be one.
  */

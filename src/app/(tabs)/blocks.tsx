@@ -183,7 +183,7 @@ export default function Blocks() {
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
                         <Text style={[t.caption, { color: c.textSecondary }]}>
-                          {hh(s.fromHour)} – {hh(s.toHour)} · {s.enabled ? describeWindow(win, now) : 'Off'}
+                          {s.enabled ? scheduleStatus(`${hh(s.fromHour)} – ${hh(s.toHour)}`, win, now) : `${hh(s.fromHour)} – ${hh(s.toHour)} · Off`}
                         </Text>
                       </View>
                     </Pressable>
@@ -510,3 +510,15 @@ const styles = StyleSheet.create({
   siteRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64 },
   remove: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
 });
+
+/**
+ * One line per block: its hours plus what is happening now, without saying
+ * the hours twice ("22:00 – 07:00 · Today 22:00 – 07:00").
+ */
+function scheduleStatus(range: string, win: ReturnType<typeof nextWindow>, now: Date): string {
+  if (!win) return range;
+  if (win.active) return `${range} · on now`;
+  const minutes = Math.round((win.start.getTime() - now.getTime()) / 60_000);
+  // Within three hours describeWindow counts down; later it names the day and hours.
+  return minutes < 180 ? `${range} · ${describeWindow(win, now).split(' · ')[0]!.toLowerCase()}` : describeWindow(win, now);
+}
