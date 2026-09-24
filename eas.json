@@ -18,6 +18,12 @@
         "buildType": "apk"
       }
     },
+    "preview-premium": {
+      "extends": "preview",
+      "env": {
+        "EXPO_PUBLIC_PREMIUM_PREVIEW": "1"
+      }
+    },
     "production": {
       "android": {
         "buildType": "app-bundle"

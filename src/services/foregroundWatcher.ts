@@ -6,6 +6,7 @@ import { EMERGENCY_UNLOCK_MIN, activeRule } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
+import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
 import {
   activeDeepPauseSessions,
@@ -27,6 +28,7 @@ import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
+import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
@@ -136,6 +138,21 @@ export function stopForegroundWatcher(): void {
 }
 
 /**
+ * The chosen apps that are really paused: all of them with Premium, three
+ * (plus every AI app) without (src/lib/premium.ts).
+ */
+function pausedApps(apps: { package: string; category: string; selected: boolean }[]): Set<string> {
+  return activeApps(apps, isPremium(), useSettings.getState().baseline?.perAppDailyMinutes ?? {});
+}
+
+/** The blocks and focus sessions that run, given Premium. */
+async function runningBlocks() {
+  const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
+  const premium = isPremium();
+  return { schedules: activeSchedules(schedules, premium), sessions: activeSessions(sessions, premium) };
+}
+
+/**
  * Tell the native side which packages to react to, and — separately — the far
  * smaller list whose window content it may read. Content reading happens only
  * while Feed filter, Browser AI or website blocking is on (CLAUDE.md rule 2).
@@ -146,9 +163,9 @@ export async function syncNativeWatchLists(): Promise<void> {
 
   // The chosen apps, plus any app a block (schedule or focus session) covers —
   // but only while blocks are switched on.
-  const watched = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  const watched = pausedApps(apps);
   if (settings.isModuleOn('deep')) {
-    const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
+    const { schedules, sessions } = await runningBlocks();
     for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
     for (const session of sessions) session.packages.forEach((p) => watched.add(p));
   }
@@ -256,16 +273,15 @@ async function decideAndShow(
   const settings = useSettings.getState();
   const pause = usePause.getState();
 
-  const app = await getApp(packageName);
-  const [todayUsage, apps, budgetMin, rules, sessions, schedules, persisted] = await Promise.all([
+  const [todayUsage, apps, budgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
     listHardBlockRules(),
-    activeDeepPauseSessions(),
-    listDeepPauseSchedules(),
+    runningBlocks(),
     loadPauseWindows(),
   ]);
+  const app = apps.find((a) => a.package === packageName);
   // The budget counts Android's own screen time for the chosen apps today.
   const usedMin = sumPackages(
     todayUsage,
@@ -297,7 +313,7 @@ async function decideAndShow(
     // A browser on an AI site is paused because Browser AI is on, and an app
     // in a running block is paused because the user put it there, whether or
     // not either is one of the chosen apps.
-    selected: fromBrowser || (app?.selected ?? false) || deep.packages.has(packageName),
+    selected: fromBrowser || pausedApps(apps).has(packageName) || deep.packages.has(packageName),
     modules: {
       // A blocked website follows the Websites switch, and an app inside a
       // running block follows Blocks, whatever Scroll control says.
@@ -449,7 +465,7 @@ function latest(a: Date | null, b: number | undefined): Date | null {
 /** True when a running focus session or schedule covers this app now. */
 async function blockCovers(packageName: string): Promise<boolean> {
   if (!useSettings.getState().isModuleOn('deep')) return false;
-  const [sessions, schedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
+  const { sessions, schedules } = await runningBlocks();
   return activePackages(sessions, schedules, new Date()).packages.has(packageName);
 }
 

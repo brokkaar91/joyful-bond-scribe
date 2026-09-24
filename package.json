@@ -15,6 +15,8 @@
     "prebuild:apk": "npm run check:bundle",
     "build:apk": "eas build --platform android --profile preview",
     "build:apk:local": "eas build --platform android --profile preview --local",
+    "prebuild:apk:premium": "npm run check:bundle",
+    "build:apk:premium": "eas build --platform android --profile preview-premium",
     "ios": "expo run:ios"
   },
   "dependencies": {
@@ -38,6 +40,7 @@
     "react": "19.0.0",
     "react-native": "0.79.6",
     "react-native-gesture-handler": "~2.24.0",
+    "react-native-purchases": "9.15.2",
     "react-native-reanimated": "~3.17.4",
     "react-native-safe-area-context": "5.4.0",
     "react-native-screens": "~4.11.1",

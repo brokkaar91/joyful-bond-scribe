@@ -55,6 +55,10 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   circle: false,
 };
 
+/**
+ * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
+ * to one block and a 25-minute focus (src/lib/premium.ts FREE_LIMITS).
+ */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
   scroll: { title: 'Scroll control', description: 'Pauses before your chosen apps open', premium: false },
   ai: { title: 'AI control', description: 'Think first before AI apps open', premium: false },
@@ -63,10 +67,10 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   facts: { title: 'Awareness facts', description: 'Short, sourced facts during pauses', premium: false },
   lab: { title: 'The lab', description: 'Learns which pause works for you', premium: true },
   feed: { title: 'Feed filter', description: 'Hide Reels, Shorts and Explore', premium: true },
-  deep: { title: 'Deep Pause', description: 'Scheduled or unbreakable focus sessions', premium: true },
+  deep: { title: 'Deep Pause', description: 'Scheduled or unbreakable focus sessions', premium: false },
   hard: { title: 'Hard block', description: 'A firm stop when it goes too far (set in advance)', premium: true },
   browserAi: { title: 'Browser AI', description: 'Also think first on AI sites in your browser', premium: true },
-  websites: { title: 'Websites', description: 'Block the sites on your list in your browser', premium: false },
+  websites: { title: 'Websites', description: 'Block the sites on your list in your browser', premium: true },
   circle: { title: 'Your circle', description: 'Friend, partner or family, together', premium: true },
 };
 

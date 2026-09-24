@@ -4,6 +4,8 @@ import { FEATURES, MODULE_DEFAULTS, type ModuleKey } from '@/config/features';
 import { getSetting, setSetting } from '@/db/repositories';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
+import { moduleAllowed } from '@/lib/premium';
+import { isPremium } from '@/store/premium';
 
 /**
  * Screen time in the 7 complete days before PauseLoop8 was set up, read from
@@ -50,7 +52,10 @@ export type SettingsState = {
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
   completeOnboarding: () => Promise<void>;
-  /** True when both the build flag and the user's toggle allow this module. */
+  /**
+   * True when the build flag and the user's toggle allow this module, and
+   * Premium is active for a Premium module.
+   */
   isModuleOn: (key: ModuleKey) => boolean;
 };
 
@@ -159,6 +164,6 @@ export const useSettings = create<SettingsState>((set, get) => ({
   },
 
   isModuleOn(key) {
-    return FEATURES[key] && get().modules[key];
+    return FEATURES[key] && get().modules[key] && moduleAllowed(key, isPremium());
   },
 }));

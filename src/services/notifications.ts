@@ -2,8 +2,9 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
+import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
 import { composeNudge, shouldNudge, type NudgeTrigger } from '@/lib/nudges';
-import { nudgesToday, recordNudge } from '@/db/repositories';
+import { getSetting, nudgesToday, recordNudge, setSetting } from '@/db/repositories';
 import { useSettings } from '@/store/settings';
 
 /**
@@ -124,6 +125,7 @@ export async function scheduleWeeklyReport(): Promise<void> {
     content: {
       title: 'Your week is ready.',
       body: 'Ten minutes of honest numbers, and one thing to try.',
+      data: { url: '/week' },
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },
     trigger: {
@@ -156,4 +158,54 @@ export async function notifyServiceStopped(): Promise<void> {
     },
     trigger: null,
   });
+}
+
+const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'reminder', 'result'];
+
+/**
+ * The 7-day challenge: a check-in on day 1 and 3, the reminder two days before
+ * a free trial turns into a payment, and the result on day 7. All local.
+ */
+export async function scheduleChallenge(challenge: Challenge, yearlyPrice: string): Promise<void> {
+  await cancelChallenge();
+  for (const m of challengeMoments(challenge, new Date(), yearlyPrice)) {
+    await Notifications.scheduleNotificationAsync({
+      identifier: `challenge-${m.id}`,
+      content: {
+        title: m.title,
+        body: m.body,
+        data: { url: '/challenge' },
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
+      },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: m.at },
+    });
+  }
+}
+
+export async function cancelChallenge(): Promise<void> {
+  for (const id of CHALLENGE_IDS) {
+    await Notifications.cancelScheduledNotificationAsync(`challenge-${id}`).catch(() => {
+      // Not scheduled: nothing to cancel.
+    });
+  }
+}
+
+/**
+ * A tap on one of our notifications opens the screen it is about. Returns a
+ * function that stops listening.
+ */
+export function openNotificationTargets(open: (url: string) => void): () => void {
+  const handle = async (response: Notifications.NotificationResponse | null) => {
+    if (!response || response.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
+    // Android keeps handing back the last tap on every start; open it once.
+    const id = `${response.notification.request.identifier}@${response.notification.date}`;
+    if ((await getSetting<string>('lastNotificationOpened', '')) === id) return;
+    await setSetting('lastNotificationOpened', id);
+    const url = response.notification.request.content.data?.url;
+    if (typeof url === 'string' && url.startsWith('/')) open(url);
+  };
+  // The tap that started the app, then every tap while it runs.
+  void Notifications.getLastNotificationResponseAsync().then(handle);
+  const sub = Notifications.addNotificationResponseReceivedListener((r) => void handle(r));
+  return () => sub.remove();
 }

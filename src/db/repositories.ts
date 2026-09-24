@@ -389,7 +389,7 @@ export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
     packages: string;
     unbreakable: number;
     enabled: number;
-  }>('SELECT * FROM deep_pause_schedules');
+  }>('SELECT * FROM deep_pause_schedules ORDER BY rowid');
   return rows.map((r) => ({
     id: r.id,
     label: r.label,
@@ -470,9 +470,14 @@ export async function deleteDeepPauseSession(id: string): Promise<void> {
 
 export async function saveDeepPauseSchedule(schedule: DeepPauseSchedule): Promise<void> {
   await getDb().runAsync(
-    `INSERT OR REPLACE INTO deep_pause_schedules
+    // An upsert, not REPLACE: the row keeps its place, and the free version
+    // keeps the block that was made first (src/lib/premium.ts).
+    `INSERT INTO deep_pause_schedules
        (id, label, days, from_hour, to_hour, packages, unbreakable, enabled)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET label = excluded.label, days = excluded.days,
+       from_hour = excluded.from_hour, to_hour = excluded.to_hour, packages = excluded.packages,
+       unbreakable = excluded.unbreakable, enabled = excluded.enabled`,
     [
       schedule.id,
       schedule.label,
