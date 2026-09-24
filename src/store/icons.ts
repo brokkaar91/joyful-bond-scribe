@@ -9,6 +9,8 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
  */
 type IconsState = {
   icons: Record<string, string>;
+  /** The names the phone shows under each icon. */
+  labels: Record<string, string>;
   loaded: boolean;
   load: () => Promise<void>;
 };
@@ -17,6 +19,7 @@ let loading: Promise<void> | null = null;
 
 export const useAppIcons = create<IconsState>((set, get) => ({
   icons: {},
+  labels: {},
   loaded: false,
 
   load() {
@@ -25,8 +28,12 @@ export const useAppIcons = create<IconsState>((set, get) => ({
       try {
         const apps = await PauseLoopNative.getInstalledApps();
         const icons: Record<string, string> = {};
-        for (const a of apps) if (a.iconBase64) icons[a.packageName] = a.iconBase64;
-        set({ icons, loaded: true });
+        const labels: Record<string, string> = {};
+        for (const a of apps) {
+          if (a.iconBase64) icons[a.packageName] = a.iconBase64;
+          labels[a.packageName] = a.label;
+        }
+        set({ icons, labels, loaded: true });
       } finally {
         loading = null;
       }

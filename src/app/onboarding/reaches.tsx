@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { OnboardingStep, Tile } from '@/components';
+import { Icon, OnboardingStep } from '@/components';
 import { REACHES } from '@/data/goals';
 import { useSettings } from '@/store/settings';
-import { space } from '@/theme';
+import { space, useTheme } from '@/theme';
 
-/** O1 — What do you want back? Multi-select, nothing is required. */
+/** O2 — What do you want back? (v2). Multi-select, nothing is required. */
 export default function Reaches() {
+  const { c, t } = useTheme();
   const setReaches = useSettings((s) => s.setReaches);
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -19,29 +20,58 @@ export default function Reaches() {
   return (
     <OnboardingStep
       step={1}
-      title="What do you want back?"
-      subtitle="Tap what matters to you. Pick as many as you like."
+      title="What do you want back from your phone?"
+      subtitle="Pick as many as you like. Your blocks and nudges are built around them."
       onContinue={() => {
         void setReaches(selected);
         router.push('/onboarding/goals');
       }}
     >
-      <View style={styles.grid}>
-        {REACHES.map((r) => (
-          <Tile
-            key={r.key}
-            label={r.label}
-            selected={selected.includes(r.key)}
-            onPress={() => toggle(r.key)}
-            style={styles.tile}
-          />
-        ))}
+      <View style={styles.list}>
+        {REACHES.map((r) => {
+          const on = selected.includes(r.key);
+          return (
+            <Pressable
+              key={r.key}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: on }}
+              accessibilityLabel={r.label}
+              onPress={() => toggle(r.key)}
+              style={[
+                styles.row,
+                {
+                  backgroundColor: on ? c.accentTint : c.glass,
+                  borderColor: on ? c.accent : c.glassBorder,
+                },
+              ]}
+            >
+              <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{r.label}</Text>
+              <View
+                style={[
+                  styles.check,
+                  { backgroundColor: on ? c.accent : 'transparent', borderColor: on ? c.accent : 'rgba(255,255,255,0.3)' },
+                ]}
+              >
+                {on ? <Icon name="check" size={16} color={c.textOnAccent} strokeWidth={2.6} /> : null}
+              </View>
+            </Pressable>
+          );
+        })}
       </View>
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  tile: { flexGrow: 1, flexBasis: '45%' },
+  list: { gap: 10 },
+  row: {
+    minHeight: 56,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    paddingHorizontal: space.base,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+  },
+  check: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });

@@ -94,7 +94,7 @@ export default function Permissions() {
   const last = index === pages.length - 1;
 
   function next() {
-    if (last) router.push('/onboarding/apps');
+    if (last) router.push('/onboarding/screen-time');
     else setIndex(index + 1);
   }
 

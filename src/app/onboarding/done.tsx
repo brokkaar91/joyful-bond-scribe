@@ -1,32 +1,35 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { GlassCard, OnboardingStep, Segmented } from '@/components';
+import { GlassCard, Icon, OnboardingStep, Segmented, type IconName } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatBudgetLabel } from '@/lib/format';
+import { protectionStatus } from '@/lib/protection';
 import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
 /**
- * O5 — Done, with O4c (firmness) folded in.
- *
- * The design README lists O4c and O4d as not-yet-designed, so firmness reuses
- * the segmented control here and the circle invite is offered from Settings
- * rather than interrupting a first run.
+ * O7 — Ready (v2). What is now switched on, in one list, and how firm the
+ * blocks should be. It only says "protected" when detection really runs.
  */
 export default function Done() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const usage = useUsage();
+  const perms = usePermissions();
   const [firmness, setFirmness] = useState<Firmness>('balanced');
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
   const aiApps = selected.filter((a) => a.category === 'ai');
+  const status = protectionStatus(perms);
+  const ready = status === 'protected' || status === 'backup';
 
   async function finish() {
     await settings.setFirmness('scroll', firmness);
@@ -37,26 +40,62 @@ export default function Done() {
     router.replace('/(tabs)/today');
   }
 
-  const rows = [
-    { label: 'Pause on', value: scrollApps.map((a) => a.label).join(', ') || 'Nothing yet' },
-    { label: 'Think first on', value: aiApps.map((a) => a.label).join(', ') || 'Nothing yet' },
+  const rows: { icon: IconName; label: string; value: string }[] = [
+    { icon: 'lock', label: 'Blocked', value: scrollApps.map((a) => a.label).join(', ') || 'No apps yet' },
+    { icon: 'bulb', label: 'Think first', value: aiApps.map((a) => a.label).join(', ') || 'No AI apps' },
     {
-      label: 'Daily budget',
-      value: settings.budgetMin === 0 ? 'Measuring first' : formatBudgetLabel(settings.budgetMin),
+      icon: 'bars',
+      label: 'Daily limit',
+      value: settings.budgetMin === 0 ? 'Measuring your first week' : formatBudgetLabel(settings.budgetMin),
     },
-    { label: 'You want back', value: settings.reaches.join(', ') || 'Not chosen yet' },
   ];
 
   return (
     <OnboardingStep
-      step={7}
-      title="You've made room."
-      subtitle="Here's your setup. You can change anything later."
-      ctaLabel="Go to Today"
+      step={8}
+      title={ready ? 'You’re protected' : 'Almost ready'}
+      subtitle={
+        ready
+          ? 'Your first blocks are on. Open one of your apps and see what happens.'
+          : 'Everything is set, but Screenlimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.'
+      }
+      ctaLabel="Go to Screenlimit"
       onContinue={() => void finish()}
     >
+      <View style={styles.badge}>
+        <Svg style={StyleSheet.absoluteFill}>
+          <Defs>
+            <LinearGradient id="ready" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0" stopColor={ready ? c.gradientFrom : c.amber} />
+              <Stop offset="1" stopColor={ready ? c.gradientTo : c.amber} />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" rx={24} fill="url(#ready)" />
+        </Svg>
+        <Icon name={ready ? 'check' : 'alert'} size={36} color={c.textOnAccent} strokeWidth={2.6} />
+      </View>
+
+      <GlassCard padded={false} style={styles.list}>
+        {rows.map((r, i) => (
+          <View
+            key={r.label}
+            accessible
+            accessibilityLabel={`${r.label}: ${r.value}`}
+            style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
+          >
+            <View style={[styles.tile, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
+              <Icon name={r.icon} size={20} color={c.textPrimary} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{r.label}</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{r.value}</Text>
+            </View>
+          </View>
+        ))}
+      </GlassCard>
+
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How firm should Screenlimit be?</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>How firm should Screenlimit be?</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -65,33 +104,21 @@ export default function Done() {
           value={firmness}
           onChange={setFirmness}
         />
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {FIRMNESS_META[firmness].description}
-        </Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{FIRMNESS_META[firmness].description}</Text>
       </GlassCard>
 
-      <GlassCard style={styles.card}>
-        {rows.map((r) => (
-          <View key={r.label} style={styles.row}>
-            <Text style={[t.caption, { color: c.textMuted }]}>{r.label}</Text>
-            <Text style={[t.bodyMedium, styles.value, { color: c.textPrimary }]}>{r.value}</Text>
-          </View>
-        ))}
-      </GlassCard>
-
-      <GlassCard style={styles.card}>
-        <Text style={[t.heading, { color: c.textPrimary }]}>The lab starts today.</Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          Over the next 2 weeks, Screenlimit tries a few kinds of pause and learns which one works
-          for you. All on your phone.
-        </Text>
-      </GlassCard>
+      <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+        You can change all of this later. Every block can be opened anyway — except Strict, which you
+        switch on yourself, and that still keeps one emergency unlock a day.
+      </Text>
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
+  badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  list: { paddingHorizontal: space.base, borderRadius: 24 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
+  tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   card: { gap: space.md },
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: space.base },
-  value: { flex: 1, textAlign: 'right' },
 });

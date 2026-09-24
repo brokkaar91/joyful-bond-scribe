@@ -15,7 +15,7 @@ import ScreenBackground from "./ScreenBackground";
  */
 export default function OnboardingStep({
   step,
-  totalSteps = 7,
+  totalSteps = 8,
   title,
   subtitle,
   children,

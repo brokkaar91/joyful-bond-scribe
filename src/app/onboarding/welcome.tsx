@@ -3,85 +3,118 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  FactCard,
-  Figure8Mark,
-  GlassCard,
-  PrimaryButton,
-  ScreenBackground,
-} from '@/components';
-import { factById } from '@/data/facts';
+import { AppIcon, GlassCard, Icon, Logo, PrimaryButton, ScreenBackground, type IconName } from '@/components';
 import { space, useTheme } from '@/theme';
 
-const ROWS = [
+const FEATURES: { icon: IconName; color: 'accent' | 'violet' | 'link'; title: string; body: string }[] = [
   {
-    title: 'Gets why you reach',
-    body: 'Bored, tired, avoiding something? One tap gets you something that actually helps.',
+    icon: 'shield',
+    color: 'accent',
+    title: 'Block apps and websites',
+    body: 'At bedtime, while you work, or whenever you need a break.',
   },
   {
-    title: 'Keeps your mind your own',
-    body: 'Before you open an AI app: can you do this yourself first?',
+    icon: 'filter',
+    color: 'link',
+    title: 'Keep the app, lose the feed',
+    body: 'Messages stay. Reels, Shorts and For You go.',
   },
   {
-    title: 'Gives your time back',
-    body: 'To what matters to you: reading, moving, friends or rest.',
+    icon: 'bulb',
+    color: 'violet',
+    title: 'Think before you ask AI',
+    body: 'One question first: can you do this yourself?',
   },
 ];
 
-/** O0 — Welcome. */
+/**
+ * O1 — Welcome (v2). Shows what the app does before it asks for anything: a
+ * real block screen in miniature, then the three things it does.
+ */
 export default function Welcome() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
-  const fact = factById('pnas-2023-pause-app');
+  const tone = { accent: c.accent, violet: '#D8B4FE', link: c.link };
 
   return (
     <ScreenBackground>
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.lg },
+          { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
         ]}
       >
         <View style={styles.brand}>
-          <Figure8Mark size={64} id="welcome" />
-          <Text style={[t.heading, { color: c.textPrimary, fontSize: 22 }]}>Screenlimit</Text>
+          <Logo height={30} />
+          <Text style={[t.title, { fontSize: 20, lineHeight: 24, color: c.textPrimary }]}>Screenlimit</Text>
         </View>
 
-        <Text style={[t.display, { color: c.textPrimary }]}>
+        <View
+          accessible
+          accessibilityLabel="Example: when you open Instagram at bedtime, Screenlimit shows a block screen with a Close Instagram button."
+          style={styles.hero}
+        >
+          <GlassCard style={[styles.preview, { backgroundColor: 'rgba(17,22,36,0.9)' }]}>
+            <View style={styles.previewTop}>
+              <Icon name="moon" size={14} color={c.textSecondary} />
+              <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>Bedtime · until 07:00</Text>
+            </View>
+            <View style={styles.previewApp}>
+              <AppIcon packageName="com.instagram.android" label="Instagram" size={40} />
+              <Text style={[t.stat, { flex: 1, color: c.textPrimary }]}>Instagram is paused</Text>
+            </View>
+            <View style={[styles.previewBtn, { backgroundColor: c.accent }]}>
+              <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>Close Instagram</Text>
+            </View>
+          </GlassCard>
+        </View>
+
+        <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
           Use your phone.{'\n'}Don&apos;t let it use you.
         </Text>
-        <Text style={[t.body, { color: c.textSecondary }]}>
-          Pause before you scroll. Think before you prompt. The awareness app that shows what your
-          phone and AI really cost you.
-        </Text>
 
-        <View style={styles.rows}>
-          {ROWS.map((r) => (
-            <GlassCard key={r.title} style={styles.row}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>{r.title}</Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>{r.body}</Text>
-            </GlassCard>
+        <View style={styles.features}>
+          {FEATURES.map((f) => (
+            <View key={f.title} style={styles.feature}>
+              <View style={[styles.featureIcon, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
+                <Icon name={f.icon} size={22} color={tone[f.color]} strokeWidth={2.1} />
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[t.heading, { color: c.textPrimary }]}>{f.title}</Text>
+                <Text style={[t.caption, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{f.body}</Text>
+              </View>
+            </View>
           ))}
         </View>
 
-        {fact ? <FactCard fact={fact} compact /> : null}
+        <View style={styles.spacer} />
 
-        <PrimaryButton
-          label="Start · takes 2 minutes"
-          onPress={() => router.push('/onboarding/reaches')}
-        />
-        <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
-          No account needed. Everything stays on your phone.
-        </Text>
+        <PrimaryButton label="Get started · 2 minutes" onPress={() => router.push('/onboarding/reaches')} />
+        <View style={styles.trust}>
+          <Icon name="lock" size={16} color={c.textSecondary} />
+          <Text style={[t.caption, { color: c.textSecondary }]}>No account. Everything stays on your phone.</Text>
+        </View>
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.lg, gap: space.base },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  rows: { gap: space.md },
-  row: { gap: space.xs },
-  centered: { textAlign: 'center' },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.xl },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  hero: { alignItems: 'center', paddingVertical: space.sm },
+  preview: {
+    width: '88%',
+    gap: space.md,
+    borderRadius: 26,
+    transform: [{ rotate: '-2deg' }],
+  },
+  previewTop: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  previewApp: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  previewBtn: { minHeight: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  features: { gap: space.lg },
+  feature: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  featureIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  spacer: { flexGrow: 1 },
+  trust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

@@ -32,3 +32,9 @@ export const AGE_RANGES: { label: string; age: number }[] = [
   { label: '26–29', age: 28 },
   { label: '30+', age: 33 },
 ];
+
+/** "That is 73 waking days every year": daily minutes over a 16-hour waking day. */
+export function wakingDaysPerYear(dailyMinutes: number): number {
+  if (dailyMinutes <= 0) return 0;
+  return Math.round(((dailyMinutes / 60) * 365) / WAKING_HOURS_PER_DAY);
+}

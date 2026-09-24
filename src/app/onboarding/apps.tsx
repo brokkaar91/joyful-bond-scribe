@@ -114,14 +114,14 @@ export default function Apps() {
     await setBudgetMin(chosen);
     await saveBudget(chosen);
     await refresh();
-    router.push('/onboarding/years');
+    router.push('/onboarding/done');
   }
 
   const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
 
   return (
     <OnboardingStep
-      step={6}
+      step={7}
       title="Which apps take too much of your time?"
       subtitle={
         loading
