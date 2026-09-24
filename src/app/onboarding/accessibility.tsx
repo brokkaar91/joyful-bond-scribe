@@ -15,12 +15,16 @@ import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
  * not an accessibility tool and do not claim to be one.
  */
 const ROWS = [
-  { label: 'WHAT PAUSELOOP8 SEES', body: 'Which app you open, and when.' },
+  { label: 'WHAT SCREENLIMIT SEES', body: 'Which app you open, and when.' },
   {
-    label: 'WHAT PAUSELOOP8 NEVER DOES',
-    body: 'Read what you type, read or watch inside an app, tap for you, or send anything anywhere.',
+    label: 'ONLY IF YOU SWITCH IT ON',
+    body: 'Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. AI sites: the address of the site in your browser.',
   },
-  { label: 'WHY', body: 'Only to show the pause at the right moment.' },
+  {
+    label: 'WHAT SCREENLIMIT NEVER DOES',
+    body: 'Read your messages or what you type, tap or type for you, or send anything anywhere.',
+  },
+  { label: 'WHY', body: 'Only to step in at the right moment, the way you set it up.' },
   { label: 'WHERE IT STAYS', body: 'Only on your phone. Nothing is shared or sold.' },
 ];
 
@@ -39,7 +43,7 @@ export default function AccessibilityDisclosure() {
         void PauseLoopNative.openAccessibilitySettings();
         router.push('/onboarding/permissions');
       }}
-      skipLabel="Not now (the pause may come a little later)"
+      skipLabel="Not now (blocks may come a little later)"
       onSkip={() => router.push('/onboarding/permissions')}
     >
       {ROWS.map((r) => (

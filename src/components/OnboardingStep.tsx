@@ -1,19 +1,25 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
-import { space, useTheme } from '@/theme';
-import { PrimaryButton, TextButton } from './Buttons';
-import ScreenBackground from './ScreenBackground';
+import { MIN_TOUCH, space, useTheme } from "@/theme";
+import { PrimaryButton, TextButton } from "./Buttons";
+import Icon from "./Icon";
+import ScreenBackground from "./ScreenBackground";
 
-/** The shared frame of every onboarding screen: step label, title, body, CTA. */
+/**
+ * The shared frame of every onboarding screen (v2): a back button, a progress
+ * bar with the step, title, body and CTA.
+ */
 export default function OnboardingStep({
   step,
   totalSteps = 7,
   title,
   subtitle,
   children,
-  ctaLabel = 'Continue',
+  ctaLabel = "Continue",
   onContinue,
   ctaDisabled,
   footnote,
@@ -40,29 +46,118 @@ export default function OnboardingStep({
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg },
+          {
+            paddingTop: insets.top + space.lg,
+            paddingBottom: insets.bottom + space.lg,
+          },
         ]}
       >
-        <Text style={[t.label, { color: c.textMuted }]}>
-          Step {step} of {totalSteps}
-        </Text>
+        <View style={styles.head}>
+          {router.canGoBack() ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Back"
+              onPress={() => router.back()}
+              style={[
+                styles.back,
+                { backgroundColor: c.glass, borderColor: c.glassBorder },
+              ]}
+            >
+              <Icon
+                name="back"
+                size={20}
+                color={c.textPrimary}
+                strokeWidth={2}
+              />
+            </Pressable>
+          ) : null}
+          <View style={styles.progressWrap}>
+            <View
+              accessibilityRole="progressbar"
+              accessibilityLabel="Setup progress"
+              accessibilityValue={{ min: 1, max: totalSteps, now: step }}
+              style={[styles.track, { backgroundColor: c.track }]}
+            >
+              <View
+                style={{ width: `${(step / totalSteps) * 100}%`, height: 6 }}
+              >
+                <Svg style={StyleSheet.absoluteFill}>
+                  <Defs>
+                    <LinearGradient
+                      id="onb-progress"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="0"
+                    >
+                      <Stop offset="0" stopColor={c.gradientFrom} />
+                      <Stop offset="1" stopColor={c.gradientTo} />
+                    </LinearGradient>
+                  </Defs>
+                  <Rect
+                    x="0"
+                    y="0"
+                    width="100%"
+                    height="6"
+                    rx="3"
+                    fill="url(#onb-progress)"
+                  />
+                </Svg>
+              </View>
+            </View>
+            <Text
+              style={[
+                t.caption,
+                { fontSize: 12, fontWeight: "600", color: c.textSecondary },
+              ]}
+            >
+              Step {step} of {totalSteps}
+            </Text>
+          </View>
+        </View>
         <Text style={[t.title, { color: c.textPrimary }]}>{title}</Text>
-        {subtitle ? <Text style={[t.body, { color: c.textSecondary }]}>{subtitle}</Text> : null}
+        {subtitle ? (
+          <Text style={[t.body, { color: c.textSecondary }]}>{subtitle}</Text>
+        ) : null}
 
         <View style={styles.body}>{children}</View>
 
-        <PrimaryButton label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} />
+        <PrimaryButton
+          label={ctaLabel}
+          onPress={onContinue}
+          disabled={ctaDisabled}
+        />
         {footnote ? (
-          <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>{footnote}</Text>
+          <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
+            {footnote}
+          </Text>
         ) : null}
-        {skipLabel && onSkip ? <TextButton label={skipLabel} onPress={onSkip} /> : null}
+        {skipLabel && onSkip ? (
+          <TextButton label={skipLabel} onPress={onSkip} />
+        ) : null}
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  head: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: space.md,
+    marginBottom: space.sm,
+  },
+  back: {
+    width: MIN_TOUCH,
+    height: MIN_TOUCH,
+    borderRadius: MIN_TOUCH / 2,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  progressWrap: { flex: 1, gap: 6 },
+  track: { height: 6, borderRadius: 3, overflow: "hidden" },
   content: { paddingHorizontal: space.lg, gap: space.md, flexGrow: 1 },
   body: { gap: space.base, flex: 1, marginVertical: space.sm },
-  centered: { textAlign: 'center' },
+  centered: { textAlign: "center" },
 });

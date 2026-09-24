@@ -5,6 +5,27 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-24 — v2 UI in the app
+
+Geoff approved the "Voorstel v2 · UX" page of the mockup and asked to build it.
+Built in separate commits on top of `0527ed7` (the last pre-v2 version; revert
+the v2 commits, or reset to it, to go back):
+
+- Aurora Glass app-wide, with Bricolage Grotesque + DM Sans bundled.
+- Tabs: Today · Blocks · Insights. Settings via the gear on Today.
+- Today: blocking status (Protected / Backup / Paused), ring, time back, opens
+  stopped, Focus now (a Deep Pause session), next schedules, tools.
+- Blocking-status sheet when Android switches detection off.
+- Blocks: schedules with a day bar, a block editor and templates; apps with
+  what happens when each opens; websites (AI sites only — general website
+  blocking is still the open item below).
+- The block screen replaces the figure-8 pause: close the app, or answer why,
+  pick 5/10/15 minutes and hold to open.
+- Onboarding: progress bar and back button; permissions one per screen. The
+  accessibility disclosure now names what Feed filter and AI sites read.
+
+---
+
 ## 2026-09-23 — Visual direction: Aurora Glass
 
 Geoff chose **Aurora Glass** out of 11 options (6 palettes, 5 premium styles). It
