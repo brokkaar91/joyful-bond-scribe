@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, GlassCard, Icon, Logo, PrimaryButton, ScreenBackground, type IconName } from '@/components';
+import { AppIcon, GlassCard, Icon, Logo, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
 import { space, useTheme } from '@/theme';
 
 const FEATURES: { icon: IconName; color: 'accent' | 'violet' | 'link'; title: string; body: string }[] = [
@@ -67,6 +67,10 @@ export default function Welcome() {
               <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>Close Instagram</Text>
             </View>
           </GlassCard>
+          <TextButton
+            label="Try the pause first · 10 seconds"
+            onPress={() => router.push({ pathname: '/pause/pause', params: { demo: '1' } })}
+          />
         </View>
 
         <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
@@ -102,7 +106,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.xl },
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  hero: { alignItems: 'center', paddingVertical: space.sm },
+  hero: { alignItems: 'center', paddingVertical: space.sm, gap: space.sm },
   preview: {
     width: '88%',
     gap: space.md,

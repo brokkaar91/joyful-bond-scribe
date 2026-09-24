@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
@@ -9,7 +10,7 @@ import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
 import { leavePause } from '@/services/foregroundWatcher';
 import { scheduleIntentionCheck } from '@/services/notifications';
-import { usePause } from '@/store/pause';
+import { usePause, type ActivePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 type Need = 'msg' | 'look' | 'scroll';
@@ -26,6 +27,28 @@ const NEEDS: { id: Need; label: string; icon: IconName }[] = [
 const MINUTES = [5, 10, 15];
 
 /**
+ * The preview from onboarding ("Try the pause"): the real screen with a
+ * made-up Instagram open, so people feel how it works before they grant
+ * anything. Nothing is recorded, scheduled or closed.
+ */
+const DEMO: ActivePause = {
+  id: 0,
+  packageName: 'com.instagram.android',
+  appLabel: 'Instagram',
+  category: 'scroll',
+  shape: { loops: 1, holdToOpen: true, askNeed: true, suggestHardBlock: false },
+  arm: null,
+  fact: null,
+  openCountToday: 1,
+  overBudget: false,
+  block: null,
+  site: null,
+  startedAt: 0,
+};
+
+type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
+
+/**
  * B1 — the block screen (v2), shown instead of the app the user opened.
  *
  * Closing the app is the big, easy button. Opening stays possible — every
@@ -36,8 +59,11 @@ const MINUTES = [5, 10, 15];
 export default function BlockScreen() {
   const { c, t, isNight } = useTheme();
   const insets = useSafeAreaInsets();
-  const active = usePause((s) => s.active);
+  const demo = useLocalSearchParams<{ demo?: string }>().demo === '1';
+  const stored = usePause((s) => s.active);
+  const active = demo ? DEMO : stored;
   const resolve = usePause((s) => s.resolve);
+  const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [need, setNeed] = useState<Need | null>(null);
   const [minutes, setMinutes] = useState(5);
@@ -45,18 +71,23 @@ export default function BlockScreen() {
   const [instead, setInstead] = useState<string | null>(null);
 
   const closeApp = useCallback(async () => {
+    if (demo) {
+      setDemoResult({ kind: 'closed' });
+      return;
+    }
     await resolve('let-go', need ? { need: NEED_KEY[need] } : undefined);
     await leavePause('home');
-  }, [resolve, need]);
+  }, [resolve, need, demo]);
 
   // Back never opens the app: it does the same as closing it.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      void closeApp();
+      if (demo) router.back();
+      else void closeApp();
       return true;
     });
     return () => sub.remove();
-  }, [closeApp]);
+  }, [closeApp, demo]);
 
   // "Messages only" can promise a hidden feed only when the filter is on for it.
   useEffect(() => {
@@ -84,6 +115,10 @@ export default function BlockScreen() {
 
   async function open() {
     if (!active || !need) return;
+    if (demo) {
+      setDemoResult({ kind: 'opened', minutes });
+      return;
+    }
     await resolve('intention', { intentionMin: minutes, need: NEED_KEY[need] });
     await scheduleIntentionCheck(app, minutes);
     await leavePause('app');
@@ -146,7 +181,7 @@ export default function BlockScreen() {
           <View style={styles.reason}>
             <Icon name={block ? (isNight ? 'moon' : 'shield') : 'shield'} size={16} color={c.textSecondary} />
             <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-              {block ? `${block.label} · until ${until}` : 'ScreenLimit'}
+              {block ? `${block.label} · until ${until}` : demo ? 'ScreenLimit · preview' : 'ScreenLimit'}
             </Text>
           </View>
           {active.openCountToday > 1 ? (
@@ -172,7 +207,19 @@ export default function BlockScreen() {
 
         <View style={styles.spacer} />
 
-        {need === null ? (
+        {demoResult ? (
+          <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
+            <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
+              That’s the pause.
+            </Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
+              {demoResult.kind === 'closed'
+                ? 'In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.'
+                : `In real life, Instagram now opens for ${demoResult.minutes} minutes, and ScreenLimit checks in when the time is up.`}
+            </Text>
+            <PrimaryButton label="Set it up for my apps" onPress={() => router.back()} />
+          </GlassCard>
+        ) : need === null ? (
           <GlassCard style={styles.card}>
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
               What do you need it for?
@@ -237,7 +284,7 @@ export default function BlockScreen() {
           </GlassCard>
         )}
 
-        <PrimaryButton label={`Close ${app}`} onPress={() => void closeApp()} />
+        {demoResult ? null : <PrimaryButton label={`Close ${app}`} onPress={() => void closeApp()} />}
       </ScrollView>
     </ScreenBackground>
   );

@@ -1,11 +1,12 @@
 import React from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
 import { deleteAllData, exportAllData } from '@/db';
 import { clearUsageCache } from '@/services/usage';
+import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
 import { requirePremium, usePremium } from '@/store/premium';
@@ -108,6 +109,12 @@ export default function More() {
       label: 'Privacy',
       rows: [
         { icon: 'shield' as IconName, title: 'About & privacy', value: 'What we do and do not do', href: '/settings/about' },
+        ...(CONTACT_EMAIL
+          ? [{
+              icon: 'msg' as IconName, title: 'Send feedback', value: 'Tell us what you miss',
+              onPress: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=ScreenLimit%20feedback`),
+            }]
+          : []),
         ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: 'Your circle', value: 'Optional, needs an account', href: '/settings/circle' }] : []),
         { icon: 'book' as IconName, title: 'Export my data', value: 'Everything, as JSON', onPress: onExport },
         { icon: 'close' as IconName, title: 'Delete everything', danger: true, onPress: onDelete },

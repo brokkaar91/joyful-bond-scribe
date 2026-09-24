@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text } from 'react-native';
+import { Share, StyleSheet, Text } from 'react-native';
 
 import {
   Chip,
@@ -23,6 +23,7 @@ import {
 } from '@/db/repositories';
 import { startOfWeek } from '@/lib/day';
 import { pickFact } from '@/lib/facts';
+import { SHARE_URL } from '@/lib/feedback';
 import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/report';
 import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
@@ -58,10 +59,8 @@ export default function WeeklyReportScreen() {
   function share() {
     if (!report) return;
     const summary = shareableSummary(report);
-    Alert.alert(
-      summary.headline,
-      `${summary.lines.join('\n')}\n\nTotals only. Never your apps or your answers.`,
-    );
+    // Totals only: never the apps or the answers.
+    void Share.share({ message: `${summary.headline}\n${summary.lines.join('\n')}\n${SHARE_URL}` });
   }
 
   const fact = pickFact(FACTS, [], new Date());

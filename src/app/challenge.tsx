@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Share, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
+import { GlassButton, GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
 import {
   CHALLENGE_DAYS,
   TRIAL_REMINDER_MS,
@@ -11,7 +11,9 @@ import {
   isChallengeOver,
   type ChallengeResult,
 } from '@/lib/challenge';
+import { challengeShareText } from '@/lib/feedback';
 import { formatDuration } from '@/lib/format';
+import { maybeRequestReview } from '@/services/review';
 import * as systemUsage from '@/services/usage';
 import { startMyChallenge } from '@/services/challenge';
 import { usePremium } from '@/store/premium';
@@ -37,8 +39,14 @@ export default function ChallengeScreen() {
   useFocusEffect(
     useCallback(() => {
       if (!challenge) return;
-      void systemUsage.completeDays(CHALLENGE_DAYS + 1).then((days) => setResult(challengeResult(challenge, days)));
-      if (isChallengeOver(challenge, new Date())) void markResultSeen();
+      const over = isChallengeOver(challenge, new Date());
+      void systemUsage.completeDays(CHALLENGE_DAYS + 1).then((days) => {
+        const r = challengeResult(challenge, days);
+        setResult(r);
+        // After a week that went well, Google's own review card, rarely.
+        if (over) void maybeRequestReview(r);
+      });
+      if (over) void markResultSeen();
     }, [challenge, markResultSeen]),
   );
 
@@ -106,6 +114,13 @@ export default function ChallengeScreen() {
           </Text>
           <TextButton label="Manage in Settings" onPress={() => router.push('/settings/subscription')} />
         </GlassCard>
+      ) : null}
+
+      {result && (over || result.daysMeasured > 0) ? (
+        <GlassButton
+          label={over ? 'Share my result' : 'Share my progress'}
+          onPress={() => void Share.share({ message: challengeShareText(result, over) })}
+        />
       ) : null}
 
       {over ? (
