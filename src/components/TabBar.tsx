@@ -45,7 +45,7 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
           >
             <View style={styles.pill}>
               {focused ? (
-                <Svg style={StyleSheet.absoluteFill}>
+                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
                   <Defs>
                     <LinearGradient id="tab-on" x1="0" y1="0" x2="1" y2="1">
                       <Stop offset="0" stopColor={c.gradientFrom} />
@@ -55,7 +55,9 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
                   <Rect x="0" y="0" width="100%" height="100%" rx={15} fill="url(#tab-on)" />
                 </Svg>
               ) : null}
-              <Icon name={icon} size={22} color={focused ? c.textOnAccent : c.textSecondary} />
+              <View>
+                <Icon name={icon} size={22} color={focused ? c.textOnAccent : c.textSecondary} />
+              </View>
             </View>
             <Text
               style={[

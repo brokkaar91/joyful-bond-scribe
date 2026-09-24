@@ -15,7 +15,7 @@ export default function ScreenBackground({ children }: { children: React.ReactNo
 
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
-      <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
         <Defs>
           <RadialGradient id="bg-sky" cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor={c.glowSky} stopOpacity={0.5 * dim} />

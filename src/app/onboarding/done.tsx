@@ -63,7 +63,7 @@ export default function Done() {
       onContinue={() => void finish()}
     >
       <View style={styles.badge}>
-        <Svg style={StyleSheet.absoluteFill}>
+        <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
           <Defs>
             <LinearGradient id="ready" x1="0" y1="0" x2="1" y2="1">
               <Stop offset="0" stopColor={ready ? c.gradientFrom : c.amber} />
@@ -72,7 +72,9 @@ export default function Done() {
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" rx={24} fill="url(#ready)" />
         </Svg>
-        <Icon name={ready ? 'check' : 'alert'} size={36} color={c.textOnAccent} strokeWidth={2.6} />
+        <View>
+          <Icon name={ready ? 'check' : 'alert'} size={36} color={c.textOnAccent} strokeWidth={2.6} />
+        </View>
       </View>
 
       <GlassCard padded={false} style={styles.list}>

@@ -87,7 +87,7 @@ export default function HardBlockScreen() {
 
         <View style={styles.middle}>
           <View style={styles.lock}>
-            <Svg style={StyleSheet.absoluteFill}>
+            <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
               <Defs>
                 <LinearGradient id="lock" x1="0" y1="0" x2="1" y2="1">
                   <Stop offset="0" stopColor={c.gradientFrom} />
@@ -96,7 +96,9 @@ export default function HardBlockScreen() {
               </Defs>
               <Rect x="0" y="0" width="100%" height="100%" rx={20} fill="url(#lock)" />
             </Svg>
-            <Icon name="lock" size={30} color={c.textOnAccent} strokeWidth={2.2} />
+            <View>
+              <Icon name="lock" size={30} color={c.textOnAccent} strokeWidth={2.2} />
+            </View>
           </View>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
             Not now.{'\n'}You decided that.

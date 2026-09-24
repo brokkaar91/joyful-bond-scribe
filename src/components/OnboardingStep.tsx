@@ -81,7 +81,7 @@ export default function OnboardingStep({
               <View
                 style={{ width: `${(step / totalSteps) * 100}%`, height: 6 }}
               >
-                <Svg style={StyleSheet.absoluteFill}>
+                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
                   <Defs>
                     <LinearGradient
                       id="onb-progress"
