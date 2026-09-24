@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router';
 
 import { AppIcon, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, Tile, Toggle } from '@/components';
 import {
-  currentDeepPauseSession,
+  activeDeepPauseSessions,
   insertDeepPauseSession,
   listHardBlockRules,
   saveHardBlockRule,
@@ -68,7 +68,7 @@ export default function StrictMode() {
 
   useFocusEffect(
     useCallback(() => {
-      void currentDeepPauseSession().then((s) => setSession(s && s.unbreakable ? s : null));
+      void activeDeepPauseSessions().then((list) => setSession(list.find((s) => s.unbreakable) ?? null));
       void listHardBlockRules().then((rules) => {
         const found = rules.find((r) => r.id === RULE_ID);
         if (found) setRule(found);

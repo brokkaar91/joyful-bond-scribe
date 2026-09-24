@@ -197,3 +197,19 @@ describe('scheduleProblem and windowHours', () => {
     expect(windowHours(22, 7)).toBe(9);
   });
 });
+
+describe('activePackages with overlapping sessions', () => {
+  const now = new Date(2026, 8, 23, 21, 0);
+  const focus = { id: 'f', label: 'Focus', startedAt: now.getTime() - 60_000, endsAt: now.getTime() + 90 * 60_000, packages: ['insta'], unbreakable: false };
+  const strict = { id: 's', label: 'Strict mode', startedAt: now.getTime() - 60_000, endsAt: now.getTime() + 30 * 60_000, packages: ['tiktok'], unbreakable: true };
+
+  it('counts every running session, so a strict block inside a longer Focus is enforced', () => {
+    const r = activePackages([focus, strict], [], now);
+    expect([...r.packages].sort()).toEqual(['insta', 'tiktok']);
+    expect(r.unbreakable).toBe(true);
+  });
+
+  it('still accepts a single session', () => {
+    expect(activePackages(focus, [], now).unbreakable).toBe(false);
+  });
+});

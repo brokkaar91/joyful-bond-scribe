@@ -20,6 +20,7 @@ export type ModuleKey =
   | 'deep'
   | 'hard'
   | 'browserAi'
+  | 'websites'
   | 'circle';
 
 export const FEATURES: Record<ModuleKey, boolean> = {
@@ -33,6 +34,7 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   deep: true,
   hard: true,
   browserAi: true,
+  websites: true,
   circle: true,
 };
 
@@ -48,6 +50,8 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   deep: true,
   hard: false,
   browserAi: false,
+  // Inert until the user adds a site; the address bar is read only then.
+  websites: true,
   circle: false,
 };
 
@@ -62,6 +66,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   deep: { title: 'Deep Pause', description: 'Scheduled or unbreakable focus sessions', premium: true },
   hard: { title: 'Hard block', description: 'A firm stop when it goes too far (set in advance)', premium: true },
   browserAi: { title: 'Browser AI', description: 'Also think first on AI sites in your browser', premium: true },
+  websites: { title: 'Websites', description: 'Block the sites on your list in your browser', premium: false },
   circle: { title: 'Your circle', description: 'Friend, partner or family, together', premium: true },
 };
 
@@ -77,5 +82,6 @@ export const MODULE_ORDER: ModuleKey[] = [
   'deep',
   'hard',
   'browserAi',
+  'websites',
   'circle',
 ];

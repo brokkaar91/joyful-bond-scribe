@@ -80,18 +80,16 @@ class ForegroundPollService : Service() {
     var lastSeen: String? = null
     while (scope?.isActive == true) {
       try {
-        // While the fast path is alive there is nothing for us to do, and an
-        // idle service would only keep its notification up. The accessibility
-        // service starts us again if it is switched off.
-        if (PauseLoopAccessibilityService.isRunning) {
-          Log.i(ForegroundBus.TAG, "Accessibility service is running; poll service no longer needed")
-          stopSelf()
-          return
-        }
-        val current = reader.currentForegroundPackage()
-        if (current != null && current != lastSeen) {
-          lastSeen = current
-          ForegroundBus.publishForeground(current, "usage-stats")
+        // While the fast path is alive there is nothing for us to do, but we
+        // stay running (quietly): if that service is switched off, Android may
+        // refuse to start us again from the background, and detection would
+        // stop until the app is opened (CLAUDE.md rule 3).
+        if (!PauseLoopAccessibilityService.isRunning) {
+          val current = reader.currentForegroundPackage()
+          if (current != null && current != lastSeen) {
+            lastSeen = current
+            ForegroundBus.publishForeground(current, "usage-stats")
+          }
         }
       } catch (t: Throwable) {
         Log.w(ForegroundBus.TAG, "poll failed: ${t.message}")

@@ -16,7 +16,7 @@ import {
   type IconName,
 } from '@/components';
 import {
-  currentDeepPauseSession,
+  activeDeepPauseSessions,
   deleteDeepPauseSession,
   getSetting,
   insertDeepPauseSession,
@@ -38,6 +38,7 @@ import { formatBudgetLabel, formatClock, formatDuration } from '@/lib/format';
 import { protectionStatus } from '@/lib/protection';
 import { timeBack } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
@@ -75,7 +76,7 @@ export default function Today() {
 
   const load = useCallback(async () => {
     const [s, sch, feed, rules, sites] = await Promise.all([
-      currentDeepPauseSession(),
+      activeDeepPauseSessions().then((list) => list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null),
       listDeepPauseSchedules(),
       getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
@@ -137,6 +138,9 @@ export default function Today() {
     });
     await insertDeepPauseSession(next);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
+    // Focus is enforced through blocks, so make sure they are on.
+    if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
+    await syncNativeWatchLists();
     setSession(next);
     setNow(new Date());
   }
@@ -146,12 +150,15 @@ export default function Today() {
     if (!session || session.unbreakable) return;
     await deleteDeepPauseSession(session.id);
     await PauseLoopNative.cancelDeepPause(session.id);
+    await syncNativeWatchLists();
     setSession(null);
   }
 
   async function toggleSchedule(s: DeepPauseSchedule) {
     await setDeepPauseScheduleEnabled(s.id, !s.enabled);
     setSchedules((prev) => prev.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)));
+    // A schedule can cover apps that are not otherwise watched.
+    await syncNativeWatchLists();
   }
 
   const upNext = useMemo(

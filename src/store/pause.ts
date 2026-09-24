@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import {
+  getSetting,
   insertPause,
   listFactsSeen,
   listGoals,
@@ -8,6 +9,7 @@ import {
   markFactSeen,
   openCountToday,
   saveLabArms,
+  setSetting,
   updatePauseOutcome,
   type PauseOutcome,
 } from '@/db/repositories';
@@ -65,11 +67,32 @@ export type PauseState = {
   ) => Promise<void>;
 
   graceUntilFor: (packageName: string) => Date | null;
-  grantUnlock: (packageName: string, until: Date) => void;
+  grantUnlock: (packageName: string, until: Date) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
   suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
   clear: () => void;
 };
+
+/** Grace and unlock windows, per key: when they end (epoch ms). */
+export type PauseWindows = { grace: Record<string, number>; unlocked: Record<string, number> };
+
+/**
+ * The windows as saved on disk. They are kept in memory for speed, but a window
+ * the user was given — above all today's one emergency unlock — must survive
+ * Android closing the app in the background.
+ */
+export async function loadPauseWindows(): Promise<PauseWindows> {
+  return getSetting<PauseWindows>('pauseWindows', { grace: {}, unlocked: {} });
+}
+
+function unexpired(map: Record<string, number>, now: number): Record<string, number> {
+  return Object.fromEntries(Object.entries(map).filter(([, until]) => until > now));
+}
+
+async function savePauseWindows(windows: PauseWindows): Promise<void> {
+  const now = Date.now();
+  await setSetting('pauseWindows', { grace: unexpired(windows.grace, now), unlocked: unexpired(windows.unlocked, now) });
+}
 
 /** The key a grace window is kept under: the app, or the site in a browser. */
 export function graceKey(packageName: string, site: string | null | undefined): string {
@@ -153,6 +176,7 @@ export const usePause = create<PauseState>((set, get) => ({
       // A website's grace is its own: opening reddit.com for 5 minutes does not
       // open every other blocked site in that browser.
       set({ grace: { ...get().grace, [graceKey(active.packageName, active.site)]: until.getTime() } });
+      await savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
     }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,
@@ -175,6 +199,7 @@ export const usePause = create<PauseState>((set, get) => ({
 
   grantUnlock(packageName, until) {
     set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 
   unlockedUntilFor(packageName) {

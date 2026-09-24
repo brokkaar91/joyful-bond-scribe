@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlassButton, PrimaryButton, ScreenBackground } from '@/components';
 import { THINK_TIMER_SEC } from '@/config/constants';
-import { leavePause } from '@/services/foregroundWatcher';
+import { leavePause, thinkingStarted } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { space, useTheme } from '@/theme';
 
@@ -21,6 +21,7 @@ export default function ThinkTimerScreen() {
   const app = active?.appLabel ?? 'AI';
 
   useEffect(() => {
+    thinkingStarted(THINK_TIMER_SEC);
     const id = setInterval(() => setLeft((v) => (v <= 1 ? 0 : v - 1)), 1000);
     return () => clearInterval(id);
   }, []);

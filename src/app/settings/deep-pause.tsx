@@ -10,8 +10,14 @@ import {
   SettingsScreen,
   Toggle,
 } from '@/components';
-import { getDb } from '@/db';
-import { currentDeepPauseSession, listDeepPauseSchedules } from '@/db/repositories';
+import {
+  currentDeepPauseSession,
+  deleteDeepPauseSession,
+  insertDeepPauseSession,
+  listDeepPauseSchedules,
+  setDeepPauseScheduleEnabled,
+} from '@/db/repositories';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import {
   DEEP_PAUSE_DURATIONS_MIN,
   isSessionActive,
@@ -59,23 +65,9 @@ export default function DeepPauseSettings() {
       unbreakable,
       now: new Date(),
     });
-    await getDb().runAsync(
-      `INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [
-        next.id,
-        next.label,
-        next.startedAt,
-        next.endsAt,
-        JSON.stringify(next.packages),
-        next.unbreakable ? 1 : 0,
-      ],
-    );
-    await PauseLoopNative.scheduleDeepPause(
-      next.id,
-      new Date(next.startedAt),
-      new Date(next.endsAt),
-    );
+    await insertDeepPauseSession(next);
+    await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
+    await syncNativeWatchLists();
     setSession(next);
   }
 
@@ -83,16 +75,15 @@ export default function DeepPauseSettings() {
     if (!session) return;
     // An unbreakable session is not cancellable — that is what the user asked for.
     if (session.unbreakable) return;
-    await getDb().runAsync('DELETE FROM deep_pause_sessions WHERE id = ?', [session.id]);
+    await deleteDeepPauseSession(session.id);
     await PauseLoopNative.cancelDeepPause(session.id);
+    await syncNativeWatchLists();
     setSession(null);
   }
 
   async function toggleSchedule(schedule: DeepPauseSchedule) {
-    await getDb().runAsync('UPDATE deep_pause_schedules SET enabled = ? WHERE id = ?', [
-      schedule.enabled ? 0 : 1,
-      schedule.id,
-    ]);
+    await setDeepPauseScheduleEnabled(schedule.id, !schedule.enabled);
+    await syncNativeWatchLists();
     await loadState();
   }
 

@@ -426,6 +426,29 @@ export async function currentDeepPauseSession(now = new Date()): Promise<DeepPau
     : null;
 }
 
+/** Every session running now; they can overlap (a strict block during a Focus). */
+export async function activeDeepPauseSessions(now = new Date()): Promise<DeepPauseSession[]> {
+  const rows = await getDb().getAllAsync<{
+    id: string;
+    label: string;
+    started_at: number;
+    ends_at: number;
+    packages: string;
+    unbreakable: number;
+  }>('SELECT * FROM deep_pause_sessions WHERE started_at <= ? AND ends_at > ? ORDER BY ends_at ASC', [
+    now.getTime(),
+    now.getTime(),
+  ]);
+  return rows.map((row) => ({
+    id: row.id,
+    label: row.label,
+    startedAt: row.started_at,
+    endsAt: row.ends_at,
+    packages: JSON.parse(row.packages) as string[],
+    unbreakable: row.unbreakable === 1,
+  }));
+}
+
 export async function insertDeepPauseSession(session: DeepPauseSession): Promise<void> {
   await getDb().runAsync(
     `INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable)

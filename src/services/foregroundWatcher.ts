@@ -8,7 +8,7 @@ import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import { matchSite } from '@/lib/sites';
 import {
-  currentDeepPauseSession,
+  activeDeepPauseSessions,
   emergencyUnlocksToday,
   getApp,
   getBudget,
@@ -26,7 +26,7 @@ import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { graceKey, usePause } from '@/store/pause';
+import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
@@ -55,6 +55,11 @@ let pauseShownAt: number | null = null;
  * the database, so without this two quick events could open two pauses.
  */
 let pausePending = false;
+/**
+ * While the think timer runs, the user is invited to think "anywhere" — a
+ * notes app included — so leaving is not abandoning. Until this time.
+ */
+let thinkingUntil = 0;
 /** Browser AI: when each browser was last handled, since its URL repeats. */
 const lastBrowserAt: Record<string, number> = {};
 /** Feed filter: the surfaces switched on, and per app the overlay state. */
@@ -139,11 +144,14 @@ export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();
   const apps = useUsage.getState().apps;
 
-  // The chosen apps, plus any app a block (schedule or focus session) covers.
-  const [schedules, session] = await Promise.all([listDeepPauseSchedules(), currentDeepPauseSession()]);
+  // The chosen apps, plus any app a block (schedule or focus session) covers —
+  // but only while blocks are switched on.
   const watched = new Set(apps.filter((a) => a.selected).map((a) => a.package));
-  for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
-  session?.packages.forEach((p) => watched.add(p));
+  if (settings.isModuleOn('deep')) {
+    const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
+    for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
+    for (const session of sessions) session.packages.forEach((p) => watched.add(p));
+  }
   await PauseLoopNative.setWatchedPackages([...watched]);
 
   // Only the apps with a surface switched on in Settings → Feed filter have
@@ -154,8 +162,8 @@ export async function syncNativeWatchLists(): Promise<void> {
     contentPackages.push(...filteredPackages(feedEnabled));
   }
   // The browsers' address bar is read only for AI sites (Browser AI) or while
-  // there are websites on the block list.
-  blockedSites = await getSetting<string[]>('blockedSites', []);
+  // website blocking is on and there are sites on the list.
+  blockedSites = settings.isModuleOn('websites') ? await getSetting<string[]>('blockedSites', []) : [];
   if (settings.isModuleOn('browserAi') || blockedSites.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
@@ -166,10 +174,21 @@ export async function syncNativeWatchLists(): Promise<void> {
 async function handleForeground(event: ForegroundEvent): Promise<void> {
   const { packageName } = event;
 
+  // Thinking first, then going to the AI app: that is the "tried it myself
+  // first" the think timer is for, so it is recorded as such.
+  const thinking = pauseShownAt !== null && event.timestamp < thinkingUntil;
+  const active = usePause.getState().active;
+  if (thinking && active && packageName === active.packageName) {
+    await usePause.getState().resolve('opened', { alternative: 'thought-first' });
+    pauseScreenClosed();
+    closePauseRoutes();
+    return;
+  }
+
   // Our own app is never reported, so an app switch while our pause is up means
   // the user left it without choosing. Forget that pause, or no app would ever
   // be paused again.
-  if (isPauseAbandoned(pauseShownAt, event.timestamp)) abandonPause();
+  if (!thinking && isPauseAbandoned(pauseShownAt, event.timestamp)) abandonPause();
 
   // Close the books on whatever was open before.
   if (current && current.packageName !== packageName) {
@@ -235,13 +254,14 @@ async function decideAndShow(
   const pause = usePause.getState();
 
   const app = await getApp(packageName);
-  const [todayUsage, apps, budgetMin, rules, session, schedules] = await Promise.all([
+  const [todayUsage, apps, budgetMin, rules, sessions, schedules, persisted] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
     listHardBlockRules(),
-    currentDeepPauseSession(),
+    activeDeepPauseSessions(),
     listDeepPauseSchedules(),
+    loadPauseWindows(),
   ]);
   // The budget counts Android's own screen time for the chosen apps today.
   const usedMin = sumPackages(
@@ -250,7 +270,10 @@ async function decideAndShow(
   );
 
   const now = new Date();
-  const deep = activePackages(session, schedules, now);
+  // Blocks (Focus, schedules, strict) only count while that module is on.
+  const blocksOn = settings.isModuleOn('deep');
+  const deep = blocksOn ? activePackages(sessions, schedules, now) : { packages: new Set<string>(), unbreakable: false };
+  const inBlock = !site && deep.packages.has(packageName);
   // Blocks and hard-block rules are about apps; a website has its own list.
   const deepCoversThis = !site && deep.packages.has(packageName) && deep.unbreakable;
 
@@ -273,7 +296,9 @@ async function decideAndShow(
     // not either is one of the chosen apps.
     selected: fromBrowser || (app?.selected ?? false) || deep.packages.has(packageName),
     modules: {
-      scroll: settings.isModuleOn('scroll'),
+      // A blocked website follows the Websites switch, and an app inside a
+      // running block follows Blocks, whatever Scroll control says.
+      scroll: site ? settings.isModuleOn('websites') : settings.isModuleOn('scroll') || inBlock,
       ai: settings.isModuleOn('ai'),
       budget: settings.isModuleOn('budget'),
       hard: settings.isModuleOn('hard'),
@@ -282,8 +307,9 @@ async function decideAndShow(
     firmness: settings.firmness,
     budget: budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
-    graceUntil: pause.graceUntilFor(graceKey(packageName, site)),
-    unlockedUntil: pause.unlockedUntilFor(packageName),
+    // Windows survive Android closing the app: memory, or what was saved.
+    graceUntil: latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),
+    unlockedUntil: latest(pause.unlockedUntilFor(packageName), persisted.unlocked[packageName]),
     hardBlocked: hardRule !== null,
     deepPauseActive: deepCoversThis,
     now,
@@ -292,10 +318,14 @@ async function decideAndShow(
   if (decision.kind === 'none') return;
 
   // Name the block this open falls in, for the block screen's first line.
-  const block = site
+  const covering = sessions
+    .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
+    // A strict session is the one that decides, so it names the block.
+    .sort((a, b) => Number(b.unbreakable) - Number(a.unbreakable))[0];
+  const block = !inBlock
     ? null
-    : session && isSessionActive(session, now) && session.packages.includes(packageName)
-      ? { label: session.label, until: session.endsAt }
+    : covering
+      ? { label: covering.label, until: covering.endsAt }
       : (() => {
           const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
           const win = sch ? nextWindow(sch, now) : null;
@@ -386,6 +416,11 @@ async function handleFeedView(packageName: string, view: string): Promise<void> 
   }
 }
 
+/** The think timer started: leaving to think elsewhere is fine for a while. */
+export function thinkingStarted(seconds: number): void {
+  thinkingUntil = Date.now() + (seconds + 60) * 1000;
+}
+
 /** "Let me carry on" on the Feed filter overlay: no overlay for a while. */
 export function allowFeedFor(packageName: string): void {
   feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
@@ -396,16 +431,23 @@ export function allowFeedFor(packageName: string): void {
  * allowance, and the app stays open for EMERGENCY_UNLOCK_MIN minutes.
  */
 export async function emergencyUnlock(packageName: string): Promise<void> {
+  // The window is saved before the unlock is counted, so a used unlock can
+  // never be lost to Android closing the app.
+  await usePause.getState().grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
   await recordEmergencyUnlock();
-  usePause
-    .getState()
-    .grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
+}
+
+function latest(a: Date | null, b: number | undefined): Date | null {
+  const bt = b ?? 0;
+  if (!a) return bt ? new Date(bt) : null;
+  return a.getTime() >= bt ? a : new Date(bt);
 }
 
 /** True when a running focus session or schedule covers this app now. */
 async function blockCovers(packageName: string): Promise<boolean> {
-  const [session, schedules] = await Promise.all([currentDeepPauseSession(), listDeepPauseSchedules()]);
-  return activePackages(session, schedules, new Date()).packages.has(packageName);
+  if (!useSettings.getState().isModuleOn('deep')) return false;
+  const [sessions, schedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
+  return activePackages(sessions, schedules, new Date()).packages.has(packageName);
 }
 
 async function openCountForToday(packageName: string): Promise<number> {
@@ -442,6 +484,7 @@ async function closeCurrent(at: Date): Promise<void> {
 /** The pause screens call this when they close, so detection resumes. */
 export function pauseScreenClosed(): void {
   pauseShownAt = null;
+  thinkingUntil = 0;
   lastHandledAt = Date.now();
 }
 

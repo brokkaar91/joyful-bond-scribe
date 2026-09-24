@@ -339,10 +339,28 @@ function WebsitesPanel() {
   }
 
   const suggestions = SITE_SUGGESTIONS.filter((s) => !sites.includes(s));
+  const websitesOn = settings.isModuleOn('websites');
 
   return (
     <>
-      <GlassCard style={styles.card}>
+      <GlassCard style={[styles.row, styles.card]}>
+        <Icon name="globe" size={22} color={c.link} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>Website blocking</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            {websitesOn ? 'The sites below are blocked in your browser.' : 'Off — the list is kept, nothing is blocked.'}
+          </Text>
+        </View>
+        <Toggle
+          value={websitesOn}
+          label="Website blocking"
+          onChange={(v) => {
+            void settings.setModule('websites', v).then(() => syncNativeWatchLists());
+          }}
+        />
+      </GlassCard>
+
+      <GlassCard style={[styles.card, { opacity: websitesOn ? 1 : 0.55 }]}>
         <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>Block a website</Text>
         <View style={styles.row}>
           <TextInput

@@ -60,14 +60,18 @@ export function isScheduleActive(schedule: DeepPauseSchedule, now: Date): boolea
 
 /** Which apps are covered right now, from the running session and schedules. */
 export function activePackages(
-  session: DeepPauseSession | null,
+  sessions: DeepPauseSession | DeepPauseSession[] | null,
   schedules: DeepPauseSchedule[],
   now: Date,
 ): { packages: Set<string>; unbreakable: boolean } {
   const packages = new Set<string>();
   let unbreakable = false;
 
-  if (isSessionActive(session, now) && session) {
+  // Sessions can overlap (a strict block started during a Focus); every one
+  // that is running counts, not just the one that ends last.
+  const list = Array.isArray(sessions) ? sessions : sessions ? [sessions] : [];
+  for (const session of list) {
+    if (!isSessionActive(session, now)) continue;
     session.packages.forEach((p) => packages.add(p));
     unbreakable = unbreakable || session.unbreakable;
   }

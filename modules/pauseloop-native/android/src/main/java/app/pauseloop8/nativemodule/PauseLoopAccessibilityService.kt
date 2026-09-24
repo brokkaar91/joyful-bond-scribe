@@ -1,6 +1,8 @@
 package app.pauseloop8.nativemodule
 
 import android.accessibilityservice.AccessibilityService
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 
@@ -38,7 +40,10 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     )
   }
 
-  private var lastInspectAt = 0L
+  /** Per package: when its screen was last looked at, and a pending re-look. */
+  private val lastInspectAt = HashMap<String, Long>()
+  private val pendingInspect = HashSet<String>()
+  private val handler = Handler(Looper.getMainLooper())
 
   override fun onServiceConnected() {
     super.onServiceConnected()
@@ -46,13 +51,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     ForegroundBus.attach(this)
     ForegroundBus.reset()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
-    // The fast path is up, so the fallback (and its notification) can go. After
-    // a reboot the boot receiver often starts it before this service connects.
-    try {
-      ForegroundPollService.stop(this)
-    } catch (t: Throwable) {
-      Log.w(ForegroundBus.TAG, "Could not stop poll service: ${t.message}")
-    }
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -73,14 +71,43 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         // Content events are frequent and only ever useful for the two modules
         // that need them, so everything else leaves immediately.
         if (!ForegroundBus.mayReadContent(packageName)) return
-        val now = System.currentTimeMillis()
-        if (now - lastInspectAt < INSPECT_INTERVAL_MS) return
-        lastInspectAt = now
-        inspectContent(packageName)
+        throttledInspect(packageName)
       }
 
       else -> Unit
     }
+  }
+
+  /**
+   * At most one look per INSPECT_INTERVAL_MS for each package, and always one
+   * more at the end of a burst: the first change of a burst often comes before
+   * the Reels view or the new address is on screen, and a screen that then
+   * settles sends no further event.
+   */
+  private fun throttledInspect(packageName: String) {
+    val now = System.currentTimeMillis()
+    val last = lastInspectAt[packageName] ?: 0L
+    if (now - last >= INSPECT_INTERVAL_MS) {
+      lastInspectAt[packageName] = now
+      inspectContent(packageName)
+      return
+    }
+    if (!pendingInspect.add(packageName)) return
+    handler.postDelayed({
+      pendingInspect.remove(packageName)
+      // Only if that app is still the one in front and may still be read.
+      val front = rootInActiveWindow
+      val stillFront = try {
+        front?.packageName?.toString() == packageName
+      } finally {
+        @Suppress("DEPRECATION")
+        front?.recycle()
+      }
+      if (stillFront && ForegroundBus.mayReadContent(packageName)) {
+        lastInspectAt[packageName] = System.currentTimeMillis()
+        inspectContent(packageName)
+      }
+    }, INSPECT_INTERVAL_MS - (now - last))
   }
 
   /**
@@ -145,6 +172,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   }
 
   override fun onDestroy() {
+    handler.removeCallbacksAndMessages(null)
     isRunning = false
     super.onDestroy()
   }
