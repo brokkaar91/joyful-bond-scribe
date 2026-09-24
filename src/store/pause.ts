@@ -33,6 +33,8 @@ export type ActivePause = {
   fact: Fact | null;
   openCountToday: number;
   overBudget: boolean;
+  /** The block (focus session or schedule) that covers this app now, if any. */
+  block: { label: string; until: number } | null;
   startedAt: number;
 };
 
@@ -50,6 +52,7 @@ export type PauseState = {
     shape: PauseShape;
     overBudget: boolean;
     isNight: boolean;
+    block?: { label: string; until: number } | null;
   }) => Promise<ActivePause>;
 
   /** Record what the user did and, if the lab is on, teach the arm. */
@@ -70,7 +73,7 @@ export const usePause = create<PauseState>((set, get) => ({
   grace: {},
   unlocked: {},
 
-  async begin({ packageName, appLabel, category, shape, overBudget, isNight }) {
+  async begin({ packageName, appLabel, category, shape, overBudget, isNight, block = null }) {
     const settings = useSettings.getState();
     const firmness: Firmness =
       category === 'ai' ? settings.firmness.ai : settings.firmness.scroll;
@@ -117,6 +120,7 @@ export const usePause = create<PauseState>((set, get) => ({
       fact,
       openCountToday: count + 1,
       overBudget,
+      block,
       startedAt: Date.now(),
     };
     set({ active });

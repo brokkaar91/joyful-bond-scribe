@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { EMERGENCY_UNLOCK_MIN, activeRule } from '@/lib/hardBlock';
-import { activePackages } from '@/lib/deepPause';
+import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import {
@@ -295,8 +295,19 @@ async function decideAndShow(
     return;
   }
 
+  // Name the block this open falls in, for the block screen's first line.
+  const block =
+    session && isSessionActive(session, now) && session.packages.includes(packageName)
+      ? { label: session.label, until: session.endsAt }
+      : (() => {
+          const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
+          const win = sch ? nextWindow(sch, now) : null;
+          return sch && win ? { label: sch.label, until: win.end.getTime() } : null;
+        })();
+
   const isNight = settings.nightModeEnabled && isNightHour(now);
   await pause.begin({
+    block,
     packageName,
     appLabel: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
     category,

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassButton, GlassCard, OnboardingStep, Segmented } from '@/components';
+import { GlassCard, OnboardingStep, Segmented } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatBudgetLabel } from '@/lib/format';
 import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
@@ -28,13 +28,13 @@ export default function Done() {
   const scrollApps = selected.filter((a) => a.category === 'scroll');
   const aiApps = selected.filter((a) => a.category === 'ai');
 
-  async function finish(tryPause: boolean) {
+  async function finish() {
     await settings.setFirmness('scroll', firmness);
     await settings.completeOnboarding();
     await registerNudgeActions();
     await scheduleWeeklyReport();
     await syncNativeWatchLists();
-    router.replace(tryPause ? '/settings/try-pause' : '/(tabs)/today');
+    router.replace('/(tabs)/today');
   }
 
   const rows = [
@@ -52,8 +52,8 @@ export default function Done() {
       step={7}
       title="You've made room."
       subtitle="Here's your setup. You can change anything later."
-      ctaLabel="Try a pause now"
-      onContinue={() => void finish(true)}
+      ctaLabel="Go to Today"
+      onContinue={() => void finish()}
     >
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>How firm should Screenlimit be?</Text>
@@ -86,8 +86,6 @@ export default function Done() {
           for you. All on your phone.
         </Text>
       </GlassCard>
-
-      <GlassButton label="Go to Today" onPress={() => void finish(false)} />
     </OnboardingStep>
   );
 }
