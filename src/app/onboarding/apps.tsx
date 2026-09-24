@@ -144,7 +144,7 @@ export default function Apps() {
           <GlassCard
             style={[
               styles.app,
-              { borderColor: a.selected ? c.accentViolet : c.glassBorder },
+              { borderColor: a.selected ? c.accent : c.glassBorder },
             ]}
           >
             <View style={styles.appRow}>
@@ -156,7 +156,7 @@ export default function Apps() {
                 />
               ) : (
                 <View style={[styles.icon, styles.letter, { backgroundColor: c.tint }]}>
-                  <Text style={[t.heading, { color: c.accentViolet }]}>{a.label.charAt(0)}</Text>
+                  <Text style={[t.heading, { color: c.accent }]}>{a.label.charAt(0)}</Text>
                 </View>
               )}
               <View style={styles.appText}>

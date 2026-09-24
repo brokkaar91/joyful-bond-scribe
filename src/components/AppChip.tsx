@@ -25,7 +25,7 @@ export default function AppChip({
       style={[
         styles.chip,
         {
-          backgroundColor: tone === 'warning' ? 'rgba(178,94,18,0.12)' : c.glassSoft,
+          backgroundColor: tone === 'warning' ? c.amberTint : c.glass,
           borderColor: c.glassBorder,
         },
       ]}
@@ -38,7 +38,7 @@ export default function AppChip({
         />
       ) : (
         <View style={[styles.icon, styles.letter, { backgroundColor: c.tint }]}>
-          <Text style={[t.caption, { color: c.accentViolet, fontWeight: '700' }]}>
+          <Text style={[t.caption, { color: c.accent, fontWeight: '700' }]}>
             {label.charAt(0).toUpperCase()}
           </Text>
         </View>

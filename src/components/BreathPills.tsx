@@ -21,7 +21,7 @@ export default function BreathPills({ phase }: { phase: 'in' | 'out' }) {
       <View
         style={[
           styles.pill,
-          { backgroundColor: active ? 'rgba(122,92,250,0.14)' : 'transparent' },
+          { backgroundColor: active ? 'rgba(52,211,153,0.16)' : 'transparent' },
         ]}
       >
         <Text

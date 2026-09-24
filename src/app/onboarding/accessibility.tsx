@@ -60,8 +60,8 @@ export default function AccessibilityDisclosure() {
           style={[
             styles.box,
             {
-              backgroundColor: checked ? c.accentViolet : 'transparent',
-              borderColor: checked ? c.accentViolet : c.textMuted,
+              backgroundColor: checked ? c.accent : 'transparent',
+              borderColor: checked ? c.accent : c.textMuted,
             },
           ]}
         >
@@ -92,6 +92,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tick: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  tick: { color: '#04121A', fontSize: 16, fontWeight: '700' },
   consentText: { flex: 1 },
 });

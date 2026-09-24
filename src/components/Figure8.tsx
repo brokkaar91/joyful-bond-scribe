@@ -138,8 +138,8 @@ export default function Figure8({
   });
 
   const lobeR = Math.min(width * 0.9, height * 0.52);
-  const track = dark ? 'rgba(255,255,255,0.14)' : 'rgba(46,42,61,0.08)';
-  const glowColor = dark ? 'rgba(169,147,245,0.55)' : 'rgba(228,212,255,0.95)';
+  const track = 'rgba(255,255,255,0.14)';
+  const glowColor = dark ? 'rgba(56,189,248,0.4)' : 'rgba(52,211,153,0.5)';
   const gid = dark ? 'f8-grad-dark' : 'f8-grad';
 
   return (
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     top: 0,
     overflow: 'hidden',
     borderColor: 'rgba(255,255,255,0.7)',
-    shadowColor: '#7A5CFA',
+    shadowColor: '#34D399',
     shadowOpacity: 0.55,
     shadowOffset: { width: 0, height: 0 },
     elevation: 6,

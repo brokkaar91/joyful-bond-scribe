@@ -115,7 +115,7 @@ export default function Path() {
                     styles.dot,
                     {
                       backgroundColor: current
-                        ? c.accentViolet
+                        ? c.accent
                         : passed
                           ? c.gradientFrom
                           : c.track,

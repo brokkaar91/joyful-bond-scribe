@@ -120,7 +120,7 @@ export default function TimeBack() {
             </View>
             <View style={styles.row}>
               <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Now</Text>
-              <Text style={[t.bodyMedium, { color: c.accentViolet }]}>
+              <Text style={[t.bodyMedium, { color: c.accent }]}>
                 {formatDuration(result.current)} a day
               </Text>
             </View>

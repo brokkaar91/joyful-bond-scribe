@@ -128,7 +128,7 @@ export default function Week() {
                       styles.heatCell,
                       {
                         backgroundColor:
-                          intensity === 0 ? c.track : `rgba(122,92,250,${0.18 + intensity * 0.72})`,
+                          intensity === 0 ? c.track : `rgba(52,211,153,${0.18 + intensity * 0.72})`,
                       },
                     ]}
                   />

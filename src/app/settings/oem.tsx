@@ -32,7 +32,7 @@ export default function Oem() {
           <Text style={[t.heading, { color: c.textPrimary }]}>Your phone: {guide.name}</Text>
           {guide.steps.map((step, i) => (
             <View key={step} style={styles.step}>
-              <Text style={[t.caption, { color: c.accentViolet }]}>{i + 1}</Text>
+              <Text style={[t.caption, { color: c.accent }]}>{i + 1}</Text>
               <Text style={[t.body, styles.stepText, { color: c.textPrimary }]}>{step}</Text>
             </View>
           ))}

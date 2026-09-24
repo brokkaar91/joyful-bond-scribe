@@ -9,11 +9,11 @@ import {
 } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
-/** Primary button: the 135° violet gradient, white label. */
+/** Primary button: the 135° emerald → sky gradient, dark label. */
 export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
   const { c, t } = useTheme();
   return (
@@ -36,14 +36,14 @@ export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
             <Stop offset="1" stopColor={c.gradientTo} />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" rx={radius.pill} fill="url(#btn-primary)" />
+        <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
       </Svg>
       <Text style={[t.button, { color: c.textOnAccent }]}>{label}</Text>
     </Pressable>
   );
 }
 
-/** Secondary button: glass fill, dark label. */
+/** Secondary button: glass fill, light label. */
 export function GlassButton({ label, style, disabled, ...rest }: Base) {
   const { c, t } = useTheme();
   return (
@@ -166,7 +166,7 @@ export function TextButton({ label, style, ...rest }: Base) {
 const styles = StyleSheet.create({
   btn: {
     minHeight: 56,
-    borderRadius: radius.pill,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.xl,

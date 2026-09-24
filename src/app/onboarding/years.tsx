@@ -96,7 +96,7 @@ export default function Years() {
                   <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                     −{formatMinutes(w.minutes)} a day
                   </Text>
-                  <Text style={[t.bodyMedium, { color: c.accentViolet }]}>
+                  <Text style={[t.bodyMedium, { color: c.accent }]}>
                     +{formatYears(w.years)} years
                   </Text>
                 </View>
