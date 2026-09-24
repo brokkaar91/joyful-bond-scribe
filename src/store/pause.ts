@@ -89,9 +89,24 @@ function unexpired(map: Record<string, number>, now: number): Record<string, num
   return Object.fromEntries(Object.entries(map).filter(([, until]) => until > now));
 }
 
+function merged(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
+  return out;
+}
+
+/**
+ * Save on top of what is already saved: after Android restarts the app,
+ * memory starts empty, and a save from memory alone would erase windows
+ * given before — today's used unlock included.
+ */
 async function savePauseWindows(windows: PauseWindows): Promise<void> {
   const now = Date.now();
-  await setSetting('pauseWindows', { grace: unexpired(windows.grace, now), unlocked: unexpired(windows.unlocked, now) });
+  const saved = await loadPauseWindows();
+  await setSetting('pauseWindows', {
+    grace: unexpired(merged(saved.grace, windows.grace), now),
+    unlocked: unexpired(merged(saved.unlocked, windows.unlocked), now),
+  });
 }
 
 /** The key a grace window is kept under: the app, or the site in a browser. */

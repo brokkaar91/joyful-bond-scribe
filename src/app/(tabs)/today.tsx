@@ -65,7 +65,10 @@ export default function Today() {
 
   const [now, setNow] = useState(new Date());
   const [focusMin, setFocusMin] = useState(60);
+  /** The session the ring shows: a strict one first, as that is what decides. */
   const [session, setSession] = useState<DeepPauseSession | null>(null);
+  /** A breakable Focus running at the same time, which can still be ended. */
+  const [focusSession, setFocusSession] = useState<DeepPauseSession | null>(null);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const [feedOn, setFeedOn] = useState(0);
   const [strictOn, setStrictOn] = useState(false);
@@ -75,15 +78,16 @@ export default function Today() {
   const [wonBack, setWonBack] = useState<number | null>(null);
 
   const load = useCallback(async () => {
-    const [s, sch, feed, rules, sites] = await Promise.all([
-      activeDeepPauseSessions().then((list) => list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null),
+    const [list, sch, feed, rules, sites] = await Promise.all([
+      activeDeepPauseSessions(),
       listDeepPauseSchedules(),
       getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
       getSetting<string[]>('blockedSites', []),
     ]);
     setSiteCount(sites.length);
-    setSession(s);
+    setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
+    setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
     setSchedules(sch);
     // Surfaces switched on, counted only for apps the filter can actually read.
     const readable = new Set(filteredPackages(feed));
@@ -142,16 +146,18 @@ export default function Today() {
     if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
     await syncNativeWatchLists();
     setSession(next);
+    setFocusSession(next);
     setNow(new Date());
   }
 
   async function endFocus() {
-    // A strict block is not cancellable — that is what the user asked for.
-    if (!session || session.unbreakable) return;
-    await deleteDeepPauseSession(session.id);
-    await PauseLoopNative.cancelDeepPause(session.id);
+    // Only a breakable Focus ends early; a strict block is not cancellable —
+    // that is what the user asked for.
+    if (!focusSession) return;
+    await deleteDeepPauseSession(focusSession.id);
+    await PauseLoopNative.cancelDeepPause(focusSession.id);
     await syncNativeWatchLists();
-    setSession(null);
+    await load();
   }
 
   async function toggleSchedule(s: DeepPauseSchedule) {
@@ -341,11 +347,22 @@ export default function Today() {
           </View>
 
           {running && session.unbreakable ? (
-            <View style={styles.row}>
-              <Icon name="lock" size={18} color={c.accent} />
-              <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
-                Strict mode: it ends on its own. Only the daily emergency unlock opens an app.
-              </Text>
+            <View style={{ gap: space.md }}>
+              <View style={styles.row}>
+                <Icon name="lock" size={18} color={c.accent} />
+                <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
+                  Strict mode: it ends on its own. Only the daily emergency unlock opens an app.
+                </Text>
+              </View>
+              {focusSession ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => void endFocus()}
+                  style={[styles.ghostBtn, { borderColor: 'rgba(255,255,255,0.18)' }]}
+                >
+                  <Text style={[t.button, { color: c.textPrimary }]}>End the Focus (strict keeps going)</Text>
+                </Pressable>
+              ) : null}
             </View>
           ) : running ? (
             <View style={styles.row}>

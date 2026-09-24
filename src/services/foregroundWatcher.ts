@@ -179,6 +179,9 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   const thinking = pauseShownAt !== null && event.timestamp < thinkingUntil;
   const active = usePause.getState().active;
   if (thinking && active && packageName === active.packageName) {
+    // Keep the usage books straight, as for any other app switch.
+    if (current && current.packageName !== packageName) await closeCurrent(new Date(event.timestamp));
+    current = { packageName, since: event.timestamp };
     await usePause.getState().resolve('opened', { alternative: 'thought-first' });
     pauseScreenClosed();
     closePauseRoutes();
