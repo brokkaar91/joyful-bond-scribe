@@ -75,6 +75,7 @@ export default function ThinkFirstScreen() {
       >
         {active ? (
           <AppChip
+            packageName={active.packageName}
             label={active.appLabel}
             detail={`${ordinal(active.openCountToday)} time today`}
           />

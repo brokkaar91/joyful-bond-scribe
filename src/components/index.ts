@@ -7,6 +7,7 @@ export { default as BreathPills } from './BreathPills';
 export { default as TabBar, TAB_BAR_HEIGHT } from './TabBar';
 export { default as Icon, type IconName } from './Icon';
 export { default as Logo } from './Logo';
+export { default as AppIcon } from './AppIcon';
 export { default as AppChip } from './AppChip';
 export { default as OnboardingStep } from './OnboardingStep';
 export { default as SettingsScreen } from './SettingsScreen';

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
+import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
 import type { NeedKey } from '@/data/goals';
 import { getSetting } from '@/db/repositories';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
@@ -148,9 +148,7 @@ export default function BlockScreen() {
         </View>
 
         <View style={styles.hero}>
-          <View style={[styles.appMark, { backgroundColor: 'rgba(255,255,255,0.1)', borderColor: c.glassBorder }]}>
-            <Text style={[t.title, { color: c.textPrimary }]}>{app.slice(0, 1)}</Text>
-          </View>
+          <AppIcon packageName={active.packageName} label={app} size={64} site={active.site !== null} />
           <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
             {title}
           </Text>
@@ -236,14 +234,6 @@ const styles = StyleSheet.create({
   reason: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 },
   tries: { paddingHorizontal: space.md, paddingVertical: 5, borderRadius: 12 },
   hero: { gap: 14, paddingTop: space.md },
-  appMark: {
-    width: 64,
-    height: 64,
-    borderRadius: 18,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   spacer: { flexGrow: 1 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
   needRow: {

@@ -84,7 +84,7 @@ export default function HardBlockScreen() {
           { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.lg },
         ]}
       >
-        <AppChip label={label} detail="blocked" tone="warning" />
+        <AppChip label={label} detail="blocked" tone="warning" {...(params.package ? { packageName: params.package } : {})} />
 
         <View style={styles.lock}>
           <Figure8Mark size={72} id="hard-block" />

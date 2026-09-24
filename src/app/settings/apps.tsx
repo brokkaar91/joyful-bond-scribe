@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { Chip, GlassCard, SettingsScreen } from '@/components';
+import { AppIcon, Chip, GlassCard, SettingsScreen } from '@/components';
 import { formatMinutes } from '@/lib/format';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useUsage } from '@/store/usage';
@@ -52,6 +52,7 @@ export default function AppsSettings() {
                     i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
                   ]}
                 >
+                  <AppIcon packageName={app.package} label={app.label} size={36} />
                   <View style={styles.rowText}>
                     <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
                     <Text style={[t.caption, { color: c.textMuted }]}>

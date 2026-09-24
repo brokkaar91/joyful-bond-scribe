@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  AppIcon,
   GlassCard,
   Icon,
   ScreenBackground,
@@ -264,9 +265,7 @@ export default function Blocks() {
                     onPress={() => router.push('/settings/apps')}
                   >
                     <GlassCard style={[styles.row, styles.appCard]}>
-                      <View style={[styles.appMark, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
-                        <Text style={[t.heading, { color: c.textPrimary }]}>{(a.label || knownLabel(a.package) || '?').slice(0, 1)}</Text>
-                      </View>
+                      <AppIcon packageName={a.package} label={a.label || knownLabel(a.package) || '?'} size={40} />
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={[t.heading, { color: c.textPrimary }]}>{a.label}</Text>
                         <Text style={[t.caption, { fontWeight: '600', color: mode.color }]}>{mode.text}</Text>
@@ -374,5 +373,4 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   appCard: { borderRadius: 20, paddingVertical: space.md },
-  appMark: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

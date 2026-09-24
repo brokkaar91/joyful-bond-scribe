@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { GlassCard, Icon, SettingsScreen, TextButton, Toggle } from '@/components';
+import { AppIcon, GlassCard, Icon, SettingsScreen, TextButton, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -164,6 +164,7 @@ export default function BlockEditor() {
                   key={app.package}
                   style={[styles.appRow, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
                 >
+                  <AppIcon packageName={app.package} label={app.label} size={32} />
                   <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{app.label}</Text>
                   <Toggle
                     value={on}

@@ -35,6 +35,8 @@ export type ActivePause = {
   overBudget: boolean;
   /** The block (focus session or schedule) that covers this app now, if any. */
   block: { label: string; until: number } | null;
+  /** Set when a blocked website, not an app, was opened (in `packageName`'s browser). */
+  site: string | null;
   startedAt: number;
 };
 
@@ -53,6 +55,7 @@ export type PauseState = {
     overBudget: boolean;
     isNight: boolean;
     block?: { label: string; until: number } | null;
+    site?: string | null;
   }) => Promise<ActivePause>;
 
   /** Record what the user did and, if the lab is on, teach the arm. */
@@ -68,12 +71,17 @@ export type PauseState = {
   clear: () => void;
 };
 
+/** The key a grace window is kept under: the app, or the site in a browser. */
+export function graceKey(packageName: string, site: string | null | undefined): string {
+  return site ? `site:${site}` : packageName;
+}
+
 export const usePause = create<PauseState>((set, get) => ({
   active: null,
   grace: {},
   unlocked: {},
 
-  async begin({ packageName, appLabel, category, shape, overBudget, isNight, block = null }) {
+  async begin({ packageName, appLabel, category, shape, overBudget, isNight, block = null, site = null }) {
     const settings = useSettings.getState();
     const firmness: Firmness =
       category === 'ai' ? settings.firmness.ai : settings.firmness.scroll;
@@ -121,6 +129,7 @@ export const usePause = create<PauseState>((set, get) => ({
       openCountToday: count + 1,
       overBudget,
       block,
+      site,
       startedAt: Date.now(),
     };
     set({ active });
@@ -141,7 +150,9 @@ export const usePause = create<PauseState>((set, get) => ({
     // Opening starts a grace window, so the user is not paused again at once.
     if (outcome === 'opened' || outcome === 'intention') {
       const until = graceUntil(new Date(), extra?.intentionMin);
-      set({ grace: { ...get().grace, [active.packageName]: until.getTime() } });
+      // A website's grace is its own: opening reddit.com for 5 minutes does not
+      // open every other blocked site in that browser.
+      set({ grace: { ...get().grace, [graceKey(active.packageName, active.site)]: until.getTime() } });
     }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,

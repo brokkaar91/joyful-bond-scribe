@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
 import { startForegroundWatcher, stopForegroundWatcher } from '@/services/foregroundWatcher';
+import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -44,6 +45,8 @@ export default function RootLayout() {
       if (cancelled) return;
       setReady(true);
       await startForegroundWatcher();
+      // App icons are read once, after start-up, so they never slow it down.
+      void useAppIcons.getState().load();
     })().catch((e: unknown) => {
       console.error('Screenlimit failed to start', e);
       // The app must still open, even without detection, so the user can read
