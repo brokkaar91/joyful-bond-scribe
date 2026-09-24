@@ -18,9 +18,10 @@ import * as systemUsage from '@/services/usage';
 import { startMyChallenge } from '@/services/challenge';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
+import { dateLocale, tr, trCount } from '@/i18n';
 
 function formatDay(ms: number): string {
-  return new Date(ms).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  return new Date(ms).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 /**
@@ -52,8 +53,8 @@ export default function ChallengeScreen() {
 
   if (!challenge) {
     return (
-      <SettingsScreen backLabel="Back" title="7-day challenge" subtitle="Seven days of winning time back, measured against your week before ScreenLimit.">
-        <PrimaryButton label="Start a 7-day challenge" onPress={() => void startMyChallenge({})} />
+      <SettingsScreen backLabel={tr('Back')} title={tr('7-day challenge')} subtitle={tr('Seven days of winning time back, measured against your week before ScreenLimit.')}>
+        <PrimaryButton label={tr('Start a 7-day challenge')} onPress={() => void startMyChallenge({})} />
       </SettingsScreen>
     );
   }
@@ -66,15 +67,15 @@ export default function ChallengeScreen() {
 
   return (
     <SettingsScreen
-      backLabel="Back"
-      title={over ? 'Your week is done' : `Day ${day} of ${CHALLENGE_DAYS}`}
+      backLabel={tr('Back')}
+      title={over ? tr('Your week is done') : tr('Day {day} of {total}', { day, total: CHALLENGE_DAYS })}
       subtitle={
         over
-          ? 'Here is what you won back, against the week before ScreenLimit.'
-          : 'Every day under your “before” counts. A day over is just a day, not a debt.'
+          ? tr('Here is what you won back, against the week before ScreenLimit.')
+          : tr('Every day under your “before” counts. A day over is just a day, not a debt.')
       }
     >
-      <View accessible accessibilityLabel={`Day ${day} of ${CHALLENGE_DAYS}`} style={styles.days}>
+      <View accessible accessibilityLabel={tr('Day {day} of {total}', { day, total: CHALLENGE_DAYS })} style={styles.days}>
         {Array.from({ length: CHALLENGE_DAYS }, (_, i) => i + 1).map((d) => (
           <View
             key={d}
@@ -89,36 +90,46 @@ export default function ChallengeScreen() {
       </View>
 
       <GlassCard style={[styles.card, { borderColor: c.accentBorder }]}>
-        <Text style={[t.label, { color: c.textSecondary }]}>{over ? 'Won back this week' : 'Won back so far'}</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>{over ? tr('Won back this week') : tr('Won back so far')}</Text>
         <Text style={[t.numeric, { color: c.accent }]}>{formatDuration(back)}</Text>
         {result && result.daysMeasured > 0 ? (
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-            {result.daysUnder} of {result.daysMeasured} {result.daysMeasured === 1 ? 'day' : 'days'} under your “before” of{' '}
-            {formatDuration(challenge.baselineDaily)} a day. This week: {formatDuration(result.averageDaily)} a day.
+            {trCount(
+              result.daysMeasured,
+              '{under} of {n} day under your “before” of {before} a day. This week: {average} a day.',
+              '{under} of {n} days under your “before” of {before} a day. This week: {average} a day.',
+              {
+                under: result.daysUnder,
+                before: formatDuration(challenge.baselineDaily),
+                average: formatDuration(result.averageDaily),
+              },
+            )}
           </Text>
         ) : (
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
             {challenge.baselineDaily > 0
-              ? `Your first full day counts from tomorrow. Your “before”: ${formatDuration(challenge.baselineDaily)} a day.`
-              : 'There is no week before ScreenLimit to compare with yet, so this week sets your starting point.'}
+              ? tr('Your first full day counts from tomorrow. Your “before”: {baselineDaily} a day.', { baselineDaily: formatDuration(challenge.baselineDaily) })
+              : tr('There is no week before ScreenLimit to compare with yet, so this week sets your starting point.')}
           </Text>
         )}
       </GlassCard>
 
       {trialRunning ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>Your free week</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your free week')}</Text>
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-            Premium is free until {formatDay(challenge.endsAt)}. We remind you on {formatDay(challenge.endsAt - TRIAL_REMINDER_MS)}.
-            Don’t want to continue? Cancel in Google Play before then and you pay nothing.
+            {tr('Premium is free until {endsAt}. We remind you on {reminder}. Don’t want to continue? Cancel in Google Play before then and you pay nothing.', {
+              endsAt: formatDay(challenge.endsAt),
+              reminder: formatDay(challenge.endsAt - TRIAL_REMINDER_MS),
+            })}
           </Text>
-          <TextButton label="Manage in Settings" onPress={() => router.push('/settings/subscription')} />
+          <TextButton label={tr('Manage in Settings')} onPress={() => router.push('/settings/subscription')} />
         </GlassCard>
       ) : null}
 
       {result && (over || result.daysMeasured > 0) ? (
         <GlassButton
-          label={over ? 'Share my result' : 'Share my progress'}
+          label={over ? tr('Share my result') : tr('Share my progress')}
           onPress={() => void Share.share({ message: challengeShareText(result, over) })}
         />
       ) : null}
@@ -127,11 +138,11 @@ export default function ChallengeScreen() {
         <View style={styles.actions}>
           {!entitled ? (
             <PrimaryButton
-              label="Keep everything with Premium"
+              label={tr('Keep everything with Premium')}
               onPress={() => router.push({ pathname: '/paywall', params: { source: 'challenge' } })}
             />
           ) : null}
-          <TextButton label="Start another 7-day challenge" onPress={() => void startMyChallenge({})} />
+          <TextButton label={tr('Start another 7-day challenge')} onPress={() => void startMyChallenge({})} />
         </View>
       ) : null}
     </SettingsScreen>

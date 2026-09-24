@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 import type { TimeBand } from './week';
 
 /**
@@ -41,13 +43,25 @@ export function thinkFirstRate(rows: PauseRow[], isAi: (pkg: string) => boolean)
 export function tipFor(band: TimeBand | null): { text: string; action: string } | null {
   switch (band) {
     case 'late':
-      return { text: 'Most of your urges come late at night. A Bedtime block could take them off your plate.', action: 'Set up Bedtime' };
+      return {
+        text: tr('Most of your urges come late at night. A Bedtime block could take them off your plate.'),
+        action: tr('Set up Bedtime'),
+      };
     case 'evening':
-      return { text: 'Evenings pull hardest. A soft block from 18:00 on weekdays might help.', action: 'Add an evening block' };
+      return {
+        text: tr('Evenings pull hardest. A soft block from 18:00 on weekdays might help.'),
+        action: tr('Add an evening block'),
+      };
     case 'midday':
-      return { text: 'The pull peaks around midday. A short focus block over lunch is worth a try.', action: 'Add a midday block' };
+      return {
+        text: tr('The pull peaks around midday. A short focus block over lunch is worth a try.'),
+        action: tr('Add a midday block'),
+      };
     case 'morning':
-      return { text: 'Mornings pull hardest. Try keeping the first hour after waking free.', action: 'Add a morning block' };
+      return {
+        text: tr('Mornings pull hardest. Try keeping the first hour after waking free.'),
+        action: tr('Add a morning block'),
+      };
     default:
       return null;
   }

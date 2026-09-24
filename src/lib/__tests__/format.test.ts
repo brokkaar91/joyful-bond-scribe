@@ -5,7 +5,11 @@ import {
   formatDuration,
   formatMinutes,
   ordinal,
+  weekdayLetter,
+  weekdayName,
+  weekdayShort,
 } from '../format';
+import { setLanguage } from '../../i18n';
 
 describe('formatMinutes', () => {
   it('matches the designs', () => {
@@ -71,5 +75,23 @@ describe('formatDelta', () => {
   it('copes with no history to compare against', () => {
     expect(formatDelta(0, 0)).toBe('0%');
     expect(formatDelta(50, 0)).toBe('new');
+  });
+});
+
+describe('in Dutch', () => {
+  beforeEach(() => setLanguage('nl'));
+  afterEach(() => setLanguage('en'));
+
+  it('writes hours with u and ordinals with e', () => {
+    expect(formatMinutes(65)).toBe('1u 5m');
+    expect(formatDuration(233)).toBe('3u 53m');
+    expect(formatBudgetLabel(60)).toBe('1 uur');
+    expect(ordinal(3)).toBe('3e');
+  });
+
+  it('names weekdays in Dutch, Sunday first', () => {
+    expect(weekdayName(1)).toBe('maandag');
+    expect(weekdayShort(0)).toBe('zo');
+    expect(weekdayLetter(4)).toBe('D');
   });
 });

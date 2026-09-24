@@ -1,3 +1,5 @@
+import { language } from '@/i18n';
+
 /**
  * Premium and the 7-day challenge (docs/DECISIONS.md, 2026-09-24).
  *
@@ -39,11 +41,27 @@ export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';
  * paywall always prefers the localized prices Google Play returns.
  */
 export const FALLBACK_PRICES: Record<PlanKind, { price: string; perMonth?: string }> = {
-  yearly: { price: '€39.99', perMonth: '€3.33' },
-  monthly: { price: '€6.99' },
-  lifetime: { price: '€89.99' },
-  student: { price: '€19.99', perMonth: '€1.67' },
+  yearly: {
+    get price() { return euro(39.99); },
+    get perMonth() { return euro(3.33); },
+  },
+  monthly: {
+    get price() { return euro(6.99); },
+  },
+  lifetime: {
+    get price() { return euro(89.99); },
+  },
+  student: {
+    get price() { return euro(19.99); },
+    get perMonth() { return euro(1.67); },
+  },
 };
+
+/** "€39.99", or "€39,99" in Dutch — the way Google Play writes it there. */
+function euro(amount: number): string {
+  const text = amount.toFixed(2);
+  return `€${language() === 'nl' ? text.replace('.', ',') : text}`;
+}
 
 /** Where Google Play lets people manage or cancel a subscription. */
 export const PLAY_SUBSCRIPTIONS_URL = 'https://play.google.com/store/account/subscriptions';

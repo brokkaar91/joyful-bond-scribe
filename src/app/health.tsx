@@ -8,6 +8,7 @@ import { protectionStatus } from '@/lib/protection';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * Is blocking working? (v2). Android can switch the app's detector off after
@@ -33,7 +34,7 @@ export default function Health() {
     <View style={styles.root}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Close"
+        accessibilityLabel={tr('Close')}
         onPress={() => router.back()}
         style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(3,5,10,0.6)' }]}
       />
@@ -50,45 +51,45 @@ export default function Health() {
           <>
             <Badge icon="check" tone="ok" />
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {fixed ? 'You’re protected again' : 'You’re protected'}
+              {fixed ? tr('You’re protected again') : tr('You’re protected')}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
-              ScreenLimit notices which app you open and steps in right away.
+              {tr('ScreenLimit notices which app you open and steps in right away.')}
             </Text>
             <Privacy />
-            <PrimaryButton label={fixed ? 'Back to Today' : 'Close'} onPress={() => router.back()} />
+            <PrimaryButton label={fixed ? tr('Back to Today') : tr('Close')} onPress={() => router.back()} />
           </>
         ) : (
           <>
             <Badge icon="alert" tone="warn" />
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {status === 'backup' ? 'Running on the backup' : 'Your blocks are paused'}
+              {status === 'backup' ? tr('Running on the backup') : tr('Your blocks are paused')}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {status === 'backup'
-                ? 'The fast detector is off, so a block can arrive a second or two late. It often switches off after an Android update.'
+                ? tr('The fast detector is off, so a block can arrive a second or two late. It often switches off after an Android update.')
                 : status === 'unavailable'
-                  ? 'This build has no app detection, so nothing can be blocked here.'
-                  : 'ScreenLimit can’t see which app is open, so blocked apps open without a pause. It often switches off after an Android update.'}
+                  ? tr('This build has no app detection, so nothing can be blocked here.')
+                  : tr('ScreenLimit can’t see which app is open, so blocked apps open without a pause. It often switches off after an Android update.')}
             </Text>
             {status !== 'unavailable' ? (
               <>
-                <Step n={1} text="Tap Turn back on, then ScreenLimit" />
-                <Step n={2} text="Switch it on and come back here" />
+                <Step n={1} text={tr('Tap Turn back on, then ScreenLimit')} />
+                <Step n={2} text={tr('Switch it on and come back here')} />
                 <Privacy />
                 <PrimaryButton
-                  label="Turn back on"
+                  label={tr('Turn back on')}
                   onPress={() => void PauseLoopNative.openAccessibilitySettings()}
                 />
                 {status === 'off' ? (
                   <TextButton
-                    label="Use usage access instead (slower)"
+                    label={tr('Use usage access instead (slower)')}
                     onPress={() => void PauseLoopNative.openUsageAccessSettings()}
                   />
                 ) : null}
               </>
             ) : null}
-            <TextButton label="Later" onPress={() => router.back()} />
+            <TextButton label={tr('Later')} onPress={() => router.back()} />
           </>
         )}
       </View>
@@ -128,7 +129,7 @@ function Privacy() {
     <View style={styles.step}>
       <Icon name="eye" size={16} color={c.textSecondary} />
       <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-        It only sees which app is open. Never your messages, never what you type.
+        {tr('It only sees which app is open. Never your messages, never what you type.')}
       </Text>
     </View>
   );

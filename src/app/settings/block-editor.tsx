@@ -17,17 +17,11 @@ import {
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
+import { weekdayLetter, weekdayName } from '@/lib/format';
 
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
-const DAYS = [
-  { day: 1, short: 'M', name: 'Monday' },
-  { day: 2, short: 'T', name: 'Tuesday' },
-  { day: 3, short: 'W', name: 'Wednesday' },
-  { day: 4, short: 'T', name: 'Thursday' },
-  { day: 5, short: 'F', name: 'Friday' },
-  { day: 6, short: 'S', name: 'Saturday' },
-  { day: 0, short: 'S', name: 'Sunday' },
-];
+const DAYS = [1, 2, 3, 4, 5, 6, 0];
 
 /**
  * Create or edit a block (v2): when it runs, on which days, and which apps it
@@ -78,10 +72,10 @@ export default function BlockEditor() {
   }
 
   function remove() {
-    Alert.alert('Delete this block?', draft.label, [
-      { text: 'Keep it', style: 'cancel' },
+    Alert.alert(tr('Delete this block?'), draft.label, [
+      { text: tr('Keep it'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: tr('Delete'),
         style: 'destructive',
         onPress: () => {
           void deleteDeepPauseSchedule(draft.id).then(() => router.back());
@@ -94,19 +88,19 @@ export default function BlockEditor() {
 
   return (
     <SettingsScreen
-      backLabel="Blocks"
-      title={existing ? 'Edit block' : 'New block'}
-      subtitle="Your chosen apps are blocked during this window. Calls and messages keep working."
-      saveLabel={problem ?? 'Save block'}
+      backLabel={tr('Blocks')}
+      title={existing ? tr('Edit block') : tr('New block')}
+      subtitle={tr('Your chosen apps are blocked during this window. Calls and messages keep working.')}
+      saveLabel={problem ?? tr('Save block')}
       onSave={() => void save()}
     >
       <GlassCard style={styles.card}>
-        <Text nativeID="block-name" style={[t.label, { color: c.textSecondary }]}>Name</Text>
+        <Text nativeID="block-name" style={[t.label, { color: c.textSecondary }]}>{tr('Name')}</Text>
         <TextInput
           accessibilityLabelledBy="block-name"
           value={draft.label}
           onChangeText={(label) => set({ label })}
-          placeholder="Bedtime, Study, Deep work…"
+          placeholder={tr('Bedtime, Study, Deep work…')}
           placeholderTextColor={c.textMuted}
           maxLength={32}
           style={[t.body, styles.input, { color: c.textPrimary, borderColor: c.glassBorder }]}
@@ -114,26 +108,28 @@ export default function BlockEditor() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>When</Text>
-        <HourStepper label="From" value={draft.fromHour} onChange={(fromHour) => set({ fromHour })} />
-        <HourStepper label="Until" value={draft.toHour} onChange={(toHour) => set({ toHour })} />
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
+        <HourStepper label={tr('From')} value={draft.fromHour} onChange={(fromHour) => set({ fromHour })} />
+        <HourStepper label={tr('Until')} value={draft.toHour} onChange={(toHour) => set({ toHour })} />
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
-            ? 'Pick an end time'
-            : `${hours} ${hours === 1 ? 'hour' : 'hours'}${draft.fromHour > draft.toHour ? ', through the night' : ''}`}
+            ? tr('Pick an end time')
+            : draft.fromHour > draft.toHour
+              ? trCount(hours, '{n} hour, through the night', '{n} hours, through the night')
+              : trCount(hours, '{n} hour', '{n} hours')}
         </Text>
         <View accessibilityRole="none" style={styles.days}>
           {DAYS.map((d) => {
-            const on = draft.days.includes(d.day);
+            const on = draft.days.includes(d);
             return (
               <Pressable
-                key={d.day}
+                key={d}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={d.name}
+                accessibilityLabel={weekdayName(d)}
                 hitSlop={4}
                 onPress={() =>
-                  set({ days: on ? draft.days.filter((x) => x !== d.day) : [...draft.days, d.day] })
+                  set({ days: on ? draft.days.filter((x) => x !== d) : [...draft.days, d] })
                 }
                 style={[
                   styles.day,
@@ -141,7 +137,7 @@ export default function BlockEditor() {
                 ]}
               >
                 <Text style={[t.button, { fontSize: 14, color: on ? c.textOnAccent : c.textSecondary }]}>
-                  {d.short}
+                  {weekdayLetter(d)}
                 </Text>
               </Pressable>
             );
@@ -150,10 +146,10 @@ export default function BlockEditor() {
       </GlassCard>
 
       <GlassCard padded={false} style={styles.list}>
-        <Text style={[t.label, styles.listLabel, { color: c.textSecondary }]}>Apps</Text>
+        <Text style={[t.label, styles.listLabel, { color: c.textSecondary }]}>{tr('Apps')}</Text>
         {usage.apps.length === 0 ? (
           <Text style={[t.caption, styles.listLabel, { color: c.textSecondary }]}>
-            No apps listed yet. Choose them in Settings → Apps.
+            {tr('No apps listed yet. Choose them in Settings → Apps.')}
           </Text>
         ) : (
           [...usage.apps]
@@ -169,7 +165,7 @@ export default function BlockEditor() {
                   <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{app.label}</Text>
                   <Toggle
                     value={on}
-                    label={`Block ${app.label}`}
+                    label={tr('Block {label}', { label: app.label })}
                     onChange={() =>
                       set({
                         packages: on
@@ -186,9 +182,9 @@ export default function BlockEditor() {
 
       <GlassCard style={[styles.card, styles.row]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>Strict</Text>
+          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            A firm block instead of a choice. One emergency unlock a day always stays.
+            {tr('A firm block instead of a choice. One emergency unlock a day always stays.')}
           </Text>
         </View>
         <Toggle
@@ -197,11 +193,11 @@ export default function BlockEditor() {
             if (unbreakable && !requirePremium('strict')) return;
             set({ unbreakable });
           }}
-          label="Strict"
+          label={tr('Strict')}
         />
       </GlassCard>
 
-      {existing ? <TextButton label="Delete this block" onPress={remove} /> : null}
+      {existing ? <TextButton label={tr('Delete this block')} onPress={remove} /> : null}
     </SettingsScreen>
   );
 }
@@ -222,7 +218,7 @@ function HourStepper({
       <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{label}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${label} one hour earlier`}
+        accessibilityLabel={tr('{label} one hour earlier', { label })}
         onPress={() => onChange((value + 23) % 24)}
         style={[styles.step, { borderColor: c.glassBorder }]}
       >
@@ -236,7 +232,7 @@ function HourStepper({
       </Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${label} one hour later`}
+        accessibilityLabel={tr('{label} one hour later', { label })}
         onPress={() => onChange((value + 1) % 24)}
         style={[styles.step, { borderColor: c.glassBorder }]}
       >

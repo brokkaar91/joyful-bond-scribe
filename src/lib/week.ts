@@ -1,3 +1,5 @@
+import { dateLocale, tr } from '@/i18n';
+
 import { dayKey, lastDays, startOfWeek } from './day';
 
 /**
@@ -7,12 +9,14 @@ import { dayKey, lastDays, startOfWeek } from './day';
  */
 export type TimeBand = 'morning' | 'midday' | 'evening' | 'late';
 
-export const BAND_LABELS: Record<TimeBand, string> = {
-  morning: 'Morning',
-  midday: 'Midday',
-  evening: 'Evening',
-  late: 'After 10pm',
-};
+export function bandLabel(band: TimeBand): string {
+  return {
+    morning: tr('Morning'),
+    midday: tr('Midday'),
+    evening: tr('Evening'),
+    late: tr('After 10pm'),
+  }[band];
+}
 
 export const BANDS: TimeBand[] = ['morning', 'midday', 'evening', 'late'];
 
@@ -80,9 +84,9 @@ export function formatWeekRange(weekStart: Date): string {
     weekStart.getDate() + 6,
   );
   const sameMonth = weekStart.getMonth() === end.getMonth();
-  const month = end.toLocaleDateString('en-GB', { month: 'long' });
+  const month = end.toLocaleDateString(dateLocale(), { month: 'long' });
   if (sameMonth) return `${weekStart.getDate()} – ${end.getDate()} ${month}`;
-  const startMonth = weekStart.toLocaleDateString('en-GB', { month: 'short' });
+  const startMonth = weekStart.toLocaleDateString(dateLocale(), { month: 'short' });
   return `${weekStart.getDate()} ${startMonth} – ${end.getDate()} ${month}`;
 }
 
@@ -91,6 +95,6 @@ export function dayInitials(dayKeys: string[]): string[] {
   return dayKeys.map((k) => {
     const [y, m, d] = k.split('-').map(Number);
     const date = new Date(y ?? 2026, (m ?? 1) - 1, d ?? 1);
-    return date.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, 2);
+    return date.toLocaleDateString(dateLocale(), { weekday: 'short' }).slice(0, 2);
   });
 }

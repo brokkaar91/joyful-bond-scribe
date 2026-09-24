@@ -13,6 +13,8 @@ import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
+import { languageName } from '@/i18n/detect';
 
 /** A4 — Settings ("More" in the tab bar). */
 export default function More() {
@@ -25,14 +27,14 @@ export default function More() {
   const premium = usePremium((s) => s.entitlement);
   const entitled = usePremium((s) => s.entitled);
   const planValue = !entitled
-    ? 'Free · see what Premium adds'
+    ? tr('Free · see what Premium adds')
     : premium.kind === 'trial'
-      ? 'Free trial · 7-day challenge'
+      ? tr('Free trial · 7-day challenge')
       : premium.kind === 'lifetime'
-        ? 'Premium for life'
+        ? tr('Premium for life')
         : premium.active
           ? 'Premium'
-          : 'Everything included';
+          : tr('Everything included');
 
   const sections: {
     label: string;
@@ -47,77 +49,78 @@ export default function More() {
     }[];
   }[] = [
     {
-      label: 'Your plan',
+      label: tr('Your plan'),
       rows: [{ icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' }],
     },
     {
-      label: 'Pause',
+      label: tr('Pause'),
       rows: [
-        { icon: 'gear' as IconName, title: 'Modules', value: 'Choose what ScreenLimit does', href: '/settings/modules' },
+        { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
         {
-          icon: 'home' as IconName, title: 'Apps',
-          value: selected.map((a) => a.label).join(', ') || 'None chosen',
+          icon: 'home' as IconName, title: tr('Apps'),
+          value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
           href: '/settings/apps',
         },
         {
-          icon: 'bars' as IconName, title: 'Daily budget',
-          value: settings.budgetMin === 0 ? 'Measuring first' : formatBudgetLabel(settings.budgetMin),
+          icon: 'bars' as IconName, title: tr('Daily budget'),
+          value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),
           href: '/settings/budget',
         },
-        { icon: 'check' as IconName, title: 'Your goals', value: 'Your alternatives during a pause', href: '/settings/goals' },
+        { icon: 'check' as IconName, title: tr('Your goals'), value: tr('Your alternatives during a pause'), href: '/settings/goals' },
       ],
     },
     {
-      label: 'Moments',
+      label: tr('Moments'),
       rows: [
         {
-          icon: 'moon' as IconName, title: 'Evening mode',
-          value: 'A darker pause after 22:00',
+          icon: 'moon' as IconName, title: tr('Evening mode'),
+          value: tr('A darker pause after 22:00'),
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),
           },
         },
-        { icon: 'msg' as IconName, title: 'Nudges', value: 'When and how often', href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: 'Deep Pause', value: 'Protect the hours that matter', href: '/settings/deep-pause' }] : []),
-        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: 'Strict mode', value: 'A block you can’t stop halfway', href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: 'Feed filter', value: 'Keep the app, lose the feed', href: '/settings/feed-filter' }] : []),
+        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
+        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],
     },
     {
-      label: 'Your numbers',
+      label: tr('Your numbers'),
       rows: [
-        { icon: 'wave' as IconName, title: 'Time back', value: 'Week, month, since the start', onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
-        { icon: 'shield' as IconName, title: 'Your path', value: 'How your blocks get lighter over time', href: '/path' },
-        { icon: 'book' as IconName, title: 'Weekly report', value: 'The full picture', onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
-        { icon: 'search' as IconName, title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
+        { icon: 'wave' as IconName, title: tr('Time back'), value: tr('Week, month, since the start'), onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
+        { icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' },
+        { icon: 'book' as IconName, title: tr('Weekly report'), value: tr('The full picture'), onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
+        { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
       ],
     },
     {
-      label: 'Phone',
+      label: tr('Phone'),
       rows: [
-        { icon: 'eye' as IconName, title: 'Permissions', value: 'Accessibility, usage access, overlay', href: '/onboarding/permissions' },
-        { icon: 'alert' as IconName, title: 'Keep it running', value: 'Battery settings per phone brand', href: '/settings/oem' },
+        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/onboarding/permissions' },
+        { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
+        { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         {
-          icon: 'wave' as IconName, title: 'Haptics',
-          value: 'A small tick at each breath',
+          icon: 'wave' as IconName, title: tr('Haptics'),
+          value: tr('A small tick at each breath'),
           toggle: { value: settings.hapticsEnabled, onChange: (v) => void settings.setHaptics(v) },
         },
       ],
     },
     {
-      label: 'Privacy',
+      label: tr('Privacy'),
       rows: [
-        { icon: 'shield' as IconName, title: 'About & privacy', value: 'What we do and do not do', href: '/settings/about' },
+        { icon: 'shield' as IconName, title: tr('About & privacy'), value: tr('What we do and do not do'), href: '/settings/about' },
         ...(CONTACT_EMAIL
           ? [{
-              icon: 'msg' as IconName, title: 'Send feedback', value: 'Tell us what you miss',
+              icon: 'msg' as IconName, title: tr('Send feedback'), value: tr('Tell us what you miss'),
               onPress: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=ScreenLimit%20feedback`),
             }]
           : []),
-        ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: 'Your circle', value: 'Optional, needs an account', href: '/settings/circle' }] : []),
-        { icon: 'book' as IconName, title: 'Export my data', value: 'Everything, as JSON', onPress: onExport },
-        { icon: 'close' as IconName, title: 'Delete everything', danger: true, onPress: onDelete },
+        ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: tr('Your circle'), value: tr('Optional, needs an account'), href: '/settings/circle' }] : []),
+        { icon: 'book' as IconName, title: tr('Export my data'), value: tr('Everything, as JSON'), onPress: onExport },
+        { icon: 'close' as IconName, title: tr('Delete everything'), danger: true, onPress: onDelete },
       ],
     },
   ];
@@ -127,20 +130,23 @@ export default function More() {
       const data = await exportAllData();
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
-        'Your data',
-        `${rows} rows across ${Object.keys(data).length} tables. Nothing has ever left this phone.`,
+        tr('Your data'),
+        tr('{rows} rows across {tables} tables. Nothing has ever left this phone.', {
+          rows,
+          tables: Object.keys(data).length,
+        }),
       );
     })();
   }
 
   function onDelete() {
     Alert.alert(
-      'Delete everything?',
-      'Every pause, every total, every setting. This cannot be undone.',
+      tr('Delete everything?'),
+      tr('Every pause, every total, every setting. This cannot be undone.'),
       [
-        { text: 'Keep it', style: 'cancel' },
+        { text: tr('Keep it'), style: 'cancel' },
         {
-          text: 'Delete',
+          text: tr('Delete'),
           style: 'destructive',
           onPress: () => {
             void (async () => {
@@ -167,13 +173,13 @@ export default function More() {
         <View style={styles.titleRow}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Back to Today"
+            accessibilityLabel={tr('Back to Today')}
             onPress={() => router.navigate('/today')}
             style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
           >
             <Icon name="back" size={20} color={c.textPrimary} />
           </Pressable>
-          <Text style={[t.title, { color: c.textPrimary }]}>Settings</Text>
+          <Text style={[t.title, { color: c.textPrimary }]}>{tr('Settings')}</Text>
         </View>
 
         {sections.map((section) => (
@@ -205,7 +211,7 @@ export default function More() {
           </View>
         ))}
 
-        <Chip label="No analytics. No trackers. No ads." tone="tint" style={styles.centered} />
+        <Chip label={tr('No analytics. No trackers. No ads.')} tone="tint" style={styles.centered} />
       </ScrollView>
     </ScreenBackground>
   );

@@ -7,6 +7,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { setupNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 type Page = {
   key: 'accessibility' | 'usageStats' | 'extras';
@@ -41,29 +42,29 @@ export default function Permissions() {
   const pages: Page[] = [
     {
       key: 'accessibility',
-      title: 'Let ScreenLimit notice which app you open',
-      body: 'This is how a block can step in the moment you open an app — not a minute later.',
-      result: 'ScreenLimit steps in right away',
+      title: tr('Let ScreenLimit notice which app you open'),
+      body: tr('This is how a block can step in the moment you open an app — not a minute later.'),
+      result: tr('ScreenLimit steps in right away'),
       resultIcon: 'shield',
-      cta: 'Open settings',
+      cta: tr('Open settings'),
       open: () => PauseLoopNative.openAccessibilitySettings(),
     },
     {
       key: 'usageStats',
-      title: 'Show your screen time honestly',
-      body: 'Usage access lets ScreenLimit read Android’s own screen-time numbers. It is also the backup if detection is ever switched off.',
-      result: 'Blocks keep working, even as backup',
+      title: tr('Show your screen time honestly'),
+      body: tr('Usage access lets ScreenLimit read Android’s own screen-time numbers. It is also the backup if detection is ever switched off.'),
+      result: tr('Blocks keep working, even as backup'),
       resultIcon: 'bars',
-      cta: 'Allow usage access',
+      cta: tr('Allow usage access'),
       open: () => PauseLoopNative.openUsageAccessSettings(),
     },
     {
       key: 'extras',
-      title: 'Two small extras',
-      body: 'Showing over other apps puts the block screen on top at once. Notifications bring your check-ins and weekly report.',
-      result: 'The block screen appears on top',
+      title: tr('Two small extras'),
+      body: tr('Showing over other apps puts the block screen on top at once. Notifications bring your check-ins and weekly report.'),
+      result: tr('The block screen appears on top'),
       resultIcon: 'check',
-      cta: perms.overlay ? 'Allow notifications' : 'Allow showing on top',
+      cta: perms.overlay ? tr('Allow notifications') : tr('Allow showing on top'),
       open: async () => {
         if (!perms.overlay) {
           await PauseLoopNative.openOverlaySettings();
@@ -103,19 +104,20 @@ export default function Permissions() {
       step={5}
       title={page.title}
       subtitle={page.body}
-      ctaLabel={done ? 'Continue' : page.cta}
+      ctaLabel={done ? tr('Continue') : page.cta}
       onContinue={() => (done ? next() : void page.open())}
-      skipLabel={done ? undefined : 'Not now'}
+      skipLabel={done ? undefined : tr('Not now')}
       onSkip={next}
       footnote={
         last && !perms.canDetect()
-          ? 'Without one of the first two, ScreenLimit cannot tell when an app opens.'
+          ? tr('Without one of the first two, ScreenLimit cannot tell when an app opens.')
           : undefined
       }
     >
       <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>
-        Permission {index + 1} of {pages.length}
-        {done ? ' · done' : ''}
+        {done
+          ? tr('Permission {step} of {total} · done', { step: index + 1, total: pages.length })
+          : tr('Permission {step} of {total}', { step: index + 1, total: pages.length })}
       </Text>
 
       <GlassCard style={styles.preview}>
@@ -123,7 +125,7 @@ export default function Permissions() {
           <View style={[styles.tile, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
             <Icon name="home" size={20} color={c.textPrimary} />
           </View>
-          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>You open a blocked app</Text>
+          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('You open a blocked app')}</Text>
         </View>
         <View style={[styles.line, { backgroundColor: 'rgba(255,255,255,0.2)' }]} />
         <View style={styles.row}>
@@ -141,7 +143,7 @@ export default function Permissions() {
           onPress={() => setShowSees((v) => !v)}
           style={styles.seesHead}
         >
-          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>What can ScreenLimit see?</Text>
+          <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('What can ScreenLimit see?')}</Text>
           <View style={{ transform: [{ rotate: showSees ? '90deg' : '0deg' }] }}>
             <Icon name="chev" size={18} color={c.textSecondary} />
           </View>
@@ -149,10 +151,10 @@ export default function Permissions() {
         {showSees ? (
           <View style={styles.seesBody}>
             {[
-              'Which app is open. That is all a block needs.',
-              'Only with Feed filter on: whether Reels or Shorts is on screen.',
-              'Only for websites you block: the address in your browser.',
-              'Never messages, never what you type. Nothing leaves your phone.',
+              tr('Which app is open. That is all a block needs.'),
+              tr('Only with Feed filter on: whether Reels or Shorts is on screen.'),
+              tr('Only for websites you block: the address in your browser.'),
+              tr('Never messages, never what you type. Nothing leaves your phone.'),
             ].map((line) => (
               <View key={line} style={styles.bullet}>
                 <Icon name="eye" size={16} color={c.textSecondary} />
@@ -165,8 +167,7 @@ export default function Permissions() {
 
       {!perms.nativeAvailable ? (
         <Text style={[t.caption, { color: c.amber }]}>
-          This build has no native module, so detection is unavailable. Run a development build on a
-          real Android phone.
+          {tr('This build has no native module, so detection is unavailable. Run a development build on a real Android phone.')}
         </Text>
       ) : null}
     </OnboardingStep>

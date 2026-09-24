@@ -3,9 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, OnboardingStep, SelectPill, Tile } from '@/components';
-import { GOALS } from '@/data/goals';
+import { GOALS, miniLabel } from '@/data/goals';
 import { setGoal } from '@/db/repositories';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * O2 — More time for.
@@ -38,8 +39,8 @@ export default function Goals() {
   return (
     <OnboardingStep
       step={2}
-      title="What do you want more time for?"
-      subtitle="Pick what you would rather do. It shows up on the block screen and in your nudges, so there is something better to reach for."
+      title={tr('What do you want more time for?')}
+      subtitle={tr('Pick what you would rather do. It shows up on the block screen and in your nudges, so there is something better to reach for.')}
       onContinue={() => void save()}
     >
       <View style={styles.grid}>
@@ -56,12 +57,12 @@ export default function Goals() {
 
       {picked.map((g) => (
         <GlassCard key={g.key} style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>Pick a mini version · {g.label}</Text>
+          <Text style={[t.label, { color: c.textMuted }]}>{tr('Pick a mini version · {label}', { label: g.label })}</Text>
           <View style={styles.minis}>
             {g.minis.map((m, i) => (
               <SelectPill
                 key={m}
-                label={m}
+                label={miniLabel(m)}
                 selected={(minis[g.key] ?? 0) === i}
                 onPress={() => setMinis((prev) => ({ ...prev, [g.key]: i }))}
               />

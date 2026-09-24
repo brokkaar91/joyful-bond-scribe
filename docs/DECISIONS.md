@@ -24,6 +24,11 @@ SPEC.md, **these win**. Newest first.
 - **Dutch:** the app gets a Dutch translation (device language nl → Dutch,
   everything else → English). This replaces "The app UI language is English"
   in CLAUDE.md for Dutch-speaking users.
+  How it works: the English text is the key (`tr('…')` in `src/i18n`), the
+  Dutch lives in `src/i18n/nl.json`, and a test fails when a text has no Dutch
+  or the `{placeholders}` differ. Settings → Language can override the phone's
+  language. Stored content keeps its English form (goal ideas, facts) and is
+  translated when shown, so switching language never mixes old and new.
 
 ---
 

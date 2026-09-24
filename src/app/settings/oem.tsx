@@ -5,6 +5,7 @@ import { GlassButton, GlassCard, SettingsScreen } from '@/components';
 import { guideFor, OEM_GUIDES, type OemGuide } from '@/data/oem';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Keep it running: per-brand battery guidance. */
 export default function Oem() {
@@ -23,13 +24,13 @@ export default function Oem() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Keep ScreenLimit running"
-      subtitle="Some phones switch background apps off to save battery. When that happens the pause stops appearing."
+      backLabel={tr('Settings')}
+      title={tr('Keep ScreenLimit running')}
+      subtitle={tr('Some phones switch background apps off to save battery. When that happens the pause stops appearing.')}
     >
       {guide ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>Your phone: {guide.name}</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your phone: {name}', { name: guide.name })}</Text>
           {guide.steps.map((step, i) => (
             <View key={step} style={styles.step}>
               <Text style={[t.caption, { color: c.accent }]}>{i + 1}</Text>
@@ -37,7 +38,7 @@ export default function Oem() {
             </View>
           ))}
           <GlassButton
-            label="Open the right setting"
+            label={tr('Open the right setting')}
             onPress={() => {
               void (async () => {
                 const opened = await PauseLoopNative.openOemAutostartSettings();
@@ -49,11 +50,10 @@ export default function Oem() {
       ) : (
         <GlassCard style={styles.card}>
           <Text style={[t.heading, { color: c.textPrimary }]}>
-            {manufacturer ? `We have no guide for ${manufacturer} yet` : 'Checking your phone…'}
+            {manufacturer ? tr('We have no guide for {manufacturer} yet', { manufacturer }) : tr('Checking your phone…')}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            Look for &quot;Battery&quot;, &quot;Autostart&quot; or &quot;Background usage&quot; in
-            Settings, and allow ScreenLimit to keep running.
+            {tr('Look for "Battery", "Autostart" or "Background usage" in Settings, and allow ScreenLimit to keep running.')}
           </Text>
         </GlassCard>
       )}
@@ -70,8 +70,7 @@ export default function Oem() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        ScreenLimit will never ask to be exempt from battery optimisation, and never uses Device
-        Admin. Your phone stays yours.
+        {tr('ScreenLimit will never ask to be exempt from battery optimisation, and never uses Device Admin. Your phone stays yours.')}
       </Text>
     </SettingsScreen>
   );

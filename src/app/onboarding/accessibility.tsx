@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { GlassCard, Icon, OnboardingStep, type IconName } from '@/components';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * O3a — the Google Play prominent disclosure for the AccessibilityService.
@@ -15,19 +16,31 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
  * not an accessibility tool and do not claim to be one.
  */
 const ROWS = [
-  { icon: 'eye' as IconName, label: 'WHAT SCREENLIMIT SEES', body: 'Which app you open, and when.' },
+  {
+    icon: 'eye' as IconName,
+    get label() { return tr('WHAT SCREENLIMIT SEES'); },
+    get body() { return tr('Which app you open, and when.'); },
+  },
   {
     icon: 'filter' as IconName,
-    label: 'ONLY IF YOU SWITCH IT ON',
-    body: 'Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block and AI sites: only the address in your browser, never the page.',
+    get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
+    get body() { return tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block and AI sites: only the address in your browser, never the page.'); },
   },
   {
     icon: 'lock' as IconName,
-    label: 'WHAT SCREENLIMIT NEVER DOES',
-    body: 'Read your messages or what you type, tap or type for you, or send anything anywhere.',
+    get label() { return tr('WHAT SCREENLIMIT NEVER DOES'); },
+    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere.'); },
   },
-  { icon: 'bulb' as IconName, label: 'WHY', body: 'Only to step in at the right moment, the way you set it up.' },
-  { icon: 'shield' as IconName, label: 'WHERE IT STAYS', body: 'Only on your phone. Nothing is shared or sold.' },
+  {
+    icon: 'bulb' as IconName,
+    get label() { return tr('WHY'); },
+    get body() { return tr('Only to step in at the right moment, the way you set it up.'); },
+  },
+  {
+    icon: 'shield' as IconName,
+    get label() { return tr('WHERE IT STAYS'); },
+    get body() { return tr('Only on your phone. Nothing is shared or sold.'); },
+  },
 ];
 
 export default function AccessibilityDisclosure() {
@@ -37,15 +50,15 @@ export default function AccessibilityDisclosure() {
   return (
     <OnboardingStep
       step={4}
-      title="How ScreenLimit knows when you open an app"
-      subtitle="For this we use Android's Accessibility Service. Here's what that means:"
-      ctaLabel={checked ? 'Open settings' : 'Tick the box first'}
+      title={tr('How ScreenLimit knows when you open an app')}
+      subtitle={tr("For this we use Android's Accessibility Service. Here's what that means:")}
+      ctaLabel={checked ? tr('Open settings') : tr('Tick the box first')}
       ctaDisabled={!checked}
       onContinue={() => {
         void PauseLoopNative.openAccessibilitySettings();
         router.push('/onboarding/permissions');
       }}
-      skipLabel="Not now (blocks may come a little later)"
+      skipLabel={tr('Not now (blocks may come a little later)')}
       onSkip={() => router.push('/onboarding/permissions')}
     >
       <GlassCard padded={false} style={styles.list}>
@@ -65,7 +78,7 @@ export default function AccessibilityDisclosure() {
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
-        accessibilityLabel="I understand, and I allow ScreenLimit to use the Accessibility Service."
+        accessibilityLabel={tr('I understand, and I allow ScreenLimit to use the Accessibility Service.')}
         onPress={() => setChecked((v) => !v)}
         style={styles.consent}
       >
@@ -81,7 +94,7 @@ export default function AccessibilityDisclosure() {
           {checked ? <Icon name="check" size={18} color={c.textOnAccent} strokeWidth={2.6} /> : null}
         </View>
         <Text style={[t.body, styles.consentText, { color: c.textPrimary }]}>
-          I understand, and I allow ScreenLimit to use the Accessibility Service.
+          {tr('I understand, and I allow ScreenLimit to use the Accessibility Service.')}
         </Text>
       </Pressable>
     </OnboardingStep>

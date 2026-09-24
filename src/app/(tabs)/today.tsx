@@ -47,13 +47,14 @@ import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
-const DURATIONS = [
-  { min: 25, label: '25m' },
-  { min: 60, label: '1 h' },
-  { min: 120, label: '2 h' },
-  { min: 240, label: '4 h' },
-];
+const DURATIONS = [25, 60, 120, 240].map((min) => ({ min }));
+
+/** "25 min", "1 h" — short enough for a chip. */
+function focusLabel(min: number): string {
+  return min < 60 ? tr('{n} min', { n: min }) : tr('{n} h', { n: min / 60 });
+}
 
 /**
  * Today (v2). At a glance: is blocking working, how the day is going, one
@@ -142,7 +143,7 @@ export default function Today() {
 
   async function startFocus() {
     const next = startSession({
-      label: 'Focus',
+      label: tr('Focus'),
       minutes: focusMin,
       packages: selected.map((a) => a.package),
       unbreakable: false,
@@ -189,92 +190,94 @@ export default function Today() {
   const used = usage.selectedMinutesToday;
   const budget = usage.budgetMin;
 
-  const headline = running ? 'You’re in focus.' : greetingFor(now);
+  const headline = running ? tr('You’re in focus.') : greetingFor(now);
   const sub = running
-    ? `Your apps wait until ${formatClock(new Date(session.endsAt))}. Calls and chats still work.`
+    ? tr('Your apps wait until {time}. Calls and chats still work.', { time: formatClock(new Date(session.endsAt)) })
     : needsUsage
-      ? 'Allow usage access and your screen time shows up here.'
+      ? tr('Allow usage access and your screen time shows up here.')
       : budget === 0
-        ? 'Measuring your usual day first.'
+        ? tr('Measuring your usual day first.')
         : usage.budget === 'over'
-          ? 'You’re past your daily limit. That’s okay — tomorrow is new.'
+          ? tr('You’re past your daily limit. That’s okay — tomorrow is new.')
           : usage.budget === 'warning'
-            ? 'Most of your daily limit is used.'
-            : 'You’re on track for your daily limit.';
+            ? tr('Most of your daily limit is used.')
+            : tr('You’re on track for your daily limit.');
 
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
-        kicker: session.unbreakable ? 'Strict' : 'Focus',
+        kicker: session.unbreakable ? tr('Strict') : tr('Focus'),
         big: formatDuration(Math.ceil(remainingMs(session, now) / 60_000)),
-        small: `until ${formatClock(new Date(session.endsAt))}`,
+        small: tr('until {time}', { time: formatClock(new Date(session.endsAt)) }),
       }
     : needsUsage
-      ? { progress: 0, kicker: 'Today', big: '—', small: 'no access yet' }
+      ? { progress: 0, kicker: tr('Today'), big: '—', small: tr('no access yet') }
       : {
           progress: budget === 0 ? 0 : used / budget,
-          kicker: 'Today',
+          kicker: tr('Today'),
           big: formatDuration(used),
-          small: budget === 0 ? 'screen time' : `of ${formatBudgetLabel(budget)}`,
+          small: budget === 0 ? tr('screen time') : tr('of {budget}', { budget: formatBudgetLabel(budget) }),
         };
 
   const stats = running
     ? [
-        { label: 'Apps blocked', value: `${selected.length} apps`, color: c.textPrimary },
-        { label: 'Still works', value: 'Calls, chats', color: c.accent },
+        { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
+        { label: tr('Still works'), value: tr('Calls, chats'), color: c.accent },
       ]
     : [
         {
-          label: 'Time back so far',
-          value: wonBack === null ? 'From tomorrow' : formatDuration(wonBack),
+          label: tr('Time back so far'),
+          value: wonBack === null ? tr('From tomorrow') : formatDuration(wonBack),
           color: c.accent,
         },
-        { label: 'Opens stopped', value: `${usage.pauseStats.letGo} today`, color: c.textPrimary },
+        { label: tr('Opens stopped'), value: tr('{n} today', { n: usage.pauseStats.letGo }), color: c.textPrimary },
       ];
 
   const tools: {
     title: string;
     detail: string;
-    badge: string;
+    on: boolean;
     icon: IconName;
     href: string;
     tone: 'accent' | 'violet' | 'glass';
     premium?: PremiumFeature;
   }[] = [
     {
-      title: 'Feed filter',
+      title: tr('Feed filter'),
       detail:
-        feedOn > 0 && settings.isModuleOn('feed') ? `${feedOn} feeds hidden` : 'Keep the app, lose the feed',
-      badge: feedOn > 0 && settings.isModuleOn('feed') ? 'On' : 'Off',
+        feedOn > 0 && settings.isModuleOn('feed')
+          ? trCount(feedOn, '{n} feed hidden', '{n} feeds hidden')
+          : tr('Keep the app, lose the feed'),
+      on: feedOn > 0 && settings.isModuleOn('feed'),
       icon: 'filter',
       href: '/settings/feed-filter',
       tone: 'accent',
       premium: 'feed',
     },
     {
-      title: 'Think first',
-      detail: aiCount > 0 ? `before ${aiCount} AI ${aiCount === 1 ? 'app' : 'apps'}` : 'before AI apps',
-      badge: settings.isModuleOn('ai') ? 'On' : 'Off',
+      title: tr('Think first'),
+      detail: aiCount > 0 ? trCount(aiCount, 'before {n} AI app', 'before {n} AI apps') : tr('before AI apps'),
+      on: settings.isModuleOn('ai'),
       icon: 'bulb',
       href: '/settings/apps',
       tone: 'violet',
     },
     {
-      title: 'Websites',
-      detail:
-        siteCount > 0
-          ? `${siteCount} ${siteCount === 1 ? 'site' : 'sites'} blocked`
-          : 'Block sites in your browser',
-      badge: siteCount > 0 || settings.isModuleOn('browserAi') ? 'On' : 'Off',
+      title: tr('Websites'),
+      detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),
+      on: siteCount > 0 || settings.isModuleOn('browserAi'),
       icon: 'globe',
       href: '/blocks',
       tone: 'glass',
       premium: 'websites',
     },
     {
-      title: 'Strict mode',
-      detail: running && session.unbreakable ? `on until ${formatClock(new Date(session.endsAt))}` : 'no stopping mid-block',
-      badge: (running && session.unbreakable) || (settings.isModuleOn('hard') && strictOn) ? 'On' : 'Off',
+      title: tr('Strict mode'),
+      detail:
+        running && session.unbreakable
+          ? tr('on until {time}', { time: formatClock(new Date(session.endsAt)) })
+          : tr('no stopping mid-block'),
+      on: (running && session.unbreakable) || (settings.isModuleOn('hard') && strictOn),
       icon: 'lock',
       href: '/settings/hard-block',
       tone: 'glass',
@@ -293,7 +296,7 @@ export default function Today() {
           <StatusPill status={protection} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Settings"
+            accessibilityLabel={tr('Settings')}
             onPress={() => router.push('/more')}
             style={[styles.iconBtn, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
           >
@@ -338,20 +341,20 @@ export default function Today() {
             {!running && needsUsage ? (
               <View style={styles.stats}>
                 <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-                  Your numbers come from your phone’s own screen-time log.
+                  {tr('Your numbers come from your phone’s own screen-time log.')}
                 </Text>
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => void PauseLoopNative.openUsageAccessSettings()}
                   style={styles.link}
                 >
-                  <Text style={[t.button, { fontSize: 15, color: c.link }]}>Allow usage access</Text>
+                  <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
                 </Pressable>
               </View>
             ) : (
               <View style={styles.stats}>
                 {stats.map((s) => (
-                  <View key={s.label} accessible accessibilityLabel={`${s.label}: ${s.value}`}>
+                  <View key={s.label} accessible accessibilityLabel={tr('{label}: {value}', { label: s.label, value: s.value })}>
                     <Text style={[t.caption, { color: c.textSecondary }]}>{s.label}</Text>
                     <Text style={[t.stat, { color: s.color }]}>{s.value}</Text>
                   </View>
@@ -365,7 +368,7 @@ export default function Today() {
               <View style={styles.row}>
                 <Icon name="lock" size={18} color={c.accent} />
                 <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
-                  Strict mode: it ends on its own. Only the daily emergency unlock opens an app.
+                  {tr('Strict mode: it ends on its own. Only the daily emergency unlock opens an app.')}
                 </Text>
               </View>
               {focusSession ? (
@@ -374,7 +377,7 @@ export default function Today() {
                   onPress={() => void endFocus()}
                   style={[styles.ghostBtn, { borderColor: 'rgba(255,255,255,0.18)' }]}
                 >
-                  <Text style={[t.button, { color: c.textPrimary }]}>End the Focus (strict keeps going)</Text>
+                  <Text style={[t.button, { color: c.textPrimary }]}>{tr('End the Focus (strict keeps going)')}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -385,12 +388,12 @@ export default function Today() {
                 onPress={() => void endFocus()}
                 style={[styles.ghostBtn, { flex: 1, borderColor: 'rgba(255,255,255,0.18)' }]}
               >
-                <Text style={[t.button, { color: c.textPrimary }]}>End early</Text>
+                <Text style={[t.button, { color: c.textPrimary }]}>{tr('End early')}</Text>
               </Pressable>
             </View>
           ) : (
             <View style={styles.focus}>
-              <View accessibilityRole="radiogroup" accessibilityLabel="Focus length" style={styles.row}>
+              <View accessibilityRole="radiogroup" accessibilityLabel={tr('Focus length')} style={styles.row}>
                 {DURATIONS.map((d) => {
                   const on = d.min === focusMin;
                   const lockedLength = !canFocusFor(d.min, entitled);
@@ -399,7 +402,9 @@ export default function Today() {
                       key={d.min}
                       accessibilityRole="radio"
                       accessibilityState={{ selected: on }}
-                      accessibilityLabel={`${d.min} minutes${lockedLength ? ', Premium' : ''}`}
+                      accessibilityLabel={
+                        lockedLength ? tr('{n} minutes, Premium', { n: d.min }) : tr('{n} minutes', { n: d.min })
+                      }
                       onPress={() => (lockedLength ? requirePremium('focus') : setFocusMin(d.min))}
                       style={[
                         styles.chip,
@@ -417,7 +422,7 @@ export default function Today() {
                             { fontSize: 15, color: on ? c.textOnAccent : lockedLength ? c.textSecondary : c.textPrimary },
                           ]}
                         >
-                          {d.label}
+                          {focusLabel(d.min)}
                         </Text>
                       </View>
                     </Pressable>
@@ -426,13 +431,13 @@ export default function Today() {
               </View>
               <PrimaryButton
                 icon="shield"
-                label={`Focus for ${DURATIONS.find((d) => d.min === focusMin)?.label.replace('m', ' min') ?? ''}`}
+                label={tr('Focus for {length}', { length: focusLabel(focusMin) })}
                 disabled={selected.length === 0}
                 onPress={() => void startFocus()}
               />
               {selected.length === 0 ? (
                 <Text style={[t.caption, { color: c.textSecondary }]}>
-                  Choose your apps first, in Blocks → Apps.
+                  {tr('Choose your apps first, in Blocks → Apps.')}
                 </Text>
               ) : null}
             </View>
@@ -449,11 +454,11 @@ export default function Today() {
             ]}
           >
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.label, { color: c.accent }]}>7-day challenge</Text>
+              <Text style={[t.label, { color: c.accent }]}>{tr('7-day challenge')}</Text>
               <Text style={[t.heading, { color: c.textPrimary }]}>
                 {isChallengeOver(challenge, now)
-                  ? 'Your result is ready'
-                  : `Day ${challengeDay(challenge, now)} of ${CHALLENGE_DAYS}`}
+                  ? tr('Your result is ready')
+                  : tr('Day {day} of {total}', { day: challengeDay(challenge, now), total: CHALLENGE_DAYS })}
               </Text>
             </View>
             <Icon name="chev" size={18} color={c.textSecondary} />
@@ -463,10 +468,10 @@ export default function Today() {
         <View style={styles.section}>
           <View style={styles.sectionHead}>
             <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
-              Up next
+              {tr('Up next')}
             </Text>
             <Pressable accessibilityRole="link" onPress={() => router.push('/blocks')} style={styles.link}>
-              <Text style={[t.button, { fontSize: 14, color: c.link }]}>All blocks</Text>
+              <Text style={[t.button, { fontSize: 14, color: c.link }]}>{tr('All blocks')}</Text>
             </Pressable>
           </View>
           <GlassCard padded={false} style={styles.list}>
@@ -478,9 +483,9 @@ export default function Today() {
               >
                 <IconTile name="plus" />
                 <View style={styles.grow}>
-                  <Text style={[t.heading, { color: c.textPrimary }]}>No schedules yet</Text>
+                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No schedules yet')}</Text>
                   <Text style={[t.caption, { color: c.textSecondary }]}>
-                    Block apps at bedtime or while you work
+                    {tr('Block apps at bedtime or while you work')}
                   </Text>
                 </View>
                 <Icon name="chev" size={18} color={c.textSecondary} />
@@ -500,7 +505,7 @@ export default function Today() {
                         { fontWeight: '600', color: s.enabled && runningIds.has(s.id) ? c.link : c.textSecondary },
                       ]}
                     >
-                      {!s.enabled ? 'Off' : runningIds.has(s.id) ? describeWindow(win, now) : 'Resting · needs Premium'}
+                      {!s.enabled ? tr('Off') : runningIds.has(s.id) ? describeWindow(win, now) : tr('Resting · needs Premium')}
                     </Text>
                   </View>
                   <Toggle value={s.enabled} onChange={() => void toggleSchedule(s)} label={s.label} />
@@ -512,13 +517,14 @@ export default function Today() {
 
         <View style={styles.section}>
           <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
-            Your tools
+            {tr('Your tools')}
           </Text>
           <View style={styles.grid}>
             {tools.map((raw) => {
               const locked = !!raw.premium && !entitled;
-              const tool = locked ? { ...raw, badge: 'Premium' } : raw;
-              const on = tool.badge === 'On';
+              const tool = raw;
+              const on = !locked && tool.on;
+              const badge = locked ? 'Premium' : on ? tr('On') : tr('Off');
               const surface =
                 tool.tone === 'accent'
                   ? { backgroundColor: c.accentTint, borderColor: c.accentBorder }
@@ -531,7 +537,7 @@ export default function Today() {
                 <Pressable
                   key={tool.title}
                   accessibilityRole="button"
-                  accessibilityLabel={`${tool.title}, ${tool.badge}. ${tool.detail}`}
+                  accessibilityLabel={tr('{title}, {badge}. {detail}', { title: tool.title, badge, detail: tool.detail })}
                   onPress={() => {
                     if (locked) requirePremium(raw.premium!);
                     else router.push(tool.href as never);
@@ -547,7 +553,7 @@ export default function Today() {
                           { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary },
                         ]}
                       >
-                        {tool.badge}
+                        {badge}
                       </Text>
                     </View>
                   </View>
@@ -579,11 +585,11 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
   const { c, t } = useTheme();
   if (status === 'unavailable') return null;
   const ok = status === 'protected';
-  const label = ok ? 'Protected' : status === 'backup' ? 'Backup' : 'Paused';
+  const label = ok ? tr('Protected') : status === 'backup' ? tr('Backup') : tr('Paused');
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Blocking: ${label}. See status`}
+      accessibilityLabel={tr('Blocking: {label}. See status', { label })}
       onPress={() => router.push('/health')}
       style={[
         styles.pill,
@@ -600,10 +606,10 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
 
 function greetingFor(date: Date): string {
   const h = date.getHours();
-  if (h < 6) return 'Still up?';
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (h < 6) return tr('Still up?');
+  if (h < 12) return tr('Good morning');
+  if (h < 18) return tr('Good afternoon');
+  return tr('Good evening');
 }
 
 const styles = StyleSheet.create({

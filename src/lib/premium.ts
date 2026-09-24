@@ -1,5 +1,6 @@
 import { MODULE_META, type ModuleKey } from '@/config/features';
 import type { DeepPauseSchedule, DeepPauseSession } from './deepPause';
+import { tr } from '@/i18n';
 
 /**
  * What the free version includes, and what happens to the rest when Premium is
@@ -61,17 +62,39 @@ export type PremiumFeature =
   | 'circle';
 
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
-  apps: 'Block every app that pulls you in',
-  schedules: 'As many blocks as your days need',
-  focus: 'Focus for as long as you want',
-  strict: 'Blocks you can’t stop halfway',
-  feed: 'Keep the app, lose the feed',
-  websites: 'Block websites too',
-  browserAi: 'Think first on AI sites as well',
-  lab: 'Let the lab learn what works for you',
-  report: 'Your full weekly report',
-  timeBack: 'All your time back, since day one',
-  circle: 'Do it together with someone',
+  get apps() {
+    return tr('Block every app that pulls you in');
+  },
+  get schedules() {
+    return tr('As many blocks as your days need');
+  },
+  get focus() {
+    return tr('Focus for as long as you want');
+  },
+  get strict() {
+    return tr('Blocks you can’t stop halfway');
+  },
+  get feed() {
+    return tr('Keep the app, lose the feed');
+  },
+  get websites() {
+    return tr('Block websites too');
+  },
+  get browserAi() {
+    return tr('Think first on AI sites as well');
+  },
+  get lab() {
+    return tr('Let the lab learn what works for you');
+  },
+  get report() {
+    return tr('Your full weekly report');
+  },
+  get timeBack() {
+    return tr('All your time back, since day one');
+  },
+  get circle() {
+    return tr('Do it together with someone');
+  },
 };
 
 /** The module a paywalled feature belongs to, if any. */

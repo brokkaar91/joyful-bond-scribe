@@ -1,3 +1,5 @@
+import { tr, trCount } from '@/i18n';
+
 import { formatDuration } from './format';
 import type { ChallengeResult } from './challenge';
 
@@ -34,10 +36,16 @@ export function challengeShareText(result: ChallengeResult, over: boolean): stri
   const back = formatDuration(result.minutesBack);
   const days =
     result.daysMeasured > 0
-      ? ` ${result.daysUnder} of ${result.daysMeasured} days under my usual screen time.`
+      ? ' ' +
+        trCount(
+          result.daysMeasured,
+          '{under} of {n} day under my usual screen time.',
+          '{under} of {n} days under my usual screen time.',
+          { under: result.daysUnder },
+        )
       : '';
   const lead = over
-    ? `I won back ${back} this week with ScreenLimit.`
-    : `${back} won back so far in my 7-day ScreenLimit challenge.`;
+    ? tr('I won back {time} this week with ScreenLimit.', { time: back })
+    : tr('{time} won back so far in my 7-day ScreenLimit challenge.', { time: back });
   return `${lead}${days} ${SHARE_URL}`;
 }

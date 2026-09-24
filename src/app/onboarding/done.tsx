@@ -13,6 +13,7 @@ import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * O7 — Ready (v2). What is now switched on, in one list, and how firm the
@@ -43,25 +44,25 @@ export default function Done() {
   }
 
   const rows: { icon: IconName; label: string; value: string }[] = [
-    { icon: 'lock', label: 'Blocked', value: scrollApps.map((a) => a.label).join(', ') || 'No apps yet' },
-    { icon: 'bulb', label: 'Think first', value: aiApps.map((a) => a.label).join(', ') || 'No AI apps' },
+    { icon: 'lock', label: tr('Blocked'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
+    { icon: 'bulb', label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') },
     {
       icon: 'bars',
-      label: 'Daily limit',
-      value: settings.budgetMin === 0 ? 'Measuring your first week' : formatBudgetLabel(settings.budgetMin),
+      label: tr('Daily limit'),
+      value: settings.budgetMin === 0 ? tr('Measuring your first week') : formatBudgetLabel(settings.budgetMin),
     },
   ];
 
   return (
     <OnboardingStep
       step={8}
-      title={ready ? 'You’re protected' : 'Almost ready'}
+      title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready
-          ? 'Your first blocks are on. Open one of your apps and see what happens.'
-          : 'Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.'
+          ? tr('Your first blocks are on. Open one of your apps and see what happens.')
+          : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
       }
-      ctaLabel="Go to ScreenLimit"
+      ctaLabel={tr('Go to ScreenLimit')}
       onContinue={() => void finish()}
     >
       <View style={styles.badge}>
@@ -84,7 +85,7 @@ export default function Done() {
           <View
             key={r.label}
             accessible
-            accessibilityLabel={`${r.label}: ${r.value}`}
+            accessibilityLabel={tr('{label}: {value}', { label: r.label, value: r.value })}
             style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
           >
             <View style={[styles.tile, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
@@ -99,7 +100,7 @@ export default function Done() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>How firm should ScreenLimit be?</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('How firm should ScreenLimit be?')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -112,8 +113,7 @@ export default function Done() {
       </GlassCard>
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        You can change all of this later. Every block can be opened anyway — except Strict, which you
-        switch on yourself, and that still keeps one emergency unlock a day.
+        {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and that still keeps one emergency unlock a day.')}
       </Text>
     </OnboardingStep>
   );

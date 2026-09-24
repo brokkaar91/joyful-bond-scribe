@@ -7,7 +7,11 @@
     "source": "BMC Medicine",
     "year": 2025,
     "badge": "strong",
-    "url": "https://bmcmedicine.biomedcentral.com/"
+    "url": "https://bmcmedicine.biomedcentral.com/",
+    "nl": {
+      "text": "Studenten die hun telefoon 3 weken lang onder de 2 uur per dag hielden, sliepen 18% beter en hadden 27% minder depressieve klachten.",
+      "highlight": "27% minder"
+    }
   },
   {
     "id": "plos-2020-sleep-onset",
@@ -17,7 +21,11 @@
     "source": "PLOS One",
     "year": 2020,
     "badge": "early",
-    "url": "https://journals.plos.org/plosone/"
+    "url": "https://journals.plos.org/plosone/",
+    "nl": {
+      "text": "Studenten die hun telefoon 30 min voor het slapen weglegden, vielen ongeveer 12 min sneller in slaap.",
+      "highlight": "ongeveer 12 min sneller"
+    }
   },
   {
     "id": "plos-2024-steps",
@@ -27,7 +35,11 @@
     "source": "PLOS One",
     "year": 2024,
     "badge": "study",
-    "url": "https://journals.plos.org/plosone/"
+    "url": "https://journals.plos.org/plosone/",
+    "nl": {
+      "text": "Mensen die hun telefoongebruik met ongeveer 2 uur per dag verminderden, liepen zo’n 800 stappen meer.",
+      "highlight": "800 stappen meer"
+    }
   },
   {
     "id": "pnas-nexus-2025-attention",
@@ -37,7 +49,11 @@
     "source": "PNAS Nexus",
     "year": 2025,
     "badge": "strong",
-    "url": "https://academic.oup.com/pnasnexus"
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Twee weken zonder mobiel internet verbeterde de aandacht evenveel als het terugdraaien van 10 jaar achteruitgang door leeftijd.",
+      "highlight": "het terugdraaien van 10 jaar"
+    }
   },
   {
     "id": "pnas-nexus-2025-wellbeing",
@@ -47,7 +63,11 @@
     "source": "PNAS Nexus",
     "year": 2025,
     "badge": "strong",
-    "url": "https://academic.oup.com/pnasnexus"
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Mensen die 2 weken mobiel internet blokkeerden, voelden zich beter en konden zich beter concentreren. Een uur offline vanavond?",
+      "highlight": "voelden zich beter en konden zich beter concentreren"
+    }
   },
   {
     "id": "pnas-nexus-2025-people",
@@ -57,7 +77,11 @@
     "source": "PNAS Nexus",
     "year": 2025,
     "badge": "strong",
-    "url": "https://academic.oup.com/pnasnexus"
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Toen mensen minder op hun telefoon zaten, kwam de winst uit meer tijd met mensen, bewegen en buiten zijn.",
+      "highlight": "meer tijd met mensen"
+    }
   },
   {
     "id": "meta-2025-cutting-back",
@@ -67,7 +91,11 @@
     "source": "Meta-analysis",
     "year": 2025,
     "badge": "strong",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "nl": {
+      "text": "Minder sociale media gebruiken hielp de mentale gezondheid ongeveer evenveel als er helemaal mee stoppen.",
+      "highlight": "ongeveer evenveel als er helemaal mee stoppen"
+    }
   },
   {
     "id": "aer-2022-habit",
@@ -77,7 +105,11 @@
     "source": "American Economic Review",
     "year": 2022,
     "badge": "strong",
-    "url": "https://www.aeaweb.org/journals/aer"
+    "url": "https://www.aeaweb.org/journals/aer",
+    "nl": {
+      "text": "Ongeveer een derde van het gebruik van sociale media komt door gewoonte en gebrek aan zelfbeheersing, niet door een vrije keuze.",
+      "highlight": "een derde"
+    }
   },
   {
     "id": "aer-2022-own-limits",
@@ -87,7 +119,11 @@
     "source": "American Economic Review",
     "year": 2022,
     "badge": "strong",
-    "url": "https://www.aeaweb.org/journals/aer"
+    "url": "https://www.aeaweb.org/journals/aer",
+    "nl": {
+      "text": "Mensen die vooraf hun eigen limieten konden instellen, gebruikten sociale media merkbaar minder.",
+      "highlight": "hun eigen limieten"
+    }
   },
   {
     "id": "pnas-2023-pause-app",
@@ -97,7 +133,11 @@
     "source": "PNAS",
     "year": 2023,
     "badge": "strong",
-    "url": "https://www.pnas.org/"
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "In onderzoek openden mensen met een pauze-app hun apps na 6 weken 57% minder vaak.",
+      "highlight": "57% minder vaak"
+    }
   },
   {
     "id": "pnas-2025-maths-drop",
@@ -107,7 +147,11 @@
     "source": "PNAS",
     "year": 2025,
     "badge": "strong",
-    "url": "https://www.pnas.org/"
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "Scholieren die wiskunde oefenden met ChatGPT, scoorden 17% slechter op de toets zodra het werd weggenomen.",
+      "highlight": "17% slechter"
+    }
   },
   {
     "id": "pnas-2025-hints",
@@ -117,7 +161,11 @@
     "source": "PNAS",
     "year": 2025,
     "badge": "strong",
-    "url": "https://www.pnas.org/"
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "Een AI-tutor die hints gaf in plaats van antwoorden, veroorzaakte die daling niet. Hoe je AI gebruikt, maakt uit.",
+      "highlight": "hints gaf in plaats van antwoorden"
+    }
   },
   {
     "id": "societies-2025-offloading",
@@ -127,7 +175,11 @@
     "source": "Societies",
     "year": 2025,
     "badge": "study",
-    "url": "https://www.mdpi.com/journal/societies"
+    "url": "https://www.mdpi.com/journal/societies",
+    "nl": {
+      "text": "Veel AI-gebruik gaat samen met zwakker kritisch denken, doordat je het denken uitbesteedt.",
+      "highlight": "zwakker kritisch denken"
+    }
   },
   {
     "id": "msr-2025-trust",
@@ -137,7 +189,11 @@
     "source": "Microsoft Research",
     "year": 2025,
     "badge": "study",
-    "url": "https://www.microsoft.com/en-us/research/"
+    "url": "https://www.microsoft.com/en-us/research/",
+    "nl": {
+      "text": "Hoe meer mensen AI vertrouwden, hoe minder kritisch ze nadachten. Zelfvertrouwen werkte juist andersom.",
+      "highlight": "hoe minder kritisch ze nadachten"
+    }
   },
   {
     "id": "mit-2025-essays",
@@ -147,6 +203,10 @@
     "source": "MIT Media Lab",
     "year": 2025,
     "badge": "early",
-    "url": "https://www.media.mit.edu/"
+    "url": "https://www.media.mit.edu/",
+    "nl": {
+      "text": "Mensen die essays schreven met ChatGPT, konden nauwelijks iets uit hun eigen tekst citeren.",
+      "highlight": "nauwelijks iets uit hun eigen tekst citeren"
+    }
   }
 ]

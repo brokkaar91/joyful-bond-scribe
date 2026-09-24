@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 /**
  * Build-time feature flags (CLAUDE.md rule 9).
  *
@@ -60,18 +62,66 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
  * to one block and a 25-minute focus (src/lib/premium.ts FREE_LIMITS).
  */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
-  scroll: { title: 'Scroll control', description: 'Pauses before your chosen apps open', premium: false },
-  ai: { title: 'AI control', description: 'Think first before AI apps open', premium: false },
-  budget: { title: 'Daily budget', description: 'Longer pauses once your time is up', premium: false },
-  nudges: { title: 'Nudges', description: 'Reminders about what you care about', premium: false },
-  facts: { title: 'Awareness facts', description: 'Short, sourced facts during pauses', premium: false },
-  lab: { title: 'The lab', description: 'Learns which pause works for you', premium: true },
-  feed: { title: 'Feed filter', description: 'Hide Reels, Shorts and Explore', premium: true },
-  deep: { title: 'Deep Pause', description: 'Scheduled or unbreakable focus sessions', premium: false },
-  hard: { title: 'Hard block', description: 'A firm stop when it goes too far (set in advance)', premium: true },
-  browserAi: { title: 'Browser AI', description: 'Also think first on AI sites in your browser', premium: true },
-  websites: { title: 'Websites', description: 'Block the sites on your list in your browser', premium: true },
-  circle: { title: 'Your circle', description: 'Friend, partner or family, together', premium: true },
+  scroll: {
+    get title() { return tr('Scroll control'); },
+    get description() { return tr('Pauses before your chosen apps open'); },
+    premium: false,
+  },
+  ai: {
+    get title() { return tr('AI control'); },
+    get description() { return tr('Think first before AI apps open'); },
+    premium: false,
+  },
+  budget: {
+    get title() { return tr('Daily budget'); },
+    get description() { return tr('Longer pauses once your time is up'); },
+    premium: false,
+  },
+  nudges: {
+    get title() { return tr('Nudges'); },
+    get description() { return tr('Reminders about what you care about'); },
+    premium: false,
+  },
+  facts: {
+    get title() { return tr('Awareness facts'); },
+    get description() { return tr('Short, sourced facts during pauses'); },
+    premium: false,
+  },
+  lab: {
+    get title() { return tr('The lab'); },
+    get description() { return tr('Learns which pause works for you'); },
+    premium: true,
+  },
+  feed: {
+    get title() { return tr('Feed filter'); },
+    get description() { return tr('Hide Reels, Shorts and Explore'); },
+    premium: true,
+  },
+  deep: {
+    get title() { return tr('Deep Pause'); },
+    get description() { return tr('Scheduled or unbreakable focus sessions'); },
+    premium: false,
+  },
+  hard: {
+    get title() { return tr('Hard block'); },
+    get description() { return tr('A firm stop when it goes too far (set in advance)'); },
+    premium: true,
+  },
+  browserAi: {
+    get title() { return tr('Browser AI'); },
+    get description() { return tr('Also think first on AI sites in your browser'); },
+    premium: true,
+  },
+  websites: {
+    get title() { return tr('Websites'); },
+    get description() { return tr('Block the sites on your list in your browser'); },
+    premium: true,
+  },
+  circle: {
+    get title() { return tr('Your circle'); },
+    get description() { return tr('Friend, partner or family, together'); },
+    premium: true,
+  },
 };
 
 /** The order modules are listed in A5. */

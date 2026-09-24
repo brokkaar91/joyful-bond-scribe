@@ -8,6 +8,7 @@ import { MIN_TOUCH, space, useTheme } from "@/theme";
 import { PrimaryButton, TextButton } from "./Buttons";
 import Icon from "./Icon";
 import ScreenBackground from "./ScreenBackground";
+import { tr } from '@/i18n';
 
 /**
  * The shared frame of every onboarding screen (v2): a back button, a progress
@@ -19,7 +20,7 @@ export default function OnboardingStep({
   title,
   subtitle,
   children,
-  ctaLabel = "Continue",
+  ctaLabel = tr("Continue"),
   onContinue,
   ctaDisabled,
   footnote,
@@ -56,7 +57,7 @@ export default function OnboardingStep({
           {router.canGoBack() ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Back"
+              accessibilityLabel={tr("Back")}
               onPress={() => router.back()}
               style={[
                 styles.back,
@@ -74,7 +75,7 @@ export default function OnboardingStep({
           <View style={styles.progressWrap}>
             <View
               accessibilityRole="progressbar"
-              accessibilityLabel="Setup progress"
+              accessibilityLabel={tr("Setup progress")}
               accessibilityValue={{ min: 1, max: totalSteps, now: step }}
               style={[styles.track, { backgroundColor: c.track }]}
             >
@@ -111,7 +112,7 @@ export default function OnboardingStep({
                 { fontSize: 12, fontWeight: "600", color: c.textSecondary },
               ]}
             >
-              Step {step} of {totalSteps}
+              {tr("Step {step} of {total}", { step, total: totalSteps })}
             </Text>
           </View>
         </View>

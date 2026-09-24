@@ -3,12 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { AppIcon, GlassCard, Icon, SettingsScreen, Toggle } from '@/components';
-import { FEED_FILTER_APPS, NEVER_FILTERED_LABELS } from '@/data/feedFilter';
+import { FEED_FILTER_APPS, neverFilteredLabels } from '@/data/feedFilter';
 import { getSetting, setSetting } from '@/db/repositories';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 type Enabled = Record<string, boolean>;
 
@@ -42,10 +43,10 @@ export default function FeedFilterSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Feed filter"
-      subtitle="Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out."
-      headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label="Feed filter" />}
+      backLabel={tr('Settings')}
+      title={tr('Feed filter')}
+      subtitle={tr('Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out.')}
+      headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label={tr('Feed filter')} />}
     >
       {FEED_FILTER_APPS.map((app) => (
         <GlassCard key={app.packageName} padded={false} style={[styles.card, { opacity: on ? 1 : 0.5 }]}>
@@ -63,14 +64,14 @@ export default function FeedFilterSettings() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={[t.heading, { color: c.textPrimary }]}>{surface.label}</Text>
                   <Text style={[t.caption, { color: hidden ? c.accent : c.textSecondary }]}>
-                    {hidden ? 'Hidden' : `Shown · ${surface.description.toLowerCase()}`}
+                    {hidden ? tr('Hidden') : tr('Shown · {what}', { what: surface.description.toLowerCase() })}
                   </Text>
                 </View>
                 <Toggle
                   value={hidden}
                   disabled={!on}
                   onChange={(v) => void setSurface(key, v)}
-                  label={`Hide ${surface.label} in ${app.label}`}
+                  label={tr('Hide {surface} in {app}', { surface: surface.label, app: app.label })}
                 />
               </View>
             );
@@ -79,26 +80,23 @@ export default function FeedFilterSettings() {
       ))}
 
       <GlassCard style={styles.note}>
-        <Text style={[t.heading, { color: c.textPrimary }]}>TikTok is almost all feed</Text>
+        <Text style={[t.heading, { color: c.textPrimary }]}>{tr('TikTok is almost all feed')}</Text>
         <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-          Filtering it leaves little. Blocking the whole app at the times that matter works better.
+          {tr('Filtering it leaves little. Blocking the whole app at the times that matter works better.')}
         </Text>
         <Text
           accessibilityRole="link"
           onPress={() => router.push('/blocks')}
           style={[t.button, styles.link, { color: c.link }]}
         >
-          Block it in Blocks →
+          {tr('Block it in Blocks →')}
         </Text>
       </GlassCard>
 
       <View style={styles.privacy}>
         <Icon name="eye" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          {NEVER_FILTERED_LABELS.join(', ')} always stay. To do this, ScreenLimit checks which screen
-          of these apps is open — only for the apps with something switched on. It never reads posts
-          or messages, and nothing leaves your phone. The rules ship with the app and are updated
-          through app updates.
+          {tr('{surfaces} always stay. To do this, ScreenLimit checks which screen of these apps is open — only for the apps with something switched on. It never reads posts or messages, and nothing leaves your phone. The rules ship with the app and are updated through app updates.', { surfaces: neverFilteredLabels().join(', ') })}
         </Text>
       </View>
     </SettingsScreen>

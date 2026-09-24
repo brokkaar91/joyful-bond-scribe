@@ -1,4 +1,5 @@
 import { LAB_EXPLORE_RATE, LAB_LEARN_DAYS } from '@/config/constants';
+import { tr } from '@/i18n';
 
 /**
  * The lab (SPEC.md §10): a personal experiment that runs entirely on the
@@ -14,11 +15,26 @@ export type LabArmId = 'breathing8' | 'dark8' | 'double8' | 'needFirst' | 'factF
 export type LabArm = { id: LabArmId; alpha: number; beta: number };
 
 export const LAB_ARM_META: Record<LabArmId, { label: string; description: string }> = {
-  breathing8: { label: 'Breathing 8', description: 'The 8 with the In/Out cues, 8 s' },
-  dark8: { label: 'Dark 8', description: 'The 8 on a dimmed screen, 8 s' },
-  double8: { label: 'Double 8', description: 'Two loops, 16 s' },
-  needFirst: { label: 'Need question first', description: 'What are you looking for, before the 8' },
-  factFirst: { label: 'Fact first', description: 'The awareness fact before the 8' },
+  breathing8: {
+    get label() { return tr('Breathing 8'); },
+    get description() { return tr('The 8 with the In/Out cues, 8 s'); },
+  },
+  dark8: {
+    get label() { return tr('Dark 8'); },
+    get description() { return tr('The 8 on a dimmed screen, 8 s'); },
+  },
+  double8: {
+    get label() { return tr('Double 8'); },
+    get description() { return tr('Two loops, 16 s'); },
+  },
+  needFirst: {
+    get label() { return tr('Need question first'); },
+    get description() { return tr('What are you looking for, before the 8'); },
+  },
+  factFirst: {
+    get label() { return tr('Fact first'); },
+    get description() { return tr('The awareness fact before the 8'); },
+  },
 };
 
 export const LAB_ARM_IDS: LabArmId[] = ['breathing8', 'dark8', 'double8', 'needFirst', 'factFirst'];

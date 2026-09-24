@@ -30,6 +30,7 @@ import { formatWeekRange, weekKey } from '@/lib/week';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { language, tr, trCount } from '@/i18n';
 
 /** A7 — the weekly report. A long, honest scroll. */
 export default function WeeklyReportScreen() {
@@ -43,7 +44,7 @@ export default function WeeklyReportScreen() {
     void (async () => {
       const key = weekKey(new Date());
       const cached = await loadWeeklyReport<WeeklyReport>(key);
-      if (cached) {
+      if (cached && (cached.language ?? 'en') === language()) {
         setReport(cached);
         setLoading(false);
         return;
@@ -67,22 +68,21 @@ export default function WeeklyReportScreen() {
 
   return (
     <SettingsScreen
-      backLabel="Week"
-      title="Your weekly report"
+      backLabel={tr('Week')}
+      title={tr('Your weekly report')}
       subtitle={formatWeekRange(startOfWeek(new Date()))}
     >
       {needsUsage ? (
-        <UsageAccessNotice what="your weekly report" />
+        <UsageAccessNotice what={tr('your weekly report')} />
       ) : loading ? (
-        <Text style={[t.body, { color: c.textSecondary }]}>Reading your week…</Text>
+        <Text style={[t.body, { color: c.textSecondary }]}>{tr('Reading your week…')}</Text>
       ) : report ? (
         <>
           <GlassCard style={styles.hero}>
-            <Text style={[t.label, { color: c.textMuted }]}>Your weekly report</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('Your weekly report')}</Text>
             <Text style={[t.display, { color: c.textPrimary }]}>{report.headline}</Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              Built from {report.daysWithData} {report.daysWithData === 1 ? 'day' : 'days'} of data
-              on this phone.
+              {trCount(report.daysWithData, 'Built from {n} day of data on this phone.', 'Built from {n} days of data on this phone.')}
             </Text>
           </GlassCard>
 
@@ -94,9 +94,9 @@ export default function WeeklyReportScreen() {
               {section.insufficientData ? (
                 <>
                   <Text style={[t.body, { color: c.textSecondary }]}>
-                    {section.detail ?? 'Not enough data yet.'}
+                    {section.detail ?? tr('Not enough data yet.')}
                   </Text>
-                  <Chip label="Not enough data yet" tone="neutral" />
+                  <Chip label={tr('Not enough data yet')} tone="neutral" />
                 </>
               ) : (
                 <>
@@ -110,18 +110,18 @@ export default function WeeklyReportScreen() {
           ))}
 
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>Next week</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('Next week')}</Text>
             <Text style={[t.body, { color: c.textPrimary }]}>{report.suggestion}</Text>
           </GlassCard>
 
           {fact ? <FactCard fact={fact} /> : null}
 
-          <PrimaryButton label="Share my week" onPress={share} />
+          <PrimaryButton label={tr('Share my week')} onPress={share} />
           <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
-            The shared card shows totals only. Never your apps or answers.
+            {tr('The shared card shows totals only. Never your apps or answers.')}
           </Text>
           <GlassButton
-            label="Rebuild this report"
+            label={tr('Rebuild this report')}
             onPress={() => {
               void (async () => {
                 setLoading(true);
@@ -136,7 +136,7 @@ export default function WeeklyReportScreen() {
         </>
       ) : (
         <Text style={[t.body, { color: c.textSecondary }]}>
-          Nothing to report yet. Come back after a few days of use.
+          {tr('Nothing to report yet. Come back after a few days of use.')}
         </Text>
       )}
     </SettingsScreen>

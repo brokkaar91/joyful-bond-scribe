@@ -1,10 +1,13 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
 import { composeNudge, shouldNudge, type NudgeTrigger } from '@/lib/nudges';
 import { getSetting, nudgesToday, recordNudge, setSetting } from '@/db/repositories';
+import { tr } from '@/i18n';
+import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
 /**
@@ -16,6 +19,26 @@ import { useSettings } from '@/store/settings';
 const CHANNEL_NUDGES = 'pauseloop8-nudges';
 const CHANNEL_QUIET = 'pauseloop8-quiet';
 
+/** The notification channels, named in the app's language. */
+async function ensureChannels(): Promise<void> {
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CHANNEL_NUDGES, {
+      name: tr('Nudges'),
+      importance: Notifications.AndroidImportance.DEFAULT,
+      sound: null,
+      vibrationPattern: [0, 120],
+      lightColor: '#34D399',
+    });
+    // The intention timer must not be louder than the thing it interrupts.
+    await Notifications.setNotificationChannelAsync(CHANNEL_QUIET, {
+      name: tr('Quiet timers'),
+      importance: Notifications.AndroidImportance.LOW,
+      sound: null,
+      vibrationPattern: null,
+    });
+  }
+}
+
 export async function setupNotifications(): Promise<boolean> {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -26,22 +49,7 @@ export async function setupNotifications(): Promise<boolean> {
     }),
   });
 
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_NUDGES, {
-      name: 'Nudges',
-      importance: Notifications.AndroidImportance.DEFAULT,
-      sound: null,
-      vibrationPattern: [0, 120],
-      lightColor: '#34D399',
-    });
-    // The intention timer must not be louder than the thing it interrupts.
-    await Notifications.setNotificationChannelAsync(CHANNEL_QUIET, {
-      name: 'Quiet timers',
-      importance: Notifications.AndroidImportance.LOW,
-      sound: null,
-      vibrationPattern: null,
-    });
-  }
+  await ensureChannels();
 
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
@@ -53,8 +61,8 @@ export async function setupNotifications(): Promise<boolean> {
 export async function scheduleIntentionCheck(appLabel: string, minutes: number): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: `Your ${minutes} minutes are up.`,
-      body: `Still in ${appLabel}? No judgement — just checking in.`,
+      title: tr('Your {minutes} minutes are up.', { minutes }),
+      body: tr('Still in {app}? No judgement — just checking in.', { app: appLabel }),
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_QUIET } : {}),
     },
     trigger: {
@@ -112,8 +120,8 @@ export async function maybeSendNudge(params: {
 /** The two actions on a nudge: "Take a break" / "5 more min". */
 export async function registerNudgeActions(): Promise<void> {
   await Notifications.setNotificationCategoryAsync('nudge', [
-    { identifier: 'break', buttonTitle: 'Take a break' },
-    { identifier: 'snooze', buttonTitle: '5 more min' },
+    { identifier: 'break', buttonTitle: tr('Take a break') },
+    { identifier: 'snooze', buttonTitle: tr('5 more min') },
   ]);
 }
 
@@ -123,8 +131,8 @@ export async function scheduleWeeklyReport(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     identifier: 'weekly-report',
     content: {
-      title: 'Your week is ready.',
-      body: 'Ten minutes of honest numbers, and one thing to try.',
+      title: tr('Your week is ready.'),
+      body: tr('Ten minutes of honest numbers, and one thing to try.'),
       data: { url: '/week' },
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },
@@ -152,8 +160,8 @@ export async function cancelWeeklyReport(): Promise<void> {
 export async function notifyServiceStopped(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'ScreenLimit has stopped watching.',
-      body: 'Android switched the service off. Tap to turn it back on.',
+      title: tr('ScreenLimit has stopped watching.'),
+      body: tr('Android switched the service off. Tap to turn it back on.'),
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },
     trigger: null,
@@ -168,6 +176,8 @@ const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'reminder', 'result'
  */
 export async function scheduleChallenge(challenge: Challenge, yearlyPrice: string): Promise<void> {
   await cancelChallenge();
+  // Kept so the texts can be written again in another language.
+  await setSetting('challengePrice', yearlyPrice);
   for (const m of challengeMoments(challenge, new Date(), yearlyPrice)) {
     await Notifications.scheduleNotificationAsync({
       identifier: `challenge-${m.id}`,
@@ -187,6 +197,26 @@ export async function cancelChallenge(): Promise<void> {
     await Notifications.cancelScheduledNotificationAsync(`challenge-${id}`).catch(() => {
       // Not scheduled: nothing to cancel.
     });
+  }
+}
+
+/**
+ * Scheduled notifications keep the words they were scheduled with. After a
+ * change of language, write the ones still waiting again in the new one.
+ */
+export async function rescheduleForLanguage(): Promise<void> {
+  try {
+    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+    const ids = new Set(scheduled.map((n) => n.identifier));
+    await ensureChannels();
+    await registerNudgeActions();
+    if (ids.has('weekly-report')) await scheduleWeeklyReport();
+    const challenge = usePremium.getState().challenge;
+    if (challenge && CHALLENGE_IDS.some((id) => ids.has(`challenge-${id}`))) {
+      await scheduleChallenge(challenge, (await getSetting('challengePrice', '')) || FALLBACK_PRICES.yearly.price);
+    }
+  } catch {
+    // Without notifications there is nothing to rewrite.
   }
 }
 

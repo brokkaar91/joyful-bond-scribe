@@ -8,6 +8,7 @@ import { formatBudgetLabel, formatMinutes } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Settings → Daily budget. */
 export default function BudgetSettings() {
@@ -30,40 +31,39 @@ export default function BudgetSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Daily budget"
+      backLabel={tr('Settings')}
+      title={tr('Daily budget')}
       subtitle={
         needsUsage
-          ? 'Your average comes from your phone’s own screen-time log.'
+          ? tr('Your average comes from your phone’s own screen-time log.')
           : average > 0
-          ? `Your 7-day average in these apps is ${formatMinutes(average)} a day.`
-          : 'Not enough data yet. Pick "Measure first" and come back in a week.'
+          ? tr('Your 7-day average in these apps is {average} a day.', { average: formatMinutes(average) })
+          : tr('Not enough data yet. Pick "Measure first" and come back in a week.')
       }
-      saveLabel="Save"
+      saveLabel={tr('Save')}
       onSave={() => void save()}
     >
-      {needsUsage ? <UsageAccessNotice what="your average" /> : null}
+      {needsUsage ? <UsageAccessNotice what={tr('your average')} /> : null}
       <GlassCard style={styles.card}>
         <View style={styles.pills}>
           {options.map((m) => (
             <SelectPill
               key={m}
               label={formatBudgetLabel(m)}
-              {...(m === suggestion ? { tag: 'suggested' } : {})}
+              {...(m === suggestion ? { tag: tr('suggested') } : {})}
               selected={budget === m}
               onPress={() => setBudget(m)}
             />
           ))}
           <SelectPill
-            label="Measure first"
-            tag="no budget"
+            label={tr('Measure first')}
+            tag={tr('no budget')}
             selected={budget === 0}
             onPress={() => setBudget(0)}
           />
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          At 80% we send one nudge. Once the budget is gone the pause gets longer — it never locks
-          you out.
+          {tr('At 80% we send one nudge. Once the budget is gone the pause gets longer — it never locks you out.')}
         </Text>
       </GlassCard>
     </SettingsScreen>

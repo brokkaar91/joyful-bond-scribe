@@ -18,13 +18,14 @@ import { lastDays, startOfWeek } from '@/lib/day';
 import { formatDelta, formatDuration } from '@/lib/format';
 import { daysUnder, resistRate, savedByDay, thinkFirstRate, tipFor } from '@/lib/insights';
 import { averageDaily, sumPackages } from '@/lib/usage';
-import { BAND_LABELS, BANDS, buildHeatmap, busiestBand, dayInitials, formatWeekRange } from '@/lib/week';
+import { bandLabel, BANDS, buildHeatmap, busiestBand, dayInitials, formatWeekRange } from '@/lib/week';
 import { formatYears, yearsWonBack } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 type Row = { ts: number; package: string; outcome: string | null; alternative: string | null };
 type Day = { key: string; initial: string; minutes: number };
@@ -82,8 +83,8 @@ export default function Week() {
     return (
       <ScreenBackground>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
-          <Text style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>Your week</Text>
-          <UsageAccessNotice what="your week" />
+          <Text style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
+          <UsageAccessNotice what={tr('your week')} />
         </ScrollView>
       </ScreenBackground>
     );
@@ -125,33 +126,33 @@ export default function Week() {
             {formatWeekRange(startOfWeek(new Date()))}
           </Text>
           <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            Your week
+            {tr('Your week')}
           </Text>
         </View>
 
         <GlassCard style={styles.hero}>
-          <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? 'Time back this week' : 'In your chosen apps'}</Text>
+          <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>
           <Text style={[t.display, { fontSize: 44, lineHeight: 48, color: hasBefore ? c.accent : c.textPrimary }]}>
             {formatDuration(hasBefore ? savedTotal : weekTotal)}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
             {hasBefore
-              ? `Against your ${formatDuration(before)} a day before ScreenLimit, over the last ${days.length} full days.`
-              : `Over the last ${days.length} full days, measured on this phone.`}
+              ? trCount(days.length, 'Against your {before} a day before ScreenLimit, over the last full day.', 'Against your {before} a day before ScreenLimit, over the last {n} full days.', { before: formatDuration(before) })
+              : trCount(days.length, 'Over the last full day, measured on this phone.', 'Over the last {n} full days, measured on this phone.')}
           </Text>
           <View style={styles.pills}>
             {previousAvg > 0 ? (
               <View style={[styles.pill, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
                 <Icon name="wave" size={14} color={c.link} />
                 <Text style={[t.caption, { fontWeight: '700', color: c.textPrimary }]}>
-                  {formatDelta(currentAvg, previousAvg)} a day vs the week before
+                  {tr('{currentAvg} a day vs the week before', { currentAvg: formatDelta(currentAvg, previousAvg) })}
                 </Text>
               </View>
             ) : null}
             {years > 0 ? (
               <View style={[styles.pill, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
                 <Text style={[t.caption, { fontWeight: '700', color: c.accent }]}>
-                  ≈ {formatYears(years)} years back by 80 at this pace
+                  {tr('≈ {years} years back by 80 at this pace', { years: formatYears(years) })}
                 </Text>
               </View>
             ) : null}
@@ -161,7 +162,7 @@ export default function Week() {
         {days.length > 0 ? (
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>
-              {hasBefore ? (under === days.length ? 'Every day under your “before”' : `${under} of ${days.length} days under your “before”`) : 'Day by day'}
+              {hasBefore ? (under === days.length ? tr('Every day under your “before”') : trCount(days.length, '{under} of {n} day under your “before”', '{under} of {n} days under your “before”', { under })) : tr('Day by day')}
             </Text>
             <View
               accessible
@@ -170,7 +171,7 @@ export default function Week() {
             >
               {hasBefore ? (
                 <View style={[styles.beforeLine, { bottom: (before / max) * CHART_H, borderColor: c.textSecondary }]}>
-                  <Text style={[t.caption, styles.beforeText, { color: c.textSecondary }]}>Before · {formatDuration(before)}</Text>
+                  <Text style={[t.caption, styles.beforeText, { color: c.textSecondary }]}>{tr('Before · {before}', { before: formatDuration(before) })}</Text>
                 </View>
               ) : null}
               {days.map((d) => (
@@ -197,24 +198,24 @@ export default function Week() {
 
         <View style={styles.tiles}>
           <GlassCard style={styles.tile}>
-            <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>Urges resisted</Text>
-            <Text style={[t.numeric, { color: c.textPrimary }]}>{resist.total === 0 ? '—' : `${resist.pct}%`}</Text>
+            <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Urges resisted')}</Text>
+            <Text style={[t.numeric, { color: c.textPrimary }]}>{resist.total === 0 ? '—' : tr('{pct}%', { pct: resist.pct })}</Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              {resist.total === 0 ? 'No block screens yet' : `${resist.resisted} of ${resist.total} times you didn’t open it`}
+              {resist.total === 0 ? tr('No block screens yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
           <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
-            <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>Think first</Text>
-            <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : `${think.thought}/${think.total}`}</Text>
+            <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
+            <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
             <Text style={[t.caption, { color: c.violetText }]}>
-              {think.total === 0 ? 'No AI opens this week' : 'times you tried it yourself first'}
+              {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
             </Text>
           </GlassCard>
         </View>
 
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>When the pull is strongest</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>Times you tried to open a blocked app.</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('When the pull is strongest')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Times you tried to open a blocked app.')}</Text>
           <View style={styles.heatRow}>
             <View style={styles.bandLabel} />
             {initials.map((d, i) => (
@@ -223,7 +224,7 @@ export default function Week() {
           </View>
           {BANDS.map((band) => (
             <View key={band} style={styles.heatRow}>
-              <Text style={[t.caption, styles.bandLabel, { color: c.textSecondary }]}>{BAND_LABELS[band]}</Text>
+              <Text style={[t.caption, styles.bandLabel, { color: c.textSecondary }]}>{bandLabel(band)}</Text>
               {heat.days.map((day) => {
                 const count = heat.cells.find((x) => x.day === day && x.band === band)?.count ?? 0;
                 const level = heat.max === 0 || count === 0 ? 0 : Math.min(4, Math.ceil((count / heat.max) * 4));
@@ -231,7 +232,7 @@ export default function Week() {
                   <View
                     key={`${day}-${band}`}
                     accessible
-                    accessibilityLabel={`${BAND_LABELS[band]}: ${count} ${count === 1 ? 'try' : 'tries'}`}
+                    accessibilityLabel={trCount(count, '{band}: {n} try', '{band}: {n} tries', { band: bandLabel(band) })}
                     style={[styles.heatCell, { backgroundColor: RAMP[level] }]}
                   />
                 );
@@ -240,7 +241,9 @@ export default function Week() {
           ))}
           {busiest ? (
             <Text style={[t.body, { fontSize: 15, color: c.textPrimary }]}>
-              Strongest {BAND_LABELS[busiest.band].toLowerCase()}: {busiest.count} {busiest.count === 1 ? 'try' : 'tries'} this week.
+              {trCount(busiest.count, 'Strongest {band}: {n} try this week.', 'Strongest {band}: {n} tries this week.', {
+                band: bandLabel(busiest.band).toLowerCase(),
+              })}
             </Text>
           ) : null}
         </GlassCard>
@@ -249,7 +252,7 @@ export default function Week() {
           <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
             <View style={styles.tipHead}>
               <Icon name="bulb" size={20} color={c.accent} />
-              <Text style={[t.label, { color: c.accent }]}>Try this next week</Text>
+              <Text style={[t.label, { color: c.accent }]}>{tr('Try this next week')}</Text>
             </View>
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textPrimary }]}>{tip.text}</Text>
             <Pressable accessibilityRole="button" onPress={() => router.push('/blocks')} style={styles.tipBtn}>
@@ -260,12 +263,11 @@ export default function Week() {
         ) : null}
 
         <PrimaryButton
-          label="Open your weekly report"
+          label={tr('Open your weekly report')}
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />
         <Text style={[t.caption, { color: c.textMuted }]}>
-          Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is
-          your daily average in the 7 days before you started. Nothing leaves your phone.
+          {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
         </Text>
       </ScrollView>
     </ScreenBackground>

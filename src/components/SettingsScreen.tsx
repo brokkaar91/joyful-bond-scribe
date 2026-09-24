@@ -7,13 +7,14 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
 import Icon from './Icon';
 import ScreenBackground from './ScreenBackground';
+import { tr } from '@/i18n';
 
 /**
  * The shared frame of a settings sub-screen (v2): a round back button, a big
  * title with an optional switch beside it, the body, and a save button.
  */
 export default function SettingsScreen({
-  backLabel = 'Back',
+  backLabel = tr('Back'),
   title,
   subtitle,
   children,
@@ -44,7 +45,7 @@ export default function SettingsScreen({
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Back to ${backLabel}`}
+          accessibilityLabel={tr('Back to {screen}', { screen: backLabel })}
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
           style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
         >

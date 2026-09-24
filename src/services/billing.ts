@@ -17,6 +17,7 @@ import {
   REVENUECAT_ANDROID_KEY,
   type PlanKind,
 } from '@/config/billing';
+import { tr } from '@/i18n';
 import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 
 /**
@@ -143,12 +144,12 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
 }
 
 export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
-  if (!plan.pkg) return { ok: false, cancelled: false, message: 'Purchases are not available in this version.' };
+  if (!plan.pkg) return { ok: false, cancelled: false, message: tr('Purchases are not available in this version.') };
   try {
     const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
     const entitlement = toEntitlement(customerInfo);
     if (!entitlement.active) {
-      return { ok: false, cancelled: false, message: 'The purchase went through, but Premium is not active yet. Try Restore.' };
+      return { ok: false, cancelled: false, message: tr('The purchase went through, but Premium is not active yet. Try Restore.') };
     }
     return { ok: true, entitlement };
   } catch (e: unknown) {
@@ -158,8 +159,8 @@ export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
       ok: false,
       cancelled,
       message: cancelled ? '' : err.code === PURCHASES_ERROR_CODE.NETWORK_ERROR
-        ? 'No connection to Google Play. Check your internet and try again.'
-        : 'Google Play could not complete the purchase. Nothing was charged.',
+        ? tr('No connection to Google Play. Check your internet and try again.')
+        : tr('Google Play could not complete the purchase. Nothing was charged.'),
     };
   }
 }

@@ -1,3 +1,6 @@
+import { miniLabel } from '@/data/goals';
+import { tr } from '@/i18n';
+
 import { inTimeWindow } from './day';
 
 /** SPEC.md §5. Nudges are invitations, never reproaches. */
@@ -78,24 +81,30 @@ export function composeNudge(params: {
 
   if (firstName) {
     return {
-      title: `${firstName} would love to hear from you.`,
-      body: `A 30-second voice note beats another hour of ${appLabel}.`,
+      title: tr('{name} would love to hear from you.', { name: firstName }),
+      body: tr('A 30-second voice note beats another hour of {app}.', { app: appLabel }),
     };
   }
   if (miniGoal) {
     return {
-      title: `${sessionMinutes} minutes of scrolling.`,
-      body: `Your "${miniGoal}" is still waiting.`,
+      title: tr('{minutes} minutes of scrolling.', { minutes: sessionMinutes }),
+      body: tr('Your “{goal}” is still waiting.', { goal: miniLabel(miniGoal) }),
     };
   }
   return {
-    title: `${sessionMinutes} minutes in ${appLabel}.`,
-    body: 'Worth a stretch and a glass of water?',
+    title: tr('{minutes} minutes in {app}.', { minutes: sessionMinutes, app: appLabel }),
+    body: tr('Worth a stretch and a glass of water?'),
   };
 }
 
 /** The two notification actions from the design. */
 export const NUDGE_ACTIONS = [
-  { id: 'break', title: 'Take a break' },
-  { id: 'snooze', title: '5 more min' },
+  {
+    id: 'break',
+    get title() { return tr('Take a break'); },
+  },
+  {
+    id: 'snooze',
+    get title() { return tr('5 more min'); },
+  },
 ] as const;

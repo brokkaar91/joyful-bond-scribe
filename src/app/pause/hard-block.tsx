@@ -10,6 +10,7 @@ import { EMERGENCY_UNLOCK_HOLD_SEC, EMERGENCY_UNLOCK_MIN, opensAgainAt } from '@
 import { formatClock, formatDuration } from '@/lib/format';
 import { emergencyUnlock, leavePause } from '@/services/foregroundWatcher';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * B2 — the hard block (v2): a rule or a Strict block the user set in advance.
@@ -30,7 +31,7 @@ export default function HardBlockScreen() {
     unlocksLeft?: string;
   }>();
 
-  const label = params.label ?? 'That app';
+  const label = params.label ?? tr('That app');
   const unlocksLeft = Number(params.unlocksLeft ?? '0');
   const [opensAt, setOpensAt] = useState<Date | null>(params.until ? new Date(Number(params.until)) : null);
   const [asking, setAsking] = useState(false);
@@ -67,8 +68,8 @@ export default function HardBlockScreen() {
   const remaining = opensAt ? Math.max(0, Math.round((opensAt.getTime() - Date.now()) / 60_000)) : null;
   const source =
     params.source === 'deep-pause'
-      ? `${params.blockLabel || 'A strict block'} · strict`
-      : 'A rule you set yourself';
+      ? tr('{block} · strict', { block: params.blockLabel || tr('A strict block') })
+      : tr('A rule you set yourself');
 
   return (
     <ScreenBackground>
@@ -101,33 +102,35 @@ export default function HardBlockScreen() {
             </View>
           </View>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
-            Not now.{'\n'}You decided that.
+            {tr('Not now.')}
+            {'\n'}
+            {tr('You decided that.')}
           </Text>
           <Text style={[t.body, { color: '#C9D0E0' }]}>
             {opensAt
-              ? `${label} stays closed until ${formatClock(opensAt)}. Messages and calls still work.`
-              : `${label} stays closed for now. Messages and calls still work.`}
+              ? tr('{label} stays closed until {opensAt}. Messages and calls still work.', { label, opensAt: formatClock(opensAt) })
+              : tr('{label} stays closed for now. Messages and calls still work.', { label })}
           </Text>
           {remaining !== null ? (
             <GlassCard style={styles.until}>
-              <Text style={[t.caption, { color: c.textSecondary }]}>Opens again in</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens again in')}</Text>
               <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
             </GlassCard>
           ) : null}
         </View>
 
-        <PrimaryButton label="Back to what I was doing" onPress={() => void done()} />
+        <PrimaryButton label={tr('Back to what I was doing')} onPress={() => void done()} />
 
         {unlocksLeft > 0 ? (
           asking ? (
             <GlassCard accessibilityRole="alert" style={[styles.ask, { borderColor: 'rgba(243,179,122,0.45)' }]}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>Use your one unlock for today?</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Use your one unlock for today?')}</Text>
               <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: '#C9D0E0' }]}>
-                {label} opens for {EMERGENCY_UNLOCK_MIN} minutes. The next unlock is there tomorrow.
+                {tr('{label} opens for {minutes} minutes. The next unlock is there tomorrow.', { label, minutes: EMERGENCY_UNLOCK_MIN })}
               </Text>
-              <PrimaryButton label="Keep it closed" onPress={() => setAsking(false)} />
+              <PrimaryButton label={tr('Keep it closed')} onPress={() => setAsking(false)} />
               <HoldButton
-                label={`Unlock · hold ${EMERGENCY_UNLOCK_HOLD_SEC} s`}
+                label={tr('Unlock · hold {seconds} s', { seconds: EMERGENCY_UNLOCK_HOLD_SEC })}
                 seconds={EMERGENCY_UNLOCK_HOLD_SEC}
                 onConfirm={() => void unlock()}
               />
@@ -135,12 +138,12 @@ export default function HardBlockScreen() {
           ) : (
             <Pressable accessibilityRole="button" onPress={() => setAsking(true)} style={styles.emergency}>
               <Icon name="alert" size={18} color={c.amber} />
-              <Text style={[t.button, { fontSize: 15, color: c.amber }]}>Emergency unlock · 1 left today</Text>
+              <Text style={[t.button, { fontSize: 15, color: c.amber }]}>{tr('Emergency unlock · 1 left today')}</Text>
             </Pressable>
           )
         ) : (
           <Text style={[t.caption, styles.centered, { color: c.textSecondary }]}>
-            You have used today’s emergency unlock. It comes back tomorrow.
+            {tr('You have used today’s emergency unlock. It comes back tomorrow.')}
           </Text>
         )}
       </ScrollView>

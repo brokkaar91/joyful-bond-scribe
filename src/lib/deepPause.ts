@@ -1,4 +1,7 @@
+import { tr } from '@/i18n';
+
 import { inTimeWindow } from './day';
+import { weekdayShort } from './format';
 
 /** SPEC.md §6 F3. Calls and messages always keep working. */
 export type DeepPauseSession = {
@@ -119,27 +122,26 @@ export function nextWindow(schedule: DeepPauseSchedule, now: Date): ScheduleWind
   return null;
 }
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
 function clock(d: Date): string {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 /** "On now · until 07:00", "Starts in 1 h 10 min", "Tomorrow 09:00 – 17:00". */
 export function describeWindow(win: ScheduleWindow | null, now: Date): string {
-  if (!win) return 'Off';
-  if (win.active) return `On now · until ${clock(win.end)}`;
+  if (!win) return tr('Off');
+  if (win.active) return tr('On now · until {time}', { time: clock(win.end) });
   const minutes = Math.round((win.start.getTime() - now.getTime()) / 60_000);
   if (minutes < 180) {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
-    const inText = h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`;
-    return `Starts in ${inText} · ${clock(win.start)}`;
+    const inText =
+      h === 0 ? tr('{m} min', { m }) : m === 0 ? tr('{n} h', { n: h }) : tr('{h} h {m} min', { h, m });
+    return tr('Starts in {wait} · {time}', { wait: inText, time: clock(win.start) });
   }
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startDay = new Date(win.start.getFullYear(), win.start.getMonth(), win.start.getDate());
   const days = Math.round((startDay.getTime() - today.getTime()) / 86_400_000);
-  const when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : WEEKDAYS[win.start.getDay()];
+  const when = days === 0 ? tr('Today') : days === 1 ? tr('Tomorrow') : weekdayShort(win.start.getDay());
   return `${when} ${clock(win.start)} – ${clock(win.end)}`;
 }
 
@@ -173,17 +175,32 @@ export const SCHEDULE_TEMPLATES: Record<
   'study' | 'sleep' | 'work',
   Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour'>
 > = {
-  study: { label: 'Study', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 12 },
-  sleep: { label: 'Bedtime', days: [0, 1, 2, 3, 4, 5, 6], fromHour: 22, toHour: 7 },
-  work: { label: 'Deep work', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 17 },
+  study: {
+    get label() { return tr('Study'); },
+    days: [1, 2, 3, 4, 5],
+    fromHour: 9,
+    toHour: 12,
+  },
+  sleep: {
+    get label() { return tr('Bedtime'); },
+    days: [0, 1, 2, 3, 4, 5, 6],
+    fromHour: 22,
+    toHour: 7,
+  },
+  work: {
+    get label() { return tr('Deep work'); },
+    days: [1, 2, 3, 4, 5],
+    fromHour: 9,
+    toHour: 17,
+  },
 };
 
 /** Why a block cannot be saved yet, in the words the editor shows; null when fine. */
 export function scheduleProblem(s: Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour' | 'packages'>): string | null {
-  if (s.label.trim().length === 0) return 'Give it a name';
-  if (s.days.length === 0) return 'Pick at least one day';
-  if (s.fromHour === s.toHour) return 'Start and end are the same time';
-  if (s.packages.length === 0) return 'Pick at least one app';
+  if (s.label.trim().length === 0) return tr('Give it a name');
+  if (s.days.length === 0) return tr('Pick at least one day');
+  if (s.fromHour === s.toHour) return tr('Start and end are the same time');
+  if (s.packages.length === 0) return tr('Pick at least one app');
   return null;
 }
 

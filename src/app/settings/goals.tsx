@@ -3,9 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, SelectPill, SettingsScreen, Tile } from '@/components';
-import { GOALS } from '@/data/goals';
+import { GOALS, miniLabel } from '@/data/goals';
 import { listGoals, removeGoal, setGoal } from '@/db/repositories';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Settings → Your goals: the alternatives a pause can offer. */
 export default function GoalsSettings() {
@@ -39,10 +40,10 @@ export default function GoalsSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Your goals"
-      subtitle="What a pause offers you instead. Keep these small — one or two minutes."
-      saveLabel="Save"
+      backLabel={tr('Settings')}
+      title={tr('Your goals')}
+      subtitle={tr('What a pause offers you instead. Keep these small — one or two minutes.')}
+      saveLabel={tr('Save')}
       onSave={() => void save()}
     >
       <View style={styles.grid}>
@@ -65,7 +66,7 @@ export default function GoalsSettings() {
             {g.minis.map((m) => (
               <SelectPill
                 key={m}
-                label={m}
+                label={miniLabel(m)}
                 selected={(minis[g.key] ?? g.minis[0]) === m}
                 onPress={() => setMinis((prev) => ({ ...prev, [g.key]: m }))}
               />

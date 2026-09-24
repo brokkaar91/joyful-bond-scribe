@@ -7,6 +7,7 @@ import { REACHES } from '@/data/goals';
 import { composeNudge } from '@/lib/nudges';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 const FIRST_AFTER = [15, 20, 30];
 const PER_DAY = [1, 2, 3];
@@ -32,22 +33,22 @@ export default function NudgeSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Nudges"
-      subtitle="Reminders about what you care about, when you've been scrolling a while."
-      saveLabel="Save"
+      backLabel={tr('Settings')}
+      title={tr('Nudges')}
+      subtitle={tr("Reminders about what you care about, when you've been scrolling a while.")}
+      saveLabel={tr('Save')}
       onSave={() => void save()}
     >
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>First nudge after</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('First nudge after')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          Continuous time in your chosen apps
+          {tr('Continuous time in your chosen apps')}
         </Text>
         <View style={styles.pills}>
           {FIRST_AFTER.map((m) => (
             <SelectPill
               key={m}
-              label={`${m} min`}
+              label={tr('{m} min', { m })}
               selected={local.firstAfterMin === m}
               onPress={() => setLocal({ ...local, firstAfterMin: m })}
             />
@@ -56,12 +57,12 @@ export default function NudgeSettings() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How often at most</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('How often at most')}</Text>
         <View style={styles.pills}>
           {PER_DAY.map((n) => (
             <SelectPill
               key={n}
-              label={`${n} a day`}
+              label={tr('{n} a day', { n })}
               selected={local.maxPerDay === n}
               onPress={() => setLocal({ ...local, maxPerDay: n })}
             />
@@ -70,9 +71,9 @@ export default function NudgeSettings() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>Remind me of</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('Remind me of')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          Tap everything that matters to you
+          {tr('Tap everything that matters to you')}
         </Text>
         <View style={styles.grid}>
           {REACHES.map((r) => (
@@ -95,48 +96,48 @@ export default function NudgeSettings() {
       <GlassCard style={styles.card}>
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>When a session runs long</Text>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('When a session runs long')}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>
-              After {local.firstAfterMin} unbroken minutes
+              {tr('After {firstAfterMin} unbroken minutes', { firstAfterMin: local.firstAfterMin })}
             </Text>
           </View>
           <Toggle
             value={local.triggers.session}
             onChange={(v) => setLocal({ ...local, triggers: { ...local.triggers, session: v } })}
-            label="Nudge on long sessions"
+            label={tr('Nudge on long sessions')}
           />
         </View>
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>At 80% of your budget</Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>One heads-up before it runs out</Text>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('At 80% of your budget')}</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('One heads-up before it runs out')}</Text>
           </View>
           <Toggle
             value={local.triggers.budget80}
             onChange={(v) => setLocal({ ...local, triggers: { ...local.triggers, budget80: v } })}
-            label="Nudge at 80 per cent of the budget"
+            label={tr('Nudge at 80 per cent of the budget')}
           />
         </View>
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>Quiet hours</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('Quiet hours')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
           {String(local.quietFrom).padStart(2, '0')}:00 – {String(local.quietTo).padStart(2, '0')}:00
         </Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {local.sleepIsGoal
-            ? 'You picked sleep as something you want back, so a late nudge is allowed.'
-            : 'No nudges at all during these hours.'}
+            ? tr('You picked sleep as something you want back, so a late nudge is allowed.')
+            : tr('No nudges at all during these hours.')}
         </Text>
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>Preview</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('Preview')}</Text>
         <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{preview.title}</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>{preview.body}</Text>
         <Text style={[t.caption, { color: c.textMuted }]}>
-          An invitation, never a telling-off. That is the whole tone of this app.
+          {tr('An invitation, never a telling-off. That is the whole tone of this app.')}
         </Text>
       </GlassCard>
     </SettingsScreen>

@@ -19,18 +19,31 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 const LENGTHS: { id: string; label: string }[] = [
-  { id: '60', label: '1 h' },
-  { id: '120', label: '2 h' },
-  { id: '240', label: '4 h' },
-  { id: 'morning', label: 'Till morning' },
+  { id: '60', get label() { return tr('{n} h', { n: 1 }); } },
+  { id: '120', get label() { return tr('{n} h', { n: 2 }); } },
+  { id: '240', get label() { return tr('{n} h', { n: 4 }); } },
+  { id: 'morning', get label() { return tr('Till morning'); } },
 ];
 
 const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[] = [
-  { value: 'over-budget-1h', label: 'An hour over my limit', description: 'Closed for the rest of the day' },
-  { value: 'after-23', label: 'After 23:00', description: 'Until 07:00' },
-  { value: 'always', label: 'Always', description: 'These apps stay closed' },
+  {
+    value: 'over-budget-1h',
+    get label() { return tr('An hour over my limit'); },
+    get description() { return tr('Closed for the rest of the day'); },
+  },
+  {
+    value: 'after-23',
+    get label() { return tr('After 23:00'); },
+    get description() { return tr('Until 07:00'); },
+  },
+  {
+    value: 'always',
+    get label() { return tr('Always'); },
+    get description() { return tr('These apps stay closed'); },
+  },
 ];
 
 const RULE_ID = 'primary';
@@ -86,7 +99,7 @@ export default function StrictMode() {
   async function startStrict() {
     if (!requirePremium('strict')) return;
     const next = startSession({
-      label: 'Strict mode',
+      label: tr('Strict mode'),
       minutes,
       packages: chosen.map((a) => a.package),
       unbreakable: true,
@@ -111,28 +124,32 @@ export default function StrictMode() {
 
   return (
     <SettingsScreen
-      backLabel="Today"
-      title="Strict mode"
-      subtitle="For when you really mean it. Once it’s on, you can’t switch it off halfway."
-      saveLabel={saved ? 'Rules saved' : 'Save rules'}
+      backLabel={tr('Today')}
+      title={tr('Strict mode')}
+      subtitle={tr('For when you really mean it. Once it’s on, you can’t switch it off halfway.')}
+      saveLabel={saved ? tr('Rules saved') : tr('Save rules')}
       onSave={() => void saveRules()}
     >
       {running ? (
         <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
           <View style={styles.row}>
             <Icon name="lock" size={22} color={c.accent} strokeWidth={2.1} />
-            <Text style={[t.label, { color: c.accent }]}>Strict mode is on</Text>
+            <Text style={[t.label, { color: c.accent }]}>{tr('Strict mode is on')}</Text>
           </View>
           <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
-            Until {formatClock(new Date(session.endsAt))}
+            {tr('Until {time}', { time: formatClock(new Date(session.endsAt)) })}
           </Text>
           <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {session.packages.length} apps blocked. It ends on its own; there is no stop button.
+            {trCount(
+              session.packages.length,
+              '{n} app blocked. It ends on its own; there is no stop button.',
+              '{n} apps blocked. It ends on its own; there is no stop button.',
+            )}
           </Text>
         </GlassCard>
       ) : (
         <GlassCard style={styles.card}>
-          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>How long</Text>
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('How long')}</Text>
           <View accessibilityRole="radiogroup" style={styles.chips}>
             {LENGTHS.map((l) => {
               const on = l.id === length;
@@ -152,13 +169,13 @@ export default function StrictMode() {
               );
             })}
           </View>
-          <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>Until {formatClock(until)}</Text>
+          <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>{tr('Until {until}', { until: formatClock(until) })}</Text>
           <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : 'Choose your apps first, in Blocks → Apps.'}
+            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('Choose your apps first, in Blocks → Apps.')}
           </Text>
           <PrimaryButton
             icon="lock"
-            label={`Start strict mode · ${lengthLabel}`}
+            label={tr('Start strict mode · {length}', { length: lengthLabel })}
             disabled={chosen.length === 0}
             onPress={() => void startStrict()}
           />
@@ -166,23 +183,23 @@ export default function StrictMode() {
       )}
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>While it’s on</Text>
-        <Point icon="lock" text="The blocked apps show “Not now” instead of a choice" />
-        <Point icon="lock" text="It can’t be ended early, not even from Today" />
-        <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>Always</Text>
-        <Point icon="shield" color={c.accent} text={`One emergency unlock a day, held for ${EMERGENCY_UNLOCK_HOLD_SEC} seconds`} />
-        <Point icon="check" color={c.accent} text="Uninstalling is never blocked — your phone stays yours" />
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('While it’s on')}</Text>
+        <Point icon="lock" text={tr('The blocked apps show “Not now” instead of a choice')} />
+        <Point icon="lock" text={tr('It can’t be ended early, not even from Today')} />
+        <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>{tr('Always')}</Text>
+        <Point icon="shield" color={c.accent} text={tr('One emergency unlock a day, held for {seconds} seconds', { seconds: EMERGENCY_UNLOCK_HOLD_SEC })} />
+        <Point icon="check" color={c.accent} text={tr('Uninstalling is never blocked — your phone stays yours')} />
       </GlassCard>
 
       <View style={styles.section}>
-        <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>Automatic rules</Text>
+        <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>{tr('Automatic rules')}</Text>
         <GlassCard style={styles.card}>
           <View style={styles.row}>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>Strict on its own</Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>A firm block that starts by itself.</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Strict on its own')}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('A firm block that starts by itself.')}</Text>
             </View>
-            <Toggle value={rule.enabled} onChange={(v) => { setRule({ ...rule, enabled: v }); setSaved(false); }} label="Automatic strict rule" />
+            <Toggle value={rule.enabled} onChange={(v) => { setRule({ ...rule, enabled: v }); setSaved(false); }} label={tr('Automatic strict rule')} />
           </View>
           {TRIGGERS.map((tr) => (
             <Tile
@@ -193,7 +210,7 @@ export default function StrictMode() {
               onPress={() => { setRule({ ...rule, trigger: tr.value }); setSaved(false); }}
             />
           ))}
-          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>Which apps</Text>
+          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
           {usage.apps
             .filter((a) => a.category === 'scroll')
             .map((a) => (
@@ -214,10 +231,9 @@ export default function StrictMode() {
               />
             ))}
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-            Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a
-            weak moment. Making it firmer works right away.
+            {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}
           </Text>
-          {pending ? <Chip label={`Your change starts on ${dayKey(pending)}`} tone="warning" /> : null}
+          {pending ? <Chip label={tr('Your change starts on {pending}', { pending: dayKey(pending) })} tone="warning" /> : null}
         </GlassCard>
       </View>
     </SettingsScreen>

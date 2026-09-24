@@ -11,6 +11,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import Icon, { type IconName } from './Icon';
+import { tr } from '@/i18n';
 
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
@@ -127,7 +128,7 @@ export function HoldButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${label}. Hold for ${seconds} seconds.`}
+      accessibilityLabel={tr('{label}. Hold for {seconds} seconds.', { label, seconds })}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPressIn={start}

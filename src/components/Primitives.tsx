@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Small rounded label: activity, need, warning. */
 export function Chip({
@@ -43,7 +44,7 @@ export function SelectPill({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      accessibilityLabel={tag ? `${label}, ${tag}` : label}
+      accessibilityLabel={tag ? tr('{label}, {tag}', { label, tag }) : label}
       onPress={onPress}
       style={[
         styles.selectPill,
@@ -91,7 +92,7 @@ export function Tile({
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
-      accessibilityLabel={sublabel ? `${label}. ${sublabel}` : label}
+      accessibilityLabel={sublabel ? tr('{label}. {sublabel}', { label, sublabel }) : label}
       onPress={onPress}
       style={[
         styles.tile,

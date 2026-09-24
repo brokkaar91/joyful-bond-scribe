@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { space, useTheme } from '@/theme';
 import Icon, { type IconName } from './Icon';
 import { Toggle } from './Primitives';
+import { tr } from '@/i18n';
 
 /**
  * One row of a v2 list card: an icon tile, a title with a detail line, and a
@@ -60,7 +61,7 @@ export default function ListRow({
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={detail ? `${title}. ${detail}` : title}
+        accessibilityLabel={detail ? tr('{title}. {detail}', { title, detail }) : title}
         onPress={onPress}
         style={({ pressed }) => [...style, { opacity: pressed ? 0.7 : 1 }]}
       >

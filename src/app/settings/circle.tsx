@@ -6,6 +6,7 @@ import { FEATURES } from '@/config/features';
 import { factById } from '@/data/facts';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * A8 — Your circle (SPEC.md §9).
@@ -20,25 +21,25 @@ export default function Circle() {
   const fact = factById('pnas-nexus-2025-people');
 
   const shared = [
-    'Your display name',
-    'Your weekly total — one number, only if you switch that on',
-    'Unlock requests you send, kept for 30 days',
-    'Shared pause sessions you join',
+    tr('Your display name'),
+    tr('Your weekly total — one number, only if you switch that on'),
+    tr('Unlock requests you send, kept for 30 days'),
+    tr('Shared pause sessions you join'),
   ];
 
   const never = [
-    'Which apps you use',
-    'What you were looking for during a pause',
-    'Your answers, needs or intentions',
-    'Anything you typed into an AI app',
-    'Your messages',
+    tr('Which apps you use'),
+    tr('What you were looking for during a pause'),
+    tr('Your answers, needs or intentions'),
+    tr('Anything you typed into an AI app'),
+    tr('Your messages'),
   ];
 
   if (!FEATURES.circle) {
     return (
-      <SettingsScreen backLabel="Settings" title="Your circle">
+      <SettingsScreen backLabel={tr('Settings')} title={tr('Your circle')}>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          This build ships without the circle. Everything stays on your phone.
+          {tr('This build ships without the circle. Everything stays on your phone.')}
         </Text>
       </SettingsScreen>
     );
@@ -46,14 +47,14 @@ export default function Circle() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Your circle"
-      subtitle="Optional. Use your phone more consciously, together with someone you trust."
+      backLabel={tr('Settings')}
+      title={tr('Your circle')}
+      subtitle={tr('Optional. Use your phone more consciously, together with someone you trust.')}
     >
-      <Chip label="Needs an account · adults only" tone="tint" />
+      <Chip label={tr('Needs an account · adults only')} tone="tint" />
 
       <GlassCard style={styles.card}>
-        <Text style={[t.heading, { color: c.textPrimary }]}>What they would see</Text>
+        <Text style={[t.heading, { color: c.textPrimary }]}>{tr('What they would see')}</Text>
         {shared.map((s) => (
           <Text key={s} style={[t.body, { color: c.textPrimary }]}>
             · {s}
@@ -62,7 +63,7 @@ export default function Circle() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.heading, { color: c.textPrimary }]}>What they never see</Text>
+        <Text style={[t.heading, { color: c.textPrimary }]}>{tr('What they never see')}</Text>
         {never.map((s) => (
           <Text key={s} style={[t.body, { color: c.textSecondary }]}>
             · {s}
@@ -71,25 +72,22 @@ export default function Circle() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>Where it would live</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('Where it would live')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          A Supabase project in the EU (Frankfurt), with row-level security so nobody but you and the
-          person you invited can read your row. Either of you can leave at any time, and deleting
-          your account deletes it all.
+          {tr('A Supabase project in the EU (Frankfurt), with row-level security so nobody but you and the person you invited can read your row. Either of you can leave at any time, and deleting your account deletes it all.')}
         </Text>
       </GlassCard>
 
       {settings.isModuleOn('circle') ? (
-        <PrimaryButton label="Invite someone" onPress={() => undefined} disabled />
+        <PrimaryButton label={tr('Invite someone')} onPress={() => undefined} disabled />
       ) : (
         <Text style={[t.caption, { color: c.textMuted }]}>
-          Switch the circle on in Settings → Modules first. Nothing is created until you do.
+          {tr('Switch the circle on in Settings → Modules first. Nothing is created until you do.')}
         </Text>
       )}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        Accounts and invites arrive in phase 4. Until then this screen exists so you can read the
-        terms before there is anything to sign up to.
+        {tr('Accounts and invites arrive in phase 4. Until then this screen exists so you can read the terms before there is anything to sign up to.')}
       </Text>
 
       {fact ? <FactCard fact={fact} compact /> : null}

@@ -9,19 +9,24 @@ import { upsertApp } from '@/db/repositories';
 import type { Firmness } from '@/lib/firmness';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** The AI strictness choice, phrased the way O2b does. */
 const LEVELS: { value: 'off' | Firmness; label: string; description: string }[] = [
-  { value: 'off', label: 'Off', description: 'No pause on AI apps.' },
+  {
+    value: 'off',
+    get label() { return tr('Off'); },
+    get description() { return tr('No pause on AI apps.'); },
+  },
   {
     value: 'gentle',
-    label: 'Ask me',
-    description: 'One question before an AI app opens: can you do this without AI?',
+    get label() { return tr('Ask me'); },
+    get description() { return tr('One question before an AI app opens: can you do this without AI?'); },
   },
   {
     value: 'balanced',
-    label: 'Think timer',
-    description: 'Ask me, plus a 2-minute think timer before AI opens.',
+    get label() { return tr('Think timer'); },
+    get description() { return tr('Ask me, plus a 2-minute think timer before AI opens.'); },
   },
 ];
 
@@ -54,38 +59,38 @@ export default function AiStep() {
   return (
     <OnboardingStep
       step={3}
-      title="AI is great. Autopilot isn’t."
-      subtitle="When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?"
+      title={tr('AI is great. Autopilot isn’t.')}
+      subtitle={tr('When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?')}
       onContinue={() => void save()}
-      footnote="You can change or switch this off anytime in Settings."
+      footnote={tr('You can change or switch this off anytime in Settings.')}
     >
       <View style={[styles.badge, { backgroundColor: c.violetTint }]}>
         <Icon name="bulb" size={16} color={c.link} />
-        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>Only in ScreenLimit</Text>
+        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>{tr('Only in ScreenLimit')}</Text>
       </View>
 
       <GlassCard
         accessible
-        accessibilityLabel="Example: opening ChatGPT asks, can you do this without AI?"
+        accessibilityLabel={tr('Example: opening ChatGPT asks, can you do this without AI?')}
         style={[styles.preview, { backgroundColor: 'rgba(7,10,18,0.55)' }]}
       >
         <View style={styles.row}>
           <AppIcon packageName="com.openai.chatgpt" label="ChatGPT" size={34} />
-          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>Opening ChatGPT</Text>
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('Opening ChatGPT')}</Text>
         </View>
-        <Text style={[t.stat, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>Can you do this without AI?</Text>
+        <Text style={[t.stat, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{tr('Can you do this without AI?')}</Text>
         <View style={[styles.fakeBtn, { backgroundColor: c.accent }]}>
-          <Text style={[t.button, { fontSize: 15, color: c.textOnAccent }]}>Try it myself for 2 minutes</Text>
+          <Text style={[t.button, { fontSize: 15, color: c.textOnAccent }]}>{tr('Try it myself for 2 minutes')}</Text>
         </View>
         <View style={[styles.fakeBtn, { borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.18)' }]}>
-          <Text style={[t.button, { fontSize: 15, color: c.textPrimary }]}>Write my first idea, then ask</Text>
+          <Text style={[t.button, { fontSize: 15, color: c.textPrimary }]}>{tr('Write my first idea, then ask')}</Text>
         </View>
       </GlassCard>
 
       {drop ? <FactCard fact={drop} compact /> : null}
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>Think first</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('Think first')}</Text>
         <Segmented
           options={LEVELS.map((l) => ({ value: l.value, label: l.label }))}
           value={level}
@@ -96,7 +101,7 @@ export default function AiStep() {
 
       {level !== 'off' ? (
         <View style={styles.list}>
-          <Text style={[t.label, { color: c.textSecondary }]}>Your AI apps</Text>
+          <Text style={[t.label, { color: c.textSecondary }]}>{tr('Your AI apps')}</Text>
           {Object.entries(AI_PACKAGES).map(([pkg, label]) => (
             <Tile
               key={pkg}

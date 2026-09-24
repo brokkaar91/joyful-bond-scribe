@@ -7,6 +7,7 @@ import { THINK_TIMER_SEC } from '@/config/constants';
 import { leavePause, thinkingStarted } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 /**
  * B3 — the think timer (v2). Two minutes, a big clock, and both ways out the
@@ -48,25 +49,25 @@ export default function ThinkTimerScreen() {
       >
         <View style={styles.middle}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
-            Your turn.
+            {tr('Your turn.')}
           </Text>
           <Text style={[t.body, { color: '#C9D0E0' }]}>
-            What do you already know? Sketch an answer in your head, on paper, anywhere.
+            {tr('What do you already know? Sketch an answer in your head, on paper, anywhere.')}
           </Text>
           <Text
             accessibilityRole="timer"
-            accessibilityLabel={left === 0 ? 'Time is up' : `${Math.ceil(left / 60)} minutes left`}
+            accessibilityLabel={left === 0 ? tr('Time is up') : trCount(Math.ceil(left / 60), '{n} minute left', '{n} minutes left')}
             style={[t.numeric, styles.clock, { color: left === 0 ? c.link : c.accent }]}
           >
-            {reducedMotion && left > 0 ? `${Math.ceil(left / 60)} min` : clock}
+            {reducedMotion && left > 0 ? tr('{n} min', { n: Math.ceil(left / 60) }) : clock}
           </Text>
           {left === 0 ? (
-            <Text style={[t.body, { color: c.textSecondary }]}>Time’s up. Whatever you have is a start.</Text>
+            <Text style={[t.body, { color: c.textSecondary }]}>{tr('Time’s up. Whatever you have is a start.')}</Text>
           ) : null}
         </View>
 
-        <PrimaryButton label="I’ve got it — no AI needed" onPress={() => void solvedIt()} />
-        <GlassButton label={`Done trying — open ${app}`} onPress={() => void openAnyway()} />
+        <PrimaryButton label={tr('I’ve got it — no AI needed')} onPress={() => void solvedIt()} />
+        <GlassButton label={tr('Done trying — open {app}', { app })} onPress={() => void openAnyway()} />
       </ScrollView>
     </ScreenBackground>
   );

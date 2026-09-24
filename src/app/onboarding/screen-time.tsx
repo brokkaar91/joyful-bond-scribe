@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 
 import { AppIcon, GlassCard, Icon, OnboardingStep, SelectPill } from '@/components';
 import { categoryFor, knownLabel } from '@/data/apps';
-import { formatDuration } from '@/lib/format';
+import { formatDecimal, formatDuration } from '@/lib/format';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { AGE_RANGES, formatYears, wakingDaysPerYear, yearsLost } from '@/lib/years';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -13,6 +13,7 @@ import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 type Measured = Baseline & { top: { pkg: string; minutes: number }[] };
 
@@ -87,19 +88,23 @@ export default function ScreenTime() {
     return (
       <OnboardingStep
         step={6}
-        title="See your real screen time"
-        subtitle="ScreenLimit reads Android’s own screen-time log on this phone. Nothing is estimated, and nothing leaves your phone."
-        ctaLabel="Allow usage access"
+        title={tr('See your real screen time')}
+        subtitle={tr('ScreenLimit reads Android’s own screen-time log on this phone. Nothing is estimated, and nothing leaves your phone.')}
+        ctaLabel={tr('Allow usage access')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
-        skipLabel="Not now — measure from today"
+        skipLabel={tr('Not now — measure from today')}
         onSkip={() => void next()}
       >
         <GlassCard style={styles.card}>
           <View style={styles.row}>
             <Icon name="bars" size={22} color={c.link} />
-            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>What you will see</Text>
+            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('What you will see')}</Text>
           </View>
-          {['Your daily average, over the last 7 full days', 'Which apps take the most', 'What that adds up to by age 80'].map(
+          {[
+            tr('Your daily average, over the last 7 full days'),
+            tr('Which apps take the most'),
+            tr('What that adds up to by age 80'),
+          ].map(
             (line) => (
               <View key={line} style={styles.row}>
                 <Icon name="check" size={16} color={c.accent} strokeWidth={2.4} />
@@ -115,19 +120,23 @@ export default function ScreenTime() {
   return (
     <OnboardingStep
       step={6}
-      title={loading ? 'Reading your phone…' : hasData ? `${formatDuration(daily)} a day` : 'Nothing to measure yet'}
+      title={loading ? tr('Reading your phone…') : hasData ? tr('{time} a day', { time: formatDuration(daily) }) : tr('Nothing to measure yet')}
       subtitle={
         loading
-          ? 'From Android’s own screen-time log, on this phone.'
+          ? tr('From Android’s own screen-time log, on this phone.')
           : hasData
-            ? `Average of the last ${measured!.daysMeasured} full ${measured!.daysMeasured === 1 ? 'day' : 'days'}, read from Android’s own screen-time log on this phone.`
-            : 'This phone has no screen-time history yet. ScreenLimit measures from today, so your numbers will be real ones.'
+            ? trCount(
+                measured!.daysMeasured,
+                'Average of the last full day, read from Android’s own screen-time log on this phone.',
+                'Average of the last {n} full days, read from Android’s own screen-time log on this phone.',
+              )
+            : tr('This phone has no screen-time history yet. ScreenLimit measures from today, so your numbers will be real ones.')
       }
       onContinue={() => void next()}
       ctaDisabled={loading}
       footnote={
         hasData
-          ? `How we count: ${(daily / 60).toFixed(1)} h a day × (80 − age) ÷ 16 waking hours. Calls, maps and messages count too — not all screen time is wasted.`
+          ? tr('How we count: {hours} h a day × (80 − age) ÷ 16 waking hours. Calls, maps and messages count too — not all screen time is wasted.', { hours: formatDecimal(daily / 60) })
           : undefined
       }
     >
@@ -135,9 +144,9 @@ export default function ScreenTime() {
 
       {hasData ? (
         <>
-          <Text style={[t.label, { color: c.link, marginTop: -space.sm }]}>Your phone, measured</Text>
+          <Text style={[t.label, { color: c.link, marginTop: -space.sm }]}>{tr('Your phone, measured')}</Text>
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textSecondary }]}>Where it goes</Text>
+            <Text style={[t.label, { color: c.textSecondary }]}>{tr('Where it goes')}</Text>
             {measured!.top.map(({ pkg, minutes }) => {
               const label = labels[pkg] ?? knownLabel(pkg) ?? pkg;
               const ai = categoryFor(pkg) === 'ai';
@@ -145,7 +154,7 @@ export default function ScreenTime() {
                 <View
                   key={pkg}
                   accessible
-                  accessibilityLabel={`${label}: ${formatDuration(minutes)} a day`}
+                  accessibilityLabel={tr('{label}: {minutes} a day', { label, minutes: formatDuration(minutes) })}
                   style={styles.row}
                 >
                   <AppIcon packageName={pkg} label={label} size={24} />
@@ -167,18 +176,17 @@ export default function ScreenTime() {
           </GlassCard>
 
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textSecondary }]}>Your age</Text>
+            <Text style={[t.label, { color: c.textSecondary }]}>{tr('Your age')}</Text>
             <View style={styles.pills}>
               {AGE_RANGES.map((r, i) => (
                 <SelectPill key={r.label} label={r.label} selected={i === rangeIndex} onPress={() => setRangeIndex(i)} />
               ))}
             </View>
             <Text style={[t.display, { fontSize: 40, lineHeight: 44, color: c.accent }]}>
-              {formatYears(yearsLost(daily / 60, range.age))} years
+              {tr('{years} years', { years: formatYears(yearsLost(daily / 60, range.age)) })}
             </Text>
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-              of waking life on your phone by age 80, if nothing changes. That is{' '}
-              {wakingDaysPerYear(daily)} waking days every year.
+              {tr('of waking life on your phone by age 80, if nothing changes. That is {days} waking days every year.', { days: wakingDaysPerYear(daily) })}
             </Text>
           </GlassCard>
         </>

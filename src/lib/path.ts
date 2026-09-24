@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 /**
  * A3 — Your path: the training wheels come off.
  *
@@ -9,10 +11,22 @@
 export type PathPhase = 'learn' | 'practice' | 'lighter' | 'checkin';
 
 export const PHASE_META: Record<PathPhase, { label: string; description: string }> = {
-  learn: { label: 'Start', description: 'Pauses on your chosen apps, the lab gets to know you' },
-  practice: { label: 'Practice', description: 'You let go more and more often' },
-  lighter: { label: 'On your own', description: 'Lighter pauses, fewer apps watched' },
-  checkin: { label: 'Free', description: 'Just a weekly check-in' },
+  learn: {
+    get label() { return tr('Start'); },
+    get description() { return tr('Pauses on your chosen apps, the lab gets to know you'); },
+  },
+  practice: {
+    get label() { return tr('Practice'); },
+    get description() { return tr('You let go more and more often'); },
+  },
+  lighter: {
+    get label() { return tr('On your own'); },
+    get description() { return tr('Lighter pauses, fewer apps watched'); },
+  },
+  checkin: {
+    get label() { return tr('Free'); },
+    get description() { return tr('Just a weekly check-in'); },
+  },
 };
 
 export const PHASE_ORDER: PathPhase[] = ['learn', 'practice', 'lighter', 'checkin'];

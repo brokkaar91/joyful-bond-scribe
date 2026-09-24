@@ -15,6 +15,7 @@ import { useUsage } from '@/store/usage';
 import { FREE_LIMITS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
 import { radius, space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 
@@ -125,13 +126,17 @@ export default function Apps() {
   return (
     <OnboardingStep
       step={7}
-      title="What pulls you in?"
+      title={tr('What pulls you in?')}
       subtitle={
         loading
-          ? 'Reading your own screen-time data…'
+          ? tr('Reading your own screen-time data…')
           : measured && measured.daysMeasured > 0
-            ? `Your daily average per app over the last ${measured.daysMeasured} full ${measured.daysMeasured === 1 ? 'day' : 'days'}, measured by your phone. Pick what to block.`
-            : 'No screen-time history yet. Grant usage access, or pick your apps and measure first.'
+            ? trCount(
+                measured.daysMeasured,
+                'Your daily average per app over the last full day, measured by your phone. Pick what to block.',
+                'Your daily average per app over the last {n} full days, measured by your phone. Pick what to block.',
+              )
+            : tr('No screen-time history yet. Grant usage access, or pick your apps and measure first.')
       }
       onContinue={() => void save()}
       ctaDisabled={loading}
@@ -141,7 +146,7 @@ export default function Apps() {
           key={a.packageName}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: a.selected }}
-          accessibilityLabel={`${a.label}, ${formatMinutes(a.dailyMinutes)} a day`}
+          accessibilityLabel={tr('{label}, {dailyMinutes} a day', { label: a.label, dailyMinutes: formatMinutes(a.dailyMinutes) })}
           onPress={() => toggle(a.packageName)}
         >
           <GlassCard
@@ -186,32 +191,32 @@ export default function Apps() {
 
       <GlassCard style={styles.budget}>
         <Text style={[t.label, { color: c.textMuted }]}>
-          Daily budget · currently {formatMinutes(totalSelected)}
+          {tr('Daily budget · currently {totalSelected}', { totalSelected: formatMinutes(totalSelected) })}
         </Text>
         <View style={styles.pills}>
           {options.map((m) => (
             <SelectPill
               key={m}
               label={formatBudgetLabel(m)}
-              {...(m === suggestion ? { tag: 'suggested' } : {})}
+              {...(m === suggestion ? { tag: tr('suggested') } : {})}
               selected={chosen === m}
               onPress={() => setBudget(m)}
             />
           ))}
           <SelectPill
-            label="Measure first"
-            tag="1 week"
+            label={tr('Measure first')}
+            tag={tr('1 week')}
             selected={chosen === 0}
             onPress={() => setBudget(0)}
           />
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          Suggested: about 20% less than now. Change it anytime.
+          {tr('Suggested: about 20% less than now. Change it anytime.')}
         </Text>
       </GlassCard>
       {!entitled && candidates.filter((x) => x.selected && categoryFor(x.packageName) !== 'ai').length > FREE_LIMITS.scrollApps ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          The free version pauses your {FREE_LIMITS.scrollApps} most-used apps. The 7-day challenge, next, lets you try all of them.
+          {tr('The free version pauses your {apps} most-used apps. The 7-day challenge, next, lets you try all of them.', { apps: FREE_LIMITS.scrollApps })}
         </Text>
       ) : null}
     </OnboardingStep>

@@ -33,6 +33,7 @@ import { FREE_LIMITS, activeApps, canFocusFor } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** F3 — Deep Pause: start one now, or schedule the hours that matter. */
 export default function DeepPauseSettings() {
@@ -64,7 +65,7 @@ export default function DeepPauseSettings() {
   async function start() {
     const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {})];
     const next = startSession({
-      label: `${minutes}-minute session`,
+      label: tr('{minutes}-minute session', { minutes }),
       minutes,
       packages,
       unbreakable,
@@ -97,9 +98,9 @@ export default function DeepPauseSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Deep Pause"
-      subtitle="Protect the hours that matter. Calls and messages always come through."
+      backLabel={tr('Settings')}
+      title={tr('Deep Pause')}
+      subtitle={tr('Protect the hours that matter. Calls and messages always come through.')}
     >
       {running && session ? (
         <GlassCard style={styles.hero}>
@@ -112,23 +113,23 @@ export default function DeepPauseSettings() {
             <Text style={[t.numeric, { color: c.textPrimary }]}>
               {formatDuration(Math.round(left / 60_000))}
             </Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>left</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('left')}</Text>
           </ProgressRing>
           <Text style={[t.heading, { color: c.textPrimary }]}>{session.label}</Text>
           {session.unbreakable ? (
-            <Chip label="Unbreakable · you chose this" tone="tint" />
+            <Chip label={tr('Unbreakable · you chose this')} tone="tint" />
           ) : (
-            <PrimaryButton label="End the session" onPress={() => void stop()} />
+            <PrimaryButton label={tr('End the session')} onPress={() => void stop()} />
           )}
         </GlassCard>
       ) : (
         <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>Start a session now</Text>
+          <Text style={[t.label, { color: c.textMuted }]}>{tr('Start a session now')}</Text>
           <View style={styles.pills}>
             {DEEP_PAUSE_DURATIONS_MIN.map((m) => (
               <SelectPill
                 key={m}
-                label={`${m} min`}
+                label={tr('{m} min', { m })}
                 selected={minutes === m}
                 onPress={() => (canFocusFor(m, entitled) || requirePremium('focus') ? setMinutes(m) : undefined)}
               />
@@ -136,18 +137,18 @@ export default function DeepPauseSettings() {
           </View>
           <View style={styles.row}>
             <View style={styles.rowText}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>Unbreakable</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Unbreakable')}</Text>
               <Text style={[t.caption, { color: c.textMuted }]}>
-                A hard block instead of a pause. You cannot end it early.
+                {tr('A hard block instead of a pause. You cannot end it early.')}
               </Text>
             </View>
             <Toggle
               value={unbreakable}
               onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
-              label="Unbreakable"
+              label={tr('Unbreakable')}
             />
           </View>
-          <PrimaryButton label={`Start ${minutes} minutes`} onPress={() => void start()} />
+          <PrimaryButton label={tr('Start {minutes} minutes', { minutes })} onPress={() => void start()} />
         </GlassCard>
       )}
 
@@ -161,8 +162,9 @@ export default function DeepPauseSettings() {
               <View style={styles.rowText}>
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{s.label}</Text>
                 <Text style={[t.caption, { color: c.textMuted }]}>
-                  {String(s.fromHour).padStart(2, '0')}:00–{String(s.toHour).padStart(2, '0')}:00
-                  {s.unbreakable ? ' · unbreakable' : ''}
+                  {s.unbreakable
+                    ? tr('{from}–{to} · unbreakable', { from: `${String(s.fromHour).padStart(2, '0')}:00`, to: `${String(s.toHour).padStart(2, '0')}:00` })
+                    : `${String(s.fromHour).padStart(2, '0')}:00–${String(s.toHour).padStart(2, '0')}:00`}
                 </Text>
               </View>
               <Toggle value={s.enabled} onChange={() => void toggleSchedule(s)} label={s.label} />
@@ -171,8 +173,7 @@ export default function DeepPauseSettings() {
         </GlassCard>
       ) : (
         <Text style={[t.caption, { color: c.textMuted }]}>
-          No schedules yet. Start with a session now; recurring windows (study mornings, sleep) come
-          from the same screen once you have one.
+          {tr('No schedules yet. Start with a session now; recurring windows (study mornings, sleep) come from the same screen once you have one.')}
         </Text>
       )}
     </SettingsScreen>

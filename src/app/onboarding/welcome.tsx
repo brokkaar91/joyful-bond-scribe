@@ -5,25 +5,26 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, Icon, Logo, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 const FEATURES: { icon: IconName; color: 'accent' | 'violet' | 'link'; title: string; body: string }[] = [
   {
     icon: 'shield',
     color: 'accent',
-    title: 'Block apps and websites',
-    body: 'At bedtime, while you work, or whenever you need a break.',
+    get title() { return tr('Block apps and websites'); },
+    get body() { return tr('At bedtime, while you work, or whenever you need a break.'); },
   },
   {
     icon: 'filter',
     color: 'link',
-    title: 'Keep the app, lose the feed',
-    body: 'Messages stay. Reels, Shorts and For You go.',
+    get title() { return tr('Keep the app, lose the feed'); },
+    get body() { return tr('Messages stay. Reels, Shorts and For You go.'); },
   },
   {
     icon: 'bulb',
     color: 'violet',
-    title: 'Think before you ask AI',
-    body: 'One question first: can you do this yourself?',
+    get title() { return tr('Think before you ask AI'); },
+    get body() { return tr('One question first: can you do this yourself?'); },
   },
 ];
 
@@ -51,30 +52,32 @@ export default function Welcome() {
 
         <View
           accessible
-          accessibilityLabel="Example: when you open Instagram at bedtime, ScreenLimit shows a block screen with a Close Instagram button."
+          accessibilityLabel={tr('Example: when you open Instagram at bedtime, ScreenLimit shows a block screen with a Close Instagram button.')}
           style={styles.hero}
         >
           <GlassCard style={[styles.preview, { backgroundColor: 'rgba(17,22,36,0.9)' }]}>
             <View style={styles.previewTop}>
               <Icon name="moon" size={14} color={c.textSecondary} />
-              <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>Bedtime · until 07:00</Text>
+              <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('Bedtime · until 07:00')}</Text>
             </View>
             <View style={styles.previewApp}>
               <AppIcon packageName="com.instagram.android" label="Instagram" size={40} />
-              <Text style={[t.stat, { flex: 1, color: c.textPrimary }]}>Instagram is paused</Text>
+              <Text style={[t.stat, { flex: 1, color: c.textPrimary }]}>{tr('Instagram is paused')}</Text>
             </View>
             <View style={[styles.previewBtn, { backgroundColor: c.accent }]}>
-              <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>Close Instagram</Text>
+              <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Close Instagram')}</Text>
             </View>
           </GlassCard>
           <TextButton
-            label="Try the pause first · 10 seconds"
+            label={tr('Try the pause first · 10 seconds')}
             onPress={() => router.push({ pathname: '/pause/pause', params: { demo: '1' } })}
           />
         </View>
 
         <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
-          Use your phone.{'\n'}Don&apos;t let it use you.
+          {tr('Use your phone.')}
+          {'\n'}
+          {tr('Don’t let it use you.')}
         </Text>
 
         <View style={styles.features}>
@@ -93,10 +96,10 @@ export default function Welcome() {
 
         <View style={styles.spacer} />
 
-        <PrimaryButton label="Get started · 2 minutes" onPress={() => router.push('/onboarding/reaches')} />
+        <PrimaryButton label={tr('Get started · 2 minutes')} onPress={() => router.push('/onboarding/reaches')} />
         <View style={styles.trust}>
           <Icon name="lock" size={16} color={c.textSecondary} />
-          <Text style={[t.caption, { color: c.textSecondary }]}>No account. Everything stays on your phone.</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>
         </View>
       </ScrollView>
     </ScreenBackground>

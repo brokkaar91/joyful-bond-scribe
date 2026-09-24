@@ -2,6 +2,7 @@ import React from 'react';
 import { Tabs } from 'expo-router';
 
 import { TabBar } from '@/components';
+import { tr } from '@/i18n';
 
 /**
  * Today · Blocks · Insights (v2). Settings and Your path are routes in the same
@@ -13,11 +14,11 @@ export default function TabsLayout() {
       tabBar={(props) => <TabBar {...props} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}
     >
-      <Tabs.Screen name="today" options={{ title: 'Today' }} />
-      <Tabs.Screen name="blocks" options={{ title: 'Blocks' }} />
-      <Tabs.Screen name="week" options={{ title: 'Insights' }} />
-      <Tabs.Screen name="more" options={{ title: 'Settings' }} />
-      <Tabs.Screen name="path" options={{ title: 'Your path' }} />
+      <Tabs.Screen name="today" options={{ title: tr('Today') }} />
+      <Tabs.Screen name="blocks" options={{ title: tr('Blocks') }} />
+      <Tabs.Screen name="week" options={{ title: tr('Insights') }} />
+      <Tabs.Screen name="more" options={{ title: tr('Settings') }} />
+      <Tabs.Screen name="path" options={{ title: tr('Your path') }} />
     </Tabs>
   );
 }

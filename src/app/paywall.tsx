@@ -14,19 +14,20 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { dateLocale, tr, trCount } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const INCLUDED: { icon: IconName; text: string }[] = [
-  { icon: 'shield', text: 'Every app, and as many blocks as you need' },
-  { icon: 'lock', text: 'Strict mode: blocks you can’t stop halfway' },
-  { icon: 'filter', text: 'Feed filter: keep the app, lose the feed' },
-  { icon: 'globe', text: 'Block websites, and Think first on AI sites' },
-  { icon: 'bars', text: 'Your full weekly report and all your time back' },
+  { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
+  { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
+  { icon: 'filter', get text() { return tr('Feed filter: keep the app, lose the feed'); } },
+  { icon: 'globe', get text() { return tr('Block websites, and Think first on AI sites'); } },
+  { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 
 function formatDay(date: Date): string {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
 }
 
 /**
@@ -104,7 +105,7 @@ export default function Paywall() {
       return;
     }
     if (!live) {
-      setError('Purchases are not available in this version yet. You can keep using the free version.');
+      setError(tr('Purchases are not available in this version yet. You can keep using the free version.'));
       return;
     }
     setBusy(true);
@@ -135,20 +136,29 @@ export default function Paywall() {
     } else {
       setError(
         available
-          ? 'No earlier purchase was found on this Google account.'
-          : 'Purchases are not available in this version yet.',
+          ? tr('No earlier purchase was found on this Google account.')
+          : tr('Purchases are not available in this version yet.'),
       );
     }
   }
 
-  const ctaLabel = trial ? 'Start my 7-day challenge' : plan?.kind === 'lifetime' ? 'Get Premium for life' : 'Continue with Premium';
+  const ctaLabel = trial
+    ? tr('Start my 7-day challenge')
+    : plan?.kind === 'lifetime'
+      ? tr('Get Premium for life')
+      : tr('Continue with Premium');
   const fine = !plan
     ? ''
     : plan.kind === 'lifetime'
-      ? `${plan.price} once. No subscription, nothing renews.`
+      ? tr('{price} once. No subscription, nothing renews.', { price: plan.price })
       : trial && firstCharge
-        ? `Free until ${formatDay(firstCharge)}, then ${plan.price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.`
-        : `${plan.price} a ${plan.kind === 'monthly' ? 'month' : 'year'}. Renews automatically; cancel anytime in Google Play.`;
+        ? tr(
+            'Free until {date}, then {price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.',
+            { date: formatDay(firstCharge), price: plan.price },
+          )
+        : plan.kind === 'monthly'
+          ? tr('{price} a month. Renews automatically; cancel anytime in Google Play.', { price: plan.price })
+          : tr('{price} a year. Renews automatically; cancel anytime in Google Play.', { price: plan.price });
   const needsDeclaration = student && !declared;
 
   return (
@@ -159,7 +169,7 @@ export default function Paywall() {
         <View style={styles.topBar}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Close"
+            accessibilityLabel={tr('Close')}
             onPress={close}
             hitSlop={8}
             style={[styles.close, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
@@ -169,22 +179,22 @@ export default function Paywall() {
         </View>
 
         <View style={styles.head}>
-          <Text style={[t.label, { color: c.accent }]}>{featureLine ? 'Premium' : 'Your 7-day challenge'}</Text>
+          <Text style={[t.label, { color: c.accent }]}>{featureLine ? tr('Premium') : tr('Your 7-day challenge')}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {featureLine ?? 'Win back your evenings.'}
+            {featureLine ?? tr('Win back your evenings.')}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {mine
-              ? `You spend ${formatDuration(mine.daily)} a day in your chosen apps. At this pace that’s ${formatYears(mine.years)} years of your waking life by 80. Let’s win some back.`
-              : 'Seven days with everything unlocked. At the end you see what you won back, and you decide.'}
+              ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
+              : tr('Seven days with everything unlocked. At the end you see what you won back, and you decide.')}
           </Text>
         </View>
 
         {trial ? (
           <View style={styles.steps}>
-            <Step n="0" on title="Today: everything unlocked" text="Strict mode, Feed filter, websites" />
-            <Step n="5" title="Day 5: we remind you" text="Two days before you pay anything" />
-            <Step n="7" title="Day 7: your result" text={`Then ${plan?.price ?? ''} a year, or stay free`} />
+            <Step n="0" on title={tr('Today: everything unlocked')} text={tr('Strict mode, Feed filter, websites')} />
+            <Step n="5" title={tr('Day 5: we remind you')} text={tr('Two days before you pay anything')} />
+            <Step n="7" title={tr('Day 7: your result')} text={tr('Then {price} a year, or stay free', { price: plan?.price ?? '' })} />
           </View>
         ) : (
           <View style={styles.steps}>
@@ -215,12 +225,12 @@ export default function Paywall() {
               {declared ? <Icon name="check" size={14} color={c.textOnAccent} strokeWidth={3} /> : null}
             </View>
             <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-              I’m a student at an MBO, a university of applied sciences or a university.
+              {tr('I’m a student at an MBO, a university of applied sciences or a university.')}
             </Text>
           </Pressable>
         ) : null}
 
-        <PrimaryButton label={busy ? 'One moment…' : ctaLabel} disabled={busy || needsDeclaration} onPress={() => void start()} />
+        <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsDeclaration} onPress={() => void start()} />
         {fine ? <Text style={[t.caption, styles.center, { color: c.textMuted }]}>{fine}</Text> : null}
         {error ? (
           <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>
@@ -228,20 +238,20 @@ export default function Paywall() {
           </Text>
         ) : null}
 
-        <TextButton label="Continue with the free version" onPress={close} />
+        <TextButton label={tr('Continue with the free version')} onPress={close} />
 
         <View style={styles.links}>
           {STUDENT_PLAN ? (
             <Text accessibilityRole="button" onPress={() => setStudent(!student)} style={[t.caption, styles.link, { color: c.link }]}>
-              {student ? 'Show all plans' : 'Student? See the student price'}
+              {student ? tr('Show all plans') : tr('Student? See the student price')}
             </Text>
           ) : null}
           <Text accessibilityRole="button" onPress={() => void onRestore()} style={[t.caption, styles.link, { color: c.link }]}>
-            Restore purchases
+            {tr('Restore purchases')}
           </Text>
         </View>
         <Text style={[t.caption, styles.center, { fontSize: 12, color: c.textMuted }]}>
-          Payments go through Google Play. Your usage data never leaves your phone.
+          {tr('Payments go through Google Play. Your usage data never leaves your phone.')}
         </Text>
       </ScrollView>
     </ScreenBackground>
@@ -262,19 +272,28 @@ export default function Paywall() {
   }
 
   function PlanRow({ plan: p, selected, onPress }: { plan: Plan; selected: boolean; onPress: () => void }) {
-    const name = { yearly: 'Yearly', monthly: 'Monthly', lifetime: 'Lifetime', student: 'Student, yearly' }[p.kind];
+    const name = {
+      yearly: tr('Yearly'),
+      monthly: tr('Monthly'),
+      lifetime: tr('Lifetime'),
+      student: tr('Student, yearly'),
+    }[p.kind];
     const sub =
       p.kind === 'lifetime'
-        ? 'Launch offer · pay once'
+        ? tr('Launch offer · pay once')
         : p.perMonth
-          ? `${p.perMonth} a month`
-          : 'Cancel anytime';
-    const badge = p.trialDays ? `${p.trialDays} DAYS FREE` : null;
+          ? tr('{price} a month', { price: p.perMonth })
+          : tr('Cancel anytime');
+    const badge = p.trialDays ? trCount(p.trialDays, '{n} DAY FREE', '{n} DAYS FREE') : null;
     return (
       <Pressable
         accessibilityRole="radio"
         accessibilityState={{ selected }}
-        accessibilityLabel={`${name}, ${p.price}${badge ? `, ${p.trialDays} days free` : ''}`}
+        accessibilityLabel={
+          p.trialDays
+            ? trCount(p.trialDays, '{name}, {price}, {n} day free', '{name}, {price}, {n} days free', { name, price: p.price })
+            : `${name}, ${p.price}`
+        }
         onPress={onPress}
         style={[
           styles.plan,

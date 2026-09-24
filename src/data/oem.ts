@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 /**
  * OEM guidance (SPEC.md "Native layer").
  *
@@ -17,37 +19,45 @@ export const OEM_GUIDES: OemGuide[] = [
   {
     match: ['samsung'],
     name: 'Samsung',
-    steps: [
-      'Settings → Battery → Background usage limits',
-      'Make sure ScreenLimit is NOT in "Sleeping apps" or "Deep sleeping apps"',
-      'Settings → Apps → ScreenLimit → Battery → Unrestricted',
-    ],
+    get steps() {
+      return [
+        tr('Settings → Battery → Background usage limits'),
+        tr('Make sure ScreenLimit is NOT in "Sleeping apps" or "Deep sleeping apps"'),
+        tr('Settings → Apps → ScreenLimit → Battery → Unrestricted'),
+      ];
+    },
   },
   {
     match: ['xiaomi', 'redmi', 'poco'],
     name: 'Xiaomi / Redmi / POCO',
-    steps: [
-      'Settings → Apps → Manage apps → ScreenLimit → Autostart: on',
-      'Same screen → Battery saver → No restrictions',
-      'Recent apps → hold ScreenLimit → the padlock, so it is not swiped away',
-    ],
+    get steps() {
+      return [
+        tr('Settings → Apps → Manage apps → ScreenLimit → Autostart: on'),
+        tr('Same screen → Battery saver → No restrictions'),
+        tr('Recent apps → hold ScreenLimit → the padlock, so it is not swiped away'),
+      ];
+    },
   },
   {
     match: ['oppo', 'oneplus', 'realme'],
     name: 'OPPO / OnePlus / realme',
-    steps: [
-      'Settings → Battery → Battery optimisation → ScreenLimit → Don’t optimise',
-      'Settings → Apps → ScreenLimit → Allow auto-launch',
-      'Settings → Battery → More → Sleep standby optimisation: off',
-    ],
+    get steps() {
+      return [
+        tr('Settings → Battery → Battery optimisation → ScreenLimit → Don’t optimise'),
+        tr('Settings → Apps → ScreenLimit → Allow auto-launch'),
+        tr('Settings → Battery → More → Sleep standby optimisation: off'),
+      ];
+    },
   },
   {
     match: ['huawei', 'honor'],
     name: 'Huawei / HONOR',
-    steps: [
-      'Settings → Battery → App launch → ScreenLimit → Manage manually',
-      'Switch on Auto-launch, Secondary launch and Run in background',
-    ],
+    get steps() {
+      return [
+        tr('Settings → Battery → App launch → ScreenLimit → Manage manually'),
+        tr('Switch on Auto-launch, Secondary launch and Run in background'),
+      ];
+    },
   },
 ];
 

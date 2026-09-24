@@ -1,4 +1,7 @@
+import { tr } from '@/i18n';
+
 import { addDays, dayKey, startOfDay } from './day';
+import { weekdayName } from './format';
 import type { DayUsage } from './usage';
 
 /**
@@ -100,8 +103,6 @@ function at(day: Date, hour: number): Date {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0, 0);
 }
 
-const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
 /**
  * The notifications of the week, all local. The reminder before a trial ends
  * says the price and the date plainly: nobody should be surprised by a charge.
@@ -114,29 +115,32 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
     {
       id: 'day1',
       at: at(addDays(start, 1), 20),
-      title: 'Day 1 of your challenge',
-      body: 'How did today go? Your first numbers are in ScreenLimit.',
+      title: tr('Day 1 of your challenge'),
+      body: tr('How did today go? Your first numbers are in ScreenLimit.'),
     },
     {
       id: 'day3',
       at: at(addDays(start, 3), 19),
-      title: 'Halfway there',
-      body: 'Three days in. See how this week compares with the week before.',
+      title: tr('Halfway there'),
+      body: tr('Three days in. See how this week compares with the week before.'),
     },
   ];
   if (c.withTrial) {
     moments.push({
       id: 'reminder',
       at: new Date(c.endsAt - TRIAL_REMINDER_MS),
-      title: 'Your free week ends in 2 days',
-      body: `On ${WEEKDAY[end.getDay()]} Premium continues at ${yearlyPrice} a year. Don’t want that? Cancel in Google Play before then and you pay nothing.`,
+      title: tr('Your free week ends in 2 days'),
+      body: tr(
+        'On {day} Premium continues at {price} a year. Don’t want that? Cancel in Google Play before then and you pay nothing.',
+        { day: weekdayName(end.getDay()), price: yearlyPrice },
+      ),
     });
   }
   moments.push({
     id: 'result',
     at: at(addDays(start, CHALLENGE_DAYS), 10),
-    title: 'Your 7-day challenge is done',
-    body: 'See how much time you won back this week.',
+    title: tr('Your 7-day challenge is done'),
+    body: tr('See how much time you won back this week.'),
   });
   return moments.filter((m) => m.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
 }

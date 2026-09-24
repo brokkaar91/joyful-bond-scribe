@@ -99,7 +99,7 @@ describe('buildWeeklyReport', () => {
 
   it('reports the top need once there is enough of it', () => {
     const needs = r_needs();
-    expect(needs.headline).toContain('tired');
+    expect(needs.headline).toContain('Tired');
     expect(needs.insufficientData).toBeUndefined();
   });
 
@@ -119,7 +119,7 @@ describe('buildWeeklyReport', () => {
       { id: 'factFirst', alpha: 1, beta: 1 },
     ];
     const lab = buildWeeklyReport(input({ labArms: arms })).sections.find((s) => s.id === 'lab')!;
-    expect(lab.headline).toContain('dark8');
+    expect(lab.headline).toContain('Dark 8');
     expect(lab.insufficientData).toBeUndefined();
   });
 

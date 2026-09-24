@@ -6,6 +6,7 @@ import { Icon, OnboardingStep } from '@/components';
 import { REACHES } from '@/data/goals';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** O2 — What do you want back? (v2). Multi-select, nothing is required. */
 export default function Reaches() {
@@ -20,8 +21,8 @@ export default function Reaches() {
   return (
     <OnboardingStep
       step={1}
-      title="What do you want back from your phone?"
-      subtitle="Pick as many as you like. Your blocks and nudges are built around them."
+      title={tr('What do you want back from your phone?')}
+      subtitle={tr('Pick as many as you like. Your blocks and nudges are built around them.')}
       onContinue={() => {
         void setReaches(selected);
         router.push('/onboarding/goals');

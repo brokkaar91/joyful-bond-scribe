@@ -7,6 +7,7 @@ import { AppIcon, FactCard, PrimaryButton, ScreenBackground } from '@/components
 import { leavePause } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 type Choice = 'try' | 'write' | 'open';
 
@@ -49,11 +50,15 @@ export default function ThinkFirstScreen() {
   }
 
   const options: { id: Choice; label: string; sub: string }[] = [
-    { id: 'try', label: 'Try it myself for 2 minutes', sub: 'A short timer, then decide' },
-    { id: 'write', label: 'Write my first idea, then ask', sub: 'Bring your own thinking to the chat' },
-    { id: 'open', label: `I already tried — open ${app}`, sub: 'No judgement. It opens right away' },
+    { id: 'try', label: tr('Try it myself for 2 minutes'), sub: tr('A short timer, then decide') },
+    { id: 'write', label: tr('Write my first idea, then ask'), sub: tr('Bring your own thinking to the chat') },
+    { id: 'open', label: tr('I already tried — open {app}', { app }), sub: tr('No judgement. It opens right away') },
   ];
-  const cta = { try: 'Start 2 minutes', write: `Now open ${app}`, open: `Open ${app}` }[choice];
+  const cta = {
+    try: tr('Start 2 minutes'),
+    write: tr('Now open {app}', { app }),
+    open: tr('Open {app}', { app }),
+  }[choice];
 
   return (
     <ScreenBackground>
@@ -67,15 +72,15 @@ export default function ThinkFirstScreen() {
         <View style={styles.top}>
           {active ? <AppIcon packageName={active.packageName} label={app} size={32} site={active.site !== null} /> : null}
           <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-            Opening {app} · Think first
+            {tr('Opening {app} · Think first', { app })}
           </Text>
         </View>
 
         <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
-          Can you do this without AI?
+          {tr('Can you do this without AI?')}
         </Text>
         <Text style={[t.body, { color: '#C9D0E0' }]}>
-          Your own first try is what you remember later. {app} is still there after.
+          {tr('Your own first try is what you remember later. {app} is still there after.', { app })}
         </Text>
 
         <View accessibilityRole="radiogroup" style={styles.options}>
@@ -86,7 +91,7 @@ export default function ThinkFirstScreen() {
                 key={o.id}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: on }}
-                accessibilityLabel={`${o.label}. ${o.sub}`}
+                accessibilityLabel={tr('{label}. {sub}', { label: o.label, sub: o.sub })}
                 onPress={() => setChoice(o.id)}
                 style={[
                   styles.option,
@@ -111,26 +116,26 @@ export default function ThinkFirstScreen() {
         {choice === 'write' ? (
           <View style={styles.idea}>
             <Text nativeID="idea" style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-              My first idea
+              {tr('My first idea')}
             </Text>
             <TextInput
               accessibilityLabelledBy="idea"
               value={idea}
               onChangeText={setIdea}
               multiline
-              placeholder="What do I already know or think?"
+              placeholder={tr('What do I already know or think?')}
               placeholderTextColor={c.textMuted}
               style={[t.body, styles.input, { color: c.textPrimary, borderColor: c.glassBorder, backgroundColor: c.glass }]}
             />
             <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>
-              Stays on your phone, and is gone when you leave. We don’t send it to {app}.
+              {tr('Stays on your phone, and is gone when you leave. We don’t send it to {app}.', { app })}
             </Text>
           </View>
         ) : null}
 
         <PrimaryButton label={cta} onPress={() => void go()} />
         <Pressable accessibilityRole="button" onPress={() => void closeApp()} style={styles.close}>
-          <Text style={[t.button, { color: c.textSecondary }]}>Not now — close {app}</Text>
+          <Text style={[t.button, { color: c.textSecondary }]}>{tr('Not now — close {app}', { app })}</Text>
         </Pressable>
 
         {active?.fact ? <FactCard fact={active.fact} compact /> : null}

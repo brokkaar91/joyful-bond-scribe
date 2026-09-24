@@ -5,6 +5,7 @@ import { getSetting, setSetting } from '@/db/repositories';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
 import { moduleAllowed } from '@/lib/premium';
+import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
 
 /**
@@ -38,6 +39,8 @@ export type SettingsState = {
   nudges: NudgeSettings;
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
+  /** The app's language: the phone's, or one picked in Settings. */
+  language: LanguageChoice;
   startedAt: number;
   baseline: Baseline | null;
 
@@ -51,6 +54,7 @@ export type SettingsState = {
   setNudges: (patch: Partial<NudgeSettings>) => Promise<void>;
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
+  setLanguage: (choice: LanguageChoice) => Promise<void>;
   completeOnboarding: () => Promise<void>;
   /**
    * True when the build flag and the user's toggle allow this module, and
@@ -58,6 +62,15 @@ export type SettingsState = {
    */
   isModuleOn: (key: ModuleKey) => boolean;
 };
+
+let relaunchTarget: string | null = null;
+
+/** Where to land after the screens were rebuilt for a new language, once. */
+export function takeRelaunchTarget(): string | null {
+  const target = relaunchTarget;
+  relaunchTarget = null;
+  return target;
+}
 
 export const useSettings = create<SettingsState>((set, get) => ({
   loaded: false,
@@ -70,11 +83,12 @@ export const useSettings = create<SettingsState>((set, get) => ({
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
   nightModeEnabled: true,
   hapticsEnabled: true,
+  language: 'system',
   startedAt: Date.now(),
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline] =
+    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -87,7 +101,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
+        getSetting<LanguageChoice>('language', 'system'),
       ]);
+    // Before anything renders, so every screen starts in the right language.
+    applyLanguage(language);
 
     // A module added in a later release must default sensibly, not undefined.
     const merged = { ...MODULE_DEFAULTS, ...modules };
@@ -102,6 +119,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
       nightModeEnabled: night,
       hapticsEnabled: haptics,
+      language,
       startedAt,
       baseline,
     });
@@ -156,6 +174,15 @@ export const useSettings = create<SettingsState>((set, get) => ({
   async setHaptics(on) {
     set({ hapticsEnabled: on });
     await setSetting('hapticsEnabled', on);
+  },
+
+  async setLanguage(choice) {
+    applyLanguage(choice);
+    // The screens are rebuilt in the new language (see app/_layout.tsx); this
+    // brings the person back to Settings, where they made the change.
+    relaunchTarget = '/more';
+    set({ language: choice });
+    await setSetting('language', choice);
   },
 
   async completeOnboarding() {

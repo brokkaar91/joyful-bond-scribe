@@ -9,6 +9,7 @@ import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 type Period = 'week' | 'month' | 'all';
 
@@ -59,23 +60,23 @@ export default function TimeBack() {
 
   if (needsUsage) {
     return (
-      <SettingsScreen backLabel="Today" title="Time back">
-        <UsageAccessNotice what="the time you won back" />
+      <SettingsScreen backLabel={tr('Today')} title={tr('Time back')}>
+        <UsageAccessNotice what={tr('the time you won back')} />
       </SettingsScreen>
     );
   }
 
   return (
     <SettingsScreen
-      backLabel="Today"
-      title="Time back"
-      subtitle="The apps you chose, compared with the week before you started."
+      backLabel={tr('Today')}
+      title={tr('Time back')}
+      subtitle={tr('The apps you chose, compared with the week before you started.')}
     >
       <Segmented
         options={[
-          { value: 'week' as Period, label: 'Week' },
-          { value: 'month' as Period, label: 'Month' },
-          { value: 'all' as Period, label: 'Since start' },
+          { value: 'week' as Period, label: tr('Week') },
+          { value: 'month' as Period, label: tr('Month') },
+          { value: 'all' as Period, label: tr('Since start') },
         ]}
         value={period}
         onChange={setPeriod}
@@ -83,19 +84,16 @@ export default function TimeBack() {
 
       {!baseline || baseline.daysMeasured === 0 ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>No “before” to compare with</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No “before” to compare with')}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            When you set up ScreenLimit there was no screen-time history on this phone to measure,
-            so there is no honest baseline. Grant usage access and your chosen apps will be
-            compared from here on.
+            {tr('When you set up ScreenLimit there was no screen-time history on this phone to measure, so there is no honest baseline. Grant usage access and your chosen apps will be compared from here on.')}
           </Text>
         </GlassCard>
       ) : !result || result.days === 0 ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>Measuring your first full day</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Measuring your first full day')}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            Before ScreenLimit, the apps you chose took {formatDuration(baselineDaily)} a day. From
-            tomorrow, this page shows how far under that you stay.
+            {tr('Before ScreenLimit, the apps you chose took {baselineDaily} a day. From tomorrow, this page shows how far under that you stay.', { baselineDaily: formatDuration(baselineDaily) })}
           </Text>
         </GlassCard>
       ) : (
@@ -104,33 +102,38 @@ export default function TimeBack() {
             <Text style={[t.display, { color: c.textPrimary }]}>{formatDuration(result.total)}</Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {result.total > 0
-                ? `back over ${result.days} full ${result.days === 1 ? 'day' : 'days'} — about ${result.perDay} minutes a day`
-                : `level with your "before" over ${result.days} full ${result.days === 1 ? 'day' : 'days'}`}
+                ? trCount(
+                    result.days,
+                    'back over {n} full day — about {perDay} minutes a day',
+                    'back over {n} full days — about {perDay} minutes a day',
+                    { perDay: result.perDay },
+                  )
+                : trCount(result.days, 'level with your “before” over {n} full day', 'level with your “before” over {n} full days')}
             </Text>
           </GlassCard>
 
           {result.perDay > 0 ? (
             <GlassCard style={styles.card}>
-              <Text style={[t.label, { color: c.textMuted }]}>At this pace</Text>
-              <Text style={[t.display, { color: c.textPrimary }]}>{formatYears(years)} years</Text>
+              <Text style={[t.label, { color: c.textMuted }]}>{tr('At this pace')}</Text>
+              <Text style={[t.display, { color: c.textPrimary }]}>{tr('{years} years', { years: formatYears(years) })}</Text>
               <Text style={[t.caption, { color: c.textSecondary }]}>
-                of waking life back by age 80
+                {tr('of waking life back by age 80')}
               </Text>
             </GlassCard>
           ) : null}
 
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>Before and now</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('Before and now')}</Text>
             <View style={styles.row}>
-              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Before ScreenLimit</Text>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('Before ScreenLimit')}</Text>
               <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
-                {formatDuration(baselineDaily)} a day
+                {tr('{time} a day', { time: formatDuration(baselineDaily) })}
               </Text>
             </View>
             <View style={styles.row}>
-              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>Now</Text>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('Now')}</Text>
               <Text style={[t.bodyMedium, { color: c.accent }]}>
-                {formatDuration(result.current)} a day
+                {tr('{time} a day', { time: formatDuration(result.current) })}
               </Text>
             </View>
           </GlassCard>
@@ -138,9 +141,7 @@ export default function TimeBack() {
       )}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        Measured by your phone for the apps you chose; a day above your “before” counts as zero,
-        not as a loss. The projection assumes 16 waking hours a day and your age range. Nothing is
-        sent anywhere.
+        {tr('Measured by your phone for the apps you chose; a day above your “before” counts as zero, not as a loss. The projection assumes 16 waking hours a day and your age range. Nothing is sent anywhere.')}
       </Text>
     </SettingsScreen>
   );

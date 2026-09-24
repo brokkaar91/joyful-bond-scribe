@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
-import type { NeedKey } from '@/data/goals';
+import { miniLabel, type NeedKey } from '@/data/goals';
 import { getSetting, listGoals } from '@/db/repositories';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
@@ -12,6 +12,7 @@ import { leavePause } from '@/services/foregroundWatcher';
 import { scheduleIntentionCheck } from '@/services/notifications';
 import { usePause, type ActivePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 type Need = 'msg' | 'look' | 'scroll';
 
@@ -19,9 +20,9 @@ type Need = 'msg' | 'look' | 'scroll';
 const NEED_KEY: Record<Need, NeedKey> = { msg: 'connection', look: 'specific', scroll: 'bored' };
 
 const NEEDS: { id: Need; label: string; icon: IconName }[] = [
-  { id: 'msg', label: 'Reply to a message', icon: 'msg' },
-  { id: 'look', label: 'Look something up', icon: 'search' },
-  { id: 'scroll', label: 'Just scrolling', icon: 'wave' },
+  { id: 'msg', get label() { return tr('Reply to a message'); }, icon: 'msg' },
+  { id: 'look', get label() { return tr('Look something up'); }, icon: 'search' },
+  { id: 'scroll', get label() { return tr('Just scrolling'); }, icon: 'wave' },
 ];
 
 const MINUTES = [5, 10, 15];
@@ -127,47 +128,51 @@ export default function BlockScreen() {
   const title =
     need === 'scroll'
       ? isNight
-        ? 'Tomorrow-you says thanks.'
+        ? tr('Tomorrow-you says thanks.')
         : block
-          ? `That’s what ${block.label} is for.`
-          : 'Worth a second look.'
+          ? tr('That’s what {block} is for.', { block: block.label })
+          : tr('Worth a second look.')
       : block
-        ? `${app} is paused`
-        : `${app} can wait a moment`;
+        ? tr('{app} is paused', { app })
+        : tr('{app} can wait a moment', { app });
 
   const body =
     need === 'scroll'
       ? block
-        ? `You set ${block.label} yourself, for days like the one you want.`
-        : 'Scrolling is fine when you choose it. Is this one of those times?'
+        ? tr('You set {block} yourself, for days like the one you want.', { block: block.label })
+        : tr('Scrolling is fine when you choose it. Is this one of those times?')
       : block
-        ? `${block.label} runs until ${until}. Messages and calls still reach you.`
+        ? tr('{block} runs until {until}. Messages and calls still reach you.', { block: block.label, until })
         : active.overBudget
-          ? 'Your daily limit is used up. You can still open it — it’s your call.'
-          : `You chose to take a moment before opening ${app}.`;
+          ? tr('Your daily limit is used up. You can still open it — it’s your call.')
+          : tr('You chose to take a moment before opening {app}.', { app });
 
   const openCopy: Record<Need, { title: string; button: string; note: string }> = {
     msg: {
-      title: 'Straight to your messages',
-      button: `open for ${minutes} min`,
+      title: tr('Straight to your messages'),
+      button: tr('open for {minutes} min', { minutes }),
       note: feedHidden
-        ? 'The feed stays hidden. When the time is up, we check in.'
-        : 'When the time is up, we check in.',
+        ? tr('The feed stays hidden. When the time is up, we check in.')
+        : tr('When the time is up, we check in.'),
     },
     look: {
-      title: 'Open for a quick look',
-      button: `open for ${minutes} min`,
-      note: 'When the time is up, we check in.',
+      title: tr('Open for a quick look'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
     },
     scroll: {
-      title: block ? 'Still want to open it?' : 'Open with a limit',
-      button: `open anyway for ${minutes} min`,
-      note: block ? `Still your call. It shows as a skipped ${block.label} in your week.` : 'When the time is up, we check in.',
+      title: block ? tr('Still want to open it?') : tr('Open with a limit'),
+      button: tr('open anyway for {minutes} min', { minutes }),
+      note: block
+        ? tr('Still your call. It shows as a skipped {block} in your week.', { block: block.label })
+        : tr('When the time is up, we check in.'),
     },
   };
 
   const holdSeconds = 3 * Math.max(1, active.shape.loops);
-  const tryLabel = `${ordinal(active.openCountToday)} try ${isNight ? 'tonight' : 'today'}`;
+  const tryLabel = isNight
+    ? tr('{nth} try tonight', { nth: ordinal(active.openCountToday) })
+    : tr('{nth} try today', { nth: ordinal(active.openCountToday) });
 
   return (
     <ScreenBackground>
@@ -181,7 +186,7 @@ export default function BlockScreen() {
           <View style={styles.reason}>
             <Icon name={block ? (isNight ? 'moon' : 'shield') : 'shield'} size={16} color={c.textSecondary} />
             <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-              {block ? `${block.label} · until ${until}` : demo ? 'ScreenLimit · preview' : 'ScreenLimit'}
+              {block ? tr('{label} · until {until}', { label: block.label, until }) : demo ? tr('ScreenLimit · preview') : 'ScreenLimit'}
             </Text>
           </View>
           {active.openCountToday > 1 ? (
@@ -200,7 +205,7 @@ export default function BlockScreen() {
           {instead && need !== 'msg' && need !== 'look' ? (
             <View style={[styles.instead, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
               <Icon name="bulb" size={18} color={c.accent} />
-              <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>Instead: {instead}</Text>
+              <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Instead: {instead}', { instead: miniLabel(instead) })}</Text>
             </View>
           ) : null}
         </View>
@@ -210,19 +215,19 @@ export default function BlockScreen() {
         {demoResult ? (
           <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
-              That’s the pause.
+              {tr('That’s the pause.')}
             </Text>
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
               {demoResult.kind === 'closed'
-                ? 'In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.'
-                : `In real life, Instagram now opens for ${demoResult.minutes} minutes, and ScreenLimit checks in when the time is up.`}
+                ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
+                : tr('In real life, Instagram now opens for {minutes} minutes, and ScreenLimit checks in when the time is up.', { minutes: demoResult.minutes })}
             </Text>
-            <PrimaryButton label="Set it up for my apps" onPress={() => router.back()} />
+            <PrimaryButton label={tr('Set it up for my apps')} onPress={() => router.back()} />
           </GlassCard>
         ) : need === null ? (
           <GlassCard style={styles.card}>
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
-              What do you need it for?
+              {tr('What do you need it for?')}
             </Text>
             {NEEDS.map((n) => (
               <Pressable
@@ -248,14 +253,14 @@ export default function BlockScreen() {
               </Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Change what you need"
+                accessibilityLabel={tr('Change what you need')}
                 onPress={() => setNeed(null)}
                 style={styles.change}
               >
-                <Text style={[t.button, { fontSize: 14, color: c.link }]}>Change</Text>
+                <Text style={[t.button, { fontSize: 14, color: c.link }]}>{tr('Change')}</Text>
               </Pressable>
             </View>
-            <View accessibilityRole="radiogroup" accessibilityLabel="How long" style={styles.mins}>
+            <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
               {MINUTES.map((m) => {
                 const on = m === minutes;
                 return (
@@ -263,20 +268,20 @@ export default function BlockScreen() {
                     key={m}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: on }}
-                    accessibilityLabel={`${m} minutes`}
+                    accessibilityLabel={tr('{m} minutes', { m })}
                     onPress={() => setMinutes(m)}
                     style={[
                       styles.min,
                       { backgroundColor: on ? c.textPrimary : 'transparent', borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)' },
                     ]}
                   >
-                    <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{m} min</Text>
+                    <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{tr('{m} min', { m })}</Text>
                   </Pressable>
                 );
               })}
             </View>
             <HoldButton
-              label={`Hold ${holdSeconds} s · ${openCopy[need].button}`}
+              label={tr('Hold {holdSeconds} s · {button}', { holdSeconds, button: openCopy[need].button })}
               seconds={holdSeconds}
               onConfirm={() => void open()}
             />
@@ -284,7 +289,7 @@ export default function BlockScreen() {
           </GlassCard>
         )}
 
-        {demoResult ? null : <PrimaryButton label={`Close ${app}`} onPress={() => void closeApp()} />}
+        {demoResult ? null : <PrimaryButton label={tr('Close {app}', { app })} onPress={() => void closeApp()} />}
       </ScrollView>
     </ScreenBackground>
   );

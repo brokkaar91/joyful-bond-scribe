@@ -39,6 +39,8 @@ export default function RootLayout() {
   const refreshUsage = useUsage((s) => s.refresh);
   const refreshPermissions = usePermissions((s) => s.refresh);
   const watchPermissions = usePermissions((s) => s.watch);
+  // Every text is looked up while rendering, so a new language rebuilds the screens.
+  const language = useSettings((s) => s.language);
 
   useEffect(() => {
     let cancelled = false;
@@ -100,6 +102,7 @@ export default function RootLayout() {
             and a cold start can land on any of them (a pause, a notification). */}
         {ready ? (
           <Stack
+            key={language}
             screenOptions={{
               headerShown: false,
               animation: 'fade',

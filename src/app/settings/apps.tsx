@@ -10,6 +10,7 @@ import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Settings → Apps: which apps get a pause, and which get Think first. */
 export default function AppsSettings() {
@@ -32,16 +33,16 @@ export default function AppsSettings() {
   useEffect(() => () => void syncNativeWatchLists(), []);
 
   const groups: { label: string; category: 'scroll' | 'ai' }[] = [
-    { label: 'Pause before these', category: 'scroll' },
-    { label: 'Think first before these', category: 'ai' },
+    { label: tr('Pause before these'), category: 'scroll' },
+    { label: tr('Think first before these'), category: 'ai' },
   ];
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Your apps"
-      subtitle="Tap an app to switch its pause on or off."
-      saveLabel="Done"
+      backLabel={tr('Settings')}
+      title={tr('Your apps')}
+      subtitle={tr('Tap an app to switch its pause on or off.')}
+      saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
@@ -55,7 +56,14 @@ export default function AppsSettings() {
             <Text style={[t.label, { color: c.textMuted }]}>{group.label}</Text>
             {group.category === 'scroll' && !entitled ? (
               <Text style={[t.caption, { color: c.textSecondary }]}>
-                {`Free: ${FREE_LIMITS.scrollApps} apps${left > 0 ? `, ${left} left` : ''}. With Premium, every app. Apps marked “Resting” wait for Premium.`}
+                {left > 0
+                  ? tr('Free: {max} apps, {left} left. With Premium, every app. Apps marked “Resting” wait for Premium.', {
+                      max: FREE_LIMITS.scrollApps,
+                      left,
+                    })
+                  : tr('Free: {max} apps. With Premium, every app. Apps marked “Resting” wait for Premium.', {
+                      max: FREE_LIMITS.scrollApps,
+                    })}
               </Text>
             ) : null}
             <GlassCard padded={false}>
@@ -76,14 +84,14 @@ export default function AppsSettings() {
                     <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
                     {needsUsage ? null : (
                       <Text style={[t.caption, { color: c.textMuted }]}>
-                        {formatMinutes(usage.today.perPackage[app.package] ?? 0)} today
+                        {tr('{time} today', { time: formatMinutes(usage.today.perPackage[app.package] ?? 0) })}
                       </Text>
                     )}
                   </View>
                   {app.selected && !paused.has(app.package) ? (
-                    <Chip label="Resting" tone="warning" />
+                    <Chip label={tr('Resting')} tone="warning" />
                   ) : (
-                    <Chip label={app.selected ? 'On' : 'Off'} tone={app.selected ? 'tint' : 'neutral'} />
+                    <Chip label={app.selected ? tr('On') : tr('Off')} tone={app.selected ? 'tint' : 'neutral'} />
                   )}
                 </Pressable>
               ))}
@@ -93,7 +101,7 @@ export default function AppsSettings() {
       })}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        Messages, calls, maps and banking are never paused, whatever you pick here.
+        {tr('Messages, calls, maps and banking are never paused, whatever you pick here.')}
       </Text>
     </SettingsScreen>
   );

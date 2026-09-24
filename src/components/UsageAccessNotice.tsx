@@ -7,6 +7,7 @@ import { space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
 import GlassCard from './GlassCard';
 import Icon from './Icon';
+import { tr } from '@/i18n';
 
 /**
  * True when screen-time numbers cannot be real: the phone has not granted
@@ -20,19 +21,18 @@ export function useNeedsUsageAccess(): boolean {
  * Every screen-time number comes from Android's own usage log, which needs
  * usage access first. Without it we say so, instead of showing 0 minutes.
  */
-export default function UsageAccessNotice({ what = 'your screen time' }: { what?: string }) {
+export default function UsageAccessNotice({ what = tr('your screen time') }: { what?: string }) {
   const { c, t } = useTheme();
   return (
     <GlassCard style={styles.card}>
       <View style={styles.row}>
         <Icon name="bars" size={22} color={c.link} />
-        <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>Allow usage access to see {what}</Text>
+        <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Allow usage access to see {what}', { what })}</Text>
       </View>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-        ScreenLimit reads Android’s own screen-time log on this phone. Without that permission there
-        is nothing real to show, so we show nothing rather than guess.
+        {tr('ScreenLimit reads Android’s own screen-time log on this phone. Without that permission there is nothing real to show, so we show nothing rather than guess.')}
       </Text>
-      <PrimaryButton label="Allow usage access" onPress={() => void PauseLoopNative.openUsageAccessSettings()} />
+      <PrimaryButton label={tr('Allow usage access')} onPress={() => void PauseLoopNative.openUsageAccessSettings()} />
     </GlassCard>
   );
 }

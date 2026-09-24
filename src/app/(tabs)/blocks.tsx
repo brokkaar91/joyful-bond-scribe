@@ -22,7 +22,7 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
-import { formatClock } from '@/lib/format';
+import { formatClock, weekdayLetter } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { activeSchedules, canAddSchedule } from '@/lib/premium';
@@ -30,30 +30,25 @@ import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr, trCount } from '@/i18n';
 
 type Tab = 'schedules' | 'apps' | 'websites';
 
 /** Monday first; values are Date#getDay(). */
-const WEEK = [
-  { day: 1, short: 'M' },
-  { day: 2, short: 'T' },
-  { day: 3, short: 'W' },
-  { day: 4, short: 'T' },
-  { day: 5, short: 'F' },
-  { day: 6, short: 'S' },
-  { day: 0, short: 'S' },
-];
+const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
+
 
 /** Colours for the day bar, one per schedule in turn. */
 const SEGMENT_COLORS = ['rgba(52,211,153,0.55)', 'rgba(125,211,252,0.5)', 'rgba(168,85,247,0.5)'];
 
-const SURFACE_NAMES: Record<string, string> = {
-  reels: 'Reels',
-  shorts: 'Shorts',
-  explore: 'Explore',
-  'for-you': 'For You',
-  'home-feed': 'the feed',
-};
+const surfaceName = (key: string): string =>
+  ({
+    reels: 'Reels',
+    shorts: 'Shorts',
+    explore: tr('Explore'),
+    'for-you': tr('For You'),
+    'home-feed': tr('the feed'),
+  })[key] ?? key;
 
 /**
  * Blocks (v2): schedules, apps and websites in one place, where they used to
@@ -99,30 +94,30 @@ export default function Blocks() {
   const inSchedule = new Set(schedules.filter((s) => s.enabled).flatMap((s) => s.packages));
 
   function modeFor(pkg: string, category: string): { text: string; color: string } {
-    if (category === 'ai') return { text: 'Think first', color: '#D8B4FE' };
+    if (category === 'ai') return { text: tr('Think first'), color: '#D8B4FE' };
     const hidden = Object.entries(feed)
       .filter(([k, on]) => on && k.startsWith(`${pkg}:`))
-      .map(([k]) => SURFACE_NAMES[k.slice(pkg.length + 1)] ?? k.slice(pkg.length + 1));
+      .map(([k]) => surfaceName(k.slice(pkg.length + 1)));
     if (hidden.length > 0 && settings.isModuleOn('feed')) {
-      return { text: `Feed filter · ${hidden.join(', ')} hidden`, color: c.accent };
+      return { text: tr('Feed filter · {surfaces} hidden', { surfaces: hidden.join(', ') }), color: c.accent };
     }
-    if (inSchedule.has(pkg)) return { text: 'Blocked in your schedules', color: c.link };
-    return { text: 'A moment before it opens', color: c.textSecondary };
+    if (inSchedule.has(pkg)) return { text: tr('Blocked in your schedules'), color: c.link };
+    return { text: tr('A moment before it opens'), color: c.textSecondary };
   }
 
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.base }]}>
         <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-          Blocks
+          {tr('Blocks')}
         </Text>
         <Segmented<Tab>
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'schedules', label: 'Schedules' },
-            { value: 'apps', label: 'Apps' },
-            { value: 'websites', label: 'Websites' },
+            { value: 'schedules', label: tr('Schedules') },
+            { value: 'apps', label: tr('Apps') },
+            { value: 'websites', label: tr('Websites') },
           ]}
         />
       </View>
@@ -137,17 +132,25 @@ export default function Blocks() {
           <>
             <GlassCard style={styles.card}>
               <View style={styles.between}>
-                <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>Today at a glance</Text>
-                <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>now {formatClock(now)}</Text>
+                <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{tr('Today at a glance')}</Text>
+                <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>{tr('now {now}', { now: formatClock(now) })}</Text>
               </View>
               <View
                 accessible
                 accessibilityLabel={
                   segments.length === 0
-                    ? 'Nothing is blocked today'
-                    : `Blocked today: ${segments
-                        .map((s) => `${schedules.find((x) => x.id === s.id)?.label}, ${hh(s.from)} to ${hh(s.to)}`)
-                        .join('; ')}`
+                    ? tr('Nothing is blocked today')
+                    : tr('Blocked today: {blocks}', {
+                        blocks: segments
+                          .map((s) =>
+                            tr('{label}, {from} to {to}', {
+                              label: schedules.find((x) => x.id === s.id)?.label,
+                              from: hh(s.from),
+                              to: hh(s.to),
+                            }),
+                          )
+                          .join('; '),
+                      })
                 }
                 style={[styles.bar, { backgroundColor: 'rgba(255,255,255,0.06)' }]}
               >
@@ -178,7 +181,7 @@ export default function Blocks() {
                   <View style={styles.row}>
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={`Edit ${s.label}`}
+                      accessibilityLabel={tr('Edit {label}', { label: s.label })}
                       onPress={() => router.push({ pathname: '/settings/block-editor', params: { id: s.id } })}
                       style={[styles.row, { flex: 1 }]}
                     >
@@ -189,31 +192,32 @@ export default function Blocks() {
                         <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
                         <Text style={[t.caption, { color: c.textSecondary }]}>
                           {resting
-                            ? `${hh(s.fromHour)} – ${hh(s.toHour)} · resting, needs Premium`
+                            ? tr('{fromHour} – {toHour} · resting, needs Premium', { fromHour: hh(s.fromHour), toHour: hh(s.toHour) })
                             : s.enabled
                               ? scheduleStatus(`${hh(s.fromHour)} – ${hh(s.toHour)}`, win, now)
-                              : `${hh(s.fromHour)} – ${hh(s.toHour)} · Off`}
+                              : tr('{fromHour} – {toHour} · Off', { fromHour: hh(s.fromHour), toHour: hh(s.toHour) })}
                         </Text>
                       </View>
                     </Pressable>
                     <Toggle value={s.enabled} onChange={() => void toggle(s)} label={s.label} />
                   </View>
                   <View style={styles.row}>
-                    <View style={styles.dayRow} accessible accessibilityLabel={`${s.days.length} days a week`}>
+                    <View style={styles.dayRow} accessible accessibilityLabel={trCount(s.days.length, '{n} day a week', '{n} days a week')}>
                       {WEEK.map((d, i) => {
                         const on = s.days.includes(d.day);
                         return (
                           <View key={i} style={[styles.dayDot, { backgroundColor: on ? c.accent : 'rgba(255,255,255,0.08)' }]}>
                             <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary }]}>
-                              {d.short}
+                              {weekdayLetter(d.day)}
                             </Text>
                           </View>
                         );
                       })}
                     </View>
                     <Text style={[t.caption, { marginLeft: 'auto', color: c.textSecondary }]}>
-                      {s.packages.length} {s.packages.length === 1 ? 'app' : 'apps'}
-                      {s.unbreakable ? ' · strict' : ''}
+                      {s.unbreakable
+                        ? trCount(s.packages.length, '{n} app · strict', '{n} apps · strict')
+                        : trCount(s.packages.length, '{n} app', '{n} apps')}
                     </Text>
                   </View>
                 </GlassCard>
@@ -230,23 +234,23 @@ export default function Blocks() {
               style={[styles.newBlock, { borderColor: 'rgba(255,255,255,0.25)' }]}
             >
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
-              <Text style={[t.button, { color: c.textPrimary }]}>New block</Text>
+              <Text style={[t.button, { color: c.textPrimary }]}>{tr('New block')}</Text>
             </Pressable>
 
             <View style={{ gap: space.sm }}>
-              <Text style={[t.label, { color: c.textSecondary }]}>Or start from</Text>
+              <Text style={[t.label, { color: c.textSecondary }]}>{tr('Or start from')}</Text>
               <View style={styles.templates}>
                 {(
                   [
-                    { key: 'study', label: 'Study', icon: 'book' },
-                    { key: 'sleep', label: 'Sleep', icon: 'moon' },
-                    { key: 'work', label: 'Deep work', icon: 'cal' },
+                    { key: 'study', label: tr('Study'), icon: 'book' },
+                    { key: 'sleep', label: tr('Sleep'), icon: 'moon' },
+                    { key: 'work', label: tr('Deep work'), icon: 'cal' },
                   ] as const
                 ).map((tpl) => (
                   <Pressable
                     key={tpl.key}
                     accessibilityRole="button"
-                    accessibilityLabel={`New block from template: ${tpl.label}`}
+                    accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
                     onPress={() => {
                       if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
                         router.push({ pathname: '/settings/block-editor', params: { template: tpl.key } });
@@ -266,11 +270,11 @@ export default function Blocks() {
         {tab === 'apps' ? (
           <>
             <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-              Every app you chose, and what happens when you open it.
+              {tr('Every app you chose, and what happens when you open it.')}
             </Text>
             {chosen.length === 0 ? (
               <GlassCard>
-                <Text style={[t.heading, { color: c.textPrimary }]}>No apps chosen yet</Text>
+                <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No apps chosen yet')}</Text>
               </GlassCard>
             ) : (
               chosen.map((a) => {
@@ -279,7 +283,7 @@ export default function Blocks() {
                   <Pressable
                     key={a.package}
                     accessibilityRole="button"
-                    accessibilityLabel={`${a.label}: ${mode.text}`}
+                    accessibilityLabel={tr('{label}: {text}', { label: a.label, text: mode.text })}
                     onPress={() => router.push('/settings/apps')}
                   >
                     <GlassCard style={[styles.row, styles.appCard]}>
@@ -300,14 +304,14 @@ export default function Blocks() {
               style={[styles.newBlock, { borderColor: 'rgba(255,255,255,0.25)' }]}
             >
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
-              <Text style={[t.button, { color: c.textPrimary }]}>Choose apps</Text>
+              <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
             </Pressable>
             <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
               <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
                 <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[t.heading, { color: c.textPrimary }]}>Feed filter</Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>Keep the app, lose the endless feed</Text>
+                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
                 </View>
                 <Icon name="chev" size={18} color={c.textSecondary} />
               </GlassCard>
@@ -348,7 +352,7 @@ function WebsitesPanel() {
     if (!requirePremium('websites')) return;
     const site = normalizeSite(input);
     if (!site) {
-      setError('That doesn’t look like a website address, like reddit.com');
+      setError(tr('That doesn’t look like a website address, like reddit.com'));
       return;
     }
     setError(null);
@@ -364,14 +368,14 @@ function WebsitesPanel() {
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="globe" size={22} color={c.link} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>Website blocking</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Website blocking')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {websitesOn ? 'The sites below are blocked in your browser.' : 'Off — the list is kept, nothing is blocked.'}
+            {websitesOn ? tr('The sites below are blocked in your browser.') : tr('Off — the list is kept, nothing is blocked.')}
           </Text>
         </View>
         <Toggle
           value={websitesOn}
-          label="Website blocking"
+          label={tr('Website blocking')}
           onChange={(v) => {
             if (v && !requirePremium('websites')) return;
             void settings.setModule('websites', v).then(() => syncNativeWatchLists());
@@ -380,7 +384,7 @@ function WebsitesPanel() {
       </GlassCard>
 
       <GlassCard style={[styles.card, { opacity: websitesOn ? 1 : 0.55 }]}>
-        <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>Block a website</Text>
+        <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>{tr('Block a website')}</Text>
         <View style={styles.row}>
           <TextInput
             accessibilityLabelledBy="add-site"
@@ -400,7 +404,7 @@ function WebsitesPanel() {
           />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Add website"
+            accessibilityLabel={tr('Add website')}
             onPress={() => add(draft)}
             style={[styles.addBtn, { backgroundColor: c.accent }]}
           >
@@ -416,7 +420,7 @@ function WebsitesPanel() {
               <Pressable
                 key={s}
                 accessibilityRole="button"
-                accessibilityLabel={`Block ${s}`}
+                accessibilityLabel={tr('Block {site}', { site: s })}
                 onPress={() => add(s)}
                 style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
               >
@@ -435,11 +439,11 @@ function WebsitesPanel() {
               <AppIcon packageName="" label={site} size={36} site />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[t.heading, { color: c.textPrimary }]}>{site}</Text>
-                <Text style={[t.caption, { color: c.textSecondary }]}>Always · every browser listed below</Text>
+                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Always · every browser listed below')}</Text>
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Stop blocking ${site}`}
+                accessibilityLabel={tr('Stop blocking {site}', { site })}
                 onPress={() => void save(sites.filter((x) => x !== site))}
                 style={styles.remove}
               >
@@ -453,14 +457,14 @@ function WebsitesPanel() {
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="bulb" size={22} color="#D8B4FE" />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>AI sites in your browser</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('AI sites in your browser')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            ChatGPT, Gemini and others get the same Think first question as the apps.
+            {tr('ChatGPT, Gemini and others get the same Think first question as the apps.')}
           </Text>
         </View>
         <Toggle
           value={settings.isModuleOn('browserAi')}
-          label="Think first on AI sites"
+          label={tr('Think first on AI sites')}
           onChange={(v) => {
             if (v && !requirePremium('browserAi')) return;
             void settings.setModule('browserAi', v).then(() => syncNativeWatchLists());
@@ -471,9 +475,7 @@ function WebsitesPanel() {
       <View style={[styles.row, { alignItems: 'flex-start' }]}>
         <Icon name="eye" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave
-          and Edge — never the page — and only while something is on this list. It never leaves your
-          phone.
+          {tr('To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave and Edge — never the page — and only while something is on this list. It never leaves your phone.')}
         </Text>
       </View>
     </>
@@ -486,7 +488,7 @@ function hh(h: number): string {
 
 function iconFor(s: DeepPauseSchedule): IconName {
   if (s.fromHour >= 20 || (s.fromHour > s.toHour && s.toHour <= 9)) return 'moon';
-  if (/study|school|learn/i.test(s.label)) return 'book';
+  if (/study|school|learn|studie|leren/i.test(s.label)) return 'book';
   return 'cal';
 }
 
@@ -537,7 +539,7 @@ const styles = StyleSheet.create({
  */
 function scheduleStatus(range: string, win: ReturnType<typeof nextWindow>, now: Date): string {
   if (!win) return range;
-  if (win.active) return `${range} · on now`;
+  if (win.active) return tr('{range} · on now', { range });
   const minutes = Math.round((win.start.getTime() - now.getTime()) / 60_000);
   // Within three hours describeWindow counts down; later it names the day and hours.
   return minutes < 180 ? `${range} · ${describeWindow(win, now).split(' · ')[0]!.toLowerCase()}` : describeWindow(win, now);

@@ -10,6 +10,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * A5 — Modules.
@@ -42,10 +43,10 @@ export default function Modules() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="What ScreenLimit does for you"
-      subtitle="Switch any part on or off. ScreenLimit only does what you want."
-      saveLabel="Done"
+      backLabel={tr('Settings')}
+      title={tr('What ScreenLimit does for you')}
+      subtitle={tr('Switch any part on or off. ScreenLimit only does what you want.')}
+      saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
@@ -62,7 +63,7 @@ export default function Modules() {
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                   {MODULE_META[key].title}
                 </Text>
-                {MODULE_META[key].premium ? <Chip label="Premium" tone="tint" /> : null}
+                {MODULE_META[key].premium ? <Chip label={tr('Premium')} tone="tint" /> : null}
               </View>
               <Text style={[t.caption, { color: c.textMuted }]}>
                 {MODULE_META[key].description}
@@ -82,9 +83,9 @@ export default function Modules() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How firm should ScreenLimit be?</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('How firm should ScreenLimit be?')}</Text>
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>Scroll control</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Scroll control')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -94,7 +95,7 @@ export default function Modules() {
           onChange={(v) => void settings.setFirmness('scroll', v)}
         />
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>AI control</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('AI control')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -105,8 +106,7 @@ export default function Modules() {
         />
 
         <Text style={[t.caption, { color: c.textMuted }]}>
-          Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause,
-          hold to open
+          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open')}
         </Text>
       </GlassCard>
     </SettingsScreen>
