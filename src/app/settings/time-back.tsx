@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { GlassCard, Segmented, SettingsScreen } from '@/components';
+import { GlassCard, Segmented, SettingsScreen, UsageAccessNotice, useNeedsUsageAccess } from '@/components';
 import { formatDuration } from '@/lib/format';
 import { averageDaily, timeBack } from '@/lib/usage';
 import { formatYears, yearsWonBack } from '@/lib/years';
@@ -23,6 +23,7 @@ const PERIOD_DAYS: Record<Period, number> = { week: 7, month: 30, all: 90 };
  * estimated, and without a full day since install the screen says so.
  */
 export default function TimeBack() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();
   const apps = useUsage((s) => s.apps);
@@ -55,6 +56,14 @@ export default function TimeBack() {
   }, [period, settings.startedAt, baselineDaily, apps]);
 
   const years = result ? yearsWonBack(result.perDay / 60, settings.age) : 0;
+
+  if (needsUsage) {
+    return (
+      <SettingsScreen backLabel="Today" title="Time back">
+        <UsageAccessNotice what="the time you won back" />
+      </SettingsScreen>
+    );
+  }
 
   return (
     <SettingsScreen

@@ -8,6 +8,8 @@ import {
   GlassCard,
   PrimaryButton,
   SettingsScreen,
+  UsageAccessNotice,
+  useNeedsUsageAccess,
 } from '@/components';
 import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
@@ -30,6 +32,7 @@ import { space, useTheme } from '@/theme';
 
 /** A7 — the weekly report. A long, honest scroll. */
 export default function WeeklyReportScreen() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();
   const [report, setReport] = useState<WeeklyReport | null>(null);
@@ -69,7 +72,9 @@ export default function WeeklyReportScreen() {
       title="Your weekly report"
       subtitle={formatWeekRange(startOfWeek(new Date()))}
     >
-      {loading ? (
+      {needsUsage ? (
+        <UsageAccessNotice what="your weekly report" />
+      ) : loading ? (
         <Text style={[t.body, { color: c.textSecondary }]}>Reading your week…</Text>
       ) : report ? (
         <>

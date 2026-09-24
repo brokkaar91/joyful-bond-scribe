@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, SelectPill, SettingsScreen } from '@/components';
+import { GlassCard, SelectPill, SettingsScreen, UsageAccessNotice, useNeedsUsageAccess } from '@/components';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
 import { formatBudgetLabel, formatMinutes } from '@/lib/format';
 import { useSettings } from '@/store/settings';
@@ -11,6 +11,7 @@ import { space, useTheme } from '@/theme';
 
 /** Settings → Daily budget. */
 export default function BudgetSettings() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();
   const usage = useUsage();
@@ -32,13 +33,16 @@ export default function BudgetSettings() {
       backLabel="Settings"
       title="Daily budget"
       subtitle={
-        average > 0
+        needsUsage
+          ? 'Your average comes from your phone’s own screen-time log.'
+          : average > 0
           ? `Your 7-day average in these apps is ${formatMinutes(average)} a day.`
           : 'Not enough data yet. Pick "Measure first" and come back in a week.'
       }
       saveLabel="Save"
       onSave={() => void save()}
     >
+      {needsUsage ? <UsageAccessNotice what="your average" /> : null}
       <GlassCard style={styles.card}>
         <View style={styles.pills}>
           {options.map((m) => (

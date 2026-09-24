@@ -12,6 +12,7 @@ import {
   ScreenBackground,
   TAB_BAR_HEIGHT,
   Toggle,
+  useNeedsUsageAccess,
   type IconName,
 } from '@/components';
 import {
@@ -85,7 +86,9 @@ export default function Today() {
     setSchedules(sch);
     // Surfaces switched on, counted only for apps the filter can actually read.
     const readable = new Set(filteredPackages(feed));
-    setFeedOn(Object.entries(feed).filter(([k, on]) => on && readable.has(k.slice(0, k.lastIndexOf(':')))).length);
+    setFeedOn(
+      Object.entries(feed).filter(([k, on]) => on && readable.has(k.slice(0, k.lastIndexOf(':')))).length,
+    );
     setStrictOn(rules.some((r) => r.enabled));
     setNow(new Date());
   }, []);
@@ -109,10 +112,7 @@ export default function Today() {
     const baseline = settings.baseline;
     if (!baseline) return;
     const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-    const baselineDaily = [...chosen].reduce(
-      (sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0),
-      0,
-    );
+    const baselineDaily = [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0);
     void systemUsage.daysSince(settings.startedAt, 30).then((days) => {
       const result = timeBack(baselineDaily, days, chosen);
       setWonBack(result.days > 0 ? result.totalMinutes : null);
@@ -123,6 +123,9 @@ export default function Today() {
   const aiCount = selected.filter((a) => a.category === 'ai').length;
   const running = isSessionActive(session, now) && session !== null;
   const protection = protectionStatus(perms);
+  // Screen time comes only from the phone's own log; without access there is
+  // no number to show, so none is shown.
+  const needsUsage = useNeedsUsageAccess();
 
   async function startFocus() {
     const next = startSession({
@@ -165,13 +168,15 @@ export default function Today() {
   const headline = running ? 'You’re in focus.' : greetingFor(now);
   const sub = running
     ? `Your apps wait until ${formatClock(new Date(session.endsAt))}. Calls and chats still work.`
-    : budget === 0
-      ? 'Measuring your usual day first.'
-      : usage.budget === 'over'
-        ? 'You’re past your daily limit. That’s okay — tomorrow is new.'
-        : usage.budget === 'warning'
-          ? 'Most of your daily limit is used.'
-          : 'You’re on track for your daily limit.';
+    : needsUsage
+      ? 'Allow usage access and your screen time shows up here.'
+      : budget === 0
+        ? 'Measuring your usual day first.'
+        : usage.budget === 'over'
+          ? 'You’re past your daily limit. That’s okay — tomorrow is new.'
+          : usage.budget === 'warning'
+            ? 'Most of your daily limit is used.'
+            : 'You’re on track for your daily limit.';
 
   const ring = running
     ? {
@@ -180,12 +185,14 @@ export default function Today() {
         big: formatDuration(Math.ceil(remainingMs(session, now) / 60_000)),
         small: `until ${formatClock(new Date(session.endsAt))}`,
       }
-    : {
-        progress: budget === 0 ? 0 : used / budget,
-        kicker: 'Today',
-        big: formatDuration(used),
-        small: budget === 0 ? 'screen time' : `of ${formatBudgetLabel(budget)}`,
-      };
+    : needsUsage
+      ? { progress: 0, kicker: 'Today', big: '—', small: 'no access yet' }
+      : {
+          progress: budget === 0 ? 0 : used / budget,
+          kicker: 'Today',
+          big: formatDuration(used),
+          small: budget === 0 ? 'screen time' : `of ${formatBudgetLabel(budget)}`,
+        };
 
   const stats = running
     ? [
@@ -211,7 +218,8 @@ export default function Today() {
   }[] = [
     {
       title: 'Feed filter',
-      detail: feedOn > 0 && settings.isModuleOn('feed') ? `${feedOn} feeds hidden` : 'Keep the app, lose the feed',
+      detail:
+        feedOn > 0 && settings.isModuleOn('feed') ? `${feedOn} feeds hidden` : 'Keep the app, lose the feed',
       badge: feedOn > 0 && settings.isModuleOn('feed') ? 'On' : 'Off',
       icon: 'filter',
       href: '/settings/feed-filter',
@@ -267,10 +275,7 @@ export default function Today() {
       </View>
 
       <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
-        ]}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl }]}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -289,19 +294,42 @@ export default function Today() {
 
         <GlassCard style={styles.hero}>
           <View style={styles.heroTop}>
-            <ProgressRing size={140} stroke={11} progress={ring.progress} id="today" color={usage.budget === 'over' && !running ? c.amber : undefined}>
+            <ProgressRing
+              size={140}
+              stroke={11}
+              progress={ring.progress}
+              id="today"
+              color={usage.budget === 'over' && !running ? c.amber : undefined}
+            >
               <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{ring.kicker}</Text>
-              <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{ring.big}</Text>
+              <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+                {ring.big}
+              </Text>
               <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{ring.small}</Text>
             </ProgressRing>
-            <View style={styles.stats}>
-              {stats.map((s) => (
-                <View key={s.label} accessible accessibilityLabel={`${s.label}: ${s.value}`}>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>{s.label}</Text>
-                  <Text style={[t.stat, { color: s.color }]}>{s.value}</Text>
-                </View>
-              ))}
-            </View>
+            {!running && needsUsage ? (
+              <View style={styles.stats}>
+                <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+                  Your numbers come from your phone’s own screen-time log.
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => void PauseLoopNative.openUsageAccessSettings()}
+                  style={styles.link}
+                >
+                  <Text style={[t.button, { fontSize: 15, color: c.link }]}>Allow usage access</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <View style={styles.stats}>
+                {stats.map((s) => (
+                  <View key={s.label} accessible accessibilityLabel={`${s.label}: ${s.value}`}>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{s.label}</Text>
+                    <Text style={[t.stat, { color: s.color }]}>{s.value}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
           </View>
 
           {running ? (
@@ -328,10 +356,15 @@ export default function Today() {
                       onPress={() => setFocusMin(d.min)}
                       style={[
                         styles.chip,
-                        { backgroundColor: on ? c.textPrimary : 'transparent', borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)' },
+                        {
+                          backgroundColor: on ? c.textPrimary : 'transparent',
+                          borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)',
+                        },
                       ]}
                     >
-                      <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{d.label}</Text>
+                      <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>
+                        {d.label}
+                      </Text>
                     </Pressable>
                   );
                 })}
@@ -343,7 +376,9 @@ export default function Today() {
                 onPress={() => void startFocus()}
               />
               {selected.length === 0 ? (
-                <Text style={[t.caption, { color: c.textSecondary }]}>Choose your apps first, in Blocks → Apps.</Text>
+                <Text style={[t.caption, { color: c.textSecondary }]}>
+                  Choose your apps first, in Blocks → Apps.
+                </Text>
               ) : null}
             </View>
           )}
@@ -351,7 +386,9 @@ export default function Today() {
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>
-            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>Up next</Text>
+            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
+              Up next
+            </Text>
             <Pressable accessibilityRole="link" onPress={() => router.push('/blocks')} style={styles.link}>
               <Text style={[t.button, { fontSize: 14, color: c.link }]}>All blocks</Text>
             </Pressable>
@@ -366,7 +403,9 @@ export default function Today() {
                 <IconTile name="plus" />
                 <View style={styles.grow}>
                   <Text style={[t.heading, { color: c.textPrimary }]}>No schedules yet</Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>Block apps at bedtime or while you work</Text>
+                  <Text style={[t.caption, { color: c.textSecondary }]}>
+                    Block apps at bedtime or while you work
+                  </Text>
                 </View>
                 <Icon name="chev" size={18} color={c.textSecondary} />
               </Pressable>
@@ -379,7 +418,9 @@ export default function Today() {
                   <IconTile name={s.fromHour >= 20 || s.toHour <= 8 ? 'moon' : 'cal'} />
                   <View style={styles.grow}>
                     <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
-                    <Text style={[t.caption, { fontWeight: '600', color: s.enabled ? c.link : c.textSecondary }]}>
+                    <Text
+                      style={[t.caption, { fontWeight: '600', color: s.enabled ? c.link : c.textSecondary }]}
+                    >
                       {s.enabled ? describeWindow(win, now) : 'Off'}
                     </Text>
                   </View>
@@ -391,7 +432,9 @@ export default function Today() {
         </View>
 
         <View style={styles.section}>
-          <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>Your tools</Text>
+          <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
+            Your tools
+          </Text>
           <View style={styles.grid}>
             {tools.map((tool) => {
               const on = tool.badge === 'On';
@@ -401,7 +444,8 @@ export default function Today() {
                   : tool.tone === 'violet'
                     ? { backgroundColor: c.violetTint, borderColor: c.violetBorder }
                     : { backgroundColor: c.glass, borderColor: c.glassBorder };
-              const iconColor = tool.tone === 'accent' ? c.accent : tool.tone === 'violet' ? '#D8B4FE' : c.link;
+              const iconColor =
+                tool.tone === 'accent' ? c.accent : tool.tone === 'violet' ? '#D8B4FE' : c.link;
               return (
                 <Pressable
                   key={tool.title}
@@ -412,13 +456,13 @@ export default function Today() {
                 >
                   <View style={styles.toolTop}>
                     <Icon name={tool.icon} size={22} color={iconColor} strokeWidth={2.1} />
-                    <View
-                      style={[
-                        styles.badge,
-                        { backgroundColor: on ? c.accent : 'transparent' },
-                      ]}
-                    >
-                      <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary }]}>
+                    <View style={[styles.badge, { backgroundColor: on ? c.accent : 'transparent' }]}>
+                      <Text
+                        style={[
+                          t.caption,
+                          { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary },
+                        ]}
+                      >
                         {tool.badge}
                       </Text>
                     </View>

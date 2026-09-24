@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, Chip, GlassCard, SettingsScreen } from '@/components';
+import { AppIcon, Chip, GlassCard, SettingsScreen, useNeedsUsageAccess } from '@/components';
 import { formatMinutes } from '@/lib/format';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useUsage } from '@/store/usage';
@@ -10,6 +10,7 @@ import { space, useTheme } from '@/theme';
 
 /** Settings → Apps: which apps get a pause, and which get Think first. */
 export default function AppsSettings() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const usage = useUsage();
 
@@ -55,9 +56,11 @@ export default function AppsSettings() {
                   <AppIcon packageName={app.package} label={app.label} size={36} />
                   <View style={styles.rowText}>
                     <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
-                    <Text style={[t.caption, { color: c.textMuted }]}>
-                      {formatMinutes(usage.today.perPackage[app.package] ?? 0)} today
-                    </Text>
+                    {needsUsage ? null : (
+                      <Text style={[t.caption, { color: c.textMuted }]}>
+                        {formatMinutes(usage.today.perPackage[app.package] ?? 0)} today
+                      </Text>
+                    )}
                   </View>
                   <Chip
                     label={app.selected ? 'On' : 'Off'}

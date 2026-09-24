@@ -3,7 +3,15 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Chip, GlassCard, PrimaryButton, ScreenBackground, TAB_BAR_HEIGHT } from '@/components';
+import {
+  Chip,
+  GlassCard,
+  PrimaryButton,
+  ScreenBackground,
+  TAB_BAR_HEIGHT,
+  UsageAccessNotice,
+  useNeedsUsageAccess,
+} from '@/components';
 import { NEEDS } from '@/data/goals';
 import { getDb } from '@/db';
 import { needCounts } from '@/db/repositories';
@@ -24,6 +32,7 @@ import { radius, space, useTheme } from '@/theme';
 
 /** A2 — Week: the KPI hero, the 7×4 trigger map, per-app bars and the needs. */
 export default function Week() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const usage = useUsage();
@@ -74,6 +83,17 @@ export default function Week() {
   const busiest = busiestBand(heat.cells);
   const initials = dayInitials(heat.days);
   const totalNeeds = Object.values(needs).reduce((a, b) => a + b, 0);
+
+  if (needsUsage) {
+    return (
+      <ScreenBackground>
+        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+          <Text style={[t.title, { color: c.textPrimary }]}>Your week</Text>
+          <UsageAccessNotice what="your week" />
+        </ScrollView>
+      </ScreenBackground>
+    );
+  }
 
   return (
     <ScreenBackground>
