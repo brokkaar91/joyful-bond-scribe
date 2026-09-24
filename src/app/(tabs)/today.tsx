@@ -36,7 +36,7 @@ import {
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatBudgetLabel, formatClock, formatDuration } from '@/lib/format';
 import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
-import { activeApps, canFocusFor, type PremiumFeature } from '@/lib/premium';
+import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { timeBack } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -183,6 +183,8 @@ export default function Today() {
         .slice(0, 3),
     [schedules, now],
   );
+  // Free, only the first block runs; the others rest until Premium.
+  const runningIds = new Set(activeSchedules(schedules, entitled).map((x) => x.id));
 
   const used = usage.selectedMinutesToday;
   const budget = usage.budgetMin;
@@ -493,9 +495,12 @@ export default function Today() {
                   <View style={styles.grow}>
                     <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
                     <Text
-                      style={[t.caption, { fontWeight: '600', color: s.enabled ? c.link : c.textSecondary }]}
+                      style={[
+                        t.caption,
+                        { fontWeight: '600', color: s.enabled && runningIds.has(s.id) ? c.link : c.textSecondary },
+                      ]}
                     >
-                      {s.enabled ? describeWindow(win, now) : 'Off'}
+                      {!s.enabled ? 'Off' : runningIds.has(s.id) ? describeWindow(win, now) : 'Resting · needs Premium'}
                     </Text>
                   </View>
                   <Toggle value={s.enabled} onChange={() => void toggleSchedule(s)} label={s.label} />

@@ -175,7 +175,7 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {mine
-              ? `You spend ${formatDuration(mine.daily)} a day in your chosen apps. At this pace that’s ${formatYears(mine.years)} by 80. Let’s win some back.`
+              ? `You spend ${formatDuration(mine.daily)} a day in your chosen apps. At this pace that’s ${formatYears(mine.years)} years of your waking life by 80. Let’s win some back.`
               : 'Seven days with everything unlocked. At the end you see what you won back, and you decide.'}
           </Text>
         </View>

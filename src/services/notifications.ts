@@ -204,8 +204,15 @@ export function openNotificationTargets(open: (url: string) => void): () => void
     const url = response.notification.request.content.data?.url;
     if (typeof url === 'string' && url.startsWith('/')) open(url);
   };
-  // The tap that started the app, then every tap while it runs.
-  void Notifications.getLastNotificationResponseAsync().then(handle);
-  const sub = Notifications.addNotificationResponseReceivedListener((r) => void handle(r));
-  return () => sub.remove();
+  // The tap that started the app, then every tap while it runs. Where the
+  // native side is missing (a web preview) there is nothing to open.
+  try {
+    void Notifications.getLastNotificationResponseAsync()
+      .then(handle)
+      .catch(() => undefined);
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => void handle(r));
+    return () => sub.remove();
+  } catch {
+    return () => undefined;
+  }
 }
