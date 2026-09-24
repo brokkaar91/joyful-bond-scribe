@@ -29,13 +29,18 @@ import {
 import { formatDuration } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useUsage } from '@/store/usage';
+import { FREE_LIMITS, activeApps, canFocusFor } from '@/lib/premium';
+import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /** F3 — Deep Pause: start one now, or schedule the hours that matter. */
 export default function DeepPauseSettings() {
   const { c, t } = useTheme();
   const usage = useUsage();
-  const [minutes, setMinutes] = useState(50);
+  const baseline = useSettings((s) => s.baseline);
+  const entitled = usePremium((s) => s.entitled);
+  const [minutes, setMinutes] = useState(() => (isPremium() ? 50 : FREE_LIMITS.focusMinutes));
   const [unbreakable, setUnbreakable] = useState(false);
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
@@ -57,7 +62,7 @@ export default function DeepPauseSettings() {
   }
 
   async function start() {
-    const packages = usage.apps.filter((a) => a.selected).map((a) => a.package);
+    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {})];
     const next = startSession({
       label: `${minutes}-minute session`,
       minutes,
@@ -125,7 +130,7 @@ export default function DeepPauseSettings() {
                 key={m}
                 label={`${m} min`}
                 selected={minutes === m}
-                onPress={() => setMinutes(m)}
+                onPress={() => (canFocusFor(m, entitled) || requirePremium('focus') ? setMinutes(m) : undefined)}
               />
             ))}
           </View>
@@ -136,7 +141,11 @@ export default function DeepPauseSettings() {
                 A hard block instead of a pause. You cannot end it early.
               </Text>
             </View>
-            <Toggle value={unbreakable} onChange={setUnbreakable} label="Unbreakable" />
+            <Toggle
+              value={unbreakable}
+              onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
+              label="Unbreakable"
+            />
           </View>
           <PrimaryButton label={`Start ${minutes} minutes`} onPress={() => void start()} />
         </GlassCard>

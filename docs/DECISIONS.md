@@ -5,6 +5,36 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-24 — Premium, free version and the 7-day challenge
+
+Geoff approved the "Screenlimit verdienmodel" advice and asked to build it.
+This replaces SPEC.md §11.
+
+- **Freemium.** Free for good: pauses, Think first (every AI app), the daily
+  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes.
+  Premium: every app and block, Strict mode (unbreakable blocks and automatic
+  rules), Feed filter, websites and Browser AI, the weekly report and Time
+  back history, the lab, the circle. Limits live in `src/lib/premium.ts`.
+- **Prices** (Google Play, incl. VAT): €39.99/year (default, 7 days free),
+  €6.99/month, €19.99/year for students (self-declared for now), €89.99
+  lifetime around launch only (`LAUNCH_LIFETIME`).
+- **The trial is the 7-day challenge.** After onboarding the paywall offers
+  "Start my 7-day challenge". Local notifications on day 1 and 3, a reminder
+  with price and date 2 days before the first charge, and the result on day 7.
+  "Continue with the free version" is always visible.
+- **No tricks.** No weekly plan, no fake countdowns, cancelling is one tap to
+  Google Play, and the price and first charge date sit under the button.
+- **Nothing locks in.** When Premium ends a strict block ends, blocks after the
+  first rest, and only the 3 most-used apps (measured before Screenlimit) stay
+  paused. Settings are kept, so Premium picks up where it left off.
+- **Privacy.** RevenueCat on top of Google Play Billing, with an anonymous id
+  and no device identifiers. No usage data is sent.
+- Build flag `BILLING_ENABLED` (off = everything unlocked); test builds can set
+  `EXPO_PUBLIC_PREMIUM_PREVIEW=1` (`npm run build:apk:premium`). Setup steps:
+  `docs/PREMIUM-SETUP.md`.
+
+---
+
 ## 2026-09-24 — v2 UI in the app
 
 Geoff approved the "Voorstel v2 · UX" page of the mockup and asked to build it.

@@ -59,8 +59,9 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>The only network traffic</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          Purchases, if you subscribe. And the minimal circle data, if you choose to link with
-          someone. Nothing else, ever.
+          Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and
+          what you bought, never how you use your phone. And the minimal circle data, if you choose
+          to link with someone. Nothing else, ever.
         </Text>
       </GlassCard>
 

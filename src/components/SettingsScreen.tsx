@@ -45,7 +45,7 @@ export default function SettingsScreen({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Back to ${backLabel}`}
-          onPress={() => router.back()}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
           style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
         >
           <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />

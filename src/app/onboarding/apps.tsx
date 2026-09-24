@@ -12,6 +12,8 @@ import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { FREE_LIMITS } from '@/lib/premium';
+import { usePremium } from '@/store/premium';
 import { radius, space, useTheme } from '@/theme';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
@@ -25,6 +27,7 @@ type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
  */
 export default function Apps() {
   const { c, t } = useTheme();
+  const entitled = usePremium((st) => st.entitled);
   const setBudgetMin = useSettings((s) => s.setBudgetMin);
   const existingBaseline = useSettings((s) => s.baseline);
   const setBaseline = useSettings((s) => s.setBaseline);
@@ -206,6 +209,11 @@ export default function Apps() {
           Suggested: about 20% less than now. Change it anytime.
         </Text>
       </GlassCard>
+      {!entitled && candidates.filter((x) => x.selected && categoryFor(x.packageName) !== 'ai').length > FREE_LIMITS.scrollApps ? (
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          The free version pauses your {FREE_LIMITS.scrollApps} most-used apps. The 7-day challenge, next, lets you try all of them.
+        </Text>
+      ) : null}
     </OnboardingStep>
   );
 }

@@ -1,8 +1,8 @@
 import 'react-native-gesture-handler';
 
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { AppState, StyleSheet, View } from 'react-native';
+import { router, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
@@ -14,9 +14,11 @@ import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
-import { startForegroundWatcher, stopForegroundWatcher } from '@/services/foregroundWatcher';
+import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { openNotificationTargets } from '@/services/notifications';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
+import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { ThemeProvider } from '@/theme';
@@ -42,6 +44,8 @@ export default function RootLayout() {
     let cancelled = false;
     (async () => {
       await openDb();
+      // Premium first: which modules are on depends on it.
+      await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);
       if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
@@ -66,7 +70,26 @@ export default function RootLayout() {
     void startForegroundWatcher().catch((e: unknown) => console.error('Detection failed to start', e));
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
-    return () => stopForegroundWatcher();
+    const stopNotifications = openNotificationTargets((url) => router.push(url as never));
+
+    // When Premium starts or ends, what is paused changes with it: refresh the
+    // screens that read modules, and tell the native side.
+    const stopPremium = usePremium.subscribe((next, prev) => {
+      if (next.entitled === prev.entitled) return;
+      useSettings.setState({ modules: { ...useSettings.getState().modules } });
+      void syncNativeWatchLists();
+    });
+    // A renewal, an expiry or a refund can happen while the app is closed.
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void usePremium.getState().refresh();
+    });
+
+    return () => {
+      stopForegroundWatcher();
+      stopNotifications();
+      stopPremium();
+      appState.remove();
+    };
   }, [ready]);
 
   return (
@@ -97,6 +120,8 @@ export default function RootLayout() {
             {/* The pause is a full-screen takeover with no way to swipe it away
               by accident; every route below still has an explicit escape. */}
             <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="challenge" />
           </Stack>
         ) : (
           <View style={styles.boot} />

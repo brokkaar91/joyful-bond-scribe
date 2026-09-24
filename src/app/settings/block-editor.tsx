@@ -15,6 +15,7 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import { useUsage } from '@/store/usage';
+import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
@@ -190,7 +191,14 @@ export default function BlockEditor() {
             A firm block instead of a choice. One emergency unlock a day always stays.
           </Text>
         </View>
-        <Toggle value={draft.unbreakable} onChange={(unbreakable) => set({ unbreakable })} label="Strict" />
+        <Toggle
+          value={draft.unbreakable}
+          onChange={(unbreakable) => {
+            if (unbreakable && !requirePremium('strict')) return;
+            set({ unbreakable });
+          }}
+          label="Strict"
+        />
       </GlassCard>
 
       {existing ? <TextButton label="Delete this block" onPress={remove} /> : null}

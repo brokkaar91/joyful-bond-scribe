@@ -3,9 +3,11 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Chip, GlassCard, Segmented, SettingsScreen, Toggle } from '@/components';
-import { FEATURES, MODULE_META, MODULE_ORDER } from '@/config/features';
+import { FEATURES, MODULE_META, MODULE_ORDER, type ModuleKey } from '@/config/features';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { moduleAllowed, type PremiumFeature } from '@/lib/premium';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
@@ -16,9 +18,20 @@ import { space, useTheme } from '@/theme';
  * off stops doing anything at once. This is the promise: Screenlimit only does
  * what you asked it to.
  */
+/** The paywall headline for each Premium module. */
+const MODULE_FEATURE: Partial<Record<ModuleKey, PremiumFeature>> = {
+  lab: 'lab',
+  feed: 'feed',
+  hard: 'strict',
+  browserAi: 'browserAi',
+  websites: 'websites',
+  circle: 'circle',
+};
+
 export default function Modules() {
   const { c, t } = useTheme();
   const settings = useSettings();
+  const entitled = usePremium((s) => s.entitled);
 
   // Toggles save as they are tapped, so leaving by Back must update the
   // detector too, not only the Done button.
@@ -56,8 +69,12 @@ export default function Modules() {
               </Text>
             </View>
             <Toggle
-              value={settings.modules[key]}
-              onChange={(v) => void settings.setModule(key, v)}
+              value={settings.modules[key] && moduleAllowed(key, entitled)}
+              onChange={(v) => {
+                const feature = MODULE_FEATURE[key];
+                if (v && feature && !requirePremium(feature)) return;
+                void settings.setModule(key, v).then(() => syncNativeWatchLists());
+              }}
               label={MODULE_META[key].title}
             />
           </View>

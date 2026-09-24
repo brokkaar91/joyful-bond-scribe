@@ -7,6 +7,7 @@ import { FEED_FILTER_APPS, NEVER_FILTERED_LABELS } from '@/data/feedFilter';
 import { getSetting, setSetting } from '@/db/repositories';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
+import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 
 type Enabled = Record<string, boolean>;
@@ -34,6 +35,7 @@ export default function FeedFilterSettings() {
   }
 
   async function setMaster(value: boolean) {
+    if (value && !requirePremium('feed')) return;
     await settings.setModule('feed', value);
     await syncNativeWatchLists();
   }

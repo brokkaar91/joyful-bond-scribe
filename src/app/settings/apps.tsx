@@ -4,7 +4,10 @@ import { router } from 'expo-router';
 
 import { AppIcon, Chip, GlassCard, SettingsScreen, useNeedsUsageAccess } from '@/components';
 import { formatMinutes } from '@/lib/format';
+import { FREE_LIMITS, activeApps, appsLeft } from '@/lib/premium';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { requirePremium, usePremium } from '@/store/premium';
+import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
@@ -13,6 +16,16 @@ export default function AppsSettings() {
   const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const usage = useUsage();
+  const entitled = usePremium((s) => s.entitled);
+  const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
+  const paused = activeApps(usage.apps, entitled, before ?? {});
+  const left = appsLeft(usage.apps, entitled);
+
+  function toggle(app: { package: string; category: string; selected: boolean }) {
+    // Free: three apps with a pause; Think first for AI apps is never limited.
+    if (!app.selected && app.category !== 'ai' && left === 0 && !requirePremium('apps')) return;
+    void usage.toggleApp(app.package);
+  }
 
   // Toggles save as they are tapped, so leaving by Back must update the
   // detector too, not only the Done button.
@@ -40,6 +53,11 @@ export default function AppsSettings() {
         return (
           <View key={group.category} style={styles.group}>
             <Text style={[t.label, { color: c.textMuted }]}>{group.label}</Text>
+            {group.category === 'scroll' && !entitled ? (
+              <Text style={[t.caption, { color: c.textSecondary }]}>
+                {`Free: ${FREE_LIMITS.scrollApps} apps${left > 0 ? `, ${left} left` : ''}. With Premium, every app. Apps marked “Resting” wait for Premium.`}
+              </Text>
+            ) : null}
             <GlassCard padded={false}>
               {apps.map((app, i) => (
                 <Pressable
@@ -47,7 +65,7 @@ export default function AppsSettings() {
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: app.selected }}
                   accessibilityLabel={app.label}
-                  onPress={() => void usage.toggleApp(app.package)}
+                  onPress={() => toggle(app)}
                   style={[
                     styles.row,
                     i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
@@ -62,10 +80,11 @@ export default function AppsSettings() {
                       </Text>
                     )}
                   </View>
-                  <Chip
-                    label={app.selected ? 'On' : 'Off'}
-                    tone={app.selected ? 'tint' : 'neutral'}
-                  />
+                  {app.selected && !paused.has(app.package) ? (
+                    <Chip label="Resting" tone="warning" />
+                  ) : (
+                    <Chip label={app.selected ? 'On' : 'Off'} tone={app.selected ? 'tint' : 'neutral'} />
+                  )}
                 </Pressable>
               ))}
             </GlassCard>

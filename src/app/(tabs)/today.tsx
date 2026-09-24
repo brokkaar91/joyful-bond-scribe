@@ -35,12 +35,15 @@ import {
 } from '@/lib/deepPause';
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatBudgetLabel, formatClock, formatDuration } from '@/lib/format';
+import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
+import { activeApps, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { timeBack } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { usePermissions } from '@/store/permissions';
+import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -64,7 +67,9 @@ export default function Today() {
   const perms = usePermissions();
 
   const [now, setNow] = useState(new Date());
-  const [focusMin, setFocusMin] = useState(60);
+  const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : 25));
+  const entitled = usePremium((s) => s.entitled);
+  const challenge = usePremium((s) => s.challenge);
   /** The session the ring shows: a strict one first, as that is what decides. */
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   /** A breakable Focus running at the same time, which can still be ended. */
@@ -124,7 +129,10 @@ export default function Today() {
     });
   }, [settings.baseline, settings.startedAt, usage.apps]);
 
-  const selected = usage.apps.filter((a) => a.selected);
+  // The apps that are really paused: every chosen one with Premium, three
+  // (plus AI apps) without.
+  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
+  const selected = usage.apps.filter((a) => paused.has(a.package));
   const aiCount = selected.filter((a) => a.category === 'ai').length;
   const running = isSessionActive(session, now) && session !== null;
   const protection = protectionStatus(perms);
@@ -229,6 +237,7 @@ export default function Today() {
     icon: IconName;
     href: string;
     tone: 'accent' | 'violet' | 'glass';
+    premium?: PremiumFeature;
   }[] = [
     {
       title: 'Feed filter',
@@ -238,6 +247,7 @@ export default function Today() {
       icon: 'filter',
       href: '/settings/feed-filter',
       tone: 'accent',
+      premium: 'feed',
     },
     {
       title: 'Think first',
@@ -257,6 +267,7 @@ export default function Today() {
       icon: 'globe',
       href: '/blocks',
       tone: 'glass',
+      premium: 'websites',
     },
     {
       title: 'Strict mode',
@@ -265,6 +276,7 @@ export default function Today() {
       icon: 'lock',
       href: '/settings/hard-block',
       tone: 'glass',
+      premium: 'strict',
     },
   ];
 
@@ -379,13 +391,14 @@ export default function Today() {
               <View accessibilityRole="radiogroup" accessibilityLabel="Focus length" style={styles.row}>
                 {DURATIONS.map((d) => {
                   const on = d.min === focusMin;
+                  const lockedLength = !canFocusFor(d.min, entitled);
                   return (
                     <Pressable
                       key={d.min}
                       accessibilityRole="radio"
                       accessibilityState={{ selected: on }}
-                      accessibilityLabel={`${d.min} minutes`}
-                      onPress={() => setFocusMin(d.min)}
+                      accessibilityLabel={`${d.min} minutes${lockedLength ? ', Premium' : ''}`}
+                      onPress={() => (lockedLength ? requirePremium('focus') : setFocusMin(d.min))}
                       style={[
                         styles.chip,
                         {
@@ -394,9 +407,17 @@ export default function Today() {
                         },
                       ]}
                     >
-                      <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>
-                        {d.label}
-                      </Text>
+                      <View style={styles.chipInner}>
+                        {lockedLength ? <Icon name="lock" size={13} color={c.textSecondary} /> : null}
+                        <Text
+                          style={[
+                            t.button,
+                            { fontSize: 15, color: on ? c.textOnAccent : lockedLength ? c.textSecondary : c.textPrimary },
+                          ]}
+                        >
+                          {d.label}
+                        </Text>
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -415,6 +436,27 @@ export default function Today() {
             </View>
           )}
         </GlassCard>
+
+        {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/challenge')}
+            style={({ pressed }) => [
+              styles.challenge,
+              { backgroundColor: c.accentTint, borderColor: c.accentBorder, opacity: pressed ? 0.85 : 1 },
+            ]}
+          >
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.label, { color: c.accent }]}>7-day challenge</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>
+                {isChallengeOver(challenge, now)
+                  ? 'Your result is ready'
+                  : `Day ${challengeDay(challenge, now)} of ${CHALLENGE_DAYS}`}
+              </Text>
+            </View>
+            <Icon name="chev" size={18} color={c.textSecondary} />
+          </Pressable>
+        ) : null}
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>
@@ -468,7 +510,9 @@ export default function Today() {
             Your tools
           </Text>
           <View style={styles.grid}>
-            {tools.map((tool) => {
+            {tools.map((raw) => {
+              const locked = !!raw.premium && !entitled;
+              const tool = locked ? { ...raw, badge: 'Premium' } : raw;
               const on = tool.badge === 'On';
               const surface =
                 tool.tone === 'accent'
@@ -483,7 +527,10 @@ export default function Today() {
                   key={tool.title}
                   accessibilityRole="button"
                   accessibilityLabel={`${tool.title}, ${tool.badge}. ${tool.detail}`}
-                  onPress={() => router.push(tool.href as never)}
+                  onPress={() => {
+                    if (locked) requirePremium(raw.premium!);
+                    else router.push(tool.href as never);
+                  }}
                   style={({ pressed }) => [styles.tool, surface, { opacity: pressed ? 0.85 : 1 }]}
                 >
                   <View style={styles.toolTop}>
@@ -588,6 +635,8 @@ const styles = StyleSheet.create({
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   stats: { flex: 1, gap: 14 },
   focus: { gap: space.md },
+  chipInner: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  challenge: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 20, borderWidth: 1 },
   row: { flexDirection: 'row', gap: space.sm },
   chip: {
     flex: 1,

@@ -25,6 +25,8 @@ import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { activeSchedules, canAddSchedule } from '@/lib/premium';
+import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -65,6 +67,7 @@ export default function Blocks() {
 
   const [tab, setTab] = useState<Tab>('schedules');
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
+  const entitled = usePremium((s) => s.entitled);
   const [feed, setFeed] = useState<FeedFilterEnabled>({});
   const [now, setNow] = useState(new Date());
 
@@ -168,6 +171,8 @@ export default function Blocks() {
 
             {schedules.map((s) => {
               const win = nextWindow(s, now);
+              // Free, only the first block runs; the others rest until Premium.
+              const resting = s.enabled && !activeSchedules(schedules, entitled).some((x) => x.id === s.id);
               return (
                 <GlassCard key={s.id} style={[styles.card, { opacity: s.enabled ? 1 : 0.65 }]}>
                   <View style={styles.row}>
@@ -183,7 +188,11 @@ export default function Blocks() {
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
                         <Text style={[t.caption, { color: c.textSecondary }]}>
-                          {s.enabled ? scheduleStatus(`${hh(s.fromHour)} – ${hh(s.toHour)}`, win, now) : `${hh(s.fromHour)} – ${hh(s.toHour)} · Off`}
+                          {resting
+                            ? `${hh(s.fromHour)} – ${hh(s.toHour)} · resting, needs Premium`
+                            : s.enabled
+                              ? scheduleStatus(`${hh(s.fromHour)} – ${hh(s.toHour)}`, win, now)
+                              : `${hh(s.fromHour)} – ${hh(s.toHour)} · Off`}
                         </Text>
                       </View>
                     </Pressable>
@@ -213,7 +222,11 @@ export default function Blocks() {
 
             <Pressable
               accessibilityRole="button"
-              onPress={() => router.push('/settings/block-editor')}
+              onPress={() => {
+                if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
+                  router.push('/settings/block-editor');
+                }
+              }}
               style={[styles.newBlock, { borderColor: 'rgba(255,255,255,0.25)' }]}
             >
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
@@ -234,7 +247,11 @@ export default function Blocks() {
                     key={tpl.key}
                     accessibilityRole="button"
                     accessibilityLabel={`New block from template: ${tpl.label}`}
-                    onPress={() => router.push({ pathname: '/settings/block-editor', params: { template: tpl.key } })}
+                    onPress={() => {
+                      if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
+                        router.push({ pathname: '/settings/block-editor', params: { template: tpl.key } });
+                      }
+                    }}
                     style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
                   >
                     <Icon name={tpl.icon} size={16} color={c.textPrimary} />
@@ -328,6 +345,7 @@ function WebsitesPanel() {
   }
 
   function add(input: string) {
+    if (!requirePremium('websites')) return;
     const site = normalizeSite(input);
     if (!site) {
       setError('That doesn’t look like a website address, like reddit.com');
@@ -355,6 +373,7 @@ function WebsitesPanel() {
           value={websitesOn}
           label="Website blocking"
           onChange={(v) => {
+            if (v && !requirePremium('websites')) return;
             void settings.setModule('websites', v).then(() => syncNativeWatchLists());
           }}
         />
@@ -443,6 +462,7 @@ function WebsitesPanel() {
           value={settings.isModuleOn('browserAi')}
           label="Think first on AI sites"
           onChange={(v) => {
+            if (v && !requirePremium('browserAi')) return;
             void settings.setModule('browserAi', v).then(() => syncNativeWatchLists());
           }}
         />

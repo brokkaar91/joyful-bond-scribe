@@ -17,6 +17,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 const LENGTHS: { id: string; label: string }[] = [
@@ -83,6 +84,7 @@ export default function StrictMode() {
   const lengthLabel = LENGTHS.find((l) => l.id === length)?.label ?? '';
 
   async function startStrict() {
+    if (!requirePremium('strict')) return;
     const next = startSession({
       label: 'Strict mode',
       minutes,
@@ -99,6 +101,7 @@ export default function StrictMode() {
   }
 
   async function saveRules() {
+    if (rule.enabled && !requirePremium('strict')) return;
     const next = scheduleRuleChange(rule, { ...rule, firmness: 'until-rule-ends' }, new Date());
     await saveHardBlockRule(next);
     if (rule.enabled && !settings.isModuleOn('hard')) await settings.setModule('hard', true);

@@ -23,6 +23,7 @@ import { formatYears, yearsWonBack } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 
 type Row = { ts: number; package: string; outcome: string | null; alternative: string | null };
@@ -258,7 +259,10 @@ export default function Week() {
           </GlassCard>
         ) : null}
 
-        <PrimaryButton label="Open your weekly report" onPress={() => router.push('/settings/weekly-report')} />
+        <PrimaryButton
+          label="Open your weekly report"
+          onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
+        />
         <Text style={[t.caption, { color: c.textMuted }]}>
           Measured on this phone from Android’s screen-time log and Screenlimit’s own counts. “Before” is
           your daily average in the 7 days before you started. Nothing leaves your phone.

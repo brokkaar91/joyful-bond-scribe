@@ -37,7 +37,9 @@ export default function Done() {
     await registerNudgeActions();
     await scheduleWeeklyReport();
     await syncNativeWatchLists();
-    router.replace('/(tabs)/today');
+    // The 7-day challenge comes right after the first success; "Continue with
+    // the free version" is always on that screen.
+    router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
   const rows: { icon: IconName; label: string; value: string }[] = [

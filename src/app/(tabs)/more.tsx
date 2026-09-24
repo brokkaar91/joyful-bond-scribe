@@ -8,6 +8,7 @@ import { deleteAllData, exportAllData } from '@/db';
 import { clearUsageCache } from '@/services/usage';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -20,6 +21,17 @@ export default function More() {
   const usage = useUsage();
 
   const selected = usage.apps.filter((a) => a.selected);
+  const premium = usePremium((s) => s.entitlement);
+  const entitled = usePremium((s) => s.entitled);
+  const planValue = !entitled
+    ? 'Free · see what Premium adds'
+    : premium.kind === 'trial'
+      ? 'Free trial · 7-day challenge'
+      : premium.kind === 'lifetime'
+        ? 'Premium for life'
+        : premium.active
+          ? 'Premium'
+          : 'Everything included';
 
   const sections: {
     label: string;
@@ -33,6 +45,10 @@ export default function More() {
       onPress?: () => void;
     }[];
   }[] = [
+    {
+      label: 'Your plan',
+      rows: [{ icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' }],
+    },
     {
       label: 'Pause',
       rows: [
@@ -70,9 +86,9 @@ export default function More() {
     {
       label: 'Your numbers',
       rows: [
-        { icon: 'wave' as IconName, title: 'Time back', value: 'Week, month, since the start', href: '/settings/time-back' },
+        { icon: 'wave' as IconName, title: 'Time back', value: 'Week, month, since the start', onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
         { icon: 'shield' as IconName, title: 'Your path', value: 'How your blocks get lighter over time', href: '/path' },
-        { icon: 'book' as IconName, title: 'Weekly report', value: 'The full picture', href: '/settings/weekly-report' },
+        { icon: 'book' as IconName, title: 'Weekly report', value: 'The full picture', onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
         { icon: 'search' as IconName, title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
       ],
     },
