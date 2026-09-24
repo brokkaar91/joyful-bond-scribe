@@ -3,14 +3,14 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Chip, GlassCard, Icon, ScreenBackground, TAB_BAR_HEIGHT, Toggle } from '@/components';
+import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
 import { deleteAllData, exportAllData } from '@/db';
 import { clearUsageCache } from '@/services/usage';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { radius, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 
 /** A4 — Settings ("More" in the tab bar). */
 export default function More() {
@@ -24,6 +24,7 @@ export default function More() {
   const sections: {
     label: string;
     rows: {
+      icon: IconName;
       title: string;
       value?: string;
       href?: string;
@@ -35,53 +36,53 @@ export default function More() {
     {
       label: 'Pause',
       rows: [
-        { title: 'Modules', value: 'Choose what Screenlimit does', href: '/settings/modules' },
+        { icon: 'gear' as IconName, title: 'Modules', value: 'Choose what Screenlimit does', href: '/settings/modules' },
         {
-          title: 'Apps',
+          icon: 'home' as IconName, title: 'Apps',
           value: selected.map((a) => a.label).join(', ') || 'None chosen',
           href: '/settings/apps',
         },
         {
-          title: 'Daily budget',
+          icon: 'bars' as IconName, title: 'Daily budget',
           value: settings.budgetMin === 0 ? 'Measuring first' : formatBudgetLabel(settings.budgetMin),
           href: '/settings/budget',
         },
-        { title: 'Your goals', value: 'Your alternatives during a pause', href: '/settings/goals' },
+        { icon: 'check' as IconName, title: 'Your goals', value: 'Your alternatives during a pause', href: '/settings/goals' },
       ],
     },
     {
       label: 'Moments',
       rows: [
         {
-          title: 'Evening mode',
+          icon: 'moon' as IconName, title: 'Evening mode',
           value: 'A darker pause after 22:00',
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),
           },
         },
-        { title: 'Nudges', value: 'When and how often', href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ title: 'Deep Pause', value: 'Protect the hours that matter', href: '/settings/deep-pause' }] : []),
-        ...(FEATURES.hard ? [{ title: 'Hard block', value: 'A firm stop, set in advance', href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ title: 'Feed filter', value: 'Keep the app, lose the feed', href: '/settings/feed-filter' }] : []),
+        { icon: 'msg' as IconName, title: 'Nudges', value: 'When and how often', href: '/settings/nudges' },
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: 'Deep Pause', value: 'Protect the hours that matter', href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: 'Hard block', value: 'A firm stop, set in advance', href: '/settings/hard-block' }] : []),
+        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: 'Feed filter', value: 'Keep the app, lose the feed', href: '/settings/feed-filter' }] : []),
       ],
     },
     {
       label: 'Your numbers',
       rows: [
-        { title: 'Time back', value: 'Week, month, since the start', href: '/settings/time-back' },
-        { title: 'Your path', value: 'How your blocks get lighter over time', href: '/path' },
-        { title: 'Weekly report', value: 'The full picture', href: '/settings/weekly-report' },
-        { title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
+        { icon: 'wave' as IconName, title: 'Time back', value: 'Week, month, since the start', href: '/settings/time-back' },
+        { icon: 'shield' as IconName, title: 'Your path', value: 'How your blocks get lighter over time', href: '/path' },
+        { icon: 'book' as IconName, title: 'Weekly report', value: 'The full picture', href: '/settings/weekly-report' },
+        { icon: 'search' as IconName, title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
       ],
     },
     {
       label: 'Phone',
       rows: [
-        { title: 'Permissions', value: 'Accessibility, usage access, overlay', href: '/onboarding/permissions' },
-        { title: 'Keep it running', value: 'Battery settings per phone brand', href: '/settings/oem' },
+        { icon: 'eye' as IconName, title: 'Permissions', value: 'Accessibility, usage access, overlay', href: '/onboarding/permissions' },
+        { icon: 'alert' as IconName, title: 'Keep it running', value: 'Battery settings per phone brand', href: '/settings/oem' },
         {
-          title: 'Haptics',
+          icon: 'wave' as IconName, title: 'Haptics',
           value: 'A small tick at each breath',
           toggle: { value: settings.hapticsEnabled, onChange: (v) => void settings.setHaptics(v) },
         },
@@ -90,10 +91,10 @@ export default function More() {
     {
       label: 'Privacy',
       rows: [
-        { title: 'About & privacy', value: 'What we do and do not do', href: '/settings/about' },
-        ...(FEATURES.circle ? [{ title: 'Your circle', value: 'Optional, needs an account', href: '/settings/circle' }] : []),
-        { title: 'Export my data', value: 'Everything, as JSON', onPress: onExport },
-        { title: 'Delete everything', danger: true, onPress: onDelete },
+        { icon: 'shield' as IconName, title: 'About & privacy', value: 'What we do and do not do', href: '/settings/about' },
+        ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: 'Your circle', value: 'Optional, needs an account', href: '/settings/circle' }] : []),
+        { icon: 'book' as IconName, title: 'Export my data', value: 'Everything, as JSON', onPress: onExport },
+        { icon: 'close' as IconName, title: 'Delete everything', danger: true, onPress: onDelete },
       ],
     },
   ];
@@ -154,44 +155,28 @@ export default function More() {
 
         {sections.map((section) => (
           <View key={section.label} style={styles.section}>
-            <Text style={[t.label, { color: c.textMuted }]}>{section.label}</Text>
-            <GlassCard padded={false}>
+            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
+              {section.label}
+            </Text>
+            <GlassCard padded={false} style={styles.card}>
               {section.rows.map((row, i) => (
-                <Pressable
+                <ListRow
                   key={row.title}
-                  accessibilityRole={row.toggle ? 'switch' : 'button'}
-                  accessibilityLabel={row.title}
-                  disabled={!row.href && !row.onPress && !row.toggle}
-                  onPress={() => {
-                    if (row.href) router.push(row.href as never);
-                    else if (row.onPress) row.onPress();
-                    else if (row.toggle) row.toggle.onChange(!row.toggle.value);
-                  }}
-                  style={[
-                    styles.row,
-                    i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
-                  ]}
-                >
-                  <View style={styles.rowText}>
-                    <Text
-                      style={[t.bodyMedium, { color: row.danger ? c.amber : c.textPrimary }]}
-                    >
-                      {row.title}
-                    </Text>
-                    {row.value ? (
-                      <Text style={[t.caption, { color: c.textMuted }]}>{row.value}</Text>
-                    ) : null}
-                  </View>
-                  {row.toggle ? (
-                    <Toggle
-                      value={row.toggle.value}
-                      onChange={row.toggle.onChange}
-                      label={row.title}
-                    />
-                  ) : row.href ? (
-                    <Text style={[t.body, { color: c.textMuted }]}>›</Text>
-                  ) : null}
-                </Pressable>
+                  first={i === 0}
+                  icon={row.icon}
+                  title={row.title}
+                  {...(row.value ? { detail: row.value } : {})}
+                  {...(row.danger ? { danger: true } : {})}
+                  {...(row.toggle ? { toggle: row.toggle } : {})}
+                  {...(row.href || row.onPress
+                    ? {
+                        onPress: () => {
+                          if (row.href) router.push(row.href as never);
+                          else row.onPress?.();
+                        },
+                      }
+                    : {})}
+                />
               ))}
             </GlassCard>
           </View>
@@ -206,18 +191,8 @@ export default function More() {
 const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   back: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingHorizontal: space.base, gap: space.lg },
+  content: { paddingHorizontal: space.lg, gap: space.lg },
   section: { gap: space.sm },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.md,
-    paddingHorizontal: space.base,
-    paddingVertical: space.md,
-    minHeight: 60,
-    borderRadius: radius.md,
-  },
-  rowText: { flex: 1, gap: 2 },
+  card: { paddingHorizontal: space.base, borderRadius: 24 },
   centered: { alignSelf: 'center' },
 });
