@@ -1,29 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import {
-  AppChip,
-  Chip,
-  Figure8Mark,
-  GlassCard,
-  HoldButton,
-  PrimaryButton,
-  ScreenBackground,
-} from '@/components';
-import { listGoals, listHardBlockRules } from '@/db/repositories';
-import { EMERGENCY_UNLOCK_HOLD_SEC, opensAgainAt, type HardBlockRule } from '@/lib/hardBlock';
+import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
+import { listHardBlockRules } from '@/db/repositories';
+import { EMERGENCY_UNLOCK_HOLD_SEC, EMERGENCY_UNLOCK_MIN, opensAgainAt } from '@/lib/hardBlock';
 import { formatClock, formatDuration } from '@/lib/format';
 import { emergencyUnlock, leavePause } from '@/services/foregroundWatcher';
-import { space, useTheme } from '@/theme';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 /**
- * P6 — the hard block.
- *
- * Shown instead of a pause when a rule the user set in advance applies. It is
- * firm, but honest: there is one emergency unlock a day, and the screen says so.
- * We never use Device Admin and never stop the user uninstalling the app.
+ * B2 — the hard block (v2): a rule or a Strict block the user set in advance.
+ * Firm, but honest: it says when the app opens again, and there is one
+ * emergency unlock a day, asked for in two deliberate steps. We never use
+ * Device Admin and never stop the user uninstalling the app.
  */
 export default function HardBlockScreen() {
   const { c, t } = useTheme();
@@ -33,20 +25,28 @@ export default function HardBlockScreen() {
     label?: string;
     source?: string;
     rule?: string;
+    until?: string;
+    blockLabel?: string;
     unlocksLeft?: string;
   }>();
 
   const label = params.label ?? 'That app';
   const unlocksLeft = Number(params.unlocksLeft ?? '0');
-  const [rule, setRule] = useState<HardBlockRule | null>(null);
-  const [alternatives, setAlternatives] = useState<string[]>([]);
+  const [opensAt, setOpensAt] = useState<Date | null>(params.until ? new Date(Number(params.until)) : null);
+  const [asking, setAsking] = useState(false);
 
+  // A rule's end comes from the rule itself; a Strict block's end was passed in.
   useEffect(() => {
+    if (params.until || !params.rule) return;
     void listHardBlockRules().then((rules) => {
-      setRule(rules.find((r) => r.id === params.rule) ?? rules[0] ?? null);
+      const rule = rules.find((r) => r.id === params.rule);
+      if (rule) setOpensAt(opensAgainAt(rule, new Date()));
     });
-    void listGoals().then((goals) => setAlternatives(goals.map((g) => g.mini).filter(Boolean).slice(0, 3)));
-  }, [params.rule]);
+  }, [params.rule, params.until]);
+
+  const done = useCallback(async () => {
+    await leavePause('home');
+  }, []);
 
   // Back means "okay, I'm done" — it never opens the blocked app.
   useEffect(() => {
@@ -55,14 +55,7 @@ export default function HardBlockScreen() {
       return true;
     });
     return () => sub.remove();
-  }, []);
-
-  const opensAt = rule ? opensAgainAt(rule, new Date()) : null;
-  const remaining = opensAt ? Math.max(0, opensAt.getTime() - Date.now()) : 0;
-
-  async function done() {
-    await leavePause('home');
-  }
+  }, [done]);
 
   async function unlock() {
     // Without an unlock window the app would be blocked again the moment it
@@ -71,80 +64,95 @@ export default function HardBlockScreen() {
     await leavePause('app');
   }
 
-  const reason =
+  const remaining = opensAt ? Math.max(0, Math.round((opensAt.getTime() - Date.now()) / 60_000)) : null;
+  const source =
     params.source === 'deep-pause'
-      ? 'A Deep Pause you scheduled is running.'
-      : 'You set this yourself, in advance.';
+      ? `${params.blockLabel || 'A strict block'} · strict`
+      : 'A rule you set yourself';
 
   return (
     <ScreenBackground>
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.lg },
+          { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
         ]}
       >
-        <AppChip label={label} detail="blocked" tone="warning" {...(params.package ? { packageName: params.package } : {})} />
-
-        <View style={styles.lock}>
-          <Figure8Mark size={72} id="hard-block" />
+        <View style={styles.top}>
+          {params.package ? <AppIcon packageName={params.package} label={label} size={28} /> : null}
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
+            {label} · {source}
+          </Text>
         </View>
 
-        <Text style={[t.display, styles.centered, { color: c.textPrimary }]}>
-          That&apos;s enough for today.
-        </Text>
-        <Text style={[t.body, styles.centered, { color: c.textSecondary }]}>{reason}</Text>
+        <View style={styles.middle}>
+          <View style={styles.lock}>
+            <Svg style={StyleSheet.absoluteFill}>
+              <Defs>
+                <LinearGradient id="lock" x1="0" y1="0" x2="1" y2="1">
+                  <Stop offset="0" stopColor={c.gradientFrom} />
+                  <Stop offset="1" stopColor={c.gradientTo} />
+                </LinearGradient>
+              </Defs>
+              <Rect x="0" y="0" width="100%" height="100%" rx={20} fill="url(#lock)" />
+            </Svg>
+            <Icon name="lock" size={30} color={c.textOnAccent} strokeWidth={2.2} />
+          </View>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
+            Not now.{'\n'}You decided that.
+          </Text>
+          <Text style={[t.body, { color: '#C9D0E0' }]}>
+            {opensAt
+              ? `${label} stays closed until ${formatClock(opensAt)}. Messages and calls still work.`
+              : `${label} stays closed for now. Messages and calls still work.`}
+          </Text>
+          {remaining !== null ? (
+            <GlassCard style={styles.until}>
+              <Text style={[t.caption, { color: c.textSecondary }]}>Opens again in</Text>
+              <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
+            </GlassCard>
+          ) : null}
+        </View>
 
-        {opensAt ? (
-          <GlassCard>
-            <Text style={[t.label, { color: c.textMuted }]}>Opens again in</Text>
-            <Text style={[t.numeric, { color: c.textPrimary }]}>
-              {formatDuration(Math.round(remaining / 60_000))}
-            </Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>at {formatClock(opensAt)}</Text>
-          </GlassCard>
-        ) : null}
+        <PrimaryButton label="Back to what I was doing" onPress={() => void done()} />
 
-        {alternatives.length > 0 ? (
-          <GlassCard>
-            <Text style={[t.label, { color: c.textMuted, marginBottom: space.sm }]}>
-              Instead, from your goals
-            </Text>
-            <View style={styles.chips}>
-              {alternatives.map((a) => (
-                <Chip key={a} label={a} tone="tint" />
-              ))}
-            </View>
-          </GlassCard>
-        ) : null}
-
-        <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
-          Messages and calls still work. Only the feed is closed.
-        </Text>
-
-        <View style={styles.actions}>
-          <PrimaryButton label="Okay, I'm done" onPress={() => void done()} />
-          {unlocksLeft > 0 ? (
-            <HoldButton
-              label={`Emergency unlock · hold ${EMERGENCY_UNLOCK_HOLD_SEC} s · ${unlocksLeft} left today`}
-              seconds={EMERGENCY_UNLOCK_HOLD_SEC}
-              onConfirm={() => void unlock()}
-            />
+        {unlocksLeft > 0 ? (
+          asking ? (
+            <GlassCard accessibilityRole="alert" style={[styles.ask, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+              <Text style={[t.heading, { color: c.textPrimary }]}>Use your one unlock for today?</Text>
+              <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: '#C9D0E0' }]}>
+                {label} opens for {EMERGENCY_UNLOCK_MIN} minutes. The next unlock is there tomorrow.
+              </Text>
+              <PrimaryButton label="Keep it closed" onPress={() => setAsking(false)} />
+              <HoldButton
+                label={`Unlock · hold ${EMERGENCY_UNLOCK_HOLD_SEC} s`}
+                seconds={EMERGENCY_UNLOCK_HOLD_SEC}
+                onConfirm={() => void unlock()}
+              />
+            </GlassCard>
           ) : (
-            <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
-              You have used today&apos;s emergency unlock. It comes back tomorrow.
-            </Text>
-          )}
-        </View>
+            <Pressable accessibilityRole="button" onPress={() => setAsking(true)} style={styles.emergency}>
+              <Icon name="alert" size={18} color={c.amber} />
+              <Text style={[t.button, { fontSize: 15, color: c.amber }]}>Emergency unlock · 1 left today</Text>
+            </Pressable>
+          )
+        ) : (
+          <Text style={[t.caption, styles.centered, { color: c.textSecondary }]}>
+            You have used today’s emergency unlock. It comes back tomorrow.
+          </Text>
+        )}
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.lg, gap: space.base },
-  lock: { alignItems: 'center', marginVertical: space.base },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  middle: { flexGrow: 1, justifyContent: 'center', gap: space.lg },
+  lock: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  until: { gap: 2, borderRadius: 20, alignSelf: 'flex-start', paddingVertical: space.md },
+  ask: { gap: space.md, borderRadius: 22 },
+  emergency: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
   centered: { textAlign: 'center' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  actions: { gap: space.md, marginTop: space.sm },
 });

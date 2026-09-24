@@ -291,6 +291,18 @@ async function decideAndShow(
 
   if (decision.kind === 'none') return;
 
+  // Name the block this open falls in, for the block screen's first line.
+  const block = site
+    ? null
+    : session && isSessionActive(session, now) && session.packages.includes(packageName)
+      ? { label: session.label, until: session.endsAt }
+      : (() => {
+          const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
+          const win = sch ? nextWindow(sch, now) : null;
+          return sch && win ? { label: sch.label, until: win.end.getTime() } : null;
+        })();
+
+
   if (decision.kind === 'hard-block') {
     const unlocksLeft = 1 - (await emergencyUnlocksToday(now));
     // Bring our own UI forward first; routing alone would leave the user looking
@@ -306,22 +318,15 @@ async function decideAndShow(
         label: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
         source: decision.source,
         rule: hardRule?.id ?? '',
+        // When a strict block (focus session or schedule) ends, so the screen
+        // can say when the app opens again.
+        until: decision.source === 'deep-pause' && block ? String(block.until) : '',
+        blockLabel: decision.source === 'deep-pause' && block ? block.label : '',
         unlocksLeft: String(Math.max(0, unlocksLeft)),
       },
     });
     return;
   }
-
-  // Name the block this open falls in, for the block screen's first line.
-  const block = site
-    ? null
-    : session && isSessionActive(session, now) && session.packages.includes(packageName)
-      ? { label: session.label, until: session.endsAt }
-      : (() => {
-          const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
-          const win = sch ? nextWindow(sch, now) : null;
-          return sch && win ? { label: sch.label, until: win.end.getTime() } : null;
-        })();
 
   const isNight = settings.nightModeEnabled && isNightHour(now);
   await pause.begin({

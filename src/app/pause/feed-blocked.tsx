@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Figure8Mark, GlassButton, PrimaryButton, ScreenBackground } from '@/components';
+import { AppIcon, GlassButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
 import { knownLabel } from '@/data/apps';
 import { allowFeedFor, leavePause } from '@/services/foregroundWatcher';
+import { useAppIcons } from '@/store/icons';
 import { space, useTheme } from '@/theme';
 
 const VIEW_LABELS: Record<string, string> = {
@@ -24,44 +26,61 @@ const VIEW_LABELS: Record<string, string> = {
  */
 export default function FeedBlockedScreen() {
   const { c, t } = useTheme();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ package?: string; view?: string }>();
+  const labels = useAppIcons((s) => s.labels);
 
-  const appLabel = params.package ? (knownLabel(params.package) ?? 'this app') : 'this app';
+  const pkg = params.package ?? '';
+  const appLabel = labels[pkg] ?? knownLabel(pkg) ?? 'this app';
   const viewLabel = VIEW_LABELS[params.view ?? ''] ?? 'that feed';
 
-  // Send the user back out of the feed shortly after the overlay is up. It goes
-  // through leavePause, like the buttons, so the overlay does not stay behind
-  // and the next pause is not blocked by it.
+  // No timer that sends people away on its own: the screen already covers the
+  // feed, and a countdown is hard to read in time (WCAG 2.2.1). Back does the
+  // same as "Back to home".
   useEffect(() => {
-    const id = setTimeout(() => void leavePause('home'), 2500);
-    return () => clearTimeout(id);
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      void leavePause('home');
+      return true;
+    });
+    return () => sub.remove();
   }, []);
 
   async function carryOn() {
     // Otherwise the next content change on the same feed shows this again.
-    if (params.package) allowFeedFor(params.package);
+    if (pkg) allowFeedFor(pkg);
     await leavePause('app');
   }
 
   return (
     <ScreenBackground>
-      <View style={styles.content}>
-        <Figure8Mark size={64} id="feed" />
-        <Text style={[t.display, styles.centered, { color: c.textPrimary }]}>
-          You switched {viewLabel} off.
-        </Text>
-        <Text style={[t.body, styles.centered, { color: c.textSecondary }]}>
-          The rest of {appLabel} still works — messages, search and profiles. You can change this in
-          Settings → Feed filter.
-        </Text>
+      <View style={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
+        <View style={styles.top}>
+          {pkg ? <AppIcon packageName={pkg} label={appLabel} size={28} /> : null}
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
+            {appLabel} · Feed filter
+          </Text>
+        </View>
+        <View style={styles.middle}>
+          <View style={[styles.tile, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+            <Icon name="filter" size={30} color={c.accent} strokeWidth={2.2} />
+          </View>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
+            You switched {viewLabel} off.
+          </Text>
+          <Text style={[t.body, { color: '#C9D0E0' }]}>
+            The rest of {appLabel} still works — messages, search and profiles.
+          </Text>
+        </View>
         <PrimaryButton label="Back to home" onPress={() => void leavePause('home')} />
-        <GlassButton label="Let me carry on" onPress={() => void carryOn()} />
+        <GlassButton label={`Show ${viewLabel} for 10 minutes`} onPress={() => void carryOn()} />
       </View>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flex: 1, justifyContent: 'center', gap: space.base, paddingHorizontal: space.lg },
-  centered: { textAlign: 'center' },
+  content: { flex: 1, gap: space.md, paddingHorizontal: space.xl },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  middle: { flex: 1, justifyContent: 'center', gap: space.lg },
+  tile: { width: 64, height: 64, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
