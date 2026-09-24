@@ -10,11 +10,12 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import Icon, { type IconName } from './Icon';
 
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
 /** Primary button: the 135° emerald → sky gradient, dark label. */
-export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
+export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
   const { c, t } = useTheme();
   return (
     <Pressable
@@ -38,7 +39,8 @@ export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
         </Defs>
         <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
       </Svg>
-      <Text style={[t.button, { color: c.textOnAccent }]}>{label}</Text>
+      {icon ? <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} /> : null}
+      <Text style={[t.button, { fontSize: 17, color: c.textOnAccent }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -167,6 +169,9 @@ const styles = StyleSheet.create({
   btn: {
     minHeight: 56,
     borderRadius: 18,
+    flexDirection: 'row',
+    gap: space.sm,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.xl,

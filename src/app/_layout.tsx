@@ -45,7 +45,7 @@ export default function RootLayout() {
       setReady(true);
       await startForegroundWatcher();
     })().catch((e: unknown) => {
-      console.error('PauseLoop8 failed to start', e);
+      console.error('Screenlimit failed to start', e);
       // The app must still open, even without detection, so the user can read
       // the health check and fix permissions.
       if (!cancelled) setReady(true);
@@ -70,6 +70,10 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="onboarding" />
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen
+            name="health"
+            options={{ presentation: 'transparentModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: 'transparent' } }}
+          />
           {/* The pause is a full-screen takeover with no way to swipe it away
               by accident; every route below still has an explicit escape. */}
           <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />

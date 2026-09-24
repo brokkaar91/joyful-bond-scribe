@@ -50,7 +50,7 @@ export default function Years() {
       subtitle={
         hasData
           ? `Your phone right now: ${formatMinutes(phoneDaily)} a day, measured on this phone over the last ${days} full ${days === 1 ? 'day' : 'days'}.`
-          : 'There is no screen-time history on this phone yet, so there is nothing honest to project. PauseLoop8 will measure your first week.'
+          : 'There is no screen-time history on this phone yet, so there is nothing honest to project. Screenlimit will measure your first week.'
       }
       ctaLabel="Let's win some back"
       onContinue={() => {

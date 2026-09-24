@@ -76,7 +76,7 @@ export default function Permissions() {
       footnote={
         perms.canDetect()
           ? undefined
-          : 'Without at least one of the first two, PauseLoop8 cannot tell when an app opens.'
+          : 'Without at least one of the first two, Screenlimit cannot tell when an app opens.'
       }
     >
       <View style={styles.progress}>

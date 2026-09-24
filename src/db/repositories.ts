@@ -425,3 +425,48 @@ export async function currentDeepPauseSession(now = new Date()): Promise<DeepPau
       }
     : null;
 }
+
+export async function insertDeepPauseSession(session: DeepPauseSession): Promise<void> {
+  await getDb().runAsync(
+    `INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+      session.id,
+      session.label,
+      session.startedAt,
+      session.endsAt,
+      JSON.stringify(session.packages),
+      session.unbreakable ? 1 : 0,
+    ],
+  );
+}
+
+export async function deleteDeepPauseSession(id: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM deep_pause_sessions WHERE id = ?', [id]);
+}
+
+export async function saveDeepPauseSchedule(schedule: DeepPauseSchedule): Promise<void> {
+  await getDb().runAsync(
+    `INSERT OR REPLACE INTO deep_pause_schedules
+       (id, label, days, from_hour, to_hour, packages, unbreakable, enabled)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      schedule.id,
+      schedule.label,
+      JSON.stringify(schedule.days),
+      schedule.fromHour,
+      schedule.toHour,
+      JSON.stringify(schedule.packages),
+      schedule.unbreakable ? 1 : 0,
+      schedule.enabled ? 1 : 0,
+    ],
+  );
+}
+
+export async function setDeepPauseScheduleEnabled(id: string, enabled: boolean): Promise<void> {
+  await getDb().runAsync('UPDATE deep_pause_schedules SET enabled = ? WHERE id = ?', [enabled ? 1 : 0, id]);
+}
+
+export async function deleteDeepPauseSchedule(id: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM deep_pause_schedules WHERE id = ?', [id]);
+}

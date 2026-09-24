@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Chip, GlassCard, PrimaryButton, ScreenBackground } from '@/components';
+import { Chip, GlassCard, PrimaryButton, ScreenBackground, TAB_BAR_HEIGHT } from '@/components';
 import { NEEDS } from '@/data/goals';
 import { getDb } from '@/db';
 import { needCounts } from '@/db/repositories';
@@ -80,7 +80,7 @@ export default function Week() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + 96 },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
         <Text style={[t.caption, { color: c.textMuted }]}>

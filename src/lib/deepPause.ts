@@ -83,3 +83,83 @@ export function activePackages(
 export function remainingMs(session: DeepPauseSession, now: Date): number {
   return Math.max(0, session.endsAt - now.getTime());
 }
+
+/** One occurrence of a schedule, as wall-clock start and end. */
+export type ScheduleWindow = { start: Date; end: Date; active: boolean };
+
+/**
+ * The occurrence of `schedule` that is running now, or else the next one to
+ * start, within the coming week. Null when the schedule is off or has no days.
+ * A window that wraps past midnight (22–07) belongs to the day it starts on.
+ */
+export function nextWindow(schedule: DeepPauseSchedule, now: Date): ScheduleWindow | null {
+  if (!schedule.enabled || schedule.days.length === 0) return null;
+  const wraps = schedule.fromHour >= schedule.toHour;
+  // Start from yesterday, so a night window that began yesterday is found.
+  for (let offset = -1; offset <= 7; offset++) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    if (!schedule.days.includes(day.getDay())) continue;
+    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), schedule.fromHour, 0, 0, 0);
+    const end = new Date(
+      day.getFullYear(),
+      day.getMonth(),
+      day.getDate() + (wraps ? 1 : 0),
+      schedule.toHour,
+      0,
+      0,
+      0,
+    );
+    if (end.getTime() <= now.getTime()) continue;
+    return { start, end, active: start.getTime() <= now.getTime() };
+  }
+  return null;
+}
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function clock(d: Date): string {
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/** "On now · until 07:00", "Starts in 1 h 10 min", "Tomorrow 09:00 – 17:00". */
+export function describeWindow(win: ScheduleWindow | null, now: Date): string {
+  if (!win) return 'Off';
+  if (win.active) return `On now · until ${clock(win.end)}`;
+  const minutes = Math.round((win.start.getTime() - now.getTime()) / 60_000);
+  if (minutes < 180) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    const inText = h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`;
+    return `Starts in ${inText} · ${clock(win.start)}`;
+  }
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startDay = new Date(win.start.getFullYear(), win.start.getMonth(), win.start.getDate());
+  const days = Math.round((startDay.getTime() - today.getTime()) / 86_400_000);
+  const when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : WEEKDAYS[win.start.getDay()];
+  return `${when} ${clock(win.start)} – ${clock(win.end)}`;
+}
+
+/**
+ * The parts of `date` each enabled schedule covers, as hours from midnight
+ * (0–24), for the day bar on the Blocks tab. A night window shows as its
+ * evening part on the day it starts and its morning part on the next day.
+ */
+export function daySegments(
+  schedules: DeepPauseSchedule[],
+  date: Date,
+): { id: string; from: number; to: number }[] {
+  const today = date.getDay();
+  const yesterday = (today + 6) % 7;
+  const out: { id: string; from: number; to: number }[] = [];
+  for (const s of schedules) {
+    if (!s.enabled) continue;
+    const wraps = s.fromHour >= s.toHour;
+    if (!wraps) {
+      if (s.days.includes(today)) out.push({ id: s.id, from: s.fromHour, to: s.toHour });
+      continue;
+    }
+    if (s.days.includes(yesterday) && s.toHour > 0) out.push({ id: s.id, from: 0, to: s.toHour });
+    if (s.days.includes(today)) out.push({ id: s.id, from: s.fromHour, to: 24 });
+  }
+  return out;
+}

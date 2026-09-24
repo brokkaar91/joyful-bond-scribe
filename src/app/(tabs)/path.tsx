@@ -9,6 +9,7 @@ import {
   PrimaryButton,
   ProgressRing,
   ScreenBackground,
+  TAB_BAR_HEIGHT,
 } from '@/components';
 import { getDb } from '@/db';
 import { getSetting, loadLabArms, setSetting } from '@/db/repositories';
@@ -75,12 +76,12 @@ export default function Path() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + 96 },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
         <Text style={[t.title, { color: c.textPrimary }]}>Your path</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          PauseLoop8 gets lighter as you do it on your own.
+          Screenlimit gets lighter as you do it on your own.
         </Text>
 
         {state ? (

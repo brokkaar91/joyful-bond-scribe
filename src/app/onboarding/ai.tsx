@@ -56,7 +56,7 @@ export default function AiStep() {
     <OnboardingStep
       step={3}
       title="Keep your mind your own."
-      subtitle="AI is useful. But if it does all the thinking, your own skills get less practice. PauseLoop8 helps you think first, and use AI on purpose."
+      subtitle="AI is useful. But if it does all the thinking, your own skills get less practice. Screenlimit helps you think first, and use AI on purpose."
       onContinue={() => void save()}
       footnote="You can change or switch this off anytime in Settings."
     >

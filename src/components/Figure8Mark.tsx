@@ -27,7 +27,7 @@ export default function Figure8Mark({
   const r = Math.max(2.2, size / 8);
 
   return (
-    <Svg width={w} height={h} accessibilityRole="image" accessibilityLabel="PauseLoop8">
+    <Svg width={w} height={h} accessibilityRole="image" accessibilityLabel="Screenlimit">
       <Defs>
         <LinearGradient id={`g-${id}`} x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor={FIG8_GRADIENT.from} />

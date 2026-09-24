@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Chip, GlassCard, ScreenBackground, Toggle } from '@/components';
+import { Chip, GlassCard, Icon, ScreenBackground, TAB_BAR_HEIGHT, Toggle } from '@/components';
 import { deleteAllData, exportAllData } from '@/db';
 import { clearUsageCache } from '@/services/usage';
 import { FEATURES } from '@/config/features';
@@ -35,7 +35,7 @@ export default function More() {
     {
       label: 'Pause',
       rows: [
-        { title: 'Modules', value: 'Choose what PauseLoop8 does', href: '/settings/modules' },
+        { title: 'Modules', value: 'Choose what Screenlimit does', href: '/settings/modules' },
         {
           title: 'Apps',
           value: selected.map((a) => a.label).join(', ') || 'None chosen',
@@ -70,6 +70,7 @@ export default function More() {
       label: 'Your numbers',
       rows: [
         { title: 'Time back', value: 'Week, month, since the start', href: '/settings/time-back' },
+        { title: 'Your path', value: 'How your blocks get lighter over time', href: '/path' },
         { title: 'Weekly report', value: 'The full picture', href: '/settings/weekly-report' },
         { title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
       ],
@@ -136,10 +137,20 @@ export default function More() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + 96 },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <Text style={[t.title, { color: c.textPrimary }]}>Settings</Text>
+        <View style={styles.titleRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Back to Today"
+            onPress={() => router.navigate('/today')}
+            style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+          >
+            <Icon name="back" size={20} color={c.textPrimary} />
+          </Pressable>
+          <Text style={[t.title, { color: c.textPrimary }]}>Settings</Text>
+        </View>
 
         {sections.map((section) => (
           <View key={section.label} style={styles.section}>
@@ -193,6 +204,8 @@ export default function More() {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  back: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   content: { paddingHorizontal: space.base, gap: space.lg },
   section: { gap: space.sm },
   row: {

@@ -56,7 +56,7 @@ export default function Done() {
       onContinue={() => void finish(true)}
     >
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How firm should PauseLoop8 be?</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>How firm should Screenlimit be?</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -82,7 +82,7 @@ export default function Done() {
       <GlassCard style={styles.card}>
         <Text style={[t.heading, { color: c.textPrimary }]}>The lab starts today.</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          Over the next 2 weeks, PauseLoop8 tries a few kinds of pause and learns which one works
+          Over the next 2 weeks, Screenlimit tries a few kinds of pause and learns which one works
           for you. All on your phone.
         </Text>
       </GlassCard>

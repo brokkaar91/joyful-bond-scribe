@@ -75,7 +75,7 @@ export default function FeedFilterSettings() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        To do this, PauseLoop8 reads which screen of these apps is open — nothing else, and only
+        To do this, Screenlimit reads which screen of these apps is open — nothing else, and only
         for the apps listed here. It never reads messages and never taps for you.
       </Text>
 

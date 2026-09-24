@@ -154,7 +154,7 @@ export default function HardBlockSettings() {
 
       <Text style={[t.caption, { color: c.textMuted }]}>
         Being honest about the limits: you can still switch off our permissions or uninstall
-        PauseLoop8. We will never stop you doing either.
+        Screenlimit. We will never stop you doing either.
       </Text>
 
       {fact ? <FactCard fact={fact} compact /> : null}

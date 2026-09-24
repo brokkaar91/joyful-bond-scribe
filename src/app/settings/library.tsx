@@ -69,7 +69,7 @@ export default function Library() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        PauseLoop8 reports findings. It does not give medical or therapeutic advice, and none of this
+        Screenlimit reports findings. It does not give medical or therapeutic advice, and none of this
         is a diagnosis.
       </Text>
     </SettingsScreen>

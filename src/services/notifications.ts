@@ -150,7 +150,7 @@ export async function cancelWeeklyReport(): Promise<void> {
 export async function notifyServiceStopped(): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'PauseLoop8 has stopped watching.',
+      title: 'Screenlimit has stopped watching.',
       body: 'Android switched the service off. Tap to turn it back on.',
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },

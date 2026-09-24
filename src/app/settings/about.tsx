@@ -25,7 +25,7 @@ export default function About() {
     },
     {
       title: 'We never type or tap for you',
-      body: 'PauseLoop8 shows a screen and gets out of the way. It does not drive other apps.',
+      body: 'Screenlimit shows a screen and gets out of the way. It does not drive other apps.',
     },
     {
       title: 'Every pause is escapable',
@@ -37,7 +37,7 @@ export default function About() {
     },
     {
       title: 'Facts, not advice',
-      body: 'Every fact shows its source, its year and how strong the evidence is. PauseLoop8 makes no medical or therapeutic claims.',
+      body: 'Every fact shows its source, its year and how strong the evidence is. Screenlimit makes no medical or therapeutic claims.',
     },
   ];
 
@@ -45,7 +45,7 @@ export default function About() {
     <SettingsScreen backLabel="Settings" title="About & privacy">
       <Figure8Mark size={56} id="about" />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        PauseLoop8 is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
+        Screenlimit is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
         you.
       </Text>
 

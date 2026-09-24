@@ -44,7 +44,7 @@ export default function Welcome() {
       >
         <View style={styles.brand}>
           <Figure8Mark size={64} id="welcome" />
-          <Text style={[t.heading, { color: c.textPrimary, fontSize: 22 }]}>PauseLoop8</Text>
+          <Text style={[t.heading, { color: c.textPrimary, fontSize: 22 }]}>Screenlimit</Text>
         </View>
 
         <Text style={[t.display, { color: c.textPrimary }]}>

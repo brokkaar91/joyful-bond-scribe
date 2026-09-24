@@ -1,5 +1,8 @@
 import {
   activePackages,
+  daySegments,
+  describeWindow,
+  nextWindow,
   isScheduleActive,
   isSessionActive,
   remainingMs,
@@ -106,5 +109,69 @@ describe('schedules', () => {
   it('covers nothing when nothing is running', () => {
     const out = activePackages(null, [studyMornings], new Date(2026, 8, 21, 20));
     expect(out.packages.size).toBe(0);
+  });
+});
+
+describe('nextWindow and describeWindow', () => {
+  const bedtime = {
+    id: 'bed',
+    label: 'Bedtime',
+    days: [0, 1, 2, 3, 4, 5, 6],
+    fromHour: 22,
+    toHour: 7,
+    packages: [],
+    unbreakable: false,
+    enabled: true,
+  };
+  const workday = { ...bedtime, id: 'work', label: 'Workday', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 17 };
+
+  it('finds a night window that started yesterday and is still running', () => {
+    const now = new Date(2026, 8, 23, 6, 30); // Wednesday 06:30
+    const win = nextWindow(bedtime, now)!;
+    expect(win.active).toBe(true);
+    expect(win.end.getHours()).toBe(7);
+    expect(describeWindow(win, now)).toBe('On now · until 07:00');
+  });
+
+  it('counts down to a window starting within three hours', () => {
+    const now = new Date(2026, 8, 23, 20, 50);
+    expect(describeWindow(nextWindow(bedtime, now), now)).toBe('Starts in 1 h 10 min · 22:00');
+  });
+
+  it('names tomorrow and later weekdays', () => {
+    const wedEvening = new Date(2026, 8, 23, 20, 0);
+    expect(describeWindow(nextWindow(workday, wedEvening), wedEvening)).toBe('Tomorrow 09:00 – 17:00');
+    const friEvening = new Date(2026, 8, 25, 20, 0);
+    expect(describeWindow(nextWindow(workday, friEvening), friEvening)).toBe('Mon 09:00 – 17:00');
+  });
+
+  it('says Off for a schedule that is switched off', () => {
+    const now = new Date(2026, 8, 23, 12, 0);
+    expect(nextWindow({ ...workday, enabled: false }, now)).toBeNull();
+    expect(describeWindow(null, now)).toBe('Off');
+  });
+});
+
+describe('daySegments', () => {
+  const bedtime = {
+    id: 'bed',
+    label: 'Bedtime',
+    days: [1, 2, 3, 4, 5],
+    fromHour: 22,
+    toHour: 7,
+    packages: [],
+    unbreakable: false,
+    enabled: true,
+  };
+
+  it('splits a night window over the two days it touches', () => {
+    // Monday: the evening part only (Sunday is not in the schedule).
+    expect(daySegments([bedtime], new Date(2026, 8, 21))).toEqual([{ id: 'bed', from: 22, to: 24 }]);
+    // Saturday: only the morning part, from Friday night.
+    expect(daySegments([bedtime], new Date(2026, 8, 26))).toEqual([{ id: 'bed', from: 0, to: 7 }]);
+  });
+
+  it('leaves out schedules that are off', () => {
+    expect(daySegments([{ ...bedtime, enabled: false }], new Date(2026, 8, 22))).toEqual([]);
   });
 });

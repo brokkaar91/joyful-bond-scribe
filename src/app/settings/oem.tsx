@@ -24,7 +24,7 @@ export default function Oem() {
   return (
     <SettingsScreen
       backLabel="Settings"
-      title="Keep PauseLoop8 running"
+      title="Keep Screenlimit running"
       subtitle="Some phones switch background apps off to save battery. When that happens the pause stops appearing."
     >
       {guide ? (
@@ -53,7 +53,7 @@ export default function Oem() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             Look for &quot;Battery&quot;, &quot;Autostart&quot; or &quot;Background usage&quot; in
-            Settings, and allow PauseLoop8 to keep running.
+            Settings, and allow Screenlimit to keep running.
           </Text>
         </GlassCard>
       )}
@@ -70,7 +70,7 @@ export default function Oem() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        PauseLoop8 will never ask to be exempt from battery optimisation, and never uses Device
+        Screenlimit will never ask to be exempt from battery optimisation, and never uses Device
         Admin. Your phone stays yours.
       </Text>
     </SettingsScreen>
