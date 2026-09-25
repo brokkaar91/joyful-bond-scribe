@@ -227,6 +227,10 @@ export const PauseLoopNative = {
   async cancelDoomscrollCheck(): Promise<void> {
     await native?.cancelDoomscrollCheck?.();
   },
+  /** True when this build has the scroll meter (older native builds do not). */
+  hasScrollMeter(): boolean {
+    return typeof native?.getScrolledMeters === 'function';
+  },
   /** Meters scrolled per chosen app on a day ("2026-09-25"). Distance only, never content. */
   async getScrolledMeters(day: string): Promise<Record<string, number>> {
     return (await native?.getScrolledMeters?.(day)) ?? {};

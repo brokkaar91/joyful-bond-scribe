@@ -4,16 +4,20 @@ import { getSetting, insertDoomscroll, updateDoomscroll } from '@/db/repositorie
 import { dayKey } from '@/lib/day';
 import {
   DIM_RAMP_MS,
+  continueRun,
   dimLevel,
   effectiveSettings,
-  firstCheckAt,
   isLate,
   loopsFor,
-  nextCheckAt,
+  nextSampleAt,
+  sampleRun,
+  startRun,
   type DoomscrollSettings,
   type Mood,
+  type ScrollRun,
 } from '@/lib/doomscroll';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { usePermissions } from '@/store/permissions';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
@@ -22,21 +26,22 @@ import { useSettings } from '@/store/settings';
  *
  * A stretch starts when the user is in a chosen app without a pause in the way
  * (opened in a grace window, or with "Open anyway"). An alarm on the native
- * side checks back after the limit; if the same app is still in front with the
- * screen on, the doomscroll pause opens over it. Leaving the app, opening
- * ScreenLimit or switching the screen off ends the stretch.
+ * side checks back while the same app is in front with the screen on. With the
+ * scroll meter it samples every few minutes, so only real scrolling counts (a
+ * podcast or a long video on YouTube does not); without it, at the limit. Once
+ * the limit is reached, the doomscroll pause opens over the app. Leaving the
+ * app, opening ScreenLimit or switching the screen off ends the stretch.
  */
 
 type Stretch = {
   packageName: string;
   label: string;
-  startedAt: number;
-  /** Doomscroll pauses shown so far in this stretch. */
+  /** Unbroken scrolling so far: when it began, the last sample, "5 more minutes". */
+  run: ScrollRun;
+  /** Doomscroll pauses shown so far in this run of scrolling. */
   pauses: number;
   /** The database row, made at the first pause: shorter stretches are not doomscrolling. */
   rowId: number | null;
-  /** The scroll meter's total for this app when the stretch began. */
-  meterStart: number;
   /** True while our own doomscroll pause is on screen. */
   showing: boolean;
 };
@@ -69,16 +74,34 @@ async function metersNow(packageName: string): Promise<number> {
   }
 }
 
+/** The scroll meter needs the accessibility service, and a build that has it. */
+function measured(): boolean {
+  const p = usePermissions.getState();
+  return PauseLoopNative.hasScrollMeter() && p.accessibility && p.serviceHealthy;
+}
+
+async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSettings): Promise<void> {
+  await PauseLoopNative.scheduleDoomscrollCheck(
+    s.packageName,
+    new Date(nextSampleAt(s.run, now, settings, measured())),
+  ).catch(() => undefined);
+}
+
+/** Close the database row of a run that reached the limit. */
+async function closeRow(s: Stretch, now: number, outcome: 'stopped' | 'left'): Promise<void> {
+  if (s.rowId === null) return;
+  const meters = Math.max(0, (await metersNow(s.packageName)) - s.run.sinceMeters);
+  await updateDoomscroll(s.rowId, { endedAt: now, outcome, meters: Math.round(meters) }).catch(() => undefined);
+  s.rowId = null;
+}
+
 async function end(now: number, outcome: 'stopped' | 'left'): Promise<void> {
   const s = stretch;
   if (!s) return;
   stretch = null;
   await PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined);
   await PauseLoopNative.stopDim().catch(() => undefined);
-  if (s.rowId !== null) {
-    const meters = Math.max(0, (await metersNow(s.packageName)) - s.meterStart);
-    await updateDoomscroll(s.rowId, { endedAt: now, outcome, meters: Math.round(meters) }).catch(() => undefined);
-  }
+  await closeRow(s, now, outcome);
 }
 
 /** The user is in a chosen app now. Staying in it keeps the same stretch. */
@@ -88,18 +111,16 @@ export function doomscrollStart(packageName: string, label: string, now = Date.n
     if (stretch?.packageName === packageName) return;
     await end(now, 'left');
     const settings = await doomscrollSettings();
-    stretch = {
+    const s: Stretch = {
       packageName,
       label,
-      startedAt: now,
+      run: startRun(now, await metersNow(packageName)),
       pauses: 0,
       rowId: null,
-      meterStart: await metersNow(packageName),
       showing: false,
     };
-    await PauseLoopNative.scheduleDoomscrollCheck(packageName, firstCheckAt(new Date(now), settings)).catch(
-      () => undefined,
-    );
+    stretch = s;
+    await scheduleNext(s, now, settings);
   });
 }
 
@@ -117,7 +138,8 @@ export function doomscrollOnSwitch(packageName: string | null, now = Date.now())
       // Back in the app without choosing: the same as "5 more minutes".
       if (packageName === s.packageName) {
         s.showing = false;
-        await PauseLoopNative.scheduleDoomscrollCheck(s.packageName, nextCheckAt(new Date(now), await doomscrollSettings()));
+        s.run = continueRun(s.run, now, await metersNow(s.packageName));
+        await scheduleNext(s, now, await doomscrollSettings());
         return;
       }
     }
@@ -126,23 +148,40 @@ export function doomscrollOnSwitch(packageName: string | null, now = Date.now())
 }
 
 /**
- * The native check came due with the app still in front: show the doomscroll
- * pause. Returns false when there is no stretch for it (switched off, ended).
+ * The native check came due with the app still in front. With the scroll
+ * meter, a sample: still scrolling, and long enough? Then (or at the limit,
+ * without the meter) the doomscroll pause opens. Returns true when it did.
  */
 export function doomscrollCheck(packageName: string, now = Date.now()): Promise<boolean> {
   return inOrder(async () => {
     const s = stretch;
     if (!isOn() || !s || s.packageName !== packageName || s.showing) return false;
+    const settings = await doomscrollSettings();
+    const meters = measured() ? await metersNow(packageName) : null;
+    const sample = sampleRun(s.run, now, meters, settings);
+    s.run = sample.run;
+
+    if (!sample.due) {
+      if (s.run.since === null) {
+        // Watching or listening, not scrolling: the stretch starts over.
+        await PauseLoopNative.stopDim().catch(() => undefined);
+        await closeRow(s, now, 'left');
+        s.pauses = 0;
+      }
+      await scheduleNext(s, now, settings);
+      return false;
+    }
+
+    const since = s.run.since ?? now;
     const loops = loopsFor(s.pauses);
     s.pauses += 1;
     s.showing = true;
     if (s.rowId === null) {
-      s.rowId = await insertDoomscroll({ package: packageName, startedAt: s.startedAt }).catch(() => null);
+      s.rowId = await insertDoomscroll({ package: packageName, startedAt: since }).catch(() => null);
     }
     if (s.rowId !== null) await updateDoomscroll(s.rowId, { pauses: s.pauses }).catch(() => undefined);
 
-    const meters = Math.max(0, (await metersNow(packageName)) - s.meterStart);
-    const settings = await doomscrollSettings();
+    const scrolled = meters === null ? 0 : Math.max(0, meters - s.run.sinceMeters);
     await PauseLoopNative.stopDim().catch(() => undefined);
     await PauseLoopNative.showPause(packageName, 'doomscroll').catch(() => false);
     router.push({
@@ -150,9 +189,9 @@ export function doomscrollCheck(packageName: string, now = Date.now()): Promise<
       params: {
         package: packageName,
         label: s.label,
-        minutes: String(Math.max(1, Math.round((now - s.startedAt) / 60_000))),
+        minutes: String(Math.max(1, Math.round((now - since) / 60_000))),
         loops: String(loops),
-        meters: String(Math.round(meters)),
+        meters: String(Math.round(scrolled)),
         late: isLate(new Date(now), settings) ? '1' : '0',
       },
     });
@@ -175,9 +214,8 @@ export function doomscrollChoice(choice: 'stop' | 'more', mood: Mood | null, now
     }
     s.showing = false;
     const settings = await doomscrollSettings();
-    await PauseLoopNative.scheduleDoomscrollCheck(s.packageName, nextCheckAt(new Date(now), settings)).catch(
-      () => undefined,
-    );
+    s.run = continueRun(s.run, now, await metersNow(s.packageName));
+    await scheduleNext(s, now, settings);
     if (settings.dim) {
       // Once our pause has gone and the app is back in front.
       const target = s.packageName;

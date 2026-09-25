@@ -88,6 +88,95 @@ export function nextCheckAt(now: Date, s: DoomscrollSettings): Date {
   return new Date(now.getTime() + s.repeatMin * 60_000);
 }
 
+/**
+ * Scrolling, not watching. With the scroll meter on (the accessibility
+ * service), the stretch is sampled every few minutes: only unbroken minutes in
+ * which the thumb kept moving count. A long video or a podcast barely moves it,
+ * so it never gets a doomscroll pause. Without the meter, time in the app is
+ * all there is, and every minute counts.
+ */
+export const SAMPLE_MIN = 3;
+
+/**
+ * Meters per minute that count as scrolling: about one Short or Reel a minute
+ * (one screen height, some 15 cm), or a little feed.
+ */
+export const SCROLL_M_PER_MIN = 0.1;
+
+export function isScrolling(meters: number, minutes: number): boolean {
+  return meters >= SCROLL_M_PER_MIN * Math.max(minutes, 1);
+}
+
+export type ScrollRun = {
+  /** When the current unbroken scrolling began, or null while the thumb rests. */
+  since: number | null;
+  /** The scroll meter at `since`, for "your thumb scrolled … in this stretch". */
+  sinceMeters: number;
+  /** After "5 more minutes": the next pause counts from here, with the repeat limit. */
+  moreAt: number | null;
+  /** The last sample. */
+  sampleAt: number;
+  sampleMeters: number;
+};
+
+/** A stretch that just began counts as scrolling until a sample says otherwise. */
+export function startRun(now: number, meters: number): ScrollRun {
+  return { since: now, sinceMeters: meters, moreAt: null, sampleAt: now, sampleMeters: meters };
+}
+
+/** "5 more minutes": the next, shorter limit counts from now. */
+export function continueRun(run: ScrollRun, now: number, meters: number): ScrollRun {
+  return { ...run, since: run.since ?? now, moreAt: now, sampleAt: now, sampleMeters: meters };
+}
+
+/** When the pause is due for this run, or null while not scrolling. */
+export function dueAt(run: ScrollRun, s: DoomscrollSettings): number | null {
+  if (run.since === null) return null;
+  if (run.moreAt !== null) return nextCheckAt(new Date(run.moreAt), s).getTime();
+  return firstCheckAt(new Date(run.since), s).getTime();
+}
+
+/**
+ * When to look again: every SAMPLE_MIN minutes with the meter (sooner when the
+ * pause is due before that), right at the limit without it.
+ */
+export function nextSampleAt(run: ScrollRun, now: number, s: DoomscrollSettings, measured: boolean): number {
+  const due = dueAt(run, s);
+  if (!measured) return due !== null && due > now ? due : now + SAMPLE_MIN * 60_000;
+  const sample = now + SAMPLE_MIN * 60_000;
+  return due !== null && due > now ? Math.min(due, sample) : sample;
+}
+
+/**
+ * One sample. `meters` is the app's meter now, or null without the meter
+ * (every minute then counts as scrolling). A quiet sample breaks the run; the
+ * next scrolling starts a new one from the start of the sample it shows up in.
+ */
+export function sampleRun(
+  run: ScrollRun,
+  now: number,
+  meters: number | null,
+  s: DoomscrollSettings,
+): { run: ScrollRun; due: boolean } {
+  const minutes = (now - run.sampleAt) / 60_000;
+  // The meter counts per day: after midnight it starts again from zero.
+  const moved = meters === null ? 0 : meters >= run.sampleMeters ? meters - run.sampleMeters : meters;
+  const scrolling = meters === null || isScrolling(moved, minutes);
+  const current = meters ?? run.sampleMeters;
+  const next: ScrollRun = scrolling
+    ? {
+        since: run.since ?? run.sampleAt,
+        sinceMeters: run.since === null ? run.sampleMeters : run.sinceMeters,
+        moreAt: run.moreAt,
+        sampleAt: now,
+        sampleMeters: current,
+      }
+    : { since: null, sinceMeters: current, moreAt: null, sampleAt: now, sampleMeters: current };
+  const due = dueAt(next, s);
+  // A minute early is close enough: alarms on Android are not to the second.
+  return { run: next, due: due !== null && due <= now + 30_000 };
+}
+
 /** The 8 loops for the pause that is about to show, after `shown` earlier ones. */
 export function loopsFor(shown: number): number {
   return Math.min(Math.max(shown, 0) + 1, MAX_LOOPS);

@@ -67,10 +67,11 @@ export default function DoomscrollSettingsScreen() {
   const how: { icon: IconName; text: string }[] = [
     {
       icon: 'wave',
-      text: tr('After {minutes} unbroken minutes in one of your apps, a pause opens right there.', {
+      text: tr('After {minutes} minutes of scrolling without a break in one of your apps, a pause opens right there.', {
         minutes: current.afterMin,
       }),
     },
+    { icon: 'eye', text: tr('Watching a video or listening to a podcast does not count. Only scrolling does.') },
     {
       icon: 'moon',
       text: tr('From {hour}:00 it comes sooner: after {minutes} minutes.', {

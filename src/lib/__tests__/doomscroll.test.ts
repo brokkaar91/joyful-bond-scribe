@@ -1,11 +1,17 @@
 import {
   DEFAULT_DOOMSCROLL,
   effectiveSettings,
+  continueRun,
   firstCheckAt,
+  isScrolling,
   loopsFor,
   metersLabel,
   nextCheckAt,
+  nextSampleAt,
+  sampleRun,
+  startRun,
   summarizeWeek,
+  type ScrollRun,
   type DoomscrollSession,
 } from '../doomscroll';
 
@@ -86,5 +92,74 @@ describe('metersLabel', () => {
   it('shows meters, and kilometres from a kilometre', () => {
     expect(metersLabel(84.6, dec)).toBe('85\u00A0m');
     expect(metersLabel(1234, dec)).toBe('1.2\u00A0km');
+  });
+});
+
+describe('scrolling, not watching', () => {
+  const t0 = at(14, 0).getTime();
+  const min = (m: number) => t0 + m * 60_000;
+
+  /** Samples every 3 minutes, `perSample` meters each; returns the minute the pause is due. */
+  function walk(perSample: (i: number) => number | null, limit = 60): number | null {
+    let run: ScrollRun = startRun(t0, 0);
+    let meters = 0;
+    for (let m = 3; m <= limit; m += 3) {
+      const d = perSample(m);
+      if (d !== null) meters += d;
+      const out = sampleRun(run, min(m), d === null ? null : meters, S);
+      run = out.run;
+      if (out.due) return m;
+    }
+    return null;
+  }
+
+  it('counts about one Short a minute as scrolling, a resting thumb not', () => {
+    expect(isScrolling(0.45, 3)).toBe(true);
+    expect(isScrolling(0.1, 3)).toBe(false);
+    expect(isScrolling(0, 3)).toBe(false);
+  });
+
+  it('pauses after 15 minutes of real scrolling', () => {
+    expect(walk(() => 2)).toBe(15);
+  });
+
+  it('never pauses an hour of video or podcast', () => {
+    expect(walk(() => 0)).toBeNull();
+    expect(walk((m) => (m % 15 === 0 ? 0.2 : 0))).toBeNull();
+  });
+
+  it('counts the scrolling from when it started, not from opening the app', () => {
+    // 20 minutes of a video, then Shorts: 15 minutes of Shorts after that.
+    expect(walk((m) => (m <= 21 ? 0 : 2))).toBe(36);
+  });
+
+  it('a quiet stretch breaks the run', () => {
+    expect(walk((m) => (m === 9 ? 0 : 2))).toBe(24);
+  });
+
+  it('keeps counting across midnight, when the meter starts from zero', () => {
+    const run = { ...startRun(t0, 0), sampleMeters: 40 };
+    expect(sampleRun(run, min(3), 1.5, S).run.since).toBe(t0);
+  });
+
+  it('without the meter, every minute counts (as before)', () => {
+    expect(walk(() => null)).toBe(15);
+  });
+
+  it('after "5 more minutes" the next pause needs scrolling too', () => {
+    const run = continueRun(sampleRun(startRun(t0, 0), min(15), 30, S).run, min(15), 30);
+    expect(sampleRun(run, min(18), 32, S).due).toBe(false);
+    expect(sampleRun(sampleRun(run, min(18), 32, S).run, min(20), 34, S).due).toBe(true);
+    const quiet = sampleRun(run, min(18), 30, S).run;
+    expect(quiet.since).toBeNull();
+    expect(sampleRun(quiet, min(20), 30.05, S).due).toBe(false);
+  });
+
+  it('samples every 3 minutes with the meter, straight to the limit without', () => {
+    const run = startRun(t0, 0);
+    expect(nextSampleAt(run, t0, S, true)).toBe(min(3));
+    expect(nextSampleAt(run, t0, S, false)).toBe(min(15));
+    expect(nextSampleAt({ ...run, sampleAt: min(14) }, min(14), S, true)).toBe(min(15));
+    expect(nextSampleAt({ ...run, since: null }, min(14), S, false)).toBe(min(17));
   });
 });

@@ -1003,7 +1003,6 @@
  "Stop scrolling": "Stop met scrollen",
  "5 more minutes · {seconds} s": "Nog 5 minuten · {seconds} s",
  "5 more minutes": "Nog 5 minuten",
- "After {minutes} unbroken minutes in one of your apps, a pause opens right there.": "Na {minutes} minuten achter elkaar in een van je apps opent er daar een pauze.",
  "From {hour}:00 it comes sooner: after {minutes} minutes.": "Vanaf {hour}:00 komt hij eerder: na {minutes} minuten.",
  "Keep going and the next pause is longer: 8, then 16, then 24 seconds.": "Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.",
  "One question each time: do you feel better than when you started?": "Elke keer één vraag: voel je je beter dan toen je begon?",
@@ -1031,5 +1030,7 @@
  "You stopped at the pause {n} times": "Je stopte {n} keer bij de pauze",
  "Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Doomscroll limit.": "Welke app je opent, en wanneer. In de apps die je kiest ook hoe ver je scrolt (de afstand, niet wat er op het scherm staat), voor de Doomscroll limit.",
  "Read your messages or what you type, tap or type for you, or send anything anywhere. The only thing it may put on screen is the pause, and a dimming layer after a long scroll if you want one.": "Je berichten of wat je typt lezen, voor je tikken of typen, of iets ergens heen sturen. Het enige dat het op je scherm mag zetten is de pauze, en een dimlaag na lang scrollen als je dat wilt.",
- "Afterwards you felt worse {worse} of {answered} times.": "Daarna voelde je je {worse} van de {answered} keer slechter."
+ "Afterwards you felt worse {worse} of {answered} times.": "Daarna voelde je je {worse} van de {answered} keer slechter.",
+ "After {minutes} minutes of scrolling without a break in one of your apps, a pause opens right there.": "Na {minutes} minuten scrollen zonder pauze in een van je apps opent er daar een pauze.",
+ "Watching a video or listening to a podcast does not count. Only scrolling does.": "Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
 }
