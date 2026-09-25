@@ -57,6 +57,14 @@ export async function completeDays(n: number, now = new Date()): Promise<DayUsag
   return days.map((d) => completeCache.get(d.key) ?? { key: d.key, perPackage: {}, total: 0 });
 }
 
+/**
+ * The `n` complete days before `until` (the day ScreenLimit was set up),
+ * oldest first — the "before" week. Not cached: it is read once.
+ */
+export async function completeDaysBefore(n: number, until: number): Promise<DayUsage[]> {
+  return read(lastCompleteDays(n, new Date(until)), new Date(until));
+}
+
 /** Today so far. Never cached — it changes every minute. */
 export async function today(now = new Date()): Promise<DayUsage> {
   const [day] = await read(lastDays(1, now), now);

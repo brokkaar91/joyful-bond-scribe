@@ -67,6 +67,12 @@ class PermissionStatus(private val context: Context) {
       Process.myUid(),
       context.packageName,
     )
+    // Some phones report MODE_DEFAULT after the switch is turned on in Settings;
+    // then the permission itself says whether access was given.
+    if (mode == AppOpsManager.MODE_DEFAULT) {
+      return context.checkCallingOrSelfPermission(android.Manifest.permission.PACKAGE_USAGE_STATS) ==
+        android.content.pm.PackageManager.PERMISSION_GRANTED
+    }
     return mode == AppOpsManager.MODE_ALLOWED
   }
 

@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
 import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { ensureBaseline } from '@/services/baseline';
 import { openNotificationTargets } from '@/services/notifications';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -83,8 +84,12 @@ export default function RootLayout() {
     });
     // A renewal, an expiry or a refund can happen while the app is closed.
     const appState = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void usePremium.getState().refresh();
+      if (state !== 'active') return;
+      void usePremium.getState().refresh();
+      // Back from Android's settings, usage access may have just been given.
+      void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
     });
+    void ensureBaseline().catch(() => undefined);
 
     return () => {
       stopForegroundWatcher();
