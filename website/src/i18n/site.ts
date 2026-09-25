@@ -17,6 +17,8 @@ export function localPath(lang: Lang, path: string): string {
 
 /** The same page in the other language, for the language switch and hreflang. */
 export function otherPath(pathname: string): { lang: Lang; path: string } {
+  // The "not found" pages have no counterpart at a fixed address: go home.
+  if (/\/404(\.html|\/)?$/.test(pathname)) return pathname.startsWith('/nl') ? { lang: 'en', path: '/' } : { lang: 'nl', path: '/nl/' };
   if (pathname === '/nl' || pathname === '/nl/') return { lang: 'en', path: '/' };
   if (pathname.startsWith('/nl/')) return { lang: 'en', path: pathname.slice(3) };
   return { lang: 'nl', path: pathname === '/' ? '/nl/' : `/nl${pathname}` };

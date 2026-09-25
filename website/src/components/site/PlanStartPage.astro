@@ -45,7 +45,7 @@ const factFor = (id: string) => facts.find((f) => f.id === id);
                     <p>{lang === 'nl' ? fact.nl.text : fact.text}</p>
                     <p class="muted">
                       <a href={fact.url} rel="noopener noreferrer">
-                        {fact.source}, {fact.year}
+                        {(lang === 'nl' && fact.nl.source) || fact.source}, {fact.year}
                       </a>{' '}
                       · {t.badge[fact.badge as 'strong' | 'study' | 'early']}
                     </p>

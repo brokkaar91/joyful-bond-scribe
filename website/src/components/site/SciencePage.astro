@@ -91,7 +91,7 @@ const text = (f: (typeof facts)[number]) => (lang === 'nl' ? f.nl.text : f.text)
                     </span>
                     <p>{text(f)}</p>
                     <p class="muted">
-                      {copy.source}: <a href={f.url} rel="noopener noreferrer">{f.source}, {f.year}</a>
+                      {copy.source}: <a href={f.url} rel="noopener noreferrer">{(lang === 'nl' && f.nl.source) || f.source}, {f.year}</a>
                     </p>
                   </li>
                 ))}

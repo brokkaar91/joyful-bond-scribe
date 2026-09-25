@@ -28,12 +28,16 @@ export type Fact = {
 type StoredFact = Omit<Fact, 'text' | 'highlight'> & {
   text: string;
   highlight?: string;
-  nl: { text: string; highlight?: string };
+  /** `source` only where the name itself is translated (Meta-analysis). */
+  nl: { text: string; highlight?: string; source?: string };
 };
 
 /** The facts in the app's language, looked up each time they are read. */
-export const FACTS: Fact[] = (raw as StoredFact[]).map(({ nl, text, highlight, ...rest }) => ({
+export const FACTS: Fact[] = (raw as StoredFact[]).map(({ nl, text, highlight, source, ...rest }) => ({
   ...rest,
+  get source() {
+    return language() === 'nl' ? nl.source ?? source : source;
+  },
   get text() {
     return language() === 'nl' ? nl.text : text;
   },

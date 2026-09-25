@@ -292,7 +292,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
           <li class="card fact">
             <p>{factText(f).text}</p>
             <span class="fact__meta">
-              <a href={f.url} rel="noopener">{f.source}, {f.year}</a>
+              <a href={f.url} rel="noopener">{(lang === 'nl' && f.nl.source) || f.source}, {f.year}</a>
               <span class="chip">{t.badge[f.badge as 'strong' | 'study' | 'early']}</span>
             </span>
           </li>
