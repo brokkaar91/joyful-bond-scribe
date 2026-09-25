@@ -2,7 +2,7 @@ import type { DeepPauseSchedule, DeepPauseSession } from '../deepPause';
 import {
   FREE_ENTITLEMENT,
   FREE_LIMITS,
-  OFFLINE_GRACE_MS,
+  RENEWING_GRACE_MS,
   activeApps,
   activeSchedules,
   activeSessions,
@@ -52,12 +52,19 @@ describe('modules', () => {
 });
 
 describe('entitlementValid', () => {
-  const sub: Entitlement = { ...FREE_ENTITLEMENT, active: true, kind: 'subscription', expiresAt: 1_000 };
+  const sub: Entitlement = { ...FREE_ENTITLEMENT, active: true, kind: 'subscription', expiresAt: 1_000, willRenew: true };
 
-  it('trusts a subscription a few days past its expiry while offline', () => {
+  it('trusts a renewing subscription for a while past its stored expiry', () => {
     expect(entitlementValid(sub, 500)).toBe(true);
-    expect(entitlementValid(sub, 1_000 + OFFLINE_GRACE_MS - 1)).toBe(true);
-    expect(entitlementValid(sub, 1_000 + OFFLINE_GRACE_MS)).toBe(false);
+    expect(entitlementValid(sub, 1_000 + RENEWING_GRACE_MS - 1)).toBe(true);
+    expect(entitlementValid(sub, 1_000 + RENEWING_GRACE_MS)).toBe(false);
+  });
+
+  it('ends a cancelled subscription or trial exactly at its expiry', () => {
+    const cancelled = { ...sub, willRenew: false };
+    expect(entitlementValid(cancelled, 999)).toBe(true);
+    expect(entitlementValid(cancelled, 1_000)).toBe(false);
+    expect(entitlementValid({ ...cancelled, kind: 'trial' }, 1_000)).toBe(false);
   });
 
   it('never expires lifetime, and free is never valid', () => {

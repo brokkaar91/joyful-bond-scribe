@@ -1,6 +1,6 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -62,7 +62,12 @@ export default function Blocks() {
   const usage = useUsage();
   const settings = useSettings();
 
+  // Other screens can open a tab directly: /blocks?tab=websites.
+  const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>('schedules');
+  useEffect(() => {
+    if (params.tab === 'apps' || params.tab === 'websites' || params.tab === 'schedules') setTab(params.tab);
+  }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const entitled = usePremium((s) => s.entitled);
   const [feed, setFeed] = useState<FeedFilterEnabled>({});

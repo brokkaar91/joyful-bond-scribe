@@ -105,8 +105,8 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   hard: {
-    get title() { return tr('Hard block'); },
-    get description() { return tr('A firm stop when it goes too far (set in advance)'); },
+    get title() { return tr('Strict mode'); },
+    get description() { return tr('Blocks you can’t stop halfway, only when you switch them on'); },
     premium: true,
   },
   browserAi: {

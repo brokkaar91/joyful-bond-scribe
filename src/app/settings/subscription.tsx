@@ -59,7 +59,11 @@ export default function Subscription() {
       await apply(e);
       setNote(tr('Premium is back.'));
     } else {
-      setNote(tr('No earlier purchase was found on this Google account.'));
+      setNote(
+        usePremium.getState().available
+          ? tr('No earlier purchase was found on this Google account.')
+          : tr('Purchases are not available in this version yet.'),
+      );
     }
   }
 

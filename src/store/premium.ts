@@ -31,8 +31,8 @@ type PremiumState = {
   adoptChallengeApps: (params: { packages: string[]; baselineDaily: number }) => Promise<void>;
 };
 
-function isEntitled(e: Entitlement): boolean {
-  return !BILLING_ENABLED || PREMIUM_PREVIEW || entitlementValid(e, Date.now());
+function isEntitled(e: Entitlement, now = Date.now()): boolean {
+  return !BILLING_ENABLED || PREMIUM_PREVIEW || entitlementValid(e, now);
 }
 
 export const usePremium = create<PremiumState>((set, get) => ({
@@ -89,9 +89,27 @@ export const usePremium = create<PremiumState>((set, get) => ({
   },
 }));
 
-/** For code outside React: is Premium active right now? */
-export function isPremium(): boolean {
-  return usePremium.getState().entitled;
+let lastExpiryRefresh = 0;
+
+/**
+ * For code outside React: is Premium active right now? Checked against the
+ * clock too, because the detection runs for days in the background without the
+ * app being opened: a cancelled subscription must end when it expires, not
+ * the next time someone opens ScreenLimit.
+ */
+export function isPremium(now = Date.now()): boolean {
+  const state = usePremium.getState();
+  if (!state.entitled) return false;
+  if (isEntitled(state.entitlement, now)) return true;
+  // The stored expiry has passed: Premium ends now (the listeners in the root
+  // layout tell the native side), and the store is asked in case it renewed.
+  // Deferred: this can be asked while a screen renders.
+  setTimeout(() => usePremium.setState({ entitled: isEntitled(usePremium.getState().entitlement) }), 0);
+  if (now - lastExpiryRefresh > 60_000) {
+    lastExpiryRefresh = now;
+    void state.refresh();
+  }
+  return false;
 }
 
 /**

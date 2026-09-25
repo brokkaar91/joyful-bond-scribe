@@ -63,7 +63,7 @@ export default function Modules() {
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                   {MODULE_META[key].title}
                 </Text>
-                {MODULE_META[key].premium ? <Chip label={tr('Premium')} tone="tint" /> : null}
+                {MODULE_META[key].premium && !entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
               </View>
               <Text style={[t.caption, { color: c.textMuted }]}>
                 {MODULE_META[key].description}

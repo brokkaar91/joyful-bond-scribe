@@ -273,9 +273,9 @@ export default function Today() {
     {
       title: tr('Websites'),
       detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),
-      on: siteCount > 0 || settings.isModuleOn('browserAi'),
+      on: (siteCount > 0 && settings.isModuleOn('websites')) || settings.isModuleOn('browserAi'),
       icon: 'globe',
-      href: '/blocks',
+      href: '/blocks?tab=websites',
       tone: 'glass',
       premium: 'websites',
     },

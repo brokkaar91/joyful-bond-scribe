@@ -726,8 +726,6 @@
  "Learns which pause works for you": "Leert welke pauze bij jou werkt",
  "Hide Reels, Shorts and Explore": "Verberg Reels, Shorts en Verkennen",
  "Scheduled or unbreakable focus sessions": "Geplande of onbreekbare focussessies",
- "Hard block": "Harde blokkade",
- "A firm stop when it goes too far (set in advance)": "Een vaste stop als het te ver gaat (vooraf ingesteld)",
  "Browser AI": "Browser-AI",
  "Also think first on AI sites in your browser": "Ook eerst nadenken op AI-sites in je browser",
  "Block the sites on your list in your browser": "Blokkeer de sites op je lijst in je browser",
@@ -985,5 +983,6 @@
  "you@email.com": "jij@email.nl",
  "Sign me up": "Meld me aan",
  "How we handle it": "Zo gaan we ermee om",
- "Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.": "Aankopen: Google Play en RevenueCat, onze betaaldienst, zien een anoniem nummer en wat je kocht, nooit hoe je je telefoon gebruikt. En je e-mailadres, alleen als je dat zelf intypt voor tips per mail. Verder niets, nooit."
+ "Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.": "Aankopen: Google Play en RevenueCat, onze betaaldienst, zien een anoniem nummer en wat je kocht, nooit hoe je je telefoon gebruikt. En je e-mailadres, alleen als je dat zelf intypt voor tips per mail. Verder niets, nooit.",
+ "Blocks you can’t stop halfway, only when you switch them on": "Blokken die je niet halverwege stopt, alleen als jij ze aanzet"
 }

@@ -22,8 +22,13 @@ export const FREE_LIMITS = {
   focusMinutes: 25,
 } as const;
 
-/** After an expiry date passes offline, how long a cached Premium is still trusted. */
-export const OFFLINE_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
+/**
+ * How long past its stored expiry a subscription that is set to renew is still
+ * trusted while the store has not been asked again (offline, or the app only
+ * running in the background). Google renews it on its side; the app hears
+ * about that the next time it asks.
+ */
+export const RENEWING_GRACE_MS = 14 * 24 * 60 * 60 * 1000;
 
 export type EntitlementKind = 'free' | 'trial' | 'subscription' | 'lifetime';
 
@@ -113,14 +118,14 @@ export function moduleAllowed(key: ModuleKey, entitled: boolean): boolean {
 }
 
 /**
- * Whether a cached entitlement can still be trusted. A subscription renews on
- * Google's side, so an expiry that passed while the phone was offline is given
- * a few days before the app falls back to free.
+ * Whether a cached entitlement can still be trusted. One that renews may have
+ * renewed on Google's side without the app knowing yet, so it gets a grace
+ * period; one that was cancelled (or a trial that was) ends at its expiry.
  */
 export function entitlementValid(e: Entitlement, now: number): boolean {
   if (!e.active) return false;
   if (e.kind === 'lifetime' || e.expiresAt === null) return true;
-  return now < e.expiresAt + OFFLINE_GRACE_MS;
+  return now < e.expiresAt + (e.willRenew ? RENEWING_GRACE_MS : 0);
 }
 
 type AppLike = { package: string; category: string; selected: boolean };
