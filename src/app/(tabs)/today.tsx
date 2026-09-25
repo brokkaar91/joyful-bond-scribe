@@ -1,6 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
+import Animated, {
+  Easing,
+  cancelAnimation,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -596,10 +604,32 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
           : { backgroundColor: c.amberTint, borderColor: 'rgba(243,179,122,0.4)' },
       ]}
     >
-      <View style={[styles.dot, { backgroundColor: ok ? c.accent : c.amber }]} />
+      {ok ? <BreathingDot color={c.accent} /> : <View style={[styles.dot, { backgroundColor: c.amber }]} />}
       <Text style={[t.caption, { fontWeight: '700', color: ok ? c.textPrimary : c.amber }]}>{label}</Text>
     </Pressable>
   );
+}
+
+/**
+ * The green light breathes slowly while blocking works: alive, not alarming.
+ * With "Remove animations" on it simply stays lit (CLAUDE.md rule 7).
+ */
+function BreathingDot({ color }: { color: string }) {
+  const { reducedMotion } = useTheme();
+  const opacity = useSharedValue(1);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      cancelAnimation(opacity);
+      opacity.value = 1;
+      return;
+    }
+    opacity.value = withRepeat(withTiming(0.3, { duration: 1600, easing: Easing.inOut(Easing.sin) }), -1, true);
+    return () => cancelAnimation(opacity);
+  }, [reducedMotion, opacity]);
+
+  const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  return <Animated.View style={[styles.dot, { backgroundColor: color }, style]} />;
 }
 
 function greetingFor(date: Date): string {
