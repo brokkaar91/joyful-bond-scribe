@@ -199,7 +199,7 @@ const en = {
       ],
       [
         'Does my data leave my phone?',
-        'No. There is no account and your usage stays on your phone. Payments go through Google Play.',
+        'No. There is no account and your usage stays on your phone. Payments go through Google Play. Only if you type in your email address yourself do we receive it.',
       ],
       [
         'What’s free, and what does Premium cost?',
@@ -233,7 +233,7 @@ const en = {
       'We sent you an email. Tap the link in it to confirm your place on the waitlist. Nothing arrived? Look in your spam folder, or try again.',
     confirmedTitle: 'You’re on the list.',
     confirmedBody:
-      'Thank you. We’ll email you when ScreenLimit is ready for your phone, and early birds hear first. Until then: nothing else, promise.',
+      'Thank you. We’ll email you when ScreenLimit is ready for your phone, and early birds hear first.',
     back: 'Back to the homepage',
     invite: {
       title: 'Invite 3 friends, get a month of Premium',
@@ -260,10 +260,10 @@ export type SiteText = typeof en;
 
 const nl: SiteText = {
   meta: {
-    title: 'ScreenLimit — Neem je aandacht terug',
+    title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet een korte pauze tussen de impuls en de app. Blokkeer apps en websites, verberg Reels en Shorts, en denk na voordat je het AI vraagt. Binnenkort voor Android.',
-    ogAlt: 'ScreenLimit: neem je aandacht terug.',
+      'ScreenLimit zet even een moment tussen de impuls en de app. Blokkeer apps en websites, verberg Reels en Shorts, en denk eerst zelf na voordat je AI iets vraagt. Binnenkort voor Android.',
+    ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
   nav: {
@@ -292,69 +292,69 @@ const nl: SiteText = {
     sending: 'Even geduld…',
     invalid: 'Dat lijkt geen e-mailadres.',
     error: 'Er ging aan onze kant iets mis. Probeer het over een minuutje opnieuw.',
-    successTitle: 'Bijna klaar — kijk in je inbox.',
+    successTitle: 'Bijna klaar: kijk in je inbox.',
     successBody: 'Tik op de link in de mail die we net stuurden om je plek op de wachtlijst te bevestigen.',
     testMode: 'Testmodus: de wachtlijst is nog niet gekoppeld, er is niets opgeslagen.',
   },
   hero: {
-    chips: ['Android · binnenkort', 'Early birds: levenslang voor de lanceerprijs'],
-    title: 'Neem je aandacht terug.',
-    lead: 'ScreenLimit zet een korte pauze tussen de impuls en de app, zodat jij kiest wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
+    chips: ['Android · binnenkort', 'Vroege vogels: Premium voor altijd'],
+    title: 'Gebruik je telefoon. Niet andersom.',
+    lead: 'ScreenLimit zet even een moment tussen de impuls en de app. Dan kies jij wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
     small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
     shotPause: 'Het pauzescherm van ScreenLimit: Instagram kan even wachten.',
     shotThink: 'Think first: kun je dit zonder AI?',
   },
   recognition: {
-    title: 'Je opent hem voordat je het besloten hebt.',
-    lead: 'Niet omdat je geen wilskracht hebt. Het meeste telefoongebruik is gewoonte: je hand is sneller dan je gedachte. ScreenLimit geeft je gedachte even de tijd om bij te komen.',
+    title: 'Je hebt hem al open voordat je het besluit.',
+    lead: 'Dat ligt niet aan je wilskracht. Het meeste telefoongebruik is gewoonte: je hand is sneller dan je hoofd. ScreenLimit geeft je hoofd even de tijd.',
     moments: [
       ['23:47, in bed', 'Nog één video wordt veertig minuten.'],
-      ['Tijdens het studeren', 'Je wilde alleen één bericht checken.'],
+      ['Tijdens het studeren', 'Je wilde alleen even één bericht lezen.'],
       ['De AI-reflex', 'Je vraagt het al voordat je zelf hebt nagedacht.'],
     ],
   },
   how: {
     eyebrow: 'Zo werkt het',
-    title: 'Een moment tussen impuls en actie.',
+    title: 'Even een moment voordat de app opent.',
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
-      ['Open ze zoals altijd', 'ScreenLimit merkt het en grijpt in met een korte pauze.'],
+      ['Open ze zoals altijd', 'ScreenLimit ziet welke app je opent en laat eerst een korte pauze zien.'],
       ['Jij kiest', 'Sluit hem, of ga door voor 5, 10 of 15 minuten. Zonder preek.'],
     ],
   },
   ladder: {
     eyebrow: 'Blokkeer op jouw manier',
-    title: 'Zo zacht, of zo streng, als je nodig hebt.',
-    lead: 'Begin met een pauze. Voeg blokken toe voor de uren die ertoe doen. Meen je het echt, zet dan de strikte modus aan. Jij bepaalt hoe ver het gaat.',
+    title: 'Zo zacht of zo streng als jij wilt.',
+    lead: 'Begin met een pauze. Zet blokken op de uren die ertoe doen. Meen je het echt, zet dan de strikte modus aan. Jij bepaalt hoe ver het gaat.',
     firmness: 'Strengheid {n} van 4',
     rungs: [
       ['Pauze', 'Een korte pauze voordat de app opent. Sluit hem, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
-      ['Nu focussen', 'Eén tik en je apps rusten even. Je kunt eerder stoppen.', 'Gratis tot 25 min', 2],
-      ['Geplande blokken', 'Bedtijd, studeren, diep werk: blokken die vanzelf beginnen.', '1 gratis', 3],
-      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Eén noodontgrendeling per dag.', 'Premium', 4],
+      ['Focus', 'Eén tik en je apps rusten even. Je kunt eerder stoppen.', 'Gratis tot 25 min', 2],
+      ["Schema's", 'Bedtijd, Studeren, Diep werk: blokken die vanzelf beginnen.', '1 gratis', 3],
+      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Eén noodontgrendeling per dag blijft altijd.', 'Premium', 4],
       ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
     ],
-    shotBlocks: 'Je blokken in ScreenLimit: bedtijd en diep werk.',
-    shotStrict: 'Strikte modus: nu even niet, dat heb je zelf besloten.',
+    shotBlocks: "Je schema's in ScreenLimit: Bedtijd en Diep werk.",
+    shotStrict: 'Strikte modus: nu even niet. Dat heb je zelf besloten.',
   },
   think: {
     eyebrow: 'Alleen in ScreenLimit · Think first',
     title: 'Kun je dit zonder AI?',
-    lead: 'Als je ChatGPT, Gemini of Claude opent, stelt ScreenLimit eerst één vraag. Probeer het twee minuten zelf, of schrijf je eerste idee op voordat je het vraagt. AI blijft handig; je eigen denken blijft scherp.',
+    lead: 'Open je ChatGPT, Gemini of Claude, dan stelt ScreenLimit eerst één vraag. Probeer het eerst 2 minuten zelf, of schrijf eerst je eigen idee op en vraag het dan. AI blijft handig, en je eigen denken blijft scherp.',
     factId: 'pnas-2025-maths-drop',
     link: 'Zo werkt Think first',
     shot: 'Think first in ScreenLimit, voordat ChatGPT opent.',
   },
   feed: {
     eyebrow: 'Feed filter',
-    title: 'Houd de app. Verlies de feed.',
-    lead: 'Verberg Reels, Verkennen, Shorts en Voor jou. Berichten, zoeken en profielen blijven, dus je kunt je vrienden gewoon terugschrijven.',
+    title: 'Houd de app, verlies de feed.',
+    lead: 'Verberg Reels, Verkennen, Shorts en Voor jou. Berichten, zoeken en profielen blijven gewoon werken, dus je kunt je vrienden nog steeds antwoorden.',
     shot: 'Instellingen van Feed filter: Reels en Shorts verborgen.',
   },
   numbers: {
     eyebrow: 'Eerlijke cijfers',
-    title: 'Zie hoeveel tijd je echt terugwint.',
-    lead: 'Gemeten door Android zelf, nooit geschat, en vergeleken met je week vóór ScreenLimit. Begin met een 7-dagenchallenge en kijk waar je uitkomt.',
+    title: 'Kijk hoeveel tijd je echt terugwint.',
+    lead: 'Gemeten door Android zelf, nooit geschat, en vergeleken met je week vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
     shot: 'De 7-dagenchallenge: tot nu toe teruggewonnen tijd.',
   },
   trust: [
@@ -364,19 +364,19 @@ const nl: SiteText = {
     ['Altijd te verwijderen', 'Je telefoon blijft van jou.'],
   ],
   compare: {
-    title: 'ScreenLimit vergeleken',
-    columns: ['ScreenLimit', 'Digital Wellbeing', 'Gewone blockers'],
+    title: 'ScreenLimit naast de rest',
+    columns: ['ScreenLimit', 'Digitaal welzijn', 'Andere blokkeer-apps'],
     feature: 'Functie',
     yes: 'Ja',
     no: 'Nee',
     varies: 'Wisselend',
     rows: [
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
-      ['Kies zacht of streng', 'y', 'no', 'some'],
+      ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
       ['Think first bij AI-apps', 'y', 'no', 'no'],
-      ['Reels en Shorts verbergen, de app houden', 'y', 'no', 'some'],
+      ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
       ['Websites blokkeren', 'y', 'no', 'y'],
-      ['Tijd terug tegenover je eigen week ervoor', 'y', 'no', 'some'],
+      ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Geen account nodig', 'y', 'y', 'some'],
     ],
     note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
@@ -387,10 +387,10 @@ const nl: SiteText = {
     free: 'Gratis',
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
-      'Pauzes vóór 3 apps',
+      'Pauze vóór 3 apps',
       'Think first bij elke AI-app',
       'Je daglimiet',
-      '1 gepland blok',
+      "1 schema",
       'Focus tot 25 minuten',
     ],
     premium: 'Premium',
@@ -398,15 +398,15 @@ const nl: SiteText = {
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
-      'Elke app, elk blok',
+      'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Feed filter',
       'Websites en AI-sites',
       'Weekrapport en al je teruggewonnen tijd',
     ],
-    earlyTitle: 'Early bird: levenslang voor de lanceerprijs',
+    earlyTitle: 'Vroege vogels: Premium voor altijd',
     earlyBody:
-      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, eenmalig. Aanbod loopt tot [LIFETIME OFFER ENDS].',
+      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, één keer betalen. Het aanbod loopt tot [LIFETIME OFFER ENDS].',
   },
   science: {
     eyebrow: 'Wetenschap',
@@ -420,30 +420,30 @@ const nl: SiteText = {
     items: [
       [
         'Kan ik mijn apps nog openen?',
-        'Altijd. Een pauze vraagt, ze verbiedt niets. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan blijft er één noodontgrendeling per dag.',
+        'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan blijft er één noodontgrendeling per dag.',
       ],
       [
-        'Waarom is toegang tot Toegankelijkheid nodig? Leest het mijn berichten?',
-        'Het moet alleen weten welke app opent, zodat het kan ingrijpen. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of adres open is.',
+        'Waarom wil ScreenLimit zien welke app je opent? Leest het mijn berichten?',
+        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of welk adres open is.',
       ],
       [
         'Verlaten mijn gegevens mijn telefoon?',
-        'Nee. Er is geen account en je gebruik blijft op je telefoon. Betalen gaat via Google Play.',
+        'Nee. Er is geen account en je gebruik blijft op je telefoon. Betalen gaat via Google Play. Alleen als je zelf je e-mailadres invult, krijgen wij dat.',
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, Think first, je daglimiet, 3 apps en 1 blok zijn voor altijd gratis. Premium kost {yearly} per jaar met 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, Think first, je daglimiet, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',
         'Android komt eerst. Kies iPhone op de wachtlijst en we laten je weten wanneer hij er is.',
       ],
-      ['Voor wie is het?', 'Volwassenen van 18+ die rustiger met hun telefoon willen omgaan. Het is geen medische app.'],
+      ['Voor wie is het?', 'Voor volwassenen (18+) die bewuster met hun telefoon willen omgaan. Het is geen medische app.'],
     ],
   },
   final: {
-    title: 'Neem je aandacht terug.',
-    lead: 'Zet je op de wachtlijst. Early birds krijgen levenslang voor de lanceerprijs.',
+    title: 'Gebruik je telefoon. Niet andersom.',
+    lead: 'Zet je op de wachtlijst. Vroege vogels krijgen Premium voor altijd, voor één prijs.',
   },
   sticky: 'Gratis beginnen · Android',
   footer: {
@@ -462,7 +462,7 @@ const nl: SiteText = {
       'We hebben je een mail gestuurd. Tik op de link erin om je plek op de wachtlijst te bevestigen. Niets ontvangen? Kijk in je spammap, of probeer het opnieuw.',
     confirmedTitle: 'Je staat op de lijst.',
     confirmedBody:
-      'Dankjewel. We mailen je zodra ScreenLimit klaar is voor jouw telefoon, en early birds horen het als eerste. Tot die tijd: verder niets, beloofd.',
+      'Dankjewel. We mailen je zodra ScreenLimit klaar is voor jouw telefoon, en vroege vogels horen het als eerste.',
     back: 'Terug naar de homepage',
     invite: {
       title: 'Nodig 3 vrienden uit, krijg een maand Premium',
@@ -479,7 +479,7 @@ const nl: SiteText = {
   },
   notFound: {
     title: 'Deze pagina neemt even pauze.',
-    body: 'Hij bestaat niet, of hij is verhuisd.',
+    body: 'Deze pagina bestaat niet, of is verhuisd.',
     back: 'Terug naar de homepage',
   },
   badge: { strong: 'Sterk · gerandomiseerd onderzoek', study: 'Onderzoek · verband', early: 'Vroeg · klein onderzoek' },
