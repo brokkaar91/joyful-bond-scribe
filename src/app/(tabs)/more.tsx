@@ -4,8 +4,8 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
-import { deleteAllData, exportAllData } from '@/db';
-import { clearUsageCache } from '@/services/usage';
+import { exportAllData } from '@/db';
+import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
@@ -156,10 +156,7 @@ export default function More() {
           style: 'destructive',
           onPress: () => {
             void (async () => {
-              await deleteAllData();
-              clearUsageCache();
-              await settings.load();
-              await usage.refresh();
+              await deleteEverything();
               router.replace('/onboarding/welcome');
             })();
           },

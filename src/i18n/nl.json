@@ -974,5 +974,6 @@
  "You have no daily limit yet, so this rule cannot start.": "Je hebt nog geen daglimiet, dus deze regel kan niet starten.",
  "Set a daily limit": "Stel een daglimiet in",
  "your challenge": "je challenge",
- "The challenge measures the apps you chose. Choose them first.": "De challenge meet de apps die je kiest. Kies ze eerst."
+ "The challenge measures the apps you chose. Choose them first.": "De challenge meet de apps die je kiest. Kies ze eerst.",
+ "{used} of your {budget} today.": "{used} van je {budget} vandaag gebruikt."
 }

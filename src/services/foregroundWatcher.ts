@@ -26,7 +26,8 @@ import { budgetStatus } from '@/lib/budget';
 import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
-import { PauseLoopNative, type ForegroundEvent } from '@/native/PauseLoopNative';
+import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
+import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -192,6 +193,15 @@ export async function syncNativeWatchLists(): Promise<void> {
 async function handleForeground(event: ForegroundEvent): Promise<void> {
   const { packageName } = event;
 
+  // The screen went off: whatever was open is closed, like an app switch, but
+  // a pause on screen stays where it is for when the screen comes back.
+  if (packageName === SCREEN_OFF) {
+    if (current) await closeCurrent(new Date(event.timestamp));
+    current = null;
+    await nudgeOnSwitch(null, event.timestamp);
+    return;
+  }
+
   // Thinking first, then going to the AI app: that is the "tried it myself
   // first" the think timer is for, so it is recorded as such.
   const thinking = pauseShownAt !== null && event.timestamp < thinkingUntil;
@@ -215,6 +225,8 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   if (current && current.packageName !== packageName) {
     await closeCurrent(new Date(event.timestamp));
   }
+  // Leaving an app ends its nudge, too.
+  void nudgeOnSwitch(packageName, event.timestamp);
 
   if (isNeverPaused(packageName)) {
     current = null;
@@ -335,7 +347,14 @@ async function decideAndShow(
     now,
   });
 
-  if (decision.kind === 'none') return;
+  if (decision.kind === 'none') {
+    // In a chosen app without a pause (a grace window, say): time there counts
+    // towards a nudge.
+    if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
+      void startNudgeSession(packageName, app?.label ?? label ?? knownLabel(packageName) ?? packageName);
+    }
+    return;
+  }
 
   // Name the block this open falls in, for the block screen's first line.
   const covering = sessions

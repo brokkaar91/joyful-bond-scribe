@@ -15,6 +15,9 @@ object ForegroundBus {
 
   const val TAG = "PauseLoop8"
 
+  /** Not an app: the package name JavaScript gets when the screen goes off. */
+  const val SCREEN_OFF = "screen.off"
+
   /** Ignore a repeat of the same package inside this window. */
   private const val DEBOUNCE_MS = 700L
 
@@ -154,6 +157,17 @@ object ForegroundBus {
     }
     target(Foreground(packageName, source, now, watchedPackages.contains(packageName)))
     return true
+  }
+
+  /**
+   * The screen went off. Reported to JavaScript as a switch to this made-up
+   * package, so whatever app was open is closed in the books (and its nudge
+   * cancelled). Without JavaScript there is nothing to tell.
+   */
+  fun publishScreenOff(now: Long = System.currentTimeMillis()) {
+    lastPackage = SCREEN_OFF
+    lastAt = now
+    listener?.invoke(Foreground(SCREEN_OFF, "screen", now, false))
   }
 
   fun publishFeedView(packageName: String, view: String) {

@@ -118,6 +118,8 @@ export default function StrictMode() {
     const next = scheduleRuleChange(rule, { ...rule, firmness: 'until-rule-ends' }, new Date());
     await saveHardBlockRule(next);
     if (rule.enabled && !settings.isModuleOn('hard')) await settings.setModule('hard', true);
+    // Detection must watch the apps the rule covers.
+    await syncNativeWatchLists();
     setPending(next.effectiveFrom > Date.now() ? new Date(next.effectiveFrom) : null);
     setSaved(true);
   }

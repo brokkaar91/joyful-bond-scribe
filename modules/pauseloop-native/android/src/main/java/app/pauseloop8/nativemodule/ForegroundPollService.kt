@@ -4,8 +4,10 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -56,11 +58,34 @@ class ForegroundPollService : Service() {
   private var job: Job? = null
   private lateinit var reader: UsageReader
 
+  /** As in the accessibility service: the screen going off ends time in an app. */
+  private val screenOffReceiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent?) {
+      if (intent?.action != Intent.ACTION_SCREEN_OFF) return
+      // Not a reason to report the app again once the screen is back: the
+      // usage log still names it while the screen is off.
+      if (PauseLoopAccessibilityService.isRunning) return
+      ForegroundBus.publishScreenOff()
+    }
+  }
+  private var screenOffRegistered = false
+
   override fun onCreate() {
     super.onCreate()
     reader = UsageReader(this)
     ForegroundBus.attach(this)
     createChannel()
+    try {
+      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        registerReceiver(screenOffReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+      } else {
+        registerReceiver(screenOffReceiver, filter)
+      }
+      screenOffRegistered = true
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not listen for screen off: ${t.message}")
+    }
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -137,6 +162,14 @@ class ForegroundPollService : Service() {
   }
 
   override fun onDestroy() {
+    if (screenOffRegistered) {
+      screenOffRegistered = false
+      try {
+        unregisterReceiver(screenOffReceiver)
+      } catch (t: Throwable) {
+        Log.w(ForegroundBus.TAG, "Could not stop listening for screen off: ${t.message}")
+      }
+    }
     job?.cancel()
     scope?.cancel()
     job = null

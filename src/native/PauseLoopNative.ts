@@ -10,10 +10,16 @@ import type { UsageEvent, UsageEventKind } from '@/lib/usage';
  * here in TypeScript (CLAUDE.md rule 10).
  */
 
+/** Not an app: what the native side reports when the screen goes off. */
+export const SCREEN_OFF = 'screen.off';
+
 export type ForegroundEvent = {
   packageName: string;
-  /** 'accessibility' is fast; 'usage-stats' is the slower fallback path. */
-  source: 'accessibility' | 'usage-stats';
+  /**
+   * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
+   * 'screen' is the screen going off (packageName SCREEN_OFF).
+   */
+  source: 'accessibility' | 'usage-stats' | 'screen';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just

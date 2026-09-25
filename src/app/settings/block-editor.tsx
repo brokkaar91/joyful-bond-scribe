@@ -14,6 +14,7 @@ import {
   windowHours,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -62,12 +63,20 @@ export default function BlockEditor() {
     });
   }, [params.id]);
 
+  // Back from choosing apps for the first time: a new block takes them on.
+  const chosenKey = chosen.map((a) => a.package).join(',');
+  useEffect(() => {
+    if (existing || !chosenKey) return;
+    setDraft((d) => (d.packages.length > 0 ? d : { ...d, packages: chosenKey.split(',') }));
+  }, [chosenKey, existing]);
+
   const problem = scheduleProblem(draft);
   const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));
 
   async function save() {
     if (problem) return;
     await saveDeepPauseSchedule({ ...draft, label: draft.label.trim() });
+    await syncNativeWatchLists();
     router.back();
   }
 
@@ -78,7 +87,9 @@ export default function BlockEditor() {
         text: tr('Delete'),
         style: 'destructive',
         onPress: () => {
-          void deleteDeepPauseSchedule(draft.id).then(() => router.back());
+          void deleteDeepPauseSchedule(draft.id)
+            .then(syncNativeWatchLists)
+            .then(() => router.back());
         },
       },
     ]);

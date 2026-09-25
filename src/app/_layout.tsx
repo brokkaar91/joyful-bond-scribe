@@ -17,7 +17,8 @@ import { openDb } from '@/db';
 import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
 import { fillEmptyChallenge } from '@/services/challenge';
-import { openNotificationTargets } from '@/services/notifications';
+import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
+import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
@@ -75,6 +76,9 @@ export default function RootLayout() {
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
     const stopNotifications = openNotificationTargets((url) => router.push(url as never));
+    // "5 more min" on a nudge; the buttons are set again so an update reaches them.
+    const stopNudgeActions = listenForNudgeActions();
+    void registerNudgeActions().catch(() => undefined);
 
     // When Premium starts or ends, what is paused changes with it: refresh the
     // screens that read modules, and tell the native side.
@@ -86,6 +90,9 @@ export default function RootLayout() {
     // A renewal, an expiry or a refund can happen while the app is closed.
     const appState = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return;
+      // Our own app is never reported as an app switch; being here ends any
+      // time in another app, and with it its nudge.
+      void nudgeOnSwitch(null);
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
@@ -95,6 +102,7 @@ export default function RootLayout() {
     return () => {
       stopForegroundWatcher();
       stopNotifications();
+      stopNudgeActions();
       stopPremium();
       appState.remove();
     };

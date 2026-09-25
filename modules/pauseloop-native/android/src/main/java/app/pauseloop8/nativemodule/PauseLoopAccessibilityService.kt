@@ -1,6 +1,11 @@
 package app.pauseloop8.nativemodule
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -45,12 +50,49 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   private val pendingInspect = HashSet<String>()
   private val handler = Handler(Looper.getMainLooper())
 
+  /**
+   * The screen going off ends time in an app just like switching away does, so
+   * a nudge about "20 minutes in Instagram" never reaches a phone in a pocket.
+   */
+  private val screenOffReceiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent?) {
+      if (intent?.action == Intent.ACTION_SCREEN_OFF) ForegroundBus.publishScreenOff()
+    }
+  }
+  private var screenOffRegistered = false
+
   override fun onServiceConnected() {
     super.onServiceConnected()
     isRunning = true
     ForegroundBus.attach(this)
     ForegroundBus.reset()
+    registerScreenOff()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
+  }
+
+  private fun registerScreenOff() {
+    if (screenOffRegistered) return
+    try {
+      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        registerReceiver(screenOffReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+      } else {
+        registerReceiver(screenOffReceiver, filter)
+      }
+      screenOffRegistered = true
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not listen for screen off: ${t.message}")
+    }
+  }
+
+  private fun unregisterScreenOff() {
+    if (!screenOffRegistered) return
+    screenOffRegistered = false
+    try {
+      unregisterReceiver(screenOffReceiver)
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not stop listening for screen off: ${t.message}")
+    }
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -159,6 +201,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   override fun onUnbind(intent: android.content.Intent?): Boolean {
     isRunning = false
+    unregisterScreenOff()
     Log.i(ForegroundBus.TAG, "Accessibility service unbound")
     // Switched off (by the user, an update or the OEM): hand over to the
     // fallback right away (CLAUDE.md rule 3). Android may refuse to start a
@@ -173,6 +216,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   override fun onDestroy() {
     handler.removeCallbacksAndMessages(null)
+    unregisterScreenOff()
     isRunning = false
     super.onDestroy()
   }

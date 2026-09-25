@@ -4,11 +4,9 @@ import { Platform } from 'react-native';
 import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
-import { composeNudge, shouldNudge, type NudgeTrigger } from '@/lib/nudges';
-import { getSetting, nudgesToday, recordNudge, setSetting } from '@/db/repositories';
+import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { usePremium } from '@/store/premium';
-import { useSettings } from '@/store/settings';
 
 /**
  * Notifications: nudges (N1), the intention check (P5) and the Sunday weekly
@@ -73,55 +71,47 @@ export async function scheduleIntentionCheck(appLabel: string, minutes: number):
 }
 
 /**
- * N1 — send a nudge if the rules allow it. Everything about whether to send is
- * decided by `shouldNudge`, which is pure and unit-tested.
+ * N1 — one nudge, now (`inSeconds` null) or later. The rules for whether to
+ * send live in src/lib/nudges.ts and src/services/nudges.ts. Returns its id, or
+ * null when notifications are not allowed.
  */
-export async function maybeSendNudge(params: {
-  appLabel: string;
-  sessionMinutes: number;
-  budgetUsedRatio: number;
-  miniGoal?: string | null;
-  firstName?: string | null;
-}): Promise<NudgeTrigger | null> {
-  const settings = useSettings.getState();
-  if (!settings.isModuleOn('nudges')) return null;
+export async function scheduleNudge(params: {
+  title: string;
+  body: string;
+  inSeconds: number | null;
+  data: Record<string, string>;
+}): Promise<string | null> {
+  try {
+    return await Notifications.scheduleNotificationAsync({
+      content: {
+        title: params.title,
+        body: params.body,
+        categoryIdentifier: 'nudge',
+        data: params.data,
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
+      },
+      trigger:
+        params.inSeconds === null
+          ? null
+          : { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: Math.max(1, Math.round(params.inSeconds)) },
+    });
+  } catch {
+    return null;
+  }
+}
 
-  const { count, lastSentAt } = await nudgesToday();
-  const decision = shouldNudge({
-    now: new Date(),
-    sessionMinutes: params.sessionMinutes,
-    budgetUsedRatio: params.budgetUsedRatio,
-    sentToday: count,
-    lastSentAt,
-    settings: settings.nudges,
+export async function cancelNudge(id: string): Promise<void> {
+  await Notifications.cancelScheduledNotificationAsync(id).catch(() => {
+    // Already shown or never scheduled.
   });
-  if (!decision.send) return null;
-
-  const { title, body } = composeNudge({
-    appLabel: params.appLabel,
-    sessionMinutes: params.sessionMinutes,
-    miniGoal: params.miniGoal ?? null,
-    firstName: params.firstName ?? null,
-  });
-
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title,
-      body,
-      categoryIdentifier: 'nudge',
-      ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
-    },
-    trigger: null,
-  });
-  await recordNudge(decision.trigger);
-  return decision.trigger;
 }
 
 /** The two actions on a nudge: "Take a break" / "5 more min". */
 export async function registerNudgeActions(): Promise<void> {
   await Notifications.setNotificationCategoryAsync('nudge', [
     { identifier: 'break', buttonTitle: tr('Take a break') },
-    { identifier: 'snooze', buttonTitle: tr('5 more min') },
+    // "5 more min" stays where the user is; "Take a break" opens ScreenLimit.
+    { identifier: 'snooze', buttonTitle: tr('5 more min'), options: { opensAppToForeground: false } },
   ]);
 }
 

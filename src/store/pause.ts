@@ -22,6 +22,7 @@ import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { graceUntil } from '@/lib/pauseDecision';
 
 import { useSettings } from './settings';
+import { startNudgeSession } from '@/services/nudges';
 
 /** The pause currently on screen. One at a time, by construction. */
 export type ActivePause = {
@@ -192,6 +193,11 @@ export const usePause = create<PauseState>((set, get) => ({
       // open every other blocked site in that browser.
       set({ grace: { ...get().grace, [graceKey(active.packageName, active.site)]: until.getTime() } });
       await savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+    }
+    // "Open anyway" into a scroll app: time there now counts towards a nudge.
+    // An intention has its own check-in when its minutes are up.
+    if (outcome === 'opened' && active.category === 'scroll' && !active.site) {
+      void startNudgeSession(active.packageName, active.appLabel);
     }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,

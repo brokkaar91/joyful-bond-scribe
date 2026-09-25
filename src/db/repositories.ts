@@ -321,6 +321,14 @@ export async function nudgesToday(now = new Date()): Promise<{ count: number; la
   return { count: r?.n ?? 0, lastSentAt: r?.last ? new Date(r.last) : null };
 }
 
+export async function nudgeSentToday(trigger: string, now = new Date()): Promise<boolean> {
+  const r = await getDb().getFirstAsync<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM nudges_sent WHERE day_key = ? AND trigger_type = ?',
+    [dayKey(now), trigger],
+  );
+  return (r?.n ?? 0) > 0;
+}
+
 /* ------------------------------------------------------------ settings */
 
 export async function getSetting<T>(key: string, fallback: T): Promise<T> {
