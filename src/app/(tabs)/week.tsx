@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  DoomscrollCard,
   GlassCard,
   Icon,
   PrimaryButton,
@@ -247,6 +248,8 @@ export default function Week() {
             </Text>
           ) : null}
         </GlassCard>
+
+        <DoomscrollCard />
 
         {tip ? (
           <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>

@@ -209,3 +209,34 @@ Geoff asked for ways to reach users by email. Decided:
   handed out by Geoff via Play promo codes) and a free 7-day plan at `/plan/`.
 - Shared texts from the app link to the website with `?src=share`.
 - The privacy policy (site and app) says all of this.
+
+## 2026-09-25 — Doomscroll limit
+
+Geoff asked for an anti-doomscroll feature and chose all six parts, shipped as
+one module, "Doomscroll limit" (module key `doomscroll`, on by default, build
+flag `FEATURES.doomscroll`):
+
+1. **A pause in the middle of a long stretch** in one chosen app: after 15
+   unbroken minutes; "5 more minutes" brings the next one 5 minutes later, with
+   a longer breath each time (8, 16, 24 s). "Stop scrolling" goes home. It
+   never blocks. A native alarm checks back and only fires when the same app
+   is still in front with the screen on.
+2. **One check-in question** on that pause: better / the same / worse than
+   when you started. Stored on the phone, shown in Insights.
+3. **Late in the evening** (22:00–06:00) the first pause comes after 8
+   minutes, on the dark pause screen.
+4. **Scroll meter:** the accessibility service now also receives
+   TYPE_VIEW_SCROLLED, for chosen apps only, and adds up distance (pixels, or
+   items in a paging feed). No content is read. Totals stay on the phone.
+5. **Dimming (Premium):** after "5 more minutes" a warm, dark,
+   non-interactive layer grows over five minutes; it goes the moment another
+   app comes to the front or the screen goes off. Needs the accessibility
+   service.
+6. **Insights:** a card on the Week tab: long stretches this week, the
+   longest, how often the user stopped, the time of day, how it felt, meters
+   scrolled, and a Bedtime block when it happens in the evening.
+
+Free: parts 1–4 and 6 with the default limits. Premium: your own limits and
+dimming. While the module is on, the notification "session nudge" is not sent
+(the in-app pause does that job better). The Play accessibility declaration in
+docs/PLAY-RELEASE.md says all of this.

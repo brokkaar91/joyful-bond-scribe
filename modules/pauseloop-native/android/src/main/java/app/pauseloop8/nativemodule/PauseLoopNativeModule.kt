@@ -199,6 +199,27 @@ class PauseLoopNativeModule : Module() {
 
     AsyncFunction("cancelDeepPause") { id: String -> scheduler.cancelDeepPause(id) }
 
+    // --- Doomscroll limit ---
+
+    /** At `atMs`, report `packageName` again (source "doomscroll") if it is still in front. */
+    AsyncFunction("scheduleDoomscrollCheck") { packageName: String, atMs: Double ->
+      scheduler.scheduleDoomscrollCheck(packageName, atMs.toLong())
+    }
+
+    AsyncFunction("cancelDoomscrollCheck") { scheduler.cancelDoomscrollCheck() }
+
+    /** Meters scrolled per chosen app on `day` ("2026-09-25"). Scroll distance only. */
+    AsyncFunction("getScrolledMeters") { day: String -> ScrollMeter.metersFor(context, day) }
+
+    /** Slowly dim `packageName`; false when the accessibility service is not running. */
+    AsyncFunction("startDim") { packageName: String, rampMs: Double, maxAlpha: Double ->
+      val service = PauseLoopAccessibilityService.instance ?: return@AsyncFunction false
+      service.startDim(packageName, rampMs.toLong(), maxAlpha.toFloat())
+      true
+    }
+
+    AsyncFunction("stopDim") { PauseLoopAccessibilityService.instance?.stopDim() }
+
     /**
      * HealthCheck: an OS update or an OEM can switch the accessibility service
      * off silently. Re-reading on resume is what lets the app say so rather than

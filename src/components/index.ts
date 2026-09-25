@@ -15,3 +15,4 @@ export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primi
 export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './AccessibilityDisclosure';
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
 export { default as NewsletterCard } from './NewsletterCard';
+export { default as DoomscrollCard } from './DoomscrollCard';

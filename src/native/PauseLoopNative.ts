@@ -17,9 +17,10 @@ export type ForegroundEvent = {
   packageName: string;
   /**
    * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
-   * 'screen' is the screen going off (packageName SCREEN_OFF).
+   * 'screen' is the screen going off (packageName SCREEN_OFF);
+   * 'doomscroll' is the Doomscroll limit's check finding the app still in front.
    */
-  source: 'accessibility' | 'usage-stats' | 'screen';
+  source: 'accessibility' | 'usage-stats' | 'screen' | 'doomscroll';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just
@@ -90,6 +91,12 @@ type NativeModuleShape = {
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
+  // Doomscroll limit. Optional: a build from before it has none of these.
+  scheduleDoomscrollCheck?(packageName: string, atMs: number): Promise<void>;
+  cancelDoomscrollCheck?(): Promise<void>;
+  getScrolledMeters?(day: string): Promise<Record<string, number>>;
+  startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
+  stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
@@ -212,6 +219,24 @@ export const PauseLoopNative = {
   },
   async cancelDeepPause(id: string): Promise<void> {
     await native?.cancelDeepPause(id);
+  },
+  /** Doomscroll limit: report `packageName` again at `at`, if it is still in front then. */
+  async scheduleDoomscrollCheck(packageName: string, at: Date): Promise<void> {
+    await native?.scheduleDoomscrollCheck?.(packageName, at.getTime());
+  },
+  async cancelDoomscrollCheck(): Promise<void> {
+    await native?.cancelDoomscrollCheck?.();
+  },
+  /** Meters scrolled per chosen app on a day ("2026-09-25"). Distance only, never content. */
+  async getScrolledMeters(day: string): Promise<Record<string, number>> {
+    return (await native?.getScrolledMeters?.(day)) ?? {};
+  },
+  /** Slowly dim the screen over `packageName`; false without the accessibility service. */
+  async startDim(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean> {
+    return (await native?.startDim?.(packageName, rampMs, maxAlpha)) ?? false;
+  },
+  async stopDim(): Promise<void> {
+    await native?.stopDim?.();
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';

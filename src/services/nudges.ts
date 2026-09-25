@@ -93,7 +93,9 @@ export function startNudgeSession(packageName: string, label: string, now = Date
       }
     }
 
-    // The session nudge, if they are still here after the chosen minutes.
+    // The session nudge, if they are still here after the chosen minutes. The
+    // Doomscroll limit does this job better, in the app itself, when it is on.
+    if (settings.isModuleOn('doomscroll')) return;
     const sent = await nudgesToday(at);
     const fireAt = planSessionNudge(at, { sentToday: sent.count, lastSentAt: sent.lastSentAt }, settings.nudges);
     if (!fireAt) return;

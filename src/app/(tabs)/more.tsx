@@ -62,6 +62,13 @@ export default function More() {
           value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
           href: '/settings/apps',
         },
+        ...(FEATURES.doomscroll
+          ? [{
+              icon: 'wave' as IconName, title: tr('Doomscroll limit'),
+              value: settings.isModuleOn('doomscroll') ? tr('A pause in the middle of a long scroll') : tr('Off'),
+              href: '/settings/doomscroll',
+            }]
+          : []),
         {
           icon: 'bars' as IconName, title: tr('Daily budget'),
           value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),

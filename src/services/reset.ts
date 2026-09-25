@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 
 import { activeDeepPauseSessions, deleteAllData } from '@/db';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { doomscrollReset } from '@/services/doomscroll';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { clearUsageCache } from '@/services/usage';
 import { usePremium } from '@/store/premium';
@@ -17,6 +18,7 @@ export async function deleteEverything(): Promise<void> {
   const sessions = await activeDeepPauseSessions().catch(() => []);
   for (const s of sessions) await PauseLoopNative.cancelDeepPause(s.id).catch(() => undefined);
 
+  await doomscrollReset();
   await deleteAllData();
   clearUsageCache();
   await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {

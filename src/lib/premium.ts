@@ -55,6 +55,7 @@ export const FREE_ENTITLEMENT: Entitlement = {
 /** Features that sit behind the paywall, each with its own paywall headline. */
 export type PremiumFeature =
   | 'apps'
+  | 'doomscroll'
   | 'schedules'
   | 'focus'
   | 'strict'
@@ -69,6 +70,9 @@ export type PremiumFeature =
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
     return tr('Block every app that pulls you in');
+  },
+  get doomscroll() {
+    return tr('Set your own doomscroll limit, and let the screen dim');
   },
   get schedules() {
     return tr('As many blocks as your days need');

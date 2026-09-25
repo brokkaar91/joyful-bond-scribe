@@ -27,6 +27,7 @@ import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
+import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
@@ -199,6 +200,14 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     if (current) await closeCurrent(new Date(event.timestamp));
     current = null;
     await nudgeOnSwitch(null, event.timestamp);
+    await doomscrollOnSwitch(null, event.timestamp);
+    return;
+  }
+
+  // The Doomscroll limit's check: the same app is still in front after the
+  // limit. Not an app switch, so nothing else below applies.
+  if (event.source === 'doomscroll') {
+    if (!busy()) await doomscrollCheck(packageName, event.timestamp);
     return;
   }
 
@@ -225,8 +234,9 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   if (current && current.packageName !== packageName) {
     await closeCurrent(new Date(event.timestamp));
   }
-  // Leaving an app ends its nudge, too.
+  // Leaving an app ends its nudge and its doomscroll stretch, too.
   void nudgeOnSwitch(packageName, event.timestamp);
+  void doomscrollOnSwitch(packageName, event.timestamp);
 
   if (isNeverPaused(packageName)) {
     current = null;
@@ -351,7 +361,9 @@ async function decideAndShow(
     // In a chosen app without a pause (a grace window, say): time there counts
     // towards a nudge.
     if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
-      void startNudgeSession(packageName, app?.label ?? label ?? knownLabel(packageName) ?? packageName);
+      const name = app?.label ?? label ?? knownLabel(packageName) ?? packageName;
+      void startNudgeSession(packageName, name);
+      void doomscrollStart(packageName, name);
     }
     return;
   }

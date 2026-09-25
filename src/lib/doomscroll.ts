@@ -1,0 +1,156 @@
+import { inTimeWindow } from './day';
+import { bandFor, type TimeBand } from './week';
+
+/**
+ * The Doomscroll limit (docs/DECISIONS.md, 2026-09-25). A long, unbroken
+ * stretch in one chosen app gets a pause in the middle of it, one loop of the 8
+ * longer each time, with one question: do you feel better than when you
+ * started? Late in the evening it comes sooner. It never blocks: every pause
+ * has "5 more minutes".
+ *
+ * Everything here is pure; src/services/doomscroll.ts does the scheduling.
+ */
+
+export type DoomscrollSettings = {
+  /** Unbroken minutes in one chosen app before the first pause. */
+  afterMin: number;
+  /** The same, late in the evening. */
+  nightAfterMin: number;
+  /** The evening window (local hours). */
+  nightFrom: number;
+  nightTo: number;
+  /** Minutes between later pauses, after "5 more minutes". */
+  repeatMin: number;
+  /** Dim the screen slowly after the first pause (Premium). */
+  dim: boolean;
+};
+
+export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
+  afterMin: 15,
+  nightAfterMin: 8,
+  nightFrom: 22,
+  nightTo: 6,
+  repeatMin: 5,
+  dim: true,
+};
+
+/** The choices on the settings screen (Premium can pick; free has the defaults). */
+export const AFTER_CHOICES = [10, 15, 20, 30] as const;
+export const NIGHT_AFTER_CHOICES = [5, 8, 10, 15] as const;
+
+/** The 8 runs once per loop: 8, 16, then 24 seconds. */
+export const MAX_LOOPS = 3;
+
+/** How long the dimming takes to reach its darkest, and how dark that is. */
+export const DIM_RAMP_MS = 5 * 60_000;
+
+export type Mood = 'better' | 'same' | 'worse';
+
+/**
+ * What applies: free has the defaults and no dimming; Premium its own
+ * choices. Nonsense values fall back to the defaults.
+ */
+export function effectiveSettings(saved: Partial<DoomscrollSettings> | null, entitled: boolean): DoomscrollSettings {
+  if (!entitled) return { ...DEFAULT_DOOMSCROLL, dim: false };
+  const s = { ...DEFAULT_DOOMSCROLL, ...(saved ?? {}) };
+  const minutes = (v: number, d: number) => (Number.isFinite(v) && v >= 1 && v <= 240 ? v : d);
+  return {
+    ...s,
+    afterMin: minutes(s.afterMin, DEFAULT_DOOMSCROLL.afterMin),
+    nightAfterMin: minutes(s.nightAfterMin, DEFAULT_DOOMSCROLL.nightAfterMin),
+    repeatMin: minutes(s.repeatMin, DEFAULT_DOOMSCROLL.repeatMin),
+  };
+}
+
+export function isLate(now: Date, s: DoomscrollSettings): boolean {
+  return inTimeWindow(now, s.nightFrom, s.nightTo);
+}
+
+/** When the first pause is due for a stretch that began at `startedAt`. */
+export function firstCheckAt(startedAt: Date, s: DoomscrollSettings): Date {
+  const minutes = isLate(startedAt, s) ? s.nightAfterMin : s.afterMin;
+  const due = new Date(startedAt.getTime() + minutes * 60_000);
+  // Started in the day and still scrolling once the evening begins: the
+  // evening limit counts from the start of the evening.
+  if (!isLate(startedAt, s)) {
+    const evening = new Date(startedAt);
+    evening.setHours(s.nightFrom, 0, 0, 0);
+    if (evening > startedAt && evening < due) {
+      const soonest = new Date(evening.getTime() + s.nightAfterMin * 60_000);
+      return soonest < due ? soonest : due;
+    }
+  }
+  return due;
+}
+
+/** After "5 more minutes": the next pause. */
+export function nextCheckAt(now: Date, s: DoomscrollSettings): Date {
+  return new Date(now.getTime() + s.repeatMin * 60_000);
+}
+
+/** The 8 loops for the pause that is about to show, after `shown` earlier ones. */
+export function loopsFor(shown: number): number {
+  return Math.min(Math.max(shown, 0) + 1, MAX_LOOPS);
+}
+
+/** How dark the screen may get: a little darker late in the evening. */
+export function dimLevel(now: Date, s: DoomscrollSettings): number {
+  return isLate(now, s) ? 0.45 : 0.3;
+}
+
+export type DoomscrollSession = {
+  startedAt: number;
+  endedAt: number | null;
+  pauses: number;
+  outcome: 'stopped' | 'continued' | 'left' | null;
+  mood: Mood | null;
+  meters: number | null;
+};
+
+export type DoomscrollWeek = {
+  /** Stretches that reached the limit. */
+  count: number;
+  longestMin: number;
+  /** How many of them ended with "Stop scrolling". */
+  stopped: number;
+  /** The part of the day it happens most, when there is one. */
+  peak: TimeBand | null;
+  mood: { answered: number; better: number; same: number; worse: number };
+};
+
+/** One week of stretches, summed up for Insights and the weekly report. */
+export function summarizeWeek(sessions: DoomscrollSession[], now = Date.now()): DoomscrollWeek {
+  const bands = new Map<TimeBand, number>();
+  let longest = 0;
+  let stopped = 0;
+  const mood = { answered: 0, better: 0, same: 0, worse: 0 };
+  for (const s of sessions) {
+    const minutes = ((s.endedAt ?? now) - s.startedAt) / 60_000;
+    longest = Math.max(longest, minutes);
+    if (s.outcome === 'stopped') stopped++;
+    const band = bandFor(new Date(s.startedAt));
+    bands.set(band, (bands.get(band) ?? 0) + 1);
+    if (s.mood) {
+      mood.answered++;
+      mood[s.mood]++;
+    }
+  }
+  let peak: TimeBand | null = null;
+  let best = 0;
+  for (const [band, n] of bands) {
+    if (n > best) {
+      best = n;
+      peak = band;
+    }
+  }
+  // One stretch is not a pattern.
+  if (best < 2) peak = null;
+  return { count: sessions.length, longestMin: Math.round(longest), stopped, peak, mood };
+}
+
+/** Meters in words: "85 m", or "1.2 km" from a kilometre. */
+export function metersLabel(meters: number, decimal: (n: number, digits: number) => string): string {
+  // A no-break space, so the number and its unit stay on one line.
+  if (meters >= 1000) return `${decimal(meters / 1000, 1)}\u00A0km`;
+  return `${Math.round(meters)}\u00A0m`;
+}

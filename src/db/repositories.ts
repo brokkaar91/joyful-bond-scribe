@@ -6,6 +6,7 @@ import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
 import { getDb } from './index';
+import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
 
 /* ------------------------------------------------------------------ apps */
 
@@ -327,6 +328,66 @@ export async function nudgeSentToday(trigger: string, now = new Date()): Promise
     [dayKey(now), trigger],
   );
   return (r?.n ?? 0) > 0;
+}
+
+/* ------------------------------------------------------------ doomscroll */
+
+export type DoomscrollRow = DoomscrollSession & { id: number; package: string; dayKey: string };
+
+export async function insertDoomscroll(p: { package: string; startedAt: number }): Promise<number> {
+  const r = await getDb().runAsync(
+    'INSERT INTO doomscroll_sessions (day_key, package, started_at) VALUES (?, ?, ?)',
+    [dayKey(new Date(p.startedAt)), p.package, p.startedAt],
+  );
+  return r.lastInsertRowId;
+}
+
+export async function updateDoomscroll(
+  id: number,
+  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome' | 'mood' | 'meters'>>,
+): Promise<void> {
+  const columns: Record<string, string> = {
+    endedAt: 'ended_at',
+    pauses: 'pauses',
+    outcome: 'outcome',
+    mood: 'mood',
+    meters: 'meters',
+  };
+  const sets: string[] = [];
+  const values: (string | number | null)[] = [];
+  for (const [key, column] of Object.entries(columns)) {
+    if (!(key in patch)) continue;
+    sets.push(`${column} = ?`);
+    values.push((patch as Record<string, string | number | null>)[key] ?? null);
+  }
+  if (sets.length === 0) return;
+  await getDb().runAsync(`UPDATE doomscroll_sessions SET ${sets.join(', ')} WHERE id = ?`, [...values, id]);
+}
+
+/** Stretches that started at or after `since`, oldest first. */
+export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
+  const rows = await getDb().getAllAsync<{
+    id: number;
+    day_key: string;
+    package: string;
+    started_at: number;
+    ended_at: number | null;
+    pauses: number;
+    outcome: string | null;
+    mood: string | null;
+    meters: number | null;
+  }>('SELECT * FROM doomscroll_sessions WHERE started_at >= ? ORDER BY started_at', [since]);
+  return rows.map((r) => ({
+    id: r.id,
+    dayKey: r.day_key,
+    package: r.package,
+    startedAt: r.started_at,
+    endedAt: r.ended_at,
+    pauses: r.pauses,
+    outcome: (r.outcome as DoomscrollSession['outcome']) ?? null,
+    mood: (r.mood as Mood | null) ?? null,
+    meters: r.meters,
+  }));
 }
 
 /* ------------------------------------------------------------ settings */

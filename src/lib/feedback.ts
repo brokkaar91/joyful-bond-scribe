@@ -35,6 +35,24 @@ export function shareUrl(): string {
   return `${WEBSITE}${language() === 'nl' ? '/nl/' : '/'}?src=share`;
 }
 
+/** After this many days of use, Google Play's review card is asked for once. */
+export const REVIEW_AFTER_DAYS = 7;
+
+/**
+ * A week after starting, whatever the week was like: the card is asked for
+ * once, on a quiet moment (opening Today), and then not again for six months.
+ */
+export function shouldRequestReviewAfterWeek(params: {
+  startedAt: number | null;
+  lastAskedAt: number | null;
+  now: number;
+}): boolean {
+  const { startedAt, lastAskedAt, now } = params;
+  if (!startedAt || startedAt > now) return false;
+  if (lastAskedAt !== null && now - lastAskedAt < REVIEW_GAP_MS) return false;
+  return now - startedAt >= REVIEW_AFTER_DAYS * 24 * 60 * 60 * 1000;
+}
+
 /**
  * The text for "Share my result". Totals only: never which apps, never any
  * answers — someone else will read it.

@@ -159,6 +159,19 @@ object ForegroundBus {
     return true
   }
 
+  /** The last app reported in front (SCREEN_OFF after the screen went off), or null. */
+  val lastForeground: String?
+    get() = lastPackage
+
+  /**
+   * The Doomscroll limit's check came due and `packageName` is still in front:
+   * tell JavaScript, which decides whether a doomscroll pause is due. Without
+   * JavaScript there is nobody to decide, so nothing happens.
+   */
+  fun publishDoomscroll(packageName: String, now: Long = System.currentTimeMillis()) {
+    listener?.invoke(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName)))
+  }
+
   /**
    * The screen went off. Reported to JavaScript as a switch to this made-up
    * package, so whatever app was open is closed in the books (and its nudge

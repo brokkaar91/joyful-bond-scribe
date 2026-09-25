@@ -18,6 +18,7 @@ import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } f
 import { ensureBaseline } from '@/services/baseline';
 import { fillEmptyChallenge } from '@/services/challenge';
 import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
+import { doomscrollOnSwitch } from '@/services/doomscroll';
 import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -93,6 +94,7 @@ export default function RootLayout() {
       // Our own app is never reported as an app switch; being here ends any
       // time in another app, and with it its nudge.
       void nudgeOnSwitch(null);
+      void doomscrollOnSwitch(null);
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);

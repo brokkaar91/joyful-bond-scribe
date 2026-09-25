@@ -13,6 +13,7 @@ import { tr } from '@/i18n';
  */
 export type ModuleKey =
   | 'scroll'
+  | 'doomscroll'
   | 'ai'
   | 'budget'
   | 'nudges'
@@ -27,6 +28,7 @@ export type ModuleKey =
 
 export const FEATURES: Record<ModuleKey, boolean> = {
   scroll: true,
+  doomscroll: true,
   ai: true,
   budget: true,
   nudges: true,
@@ -45,6 +47,7 @@ export const FEATURES: Record<ModuleKey, boolean> = {
 /** Defaults for the user-facing toggles at first launch (SPEC.md §6, §7). */
 export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   scroll: true,
+  doomscroll: true,
   ai: true,
   budget: true,
   nudges: true,
@@ -67,6 +70,11 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   scroll: {
     get title() { return tr('Scroll control'); },
     get description() { return tr('Pauses before your chosen apps open'); },
+    premium: false,
+  },
+  doomscroll: {
+    get title() { return tr('Doomscroll limit'); },
+    get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
     premium: false,
   },
   ai: {
@@ -129,6 +137,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
 /** The order modules are listed in A5. */
 export const MODULE_ORDER: ModuleKey[] = [
   'scroll',
+  'doomscroll',
   'ai',
   'budget',
   'nudges',

@@ -22,6 +22,7 @@ import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { graceUntil } from '@/lib/pauseDecision';
 
 import { useSettings } from './settings';
+import { doomscrollStart } from '@/services/doomscroll';
 import { startNudgeSession } from '@/services/nudges';
 
 /** The pause currently on screen. One at a time, by construction. */
@@ -69,6 +70,8 @@ export type PauseState = {
 
   graceUntilFor: (packageName: string) => Date | null;
   grantUnlock: (packageName: string, until: Date) => Promise<void>;
+  /** A grace window without a pause of its own: the Doomscroll limit's "5 more minutes". */
+  grantGrace: (packageName: string, until: Date) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
   suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
   clear: () => void;
@@ -199,6 +202,10 @@ export const usePause = create<PauseState>((set, get) => ({
     if (outcome === 'opened' && active.category === 'scroll' && !active.site) {
       void startNudgeSession(active.packageName, active.appLabel);
     }
+    // Either way, a long unbroken stretch from here meets the Doomscroll limit.
+    if ((outcome === 'opened' || outcome === 'intention') && active.category === 'scroll' && !active.site) {
+      void doomscrollStart(active.packageName, active.appLabel);
+    }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,
     // which the foreground watcher fills in later, so we skip it here.
@@ -220,6 +227,12 @@ export const usePause = create<PauseState>((set, get) => ({
 
   grantUnlock(packageName, until) {
     set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+  },
+
+  grantGrace(packageName, until) {
+    const current = get().grace[packageName] ?? 0;
+    set({ grace: { ...get().grace, [packageName]: Math.max(current, until.getTime()) } });
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 

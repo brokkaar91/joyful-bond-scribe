@@ -56,6 +56,8 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
+import { FEATURES } from '@/config/features';
+import { maybeRequestReviewAfterWeek } from '@/services/review';
 
 const DURATIONS = [25, 60, 120, 240].map((min) => ({ min }));
 
@@ -116,6 +118,9 @@ export default function Today() {
     useCallback(() => {
       void usage.refresh();
       void load();
+      // A week in: Google Play's review card, once, after Today has settled.
+      const review = setTimeout(() => void maybeRequestReviewAfterWeek(settings.startedAt || null), 2500);
+      return () => clearTimeout(review);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
@@ -525,6 +530,37 @@ export default function Today() {
           <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
             {tr('Your tools')}
           </Text>
+          {FEATURES.doomscroll ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('{title}, {badge}. {detail}', {
+                title: tr('Doomscroll limit'),
+                badge: settings.isModuleOn('doomscroll') ? tr('On') : tr('Off'),
+                detail: tr('A pause in the middle of a long scroll'),
+              })}
+              onPress={() => router.push('/settings/doomscroll')}
+              style={({ pressed }) => [
+                styles.doom,
+                { backgroundColor: c.accentTint, borderColor: c.accentBorder, opacity: pressed ? 0.85 : 1 },
+              ]}
+            >
+              <Icon name="wave" size={22} color={c.accent} strokeWidth={2.1} />
+              <View style={styles.grow}>
+                <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Doomscroll limit')}</Text>
+                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('A pause in the middle of a long scroll')}</Text>
+              </View>
+              <View style={[styles.badge, { backgroundColor: settings.isModuleOn('doomscroll') ? c.accent : 'transparent' }]}>
+                <Text
+                  style={[
+                    t.caption,
+                    { fontSize: 12, fontWeight: '700', color: settings.isModuleOn('doomscroll') ? c.textOnAccent : c.textSecondary },
+                  ]}
+                >
+                  {settings.isModuleOn('doomscroll') ? tr('On') : tr('Off')}
+                </Text>
+              </View>
+            </Pressable>
+          ) : null}
           <View style={styles.grid}>
             {tools.map((raw) => {
               const locked = !!raw.premium && !entitled;
@@ -700,6 +736,15 @@ const styles = StyleSheet.create({
   grow: { flex: 1, gap: 2 },
   iconTile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  doom: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    minHeight: 76,
+    borderRadius: 22,
+    borderWidth: 1,
+    padding: space.base,
+  },
   tool: {
     width: '48.5%',
     flexGrow: 1,

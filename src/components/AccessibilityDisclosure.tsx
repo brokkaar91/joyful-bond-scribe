@@ -19,7 +19,7 @@ const ROWS = [
   {
     icon: 'eye' as IconName,
     get label() { return tr('WHAT SCREENLIMIT SEES'); },
-    get body() { return tr('Which app you open, and when.'); },
+    get body() { return tr('Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Doomscroll limit.'); },
   },
   {
     icon: 'filter' as IconName,
@@ -29,7 +29,7 @@ const ROWS = [
   {
     icon: 'lock' as IconName,
     get label() { return tr('WHAT SCREENLIMIT NEVER DOES'); },
-    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere.'); },
+    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere. The only thing it may put on screen is the pause, and a dimming layer after a long scroll if you want one.'); },
   },
   {
     icon: 'bulb' as IconName,
