@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   GlassCard,
   Icon,
-  Logo,
+  LogoLockup,
   PrimaryButton,
   ProgressRing,
   ScreenBackground,
@@ -301,10 +301,7 @@ export default function Today() {
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
-        <View style={styles.brand}>
-          <Logo height={26} />
-          <Text style={[t.title, { fontSize: 18, lineHeight: 22, color: c.textPrimary }]}>ScreenLimit</Text>
-        </View>
+        <LogoLockup height={28} fontSize={18} />
         <View style={styles.headerRight}>
           <StatusPill status={protection} />
           <Pressable
@@ -684,7 +681,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingBottom: space.sm,
   },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   iconBtn: {
     width: MIN_TOUCH,

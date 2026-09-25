@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, GlassCard, Icon, Logo, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
+import { AppIcon, GlassCard, Icon, LogoLockup, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -45,10 +45,7 @@ export default function Welcome() {
           { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
         ]}
       >
-        <View style={styles.brand}>
-          <Logo height={30} />
-          <Text style={[t.title, { fontSize: 20, lineHeight: 24, color: c.textPrimary }]}>ScreenLimit</Text>
-        </View>
+        <LogoLockup height={32} fontSize={20} />
 
         <View
           accessible
@@ -108,7 +105,6 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.xl },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   hero: { alignItems: 'center', paddingVertical: space.sm, gap: space.sm },
   preview: {
     width: '88%',

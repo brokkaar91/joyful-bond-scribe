@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="tile" cx="30%" cy="18%" r="95%">
+      <stop offset="0" stop-color="#2A2170"/>
+      <stop offset="0.55" stop-color="#1A1648"/>
+      <stop offset="1" stop-color="#110E30"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="140" y1="116" x2="372" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6F6BFF"/>
+      <stop offset="0.5" stop-color="#9A5CF6"/>
+      <stop offset="1" stop-color="#C77DFF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="114" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="112.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="3"/>
+  <path id="s" d="M256 116 C292 138 330 150 366 152 C370 152 372 154 372 158 L372 256 C372 322 328 370 256 402 C184 370 140 322 140 256 L140 158 C140 154 142 152 146 152 C182 150 220 138 256 116 Z"
+        fill="none" stroke="url(#shield)" stroke-width="30" stroke-linejoin="round" opacity="0.75" filter="url(#glow)"/>
+  <path d="M256 116 C292 138 330 150 366 152 C370 152 372 154 372 158 L372 256 C372 322 328 370 256 402 C184 370 140 322 140 256 L140 158 C140 154 142 152 146 152 C182 150 220 138 256 116 Z"
+        fill="#7C6CFF" fill-opacity="0.12" stroke="url(#shield)" stroke-width="30" stroke-linejoin="round"/>
+  <rect x="215" y="212" width="32" height="98" rx="16" fill="#F1EDFF"/>
+  <rect x="265" y="212" width="32" height="98" rx="16" fill="#F1EDFF"/>
+</svg>

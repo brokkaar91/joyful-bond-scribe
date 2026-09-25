@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
-import { Chip, GlassCard, GlassButton, Logo, SettingsScreen } from '@/components';
+import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
 
@@ -47,7 +47,7 @@ export default function About() {
 
   return (
     <SettingsScreen backLabel={tr('Settings')} title={tr('About & privacy')}>
-      <Logo height={56} />
+      <LogoLockup height={56} fontSize={28} />
       <Text style={[t.body, { color: c.textSecondary }]}>
         {tr("ScreenLimit is an awareness app for phone and AI use. Use your phone. Don't let it use you.")}
       </Text>

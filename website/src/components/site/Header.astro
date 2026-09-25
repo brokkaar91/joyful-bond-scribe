@@ -25,8 +25,8 @@ const links = [
 <header class="header">
   <div class="wrap header__inner">
     <a class="header__brand" href={home} aria-label={t.nav.home}>
-      <Logo size={22} />
-      <span>ScreenLimit</span>
+      <Logo size={26} />
+      <span>Screen<span class="brand-limit">Limit</span></span>
     </a>
 
     <nav class="header__nav" aria-label="Main">
@@ -93,7 +93,7 @@ const links = [
 
   .header__nav ul {
     display: flex;
-    gap: 28px;
+    gap: clamp(16px, 1.6vw, 26px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -104,6 +104,7 @@ const links = [
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .header__nav a:hover {
@@ -189,7 +190,7 @@ const links = [
     background: var(--glass);
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1260px) {
     .header__nav,
     .header__lang,
     .header__cta {

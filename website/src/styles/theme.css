@@ -361,3 +361,15 @@ img {
   color: var(--amber);
   font-weight: 600;
 }
+
+/* The wordmark: "Screen" in the text colour, "Limit" in the logo's purple. */
+.brand-limit {
+  color: #a98bff;
+  background: linear-gradient(90deg, #7b6cff, #b57bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .brand-limit { -webkit-text-fill-color: currentColor; background: none; }
+}

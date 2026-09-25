@@ -34,9 +34,13 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
     // which is where Expo expects gradle-level values to come from.
+    // The shield with a pause (assets/brand). Android 13+ themed icons use the
+    // monochrome layer.
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#070A12',
+      backgroundImage: './assets/adaptive-background.png',
+      monochromeImage: './assets/monochrome-icon.png',
+      backgroundColor: '#1A1648',
     },
     // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
     permissions: [
@@ -57,7 +61,7 @@ const config: ExpoConfig = {
       'expo-notifications',
       {
         icon: './assets/notification-icon.png',
-        color: '#34D399',
+        color: '#8B6CFF',
         defaultChannel: 'pauseloop8-nudges',
       },
     ],
