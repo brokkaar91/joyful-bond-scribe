@@ -9,6 +9,7 @@ import {
   PrimaryButton,
   SettingsScreen,
   UsageAccessNotice,
+  NewsletterCard,
   useNeedsUsageAccess,
 } from '@/components';
 import { FACTS } from '@/data/facts';
@@ -23,7 +24,7 @@ import {
 } from '@/db/repositories';
 import { startOfWeek } from '@/lib/day';
 import { pickFact } from '@/lib/facts';
-import { SHARE_URL } from '@/lib/feedback';
+import { shareUrl } from '@/lib/feedback';
 import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/report';
 import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
@@ -61,7 +62,7 @@ export default function WeeklyReportScreen() {
     if (!report) return;
     const summary = shareableSummary(report);
     // Totals only: never the apps or the answers.
-    void Share.share({ message: `${summary.headline}\n${summary.lines.join('\n')}\n${SHARE_URL}` });
+    void Share.share({ message: `${summary.headline}\n${summary.lines.join('\n')}\n${shareUrl()}` });
   }
 
   const fact = pickFact(FACTS, [], new Date());
@@ -120,6 +121,7 @@ export default function WeeklyReportScreen() {
           <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
             {tr('The shared card shows totals only. Never your apps or answers.')}
           </Text>
+          <NewsletterCard source="app-report" />
           <GlassButton
             label={tr('Rebuild this report')}
             onPress={() => {

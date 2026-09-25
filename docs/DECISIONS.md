@@ -190,3 +190,22 @@ never estimated.
   browsers is read while the block list is non-empty or Browser AI is on,
   never the page. The in-app disclosure (O3a) says so; the Play accessibility
   declaration must say the same before release.
+
+## 2026-09-25 — Email addresses, only by choice
+
+Geoff asked for ways to reach users by email. Decided:
+
+- **No account and no login** in the app or before the paywall. Google Play and
+  RevenueCat do not give us buyers' email addresses, and a login wall would cost
+  more users than it brings in.
+- **One exception to "nothing leaves the phone"** (CLAUDE.md hard rule 1): an
+  optional card, "One short tip a week?", at the end of the 7-day challenge and
+  in the weekly report. Only the address the user types, the app language and
+  where in the app it was typed are sent, to the website's `/api/waitlist`
+  (Brevo, double opt-in). Never usage data. "Not now" hides it for good.
+  Build flag: `NEWSLETTER_ENABLED` in `src/config/features.ts`.
+- **Website:** the waitlist records which link brought someone (`?src=`),
+  personal invite links (3 confirmed friends = a month of Premium at launch,
+  handed out by Geoff via Play promo codes) and a free 7-day plan at `/plan/`.
+- Shared texts from the app link to the website with `?src=share`.
+- The privacy policy (site and app) says all of this.

@@ -14,11 +14,14 @@ interface Props {
   /** Where on the page the form sits, sent along so we can see which one works. */
   source: string;
   centered?: boolean;
+  /** Other words for another offer on the same list (the free plan). */
+  text?: { cta?: string; consent?: string; successTitle?: string; successBody?: string };
 }
 
-const { lang, id, source, centered = false } = Astro.props;
+const { lang, id, source, centered = false, text = {} } = Astro.props;
 const t = TEXT[lang];
-const f = t.form;
+const f = { ...t.form, ...text };
+const cta = text.cta ?? t.cta;
 ---
 
 <form
@@ -33,6 +36,9 @@ const f = t.form;
 >
   <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="source" value={source} />
+  <!-- Filled from the page address: ?ref= (a friend's invite) and ?src= (a link in a bio or post). -->
+  <input type="hidden" name="ref" value="" />
+  <input type="hidden" name="channel" value="" />
   <div class="waitlist__hp" aria-hidden="true">
     <label for={`company-${id}`}>Company</label>
     <input id={`company-${id}`} name="company" type="text" tabindex="-1" autocomplete="off" />
@@ -51,7 +57,7 @@ const f = t.form;
       placeholder={f.placeholder}
       aria-describedby={`status-${id}`}
     />
-    <button class="btn" type="submit">{t.cta}</button>
+    <button class="btn" type="submit">{cta}</button>
   </div>
 
   <fieldset class="waitlist__platform">
@@ -286,6 +292,9 @@ const f = t.form;
 
 <script>
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const params = new URLSearchParams(location.search);
+  const ref = params.get('ref') ?? '';
+  const channel = params.get('src') ?? params.get('utm_source') ?? '';
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form.waitlist')) {
     const status = form.querySelector<HTMLElement>('.waitlist__status')!;
@@ -293,6 +302,8 @@ const f = t.form;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
     const label = button.textContent ?? '';
+    form.querySelector<HTMLInputElement>('input[name="ref"]')!.value = ref.slice(0, 400);
+    form.querySelector<HTMLInputElement>('input[name="channel"]')!.value = channel.slice(0, 40);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

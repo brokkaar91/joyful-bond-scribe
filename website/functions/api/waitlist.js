@@ -11,10 +11,18 @@
  *   BREVO_LIST_ID         the waitlist's list id in Brevo
  *   BREVO_TEMPLATE_EN     the id of the English double opt-in template
  *   BREVO_TEMPLATE_NL     the id of the Dutch double opt-in template
+ *   BREVO_TEMPLATE_PLAN_EN / _NL
+ *                         optional: the confirmation email for the free 7-day
+ *                         plan; without them the waitlist templates are used
+ *   REFERRAL_SECRET       optional, secret: switches on invite links. Create
+ *                         the Brevo attributes REFERRED_BY, REF_LINK,
+ *                         REFERRALS and REF_CREDITED first (README).
  *
  * In test mode every valid request answers { ok: true, test: true }, so the
  * whole site can be tried before Brevo is set up.
  */
+
+import { emailFrom, tokenFor } from '../../server/referral.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SITE = 'https://getscreenlimit.com';
@@ -22,6 +30,11 @@ const SITE = 'https://getscreenlimit.com';
 /** @param {string} value */
 function clean(value) {
   return String(value ?? '').trim();
+}
+
+/** A short label made only of safe characters, for SOURCE. @param {string} value */
+function slug(value) {
+  return value.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
 }
 
 /**
@@ -71,13 +84,30 @@ export async function handleWaitlist(request, env, send = fetch) {
 
   const platform = field('platform') === 'iphone' ? 'iphone' : 'android';
   const beta = platform === 'android' && field('beta') === 'yes';
-  const source = field('source').slice(0, 32) || 'site';
+  const place = slug(field('source')) || 'site';
+  // Where the visitor came from (?src=instagram on a link in a bio or post).
+  const channel = slug(field('channel'));
+  const source = (channel ? `${place}/${channel}` : place).slice(0, 48);
+  const plan = place === 'plan';
 
   if (!env.BREVO_API_KEY) return reply(200, { ok: true, test: true });
 
-  const template = Number(lang === 'nl' ? env.BREVO_TEMPLATE_NL : env.BREVO_TEMPLATE_EN);
+  const planTemplate = lang === 'nl' ? env.BREVO_TEMPLATE_PLAN_NL : env.BREVO_TEMPLATE_PLAN_EN;
+  const template = Number((plan && planTemplate) || (lang === 'nl' ? env.BREVO_TEMPLATE_NL : env.BREVO_TEMPLATE_EN));
   const listId = Number(env.BREVO_LIST_ID);
   if (!template || !listId) return reply(500, { ok: false, error: 'not-configured' });
+
+  /** @type {Record<string, string | number | boolean>} */
+  const attributes = { PLATFORM: platform, LANGUAGE: lang, BETA: beta, SOURCE: source };
+  let confirmed = `${SITE}${prefix}/waitlist/confirmed`;
+  if (env.REFERRAL_SECRET) {
+    const token = await tokenFor(email, env.REFERRAL_SECRET);
+    attributes.REF_LINK = `${SITE}${prefix}/?ref=${token}`;
+    const inviter = await emailFrom(field('ref'), env.REFERRAL_SECRET);
+    if (inviter && inviter !== email) attributes.REFERRED_BY = inviter;
+    confirmed += `?t=${token}`;
+  }
+  const redirectionUrl = plan ? `${SITE}${prefix}/plan/start/` : confirmed;
 
   const response = await send('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
     method: 'POST',
@@ -86,8 +116,8 @@ export async function handleWaitlist(request, env, send = fetch) {
       email,
       includeListIds: [listId],
       templateId: template,
-      redirectionUrl: `${SITE}${prefix}/waitlist/confirmed`,
-      attributes: { PLATFORM: platform, LANGUAGE: lang, BETA: beta, SOURCE: source },
+      redirectionUrl,
+      attributes,
     }),
   }).catch(() => null);
 

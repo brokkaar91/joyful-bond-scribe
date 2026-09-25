@@ -212,8 +212,9 @@ Allemaal **No**. (Bij Health: ScreenLimit is geen gezondheidsapp; kies "My app d
 have any health features" of het dichtst daarbij.)
 
 ### Data safety
-De app zelf verzamelt niets: al het gebruik blijft op de telefoon. Alleen de betaaldienst
-(RevenueCat, via Google Play) ziet iets. Vul in:
+Al het gebruik blijft op de telefoon. Alleen de betaaldienst (RevenueCat, via Google Play)
+ziet iets, plus het e-mailadres als iemand dat zelf intypt op de kaart "Eén korte tip per
+week". Vul in:
 
 | Vraag | Antwoord |
 |---|---|
@@ -227,6 +228,11 @@ Gegevenstypen die je aanvinkt:
 |---|---|---|---|---|
 | Financial info → **Purchase history** | Yes | No | App functionality | Required (alleen bij kopen) |
 | Device or other IDs (anoniem RevenueCat-id) | Yes | No | App functionality | Required |
+| Personal info → **Email address** | Yes | No | Developer communications, Marketing | **Optional** |
+
+Het e-mailadres gaat naar Brevo (onze mailingdienst). Brevo verwerkt het in opdracht van jou
+(verwerker), dus dat telt bij Google níet als "shared". Zet je `NEWSLETTER_ENABLED` in
+`src/config/features.ts` op `false`, dan vervalt deze regel.
 
 Alles anders (locatie, contacten, berichten, app-activiteit, webgeschiedenis…): **niet
 aanvinken** — het blijft op de telefoon en telt daarom niet als "verzameld".

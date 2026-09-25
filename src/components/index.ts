@@ -14,3 +14,4 @@ export { PrimaryButton, GlassButton, HoldButton, TextButton } from './Buttons';
 export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primitives';
 export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './AccessibilityDisclosure';
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
+export { default as NewsletterCard } from './NewsletterCard';

@@ -223,6 +223,7 @@ const en = {
       terms: 'Terms',
       contact: 'Contact',
       deleteAccount: 'Delete your data',
+      plan: 'Free 7-day reset',
     },
     legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Not a medical device · No trackers, no ads',
   },
@@ -234,6 +235,18 @@ const en = {
     confirmedBody:
       'Thank you. We’ll email you when ScreenLimit is ready for your phone, and early birds hear first. Until then: nothing else, promise.',
     back: 'Back to the homepage',
+    invite: {
+      title: 'Invite 3 friends, get a month of Premium',
+      body: 'Share your own link. When {goal} friends join and confirm, you get a month of Premium free at launch.',
+      progress: '{count} of {goal} friends joined',
+      done: 'You did it: a month of Premium is yours at launch. We’ll email you how to claim it.',
+      label: 'Your invite link',
+      copy: 'Copy link',
+      copied: 'Copied',
+      share: 'Share',
+      whatsapp: 'Send on WhatsApp',
+      message: 'I’m trying ScreenLimit: a short pause before the apps that eat my time. Join the waitlist with my link:',
+    },
   },
   notFound: {
     title: 'This page took a pause.',
@@ -439,6 +452,7 @@ const nl: SiteText = {
       terms: 'Voorwaarden',
       contact: 'Contact',
       deleteAccount: 'Je gegevens verwijderen',
+      plan: 'Gratis 7-dagen reset',
     },
     legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Geen medisch hulpmiddel · Geen trackers, geen advertenties',
   },
@@ -450,6 +464,18 @@ const nl: SiteText = {
     confirmedBody:
       'Dankjewel. We mailen je zodra ScreenLimit klaar is voor jouw telefoon, en early birds horen het als eerste. Tot die tijd: verder niets, beloofd.',
     back: 'Terug naar de homepage',
+    invite: {
+      title: 'Nodig 3 vrienden uit, krijg een maand Premium',
+      body: 'Deel je eigen link. Als {goal} vrienden zich aanmelden en bevestigen, krijg je bij de lancering een maand Premium cadeau.',
+      progress: '{count} van {goal} vrienden aangemeld',
+      done: 'Gelukt: een maand Premium is van jou bij de lancering. We mailen je hoe je hem krijgt.',
+      label: 'Jouw uitnodigingslink',
+      copy: 'Link kopiëren',
+      copied: 'Gekopieerd',
+      share: 'Delen',
+      whatsapp: 'Stuur via WhatsApp',
+      message: 'Ik probeer ScreenLimit: een korte pauze voor de apps die mijn tijd opeten. Meld je aan voor de wachtlijst met mijn link:',
+    },
   },
   notFound: {
     title: 'Deze pagina neemt even pauze.',

@@ -1,0 +1,100 @@
+---
+/**
+ * /plan/start/: the whole 7-day plan. Reached from the confirmation email
+ * (Brevo's redirect), so it is not indexed; nothing on it is secret.
+ */
+import Base from '../../layouts/Base.astro';
+import facts from '../../data/facts.json';
+import { PLAN } from '../../i18n/plan';
+import { TEXT, fill, localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = PLAN[lang];
+const t = TEXT[lang];
+const factFor = (id: string) => facts.find((f) => f.id === id);
+---
+
+<Base lang={lang} title={`${p.startTitle} — ScreenLimit`} description={p.metaDescription} noindex>
+  <section class="wrap page">
+    <div class="prose">
+      <span class="eyebrow">{p.eyebrow}</span>
+      <h1>{p.startTitle}</h1>
+      <p class="lead">{p.startLead}</p>
+
+      <ol class="days" role="list">
+        {
+          p.days.map((day, i) => {
+            const fact = factFor(day.fact);
+            return (
+              <li class="card day" id={`day-${i + 1}`}>
+                <span class="eyebrow">{fill(p.dayLabel, { n: i + 1 })}</span>
+                <h2>{day.title}</h2>
+                <p>{day.why}</p>
+                <ul>
+                  {day.steps.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ul>
+                {fact ? (
+                  <div class="day__fact">
+                    <strong>{p.factLabel}</strong>
+                    <p>{lang === 'nl' ? fact.nl.text : fact.text}</p>
+                    <p class="muted">
+                      <a href={fact.url} rel="noopener noreferrer">
+                        {fact.source}, {fact.year}
+                      </a>{' '}
+                      · {t.badge[fact.badge as 'strong' | 'study' | 'early']}
+                    </p>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })
+        }
+      </ol>
+
+      <h2>{p.outroTitle}</h2>
+      <p>{p.outro}</p>
+      <p><a class="btn" href={localPath(lang, '/#how')}>{p.outroCta}</a></p>
+      <p class="muted">{p.notAdvice}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .prose ol.days {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 8px 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .day {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .day h2 {
+    margin: 0;
+  }
+
+  .day__fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--accent-tint);
+  }
+</style>

@@ -521,7 +521,6 @@
  "Every fact shows its source, its year and how strong the evidence is. ScreenLimit makes no medical or therapeutic claims.": "Bij elk feit staan de bron, het jaar en hoe sterk het bewijs is. ScreenLimit doet geen medische of therapeutische claims.",
  "ScreenLimit is an awareness app for phone and AI use. Use your phone. Don't let it use you.": "ScreenLimit is een bewustwordingsapp voor telefoon- en AI-gebruik. Gebruik je telefoon. Laat hem jou niet gebruiken.",
  "The only network traffic": "Het enige netwerkverkeer",
- "Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And the minimal circle data, if you choose to link with someone. Nothing else, ever.": "Aankopen: Google Play en RevenueCat, onze betaaldienst, zien een anoniem nummer en wat je kocht, nooit hoe je je telefoon gebruikt. En de minimale kringgegevens, als je ervoor kiest je met iemand te verbinden. Verder nooit iets.",
  "Privacy policy": "Privacybeleid",
  "Terms": "Voorwaarden",
  "Delete my account": "Mijn account verwijderen",
@@ -975,5 +974,16 @@
  "Set a daily limit": "Stel een daglimiet in",
  "your challenge": "je challenge",
  "The challenge measures the apps you chose. Choose them first.": "De challenge meet de apps die je kiest. Kies ze eerst.",
- "{used} of your {budget} today.": "{used} van je {budget} vandaag gebruikt."
+ "{used} of your {budget} today.": "{used} van je {budget} vandaag gebruikt.",
+ "Check your inbox": "Kijk in je inbox",
+ "Tap the link in the email we just sent to confirm. Nothing arrived? Look in your spam folder.": "Tik op de link in de mail die we net stuurden om te bevestigen. Niets ontvangen? Kijk in je spammap.",
+ "That doesn’t look like an email address.": "Dat lijkt geen e-mailadres.",
+ "That didn’t work. Check your connection and try again.": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
+ "One short tip a week?": "Eén korte tip per week?",
+ "Leave your email for one practical tip a week and news about ScreenLimit. Only your address is sent, never your screen time.": "Laat je e-mailadres achter voor één praktische tip per week en nieuws over ScreenLimit. Alleen je adres wordt verstuurd, nooit je schermtijd.",
+ "Email address": "E-mailadres",
+ "you@email.com": "jij@email.nl",
+ "Sign me up": "Meld me aan",
+ "How we handle it": "Zo gaan we ermee om",
+ "Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.": "Aankopen: Google Play en RevenueCat, onze betaaldienst, zien een anoniem nummer en wat je kocht, nooit hoe je je telefoon gebruikt. En je e-mailadres, alleen als je dat zelf intypt voor tips per mail. Verder niets, nooit."
 }

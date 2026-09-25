@@ -1,4 +1,6 @@
-import { REVIEW_GAP_MS, SHARE_URL, challengeShareText, shouldRequestReview } from '../feedback';
+import { REVIEW_GAP_MS, challengeShareText, shareUrl, shouldRequestReview } from '../feedback';
+
+const SHARE_URL = 'https://getscreenlimit.com/?src=share';
 
 const good = { daysMeasured: 7, minutesBack: 252, daysUnder: 5, averageDaily: 80 };
 
@@ -29,5 +31,11 @@ describe('challengeShareText', () => {
   it('talks about "so far" while the week runs, and skips days when none are measured', () => {
     const text = challengeShareText({ daysMeasured: 0, minutesBack: 0, daysUnder: 0, averageDaily: 0 }, false);
     expect(text).toBe(`0m won back so far in my 7-day ScreenLimit challenge. ${SHARE_URL}`);
+  });
+});
+
+describe('shareUrl', () => {
+  it('points at the website, marked as a share', () => {
+    expect(shareUrl()).toBe(SHARE_URL);
   });
 });

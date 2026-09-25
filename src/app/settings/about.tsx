@@ -62,7 +62,7 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And the minimal circle data, if you choose to link with someone. Nothing else, ever.')}
+          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.')}
         </Text>
       </GlassCard>
 

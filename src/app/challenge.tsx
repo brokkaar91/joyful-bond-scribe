@@ -5,6 +5,7 @@ import { router, useFocusEffect } from 'expo-router';
 import {
   GlassButton,
   GlassCard,
+  NewsletterCard,
   NotificationsNotice,
   PrimaryButton,
   SettingsScreen,
@@ -183,6 +184,7 @@ export default function ChallengeScreen() {
           <TextButton label={tr('Start another 7-day challenge')} onPress={() => void startMyChallenge({})} />
         </View>
       ) : null}
+      {over ? <NewsletterCard source="app-challenge" /> : null}
     </SettingsScreen>
   );
 }

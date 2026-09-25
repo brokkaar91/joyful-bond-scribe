@@ -20,6 +20,7 @@ const t = TEXT[lang];
       <Logo size={36} />
       <h1>{title}</h1>
       <p class="lead">{body}</p>
+      <slot />
       <a class="btn" href={localPath(lang, '/')}>{t.waitlist.back}</a>
     </div>
   </section>

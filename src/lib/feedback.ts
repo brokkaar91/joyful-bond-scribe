@@ -1,4 +1,5 @@
-import { tr, trCount } from '@/i18n';
+import { WEBSITE } from '@/config/contact';
+import { language, tr, trCount } from '@/i18n';
 
 import { formatDuration } from './format';
 import type { ChallengeResult } from './challenge';
@@ -26,7 +27,13 @@ export function shouldRequestReview(params: {
   return result.daysMeasured >= 5 && result.minutesBack >= 30 && result.daysUnder * 2 > result.daysMeasured;
 }
 
-export const SHARE_URL = 'https://getscreenlimit.com';
+/**
+ * The link under anything shared from the app: the website in the app's
+ * language, marked so the waitlist can tell sign-ups came from a share.
+ */
+export function shareUrl(): string {
+  return `${WEBSITE}${language() === 'nl' ? '/nl/' : '/'}?src=share`;
+}
 
 /**
  * The text for "Share my result". Totals only: never which apps, never any
@@ -47,5 +54,5 @@ export function challengeShareText(result: ChallengeResult, over: boolean): stri
   const lead = over
     ? tr('I won back {time} this week with ScreenLimit.', { time: back })
     : tr('{time} won back so far in my 7-day ScreenLimit challenge.', { time: back });
-  return `${lead}${days} ${SHARE_URL}`;
+  return `${lead}${days} ${shareUrl()}`;
 }

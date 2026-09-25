@@ -18,6 +18,8 @@ Gebouwd met Astro, statisch, gehost op **Cloudflare Pages**. De wachtlijst loopt
 | Wetenschapspagina | `src/components/site/SciencePage.astro`, data uit de app (`src/data/facts.json`) |
 | App-screenshots (EN + NL) | `src/assets/screens/{en,nl}/` |
 | Wachtlijst-server (Cloudflare Function) | `functions/api/waitlist.js` |
+| Uitnodigingen tellen | `functions/api/referral.js`, `server/referral.js` |
+| Gratis 7-dagenplan (teksten) | `src/i18n/plan.ts` |
 | Beveiligingsheaders | `public/_headers` |
 | Deelafbeeldingen (social) | `public/og-en.png`, `public/og-nl.png` |
 
@@ -28,7 +30,7 @@ cd website
 npm install
 npm run dev        # http://localhost:4321  (de wachtlijst werkt hier niet: die draait op Cloudflare)
 npm run build      # maakt dist/
-npm test           # test de wachtlijstfunctie
+npm test           # test de wachtlijst en de uitnodigingen
 npm run check      # typecontrole
 ```
 
@@ -78,6 +80,64 @@ Zonder Brevo-sleutel draait de wachtlijst in **testmodus**: het formulier zegt d
 Brevo moet ook weten dat je mag mailen vanaf je domein: **Senders, Domains & Dedicated IPs →
 Domains → Add a domain** en zet de DNS-regels die Brevo toont (in Cloudflare → DNS). Dat kan pas
 als je e-mailadres er is.
+
+## Zien waar aanmeldingen vandaan komen (links per kanaal)
+
+Zet achter elke link die je deelt `?src=` met een naam van het kanaal. Brevo bewaart die in
+`SOURCE`, samen met het formulier (bijv. `hero/instagram`).
+
+| Waar | Link |
+|---|---|
+| Instagram-bio | `https://getscreenlimit.com/nl/?src=instagram` |
+| TikTok-bio | `https://getscreenlimit.com/nl/?src=tiktok` |
+| LinkedIn-post | `https://getscreenlimit.com/?src=linkedin` |
+| Gratis plan in een post | `https://getscreenlimit.com/nl/plan/?src=instagram` |
+
+Gedeeld vanuit de app komt binnen als `…/share`. Aanmeldingen vanuit de app zelf als
+`app-challenge` of `app-report`. In Brevo: **Contacts → filter op SOURCE**.
+
+## Uitnodigingslinks (3 vrienden = een maand Premium)
+
+Wie zich bevestigt, ziet op de bevestigingspagina een eigen link. Meldt een vriend zich via
+die link aan en bevestigt die vriend de aanmelding, dan telt dat mee. Zo aanzetten:
+
+1. Brevo → **Contacts → Settings → Contact attributes**, maak aan:
+   - `REFERRED_BY` (Text) — wie deze persoon uitnodigde
+   - `REF_LINK` (Text) — de eigen uitnodigingslink (kun je in mails gebruiken als `{{ contact.REF_LINK }}`)
+   - `REFERRALS` (Number) — hoeveel bevestigde vrienden
+   - `REF_CREDITED` (Boolean) — intern: of deze persoon al is meegeteld
+2. Cloudflare → het Pages-project → **Settings → Variables and Secrets → Add**:
+   `REFERRAL_SECRET` = een lange willekeurige tekst (kies **Encrypt / Secret**). Verander deze
+   nooit meer: oude links werken dan niet meer.
+3. **Retry deployment.**
+
+Zonder `REFERRAL_SECRET` werkt alles gewoon, alleen zonder uitnodigingslinks.
+
+**Beloning uitdelen bij de lancering:** Brevo → Contacts → filter `REFERRALS` groter dan of
+gelijk aan 3 → exporteer. Maak in de Play Console per persoon een promotiecode voor een maand
+Premium (**Monetize → Promo codes**) en mail die.
+
+## Het gratis 7-dagenplan
+
+`/plan/` (en `/nl/plan/`) is een aanmeldpagina voor een gratis plan van 7 dagen. De aanmelding
+komt op dezelfde Brevo-lijst met `SOURCE` = `plan`. Na het bevestigen opent `/plan/start/` met
+het hele plan. De teksten staan in `src/i18n/plan.ts`.
+
+Wil je een eigen bevestigingsmail voor het plan (aanrader: "Bevestig en je plan opent"),
+maak dan twee extra Double opt-in-templates en zet in Cloudflare:
+`BREVO_TEMPLATE_PLAN_EN` en `BREVO_TEMPLATE_PLAN_NL`. Zonder die twee gaat de gewone
+wachtlijstmail.
+
+## Mensen die je mailen (feedback, support)
+
+Een adres uit een mail mag je niet zomaar op je lijst zetten. Vraag het in je antwoord, bijvoorbeeld:
+
+> Dank je voor je bericht! […je antwoord…]
+>
+> PS: wil je af en toe een korte tip en nieuws over ScreenLimit ontvangen? Meld je dan aan via
+> https://getscreenlimit.com/nl/?src=mail. Je krijgt eerst een bevestigingsmail.
+
+Zo bevestigt iemand zelf, en staat de toestemming netjes in Brevo.
 
 ## Bezoekers tellen (Cloudflare Web Analytics)
 
