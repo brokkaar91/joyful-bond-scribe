@@ -35,12 +35,13 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app. Block apps and websites, hide Reels and Shorts, and think before you ask AI. Android, coming soon.',
+      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, hide Reels and Shorts, and think before you ask AI. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
   nav: {
     how: 'How it works',
+    doom: 'Doomscroll limit',
     features: 'Features',
     think: 'Think first',
     science: 'Science',
@@ -94,6 +95,22 @@ const en = {
       ['Open them as usual', 'ScreenLimit notices and steps in with a short pause.'],
       ['You choose', 'Close it, or continue for 5, 10 or 15 minutes. No lectures.'],
     ] as Pair[],
+  },
+  doom: {
+    chip: 'New: Doomscroll limit',
+    eyebrow: 'New · Doomscroll limit',
+    title: 'Stuck in the scroll? It steps in.',
+    lead: 'After 15 minutes of scrolling without a break, a pause opens right inside the app. Keep going and the next one lasts a little longer. It never blocks: carrying on is always possible.',
+    points: [
+      ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
+      ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
+      ['Sooner at night', 'After 22:00 the pause comes after 8 minutes, on a dark screen.'],
+      ['A scroll meter', 'See how far your thumb went, in meters. It counts the distance, never what you see.'],
+      ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
+      ['Your pattern', 'When you get stuck, for how long, and how it felt, in Insights.'],
+    ] as Pair[],
+    shotPause: 'The Doomscroll limit in ScreenLimit: 23 minutes in Instagram, with one question and a breath.',
+    shotInsights: 'Insights in ScreenLimit: this week’s long scrolls, the longest, and how they felt.',
   },
   ladder: {
     eyebrow: 'Block your way',
@@ -150,6 +167,7 @@ const en = {
       ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
       ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
+      ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
       ['No account needed', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
     note: '* Android’s built-in pause arrived in 2026. Features of other apps differ; checked on [CHECK DATE]. We only name apps where we can show the source.',
@@ -160,6 +178,7 @@ const en = {
     free: 'Free',
     freeSub: 'For good. No card needed.',
     freeItems: [
+      'Doomscroll limit',
       'Pauses before 3 apps',
       'Think first for every AI app',
       'Your daily limit',
@@ -171,6 +190,7 @@ const en = {
     perYear: 'a year · {perMonth} a month',
     other: 'Or {monthly} a month · Students {student} a year',
     premiumItems: [
+      'Your own doomscroll limit, with dimming',
       'Every app, every block',
       'Strict mode',
       'Feed filter',
@@ -194,6 +214,10 @@ const en = {
       [
         'Can I still open my apps?',
         'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then, one emergency unlock a day stays.',
+      ],
+      [
+        'What does the Doomscroll limit do?',
+        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 22:00 it comes after 8 minutes. It measures how far you scroll, never what you see.',
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
@@ -264,12 +288,13 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet even een moment tussen de impuls en de app. Blokkeer apps en websites, verberg Reels en Shorts, en denk eerst zelf na voordat je AI iets vraagt. Binnenkort voor Android.',
+      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, verberg Reels en Shorts, en denk eerst zelf na voordat je AI iets vraagt. Binnenkort voor Android.',
     ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
   nav: {
     how: 'Zo werkt het',
+    doom: 'Doomscroll limit',
     features: 'Functies',
     think: 'Think first',
     science: 'Wetenschap',
@@ -323,6 +348,22 @@ const nl: SiteText = {
       ['Open ze zoals altijd', 'ScreenLimit ziet welke app je opent en laat eerst een korte pauze zien.'],
       ['Jij kiest', 'Sluit hem, of ga door voor 5, 10 of 15 minuten. Zonder preek.'],
     ],
+  },
+  doom: {
+    chip: 'Nieuw: Doomscroll limit',
+    eyebrow: 'Nieuw · Doomscroll limit',
+    title: 'Blijf je hangen in de feed? Hij grijpt in.',
+    lead: 'Na 15 minuten scrollen zonder pauze opent er midden in de app een pauze. Ga je door, dan duurt de volgende iets langer. Hij blokkeert nooit: doorgaan kan altijd.',
+    points: [
+      ['Elke keer iets langer', '8, dan 16, dan 24 seconden ademhalen voor ‘Nog 5 minuten’.'],
+      ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
+      ['’s Avonds eerder', 'Na 22:00 komt de pauze al na 8 minuten, op een donker scherm.'],
+      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Hij telt de afstand, nooit wat je ziet.'],
+      ['Een scherm dat dimt', 'Ga je door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
+      ['Jouw patroon', 'Wanneer je blijft hangen, hoe lang, en hoe het voelde, in Inzichten.'],
+    ] as Pair[],
+    shotPause: 'De Doomscroll limit in ScreenLimit: 23 minuten in Instagram, met één vraag en even ademhalen.',
+    shotInsights: 'Inzichten in ScreenLimit: de lange scrollsessies van deze week, de langste, en hoe ze voelden.',
   },
   ladder: {
     eyebrow: 'Blokkeer op jouw manier',
@@ -379,6 +420,7 @@ const nl: SiteText = {
       ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
       ['Websites blokkeren', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
+      ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
       ['Geen account nodig', 'y', 'y', 'some'],
     ],
     note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
@@ -389,6 +431,7 @@ const nl: SiteText = {
     free: 'Gratis',
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
+      'Doomscroll limit',
       'Pauze vóór 3 apps',
       'Think first bij elke AI-app',
       'Je daglimiet',
@@ -400,6 +443,7 @@ const nl: SiteText = {
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
+      'Je eigen doomscroll limit, met dimmen',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Feed filter',
@@ -423,6 +467,10 @@ const nl: SiteText = {
       [
         'Kan ik mijn apps nog openen?',
         'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan blijft er één noodontgrendeling per dag.',
+      ],
+      [
+        'Wat doet de Doomscroll limit?',
+        'Scrol je 15 minuten zonder pauze in een van je apps, dan opent er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 22:00 komt hij al na 8 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
       ],
       [
         'Waarom wil ScreenLimit zien welke app je opent? Leest het mijn berichten?',

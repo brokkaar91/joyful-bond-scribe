@@ -71,6 +71,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       <div class="chips">
         <span class="chip">{t.hero.chips[0]}</span>
         <span class="chip chip--link">{t.hero.chips[1]}</span>
+        <a class="chip chip--new" href="#doomscroll">{t.doom.chip}</a>
       </div>
       <h1 id="hero-title">{t.hero.title}</h1>
       <p class="lead">{t.hero.lead}</p>
@@ -121,6 +122,35 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
         <a class="btn" href="#waitlist">{t.cta}</a>
       </div>
       <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={270} />
+    </div>
+  </section>
+
+  <!-- Highlight: the Doomscroll limit -->
+  <section class="wrap" id="doomscroll" aria-labelledby="doom-title">
+    <div class="doom">
+      <div class="stack doom__text">
+        <span class="eyebrow">{t.doom.eyebrow}</span>
+        <h2 id="doom-title">{t.doom.title}</h2>
+        <p class="lead">{t.doom.lead}</p>
+        <ul class="doom__points">
+          {
+            t.doom.points.map(([title, text]) => (
+              <li>
+                <Check />
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn" href="#waitlist">{t.cta}</a>
+      </div>
+      <div class="pair doom__phones">
+        <Phone lang={lang} name="doomscroll" alt={t.doom.shotPause} width={270} tilt={-4} class="pair__a" />
+        <Phone lang={lang} name="doominsights" alt={t.doom.shotInsights} width={250} tilt={5} class="pair__b" />
+      </div>
     </div>
   </section>
 
@@ -370,6 +400,85 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   }
 
   /* Hero */
+  .chip--new {
+    text-decoration: none;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip--new:hover {
+    background: var(--accent-tint);
+  }
+
+  .doom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 32px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgba(52, 211, 153, 0.16), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
+      var(--glass);
+  }
+
+  .doom__points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 4px 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doom__points li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .doom__points li > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .doom__points strong {
+    color: var(--text);
+  }
+
+  .doom__points li > span > span {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .doom .btn {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    .doom {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px 20px;
+    }
+
+    .doom__points {
+      grid-template-columns: 1fr;
+    }
+
+    /* Inside the card the two phones get the card's width, not the page's. */
+    .doom {
+      overflow: hidden;
+    }
+
+    .doom .doom__phones {
+      width: 100%;
+      height: min(640px, 112vw);
+    }
+  }
+
   .hero__plan a {
     font-weight: 600;
     color: var(--link);
