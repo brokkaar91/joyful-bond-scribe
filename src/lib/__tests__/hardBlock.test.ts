@@ -3,6 +3,7 @@ import {
   canEmergencyUnlock,
   isRuleActive,
   opensAgainAt,
+  rulePackages,
   scheduleRuleChange,
   type HardBlockContext,
   type HardBlockRule,
@@ -140,5 +141,13 @@ describe('emergency unlock', () => {
   it('is available once a day', () => {
     expect(canEmergencyUnlock(0)).toBe(true);
     expect(canEmergencyUnlock(1)).toBe(false);
+  });
+});
+
+describe('rulePackages', () => {
+  it('watches every app a switched-on rule covers, and none of a switched-off one', () => {
+    const on = rule({ packages: ['com.instagram.android', 'com.zhiliaoapp.musically'] });
+    const off = rule({ id: 'r2', enabled: false, packages: ['com.reddit.frontpage'] });
+    expect([...rulePackages([on, off])].sort()).toEqual(['com.instagram.android', 'com.zhiliaoapp.musically']);
   });
 });

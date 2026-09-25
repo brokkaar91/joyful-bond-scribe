@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
+import { router } from 'expo-router';
 
-import { Chip, FactCard, GlassCard, PrimaryButton, SettingsScreen } from '@/components';
+import { Chip, FactCard, GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
 import { FEATURES } from '@/config/features';
 import { factById } from '@/data/facts';
 import { useSettings } from '@/store/settings';
@@ -81,9 +82,12 @@ export default function Circle() {
       {settings.isModuleOn('circle') ? (
         <PrimaryButton label={tr('Invite someone')} onPress={() => undefined} disabled />
       ) : (
-        <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Switch the circle on in Settings → Modules first. Nothing is created until you do.')}
-        </Text>
+        <>
+          <Text style={[t.caption, { color: c.textMuted }]}>
+            {tr('The circle is off. Nothing is created until you switch it on.')}
+          </Text>
+          <TextButton label={tr('Open Modules')} onPress={() => router.push('/settings/modules')} />
+        </>
       )}
 
       <Text style={[t.caption, { color: c.textMuted }]}>

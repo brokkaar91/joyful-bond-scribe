@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
-import { EMERGENCY_UNLOCK_MIN, activeRule } from '@/lib/hardBlock';
+import { EMERGENCY_UNLOCK_MIN, activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
@@ -169,6 +169,7 @@ export async function syncNativeWatchLists(): Promise<void> {
     for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
     for (const session of sessions) session.packages.forEach((p) => watched.add(p));
   }
+  if (settings.isModuleOn('hard')) rulePackages(await listHardBlockRules()).forEach((p) => watched.add(p));
   await PauseLoopNative.setWatchedPackages([...watched]);
 
   // Only the apps with a surface switched on in Settings → Feed filter have
@@ -311,9 +312,9 @@ async function decideAndShow(
     packageName,
     category,
     // A browser on an AI site is paused because Browser AI is on, and an app
-    // in a running block is paused because the user put it there, whether or
-    // not either is one of the chosen apps.
-    selected: fromBrowser || pausedApps(apps).has(packageName) || deep.packages.has(packageName),
+    // in a running block or a strict rule is blocked because the user put it
+    // there, whether or not either is one of the chosen apps.
+    selected: fromBrowser || pausedApps(apps).has(packageName) || deep.packages.has(packageName) || hardRule !== null,
     modules: {
       // A blocked website follows the Websites switch, and an app inside a
       // running block follows Blocks, whatever Scroll control says.

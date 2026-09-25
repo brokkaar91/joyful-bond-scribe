@@ -21,7 +21,6 @@
  "7-day challenge": "7-dagenchallenge",
  "{n} min": "{n} min",
  "{n} h": "{n} u",
- "Choose your apps first, in Blocks → Apps.": "Kies eerst je apps, via Blokken → Apps.",
  "On": "Aan",
  "Off": "Uit",
  "Strict": "Strikt",
@@ -548,7 +547,6 @@
  "From": "Van",
  "Until": "Tot",
  "Pick an end time": "Kies een eindtijd",
- "No apps listed yet. Choose them in Settings → Apps.": "Nog geen apps. Kies ze via Instellingen → Apps.",
  "Block {label}": "Blokkeer {label}",
  "A firm block instead of a choice. One emergency unlock a day always stays.": "Een vast blok in plaats van een keuze. Eén noodontgrendeling per dag blijft altijd.",
  "Delete this block": "Verwijder dit blok",
@@ -582,7 +580,6 @@
  "Where it would live": "Waar het zou staan",
  "A Supabase project in the EU (Frankfurt), with row-level security so nobody but you and the person you invited can read your row. Either of you can leave at any time, and deleting your account deletes it all.": "Een Supabase-project in de EU (Frankfurt), met beveiliging per rij, zodat niemand behalve jij en de persoon die je uitnodigde je gegevens kan lezen. Jullie kunnen allebei altijd stoppen, en als je je account verwijdert, is alles weg.",
  "Invite someone": "Nodig iemand uit",
- "Switch the circle on in Settings → Modules first. Nothing is created until you do.": "Zet eerst de kring aan via Instellingen → Modules. Tot die tijd wordt er niets aangemaakt.",
  "Accounts and invites arrive in phase 4. Until then this screen exists so you can read the terms before there is anything to sign up to.": "Accounts en uitnodigingen komen in fase 4. Tot dan staat dit scherm er zodat je de voorwaarden kunt lezen voordat je je ergens voor aanmeldt.",
  "{minutes}-minute session": "Sessie van {minutes} minuten",
  "Protect the hours that matter. Calls and messages always come through.": "Bescherm de uren die ertoe doen. Bellen en berichten komen altijd door.",
@@ -970,5 +967,12 @@
  "Without it, ScreenLimit cannot see which screen or address is open, so this does nothing yet.": "Zonder dat ziet ScreenLimit niet welk scherm of adres open is, dus dit doet nog niets.",
  "Switch it on": "Zet het aan",
  "Notifications are off": "Meldingen staan uit",
- "Until you allow them, nudges, check-ins and reminders cannot reach you.": "Zolang je ze niet toestaat, kunnen seintjes, check-ins en herinneringen je niet bereiken."
+ "Until you allow them, nudges, check-ins and reminders cannot reach you.": "Zolang je ze niet toestaat, kunnen seintjes, check-ins en herinneringen je niet bereiken.",
+ "No apps chosen yet.": "Nog geen apps gekozen.",
+ "The circle is off. Nothing is created until you switch it on.": "De kring staat uit. Er wordt niets aangemaakt tot je hem aanzet.",
+ "Open Modules": "Modules openen",
+ "You have no daily limit yet, so this rule cannot start.": "Je hebt nog geen daglimiet, dus deze regel kan niet starten.",
+ "Set a daily limit": "Stel een daglimiet in",
+ "your challenge": "je challenge",
+ "The challenge measures the apps you chose. Choose them first.": "De challenge meet de apps die je kiest. Kies ze eerst."
 }

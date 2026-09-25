@@ -16,6 +16,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { openDb } from '@/db';
 import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
+import { fillEmptyChallenge } from '@/services/challenge';
 import { openNotificationTargets } from '@/services/notifications';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -87,9 +88,9 @@ export default function RootLayout() {
       if (state !== 'active') return;
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
-      void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
+      void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
     });
-    void ensureBaseline().catch(() => undefined);
+    void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
 
     return () => {
       stopForegroundWatcher();

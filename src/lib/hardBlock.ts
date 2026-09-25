@@ -63,6 +63,14 @@ export function activeRule(rules: HardBlockRule[], ctx: HardBlockContext): HardB
   return rules.find((r) => isRuleActive(r, ctx)) ?? null;
 }
 
+/**
+ * Every app a switched-on rule covers, so detection watches it even when it
+ * is not one of the chosen apps: a rule is a promise on its own.
+ */
+export function rulePackages(rules: HardBlockRule[]): Set<string> {
+  return new Set(rules.filter((r) => r.enabled).flatMap((r) => r.packages));
+}
+
 /** When the block lifts, for the "Opens again in …" line on P6. */
 export function opensAgainAt(rule: HardBlockRule, now: Date): Date {
   switch (rule.trigger) {

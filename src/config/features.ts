@@ -37,7 +37,9 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   hard: true,
   browserAi: true,
   websites: true,
-  circle: true,
+  // Off until accounts and invites exist (phase 4): a switch that does nothing
+  // is a dead end. The screen stays in the code for then.
+  circle: false,
 };
 
 /** Defaults for the user-facing toggles at first launch (SPEC.md §6, §7). */

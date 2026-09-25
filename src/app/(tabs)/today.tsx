@@ -429,17 +429,15 @@ export default function Today() {
                   );
                 })}
               </View>
-              <PrimaryButton
-                icon="shield"
-                label={tr('Focus for {length}', { length: focusLabel(focusMin) })}
-                disabled={selected.length === 0}
-                onPress={() => void startFocus()}
-              />
               {selected.length === 0 ? (
-                <Text style={[t.caption, { color: c.textSecondary }]}>
-                  {tr('Choose your apps first, in Blocks → Apps.')}
-                </Text>
-              ) : null}
+                <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+              ) : (
+                <PrimaryButton
+                  icon="shield"
+                  label={tr('Focus for {length}', { length: focusLabel(focusMin) })}
+                  onPress={() => void startFocus()}
+                />
+              )}
             </View>
           )}
         </GlassCard>

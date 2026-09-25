@@ -2,7 +2,16 @@ import React, { useCallback, useState } from 'react';
 import { Share, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { GlassButton, GlassCard, NotificationsNotice, PrimaryButton, SettingsScreen, TextButton } from '@/components';
+import {
+  GlassButton,
+  GlassCard,
+  NotificationsNotice,
+  PrimaryButton,
+  SettingsScreen,
+  TextButton,
+  UsageAccessNotice,
+  useNeedsUsageAccess,
+} from '@/components';
 import {
   CHALLENGE_DAYS,
   TRIAL_REMINDER_MS,
@@ -15,8 +24,9 @@ import { challengeShareText } from '@/lib/feedback';
 import { formatDuration } from '@/lib/format';
 import { maybeRequestReview } from '@/services/review';
 import * as systemUsage from '@/services/usage';
-import { startMyChallenge } from '@/services/challenge';
+import { fillEmptyChallenge, startMyChallenge } from '@/services/challenge';
 import { usePremium } from '@/store/premium';
+import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { dateLocale, tr, trCount } from '@/i18n';
 
@@ -36,6 +46,14 @@ export default function ChallengeScreen() {
   const entitlement = usePremium((s) => s.entitlement);
   const markResultSeen = usePremium((s) => s.markResultSeen);
   const [result, setResult] = useState<ChallengeResult | null>(null);
+  const hasApps = useUsage((s) => s.apps.some((a) => a.selected));
+  const needsUsageAccess = useNeedsUsageAccess();
+
+  useFocusEffect(
+    useCallback(() => {
+      void fillEmptyChallenge();
+    }, []),
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -54,7 +72,17 @@ export default function ChallengeScreen() {
   if (!challenge) {
     return (
       <SettingsScreen backLabel={tr('Back')} title={tr('7-day challenge')} subtitle={tr('Seven days of winning time back, measured against your week before ScreenLimit.')}>
-        <PrimaryButton label={tr('Start a 7-day challenge')} onPress={() => void startMyChallenge({})} />
+        {needsUsageAccess ? <UsageAccessNotice what={tr('your challenge')} /> : null}
+        {hasApps ? (
+          <PrimaryButton label={tr('Start a 7-day challenge')} disabled={needsUsageAccess} onPress={() => void startMyChallenge({})} />
+        ) : (
+          <>
+            <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
+              {tr('The challenge measures the apps you chose. Choose them first.')}
+            </Text>
+            <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+          </>
+        )}
       </SettingsScreen>
     );
   }
@@ -114,6 +142,14 @@ export default function ChallengeScreen() {
         )}
       </GlassCard>
 
+      {!over && challenge.packages.length === 0 ? (
+        <GlassCard style={styles.card}>
+          <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
+            {tr('The challenge measures the apps you chose. Choose them first.')}
+          </Text>
+          <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+        </GlassCard>
+      ) : null}
       {!over ? <NotificationsNotice /> : null}
 
       {trialRunning ? (

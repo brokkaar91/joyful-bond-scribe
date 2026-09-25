@@ -28,6 +28,7 @@ type PremiumState = {
   apply: (e: Entitlement) => Promise<void>;
   beginChallenge: (params: { packages: string[]; baselineDaily: number; trialEndsAt?: number | null }) => Promise<Challenge>;
   markResultSeen: () => Promise<void>;
+  adoptChallengeApps: (params: { packages: string[]; baselineDaily: number }) => Promise<void>;
 };
 
 function isEntitled(e: Entitlement): boolean {
@@ -75,6 +76,14 @@ export const usePremium = create<PremiumState>((set, get) => ({
     const c = get().challenge;
     if (!c || c.resultSeen) return;
     const challenge = { ...c, resultSeen: true };
+    set({ challenge });
+    await setSetting('challenge', challenge);
+  },
+
+  async adoptChallengeApps({ packages, baselineDaily }) {
+    const c = get().challenge;
+    if (!c || c.packages.length > 0 || packages.length === 0) return;
+    const challenge = { ...c, packages, baselineDaily };
     set({ challenge });
     await setSetting('challenge', challenge);
   },

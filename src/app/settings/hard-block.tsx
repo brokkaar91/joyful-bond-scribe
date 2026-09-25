@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 
-import { AppIcon, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, Tile, Toggle } from '@/components';
+import { AppIcon, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, Tile, Toggle } from '@/components';
 import {
   activeDeepPauseSessions,
   insertDeepPauseSession,
@@ -171,14 +171,17 @@ export default function StrictMode() {
           </View>
           <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>{tr('Until {until}', { until: formatClock(until) })}</Text>
           <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('Choose your apps first, in Blocks → Apps.')}
+            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('No apps chosen yet.')}
           </Text>
-          <PrimaryButton
-            icon="lock"
-            label={tr('Start strict mode · {length}', { length: lengthLabel })}
-            disabled={chosen.length === 0}
-            onPress={() => void startStrict()}
-          />
+          {chosen.length === 0 ? (
+            <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+          ) : (
+            <PrimaryButton
+              icon="lock"
+              label={tr('Start strict mode · {length}', { length: lengthLabel })}
+              onPress={() => void startStrict()}
+            />
+          )}
         </GlassCard>
       )}
 
@@ -201,16 +204,27 @@ export default function StrictMode() {
             </View>
             <Toggle value={rule.enabled} onChange={(v) => { setRule({ ...rule, enabled: v }); setSaved(false); }} label={tr('Automatic strict rule')} />
           </View>
-          {TRIGGERS.map((tr) => (
+          {TRIGGERS.map((trigger) => (
             <Tile
-              key={tr.value}
-              label={tr.label}
-              sublabel={tr.description}
-              selected={rule.trigger === tr.value}
-              onPress={() => { setRule({ ...rule, trigger: tr.value }); setSaved(false); }}
+              key={trigger.value}
+              label={trigger.label}
+              sublabel={trigger.description}
+              selected={rule.trigger === trigger.value}
+              onPress={() => { setRule({ ...rule, trigger: trigger.value }); setSaved(false); }}
             />
           ))}
+          {rule.trigger === 'over-budget-1h' && usage.budgetMin <= 0 ? (
+            <View style={{ gap: space.xs }}>
+              <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>
+                {tr('You have no daily limit yet, so this rule cannot start.')}
+              </Text>
+              <TextButton label={tr('Set a daily limit')} onPress={() => router.push('/settings/budget')} />
+            </View>
+          ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
+          {usage.apps.some((a) => a.category === 'scroll') ? null : (
+            <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+          )}
           {usage.apps
             .filter((a) => a.category === 'scroll')
             .map((a) => (

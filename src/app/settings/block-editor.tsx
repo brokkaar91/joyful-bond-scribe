@@ -148,9 +148,7 @@ export default function BlockEditor() {
       <GlassCard padded={false} style={styles.list}>
         <Text style={[t.label, styles.listLabel, { color: c.textSecondary }]}>{tr('Apps')}</Text>
         {usage.apps.length === 0 ? (
-          <Text style={[t.caption, styles.listLabel, { color: c.textSecondary }]}>
-            {tr('No apps listed yet. Choose them in Settings → Apps.')}
-          </Text>
+          <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} style={styles.listLabel} />
         ) : (
           [...usage.apps]
             .sort((a, b) => Number(b.selected) - Number(a.selected))
