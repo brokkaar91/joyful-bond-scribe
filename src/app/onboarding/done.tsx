@@ -49,7 +49,6 @@ export default function Done() {
 
   return (
     <OnboardingStep
-      step={7}
       title="You've made room."
       subtitle="Here's your setup. You can change anything later."
       ctaLabel="Try a pause now"

@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, OnboardingStep, SelectPill } from '@/components';
-import { categoryFor, SCROLL_PACKAGES } from '@/data/apps';
+import { AI_PACKAGES, categoryFor, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
 import { formatBudgetLabel, formatMinutes } from '@/lib/format';
@@ -56,10 +56,12 @@ export default function Apps() {
       const rows: Candidate[] = installed
         .map((app) => {
           const dailyMinutes = perApp[app.packageName] ?? 0;
-          const known = app.packageName in SCROLL_PACKAGES || categoryFor(app.packageName) === 'ai';
+          const known = categoryFor(app.packageName) !== 'other';
           return { ...app, dailyMinutes, selected: known && dailyMinutes > 0 };
         })
-        .filter((a) => a.dailyMinutes > 0 || a.packageName in SCROLL_PACKAGES)
+        // A fresh install has no usage history yet, so keep every known app
+        // (scroll or AI) even at 0 minutes — not just the scroll ones.
+        .filter((a) => a.dailyMinutes > 0 || categoryFor(a.packageName) !== 'other')
         .sort((a, b) => b.dailyMinutes - a.dailyMinutes)
         .slice(0, 12);
 
@@ -68,15 +70,13 @@ export default function Apps() {
       const fallback: Candidate[] =
         rows.length > 0
           ? rows
-          : Object.entries(SCROLL_PACKAGES)
-              .slice(0, 6)
-              .map(([packageName, label]) => ({
-                packageName,
-                label,
-                iconBase64: null,
-                dailyMinutes: 0,
-                selected: true,
-              }));
+          : Object.entries({ ...SCROLL_PACKAGES, ...AI_PACKAGES }).map(([packageName, label]) => ({
+              packageName,
+              label,
+              iconBase64: null,
+              dailyMinutes: 0,
+              selected: packageName in SCROLL_PACKAGES,
+            }));
 
       setCandidates(fallback);
       setLoading(false);

@@ -20,7 +20,7 @@ export default function OnboardingStep({
   skipLabel,
   onSkip,
 }: {
-  step: number;
+  step?: number;
   totalSteps?: number;
   title: string;
   subtitle?: string;
@@ -43,9 +43,11 @@ export default function OnboardingStep({
           { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg },
         ]}
       >
-        <Text style={[t.label, { color: c.textMuted }]}>
-          Step {step} of {totalSteps}
-        </Text>
+        {step ? (
+          <Text style={[t.label, { color: c.textMuted }]}>
+            Step {step} of {totalSteps}
+          </Text>
+        ) : null}
         <Text style={[t.title, { color: c.textPrimary }]}>{title}</Text>
         {subtitle ? <Text style={[t.body, { color: c.textSecondary }]}>{subtitle}</Text> : null}
 
