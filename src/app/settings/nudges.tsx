@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, Tile, Toggle } from '@/components';
-import { REACHES } from '@/data/goals';
+import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, Toggle } from '@/components';
 import { composeNudge } from '@/lib/nudges';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -18,6 +17,8 @@ export default function NudgeSettings() {
   const settings = useSettings();
   const [local, setLocal] = useState(settings.nudges);
   const [reaches, setReaches] = useState(settings.reaches);
+  // Sleep as something to win back is what lets one nudge into quiet hours.
+  const lateOk = reaches.includes('sleep');
 
   const preview = composeNudge({
     appLabel: 'Instagram',
@@ -34,7 +35,7 @@ export default function NudgeSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Nudges')}
-      subtitle={tr("Reminders about what you care about, when you've been scrolling a while.")}
+      subtitle={tr("A reminder when you've been scrolling a while. Never more than you set here.")}
       saveLabel={tr('Save')}
       onSave={() => void save()}
     >
@@ -70,28 +71,6 @@ export default function NudgeSettings() {
         </View>
       </GlassCard>
 
-      <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>{tr('Remind me of')}</Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('Tap everything that matters to you')}
-        </Text>
-        <View style={styles.grid}>
-          {REACHES.map((r) => (
-            <Tile
-              key={r.key}
-              label={r.label}
-              selected={reaches.includes(r.key)}
-              onPress={() =>
-                setReaches((prev) =>
-                  prev.includes(r.key) ? prev.filter((k) => k !== r.key) : [...prev, r.key],
-                )
-              }
-              compact
-              style={styles.tile}
-            />
-          ))}
-        </View>
-      </GlassCard>
 
       <GlassCard style={styles.card}>
         <View style={styles.row}>
@@ -125,11 +104,21 @@ export default function NudgeSettings() {
         <Text style={[t.body, { color: c.textPrimary }]}>
           {String(local.quietFrom).padStart(2, '0')}:00 – {String(local.quietTo).padStart(2, '0')}:00
         </Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {local.sleepIsGoal
-            ? tr('You picked sleep as something you want back, so a late nudge is allowed.')
-            : tr('No nudges at all during these hours.')}
-        </Text>
+        <View style={styles.row}>
+          <View style={styles.rowText}>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('A late nudge is fine')}</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>
+              {lateOk
+                ? tr('When sleep is what you want back, one nudge may come in these hours.')
+                : tr('No nudges at all during these hours.')}
+            </Text>
+          </View>
+          <Toggle
+            value={lateOk}
+            onChange={(v) => setReaches((prev) => (v ? [...prev.filter((k) => k !== 'sleep'), 'sleep'] : prev.filter((k) => k !== 'sleep')))}
+            label={tr('A late nudge is fine')}
+          />
+        </View>
       </GlassCard>
 
       <GlassCard style={styles.card}>
@@ -147,8 +136,6 @@ export default function NudgeSettings() {
 const styles = StyleSheet.create({
   card: { gap: space.sm },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  tile: { flexGrow: 1, flexBasis: '45%' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   rowText: { flex: 1, gap: 2 },
 });

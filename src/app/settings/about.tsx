@@ -69,7 +69,7 @@ export default function About() {
       <GlassButton label={tr('Privacy policy')} onPress={() => void Linking.openURL(page('/privacy'))} />
       <GlassButton label={tr('Terms')} onPress={() => void Linking.openURL(page('/terms'))} />
       <GlassButton
-        label={tr('Delete my account')}
+        label={tr('How to delete your data')}
         onPress={() => void Linking.openURL(page('/delete-account'))}
       />
       <GlassButton label={tr('The science')} onPress={() => void Linking.openURL(page('/science'))} />

@@ -59,7 +59,7 @@ export default function FeedBlockedScreen() {
         <View style={styles.top}>
           {pkg ? <AppIcon packageName={pkg} label={appLabel} size={28} /> : null}
           <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-            {tr('{app} · Feed filter', { app: appLabel })}
+            {labels[pkg] ?? knownLabel(pkg) ? tr('{app} · Feed filter', { app: appLabel }) : tr('Feed filter')}
           </Text>
         </View>
         <View style={styles.middle}>
