@@ -6,7 +6,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { tr } from '@/i18n';
 
 /**
- * O3a — the Google Play prominent disclosure for the AccessibilityService
+ * O4 — the Google Play prominent disclosure for the AccessibilityService
  * (the text itself lives in components/AccessibilityDisclosure.tsx).
  * `isAccessibilityTool` is not set: we are not an accessibility tool and do
  * not claim to be one.

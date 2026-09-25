@@ -18,11 +18,13 @@ import { tr, trCount } from '@/i18n';
 type Measured = Baseline & { top: { pkg: string; minutes: number }[] };
 
 /**
- * O3 — Your screen time (v2).
+ * O1 — Your screen time (v2). The first step: what the phone says, before
+ * anything is asked of the user beyond usage access.
  *
  * Every number here is read from Android's own usage log on this phone, and
  * only after the user allowed usage access on the screen before. Without it the
- * screen asks for it and shows no numbers at all — nothing is ever estimated.
+ * screen asks for it (the only place in onboarding that does) and shows no
+ * numbers at all — nothing is ever estimated.
  * This is also where the "before ScreenLimit" baseline is taken.
  */
 export default function ScreenTime() {
@@ -87,7 +89,7 @@ export default function ScreenTime() {
   if (!perms.usageStats) {
     return (
       <OnboardingStep
-        step={6}
+        step={1}
         title={tr('See your real screen time')}
         subtitle={tr('ScreenLimit reads Android’s own screen-time log on this phone. Nothing is estimated, and nothing leaves your phone.')}
         ctaLabel={tr('Allow usage access')}
@@ -98,12 +100,13 @@ export default function ScreenTime() {
         <GlassCard style={styles.card}>
           <View style={styles.row}>
             <Icon name="bars" size={22} color={c.link} />
-            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('What you will see')}</Text>
+            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('What you get')}</Text>
           </View>
           {[
             tr('Your daily average, over the last 7 full days'),
             tr('Which apps take the most'),
             tr('What that adds up to by age 80'),
+            tr('A backup, so blocks keep working if detection is ever switched off'),
           ].map(
             (line) => (
               <View key={line} style={styles.row}>
@@ -119,7 +122,7 @@ export default function ScreenTime() {
 
   return (
     <OnboardingStep
-      step={6}
+      step={1}
       title={loading ? tr('Reading your phone…') : hasData ? tr('{time} a day', { time: formatDuration(daily) }) : tr('Nothing to measure yet')}
       subtitle={
         loading

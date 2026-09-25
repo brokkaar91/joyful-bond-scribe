@@ -30,7 +30,7 @@ const LEVELS: { value: 'off' | Firmness; label: string; description: string }[] 
   },
 ];
 
-/** O2b — Your own mind: the AI pillar. */
+/** O3 — Your own mind: the AI pillar. */
 export default function AiStep() {
   const { c, t } = useTheme();
   const setFirmness = useSettings((s) => s.setFirmness);
@@ -80,10 +80,10 @@ export default function AiStep() {
         </View>
         <Text style={[t.stat, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{tr('Can you do this without AI?')}</Text>
         <View style={[styles.fakeBtn, { backgroundColor: c.accent }]}>
-          <Text style={[t.button, { fontSize: 15, color: c.textOnAccent }]}>{tr('Try it myself for 2 minutes')}</Text>
+          <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: c.textOnAccent }]}>{tr('Try it myself for 2 minutes')}</Text>
         </View>
         <View style={[styles.fakeBtn, { borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.18)' }]}>
-          <Text style={[t.button, { fontSize: 15, color: c.textPrimary }]}>{tr('Write my first idea, then ask')}</Text>
+          <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: c.textPrimary }]}>{tr('Write my first idea, then ask')}</Text>
         </View>
       </GlassCard>
 
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
   preview: { gap: space.md, borderRadius: 26 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  fakeBtn: { minHeight: 44, borderRadius: 14, justifyContent: 'center', paddingHorizontal: 14 },
+  fakeBtn: { minHeight: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 8 },
   card: { gap: space.md },
   list: { gap: 10 },
 });

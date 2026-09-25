@@ -96,7 +96,7 @@ export default function Welcome() {
 
         <View style={styles.spacer} />
 
-        <PrimaryButton label={tr('Get started · 2 minutes')} onPress={() => router.push('/onboarding/reaches')} />
+        <PrimaryButton label={tr('Get started · 2 minutes')} onPress={() => router.push('/onboarding/screen-time')} />
         <View style={styles.trust}>
           <Icon name="lock" size={16} color={c.textSecondary} />
           <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>

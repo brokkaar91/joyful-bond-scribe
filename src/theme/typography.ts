@@ -38,7 +38,15 @@ export function typography(loaded: boolean): Record<string, TextStyle> {
       ...(loaded ? {} : { fontWeight: '700' }),
     },
     caption: { fontFamily: font('medium', loaded), fontSize: 13, lineHeight: 18 },
-    button: { fontFamily: font('bold', loaded), fontSize: 16, lineHeight: 20, ...(loaded ? {} : { fontWeight: '700' }) },
+    // No font padding: Android adds extra space above DM Sans, which pushed
+    // button labels below the middle of the button.
+    button: {
+      fontFamily: font('bold', loaded),
+      fontSize: 16,
+      lineHeight: 22,
+      includeFontPadding: false,
+      ...(loaded ? {} : { fontWeight: '700' }),
+    },
     numeric: { fontFamily: font('display', loaded), fontSize: 34, lineHeight: 38, letterSpacing: -0.6, ...heavy },
     stat: { fontFamily: font('display', loaded), fontSize: 22, lineHeight: 26, ...heavy },
   };

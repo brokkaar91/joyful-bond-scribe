@@ -258,4 +258,14 @@ no sense for the app or the moment.
    for?", Settings → Your goals, the "Instead: …" line on the block screen and
    the mini goal in nudges are removed. The `goals` table stays in the schema
    (empty, cleared by "Delete everything") so no migration is needed.
-   "What do you want back" (O1) stays: it sets the sleep nudge.
+   The onboarding step "What do you want back" is gone too: it promised that
+   blocks and nudges were built around the answers, and only "Sleep" did
+   anything. That choice stays in Settings → Nudges.
+3. **Onboarding, audited (six steps).** Value before asks, and nothing asked
+   twice: Your screen time (usage access, asked only here) → Your apps (AI
+   apps left out) → Think first for AI apps → the accessibility disclosure
+   (the only way to the accessibility settings, so consent always comes
+   first) → Two small extras (on top, notifications) → Ready. "You're
+   protected" only when detection runs and at least one app is chosen.
+4. **Button labels centred on Android:** no font padding, a line height
+   that fits the size, and wrapped labels centred.

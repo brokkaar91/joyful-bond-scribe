@@ -20,7 +20,8 @@ import { tr, trCount } from '@/i18n';
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 
 /**
- * O4 — Apps & budget.
+ * O2 — Apps & budget. AI apps are not in this list: they get Think first, on
+ * the next step.
  *
  * The list comes from the launcher-intent <queries> block, with real icons and
  * the phone's own 7-day average. Top scrollers and AI apps are preselected, and
@@ -60,9 +61,10 @@ export default function Apps() {
       const rows: Candidate[] = installed
         .map((app) => {
           const dailyMinutes = perApp[app.packageName] ?? 0;
-          const known = app.packageName in SCROLL_PACKAGES || categoryFor(app.packageName) === 'ai';
+          const known = app.packageName in SCROLL_PACKAGES;
           return { ...app, dailyMinutes, selected: known && dailyMinutes > 0 };
         })
+        .filter((a) => categoryFor(a.packageName) !== 'ai')
         .filter((a) => a.dailyMinutes > 0 || a.packageName in SCROLL_PACKAGES)
         .sort((a, b) => b.dailyMinutes - a.dailyMinutes)
         .slice(0, 12);
@@ -105,7 +107,7 @@ export default function Apps() {
       await upsertApp({
         package: a.packageName,
         label: a.label,
-        category: categoryFor(a.packageName) === 'ai' ? 'ai' : 'scroll',
+        category: 'scroll',
         selected: a.selected,
       });
     }
@@ -118,14 +120,14 @@ export default function Apps() {
     await setBudgetMin(chosen);
     await saveBudget(chosen);
     await refresh();
-    router.push('/onboarding/done');
+    router.push('/onboarding/ai');
   }
 
   const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
 
   return (
     <OnboardingStep
-      step={7}
+      step={2}
       title={tr('What pulls you in?')}
       subtitle={
         loading
@@ -214,7 +216,7 @@ export default function Apps() {
           {tr('Suggested: about 20% less than now. Change it anytime.')}
         </Text>
       </GlassCard>
-      {!entitled && candidates.filter((x) => x.selected && categoryFor(x.packageName) !== 'ai').length > FREE_LIMITS.scrollApps ? (
+      {!entitled && candidates.filter((x) => x.selected).length > FREE_LIMITS.scrollApps ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('The free version pauses your {apps} most-used apps. The 7-day challenge, next, lets you try all of them.', { apps: FREE_LIMITS.scrollApps })}
         </Text>

@@ -16,7 +16,7 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * O7 — Ready (v2). What is now switched on, in one list, and how firm the
+ * O6 — Ready (v2). What is now switched on, in one list, and how firm the
  * blocks should be. It only says "protected" when detection really runs.
  */
 export default function Done() {
@@ -30,7 +30,10 @@ export default function Done() {
   const scrollApps = selected.filter((a) => a.category === 'scroll');
   const aiApps = selected.filter((a) => a.category === 'ai');
   const status = protectionStatus(perms);
-  const ready = status === 'protected' || status === 'backup';
+  const detecting = status === 'protected' || status === 'backup';
+  const hasApps = scrollApps.length + aiApps.length > 0;
+  // "Protected" only when detection runs AND there is something to protect.
+  const ready = detecting && hasApps;
 
   async function finish() {
     await settings.setFirmness('scroll', firmness);
@@ -55,12 +58,14 @@ export default function Done() {
 
   return (
     <OnboardingStep
-      step={8}
+      step={6}
       title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready
           ? tr('Your first blocks are on. Open one of your apps and see what happens.')
-          : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
+          : detecting
+            ? tr('No apps are chosen yet. Pick them in Settings → Apps whenever you are ready.')
+            : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
       }
       ctaLabel={tr('Go to ScreenLimit')}
       onContinue={() => void finish()}
@@ -120,7 +125,7 @@ export default function Done() {
 }
 
 const styles = StyleSheet.create({
-  badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', alignSelf: 'center' },
   list: { paddingHorizontal: space.base, borderRadius: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
   tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },

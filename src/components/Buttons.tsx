@@ -46,7 +46,7 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
           <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
         </View>
       ) : null}
-      <Text style={[t.button, { fontSize: 17, color: c.textOnAccent }]}>{label}</Text>
+      <Text style={[t.button, styles.label, { fontSize: 17, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -72,7 +72,7 @@ export function GlassButton({ label, style, disabled, ...rest }: Base) {
       ]}
       {...rest}
     >
-      <Text style={[t.button, { color: c.textPrimary }]}>{label}</Text>
+      <Text style={[t.button, styles.label, { color: c.textPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -151,7 +151,7 @@ export function HoldButton({
           { backgroundColor: c.tint, width: `${held * 100}%` },
         ]}
       />
-      <Text style={[t.button, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
+      <Text style={[t.button, styles.label, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -166,7 +166,7 @@ export function TextButton({ label, style, ...rest }: Base) {
       style={[styles.textBtn, style]}
       {...rest}
     >
-      <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{label}</Text>
+      <Text style={[t.bodyMedium, styles.label, { color: c.textSecondary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -182,6 +182,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
+  // Centred on both axes, also when a long (Dutch) label wraps to two lines.
+  label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   textBtn: {
     minHeight: MIN_TOUCH,
     alignItems: 'center',
