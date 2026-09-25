@@ -9,7 +9,7 @@ import { getSetting, listGoals } from '@/db/repositories';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
 import { leavePause } from '@/services/foregroundWatcher';
-import { scheduleIntentionCheck } from '@/services/notifications';
+import { startIntentionCheck } from '@/services/nudges';
 import { usePause, type ActivePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -121,7 +121,7 @@ export default function BlockScreen() {
       return;
     }
     await resolve('intention', { intentionMin: minutes, need: NEED_KEY[need] });
-    await scheduleIntentionCheck(app, minutes);
+    await startIntentionCheck(active.packageName, app, minutes);
     await leavePause('app');
   }
 

@@ -55,19 +55,27 @@ export async function setupNotifications(): Promise<boolean> {
   return asked.granted;
 }
 
-/** P5: a quiet check-in when the intention runs out. */
-export async function scheduleIntentionCheck(appLabel: string, minutes: number): Promise<void> {
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: tr('Your {minutes} minutes are up.', { minutes }),
-      body: tr('Still in {app}? No judgement — just checking in.', { app: appLabel }),
-      ...(Platform.OS === 'android' ? { channelId: CHANNEL_QUIET } : {}),
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds: Math.max(60, minutes * 60),
-    },
-  });
+/**
+ * P5: a quiet check-in when the intention runs out. Returns its id, or null
+ * when notifications are not allowed. Use startIntentionCheck in
+ * src/services/nudges.ts, which cancels it once the user leaves the app.
+ */
+export async function scheduleIntentionCheck(appLabel: string, minutes: number): Promise<string | null> {
+  try {
+    return await Notifications.scheduleNotificationAsync({
+      content: {
+        title: tr('Your {minutes} minutes are up.', { minutes }),
+        body: tr('Still in {app}? No judgement — just checking in.', { app: appLabel }),
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_QUIET } : {}),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: Math.max(60, minutes * 60),
+      },
+    });
+  } catch {
+    return null;
+  }
 }
 
 /**

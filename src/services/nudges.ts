@@ -5,7 +5,7 @@ import { tr } from '@/i18n';
 import { formatDuration } from '@/lib/format';
 import { composeNudge, planSessionNudge, shouldBudgetNudge } from '@/lib/nudges';
 import { sumPackages } from '@/lib/usage';
-import { cancelNudge, scheduleNudge } from '@/services/notifications';
+import { cancelNudge, scheduleIntentionCheck, scheduleNudge } from '@/services/notifications';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -113,18 +113,27 @@ export function startNudgeSession(packageName: string, label: string, now = Date
 }
 
 /**
+ * "Open for 10 minutes" on the pause screen: a check-in when the minutes are
+ * up, but only for someone still in that app. Leaving it, opening ScreenLimit
+ * or switching the screen off cancels it, like a nudge.
+ */
+export function startIntentionCheck(packageName: string, label: string, minutes: number, now = Date.now()): Promise<void> {
+  return inOrder(async () => {
+    await settle(now);
+    const id = await scheduleIntentionCheck(label, minutes);
+    // Never counted as a nudge: the user asked for this one.
+    if (id) pending = { packageName, label, id, fireAt: Number.POSITIVE_INFINITY };
+  });
+}
+
+/**
  * "5 more min" on a nudge: one quiet check-in five minutes later, cancelled
  * like the nudge itself when the user leaves the app.
  */
 export function snoozeNudge(packageName: string, label: string, now = Date.now()): Promise<void> {
   return inOrder(async () => {
     await settle(now);
-    const id = await scheduleNudge({
-      title: tr('Your {minutes} minutes are up.', { minutes: SNOOZE_MIN }),
-      body: tr('Still in {app}? No judgement — just checking in.', { app: label }),
-      inSeconds: SNOOZE_MIN * 60,
-      data: { nudge: 'snooze', app: label, package: packageName },
-    });
+    const id = await scheduleIntentionCheck(label, SNOOZE_MIN);
     // Not counted again: it is the same nudge, a little later.
     if (id) pending = { packageName, label, id, fireAt: Number.POSITIVE_INFINITY };
   });
