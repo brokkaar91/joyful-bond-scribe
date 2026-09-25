@@ -4,26 +4,24 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
-import type { NeedKey } from '@/data/goals';
 import { getSetting } from '@/db/repositories';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
+import { NEED_KEY, needsFor, type Need } from '@/lib/needs';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import { usePause, type ActivePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-type Need = 'msg' | 'look' | 'scroll';
-
-/** What each answer is stored as, so Insights' "Why you reach" keeps working. */
-const NEED_KEY: Record<Need, NeedKey> = { msg: 'connection', look: 'specific', scroll: 'bored' };
-
-const NEEDS: { id: Need; label: string; icon: IconName }[] = [
-  { id: 'msg', get label() { return tr('Reply to a message'); }, icon: 'msg' },
-  { id: 'look', get label() { return tr('Look something up'); }, icon: 'search' },
-  { id: 'scroll', get label() { return tr('Just scrolling'); }, icon: 'wave' },
-];
+/** The answers, in the order needsFor() gives them for the app. */
+const NEED_UI: Record<Need, { label: () => string; icon: IconName }> = {
+  msg: { label: () => tr('Reply to a message'), icon: 'msg' },
+  look: { label: () => tr('Look something up'), icon: 'search' },
+  watch: { label: () => tr('Watch one thing'), icon: 'eye' },
+  task: { label: () => tr('Do one specific thing'), icon: 'check' },
+  scroll: { label: () => tr('Just scrolling'), icon: 'wave' },
+};
 
 const MINUTES = [5, 10, 15];
 
@@ -151,6 +149,16 @@ export default function BlockScreen() {
       button: tr('open for {minutes} min', { minutes }),
       note: tr('When the time is up, we check in.'),
     },
+    watch: {
+      title: tr('Open to watch one thing'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
+    },
+    task: {
+      title: tr('Open for that one thing'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
+    },
     scroll: {
       title: block ? tr('Still want to open it?') : tr('Open with a limit'),
       button: tr('open anyway for {minutes} min', { minutes }),
@@ -214,18 +222,18 @@ export default function BlockScreen() {
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
               {tr('What do you need it for?')}
             </Text>
-            {NEEDS.map((n) => (
+            {needsFor(active.packageName, active.site !== null).map((id) => (
               <Pressable
-                key={n.id}
+                key={id}
                 accessibilityRole="button"
-                onPress={() => setNeed(n.id)}
+                onPress={() => setNeed(id)}
                 style={({ pressed }) => [
                   styles.needRow,
                   { borderColor: 'rgba(255,255,255,0.14)', backgroundColor: pressed ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.05)' },
                 ]}
               >
-                <Icon name={n.icon} size={20} color={c.link} />
-                <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{n.label}</Text>
+                <Icon name={NEED_UI[id].icon} size={20} color={c.link} />
+                <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{NEED_UI[id].label()}</Text>
                 <Icon name="chev" size={18} color={c.textSecondary} />
               </Pressable>
             ))}

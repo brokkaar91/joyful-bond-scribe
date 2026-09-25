@@ -1,6 +1,6 @@
 import 'react-native-gesture-handler';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -45,6 +45,25 @@ export default function RootLayout() {
   const watchPermissions = usePermissions((s) => s.watch);
   // Every text is looked up while rendering, so a new language rebuilds the screens.
   const language = useSettings((s) => s.language);
+  const shownLanguage = useRef<string | null>(null);
+
+  // After a language change the screens below are rebuilt, and Android does
+  // not reliably bring back the screen that was open (it landed on "Age").
+  // Go back to Settings, where the change was made, on a clean stack.
+  useEffect(() => {
+    if (!ready) return;
+    if (shownLanguage.current === null || shownLanguage.current === language) {
+      shownLanguage.current = language;
+      return;
+    }
+    shownLanguage.current = language;
+    const timer = setTimeout(() => {
+      if (router.canDismiss()) router.dismissAll();
+      // Before onboarding is done the only place to change it is Welcome.
+      router.replace(useSettings.getState().onboardingDone ? '/(tabs)/more' : '/onboarding/welcome');
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [language, ready]);
 
   useEffect(() => {
     let cancelled = false;

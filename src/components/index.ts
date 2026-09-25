@@ -16,3 +16,4 @@ export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './Acce
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
 export { default as NewsletterCard } from './NewsletterCard';
 export { default as DoomscrollCard } from './DoomscrollCard';
+export { default as LifeProjection } from './LifeProjection';

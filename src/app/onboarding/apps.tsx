@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, OnboardingStep, SelectPill } from '@/components';
-import { categoryFor, SCROLL_PACKAGES } from '@/data/apps';
+import { AppIcon, GlassCard, OnboardingStep, SelectPill, TextButton } from '@/components';
+import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
 import { formatBudgetLabel, formatMinutes } from '@/lib/format';
@@ -18,6 +18,10 @@ import { radius, space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
+
+/** Shown at first; the rest of the phone's apps are one tap away. */
+const TOP = 8;
+const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
  * O2 — Apps & budget. AI apps are not in this list: they get Think first, on
@@ -40,6 +44,7 @@ export default function Apps() {
   const [budget, setBudget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [measured, setMeasured] = useState<Baseline | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -58,16 +63,26 @@ export default function Apps() {
         daysMeasured: phone.days,
       });
 
+      const measuredAny = Object.keys(perApp).length > 0;
+      // Every app on the phone that can pull someone in: not AI (next step),
+      // not ScreenLimit, not the phone's own dialer, messages or maps.
       const rows: Candidate[] = installed
+        .filter((a) => categoryFor(a.packageName) !== 'ai')
+        .filter((a) => !isNeverPaused(a.packageName) && a.packageName !== OWN_PACKAGE)
         .map((app) => {
           const dailyMinutes = perApp[app.packageName] ?? 0;
           const known = app.packageName in SCROLL_PACKAGES;
-          return { ...app, dailyMinutes, selected: known && dailyMinutes > 0 };
+          // With usage data: the known scrollers they really use, and any app
+          // that takes an hour a day. Without it: the known scrollers.
+          const selected = measuredAny ? (known && dailyMinutes > 0) || dailyMinutes >= 60 : known;
+          return { ...app, dailyMinutes, selected };
         })
-        .filter((a) => categoryFor(a.packageName) !== 'ai')
-        .filter((a) => a.dailyMinutes > 0 || a.packageName in SCROLL_PACKAGES)
-        .sort((a, b) => b.dailyMinutes - a.dailyMinutes)
-        .slice(0, 12);
+        .sort(
+          (a, b) =>
+            b.dailyMinutes - a.dailyMinutes ||
+            Number(b.packageName in SCROLL_PACKAGES) - Number(a.packageName in SCROLL_PACKAGES) ||
+            a.label.localeCompare(b.label),
+        );
 
       // Nothing measured yet (a fresh phone, or usage access not granted):
       // fall back to the apps we know about so the screen is never empty.
@@ -124,6 +139,9 @@ export default function Apps() {
   }
 
   const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
+  // The top of the list, plus anything already chosen; the rest behind "Show all".
+  const visible = showAll ? candidates : candidates.filter((a, i) => i < TOP || a.selected);
+  const hidden = candidates.length - visible.length;
 
   return (
     <OnboardingStep
@@ -143,7 +161,7 @@ export default function Apps() {
       onContinue={() => void save()}
       ctaDisabled={loading}
     >
-      {candidates.map((a) => (
+      {visible.map((a) => (
         <Pressable
           key={a.packageName}
           accessibilityRole="checkbox"
@@ -158,17 +176,7 @@ export default function Apps() {
             ]}
           >
             <View style={styles.appRow}>
-              {a.iconBase64 ? (
-                <Image
-                  source={{ uri: `data:image/png;base64,${a.iconBase64}` }}
-                  style={styles.icon}
-                  accessibilityIgnoresInvertColors
-                />
-              ) : (
-                <View style={[styles.icon, styles.letter, { backgroundColor: c.tint }]}>
-                  <Text style={[t.heading, { color: c.accent }]}>{a.label.charAt(0)}</Text>
-                </View>
-              )}
+              <AppIcon packageName={a.packageName} label={a.label} size={40} />
               <View style={styles.appText}>
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{a.label}</Text>
                 <View style={[styles.bar, { backgroundColor: c.track }]}>
@@ -190,6 +198,10 @@ export default function Apps() {
           </GlassCard>
         </Pressable>
       ))}
+
+      {hidden > 0 ? (
+        <TextButton label={trCount(hidden, 'Show {n} more app', 'Show {n} more apps')} onPress={() => setShowAll(true)} />
+      ) : null}
 
       <GlassCard style={styles.budget}>
         <Text style={[t.label, { color: c.textMuted }]}>
@@ -228,8 +240,6 @@ export default function Apps() {
 const styles = StyleSheet.create({
   app: { paddingVertical: space.md, paddingHorizontal: space.base, borderRadius: radius.lg },
   appRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  icon: { width: 40, height: 40, borderRadius: radius.sm },
-  letter: { alignItems: 'center', justifyContent: 'center' },
   appText: { flex: 1, gap: space.sm },
   bar: { height: 6, borderRadius: 3, overflow: 'hidden' },
   barFill: { height: 6, borderRadius: 3 },

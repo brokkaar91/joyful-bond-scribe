@@ -63,15 +63,6 @@ export type SettingsState = {
   isModuleOn: (key: ModuleKey) => boolean;
 };
 
-let relaunchTarget: string | null = null;
-
-/** Where to land after the screens were rebuilt for a new language, once. */
-export function takeRelaunchTarget(): string | null {
-  const target = relaunchTarget;
-  relaunchTarget = null;
-  return target;
-}
-
 export const useSettings = create<SettingsState>((set, get) => ({
   loaded: false,
   onboardingDone: false,
@@ -83,7 +74,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
   nightModeEnabled: true,
   hapticsEnabled: true,
-  language: 'system',
+  // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
+  language: 'en',
   startedAt: Date.now(),
   baseline: null,
 
@@ -101,7 +93,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
-        getSetting<LanguageChoice>('language', 'system'),
+        getSetting<LanguageChoice>('language', 'en'),
       ]);
     // Before anything renders, so every screen starts in the right language.
     applyLanguage(language);
@@ -178,9 +170,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
 
   async setLanguage(choice) {
     applyLanguage(choice);
-    // The screens are rebuilt in the new language (see app/_layout.tsx); this
+    // The screens are rebuilt in the new language, and app/_layout.tsx
     // brings the person back to Settings, where they made the change.
-    relaunchTarget = '/more';
     set({ language: choice });
     await setSetting('language', choice);
   },

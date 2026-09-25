@@ -365,6 +365,8 @@ function WebsitesPanel() {
     setError(null);
     setDraft('');
     if (!sites.includes(site)) void save([...sites, site]);
+    // Adding a site means "block it": a list that blocks nothing is a dead end.
+    if (!settings.isModuleOn('websites')) void settings.setModule('websites', true).then(() => syncNativeWatchLists());
   }
 
   const suggestions = SITE_SUGGESTIONS.filter((s) => !sites.includes(s));

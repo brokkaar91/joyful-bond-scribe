@@ -1,11 +1,12 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, Icon, LogoLockup, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
-import { space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { useSettings } from '@/store/settings';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { language, tr } from '@/i18n';
 
 const FEATURES: { icon: IconName; color: 'accent' | 'violet' | 'link'; title: string; body: string }[] = [
   {
@@ -36,6 +37,9 @@ export default function Welcome() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const tone = { accent: c.accent, violet: '#D8B4FE', link: c.link };
+  const setLanguage = useSettings((s) => s.setLanguage);
+  // English first; the other language is one tap away, in its own name.
+  const other = language() === 'nl' ? 'en' : 'nl';
 
   return (
     <ScreenBackground>
@@ -45,7 +49,17 @@ export default function Welcome() {
           { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
         ]}
       >
-        <LogoLockup height={32} fontSize={20} />
+        <View style={styles.top}>
+          <LogoLockup height={32} fontSize={20} />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={other === 'nl' ? 'Nederlands' : 'English'}
+            onPress={() => void setLanguage(other)}
+            style={[styles.lang, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
+          >
+            <Text style={[t.button, { fontSize: 14, color: c.textSecondary }]}>{other === 'nl' ? 'Nederlands' : 'English'}</Text>
+          </Pressable>
+        </View>
 
         <View
           accessible
@@ -105,6 +119,8 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.xl },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
+  lang: { minHeight: MIN_TOUCH, borderRadius: 999, borderWidth: 1, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
   hero: { alignItems: 'center', paddingVertical: space.sm, gap: space.sm },
   preview: {
     width: '88%',

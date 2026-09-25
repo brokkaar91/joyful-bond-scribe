@@ -2,11 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { AppIcon, GlassCard, Icon, OnboardingStep, SelectPill } from '@/components';
+import { AppIcon, GlassCard, Icon, LifeProjection, OnboardingStep } from '@/components';
 import { categoryFor, knownLabel } from '@/data/apps';
 import { formatDecimal, formatDuration } from '@/lib/format';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
-import { AGE_RANGES, formatYears, wakingDaysPerYear, yearsLost } from '@/lib/years';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { useAppIcons } from '@/store/icons';
@@ -33,11 +32,11 @@ export default function ScreenTime() {
   const labels = useAppIcons((s) => s.labels);
   const baseline = useSettings((s) => s.baseline);
   const setBaseline = useSettings((s) => s.setBaseline);
-  const setAge = useSettings((s) => s.setAge);
+  // No age question: the projection counts from the age in Settings (24 by default).
+  const age = useSettings((s) => s.age);
 
   const [measured, setMeasured] = useState<Measured | null>(null);
   const [loading, setLoading] = useState(false);
-  const [rangeIndex, setRangeIndex] = useState(1);
 
   useFocusEffect(
     useCallback(() => {
@@ -72,7 +71,6 @@ export default function ScreenTime() {
     })();
   }, [perms.usageStats, measured]);
 
-  const range = AGE_RANGES[rangeIndex] ?? AGE_RANGES[1]!;
   const daily = measured?.phoneDailyMinutes ?? 0;
   const hasData = !!measured && measured.daysMeasured > 0 && daily > 0;
   const maxTop = Math.max(1, ...(measured?.top.map((x) => x.minutes) ?? [1]));
@@ -82,7 +80,6 @@ export default function ScreenTime() {
       const { top: _top, ...b } = measured;
       await setBaseline(b);
     }
-    await setAge(range.age);
     router.push('/onboarding/apps');
   }
 
@@ -139,7 +136,7 @@ export default function ScreenTime() {
       ctaDisabled={loading}
       footnote={
         hasData
-          ? tr('How we count: {hours} h a day × (80 − age) ÷ 16 waking hours. Calls, maps and messages count too — not all screen time is wasted.', { hours: formatDecimal(daily / 60) })
+          ? tr('How we count: {hours} h a day × (80 − {age}) ÷ 16 waking hours, from age {age} (change it in Settings). Calls, maps and messages count too — not all screen time is wasted.', { hours: formatDecimal(daily / 60), age })
           : undefined
       }
     >
@@ -178,20 +175,7 @@ export default function ScreenTime() {
             })}
           </GlassCard>
 
-          <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textSecondary }]}>{tr('Your age')}</Text>
-            <View style={styles.pills}>
-              {AGE_RANGES.map((r, i) => (
-                <SelectPill key={r.label} label={r.label} selected={i === rangeIndex} onPress={() => setRangeIndex(i)} />
-              ))}
-            </View>
-            <Text style={[t.display, { fontSize: 40, lineHeight: 44, color: c.accent }]}>
-              {tr('{years} years', { years: formatYears(yearsLost(daily / 60, range.age)) })}
-            </Text>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-              {tr('of waking life on your phone by age 80, if nothing changes. That is {days} waking days every year.', { days: wakingDaysPerYear(daily) })}
-            </Text>
-          </GlassCard>
+          <LifeProjection dailyMinutes={daily} age={age} />
         </>
       ) : null}
     </OnboardingStep>
@@ -205,5 +189,4 @@ const styles = StyleSheet.create({
   track: { flex: 1, height: 10, borderRadius: 5, overflow: 'hidden' },
   fill: { height: 10, borderRadius: 5 },
   minutes: { width: 56, textAlign: 'right' },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

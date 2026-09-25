@@ -8,7 +8,7 @@ import { rescheduleForLanguage } from '@/services/notifications';
 import { useSettings } from '@/store/settings';
 import { space } from '@/theme';
 
-const CHOICES: LanguageChoice[] = ['system', 'en', 'nl'];
+const CHOICES: LanguageChoice[] = ['en', 'nl', 'system'];
 
 /** Settings → Language. A choice applies at once; the screens are rebuilt in it. */
 export default function LanguageSettings() {
@@ -17,7 +17,7 @@ export default function LanguageSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Language')}
-      subtitle={tr('ScreenLimit speaks English and Dutch. Unless you pick one, it follows your phone.')}
+      subtitle={tr('ScreenLimit speaks English and Dutch. English unless you pick another, or let it follow your phone.')}
     >
       <GlassCard style={styles.card}>
         <View style={styles.pills}>

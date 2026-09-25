@@ -443,7 +443,6 @@ export default function Today() {
                 <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
               ) : (
                 <PrimaryButton
-                  icon="shield"
                   label={tr('Focus for {length}', { length: focusLabel(focusMin) })}
                   onPress={() => void startFocus()}
                 />
