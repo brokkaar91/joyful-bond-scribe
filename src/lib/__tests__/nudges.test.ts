@@ -84,12 +84,6 @@ describe('composeNudge', () => {
     expect(n.body).toContain('TikTok');
   });
 
-  it('otherwise reminds them of their own mini goal', () => {
-    const n = composeNudge({ appLabel: 'Instagram', sessionMinutes: 25, miniGoal: 'Read 2 pages' });
-    expect(n.title).toContain('25');
-    expect(n.body).toContain('Read 2 pages');
-  });
-
   it('has a neutral fallback that still names the app', () => {
     const n = composeNudge({ appLabel: 'YouTube', sessionMinutes: 20 });
     expect(n.title).toContain('YouTube');
@@ -99,7 +93,6 @@ describe('composeNudge', () => {
   it('never shames: no "you should", no exclamation marks', () => {
     const cases = [
       composeNudge({ appLabel: 'TikTok', sessionMinutes: 35, firstName: 'Sam' }),
-      composeNudge({ appLabel: 'Instagram', sessionMinutes: 25, miniGoal: 'Read 2 pages' }),
       composeNudge({ appLabel: 'YouTube', sessionMinutes: 20 }),
     ];
     cases.forEach((n) => {

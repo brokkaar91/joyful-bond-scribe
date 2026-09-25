@@ -14,7 +14,6 @@ jest.mock('@/services/notifications', () => ({
   }),
 }));
 jest.mock('@/db/repositories', () => ({
-  listGoals: jest.fn(async () => []),
   nudgeSentToday: jest.fn(async () => false),
   nudgesToday: jest.fn(async () => ({ count: 0, lastSentAt: null })),
   recordNudge: jest.fn(async () => undefined),

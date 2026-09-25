@@ -1,4 +1,3 @@
-import { miniLabel } from '@/data/goals';
 import { tr } from '@/i18n';
 
 import { inTimeWindow } from './day';
@@ -119,16 +118,15 @@ export function shouldBudgetNudge(ctx: {
 }
 
 /**
- * Build the nudge text from the user's OWN goals and first names (SPEC.md §5),
+ * Build the nudge text from the user's own first names (SPEC.md §5),
  * so it reads as a reminder of what they wanted, not as a telling-off.
  */
 export function composeNudge(params: {
   appLabel: string;
   sessionMinutes: number;
-  miniGoal?: string | null;
   firstName?: string | null;
 }): { title: string; body: string } {
-  const { appLabel, sessionMinutes, miniGoal, firstName } = params;
+  const { appLabel, sessionMinutes, firstName } = params;
 
   if (firstName) {
     return {
@@ -136,15 +134,9 @@ export function composeNudge(params: {
       body: tr('A 30-second voice note beats another hour of {app}.', { app: appLabel }),
     };
   }
-  if (miniGoal) {
-    return {
-      title: tr('{minutes} minutes of scrolling.', { minutes: sessionMinutes }),
-      body: tr('Your “{goal}” is still waiting.', { goal: miniLabel(miniGoal) }),
-    };
-  }
   return {
     title: tr('{minutes} minutes in {app}.', { minutes: sessionMinutes, app: appLabel }),
-    body: tr('Worth a stretch and a glass of water?'),
+    body: tr('Still what you came for? Fine if it is.'),
   };
 }
 

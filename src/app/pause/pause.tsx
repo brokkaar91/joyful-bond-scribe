@@ -4,8 +4,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
-import { miniLabel, type NeedKey } from '@/data/goals';
-import { getSetting, listGoals } from '@/db/repositories';
+import type { NeedKey } from '@/data/goals';
+import { getSetting } from '@/db/repositories';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
 import { leavePause } from '@/services/foregroundWatcher';
@@ -69,7 +69,6 @@ export default function BlockScreen() {
   const [need, setNeed] = useState<Need | null>(null);
   const [minutes, setMinutes] = useState(5);
   const [feedHidden, setFeedHidden] = useState(false);
-  const [instead, setInstead] = useState<string | null>(null);
 
   const closeApp = useCallback(async () => {
     if (demo) {
@@ -97,14 +96,6 @@ export default function BlockScreen() {
       setFeedHidden(Object.entries(f).some(([k, on]) => on && k.startsWith(`${active.packageName}:`))),
     );
   }, [active]);
-
-  // One of the user's own mini goals, as something better to reach for.
-  useEffect(() => {
-    void listGoals().then((goals) => {
-      const minis = goals.map((g) => g.mini).filter(Boolean);
-      setInstead(minis.length ? minis[Math.floor(Math.random() * minis.length)]! : null);
-    });
-  }, []);
 
   // Only for the moment between the choice being recorded and the screen
   // closing (see leavePause).
@@ -202,12 +193,6 @@ export default function BlockScreen() {
             {title}
           </Text>
           <Text style={[t.body, { color: '#C9D0E0' }]}>{body}</Text>
-          {instead && need !== 'msg' && need !== 'look' ? (
-            <View style={[styles.instead, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-              <Icon name="bulb" size={18} color={c.accent} />
-              <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Instead: {instead}', { instead: miniLabel(instead) })}</Text>
-            </View>
-          ) : null}
         </View>
 
         <View style={styles.spacer} />
@@ -302,7 +287,6 @@ const styles = StyleSheet.create({
   tries: { paddingHorizontal: space.md, paddingVertical: 5, borderRadius: 12 },
   hero: { gap: 14, paddingTop: space.md },
   spacer: { flexGrow: 1 },
-  instead: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
   needRow: {
     minHeight: 52,

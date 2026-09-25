@@ -142,7 +142,7 @@ describe('buildWeeklyReport', () => {
 
   it('aims the suggestion at the biggest trigger', () => {
     expect(buildWeeklyReport(input()).suggestion).toContain('evening mode');
-    expect(buildWeeklyReport(input({ needs: { bored: 40 } })).suggestion).toContain('alternative');
+    expect(buildWeeklyReport(input({ needs: { bored: 40 } })).suggestion).toContain('scheduled block');
     expect(buildWeeklyReport(input({ needs: { connection: 40 } })).suggestion).toContain('first name');
   });
 

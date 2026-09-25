@@ -240,3 +240,22 @@ Free: parts 1–4 and 6 with the default limits. Premium: your own limits and
 dimming. While the module is on, the notification "session nudge" is not sent
 (the in-app pause does that job better). The Play accessibility declaration in
 docs/PLAY-RELEASE.md says all of this.
+
+## 2026-09-25 — Scrolling, not watching; no more mini goals
+
+Geoff's test on YouTube: an hour of podcast kept getting doomscroll pauses,
+and the block screen suggested things like "Walk around the block" that made
+no sense for the app or the moment.
+
+1. **The Doomscroll limit counts scrolling, not time in the app.** With the
+   scroll meter (accessibility service on), the stretch is sampled every 3
+   minutes. Only unbroken minutes in which the thumb moved at least
+   ~0.1 m/min (about one Short a minute) count; a quiet sample restarts the
+   count and closes a run that already had pauses. A long video or podcast
+   never gets a pause. Without the meter it stays time-based, as before.
+   Rules and tests: `src/lib/doomscroll.ts` (`sampleRun`).
+2. **Mini goals are gone.** The onboarding step "What do you want more time
+   for?", Settings → Your goals, the "Instead: …" line on the block screen and
+   the mini goal in nudges are removed. The `goals` table stays in the schema
+   (empty, cleared by "Delete everything") so no migration is needed.
+   "What do you want back" (O1) stays: it sets the sleep nudge.

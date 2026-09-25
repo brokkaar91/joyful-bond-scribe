@@ -74,7 +74,6 @@ export default function More() {
           value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),
           href: '/settings/budget',
         },
-        { icon: 'check' as IconName, title: tr('Your goals'), value: tr('Your alternatives during a pause'), href: '/settings/goals' },
       ],
     },
     {

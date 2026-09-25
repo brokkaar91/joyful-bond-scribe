@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import nl from '../../i18n/nl.json';
-import { setLanguage, tr, trCount, trData } from '../../i18n';
+import { setLanguage, tr, trCount } from '../../i18n';
 import { FACTS } from '../../data/facts';
-import { GOALS } from '../../data/goals';
 
 /** Every tr('…') / trCount(n, '…', '…') string literal in the app's source. */
 function keysInSource(): { key: string; file: string }[] {
@@ -65,17 +64,6 @@ describe('Dutch translations', () => {
 describe('Dutch data', () => {
   afterEach(() => setLanguage('en'));
 
-  it('has every goal idea in Dutch (they are stored in English)', () => {
-    const missing = GOALS.flatMap((g) => g.minis).filter((m) => !(`data:${m}` in dict));
-    expect(missing).toEqual([]);
-  });
-
-  it('has only data entries that are still in use', () => {
-    const minis = new Set(GOALS.flatMap((g) => g.minis));
-    const stale = Object.keys(dict).filter((k) => k.startsWith('data:') && !minis.has(k.slice(5)));
-    expect(stale).toEqual([]);
-  });
-
   it('has every fact in Dutch, with its highlight inside the sentence', () => {
     setLanguage('nl');
     for (const fact of FACTS) {
@@ -84,12 +72,6 @@ describe('Dutch data', () => {
     }
     setLanguage('en');
     for (const fact of FACTS) if (fact.highlight) expect(fact.text).toContain(fact.highlight);
-  });
-
-  it('shows a stored goal idea in the app language', () => {
-    expect(trData('Read 2 pages')).toBe('Read 2 pages');
-    setLanguage('nl');
-    expect(trData('Read 2 pages')).toBe('2 bladzijden lezen');
   });
 });
 

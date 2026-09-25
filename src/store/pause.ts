@@ -4,7 +4,6 @@ import {
   getSetting,
   insertPause,
   listFactsSeen,
-  listGoals,
   loadLabArms,
   markFactSeen,
   openCountToday,
@@ -15,7 +14,6 @@ import {
 } from '@/db/repositories';
 import { FACTS, type Fact } from '@/data/facts';
 import type { NeedKey } from '@/data/goals';
-import { alternativeFor } from '@/data/goals';
 import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
@@ -73,7 +71,6 @@ export type PauseState = {
   /** A grace window without a pause of its own: the Doomscroll limit's "5 more minutes". */
   grantGrace: (packageName: string, until: Date) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
-  suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
   clear: () => void;
 };
 
@@ -239,14 +236,6 @@ export const usePause = create<PauseState>((set, get) => ({
   unlockedUntilFor(packageName) {
     const until = get().unlocked[packageName];
     return until ? new Date(until) : null;
-  },
-
-  async suggestAlternative(need) {
-    const goals = await listGoals();
-    return alternativeFor(
-      need,
-      goals.filter((g) => g.mini).map((g) => ({ goalKey: g.goalKey, mini: g.mini })),
-    );
   },
 
   clear() {

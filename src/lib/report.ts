@@ -274,7 +274,7 @@ function suggestionFor(input: WeeklyReportInput): string {
     return tr('Try evening mode half an hour earlier on weeknights. Tiredness is your biggest trigger.');
   }
   if (topNeed === 'bored') {
-    return tr('Add one more two-minute alternative to your goals. Boredom is easiest to redirect.');
+    return tr('Boredom is your biggest trigger. A scheduled block for the hour it hits most takes the choice away.');
   }
   if (topNeed === 'connection') {
     return tr('Put one first name in your nudges. A voice note beats another hour of feed.');

@@ -22,7 +22,6 @@ export default function NudgeSettings() {
   const preview = composeNudge({
     appLabel: 'Instagram',
     sessionMinutes: local.firstAfterMin,
-    miniGoal: 'Read 2 pages',
   });
 
   async function save() {

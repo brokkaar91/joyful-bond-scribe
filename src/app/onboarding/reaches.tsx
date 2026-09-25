@@ -25,7 +25,7 @@ export default function Reaches() {
       subtitle={tr('Pick as many as you like. Your blocks and nudges are built around them.')}
       onContinue={() => {
         void setReaches(selected);
-        router.push('/onboarding/goals');
+        router.push('/onboarding/ai');
       }}
     >
       <View style={styles.list}>

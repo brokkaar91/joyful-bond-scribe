@@ -170,33 +170,6 @@ export async function getBudget(date = new Date()): Promise<number> {
   return r?.budget_min ?? 0;
 }
 
-/* ----------------------------------------------------------------- goals */
-
-export async function setGoal(goal: string, minis: string[], chosenMini: string | null): Promise<void> {
-  await getDb().runAsync(
-    `INSERT INTO goals (goal, mini_versions, chosen_mini) VALUES (?, ?, ?)
-     ON CONFLICT(goal) DO UPDATE SET mini_versions = excluded.mini_versions,
-       chosen_mini = excluded.chosen_mini`,
-    [goal, JSON.stringify(minis), chosenMini],
-  );
-}
-
-export async function removeGoal(goal: string): Promise<void> {
-  await getDb().runAsync('DELETE FROM goals WHERE goal = ?', [goal]);
-}
-
-export async function listGoals(): Promise<{ goalKey: string; minis: string[]; mini: string }[]> {
-  const rows = await getDb().getAllAsync<{
-    goal: string;
-    mini_versions: string;
-    chosen_mini: string | null;
-  }>('SELECT * FROM goals');
-  return rows.map((r) => {
-    const minis = safeParseArray(r.mini_versions);
-    return { goalKey: r.goal, minis, mini: r.chosen_mini ?? minis[0] ?? '' };
-  });
-}
-
 /* ------------------------------------------------------------ facts seen */
 
 export async function markFactSeen(factId: string, at = new Date()): Promise<void> {

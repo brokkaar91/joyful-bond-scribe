@@ -38,15 +38,6 @@ export function trCount(count: number, one: string, many: string, vars?: Vars): 
 }
 
 /** For toLocaleDateString / toLocaleTimeString. */
-/**
- * Content kept in English because it is stored or shipped as data (the goal
- * ideas someone picked, the facts). Its Dutch lives in nl.json under "data:" +
- * the English text; src/lib/__tests__/i18n.test.ts checks every one is there.
- */
-export function trData(en: string): string {
-  return current === 'nl' ? (nl[`data:${en}`] ?? en) : en;
-}
-
 export function dateLocale(): string {
   return current === 'nl' ? 'nl-NL' : 'en-GB';
 }

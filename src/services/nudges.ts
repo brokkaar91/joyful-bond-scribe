@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 
-import { listGoals, nudgeSentToday, nudgesToday, recordNudge } from '@/db/repositories';
+import { nudgeSentToday, nudgesToday, recordNudge } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { formatDuration } from '@/lib/format';
 import { composeNudge, planSessionNudge, shouldBudgetNudge } from '@/lib/nudges';
@@ -45,12 +45,6 @@ export function nudgeOnSwitch(packageName: string | null, now = Date.now()): Pro
   });
 }
 
-async function pickMiniGoal(): Promise<string | null> {
-  const goals = (await listGoals().catch(() => [])).filter((g) => g.mini);
-  if (goals.length === 0) return null;
-  return goals[Math.floor(Math.random() * goals.length)]!.mini;
-}
-
 /** The user is in a chosen app now. Staying in it keeps the same session. */
 export function startNudgeSession(packageName: string, label: string, now = Date.now()): Promise<void> {
   return inOrder(async () => {
@@ -60,7 +54,6 @@ export function startNudgeSession(packageName: string, label: string, now = Date
     const settings = useSettings.getState();
     if (!settings.isModuleOn('nudges')) return;
     const at = new Date(now);
-    const miniGoal = await pickMiniGoal();
 
     // The budget nudge, once a day, on opening.
     const usage = useUsage.getState();
@@ -83,9 +76,7 @@ export function startNudgeSession(packageName: string, label: string, now = Date
             used: formatDuration(usedMin),
             budget: formatDuration(usage.budgetMin),
           }),
-          body: miniGoal
-            ? composeNudge({ appLabel: label, sessionMinutes: 0, miniGoal }).body
-            : tr('Worth a stretch and a glass of water?'),
+          body: tr('Still what you came for? Fine if it is.'),
           inSeconds: null,
           data: { nudge: 'budget80', app: label, package: packageName },
         });
@@ -102,7 +93,6 @@ export function startNudgeSession(packageName: string, label: string, now = Date
     const { title, body } = composeNudge({
       appLabel: label,
       sessionMinutes: settings.nudges.firstAfterMin,
-      miniGoal,
     });
     const id = await scheduleNudge({
       title,
