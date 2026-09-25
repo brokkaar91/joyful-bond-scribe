@@ -26,6 +26,8 @@ const config: ExpoConfig = {
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
     package: 'com.getscreenlimit.app',
+    // EAS keeps the real versionCode (eas.json: appVersionSource "remote") and
+    // raises it on every production build; this is only the starting value.
     versionCode: 1,
     // Android 16 (targetSdk 36) always draws edge-to-edge; opting out is no
     // longer possible, so we declare it rather than be surprised by it.
