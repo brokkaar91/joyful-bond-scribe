@@ -9,6 +9,7 @@ import { clearUsageCache } from '@/services/usage';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
+import { AGE_RANGES } from '@/lib/years';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -92,13 +93,18 @@ export default function More() {
         { icon: 'wave' as IconName, title: tr('Time back'), value: tr('Week, month, since the start'), onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
         { icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' },
         { icon: 'book' as IconName, title: tr('Weekly report'), value: tr('The full picture'), onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
+        {
+          icon: 'check' as IconName, title: tr('Your age'),
+          value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
+          href: '/settings/age',
+        },
         { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
       ],
     },
     {
       label: tr('Phone'),
       rows: [
-        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/onboarding/permissions' },
+        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         {

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, GlassCard, Icon, SettingsScreen, Toggle } from '@/components';
+import { AccessibilityNotice, AppIcon, GlassCard, Icon, SettingsScreen, Toggle, useNeedsAccessibility } from '@/components';
 import { FEED_FILTER_APPS, neverFilteredLabels } from '@/data/feedFilter';
 import { getSetting, setSetting } from '@/db/repositories';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -21,6 +21,7 @@ type Enabled = Record<string, boolean>;
 export default function FeedFilterSettings() {
   const { c, t } = useTheme();
   const settings = useSettings();
+  const needsAccessibility = useNeedsAccessibility();
   const [enabled, setEnabled] = useState<Enabled>({});
   const on = settings.isModuleOn('feed');
 
@@ -48,6 +49,7 @@ export default function FeedFilterSettings() {
       subtitle={tr('Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out.')}
       headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label={tr('Feed filter')} />}
     >
+      {on && needsAccessibility ? <AccessibilityNotice feature={tr('Feed filter')} /> : null}
       {FEED_FILTER_APPS.map((app) => (
         <GlassCard key={app.packageName} padded={false} style={[styles.card, { opacity: on ? 1 : 0.5 }]}>
           <View style={styles.head}>

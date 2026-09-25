@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { Share, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { GlassButton, GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
+import { GlassButton, GlassCard, NotificationsNotice, PrimaryButton, SettingsScreen, TextButton } from '@/components';
 import {
   CHALLENGE_DAYS,
   TRIAL_REMINDER_MS,
@@ -113,6 +113,8 @@ export default function ChallengeScreen() {
           </Text>
         )}
       </GlassCard>
+
+      {!over ? <NotificationsNotice /> : null}
 
       {trialRunning ? (
         <GlassCard style={styles.card}>

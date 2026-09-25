@@ -10,9 +10,15 @@ export function protectionStatus(p: {
   accessibility: boolean;
   serviceHealthy: boolean;
   usageStats: boolean;
+  /**
+   * The backup runs in a background service, and Android only lets that open
+   * the pause screen with "show on top" allowed. (The accessibility service is
+   * exempt.) Left out, it is assumed to be allowed.
+   */
+  overlay?: boolean;
 }): Protection {
   if (!p.nativeAvailable) return 'unavailable';
   if (p.accessibility && p.serviceHealthy) return 'protected';
-  if (p.usageStats) return 'backup';
+  if (p.usageStats && p.overlay !== false) return 'backup';
   return 'off';
 }

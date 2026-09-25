@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, SelectPill, SettingsScreen, Tile, Toggle } from '@/components';
+import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, Tile, Toggle } from '@/components';
 import { REACHES } from '@/data/goals';
 import { composeNudge } from '@/lib/nudges';
 import { useSettings } from '@/store/settings';
@@ -39,6 +39,7 @@ export default function NudgeSettings() {
       saveLabel={tr('Save')}
       onSave={() => void save()}
     >
+      <NotificationsNotice />
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('First nudge after')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>

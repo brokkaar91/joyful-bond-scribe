@@ -81,7 +81,12 @@ export default function Health() {
                   label={tr('Turn back on')}
                   onPress={() => void PauseLoopNative.openAccessibilitySettings()}
                 />
-                {status === 'off' ? (
+                {status === 'off' && perms.usageStats && !perms.overlay ? (
+                  <TextButton
+                    label={tr('Or allow showing on top, for the slower backup')}
+                    onPress={() => void PauseLoopNative.openOverlaySettings()}
+                  />
+                ) : status === 'off' ? (
                   <TextButton
                     label={tr('Use usage access instead (slower)')}
                     onPress={() => void PauseLoopNative.openUsageAccessSettings()}

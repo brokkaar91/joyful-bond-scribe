@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  AccessibilityNotice,
   AppIcon,
   GlassCard,
   Icon,
@@ -12,6 +13,7 @@ import {
   TAB_BAR_HEIGHT,
   Toggle,
   type IconName,
+  useNeedsAccessibility,
 } from '@/components';
 import { knownLabel } from '@/data/apps';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
@@ -362,9 +364,13 @@ function WebsitesPanel() {
 
   const suggestions = SITE_SUGGESTIONS.filter((s) => !sites.includes(s));
   const websitesOn = settings.isModuleOn('websites');
+  const needsAccessibility = useNeedsAccessibility();
 
   return (
     <>
+      {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
+        <AccessibilityNotice feature={tr('Website blocking')} />
+      ) : null}
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="globe" size={22} color={c.link} />
         <View style={{ flex: 1, gap: 2 }}>

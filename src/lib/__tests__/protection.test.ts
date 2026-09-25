@@ -16,6 +16,12 @@ describe('protectionStatus', () => {
     expect(protectionStatus({ ...base, accessibility: true, usageStats: true })).toBe('backup');
   });
 
+  it('needs "show on top" for the backup, which cannot open the pause without it', () => {
+    expect(protectionStatus({ ...base, usageStats: true, overlay: false })).toBe('off');
+    expect(protectionStatus({ ...base, usageStats: true, overlay: true })).toBe('backup');
+    expect(protectionStatus({ ...base, accessibility: true, serviceHealthy: true, overlay: false })).toBe('protected');
+  });
+
   it('is off with neither, and unavailable without the native module', () => {
     expect(protectionStatus(base)).toBe('off');
     expect(protectionStatus({ ...base, nativeAvailable: false, usageStats: true })).toBe('unavailable');

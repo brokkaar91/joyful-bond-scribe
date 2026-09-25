@@ -1,0 +1,135 @@
+import React, { useCallback, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+
+import {
+  AccessibilityFacts,
+  Chip,
+  ConsentCheck,
+  GlassCard,
+  PrimaryButton,
+  RestrictedSettingsHelp,
+  SettingsScreen,
+  TextButton,
+} from '@/components';
+import { tr } from '@/i18n';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { setupNotifications } from '@/services/notifications';
+import { usePermissions } from '@/store/permissions';
+import { space, useTheme } from '@/theme';
+
+/**
+ * Settings → Permissions: every permission, whether it is on, what it is for,
+ * and one tap to fix it. It used to send people back into onboarding, which
+ * then carried on into setup again.
+ */
+export default function PermissionsSettings() {
+  const { c, t } = useTheme();
+  const perms = usePermissions();
+  const [consent, setConsent] = useState(false);
+  const [showFacts, setShowFacts] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      void perms.refresh();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
+  const accessibilityOn = perms.accessibility && perms.serviceHealthy;
+
+  return (
+    <SettingsScreen
+      backLabel={tr('Settings')}
+      title={tr('Permissions')}
+      subtitle={tr('What ScreenLimit needs, and what each one does for you. You can switch any of them off in Android’s settings.')}
+    >
+      {!perms.nativeAvailable ? (
+        <Text style={[t.body, { color: c.textSecondary }]}>
+          {tr('This build has no native module, so detection is unavailable. Run a development build on a real Android phone.')}
+        </Text>
+      ) : null}
+
+      <Item
+        title={tr('Notice which app you open')}
+        body={tr('Lets a pause or block step in the moment you open an app.')}
+        on={accessibilityOn}
+      >
+        {accessibilityOn ? null : showFacts ? (
+          <View style={styles.inner}>
+            <AccessibilityFacts />
+            <ConsentCheck checked={consent} onChange={setConsent} />
+            <PrimaryButton
+              label={consent ? tr('Open settings') : tr('Tick the box first')}
+              disabled={!consent}
+              onPress={() => void PauseLoopNative.openAccessibilitySettings()}
+            />
+            <RestrictedSettingsHelp />
+          </View>
+        ) : (
+          <PrimaryButton label={tr('Switch on')} onPress={() => setShowFacts(true)} />
+        )}
+      </Item>
+
+      <Item
+        title={tr('Usage access')}
+        body={tr('Shows your real screen time, and is the backup when the first one is off.')}
+        on={perms.usageStats}
+      >
+        {perms.usageStats ? null : (
+          <PrimaryButton label={tr('Allow usage access')} onPress={() => void PauseLoopNative.openUsageAccessSettings()} />
+        )}
+      </Item>
+
+      <Item
+        title={tr('Show on top of other apps')}
+        body={tr('Puts the pause screen on top at once, instead of a moment later.')}
+        on={perms.overlay}
+      >
+        {perms.overlay ? null : (
+          <PrimaryButton label={tr('Allow showing on top')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
+        )}
+      </Item>
+
+      <Item
+        title={tr('Notifications')}
+        body={tr('Your check-ins, nudges, the weekly report and the 7-day challenge.')}
+        on={perms.notifications}
+      >
+        {perms.notifications ? null : (
+          <PrimaryButton
+            label={tr('Allow notifications')}
+            onPress={() =>
+              void setupNotifications().then(async (granted) => {
+                if (!granted) await PauseLoopNative.openNotificationSettings();
+                await perms.refresh();
+              })
+            }
+          />
+        )}
+      </Item>
+
+      <TextButton label={tr('Keep ScreenLimit running')} onPress={() => router.push('/settings/oem')} />
+    </SettingsScreen>
+  );
+}
+
+function Item({ title, body, on, children }: { title: string; body: string; on: boolean; children?: React.ReactNode }) {
+  const { c, t } = useTheme();
+  return (
+    <GlassCard style={styles.card}>
+      <View style={styles.head}>
+        <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{title}</Text>
+        <Chip label={on ? tr('On') : tr('Off')} tone={on ? 'tint' : 'warning'} />
+      </View>
+      <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>{body}</Text>
+      {children}
+    </GlassCard>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { gap: space.sm, borderRadius: 22 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  inner: { gap: space.md },
+});
