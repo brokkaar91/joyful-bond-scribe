@@ -1,26 +1,38 @@
 /*
- * The Dawn theme, the same tokens the app uses
- * (see design/source/Dawn-DS-Designsystem.dc.html).
+ * The Aurora theme: the same tokens as the app (src/theme/colors.ts).
+ * A dark, calm background with soft glows, glass cards and one green-to-blue
+ * gradient for the main action.
  */
 :root {
-  --bg: #f6eef4;
-  --tint-peach: #ffd9c7;
-  --tint-lilac: #d9ccff;
-  --tint-mint: #c9ece4;
+  color-scheme: dark;
 
-  --text: #2e2a3d;
-  --text-secondary: #5f5973;
-  --text-muted: #726c88;
+  --bg: #070a12;
+  --text: #f3f6ff;
+  --text-secondary: #a7b0c8;
+  --text-muted: #8e97ae;
 
-  --violet: #6a4ce0;
-  --gradient-from: #7a5cfa;
-  --gradient-to: #5a3fd8;
-  --peach: #ff9e80;
-  --amber: #b25e12;
+  --accent: #34d399;
+  --link: #7dd3fc;
+  --violet: #a855f7;
+  --violet-text: #d8b4fe;
+  --amber: #f3b37a;
+  --on-accent: #04121a;
 
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.9);
-  --hairline: rgba(46, 42, 61, 0.08);
+  --gradient-from: #34d399;
+  --gradient-to: #38bdf8;
+  --gradient: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --accent-tint: rgba(52, 211, 153, 0.14);
+  --link-tint: rgba(125, 211, 252, 0.12);
+  --violet-tint: rgba(168, 85, 247, 0.16);
+
+  /* Names ui.css still reads for the shadcn / Bklit tokens. */
+  --peach: var(--amber);
+  --tint-lilac: var(--violet-tint);
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -28,18 +40,42 @@
   --radius-xl: 28px;
   --radius-pill: 999px;
 
+  --font-display: 'Bricolage Grotesque', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
   --space: 8px;
   --measure: 68ch;
+  --gutter: 20px;
 }
 
-/* Lexend is self-hosted rather than loaded from a font CDN, so visiting the site
-   does not tell a third party anything about the visitor. */
+@media (min-width: 720px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 96px;
+  }
+}
+
+/* Self-hosted, never from a font CDN: loading a font elsewhere would tell a
+   third party about every visitor (see public/fonts/README.md). */
 @font-face {
-  font-family: 'Lexend';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 700 800;
   font-display: swap;
-  src: url('/fonts/lexend-variable.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans.woff2') format('woff2');
 }
 
 *,
@@ -50,138 +86,145 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 0% 0%, rgba(56, 189, 248, 0.2), transparent 70%),
+    radial-gradient(800px 700px at 100% 6%, rgba(168, 85, 247, 0.18), transparent 70%),
+    radial-gradient(900px 800px at 15% 60%, rgba(16, 185, 129, 0.09), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--text);
-  font-family: 'Lexend', ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 40% at 12% 8%, var(--tint-peach) 0%, transparent 70%),
-    radial-gradient(55% 45% at 92% 26%, var(--tint-lilac) 0%, transparent 70%),
-    radial-gradient(65% 35% at 20% 94%, var(--tint-mint) 0%, transparent 70%);
-  opacity: 0.75;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 400;
-  line-height: 1.1;
-  margin: 0 0 calc(var(--space) * 2);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: clamp(2.75rem, 7.2vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.04;
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
   font-weight: 700;
-  line-height: 1.3;
 }
 
 p {
-  margin: 0 0 calc(var(--space) * 2);
-  max-width: var(--measure);
+  margin: 0;
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--violet);
+  color: var(--link);
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Visible focus for keyboard users, on every interactive thing. */
 :focus-visible {
-  outline: 3px solid var(--violet);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 .wrap {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 calc(var(--space) * 3);
+  padding: 0 var(--gutter);
 }
 
-.card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: calc(var(--space) * 3);
-  box-shadow: 0 10px 30px rgba(90, 63, 216, 0.14);
-  backdrop-filter: blur(24px);
-}
-
-.grid {
-  display: grid;
-  gap: calc(var(--space) * 2);
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 calc(var(--space) * 3);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button--glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  color: var(--text);
-}
-
-.chip {
+.eyebrow {
   display: inline-block;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(122, 92, 250, 0.1);
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+.lead {
+  font-size: clamp(1.06rem, 1.6vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 36em;
 }
 
 .muted {
@@ -189,33 +232,132 @@ a:hover {
   font-size: 14px;
 }
 
-section {
-  padding: calc(var(--space) * 8) 0;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
+.chip--link {
+  background: var(--link-tint);
+  color: var(--link);
 }
 
-.skip-link:focus {
-  left: var(--space);
-  top: var(--space);
-  z-index: 10;
-  padding: var(--space) calc(var(--space) * 2);
-  background: #fff;
-  border-radius: var(--radius-sm);
+.chip--violet {
+  background: var(--violet-tint);
+  color: var(--violet-text);
+}
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--gradient);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.btn:hover {
+  color: var(--on-accent);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 30px rgba(52, 211, 153, 0.25);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  color: var(--text);
+  background: var(--glass);
+  box-shadow: none;
+}
+
+.link-arrow {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Long-form pages: privacy, terms, science. */
+.prose {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.prose h1 {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  margin-bottom: 8px;
 }
 
 .prose h2 {
-  margin-top: calc(var(--space) * 5);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin-top: 24px;
 }
 
-.prose ul {
-  max-width: var(--measure);
-  padding-left: calc(var(--space) * 3);
+.prose h3 {
+  margin-top: 8px;
 }
 
-.prose li {
-  margin-bottom: var(--space);
+.prose strong {
+  color: var(--text);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.placeholder {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(243, 179, 122, 0.16);
+  color: var(--amber);
+  font-weight: 600;
 }

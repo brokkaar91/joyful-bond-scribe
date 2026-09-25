@@ -1,12 +1,11 @@
 /*
  * Tailwind + shadcn tokens for React islands (KokonutUI, Bklit UI, Motion).
  *
- * One design system: every shadcn token below points at a Dawn token from
- * theme.css (light) or at the app's night palette (src/theme/colors.ts, dark),
- * so registry components pick up our colours, font and radii instead of
- * shipping their own. Import this file only on pages that render islands; the
- * existing pages do not load Tailwind at all. It expects theme.css, which the
- * Base layout already imports.
+ * One design system: every shadcn token below points at an Aurora token from
+ * theme.css (the app's palette, src/theme/colors.ts), so registry components
+ * pick up our colours, font and radii instead of shipping their own. Import
+ * this file only on pages that render islands; the other pages do not load
+ * Tailwind at all. It expects theme.css, which the Base layout imports.
  */
 /* The usual `@import 'tailwindcss'`, split so utilities are NOT in a cascade
    layer: theme.css is unlayered, and unlayered rules always beat layered ones,
@@ -26,29 +25,29 @@
   --foreground: var(--text);
   --card: var(--glass);
   --card-foreground: var(--text);
-  --popover: #ffffff;
+  --popover: #0d1220;
   --popover-foreground: var(--text);
-  --primary: var(--violet);
-  --primary-foreground: #ffffff;
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
   --secondary: var(--glass);
   --secondary-foreground: var(--text);
   --muted: var(--hairline);
   --muted-foreground: var(--text-muted);
-  --accent: var(--tint-lilac);
+  --accent: var(--glass-strong);
   --accent-foreground: var(--text);
   /* Warnings are amber, never red (CLAUDE.md design system). */
   --destructive: var(--amber);
-  --border: var(--hairline);
-  --input: var(--hairline);
-  --ring: var(--violet);
+  --border: var(--glass-border);
+  --input: var(--glass-border);
+  --ring: var(--link);
 
-  --chart-1: var(--violet);
-  --chart-2: var(--peach);
-  --chart-3: var(--text-secondary);
-  --chart-4: var(--amber);
-  --chart-5: #a993f5; /* the orb's outer stop */
+  --chart-1: #34d399;
+  --chart-2: #7dd3fc;
+  --chart-3: #a855f7;
+  --chart-4: #f3b37a;
+  --chart-5: #38bdf8;
 
-  /* Bklit UI chart tokens, all mapped to Dawn. Keep every key here: the
+  /* Bklit UI chart tokens, all mapped to Aurora. Keep every key here: the
      shadcn CLI adds Bklit's grey defaults for any key that is missing. */
   --chart-background: transparent;
   --chart-foreground: var(--text);
@@ -57,86 +56,40 @@
   --chart-grid: var(--hairline);
   --chart-line-primary: var(--chart-1);
   --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: var(--violet);
+  --chart-crosshair: var(--text-secondary);
   --chart-brush-border: var(--chart-grid);
-  --chart-indicator-color: var(--violet);
-  --chart-indicator-secondary-color: var(--peach);
-  --chart-segment-background: rgba(122, 92, 250, 0.1); /* Dawn tint */
-  --chart-segment-line: var(--violet);
-  --chart-tooltip-background: rgba(46, 42, 61, 0.92); /* Dawn text colour */
-  --chart-tooltip-foreground: #ffffff;
-  --chart-tooltip-muted: #c3bbdf;
-  --chart-marker-background: #ffffff;
-  --chart-marker-border: var(--hairline);
+  --chart-indicator-color: #34d399;
+  --chart-indicator-secondary-color: #7dd3fc;
+  --chart-segment-background: rgba(255, 255, 255, 0.06);
+  --chart-segment-line: #34d399;
+  --chart-tooltip-background: rgba(13, 18, 32, 0.94);
+  --chart-tooltip-foreground: #f3f6ff;
+  --chart-tooltip-muted: #a7b0c8;
+  --chart-marker-background: #0d1220;
+  --chart-marker-border: var(--glass-border);
   --chart-marker-foreground: var(--text);
-  --chart-marker-badge-background: var(--violet);
-  --chart-marker-badge-foreground: #ffffff;
-  /* Sequential scale (heatmaps): white → orb lilac → violet gradient. */
-  --chart-scale-01: #ffffff;
-  --chart-scale-02: #e4d4ff;
-  --chart-scale-03: #a993f5;
-  --chart-scale-04: #7a5cfa;
-  --chart-scale-05: #5a3fd8;
+  --chart-marker-badge-background: #34d399;
+  --chart-marker-badge-foreground: #04121a;
+  /* Sequential scale (heatmaps): the app's sky ramp. */
+  --chart-scale-01: rgba(255, 255, 255, 0.05);
+  --chart-scale-02: #075985;
+  --chart-scale-03: #0284c7;
+  --chart-scale-04: #38bdf8;
+  --chart-scale-05: #bae6fd;
   --chart-scale-pattern-color: var(--bg);
 }
 
-/* The night palette from src/theme/colors.ts. The site has no dark mode yet;
-   this only applies inside an element with class="dark". */
+/* The site is dark already, so .dark is the same palette. It stays for
+   registry components that toggle it. */
 .dark {
-  --background: #15122a;
-  --foreground: #f4f1ff;
-  --card: rgba(255, 255, 255, 0.07);
-  --card-foreground: #f4f1ff;
-  --popover: #15122a;
-  --popover-foreground: #f4f1ff;
-  --secondary: rgba(255, 255, 255, 0.07);
-  --secondary-foreground: #f4f1ff;
-  --muted: rgba(255, 255, 255, 0.12);
-  --muted-foreground: #9c93bc;
-  --accent: rgba(122, 92, 250, 0.1);
-  --accent-foreground: #f4f1ff;
-  --border: rgba(255, 255, 255, 0.12);
-  --input: rgba(255, 255, 255, 0.14);
-
-  /* Same series colours as light; only the neutral one lightens. */
-  --chart-1: var(--violet);
-  --chart-2: var(--peach);
-  --chart-3: #c3bbdf;
-  --chart-4: var(--amber);
-  --chart-5: #a993f5;
-  --chart-background: transparent;
-  --chart-foreground: #f4f1ff;
-  --chart-foreground-muted: #9c93bc;
-  --chart-label: #c3bbdf;
-  --chart-grid: rgba(255, 255, 255, 0.12);
-  --chart-line-primary: var(--chart-1);
-  --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: #c3bbdf;
-  --chart-brush-border: var(--chart-grid);
-  --chart-indicator-color: #a993f5;
-  --chart-indicator-secondary-color: var(--peach);
-  --chart-segment-background: rgba(255, 255, 255, 0.07);
-  --chart-segment-line: #a993f5;
-  --chart-tooltip-background: rgba(21, 18, 42, 0.92);
-  --chart-tooltip-foreground: #f4f1ff;
-  --chart-tooltip-muted: #9c93bc;
-  --chart-marker-background: #15122a;
-  --chart-marker-border: rgba(255, 255, 255, 0.14);
-  --chart-marker-foreground: #f4f1ff;
-  --chart-marker-badge-background: #a993f5;
-  --chart-marker-badge-foreground: #15122a;
-  --chart-scale-01: #15122a;
-  --chart-scale-02: #5a3fd8;
-  --chart-scale-03: #6a4ce0;
-  --chart-scale-04: #7a5cfa;
-  --chart-scale-05: #a993f5;
-  --chart-scale-pattern-color: #15122a;
+  --background: var(--bg);
+  --foreground: var(--text);
 }
 
 @theme inline {
-  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   /* No radius entries on purpose: Tailwind's rounded-sm/md/lg/xl read
-     --radius-sm … --radius-xl, which theme.css already defines as the Dawn
+     --radius-sm … --radius-xl, which theme.css already defines as the app's
      radii (12/16/22/28 px) and which win over Tailwind's layered defaults. */
 
   --color-background: var(--background);

@@ -1,0 +1,93 @@
+---
+import Logo from './Logo.astro';
+import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+const home = localPath(lang, '/');
+const other = otherPath(Astro.url.pathname);
+
+const links = [
+  { href: `${home}#how`, label: t.nav.how },
+  { href: `${home}#features`, label: t.nav.features },
+  { href: localPath(lang, '/science'), label: t.nav.science },
+  { href: `${home}#pricing`, label: t.nav.pricing },
+  { href: `${home}#faq`, label: t.nav.faq },
+  { href: localPath(lang, '/privacy'), label: t.footer.links.privacy },
+  { href: localPath(lang, '/terms'), label: t.footer.links.terms },
+  { href: localPath(lang, '/delete-account'), label: t.footer.links.deleteAccount },
+  { href: localPath(lang, '/contact'), label: t.footer.links.contact },
+];
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="footer__brand" href={home} aria-label={t.nav.home}>
+      <Logo size={18} />
+      <span>ScreenLimit</span>
+    </a>
+    <nav aria-label="Footer">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li>
+          <a href={other.path} hreflang={other.lang} lang={other.lang}>{t.nav.language}</a>
+        </li>
+      </ul>
+    </nav>
+    <p class="muted">{t.footer.legal}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 96px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    min-height: 44px;
+  }
+
+  .footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .footer li a:hover {
+    color: var(--text);
+  }
+</style>

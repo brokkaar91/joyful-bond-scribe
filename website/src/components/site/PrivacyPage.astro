@@ -1,0 +1,275 @@
+---
+/**
+ * The privacy policy, for the app, this website and the waitlist.
+ * [BRACKETS] are placeholders; see website/README.md, "Before launch".
+ */
+import LegalPage from './LegalPage.astro';
+import { localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+{
+  lang === 'en' ? (
+    <LegalPage
+      lang="en"
+      title="Privacy policy — ScreenLimit"
+      description="What ScreenLimit stores, where it stays, and what never leaves your phone."
+      eyebrow="Privacy policy"
+      heading="What we know about you"
+      updated="25 September 2026"
+    >
+      <p>
+        Almost nothing. ScreenLimit is built so that the interesting data — which apps you open, for how long, what you
+        were looking for — stays on your phone. This page says exactly what that means, and where the exceptions are.
+      </p>
+
+      <h2>Who is responsible</h2>
+      <p>
+        ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>,{' '}
+        <span class="placeholder">[ADDRESS]</span>, the Netherlands, Chamber of Commerce (KvK){' '}
+        <span class="placeholder">[KVK NUMBER]</span>. Privacy questions:{' '}
+        <span class="placeholder">[PRIVACY EMAIL]</span>.
+      </p>
+
+      <h2>In the app: on your phone, and only there</h2>
+      <p>All of this lives in a database on your device and is never sent anywhere:</p>
+      <ul>
+        <li>Which apps you chose, and how long you spend in them</li>
+        <li>Every pause: when it happened, what you chose, how long you stayed</li>
+        <li>What you tapped when a pause asked what you needed</li>
+        <li>Your blocks, goals, daily limit and settings</li>
+        <li>Which awareness facts you have seen, and what the on-device lab learned</li>
+        <li>Your weekly reports and your 7-day challenge</li>
+      </ul>
+      <p>
+        You can export all of it as JSON, or delete all of it, from Settings. Uninstalling the app deletes it too. We
+        have no copy, so there is nothing for us to give to anyone, sell, lose in a breach, or be made to hand over.
+      </p>
+
+      <h2>What the accessibility service sees</h2>
+      <p>
+        Android only lets an app know that you just opened another app through the accessibility service. That is what
+        ScreenLimit uses it for:
+      </p>
+      <ul>
+        <li>
+          <strong>It sees:</strong> which app is in front, and when.
+        </li>
+        <li>
+          <strong>It does not:</strong> read what you type, read your messages, read the content of apps, tap, scroll
+          or type for you, or send anything anywhere.
+        </li>
+      </ul>
+      <p>Three optional features look at slightly more, and only while you have them switched on:</p>
+      <ul>
+        <li>
+          <strong>Feed filter</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
+          apps you picked.
+        </li>
+        <li>
+          <strong>Website blocking</strong> and <strong>Browser AI</strong> read the address in your browser's address
+          bar, in the listed browsers only. Not the page, not your tabs, not your searches.
+        </li>
+      </ul>
+      <p>With all three off, the only thing read is the name of the app in front.</p>
+
+      <h2>No analytics in the app. None.</h2>
+      <p>
+        There is no analytics SDK, no advertising SDK, no crash reporter and no tracker in the app. We genuinely do not
+        know how you use ScreenLimit.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        The site is hosted by Cloudflare. To deliver pages and keep attackers out, Cloudflare processes your IP address
+        and browser details for each request; we do not keep logs of them. We use Cloudflare Web Analytics to count
+        visits: it sets no cookies, does not follow you across sites and gives us only totals (pages viewed, the site
+        you came from, country, type of device). Our legal basis is our legitimate interest in knowing whether the site
+        works. Cloudflare may process this data outside the EU; it is certified under the EU–US Data Privacy Framework.
+        The site sets no cookies at all, which is why there is no cookie banner.
+      </p>
+
+      <h2>The waitlist</h2>
+      <p>If you join the waitlist, we store:</p>
+      <ul>
+        <li>Your email address</li>
+        <li>Your phone type (Android or iPhone), the site language, and whether you'd like to test the beta</li>
+        <li>When you signed up and confirmed</li>
+      </ul>
+      <p>
+        We use this only to email you about ScreenLimit's launch, the beta if you asked for it, and the early-bird
+        offer. The list is kept with Brevo (Sendinblue SAS, France), in the EU. We ask you to confirm by email first
+        (double opt-in); an address that is never confirmed is not added to the list. The legal basis is your consent,
+        which you can withdraw at any time with the unsubscribe link in every email, or by writing to{' '}
+        <span class="placeholder">[PRIVACY EMAIL]</span>. We delete the waitlist when it has done its job, at
+        the latest 12 months after launch.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>
+        If you buy Premium, the purchase goes through Google Play Billing and RevenueCat, our payment service. They
+        receive what is needed to manage it — an anonymous app user id and the purchase itself — never your usage data.
+        The legal basis is the contract with you. Google's own privacy policy applies to your Google account.
+      </p>
+
+      <h2>Your circle (optional, not yet available)</h2>
+      <p>
+        A later version lets you link with a friend, partner or family member. Only then does a small amount of data
+        leave your phone — your display name, who is in your circle, unlock requests, and your weekly total if you
+        switch that on — stored in the EU (Frankfurt) with access for only the two of you. Which apps you use, your
+        answers and your messages are never shared. This page will be updated before that feature exists.
+      </p>
+
+      <h2>Age</h2>
+      <p>ScreenLimit is for adults: 18 and over. We do not knowingly collect anything from anyone younger.</p>
+
+      <h2>Your rights</h2>
+      <p>
+        Under the GDPR you can ask for access to your data, correction, deletion, a copy in a portable format, or object
+        to its use. For everything in the app, Settings does this immediately without asking us. For the waitlist, email{' '}
+        <span class="placeholder">[PRIVACY EMAIL]</span> and we answer within 30 days. You can also complain to
+        the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your own national authority.{' '}
+        <a href={localPath('en', '/delete-account')}>How to delete everything</a>.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes in a way that affects what leaves your phone, we say so in the app before the change
+        takes effect — not quietly, in a version note.
+      </p>
+    </LegalPage>
+  ) : (
+    <LegalPage
+      lang="nl"
+      title="Privacybeleid — ScreenLimit"
+      description="Wat ScreenLimit bewaart, waar het blijft, en wat je telefoon nooit verlaat."
+      eyebrow="Privacybeleid"
+      heading="Wat we van je weten"
+      updated="25 september 2026"
+    >
+      <p>
+        Bijna niets. ScreenLimit is zo gebouwd dat de interessante gegevens — welke apps je opent, hoe lang, wat je
+        zocht — op je telefoon blijven. Op deze pagina staat precies wat dat betekent, en waar de uitzonderingen zitten.
+      </p>
+
+      <h2>Wie is verantwoordelijk</h2>
+      <p>
+        ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>, <span class="placeholder">[ADDRESS]</span>,
+        Nederland, KvK <span class="placeholder">[KVK NUMBER]</span>. Vragen over privacy:{' '}
+        <span class="placeholder">[PRIVACY EMAIL]</span>.
+      </p>
+
+      <h2>In de app: op je telefoon, en alleen daar</h2>
+      <p>Dit staat allemaal in een database op je toestel en wordt nergens naartoe gestuurd:</p>
+      <ul>
+        <li>Welke apps je koos, en hoe lang je erin zit</li>
+        <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
+        <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
+        <li>Je blokken, doelen, daglimiet en instellingen</li>
+        <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
+        <li>Je weekrapporten en je 7-dagenchallenge</li>
+      </ul>
+      <p>
+        Je kunt alles als JSON exporteren, of alles verwijderen, via Instellingen. Als je de app verwijdert, is het ook
+        weg. Wij hebben geen kopie, dus er is niets om aan iemand te geven, te verkopen, te lekken of af te staan.
+      </p>
+
+      <h2>Wat de toegankelijkheidsservice ziet</h2>
+      <p>
+        Android laat een app alleen via de toegankelijkheidsservice weten dat je net een andere app opende. Daar
+        gebruikt ScreenLimit hem voor:
+      </p>
+      <ul>
+        <li>
+          <strong>Hij ziet:</strong> welke app op de voorgrond staat, en wanneer.
+        </li>
+        <li>
+          <strong>Hij doet niet:</strong> lezen wat je typt, je berichten lezen, de inhoud van apps lezen, voor je tikken,
+          scrollen of typen, of iets ergens naartoe sturen.
+        </li>
+      </ul>
+      <p>Drie optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
+      <ul>
+        <li>
+          <strong>Feed filter</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
+          de apps die je koos.
+        </li>
+        <li>
+          <strong>Websites blokkeren</strong> en <strong>Browser-AI</strong> lezen het adres in de adresbalk van je
+          browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
+        </li>
+      </ul>
+      <p>Staan alle drie uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
+
+      <h2>Geen analytics in de app. Helemaal niet.</h2>
+      <p>
+        Er zit geen analytics-SDK, geen advertentie-SDK, geen crashrapportage en geen tracker in de app. We weten echt
+        niet hoe jij ScreenLimit gebruikt.
+      </p>
+
+      <h2>Deze website</h2>
+      <p>
+        De site wordt gehost door Cloudflare. Om pagina's te leveren en aanvallers buiten te houden, verwerkt Cloudflare
+        per verzoek je IP-adres en browsergegevens; wij bewaren daar geen logboeken van. We tellen bezoeken met
+        Cloudflare Web Analytics: dat plaatst geen cookies, volgt je niet over andere sites en geeft ons alleen totalen
+        (bekeken pagina's, de site waar je vandaan kwam, land, soort apparaat). De grondslag is ons gerechtvaardigd
+        belang om te weten of de site werkt. Cloudflare kan deze gegevens buiten de EU verwerken; het is gecertificeerd
+        onder het EU-VS Data Privacy Framework. De site plaatst helemaal geen cookies, daarom is er geen cookiebanner.
+      </p>
+
+      <h2>De wachtlijst</h2>
+      <p>Zet je je op de wachtlijst, dan bewaren we:</p>
+      <ul>
+        <li>Je e-mailadres</li>
+        <li>Je soort telefoon (Android of iPhone), de taal van de site, en of je de bèta wilt testen</li>
+        <li>Wanneer je je aanmeldde en bevestigde</li>
+      </ul>
+      <p>
+        We gebruiken dit alleen om je te mailen over de lancering van ScreenLimit, de bèta als je daarom vroeg, en het
+        early-bird-aanbod. De lijst staat bij Brevo (Sendinblue SAS, Frankrijk), in de EU. We vragen je eerst per mail
+        te bevestigen (dubbele opt-in); een adres dat nooit wordt bevestigd, komt niet op de lijst. De grondslag is je
+        toestemming, die je altijd intrekt via de afmeldlink in elke mail, of door te mailen naar{' '}
+        <span class="placeholder">[PRIVACY EMAIL]</span>. We verwijderen de wachtlijst als hij zijn werk heeft gedaan,
+        uiterlijk 12 maanden na de lancering.
+      </p>
+
+      <h2>Aankopen</h2>
+      <p>
+        Koop je Premium, dan loopt de aankoop via Google Play Billing en RevenueCat, onze betaaldienst. Zij krijgen wat
+        nodig is om hem te beheren — een anoniem app-gebruikers-id en de aankoop zelf — nooit je gebruiksgegevens. De
+        grondslag is de overeenkomst met jou. Voor je Google-account geldt het privacybeleid van Google.
+      </p>
+
+      <h2>Jouw kring (optioneel, nog niet beschikbaar)</h2>
+      <p>
+        In een latere versie kun je je verbinden met een vriend, partner of familielid. Pas dan verlaat een klein beetje
+        data je telefoon — je weergavenaam, wie in je kring zit, ontgrendelverzoeken, en je weektotaal als je dat aanzet
+        — opgeslagen in de EU (Frankfurt), alleen te zien voor jullie tweeën. Welke apps je gebruikt, je antwoorden en
+        je berichten worden nooit gedeeld. Deze pagina wordt bijgewerkt voordat die functie er is.
+      </p>
+
+      <h2>Leeftijd</h2>
+      <p>ScreenLimit is voor volwassenen: 18 jaar en ouder. We verzamelen bewust niets van jongere mensen.</p>
+
+      <h2>Je rechten</h2>
+      <p>
+        Onder de AVG kun je vragen om inzage, correctie, verwijdering, een kopie in een overdraagbaar formaat, of bezwaar
+        maken tegen het gebruik. Voor alles in de app doe je dat meteen zelf via Instellingen, zonder ons iets te
+        vragen. Voor de wachtlijst mail je naar <span class="placeholder">[PRIVACY EMAIL]</span>; we antwoorden binnen
+        30 dagen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.{' '}
+        <a href={localPath('nl', '/delete-account')}>Zo verwijder je alles</a>.
+      </p>
+
+      <h2>Wijzigingen</h2>
+      <p>
+        Verandert dit beleid op een manier die raakt aan wat je telefoon verlaat, dan zeggen we dat in de app voordat de
+        wijziging ingaat — niet stilletjes, in een versienotitie.
+      </p>
+    </LegalPage>
+  )
+}

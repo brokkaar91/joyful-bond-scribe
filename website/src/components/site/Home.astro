@@ -1,0 +1,1062 @@
+---
+/**
+ * The homepage, in either language. Sections follow the approved mockup
+ * (design canvas, page "site"): hero with the waitlist, recognition, how it
+ * works, the four selling points, trust, comparison, pricing, science, FAQ and
+ * a last call to join.
+ */
+import Base from '../../layouts/Base.astro';
+import Check from './Check.astro';
+import Phone from './Phone.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import facts from '../../data/facts.json';
+import { PRICES, SITE_URL, TEXT, fill, localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+const price = PRICES[lang];
+
+type Fact = (typeof facts)[number];
+const factText = (f: Fact) => (lang === 'nl' ? f.nl : f);
+const factById = (id: string) => facts.find((f) => f.id === id)!;
+
+/** A fact sentence with its highlight in bold, as in the app. */
+function factParts(f: Fact): [string, string, string] {
+  const { text, highlight } = factText(f) as { text: string; highlight?: string };
+  if (!highlight || !text.includes(highlight)) return [text, '', ''];
+  const at = text.indexOf(highlight);
+  return [text.slice(0, at), highlight, text.slice(at + highlight.length)];
+}
+
+const thinkFact = factById(t.think.factId);
+const scienceFacts = t.science.factIds.map(factById);
+const faq = t.faq.items.map(([q, a]) => [q, fill(a, { yearly: price.yearly, monthly: price.monthly })] as const);
+
+const home = new URL(localPath(lang, '/'), SITE_URL).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScreenLimit',
+    operatingSystem: 'Android',
+    applicationCategory: 'LifestyleApplication',
+    description: t.meta.description,
+    url: home,
+    inLanguage: lang,
+    offers: [
+      { '@type': 'Offer', name: t.pricing.free, price: '0', priceCurrency: 'EUR' },
+      { '@type': 'Offer', name: `${t.pricing.premium} (${t.nav.pricing})`, price: '39.99', priceCurrency: 'EUR' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compare.yes}*` : v === 'no' ? t.compare.no : t.compare.varies);
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="wrap hero" id="waitlist" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <div class="chips">
+        <span class="chip">{t.hero.chips[0]}</span>
+        <span class="chip chip--link">{t.hero.chips[1]}</span>
+      </div>
+      <h1 id="hero-title">{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <WaitlistForm lang={lang} id="hero" source="hero" />
+      <p class="muted">{t.hero.small}</p>
+    </div>
+    <div class="hero__visual" aria-hidden="false">
+      <div class="glow"></div>
+      <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
+      <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={300} tilt={4} class="hero__front" eager />
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section class="wrap section stack" aria-labelledby="recog-title">
+    <h2 id="recog-title">{t.recognition.title}</h2>
+    <p class="lead">{t.recognition.lead}</p>
+    <ul class="moments">
+      {
+        t.recognition.moments.map(([when, what]) => (
+          <li class="card moment">
+            <span class="moment__when">{when}</span>
+            <span class="moment__what">{what}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- How it works -->
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap section split">
+      <div class="stack split__text">
+        <span class="eyebrow">{t.how.eyebrow}</span>
+        <h2 id="how-title">{t.how.title}</h2>
+        <ol class="steps">
+          {
+            t.how.steps.map(([title, text], i) => (
+              <li>
+                <span class="steps__n" aria-hidden="true">{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="btn" href="#waitlist">{t.cta}</a>
+      </div>
+      <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={270} />
+    </div>
+  </section>
+
+  <!-- USP 1: the ladder of blocks -->
+  <section class="wrap section split" id="features" aria-labelledby="ladder-title">
+    <div class="stack split__text">
+      <span class="eyebrow">{t.ladder.eyebrow}</span>
+      <h2 id="ladder-title">{t.ladder.title}</h2>
+      <p class="lead">{t.ladder.lead}</p>
+      <ul class="ladder">
+        {
+          t.ladder.rungs.map(([title, text, level, firm]) => (
+            <li class="rung">
+              <span class="rung__bars" role="img" aria-label={fill(t.ladder.firmness, { n: firm })}>
+                {[0, 1, 2, 3].map((j) => (
+                  <span class:list={['rung__bar', { on: j < firm }]} style={`height: ${8 + j * 5}px`} />
+                ))}
+              </span>
+              <span class="rung__text">
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </span>
+              <span class:list={['chip', { 'chip--violet': level === 'Premium' }]}>{level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="pair">
+      <Phone lang={lang} name="blocks" alt={t.ladder.shotBlocks} width={270} tilt={-5} class="pair__a" />
+      <Phone lang={lang} name="strict" alt={t.ladder.shotStrict} width={250} tilt={5} class="pair__b" />
+    </div>
+  </section>
+
+  <!-- USP 2: Think first -->
+  <section class="wrap" id="think" aria-labelledby="think-title">
+    <div class="think">
+      <Phone lang={lang} name="think" alt={t.think.shot} width={290} tilt={-3} />
+      <div class="stack think__text">
+        <span class="eyebrow eyebrow--violet">{t.think.eyebrow}</span>
+        <h2 id="think-title">{t.think.title}</h2>
+        <p class="lead think__lead">{t.think.lead}</p>
+        <figure class="card fact">
+          <blockquote>
+            {factParts(thinkFact)[0]}<b>{factParts(thinkFact)[1]}</b>{factParts(thinkFact)[2]}
+          </blockquote>
+          <figcaption>
+            <a href={thinkFact.url} rel="noopener">{thinkFact.source}, {thinkFact.year}</a>
+            <span class="chip">{t.badge[thinkFact.badge as 'strong' | 'study' | 'early']}</span>
+          </figcaption>
+        </figure>
+        <a class="link-arrow" href={`${localPath(lang, '/science')}#ai`}>{t.think.link} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- USP 3 + 4: feed filter and honest numbers -->
+  <section class="wrap section duo" aria-label={`${t.feed.eyebrow}, ${t.numbers.eyebrow}`}>
+    <div class="stack duo__col">
+      <span class="eyebrow">{t.feed.eyebrow}</span>
+      <h2>{t.feed.title}</h2>
+      <p class="lead">{t.feed.lead}</p>
+      <Phone lang={lang} name="feed" alt={t.feed.shot} width={250} class="duo__phone" />
+    </div>
+    <div class="stack duo__col">
+      <span class="eyebrow">{t.numbers.eyebrow}</span>
+      <h2>{t.numbers.title}</h2>
+      <p class="lead">{t.numbers.lead}</p>
+      <Phone lang={lang} name="challenge" alt={t.numbers.shot} width={250} class="duo__phone" />
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="wrap" aria-label="Privacy">
+    <ul class="card trust">
+      {
+        t.trust.map(([title, text]) => (
+          <li>
+            <Check />
+            <span>
+              <strong>{title}</strong>
+              <span>{text}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Comparison -->
+  <section class="wrap section compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">{t.compare.title}</h2>
+    <div class="compare__table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">{t.compare.feature}</span></th>
+            {t.compare.columns.map((c, i) => <th scope="col" class:list={{ ours: i === 0 }}>{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.compare.rows.map(([feature, ...values]) => (
+              <tr>
+                <th scope="row">{feature}</th>
+                {values.map((v, i) => (
+                  <td class:list={{ ours: i === 0 }}>
+                    {v === 'some' ? (
+                      <span class="compare__varies">{t.compare.varies}</span>
+                    ) : (
+                      <>
+                        <Check kind={v === 'no' ? 'no' : 'yes'} />
+                        {v === 'y*' ? <span aria-hidden="true" class="compare__star">*</span> : null}
+                        <span class="visually-hidden">{cell(v)}</span>
+                      </>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="muted compare__note">{t.compare.note}</p>
+  </section>
+
+  <!-- Pricing -->
+  <section class="band" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap section pricing">
+      <span class="eyebrow">{t.pricing.eyebrow}</span>
+      <h2 id="pricing-title">{t.pricing.title}</h2>
+      <div class="plans">
+        <div class="card plan">
+          <h3>{t.pricing.free}</h3>
+          <p class="plan__sub">{t.pricing.freeSub}</p>
+          <ul>{t.pricing.freeItems.map((item) => <li><Check />{item}</li>)}</ul>
+        </div>
+        <div class="card plan plan--premium">
+          <div class="plan__head">
+            <h3>{t.pricing.premium}</h3>
+            <span class="chip">{t.pricing.trial}</span>
+          </div>
+          <p class="plan__price">
+            <span class="plan__amount">{price.yearly}</span>
+            <span>{fill(t.pricing.perYear, { perMonth: price.perMonth })}</span>
+          </p>
+          <p class="muted">{fill(t.pricing.other, { monthly: price.monthly, student: price.student })}</p>
+          <ul>{t.pricing.premiumItems.map((item) => <li><Check />{item}</li>)}</ul>
+        </div>
+      </div>
+      <div class="early">
+        <div class="stack-sm">
+          <h3>{t.pricing.earlyTitle}</h3>
+          <p>{fill(t.pricing.earlyBody, { lifetime: price.lifetime })}</p>
+        </div>
+        <a class="btn" href="#waitlist">{t.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Science -->
+  <section class="wrap section stack" aria-labelledby="science-title">
+    <span class="eyebrow">{t.science.eyebrow}</span>
+    <h2 id="science-title">{t.science.title}</h2>
+    <ul class="facts">
+      {
+        scienceFacts.map((f) => (
+          <li class="card fact">
+            <p>{factText(f).text}</p>
+            <span class="fact__meta">
+              <a href={f.url} rel="noopener">{f.source}, {f.year}</a>
+              <span class="chip">{t.badge[f.badge as 'strong' | 'study' | 'early']}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="link-arrow" href={localPath(lang, '/science')}>{t.science.link} →</a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
+    <div class="stack faq__head">
+      <span class="eyebrow">{t.faq.eyebrow}</span>
+      <h2 id="faq-title">{t.faq.title}</h2>
+    </div>
+    <div class="faq__list">
+      {
+        faq.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary>
+              <span>{q}</span>
+              <span class="faq__sign" aria-hidden="true" />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Last call -->
+  <section class="wrap" aria-label={t.cta}>
+    <div class="final">
+      <h2 id="final-title">{t.final.title}</h2>
+      <p class="lead">{t.final.lead}</p>
+      <WaitlistForm lang={lang} id="final" source="final" centered />
+    </div>
+  </section>
+
+  <div class="sticky" aria-hidden="false">
+    <span>{t.sticky}</span>
+    <a class="btn btn--small" href="#waitlist">{t.cta}</a>
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: clamp(56px, 8vw, 112px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .band {
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding-top: clamp(24px, 5vw, 64px);
+    padding-bottom: clamp(40px, 7vw, 96px);
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 640px;
+  }
+
+  .hero__visual {
+    position: relative;
+    width: 520px;
+    height: 640px;
+    flex-shrink: 0;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 40px 0 0 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.18) 60%, transparent);
+  }
+
+  .hero__visual :global(.hero__back) {
+    position: absolute;
+    left: 20px;
+    top: 90px;
+    opacity: 0.9;
+  }
+
+  .hero__visual :global(.hero__front) {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  /* Recognition */
+  .moments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .moment {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .moment__when {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--link);
+  }
+
+  .moment__what {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    line-height: 1.15;
+  }
+
+  /* Split sections: text beside phones */
+  .split {
+    display: flex;
+    align-items: center;
+    gap: 72px;
+  }
+
+  .split__text {
+    flex: 1;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin: 8px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps p {
+    color: var(--text-secondary);
+    font-size: 16px;
+  }
+
+  .steps__n {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--gradient);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+  }
+
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rung {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+  }
+
+  .rung__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+  }
+
+  .rung__bar {
+    width: 8px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .rung__bar.on {
+    background: var(--accent);
+  }
+
+  .rung__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rung__text strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+  }
+
+  .rung__text span {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .pair {
+    position: relative;
+    width: 480px;
+    height: 640px;
+    flex-shrink: 0;
+  }
+
+  .pair :global(.pair__a) {
+    position: absolute;
+    left: 0;
+    top: 30px;
+  }
+
+  .pair :global(.pair__b) {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  /* Think first */
+  .think {
+    display: flex;
+    align-items: center;
+    gap: 72px;
+    padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px);
+    border-radius: clamp(28px, 3vw, 40px);
+    background: linear-gradient(160deg, rgba(168, 85, 247, 0.22), rgba(99, 102, 241, 0.1) 50%, rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(168, 85, 247, 0.35);
+  }
+
+  .think__text {
+    flex: 1;
+  }
+
+  .eyebrow--violet {
+    color: var(--violet-text);
+  }
+
+  .think__lead {
+    color: #d6d1e8;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .fact blockquote,
+  .fact p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .fact b {
+    color: var(--violet-text);
+  }
+
+  .fact figcaption,
+  .fact__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .fact figcaption a,
+  .fact__meta a {
+    color: var(--text-muted);
+  }
+
+  /* Feed filter + honest numbers */
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  /* Both phones sit at the bottom, level, whatever the length of the text. */
+  .duo__col :global(.duo__phone) {
+    align-self: center;
+    margin-top: auto;
+  }
+
+  /* Trust */
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 28px;
+    list-style: none;
+  }
+
+  .trust li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .trust li > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .trust li span span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* Comparison */
+  .compare {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .compare__table {
+    width: 100%;
+    max-width: 960px;
+    overflow-x: auto;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  thead th {
+    padding: 16px 8px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  thead th.ours {
+    color: var(--accent);
+  }
+
+  tbody th {
+    padding: 14px 16px;
+    font-weight: 500;
+    border-top: 1px solid var(--hairline);
+  }
+
+  td {
+    padding: 14px 6px;
+    text-align: center;
+    border-top: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+
+  .ours {
+    background: rgba(52, 211, 153, 0.06);
+  }
+
+  .compare__varies,
+  .compare__star {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .compare__note {
+    max-width: 960px;
+    text-align: left;
+  }
+
+  /* Pricing */
+  .pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 960px;
+    text-align: left;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 30px;
+  }
+
+  .plan h3 {
+    font-size: 26px;
+  }
+
+  .plan__sub {
+    color: var(--text-secondary);
+  }
+
+  .plan ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .plan--premium {
+    background: linear-gradient(160deg, rgba(52, 211, 153, 0.14), rgba(255, 255, 255, 0.04) 60%);
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .plan__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .plan__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+
+  .plan__amount {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--text);
+  }
+
+  .early {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    max-width: 960px;
+    padding: 24px 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    background: rgba(125, 211, 252, 0.08);
+    text-align: left;
+  }
+
+  .early h3 {
+    font-size: 22px;
+  }
+
+  .early p {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  /* Science */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* FAQ */
+  .faq {
+    display: flex;
+    gap: 80px;
+  }
+
+  .faq__head {
+    width: 380px;
+    flex-shrink: 0;
+  }
+
+  .faq__list {
+    flex: 1;
+  }
+
+  details {
+    border-top: 1px solid var(--hairline);
+    padding: 12px 0;
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 48px;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__sign {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .faq__sign::before,
+  .faq__sign::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text-muted);
+    transition: transform 200ms ease;
+  }
+
+  .faq__sign::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .faq__sign::after {
+    transform: rotate(0deg);
+  }
+
+  details p {
+    padding: 4px 0 12px;
+    color: var(--text-secondary);
+    max-width: 44em;
+  }
+
+  /* Last call */
+  .final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: clamp(24px, 4vw, 48px);
+    padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 72px);
+    border-radius: clamp(28px, 3vw, 40px);
+    background:
+      radial-gradient(80% 120% at 0% 0%, rgba(56, 189, 248, 0.25), transparent 60%),
+      radial-gradient(70% 120% at 100% 100%, rgba(52, 211, 153, 0.2), transparent 60%),
+      var(--glass);
+    border: 1px solid var(--glass-border);
+    text-align: center;
+  }
+
+  .final h2 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Sticky call to action, phones only */
+  .sticky {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    .hero,
+    .split {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero__visual,
+    .pair {
+      align-self: center;
+      width: min(480px, 88vw);
+      height: min(640px, 118vw);
+    }
+
+    .hero__visual :global(.hero__front) {
+      width: min(300px, 55vw);
+    }
+
+    .hero__visual :global(.hero__back) {
+      width: min(250px, 46vw);
+      left: 0;
+    }
+
+    .pair :global(.pair__a) {
+      width: min(270px, 50vw);
+    }
+
+    .pair :global(.pair__b) {
+      width: min(250px, 46vw);
+    }
+
+    .split > :global(.phone) {
+      align-self: center;
+    }
+
+    .think {
+      flex-direction: column-reverse;
+      gap: 40px;
+    }
+
+    .faq {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .faq__head {
+      width: auto;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .moments,
+    .steps,
+    .facts,
+    .plans,
+    .duo {
+      grid-template-columns: 1fr;
+    }
+
+    .trust {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .early {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    tbody th {
+      font-size: 14px;
+      padding: 12px 10px;
+    }
+
+    thead th {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .trust {
+      grid-template-columns: 1fr;
+    }
+
+    summary {
+      font-size: 17px;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(7, 10, 18, 0.94);
+      border-top: 1px solid var(--hairline);
+      transition: transform 220ms ease;
+    }
+
+    .sticky span {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sticky.is-hidden {
+      transform: translateY(110%);
+    }
+
+    :global(body) {
+      padding-bottom: 72px;
+    }
+  }
+</style>
+
+<script>
+  // The sticky button hides while a waitlist form is on screen: it would only
+  // cover the form it points to.
+  const sticky = document.querySelector<HTMLElement>('.sticky');
+  const forms = document.querySelectorAll('form.waitlist');
+  if (sticky && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      sticky.classList.toggle('is-hidden', visible.size > 0);
+    });
+    forms.forEach((f) => observer.observe(f));
+  }
+</script>

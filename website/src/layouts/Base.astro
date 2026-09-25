@@ -1,145 +1,96 @@
 ---
 /**
- * The shared shell. No trackers, no third-party requests, no cookies
- * (SPEC.md §12) — which is also why there is no cookie banner to dismiss.
+ * The shared shell: head (SEO, languages, social cards), header and footer.
+ *
+ * No cookies and no third-party requests, apart from one optional script:
+ * Cloudflare Web Analytics, which is cookieless and collects no personal data
+ * (docs/DECISIONS.md, 2026-09-24). It loads only when PUBLIC_CF_ANALYTICS_TOKEN
+ * is set, or when Cloudflare injects it itself (Pages → Web Analytics). The
+ * app itself never has analytics.
  */
-import Figure8Mark from '../components/Figure8Mark.astro';
 import '../styles/theme.css';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+import { SITE_URL, TEXT, otherPath, type Lang } from '../i18n/site';
 
 interface Props {
+  lang: Lang;
   title: string;
   description: string;
+  /** Pages that should not be in search results (thank-you pages, 404). */
+  noindex?: boolean;
+  /** Structured data for search engines (schema.org), one or more objects. */
+  jsonLd?: object | object[];
 }
 
-const { title, description } = Astro.props;
-
-const NAV = [
-  { href: '/science', label: 'The science' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/#download', label: 'Download' },
-];
-
-const FOOTER = [
-  { href: '/privacy', label: 'Privacy policy' },
-  { href: '/terms', label: 'Terms' },
-  { href: '/science', label: 'Sources' },
-  { href: '/delete-account', label: 'Delete your account' },
-  { href: '/contact', label: 'Contact' },
-];
+const { lang, title, description, noindex = false, jsonLd } = Astro.props;
+const t = TEXT[lang];
+const path = Astro.url.pathname;
+const other = otherPath(path);
+const canonical = new URL(path, SITE_URL).href;
+const alternate = new URL(other.path, SITE_URL).href;
+const enUrl = lang === 'en' ? canonical : alternate;
+const nlUrl = lang === 'nl' ? canonical : alternate;
+const ogImage = new URL(`/og-${lang}.png`, SITE_URL).href;
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN as string | undefined;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="nl" href={nlUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ScreenLimit" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#F6EEF4" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'nl' ? 'en_GB' : 'nl_NL'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#070A12" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    {
+      analyticsToken ? (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      ) : null
+    }
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="header">
-      <div class="wrap header__inner">
-        <a class="header__brand" href="/">
-          <Figure8Mark size={28} id="nav" />
-          <span>PauseLoop8</span>
-        </a>
-        <nav aria-label="Main">
-          <ul class="header__nav">
-            {NAV.map((item) => (
-              <li><a href={item.href}>{item.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-
-    <footer class="footer">
-      <div class="wrap">
-        <p class="muted">
-          PauseLoop8 — use your phone, don&apos;t let it use you. 18+. Not a medical device, and no
-          medical claims.
-        </p>
-        <ul class="footer__nav">
-          {FOOTER.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-        <p class="muted">
-          This site is static, hosted in the EU, and sets no cookies. There is no analytics on it —
-          which is why there is nothing here for you to consent to.
-        </p>
-      </div>
-    </footer>
+    <Footer lang={lang} />
   </body>
 </html>
 
 <style>
-  .header {
-    padding: calc(var(--space) * 2) 0;
-  }
-
-  .header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: calc(var(--space) * 2);
-    flex-wrap: wrap;
-  }
-
-  .header__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space);
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .header__nav,
-  .footer__nav {
-    display: flex;
-    gap: calc(var(--space) * 2);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-  }
-
-  .header__nav a,
-  .footer__nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 14px;
-  }
-
-  .header__nav a:hover,
-  .footer__nav a:hover {
-    color: var(--violet);
-    text-decoration: underline;
-  }
-
-  .footer {
-    border-top: 1px solid var(--hairline);
-    padding: calc(var(--space) * 5) 0 calc(var(--space) * 8);
-    margin-top: calc(var(--space) * 6);
-  }
-
-  .footer__nav {
-    margin: calc(var(--space) * 2) 0;
+  main:focus {
+    outline: none;
   }
 </style>

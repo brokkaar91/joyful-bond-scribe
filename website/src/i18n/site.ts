@@ -1,0 +1,467 @@
+/**
+ * Every text on the site, in English and Dutch. English lives at /, Dutch at
+ * /nl/. Words in [BRACKETS] are placeholders Geoff fills in before launch
+ * (see website/README.md, "Before launch").
+ */
+export type Lang = 'en' | 'nl';
+
+export const LANGS: Lang[] = ['en', 'nl'];
+
+export const SITE_URL = 'https://getscreenlimit.com';
+
+/** A path on the site in the given language: '/privacy' → '/nl/privacy'. */
+export function localPath(lang: Lang, path: string): string {
+  if (lang === 'en') return path;
+  return path === '/' ? '/nl/' : `/nl${path}`;
+}
+
+/** The same page in the other language, for the language switch and hreflang. */
+export function otherPath(pathname: string): { lang: Lang; path: string } {
+  if (pathname === '/nl' || pathname === '/nl/') return { lang: 'en', path: '/' };
+  if (pathname.startsWith('/nl/')) return { lang: 'en', path: pathname.slice(3) };
+  return { lang: 'nl', path: pathname === '/' ? '/nl/' : `/nl${pathname}` };
+}
+
+export const PRICES = {
+  en: { yearly: '€39.99', perMonth: '€3.33', monthly: '€6.99', student: '€19.99', lifetime: '€89.99' },
+  nl: { yearly: '€39,99', perMonth: '€3,33', monthly: '€6,99', student: '€19,99', lifetime: '€89,99' },
+} as const;
+
+type Pair = readonly [string, string];
+
+const en = {
+  meta: {
+    title: 'ScreenLimit — Take back your attention',
+    description:
+      'ScreenLimit puts a short pause between the impulse and the app. Block apps and websites, hide Reels and Shorts, and think before you ask AI. Android, coming soon.',
+    ogAlt: 'ScreenLimit: take back your attention.',
+  },
+  skip: 'Skip to content',
+  nav: {
+    how: 'How it works',
+    features: 'Features',
+    think: 'Think first',
+    science: 'Science',
+    pricing: 'Pricing',
+    faq: 'FAQ',
+    menu: 'Menu',
+    home: 'ScreenLimit home',
+    language: 'Nederlands',
+    languageLabel: 'Deze website in het Nederlands',
+  },
+  cta: 'Join the waitlist',
+  form: {
+    email: 'Email address',
+    placeholder: 'you@email.com',
+    phone: 'My phone:',
+    android: 'Android',
+    iphone: 'iPhone',
+    beta: 'I’d like to test the beta before launch (Android)',
+    consent:
+      'We email you when ScreenLimit launches: one confirmation email first, no spam, unsubscribe anytime.',
+    privacy: 'Privacy',
+    sending: 'One moment…',
+    invalid: 'That doesn’t look like an email address.',
+    error: 'Something went wrong on our side. Please try again in a minute.',
+    successTitle: 'Almost there — check your inbox.',
+    successBody: 'Tap the link in the email we just sent to confirm your place on the waitlist.',
+    testMode: 'Test mode: the waitlist is not connected yet, so nothing was saved.',
+  },
+  hero: {
+    chips: ['Android · coming soon', 'Early birds: lifetime at launch price'] as Pair,
+    title: 'Take back your attention.',
+    lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
+    small: 'Free to start · No account needed · Your data stays on your phone',
+    shotPause: 'The ScreenLimit pause screen: Instagram can wait a moment.',
+    shotThink: 'Think first: can you do this without AI?',
+  },
+  recognition: {
+    title: 'You open it before you’ve decided to.',
+    lead: 'Not because you lack willpower. Most phone use is habit: the hand is faster than the thought. ScreenLimit gives the thought a moment to catch up.',
+    moments: [
+      ['23:47, in bed', 'One more video turns into forty minutes.'],
+      ['Studying', 'You meant to check one message.'],
+      ['The AI reflex', 'You ask before you’ve even thought.'],
+    ] as Pair[],
+  },
+  how: {
+    eyebrow: 'How it works',
+    title: 'A moment between impulse and action.',
+    steps: [
+      ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
+      ['Open them as usual', 'ScreenLimit notices and steps in with a short pause.'],
+      ['You choose', 'Close it, or continue for 5, 10 or 15 minutes. No lectures.'],
+    ] as Pair[],
+  },
+  ladder: {
+    eyebrow: 'Block your way',
+    title: 'As gentle, or as firm, as you need.',
+    lead: 'Start with a pause. Add blocks for the hours that matter. When you really mean it, switch on Strict mode. You decide how far it goes.',
+    firmness: 'Firmness {n} of 4',
+    rungs: [
+      ['Pause', 'A short pause before the app opens. Close it, or continue for 5, 10 or 15 minutes.', 'Free', 1],
+      ['Focus now', 'One tap and your apps rest for a while. You can stop early.', 'Free up to 25 min', 2],
+      ['Scheduled blocks', 'Bedtime, study, deep work: blocks that start on their own.', '1 free', 3],
+      ['Strict mode', 'A block you can’t stop halfway. One emergency unlock a day.', 'Premium', 4],
+      ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
+    ] as (readonly [string, string, string, number])[],
+    shotBlocks: 'Your blocks in ScreenLimit: bedtime and deep work.',
+    shotStrict: 'Strict mode: not now, you decided that.',
+  },
+  think: {
+    eyebrow: 'Only in ScreenLimit · Think first',
+    title: 'Can you do this without AI?',
+    lead: 'When you open ChatGPT, Gemini or Claude, ScreenLimit asks one question first. Try it yourself for two minutes, or write down your first idea before you ask. AI stays useful; your own thinking stays sharp.',
+    factId: 'pnas-2025-maths-drop',
+    link: 'How Think first works',
+    shot: 'Think first in ScreenLimit, before ChatGPT opens.',
+  },
+  feed: {
+    eyebrow: 'Feed filter',
+    title: 'Keep the app. Lose the feed.',
+    lead: 'Hide Reels, Explore, Shorts and For You. Messages, search and profiles stay, so you can still reply to your friends.',
+    shot: 'Feed filter settings: Reels and Shorts hidden.',
+  },
+  numbers: {
+    eyebrow: 'Honest numbers',
+    title: 'See the time you really win back.',
+    lead: 'Measured by Android itself, never guessed, and compared with your week before ScreenLimit. Start with a 7-day challenge and see where you land.',
+    shot: 'The 7-day challenge: time won back so far.',
+  },
+  trust: [
+    ['No account needed', 'Install, choose your apps, done.'],
+    ['Stays on your phone', 'Your usage is never uploaded.'],
+    ['No ads, no trackers', 'Not in the app. Not on this site.'],
+    ['Uninstall anytime', 'Your phone stays yours.'],
+  ] as Pair[],
+  compare: {
+    title: 'How ScreenLimit compares',
+    columns: ['ScreenLimit', 'Digital Wellbeing', 'Typical blockers'] as readonly string[],
+    feature: 'Feature',
+    yes: 'Yes',
+    no: 'No',
+    varies: 'Varies',
+    rows: [
+      ['A pause before an app opens', 'y', 'y*', 'some'],
+      ['Choose gentle or strict', 'y', 'no', 'some'],
+      ['Think first for AI apps', 'y', 'no', 'no'],
+      ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
+      ['Block websites', 'y', 'no', 'y'],
+      ['Time back against your own week before', 'y', 'no', 'some'],
+      ['No account needed', 'y', 'y', 'some'],
+    ] as (readonly [string, string, string, string])[],
+    note: '* Android’s built-in pause arrived in 2026. Features of other apps differ; checked on [CHECK DATE]. We only name apps where we can show the source.',
+  },
+  pricing: {
+    eyebrow: 'Pricing',
+    title: 'Free to start. Premium when you want more.',
+    free: 'Free',
+    freeSub: 'For good. No card needed.',
+    freeItems: [
+      'Pauses before 3 apps',
+      'Think first for every AI app',
+      'Your daily limit',
+      '1 scheduled block',
+      'Focus up to 25 minutes',
+    ],
+    premium: 'Premium',
+    trial: '7 days free',
+    perYear: 'a year · {perMonth} a month',
+    other: 'Or {monthly} a month · Students {student} a year',
+    premiumItems: [
+      'Every app, every block',
+      'Strict mode',
+      'Feed filter',
+      'Websites and AI sites',
+      'Weekly report and all your time back',
+    ],
+    earlyTitle: 'Early bird: lifetime at the launch price',
+    earlyBody:
+      'Join the waitlist and get ScreenLimit Premium for life for {lifetime}, once. Offer ends [LIFETIME OFFER ENDS].',
+  },
+  science: {
+    eyebrow: 'Science',
+    title: 'Built on research, not on guilt.',
+    factIds: ['pnas-nexus-2025-attention', 'aer-2022-habit', 'aer-2022-own-limits'],
+    link: 'Every fact with its source',
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Questions, honestly answered.',
+    items: [
+      [
+        'Can I still open my apps?',
+        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then, one emergency unlock a day stays.',
+      ],
+      [
+        'Why does it need Accessibility access? Does it read my messages?',
+        'It only needs to know which app is opening, so it can step in. It never reads your messages or what you type. Feed filter and website blocking look only at which screen or address is open.',
+      ],
+      [
+        'Does my data leave my phone?',
+        'No. There is no account and your usage stays on your phone. Payments go through Google Play.',
+      ],
+      [
+        'What’s free, and what does Premium cost?',
+        'Pauses, Think first, your daily limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+      ],
+      [
+        'Is there an iPhone version?',
+        'Android comes first. Choose iPhone on the waitlist and we’ll tell you when it’s ready.',
+      ],
+      ['Who is it for?', 'Adults 18+ who want a calmer relationship with their phone. It is not a medical app.'],
+    ] as Pair[],
+  },
+  final: {
+    title: 'Take back your attention.',
+    lead: 'Join the waitlist. Early birds get lifetime at the launch price.',
+  },
+  sticky: 'Free to start · Android',
+  footer: {
+    links: {
+      privacy: 'Privacy',
+      terms: 'Terms',
+      contact: 'Contact',
+      deleteAccount: 'Delete your data',
+    },
+    legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Not a medical device · No trackers, no ads',
+  },
+  waitlist: {
+    checkTitle: 'Check your inbox',
+    checkBody:
+      'We sent you an email. Tap the link in it to confirm your place on the waitlist. Nothing arrived? Look in your spam folder, or try again.',
+    confirmedTitle: 'You’re on the list.',
+    confirmedBody:
+      'Thank you. We’ll email you when ScreenLimit is ready for your phone, and early birds hear first. Until then: nothing else, promise.',
+    back: 'Back to the homepage',
+  },
+  notFound: {
+    title: 'This page took a pause.',
+    body: 'It doesn’t exist, or it moved.',
+    back: 'Back to the homepage',
+  },
+  badge: { strong: 'Strong · randomised trial', study: 'Study · association', early: 'Early · small study' },
+};
+
+export type SiteText = typeof en;
+
+const nl: SiteText = {
+  meta: {
+    title: 'ScreenLimit — Neem je aandacht terug',
+    description:
+      'ScreenLimit zet een korte pauze tussen de impuls en de app. Blokkeer apps en websites, verberg Reels en Shorts, en denk na voordat je het AI vraagt. Binnenkort voor Android.',
+    ogAlt: 'ScreenLimit: neem je aandacht terug.',
+  },
+  skip: 'Naar de inhoud',
+  nav: {
+    how: 'Zo werkt het',
+    features: 'Functies',
+    think: 'Think first',
+    science: 'Wetenschap',
+    pricing: 'Prijzen',
+    faq: 'Vragen',
+    menu: 'Menu',
+    home: 'ScreenLimit, naar de homepage',
+    language: 'English',
+    languageLabel: 'This website in English',
+  },
+  cta: 'Zet me op de wachtlijst',
+  form: {
+    email: 'E-mailadres',
+    placeholder: 'jij@email.nl',
+    phone: 'Mijn telefoon:',
+    android: 'Android',
+    iphone: 'iPhone',
+    beta: 'Ik wil de bèta testen vóór de lancering (Android)',
+    consent:
+      'We mailen je als ScreenLimit uitkomt: eerst één bevestigingsmail, geen spam, altijd af te melden.',
+    privacy: 'Privacy',
+    sending: 'Even geduld…',
+    invalid: 'Dat lijkt geen e-mailadres.',
+    error: 'Er ging aan onze kant iets mis. Probeer het over een minuutje opnieuw.',
+    successTitle: 'Bijna klaar — kijk in je inbox.',
+    successBody: 'Tik op de link in de mail die we net stuurden om je plek op de wachtlijst te bevestigen.',
+    testMode: 'Testmodus: de wachtlijst is nog niet gekoppeld, er is niets opgeslagen.',
+  },
+  hero: {
+    chips: ['Android · binnenkort', 'Early birds: levenslang voor de lanceerprijs'],
+    title: 'Neem je aandacht terug.',
+    lead: 'ScreenLimit zet een korte pauze tussen de impuls en de app, zodat jij kiest wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
+    small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
+    shotPause: 'Het pauzescherm van ScreenLimit: Instagram kan even wachten.',
+    shotThink: 'Think first: kun je dit zonder AI?',
+  },
+  recognition: {
+    title: 'Je opent hem voordat je het besloten hebt.',
+    lead: 'Niet omdat je geen wilskracht hebt. Het meeste telefoongebruik is gewoonte: je hand is sneller dan je gedachte. ScreenLimit geeft je gedachte even de tijd om bij te komen.',
+    moments: [
+      ['23:47, in bed', 'Nog één video wordt veertig minuten.'],
+      ['Tijdens het studeren', 'Je wilde alleen één bericht checken.'],
+      ['De AI-reflex', 'Je vraagt het al voordat je zelf hebt nagedacht.'],
+    ],
+  },
+  how: {
+    eyebrow: 'Zo werkt het',
+    title: 'Een moment tussen impuls en actie.',
+    steps: [
+      ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
+      ['Open ze zoals altijd', 'ScreenLimit merkt het en grijpt in met een korte pauze.'],
+      ['Jij kiest', 'Sluit hem, of ga door voor 5, 10 of 15 minuten. Zonder preek.'],
+    ],
+  },
+  ladder: {
+    eyebrow: 'Blokkeer op jouw manier',
+    title: 'Zo zacht, of zo streng, als je nodig hebt.',
+    lead: 'Begin met een pauze. Voeg blokken toe voor de uren die ertoe doen. Meen je het echt, zet dan de strikte modus aan. Jij bepaalt hoe ver het gaat.',
+    firmness: 'Strengheid {n} van 4',
+    rungs: [
+      ['Pauze', 'Een korte pauze voordat de app opent. Sluit hem, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
+      ['Nu focussen', 'Eén tik en je apps rusten even. Je kunt eerder stoppen.', 'Gratis tot 25 min', 2],
+      ['Geplande blokken', 'Bedtijd, studeren, diep werk: blokken die vanzelf beginnen.', '1 gratis', 3],
+      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Eén noodontgrendeling per dag.', 'Premium', 4],
+      ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
+    ],
+    shotBlocks: 'Je blokken in ScreenLimit: bedtijd en diep werk.',
+    shotStrict: 'Strikte modus: nu even niet, dat heb je zelf besloten.',
+  },
+  think: {
+    eyebrow: 'Alleen in ScreenLimit · Think first',
+    title: 'Kun je dit zonder AI?',
+    lead: 'Als je ChatGPT, Gemini of Claude opent, stelt ScreenLimit eerst één vraag. Probeer het twee minuten zelf, of schrijf je eerste idee op voordat je het vraagt. AI blijft handig; je eigen denken blijft scherp.',
+    factId: 'pnas-2025-maths-drop',
+    link: 'Zo werkt Think first',
+    shot: 'Think first in ScreenLimit, voordat ChatGPT opent.',
+  },
+  feed: {
+    eyebrow: 'Feed filter',
+    title: 'Houd de app. Verlies de feed.',
+    lead: 'Verberg Reels, Verkennen, Shorts en Voor jou. Berichten, zoeken en profielen blijven, dus je kunt je vrienden gewoon terugschrijven.',
+    shot: 'Instellingen van Feed filter: Reels en Shorts verborgen.',
+  },
+  numbers: {
+    eyebrow: 'Eerlijke cijfers',
+    title: 'Zie hoeveel tijd je echt terugwint.',
+    lead: 'Gemeten door Android zelf, nooit geschat, en vergeleken met je week vóór ScreenLimit. Begin met een 7-dagenchallenge en kijk waar je uitkomt.',
+    shot: 'De 7-dagenchallenge: tot nu toe teruggewonnen tijd.',
+  },
+  trust: [
+    ['Geen account nodig', 'Installeren, apps kiezen, klaar.'],
+    ['Blijft op je telefoon', 'Je gebruik wordt nooit geüpload.'],
+    ['Geen advertenties, geen trackers', 'Niet in de app. Niet op deze site.'],
+    ['Altijd te verwijderen', 'Je telefoon blijft van jou.'],
+  ],
+  compare: {
+    title: 'ScreenLimit vergeleken',
+    columns: ['ScreenLimit', 'Digital Wellbeing', 'Gewone blockers'],
+    feature: 'Functie',
+    yes: 'Ja',
+    no: 'Nee',
+    varies: 'Wisselend',
+    rows: [
+      ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
+      ['Kies zacht of streng', 'y', 'no', 'some'],
+      ['Think first bij AI-apps', 'y', 'no', 'no'],
+      ['Reels en Shorts verbergen, de app houden', 'y', 'no', 'some'],
+      ['Websites blokkeren', 'y', 'no', 'y'],
+      ['Tijd terug tegenover je eigen week ervoor', 'y', 'no', 'some'],
+      ['Geen account nodig', 'y', 'y', 'some'],
+    ],
+    note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
+  },
+  pricing: {
+    eyebrow: 'Prijzen',
+    title: 'Gratis beginnen. Premium als je meer wilt.',
+    free: 'Gratis',
+    freeSub: 'Voor altijd. Geen betaalkaart nodig.',
+    freeItems: [
+      'Pauzes vóór 3 apps',
+      'Think first bij elke AI-app',
+      'Je daglimiet',
+      '1 gepland blok',
+      'Focus tot 25 minuten',
+    ],
+    premium: 'Premium',
+    trial: '7 dagen gratis',
+    perYear: 'per jaar · {perMonth} per maand',
+    other: 'Of {monthly} per maand · Studenten {student} per jaar',
+    premiumItems: [
+      'Elke app, elk blok',
+      'Strikte modus',
+      'Feed filter',
+      'Websites en AI-sites',
+      'Weekrapport en al je teruggewonnen tijd',
+    ],
+    earlyTitle: 'Early bird: levenslang voor de lanceerprijs',
+    earlyBody:
+      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, eenmalig. Aanbod loopt tot [LIFETIME OFFER ENDS].',
+  },
+  science: {
+    eyebrow: 'Wetenschap',
+    title: 'Gebouwd op onderzoek, niet op schuldgevoel.',
+    factIds: ['pnas-nexus-2025-attention', 'aer-2022-habit', 'aer-2022-own-limits'],
+    link: 'Elk feit met de bron erbij',
+  },
+  faq: {
+    eyebrow: 'Vragen',
+    title: 'Eerlijke antwoorden.',
+    items: [
+      [
+        'Kan ik mijn apps nog openen?',
+        'Altijd. Een pauze vraagt, ze verbiedt niets. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan blijft er één noodontgrendeling per dag.',
+      ],
+      [
+        'Waarom is toegang tot Toegankelijkheid nodig? Leest het mijn berichten?',
+        'Het moet alleen weten welke app opent, zodat het kan ingrijpen. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of adres open is.',
+      ],
+      [
+        'Verlaten mijn gegevens mijn telefoon?',
+        'Nee. Er is geen account en je gebruik blijft op je telefoon. Betalen gaat via Google Play.',
+      ],
+      [
+        'Wat is gratis, en wat kost Premium?',
+        'Pauzes, Think first, je daglimiet, 3 apps en 1 blok zijn voor altijd gratis. Premium kost {yearly} per jaar met 7 dagen gratis, of {monthly} per maand.',
+      ],
+      [
+        'Komt er een iPhone-versie?',
+        'Android komt eerst. Kies iPhone op de wachtlijst en we laten je weten wanneer hij er is.',
+      ],
+      ['Voor wie is het?', 'Volwassenen van 18+ die rustiger met hun telefoon willen omgaan. Het is geen medische app.'],
+    ],
+  },
+  final: {
+    title: 'Neem je aandacht terug.',
+    lead: 'Zet je op de wachtlijst. Early birds krijgen levenslang voor de lanceerprijs.',
+  },
+  sticky: 'Gratis beginnen · Android',
+  footer: {
+    links: {
+      privacy: 'Privacy',
+      terms: 'Voorwaarden',
+      contact: 'Contact',
+      deleteAccount: 'Je gegevens verwijderen',
+    },
+    legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Geen medisch hulpmiddel · Geen trackers, geen advertenties',
+  },
+  waitlist: {
+    checkTitle: 'Kijk in je inbox',
+    checkBody:
+      'We hebben je een mail gestuurd. Tik op de link erin om je plek op de wachtlijst te bevestigen. Niets ontvangen? Kijk in je spammap, of probeer het opnieuw.',
+    confirmedTitle: 'Je staat op de lijst.',
+    confirmedBody:
+      'Dankjewel. We mailen je zodra ScreenLimit klaar is voor jouw telefoon, en early birds horen het als eerste. Tot die tijd: verder niets, beloofd.',
+    back: 'Terug naar de homepage',
+  },
+  notFound: {
+    title: 'Deze pagina neemt even pauze.',
+    body: 'Hij bestaat niet, of hij is verhuisd.',
+    back: 'Terug naar de homepage',
+  },
+  badge: { strong: 'Sterk · gerandomiseerd onderzoek', study: 'Onderzoek · verband', early: 'Vroeg · klein onderzoek' },
+};
+
+export const TEXT: Record<Lang, SiteText> = { en, nl };
+
+/** Fills {name} placeholders. */
+export function fill(text: string, vars: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key]) : whole));
+}
