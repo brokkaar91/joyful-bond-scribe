@@ -17,7 +17,7 @@ Gebouwd met Astro, statisch, gehost op **Cloudflare Pages**. De wachtlijst loopt
 | Privacy, voorwaarden, contact, verwijderen | `src/components/site/*Page.astro` |
 | Wetenschapspagina | `src/components/site/SciencePage.astro`, data uit de app (`src/data/facts.json`) |
 | App-screenshots (EN + NL) | `src/assets/screens/{en,nl}/` |
-| Wachtlijst-server (Cloudflare Function) | `functions/api/waitlist.js` |
+| Wachtlijst-server | `functions/api/waitlist.js` (via `worker/index.js`) |
 | Uitnodigingen tellen | `functions/api/referral.js`, `server/referral.js` |
 | Gratis 7-dagenplan (teksten) | `src/i18n/plan.ts` |
 | Beveiligingsheaders | `public/_headers` |
@@ -34,22 +34,19 @@ npm test           # test de wachtlijst en de uitnodigingen
 npm run check      # typecontrole
 ```
 
-## Live zetten op Cloudflare Pages (eenmalig, ±15 minuten)
+## Live zetten (Cloudflare Worker "joyful-bond-scribe")
 
-1. Maak een gratis account op [dash.cloudflare.com](https://dash.cloudflare.com).
-2. **Workers & Pages → Create → Pages → Connect to Git** en kies de GitHub-repo
-   `joyful-bond-scribe`.
-3. Instellingen van de build:
-   - **Production branch:** de branch waar de site op staat (nu `claude/app-build-k3dje8`,
-     later `main`)
-   - **Framework preset:** Astro
-   - **Root directory:** `website`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Klik **Save and Deploy**. Na een paar minuten staat de site op een `*.pages.dev`-adres.
-5. **Custom domains → Set up a domain →** `getscreenlimit.com` (en ook `www.getscreenlimit.com`).
-   Staat het domein bij een andere registrar, dan laat Cloudflare zien welke DNS-regels je
-   daar moet zetten. Het makkelijkst is het domein zelf naar Cloudflare te verhuizen.
+De site draait als Cloudflare **Worker** met de naam `joyful-bond-scribe`, die
+**getscreenlimit.com** vasthoudt. Cloudflare bouwt hem automatisch (**Workers Builds**)
+bij elke push naar `main`:
+
+- `wrangler.jsonc` beschrijft de Worker: de statische site uit `dist/`, plus
+  `worker/index.js` voor de twee formulieren (`/api/waitlist`, `/api/referral`).
+- De naam in `wrangler.jsonc` moet `joyful-bond-scribe` blijven, anders bouwt Cloudflare
+  een andere Worker dan die aan het domein hangt.
+- Zelf live zetten vanaf je computer kan ook: `cd website && npm run deploy`
+  (vraagt eenmalig om in te loggen bij Cloudflare).
+- Lokaal testen zoals op Cloudflare: `npm run build && npx wrangler dev`.
 
 Zonder Brevo-sleutel draait de wachtlijst in **testmodus**: het formulier zegt dan
 "Testmodus: er is niets opgeslagen". Zo kun je alles eerst rustig bekijken.
@@ -67,13 +64,12 @@ Zonder Brevo-sleutel draait de wachtlijst in **testmodus**: het formulier zegt d
    twee: één Engelse en één Nederlandse. De bevestigingsknop moet de link `{{ doubleoptin }}`
    gebruiken (dat vult Brevo zelf in). Noteer van allebei het **template-id**.
 5. **SMTP & API → API keys → Generate a new API key.** Kopieer de sleutel (je ziet hem maar één keer).
-6. Terug in Cloudflare: **het Pages-project → Settings → Variables and Secrets → Add**, voor
-   **Production**:
+6. Terug in Cloudflare: **Workers & Pages → joyful-bond-scribe → Settings → Variables and Secrets → Add**:
    - `BREVO_API_KEY` = de sleutel (kies **Encrypt / Secret**)
    - `BREVO_LIST_ID` = het lijst-id
    - `BREVO_TEMPLATE_EN` = het Engelse template-id
    - `BREVO_TEMPLATE_NL` = het Nederlandse template-id
-7. **Deployments → Retry deployment** zodat de nieuwe instellingen meedoen.
+7. Klaar: een geheim werkt direct, zonder nieuwe build.
 8. Test: vul je eigen adres in, klik de link in de mail, en je komt uit op
    `/waitlist/confirmed`. In Brevo staat je adres dan in de lijst.
 
@@ -106,10 +102,9 @@ die link aan en bevestigt die vriend de aanmelding, dan telt dat mee. Zo aanzett
    - `REF_LINK` (Text) — de eigen uitnodigingslink (kun je in mails gebruiken als `{{ contact.REF_LINK }}`)
    - `REFERRALS` (Number) — hoeveel bevestigde vrienden
    - `REF_CREDITED` (Boolean) — intern: of deze persoon al is meegeteld
-2. Cloudflare → het Pages-project → **Settings → Variables and Secrets → Add**:
+2. Cloudflare → **Workers & Pages → joyful-bond-scribe → Settings → Variables and Secrets → Add**:
    `REFERRAL_SECRET` = een lange willekeurige tekst (kies **Encrypt / Secret**). Verander deze
    nooit meer: oude links werken dan niet meer.
-3. **Retry deployment.**
 
 Zonder `REFERRAL_SECRET` werkt alles gewoon, alleen zonder uitnodigingslinks.
 
@@ -141,8 +136,8 @@ Zo bevestigt iemand zelf, en staat de toestemming netjes in Brevo.
 
 ## Bezoekers tellen (Cloudflare Web Analytics)
 
-In Cloudflare: **het Pages-project → Metrics → Web Analytics → Enable**. Klaar: Cloudflare voegt
-het script zelf toe. Er komen geen cookies bij en er is geen banner nodig. (Wil je het liever via
+In Cloudflare: **Analytics & Logs → Web Analytics → Add a site → getscreenlimit.com** en kies de
+automatische installatie (het domein loopt al via Cloudflare). Klaar: Cloudflare voegt het script zelf toe. Er komen geen cookies bij en er is geen banner nodig. (Wil je het liever via
 de code: zet een omgevingsvariabele `PUBLIC_CF_ANALYTICS_TOKEN` met het token uit Web Analytics.)
 
 ## Vóór de lancering invullen
