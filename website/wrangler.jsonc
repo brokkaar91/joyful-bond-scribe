@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pauseloop8",
+  "name": "joyful-bond-scribe",
   "compatibility_date": "2026-09-25",
   "assets": {
     "directory": "dist"
