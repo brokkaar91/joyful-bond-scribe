@@ -9,6 +9,7 @@ import {
   PrimaryButton,
   ProgressRing,
   ScreenBackground,
+  TAB_BAR_HEIGHT,
 } from '@/components';
 import { getDb } from '@/db';
 import { getSetting, loadLabArms, setSetting } from '@/db/repositories';
@@ -17,6 +18,7 @@ import { lastDays } from '@/lib/day';
 import { pathState, PHASE_META, PHASE_ORDER, type PathState } from '@/lib/path';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** A3 — Your path: training wheels that come off as the user gets there. */
 export default function Path() {
@@ -62,7 +64,9 @@ export default function Path() {
         const best = bestArm(arms);
         if (armTrials(best) >= 10) {
           setLabLine(
-            `The ${LAB_ARM_META[best.id].label.toLowerCase()} works best for you. It is now your default.`,
+            tr('The {arm} works best for you. It is now your default.', {
+              arm: LAB_ARM_META[best.id].label.toLowerCase(),
+            }),
           );
         }
       }
@@ -75,12 +79,12 @@ export default function Path() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + 96 },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <Text style={[t.title, { color: c.textPrimary }]}>Your path</Text>
+        <Text style={[t.title, { color: c.textPrimary }]}>{tr('Your path')}</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          PauseLoop8 gets lighter as you do it on your own.
+          {tr('ScreenLimit gets lighter as you do it on your own.')}
         </Text>
 
         {state ? (
@@ -97,7 +101,7 @@ export default function Path() {
               {PHASE_META[state.phase].description}
             </Text>
             {state.relapse ? (
-              <Chip label="Support is back for a while — that is fine" tone="tint" />
+              <Chip label={tr('Support is back for a while — that is fine')} tone="tint" />
             ) : null}
           </GlassCard>
         ) : null}
@@ -115,7 +119,7 @@ export default function Path() {
                     styles.dot,
                     {
                       backgroundColor: current
-                        ? c.accentViolet
+                        ? c.accent
                         : passed
                           ? c.gradientFrom
                           : c.track,
@@ -129,8 +133,7 @@ export default function Path() {
                       { color: current ? c.textPrimary : c.textSecondary },
                     ]}
                   >
-                    {PHASE_META[phase].label}
-                    {current ? ' · now' : ''}
+                    {current ? tr('{phase} · now', { phase: PHASE_META[phase].label }) : PHASE_META[phase].label}
                   </Text>
                   <Text style={[t.caption, { color: c.textMuted }]}>
                     {PHASE_META[phase].description}
@@ -143,7 +146,7 @@ export default function Path() {
 
         {labLine ? (
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>What the lab learned</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('What the lab learned')}</Text>
             <Text style={[t.body, { color: c.textPrimary }]}>{labLine}</Text>
           </GlassCard>
         ) : null}
@@ -151,19 +154,19 @@ export default function Path() {
         {state?.phase === 'lighter' && offerAccepted === null ? (
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>
-              You&apos;re doing it on your own more often.
+              {tr("You're doing it on your own more often.")}
             </Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              Shall we make your pauses lighter? You can always turn this back.
+              {tr('Shall we make your pauses lighter? You can always turn this back.')}
             </Text>
             <PrimaryButton
-              label="Yes, let's try"
+              label={tr("Yes, let's try")}
               onPress={() => {
                 void settings.setFirmness('scroll', 'gentle');
                 setOfferAccepted(true);
               }}
             />
-            <GlassButton label="Not yet" onPress={() => setOfferAccepted(false)} />
+            <GlassButton label={tr('Not yet')} onPress={() => setOfferAccepted(false)} />
           </GlassCard>
         ) : null}
       </ScrollView>

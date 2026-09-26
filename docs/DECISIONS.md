@@ -5,6 +5,84 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-24 — Name ScreenLimit, package id, domain, website analytics
+
+- **Name: ScreenLimit** (capital L) everywhere users see it: app, Android
+  settings, notifications, website, store listing.
+- **Package id: `com.getscreenlimit.app`.** Permanent once published on Google
+  Play. The EAS slug stays `pauseloop8` (it only links the EAS project), and so
+  do internal ids nobody sees (database file, notification channel ids, the
+  Kotlin module's namespace).
+- **Domain: getscreenlimit.com.** E-mail addresses come later; until then the
+  website and docs use `[CONTACT EMAIL]` / `[PRIVACY EMAIL]` placeholders.
+- **Icon:** the in-app logo (phone with a limit line), on the Aurora ground.
+  Geoff declined the two sets of new logo options.
+- **Website analytics:** cookieless Cloudflare Web Analytics is allowed on the
+  website (no cookies, no banner, no personal data). This replaces the "never
+  any analytics on the site" line in SPEC.md §12. The app itself stays free of
+  any analytics (CLAUDE.md rule 1).
+- **Dutch:** the app gets a Dutch translation (device language nl → Dutch,
+  everything else → English). This replaces "The app UI language is English"
+  in CLAUDE.md for Dutch-speaking users.
+  How it works: the English text is the key (`tr('…')` in `src/i18n`), the
+  Dutch lives in `src/i18n/nl.json`, and a test fails when a text has no Dutch
+  or the `{placeholders}` differ. Settings → Language can override the phone's
+  language. Stored content keeps its English form (goal ideas, facts) and is
+  translated when shown, so switching language never mixes old and new.
+
+---
+
+## 2026-09-24 — Premium, free version and the 7-day challenge
+
+Geoff approved the "Screenlimit verdienmodel" advice and asked to build it.
+This replaces SPEC.md §11.
+
+- **Freemium.** Free for good: pauses, Think first (every AI app), the daily
+  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes.
+  Premium: every app and block, Strict mode (unbreakable blocks and automatic
+  rules), Feed filter, websites and Browser AI, the weekly report and Time
+  back history, the lab, the circle. Limits live in `src/lib/premium.ts`.
+- **Prices** (Google Play, incl. VAT): €39.99/year (default, 7 days free),
+  €6.99/month, €19.99/year for students (self-declared for now), €89.99
+  lifetime around launch only (`LAUNCH_LIFETIME`).
+- **The trial is the 7-day challenge.** After onboarding the paywall offers
+  "Start my 7-day challenge". Local notifications on day 1 and 3, a reminder
+  with price and date 2 days before the first charge, and the result on day 7.
+  "Continue with the free version" is always visible.
+- **No tricks.** No weekly plan, no fake countdowns, cancelling is one tap to
+  Google Play, and the price and first charge date sit under the button.
+- **Nothing locks in.** When Premium ends a strict block ends, blocks after the
+  first rest, and only the 3 most-used apps (measured before Screenlimit) stay
+  paused. Settings are kept, so Premium picks up where it left off.
+- **Privacy.** RevenueCat on top of Google Play Billing, with an anonymous id
+  and no device identifiers. No usage data is sent.
+- Build flag `BILLING_ENABLED` (off = everything unlocked); test builds can set
+  `EXPO_PUBLIC_PREMIUM_PREVIEW=1` (`npm run build:apk:premium`). Setup steps:
+  `docs/PREMIUM-SETUP.md`.
+
+---
+
+## 2026-09-24 — v2 UI in the app
+
+Geoff approved the "Voorstel v2 · UX" page of the mockup and asked to build it.
+Built in separate commits on top of `0527ed7` (the last pre-v2 version; revert
+the v2 commits, or reset to it, to go back):
+
+- Aurora Glass app-wide, with Bricolage Grotesque + DM Sans bundled.
+- Tabs: Today · Blocks · Insights. Settings via the gear on Today.
+- Today: blocking status (Protected / Backup / Paused), ring, time back, opens
+  stopped, Focus now (a Deep Pause session), next schedules, tools.
+- Blocking-status sheet when Android switches detection off.
+- Blocks: schedules with a day bar, a block editor and templates; apps with
+  what happens when each opens; websites (AI sites only — general website
+  blocking is still the open item below).
+- The block screen replaces the figure-8 pause: close the app, or answer why,
+  pick 5/10/15 minutes and hold to open.
+- Onboarding: progress bar and back button; permissions one per screen. The
+  accessibility disclosure now names what Feed filter and AI sites read.
+
+---
+
 ## 2026-09-23 — Visual direction: Aurora Glass
 
 Geoff chose **Aurora Glass** out of 11 options (6 palettes, 5 premium styles). It
@@ -107,8 +185,87 @@ never estimated.
   does both. Until Geoff decides otherwise, both rules stand: strict mode will
   have no in-session off switch but keep the once-a-day emergency unlock, and
   will never block uninstalling.
-- **Website blocking widens what the accessibility service reads.** Today the
-  browser URL bar is read only for Browser AI. Blocking any website means
-  reading the host in supported browsers whenever website blocking is on. The
-  prominent disclosure (O3a) and the Play accessibility declaration must say so
-  before this ships.
+- **Website blocking widens what the accessibility service reads.** Built on
+  2026-09-24 at Geoff's request: the host in the address bar of the supported
+  browsers is read while the block list is non-empty or Browser AI is on,
+  never the page. The in-app disclosure (O3a) says so; the Play accessibility
+  declaration must say the same before release.
+
+## 2026-09-25 — Email addresses, only by choice
+
+Geoff asked for ways to reach users by email. Decided:
+
+- **No account and no login** in the app or before the paywall. Google Play and
+  RevenueCat do not give us buyers' email addresses, and a login wall would cost
+  more users than it brings in.
+- **One exception to "nothing leaves the phone"** (CLAUDE.md hard rule 1): an
+  optional card, "One short tip a week?", at the end of the 7-day challenge and
+  in the weekly report. Only the address the user types, the app language and
+  where in the app it was typed are sent, to the website's `/api/waitlist`
+  (Brevo, double opt-in). Never usage data. "Not now" hides it for good.
+  Build flag: `NEWSLETTER_ENABLED` in `src/config/features.ts`.
+- **Website:** the waitlist records which link brought someone (`?src=`),
+  personal invite links (3 confirmed friends = a month of Premium at launch,
+  handed out by Geoff via Play promo codes) and a free 7-day plan at `/plan/`.
+- Shared texts from the app link to the website with `?src=share`.
+- The privacy policy (site and app) says all of this.
+
+## 2026-09-25 — Doomscroll limit
+
+Geoff asked for an anti-doomscroll feature and chose all six parts, shipped as
+one module, "Doomscroll limit" (module key `doomscroll`, on by default, build
+flag `FEATURES.doomscroll`):
+
+1. **A pause in the middle of a long stretch** in one chosen app: after 15
+   unbroken minutes; "5 more minutes" brings the next one 5 minutes later, with
+   a longer breath each time (8, 16, 24 s). "Stop scrolling" goes home. It
+   never blocks. A native alarm checks back and only fires when the same app
+   is still in front with the screen on.
+2. **One check-in question** on that pause: better / the same / worse than
+   when you started. Stored on the phone, shown in Insights.
+3. **Late in the evening** (22:00–06:00) the first pause comes after 8
+   minutes, on the dark pause screen.
+4. **Scroll meter:** the accessibility service now also receives
+   TYPE_VIEW_SCROLLED, for chosen apps only, and adds up distance (pixels, or
+   items in a paging feed). No content is read. Totals stay on the phone.
+5. **Dimming (Premium):** after "5 more minutes" a warm, dark,
+   non-interactive layer grows over five minutes; it goes the moment another
+   app comes to the front or the screen goes off. Needs the accessibility
+   service.
+6. **Insights:** a card on the Week tab: long stretches this week, the
+   longest, how often the user stopped, the time of day, how it felt, meters
+   scrolled, and a Bedtime block when it happens in the evening.
+
+Free: parts 1–4 and 6 with the default limits. Premium: your own limits and
+dimming. While the module is on, the notification "session nudge" is not sent
+(the in-app pause does that job better). The Play accessibility declaration in
+docs/PLAY-RELEASE.md says all of this.
+
+## 2026-09-25 — Scrolling, not watching; no more mini goals
+
+Geoff's test on YouTube: an hour of podcast kept getting doomscroll pauses,
+and the block screen suggested things like "Walk around the block" that made
+no sense for the app or the moment.
+
+1. **The Doomscroll limit counts scrolling, not time in the app.** With the
+   scroll meter (accessibility service on), the stretch is sampled every 3
+   minutes. Only unbroken minutes in which the thumb moved at least
+   ~0.1 m/min (about one Short a minute) count; a quiet sample restarts the
+   count and closes a run that already had pauses. A long video or podcast
+   never gets a pause. Without the meter it stays time-based, as before.
+   Rules and tests: `src/lib/doomscroll.ts` (`sampleRun`).
+2. **Mini goals are gone.** The onboarding step "What do you want more time
+   for?", Settings → Your goals, the "Instead: …" line on the block screen and
+   the mini goal in nudges are removed. The `goals` table stays in the schema
+   (empty, cleared by "Delete everything") so no migration is needed.
+   The onboarding step "What do you want back" is gone too: it promised that
+   blocks and nudges were built around the answers, and only "Sleep" did
+   anything. That choice stays in Settings → Nudges.
+3. **Onboarding, audited (six steps).** Value before asks, and nothing asked
+   twice: Your screen time (usage access, asked only here) → Your apps (AI
+   apps left out) → Think first for AI apps → the accessibility disclosure
+   (the only way to the accessibility settings, so consent always comes
+   first) → Two small extras (on top, notifications) → Ready. "You're
+   protected" only when detection runs and at least one app is chosen.
+4. **Button labels centred on Android:** no font padding, a line height
+   that fits the size, and wrapped labels centred.

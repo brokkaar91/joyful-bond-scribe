@@ -89,7 +89,7 @@ function withAccessibilityStrings(config) {
       [
         {
           $: { name: 'pauseloop_accessibility_label', translatable: 'false' },
-          _: 'PauseLoop8',
+          _: 'ScreenLimit',
         },
       ],
       cfg.modResults,

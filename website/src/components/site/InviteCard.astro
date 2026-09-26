@@ -1,0 +1,192 @@
+---
+/**
+ * On "you're on the list": the person's own invite link and how many friends
+ * joined through it. Hidden until /api/referral answers, so without invites
+ * switched on (no REFERRAL_SECRET) or without JavaScript nothing shows.
+ */
+import { TEXT, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang].waitlist.invite;
+---
+
+<section
+  class="invite"
+  hidden
+  data-lang={lang}
+  data-progress={t.progress}
+  data-done={t.done}
+  data-body={t.body}
+  data-copied={t.copied}
+  data-message={t.message}
+  aria-labelledby="invite-title"
+>
+  <h2 id="invite-title">{t.title}</h2>
+  <p class="invite__body"></p>
+  <div class="invite__meter" aria-hidden="true"><span></span></div>
+  <p class="invite__progress" role="status"></p>
+  <label class="invite__label" for="invite-link">{t.label}</label>
+  <div class="invite__row">
+    <input id="invite-link" type="text" readonly />
+    <button class="btn invite__copy" type="button">{t.copy}</button>
+  </div>
+  <div class="invite__row invite__row--share">
+    <a class="btn btn--ghost invite__whatsapp" href="#" target="_blank" rel="noopener">{t.whatsapp}</a>
+    <button class="btn btn--ghost invite__share" type="button" hidden>{t.share}</button>
+  </div>
+</section>
+
+<style>
+  .invite {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 560px;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    text-align: left;
+  }
+
+  .invite[hidden] {
+    display: none;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .invite__body,
+  .invite__label {
+    color: var(--text-secondary);
+  }
+
+  .invite__label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .invite__meter {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--glass-border);
+    overflow: hidden;
+  }
+
+  .invite__meter span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 400ms ease;
+  }
+
+  .invite__progress {
+    font-weight: 600;
+  }
+
+  .invite__row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .invite__row--share {
+    flex-wrap: wrap;
+  }
+
+  .invite__row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .invite__meter span {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .invite {
+      padding: 20px;
+    }
+
+    .invite__row:not(.invite__row--share) {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  const card = document.querySelector<HTMLElement>('section.invite');
+  const token = new URLSearchParams(location.search).get('t');
+
+  if (card && token) {
+    const fill = (text: string, vars: Record<string, string | number>) =>
+      text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
+
+    fetch('/api/referral', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ t: token, lang: card.dataset.lang }),
+    })
+      .then((r) => r.json())
+      .then((result: { ok?: boolean; link?: string; count?: number; goal?: number }) => {
+        if (!result.ok || !result.link) return;
+        const goal = result.goal ?? 3;
+        const count = Math.min(result.count ?? 0, goal);
+        const link = result.link;
+
+        card.querySelector('.invite__body')!.textContent = fill(card.dataset.body ?? '', { goal });
+        card.querySelector('.invite__progress')!.textContent =
+          count >= goal ? card.dataset.done ?? '' : fill(card.dataset.progress ?? '', { count, goal });
+        card.querySelector<HTMLElement>('.invite__meter span')!.style.width = `${(count / goal) * 100}%`;
+
+        const input = card.querySelector<HTMLInputElement>('#invite-link')!;
+        input.value = link;
+        input.addEventListener('focus', () => input.select());
+
+        const copy = card.querySelector<HTMLButtonElement>('.invite__copy')!;
+        const copyLabel = copy.textContent ?? '';
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(link);
+          } catch {
+            input.select();
+            document.execCommand('copy');
+          }
+          copy.textContent = card.dataset.copied ?? copyLabel;
+          setTimeout(() => (copy.textContent = copyLabel), 1800);
+        });
+
+        const message = `${card.dataset.message ?? ''} ${link}`;
+        card.querySelector<HTMLAnchorElement>('.invite__whatsapp')!.href =
+          `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+        const share = card.querySelector<HTMLButtonElement>('.invite__share')!;
+        if (typeof navigator.share === 'function') {
+          share.hidden = false;
+          share.addEventListener('click', () => {
+            navigator.share({ text: card.dataset.message ?? '', url: link }).catch(() => undefined);
+          });
+        }
+
+        card.hidden = false;
+      })
+      .catch(() => undefined);
+  }
+</script>

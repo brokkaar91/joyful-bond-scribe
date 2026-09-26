@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text } from 'react-native';
+import { Share, StyleSheet, Text } from 'react-native';
 
 import {
   Chip,
@@ -8,6 +8,9 @@ import {
   GlassCard,
   PrimaryButton,
   SettingsScreen,
+  UsageAccessNotice,
+  NewsletterCard,
+  useNeedsUsageAccess,
 } from '@/components';
 import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
@@ -21,15 +24,18 @@ import {
 } from '@/db/repositories';
 import { startOfWeek } from '@/lib/day';
 import { pickFact } from '@/lib/facts';
+import { shareUrl } from '@/lib/feedback';
 import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/report';
 import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { language, tr, trCount } from '@/i18n';
 
 /** A7 — the weekly report. A long, honest scroll. */
 export default function WeeklyReportScreen() {
+  const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();
   const [report, setReport] = useState<WeeklyReport | null>(null);
@@ -39,7 +45,7 @@ export default function WeeklyReportScreen() {
     void (async () => {
       const key = weekKey(new Date());
       const cached = await loadWeeklyReport<WeeklyReport>(key);
-      if (cached) {
+      if (cached && (cached.language ?? 'en') === language()) {
         setReport(cached);
         setLoading(false);
         return;
@@ -55,30 +61,29 @@ export default function WeeklyReportScreen() {
   function share() {
     if (!report) return;
     const summary = shareableSummary(report);
-    Alert.alert(
-      summary.headline,
-      `${summary.lines.join('\n')}\n\nTotals only. Never your apps or your answers.`,
-    );
+    // Totals only: never the apps or the answers.
+    void Share.share({ message: `${summary.headline}\n${summary.lines.join('\n')}\n${shareUrl()}` });
   }
 
   const fact = pickFact(FACTS, [], new Date());
 
   return (
     <SettingsScreen
-      backLabel="Week"
-      title="Your weekly report"
+      backLabel={tr('Week')}
+      title={tr('Your weekly report')}
       subtitle={formatWeekRange(startOfWeek(new Date()))}
     >
-      {loading ? (
-        <Text style={[t.body, { color: c.textSecondary }]}>Reading your week…</Text>
+      {needsUsage ? (
+        <UsageAccessNotice what={tr('your weekly report')} />
+      ) : loading ? (
+        <Text style={[t.body, { color: c.textSecondary }]}>{tr('Reading your week…')}</Text>
       ) : report ? (
         <>
           <GlassCard style={styles.hero}>
-            <Text style={[t.label, { color: c.textMuted }]}>Your weekly report</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('Your weekly report')}</Text>
             <Text style={[t.display, { color: c.textPrimary }]}>{report.headline}</Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              Built from {report.daysWithData} {report.daysWithData === 1 ? 'day' : 'days'} of data
-              on this phone.
+              {trCount(report.daysWithData, 'Built from {n} day of data on this phone.', 'Built from {n} days of data on this phone.')}
             </Text>
           </GlassCard>
 
@@ -90,9 +95,9 @@ export default function WeeklyReportScreen() {
               {section.insufficientData ? (
                 <>
                   <Text style={[t.body, { color: c.textSecondary }]}>
-                    {section.detail ?? 'Not enough data yet.'}
+                    {section.detail ?? tr('Not enough data yet.')}
                   </Text>
-                  <Chip label="Not enough data yet" tone="neutral" />
+                  <Chip label={tr('Not enough data yet')} tone="neutral" />
                 </>
               ) : (
                 <>
@@ -106,18 +111,19 @@ export default function WeeklyReportScreen() {
           ))}
 
           <GlassCard style={styles.card}>
-            <Text style={[t.label, { color: c.textMuted }]}>Next week</Text>
+            <Text style={[t.label, { color: c.textMuted }]}>{tr('Next week')}</Text>
             <Text style={[t.body, { color: c.textPrimary }]}>{report.suggestion}</Text>
           </GlassCard>
 
           {fact ? <FactCard fact={fact} /> : null}
 
-          <PrimaryButton label="Share my week" onPress={share} />
+          <PrimaryButton label={tr('Share my week')} onPress={share} />
           <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
-            The shared card shows totals only. Never your apps or answers.
+            {tr('The shared card shows totals only. Never your apps or answers.')}
           </Text>
+          <NewsletterCard source="app-report" />
           <GlassButton
-            label="Rebuild this report"
+            label={tr('Rebuild this report')}
             onPress={() => {
               void (async () => {
                 setLoading(true);
@@ -132,7 +138,7 @@ export default function WeeklyReportScreen() {
         </>
       ) : (
         <Text style={[t.body, { color: c.textSecondary }]}>
-          Nothing to report yet. Come back after a few days of use.
+          {tr('Nothing to report yet. Come back after a few days of use.')}
         </Text>
       )}
     </SettingsScreen>
@@ -183,7 +189,7 @@ async function buildFromDatabase(
     [firstDay],
   );
 
-  // "Time back" is measured against the week BEFORE PauseLoop8, for the same
+  // "Time back" is measured against the week BEFORE ScreenLimit, for the same
   // chosen apps — never against an estimate.
   const firstWeekDailyAverage = baseline
     ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)
@@ -199,6 +205,7 @@ async function buildFromDatabase(
     previousPhoneUsed: twoWeeks.slice(0, 7).map((d) => d.total > 0),
     perPackage: mergePackages(thisWeek),
     previousPerPackage: mergePackages(previous),
+    labels: Object.fromEntries(apps.map((a) => [a.package, a.label])),
     budgetMin: await getBudget(),
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     previousPauses: { total: prevPauses?.total ?? 0, letGo: prevPauses?.letGo ?? 0 },

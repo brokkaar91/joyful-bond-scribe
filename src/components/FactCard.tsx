@@ -4,12 +4,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Fact } from '@/data/facts';
 import { radius, space, useTheme } from '@/theme';
 import { Chip } from './Primitives';
+import { tr } from '@/i18n';
 
-const BADGE_LABEL: Record<Fact['badge'], string> = {
-  strong: 'Strong · randomised trial',
-  study: 'Study · association',
-  early: 'Early · small study',
-};
+const badgeLabel = (badge: Fact['badge']): string =>
+  ({
+    strong: tr('Strong · randomised trial'),
+    study: tr('Study · association'),
+    early: tr('Early · small study'),
+  })[badge];
 
 /**
  * One awareness fact with its source and evidence badge (CLAUDE.md rule 6).
@@ -23,7 +25,7 @@ export default function FactCard({ fact, compact = false }: { fact: Fact; compac
   return (
     <View style={[styles.card, { backgroundColor: c.glassSoft, borderColor: c.glassBorder }]}>
       {compact ? null : (
-        <Text style={[t.label, { color: c.textMuted, marginBottom: space.sm }]}>Did you know</Text>
+        <Text style={[t.label, { color: c.textMuted, marginBottom: space.sm }]}>{tr('Did you know')}</Text>
       )}
       <Text style={[t.body, { color: c.textPrimary }]}>
         {before}
@@ -36,7 +38,7 @@ export default function FactCard({ fact, compact = false }: { fact: Fact; compac
         <Text style={[t.caption, { color: c.textMuted }]}>
           {fact.source}, {fact.year}
         </Text>
-        <Chip label={BADGE_LABEL[fact.badge]} tone="tint" />
+        <Chip label={badgeLabel(fact.badge)} tone="tint" />
       </View>
     </View>
   );

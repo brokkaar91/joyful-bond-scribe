@@ -1,10 +1,14 @@
 import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
-import { Chip, Figure8Mark, GlassCard, GlassButton, SettingsScreen } from '@/components';
+import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { space, useTheme } from '@/theme';
+import { language, tr } from '@/i18n';
 
-const SITE = 'https://pauseloop8.app';
+const SITE = 'https://getscreenlimit.com';
+
+/** A page of the website, in Dutch when the app is. */
+const page = (path: string) => `${SITE}${language() === 'nl' ? '/nl' : ''}${path}`;
 
 /** About & privacy — the promises, in plain words. */
 export default function About() {
@@ -12,41 +16,40 @@ export default function About() {
 
   const promises = [
     {
-      title: 'Your usage never leaves this phone',
-      body: 'Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.',
+      title: tr('Your usage never leaves this phone'),
+      body: tr('Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.'),
     },
     {
-      title: 'No analytics, no ads, no trackers',
-      body: 'There is no analytics SDK in this app. We genuinely do not know how you use it.',
+      title: tr('No analytics, no ads, no trackers'),
+      body: tr('There is no analytics SDK in this app. We genuinely do not know how you use it.'),
     },
     {
-      title: 'We never read your messages',
-      body: 'The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or Browser AI, and then only at the parts those features need.',
+      title: tr('We never read your messages'),
+      body: tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
     },
     {
-      title: 'We never type or tap for you',
-      body: 'PauseLoop8 shows a screen and gets out of the way. It does not drive other apps.',
+      title: tr('We never type or tap for you'),
+      body: tr('ScreenLimit shows a screen and gets out of the way. It does not drive other apps.'),
     },
     {
-      title: 'Every pause is escapable',
-      body: '"Open anyway" is always there. The hard block is opt-in, and always has an emergency unlock.',
+      title: tr('Every pause is escapable'),
+      body: tr('"Open anyway" is always there. The hard block is opt-in, and always has an emergency unlock.'),
     },
     {
-      title: 'We never stop you leaving',
-      body: 'No Device Admin, nothing that blocks uninstalling. You can switch off our permissions any time.',
+      title: tr('We never stop you leaving'),
+      body: tr('No Device Admin, nothing that blocks uninstalling. You can switch off our permissions any time.'),
     },
     {
-      title: 'Facts, not advice',
-      body: 'Every fact shows its source, its year and how strong the evidence is. PauseLoop8 makes no medical or therapeutic claims.',
+      title: tr('Facts, not advice'),
+      body: tr('Every fact shows its source, its year and how strong the evidence is. ScreenLimit makes no medical or therapeutic claims.'),
     },
   ];
 
   return (
-    <SettingsScreen backLabel="Settings" title="About & privacy">
-      <Figure8Mark size={56} id="about" />
+    <SettingsScreen backLabel={tr('Settings')} title={tr('About & privacy')}>
+      <LogoLockup height={56} fontSize={28} />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        PauseLoop8 is an awareness app for phone and AI use. Use your phone. Don&apos;t let it use
-        you.
+        {tr("ScreenLimit is an awareness app for phone and AI use. Use your phone. Don't let it use you.")}
       </Text>
 
       {promises.map((p) => (
@@ -57,22 +60,21 @@ export default function About() {
       ))}
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>The only network traffic</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          Purchases, if you subscribe. And the minimal circle data, if you choose to link with
-          someone. Nothing else, ever.
+          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.')}
         </Text>
       </GlassCard>
 
-      <GlassButton label="Privacy policy" onPress={() => void Linking.openURL(`${SITE}/privacy`)} />
-      <GlassButton label="Terms" onPress={() => void Linking.openURL(`${SITE}/terms`)} />
+      <GlassButton label={tr('Privacy policy')} onPress={() => void Linking.openURL(page('/privacy'))} />
+      <GlassButton label={tr('Terms')} onPress={() => void Linking.openURL(page('/terms'))} />
       <GlassButton
-        label="Delete my account"
-        onPress={() => void Linking.openURL(`${SITE}/delete-account`)}
+        label={tr('How to delete your data')}
+        onPress={() => void Linking.openURL(page('/delete-account'))}
       />
-      <GlassButton label="The science" onPress={() => void Linking.openURL(`${SITE}/science`)} />
+      <GlassButton label={tr('The science')} onPress={() => void Linking.openURL(page('/science'))} />
 
-      <Chip label="18+ · not a medical device" tone="neutral" style={styles.centered} />
+      <Chip label={tr('18+ · not a medical device')} tone="neutral" style={styles.centered} />
     </SettingsScreen>
   );
 }

@@ -1,0 +1,80 @@
+# Premium instellen: Google Play + RevenueCat
+
+Voor Geoff. De app is klaar voor betalingen; wat hieronder staat doe je één keer
+in je eigen accounts. Zolang dit niet gedaan is, werkt de app gewoon als gratis
+versie en zegt het betaalscherm dat kopen nog niet kan.
+
+De namen (ID's) hieronder moeten **precies** zo overgenomen worden: de app zoekt
+ernaar.
+
+## 1. Google Play Console — producten
+
+Ga naar je app → **Monetize → Products**.
+
+**Abonnement 1: `screenlimit_premium`**
+
+| Basisplan (ID) | Prijs NL/BE | Verlengt | Aanbieding |
+|---|---|---|---|
+| `yearly` | €39,99 per jaar | automatisch | Gratis proefperiode **7 dagen**, alleen voor nieuwe klanten |
+| `monthly` | €6,99 per maand | automatisch | geen |
+
+**Abonnement 2: `screenlimit_student`**
+
+| Basisplan (ID) | Prijs | Verlengt | Aanbieding |
+|---|---|---|---|
+| `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 7 dagen, nieuwe klanten |
+
+**Eenmalig product (in-app product): `screenlimit_lifetime`** — €89,99.
+Zet dit na de lanceringsperiode uit in Play Console, en laat mij dan
+`LAUNCH_LIFETIME` in `src/config/billing.ts` op `false` zetten.
+
+Tip: laat Google de prijzen voor andere landen automatisch omrekenen.
+
+## 2. RevenueCat — account en koppeling
+
+1. Maak een account op revenuecat.com. Beginnen is gratis; ze rekenen pas een klein percentage boven een omzetgrens (zie hun prijspagina).
+2. Maak een project **ScreenLimit** en voeg een **Google Play**-app toe met
+   pakketnaam `com.getscreenlimit.app`.
+3. Koppel Google Play via een *service account* (RevenueCat legt dit stap voor
+   stap uit onder "Service Account Credentials").
+4. **Entitlement:** maak er één met ID `premium` en koppel alle drie de
+   producten eraan.
+5. **Offerings:**
+   - `default` (zet deze als *current*): packages *Annual* →
+     `screenlimit_premium:yearly`, *Monthly* → `screenlimit_premium:monthly`,
+     *Lifetime* → `screenlimit_lifetime`.
+   - `student`: package *Annual* → `screenlimit_student:yearly`.
+6. Kopieer de **publieke Android SDK-sleutel** (begint met `goog_`). Dit is
+   geen geheim, maar hij hoort niet in de code op GitHub.
+
+## 3. De sleutel aan de build geven
+
+In een terminal in de projectmap:
+
+```
+npx eas env:create --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_JOUWSLEUTEL --environment preview --environment production --visibility plaintext
+```
+
+Daarna een nieuwe build maken (`npm run build:apk`).
+
+## 4. Testen zonder echt geld
+
+- Kopen werkt alleen in een versie die via Google Play is geïnstalleerd:
+  upload de build naar **Testing → Internal testing** en installeer via de
+  testlink.
+- Zet jezelf onder **Setup → License testing** als tester. Je betaalt dan
+  niets, en Google laat proefperiodes en verlengingen in minuten verlopen in
+  plaats van dagen, zodat je de hele challenge snel kunt doorlopen.
+- Alleen de schermen en de challenge bekijken, zonder Play Store:
+  `npm run build:apk:premium`. In die testversie is Premium ontgrendeld en
+  start de challenge zonder aankoop. **Nooit** voor de Play Store gebruiken.
+
+## 5. Voor de lancering
+
+- Play Console → **Policy → App content**: het betaalscherm toont prijs,
+  proefperiode en de datum van de eerste betaling, en hoe je opzegt. Dat is
+  wat Google eist.
+- Laat de abonnementsvoorwaarden (en de tekst op de website onder /terms)
+  juridisch nakijken.
+- Studentenprijs: nu op eerlijkheid ("ik ben student"). Als het misbruikt
+  wordt, zet `STUDENT_PLAN` uit of stap over op codes via scholen.

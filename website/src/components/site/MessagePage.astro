@@ -1,0 +1,48 @@
+---
+/** A short page with one message: "check your inbox", "you're on the list", 404. */
+import Base from '../../layouts/Base.astro';
+import Logo from './Logo.astro';
+import { TEXT, localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  body: string;
+}
+
+const { lang, title, body } = Astro.props;
+const t = TEXT[lang];
+---
+
+<Base lang={lang} title={`${title} — ScreenLimit`} description={body} noindex>
+  <section class="wrap message">
+    <div class="message__card">
+      <Logo size={36} />
+      <h1>{title}</h1>
+      <p class="lead">{body}</p>
+      <slot />
+      <a class="btn" href={localPath(lang, '/')}>{t.waitlist.back}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .message {
+    display: flex;
+    justify-content: center;
+    padding-top: clamp(48px, 10vw, 120px);
+  }
+
+  .message__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: 640px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+  }
+</style>

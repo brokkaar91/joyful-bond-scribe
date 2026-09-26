@@ -1,4 +1,11 @@
-import { composeNudge, DEFAULT_NUDGE_SETTINGS, shouldNudge, type NudgeContext } from '../nudges';
+import {
+  composeNudge,
+  DEFAULT_NUDGE_SETTINGS,
+  planSessionNudge,
+  shouldBudgetNudge,
+  shouldNudge,
+  type NudgeContext,
+} from '../nudges';
 
 function ctx(over: Partial<NudgeContext> = {}): NudgeContext {
   return {
@@ -77,12 +84,6 @@ describe('composeNudge', () => {
     expect(n.body).toContain('TikTok');
   });
 
-  it('otherwise reminds them of their own mini goal', () => {
-    const n = composeNudge({ appLabel: 'Instagram', sessionMinutes: 25, miniGoal: 'Read 2 pages' });
-    expect(n.title).toContain('25');
-    expect(n.body).toContain('Read 2 pages');
-  });
-
   it('has a neutral fallback that still names the app', () => {
     const n = composeNudge({ appLabel: 'YouTube', sessionMinutes: 20 });
     expect(n.title).toContain('YouTube');
@@ -92,7 +93,6 @@ describe('composeNudge', () => {
   it('never shames: no "you should", no exclamation marks', () => {
     const cases = [
       composeNudge({ appLabel: 'TikTok', sessionMinutes: 35, firstName: 'Sam' }),
-      composeNudge({ appLabel: 'Instagram', sessionMinutes: 25, miniGoal: 'Read 2 pages' }),
       composeNudge({ appLabel: 'YouTube', sessionMinutes: 20 }),
     ];
     cases.forEach((n) => {
@@ -101,5 +101,52 @@ describe('composeNudge', () => {
       expect(text).not.toContain('too much');
       expect(text).not.toContain('!');
     });
+  });
+});
+
+describe('planSessionNudge', () => {
+  const S = DEFAULT_NUDGE_SETTINGS;
+  const none = { sentToday: 0, lastSentAt: null };
+
+  it('goes out after the chosen minutes in one app', () => {
+    const opened = new Date(2026, 8, 21, 14, 0);
+    expect(planSessionNudge(opened, none, S)).toEqual(new Date(2026, 8, 21, 14, 20));
+  });
+
+  it('stays quiet when it would land in quiet hours', () => {
+    expect(planSessionNudge(new Date(2026, 8, 21, 22, 50), none, S)).toBeNull();
+  });
+
+  it('stays quiet after the daily maximum, and when switched off', () => {
+    const opened = new Date(2026, 8, 21, 14, 0);
+    expect(planSessionNudge(opened, { sentToday: 3, lastSentAt: null }, S)).toBeNull();
+    expect(planSessionNudge(opened, none, { ...S, triggers: { session: false, budget80: true } })).toBeNull();
+  });
+
+  it('keeps 30 minutes between two nudges', () => {
+    const opened = new Date(2026, 8, 21, 14, 0);
+    expect(planSessionNudge(opened, { sentToday: 1, lastSentAt: new Date(2026, 8, 21, 13, 55) }, S)).toBeNull();
+  });
+});
+
+describe('shouldBudgetNudge', () => {
+  const base = {
+    now: new Date(2026, 8, 21, 14, 0),
+    budgetMin: 100,
+    sentToday: 0,
+    lastSentAt: null,
+    budgetNudgeSentToday: false,
+    settings: DEFAULT_NUDGE_SETTINGS,
+  };
+
+  it('sends once between 80 % and the full budget', () => {
+    expect(shouldBudgetNudge({ ...base, usedMin: 79 })).toBe(false);
+    expect(shouldBudgetNudge({ ...base, usedMin: 85 })).toBe(true);
+    expect(shouldBudgetNudge({ ...base, usedMin: 100 })).toBe(false);
+    expect(shouldBudgetNudge({ ...base, usedMin: 85, budgetNudgeSentToday: true })).toBe(false);
+  });
+
+  it('needs a budget', () => {
+    expect(shouldBudgetNudge({ ...base, budgetMin: 0, usedMin: 85 })).toBe(false);
   });
 });

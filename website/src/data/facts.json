@@ -1,122 +1,213 @@
 [
   {
-    "theme": "Sleep",
+    "id": "bmc-2025-sleep-mood",
+    "theme": "sleep",
     "text": "Students who kept their phone under 2 hours a day for 3 weeks slept 18% better and had 27% fewer depressive symptoms.",
+    "highlight": "27% fewer",
     "source": "BMC Medicine",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://bmcmedicine.biomedcentral.com/"
+    "badge": "strong",
+    "url": "https://bmcmedicine.biomedcentral.com/",
+    "nl": {
+      "text": "Studenten die hun telefoon 3 weken lang onder de 2 uur per dag hielden, sliepen 18% beter en hadden 27% minder depressieve klachten.",
+      "highlight": "27% minder"
+    }
   },
   {
-    "theme": "Sleep",
+    "id": "plos-2020-sleep-onset",
+    "theme": "sleep",
     "text": "Students who put their phone away 30 min before bed fell asleep about 12 min faster.",
+    "highlight": "about 12 min faster",
     "source": "PLOS One",
     "year": 2020,
-    "badge": "Early · small study",
-    "url": "https://journals.plos.org/plosone/"
+    "badge": "early",
+    "url": "https://journals.plos.org/plosone/",
+    "nl": {
+      "text": "Studenten die hun telefoon 30 min voor het slapen weglegden, vielen ongeveer 12 min sneller in slaap.",
+      "highlight": "ongeveer 12 min sneller"
+    }
   },
   {
-    "theme": "Mood & body",
+    "id": "plos-2024-steps",
+    "theme": "mood",
     "text": "People who cut their phone use by about 2 hours a day walked around 800 more steps.",
+    "highlight": "800 more steps",
     "source": "PLOS One",
     "year": 2024,
-    "badge": "Study · association",
-    "url": "https://journals.plos.org/plosone/"
+    "badge": "study",
+    "url": "https://journals.plos.org/plosone/",
+    "nl": {
+      "text": "Mensen die hun telefoongebruik met ongeveer 2 uur per dag verminderden, liepen zo’n 800 stappen meer.",
+      "highlight": "800 stappen meer"
+    }
   },
   {
-    "theme": "Attention",
+    "id": "pnas-nexus-2025-attention",
+    "theme": "attention",
     "text": "Two weeks without mobile internet improved attention as much as winding back 10 years of age-related decline.",
+    "highlight": "winding back 10 years",
     "source": "PNAS Nexus",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://academic.oup.com/pnasnexus"
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Twee weken zonder mobiel internet verbeterde de aandacht evenveel als het terugdraaien van 10 jaar achteruitgang door leeftijd.",
+      "highlight": "het terugdraaien van 10 jaar"
+    }
   },
   {
-    "theme": "Mood & body",
+    "id": "pnas-nexus-2025-wellbeing",
+    "theme": "mood",
     "text": "People who blocked mobile internet for 2 weeks felt better and focused better. An hour offline tonight?",
+    "highlight": "felt better and focused better",
     "source": "PNAS Nexus",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://academic.oup.com/pnasnexus"
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Mensen die 2 weken mobiel internet blokkeerden, voelden zich beter en konden zich beter concentreren. Een uur offline vanavond?",
+      "highlight": "voelden zich beter en konden zich beter concentreren"
+    }
   },
   {
-    "theme": "Time",
+    "id": "pnas-nexus-2025-people",
+    "theme": "time",
     "text": "When people cut their phone use, the gains came from more time with people, moving and being outside.",
+    "highlight": "more time with people",
     "source": "PNAS Nexus",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://academic.oup.com/pnasnexus"
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus",
+    "nl": {
+      "text": "Toen mensen minder op hun telefoon zaten, kwam de winst uit meer tijd met mensen, bewegen en buiten zijn.",
+      "highlight": "meer tijd met mensen"
+    }
   },
   {
-    "theme": "Mood & body",
+    "id": "meta-2025-cutting-back",
+    "theme": "mood",
     "text": "Cutting back on social media helped mental health about as much as quitting completely.",
+    "highlight": "about as much as quitting completely",
     "source": "Meta-analysis",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    "badge": "strong",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "nl": {
+      "text": "Minder sociale media gebruiken hielp de mentale gezondheid ongeveer evenveel als er helemaal mee stoppen.",
+      "highlight": "ongeveer evenveel als er helemaal mee stoppen",
+      "source": "Meta-analyse"
+    }
   },
   {
-    "theme": "Scrolling & habit",
+    "id": "aer-2022-habit",
+    "theme": "scroll",
     "text": "About a third of social media use comes from habit and self-control, not free choice.",
+    "highlight": "a third",
     "source": "American Economic Review",
     "year": 2022,
-    "badge": "Strong · randomised trial",
-    "url": "https://www.aeaweb.org/journals/aer"
+    "badge": "strong",
+    "url": "https://www.aeaweb.org/journals/aer",
+    "nl": {
+      "text": "Ongeveer een derde van het gebruik van sociale media komt door gewoonte en gebrek aan zelfbeheersing, niet door een vrije keuze.",
+      "highlight": "een derde"
+    }
   },
   {
-    "theme": "Scrolling & habit",
+    "id": "aer-2022-own-limits",
+    "theme": "scroll",
     "text": "People who could set their own limits in advance used social media noticeably less.",
+    "highlight": "their own limits",
     "source": "American Economic Review",
     "year": 2022,
-    "badge": "Strong · randomised trial",
-    "url": "https://www.aeaweb.org/journals/aer"
+    "badge": "strong",
+    "url": "https://www.aeaweb.org/journals/aer",
+    "nl": {
+      "text": "Mensen die vooraf hun eigen limieten konden instellen, gebruikten sociale media merkbaar minder.",
+      "highlight": "hun eigen limieten"
+    }
   },
   {
-    "theme": "Scrolling & habit",
+    "id": "pnas-2023-pause-app",
+    "theme": "scroll",
     "text": "In research, people using a pause app opened their apps 57% less often after 6 weeks.",
+    "highlight": "57% less often",
     "source": "PNAS",
     "year": 2023,
-    "badge": "Strong · randomised trial",
-    "url": "https://www.pnas.org/"
+    "badge": "strong",
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "In onderzoek openden mensen met een pauze-app hun apps na 6 weken 57% minder vaak.",
+      "highlight": "57% minder vaak"
+    }
   },
   {
-    "theme": "AI & your thinking",
+    "id": "pnas-2025-maths-drop",
+    "theme": "ai",
     "text": "Students who practised maths with ChatGPT scored 17% worse on the exam once it was taken away.",
+    "highlight": "17% worse",
     "source": "PNAS",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://www.pnas.org/"
+    "badge": "strong",
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "Scholieren die wiskunde oefenden met ChatGPT, scoorden 17% slechter op de toets zodra het werd weggenomen.",
+      "highlight": "17% slechter"
+    }
   },
   {
-    "theme": "AI & your thinking",
+    "id": "pnas-2025-hints",
+    "theme": "ai",
     "text": "An AI tutor that gave hints instead of answers did not cause that drop. How you use AI matters.",
+    "highlight": "hints instead of answers",
     "source": "PNAS",
     "year": 2025,
-    "badge": "Strong · randomised trial",
-    "url": "https://www.pnas.org/"
+    "badge": "strong",
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "Een AI-tutor die hints gaf in plaats van antwoorden, veroorzaakte die daling niet. Hoe je AI gebruikt, maakt uit.",
+      "highlight": "hints gaf in plaats van antwoorden"
+    }
   },
   {
-    "theme": "AI & your thinking",
+    "id": "societies-2025-offloading",
+    "theme": "ai",
     "text": "Frequent AI use goes together with weaker critical thinking, through handing off the thinking.",
+    "highlight": "weaker critical thinking",
     "source": "Societies",
     "year": 2025,
-    "badge": "Study · association",
-    "url": "https://www.mdpi.com/journal/societies"
+    "badge": "study",
+    "url": "https://www.mdpi.com/journal/societies",
+    "nl": {
+      "text": "Veel AI-gebruik gaat samen met zwakker kritisch denken, doordat je het denken uitbesteedt.",
+      "highlight": "zwakker kritisch denken"
+    }
   },
   {
-    "theme": "AI & your thinking",
+    "id": "msr-2025-trust",
+    "theme": "ai",
     "text": "The more people trusted AI, the less critically they thought. Self-confidence worked the other way.",
+    "highlight": "the less critically they thought",
     "source": "Microsoft Research",
     "year": 2025,
-    "badge": "Study · association",
-    "url": "https://www.microsoft.com/en-us/research/"
+    "badge": "study",
+    "url": "https://www.microsoft.com/en-us/research/",
+    "nl": {
+      "text": "Hoe meer mensen AI vertrouwden, hoe minder kritisch ze nadachten. Zelfvertrouwen werkte juist andersom.",
+      "highlight": "hoe minder kritisch ze nadachten"
+    }
   },
   {
-    "theme": "AI & your thinking",
+    "id": "mit-2025-essays",
+    "theme": "ai",
     "text": "People who wrote essays with ChatGPT could barely quote their own work.",
+    "highlight": "could barely quote their own work",
     "source": "MIT Media Lab",
     "year": 2025,
-    "badge": "Early · small study",
-    "url": "https://www.media.mit.edu/"
+    "badge": "early",
+    "url": "https://www.media.mit.edu/",
+    "nl": {
+      "text": "Mensen die essays schreven met ChatGPT, konden nauwelijks iets uit hun eigen tekst citeren.",
+      "highlight": "nauwelijks iets uit hun eigen tekst citeren"
+    }
   }
 ]

@@ -1,20 +1,23 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Figure8Mark, GlassButton, PrimaryButton, ScreenBackground } from '@/components';
+import { AppIcon, GlassButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
 import { knownLabel } from '@/data/apps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
+import { allowFeedFor, leavePause } from '@/services/foregroundWatcher';
+import { useAppIcons } from '@/store/icons';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
-const VIEW_LABELS: Record<string, string> = {
-  reels: 'Reels',
-  shorts: 'Shorts',
-  explore: 'Explore',
-  'for-you': 'the For You feed',
-  'home-feed': 'the home feed',
-};
+const viewLabel = (view: string): string | undefined =>
+  ({
+    reels: 'Reels',
+    shorts: 'Shorts',
+    explore: tr('Explore'),
+    'for-you': tr('the For You feed'),
+    'home-feed': tr('the home feed'),
+  })[view];
 
 /**
  * F1 — the friendly overlay the Feed filter shows.
@@ -25,42 +28,61 @@ const VIEW_LABELS: Record<string, string> = {
  */
 export default function FeedBlockedScreen() {
   const { c, t } = useTheme();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ package?: string; view?: string }>();
+  const labels = useAppIcons((s) => s.labels);
 
-  const appLabel = params.package ? (knownLabel(params.package) ?? 'this app') : 'this app';
-  const viewLabel = VIEW_LABELS[params.view ?? ''] ?? 'that feed';
+  const pkg = params.package ?? '';
+  const appLabel = labels[pkg] ?? knownLabel(pkg) ?? tr('this app');
+  const view = viewLabel(params.view ?? '') ?? tr('that feed');
 
-  // Send the user back out of the feed as soon as the overlay is up.
+  // No timer that sends people away on its own: the screen already covers the
+  // feed, and a countdown is hard to read in time (WCAG 2.2.1). Back does the
+  // same as "Back to home".
   useEffect(() => {
-    const id = setTimeout(() => void PauseLoopNative.goHome(), 2500);
-    return () => clearTimeout(id);
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      void leavePause('home');
+      return true;
+    });
+    return () => sub.remove();
   }, []);
 
-  async function close() {
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
+  async function carryOn() {
+    // Otherwise the next content change on the same feed shows this again.
+    if (pkg) allowFeedFor(pkg);
+    await leavePause('app');
   }
 
   return (
     <ScreenBackground>
-      <View style={styles.content}>
-        <Figure8Mark size={64} id="feed" />
-        <Text style={[t.display, styles.centered, { color: c.textPrimary }]}>
-          You switched {viewLabel} off.
-        </Text>
-        <Text style={[t.body, styles.centered, { color: c.textSecondary }]}>
-          The rest of {appLabel} still works — messages, search and profiles. You can change this in
-          Settings → Feed filter.
-        </Text>
-        <PrimaryButton label="Back to home" onPress={() => void PauseLoopNative.goHome()} />
-        <GlassButton label="Let me carry on" onPress={() => void close()} />
+      <View style={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
+        <View style={styles.top}>
+          {pkg ? <AppIcon packageName={pkg} label={appLabel} size={28} /> : null}
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
+            {labels[pkg] ?? knownLabel(pkg) ? tr('{app} · Feed filter', { app: appLabel }) : tr('Feed filter')}
+          </Text>
+        </View>
+        <View style={styles.middle}>
+          <View style={[styles.tile, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+            <Icon name="filter" size={30} color={c.accent} strokeWidth={2.2} />
+          </View>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
+            {tr('You switched {view} off.', { view })}
+          </Text>
+          <Text style={[t.body, { color: '#C9D0E0' }]}>
+            {tr('The rest of {app} still works — messages, search and profiles.', { app: appLabel })}
+          </Text>
+        </View>
+        <PrimaryButton label={tr('Back to home')} onPress={() => void leavePause('home')} />
+        <GlassButton label={tr('Show {view} for 10 minutes', { view })} onPress={() => void carryOn()} />
       </View>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flex: 1, justifyContent: 'center', gap: space.base, paddingHorizontal: space.lg },
-  centered: { textAlign: 'center' },
+  content: { flex: 1, gap: space.md, paddingHorizontal: space.xl },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  middle: { flex: 1, justifyContent: 'center', gap: space.lg },
+  tile: { width: 64, height: 64, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

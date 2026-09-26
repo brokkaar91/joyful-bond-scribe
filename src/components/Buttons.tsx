@@ -9,12 +9,14 @@ import {
 } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
+import Icon, { type IconName } from './Icon';
+import { tr } from '@/i18n';
 
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
-/** Primary button: the 135° violet gradient, white label. */
-export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
+/** Primary button: the 135° emerald → sky gradient, dark label. */
+export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
   const { c, t } = useTheme();
   return (
     <Pressable
@@ -29,21 +31,27 @@ export function PrimaryButton({ label, style, disabled, ...rest }: Base) {
       ]}
       {...rest}
     >
-      <Svg style={StyleSheet.absoluteFill}>
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={c.gradientFrom} />
             <Stop offset="1" stopColor={c.gradientTo} />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" rx={radius.pill} fill="url(#btn-primary)" />
+        <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
       </Svg>
-      <Text style={[t.button, { color: c.textOnAccent }]}>{label}</Text>
+      {/* Wrapped so the icon always paints above the gradient, on every platform. */}
+      {icon ? (
+        <View>
+          <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
+        </View>
+      ) : null}
+      <Text style={[t.button, styles.label, { fontSize: 17, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
     </Pressable>
   );
 }
 
-/** Secondary button: glass fill, dark label. */
+/** Secondary button: glass fill, light label. */
 export function GlassButton({ label, style, disabled, ...rest }: Base) {
   const { c, t } = useTheme();
   return (
@@ -64,7 +72,7 @@ export function GlassButton({ label, style, disabled, ...rest }: Base) {
       ]}
       {...rest}
     >
-      <Text style={[t.button, { color: c.textPrimary }]}>{label}</Text>
+      <Text style={[t.button, styles.label, { color: c.textPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -120,7 +128,7 @@ export function HoldButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${label}. Hold for ${seconds} seconds.`}
+      accessibilityLabel={tr('{label}. Hold for {seconds} seconds.', { label, seconds })}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPressIn={start}
@@ -143,7 +151,7 @@ export function HoldButton({
           { backgroundColor: c.tint, width: `${held * 100}%` },
         ]}
       />
-      <Text style={[t.button, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
+      <Text style={[t.button, styles.label, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -158,7 +166,7 @@ export function TextButton({ label, style, ...rest }: Base) {
       style={[styles.textBtn, style]}
       {...rest}
     >
-      <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{label}</Text>
+      <Text style={[t.bodyMedium, styles.label, { color: c.textSecondary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -166,11 +174,16 @@ export function TextButton({ label, style, ...rest }: Base) {
 const styles = StyleSheet.create({
   btn: {
     minHeight: 56,
-    borderRadius: radius.pill,
+    borderRadius: 18,
+    flexDirection: 'row',
+    gap: space.sm,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
+  // Centred on both axes, also when a long (Dutch) label wraps to two lines.
+  label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   textBtn: {
     minHeight: MIN_TOUCH,
     alignItems: 'center',

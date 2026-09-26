@@ -1,3 +1,5 @@
+import { language, tr } from '@/i18n';
+
 import raw from './facts.json';
 
 /**
@@ -22,15 +24,35 @@ export type Fact = {
   url: string;
 };
 
-export const FACTS: Fact[] = raw as Fact[];
+/** How a fact is stored: English, plus its Dutch under `nl`. */
+type StoredFact = Omit<Fact, 'text' | 'highlight'> & {
+  text: string;
+  highlight?: string;
+  /** `source` only where the name itself is translated (Meta-analysis). */
+  nl: { text: string; highlight?: string; source?: string };
+};
+
+/** The facts in the app's language, looked up each time they are read. */
+export const FACTS: Fact[] = (raw as StoredFact[]).map(({ nl, text, highlight, source, ...rest }) => ({
+  ...rest,
+  get source() {
+    return language() === 'nl' ? nl.source ?? source : source;
+  },
+  get text() {
+    return language() === 'nl' ? nl.text : text;
+  },
+  get highlight() {
+    return language() === 'nl' ? nl.highlight : highlight;
+  },
+}));
 
 export const THEME_LABELS: Record<FactTheme, string> = {
-  scroll: 'Scroll',
-  ai: 'AI & thinking',
-  sleep: 'Sleep',
-  mood: 'Mood',
-  attention: 'Attention',
-  time: 'Time',
+  get scroll() { return tr('Scroll'); },
+  get ai() { return tr('AI & thinking'); },
+  get sleep() { return tr('Sleep'); },
+  get mood() { return tr('Mood'); },
+  get attention() { return tr('Attention'); },
+  get time() { return tr('Time'); },
 };
 
 export function factsByTheme(theme: FactTheme): Fact[] {

@@ -9,6 +9,7 @@ import {
   type AppRow,
   type PauseStats,
 } from '@/db/repositories';
+import { categoryFor } from '@/data/apps';
 import { budgetStatus, type BudgetState } from '@/lib/budget';
 import { averageDaily, sumPackages, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
@@ -38,6 +39,8 @@ export type UsageState = {
   refresh: () => Promise<void>;
   setApps: (apps: AppRow[]) => Promise<void>;
   toggleApp: (packageName: string) => Promise<void>;
+  /** Adds an app from the phone's app list, switched on. */
+  addApp: (app: { packageName: string; label: string }) => Promise<void>;
   saveBudget: (min: number) => Promise<void>;
 };
 
@@ -96,6 +99,18 @@ export const useUsage = create<UsageState>((set, get) => ({
     const next = { ...app, selected: !app.selected };
     await upsertApp(next);
     set({ apps: get().apps.map((a) => (a.package === packageName ? next : a)) });
+    await get().refresh();
+  },
+
+  async addApp({ packageName, label }) {
+    const row: AppRow = {
+      package: packageName,
+      label,
+      category: categoryFor(packageName) === 'ai' ? 'ai' : 'scroll',
+      selected: true,
+    };
+    await upsertApp(row);
+    set({ apps: [...get().apps.filter((a) => a.package !== packageName), row] });
     await get().refresh();
   },
 

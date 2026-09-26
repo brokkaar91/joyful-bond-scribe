@@ -4,11 +4,12 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Chip, GlassCard, SettingsScreen } from '@/components';
 import { FACTS, THEME_LABELS, type FactTheme } from '@/data/facts';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 const BADGE_LABEL = {
-  strong: 'Strong · randomised trial',
-  study: 'Study · association',
-  early: 'Early · small study',
+  get strong() { return tr('Strong · randomised trial'); },
+  get study() { return tr('Study · association'); },
+  get early() { return tr('Early · small study'); },
 } as const;
 
 /**
@@ -27,9 +28,9 @@ export default function Library() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Awareness library"
-      subtitle="What too much phone and AI can cost. One fact per pause, never the same one twice in a week."
+      backLabel={tr('Settings')}
+      title={tr('Awareness library')}
+      subtitle={tr('What too much phone and AI can cost. One fact per pause, never the same one twice in a week.')}
     >
       <View style={styles.filters}>
         <Pressable
@@ -37,7 +38,7 @@ export default function Library() {
           accessibilityState={{ selected: filter === null }}
           onPress={() => setFilter(null)}
         >
-          <Chip label="All" tone={filter === null ? 'tint' : 'neutral'} />
+          <Chip label={tr('All')} tone={filter === null ? 'tint' : 'neutral'} />
         </Pressable>
         {themes.map((theme) => (
           <Pressable
@@ -55,22 +56,21 @@ export default function Library() {
         <Pressable
           key={fact.id}
           accessibilityRole="link"
-          accessibilityLabel={`${fact.text} Source: ${fact.source}, ${fact.year}. Open the source.`}
+          accessibilityLabel={tr('{text} Source: {source}, {year}. Open the source.', { text: fact.text, source: fact.source, year: fact.year })}
           onPress={() => void Linking.openURL(fact.url)}
         >
           <GlassCard style={styles.card}>
             <Chip label={BADGE_LABEL[fact.badge]} tone="tint" />
             <Text style={[t.body, { color: c.textPrimary }]}>{fact.text}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>
-              {fact.source}, {fact.year} · tap to read the source
+              {tr('{source}, {year} · tap to read the source', { source: fact.source, year: fact.year })}
             </Text>
           </GlassCard>
         </Pressable>
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        PauseLoop8 reports findings. It does not give medical or therapeutic advice, and none of this
-        is a diagnosis.
+        {tr('ScreenLimit reports findings. It does not give medical or therapeutic advice, and none of this is a diagnosis.')}
       </Text>
     </SettingsScreen>
   );

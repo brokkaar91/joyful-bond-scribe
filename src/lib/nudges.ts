@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 import { inTimeWindow } from './day';
 
 /** SPEC.md §5. Nudges are invitations, never reproaches. */
@@ -65,37 +67,87 @@ export function shouldNudge(ctx: NudgeContext): NudgeDecision {
 }
 
 /**
- * Build the nudge text from the user's OWN goals and first names (SPEC.md §5),
+ * N1, the session trigger: when a nudge for an app opened at `openedAt` would
+ * go out if the user stays, or null when the rules say no. It is scheduled
+ * ahead and cancelled when they leave, so it is judged at the time it fires.
+ */
+export function planSessionNudge(
+  openedAt: Date,
+  today: { sentToday: number; lastSentAt: Date | null },
+  settings: NudgeSettings,
+): Date | null {
+  if (!settings.triggers.session) return null;
+  const at = new Date(openedAt.getTime() + settings.firstAfterMin * 60_000);
+  const sameDay = at.toDateString() === openedAt.toDateString();
+  const decision = shouldNudge({
+    now: at,
+    sessionMinutes: settings.firstAfterMin,
+    budgetUsedRatio: 0,
+    sentToday: sameDay ? today.sentToday : 0,
+    lastSentAt: today.lastSentAt,
+    settings: { ...settings, triggers: { session: true, budget80: false } },
+  });
+  return decision.send ? at : null;
+}
+
+/**
+ * N1, the budget trigger: once a day, when a chosen app opens with 80 % or
+ * more of the daily budget used — but not once it is used up, because then
+ * the pause itself gets longer and says so.
+ */
+export function shouldBudgetNudge(ctx: {
+  now: Date;
+  usedMin: number;
+  budgetMin: number;
+  sentToday: number;
+  lastSentAt: Date | null;
+  budgetNudgeSentToday: boolean;
+  settings: NudgeSettings;
+}): boolean {
+  if (ctx.budgetMin <= 0 || ctx.budgetNudgeSentToday) return false;
+  const ratio = ctx.usedMin / ctx.budgetMin;
+  if (ratio < 0.8 || ratio >= 1) return false;
+  return shouldNudge({
+    now: ctx.now,
+    sessionMinutes: 0,
+    budgetUsedRatio: ratio,
+    sentToday: ctx.sentToday,
+    lastSentAt: ctx.lastSentAt,
+    settings: { ...ctx.settings, triggers: { session: false, budget80: ctx.settings.triggers.budget80 } },
+  }).send;
+}
+
+/**
+ * Build the nudge text from the user's own first names (SPEC.md §5),
  * so it reads as a reminder of what they wanted, not as a telling-off.
  */
 export function composeNudge(params: {
   appLabel: string;
   sessionMinutes: number;
-  miniGoal?: string | null;
   firstName?: string | null;
 }): { title: string; body: string } {
-  const { appLabel, sessionMinutes, miniGoal, firstName } = params;
+  const { appLabel, sessionMinutes, firstName } = params;
 
   if (firstName) {
     return {
-      title: `${firstName} would love to hear from you.`,
-      body: `A 30-second voice note beats another hour of ${appLabel}.`,
-    };
-  }
-  if (miniGoal) {
-    return {
-      title: `${sessionMinutes} minutes of scrolling.`,
-      body: `Your "${miniGoal}" is still waiting.`,
+      title: tr('{name} would love to hear from you.', { name: firstName }),
+      body: tr('A 30-second voice note beats another hour of {app}.', { app: appLabel }),
     };
   }
   return {
-    title: `${sessionMinutes} minutes in ${appLabel}.`,
-    body: 'Worth a stretch and a glass of water?',
+    title: tr('{minutes} minutes in {app}.', { minutes: sessionMinutes, app: appLabel }),
+    body: tr('Still what you came for? Fine if it is.'),
   };
 }
 
 /** The two notification actions from the design. */
 export const NUDGE_ACTIONS = [
-  { id: 'break', title: 'Take a break' },
-  { id: 'snooze', title: '5 more min' },
+  {
+    id: 'break',
+    get title() { return tr('Take a break'); },
+  },
+  {
+    id: 'snooze',
+    get title() { return tr('5 more min'); },
+  },
 ] as const;

@@ -1,0 +1,153 @@
+---
+/**
+ * Every fact the app can show, grouped by theme, with its source.
+ *
+ * Built from a copy of the app's own src/data/facts.json (`npm run sync:facts`
+ * refreshes it before every build), so the site and the app can never cite
+ * the same study differently.
+ */
+import Base from '../../layouts/Base.astro';
+import facts from '../../data/facts.json';
+import { TEXT, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+
+const copy = {
+  en: {
+    title: 'The science — ScreenLimit',
+    description: 'Every fact ScreenLimit shows, with its source, its year and how strong the evidence is.',
+    eyebrow: 'The science',
+    h1: 'Every claim, with its receipt',
+    intro:
+      'ScreenLimit shows one short fact per pause. Each one is labelled with how strong the evidence behind it actually is, because “a randomised trial found” and “two things go together” are not the same claim.',
+    notAdvice:
+      'None of this is medical advice, and none of it is a statement about you personally. It is research about groups of people.',
+    themes: { scroll: 'Scroll', ai: 'AI & thinking', sleep: 'Sleep', mood: 'Mood', attention: 'Attention', time: 'Time' },
+    howTitle: 'How we choose them',
+    how: [
+      'A randomised trial beats a correlation, and we say which one it is.',
+      'We do not round a finding up. If a study says 17%, the app says 17%, not “nearly a fifth”.',
+      'We include findings that complicate the story — for example that an AI giving hints instead of answers did not hurt exam results. How you use a thing matters.',
+      'No fact is shown twice within a week, so the app cannot nag with one number.',
+    ],
+    source: 'Source',
+  },
+  nl: {
+    title: 'De wetenschap — ScreenLimit',
+    description: 'Elk feit dat ScreenLimit laat zien, met de bron, het jaar en hoe sterk het bewijs is.',
+    eyebrow: 'De wetenschap',
+    h1: 'Elke bewering, met de bron erbij',
+    intro:
+      'ScreenLimit laat per pauze één kort feit zien. Bij elk feit staat hoe sterk het bewijs erachter echt is, want “een gerandomiseerd onderzoek vond” en “twee dingen gaan samen” zijn niet dezelfde bewering.',
+    notAdvice:
+      'Niets hiervan is medisch advies, en niets hiervan zegt iets over jou persoonlijk. Het is onderzoek naar groepen mensen.',
+    themes: { scroll: 'Scrollen', ai: 'AI & denken', sleep: 'Slaap', mood: 'Stemming', attention: 'Aandacht', time: 'Tijd' },
+    howTitle: 'Zo kiezen we ze',
+    how: [
+      'Een gerandomiseerd onderzoek weegt zwaarder dan een verband, en we zeggen welke van de twee het is.',
+      'We ronden een uitkomst niet op. Zegt een onderzoek 17%, dan zegt de app 17%, niet “bijna een vijfde”.',
+      'We nemen ook uitkomsten op die het verhaal ingewikkelder maken — bijvoorbeeld dat een AI die hints gaf in plaats van antwoorden de toetsresultaten níet omlaag haalde. Hoe je iets gebruikt, maakt uit.',
+      'Geen feit komt twee keer in een week voorbij, zodat de app niet met één getal gaat zeuren.',
+    ],
+    source: 'Bron',
+  },
+}[lang];
+
+type Theme = keyof typeof copy.themes;
+const themes = [...new Set(facts.map((f) => f.theme))] as Theme[];
+const count = (badge: string) => facts.filter((f) => f.badge === badge).length;
+const text = (f: (typeof facts)[number]) => (lang === 'nl' ? f.nl.text : f.text);
+---
+
+<Base lang={lang} title={copy.title} description={copy.description}>
+  <section class="wrap page">
+    <div class="prose">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.intro}</p>
+      <ul class="badges" role="list">
+        <li class="chip">{t.badge.strong} · {count('strong')}</li>
+        <li class="chip chip--link">{t.badge.study} · {count('study')}</li>
+        <li class="chip chip--violet">{t.badge.early} · {count('early')}</li>
+      </ul>
+      <p class="muted">{copy.notAdvice}</p>
+
+      {
+        themes.map((theme) => (
+          <section class="theme" id={theme} aria-labelledby={`theme-${theme}`}>
+            <h2 id={`theme-${theme}`}>{copy.themes[theme] ?? theme}</h2>
+            <ul class="facts" role="list">
+              {facts
+                .filter((f) => f.theme === theme)
+                .map((f) => (
+                  <li class="card fact">
+                    <span class:list={['chip', { 'chip--link': f.badge === 'study', 'chip--violet': f.badge === 'early' }]}>
+                      {t.badge[f.badge as 'strong' | 'study' | 'early']}
+                    </span>
+                    <p>{text(f)}</p>
+                    <p class="muted">
+                      {copy.source}: <a href={f.url} rel="noopener noreferrer">{(lang === 'nl' && f.nl.source) || f.source}, {f.year}</a>
+                    </p>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <h2>{copy.howTitle}</h2>
+      <ul>
+        {copy.how.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .prose ul.badges {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .prose ul.facts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .fact p:not(.muted) {
+    color: var(--text);
+    font-size: 17px;
+  }
+</style>

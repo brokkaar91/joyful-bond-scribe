@@ -1,5 +1,8 @@
-import { formatDelta } from './format';
-import { armTrials, posteriorMean, type LabArm } from './lab';
+import { NEEDS } from '@/data/goals';
+import { language, tr, trCount, type Language } from '@/i18n';
+
+import { formatDecimal, formatDelta, weekdayName } from './format';
+import { armTrials, LAB_ARM_META, posteriorMean, type LabArm } from './lab';
 import { yearsWonBack } from './years';
 
 /**
@@ -25,6 +28,8 @@ export type WeeklyReportInput = {
   /** Minutes per package over the week. */
   perPackage: Record<string, number>;
   previousPerPackage: Record<string, number>;
+  /** Display names per package; a package without one is shown as is. */
+  labels?: Record<string, string>;
   budgetMin: number;
   pauses: { total: number; letGo: number };
   previousPauses: { total: number; letGo: number };
@@ -48,6 +53,8 @@ export type ReportSection = {
 
 export type WeeklyReport = {
   weekStart: string;
+  /** The language its text was written in; a saved report in another one is rebuilt. */
+  language?: Language;
   headline: string;
   daysWithData: number;
   sections: ReportSection[];
@@ -73,11 +80,11 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
     {
       id: 'screen-time',
       // Counted for the apps the user chose — the same apps the budget covers.
-      title: 'Your chosen apps',
-      headline: `${average} min a day`,
+      title: tr('Your chosen apps'),
+      headline: tr('{minutes} min a day', { minutes: average }),
       ...(prevAverage > 0
-        ? { detail: `${formatDelta(average, prevAverage)} vs last week` }
-        : { detail: 'No week to compare with yet' }),
+        ? { detail: tr('{change} vs last week', { change: formatDelta(average, prevAverage) }) }
+        : { detail: tr('No week to compare with yet') }),
       insufficientData: thin,
     },
     appsSection(input),
@@ -92,6 +99,7 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
 
   return {
     weekStart: input.weekStart,
+    language: language(),
     headline: headlineFor(average, prevAverage, thin),
     daysWithData,
     sections,
@@ -100,47 +108,47 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
 }
 
 function headlineFor(average: number, prevAverage: number, thin: boolean): string {
-  if (thin) return 'Too early to call.';
-  if (prevAverage === 0) return 'Your first full week.';
-  if (average < prevAverage * 0.9) return 'Your calmest week so far.';
-  if (average > prevAverage * 1.1) return 'A busier week than last.';
-  return 'A steady week.';
+  if (thin) return tr('Too early to call.');
+  if (prevAverage === 0) return tr('Your first full week.');
+  if (average < prevAverage * 0.9) return tr('Your calmest week so far.');
+  if (average > prevAverage * 1.1) return tr('A busier week than last.');
+  return tr('A steady week.');
 }
 
 function appsSection(input: WeeklyReportInput): ReportSection {
   const entries = Object.entries(input.perPackage).sort((a, b) => b[1] - a[1]);
   const top = entries[0];
   if (!top) {
-    return { id: 'apps', title: 'Your apps', insufficientData: true, detail: 'Nothing measured yet' };
+    return { id: 'apps', title: tr('Your apps'), insufficientData: true, detail: tr('Nothing measured yet') };
   }
   const prev = input.previousPerPackage[top[0]] ?? 0;
   return {
     id: 'apps',
-    title: 'Your apps',
-    headline: `${top[0]} · ${Math.round(top[1] / 7)} min/day`,
-    ...(prev > 0 ? { detail: `${formatDelta(top[1], prev)} vs last week` } : {}),
+    title: tr('Your apps'),
+    headline: tr('{app} · {minutes} min/day', { app: input.labels?.[top[0]] ?? top[0], minutes: Math.round(top[1] / 7) }),
+    ...(prev > 0 ? { detail: tr('{change} vs last week', { change: formatDelta(top[1], prev) }) } : {}),
   };
 }
 
 function timeOfDaySection(input: WeeklyReportInput): ReportSection {
   const total = sum(input.dailyMinutes);
   if (total === 0) {
-    return { id: 'time-of-day', title: 'Time of day', insufficientData: true };
+    return { id: 'time-of-day', title: tr('Time of day'), insufficientData: true };
   }
+  // Monday first, so Monday is getDay() 1.
   const busiest = input.dailyMinutes.indexOf(Math.max(...input.dailyMinutes));
-  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   return {
     id: 'time-of-day',
-    title: 'Time of day',
-    headline: names[busiest] ?? 'No clear pattern',
-    detail: 'Your heaviest day this week',
+    title: tr('Time of day'),
+    headline: busiest >= 0 ? capitalise(weekdayName((busiest + 1) % 7)) : tr('No clear pattern'),
+    detail: tr('Your heaviest day this week'),
   };
 }
 
 function pausesSection(input: WeeklyReportInput): ReportSection {
   const { total, letGo } = input.pauses;
   if (total === 0) {
-    return { id: 'pauses', title: 'Pauses', insufficientData: true, detail: 'No pauses this week' };
+    return { id: 'pauses', title: tr('Pauses'), insufficientData: true, detail: tr('No pauses this week') };
   }
   const rate = Math.round((letGo / total) * 100);
   const prevRate =
@@ -149,9 +157,12 @@ function pausesSection(input: WeeklyReportInput): ReportSection {
       : Math.round((input.previousPauses.letGo / input.previousPauses.total) * 100);
   return {
     id: 'pauses',
-    title: 'Pauses & let go',
-    headline: `${letGo}× let go · ${rate}% of ${total} pauses`,
-    ...(prevRate !== null ? { detail: `last week ${prevRate}%` } : {}),
+    title: tr('Pauses & let go'),
+    headline: trCount(total, '{letGo}× let go · {rate}% of {n} pause', '{letGo}× let go · {rate}% of {n} pauses', {
+      letGo,
+      rate,
+    }),
+    ...(prevRate !== null ? { detail: tr('last week {rate}%', { rate: prevRate }) } : {}),
   };
 }
 
@@ -159,21 +170,21 @@ function timeBackSection(input: WeeklyReportInput, average: number): ReportSecti
   if (input.firstWeekDailyAverage === 0) {
     return {
       id: 'time-back',
-      title: 'Time back',
+      title: tr('Time back'),
       insufficientData: true,
-      detail: 'We need your first full week as a baseline',
+      detail: tr('We need your first full week as a baseline'),
     };
   }
   const savedPerDay = Math.max(0, input.firstWeekDailyAverage - average);
   const years = yearsWonBack(savedPerDay / 60, input.age);
   return {
     id: 'time-back',
-    title: 'Time back',
-    headline: `${savedPerDay * 7} min this week`,
+    title: tr('Time back'),
+    headline: tr('{minutes} min this week', { minutes: savedPerDay * 7 }),
     detail:
       savedPerDay > 0
-        ? `About ${years.toFixed(1)} years by age 80, if this pace holds`
-        : 'Level with your first week',
+        ? tr('About {years} years by age 80, if this pace holds', { years: formatDecimal(years) })
+        : tr('Level with your first week'),
   };
 }
 
@@ -184,29 +195,32 @@ function needsSection(input: WeeklyReportInput): ReportSection {
   if (!top || total < 5) {
     return {
       id: 'needs',
-      title: 'Why you reached',
+      title: tr('Why you reached'),
       insufficientData: true,
-      detail: 'A handful of answers is not a pattern yet',
+      detail: tr('A handful of answers is not a pattern yet'),
     };
   }
+  const need = NEEDS.find((n) => n.key === top[0])?.label ?? top[0];
   return {
     id: 'needs',
-    title: 'Why you reached',
-    headline: `${top[0]} · ${Math.round((top[1] / total) * 100)}%`,
-    detail: 'From your own one-tap answers',
+    title: tr('Why you reached'),
+    headline: `${need} · ${Math.round((top[1] / total) * 100)}%`,
+    detail: tr('From your own one-tap answers'),
   };
 }
 
 function aiSection(input: WeeklyReportInput): ReportSection {
   const { total, thoughtFirst, solvedAlone } = input.aiMoments;
   if (total === 0) {
-    return { id: 'ai', title: 'AI & your thinking', insufficientData: true, detail: 'No AI moments this week' };
+    return { id: 'ai', title: tr('AI & your thinking'), insufficientData: true, detail: tr('No AI moments this week') };
   }
   return {
     id: 'ai',
-    title: 'AI & your thinking',
-    headline: `${thoughtFirst} of ${total} times you thought first`,
-    detail: `${solvedAlone}× you solved it yourself`,
+    title: tr('AI & your thinking'),
+    headline: trCount(total, '{thoughtFirst} of {n} time you thought first', '{thoughtFirst} of {n} times you thought first', {
+      thoughtFirst,
+    }),
+    detail: tr('{solvedAlone}× you solved it yourself', { solvedAlone }),
   };
 }
 
@@ -214,18 +228,18 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
   if (input.budgetMin <= 0) {
     return {
       id: 'budget',
-      title: 'Budget days kept',
+      title: tr('Budget days kept'),
       insufficientData: true,
-      detail: 'No budget set yet',
+      detail: tr('No budget set yet'),
     };
   }
   const withData = measured(input.dailyMinutes, input.phoneUsed);
   const kept = withData.filter((m) => m <= input.budgetMin).length;
   return {
     id: 'budget',
-    title: 'Budget days kept',
-    headline: `${kept} of ${withData.length} days under`,
-    detail: 'One day over does not undo a week',
+    title: tr('Budget days kept'),
+    headline: trCount(withData.length, '{kept} of {n} day under', '{kept} of {n} days under', { kept }),
+    detail: tr('One day over does not undo a week'),
   };
 }
 
@@ -234,17 +248,20 @@ function labSection(input: WeeklyReportInput): ReportSection {
   if (tried.length < 2) {
     return {
       id: 'lab',
-      title: 'What worked best',
+      title: tr('What worked best'),
       insufficientData: true,
-      detail: 'The lab is still trying things out',
+      detail: tr('The lab is still trying things out'),
     };
   }
   const best = tried.reduce((a, b) => (posteriorMean(b) > posteriorMean(a) ? b : a));
   return {
     id: 'lab',
-    title: 'What worked best',
-    headline: `${best.id} · ${Math.round(posteriorMean(best) * 100)}% let go`,
-    detail: `Across ${tried.length} kinds of pause the lab tried`,
+    title: tr('What worked best'),
+    headline: tr('{arm} · {rate}% let go', {
+      arm: LAB_ARM_META[best.id].label,
+      rate: Math.round(posteriorMean(best) * 100),
+    }),
+    detail: tr('Across {n} kinds of pause the lab tried', { n: tried.length }),
   };
 }
 
@@ -254,24 +271,29 @@ function suggestionFor(input: WeeklyReportInput): string {
   const topNeed = needs[0]?.[0];
 
   if (topNeed === 'tired') {
-    return 'Try evening mode half an hour earlier on weeknights. Tiredness is your biggest trigger.';
+    return tr('Try evening mode half an hour earlier on weeknights. Tiredness is your biggest trigger.');
   }
   if (topNeed === 'bored') {
-    return 'Add one more two-minute alternative to your goals. Boredom is easiest to redirect.';
+    return tr('Boredom is your biggest trigger. A scheduled block for the hour it hits most takes the choice away.');
   }
   if (topNeed === 'connection') {
-    return 'Put one first name in your nudges. A voice note beats another hour of feed.';
+    return tr('Put one first name in your nudges. A voice note beats another hour of feed.');
   }
   if (input.budgetMin > 0) {
     const over = input.dailyMinutes.filter((m) => m > input.budgetMin).length;
-    if (over >= 3) return 'Your budget may be a little tight. Try half an hour more and keep it.';
+    if (over >= 3) return tr('Your budget may be a little tight. Try half an hour more and keep it.');
   }
-  return 'Keep going. One more week gives the lab enough to pick your best pause.';
+  return tr('Keep going. One more week gives the lab enough to pick your best pause.');
 }
 
 /** The days that were actually measured; see WeeklyReportInput.phoneUsed. */
 function measured(minutes: number[], phoneUsed?: boolean[]): number[] {
   return phoneUsed ? minutes.filter((_, i) => phoneUsed[i]) : minutes.filter((m) => m > 0);
+}
+
+/** Dutch writes weekdays in lower case; as a headline it starts with a capital. */
+function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function sum(values: number[]): number {

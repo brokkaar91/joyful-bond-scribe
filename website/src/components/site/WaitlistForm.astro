@@ -1,0 +1,344 @@
+---
+/**
+ * The waitlist form. It works without JavaScript (a normal POST to
+ * /api/waitlist, which redirects to "check your email"); with JavaScript it
+ * stays on the page and says what happened. The address goes to Brevo with
+ * double opt-in, via functions/api/waitlist.js — nowhere else.
+ */
+import { TEXT, localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  /** Unique per page, so two forms never share ids. */
+  id: string;
+  /** Where on the page the form sits, sent along so we can see which one works. */
+  source: string;
+  centered?: boolean;
+  /** Other words for another offer on the same list (the free plan). */
+  text?: { cta?: string; consent?: string; successTitle?: string; successBody?: string };
+}
+
+const { lang, id, source, centered = false, text = {} } = Astro.props;
+const t = TEXT[lang];
+const f = { ...t.form, ...text };
+const cta = text.cta ?? t.cta;
+---
+
+<form
+  class:list={['waitlist', { 'waitlist--centered': centered }]}
+  action="/api/waitlist"
+  method="post"
+  novalidate
+  data-invalid={f.invalid}
+  data-error={f.error}
+  data-sending={f.sending}
+  data-test={f.testMode}
+>
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="source" value={source} />
+  <!-- Filled from the page address: ?ref= (a friend's invite) and ?src= (a link in a bio or post). -->
+  <input type="hidden" name="ref" value="" />
+  <input type="hidden" name="channel" value="" />
+  <div class="waitlist__hp" aria-hidden="true">
+    <label for={`company-${id}`}>Company</label>
+    <input id={`company-${id}`} name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="waitlist__field">
+    <label class="visually-hidden" for={`email-${id}`}>{f.email}</label>
+    <input
+      id={`email-${id}`}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      required
+      maxlength="254"
+      placeholder={f.placeholder}
+      aria-describedby={`status-${id}`}
+    />
+    <button class="btn" type="submit">{cta}</button>
+  </div>
+
+  <fieldset class="waitlist__platform">
+    <legend>{f.phone}</legend>
+    <label class="pill">
+      <input type="radio" name="platform" value="android" checked />
+      <span>{f.android}</span>
+    </label>
+    <label class="pill">
+      <input type="radio" name="platform" value="iphone" />
+      <span>{f.iphone}</span>
+    </label>
+  </fieldset>
+
+  <label class="waitlist__beta">
+    <input type="checkbox" name="beta" value="yes" />
+    <span>{f.beta}</span>
+  </label>
+
+  <p class="waitlist__consent">
+    {f.consent} <a href={localPath(lang, '/privacy')}>{f.privacy}</a>
+  </p>
+
+  <div class="waitlist__status" id={`status-${id}`} role="status" aria-live="polite"></div>
+  <div class="waitlist__done" hidden tabindex="-1">
+    <strong>{f.successTitle}</strong>
+    <span>{f.successBody}</span>
+  </div>
+</form>
+
+<style>
+  .waitlist {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .waitlist--centered {
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .waitlist__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .waitlist__field {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    transition: border-color 180ms ease;
+  }
+
+  .waitlist__field:focus-within {
+    border-color: var(--accent);
+  }
+
+  .waitlist__field input {
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .waitlist__field input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .waitlist__field input:focus-visible {
+    outline: none;
+  }
+
+  .waitlist__platform {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .waitlist__platform legend {
+    float: left;
+    margin-right: 4px;
+    padding: 0;
+  }
+
+  .pill {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .pill span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .pill input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+    color: var(--text);
+  }
+
+  .pill input:focus-visible + span {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .waitlist__beta {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .waitlist__beta input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* The beta is Android only. */
+  .waitlist:has(input[value='iphone']:checked) .waitlist__beta {
+    display: none;
+  }
+
+  .waitlist__consent {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .waitlist__status:empty {
+    display: none;
+  }
+
+  .waitlist__status {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  .waitlist__done {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--accent-tint);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: var(--text);
+    text-align: left;
+  }
+
+  .waitlist__done[hidden] {
+    display: none;
+  }
+
+  .waitlist__done span {
+    color: var(--text-secondary);
+  }
+
+  .waitlist.is-done > :not(.waitlist__done):not(input[type='hidden']) {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .waitlist__field {
+      flex-direction: column;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .waitlist__field input {
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      min-height: 54px;
+    }
+
+    .waitlist__field input:focus-visible {
+      border-color: var(--accent);
+    }
+
+    .waitlist__field .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const params = new URLSearchParams(location.search);
+  const ref = params.get('ref') ?? '';
+  const channel = params.get('src') ?? params.get('utm_source') ?? '';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.waitlist')) {
+    const status = form.querySelector<HTMLElement>('.waitlist__status')!;
+    const done = form.querySelector<HTMLElement>('.waitlist__done')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const label = button.textContent ?? '';
+    form.querySelector<HTMLInputElement>('input[name="ref"]')!.value = ref.slice(0, 400);
+    form.querySelector<HTMLInputElement>('input[name="channel"]')!.value = channel.slice(0, 40);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      email.removeAttribute('aria-invalid');
+      if (!EMAIL.test(email.value.trim())) {
+        status.textContent = form.dataset.invalid ?? '';
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? label;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const result = (await response.json().catch(() => ({}))) as { ok?: boolean; test?: boolean };
+        if (!response.ok || !result.ok) throw new Error(String(response.status));
+        form.classList.add('is-done');
+        done.hidden = false;
+        if (result.test) {
+          const note = document.createElement('span');
+          note.textContent = form.dataset.test ?? '';
+          done.append(note);
+        }
+        done.focus();
+      } catch {
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>

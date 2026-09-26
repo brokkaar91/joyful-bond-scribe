@@ -207,6 +207,8 @@ Elke module moet je apart aan en uit kunnen zetten bij Instellingen → Modules.
 | 5.2 | Zet het lettertype op de grootste stand | Niets valt weg of over elkaar heen |
 | 5.3 | Gebruik de app 7 dagen normaal | Geen crashes |
 | 5.4 | Kijk na 24 uur bij Instellingen → Batterij | PauseLoop8 gebruikt weinig. Loopt het op, meld het: dan is de terugvaldienst onnodig blijven draaien |
+| 5.5 | Staat je telefoon op Nederlands, open de app | Alles is in het Nederlands, ook de meldingen en het weekrapport |
+| 5.6 | Instellingen → Taal → English, daarna weer Nederlands | De app wisselt meteen van taal en je komt terug in Instellingen. Zie je ergens nog een Engelse tekst in de Nederlandse versie (of andersom), maak een screenshot en meld het |
 
 ---
 

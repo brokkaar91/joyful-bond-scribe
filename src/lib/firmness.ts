@@ -1,4 +1,5 @@
 import type { BudgetState } from './budget';
+import { tr, trCount } from '@/i18n';
 
 /** SPEC.md §8. Set per control (Scroll / AI) in A5. */
 export type Firmness = 'gentle' | 'balanced' | 'strict';
@@ -57,11 +58,20 @@ export function pauseSeconds(loops: number): number {
 }
 
 export function loopPillLabel(loops: number): string {
-  return `${loops} ${loops === 1 ? 'loop' : 'loops'} · ${pauseSeconds(loops)} s`;
+  return trCount(loops, '{n} loop · {seconds} s', '{n} loops · {seconds} s', { seconds: pauseSeconds(loops) });
 }
 
 export const FIRMNESS_META: Record<Firmness, { label: string; description: string }> = {
-  gentle: { label: 'Gentle', description: 'Short pause, easy to skip' },
-  balanced: { label: 'Balanced', description: 'Pause plus a question once your budget is gone' },
-  strict: { label: 'Strict', description: 'Longer pause, hold to open' },
+  gentle: {
+    get label() { return tr('Gentle'); },
+    get description() { return tr('Short pause, easy to skip'); },
+  },
+  balanced: {
+    get label() { return tr('Balanced'); },
+    get description() { return tr('Pause plus a question once your budget is gone'); },
+  },
+  strict: {
+    get label() { return tr('Strict'); },
+    get description() { return tr('Longer pause, hold to open'); },
+  },
 };

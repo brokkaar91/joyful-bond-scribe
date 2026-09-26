@@ -1,0 +1,67 @@
+import { language } from '@/i18n';
+
+/**
+ * Premium and the 7-day challenge (docs/DECISIONS.md, 2026-09-24).
+ *
+ * Purchases go through RevenueCat on top of Google Play Billing. The products
+ * live in Play Console; the ids below must match what is set up there and in
+ * the RevenueCat dashboard. Nothing here is a secret: the RevenueCat Android
+ * key is a public SDK key and comes from the build environment, never from git.
+ */
+
+/** Build-time switch (CLAUDE.md rule 9). Off = no paywall and everything unlocked. */
+export const BILLING_ENABLED = true;
+
+/** Public RevenueCat SDK key for Android, set in EAS as an environment variable. */
+export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
+
+/**
+ * Test builds only: unlock Premium without a purchase, so every screen can be
+ * tried before the Play products exist. Never set this for a store build.
+ */
+export const PREMIUM_PREVIEW = process.env.EXPO_PUBLIC_PREMIUM_PREVIEW === '1';
+
+/** The one entitlement in RevenueCat that every paid product unlocks. */
+export const ENTITLEMENT_ID = 'premium';
+
+/** RevenueCat offerings: the normal paywall, and the student price. */
+export const OFFERING_DEFAULT = 'default';
+export const OFFERING_STUDENT = 'student';
+
+/** Lifetime is only sold around launch; switch off afterwards. */
+export const LAUNCH_LIFETIME = true;
+
+/** Students declare it themselves for now; switch off if it gets abused. */
+export const STUDENT_PLAN = true;
+
+export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';
+
+/**
+ * Shown when the store cannot be reached (no key, offline, a web preview). The
+ * paywall always prefers the localized prices Google Play returns.
+ */
+export const FALLBACK_PRICES: Record<PlanKind, { price: string; perMonth?: string }> = {
+  yearly: {
+    get price() { return euro(39.99); },
+    get perMonth() { return euro(3.33); },
+  },
+  monthly: {
+    get price() { return euro(6.99); },
+  },
+  lifetime: {
+    get price() { return euro(89.99); },
+  },
+  student: {
+    get price() { return euro(19.99); },
+    get perMonth() { return euro(1.67); },
+  },
+};
+
+/** "€39.99", or "€39,99" in Dutch — the way Google Play writes it there. */
+function euro(amount: number): string {
+  const text = amount.toFixed(2);
+  return `€${language() === 'nl' ? text.replace('.', ',') : text}`;
+}
+
+/** Where Google Play lets people manage or cancel a subscription. */
+export const PLAY_SUBSCRIPTIONS_URL = 'https://play.google.com/store/account/subscriptions';

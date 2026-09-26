@@ -5,16 +5,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
+import Icon from './Icon';
 import ScreenBackground from './ScreenBackground';
+import { tr } from '@/i18n';
 
-/** The shared frame of a settings sub-screen: back link, title, body, save. */
+/**
+ * The shared frame of a settings sub-screen (v2): a round back button, a big
+ * title with an optional switch beside it, the body, and a save button.
+ */
 export default function SettingsScreen({
-  backLabel = 'Back',
+  backLabel = tr('Back'),
   title,
   subtitle,
   children,
   saveLabel,
   onSave,
+  headerRight,
 }: {
   backLabel?: string;
   title: string;
@@ -22,6 +28,8 @@ export default function SettingsScreen({
   children: React.ReactNode;
   saveLabel?: string;
   onSave?: () => void;
+  /** Shown to the right of the title, e.g. a module's master switch. */
+  headerRight?: React.ReactNode;
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -33,18 +41,26 @@ export default function SettingsScreen({
           styles.content,
           { paddingTop: insets.top + space.md, paddingBottom: insets.bottom + space.xl },
         ]}
+        keyboardShouldPersistTaps="handled"
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Back to ${backLabel}`}
-          onPress={() => router.back()}
-          style={styles.back}
+          accessibilityLabel={tr('Back to {screen}', { screen: backLabel })}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
+          style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
         >
-          <Text style={[t.bodyMedium, { color: c.textSecondary }]}>‹ {backLabel}</Text>
+          <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />
         </Pressable>
 
-        <Text style={[t.title, { color: c.textPrimary }]}>{title}</Text>
-        {subtitle ? <Text style={[t.body, { color: c.textSecondary }]}>{subtitle}</Text> : null}
+        <View style={styles.titleRow}>
+          <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+            {title}
+          </Text>
+          {headerRight}
+        </View>
+        {subtitle ? (
+          <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{subtitle}</Text>
+        ) : null}
 
         <View style={styles.body}>{children}</View>
 
@@ -55,7 +71,16 @@ export default function SettingsScreen({
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.base, gap: space.md },
-  back: { minHeight: MIN_TOUCH, justifyContent: 'center' },
+  content: { paddingHorizontal: space.lg, gap: space.md },
+  back: {
+    width: MIN_TOUCH,
+    height: MIN_TOUCH,
+    borderRadius: MIN_TOUCH / 2,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.xs,
+  },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   body: { gap: space.base, marginVertical: space.sm },
 });

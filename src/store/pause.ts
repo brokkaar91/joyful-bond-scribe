@@ -1,25 +1,27 @@
 import { create } from 'zustand';
 
 import {
+  getSetting,
   insertPause,
   listFactsSeen,
-  listGoals,
   loadLabArms,
   markFactSeen,
   openCountToday,
   saveLabArms,
+  setSetting,
   updatePauseOutcome,
   type PauseOutcome,
 } from '@/db/repositories';
 import { FACTS, type Fact } from '@/data/facts';
 import type { NeedKey } from '@/data/goals';
-import { alternativeFor } from '@/data/goals';
 import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { graceUntil } from '@/lib/pauseDecision';
 
 import { useSettings } from './settings';
+import { doomscrollStart } from '@/services/doomscroll';
+import { startNudgeSession } from '@/services/nudges';
 
 /** The pause currently on screen. One at a time, by construction. */
 export type ActivePause = {
@@ -33,6 +35,10 @@ export type ActivePause = {
   fact: Fact | null;
   openCountToday: number;
   overBudget: boolean;
+  /** The block (focus session or schedule) that covers this app now, if any. */
+  block: { label: string; until: number } | null;
+  /** Set when a blocked website, not an app, was opened (in `packageName`'s browser). */
+  site: string | null;
   startedAt: number;
 };
 
@@ -40,6 +46,8 @@ export type PauseState = {
   active: ActivePause | null;
   /** Per package: when the grace window ends. Kept in memory, not on disk. */
   grace: Record<string, number>;
+  /** Per package: when an emergency unlock from a hard block runs out. */
+  unlocked: Record<string, number>;
 
   begin: (params: {
     packageName: string;
@@ -48,6 +56,8 @@ export type PauseState = {
     shape: PauseShape;
     overBudget: boolean;
     isNight: boolean;
+    block?: { label: string; until: number } | null;
+    site?: string | null;
   }) => Promise<ActivePause>;
 
   /** Record what the user did and, if the lab is on, teach the arm. */
@@ -57,15 +67,60 @@ export type PauseState = {
   ) => Promise<void>;
 
   graceUntilFor: (packageName: string) => Date | null;
-  suggestAlternative: (need: NeedKey) => Promise<{ goalKey: string; mini: string } | null>;
+  grantUnlock: (packageName: string, until: Date) => Promise<void>;
+  /** A grace window without a pause of its own: the Doomscroll limit's "5 more minutes". */
+  grantGrace: (packageName: string, until: Date) => Promise<void>;
+  unlockedUntilFor: (packageName: string) => Date | null;
   clear: () => void;
 };
+
+/** Grace and unlock windows, per key: when they end (epoch ms). */
+export type PauseWindows = { grace: Record<string, number>; unlocked: Record<string, number> };
+
+/**
+ * The windows as saved on disk. They are kept in memory for speed, but a window
+ * the user was given — above all today's one emergency unlock — must survive
+ * Android closing the app in the background.
+ */
+export async function loadPauseWindows(): Promise<PauseWindows> {
+  return getSetting<PauseWindows>('pauseWindows', { grace: {}, unlocked: {} });
+}
+
+function unexpired(map: Record<string, number>, now: number): Record<string, number> {
+  return Object.fromEntries(Object.entries(map).filter(([, until]) => until > now));
+}
+
+function merged(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
+  return out;
+}
+
+/**
+ * Save on top of what is already saved: after Android restarts the app,
+ * memory starts empty, and a save from memory alone would erase windows
+ * given before — today's used unlock included.
+ */
+async function savePauseWindows(windows: PauseWindows): Promise<void> {
+  const now = Date.now();
+  const saved = await loadPauseWindows();
+  await setSetting('pauseWindows', {
+    grace: unexpired(merged(saved.grace, windows.grace), now),
+    unlocked: unexpired(merged(saved.unlocked, windows.unlocked), now),
+  });
+}
+
+/** The key a grace window is kept under: the app, or the site in a browser. */
+export function graceKey(packageName: string, site: string | null | undefined): string {
+  return site ? `site:${site}` : packageName;
+}
 
 export const usePause = create<PauseState>((set, get) => ({
   active: null,
   grace: {},
+  unlocked: {},
 
-  async begin({ packageName, appLabel, category, shape, overBudget, isNight }) {
+  async begin({ packageName, appLabel, category, shape, overBudget, isNight, block = null, site = null }) {
     const settings = useSettings.getState();
     const firmness: Firmness =
       category === 'ai' ? settings.firmness.ai : settings.firmness.scroll;
@@ -112,6 +167,8 @@ export const usePause = create<PauseState>((set, get) => ({
       fact,
       openCountToday: count + 1,
       overBudget,
+      block,
+      site,
       startedAt: Date.now(),
     };
     set({ active });
@@ -132,7 +189,19 @@ export const usePause = create<PauseState>((set, get) => ({
     // Opening starts a grace window, so the user is not paused again at once.
     if (outcome === 'opened' || outcome === 'intention') {
       const until = graceUntil(new Date(), extra?.intentionMin);
-      set({ grace: { ...get().grace, [active.packageName]: until.getTime() } });
+      // A website's grace is its own: opening reddit.com for 5 minutes does not
+      // open every other blocked site in that browser.
+      set({ grace: { ...get().grace, [graceKey(active.packageName, active.site)]: until.getTime() } });
+      await savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+    }
+    // "Open anyway" into a scroll app: time there now counts towards a nudge.
+    // An intention has its own check-in when its minutes are up.
+    if (outcome === 'opened' && active.category === 'scroll' && !active.site) {
+      void startNudgeSession(active.packageName, active.appLabel);
+    }
+    // Either way, a long unbroken stretch from here meets the Doomscroll limit.
+    if ((outcome === 'opened' || outcome === 'intention') && active.category === 'scroll' && !active.site) {
+      void doomscrollStart(active.packageName, active.appLabel);
     }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,
@@ -153,12 +222,20 @@ export const usePause = create<PauseState>((set, get) => ({
     return until ? new Date(until) : null;
   },
 
-  async suggestAlternative(need) {
-    const goals = await listGoals();
-    return alternativeFor(
-      need,
-      goals.filter((g) => g.mini).map((g) => ({ goalKey: g.goalKey, mini: g.mini })),
-    );
+  grantUnlock(packageName, until) {
+    set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+  },
+
+  grantGrace(packageName, until) {
+    const current = get().grace[packageName] ?? 0;
+    set({ grace: { ...get().grace, [packageName]: Math.max(current, until.getTime()) } });
+    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+  },
+
+  unlockedUntilFor(packageName) {
+    const until = get().unlocked[packageName];
+    return until ? new Date(until) : null;
   },
 
   clear() {

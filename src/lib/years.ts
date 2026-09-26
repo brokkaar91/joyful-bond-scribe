@@ -1,5 +1,7 @@
 import { PROJECTION_END_AGE, WAKING_HOURS_PER_DAY } from '@/config/constants';
 
+import { formatDecimal } from './format';
+
 /**
  * The years projection (CLAUDE.md "Key formulas", SPEC.md §1 O4b):
  *
@@ -22,7 +24,7 @@ export function yearsWonBack(hoursSavedPerDay: number, age: number): number {
 
 /** One decimal, the way the design shows it ("2.0 years"). */
 export function formatYears(years: number): string {
-  return years.toFixed(1);
+  return formatDecimal(years);
 }
 
 /** Age ranges from O4b, with the midpoint each projection uses. */
@@ -32,3 +34,9 @@ export const AGE_RANGES: { label: string; age: number }[] = [
   { label: '26–29', age: 28 },
   { label: '30+', age: 33 },
 ];
+
+/** "That is 73 waking days every year": daily minutes over a 16-hour waking day. */
+export function wakingDaysPerYear(dailyMinutes: number): number {
+  if (dailyMinutes <= 0) return 0;
+  return Math.round(((dailyMinutes / 60) * 365) / WAKING_HOURS_PER_DAY);
+}

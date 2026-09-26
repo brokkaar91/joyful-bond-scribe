@@ -2,30 +2,35 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { FactCard, GlassCard, OnboardingStep, Segmented, Tile } from '@/components';
+import { AppIcon, FactCard, GlassCard, Icon, OnboardingStep, Segmented, Tile } from '@/components';
 import { AI_PACKAGES } from '@/data/apps';
 import { factById } from '@/data/facts';
 import { upsertApp } from '@/db/repositories';
 import type { Firmness } from '@/lib/firmness';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** The AI strictness choice, phrased the way O2b does. */
 const LEVELS: { value: 'off' | Firmness; label: string; description: string }[] = [
-  { value: 'off', label: 'Off', description: 'No pause on AI apps.' },
+  {
+    value: 'off',
+    get label() { return tr('Off'); },
+    get description() { return tr('No pause on AI apps.'); },
+  },
   {
     value: 'gentle',
-    label: 'Ask me',
-    description: 'One question before an AI app opens: can you do this without AI?',
+    get label() { return tr('Ask me'); },
+    get description() { return tr('One question before an AI app opens: can you do this without AI?'); },
   },
   {
     value: 'balanced',
-    label: 'Think timer',
-    description: 'Ask me, plus a 2-minute think timer before AI opens.',
+    get label() { return tr('Think timer'); },
+    get description() { return tr('Ask me, plus a 2-minute think timer before AI opens.'); },
   },
 ];
 
-/** O2b — Your own mind: the AI pillar. */
+/** O3 — Your own mind: the AI pillar. */
 export default function AiStep() {
   const { c, t } = useTheme();
   const setFirmness = useSettings((s) => s.setFirmness);
@@ -35,7 +40,6 @@ export default function AiStep() {
   const [apps, setApps] = useState<string[]>(['com.openai.chatgpt']);
 
   const drop = factById('pnas-2025-maths-drop');
-  const hints = factById('pnas-2025-hints');
 
   async function save() {
     await setModule('ai', level !== 'off');
@@ -55,48 +59,69 @@ export default function AiStep() {
   return (
     <OnboardingStep
       step={3}
-      title="Keep your mind your own."
-      subtitle="AI is useful. But if it does all the thinking, your own skills get less practice. PauseLoop8 helps you think first, and use AI on purpose."
+      title={tr('AI is great. Autopilot isn’t.')}
+      subtitle={tr('When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?')}
       onContinue={() => void save()}
-      footnote="You can change or switch this off anytime in Settings."
+      footnote={tr('You can change or switch this off anytime in Settings.')}
     >
+      <View style={[styles.badge, { backgroundColor: c.violetTint }]}>
+        <Icon name="bulb" size={16} color={c.link} />
+        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>{tr('Only in ScreenLimit')}</Text>
+      </View>
+
+      <GlassCard
+        accessible
+        accessibilityLabel={tr('Example: opening ChatGPT asks, can you do this without AI?')}
+        style={[styles.preview, { backgroundColor: 'rgba(7,10,18,0.55)' }]}
+      >
+        <View style={styles.row}>
+          <AppIcon packageName="com.openai.chatgpt" label="ChatGPT" size={34} />
+          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('Opening ChatGPT')}</Text>
+        </View>
+        <Text style={[t.stat, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{tr('Can you do this without AI?')}</Text>
+        <View style={[styles.fakeBtn, { backgroundColor: c.accent }]}>
+          <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: c.textOnAccent }]}>{tr('Try it myself for 2 minutes')}</Text>
+        </View>
+        <View style={[styles.fakeBtn, { borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.18)' }]}>
+          <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: c.textPrimary }]}>{tr('Write my first idea, then ask')}</Text>
+        </View>
+      </GlassCard>
+
       {drop ? <FactCard fact={drop} compact /> : null}
-      {hints ? <FactCard fact={hints} compact /> : null}
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>AI control</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('Think first')}</Text>
         <Segmented
           options={LEVELS.map((l) => ({ value: l.value, label: l.label }))}
           value={level}
           onChange={setLevel}
         />
-        {current ? (
-          <Text style={[t.caption, { color: c.textSecondary }]}>{current.description}</Text>
-        ) : null}
+        {current ? <Text style={[t.caption, { color: c.textSecondary }]}>{current.description}</Text> : null}
       </GlassCard>
 
       {level !== 'off' ? (
-        <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>Your AI apps</Text>
-          <View style={styles.grid}>
-            {Object.entries(AI_PACKAGES).map(([pkg, label]) => (
-              <Tile
-                key={pkg}
-                label={label}
-                selected={apps.includes(pkg)}
-                onPress={() => toggle(pkg)}
-                style={styles.tile}
-              />
-            ))}
-          </View>
-        </GlassCard>
+        <View style={styles.list}>
+          <Text style={[t.label, { color: c.textSecondary }]}>{tr('Your AI apps')}</Text>
+          {Object.entries(AI_PACKAGES).map(([pkg, label]) => (
+            <Tile
+              key={pkg}
+              label={label}
+              selected={apps.includes(pkg)}
+              onPress={() => toggle(pkg)}
+              leading={<AppIcon packageName={pkg} label={label} size={32} />}
+            />
+          ))}
+        </View>
       ) : null}
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
+  preview: { gap: space.md, borderRadius: 26 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  fakeBtn: { minHeight: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 8 },
   card: { gap: space.md },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  tile: { flexGrow: 1, flexBasis: '45%' },
+  list: { gap: 10 },
 });

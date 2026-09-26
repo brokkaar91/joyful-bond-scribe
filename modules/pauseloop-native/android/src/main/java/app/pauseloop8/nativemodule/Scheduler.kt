@@ -20,7 +20,12 @@ class Scheduler(private val context: Context) {
   companion object {
     const val ACTION_DEEP_PAUSE_START = "app.pauseloop8.DEEP_PAUSE_START"
     const val ACTION_DEEP_PAUSE_END = "app.pauseloop8.DEEP_PAUSE_END"
+    const val ACTION_DOOMSCROLL_CHECK = "app.pauseloop8.DOOMSCROLL_CHECK"
     const val EXTRA_ID = "id"
+    const val EXTRA_PACKAGE = "package"
+
+    /** There is only ever one doomscroll check waiting. */
+    private const val DOOMSCROLL_ID = "doomscroll"
   }
 
   private val alarms: AlarmManager? =
@@ -36,11 +41,20 @@ class Scheduler(private val context: Context) {
     cancel(ACTION_DEEP_PAUSE_END, id)
   }
 
-  private fun schedule(action: String, id: String, atMs: Long) {
+  /** Doomscroll limit: at `atMs`, check whether `packageName` is still in front. */
+  fun scheduleDoomscrollCheck(packageName: String, atMs: Long) {
+    schedule(ACTION_DOOMSCROLL_CHECK, DOOMSCROLL_ID, atMs, packageName)
+  }
+
+  fun cancelDoomscrollCheck() {
+    cancel(ACTION_DOOMSCROLL_CHECK, DOOMSCROLL_ID)
+  }
+
+  private fun schedule(action: String, id: String, atMs: Long, packageName: String? = null) {
     val manager = alarms ?: return
     if (atMs <= System.currentTimeMillis()) return
 
-    val pending = pendingIntent(action, id)
+    val pending = pendingIntent(action, id, packageName)
     try {
       if (manager.canScheduleExactAlarms()) {
         manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pending)
@@ -58,10 +72,11 @@ class Scheduler(private val context: Context) {
     alarms?.cancel(pendingIntent(action, id))
   }
 
-  private fun pendingIntent(action: String, id: String): PendingIntent {
+  private fun pendingIntent(action: String, id: String, packageName: String? = null): PendingIntent {
     val intent = Intent(context, ScheduleReceiver::class.java).apply {
       this.action = action
       putExtra(EXTRA_ID, id)
+      if (packageName != null) putExtra(EXTRA_PACKAGE, packageName)
       // The id must be part of the intent's identity, or two sessions would
       // share one alarm.
       data = android.net.Uri.parse("pauseloop8://$action/$id")

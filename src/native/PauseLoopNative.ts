@@ -10,10 +10,17 @@ import type { UsageEvent, UsageEventKind } from '@/lib/usage';
  * here in TypeScript (CLAUDE.md rule 10).
  */
 
+/** Not an app: what the native side reports when the screen goes off. */
+export const SCREEN_OFF = 'screen.off';
+
 export type ForegroundEvent = {
   packageName: string;
-  /** 'accessibility' is fast; 'usage-stats' is the slower fallback path. */
-  source: 'accessibility' | 'usage-stats';
+  /**
+   * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
+   * 'screen' is the screen going off (packageName SCREEN_OFF);
+   * 'doomscroll' is the Doomscroll limit's check finding the app still in front.
+   */
+  source: 'accessibility' | 'usage-stats' | 'screen' | 'doomscroll';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just
@@ -79,10 +86,17 @@ type NativeModuleShape = {
   showPause(packageName: string, route: string): Promise<boolean>;
   goHome(): Promise<void>;
   closePause(): Promise<void>;
+  consumePendingPause(): Promise<string | null>;
   setWatchedPackages(packages: string[]): Promise<void>;
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
+  // Doomscroll limit. Optional: a build from before it has none of these.
+  scheduleDoomscrollCheck?(packageName: string, atMs: number): Promise<void>;
+  cancelDoomscrollCheck?(): Promise<void>;
+  getScrolledMeters?(day: string): Promise<Record<string, number>>;
+  startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
+  stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
@@ -174,8 +188,19 @@ export const PauseLoopNative = {
   async goHome(): Promise<void> {
     await native?.goHome();
   },
+  /**
+   * Close the pause and step out of the way, back to the app the user chose to
+   * open. It is still open behind us: we never close another app.
+   */
   async closePause(): Promise<void> {
     await native?.closePause();
+  },
+  /**
+   * The watched app that was opened while this JavaScript was not running, if
+   * any. The native side brought our UI up for it; we decide what it gets.
+   */
+  async consumePendingPause(): Promise<string | null> {
+    return (await native?.consumePendingPause()) ?? null;
   },
   /** The packages the service should react to at all. */
   async setWatchedPackages(packages: string[]): Promise<void> {
@@ -194,6 +219,28 @@ export const PauseLoopNative = {
   },
   async cancelDeepPause(id: string): Promise<void> {
     await native?.cancelDeepPause(id);
+  },
+  /** Doomscroll limit: report `packageName` again at `at`, if it is still in front then. */
+  async scheduleDoomscrollCheck(packageName: string, at: Date): Promise<void> {
+    await native?.scheduleDoomscrollCheck?.(packageName, at.getTime());
+  },
+  async cancelDoomscrollCheck(): Promise<void> {
+    await native?.cancelDoomscrollCheck?.();
+  },
+  /** True when this build has the scroll meter (older native builds do not). */
+  hasScrollMeter(): boolean {
+    return typeof native?.getScrolledMeters === 'function';
+  },
+  /** Meters scrolled per chosen app on a day ("2026-09-25"). Distance only, never content. */
+  async getScrolledMeters(day: string): Promise<Record<string, number>> {
+    return (await native?.getScrolledMeters?.(day)) ?? {};
+  },
+  /** Slowly dim the screen over `packageName`; false without the accessibility service. */
+  async startDim(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean> {
+    return (await native?.startDim?.(packageName, rampMs, maxAlpha)) ?? false;
+  },
+  async stopDim(): Promise<void> {
+    await native?.stopDim?.();
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';

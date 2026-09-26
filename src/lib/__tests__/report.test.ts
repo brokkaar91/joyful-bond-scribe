@@ -39,6 +39,14 @@ describe('buildWeeklyReport', () => {
     expect(screen.insufficientData).toBe(false);
   });
 
+  it('names the top app by its label, not its package', () => {
+    const apps = (over: Partial<WeeklyReportInput>) =>
+      buildWeeklyReport(input(over)).sections.find((s) => s.id === 'apps')!.headline;
+    expect(apps({ labels: { 'com.instagram.android': 'Instagram' } })).toBe('Instagram · 52 min/day');
+    // Without a label the package is still better than nothing.
+    expect(apps({})).toBe('com.instagram.android · 52 min/day');
+  });
+
   it('calls a quieter week what it is', () => {
     expect(buildWeeklyReport(input()).headline).toBe('Your calmest week so far.');
   });
@@ -91,7 +99,7 @@ describe('buildWeeklyReport', () => {
 
   it('reports the top need once there is enough of it', () => {
     const needs = r_needs();
-    expect(needs.headline).toContain('tired');
+    expect(needs.headline).toContain('Tired');
     expect(needs.insufficientData).toBeUndefined();
   });
 
@@ -111,7 +119,7 @@ describe('buildWeeklyReport', () => {
       { id: 'factFirst', alpha: 1, beta: 1 },
     ];
     const lab = buildWeeklyReport(input({ labArms: arms })).sections.find((s) => s.id === 'lab')!;
-    expect(lab.headline).toContain('dark8');
+    expect(lab.headline).toContain('Dark 8');
     expect(lab.insufficientData).toBeUndefined();
   });
 
@@ -134,7 +142,7 @@ describe('buildWeeklyReport', () => {
 
   it('aims the suggestion at the biggest trigger', () => {
     expect(buildWeeklyReport(input()).suggestion).toContain('evening mode');
-    expect(buildWeeklyReport(input({ needs: { bored: 40 } })).suggestion).toContain('alternative');
+    expect(buildWeeklyReport(input({ needs: { bored: 40 } })).suggestion).toContain('scheduled block');
     expect(buildWeeklyReport(input({ needs: { connection: 40 } })).suggestion).toContain('first name');
   });
 

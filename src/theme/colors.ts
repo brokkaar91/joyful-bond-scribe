@@ -1,80 +1,89 @@
 /**
- * Dawn theme colours, taken from design/source/Dawn-DS-Designsystem.dc.html.
- * Do not invent new colours; add them to the design first.
+ * Aurora Glass (docs/DECISIONS.md, 2026-09-23): the app is dark-first and has
+ * no light theme for now. Values come from the token table there and from the
+ * mockup canvas; do not invent new colours, add them to the design first.
  */
 export type Palette = {
   bg: string;
-  bgTintPeach: string;
-  bgTintLilac: string;
-  bgTintMint: string;
+  /** The three background glows: sky top-left, violet right, emerald bottom. */
+  glowSky: string;
+  glowViolet: string;
+  glowEmerald: string;
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
+  /** Text on the primary gradient and on emerald fills. */
   textOnAccent: string;
-  accentViolet: string;
-  accentBlue: string;
+  /** Active / on: switches, selected chips, progress. */
+  accent: string;
+  /** Links and status text. */
+  link: string;
+  /** Think first (AI) violet, and its tinted card. */
+  violet: string;
+  violetTo: string;
+  violetTint: string;
+  violetBorder: string;
+  violetText: string;
+  /** Feed filter card. */
+  accentTint: string;
+  accentBorder: string;
+  /** Warnings and emergencies are amber, never red. */
   amber: string;
+  amberTint: string;
   gradientFrom: string;
   gradientTo: string;
-  peach: string;
   glass: string;
   glassBorder: string;
   glassSoft: string;
+  /** A raised surface for sheets, opaque so text stays readable. */
+  sheet: string;
   tint: string;
-  subtle: string;
   hairline: string;
   track: string;
   shadow: string;
 };
 
-export const light: Palette = {
-  bg: '#F6EEF4',
-  bgTintPeach: '#FFD9C7',
-  bgTintLilac: '#D9CCFF',
-  bgTintMint: '#C9ECE4',
+export const aurora: Palette = {
+  bg: '#070A12',
+  glowSky: '#38BDF8',
+  glowViolet: '#A855F7',
+  glowEmerald: '#10B981',
 
-  textPrimary: '#2E2A3D',
-  textSecondary: '#5F5973',
-  textMuted: '#726C88',
-  textOnAccent: '#FFFFFF',
+  textPrimary: '#F3F6FF',
+  textSecondary: '#A7B0C8',
+  textMuted: '#8E97AE',
+  textOnAccent: '#04121A',
 
-  accentViolet: '#6A4CE0',
-  accentBlue: '#2F6FB8',
-  /** Warnings are amber, never red (CLAUDE.md design system). */
-  amber: '#B25E12',
+  accent: '#34D399',
+  link: '#7DD3FC',
 
-  gradientFrom: '#7A5CFA',
-  gradientTo: '#5A3FD8',
+  violet: '#A855F7',
+  violetTo: '#6366F1',
+  violetTint: 'rgba(168,85,247,0.14)',
+  violetBorder: 'rgba(168,85,247,0.4)',
+  violetText: '#E9D5FF',
 
-  peach: '#FF9E80',
+  accentTint: 'rgba(52,211,153,0.14)',
+  accentBorder: 'rgba(52,211,153,0.4)',
 
-  glass: 'rgba(255,255,255,0.72)',
-  glassBorder: 'rgba(255,255,255,0.9)',
-  glassSoft: 'rgba(255,255,255,0.55)',
-  tint: 'rgba(122,92,250,0.10)',
-  subtle: 'rgba(255,255,255,0.05)',
-  hairline: 'rgba(46,42,61,0.08)',
-  track: 'rgba(46,42,61,0.08)',
-  shadow: 'rgba(90,63,216,0.14)',
-};
+  amber: '#F3B37A',
+  amberTint: 'rgba(243,179,122,0.16)',
 
-/** Night variant of the pause screen (design/source/Dawn-P1n-Night.dc.html). */
-export const night: Palette = {
-  ...light,
-  bg: '#15122A',
-  textPrimary: '#F4F1FF',
-  textSecondary: '#C3BBDF',
-  textMuted: '#9C93BC',
-  glass: 'rgba(255,255,255,0.07)',
-  glassBorder: 'rgba(255,255,255,0.14)',
-  glassSoft: 'rgba(255,255,255,0.05)',
+  gradientFrom: '#34D399',
+  gradientTo: '#38BDF8',
+
+  glass: 'rgba(255,255,255,0.06)',
+  glassBorder: 'rgba(255,255,255,0.13)',
+  glassSoft: 'rgba(255,255,255,0.04)',
+  sheet: '#111624',
+  tint: 'rgba(255,255,255,0.1)',
   hairline: 'rgba(255,255,255,0.12)',
-  track: 'rgba(255,255,255,0.14)',
-  shadow: 'rgba(0,0,0,0.5)',
+  track: 'rgba(255,255,255,0.1)',
+  shadow: 'rgba(0,0,0,0.35)',
 };
 
-/** The 8's gradient: peach at the top, violet at the bottom (SPEC.md §0). */
-export const FIG8_GRADIENT = { from: '#FF9E80', to: '#7A5CFA' } as const;
+/** The pause screens at night: the same palette, glows dimmed further. */
+export const night: Palette = { ...aurora };
 
-/** The orb: radial white → peach → lilac → violet. */
-export const ORB_STOPS = ['#FFFFFF', '#FFE3D6', '#E4D4FF', '#A993F5'] as const;
+/** Kept for compatibility with older imports; the app has one palette. */
+export const light = aurora;

@@ -63,6 +63,14 @@ export function activeRule(rules: HardBlockRule[], ctx: HardBlockContext): HardB
   return rules.find((r) => isRuleActive(r, ctx)) ?? null;
 }
 
+/**
+ * Every app a switched-on rule covers, so detection watches it even when it
+ * is not one of the chosen apps: a rule is a promise on its own.
+ */
+export function rulePackages(rules: HardBlockRule[]): Set<string> {
+  return new Set(rules.filter((r) => r.enabled).flatMap((r) => r.packages));
+}
+
 /** When the block lifts, for the "Opens again in …" line on P6. */
 export function opensAgainAt(rule: HardBlockRule, now: Date): Date {
   switch (rule.trigger) {
@@ -110,6 +118,8 @@ export function scheduleRuleChange(
 /** One emergency unlock a day, held for 5 seconds (SPEC.md §7). */
 export const EMERGENCY_UNLOCK_HOLD_SEC = 5;
 export const EMERGENCY_UNLOCKS_PER_DAY = 1;
+/** How long an emergency unlock keeps the app open before the block returns. */
+export const EMERGENCY_UNLOCK_MIN = 15;
 
 export function canEmergencyUnlock(usedToday: number): boolean {
   return usedToday < EMERGENCY_UNLOCKS_PER_DAY;

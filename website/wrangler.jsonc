@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker that holds getscreenlimit.com (Workers Builds on main).
   "name": "joyful-bond-scribe",
   "compatibility_date": "2026-09-25",
+  // Only the form endpoints run code; everything else is the static Astro build.
+  "main": "worker/index.js",
   "assets": {
-    "directory": "dist"
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }

@@ -1,12 +1,25 @@
+import { language, tr, trCount } from '@/i18n';
+
 /** Human-readable durations, matching the copy in the designs. */
+
+/** 1.5 → "1.5", or "1,5" in Dutch. */
+export function formatDecimal(value: number, digits = 1): string {
+  const text = value.toFixed(digits);
+  return language() === 'nl' ? text.replace('.', ',') : text;
+}
+
+/** A whole number as is, anything else with one decimal: 2 → "2", 1.5 → "1.5". */
+function formatAmount(value: number): string {
+  return Number.isInteger(value) ? String(value) : formatDecimal(value);
+}
 
 /** 65 → "1h 5m", 48 → "48 min", 120 → "2h". */
 export function formatMinutes(min: number): string {
   const m = Math.max(0, Math.round(min));
   const h = Math.floor(m / 60);
   const r = m % 60;
-  if (h === 0) return `${r} min`;
-  return r ? `${h}h ${r}m` : `${h}h`;
+  if (h === 0) return tr('{m} min', { m: r });
+  return r ? tr('{h}h {m}m', { h, m: r }) : tr('{h}h', { h });
 }
 
 /** The long form used in headline numbers: "3h 53m", "40m". */
@@ -14,18 +27,19 @@ export function formatDuration(min: number): string {
   const m = Math.max(0, Math.round(min));
   const h = Math.floor(m / 60);
   const r = m % 60;
-  return h === 0 ? `${r}m` : `${h}h ${r}m`;
+  return h === 0 ? `${r}m` : tr('{h}h {m}m', { h, m: r });
 }
 
 /** Budget labels on the O4 chips: 30 → "30 min", 60 → "1 hour", 120 → "2 hours". */
 export function formatBudgetLabel(min: number): string {
-  if (min < 60) return `${min} min`;
-  const h = min / 60;
-  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  if (min < 60) return tr('{m} min', { m: min });
+  const hours = min / 60;
+  return trCount(hours, '{n} hour', '{n} hours', { n: formatAmount(hours) });
 }
 
 /** "3rd time today" for the app chip on a pause. */
 export function ordinal(n: number): string {
+  if (language() === 'nl') return `${n}e`;
   const rem100 = n % 100;
   if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
   switch (n % 10) {
@@ -40,6 +54,19 @@ export function ordinal(n: number): string {
   }
 }
 
+/** Weekday names, Sunday first like Date#getDay(). */
+export function weekdayName(day: number): string {
+  return tr('Sunday Monday Tuesday Wednesday Thursday Friday Saturday').split(' ')[day] ?? '';
+}
+
+export function weekdayShort(day: number): string {
+  return tr('Sun Mon Tue Wed Thu Fri Sat').split(' ')[day] ?? '';
+}
+
+export function weekdayLetter(day: number): string {
+  return tr('S M T W T F S').split(' ')[day] ?? '';
+}
+
 /** "23:48", always 24-hour — the app is for NL and Flanders. */
 export function formatClock(date: Date): string {
   const h = String(date.getHours()).padStart(2, '0');
@@ -49,7 +76,7 @@ export function formatClock(date: Date): string {
 
 /** Percentage change, signed, as the reports show it ("−20%", "+8%"). */
 export function formatDelta(current: number, previous: number): string {
-  if (previous === 0) return current === 0 ? '0%' : 'new';
+  if (previous === 0) return current === 0 ? '0%' : tr('new');
   const pct = Math.round(((current - previous) / previous) * 100);
   const sign = pct > 0 ? '+' : pct < 0 ? '−' : '';
   return `${sign}${Math.abs(pct)}%`;

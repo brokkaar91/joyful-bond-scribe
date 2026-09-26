@@ -1,34 +1,52 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Chip, GlassCard, Segmented, SettingsScreen, Toggle } from '@/components';
-import { FEATURES, MODULE_META, MODULE_ORDER } from '@/config/features';
+import { FEATURES, MODULE_META, MODULE_ORDER, type ModuleKey } from '@/config/features';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { moduleAllowed, type PremiumFeature } from '@/lib/premium';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /**
  * A5 — Modules.
  *
  * A module the build disabled is not shown at all; a module the user switches
- * off stops doing anything at once. This is the promise: PauseLoop8 only does
+ * off stops doing anything at once. This is the promise: ScreenLimit only does
  * what you asked it to.
  */
+/** The paywall headline for each Premium module. */
+const MODULE_FEATURE: Partial<Record<ModuleKey, PremiumFeature>> = {
+  lab: 'lab',
+  feed: 'feed',
+  hard: 'strict',
+  browserAi: 'browserAi',
+  websites: 'websites',
+  circle: 'circle',
+};
+
 export default function Modules() {
   const { c, t } = useTheme();
   const settings = useSettings();
+  const entitled = usePremium((s) => s.entitled);
+
+  // Toggles save as they are tapped, so leaving by Back must update the
+  // detector too, not only the Done button.
+  useEffect(() => () => void syncNativeWatchLists(), []);
 
   // Only modules this build actually ships.
   const visible = MODULE_ORDER.filter((key) => FEATURES[key]);
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="What PauseLoop8 does for you"
-      subtitle="Switch any part on or off. PauseLoop8 only does what you want."
-      saveLabel="Done"
+      backLabel={tr('Settings')}
+      title={tr('What ScreenLimit does for you')}
+      subtitle={tr('Switch any part on or off. ScreenLimit only does what you want.')}
+      saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
@@ -45,15 +63,19 @@ export default function Modules() {
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                   {MODULE_META[key].title}
                 </Text>
-                {MODULE_META[key].premium ? <Chip label="Premium" tone="tint" /> : null}
+                {MODULE_META[key].premium && !entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
               </View>
               <Text style={[t.caption, { color: c.textMuted }]}>
                 {MODULE_META[key].description}
               </Text>
             </View>
             <Toggle
-              value={settings.modules[key]}
-              onChange={(v) => void settings.setModule(key, v)}
+              value={settings.modules[key] && moduleAllowed(key, entitled)}
+              onChange={(v) => {
+                const feature = MODULE_FEATURE[key];
+                if (v && feature && !requirePremium(feature)) return;
+                void settings.setModule(key, v).then(() => syncNativeWatchLists());
+              }}
               label={MODULE_META[key].title}
             />
           </View>
@@ -61,9 +83,9 @@ export default function Modules() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textMuted }]}>How firm should PauseLoop8 be?</Text>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('How firm should ScreenLimit be?')}</Text>
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>Scroll control</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Scroll control')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -73,7 +95,7 @@ export default function Modules() {
           onChange={(v) => void settings.setFirmness('scroll', v)}
         />
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>AI control</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('AI control')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -84,8 +106,7 @@ export default function Modules() {
         />
 
         <Text style={[t.caption, { color: c.textMuted }]}>
-          Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause,
-          hold to open
+          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open')}
         </Text>
       </GlassCard>
     </SettingsScreen>

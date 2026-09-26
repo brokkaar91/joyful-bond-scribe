@@ -1,0 +1,219 @@
+---
+import Logo from './Logo.astro';
+import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+const home = localPath(lang, '/');
+const other = otherPath(Astro.url.pathname);
+
+const links = [
+  { href: `${home}#how`, label: t.nav.how },
+  { href: `${home}#doomscroll`, label: t.nav.doom },
+  { href: `${home}#features`, label: t.nav.features },
+  { href: `${home}#think`, label: t.nav.think },
+  { href: localPath(lang, '/science'), label: t.nav.science },
+  { href: `${home}#pricing`, label: t.nav.pricing },
+  { href: `${home}#faq`, label: t.nav.faq },
+];
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="header__brand" href={home} aria-label={t.nav.home}>
+      <Logo size={26} />
+      <span>Screen<span class="brand-limit">Limit</span></span>
+    </a>
+
+    <nav class="header__nav" aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__end">
+      <a class="header__lang" href={other.path} hreflang={other.lang} lang={other.lang} aria-label={t.nav.languageLabel}>
+        {other.lang.toUpperCase()}
+      </a>
+      <a class="btn btn--small header__cta" href={`${home}#waitlist`}>{t.cta}</a>
+      <details class="menu">
+        <summary aria-label={t.nav.menu}>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+        <nav class="menu__panel" aria-label="Main">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li>
+              <a href={other.path} hreflang={other.lang} lang={other.lang}>{t.nav.language}</a>
+            </li>
+          </ul>
+          <a class="btn" href={`${home}#waitlist`}>{t.cta}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 10, 18, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 72px;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 21px;
+    min-height: 48px;
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: clamp(16px, 1.6vw, 26px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header__nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .header__nav a:hover {
+    color: var(--text);
+  }
+
+  .header__end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header__lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu {
+    display: none;
+    position: relative;
+  }
+
+  .menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu__panel {
+    position: absolute;
+    right: 0;
+    top: 58px;
+    width: min(320px, calc(100vw - 32px));
+    padding: 12px;
+    border-radius: 22px;
+    background: #0d1220;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .menu__panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu__panel li a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .menu__panel li a:hover {
+    background: var(--glass);
+  }
+
+  @media (max-width: 1260px) {
+    .header__nav,
+    .header__lang,
+    .header__cta {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  // Close the menu after a jump to a section on the same page.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('details.menu')) {
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

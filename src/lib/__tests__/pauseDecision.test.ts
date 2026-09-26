@@ -1,5 +1,11 @@
 import { pauseShape } from '../firmness';
-import { decidePause, graceUntil, type PauseInput } from '../pauseDecision';
+import {
+  PAUSE_SETTLE_MS,
+  decidePause,
+  graceUntil,
+  isPauseAbandoned,
+  type PauseInput,
+} from '../pauseDecision';
 
 const NOW = new Date(2026, 8, 21, 20, 0);
 
@@ -154,5 +160,42 @@ describe('pauseShape (SPEC.md §8)', () => {
     expect(pauseShape('strict', 'over', 1).suggestHardBlock).toBe(true);
     expect(pauseShape('strict', 'under', 1).suggestHardBlock).toBe(false);
     expect(pauseShape('balanced', 'over', 1).suggestHardBlock).toBe(false);
+  });
+});
+
+describe('emergency unlock', () => {
+  it('opens a hard-blocked app while the unlock runs', () => {
+    const unlockedUntil = new Date(NOW.getTime() + 15 * 60_000);
+    expect(decidePause(input({ hardBlocked: true, unlockedUntil })).kind).toBe('none');
+    expect(decidePause(input({ deepPauseActive: true, unlockedUntil })).kind).toBe('none');
+  });
+
+  it('brings the block back once the unlock has run out', () => {
+    const unlockedUntil = new Date(NOW.getTime() - 1);
+    expect(decidePause(input({ hardBlocked: true, unlockedUntil })).kind).toBe('hard-block');
+  });
+
+  it('never opens an app the user did not select', () => {
+    const unlockedUntil = new Date(NOW.getTime() + 60_000);
+    expect(decidePause(input({ selected: false, unlockedUntil }))).toEqual({
+      kind: 'none',
+      reason: 'not-selected',
+    });
+  });
+});
+
+describe('isPauseAbandoned', () => {
+  const shown = NOW.getTime();
+
+  it('treats events during the app launch as part of the same open', () => {
+    expect(isPauseAbandoned(shown, shown + PAUSE_SETTLE_MS - 1)).toBe(false);
+  });
+
+  it('treats a later app switch as the user leaving the pause', () => {
+    expect(isPauseAbandoned(shown, shown + PAUSE_SETTLE_MS + 1)).toBe(true);
+  });
+
+  it('is never true when no pause is showing', () => {
+    expect(isPauseAbandoned(null, shown + 60_000)).toBe(false);
   });
 });

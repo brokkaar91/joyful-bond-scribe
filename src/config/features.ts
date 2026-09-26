@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 /**
  * Build-time feature flags (CLAUDE.md rule 9).
  *
@@ -11,6 +13,7 @@
  */
 export type ModuleKey =
   | 'scroll'
+  | 'doomscroll'
   | 'ai'
   | 'budget'
   | 'nudges'
@@ -20,10 +23,12 @@ export type ModuleKey =
   | 'deep'
   | 'hard'
   | 'browserAi'
+  | 'websites'
   | 'circle';
 
 export const FEATURES: Record<ModuleKey, boolean> = {
   scroll: true,
+  doomscroll: true,
   ai: true,
   budget: true,
   nudges: true,
@@ -33,12 +38,16 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   deep: true,
   hard: true,
   browserAi: true,
-  circle: true,
+  websites: true,
+  // Off until accounts and invites exist (phase 4): a switch that does nothing
+  // is a dead end. The screen stays in the code for then.
+  circle: false,
 };
 
 /** Defaults for the user-facing toggles at first launch (SPEC.md §6, §7). */
 export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   scroll: true,
+  doomscroll: true,
   ai: true,
   budget: true,
   nudges: true,
@@ -48,26 +57,87 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   deep: true,
   hard: false,
   browserAi: false,
+  // Inert until the user adds a site; the address bar is read only then.
+  websites: true,
   circle: false,
 };
 
+/**
+ * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
+ * to one block and a 25-minute focus (src/lib/premium.ts FREE_LIMITS).
+ */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
-  scroll: { title: 'Scroll control', description: 'Pauses before your chosen apps open', premium: false },
-  ai: { title: 'AI control', description: 'Think first before AI apps open', premium: false },
-  budget: { title: 'Daily budget', description: 'Longer pauses once your time is up', premium: false },
-  nudges: { title: 'Nudges', description: 'Reminders about what you care about', premium: false },
-  facts: { title: 'Awareness facts', description: 'Short, sourced facts during pauses', premium: false },
-  lab: { title: 'The lab', description: 'Learns which pause works for you', premium: true },
-  feed: { title: 'Feed filter', description: 'Hide Reels, Shorts and Explore', premium: true },
-  deep: { title: 'Deep Pause', description: 'Scheduled or unbreakable focus sessions', premium: true },
-  hard: { title: 'Hard block', description: 'A firm stop when it goes too far (set in advance)', premium: true },
-  browserAi: { title: 'Browser AI', description: 'Also think first on AI sites in your browser', premium: true },
-  circle: { title: 'Your circle', description: 'Friend, partner or family, together', premium: true },
+  scroll: {
+    get title() { return tr('Scroll control'); },
+    get description() { return tr('Pauses before your chosen apps open'); },
+    premium: false,
+  },
+  doomscroll: {
+    get title() { return tr('Doomscroll limit'); },
+    get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
+    premium: false,
+  },
+  ai: {
+    get title() { return tr('AI control'); },
+    get description() { return tr('Think first before AI apps open'); },
+    premium: false,
+  },
+  budget: {
+    get title() { return tr('Daily budget'); },
+    get description() { return tr('Longer pauses once your time is up'); },
+    premium: false,
+  },
+  nudges: {
+    get title() { return tr('Nudges'); },
+    get description() { return tr('Reminders about what you care about'); },
+    premium: false,
+  },
+  facts: {
+    get title() { return tr('Awareness facts'); },
+    get description() { return tr('Short, sourced facts during pauses'); },
+    premium: false,
+  },
+  lab: {
+    get title() { return tr('The lab'); },
+    get description() { return tr('Learns which pause works for you'); },
+    premium: true,
+  },
+  feed: {
+    get title() { return tr('Feed filter'); },
+    get description() { return tr('Hide Reels, Shorts and Explore'); },
+    premium: true,
+  },
+  deep: {
+    get title() { return tr('Deep Pause'); },
+    get description() { return tr('Scheduled or unbreakable focus sessions'); },
+    premium: false,
+  },
+  hard: {
+    get title() { return tr('Strict mode'); },
+    get description() { return tr('Blocks you can’t stop halfway, only when you switch them on'); },
+    premium: true,
+  },
+  browserAi: {
+    get title() { return tr('Browser AI'); },
+    get description() { return tr('Also think first on AI sites in your browser'); },
+    premium: true,
+  },
+  websites: {
+    get title() { return tr('Websites'); },
+    get description() { return tr('Block the sites on your list in your browser'); },
+    premium: true,
+  },
+  circle: {
+    get title() { return tr('Your circle'); },
+    get description() { return tr('Friend, partner or family, together'); },
+    premium: true,
+  },
 };
 
 /** The order modules are listed in A5. */
 export const MODULE_ORDER: ModuleKey[] = [
   'scroll',
+  'doomscroll',
   'ai',
   'budget',
   'nudges',
@@ -77,5 +147,13 @@ export const MODULE_ORDER: ModuleKey[] = [
   'deep',
   'hard',
   'browserAi',
+  'websites',
   'circle',
 ];
+
+/**
+ * The optional "tips by email" card at the end of the challenge and in the
+ * weekly report (docs/DECISIONS.md, 2026-09-25). False removes it and with it
+ * the app's only request to our own website.
+ */
+export const NEWSLETTER_ENABLED = true;

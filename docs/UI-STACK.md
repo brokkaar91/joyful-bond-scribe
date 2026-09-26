@@ -33,20 +33,20 @@ Install components one at a time, when a page needs them. Never bulk-install.
 ## One design system
 
 `website/src/styles/ui.css` maps every shadcn token (`--primary`, `--card`,
-`--chart-1`, …) onto the existing Dawn tokens in `theme.css`. Dark mode (the
-`.dark` class) maps onto the app's night palette in `src/theme/colors.ts`. So a
-registry component automatically picks up our colours, Lexend and radii:
+`--chart-1`, …) onto the Aurora tokens in `theme.css`, the same palette as the
+app (`src/theme/colors.ts`). The site is dark, so `.dark` is the same palette.
+So a registry component automatically picks up our colours, DM Sans and radii:
 
 - Use token classes (`bg-primary`, `text-muted-foreground`, `border-border`,
   `bg-card`), never the component's hard-coded palette. For example,
   KokonutUI's `shimmer-text` ships `from-neutral-950`; pass
   `className="from-foreground via-primary to-foreground"`.
-- The `rounded-*` classes resolve to the Dawn radii (12/16/22/28 px).
+- The `rounded-*` classes resolve to the app's radii (12/16/22/28 px).
 - Warnings and destructive states are **amber**, never red: `--destructive` is
-  the Dawn amber.
+  the Aurora amber.
 - Tailwind utilities are loaded unlayered on purpose, so they win over the
   global `h1`/`h2`/`p` rules in `theme.css` (see the comment in `ui.css`).
-- Add a new token only when no Dawn token fits, and add it in `theme.css`
+- Add a new token only when no Aurora token fits, and add it in `theme.css`
   first.
 
 ## Using it in an Astro page
@@ -78,7 +78,7 @@ writes broken `var(----chart-…)` lines into `@theme inline`. `ui.css` therefor
 sets **every** Bklit chart token in both `:root` and `.dark`. After an add:
 
 1. Run `git diff src/styles/ui.css`. Remove anything with `oklch(` or `----`,
-   and map any genuinely new token onto a Dawn colour in both blocks.
+   and map any genuinely new token onto an Aurora colour in both blocks.
 2. Run `npx astro check`. The area-chart item imports `../components/shimmering-text`
    (a path from Bklit's own repo); in this project that import must read
    `@/components/shimmering-text`.

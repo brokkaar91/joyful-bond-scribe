@@ -5,7 +5,7 @@
  * Migrations are append-only: add a new entry to MIGRATIONS, never edit an old
  * one, because a shipped migration has already run on someone's phone.
  */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const MIGRATIONS: { version: number; statements: string[] }[] = [
   {
@@ -136,6 +136,25 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
        )`,
     ],
   },
+  {
+    // Doomscroll limit: each long, unbroken stretch in a chosen app that
+    // reached the limit, how it ended, and how the user said it felt.
+    version: 2,
+    statements: [
+      `CREATE TABLE IF NOT EXISTS doomscroll_sessions (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         day_key TEXT NOT NULL,
+         package TEXT NOT NULL,
+         started_at INTEGER NOT NULL,
+         ended_at INTEGER,
+         pauses INTEGER NOT NULL DEFAULT 0,
+         outcome TEXT,
+         mood TEXT,
+         meters REAL
+       )`,
+      `CREATE INDEX IF NOT EXISTS idx_doomscroll_day ON doomscroll_sessions (day_key)`,
+    ],
+  },
 ];
 
 /** Every table we own, so "Delete all data" cannot miss one (A4). */
@@ -155,4 +174,5 @@ export const ALL_TABLES = [
   'circle_names',
   'nudges_sent',
   'emergency_unlocks',
+  'doomscroll_sessions',
 ] as const;

@@ -1,6 +1,7 @@
 package app.pauseloop8.nativemodule
 
 import android.content.Context
+import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
@@ -29,11 +30,15 @@ class PauseLoopNativeModule : Module() {
     Events("onForeground", "onFeedView", "onBrowserUrl", "onPermissionChange")
 
     OnCreate {
+      ForegroundBus.attach(context)
       // Never react to ourselves, the launcher, system UI or a keyboard.
       ForegroundBus.ignoredPackages = buildIgnoredPackages()
     }
 
-    OnStartObserving {
+    // Per event, not for all events at once: JavaScript subscribes to
+    // onPermissionChange on its own schedule, and removing that subscription
+    // must not silence the foreground detector (or the other way round).
+    OnStartObserving("onForeground") {
       ForegroundBus.setListener { event ->
         sendEvent(
           "onForeground",
@@ -45,6 +50,10 @@ class PauseLoopNativeModule : Module() {
           ),
         )
       }
+    }
+    OnStopObserving("onForeground") { ForegroundBus.setListener(null) }
+
+    OnStartObserving("onFeedView") {
       ForegroundBus.setFeedListener { event ->
         sendEvent(
           "onFeedView",
@@ -55,6 +64,10 @@ class PauseLoopNativeModule : Module() {
           ),
         )
       }
+    }
+    OnStopObserving("onFeedView") { ForegroundBus.setFeedListener(null) }
+
+    OnStartObserving("onBrowserUrl") {
       ForegroundBus.setUrlListener { event ->
         sendEvent(
           "onBrowserUrl",
@@ -67,11 +80,7 @@ class PauseLoopNativeModule : Module() {
       }
     }
 
-    OnStopObserving {
-      ForegroundBus.setListener(null)
-      ForegroundBus.setFeedListener(null)
-      ForegroundBus.setUrlListener(null)
-    }
+    OnStopObserving("onBrowserUrl") { ForegroundBus.setUrlListener(null) }
 
     /**
      * Start detecting. The fallback poll service only runs when the fast path is
@@ -85,9 +94,11 @@ class PauseLoopNativeModule : Module() {
       emitPermissions()
     }
 
+    // The listener is not cleared here: it belongs to the onForeground
+    // subscription, which JavaScript removes itself. Clearing it here raced a
+    // restart and could leave the detector with nobody listening.
     AsyncFunction("stop") {
       ForegroundPollService.stop(context)
-      ForegroundBus.setListener(null)
     }
 
     AsyncFunction("getPermissionStatus") {
@@ -152,14 +163,25 @@ class PauseLoopNativeModule : Module() {
     /** "Let it go": send the user home. The other app is never force-stopped. */
     AsyncFunction("goHome") { PauseActivity.goHome(context) }
 
-    AsyncFunction("closePause") { PauseActivity.markClosed() }
+    /**
+     * "Open anyway" and every other way of choosing the app: step our task back
+     * so the app the user opened, still running behind us, is in front again.
+     * Only marking the pause closed left the user inside PauseLoop8.
+     */
+    AsyncFunction("closePause") {
+      PauseActivity.dismiss(appContext.currentActivity)
+    }.runOnQueue(Queues.MAIN)
+
+    AsyncFunction("consumePendingPause") { ForegroundBus.consumePendingPause() }
 
     /**
      * The packages the user selected. Anything else is not reported at all, so
      * an app the user never chose never reaches JavaScript.
      */
     AsyncFunction("setWatchedPackages") { packages: List<String> ->
-      ForegroundBus.watchedPackages = packages.toSet()
+      // Kept on disk too: after a reboot the accessibility service starts long
+      // before any JavaScript does, and must already know what to watch.
+      ForegroundBus.saveWatchedPackages(context, packages.toSet())
     }
 
     /**
@@ -176,6 +198,27 @@ class PauseLoopNativeModule : Module() {
     }
 
     AsyncFunction("cancelDeepPause") { id: String -> scheduler.cancelDeepPause(id) }
+
+    // --- Doomscroll limit ---
+
+    /** At `atMs`, report `packageName` again (source "doomscroll") if it is still in front. */
+    AsyncFunction("scheduleDoomscrollCheck") { packageName: String, atMs: Double ->
+      scheduler.scheduleDoomscrollCheck(packageName, atMs.toLong())
+    }
+
+    AsyncFunction("cancelDoomscrollCheck") { scheduler.cancelDoomscrollCheck() }
+
+    /** Meters scrolled per chosen app on `day` ("2026-09-25"). Scroll distance only. */
+    AsyncFunction("getScrolledMeters") { day: String -> ScrollMeter.metersFor(context, day) }
+
+    /** Slowly dim `packageName`; false when the accessibility service is not running. */
+    AsyncFunction("startDim") { packageName: String, rampMs: Double, maxAlpha: Double ->
+      val service = PauseLoopAccessibilityService.instance ?: return@AsyncFunction false
+      service.startDim(packageName, rampMs.toLong(), maxAlpha.toFloat())
+      true
+    }
+
+    AsyncFunction("stopDim") { PauseLoopAccessibilityService.instance?.stopDim() }
 
     /**
      * HealthCheck: an OS update or an OEM can switch the accessibility service

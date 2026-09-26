@@ -1,0 +1,176 @@
+import { Platform } from 'react-native';
+import Purchases, {
+  PACKAGE_TYPE,
+  PERIOD_UNIT,
+  PURCHASES_ERROR_CODE,
+  type CustomerInfo,
+  type PurchasesPackage,
+} from 'react-native-purchases';
+
+import {
+  BILLING_ENABLED,
+  ENTITLEMENT_ID,
+  FALLBACK_PRICES,
+  LAUNCH_LIFETIME,
+  OFFERING_DEFAULT,
+  OFFERING_STUDENT,
+  REVENUECAT_ANDROID_KEY,
+  type PlanKind,
+} from '@/config/billing';
+import { tr } from '@/i18n';
+import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
+
+/**
+ * The only code that talks to the store (RevenueCat on top of Google Play
+ * Billing). Purchases are the one network traffic besides the circle
+ * (CLAUDE.md rule 1): RevenueCat gets an anonymous id and what was bought —
+ * never usage data. Device identifiers are not collected.
+ */
+
+export type Plan = {
+  kind: PlanKind;
+  price: string;
+  perMonth: string | null;
+  /** Days free before the first payment, when this person is eligible. */
+  trialDays: number | null;
+  /** Null when the store is not reachable; the paywall then shows fallback prices. */
+  pkg: PurchasesPackage | null;
+};
+
+export type PurchaseOutcome =
+  | { ok: true; entitlement: Entitlement }
+  | { ok: false; cancelled: boolean; message: string };
+
+let configured = false;
+
+/** True when purchases can work in this build and on this platform. */
+export function billingAvailable(): boolean {
+  return BILLING_ENABLED && Platform.OS === 'android' && REVENUECAT_ANDROID_KEY.length > 0;
+}
+
+/** Start the SDK once, and hear about renewals, expiries and refunds. */
+export function configureBilling(onChange: (e: Entitlement) => void): void {
+  if (!billingAvailable() || configured) return;
+  Purchases.configure({
+    apiKey: REVENUECAT_ANDROID_KEY,
+    automaticDeviceIdentifierCollectionEnabled: false,
+    diagnosticsEnabled: false,
+  });
+  configured = true;
+  Purchases.addCustomerInfoUpdateListener((info) => onChange(toEntitlement(info)));
+}
+
+export function toEntitlement(info: CustomerInfo, now = Date.now()): Entitlement {
+  const e = info.entitlements.active[ENTITLEMENT_ID];
+  if (!e) return { ...FREE_ENTITLEMENT, checkedAt: now };
+  const expiresAt = e.expirationDateMillis ?? null;
+  return {
+    active: true,
+    kind: expiresAt === null ? 'lifetime' : e.periodType === 'TRIAL' ? 'trial' : 'subscription',
+    expiresAt,
+    willRenew: e.willRenew,
+    productId: e.productIdentifier,
+    checkedAt: now,
+  };
+}
+
+/** The current entitlement, or null when the store cannot be reached. */
+export async function fetchEntitlement(): Promise<Entitlement | null> {
+  if (!configured) return null;
+  try {
+    return toEntitlement(await Purchases.getCustomerInfo());
+  } catch {
+    return null;
+  }
+}
+
+function trialDays(pkg: PurchasesPackage): number | null {
+  const free = pkg.product.defaultOption?.freePhase;
+  if (!free) return null;
+  const { unit, value } = free.billingPeriod;
+  const days =
+    unit === PERIOD_UNIT.DAY ? value : unit === PERIOD_UNIT.WEEK ? value * 7 : unit === PERIOD_UNIT.MONTH ? value * 30 : null;
+  return days && days > 0 ? days : null;
+}
+
+function kindOf(pkg: PurchasesPackage, student: boolean): PlanKind | null {
+  if (student) return pkg.packageType === PACKAGE_TYPE.ANNUAL ? 'student' : null;
+  if (pkg.packageType === PACKAGE_TYPE.ANNUAL) return 'yearly';
+  if (pkg.packageType === PACKAGE_TYPE.MONTHLY) return 'monthly';
+  if (pkg.packageType === PACKAGE_TYPE.LIFETIME) return LAUNCH_LIFETIME ? 'lifetime' : null;
+  return null;
+}
+
+/** What is on sale for the default or the student paywall, in paywall order. */
+export function fallbackPlans(student: boolean): Plan[] {
+  const kinds: PlanKind[] = student
+    ? ['student']
+    : LAUNCH_LIFETIME
+      ? ['yearly', 'monthly', 'lifetime']
+      : ['yearly', 'monthly'];
+  return kinds.map((kind) => ({
+    kind,
+    price: FALLBACK_PRICES[kind].price,
+    perMonth: FALLBACK_PRICES[kind].perMonth ?? null,
+    trialDays: kind === 'yearly' || kind === 'student' ? 7 : null,
+    pkg: null,
+  }));
+}
+
+export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
+  if (!configured) return null;
+  try {
+    const offerings = await Purchases.getOfferings();
+    const offering = offerings.all[student ? OFFERING_STUDENT : OFFERING_DEFAULT] ?? (student ? null : offerings.current);
+    if (!offering) return null;
+    const order: PlanKind[] = ['yearly', 'monthly', 'lifetime', 'student'];
+    return offering.availablePackages
+      .map((pkg): Plan | null => {
+        const kind = kindOf(pkg, student);
+        if (!kind) return null;
+        return {
+          kind,
+          price: pkg.product.priceString,
+          perMonth: kind === 'yearly' || kind === 'student' ? pkg.product.pricePerMonthString : null,
+          trialDays: trialDays(pkg),
+          pkg,
+        };
+      })
+      .filter((p): p is Plan => p !== null)
+      .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  } catch {
+    return null;
+  }
+}
+
+export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
+  if (!plan.pkg) return { ok: false, cancelled: false, message: tr('Purchases are not available in this version.') };
+  try {
+    const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
+    const entitlement = toEntitlement(customerInfo);
+    if (!entitlement.active) {
+      return { ok: false, cancelled: false, message: tr('The purchase went through, but Premium is not active yet. Try Restore.') };
+    }
+    return { ok: true, entitlement };
+  } catch (e: unknown) {
+    const err = e as { code?: string; userCancelled?: boolean | null; message?: string };
+    const cancelled = err.userCancelled === true || err.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR;
+    return {
+      ok: false,
+      cancelled,
+      message: cancelled ? '' : err.code === PURCHASES_ERROR_CODE.NETWORK_ERROR
+        ? tr('No connection to Google Play. Check your internet and try again.')
+        : tr('Google Play could not complete the purchase. Nothing was charged.'),
+    };
+  }
+}
+
+/** Bring back a purchase made before, on this phone or another one. */
+export async function restore(): Promise<Entitlement | null> {
+  if (!configured) return null;
+  try {
+    return toEntitlement(await Purchases.restorePurchases());
+  } catch {
+    return null;
+  }
+}

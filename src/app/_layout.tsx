@@ -1,34 +1,80 @@
 import 'react-native-gesture-handler';
 
-import React, { useEffect, useState } from 'react';
-import { Stack } from 'expo-router';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, StyleSheet, View } from 'react-native';
+import { router, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
+import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
+import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
-import { startForegroundWatcher, stopForegroundWatcher } from '@/services/foregroundWatcher';
+import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { ensureBaseline } from '@/services/baseline';
+import { fillEmptyChallenge } from '@/services/challenge';
+import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
+import { doomscrollOnSwitch } from '@/services/doomscroll';
+import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
+import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
+import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { ThemeProvider } from '@/theme';
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  // Only the weights the app uses, imported one by one so the others are not
+  // bundled. Fonts ship inside the app; nothing is fetched at runtime.
+  const [fontsLoaded] = useFonts({
+    BricolageGrotesque_700Bold,
+    BricolageGrotesque_800ExtraBold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_600SemiBold,
+    DMSans_700Bold,
+  });
   const loadSettings = useSettings((s) => s.load);
   const refreshUsage = useUsage((s) => s.refresh);
   const refreshPermissions = usePermissions((s) => s.refresh);
   const watchPermissions = usePermissions((s) => s.watch);
+  // Every text is looked up while rendering, so a new language rebuilds the screens.
+  const language = useSettings((s) => s.language);
+  const shownLanguage = useRef<string | null>(null);
+
+  // After a language change the screens below are rebuilt, and Android does
+  // not reliably bring back the screen that was open (it landed on "Age").
+  // Go back to Settings, where the change was made, on a clean stack.
+  useEffect(() => {
+    if (!ready) return;
+    if (shownLanguage.current === null || shownLanguage.current === language) {
+      shownLanguage.current = language;
+      return;
+    }
+    shownLanguage.current = language;
+    const timer = setTimeout(() => {
+      if (router.canDismiss()) router.dismissAll();
+      // Before onboarding is done the only place to change it is Welcome.
+      router.replace(useSettings.getState().onboardingDone ? '/(tabs)/more' : '/onboarding/welcome');
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [language, ready]);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       await openDb();
+      // Premium first: which modules are on depends on it.
+      await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);
-      if (cancelled) return;
-      setReady(true);
-      await startForegroundWatcher();
+      if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
-      console.error('PauseLoop8 failed to start', e);
+      console.error('ScreenLimit failed to start', e);
       // The app must still open, even without detection, so the user can read
       // the health check and fix permissions.
       if (!cancelled) setReady(true);
@@ -38,25 +84,91 @@ export default function RootLayout() {
     return () => {
       cancelled = true;
       unwatch();
-      stopForegroundWatcher();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The watcher may navigate straight away (a pause left waiting while the app
+  // was closed), so it starts only once the screens below are mounted.
+  useEffect(() => {
+    if (!ready) return;
+    void startForegroundWatcher().catch((e: unknown) => console.error('Detection failed to start', e));
+    // App icons are read once, after start-up, so they never slow it down.
+    void useAppIcons.getState().load();
+    const stopNotifications = openNotificationTargets((url) => router.push(url as never));
+    // "5 more min" on a nudge; the buttons are set again so an update reaches them.
+    const stopNudgeActions = listenForNudgeActions();
+    void registerNudgeActions().catch(() => undefined);
+
+    // When Premium starts or ends, what is paused changes with it: refresh the
+    // screens that read modules, and tell the native side.
+    const stopPremium = usePremium.subscribe((next, prev) => {
+      if (next.entitled === prev.entitled) return;
+      useSettings.setState({ modules: { ...useSettings.getState().modules } });
+      void syncNativeWatchLists();
+    });
+    // A renewal, an expiry or a refund can happen while the app is closed.
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      // Our own app is never reported as an app switch; being here ends any
+      // time in another app, and with it its nudge.
+      void nudgeOnSwitch(null);
+      void doomscrollOnSwitch(null);
+      void usePremium.getState().refresh();
+      // Back from Android's settings, usage access may have just been given.
+      void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
+    });
+    void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
+
+    return () => {
+      stopForegroundWatcher();
+      stopNotifications();
+      stopNudgeActions();
+      stopPremium();
+      appState.remove();
+    };
+  }, [ready]);
+
   return (
     <SafeAreaProvider>
-      <ThemeProvider forceNight={false}>
-        <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="onboarding" />
-          <Stack.Screen name="(tabs)" />
-          {/* The pause is a full-screen takeover with no way to swipe it away
+      <ThemeProvider forceNight={false} fontsLoaded={fontsLoaded}>
+        <StatusBar style="light" />
+        {/* No screen renders before the database is open: every screen reads it,
+            and a cold start can land on any of them (a pause, a notification). */}
+        {ready ? (
+          <Stack
+            key={language}
+            screenOptions={{
+              headerShown: false,
+              animation: 'fade',
+              contentStyle: { backgroundColor: '#070A12' },
+            }}
+          >
+            <Stack.Screen name="index" />
+            <Stack.Screen name="onboarding" />
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen
+              name="health"
+              options={{
+                presentation: 'transparentModal',
+                animation: 'slide_from_bottom',
+                contentStyle: { backgroundColor: 'transparent' },
+              }}
+            />
+            {/* The pause is a full-screen takeover with no way to swipe it away
               by accident; every route below still has an explicit escape. */}
-          <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
-        </Stack>
-        {ready ? null : null}
+            <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="challenge" />
+          </Stack>
+        ) : (
+          <View style={styles.boot} />
+        )}
       </ThemeProvider>
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  boot: { flex: 1, backgroundColor: '#070A12' },
+});

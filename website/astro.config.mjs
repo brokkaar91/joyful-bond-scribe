@@ -3,14 +3,16 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * A fully static site, hosted in the EU, with no trackers of any kind
- * (SPEC.md §12). There is no analytics integration here and there should never
- * be one: the privacy promise on the site has to be true of the site too.
+ * The ScreenLimit website: fully static, English at / and Dutch at /nl/,
+ * hosted on Cloudflare Pages. The only server code is the waitlist function in
+ * functions/api/waitlist.js (a Cloudflare Pages Function, not part of Astro).
+ *
+ * No cookies and no trackers. The one allowed extra is cookieless Cloudflare
+ * Web Analytics (docs/DECISIONS.md, 2026-09-24); see src/layouts/Base.astro.
  *
  * React is here only for interactive islands built from the shadcn registries
  * (KokonutUI, Bklit UI) and Motion — see docs/UI-STACK.md. Tailwind runs as a
- * Vite plugin; its styles load only on pages that import src/styles/ui.css, so
- * the existing pages keep their own stylesheet untouched.
+ * Vite plugin; its styles load only on pages that import src/styles/ui.css.
  */
 /** Serves src/dev/*.astro under /dev/ in `astro dev` only — never built. */
 const devOnlyPages = {
@@ -24,10 +26,10 @@ const devOnlyPages = {
 };
 
 export default defineConfig({
-  site: 'https://pauseloop8.app',
+  site: 'https://getscreenlimit.com',
   output: 'static',
-  build: { inlineStylesheets: 'always' },
-  // No analytics, no fonts CDN, no embeds. React renders islands only.
+  trailingSlash: 'ignore',
+  build: { inlineStylesheets: 'always', format: 'directory' },
   integrations: [react(), devOnlyPages],
   vite: {
     plugins: [tailwindcss()],

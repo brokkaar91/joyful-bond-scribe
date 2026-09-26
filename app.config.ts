@@ -1,37 +1,46 @@
 import type { ExpoConfig } from 'expo/config';
 
 /**
- * PauseLoop8 — Expo config.
+ * ScreenLimit — Expo config.
  * The Android manifest entries the native module needs (accessibility service,
  * foreground service, overlay permission, <queries>) are added by the config
  * plugin in modules/pauseloop-native/plugin.
  */
 const config: ExpoConfig = {
-  name: 'PauseLoop8',
+  name: 'ScreenLimit',
+  // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
-  scheme: 'pauseloop8',
+  scheme: 'screenlimit',
   version: '0.1.0',
   orientation: 'portrait',
   platforms: ['android'],
-  userInterfaceStyle: 'automatic',
-  backgroundColor: '#F6EEF4',
+  // The app is dark (Aurora) everywhere, so the system UI matches it.
+  userInterfaceStyle: 'dark',
+  backgroundColor: '#070A12',
   icon: './assets/icon.png',
   splash: {
     image: './assets/splash.png',
     resizeMode: 'contain',
-    backgroundColor: '#F6EEF4',
+    backgroundColor: '#070A12',
   },
   android: {
-    package: 'app.pauseloop8',
+    // Permanent once published on Google Play: it can never change afterwards.
+    package: 'com.getscreenlimit.app',
+    // EAS keeps the real versionCode (eas.json: appVersionSource "remote") and
+    // raises it on every production build; this is only the starting value.
     versionCode: 1,
     // Android 16 (targetSdk 36) always draws edge-to-edge; opting out is no
     // longer possible, so we declare it rather than be surprised by it.
     edgeToEdgeEnabled: true,
     // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
     // which is where Expo expects gradle-level values to come from.
+    // The shield with a pause (assets/brand). Android 13+ themed icons use the
+    // monochrome layer.
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#F6EEF4',
+      backgroundImage: './assets/adaptive-background.png',
+      monochromeImage: './assets/monochrome-icon.png',
+      backgroundColor: '#1A1648',
     },
     // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
     permissions: [
@@ -52,7 +61,7 @@ const config: ExpoConfig = {
       'expo-notifications',
       {
         icon: './assets/notification-icon.png',
-        color: '#6A4CE0',
+        color: '#8B6CFF',
         defaultChannel: 'pauseloop8-nudges',
       },
     ],

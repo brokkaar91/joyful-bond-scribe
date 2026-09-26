@@ -1,3 +1,5 @@
+import { tr } from '@/i18n';
+
 /**
  * F1 — Feed filter rules (SPEC.md §6).
  *
@@ -32,19 +34,19 @@ export const FEED_FILTER_APPS: FeedFilterApp[] = [
       {
         key: 'reels',
         label: 'Reels',
-        description: 'Endless short videos',
+        get description() { return tr('Endless short videos'); },
         matchers: ['clips_viewer', 'reel_viewer', 'tab_reels', 'Reels'],
       },
       {
         key: 'explore',
-        label: 'Explore',
-        description: 'Suggested posts',
+        get label() { return tr('Explore'); },
+        get description() { return tr('Suggested posts'); },
         matchers: ['explore_grid', 'tab_search', 'Explore'],
       },
       {
         key: 'home-feed',
-        label: 'Home feed',
-        description: 'Posts from people you follow',
+        get label() { return tr('Home feed'); },
+        get description() { return tr('Posts from people you follow'); },
         matchers: ['feed_recycler_view', 'tab_feed'],
       },
     ],
@@ -56,13 +58,13 @@ export const FEED_FILTER_APPS: FeedFilterApp[] = [
       {
         key: 'shorts',
         label: 'Shorts',
-        description: 'Endless short videos',
+        get description() { return tr('Endless short videos'); },
         matchers: ['reel_recycler', 'shorts_container', 'Shorts'],
       },
       {
         key: 'home-feed',
-        label: 'Home feed',
-        description: 'Recommended videos',
+        get label() { return tr('Home feed'); },
+        get description() { return tr('Recommended videos'); },
         matchers: ['browse_items_fragment', 'tab_home'],
       },
     ],
@@ -73,8 +75,8 @@ export const FEED_FILTER_APPS: FeedFilterApp[] = [
     surfaces: [
       {
         key: 'for-you',
-        label: 'For You feed',
-        description: 'The endless feed',
+        get label() { return tr('For You feed'); },
+        get description() { return tr('The endless feed'); },
         matchers: ['feed_container', 'For You'],
       },
     ],
@@ -86,7 +88,9 @@ export const FEED_FILTER_APPS: FeedFilterApp[] = [
  * apps people actually need. Messaging is the reason feed-only blocking is
  * easier to stick with than blocking the whole app.
  */
-export const NEVER_FILTERED_LABELS = ['Messages', 'Search', 'Profiles', 'Notifications'] as const;
+export function neverFilteredLabels(): string[] {
+  return [tr('Messages'), tr('Search'), tr('Profiles'), tr('Notifications')];
+}
 
 export function appByPackage(packageName: string): FeedFilterApp | undefined {
   return FEED_FILTER_APPS.find((a) => a.packageName === packageName);

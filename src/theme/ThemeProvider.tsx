@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { AccessibilityInfo, useColorScheme, type TextStyle } from 'react-native';
 
 import { NIGHT_MODE_START_HOUR } from '@/config/constants';
-import { light, night, type Palette } from './colors';
+import { aurora, night, type Palette } from './colors';
 import { typography } from './typography';
 
 type Theme = {
@@ -29,7 +29,7 @@ export function ThemeProvider({
 }: {
   children: React.ReactNode;
   fontsLoaded?: boolean;
-  /** Pause screens force the night palette; the rest of the app stays light. */
+  /** Pause screens at night dim their glows; the palette itself is always Aurora. */
   forceNight?: boolean;
 }) {
   const scheme = useColorScheme();
@@ -48,16 +48,19 @@ export function ThemeProvider({
   }, []);
 
   const isNight = forceNight ?? (scheme === 'dark' || isNightHour(new Date()));
+  // A nested provider (the pause screens) inherits the fonts from the root one.
+  const parent = useContext(ThemeContext);
+  const fonts = fontsLoaded || (parent?.fontsLoaded ?? false);
 
   const value = useMemo<Theme>(
     () => ({
-      c: isNight && forceNight !== undefined ? night : light,
-      t: typography(fontsLoaded),
+      c: isNight && forceNight !== undefined ? night : aurora,
+      t: typography(fonts),
       isNight,
       reducedMotion,
-      fontsLoaded,
+      fontsLoaded: fonts,
     }),
-    [isNight, forceNight, reducedMotion, fontsLoaded],
+    [isNight, forceNight, reducedMotion, fonts],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -1,14 +1,5 @@
 /** Timing and sizing constants that the whole app agrees on. */
 
-/** One loop of the 8, in milliseconds. The name of the app is this number. */
-export const LOOP_MS = 8000;
-/** Breathe in for the first half of a loop, out for the second. */
-export const HALF_LOOP_MS = LOOP_MS / 2;
-
-/** Default 8 on the pause screen (SPEC.md §2 P1). */
-export const FIG8_WIDTH = 180;
-export const FIG8_HEIGHT = 272;
-
 /** After "Open anyway" or an intention, no new pause for this app (SPEC.md §2). */
 export const GRACE_WINDOW_MIN = 10;
 

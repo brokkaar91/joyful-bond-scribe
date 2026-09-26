@@ -1,0 +1,183 @@
+---
+/** Terms of use. [BRACKETS] are placeholders; see website/README.md. */
+import LegalPage from './LegalPage.astro';
+import { PRICES, localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const price = PRICES[lang];
+---
+
+{
+  lang === 'en' ? (
+    <LegalPage
+      lang="en"
+      title="Terms of use — ScreenLimit"
+      description="What ScreenLimit is, what it is not, and how Premium works."
+      eyebrow="Terms of use"
+      heading="The deal"
+      updated="25 September 2026"
+    >
+      <h2>What ScreenLimit is</h2>
+      <p>
+        An app that helps you use your phone and AI more consciously: a short pause before the apps you choose, blocks
+        you set yourself, and honest numbers. It is for adults (18+).
+      </p>
+
+      <h2>What it is not</h2>
+      <p>
+        It is not a medical device, not therapy and not a diagnosis, and it makes no medical or therapeutic claims. The
+        research it cites is about groups of people, not about you. If phone use is seriously affecting your life,
+        please talk to a doctor or a psychologist rather than an app.
+      </p>
+
+      <h2>What it cannot promise</h2>
+      <p>
+        ScreenLimit depends on Android letting it run. Phone makers switch background apps off to save battery, updates
+        can turn the accessibility service off, and some security modes block it. We build a fallback for that and we
+        tell you when detection is not working, but we cannot guarantee that every pause always appears. We will never
+        ask to be exempt from battery optimisation or use Device Admin to make ScreenLimit harder to remove.
+      </p>
+
+      <h2>You are always in control</h2>
+      <p>
+        Every pause can be walked through. Strict mode is something you switch on yourself, and it always keeps one
+        emergency unlock a day. You can revoke our permissions or uninstall the app at any moment.
+      </p>
+
+      <h2>Free and Premium</h2>
+      <ul>
+        <li>The free version stays free: pauses, Think first, the daily limit, 3 apps and 1 block.</li>
+        <li>
+          Premium is a subscription through Google Play: {price.yearly} a year or {price.monthly} a month. Students pay{' '}
+          {price.student} a year; by choosing that price you confirm you are enrolled at a school, university of applied
+          sciences or university.
+        </li>
+        <li>
+          The yearly plan can start with a free week. We remind you two days before it ends. If you cancel in Google
+          Play before then, you pay nothing.
+        </li>
+        <li>
+          A subscription renews until you cancel it, which you do in Google Play. Cancelling stops the next renewal;
+          Premium stays until the end of the period you paid for.
+        </li>
+        <li>
+          Premium for life is a one-off purchase of {price.lifetime} at the launch price, for as long as ScreenLimit is
+          offered. Early-bird offers run until the date stated with them.
+        </li>
+        <li>Refunds follow Google Play's policy. Prices shown in Google Play before you buy are the ones that count.</li>
+        <li>
+          When Premium ends, nothing locks you in: strict blocks end, extra blocks rest, and your settings stay for if
+          you come back.
+        </li>
+      </ul>
+
+      <h2>The waitlist</h2>
+      <p>
+        Joining the waitlist is free and commits you to nothing. We use your address only as described in the{' '}
+        <a href={localPath('en', '/privacy')}>privacy policy</a>.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        ScreenLimit is provided as it is. We are not liable for what you do or do not do with your phone, or for
+        anything you miss while a pause or block is on screen. Nothing here limits rights you have under Dutch or EU
+        consumer law.
+      </p>
+
+      <h2>Which law</h2>
+      <p>
+        Dutch law applies. Who we are is on the <a href={localPath('en', '/contact')}>contact page</a>.
+      </p>
+    </LegalPage>
+  ) : (
+    <LegalPage
+      lang="nl"
+      title="Voorwaarden — ScreenLimit"
+      description="Wat ScreenLimit is, wat het niet is, en hoe Premium werkt."
+      eyebrow="Voorwaarden"
+      heading="De afspraak"
+      updated="25 september 2026"
+    >
+      <h2>Wat ScreenLimit is</h2>
+      <p>
+        Een app die je helpt je telefoon en AI bewuster te gebruiken: een korte pauze vóór de apps die jij kiest, blokken
+        die je zelf instelt, en eerlijke cijfers. Hij is voor volwassenen (18+).
+      </p>
+
+      <h2>Wat het niet is</h2>
+      <p>
+        Het is geen medisch hulpmiddel, geen therapie en geen diagnose, en het doet geen medische of therapeutische
+        claims. Het onderzoek dat het noemt, gaat over groepen mensen, niet over jou. Heeft telefoongebruik echt veel
+        invloed op je leven, praat dan met een huisarts of psycholoog in plaats van met een app.
+      </p>
+
+      <h2>Wat het niet kan beloven</h2>
+      <p>
+        ScreenLimit werkt alleen als Android het laat draaien. Fabrikanten zetten apps op de achtergrond uit om batterij
+        te sparen, updates kunnen de toegankelijkheidsservice uitzetten, en sommige beveiligingsmodi blokkeren hem. We
+        bouwen daar een reserve voor en laten je weten als de detectie niet werkt, maar we kunnen niet garanderen dat
+        elke pauze altijd verschijnt. We vragen nooit om een uitzondering op batterijoptimalisatie en gebruiken nooit
+        apparaatbeheer om ScreenLimit moeilijker te verwijderen te maken.
+      </p>
+
+      <h2>Jij houdt altijd de regie</h2>
+      <p>
+        Door elke pauze kun je heen. De strikte modus zet je zelf aan, en houdt altijd één noodontgrendeling per dag. Je
+        kunt onze toestemmingen altijd intrekken of de app verwijderen.
+      </p>
+
+      <h2>Gratis en Premium</h2>
+      <ul>
+        <li>De gratis versie blijft gratis: pauzes, Think first, de daglimiet, 3 apps en 1 blok.</li>
+        <li>
+          Premium is een abonnement via Google Play: {price.yearly} per jaar of {price.monthly} per maand. Studenten
+          betalen {price.student} per jaar; door die prijs te kiezen bevestig je dat je ingeschreven staat bij een mbo,
+          hogeschool of universiteit.
+        </li>
+        <li>
+          Het jaarabonnement kan beginnen met een gratis week. We herinneren je twee dagen voordat die afloopt. Zeg je
+          daarvoor op in Google Play, dan betaal je niets.
+        </li>
+        <li>
+          Een abonnement wordt verlengd tot je het opzegt, en dat doe je in Google Play. Opzeggen stopt de volgende
+          verlenging; Premium blijft tot het einde van de periode die je betaald hebt.
+        </li>
+        <li>
+          Premium voor altijd is een eenmalige aankoop van {price.lifetime} voor de lanceerprijs, zolang ScreenLimit
+          wordt aangeboden. Early-bird-aanbiedingen lopen tot de datum die erbij staat.
+        </li>
+        <li>
+          Terugbetalingen volgen het beleid van Google Play. De prijzen die Google Play toont voordat je koopt, zijn de
+          prijzen die gelden.
+        </li>
+        <li>
+          Stopt Premium, dan zit je nergens aan vast: strikte blokken stoppen, extra blokken rusten, en je instellingen
+          blijven voor als je terugkomt.
+        </li>
+      </ul>
+
+      <h2>De wachtlijst</h2>
+      <p>
+        Je op de wachtlijst zetten is gratis en verplicht je tot niets. We gebruiken je adres alleen zoals beschreven in
+        het <a href={localPath('nl', '/privacy')}>privacybeleid</a>.
+      </p>
+
+      <h2>Aansprakelijkheid</h2>
+      <p>
+        ScreenLimit wordt geleverd zoals het is. We zijn niet aansprakelijk voor wat je wel of niet met je telefoon doet,
+        of voor iets wat je mist terwijl een pauze of blok in beeld is. Niets hierin beperkt je rechten onder het
+        Nederlandse of Europese consumentenrecht.
+      </p>
+
+      <h2>Welk recht</h2>
+      <p>
+        Nederlands recht is van toepassing. Wie we zijn, staat op de{' '}
+        <a href={localPath('nl', '/contact')}>contactpagina</a>.
+      </p>
+    </LegalPage>
+  )
+}

@@ -1,22 +1,23 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { radius, space, useTheme } from '@/theme';
+import AppIcon from './AppIcon';
 
 /**
- * The app chip at the top of a pause: "Instagram · 3rd time today".
- * The icon comes from the native AppList (launcher icons, via <queries>);
- * when it is missing we fall back to the first letter.
+ * The app chip at the top of a pause: "Instagram · 3rd time today", with the
+ * app's own icon from the phone, or its first letter when there is none.
  */
 export default function AppChip({
   label,
   detail,
-  iconBase64,
+  packageName,
   tone = 'neutral',
 }: {
   label: string;
   detail?: string;
-  iconBase64?: string | null;
+  /** The phone's own icon for this app is shown when there is one. */
+  packageName?: string;
   tone?: 'neutral' | 'warning';
 }) {
   const { c, t } = useTheme();
@@ -25,24 +26,12 @@ export default function AppChip({
       style={[
         styles.chip,
         {
-          backgroundColor: tone === 'warning' ? 'rgba(178,94,18,0.12)' : c.glassSoft,
+          backgroundColor: tone === 'warning' ? c.amberTint : c.glass,
           borderColor: c.glassBorder,
         },
       ]}
     >
-      {iconBase64 ? (
-        <Image
-          source={{ uri: `data:image/png;base64,${iconBase64}` }}
-          style={styles.icon}
-          accessibilityIgnoresInvertColors
-        />
-      ) : (
-        <View style={[styles.icon, styles.letter, { backgroundColor: c.tint }]}>
-          <Text style={[t.caption, { color: c.accentViolet, fontWeight: '700' }]}>
-            {label.charAt(0).toUpperCase()}
-          </Text>
-        </View>
-      )}
+      <AppIcon packageName={packageName ?? ''} label={label} size={22} />
       <Text style={[t.caption, { color: c.textPrimary, fontWeight: '700' }]}>{label}</Text>
       {detail ? <Text style={[t.caption, { color: c.textMuted }]}>· {detail}</Text> : null}
     </View>
@@ -60,6 +49,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  icon: { width: 20, height: 20, borderRadius: 6 },
-  letter: { alignItems: 'center', justifyContent: 'center' },
 });

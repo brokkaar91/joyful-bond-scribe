@@ -10,7 +10,14 @@ import {
   SettingsScreen,
   Toggle,
 } from '@/components';
-import { getDb } from '@/db';
+import {
+  currentDeepPauseSession,
+  deleteDeepPauseSession,
+  insertDeepPauseSession,
+  listDeepPauseSchedules,
+  setDeepPauseScheduleEnabled,
+} from '@/db/repositories';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import {
   DEEP_PAUSE_DURATIONS_MIN,
   isSessionActive,
@@ -22,13 +29,19 @@ import {
 import { formatDuration } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useUsage } from '@/store/usage';
+import { FREE_LIMITS, activeApps, canFocusFor } from '@/lib/premium';
+import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** F3 — Deep Pause: start one now, or schedule the hours that matter. */
 export default function DeepPauseSettings() {
   const { c, t } = useTheme();
   const usage = useUsage();
-  const [minutes, setMinutes] = useState(50);
+  const baseline = useSettings((s) => s.baseline);
+  const entitled = usePremium((s) => s.entitled);
+  const [minutes, setMinutes] = useState(() => (isPremium() ? 50 : FREE_LIMITS.focusMinutes));
   const [unbreakable, setUnbreakable] = useState(false);
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
@@ -41,80 +54,26 @@ export default function DeepPauseSettings() {
   }, []);
 
   async function loadState() {
-    const db = getDb();
-    const rows = await db.getAllAsync<{
-      id: string;
-      label: string;
-      days: string;
-      from_hour: number;
-      to_hour: number;
-      packages: string;
-      unbreakable: number;
-      enabled: number;
-    }>('SELECT * FROM deep_pause_schedules');
-    setSchedules(
-      rows.map((r) => ({
-        id: r.id,
-        label: r.label,
-        days: JSON.parse(r.days) as number[],
-        fromHour: r.from_hour,
-        toHour: r.to_hour,
-        packages: JSON.parse(r.packages) as string[],
-        unbreakable: r.unbreakable === 1,
-        enabled: r.enabled === 1,
-      })),
-    );
-
-    const active = await db.getFirstAsync<{
-      id: string;
-      label: string;
-      started_at: number;
-      ends_at: number;
-      packages: string;
-      unbreakable: number;
-    }>('SELECT * FROM deep_pause_sessions WHERE ends_at > ? ORDER BY ends_at DESC LIMIT 1', [
-      Date.now(),
+    const [nextSchedules, active] = await Promise.all([
+      listDeepPauseSchedules(),
+      currentDeepPauseSession(),
     ]);
-    setSession(
-      active
-        ? {
-            id: active.id,
-            label: active.label,
-            startedAt: active.started_at,
-            endsAt: active.ends_at,
-            packages: JSON.parse(active.packages) as string[],
-            unbreakable: active.unbreakable === 1,
-          }
-        : null,
-    );
+    setSchedules(nextSchedules);
+    setSession(active);
   }
 
   async function start() {
-    const packages = usage.apps.filter((a) => a.selected).map((a) => a.package);
+    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {})];
     const next = startSession({
-      label: `${minutes}-minute session`,
+      label: tr('{minutes}-minute session', { minutes }),
       minutes,
       packages,
       unbreakable,
       now: new Date(),
     });
-    await getDb().runAsync(
-      `INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [
-        next.id,
-        next.label,
-        next.startedAt,
-        next.endsAt,
-        JSON.stringify(next.packages),
-        next.unbreakable ? 1 : 0,
-      ],
-    );
-    await PauseLoopNative.scheduleDeepPause(
-      next.id,
-      new Date(next.startedAt),
-      new Date(next.endsAt),
-    );
+    await insertDeepPauseSession(next);
+    await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
+    await syncNativeWatchLists();
     setSession(next);
   }
 
@@ -122,16 +81,15 @@ export default function DeepPauseSettings() {
     if (!session) return;
     // An unbreakable session is not cancellable — that is what the user asked for.
     if (session.unbreakable) return;
-    await getDb().runAsync('DELETE FROM deep_pause_sessions WHERE id = ?', [session.id]);
+    await deleteDeepPauseSession(session.id);
     await PauseLoopNative.cancelDeepPause(session.id);
+    await syncNativeWatchLists();
     setSession(null);
   }
 
   async function toggleSchedule(schedule: DeepPauseSchedule) {
-    await getDb().runAsync('UPDATE deep_pause_schedules SET enabled = ? WHERE id = ?', [
-      schedule.enabled ? 0 : 1,
-      schedule.id,
-    ]);
+    await setDeepPauseScheduleEnabled(schedule.id, !schedule.enabled);
+    await syncNativeWatchLists();
     await loadState();
   }
 
@@ -140,9 +98,9 @@ export default function DeepPauseSettings() {
 
   return (
     <SettingsScreen
-      backLabel="Settings"
-      title="Deep Pause"
-      subtitle="Protect the hours that matter. Calls and messages always come through."
+      backLabel={tr('Settings')}
+      title={tr('Deep Pause')}
+      subtitle={tr('Protect the hours that matter. Calls and messages always come through.')}
     >
       {running && session ? (
         <GlassCard style={styles.hero}>
@@ -155,38 +113,42 @@ export default function DeepPauseSettings() {
             <Text style={[t.numeric, { color: c.textPrimary }]}>
               {formatDuration(Math.round(left / 60_000))}
             </Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>left</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('left')}</Text>
           </ProgressRing>
           <Text style={[t.heading, { color: c.textPrimary }]}>{session.label}</Text>
           {session.unbreakable ? (
-            <Chip label="Unbreakable · you chose this" tone="tint" />
+            <Chip label={tr('Unbreakable · you chose this')} tone="tint" />
           ) : (
-            <PrimaryButton label="End the session" onPress={() => void stop()} />
+            <PrimaryButton label={tr('End the session')} onPress={() => void stop()} />
           )}
         </GlassCard>
       ) : (
         <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>Start a session now</Text>
+          <Text style={[t.label, { color: c.textMuted }]}>{tr('Start a session now')}</Text>
           <View style={styles.pills}>
             {DEEP_PAUSE_DURATIONS_MIN.map((m) => (
               <SelectPill
                 key={m}
-                label={`${m} min`}
+                label={tr('{m} min', { m })}
                 selected={minutes === m}
-                onPress={() => setMinutes(m)}
+                onPress={() => (canFocusFor(m, entitled) || requirePremium('focus') ? setMinutes(m) : undefined)}
               />
             ))}
           </View>
           <View style={styles.row}>
             <View style={styles.rowText}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>Unbreakable</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Unbreakable')}</Text>
               <Text style={[t.caption, { color: c.textMuted }]}>
-                A hard block instead of a pause. You cannot end it early.
+                {tr('A hard block instead of a pause. You cannot end it early.')}
               </Text>
             </View>
-            <Toggle value={unbreakable} onChange={setUnbreakable} label="Unbreakable" />
+            <Toggle
+              value={unbreakable}
+              onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
+              label={tr('Unbreakable')}
+            />
           </View>
-          <PrimaryButton label={`Start ${minutes} minutes`} onPress={() => void start()} />
+          <PrimaryButton label={tr('Start {minutes} minutes', { minutes })} onPress={() => void start()} />
         </GlassCard>
       )}
 
@@ -200,8 +162,9 @@ export default function DeepPauseSettings() {
               <View style={styles.rowText}>
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{s.label}</Text>
                 <Text style={[t.caption, { color: c.textMuted }]}>
-                  {String(s.fromHour).padStart(2, '0')}:00–{String(s.toHour).padStart(2, '0')}:00
-                  {s.unbreakable ? ' · unbreakable' : ''}
+                  {s.unbreakable
+                    ? tr('{from}–{to} · unbreakable', { from: `${String(s.fromHour).padStart(2, '0')}:00`, to: `${String(s.toHour).padStart(2, '0')}:00` })
+                    : `${String(s.fromHour).padStart(2, '0')}:00–${String(s.toHour).padStart(2, '0')}:00`}
                 </Text>
               </View>
               <Toggle value={s.enabled} onChange={() => void toggleSchedule(s)} label={s.label} />
@@ -210,8 +173,7 @@ export default function DeepPauseSettings() {
         </GlassCard>
       ) : (
         <Text style={[t.caption, { color: c.textMuted }]}>
-          No schedules yet. Start with a session now; recurring windows (study mornings, sleep) come
-          from the same screen once you have one.
+          {tr('No schedules yet. Start with a session now; recurring windows (study mornings, sleep) come from the same screen once you have one.')}
         </Text>
       )}
     </SettingsScreen>

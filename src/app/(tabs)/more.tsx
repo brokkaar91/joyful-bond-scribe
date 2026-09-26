@@ -1,16 +1,21 @@
 import React from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Chip, GlassCard, ScreenBackground, Toggle } from '@/components';
-import { deleteAllData, exportAllData } from '@/db';
-import { clearUsageCache } from '@/services/usage';
+import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
+import { exportAllData } from '@/db';
+import { deleteEverything } from '@/services/reset';
+import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
+import { AGE_RANGES } from '@/lib/years';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { radius, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
+import { languageName } from '@/i18n/detect';
 
 /** A4 — Settings ("More" in the tab bar). */
 export default function More() {
@@ -20,10 +25,22 @@ export default function More() {
   const usage = useUsage();
 
   const selected = usage.apps.filter((a) => a.selected);
+  const premium = usePremium((s) => s.entitlement);
+  const entitled = usePremium((s) => s.entitled);
+  const planValue = !entitled
+    ? tr('Free · see what Premium adds')
+    : premium.kind === 'trial'
+      ? tr('Free trial · 7-day challenge')
+      : premium.kind === 'lifetime'
+        ? tr('Premium for life')
+        : premium.active
+          ? 'Premium'
+          : tr('Everything included');
 
   const sections: {
     label: string;
     rows: {
+      icon: IconName;
       title: string;
       value?: string;
       href?: string;
@@ -33,66 +50,89 @@ export default function More() {
     }[];
   }[] = [
     {
-      label: 'Pause',
+      label: tr('Your plan'),
+      rows: [{ icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' }],
+    },
+    {
+      label: tr('Pause'),
       rows: [
-        { title: 'Modules', value: 'Choose what PauseLoop8 does', href: '/settings/modules' },
+        { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
         {
-          title: 'Apps',
-          value: selected.map((a) => a.label).join(', ') || 'None chosen',
+          icon: 'home' as IconName, title: tr('Apps'),
+          value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
           href: '/settings/apps',
         },
+        ...(FEATURES.doomscroll
+          ? [{
+              icon: 'wave' as IconName, title: tr('Doomscroll limit'),
+              value: settings.isModuleOn('doomscroll') ? tr('A pause in the middle of a long scroll') : tr('Off'),
+              href: '/settings/doomscroll',
+            }]
+          : []),
         {
-          title: 'Daily budget',
-          value: settings.budgetMin === 0 ? 'Measuring first' : formatBudgetLabel(settings.budgetMin),
+          icon: 'bars' as IconName, title: tr('Daily budget'),
+          value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),
           href: '/settings/budget',
         },
-        { title: 'Your goals', value: 'Your alternatives during a pause', href: '/settings/goals' },
       ],
     },
     {
-      label: 'Moments',
+      label: tr('Moments'),
       rows: [
         {
-          title: 'Evening mode',
-          value: 'A darker pause after 22:00',
+          icon: 'moon' as IconName, title: tr('Evening mode'),
+          value: tr('A darker pause after 22:00'),
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),
           },
         },
-        { title: 'Nudges', value: 'When and how often', href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ title: 'Deep Pause', value: 'Protect the hours that matter', href: '/settings/deep-pause' }] : []),
-        ...(FEATURES.hard ? [{ title: 'Hard block', value: 'A firm stop, set in advance', href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ title: 'Feed filter', value: 'Keep the app, lose the feed', href: '/settings/feed-filter' }] : []),
+        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
+        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],
     },
     {
-      label: 'Your numbers',
+      label: tr('Your numbers'),
       rows: [
-        { title: 'Time back', value: 'Week, month, since the start', href: '/settings/time-back' },
-        { title: 'Weekly report', value: 'The full picture', href: '/settings/weekly-report' },
-        { title: 'Awareness library', value: 'Every fact, with its source', href: '/settings/library' },
-      ],
-    },
-    {
-      label: 'Phone',
-      rows: [
-        { title: 'Permissions', value: 'Accessibility, usage access, overlay', href: '/onboarding/permissions' },
-        { title: 'Keep it running', value: 'Battery settings per phone brand', href: '/settings/oem' },
+        { icon: 'wave' as IconName, title: tr('Time back'), value: tr('Week, month, since the start'), onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
+        { icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' },
+        { icon: 'book' as IconName, title: tr('Weekly report'), value: tr('The full picture'), onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
         {
-          title: 'Haptics',
-          value: 'A small tick at each breath',
+          icon: 'check' as IconName, title: tr('Your age'),
+          value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
+          href: '/settings/age',
+        },
+        { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
+      ],
+    },
+    {
+      label: tr('Phone'),
+      rows: [
+        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
+        { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
+        { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
+        {
+          icon: 'wave' as IconName, title: tr('Haptics'),
+          value: tr('A small tick at each breath'),
           toggle: { value: settings.hapticsEnabled, onChange: (v) => void settings.setHaptics(v) },
         },
       ],
     },
     {
-      label: 'Privacy',
+      label: tr('Privacy'),
       rows: [
-        { title: 'About & privacy', value: 'What we do and do not do', href: '/settings/about' },
-        ...(FEATURES.circle ? [{ title: 'Your circle', value: 'Optional, needs an account', href: '/settings/circle' }] : []),
-        { title: 'Export my data', value: 'Everything, as JSON', onPress: onExport },
-        { title: 'Delete everything', danger: true, onPress: onDelete },
+        { icon: 'shield' as IconName, title: tr('About & privacy'), value: tr('What we do and do not do'), href: '/settings/about' },
+        ...(CONTACT_EMAIL
+          ? [{
+              icon: 'msg' as IconName, title: tr('Send feedback'), value: tr('Tell us what you miss'),
+              onPress: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=ScreenLimit%20feedback`),
+            }]
+          : []),
+        ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: tr('Your circle'), value: tr('Optional, needs an account'), href: '/settings/circle' }] : []),
+        { icon: 'book' as IconName, title: tr('Export my data'), value: tr('Everything, as JSON'), onPress: onExport },
+        { icon: 'close' as IconName, title: tr('Delete everything'), danger: true, onPress: onDelete },
       ],
     },
   ];
@@ -102,27 +142,27 @@ export default function More() {
       const data = await exportAllData();
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
-        'Your data',
-        `${rows} rows across ${Object.keys(data).length} tables. Nothing has ever left this phone.`,
+        tr('Your data'),
+        tr('{rows} rows across {tables} tables. Nothing has ever left this phone.', {
+          rows,
+          tables: Object.keys(data).length,
+        }),
       );
     })();
   }
 
   function onDelete() {
     Alert.alert(
-      'Delete everything?',
-      'Every pause, every total, every setting. This cannot be undone.',
+      tr('Delete everything?'),
+      tr('Every pause, every total, every setting. This cannot be undone.'),
       [
-        { text: 'Keep it', style: 'cancel' },
+        { text: tr('Keep it'), style: 'cancel' },
         {
-          text: 'Delete',
+          text: tr('Delete'),
           style: 'destructive',
           onPress: () => {
             void (async () => {
-              await deleteAllData();
-              clearUsageCache();
-              await settings.load();
-              await usage.refresh();
+              await deleteEverything();
               router.replace('/onboarding/welcome');
             })();
           },
@@ -136,75 +176,61 @@ export default function More() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + 96 },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <Text style={[t.title, { color: c.textPrimary }]}>Settings</Text>
+        <View style={styles.titleRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('Back to Today')}
+            onPress={() => router.navigate('/today')}
+            style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+          >
+            <Icon name="back" size={20} color={c.textPrimary} />
+          </Pressable>
+          <Text style={[t.title, { color: c.textPrimary }]}>{tr('Settings')}</Text>
+        </View>
 
         {sections.map((section) => (
           <View key={section.label} style={styles.section}>
-            <Text style={[t.label, { color: c.textMuted }]}>{section.label}</Text>
-            <GlassCard padded={false}>
+            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
+              {section.label}
+            </Text>
+            <GlassCard padded={false} style={styles.card}>
               {section.rows.map((row, i) => (
-                <Pressable
+                <ListRow
                   key={row.title}
-                  accessibilityRole={row.toggle ? 'switch' : 'button'}
-                  accessibilityLabel={row.title}
-                  disabled={!row.href && !row.onPress && !row.toggle}
-                  onPress={() => {
-                    if (row.href) router.push(row.href as never);
-                    else if (row.onPress) row.onPress();
-                    else if (row.toggle) row.toggle.onChange(!row.toggle.value);
-                  }}
-                  style={[
-                    styles.row,
-                    i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
-                  ]}
-                >
-                  <View style={styles.rowText}>
-                    <Text
-                      style={[t.bodyMedium, { color: row.danger ? c.amber : c.textPrimary }]}
-                    >
-                      {row.title}
-                    </Text>
-                    {row.value ? (
-                      <Text style={[t.caption, { color: c.textMuted }]}>{row.value}</Text>
-                    ) : null}
-                  </View>
-                  {row.toggle ? (
-                    <Toggle
-                      value={row.toggle.value}
-                      onChange={row.toggle.onChange}
-                      label={row.title}
-                    />
-                  ) : row.href ? (
-                    <Text style={[t.body, { color: c.textMuted }]}>›</Text>
-                  ) : null}
-                </Pressable>
+                  first={i === 0}
+                  icon={row.icon}
+                  title={row.title}
+                  {...(row.value ? { detail: row.value } : {})}
+                  {...(row.danger ? { danger: true } : {})}
+                  {...(row.toggle ? { toggle: row.toggle } : {})}
+                  {...(row.href || row.onPress
+                    ? {
+                        onPress: () => {
+                          if (row.href) router.push(row.href as never);
+                          else row.onPress?.();
+                        },
+                      }
+                    : {})}
+                />
               ))}
             </GlassCard>
           </View>
         ))}
 
-        <Chip label="No analytics. No trackers. No ads." tone="tint" style={styles.centered} />
+        <Chip label={tr('No analytics. No trackers. No ads.')} tone="tint" style={styles.centered} />
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.base, gap: space.lg },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  back: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  content: { paddingHorizontal: space.lg, gap: space.lg },
   section: { gap: space.sm },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.md,
-    paddingHorizontal: space.base,
-    paddingVertical: space.md,
-    minHeight: 60,
-    borderRadius: radius.md,
-  },
-  rowText: { flex: 1, gap: 2 },
+  card: { paddingHorizontal: space.base, borderRadius: 24 },
   centered: { alignSelf: 'center' },
 });

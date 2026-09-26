@@ -1,4 +1,4 @@
-import { AGE_RANGES, formatYears, yearsLost, yearsWonBack } from '../years';
+import { AGE_RANGES, formatYears, wakingDaysPerYear, yearsLost, yearsWonBack } from '../years';
 
 describe('years projection', () => {
   it('follows daily_hours × (80 − age) ÷ 16', () => {
@@ -34,5 +34,13 @@ describe('years projection', () => {
   it('covers the O4b age chips', () => {
     expect(AGE_RANGES.map((a) => a.label)).toEqual(['18–21', '22–25', '26–29', '30+']);
     AGE_RANGES.forEach((r) => expect(yearsLost(4, r.age)).toBeGreaterThan(0));
+  });
+});
+
+describe('wakingDaysPerYear', () => {
+  it('turns a daily average into waking days a year', () => {
+    // 3.2 h a day × 365 ÷ 16 waking hours = 73 days.
+    expect(wakingDaysPerYear(192)).toBe(73);
+    expect(wakingDaysPerYear(0)).toBe(0);
   });
 });

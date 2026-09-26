@@ -1,205 +1,319 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
+import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  AppChip,
-  BreathPills,
-  Chip,
-  FactCard,
-  Figure8,
-  GlassButton,
-  HoldButton,
-  PrimaryButton,
-  ScreenBackground,
-} from '@/components';
-import { FIG8_HEIGHT, FIG8_WIDTH, LOOP_MS } from '@/config/constants';
+import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground, type IconName } from '@/components';
+import { getSetting } from '@/db/repositories';
+import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, ordinal } from '@/lib/format';
-import { loopPillLabel } from '@/lib/firmness';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pauseScreenClosed } from '@/services/foregroundWatcher';
-import { usePause } from '@/store/pause';
-import { useSettings } from '@/store/settings';
-import { space, useTheme } from '@/theme';
+import { NEED_KEY, needsFor, type Need } from '@/lib/needs';
+import { leavePause } from '@/services/foregroundWatcher';
+import { startIntentionCheck } from '@/services/nudges';
+import { usePause, type ActivePause } from '@/store/pause';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
+
+/** The answers, in the order needsFor() gives them for the app. */
+const NEED_UI: Record<Need, { label: () => string; icon: IconName }> = {
+  msg: { label: () => tr('Reply to a message'), icon: 'msg' },
+  look: { label: () => tr('Look something up'), icon: 'search' },
+  watch: { label: () => tr('Watch one thing'), icon: 'eye' },
+  task: { label: () => tr('Do one specific thing'), icon: 'check' },
+  scroll: { label: () => tr('Just scrolling'), icon: 'wave' },
+};
+
+const MINUTES = [5, 10, 15];
 
 /**
- * P1 / P2 — The Pause.
- *
- * Full screen over the app the user just opened. The 8 draws itself while the
- * orb travels it; "Open anyway" only becomes available once the 8 is complete,
- * which is the whole point: the 8 seconds are the pause. "Let it go" sends the
- * user home. Every pause is escapable (CLAUDE.md rule 5).
+ * The preview from onboarding ("Try the pause"): the real screen with a
+ * made-up Instagram open, so people feel how it works before they grant
+ * anything. Nothing is recorded, scheduled or closed.
  */
-export default function PauseScreen() {
-  const { c, t, isNight, reducedMotion } = useTheme();
+const DEMO: ActivePause = {
+  id: 0,
+  packageName: 'com.instagram.android',
+  appLabel: 'Instagram',
+  category: 'scroll',
+  shape: { loops: 1, holdToOpen: true, askNeed: true, suggestHardBlock: false },
+  arm: null,
+  fact: null,
+  openCountToday: 1,
+  overBudget: false,
+  block: null,
+  site: null,
+  startedAt: 0,
+};
+
+type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
+
+/**
+ * B1 — the block screen (v2), shown instead of the app the user opened.
+ *
+ * Closing the app is the big, easy button. Opening stays possible — every
+ * block is escapable (CLAUDE.md rule 5) — but first one question, a chosen
+ * number of minutes and a short hold. Nothing here shames: the count of tries
+ * is information, not a verdict.
+ */
+export default function BlockScreen() {
+  const { c, t, isNight } = useTheme();
   const insets = useSafeAreaInsets();
-  const active = usePause((s) => s.active);
+  const demo = useLocalSearchParams<{ demo?: string }>().demo === '1';
+  const stored = usePause((s) => s.active);
+  const active = demo ? DEMO : stored;
   const resolve = usePause((s) => s.resolve);
-  const haptics = useSettings((s) => s.hapticsEnabled);
+  const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
-  const [complete, setComplete] = useState(reducedMotion);
-  const [phase, setPhase] = useState<'in' | 'out'>('in');
-  const [loop, setLoop] = useState(1);
-  const [countdown, setCountdown] = useState(8);
+  const [need, setNeed] = useState<Need | null>(null);
+  const [minutes, setMinutes] = useState(5);
+  const [feedHidden, setFeedHidden] = useState(false);
 
-  const loops = active?.shape.loops ?? 1;
+  const closeApp = useCallback(async () => {
+    if (demo) {
+      setDemoResult({ kind: 'closed' });
+      return;
+    }
+    await resolve('let-go', need ? { need: NEED_KEY[need] } : undefined);
+    await leavePause('home');
+  }, [resolve, need, demo]);
 
-  // The hardware back button must not be a way to skip the 8 — it does the same
-  // as "Let it go", which is always allowed.
+  // Back never opens the app: it does the same as closing it.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      void letItGo();
+      if (demo) router.back();
+      else void closeApp();
       return true;
     });
     return () => sub.remove();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [closeApp, demo]);
 
-  /** Reduced motion gets a quiet 8 → 0 countdown instead of the animation. */
+  // "Messages only" can promise a hidden feed only when the filter is on for it.
   useEffect(() => {
-    if (!reducedMotion) return;
-    setCountdown(loops * 8);
-    const id = setInterval(() => setCountdown((v) => (v <= 1 ? 0 : v - 1)), 1000);
-    const done = setTimeout(() => setComplete(true), loops * LOOP_MS);
-    return () => {
-      clearInterval(id);
-      clearTimeout(done);
-    };
-  }, [reducedMotion, loops]);
+    if (!active) return;
+    void getSetting<FeedFilterEnabled>('feedFilter', {}).then((f) =>
+      setFeedHidden(Object.entries(f).some(([k, on]) => on && k.startsWith(`${active.packageName}:`))),
+    );
+  }, [active]);
 
-  const onBreathChange = useCallback(
-    (next: 'in' | 'out') => {
-      setPhase(next);
-      if (haptics) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    },
-    [haptics],
-  );
+  // Only for the moment between the choice being recorded and the screen
+  // closing (see leavePause).
+  if (!active) return null;
 
-  const letItGo = useCallback(async () => {
-    await resolve('let-go');
-    pauseScreenClosed();
-    await PauseLoopNative.goHome();
-    router.dismissAll();
-  }, [resolve]);
+  const app = active.appLabel;
+  const block = active.block;
+  const until = block ? formatClock(new Date(block.until)) : null;
 
-  const openAnyway = useCallback(async () => {
-    await resolve('opened');
-    pauseScreenClosed();
-    await PauseLoopNative.closePause();
-    router.dismissAll();
-  }, [resolve]);
-
-  const askNeed = useCallback(() => {
-    router.push('/pause/need');
-  }, []);
-
-  if (!active) {
-    // The store was cleared under us (a stale screen after a restart).
-    pauseScreenClosed();
-    return null;
+  async function open() {
+    if (!active || !need) return;
+    if (demo) {
+      setDemoResult({ kind: 'opened', minutes });
+      return;
+    }
+    await resolve('intention', { intentionMin: minutes, need: NEED_KEY[need] });
+    await startIntentionCheck(active.packageName, app, minutes);
+    await leavePause('app');
   }
 
-  const overBudget = active.overBudget;
-  const headline = isNight
-    ? "It's late. Breathe."
-    : overBudget
-      ? 'Your budget is used up.'
-      : 'Take a breath.';
-  const subline = isNight
-    ? 'Follow the 8, then decide if this is worth your sleep.'
-    : overBudget
-      ? 'This pause is a little longer. Take your time.'
-      : 'Follow the 8: up to breathe in, down to breathe out.';
+  const title =
+    need === 'scroll'
+      ? isNight
+        ? tr('Tomorrow-you says thanks.')
+        : block
+          ? tr('That’s what {block} is for.', { block: block.label })
+          : tr('Worth a second look.')
+      : block
+        ? tr('{app} is paused', { app })
+        : tr('{app} can wait a moment', { app });
+
+  const body =
+    need === 'scroll'
+      ? block
+        ? tr('You set {block} yourself, for days like the one you want.', { block: block.label })
+        : tr('Scrolling is fine when you choose it. Is this one of those times?')
+      : block
+        ? tr('{block} runs until {until}. Messages and calls still reach you.', { block: block.label, until })
+        : active.overBudget
+          ? tr('Your daily limit is used up. You can still open it — it’s your call.')
+          : tr('You chose to take a moment before opening {app}.', { app });
+
+  const openCopy: Record<Need, { title: string; button: string; note: string }> = {
+    msg: {
+      title: tr('Straight to your messages'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: feedHidden
+        ? tr('The feed stays hidden. When the time is up, we check in.')
+        : tr('When the time is up, we check in.'),
+    },
+    look: {
+      title: tr('Open for a quick look'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
+    },
+    watch: {
+      title: tr('Open to watch one thing'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
+    },
+    task: {
+      title: tr('Open for that one thing'),
+      button: tr('open for {minutes} min', { minutes }),
+      note: tr('When the time is up, we check in.'),
+    },
+    scroll: {
+      title: block ? tr('Still want to open it?') : tr('Open with a limit'),
+      button: tr('open anyway for {minutes} min', { minutes }),
+      note: block
+        ? tr('Still your call. It shows as a skipped {block} in your week.', { block: block.label })
+        : tr('When the time is up, we check in.'),
+    },
+  };
+
+  const holdSeconds = 3 * Math.max(1, active.shape.loops);
+  const tryLabel = isNight
+    ? tr('{nth} try tonight', { nth: ordinal(active.openCountToday) })
+    : tr('{nth} try today', { nth: ordinal(active.openCountToday) });
 
   return (
     <ScreenBackground>
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg },
+          { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
         ]}
       >
-        <AppChip
-          label={active.appLabel}
-          detail={
-            isNight
-              ? formatClock(new Date())
-              : `${ordinal(active.openCountToday)} time today`
-          }
-          tone={overBudget ? 'warning' : 'neutral'}
-        />
-
-        {overBudget ? (
-          <Chip label="Budget used" tone="warning" style={styles.centered} />
-        ) : null}
-
-        <View style={styles.eight}>
-          <Figure8
-            width={FIG8_WIDTH}
-            height={FIG8_HEIGHT}
-            loops={loops}
-            dark={isNight}
-            reducedMotion={reducedMotion}
-            onComplete={() => setComplete(true)}
-            onLoop={setLoop}
-            onBreathChange={onBreathChange}
-          />
-        </View>
-
-        {reducedMotion ? (
-          <Text style={[t.title, styles.centered, { color: c.textSecondary }]}>{countdown}</Text>
-        ) : (
-          <BreathPills phase={phase} />
-        )}
-
-        <View style={styles.pills}>
-          <Chip label={loopPillLabel(loops)} tone="tint" />
-          {loops > 1 ? <Chip label={`Loop ${loop} of ${loops}`} tone="neutral" /> : null}
-        </View>
-
-        <Text style={[t.display, styles.centered, { color: c.textPrimary }]}>{headline}</Text>
-        <Text style={[t.body, styles.centered, { color: c.textSecondary }]}>{subline}</Text>
-
-        {active.fact ? <FactCard fact={active.fact} /> : null}
-
-        <View style={styles.actions}>
-          <PrimaryButton
-            label={isNight ? 'Let it go · sleep well' : 'Let it go'}
-            onPress={() => void letItGo()}
-          />
-
-          {/* "Open anyway" is deliberately unavailable until the 8 is done. It
-              is never removed — only postponed by the length of the pause. */}
-          {active.shape.holdToOpen ? (
-            <HoldButton
-              label={complete ? 'Open anyway · hold 3 s' : 'Open anyway'}
-              seconds={3}
-              disabled={!complete}
-              onConfirm={() => void openAnyway()}
-            />
-          ) : (
-            <GlassButton
-              label="Open anyway"
-              disabled={!complete}
-              onPress={() => void openAnyway()}
-            />
-          )}
-
-          {active.shape.askNeed ? (
-            <GlassButton label="What am I looking for?" onPress={askNeed} />
+        <View style={styles.top}>
+          <View style={styles.reason}>
+            <Icon name={block ? (isNight ? 'moon' : 'shield') : 'shield'} size={16} color={c.textSecondary} />
+            <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
+              {block ? tr('{label} · until {until}', { label: block.label, until }) : demo ? tr('ScreenLimit · preview') : 'ScreenLimit'}
+            </Text>
+          </View>
+          {active.openCountToday > 1 ? (
+            <View style={[styles.tries, { backgroundColor: c.amberTint }]}>
+              <Text style={[t.caption, { fontWeight: '700', color: c.amber }]}>{tryLabel}</Text>
+            </View>
           ) : null}
         </View>
+
+        <View style={styles.hero}>
+          <AppIcon packageName={active.packageName} label={app} size={64} site={active.site !== null} />
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
+            {title}
+          </Text>
+          <Text style={[t.body, { color: '#C9D0E0' }]}>{body}</Text>
+        </View>
+
+        <View style={styles.spacer} />
+
+        {demoResult ? (
+          <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
+            <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
+              {tr('That’s the pause.')}
+            </Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
+              {demoResult.kind === 'closed'
+                ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
+                : tr('In real life, Instagram now opens for {minutes} minutes, and ScreenLimit checks in when the time is up.', { minutes: demoResult.minutes })}
+            </Text>
+            <PrimaryButton label={tr('Set it up for my apps')} onPress={() => router.back()} />
+          </GlassCard>
+        ) : need === null ? (
+          <GlassCard style={styles.card}>
+            <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
+              {tr('What do you need it for?')}
+            </Text>
+            {needsFor(active.packageName, active.site !== null).map((id) => (
+              <Pressable
+                key={id}
+                accessibilityRole="button"
+                onPress={() => setNeed(id)}
+                style={({ pressed }) => [
+                  styles.needRow,
+                  { borderColor: 'rgba(255,255,255,0.14)', backgroundColor: pressed ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.05)' },
+                ]}
+              >
+                <Icon name={NEED_UI[id].icon} size={20} color={c.link} />
+                <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{NEED_UI[id].label()}</Text>
+                <Icon name="chev" size={18} color={c.textSecondary} />
+              </Pressable>
+            ))}
+          </GlassCard>
+        ) : (
+          <GlassCard style={styles.card}>
+            <View style={styles.between}>
+              <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, flex: 1, color: c.textPrimary }]}>
+                {openCopy[need].title}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('Change what you need')}
+                onPress={() => setNeed(null)}
+                style={styles.change}
+              >
+                <Text style={[t.button, { fontSize: 14, color: c.link }]}>{tr('Change')}</Text>
+              </Pressable>
+            </View>
+            <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
+              {MINUTES.map((m) => {
+                const on = m === minutes;
+                return (
+                  <Pressable
+                    key={m}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: on }}
+                    accessibilityLabel={tr('{m} minutes', { m })}
+                    onPress={() => setMinutes(m)}
+                    style={[
+                      styles.min,
+                      { backgroundColor: on ? c.textPrimary : 'transparent', borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)' },
+                    ]}
+                  >
+                    <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{tr('{m} min', { m })}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <HoldButton
+              label={tr('Hold {holdSeconds} s · {button}', { holdSeconds, button: openCopy[need].button })}
+              seconds={holdSeconds}
+              onConfirm={() => void open()}
+            />
+            <Text style={[t.caption, { color: c.textSecondary }]}>{openCopy[need].note}</Text>
+          </GlassCard>
+        )}
+
+        {demoResult ? null : <PrimaryButton label={tr('Close {app}', { app })} onPress={() => void closeApp()} />}
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: space.lg, gap: space.base, alignItems: 'stretch' },
-  eight: { alignItems: 'center', marginVertical: space.sm },
-  centered: { textAlign: 'center', alignSelf: 'center' },
-  pills: { flexDirection: 'row', gap: space.sm, justifyContent: 'center', flexWrap: 'wrap' },
-  actions: { gap: space.md, marginTop: space.sm },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  reason: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 },
+  tries: { paddingHorizontal: space.md, paddingVertical: 5, borderRadius: 12 },
+  hero: { gap: 14, paddingTop: space.md },
+  spacer: { flexGrow: 1 },
+  card: { gap: 10, borderRadius: 24, padding: space.base },
+  needRow: {
+    minHeight: 52,
+    borderRadius: 16,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: 14,
+  },
+  between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  change: { minHeight: MIN_TOUCH, justifyContent: 'center', paddingHorizontal: space.xs },
+  mins: { flexDirection: 'row', gap: space.sm },
+  min: {
+    flex: 1,
+    minHeight: MIN_TOUCH,
+    borderRadius: MIN_TOUCH / 2,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

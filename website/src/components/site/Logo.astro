@@ -1,0 +1,31 @@
+---
+/**
+ * The ScreenLimit mark: a shield with a pause, in purple (assets/brand in the
+ * app repo, approved 2026-09-25). `size` is the width.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 22 } = Astro.props;
+// Header and footer both draw one; each needs its own gradient id.
+const id = `sl-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg width={size} height={Math.round((size * 326) / 272)} viewBox="0 0 272 326" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={id} x1="20" y1="20" x2="252" y2="306" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6F6BFF"></stop>
+      <stop offset="0.5" stop-color="#9A5CF6"></stop>
+      <stop offset="1" stop-color="#C77DFF"></stop>
+    </linearGradient>
+  </defs>
+  <path
+    d="M136 20 C172 42 210 54 246 56 C250 56 252 58 252 62 L252 160 C252 226 208 274 136 306 C64 274 20 226 20 160 L20 62 C20 58 22 56 26 56 C62 54 100 42 136 20 Z"
+    fill="#7C6CFF"
+    fill-opacity="0.12"
+    stroke={`url(#${id})`}
+    stroke-width="30"
+    stroke-linejoin="round"></path>
+  <rect x="95" y="116" width="32" height="98" rx="16" fill="#F1EDFF"></rect>
+  <rect x="145" y="116" width="32" height="98" rx="16" fill="#F1EDFF"></rect>
+</svg>

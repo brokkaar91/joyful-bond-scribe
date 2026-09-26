@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
+import { tr } from '@/i18n';
 
 /** Small rounded label: activity, need, warning. */
 export function Chip({
@@ -15,8 +16,8 @@ export function Chip({
   style?: ViewStyle;
 }) {
   const { c, t } = useTheme();
-  const bg = tone === 'warning' ? 'rgba(178,94,18,0.12)' : tone === 'tint' ? c.tint : c.glassSoft;
-  const fg = tone === 'warning' ? c.amber : c.textSecondary;
+  const bg = tone === 'warning' ? c.amberTint : tone === 'tint' ? c.accentTint : c.glass;
+  const fg = tone === 'warning' ? c.amber : tone === 'tint' ? c.accent : c.textSecondary;
   return (
     <View style={[styles.chip, { backgroundColor: bg }, style]}>
       <Text style={[t.caption, { color: fg }]}>{label}</Text>
@@ -43,12 +44,12 @@ export function SelectPill({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      accessibilityLabel={tag ? `${label}, ${tag}` : label}
+      accessibilityLabel={tag ? tr('{label}, {tag}', { label, tag }) : label}
       onPress={onPress}
       style={[
         styles.selectPill,
         {
-          backgroundColor: selected ? c.gradientFrom : c.glassSoft,
+          backgroundColor: selected ? c.textPrimary : c.glass,
           borderColor: selected ? 'transparent' : c.glassBorder,
         },
         style,
@@ -58,7 +59,7 @@ export function SelectPill({
         {label}
       </Text>
       {tag ? (
-        <Text style={[t.caption, { color: selected ? 'rgba(255,255,255,0.8)' : c.textMuted }]}>
+        <Text style={[t.caption, { color: selected ? 'rgba(4,18,26,0.7)' : c.textMuted }]}>
           {tag}
         </Text>
       ) : null}
@@ -66,38 +67,57 @@ export function SelectPill({
   );
 }
 
-/** Multi-select tile, used for goals (O1), needs (P3) and reaches (N2). */
+/** Multi-select tile (v2): a label and a check circle, for goals and AI apps. */
 export function Tile({
   label,
   sublabel,
   selected,
   onPress,
   style,
+  leading,
+  compact = false,
 }: {
   label: string;
   sublabel?: string;
   selected: boolean;
   onPress: () => void;
   style?: ViewStyle;
+  /** Shown before the label, e.g. an app's icon. */
+  leading?: React.ReactNode;
+  /** Tighter padding and a smaller check, for two tiles side by side. */
+  compact?: boolean;
 }) {
   const { c, t } = useTheme();
   return (
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
-      accessibilityLabel={label}
+      accessibilityLabel={sublabel ? tr('{label}. {sublabel}', { label, sublabel }) : label}
       onPress={onPress}
       style={[
         styles.tile,
+        compact && styles.tileCompact,
         {
-          backgroundColor: selected ? c.tint : c.glassSoft,
-          borderColor: selected ? c.accentViolet : c.hairline,
+          backgroundColor: selected ? c.accentTint : c.glass,
+          borderColor: selected ? c.accent : c.glassBorder,
         },
         style,
       ]}
     >
-      <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{label}</Text>
-      {sublabel ? <Text style={[t.caption, { color: c.textMuted }]}>{sublabel}</Text> : null}
+      {leading}
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[t.heading, { color: c.textPrimary }, compact && { fontSize: 15 }]}>{label}</Text>
+        {sublabel ? <Text style={[t.caption, { color: c.textSecondary }]}>{sublabel}</Text> : null}
+      </View>
+      <View
+        style={[
+          styles.check,
+          compact && styles.checkCompact,
+          { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : 'rgba(255,255,255,0.3)' },
+        ]}
+      >
+        {selected ? <Text style={[styles.tick, { color: c.textOnAccent }]}>✓</Text> : null}
+      </View>
     </Pressable>
   );
 }
@@ -116,7 +136,7 @@ export function Segmented<T extends string>({
 }) {
   const { c, t } = useTheme();
   return (
-    <View style={[styles.segmented, { backgroundColor: c.glassSoft, borderColor: c.glassBorder }, style]}>
+    <View style={[styles.segmented, { backgroundColor: c.glass, borderColor: c.glassBorder }, style]}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -126,9 +146,9 @@ export function Segmented<T extends string>({
             accessibilityState={{ selected: on }}
             accessibilityLabel={o.label}
             onPress={() => onChange(o.value)}
-            style={[styles.segment, on && { backgroundColor: c.gradientFrom }]}
+            style={[styles.segment, on && { backgroundColor: c.textPrimary }]}
           >
-            <Text style={[t.caption, { color: on ? c.textOnAccent : c.textSecondary }]}>
+            <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textSecondary }]}>
               {o.label}
             </Text>
           </Pressable>
@@ -157,11 +177,12 @@ export function Toggle({
       accessibilityState={{ checked: value, disabled: !!disabled }}
       accessibilityLabel={label}
       disabled={disabled}
+      hitSlop={8}
       onPress={() => onChange(!value)}
       style={[
         styles.toggle,
         {
-          backgroundColor: value ? c.gradientFrom : 'rgba(46,42,61,0.10)',
+          backgroundColor: value ? c.accent : 'rgba(255,255,255,0.18)',
           alignItems: value ? 'flex-end' : 'flex-start',
           opacity: disabled ? 0.4 : 1,
         },
@@ -247,32 +268,38 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tile: {
-    minHeight: MIN_TOUCH,
+    minHeight: 56,
     paddingHorizontal: space.base,
-    paddingVertical: space.md,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    justifyContent: 'center',
+    paddingVertical: space.sm,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
   },
+  tileCompact: { paddingHorizontal: space.md, gap: space.sm },
+  checkCompact: { width: 22, height: 22, borderRadius: 11 },
+  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  tick: { fontSize: 15, fontWeight: '800', lineHeight: 18 },
   segmented: {
     flexDirection: 'row',
-    borderRadius: radius.pill,
+    borderRadius: 18,
     borderWidth: 1,
-    padding: 3,
+    padding: 4,
   },
   segment: {
     flex: 1,
-    minHeight: 36,
-    borderRadius: radius.pill,
+    minHeight: MIN_TOUCH,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
   toggle: {
     width: 52,
-    height: 30,
+    height: 32,
     borderRadius: radius.pill,
     padding: 3,
     justifyContent: 'center',
   },
-  knob: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#FFFFFF' },
+  knob: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFFFFF' },
 });

@@ -1,10 +1,12 @@
 import { dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
+import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
 import type { HardBlockFirmness, HardBlockRule, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
 import { getDb } from './index';
+import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
 
 /* ------------------------------------------------------------------ apps */
 
@@ -168,33 +170,6 @@ export async function getBudget(date = new Date()): Promise<number> {
   return r?.budget_min ?? 0;
 }
 
-/* ----------------------------------------------------------------- goals */
-
-export async function setGoal(goal: string, minis: string[], chosenMini: string | null): Promise<void> {
-  await getDb().runAsync(
-    `INSERT INTO goals (goal, mini_versions, chosen_mini) VALUES (?, ?, ?)
-     ON CONFLICT(goal) DO UPDATE SET mini_versions = excluded.mini_versions,
-       chosen_mini = excluded.chosen_mini`,
-    [goal, JSON.stringify(minis), chosenMini],
-  );
-}
-
-export async function removeGoal(goal: string): Promise<void> {
-  await getDb().runAsync('DELETE FROM goals WHERE goal = ?', [goal]);
-}
-
-export async function listGoals(): Promise<{ goalKey: string; minis: string[]; mini: string }[]> {
-  const rows = await getDb().getAllAsync<{
-    goal: string;
-    mini_versions: string;
-    chosen_mini: string | null;
-  }>('SELECT * FROM goals');
-  return rows.map((r) => {
-    const minis = safeParseArray(r.mini_versions);
-    return { goalKey: r.goal, minis, mini: r.chosen_mini ?? minis[0] ?? '' };
-  });
-}
-
 /* ------------------------------------------------------------ facts seen */
 
 export async function markFactSeen(factId: string, at = new Date()): Promise<void> {
@@ -320,6 +295,74 @@ export async function nudgesToday(now = new Date()): Promise<{ count: number; la
   return { count: r?.n ?? 0, lastSentAt: r?.last ? new Date(r.last) : null };
 }
 
+export async function nudgeSentToday(trigger: string, now = new Date()): Promise<boolean> {
+  const r = await getDb().getFirstAsync<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM nudges_sent WHERE day_key = ? AND trigger_type = ?',
+    [dayKey(now), trigger],
+  );
+  return (r?.n ?? 0) > 0;
+}
+
+/* ------------------------------------------------------------ doomscroll */
+
+export type DoomscrollRow = DoomscrollSession & { id: number; package: string; dayKey: string };
+
+export async function insertDoomscroll(p: { package: string; startedAt: number }): Promise<number> {
+  const r = await getDb().runAsync(
+    'INSERT INTO doomscroll_sessions (day_key, package, started_at) VALUES (?, ?, ?)',
+    [dayKey(new Date(p.startedAt)), p.package, p.startedAt],
+  );
+  return r.lastInsertRowId;
+}
+
+export async function updateDoomscroll(
+  id: number,
+  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome' | 'mood' | 'meters'>>,
+): Promise<void> {
+  const columns: Record<string, string> = {
+    endedAt: 'ended_at',
+    pauses: 'pauses',
+    outcome: 'outcome',
+    mood: 'mood',
+    meters: 'meters',
+  };
+  const sets: string[] = [];
+  const values: (string | number | null)[] = [];
+  for (const [key, column] of Object.entries(columns)) {
+    if (!(key in patch)) continue;
+    sets.push(`${column} = ?`);
+    values.push((patch as Record<string, string | number | null>)[key] ?? null);
+  }
+  if (sets.length === 0) return;
+  await getDb().runAsync(`UPDATE doomscroll_sessions SET ${sets.join(', ')} WHERE id = ?`, [...values, id]);
+}
+
+/** Stretches that started at or after `since`, oldest first. */
+export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
+  const rows = await getDb().getAllAsync<{
+    id: number;
+    day_key: string;
+    package: string;
+    started_at: number;
+    ended_at: number | null;
+    pauses: number;
+    outcome: string | null;
+    mood: string | null;
+    meters: number | null;
+  }>('SELECT * FROM doomscroll_sessions WHERE started_at >= ? ORDER BY started_at', [since]);
+  return rows.map((r) => ({
+    id: r.id,
+    dayKey: r.day_key,
+    package: r.package,
+    startedAt: r.started_at,
+    endedAt: r.ended_at,
+    pauses: r.pauses,
+    outcome: (r.outcome as DoomscrollSession['outcome']) ?? null,
+    mood: (r.mood as Mood | null) ?? null,
+    meters: r.meters,
+  }));
+}
+
 /* ------------------------------------------------------------ settings */
 
 export async function getSetting<T>(key: string, fallback: T): Promise<T> {
@@ -374,4 +417,126 @@ function safeParseArray(raw: string): string[] {
   } catch {
     return [];
   }
+}
+
+/* ----------------------------------------------------------- deep pause */
+
+export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
+  const rows = await getDb().getAllAsync<{
+    id: string;
+    label: string;
+    days: string;
+    from_hour: number;
+    to_hour: number;
+    packages: string;
+    unbreakable: number;
+    enabled: number;
+  }>('SELECT * FROM deep_pause_schedules ORDER BY rowid');
+  return rows.map((r) => ({
+    id: r.id,
+    label: r.label,
+    days: JSON.parse(r.days) as number[],
+    fromHour: r.from_hour,
+    toHour: r.to_hour,
+    packages: JSON.parse(r.packages) as string[],
+    unbreakable: r.unbreakable === 1,
+    enabled: r.enabled === 1,
+  }));
+}
+
+/** The session that is running now or still to end, if any. */
+export async function currentDeepPauseSession(now = new Date()): Promise<DeepPauseSession | null> {
+  const row = await getDb().getFirstAsync<{
+    id: string;
+    label: string;
+    started_at: number;
+    ends_at: number;
+    packages: string;
+    unbreakable: number;
+  }>('SELECT * FROM deep_pause_sessions WHERE ends_at > ? ORDER BY ends_at DESC LIMIT 1', [
+    now.getTime(),
+  ]);
+  return row
+    ? {
+        id: row.id,
+        label: row.label,
+        startedAt: row.started_at,
+        endsAt: row.ends_at,
+        packages: JSON.parse(row.packages) as string[],
+        unbreakable: row.unbreakable === 1,
+      }
+    : null;
+}
+
+/** Every session running now; they can overlap (a strict block during a Focus). */
+export async function activeDeepPauseSessions(now = new Date()): Promise<DeepPauseSession[]> {
+  const rows = await getDb().getAllAsync<{
+    id: string;
+    label: string;
+    started_at: number;
+    ends_at: number;
+    packages: string;
+    unbreakable: number;
+  }>('SELECT * FROM deep_pause_sessions WHERE started_at <= ? AND ends_at > ? ORDER BY ends_at ASC', [
+    now.getTime(),
+    now.getTime(),
+  ]);
+  return rows.map((row) => ({
+    id: row.id,
+    label: row.label,
+    startedAt: row.started_at,
+    endsAt: row.ends_at,
+    packages: JSON.parse(row.packages) as string[],
+    unbreakable: row.unbreakable === 1,
+  }));
+}
+
+export async function insertDeepPauseSession(session: DeepPauseSession): Promise<void> {
+  await getDb().runAsync(
+    `INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+      session.id,
+      session.label,
+      session.startedAt,
+      session.endsAt,
+      JSON.stringify(session.packages),
+      session.unbreakable ? 1 : 0,
+    ],
+  );
+}
+
+export async function deleteDeepPauseSession(id: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM deep_pause_sessions WHERE id = ?', [id]);
+}
+
+export async function saveDeepPauseSchedule(schedule: DeepPauseSchedule): Promise<void> {
+  await getDb().runAsync(
+    // An upsert, not REPLACE: the row keeps its place, and the free version
+    // keeps the block that was made first (src/lib/premium.ts).
+    `INSERT INTO deep_pause_schedules
+       (id, label, days, from_hour, to_hour, packages, unbreakable, enabled)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET label = excluded.label, days = excluded.days,
+       from_hour = excluded.from_hour, to_hour = excluded.to_hour, packages = excluded.packages,
+       unbreakable = excluded.unbreakable, enabled = excluded.enabled`,
+    [
+      schedule.id,
+      schedule.label,
+      JSON.stringify(schedule.days),
+      schedule.fromHour,
+      schedule.toHour,
+      JSON.stringify(schedule.packages),
+      schedule.unbreakable ? 1 : 0,
+      schedule.enabled ? 1 : 0,
+    ],
+  );
+}
+
+export async function setDeepPauseScheduleEnabled(id: string, enabled: boolean): Promise<void> {
+  await getDb().runAsync('UPDATE deep_pause_schedules SET enabled = ? WHERE id = ?', [enabled ? 1 : 0, id]);
+}
+
+export async function deleteDeepPauseSchedule(id: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM deep_pause_schedules WHERE id = ?', [id]);
 }
