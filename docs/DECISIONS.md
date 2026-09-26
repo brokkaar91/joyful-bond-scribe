@@ -42,6 +42,11 @@ code, package id, website and store listing still say PauseLoop8 and need a
 separate, planned rename. Check the name's availability (Play Store, domain,
 trademark) before that rename.
 
+2026-09-26: the website is renamed and live on **getscreenlimit.com**
+(Cloudflare Worker `joyful-bond-scribe`, built from `website/` on every push to
+`main`), with the new mark and `@getscreenlimit.com` addresses. The app links
+there too, but its name, logo and package id still say PauseLoop8.
+
 ---
 
 ## 2026-09-23 — Pivot to blocking, new UI, honest numbers

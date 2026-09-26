@@ -24,7 +24,7 @@ const devOnlyPages = {
 };
 
 export default defineConfig({
-  site: 'https://pauseloop8.app',
+  site: 'https://getscreenlimit.com',
   output: 'static',
   build: { inlineStylesheets: 'always' },
   // No analytics, no fonts CDN, no embeds. React renders islands only.

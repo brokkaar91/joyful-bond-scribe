@@ -3,7 +3,7 @@
  * The shared shell. No trackers, no third-party requests, no cookies
  * (SPEC.md §12) — which is also why there is no cookie banner to dismiss.
  */
-import Figure8Mark from '../components/Figure8Mark.astro';
+import LogoMark from '../components/LogoMark.astro';
 import '../styles/theme.css';
 
 interface Props {
@@ -48,8 +48,8 @@ const FOOTER = [
     <header class="header">
       <div class="wrap header__inner">
         <a class="header__brand" href="/">
-          <Figure8Mark size={28} id="nav" />
-          <span>PauseLoop8</span>
+          <LogoMark size={28} id="nav" />
+          <span>Screenlimit</span>
         </a>
         <nav aria-label="Main">
           <ul class="header__nav">
@@ -68,7 +68,7 @@ const FOOTER = [
     <footer class="footer">
       <div class="wrap">
         <p class="muted">
-          PauseLoop8 — use your phone, don&apos;t let it use you. 18+. Not a medical device, and no
+          Screenlimit — use your phone, don&apos;t let it use you. 18+. Not a medical device, and no
           medical claims.
         </p>
         <ul class="footer__nav">

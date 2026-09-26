@@ -4,7 +4,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 import { Chip, Figure8Mark, GlassCard, GlassButton, SettingsScreen } from '@/components';
 import { space, useTheme } from '@/theme';
 
-const SITE = 'https://pauseloop8.app';
+const SITE = 'https://getscreenlimit.com';
 
 /** About & privacy — the promises, in plain words. */
 export default function About() {

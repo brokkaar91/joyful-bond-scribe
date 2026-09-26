@@ -1,0 +1,29 @@
+---
+/** The Screenlimit mark: a phone outline, a limit line, and a fill that stays below it. */
+interface Props {
+  size?: number;
+  id?: string;
+}
+
+const { size = 32, id = 'mark' } = Astro.props;
+const w = Math.round(size * 0.66);
+---
+
+<svg width={w} height={size} viewBox="0 0 21 32" role="img" aria-label="Screenlimit" style="overflow: visible">
+  <defs>
+    <linearGradient id={`logo-stroke-${id}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A5CFA"></stop>
+      <stop offset="1" stop-color="#5A3FD8"></stop>
+    </linearGradient>
+    <linearGradient id={`logo-fill-${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9E80"></stop>
+      <stop offset="1" stop-color="#7A5CFA"></stop>
+    </linearGradient>
+    <clipPath id={`logo-clip-${id}`}>
+      <rect x="4" y="3" width="13" height="26" rx="2.6"></rect>
+    </clipPath>
+  </defs>
+  <rect x="4" y="18" width="13" height="11" fill={`url(#logo-fill-${id})`} clip-path={`url(#logo-clip-${id})`}></rect>
+  <rect x="2.5" y="1.5" width="16" height="29" rx="4" fill="none" stroke={`url(#logo-stroke-${id})`} stroke-width="2.4"></rect>
+  <line x1="0.5" y1="13.5" x2="20.5" y2="13.5" stroke="#FF9E80" stroke-width="2.2" stroke-linecap="round"></line>
+</svg>
