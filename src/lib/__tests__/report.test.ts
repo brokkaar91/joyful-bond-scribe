@@ -178,3 +178,21 @@ describe('shareableSummary', () => {
 function r_needs() {
   return buildWeeklyReport(input()).sections.find((s) => s.id === 'needs')!;
 }
+
+describe('weekly report with missing days (audit probes)', () => {
+  it('averages an app and counts time back over the measured days only', () => {
+    const r = buildWeeklyReport(
+      input({
+        dailyMinutes: [60, 60, 60, 60, 0, 0, 0],
+        phoneUsed: [true, true, true, true, false, false, false],
+        perPackage: { 'com.instagram.android': 240 },
+        firstWeekDailyAverage: 90,
+      }),
+    );
+    const apps = r.sections.find((s) => s.id === 'apps')!;
+    expect(apps.headline).toContain('60 min/day');
+    const back = r.sections.find((s) => s.id === 'time-back')!;
+    // 30 min a day under the first week, on 4 measured days.
+    expect(back.headline).toBe('120 min this week');
+  });
+});

@@ -4,6 +4,7 @@ import {
   budgetProgress,
   budgetRemaining,
   budgetStatus,
+  strictBudget,
   suggestedBudget,
 } from '../budget';
 
@@ -57,5 +58,15 @@ describe('budget suggestion', () => {
     expect(budgetOptions(267)).toEqual([180, 210, 240]);
     expect(budgetOptions(0)).toEqual([30, 60]);
     budgetOptions(45).forEach((m) => expect(m).toBeGreaterThanOrEqual(30));
+  });
+});
+
+describe('strictBudget (audit probes)', () => {
+  it('holds a strict rule to the lower of the morning budget and the current one', () => {
+    expect(strictBudget(120, 180)).toBe(120); // raised today: counts tomorrow
+    expect(strictBudget(120, 60)).toBe(60); // lowered: at once
+    expect(strictBudget(120, 0)).toBe(120); // removed today: still 120 today
+    expect(strictBudget(0, 90)).toBe(90); // first budget ever: at once
+    expect(strictBudget(0, 0)).toBe(0);
   });
 });

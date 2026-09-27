@@ -4,6 +4,8 @@ import { activeDeepPauseSessions, listDeepPauseSchedules, listHardBlockRules } f
 import { isScheduleLocked, isSessionActive, nextWindow, type DeepPauseSchedule } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
 import { ruleInForce } from '@/lib/hardBlock';
+import { activeSchedules, activeSessions } from '@/lib/premium';
+import { isPremium } from '@/store/premium';
 import { tr } from '@/i18n';
 
 /**
@@ -15,7 +17,8 @@ import { tr } from '@/i18n';
 
 /** True, after telling the user why, when this schedule cannot change now. */
 export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date()): boolean {
-  if (!isScheduleLocked(schedule, now)) return false;
+  // Without Premium a strict block is an ordinary one (src/lib/premium.ts).
+  if (!isPremium() || !isScheduleLocked(schedule, now)) return false;
   const end = nextWindow(schedule, now)?.end;
   Alert.alert(
     end ? tr('This strict block runs until {time}', { time: formatClock(end) }) : tr('Strict mode is on'),
@@ -30,7 +33,11 @@ export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date
  */
 export async function refuseStrictModuleOff(key: string, now = new Date()): Promise<boolean> {
   if (key === 'deep') {
-    const [sessions, schedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
+    const premium = isPremium();
+    const [allSessions, allSchedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
+    // Only what the watcher enforces counts: without Premium strict blocks end.
+    const sessions = activeSessions(allSessions, premium);
+    const schedules = activeSchedules(allSchedules, premium);
     const running =
       sessions.some((s) => s.unbreakable && isSessionActive(s, now)) ||
       schedules.some((s) => isScheduleLocked(s, now));
@@ -43,7 +50,7 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
   }
   if (key === 'hard') {
     const rules = await listHardBlockRules();
-    if (!rules.some((r) => ruleInForce(r, now))) return false;
+    if (!isPremium() || !rules.some((r) => ruleInForce(r, now))) return false;
     Alert.alert(
       tr('Strict mode is on'),
       tr('Switch the automatic rule off under Strict mode first. That takes effect tomorrow, so it can’t be undone in a weak moment.'),

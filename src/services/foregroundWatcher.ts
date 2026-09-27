@@ -12,6 +12,7 @@ import {
   activeDeepPauseSessions,
   getApp,
   getBudget,
+  getStrictBudget,
   getSetting,
   listApps,
   listDeepPauseSchedules,
@@ -294,10 +295,11 @@ async function decideAndShow(
   const settings = useSettings.getState();
   const pause = usePause.getState();
 
-  const [todayUsage, apps, budgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
+  const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
+    getStrictBudget(),
     listHardBlockRules(),
     runningBlocks(),
     loadPauseWindows(),
@@ -322,7 +324,8 @@ async function decideAndShow(
         now,
         packageName,
         budgetUsedMin: usedMin,
-        budgetMin,
+        // Raising the limit today loosens a strict rule only from tomorrow.
+        budgetMin: strictBudgetMin,
         deepPauseActive: deep.packages.has(packageName),
       })
     : null;

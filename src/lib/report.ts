@@ -87,10 +87,10 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
         : { detail: tr('No week to compare with yet') }),
       insufficientData: thin,
     },
-    appsSection(input),
+    appsSection(input, daysWithData),
     timeOfDaySection(input),
     pausesSection(input),
-    timeBackSection(input, average),
+    timeBackSection(input, average, daysWithData),
     needsSection(input),
     aiSection(input),
     budgetSection(input),
@@ -115,7 +115,7 @@ function headlineFor(average: number, prevAverage: number, thin: boolean): strin
   return tr('A steady week.');
 }
 
-function appsSection(input: WeeklyReportInput): ReportSection {
+function appsSection(input: WeeklyReportInput, daysWithData: number): ReportSection {
   const entries = Object.entries(input.perPackage).sort((a, b) => b[1] - a[1]);
   const top = entries[0];
   if (!top) {
@@ -125,7 +125,7 @@ function appsSection(input: WeeklyReportInput): ReportSection {
   return {
     id: 'apps',
     title: tr('Your apps'),
-    headline: tr('{app} · {minutes} min/day', { app: input.labels?.[top[0]] ?? top[0], minutes: Math.round(top[1] / 7) }),
+    headline: tr('{app} · {minutes} min/day', { app: input.labels?.[top[0]] ?? top[0], minutes: Math.round(top[1] / Math.max(1, daysWithData)) }),
     ...(prev > 0 ? { detail: tr('{change} vs last week', { change: formatDelta(top[1], prev) }) } : {}),
   };
 }
@@ -166,7 +166,7 @@ function pausesSection(input: WeeklyReportInput): ReportSection {
   };
 }
 
-function timeBackSection(input: WeeklyReportInput, average: number): ReportSection {
+function timeBackSection(input: WeeklyReportInput, average: number, daysWithData: number): ReportSection {
   if (input.firstWeekDailyAverage === 0) {
     return {
       id: 'time-back',
@@ -180,7 +180,8 @@ function timeBackSection(input: WeeklyReportInput, average: number): ReportSecti
   return {
     id: 'time-back',
     title: tr('Time back'),
-    headline: tr('{minutes} min this week', { minutes: savedPerDay * 7 }),
+    // Only the measured days: a day without data won nothing back.
+    headline: tr('{minutes} min this week', { minutes: savedPerDay * daysWithData }),
     detail:
       savedPerDay > 0
         ? tr('About {years} years by age 80, if this pace holds', { years: formatDecimal(years) })

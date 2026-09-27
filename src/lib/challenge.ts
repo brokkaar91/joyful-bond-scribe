@@ -77,7 +77,9 @@ export type ChallengeResult = {
 export function challengeResult(c: Challenge, days: DayUsage[]): ChallengeResult {
   const first = dayKey(addDays(startOfDay(new Date(c.startedAt)), 1));
   const last = dayKey(addDays(startOfDay(new Date(c.startedAt)), CHALLENGE_DAYS));
-  const counted = days.filter((d) => d.key >= first && d.key <= last);
+  // A day without any phone use is a day without data (a trimmed log, the
+  // phone off), not a day of the full "before" won back; see timeBack().
+  const counted = days.filter((d) => d.key >= first && d.key <= last && d.total > 0);
   let net = 0;
   let under = 0;
   let total = 0;

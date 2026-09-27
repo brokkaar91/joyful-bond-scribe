@@ -36,10 +36,12 @@ export default function Path() {
       const lastWeek = lastDays(7)[0]?.key;
       if (!since || !lastWeek) return;
 
+      // Only answered pauses say anything about letting go (as on Insights);
+      // a strict block offers no choice.
       const totals = await getDb().getFirstAsync<{ total: number; letGo: number }>(
         `SELECT COUNT(*) AS total,
                 SUM(CASE WHEN outcome IN ('let-go','alternative') THEN 1 ELSE 0 END) AS letGo
-           FROM pauses WHERE day_key >= ?`,
+           FROM pauses WHERE day_key >= ? AND outcome IS NOT NULL AND outcome != 'blocked'`,
         [since],
       );
       const week = await getDb().getFirstAsync<{ n: number }>(

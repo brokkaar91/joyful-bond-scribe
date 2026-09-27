@@ -1,3 +1,4 @@
+import { strictBudget } from '@/lib/budget';
 import { addDays, dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
 import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
@@ -168,6 +169,23 @@ export async function getBudget(date = new Date()): Promise<number> {
     [dayKey(date)],
   );
   return r?.budget_min ?? 0;
+}
+
+/**
+ * The budget a strict rule ("an hour over my limit") judges today by: the
+ * lower of the one today started with and today's. Raising the limit then
+ * only loosens the rule from tomorrow, like any other loosening (SPEC.md §7);
+ * lowering it tightens at once. No budget (0) never counts as the lower one.
+ */
+export async function getStrictBudget(date = new Date()): Promise<number> {
+  const [today, before] = await Promise.all([
+    getBudget(date),
+    getDb().getFirstAsync<{ budget_min: number }>(
+      'SELECT budget_min FROM budgets WHERE day_key < ? ORDER BY day_key DESC LIMIT 1',
+      [dayKey(date)],
+    ),
+  ]);
+  return strictBudget(before?.budget_min ?? 0, today);
 }
 
 /* ------------------------------------------------------------ facts seen */

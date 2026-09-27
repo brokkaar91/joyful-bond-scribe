@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, SelectPill, SettingsScreen, UsageAccessNotice, useNeedsUsageAccess } from '@/components';
+import { listHardBlockRules } from '@/db/repositories';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
+import { ruleInForce } from '@/lib/hardBlock';
 import { formatBudgetLabel, formatMinutes } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -21,7 +23,20 @@ export default function BudgetSettings() {
   // Average of the chosen apps over the last 7 full days, from Android's log.
   const average = usage.selectedDailyAvg;
   const suggestion = suggestedBudget(average);
-  const options = budgetOptions(average);
+  // The budget in use stays pickable even when the average has moved on.
+  const options = [...new Set([...budgetOptions(average), ...(settings.budgetMin > 0 ? [settings.budgetMin] : [])])].sort(
+    (a, b) => a - b,
+  );
+
+  // A strict "an hour over my limit" rule keeps today's lower limit until
+  // tomorrow (src/db/repositories.ts getStrictBudget), so say so when raising.
+  const [strictRule, setStrictRule] = useState(false);
+  useEffect(() => {
+    void listHardBlockRules().then((rules) =>
+      setStrictRule(rules.some((r) => r.trigger === 'over-budget-1h' && ruleInForce(r, new Date()))),
+    );
+  }, []);
+  const raising = settings.budgetMin > 0 && (budget === 0 || budget > settings.budgetMin);
 
   async function save() {
     await settings.setBudgetMin(budget);
@@ -65,6 +80,11 @@ export default function BudgetSettings() {
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('At 80% we send one nudge. Once the budget is gone the pause gets longer — it never locks you out.')}
         </Text>
+        {strictRule && raising ? (
+          <Text style={[t.caption, { color: c.amber }]}>
+            {tr('Your strict rule keeps today’s limit until tomorrow, so it can’t be undone in a weak moment.')}
+          </Text>
+        ) : null}
       </GlassCard>
     </SettingsScreen>
   );

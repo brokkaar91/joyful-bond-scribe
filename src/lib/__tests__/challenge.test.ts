@@ -85,6 +85,12 @@ describe('challengeResult', () => {
     expect(r.daysUnder).toBe(0);
   });
 
+  it('does not count a day without any phone use as time won back', () => {
+    const r = challengeResult(base(), [day('2026-09-24', 0), day('2026-09-25', 60)]);
+    expect(r.daysMeasured).toBe(1);
+    expect(r.minutesBack).toBe(40);
+  });
+
   it('stops counting after day 7 and says nothing without data', () => {
     expect(challengeResult(base(), [day('2026-10-01', 0)]).daysMeasured).toBe(0);
     expect(challengeResult(base(), []).averageDaily).toBe(0);
