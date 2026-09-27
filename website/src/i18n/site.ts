@@ -170,7 +170,7 @@ const en = {
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
       ['No account needed', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
-    note: '* Android’s built-in pause arrived in 2026. Features of other apps differ; checked on [CHECK DATE]. We only name apps where we can show the source.',
+    note: '* Android’s built-in pause arrived in 2026. Features of other apps differ and change over time. We only name apps where we can show the source.',
   },
   pricing: {
     eyebrow: 'Pricing',
@@ -199,7 +199,7 @@ const en = {
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
     earlyBody:
-      'Join the waitlist and get ScreenLimit Premium for life for {lifetime}, once. Offer ends [LIFETIME OFFER ENDS].',
+      'Join the waitlist and get ScreenLimit Premium for life for {lifetime}, once. The offer runs until 14 days after launch; we’ll email you the exact date.',
   },
   science: {
     eyebrow: 'Science',
@@ -423,7 +423,7 @@ const nl: SiteText = {
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
       ['Geen account nodig', 'y', 'y', 'some'],
     ],
-    note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
+    note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen en veranderen in de loop van de tijd. We noemen alleen apps waarvan we de bron kunnen laten zien.',
   },
   pricing: {
     eyebrow: 'Prijzen',
@@ -452,7 +452,7 @@ const nl: SiteText = {
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
     earlyBody:
-      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, één keer betalen. Het aanbod loopt tot [LIFETIME OFFER ENDS].',
+      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, één keer betalen. Het aanbod loopt tot 14 dagen na de lancering; we mailen je de precieze datum.',
   },
   science: {
     eyebrow: 'Wetenschap',

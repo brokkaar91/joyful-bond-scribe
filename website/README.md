@@ -143,7 +143,7 @@ de code: zet een omgevingsvariabele `PUBLIC_CF_ANALYTICS_TOKEN` met het token ui
 ## Vóór de lancering invullen
 
 Deze plekken staan nu tussen [HAKEN]. Op de privacy-, contact- en verwijderpagina zijn ze oranje
-gemarkeerd; op de homepage staan ze als gewone tekst:
+gemarkeerd:
 
 | Placeholder | Waar | Wat |
 |---|---|---|
@@ -153,8 +153,6 @@ gemarkeerd; op de homepage staan ze als gewone tekst:
 | `[ADDRESS]` | privacy, contact | vestigingsadres (mag een zakelijk adres zijn) |
 | `[KVK NUMBER]` | privacy, contact | KvK-nummer |
 | `[VAT NUMBER]` | contact | btw-id |
-| `[LIFETIME OFFER ENDS]` | homepage, prijzen | einddatum van het early-bird-aanbod |
-| `[CHECK DATE]` | homepage, vergelijkingstabel | datum waarop je de vergelijking controleerde |
 
 Zoek ze allemaal met: `grep -rnI "\[[A-Z][A-Z ]*[A-Z]\]" src`
 
