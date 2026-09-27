@@ -19,6 +19,7 @@ import {
   ProgressRing,
   ScreenBackground,
   TAB_BAR_HEIGHT,
+  TodayNumbers,
   Toggle,
   useNeedsUsageAccess,
   type IconName,
@@ -42,14 +43,14 @@ import {
   type DeepPauseSession,
 } from '@/lib/deepPause';
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
-import { formatBudgetLabel, formatClock, formatDuration } from '@/lib/format';
+import { formatClock, formatDuration } from '@/lib/format';
 import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
-import { timeBack } from '@/lib/usage';
+import { buildTodaySummary } from '@/lib/todaySummary';
+import { knownLabel } from '@/data/apps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import * as systemUsage from '@/services/usage';
 import { usePermissions } from '@/store/permissions';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -91,8 +92,6 @@ export default function Today() {
   const [strictOn, setStrictOn] = useState(false);
   const [siteCount, setSiteCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
-  /** Real minutes won back since install, or null while there is no full day yet. */
-  const [wonBack, setWonBack] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     const [list, sch, feed, rules, sites] = await Promise.all([
@@ -130,19 +129,6 @@ export default function Today() {
     const id = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(id);
   }, []);
-
-  // Time back = how far the chosen apps stayed under their pre-install average,
-  // on each full day since install. Measured, never estimated.
-  useEffect(() => {
-    const baseline = settings.baseline;
-    if (!baseline) return;
-    const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-    const baselineDaily = [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0);
-    void systemUsage.daysSince(settings.startedAt, 30).then((days) => {
-      const result = timeBack(baselineDaily, days, chosen);
-      setWonBack(result.days > 0 ? result.totalMinutes : null);
-    });
-  }, [settings.baseline, settings.startedAt, usage.apps]);
 
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
@@ -202,7 +188,6 @@ export default function Today() {
   // Free, only the first block runs; the others rest until Premium.
   const runningIds = new Set(activeSchedules(schedules, entitled).map((x) => x.id));
 
-  const used = usage.selectedMinutesToday;
   const budget = usage.budgetMin;
 
   const headline = running ? tr('You’re in focus.') : greetingFor(now);
@@ -218,6 +203,8 @@ export default function Today() {
             ? tr('Most of your daily limit is used.')
             : tr('You’re on track for your daily limit.');
 
+  // The ring is only for a running Focus or strict block: a countdown reads
+  // at a glance. The day itself is told in plain bars (TodayNumbers).
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
@@ -225,28 +212,25 @@ export default function Today() {
         big: formatDuration(Math.ceil(remainingMs(session, now) / 60_000)),
         small: tr('until {time}', { time: formatClock(new Date(session.endsAt)) }),
       }
-    : needsUsage
-      ? { progress: 0, kicker: tr('Today'), big: '—', small: tr('no access yet') }
-      : {
-          progress: budget === 0 ? 0 : used / budget,
-          kicker: tr('Today'),
-          big: formatDuration(used),
-          small: budget === 0 ? tr('screen time') : tr('of {budget}', { budget: formatBudgetLabel(budget) }),
-        };
+    : { progress: 0, kicker: '', big: '', small: '' };
 
-  const stats = running
-    ? [
-        { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
-        { label: tr('Still works'), value: tr('Calls, chats'), color: c.accent },
-      ]
-    : [
-        {
-          label: tr('Time back so far'),
-          value: wonBack === null ? tr('From tomorrow') : formatDuration(wonBack),
-          color: c.accent,
-        },
-        { label: tr('Opens stopped'), value: tr('{n} today', { n: usage.pauseStats.letGo }), color: c.textPrimary },
-      ];
+  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+  const summary = buildTodaySummary({
+    today: usage.today,
+    yesterday: usage.week.length >= 2 ? usage.week[usage.week.length - 2]! : null,
+    chosen,
+    beforeDaily: settings.baseline
+      ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
+      : 0,
+    budgetMin: budget,
+    pauses: usage.pauseStats,
+  });
+  const labelFor = (pkg: string) => usage.apps.find((a) => a.package === pkg)?.label ?? knownLabel(pkg) ?? pkg;
+
+  const stats = [
+    { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
+    { label: tr('Still works'), value: tr('Calls, chats'), color: c.accent },
+  ];
 
   const tools: {
     title: string;
@@ -336,34 +320,13 @@ export default function Today() {
         </View>
 
         <GlassCard style={styles.hero}>
-          <View style={styles.heroTop}>
-            <ProgressRing
-              size={140}
-              stroke={11}
-              progress={ring.progress}
-              id="today"
-              color={usage.budget === 'over' && !running ? c.amber : undefined}
-            >
-              <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{ring.kicker}</Text>
-              <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-                {ring.big}
-              </Text>
-              <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{ring.small}</Text>
-            </ProgressRing>
-            {!running && needsUsage ? (
-              <View style={styles.stats}>
-                <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-                  {tr('Your numbers come from your phone’s own screen-time log.')}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void PauseLoopNative.openUsageAccessSettings()}
-                  style={styles.link}
-                >
-                  <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
-                </Pressable>
-              </View>
-            ) : (
+          {running ? (
+            <View style={styles.heroTop}>
+              <ProgressRing size={140} stroke={11} progress={ring.progress} id="today">
+                <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{ring.kicker}</Text>
+                <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{ring.big}</Text>
+                <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{ring.small}</Text>
+              </ProgressRing>
               <View style={styles.stats}>
                 {stats.map((s) => (
                   <View key={s.label} accessible accessibilityLabel={tr('{label}: {value}', { label: s.label, value: s.value })}>
@@ -372,8 +335,23 @@ export default function Today() {
                   </View>
                 ))}
               </View>
-            )}
-          </View>
+            </View>
+          ) : needsUsage ? (
+            <View style={{ gap: space.sm }}>
+              <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+                {tr('Your numbers come from your phone’s own screen-time log.')}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => void PauseLoopNative.openUsageAccessSettings()}
+                style={styles.link}
+              >
+                <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <TodayNumbers summary={summary} labelFor={labelFor} />
+          )}
 
           {running && session.unbreakable ? (
             <View style={{ gap: space.md }}>

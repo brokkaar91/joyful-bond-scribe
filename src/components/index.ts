@@ -17,3 +17,4 @@ export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibil
 export { default as NewsletterCard } from './NewsletterCard';
 export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
+export { default as TodayNumbers } from './TodayNumbers';
