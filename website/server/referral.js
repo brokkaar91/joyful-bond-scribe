@@ -23,11 +23,16 @@ function fromBase64Url(text) {
   return Uint8Array.from(s, (c) => c.charCodeAt(0));
 }
 
-/** @param {string} secret */
+/**
+ * Two separate keys from the one secret: one encrypts, the other derives the
+ * IV. Using one key for both jobs is a known weakness, so each gets its own.
+ * @param {string} secret
+ */
 async function keys(secret) {
-  const material = await crypto.subtle.digest('SHA-256', enc.encode(`screenlimit-referral:${secret}`));
-  const aes = await crypto.subtle.importKey('raw', material, 'AES-GCM', false, ['encrypt', 'decrypt']);
-  const hmac = await crypto.subtle.importKey('raw', material, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const derive = (purpose) => crypto.subtle.digest('SHA-256', enc.encode(`screenlimit-referral:${purpose}:${secret}`));
+  const [aesKey, ivKey] = await Promise.all([derive('aes'), derive('iv')]);
+  const aes = await crypto.subtle.importKey('raw', aesKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const hmac = await crypto.subtle.importKey('raw', ivKey, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return { aes, hmac };
 }
 

@@ -26,6 +26,9 @@ const config: ExpoConfig = {
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
     package: 'com.getscreenlimit.app',
+    // Usage data never leaves the phone (CLAUDE.md rule 1), so Android's
+    // automatic backup to Google Drive is off too.
+    allowBackup: false,
     // EAS keeps the real versionCode (eas.json: appVersionSource "remote") and
     // raises it on every production build; this is only the starting value.
     versionCode: 1,

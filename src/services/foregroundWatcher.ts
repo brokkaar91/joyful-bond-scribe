@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
-import { EMERGENCY_UNLOCK_MIN, activeRule, rulePackages } from '@/lib/hardBlock';
+import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
@@ -10,7 +10,6 @@ import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
 import {
   activeDeepPauseSessions,
-  emergencyUnlocksToday,
   getApp,
   getBudget,
   getSetting,
@@ -18,7 +17,6 @@ import {
   listDeepPauseSchedules,
   listHardBlockRules,
   loadLabArms,
-  recordEmergencyUnlock,
   saveLabArms,
   updatePauseOutcome,
 } from '@/db/repositories';
@@ -385,7 +383,6 @@ async function decideAndShow(
 
 
   if (decision.kind === 'hard-block') {
-    const unlocksLeft = 1 - (await emergencyUnlocksToday(now));
     // Bring our own UI forward first; routing alone would leave the user looking
     // at the app they just opened.
     if (!(await PauseLoopNative.showPause(packageName, 'hard-block')) && PauseLoopNative.available) {
@@ -403,7 +400,6 @@ async function decideAndShow(
         // can say when the app opens again.
         until: decision.source === 'deep-pause' && block ? String(block.until) : '',
         blockLabel: decision.source === 'deep-pause' && block ? block.label : '',
-        unlocksLeft: String(Math.max(0, unlocksLeft)),
       },
     });
     return;
@@ -477,16 +473,7 @@ export function allowFeedFor(packageName: string): void {
   feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
 }
 
-/**
- * The emergency unlock on a hard block (SPEC.md §7): recorded against today's
- * allowance, and the app stays open for EMERGENCY_UNLOCK_MIN minutes.
- */
-export async function emergencyUnlock(packageName: string): Promise<void> {
-  // The window is saved before the unlock is counted, so a used unlock can
-  // never be lost to Android closing the app.
-  await usePause.getState().grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
-  await recordEmergencyUnlock();
-}
+export { emergencyUnlock } from './emergencyUnlock';
 
 function latest(a: Date | null, b: number | undefined): Date | null {
   const bt = b ?? 0;

@@ -5,8 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
-import { listHardBlockRules } from '@/db/repositories';
-import { EMERGENCY_UNLOCK_HOLD_SEC, EMERGENCY_UNLOCK_MIN, opensAgainAt } from '@/lib/hardBlock';
+import { emergencyUnlocksToday, listHardBlockRules } from '@/db/repositories';
+import { EMERGENCY_UNLOCK_HOLD_SEC, EMERGENCY_UNLOCK_MIN, EMERGENCY_UNLOCKS_PER_DAY, opensAgainAt } from '@/lib/hardBlock';
 import { formatClock, formatDuration } from '@/lib/format';
 import { emergencyUnlock, leavePause } from '@/services/foregroundWatcher';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -28,11 +28,15 @@ export default function HardBlockScreen() {
     rule?: string;
     until?: string;
     blockLabel?: string;
-    unlocksLeft?: string;
   }>();
 
   const label = params.label ?? tr('That app');
-  const unlocksLeft = Number(params.unlocksLeft ?? '0');
+  // How many unlocks are left comes from the database, never from the link
+  // that opened this screen (a hand-made link must not offer an unlock).
+  const [unlocksLeft, setUnlocksLeft] = useState(0);
+  useEffect(() => {
+    void emergencyUnlocksToday(new Date()).then((used) => setUnlocksLeft(Math.max(0, EMERGENCY_UNLOCKS_PER_DAY - used)));
+  }, []);
   const [opensAt, setOpensAt] = useState<Date | null>(params.until ? new Date(Number(params.until)) : null);
   const [asking, setAsking] = useState(false);
 
@@ -60,8 +64,12 @@ export default function HardBlockScreen() {
 
   async function unlock() {
     // Without an unlock window the app would be blocked again the moment it
-    // came back to the front.
-    if (params.package) await emergencyUnlock(params.package);
+    // came back to the front. No unlock left: nothing opens.
+    if (!params.package || !(await emergencyUnlock(params.package))) {
+      setUnlocksLeft(0);
+      setAsking(false);
+      return;
+    }
     await leavePause('app');
   }
 

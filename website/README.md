@@ -77,6 +77,17 @@ Brevo moet ook weten dat je mag mailen vanaf je domein: **Senders, Domains & Ded
 Domains → Add a domain** en zet de DNS-regels die Brevo toont (in Cloudflare → DNS). Dat kan pas
 als je e-mailadres er is.
 
+## Beveiliging van de formulieren
+
+De Worker weigert al: formulieren van andere websites, verzoeken die geen POST zijn en
+te grote verzoeken. Eén ding zet je zelf aan in Cloudflare, zodat niemand het formulier
+honderden keren per minuut kan versturen (en zo bevestigingsmails naar vreemden laat sturen):
+
+1. Cloudflare → **getscreenlimit.com → Security → WAF → Rate limiting rules → Create rule**.
+2. Naam: `Wachtlijst`. Als: **URI Path** *starts with* `/api/`.
+3. Limiet: **5 verzoeken per 1 minuut**, per IP-adres. Actie: **Block** voor 1 minuut.
+4. **Deploy**. (Het gratis abonnement heeft één zo'n regel; dit is de beste plek ervoor.)
+
 ## Zien waar aanmeldingen vandaan komen (links per kanaal)
 
 Zet achter elke link die je deelt `?src=` met een naam van het kanaal. Brevo bewaart die in
