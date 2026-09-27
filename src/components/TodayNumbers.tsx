@@ -9,14 +9,13 @@ import { tr } from '@/i18n';
 import Icon from './Icon';
 
 /**
- * Today's time in the chosen apps, told as everyday things the same time could
- * have been (a film, a walk, pages of a book), then the daily limit as a meter
- * and one sentence about the pauses. The figures come from
+ * Today's numbers: the time in the chosen apps told as everyday things (a
+ * film, a walk, pages of a book), two counters (opened, let go), this week's
+ * time won back and the goal as one sentence. The figures come from
  * src/lib/todaySummary.ts.
  */
 export default function TodayNumbers({ summary }: { summary: TodaySummary }) {
   const { c, t } = useTheme();
-  const meterColor = summary.limit?.tone === 'ok' ? c.accent : c.amber;
 
   return (
     <View style={styles.wrap}>
@@ -55,31 +54,37 @@ export default function TodayNumbers({ summary }: { summary: TodaySummary }) {
         <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>{tr('Hardly any time in your apps yet today.')}</Text>
       )}
 
-      {summary.limit ? (
-        <View
-          accessible
-          accessibilityRole="progressbar"
-          accessibilityLabel={summary.limit.text}
-          accessibilityValue={{ min: 0, max: 100, now: Math.round(summary.limit.used * 100) }}
-          style={styles.meter}
-        >
-          <View style={[styles.track, { backgroundColor: c.track }]}>
-            <View
-              style={[
-                styles.fill,
-                { width: `${Math.max(summary.limit.used > 0 ? 3 : 0, summary.limit.used * 100)}%`, backgroundColor: meterColor },
-              ]}
-            />
-          </View>
-          <Text style={[t.body, { fontSize: 15, color: summary.limit.tone === 'ok' ? c.textPrimary : c.amber }]}>
-            {summary.limit.text}
-          </Text>
+      <View style={styles.counters}>
+        <Counter value={summary.opens} label={tr('times opened today')} color={c.textPrimary} />
+        <Counter value={summary.letGo} label={tr('times you let it go')} color={c.accent} />
+      </View>
+
+      {summary.wonBack ? (
+        <View style={[styles.note, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+          <Icon name="check" size={18} color={c.accent} />
+          <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{summary.wonBack}</Text>
         </View>
       ) : null}
 
-      <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{summary.pauses}</Text>
+      {summary.goal ? (
+        <View accessible style={{ gap: 2 }}>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{summary.goal.text}</Text>
+          <Text style={[t.body, { fontSize: 15, fontWeight: '600', color: summary.goal.over ? c.amber : c.textPrimary }]}>
+            {summary.goal.today}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
+
+  function Counter({ value, label, color }: { value: number; label: string; color: string }) {
+    return (
+      <View accessible accessibilityLabel={`${value} ${label}`} style={[styles.counter, { borderColor: c.glassBorder }]}>
+        <Text style={[t.numeric, { fontSize: 28, lineHeight: 32, color }]}>{`${value}×`}</Text>
+        <Text style={[t.caption, { fontSize: 13, lineHeight: 17, color: c.textSecondary }]}>{label}</Text>
+      </View>
+    );
+  }
 }
 
 const styles = StyleSheet.create({
@@ -88,7 +93,7 @@ const styles = StyleSheet.create({
   things: { gap: space.md },
   thing: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   thingIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  meter: { gap: space.sm },
-  track: { height: 10, borderRadius: 5, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 5 },
+  counters: { flexDirection: 'row', gap: space.sm },
+  counter: { flex: 1, borderWidth: 1, borderRadius: 16, padding: space.md, gap: 2 },
+  note: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, borderWidth: 1, borderRadius: 16, padding: space.md },
 });

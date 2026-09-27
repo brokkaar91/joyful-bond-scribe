@@ -1,6 +1,7 @@
 import { lastCompleteDays, lastDays } from '../day';
 import {
   averageDaily,
+  countOpens,
   dailyUsage,
   perPackageDaily,
   foregroundIntervals,
@@ -249,5 +250,35 @@ describe('lastCompleteDays', () => {
   it('is right just after midnight too', () => {
     const days = lastCompleteDays(1, new Date(2026, 8, 21, 0, 5));
     expect(days[0]!.key).toBe('2026-09-20');
+  });
+});
+
+describe('countOpens (audit of the "times opened" counter)', () => {
+  const T = 1_800_000_000_000;
+  const S = 1000;
+  it('counts a visit once, even with our pause or an activity hand-over in between', () => {
+    const opens = countOpens([
+      { pkg: 'ig', start: T, end: T + 2 * S },
+      // our pause was in front for 10 s (ignored package: a gap), then "Open anyway"
+      { pkg: 'ig', start: T + 12 * S, end: T + 300 * S },
+      { pkg: 'tt', start: T + 301 * S, end: T + 400 * S },
+      { pkg: 'ig', start: T + 401 * S, end: T + 500 * S },
+      // back after ten minutes away: a new open
+      { pkg: 'ig', start: T + 1100 * S, end: T + 1200 * S },
+    ]);
+    expect(opens.map((o) => o.pkg)).toEqual(['ig', 'tt', 'ig', 'ig']);
+  });
+
+  it('adds the opens to each day', () => {
+    const DAY0 = new Date(2026, 8, 21).getTime();
+    const days = [{ key: '2026-09-21', start: new Date(DAY0), end: new Date(DAY0 + 86_400_000) }];
+    const d = dailyUsage(
+      [
+        { pkg: 'ig', start: DAY0 + 3_600_000, end: DAY0 + 3_700_000 },
+        { pkg: 'ig', start: DAY0 + 7_200_000, end: DAY0 + 7_300_000 },
+      ],
+      days,
+    );
+    expect(d[0]!.opens).toEqual({ ig: 2 });
   });
 });

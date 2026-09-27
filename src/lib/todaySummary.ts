@@ -4,11 +4,13 @@ import { formatBudgetLabel, formatDuration } from './format';
 import { sumPackages, type DayUsage } from './usage';
 
 /**
- * The numbers on Today, in words anyone feels (Geoff, 2026-09-27: "the ring and
- * the stat tiles don't mean anything"; option I, "time in everyday things",
- * plus a limit meter). Today's minutes in the chosen apps, told as things the
- * same time could have been — a film, a walk, pages of a book — then the daily
- * limit as a meter with the minutes left, and one sentence about the pauses.
+ * The numbers on Today, in words anyone feels (Geoff, 2026-09-27). Competitors
+ * put today's screen time first, then one number about behaviour (Opal's
+ * pickups, one sec's attempts) and "time saved"; nobody tells the time as the
+ * everyday things it could have been, which is ScreenLimit's own angle. So:
+ * today's minutes as a film, a walk, pages of a book; two counters (opened,
+ * let go); this week's time won back, as everyday things too; and the goal as
+ * one sentence that says it is about using less than before — no limit meter.
  * Pure, so every figure is unit-tested; the screen only draws it.
  */
 
@@ -29,21 +31,19 @@ export type EverydayThing = {
   detail: string;
 };
 
-export type LimitMeter = {
-  /** "26m left of your 2-hour limit", "15m over your 2-hour limit". */
-  text: string;
-  /** 0..1 of the limit used, capped. */
-  used: number;
-  tone: 'ok' | 'warning' | 'over';
-};
-
 export type TodaySummary = {
   /** Minutes today in the chosen apps. */
   minutes: number;
   /** What those minutes are as long as; empty while there is hardly any. */
   things: EverydayThing[];
-  limit: LimitMeter | null;
-  pauses: string;
+  /** Times a chosen app was opened today. */
+  opens: number;
+  /** Times the user closed the app at a pause today. */
+  letGo: number;
+  /** "This week you won back 2h 10m: about a film and a 10 km walk", or null. */
+  wonBack: string | null;
+  /** "Your goal: under 2 hours a day, 30 min less than your usual 2h 30m", or null. */
+  goal: { text: string; today: string; over: boolean } | null;
 };
 
 export function buildTodaySummary(params: {
@@ -51,15 +51,59 @@ export function buildTodaySummary(params: {
   /** The apps the user chose: every number here is about these. */
   chosen: ReadonlySet<string>;
   budgetMin: number;
+  /** Minutes a day in the chosen apps in the week before ScreenLimit, 0 if unknown. */
+  beforeDaily: number;
+  /** Minutes won back over the complete days of the last week, null before the first one. */
+  wonBackWeek: number | null;
   pauses: { total: number; letGo: number };
 }): TodaySummary {
   const minutes = sumPackages(params.today, params.chosen);
+  let opens = 0;
+  for (const pkg of params.chosen) opens += params.today.opens?.[pkg] ?? 0;
   return {
     minutes,
     things: everydayThings(minutes),
-    limit: limitMeter(minutes, params.budgetMin),
-    pauses: pauseSentence(params.pauses.total, params.pauses.letGo),
+    opens,
+    letGo: params.pauses.letGo,
+    wonBack: wonBackLine(params.wonBackWeek),
+    goal: goalLine(minutes, params.budgetMin, params.beforeDaily),
   };
+}
+
+/**
+ * The week's time won back as one everyday thing (a week's worth of walking,
+ * 36 km, reads as an exaggeration even when it is right); null when there is
+ * none yet.
+ */
+export function wonBackLine(minutes: number | null): string | null {
+  if (minutes === null || minutes < 10) return null;
+  const time = formatDuration(minutes);
+  const thing = everydayThings(minutes)[0];
+  if (!thing) return tr('This week you won back {time}.', { time });
+  return tr('This week you won back {time}: about {thing}.', { time, thing: thing.title.toLowerCase() });
+}
+
+/**
+ * The daily budget as what it is: a goal of using less than before. One
+ * sentence, and today's standing in a few words instead of a meter.
+ */
+function goalLine(usedMin: number, budgetMin: number, beforeDaily: number): TodaySummary['goal'] {
+  if (budgetMin <= 0) return null;
+  const goal = formatBudgetLabel(budgetMin);
+  const less = Math.round(beforeDaily - budgetMin);
+  const text =
+    beforeDaily > 0 && less >= 5
+      ? tr('Your goal: under {goal} a day, {less} less than your usual {usual}.', {
+          goal,
+          less: formatDuration(less),
+          usual: formatDuration(beforeDaily),
+        })
+      : tr('Your goal: under {goal} a day.', { goal });
+  const over = usedMin > budgetMin;
+  const today = over
+    ? tr('Past it today. Tomorrow is new.')
+    : tr('{left} to go today.', { left: formatDuration(budgetMin - usedMin) });
+  return { text, today, over };
 }
 
 /**
@@ -92,30 +136,4 @@ export function everydayThings(minutes: number): EverydayThing[] {
     out.push({ icon: 'book', title: tr('{n} pages of a book', { n: pages }), detail: tr('at an easy reading pace') });
   }
   return out;
-}
-
-function limitMeter(usedMin: number, budgetMin: number): LimitMeter | null {
-  if (budgetMin <= 0) return null;
-  const limit = formatBudgetLabel(budgetMin);
-  const used = Math.min(1, usedMin / budgetMin);
-  if (usedMin > budgetMin) {
-    return { text: tr('{over} over your limit of {limit}', { over: formatDuration(usedMin - budgetMin), limit }), used, tone: 'over' };
-  }
-  return {
-    text: tr('{left} left of your limit of {limit}', { left: formatDuration(budgetMin - usedMin), limit }),
-    used,
-    // The same 80 % line the nudge uses.
-    tone: usedMin >= budgetMin * 0.8 ? 'warning' : 'ok',
-  };
-}
-
-/** One sentence, never a ratio to decode. */
-export function pauseSentence(total: number, letGo: number): string {
-  if (total === 0) return tr('No pauses yet today.');
-  if (letGo === 0) {
-    return trCount(total, 'One pause today. You opened the app anyway — fine.', '{n} pauses today. You opened the app each time — fine.');
-  }
-  return trCount(total, 'One pause today, and you closed the app.', '{n} pauses today. You closed the app {letGo}×.', {
-    letGo,
-  });
 }

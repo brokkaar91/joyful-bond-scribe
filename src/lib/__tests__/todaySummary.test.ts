@@ -1,14 +1,23 @@
-import { buildTodaySummary, everydayThings, pauseSentence } from '../todaySummary';
+import { buildTodaySummary, everydayThings, wonBackLine } from '../todaySummary';
 
-const day = (perPackage: Record<string, number>) => ({
+const day = (perPackage: Record<string, number>, opens: Record<string, number> = {}) => ({
   key: 'd',
   perPackage,
   total: Object.values(perPackage).reduce((a, b) => a + b, 0),
+  opens,
 });
 
 const chosen = new Set(['insta', 'tiktok', 'yt']);
-const summary = (used: number, budgetMin = 120) =>
-  buildTodaySummary({ today: day({ insta: used, maps: 300 }), chosen, budgetMin, pauses: { total: 0, letGo: 0 } });
+const summary = (used: number, over: Partial<Parameters<typeof buildTodaySummary>[0]> = {}) =>
+  buildTodaySummary({
+    today: day({ insta: used, maps: 300 }, { insta: 12, tiktok: 8, maps: 40 }),
+    chosen,
+    budgetMin: 120,
+    beforeDaily: 150,
+    wonBackWeek: null,
+    pauses: { total: 5, letGo: 2 },
+    ...over,
+  });
 
 describe('everydayThings', () => {
   it('tells 1h 34m as a film, a walk and pages, rounded down', () => {
@@ -30,24 +39,33 @@ describe('everydayThings', () => {
 });
 
 describe('buildTodaySummary', () => {
-  it('counts the chosen apps only', () => {
-    expect(summary(94).minutes).toBe(94);
+  it('counts minutes and opens of the chosen apps only, and the let-gos', () => {
+    const s = summary(94);
+    expect(s.minutes).toBe(94);
+    expect(s.opens).toBe(20);
+    expect(s.letGo).toBe(2);
   });
 
-  it('shows the limit as a meter with minutes left, a warning from 80 %, and minutes over', () => {
-    expect(summary(94).limit).toMatchObject({ text: '26m left of your limit of 2 hours', tone: 'ok' });
-    expect(summary(94).limit!.used).toBeCloseTo(94 / 120);
-    expect(summary(100).limit!.tone).toBe('warning');
-    expect(summary(135).limit).toMatchObject({ text: '15m over your limit of 2 hours', tone: 'over', used: 1 });
-    expect(summary(94, 0).limit).toBeNull();
+  it('says the goal is less than before, and where today stands', () => {
+    expect(summary(94).goal).toEqual({
+      text: 'Your goal: under 2 hours a day, 30m less than your usual 2h 30m.',
+      today: '26m to go today.',
+      over: false,
+    });
+    expect(summary(135).goal).toMatchObject({ today: 'Past it today. Tomorrow is new.', over: true });
+    expect(summary(94, { beforeDaily: 0 }).goal!.text).toBe('Your goal: under 2 hours a day.');
+    expect(summary(94, { budgetMin: 0 }).goal).toBeNull();
   });
 });
 
-describe('pauseSentence', () => {
-  it('reads as a sentence', () => {
-    expect(pauseSentence(0, 0)).toBe('No pauses yet today.');
-    expect(pauseSentence(1, 1)).toBe('One pause today, and you closed the app.');
-    expect(pauseSentence(5, 2)).toBe('5 pauses today. You closed the app 2×.');
-    expect(pauseSentence(3, 0)).toBe('3 pauses today. You opened the app each time — fine.');
+describe('wonBackLine', () => {
+  it('tells the week as everyday things', () => {
+    expect(wonBackLine(439)).toBe('This week you won back 7h 19m: about 4 whole films.');
+    expect(wonBackLine(15)).toBe('This week you won back 15m: about a 1 km walk.');
+  });
+
+  it('stays quiet until there is something to say', () => {
+    expect(wonBackLine(null)).toBeNull();
+    expect(wonBackLine(5)).toBeNull();
   });
 });

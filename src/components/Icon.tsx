@@ -99,7 +99,7 @@ function glyph(name: IconName, p: P): React.ReactNode {
         </>
       );
     case 'book':
-      return <Path {...p} d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5" />;
+      return <Path {...p} d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13" />;
     case 'chev':
       return <Path {...p} d="m9 6 6 6-6 6" />;
     case 'back':

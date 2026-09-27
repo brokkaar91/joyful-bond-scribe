@@ -48,6 +48,8 @@ import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { buildTodaySummary } from '@/lib/todaySummary';
+import { timeBack } from '@/lib/usage';
+import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
@@ -91,6 +93,8 @@ export default function Today() {
   const [strictOn, setStrictOn] = useState(false);
   const [siteCount, setSiteCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  /** Minutes won back over this week's complete days since install; null before the first. */
+  const [wonBackWeek, setWonBackWeek] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     const [list, sch, feed, rules, sites] = await Promise.all([
@@ -128,6 +132,19 @@ export default function Today() {
     const id = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(id);
   }, []);
+
+  // Time back this week = how far the chosen apps stayed under their
+  // pre-install average, on each complete day of the last seven since install.
+  useEffect(() => {
+    const baseline = settings.baseline;
+    if (!baseline) return;
+    const chosenNow = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+    const baselineDaily = [...chosenNow].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0);
+    void systemUsage.daysSince(settings.startedAt, 7).then((days) => {
+      const result = timeBack(baselineDaily, days, chosenNow);
+      setWonBackWeek(result.days > 0 ? result.totalMinutes : null);
+    });
+  }, [settings.baseline, settings.startedAt, usage.apps]);
 
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
@@ -197,10 +214,10 @@ export default function Today() {
       : budget === 0
         ? tr('Measuring your usual day first.')
         : usage.budget === 'over'
-          ? tr('You’re past your daily limit. That’s okay — tomorrow is new.')
+          ? tr('You’re past your goal today. That’s okay — tomorrow is new.')
           : usage.budget === 'warning'
-            ? tr('Most of your daily limit is used.')
-            : tr('You’re on track for your daily limit.');
+            ? tr('Most of today’s goal is used.')
+            : tr('You’re on track for your goal today.');
 
   // The ring is only for a running Focus or strict block: a countdown reads
   // at a glance. The day itself is told in plain bars (TodayNumbers).
@@ -214,7 +231,18 @@ export default function Today() {
     : { progress: 0, kicker: '', big: '', small: '' };
 
   const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-  const summary = buildTodaySummary({ today: usage.today, chosen, budgetMin: budget, pauses: usage.pauseStats });
+  const beforeDaily = settings.baseline
+    ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
+    : 0;
+  const summary = buildTodaySummary({
+    today: usage.today,
+    chosen,
+    budgetMin: budget,
+    beforeDaily,
+    wonBackWeek,
+    // Letting go counts both "Let it go" and closing for something else.
+    pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
+  });
 
   const stats = [
     { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
