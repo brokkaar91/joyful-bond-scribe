@@ -48,7 +48,6 @@ import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { buildTodaySummary } from '@/lib/todaySummary';
-import { knownLabel } from '@/data/apps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
@@ -215,17 +214,7 @@ export default function Today() {
     : { progress: 0, kicker: '', big: '', small: '' };
 
   const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-  const summary = buildTodaySummary({
-    today: usage.today,
-    yesterday: usage.week.length >= 2 ? usage.week[usage.week.length - 2]! : null,
-    chosen,
-    beforeDaily: settings.baseline
-      ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
-      : 0,
-    budgetMin: budget,
-    pauses: usage.pauseStats,
-  });
-  const labelFor = (pkg: string) => usage.apps.find((a) => a.package === pkg)?.label ?? knownLabel(pkg) ?? pkg;
+  const summary = buildTodaySummary({ today: usage.today, chosen, budgetMin: budget, pauses: usage.pauseStats });
 
   const stats = [
     { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
@@ -350,7 +339,7 @@ export default function Today() {
               </Pressable>
             </View>
           ) : (
-            <TodayNumbers summary={summary} labelFor={labelFor} />
+            <TodayNumbers summary={summary} />
           )}
 
           {running && session.unbreakable ? (

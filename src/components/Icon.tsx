@@ -26,7 +26,11 @@ export type IconName =
   | 'alert'
   | 'check'
   | 'eye'
-  | 'close';
+  | 'close'
+  | 'film'
+  | 'walk'
+  | 'tv'
+  | 'ball';
 
 export default function Icon({
   name,
@@ -117,6 +121,34 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="M12 3 2 20h20zM12 10v4M12 17.5v.5" />;
     case 'check':
       return <Path {...p} d="m5 12 5 5L20 7" />;
+    case 'film':
+      return (
+        <>
+          <Rect {...p} x="3" y="5" width="18" height="14" rx="2" />
+          <Path {...p} d="M7 5v14M17 5v14M3 12h18" />
+        </>
+      );
+    case 'walk':
+      return (
+        <>
+          <Circle {...p} cx="13" cy="4.5" r="1.8" />
+          <Path {...p} d="m10 21 2-6 3 3v3M9 11l3-3 3 3 3 1M12 8l-1 6" />
+        </>
+      );
+    case 'tv':
+      return (
+        <>
+          <Rect {...p} x="3" y="6" width="18" height="12" rx="2" />
+          <Path {...p} d="m8 2 4 4 4-4M8 21h8" />
+        </>
+      );
+    case 'ball':
+      return (
+        <>
+          <Circle {...p} cx="12" cy="12" r="9" />
+          <Path {...p} d="m12 7 4 3-1.5 4.5h-5L8 10zM12 3v4M16 10l4.5-1.5M14.5 14.5 17 19M9.5 14.5 7 19M8 10 3.5 8.5" />
+        </>
+      );
     case 'eye':
       return (
         <>
