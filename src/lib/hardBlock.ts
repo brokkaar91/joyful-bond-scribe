@@ -10,20 +10,29 @@ export type HardBlockTrigger = 'over-budget-1h' | 'after-23' | 'deep-pause' | 'a
 
 export type HardBlockFirmness = 'cooldown15' | 'until-rule-ends' | 'ask-circle';
 
-export type HardBlockRule = {
-  id: string;
+/** What a rule says: its trigger, apps, firmness and hours. */
+export type HardBlockRuleVersion = {
   trigger: HardBlockTrigger;
   packages: string[];
   firmness: HardBlockFirmness;
   enabled: boolean;
-  /**
-   * Local midnight from which this version of the rule counts. Loosening a
-   * rule only takes effect the next day; tightening is immediate.
-   */
-  effectiveFrom: number;
   /** Night rules run 23:00 → 07:00 by default. */
   fromHour?: number;
   toHour?: number;
+};
+
+export type HardBlockRule = HardBlockRuleVersion & {
+  id: string;
+  /**
+   * Until this moment the versions in `previous` still hold as well. Loosening
+   * a rule only takes effect the next day; tightening is immediate.
+   */
+  effectiveFrom: number;
+  /**
+   * The stricter versions the user loosened today. They keep holding next to
+   * the new one until `effectiveFrom` (the next local midnight).
+   */
+  previous?: HardBlockRuleVersion[];
 };
 
 export type HardBlockContext = {
@@ -32,34 +41,44 @@ export type HardBlockContext = {
   budgetUsedMin: number;
   budgetMin: number;
   deepPauseActive: boolean;
-  /** Set while a cooldown from a previous unlock is still running. */
-  cooldownUntil?: Date | null;
 };
 
-/** Whether a rule is in force right now for this app. */
-export function isRuleActive(rule: HardBlockRule, ctx: HardBlockContext): boolean {
-  if (!rule.enabled) return false;
-  if (ctx.now.getTime() < rule.effectiveFrom) return false;
-  if (!rule.packages.includes(ctx.packageName)) return false;
+function versionActive(version: HardBlockRuleVersion, ctx: HardBlockContext): boolean {
+  if (!version.enabled) return false;
+  if (!version.packages.includes(ctx.packageName)) return false;
 
-  switch (rule.trigger) {
+  switch (version.trigger) {
     case 'always':
       return true;
     case 'over-budget-1h':
       // An hour past the budget closes the app for the rest of the day.
       return budgetOverrun(ctx.budgetUsedMin, ctx.budgetMin) >= 60;
     case 'after-23':
-      return inTimeWindow(ctx.now, rule.fromHour ?? 23, rule.toHour ?? 7);
+      return inTimeWindow(ctx.now, version.fromHour ?? 23, version.toHour ?? 7);
     case 'deep-pause':
       return ctx.deepPauseActive;
   }
 }
 
+/** The loosened versions that still hold right now. */
+export function pendingVersions(rule: HardBlockRule, now: Date): HardBlockRuleVersion[] {
+  return now.getTime() < rule.effectiveFrom ? (rule.previous ?? []) : [];
+}
+
+/**
+ * Whether a rule is in force right now for this app: the current version, or
+ * a stricter one the user loosened today, which holds until midnight.
+ */
+export function isRuleActive(rule: HardBlockRule, ctx: HardBlockContext): boolean {
+  return versionActive(rule, ctx) || pendingVersions(rule, ctx.now).some((v) => versionActive(v, ctx));
+}
+
+/** True while a rule, or a stricter version of it loosened today, is switched on. */
+export function ruleInForce(rule: HardBlockRule, now: Date): boolean {
+  return rule.enabled || pendingVersions(rule, now).some((v) => v.enabled);
+}
+
 export function activeRule(rules: HardBlockRule[], ctx: HardBlockContext): HardBlockRule | null {
-  if (ctx.cooldownUntil && ctx.cooldownUntil.getTime() > ctx.now.getTime()) {
-    // A cooldown from an earlier unlock keeps the block on regardless.
-    return rules.find((r) => isRuleActive(r, ctx)) ?? null;
-  }
   return rules.find((r) => isRuleActive(r, ctx)) ?? null;
 }
 
@@ -67,25 +86,49 @@ export function activeRule(rules: HardBlockRule[], ctx: HardBlockContext): HardB
  * Every app a switched-on rule covers, so detection watches it even when it
  * is not one of the chosen apps: a rule is a promise on its own.
  */
-export function rulePackages(rules: HardBlockRule[]): Set<string> {
-  return new Set(rules.filter((r) => r.enabled).flatMap((r) => r.packages));
+export function rulePackages(rules: HardBlockRule[], now = new Date()): Set<string> {
+  return new Set(
+    rules.flatMap((r) =>
+      [r, ...pendingVersions(r, now)].filter((v) => v.enabled).flatMap((v) => v.packages),
+    ),
+  );
 }
 
-/** When the block lifts, for the "Opens again in …" line on P6. */
-export function opensAgainAt(rule: HardBlockRule, now: Date): Date {
-  switch (rule.trigger) {
+function versionLiftsAt(version: HardBlockRuleVersion, now: Date): Date | null {
+  switch (version.trigger) {
     case 'over-budget-1h':
       // The rest of the day: it lifts at the next local midnight.
       return startOfDay(addDays(now, 1));
     case 'after-23': {
-      const to = rule.toHour ?? 7;
+      const to = version.toHour ?? 7;
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), to, 0, 0, 0);
       return today.getTime() > now.getTime() ? today : addDays(today, 1);
     }
     case 'deep-pause':
     case 'always':
-      return startOfDay(addDays(now, 1));
+      // No fixed end: it holds for as long as the block or the rule does.
+      return null;
   }
+}
+
+/**
+ * When the block lifts, for the "Opens again in …" line on P6; null when it
+ * has no end of its own ("Always"). A version loosened today holds at most
+ * until midnight.
+ */
+export function opensAgainAt(rule: HardBlockRule, now: Date): Date | null {
+  const times: (Date | null)[] = [];
+  // A night rule outside its hours is not what is blocking now.
+  const nightIdle = rule.trigger === 'after-23' && !inTimeWindow(now, rule.fromHour ?? 23, rule.toHour ?? 7);
+  if (rule.enabled && !nightIdle) times.push(versionLiftsAt(rule, now));
+  for (const v of pendingVersions(rule, now)) {
+    if (!v.enabled) continue;
+    const at = versionLiftsAt(v, now);
+    times.push(at && at.getTime() < rule.effectiveFrom ? at : new Date(rule.effectiveFrom));
+  }
+  if (times.length === 0) return null;
+  if (times.some((t) => t === null)) return null;
+  return new Date(Math.max(...times.map((t) => t!.getTime())));
 }
 
 const FIRMNESS_RANK: Record<HardBlockFirmness, number> = {
@@ -94,25 +137,61 @@ const FIRMNESS_RANK: Record<HardBlockFirmness, number> = {
   'ask-circle': 2,
 };
 
+/** The hours 0–23 a night window covers. */
+function windowSet(fromHour: number, toHour: number): Set<number> {
+  const out = new Set<number>();
+  for (let h = fromHour, n = 0; n < ((toHour - fromHour + 24) % 24 || 24); h = (h + 1) % 24, n++) out.add(h);
+  return out;
+}
+
 /**
- * Apply a change to a rule. Tightening (enabling it, or making it firmer) takes
- * effect immediately; loosening only from the next local midnight, so the rule
- * cannot be switched off in a weak moment (SPEC.md §7).
+ * True when `next` blocks less than `current` in any way: off, softer, an app
+ * fewer, another trigger (only "Always" is stricter than every trigger), or
+ * night hours that no longer cover the old ones.
+ */
+export function isLooser(current: HardBlockRuleVersion, next: HardBlockRuleVersion): boolean {
+  if (!current.enabled) return false;
+  if (!next.enabled) return true;
+  if (FIRMNESS_RANK[next.firmness] < FIRMNESS_RANK[current.firmness]) return true;
+  if (current.packages.some((p) => !next.packages.includes(p))) return true;
+  if (next.trigger === 'always') return false;
+  if (next.trigger !== current.trigger) return true;
+  if (current.trigger === 'after-23') {
+    const now = windowSet(next.fromHour ?? 23, next.toHour ?? 7);
+    return [...windowSet(current.fromHour ?? 23, current.toHour ?? 7)].some((h) => !now.has(h));
+  }
+  return false;
+}
+
+function versionOf(rule: HardBlockRuleVersion): HardBlockRuleVersion {
+  return {
+    trigger: rule.trigger,
+    packages: [...rule.packages],
+    firmness: rule.firmness,
+    enabled: rule.enabled,
+    ...(rule.fromHour !== undefined ? { fromHour: rule.fromHour } : {}),
+    ...(rule.toHour !== undefined ? { toHour: rule.toHour } : {}),
+  };
+}
+
+/**
+ * Apply a change to a rule. The new version holds at once, so tightening
+ * (switching it on, making it firmer, adding apps) is immediate; every version
+ * it loosens keeps holding next to it until the next local midnight, so the
+ * rule cannot be switched off in a weak moment (SPEC.md §7).
  */
 export function scheduleRuleChange(
   current: HardBlockRule,
-  next: Omit<HardBlockRule, 'effectiveFrom'>,
+  next: HardBlockRuleVersion & { id: string },
   now: Date,
 ): HardBlockRule {
-  const looser =
-    (current.enabled && !next.enabled) ||
-    FIRMNESS_RANK[next.firmness] < FIRMNESS_RANK[current.firmness] ||
-    next.packages.length < current.packages.length;
-
-  return {
-    ...next,
-    effectiveFrom: looser ? startOfDay(addDays(now, 1)).getTime() : now.getTime(),
-  };
+  const holding = [versionOf(current), ...pendingVersions(current, now)];
+  const kept = holding.filter((v) => isLooser(v, next));
+  const unique = kept.filter((v, i) => kept.findIndex((w) => JSON.stringify(w) === JSON.stringify(v)) === i);
+  const base = { ...versionOf(next), id: next.id };
+  return unique.length > 0
+    ? { ...base, effectiveFrom: startOfDay(addDays(now, 1)).getTime(), previous: unique }
+    : { ...base, effectiveFrom: now.getTime(), previous: [] };
 }
 
 /** One emergency unlock a day, held for 5 seconds (SPEC.md §7). */

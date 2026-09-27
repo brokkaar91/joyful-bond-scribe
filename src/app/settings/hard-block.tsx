@@ -85,7 +85,10 @@ export default function StrictMode() {
       void activeDeepPauseSessions().then((list) => setSession(list.find((s) => s.unbreakable) ?? null));
       void listHardBlockRules().then((rules) => {
         const found = rules.find((r) => r.id === RULE_ID);
-        if (found) setRule(found);
+        if (!found) return;
+        setRule(found);
+        // A loosening saved earlier today still waits for midnight.
+        setPending(found.previous?.length && found.effectiveFrom > Date.now() ? new Date(found.effectiveFrom) : null);
       });
     }, []),
   );

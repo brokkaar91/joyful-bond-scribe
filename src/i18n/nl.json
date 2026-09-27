@@ -979,5 +979,9 @@
  "How to delete your data": "Zo verwijder je je gegevens",
  "A reminder when you've been scrolling a while. Never more than you set here.": "Een seintje als je al een tijdje scrolt. Nooit vaker dan je hier instelt.",
  "A late nudge is fine": "Een laat seintje is oké",
- "When sleep is what you want back, one nudge may come in these hours.": "Wil je je slaap terug, dan mag er in deze uren één seintje komen."
+ "When sleep is what you want back, one nudge may come in these hours.": "Wil je je slaap terug, dan mag er in deze uren één seintje komen.",
+ "This strict block runs until {time}": "Dit strikte blok loopt tot {time}",
+ "It can’t be switched off, changed or deleted until then. Your daily emergency unlock still works on the block screen.": "Tot dan kun je het niet uitzetten, aanpassen of verwijderen. Je dagelijkse noodontgrendeling werkt nog steeds op het blokscherm.",
+ "Blocks can’t be switched off while a strict block is running. It ends on its own.": "Blokken kun je niet uitzetten zolang er een strikt blok loopt. Het stopt vanzelf.",
+ "Switch the automatic rule off under Strict mode first. That takes effect tomorrow, so it can’t be undone in a weak moment.": "Zet eerst de automatische regel uit bij Strikte modus. Dat gaat morgen in, zodat je het niet in een zwak moment ongedaan maakt."
 }

@@ -13,6 +13,7 @@ import {
   type PauseOutcome,
 } from '@/db/repositories';
 import { FACTS, type Fact } from '@/data/facts';
+import { calendarDaysBetween } from '@/lib/day';
 import type { NeedKey } from '@/data/goals';
 import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
@@ -129,7 +130,7 @@ export const usePause = create<PauseState>((set, get) => ({
     let arm: LabArmId | null = null;
     if (settings.isModuleOn('lab')) {
       const arms = await loadLabArms();
-      const days = Math.floor((Date.now() - settings.startedAt) / (24 * 60 * 60 * 1000));
+      const days = calendarDaysBetween(new Date(settings.startedAt), new Date());
       arm = chooseArm(arms, days);
     }
 

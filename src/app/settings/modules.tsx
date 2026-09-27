@@ -7,6 +7,7 @@ import { FEATURES, MODULE_META, MODULE_ORDER, type ModuleKey } from '@/config/fe
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { moduleAllowed, type PremiumFeature } from '@/lib/premium';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { refuseStrictModuleOff } from '@/services/strictGuard';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -74,7 +75,12 @@ export default function Modules() {
               onChange={(v) => {
                 const feature = MODULE_FEATURE[key];
                 if (v && feature && !requirePremium(feature)) return;
-                void settings.setModule(key, v).then(() => syncNativeWatchLists());
+                void (async () => {
+                  // Switching Blocks or Strict off must not end a strict block early.
+                  if (!v && (await refuseStrictModuleOff(key))) return;
+                  await settings.setModule(key, v);
+                  await syncNativeWatchLists();
+                })();
               }}
               label={MODULE_META[key].title}
             />

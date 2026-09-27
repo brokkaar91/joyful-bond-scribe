@@ -61,6 +61,15 @@ export function isScheduleActive(schedule: DeepPauseSchedule, now: Date): boolea
   return inTimeWindow(now, schedule.fromHour, schedule.toHour);
 }
 
+/**
+ * A strict block inside its window cannot be switched off, changed or deleted
+ * until it ends; that is what the user asked for. The daily emergency unlock
+ * on the block screen still works.
+ */
+export function isScheduleLocked(schedule: DeepPauseSchedule, now: Date): boolean {
+  return schedule.unbreakable && isScheduleActive(schedule, now);
+}
+
 /** Which apps are covered right now, from the running session and schedules. */
 export function activePackages(
   sessions: DeepPauseSession | DeepPauseSession[] | null,

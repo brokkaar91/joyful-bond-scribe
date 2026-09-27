@@ -1,6 +1,6 @@
 import { tr } from '@/i18n';
 
-import { addDays, dayKey, startOfDay } from './day';
+import { addDays, calendarDaysBetween, dayKey, startOfDay } from './day';
 import { weekdayName } from './format';
 import type { DayUsage } from './usage';
 
@@ -40,7 +40,7 @@ export function startChallenge(params: {
   const start = params.now.getTime();
   return {
     startedAt: start,
-    endsAt: params.trialEndsAt ?? start + CHALLENGE_DAYS * DAY_MS,
+    endsAt: params.trialEndsAt ?? addDays(params.now, CHALLENGE_DAYS).getTime(),
     withTrial: params.trialEndsAt != null,
     packages: [...new Set(params.packages)],
     baselineDaily: Math.max(0, Math.round(params.baselineDaily)),
@@ -50,7 +50,7 @@ export function startChallenge(params: {
 
 /** Day 0 is the day it started, day 7 the last one. */
 export function challengeDay(c: Challenge, now: Date): number {
-  const days = Math.floor((startOfDay(now).getTime() - startOfDay(new Date(c.startedAt)).getTime()) / DAY_MS);
+  const days = calendarDaysBetween(new Date(c.startedAt), now);
   return Math.min(CHALLENGE_DAYS, Math.max(0, days));
 }
 

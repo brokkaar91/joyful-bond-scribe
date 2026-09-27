@@ -33,6 +33,7 @@ import { FREE_LIMITS, activeApps, canFocusFor } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr } from '@/i18n';
 
 /** F3 — Deep Pause: start one now, or schedule the hours that matter. */
@@ -88,6 +89,7 @@ export default function DeepPauseSettings() {
   }
 
   async function toggleSchedule(schedule: DeepPauseSchedule) {
+    if (refuseLockedSchedule(schedule)) return;
     await setDeepPauseScheduleEnabled(schedule.id, !schedule.enabled);
     await syncNativeWatchLists();
     await loadState();

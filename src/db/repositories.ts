@@ -1,7 +1,7 @@
-import { dayKey, startOfDay } from '@/lib/day';
+import { addDays, dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
 import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
-import type { HardBlockFirmness, HardBlockRule, HardBlockTrigger } from '@/lib/hardBlock';
+import type { HardBlockFirmness, HardBlockRule, HardBlockRuleVersion, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
@@ -180,7 +180,7 @@ export async function markFactSeen(factId: string, at = new Date()): Promise<voi
 }
 
 export async function listFactsSeen(sinceDays = 14): Promise<{ id: string; seenAt: number }[]> {
-  const since = startOfDay(new Date()).getTime() - sinceDays * 24 * 60 * 60 * 1000;
+  const since = startOfDay(addDays(new Date(), -sinceDays)).getTime();
   const rows = await getDb().getAllAsync<{ fact_id: string; seen_at: number }>(
     'SELECT fact_id, seen_at FROM facts_seen WHERE seen_at >= ?',
     [since],
@@ -229,6 +229,7 @@ export async function listHardBlockRules(): Promise<HardBlockRule[]> {
     effective_from: number;
     from_hour: number | null;
     to_hour: number | null;
+    previous: string | null;
   }>('SELECT * FROM hard_block_rules');
   return rows.map((r) => ({
     id: r.id,
@@ -239,17 +240,19 @@ export async function listHardBlockRules(): Promise<HardBlockRule[]> {
     effectiveFrom: r.effective_from,
     ...(r.from_hour !== null ? { fromHour: r.from_hour } : {}),
     ...(r.to_hour !== null ? { toHour: r.to_hour } : {}),
+    previous: parseRuleVersions(r.previous),
   }));
 }
 
 export async function saveHardBlockRule(rule: HardBlockRule): Promise<void> {
   await getDb().runAsync(
-    `INSERT INTO hard_block_rules (id, trigger_type, packages, firmness, enabled, effective_from, from_hour, to_hour)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO hard_block_rules (id, trigger_type, packages, firmness, enabled, effective_from, from_hour, to_hour, previous)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET trigger_type = excluded.trigger_type,
        packages = excluded.packages, firmness = excluded.firmness,
        enabled = excluded.enabled, effective_from = excluded.effective_from,
-       from_hour = excluded.from_hour, to_hour = excluded.to_hour`,
+       from_hour = excluded.from_hour, to_hour = excluded.to_hour,
+       previous = excluded.previous`,
     [
       rule.id,
       rule.trigger,
@@ -259,6 +262,7 @@ export async function saveHardBlockRule(rule: HardBlockRule): Promise<void> {
       rule.effectiveFrom,
       rule.fromHour ?? null,
       rule.toHour ?? null,
+      JSON.stringify(rule.previous ?? []),
     ],
   );
 }
@@ -410,6 +414,21 @@ export async function loadWeeklyReport<T>(weekStart: string): Promise<T | null> 
 }
 
 /** A stored JSON array that we would rather read as empty than crash on. */
+/** The loosened versions of a strict rule; anything unreadable counts as none. */
+function parseRuleVersions(raw: string | null): HardBlockRuleVersion[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (v): v is HardBlockRuleVersion =>
+        typeof v === 'object' && v !== null && Array.isArray((v as HardBlockRuleVersion).packages),
+    );
+  } catch {
+    return [];
+  }
+}
+
 function safeParseArray(raw: string): string[] {
   try {
     const parsed = JSON.parse(raw);

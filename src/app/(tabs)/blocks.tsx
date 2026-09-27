@@ -32,6 +32,7 @@ import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 
 type Tab = 'schedules' | 'apps' | 'websites';
@@ -88,6 +89,7 @@ export default function Blocks() {
   );
 
   async function toggle(s: DeepPauseSchedule) {
+    if (refuseLockedSchedule(s)) return;
     await setDeepPauseScheduleEnabled(s.id, !s.enabled);
     setSchedules((prev) => prev.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)));
     await syncNativeWatchLists();

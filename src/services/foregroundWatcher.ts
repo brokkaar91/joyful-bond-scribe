@@ -324,7 +324,6 @@ async function decideAndShow(
         budgetUsedMin: usedMin,
         budgetMin,
         deepPauseActive: deep.packages.has(packageName),
-        cooldownUntil: null,
       })
     : null;
 
@@ -366,20 +365,18 @@ async function decideAndShow(
     return;
   }
 
-  // Name the block this open falls in, for the block screen's first line.
-  const covering = sessions
-    .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
-    // A strict session is the one that decides, so it names the block.
-    .sort((a, b) => Number(b.unbreakable) - Number(a.unbreakable))[0];
-  const block = !inBlock
-    ? null
-    : covering
-      ? { label: covering.label, until: covering.endsAt }
-      : (() => {
-          const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
-          const win = sch ? nextWindow(sch, now) : null;
-          return sch && win ? { label: sch.label, until: win.end.getTime() } : null;
-        })();
+  // Name the block this open falls in, for the block screen's first line. A
+  // strict one (session or schedule) is the one that decides, so it names the
+  // block; among equals, the one that ends last.
+  const candidates = [
+    ...sessions
+      .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
+      .map((x) => ({ label: x.label, until: x.endsAt, strict: x.unbreakable })),
+    ...schedules
+      .filter((x) => x.packages.includes(packageName) && isScheduleActive(x, now))
+      .map((x) => ({ label: x.label, until: nextWindow(x, now)?.end.getTime() ?? 0, strict: x.unbreakable })),
+  ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
+  const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
 
 
   if (decision.kind === 'hard-block') {

@@ -55,6 +55,7 @@ import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
@@ -183,6 +184,7 @@ export default function Today() {
   }
 
   async function toggleSchedule(s: DeepPauseSchedule) {
+    if (refuseLockedSchedule(s)) return;
     await setDeepPauseScheduleEnabled(s.id, !s.enabled);
     setSchedules((prev) => prev.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)));
     // A schedule can cover apps that are not otherwise watched.

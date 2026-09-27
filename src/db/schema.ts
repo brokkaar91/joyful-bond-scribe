@@ -5,7 +5,7 @@
  * Migrations are append-only: add a new entry to MIGRATIONS, never edit an old
  * one, because a shipped migration has already run on someone's phone.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const MIGRATIONS: { version: number; statements: string[] }[] = [
   {
@@ -154,6 +154,12 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
        )`,
       `CREATE INDEX IF NOT EXISTS idx_doomscroll_day ON doomscroll_sessions (day_key)`,
     ],
+  },
+  {
+    // A loosened strict rule: the stricter versions (JSON) that keep holding
+    // until effective_from, the next midnight.
+    version: 3,
+    statements: [`ALTER TABLE hard_block_rules ADD COLUMN previous TEXT`],
   },
 ];
 

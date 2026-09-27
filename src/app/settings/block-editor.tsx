@@ -18,6 +18,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 import { weekdayLetter, weekdayName } from '@/lib/format';
 
@@ -41,6 +42,8 @@ export default function BlockEditor() {
       : null;
 
   const [existing, setExisting] = useState(false);
+  // The block as stored, so a running strict block is judged by what holds.
+  const [saved, setSaved] = useState<DeepPauseSchedule | null>(null);
   const [draft, setDraft] = useState<DeepPauseSchedule>({
     id: params.id ?? `block-${Date.now()}`,
     label: template?.label ?? '',
@@ -58,6 +61,7 @@ export default function BlockEditor() {
       const found = all.find((s) => s.id === params.id);
       if (found) {
         setDraft(found);
+        setSaved(found);
         setExisting(true);
       }
     });
@@ -75,12 +79,15 @@ export default function BlockEditor() {
 
   async function save() {
     if (problem) return;
+    // A running strict block keeps its stored shape until it ends.
+    if (saved && refuseLockedSchedule(saved)) return;
     await saveDeepPauseSchedule({ ...draft, label: draft.label.trim() });
     await syncNativeWatchLists();
     router.back();
   }
 
   function remove() {
+    if (saved && refuseLockedSchedule(saved)) return;
     Alert.alert(tr('Delete this block?'), draft.label, [
       { text: tr('Keep it'), style: 'cancel' },
       {

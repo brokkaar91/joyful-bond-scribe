@@ -49,6 +49,14 @@ describe('challengeDay', () => {
     expect(challengeDay(c, new Date(2026, 9, 20))).toBe(7);
   });
 
+  it('reaches day 7 across the spring daylight-saving change (a 23-hour day)', () => {
+    const march = startChallenge({ now: new Date(2026, 2, 26, 21, 30), packages: ['insta'], baselineDaily: 100 });
+    expect(challengeDay(march, new Date(2026, 3, 2, 0, 30))).toBe(7);
+    expect(isChallengeOver(march, new Date(2026, 3, 2, 0, 30))).toBe(true);
+    // The week ends at the same wall-clock time it started.
+    expect(new Date(march.endsAt).getHours()).toBe(21);
+  });
+
   it('is over on day 7 or when the trial ends', () => {
     const c = base();
     expect(isChallengeOver(c, new Date(2026, 8, 29, 23))).toBe(false);
