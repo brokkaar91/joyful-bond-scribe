@@ -14,6 +14,15 @@ import android.util.Log
 class ScheduleReceiver : BroadcastReceiver() {
 
   override fun onReceive(context: Context?, intent: Intent?) {
+    // A receiver that throws crashes the app; an alarm is never worth that.
+    try {
+      handle(context, intent)
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Schedule alarm failed: ${t.message}")
+    }
+  }
+
+  private fun handle(context: Context?, intent: Intent?) {
     val action = intent?.action ?: return
     val id = intent.getStringExtra(Scheduler.EXTRA_ID) ?: return
     Log.i(ForegroundBus.TAG, "Schedule fired: $action for $id")

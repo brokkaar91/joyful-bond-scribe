@@ -124,6 +124,31 @@ object ForegroundBus {
     urlListener = block
   }
 
+  /** Drop every listener: the module that set them is gone. */
+  fun clearListeners() {
+    listener = null
+    feedListener = null
+    urlListener = null
+  }
+
+  /**
+   * Hand an event to JavaScript. The detectors run in the accessibility service
+   * and the poll service, which outlive the app's JavaScript: when Android
+   * closes the app's screen, a listener can be left pointing at a module that
+   * no longer exists, and sending to it throws. Uncaught, that crashed the whole
+   * app on every app switch ("ScreenLimit keeps stopping"). A listener that
+   * fails is dropped, so the no-JavaScript path below takes over.
+   */
+  private fun deliver(name: String, send: () -> Unit, drop: () -> Unit): Boolean =
+    try {
+      send()
+      true
+    } catch (t: Throwable) {
+      Log.w(TAG, "Could not deliver $name to JavaScript, dropping the listener: ${t.message}")
+      drop()
+      false
+    }
+
   fun mayReadContent(packageName: String): Boolean =
     contentReadingPackages.contains(packageName)
 
@@ -155,8 +180,13 @@ object ForegroundBus {
       }
       return false
     }
-    target(Foreground(packageName, source, now, watchedPackages.contains(packageName)))
-    return true
+    val watched = watchedPackages.contains(packageName)
+    val sent = deliver("foreground", { target(Foreground(packageName, source, now, watched)) }) {
+      if (listener === target) listener = null
+    }
+    // JavaScript is gone after all: treat it like nobody listening.
+    if (!sent && watched) showWithoutListener(packageName, now)
+    return sent
   }
 
   /** The last app reported in front (SCREEN_OFF after the screen went off), or null. */
@@ -169,7 +199,10 @@ object ForegroundBus {
    * JavaScript there is nobody to decide, so nothing happens.
    */
   fun publishDoomscroll(packageName: String, now: Long = System.currentTimeMillis()) {
-    listener?.invoke(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName)))
+    val target = listener ?: return
+    deliver("doomscroll", { target(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName))) }) {
+      if (listener === target) listener = null
+    }
   }
 
   /**
@@ -180,17 +213,26 @@ object ForegroundBus {
   fun publishScreenOff(now: Long = System.currentTimeMillis()) {
     lastPackage = SCREEN_OFF
     lastAt = now
-    listener?.invoke(Foreground(SCREEN_OFF, "screen", now, false))
+    val target = listener ?: return
+    deliver("screen off", { target(Foreground(SCREEN_OFF, "screen", now, false)) }) {
+      if (listener === target) listener = null
+    }
   }
 
   fun publishFeedView(packageName: String, view: String) {
     if (!mayReadContent(packageName)) return
-    feedListener?.invoke(FeedView(packageName, view, System.currentTimeMillis()))
+    val target = feedListener ?: return
+    deliver("feed view", { target(FeedView(packageName, view, System.currentTimeMillis())) }) {
+      if (feedListener === target) feedListener = null
+    }
   }
 
   fun publishBrowserUrl(packageName: String, host: String) {
     if (!mayReadContent(packageName)) return
-    urlListener?.invoke(BrowserUrl(packageName, host, System.currentTimeMillis()))
+    val target = urlListener ?: return
+    deliver("browser url", { target(BrowserUrl(packageName, host, System.currentTimeMillis())) }) {
+      if (urlListener === target) urlListener = null
+    }
   }
 
   /**

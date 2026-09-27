@@ -23,8 +23,8 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     Log.i(ForegroundBus.TAG, "Restarting detection after $action")
-    ForegroundBus.attach(ctx)
     try {
+      ForegroundBus.attach(ctx)
       // Only start the fallback when it is needed and can work: without usage
       // access it would poll nothing and just show a notification. If the
       // accessibility service connects later, it stops the fallback again.

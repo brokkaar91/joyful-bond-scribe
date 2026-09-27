@@ -184,6 +184,15 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+    // An exception here would crash the whole app on every app switch.
+    try {
+      handleEvent(event)
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Accessibility event failed: ${t.message}")
+    }
+  }
+
+  private fun handleEvent(event: AccessibilityEvent?) {
     val e = event ?: return
     val packageName = e.packageName?.toString() ?: return
 

@@ -89,7 +89,17 @@ class ForegroundPollService : Service() {
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-    startAsForeground()
+    // Android 12+ can refuse a foreground service, above all when the system
+    // restarts this sticky service while the app is in the background. Uncaught,
+    // that crashed the app, and START_STICKY made it crash again and again.
+    // Then stop quietly: the app starts the fallback again when it is opened.
+    try {
+      startAsForeground()
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not run as a foreground service: ${t.message}")
+      stopSelf()
+      return START_NOT_STICKY
+    }
     if (job?.isActive != true) {
       val newScope = CoroutineScope(Dispatchers.Default)
       scope = newScope

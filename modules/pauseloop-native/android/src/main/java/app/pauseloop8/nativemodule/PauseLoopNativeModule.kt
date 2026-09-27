@@ -35,6 +35,10 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.ignoredPackages = buildIgnoredPackages()
     }
 
+    // The JavaScript runtime is going away while the detectors keep running:
+    // they must stop sending to it (see ForegroundBus.deliver).
+    OnDestroy { ForegroundBus.clearListeners() }
+
     // Per event, not for all events at once: JavaScript subscribes to
     // onPermissionChange on its own schedule, and removing that subscription
     // must not silence the foreground detector (or the other way round).
@@ -226,11 +230,16 @@ class PauseLoopNativeModule : Module() {
      * appear broken.
      */
     OnActivityEntersForeground {
-      emitPermissions()
-      val status = permissions.read()
-      if (!status.serviceHealthy && status.usageStats && !ForegroundPollService.isRunning) {
-        // The fast path died; bring the fallback up so detection keeps working.
-        ForegroundPollService.start(context)
+      // A lifecycle hook that throws takes the app down; nothing here is worth that.
+      try {
+        emitPermissions()
+        val status = permissions.read()
+        if (!status.serviceHealthy && status.usageStats && !ForegroundPollService.isRunning) {
+          // The fast path died; bring the fallback up so detection keeps working.
+          ForegroundPollService.start(context)
+        }
+      } catch (t: Throwable) {
+        android.util.Log.w(ForegroundBus.TAG, "Health check on resume failed: ${t.message}")
       }
     }
   }
