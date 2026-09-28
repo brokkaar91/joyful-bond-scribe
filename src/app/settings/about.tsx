@@ -74,7 +74,7 @@ export default function About() {
       />
       <GlassButton label={tr('The science')} onPress={() => void Linking.openURL(page('/science'))} />
 
-      <Chip label={tr('18+ · not a medical device')} tone="neutral" style={styles.centered} />
+      <Chip label={tr('13+ · not a medical device')} tone="neutral" style={styles.centered} />
     </SettingsScreen>
   );
 }

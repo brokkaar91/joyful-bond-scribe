@@ -32,7 +32,7 @@ describe('years projection', () => {
   });
 
   it('covers the O4b age chips', () => {
-    expect(AGE_RANGES.map((a) => a.label)).toEqual(['18–21', '22–25', '26–29', '30+']);
+    expect(AGE_RANGES.map((a) => a.label)).toEqual(['13–17', '18–21', '22–25', '26–29', '30+']);
     AGE_RANGES.forEach((r) => expect(yearsLost(4, r.age)).toBeGreaterThan(0));
   });
 });

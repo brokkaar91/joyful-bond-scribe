@@ -52,7 +52,7 @@ export default function Circle() {
       title={tr('Your circle')}
       subtitle={tr('Optional. Use your phone more consciously, together with someone you trust.')}
     >
-      <Chip label={tr('Needs an account · adults only')} tone="tint" />
+      <Chip label={tr('Needs an account · 16+')} tone="tint" />
 
       <GlassCard style={styles.card}>
         <Text style={[t.heading, { color: c.textPrimary }]}>{tr('What they would see')}</Text>

@@ -34,7 +34,7 @@ export default function AgeSettings() {
           ))}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('ScreenLimit is for adults (18+).')}
+          {tr('ScreenLimit is for everyone aged 13 and over.')}
         </Text>
       </GlassCard>
     </SettingsScreen>

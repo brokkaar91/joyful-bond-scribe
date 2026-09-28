@@ -112,7 +112,7 @@ Premium adds every app and block, Strict mode, Feed filter, websites, your full 
 HOW SCREENLIMIT USES ACCESSIBILITY
 ScreenLimit uses Android's Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Doomscroll limit it also counts how far you scroll in the apps you chose (distance only, never what is on screen), and can lay a dimming layer over the screen after a long scroll. If you switch on Feed filter or website blocking, it also checks which screen of those apps is open, or the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
 
-ScreenLimit is for adults (18+). It is not a medical device and makes no medical claims.
+ScreenLimit is for everyone aged 13 and over. It is not a medical device and makes no medical claims.
 ```
 
 ### Nederlands (nl-NL)
@@ -164,7 +164,7 @@ Premium voegt toe: elke app en elk blok, strikte modus, Feed filter, websites, j
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
 ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Zet je Feed filter of websites blokkeren aan, dan kijkt hij ook welk scherm van die apps open is, of welk adres in je browser. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
 
-ScreenLimit is voor volwassenen (18+). Het is geen medisch hulpmiddel en doet geen medische claims.
+ScreenLimit is voor iedereen vanaf 13 jaar. Het is geen medisch hulpmiddel en doet geen medische claims.
 ```
 
 ### Overige velden
@@ -204,7 +204,8 @@ No login is needed. On first launch the app walks through a short setup. To see 
 - Uitkomst wordt ongeveer "PEGI 3 / Everyone".
 
 ### Target audience and content
-- Leeftijdsgroep: **alleen 18 and over**.
+- Leeftijdsgroepen: **13-15, 16-17 en 18 and over** (niet de groepen onder 13: dan valt de app
+  onder Google's Families-beleid, met veel extra eisen; zie DECISIONS.md, 2026-09-28).
 - Appeal to children: **No**.
 
 ### News app, COVID-19, Government app, Financial features, Health
@@ -362,7 +363,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
    `developer.apple.com/contact/request/family-controls-distribution`:
    - App-naam, bundle-id (bijvoorbeeld `com.getscreenlimit.app`), en uitleg:
      ```
-     ScreenLimit helps adults use their phone more consciously. Using the Screen Time API (FamilyControls with individual authorization, ManagedSettings and DeviceActivity), it shields apps the user chose themselves during hours they set, and shows a short pause before opening them. All data stays on the device; there is no account and no analytics.
+     ScreenLimit helps people use their phone more consciously. Using the Screen Time API (FamilyControls with individual authorization, ManagedSettings and DeviceActivity), it shields apps the user chose themselves during hours they set, and shows a short pause before opening them. All data stays on the device; there is no account and no analytics.
      ```
    - Het duurt vaak een paar weken. Zonder deze toestemming kun je de app wel testen op
      je eigen iPhone, maar niet in de App Store zetten.
@@ -378,7 +379,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
 - [ ] App aangemaakt, Nederlands toegevoegd
 - [ ] Winkelteksten EN + NL, icon, feature graphic, 6 screenshots per taal
 - [ ] Privacybeleid online (website live, zie `website/README.md`)
-- [ ] App access, Ads, Content rating, Target audience 18+, Data safety
+- [ ] App access, Ads, Content rating, Target audience 13+, Data safety
 - [ ] Foreground service- en toegankelijkheidsverklaring, met video
 - [ ] Producten + RevenueCat (`docs/PREMIUM-SETUP.md`)
 - [ ] Interne test

@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-28 — For everyone from 13, not only adults
+
+- **Geoff wants ScreenLimit for everyone, not 18+ only.** It is now for ages
+  13 and over (age chip 13–17 added; texts in app, site, terms, privacy and the
+  Play guide updated). Young adults (18–29) stay the main marketing audience.
+- **Not under 13:** that puts the app under Google Play's Families policy
+  (extra review, rules for every SDK, parental consent), which does not sit
+  well with an accessibility-based blocker. A separate decision if ever wanted.
+- **Email is 16+.** Leaving an email address (waitlist, weekly tip) is for 16
+  and over, the Dutch age for consenting to this yourself (UAVG art. 5). The
+  circle, which needs an account, is 16+ as well.
+
 ## 2026-09-28 — Strict blocks open after a wait (S2)
 
 - **The 5-second hold is gone.** It was too easy in a weak moment. Geoff chose

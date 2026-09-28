@@ -445,7 +445,6 @@
  "Privacy policy": "Privacybeleid",
  "Terms": "Voorwaarden",
  "The science": "De wetenschap",
- "18+ · not a medical device": "18+ · geen medisch hulpmiddel",
  "Done": "Klaar",
  "Your apps": "Je apps",
  "Free: {max} apps, {left} left. With Premium, every app. Apps marked “Resting” wait for Premium.": "Gratis: {max} apps, nog {left} over. Met Premium elke app. Apps met ‘Rust’ wachten op Premium.",
@@ -487,7 +486,6 @@
  "Your messages": "Je berichten",
  "This build ships without the circle. Everything stays on your phone.": "Deze versie heeft geen kring. Alles blijft op je telefoon.",
  "Optional. Use your phone more consciously, together with someone you trust.": "Optioneel. Gebruik je telefoon bewuster, samen met iemand die je vertrouwt.",
- "Needs an account · adults only": "Account nodig · alleen voor volwassenen",
  "What they would see": "Wat zij zouden zien",
  "What they never see": "Wat zij nooit zien",
  "Where it would live": "Waar het zou staan",
@@ -806,7 +804,6 @@
  "Android switched the service off. Tap to turn it back on.": "Android heeft de service uitgezet. Tik om hem weer aan te zetten.",
  "Or allow showing on top, for the slower backup": "Of sta weergeven bovenop toe, voor de tragere reserve",
  "Only used to work out what your screen time adds up to by age 80. It stays on your phone.": "Alleen gebruikt om uit te rekenen wat je schermtijd optelt tot je 80e. Het blijft op je telefoon.",
- "ScreenLimit is for adults (18+).": "ScreenLimit is voor volwassenen (18+).",
  "What ScreenLimit needs, and what each one does for you. You can switch any of them off in Android’s settings.": "Wat ScreenLimit nodig heeft, en wat elk ervan voor je doet. Je kunt ze allemaal uitzetten in de instellingen van Android.",
  "Notice which app you open": "Zien welke app je opent",
  "Lets a pause or block step in the moment you open an app.": "Zo kan een pauze of blokkade ingrijpen op het moment dat je een app opent.",
@@ -837,7 +834,6 @@
  "That doesn’t look like an email address.": "Dat lijkt geen e-mailadres.",
  "That didn’t work. Check your connection and try again.": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
  "One short tip a week?": "Eén korte tip per week?",
- "Leave your email for one practical tip a week and news about ScreenLimit. Only your address is sent, never your screen time.": "Laat je e-mailadres achter voor één praktische tip per week en nieuws over ScreenLimit. Alleen je adres wordt verstuurd, nooit je schermtijd.",
  "Email address": "E-mailadres",
  "you@email.com": "jij@email.nl",
  "Sign me up": "Meld me aan",
@@ -1079,5 +1075,9 @@
  "Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.": "Toch een app nodig? Wacht {wait} minuten, dan gaat hij {open} minuten open. De zin gaat tijdens het wachten meestal vanzelf weg.",
  "{app} may open for {open} minutes now. Still need it? Open {app}.": "{app} mag nu {open} minuten open. Nog nodig? Open {app}.",
  "It can’t be switched off, changed or deleted until then. On the block screen you can still open an app after a short wait.": "Tot dan kun je hem niet uitzetten, aanpassen of verwijderen. Op het blokscherm kun je een app nog wel openen na even wachten.",
- "Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.": "Je daglimiet is op, dus deze pauze duurt {seconds} s. Adem mee, daarna kies jij."
+ "Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.": "Je daglimiet is op, dus deze pauze duurt {seconds} s. Adem mee, daarna kies jij.",
+ "ScreenLimit is for everyone aged 13 and over.": "ScreenLimit is voor iedereen vanaf 13 jaar.",
+ "13+ · not a medical device": "13+ · geen medisch hulpmiddel",
+ "Needs an account · 16+": "Account nodig · 16+",
+ "Leave your email for one practical tip a week and news about ScreenLimit. Only your address is sent, never your screen time. For ages 16 and over.": "Laat je e-mailadres achter voor één handige tip per week en nieuws over ScreenLimit. Alleen je adres wordt verstuurd, nooit je schermtijd. Vanaf 16 jaar."
 }

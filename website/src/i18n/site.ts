@@ -61,7 +61,7 @@ const en = {
     iphone: 'iPhone',
     beta: 'I’d like to test the beta before launch (Android)',
     consent:
-      'We email you when ScreenLimit launches: one confirmation email first, no spam, unsubscribe anytime.',
+      'We email you when ScreenLimit launches: one confirmation email first, no spam, unsubscribe anytime. For ages 16 and over.',
     privacy: 'Privacy',
     sending: 'One moment…',
     invalid: 'That doesn’t look like an email address.',
@@ -240,7 +240,7 @@ const en = {
         'Is there an iPhone version?',
         'Android comes first. Choose iPhone on the waitlist and we’ll tell you when it’s ready.',
       ],
-      ['Who is it for?', 'Adults 18+ who want a calmer relationship with their phone. It is not a medical app.'],
+      ['Who is it for?', 'Everyone aged 13 and over who wants a calmer relationship with their phone. It is not a medical app.'],
     ] as Pair[],
   },
   final: {
@@ -256,7 +256,7 @@ const en = {
       deleteAccount: 'Delete your data',
       plan: 'Free 7-day reset',
     },
-    legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Not a medical device · No trackers, no ads',
+    legal: '© 2026 ScreenLimit · getscreenlimit.com · 13+ · Not a medical device · No trackers, no ads',
   },
   waitlist: {
     checkTitle: 'Check your inbox',
@@ -319,7 +319,7 @@ const nl: SiteText = {
     iphone: 'iPhone',
     beta: 'Ik wil de bèta testen vóór de lancering (Android)',
     consent:
-      'We mailen je als ScreenLimit uitkomt: eerst één bevestigingsmail, geen spam, altijd af te melden.',
+      'We mailen je als ScreenLimit uitkomt: eerst één bevestigingsmail, geen spam, altijd af te melden. Vanaf 16 jaar.',
     privacy: 'Privacy',
     sending: 'Even geduld…',
     invalid: 'Dat lijkt geen e-mailadres.',
@@ -498,7 +498,7 @@ const nl: SiteText = {
         'Komt er een iPhone-versie?',
         'Android komt eerst. Kies iPhone op de wachtlijst en we laten je weten wanneer hij er is.',
       ],
-      ['Voor wie is het?', 'Voor volwassenen (18+) die bewuster met hun telefoon willen omgaan. Het is geen medische app.'],
+      ['Voor wie is het?', 'Voor iedereen vanaf 13 jaar die bewuster met zijn telefoon wil omgaan. Het is geen medische app.'],
     ],
   },
   final: {
@@ -514,7 +514,7 @@ const nl: SiteText = {
       deleteAccount: 'Je gegevens verwijderen',
       plan: 'Gratis 7-dagen reset',
     },
-    legal: '© 2026 ScreenLimit · getscreenlimit.com · 18+ · Geen medisch hulpmiddel · Geen trackers, geen advertenties',
+    legal: '© 2026 ScreenLimit · getscreenlimit.com · 13+ · Geen medisch hulpmiddel · Geen trackers, geen advertenties',
   },
   waitlist: {
     checkTitle: 'Kijk in je inbox',
