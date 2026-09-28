@@ -1,5 +1,8 @@
 import {
   activePackages,
+  daysLabel,
+  SCHEDULE_TEMPLATES,
+  TEMPLATE_ORDER,
   daySegments,
   scheduleProblem,
   windowHours,
@@ -211,5 +214,23 @@ describe('activePackages with overlapping sessions', () => {
 
   it('still accepts a single session', () => {
     expect(activePackages(focus, [], now).unbreakable).toBe(false);
+  });
+});
+
+describe('templates and daysLabel', () => {
+  it('names common day sets in words', () => {
+    expect(daysLabel([1, 2, 3, 4, 5])).toBe('Weekdays');
+    expect(daysLabel([0, 1, 2, 3, 4, 5, 6])).toBe('Every day');
+    expect(daysLabel([6, 0])).toBe('Weekends');
+    expect(daysLabel([0])).toBe('Sun');
+    expect(daysLabel([0, 1, 3])).toBe('Mon Wed Sun');
+  });
+
+  it('gives every template a valid block and at least one app group', () => {
+    for (const key of TEMPLATE_ORDER) {
+      const tpl = SCHEDULE_TEMPLATES[key];
+      expect(scheduleProblem({ ...tpl, packages: ['x'] })).toBeNull();
+      expect(tpl.groups.length).toBeGreaterThan(0);
+    }
   });
 });

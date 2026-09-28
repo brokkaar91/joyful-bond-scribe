@@ -19,8 +19,11 @@ import { knownLabel } from '@/data/apps';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
   daySegments,
+  daysLabel,
   describeWindow,
   nextWindow,
+  SCHEDULE_TEMPLATES,
+  TEMPLATE_ORDER,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
@@ -247,31 +250,43 @@ export default function Blocks() {
             </Pressable>
 
             <View style={{ gap: space.sm }}>
-              <Text style={[t.label, { color: c.textSecondary }]}>{tr('Or start from')}</Text>
-              <View style={styles.templates}>
-                {(
-                  [
-                    { key: 'study', label: tr('Study'), icon: 'book' },
-                    { key: 'sleep', label: tr('Sleep'), icon: 'moon' },
-                    { key: 'work', label: tr('Deep work'), icon: 'cal' },
-                  ] as const
-                ).map((tpl) => (
+              <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('Start from a template')}</Text>
+              <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
+                {tr('Ready to go: social media, video and games blocked at the right time. Change anything before you save.')}
+              </Text>
+              {TEMPLATE_ORDER.map((key) => {
+                const tpl = SCHEDULE_TEMPLATES[key];
+                return (
                   <Pressable
-                    key={tpl.key}
+                    key={key}
                     accessibilityRole="button"
                     accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
                     onPress={() => {
                       if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
-                        router.push({ pathname: '/settings/block-editor', params: { template: tpl.key } });
+                        router.push({ pathname: '/settings/block-editor', params: { template: key } });
                       }
                     }}
-                    style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+                    style={({ pressed }) => [
+                      styles.template,
+                      { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.85 : 1 },
+                    ]}
                   >
-                    <Icon name={tpl.icon} size={16} color={c.textPrimary} />
-                    <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{tpl.label}</Text>
+                    <View style={[styles.templateIcon, { backgroundColor: c.violetTint }]}>
+                      <Icon name={tpl.icon} size={24} color={c.violetText} />
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>{tpl.label}</Text>
+                      <Text style={[t.caption, { fontSize: 14, color: c.link }]}>
+                        {`${daysLabel(tpl.days)}, ${String(tpl.fromHour).padStart(2, '0')}:00 – ${String(tpl.toHour).padStart(2, '0')}:00`}
+                      </Text>
+                      <Text style={[t.caption, { color: c.textSecondary }]}>{tpl.description}</Text>
+                    </View>
+                    <View style={[styles.templatePlus, { borderColor: c.glassBorder }]}>
+                      <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
+                    </View>
                   </Pressable>
-                ))}
-              </View>
+                );
+              })}
             </View>
           </>
         ) : null}
@@ -437,7 +452,7 @@ function WebsitesPanel() {
                 accessibilityRole="button"
                 accessibilityLabel={tr('Block {site}', { site: s })}
                 onPress={() => add(s)}
-                style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+                style={[styles.siteChip, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
               >
                 <Icon name="plus" size={14} color={c.accent} strokeWidth={2.4} />
                 <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{s}</Text>
@@ -532,6 +547,15 @@ const styles = StyleSheet.create({
   },
   templates: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   template: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    minHeight: 84,
+    padding: space.base,
+    borderRadius: 22,
+    borderWidth: 1,
+  },
+  siteChip: {
     minHeight: MIN_TOUCH,
     paddingHorizontal: 14,
     borderRadius: MIN_TOUCH / 2,
@@ -540,6 +564,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
+  templateIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  templatePlus: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   appCard: { borderRadius: 20, paddingVertical: space.md },
   input: { flex: 1, minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: 14, paddingHorizontal: space.md },
   addBtn: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

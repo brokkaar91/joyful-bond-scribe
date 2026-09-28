@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
@@ -15,7 +15,8 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { usePhoneApps } from '@/store/icons';
+import { groupFor } from '@/lib/appGroups';
+import { useAppIcons, usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -76,6 +77,19 @@ export default function BlockEditor() {
     if (existing || !chosenKey) return;
     setDraft((d) => (d.packages.length > 0 ? d : { ...d, packages: chosenKey.split(',') }));
   }, [chosenKey, existing]);
+
+  // A template blocks whole groups (social media, video, games…) on top of
+  // the chosen apps, once the phone's app list has loaded.
+  const categories = useAppIcons((st) => st.categories);
+  const groupsApplied = useRef(false);
+  useEffect(() => {
+    if (!template || existing || groupsApplied.current || phoneApps.length === 0) return;
+    groupsApplied.current = true;
+    const inGroups = phoneApps
+      .filter((app) => (template.groups as string[]).includes(groupFor(app.packageName, categories[app.packageName])))
+      .map((app) => app.packageName);
+    setDraft((d) => ({ ...d, packages: [...new Set([...d.packages, ...inGroups])] }));
+  }, [template, existing, phoneApps, categories]);
 
   const problem = scheduleProblem(draft);
   const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));
