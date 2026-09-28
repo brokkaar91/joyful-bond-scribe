@@ -1,0 +1,150 @@
+---
+/** The blog overview for one language: newest article first. */
+import Base from '../../layouts/Base.astro';
+import { SITE_URL, TEXT, localPath, type Lang } from '../../i18n/site';
+import { formatDate, postPath, postsFor, readingMinutes } from '../../lib/blog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+const posts = await postsFor(lang);
+
+const copy = {
+  en: {
+    title: 'Blog — ScreenLimit',
+    description:
+      'Practical, no-lecture articles about doomscrolling, screen time, focus and thinking for yourself in the age of AI.',
+    eyebrow: 'Blog',
+    h1: 'Take back your attention',
+    intro: 'Short, practical articles about scrolling, screen time, focus and AI. No lectures, sources included.',
+    empty: 'The first articles are on their way. Join the waitlist and we’ll tell you when ScreenLimit launches.',
+    min: 'min read',
+    rss: 'RSS feed',
+  },
+  nl: {
+    title: 'Blog — ScreenLimit',
+    description:
+      'Praktische artikelen zonder preek over doomscrollen, schermtijd, focus en zelf blijven denken in tijden van AI.',
+    eyebrow: 'Blog',
+    h1: 'Neem je aandacht terug',
+    intro: 'Korte, praktische artikelen over scrollen, schermtijd, focus en AI. Zonder preek, met bronnen.',
+    empty: 'De eerste artikelen komen eraan. Zet je op de wachtlijst, dan hoor je het als ScreenLimit er is.',
+    min: 'min lezen',
+    rss: 'RSS-feed',
+  },
+}[lang];
+
+const home = localPath(lang, '/');
+const rss = localPath(lang, '/blog/rss.xml');
+---
+
+<Base lang={lang} title={copy.title} description={copy.description}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={copy.title} href={new URL(rss, SITE_URL).href} />
+  <section class="wrap page">
+    <div class="prose">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.intro}</p>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <div class="card empty">
+          <p>{copy.empty}</p>
+          <a class="btn" href={`${home}?src=blog#waitlist`}>{t.cta}</a>
+        </div>
+      ) : (
+        <ul class="posts" role="list">
+          {posts.map((p) => (
+            <li class="card post">
+              <p class="muted">
+                <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date)}</time> ·{' '}
+                {readingMinutes(p.body)} {copy.min}
+                {p.data.status !== 'live' ? <span class="chip chip--violet">concept</span> : null}
+              </p>
+              <h2>
+                <a href={postPath(lang, p.data.slug)}>{p.data.title}</a>
+              </h2>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <p class="muted rss"><a href={rss}>{copy.rss}</a></p>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .post h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .post h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target, with a normal focus ring on the title. */
+  .post h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .post h2 a:hover {
+    color: var(--accent);
+  }
+
+  .post p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .post .chip {
+    margin-left: 8px;
+  }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .empty p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+</style>

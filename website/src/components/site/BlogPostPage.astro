@@ -1,0 +1,195 @@
+---
+/**
+ * One blog article. The Markdown body is rendered inside the site's prose
+ * styles; the waitlist link carries ?src=blog-<slug>, so Brevo shows which
+ * article brought someone in (see website/README.md, "Waar komen aanmeldingen
+ * vandaan").
+ */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ShareLinks from './ShareLinks.astro';
+import { SITE_URL, TEXT, localPath, type Lang } from '../../i18n/site';
+import { formatDate, readingMinutes, translationPath, type Post } from '../../lib/blog';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const t = TEXT[lang];
+const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, SITE_URL).href;
+const alternatePath = await translationPath(post);
+
+const copy = {
+  en: {
+    back: 'All articles',
+    min: 'min read',
+    updated: 'updated',
+    ctaTitle: 'A short pause between the impulse and the app',
+    ctaBody: 'ScreenLimit is coming to Android. No account, your usage stays on your phone, no ads or trackers.',
+  },
+  nl: {
+    back: 'Alle artikelen',
+    min: 'min lezen',
+    updated: 'bijgewerkt',
+    ctaTitle: 'Een korte pauze tussen de impuls en de app',
+    ctaBody: 'ScreenLimit komt binnenkort naar Android. Geen account, je gebruik blijft op je telefoon, geen advertenties of trackers.',
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: lang,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  mainEntityOfPage: url,
+  image: new URL(`/og-${lang}.png`, SITE_URL).href,
+  author: { '@type': 'Organization', name: 'ScreenLimit', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'ScreenLimit', url: SITE_URL },
+};
+const blogHome = localPath(lang, '/blog');
+---
+
+<Base
+  lang={lang}
+  title={`${post.data.title} — ScreenLimit`}
+  description={post.data.description}
+  jsonLd={jsonLd}
+  alternatePath={alternatePath}
+  article={{ published: post.data.date, modified: post.data.updated }}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="ScreenLimit blog"
+    href={new URL(localPath(lang, '/blog/rss.xml'), SITE_URL).href}
+  />
+  <article class="wrap page">
+    <header class="prose head">
+      <a class="muted back" href={blogHome}>← {copy.back}</a>
+      <h1>{post.data.title}</h1>
+      <p class="muted">
+        <time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time>
+        {
+          post.data.updated ? (
+            <>
+              {' '}· {copy.updated} <time datetime={post.data.updated.toISOString()}>{formatDate(lang, post.data.updated)}</time>
+            </>
+          ) : null
+        }
+        {' '}· {readingMinutes(post.body)} {copy.min}
+      </p>
+    </header>
+
+    <div class="prose body">
+      <Content />
+    </div>
+
+    <aside class="card cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">{copy.ctaTitle}</h2>
+      <p>{copy.ctaBody}</p>
+      <a class="btn" href={`${localPath(lang, '/')}?src=blog-${post.data.slug}#waitlist`}>{t.cta}</a>
+    </aside>
+
+    <ShareLinks lang={lang} url={url} title={post.data.title} />
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .page > * {
+    max-width: 760px;
+    width: 100%;
+  }
+
+  .head {
+    gap: 8px;
+  }
+
+  .back {
+    text-decoration: none;
+  }
+
+  .head p {
+    margin: 0;
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cta h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .cta p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  /* Markdown output: elements the site's other long pages never needed. */
+  .body :global(p),
+  .body :global(li) {
+    line-height: 1.7;
+  }
+
+  .body :global(a) {
+    color: var(--link);
+    overflow-wrap: anywhere;
+  }
+
+  .body :global(blockquote) {
+    margin: 0;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid var(--accent);
+    color: var(--text);
+  }
+
+  .body :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .body :global(th) {
+    color: var(--text);
+  }
+
+  .body :global(hr) {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+</style>

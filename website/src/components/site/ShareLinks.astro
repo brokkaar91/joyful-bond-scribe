@@ -1,0 +1,106 @@
+---
+/**
+ * Share buttons without trackers: plain links to each network's share page,
+ * so nothing loads from WhatsApp, LinkedIn or Facebook until the reader
+ * clicks. "Copy link" and the phone's own share sheet use a few lines of
+ * inline script and work without it too (the links stay).
+ */
+import type { Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  url: string;
+  title: string;
+}
+
+const { lang, url, title } = Astro.props;
+const copy = {
+  en: { heading: 'Know someone who scrolls at 23:47?', share: 'Share', copy: 'Copy link', copied: 'Link copied', email: 'Email' },
+  nl: { heading: 'Ken je iemand die om 23:47 nog scrolt?', share: 'Delen', copy: 'Kopieer link', copied: 'Link gekopieerd', email: 'Mail' },
+}[lang];
+
+const enc = encodeURIComponent;
+const links = [
+  { label: 'WhatsApp', href: `https://wa.me/?text=${enc(`${title} ${url}`)}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
+  { label: copy.email, href: `mailto:?subject=${enc(title)}&body=${enc(url)}` },
+];
+---
+
+<section class="share card" aria-labelledby="share-title">
+  <h2 id="share-title">{copy.heading}</h2>
+  <ul role="list">
+    <li class="share__native" hidden>
+      <button type="button" class="btn btn--small" data-share-native data-url={url} data-title={title}>{copy.share}</button>
+    </li>
+    {
+      links.map((l) => (
+        <li>
+          <a class="btn btn--small btn--ghost" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <button type="button" class="btn btn--small btn--ghost" data-share-copy data-url={url} data-done={copy.copied}>
+        {copy.copy}
+      </button>
+    </li>
+  </ul>
+  <p class="share__status" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  const native = document.querySelector<HTMLButtonElement>('[data-share-native]');
+  if (native && typeof navigator.share === 'function') {
+    native.closest('li')?.removeAttribute('hidden');
+    native.addEventListener('click', () => {
+      navigator.share({ title: native.dataset.title, url: native.dataset.url }).catch(() => {});
+    });
+  }
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const status = document.querySelector<HTMLElement>('.share__status');
+  copyButton?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.url ?? location.href);
+      if (status) status.textContent = copyButton.dataset.done ?? '';
+    } catch {
+      // Clipboard blocked: the address bar still has the link.
+    }
+  });
+</script>
+
+<style>
+  .share {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .share h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  .share ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .share .btn {
+    min-height: 48px;
+  }
+
+  .share__status {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+</style>

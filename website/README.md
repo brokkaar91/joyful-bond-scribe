@@ -171,3 +171,33 @@ comprimeert ze bij het bouwen.
 Zie `docs/UI-STACK.md`: eerst KokonutUI, voor grafieken Bklit UI, animatie met Motion,
 anders een shadcn-onderdeel, en pas daarna zelf bouwen. Kleuren altijd uit `src/styles/theme.css`
 (Aurora, gelijk aan de app).
+
+## Blog
+
+Artikelen staan in `src/content/blog/`, één Markdown-bestand per taal (bijv. `doomscrollen-stoppen.nl.md`
+en `how-to-stop-doomscrolling.en.md`). Ze verschijnen op `/blog/<slug>` (Engels) en `/nl/blog/<slug>` (Nederlands).
+
+Bovenaan elk bestand:
+
+```yaml
+---
+title: "Doomscrollen stoppen zonder je telefoon weg te gooien"   # 10-80 tekens
+description: "Eén of twee zinnen voor Google en de linkvoorvertoning."   # 50-200 tekens
+slug: doomscrollen-stoppen          # kleine letters en streepjes
+lang: nl                            # nl of en
+date: 2026-09-28
+translation: how-to-stop-doomscrolling   # slug van de andere taal (mag weg)
+status: concept                     # concept of live
+---
+```
+
+- **Alleen `status: live` komt online.** Een concept zie je alleen met `npm run dev`.
+- Laat de regel `# Titel` weg: de pagina zet de titel er zelf boven.
+- **Veiligheidsslot:** staat er in een live artikel nog `[GEOFF: …]`, `[BLOG-URL]`, `[TODO]` of een andere
+  `[PLACEHOLDER]`, dan stopt de build met een foutmelding. Een half af artikel kan dus niet live gaan.
+- Live zetten gaat zo: vul de `[GEOFF: …]`-plekken in, zet `status: live`, merge de pull request.
+- Automatisch geregeld: de blogoverzichten, een RSS-feed per taal (`/blog/rss.xml`, `/nl/blog/rss.xml`),
+  de sitemap, de taalwissel naar de vertaling, linkvoorvertoningen (WhatsApp, LinkedIn, Facebook) en
+  deelknoppen zonder trackers.
+- De wachtlijstknop onder elk artikel geeft `?src=blog-<slug>` mee. In Brevo zie je zo welk artikel iemand
+  heeft laten aanmelden.

@@ -4,12 +4,14 @@ import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
 
 interface Props {
   lang: Lang;
+  /** The same page in the other language; defaults to the mirrored path. */
+  other?: { lang: Lang; path: string };
 }
 
 const { lang } = Astro.props;
 const t = TEXT[lang];
 const home = localPath(lang, '/');
-const other = otherPath(Astro.url.pathname);
+const other = Astro.props.other ?? otherPath(Astro.url.pathname);
 
 const links = [
   { href: `${home}#how`, label: t.nav.how },
@@ -17,6 +19,7 @@ const links = [
   { href: `${home}#features`, label: t.nav.features },
   { href: `${home}#think`, label: t.nav.think },
   { href: localPath(lang, '/science'), label: t.nav.science },
+  { href: localPath(lang, '/blog'), label: t.nav.blog },
   { href: `${home}#pricing`, label: t.nav.pricing },
   { href: `${home}#faq`, label: t.nav.faq },
 ];
@@ -190,7 +193,7 @@ const links = [
     background: var(--glass);
   }
 
-  @media (max-width: 1260px) {
+  @media (max-width: 1340px) {
     .header__nav,
     .header__lang,
     .header__cta {
