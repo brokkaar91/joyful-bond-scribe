@@ -59,6 +59,28 @@ describe('buildTodaySummary', () => {
   });
 });
 
+describe('the block never sits empty', () => {
+  it('falls back to the whole phone while the chosen apps have almost nothing', () => {
+    const s = buildTodaySummary({
+      today: day({ whatsapp: 200, insta: 3 }),
+      chosen,
+      budgetMin: 120,
+      beforeDaily: 0,
+      wonBackWeek: null,
+      pauses: { total: 0, letGo: 0 },
+    });
+    expect(s.scope).toBe('phone');
+    expect(s.minutes).toBe(203);
+    expect(s.things[0]!.title).toBe('2 whole films');
+    // The goal stays about the chosen apps.
+    expect(s.goal!.today).toBe('1h 57m to go today.');
+  });
+
+  it('stays on the chosen apps once they have time', () => {
+    expect(summary(94).scope).toBe('apps');
+  });
+});
+
 describe('wonBackLine', () => {
   it('tells the week as everyday things', () => {
     expect(wonBackLine(439)).toBe('This week you won back 7h 19m: about 4 whole films.');

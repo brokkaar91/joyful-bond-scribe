@@ -21,7 +21,7 @@ export default function TodayNumbers({ summary }: { summary: TodaySummary }) {
     <View style={styles.wrap}>
       <View style={{ gap: 2 }}>
         <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
-          {tr('Today in your apps')}
+          {summary.scope === 'phone' ? tr('Today on your phone') : tr('Today in your apps')}
         </Text>
         <View
           accessible

@@ -42,7 +42,7 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
       </Svg>
       {/* Wrapped so the icon always paints above the gradient, on every platform. */}
       {icon ? (
-        <View>
+        <View style={styles.icon}>
           <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
         </View>
       ) : null}
@@ -176,13 +176,16 @@ const styles = StyleSheet.create({
     minHeight: 56,
     borderRadius: 18,
     flexDirection: 'row',
-    gap: space.sm,
+    // No \`gap\` here: Android's layout engine counts the absolutely placed
+    // gradient behind the label as a child and adds the gap for it too, which
+    // pushed every label a few pixels off centre. The icon gets a margin.
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
   // Centred on both axes, also when a long (Dutch) label wraps to two lines.
+  icon: { marginRight: space.sm },
   label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   textBtn: {
     minHeight: MIN_TOUCH,

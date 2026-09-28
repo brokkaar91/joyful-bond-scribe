@@ -32,7 +32,13 @@ export type EverydayThing = {
 };
 
 export type TodaySummary = {
-  /** Minutes today in the chosen apps. */
+  /**
+   * What the minutes are about: the chosen apps, or the whole phone while the
+   * chosen apps have (almost) nothing yet — no apps chosen, or the ones that
+   * take the time not among them — so the block never sits empty.
+   */
+  scope: 'apps' | 'phone';
+  /** Minutes today in the chosen apps (or on the whole phone, see scope). */
   minutes: number;
   /** What those minutes are as long as; empty while there is hardly any. */
   things: EverydayThing[];
@@ -57,16 +63,20 @@ export function buildTodaySummary(params: {
   wonBackWeek: number | null;
   pauses: { total: number; letGo: number };
 }): TodaySummary {
-  const minutes = sumPackages(params.today, params.chosen);
+  const inApps = sumPackages(params.today, params.chosen);
+  const scope = inApps < 10 && params.today.total >= 10 ? 'phone' : 'apps';
+  const minutes = scope === 'phone' ? params.today.total : inApps;
   let opens = 0;
   for (const pkg of params.chosen) opens += params.today.opens?.[pkg] ?? 0;
   return {
+    scope,
     minutes,
     things: everydayThings(minutes),
     opens,
     letGo: params.pauses.letGo,
     wonBack: wonBackLine(params.wonBackWeek),
-    goal: goalLine(minutes, params.budgetMin, params.beforeDaily),
+    // The goal is about the chosen apps, whatever the block above shows.
+    goal: goalLine(inApps, params.budgetMin, params.beforeDaily),
   };
 }
 
