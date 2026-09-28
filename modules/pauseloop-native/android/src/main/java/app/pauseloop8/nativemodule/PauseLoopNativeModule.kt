@@ -129,6 +129,7 @@ class PauseLoopNativeModule : Module() {
           "packageName" to it.packageName,
           "label" to it.label,
           "iconBase64" to it.iconBase64,
+          "category" to it.category,
         )
       }
     }

@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { AppIcon, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, Tile, Toggle } from '@/components';
+import { AppPicker, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, Tile, Toggle } from '@/components';
 import {
   activeDeepPauseSessions,
   insertDeepPauseSession,
@@ -16,6 +16,7 @@ import { EMERGENCY_UNLOCK_HOLD_SEC, scheduleRuleChange, type HardBlockRule, type
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
+import { usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -66,6 +67,8 @@ export default function StrictMode() {
   const usage = useUsage();
   const settings = useSettings();
   const chosen = usage.apps.filter((a) => a.selected);
+  // A strict rule can cover any app on the phone.
+  const phoneApps = usePhoneApps(usage.apps);
 
   const [length, setLength] = useState('120');
   const [session, setSession] = useState<DeepPauseSession | null>(null);
@@ -227,28 +230,29 @@ export default function StrictMode() {
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
-          {usage.apps.some((a) => a.category === 'scroll') ? null : (
-            <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
-          )}
-          {usage.apps
-            .filter((a) => a.category === 'scroll')
-            .map((a) => (
-              <Tile
-                key={a.package}
-                label={a.label}
-                leading={<AppIcon packageName={a.package} label={a.label} size={28} />}
-                selected={rule.packages.includes(a.package)}
-                onPress={() => {
-                  setRule({
-                    ...rule,
-                    packages: rule.packages.includes(a.package)
-                      ? rule.packages.filter((p) => p !== a.package)
-                      : [...rule.packages, a.package],
-                  });
-                  setSaved(false);
-                }}
-              />
-            ))}
+          <AppPicker
+            apps={phoneApps}
+            selected={new Set(rule.packages)}
+            onToggle={(app) => {
+              setRule({
+                ...rule,
+                packages: rule.packages.includes(app.packageName)
+                  ? rule.packages.filter((p) => p !== app.packageName)
+                  : [...rule.packages, app.packageName],
+              });
+              setSaved(false);
+            }}
+            onToggleGroup={(apps, on) => {
+              const keys = new Set(apps.map((a) => a.packageName));
+              setRule({
+                ...rule,
+                packages: on ? [...new Set([...rule.packages, ...keys])] : rule.packages.filter((p) => !keys.has(p)),
+              });
+              setSaved(false);
+            }}
+            minutes={usage.today.perPackage}
+            minutesSuffix={tr('today')}
+          />
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}
           </Text>

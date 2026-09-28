@@ -1,4 +1,8 @@
+import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
+
+import { isNeverPaused } from '@/data/apps';
+import type { PickerApp } from '@/lib/appGroups';
 
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
@@ -11,6 +15,8 @@ type IconsState = {
   icons: Record<string, string>;
   /** The names the phone shows under each icon. */
   labels: Record<string, string>;
+  /** Android's own category per app, for grouping (src/lib/appGroups.ts). */
+  categories: Record<string, number>;
   loaded: boolean;
   load: () => Promise<void>;
 };
@@ -20,6 +26,7 @@ let loading: Promise<void> | null = null;
 export const useAppIcons = create<IconsState>((set, get) => ({
   icons: {},
   labels: {},
+  categories: {},
   loaded: false,
 
   load() {
@@ -29,11 +36,13 @@ export const useAppIcons = create<IconsState>((set, get) => ({
         const apps = await PauseLoopNative.getInstalledApps();
         const icons: Record<string, string> = {};
         const labels: Record<string, string> = {};
+        const categories: Record<string, number> = {};
         for (const a of apps) {
           if (a.iconBase64) icons[a.packageName] = a.iconBase64;
           labels[a.packageName] = a.label;
+          if (typeof a.category === 'number') categories[a.packageName] = a.category;
         }
-        set({ icons, labels, loaded: true });
+        set({ icons, labels, categories, loaded: true });
       } finally {
         loading = null;
       }
@@ -41,3 +50,27 @@ export const useAppIcons = create<IconsState>((set, get) => ({
     return loading;
   },
 }));
+
+/** ScreenLimit itself never appears in its own lists. */
+const SELF = 'com.getscreenlimit.app';
+
+/**
+ * Every app on the phone that can be picked (launcher apps, minus the dialer,
+ * messages and maps that are never paused, and ScreenLimit itself), joined
+ * with `known` so apps ScreenLimit already has keep their stored name.
+ */
+export function usePhoneApps(known: { package: string; label: string }[] = []): PickerApp[] {
+  const labels = useAppIcons((s) => s.labels);
+  const load = useAppIcons((s) => s.load);
+  useEffect(() => {
+    void load();
+  }, [load]);
+  return useMemo(() => {
+    const out = new Map<string, string>();
+    for (const a of known) out.set(a.package, a.label);
+    for (const [pkg, label] of Object.entries(labels)) if (!out.has(pkg)) out.set(pkg, label);
+    return [...out]
+      .filter(([pkg]) => !isNeverPaused(pkg) && pkg !== SELF)
+      .map(([packageName, label]) => ({ packageName, label }));
+  }, [known, labels]);
+}

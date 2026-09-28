@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, GlassCard, OnboardingStep, SelectPill, TextButton } from '@/components';
+import { AppPicker, GlassCard, OnboardingStep, SelectPill } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
 import { budgetOptions, suggestedBudget } from '@/lib/budget';
@@ -14,13 +14,11 @@ import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { FREE_LIMITS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
-import { radius, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 
-/** Shown at first; the rest of the phone's apps are one tap away. */
-const TOP = 8;
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
@@ -44,7 +42,6 @@ export default function Apps() {
   const [budget, setBudget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [measured, setMeasured] = useState<Baseline | null>(null);
-  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -141,10 +138,6 @@ export default function Apps() {
     router.push('/onboarding/ai');
   }
 
-  const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
-  // The top of the list, plus anything already chosen; the rest behind "Show all".
-  const visible = showAll ? candidates : candidates.filter((a, i) => i < TOP || a.selected);
-  const hidden = candidates.length - visible.length;
 
   return (
     <OnboardingStep
@@ -164,47 +157,17 @@ export default function Apps() {
       onContinue={() => void save()}
       ctaDisabled={loading}
     >
-      {visible.map((a) => (
-        <Pressable
-          key={a.packageName}
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: a.selected }}
-          accessibilityLabel={tr('{label}, {dailyMinutes} a day', { label: a.label, dailyMinutes: formatMinutes(a.dailyMinutes) })}
-          onPress={() => toggle(a.packageName)}
-        >
-          <GlassCard
-            style={[
-              styles.app,
-              { borderColor: a.selected ? c.accent : c.glassBorder },
-            ]}
-          >
-            <View style={styles.appRow}>
-              <AppIcon packageName={a.packageName} label={a.label} size={40} />
-              <View style={styles.appText}>
-                <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{a.label}</Text>
-                <View style={[styles.bar, { backgroundColor: c.track }]}>
-                  <View
-                    style={[
-                      styles.barFill,
-                      {
-                        backgroundColor: c.gradientFrom,
-                        width: `${Math.round((a.dailyMinutes / maxMinutes) * 100)}%`,
-                      },
-                    ]}
-                  />
-                </View>
-              </View>
-              <Text style={[t.caption, { color: c.textSecondary }]}>
-                {a.dailyMinutes > 0 ? formatMinutes(a.dailyMinutes) : '—'}
-              </Text>
-            </View>
-          </GlassCard>
-        </Pressable>
-      ))}
-
-      {hidden > 0 ? (
-        <TextButton label={trCount(hidden, 'Show {n} more app', 'Show {n} more apps')} onPress={() => setShowAll(true)} />
-      ) : null}
+      <AppPicker
+        apps={candidates}
+        selected={new Set(candidates.filter((x) => x.selected).map((x) => x.packageName))}
+        onToggle={(app) => toggle(app.packageName)}
+        onToggleGroup={(apps, on) => {
+          const keys = new Set(apps.map((x) => x.packageName));
+          setCandidates((prev) => prev.map((x) => (keys.has(x.packageName) ? { ...x, selected: on } : x)));
+        }}
+        minutes={Object.fromEntries(candidates.map((x) => [x.packageName, x.dailyMinutes]))}
+        minutesSuffix={tr('a day')}
+      />
 
       <GlassCard style={styles.budget}>
         <Text style={[t.label, { color: c.textMuted }]}>
@@ -241,11 +204,6 @@ export default function Apps() {
 }
 
 const styles = StyleSheet.create({
-  app: { paddingVertical: space.md, paddingHorizontal: space.base, borderRadius: radius.lg },
-  appRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  appText: { flex: 1, gap: space.sm },
-  bar: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  barFill: { height: 6, borderRadius: 3 },
   budget: { gap: space.md },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

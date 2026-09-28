@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, GlassCard, Icon, SettingsScreen, TextButton, Toggle } from '@/components';
+import { AppPicker, GlassCard, Icon, SettingsScreen, TextButton, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -15,6 +15,7 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -34,6 +35,8 @@ export default function BlockEditor() {
   const { c, t } = useTheme();
   const params = useLocalSearchParams<{ id?: string; template?: string }>();
   const usage = useUsage();
+  // Any app on the phone can go in a block, not only the chosen ones.
+  const phoneApps = usePhoneApps(usage.apps);
   const chosen = usage.apps.filter((a) => a.selected);
 
   const template =
@@ -163,38 +166,32 @@ export default function BlockEditor() {
         </View>
       </GlassCard>
 
-      <GlassCard padded={false} style={styles.list}>
-        <Text style={[t.label, styles.listLabel, { color: c.textSecondary }]}>{tr('Apps')}</Text>
-        {usage.apps.length === 0 ? (
-          <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} style={styles.listLabel} />
-        ) : (
-          [...usage.apps]
-            .sort((a, b) => Number(b.selected) - Number(a.selected))
-            .map((app, i) => {
-              const on = draft.packages.includes(app.package);
-              return (
-                <View
-                  key={app.package}
-                  style={[styles.appRow, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
-                >
-                  <AppIcon packageName={app.package} label={app.label} size={32} />
-                  <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{app.label}</Text>
-                  <Toggle
-                    value={on}
-                    label={tr('Block {label}', { label: app.label })}
-                    onChange={() =>
-                      set({
-                        packages: on
-                          ? draft.packages.filter((p) => p !== app.package)
-                          : [...draft.packages, app.package],
-                      })
-                    }
-                  />
-                </View>
-              );
+      <Text style={[t.label, { color: c.textSecondary }]}>{tr('Apps')}</Text>
+      {phoneApps.length === 0 ? (
+        <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+      ) : (
+        <AppPicker
+          apps={phoneApps}
+          selected={new Set(draft.packages)}
+          onToggle={(app) =>
+            set({
+              packages: draft.packages.includes(app.packageName)
+                ? draft.packages.filter((p) => p !== app.packageName)
+                : [...draft.packages, app.packageName],
             })
-        )}
-      </GlassCard>
+          }
+          onToggleGroup={(apps, on) => {
+            const keys = new Set(apps.map((a) => a.packageName));
+            set({
+              packages: on
+                ? [...new Set([...draft.packages, ...keys])]
+                : draft.packages.filter((p) => !keys.has(p)),
+            });
+          }}
+          minutes={usage.today.perPackage}
+          minutesSuffix={tr('today')}
+        />
+      )}
 
       <GlassCard style={[styles.card, styles.row]}>
         <View style={{ flex: 1, gap: 2 }}>
@@ -278,6 +275,4 @@ const styles = StyleSheet.create({
   days: { flexDirection: 'row', justifyContent: 'space-between' },
   day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },
-  listLabel: { paddingVertical: space.sm },
-  appRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, gap: space.md },
 });

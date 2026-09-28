@@ -18,3 +18,4 @@ export { default as NewsletterCard } from './NewsletterCard';
 export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
 export { default as TodayNumbers } from './TodayNumbers';
+export { default as AppPicker } from './AppPicker';

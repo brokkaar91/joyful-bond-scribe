@@ -482,8 +482,15 @@ function latest(a: Date | null, b: number | undefined): Date | null {
 }
 
 /** True when a running focus session or schedule covers this app now. */
+/**
+ * Whether a block or a strict rule covers this app, so an app outside the
+ * scroll and AI lists (a game, a shop) still gets the block screen when the
+ * user put it in one.
+ */
 async function blockCovers(packageName: string): Promise<boolean> {
-  if (!useSettings.getState().isModuleOn('deep')) return false;
+  const settings = useSettings.getState();
+  if (settings.isModuleOn('hard') && rulePackages(await listHardBlockRules()).has(packageName)) return true;
+  if (!settings.isModuleOn('deep')) return false;
   const { sessions, schedules } = await runningBlocks();
   return activePackages(sessions, schedules, new Date()).packages.has(packageName);
 }

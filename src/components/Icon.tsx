@@ -30,7 +30,10 @@ export type IconName =
   | 'film'
   | 'walk'
   | 'tv'
-  | 'ball';
+  | 'ball'
+  | 'game'
+  | 'bag'
+  | 'chevDown';
 
 export default function Icon({
   name,
@@ -121,6 +124,17 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="M12 3 2 20h20zM12 10v4M12 17.5v.5" />;
     case 'check':
       return <Path {...p} d="m5 12 5 5L20 7" />;
+    case 'game':
+      return (
+        <>
+          <Rect {...p} x="2.5" y="7" width="19" height="11" rx="5.5" />
+          <Path {...p} d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01" />
+        </>
+      );
+    case 'bag':
+      return <Path {...p} d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" />;
+    case 'chevDown':
+      return <Path {...p} d="m6 9 6 6 6-6" />;
     case 'film':
       return (
         <>

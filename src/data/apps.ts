@@ -46,6 +46,41 @@ export const AI_PACKAGES: Record<string, string> = {
   'ai.x.grok': 'Grok',
 };
 
+/** Watching and listening: grouped as "Video & music" in every app list. */
+export const VIDEO_PACKAGES: Record<string, string> = {
+  'com.google.android.youtube': 'YouTube',
+  'tv.twitch.android.app': 'Twitch',
+  'com.netflix.mediaclient': 'Netflix',
+  'com.disney.disneyplus': 'Disney+',
+  'com.amazon.avod.thirdpartyclient': 'Prime Video',
+  'com.hbo.hbonow': 'Max',
+  'nl.npo.player': 'NPO Start',
+  'com.videoland.app': 'Videoland',
+  'com.spotify.music': 'Spotify',
+  'com.google.android.apps.youtube.music': 'YouTube Music',
+};
+
+/** Chat apps: grouped as "Messaging"; the phone's own SMS app is never paused. */
+export const MESSAGING_PACKAGES: Record<string, string> = {
+  'com.whatsapp': 'WhatsApp',
+  'com.whatsapp.w4b': 'WhatsApp Business',
+  'org.telegram.messenger': 'Telegram',
+  'com.facebook.orca': 'Messenger',
+  'org.thoughtcrime.securesms': 'Signal',
+};
+
+/** Web shops and delivery apps: grouped as "Shopping". */
+export const SHOPPING_PACKAGES: Record<string, string> = {
+  'com.amazon.mShop.android.shopping': 'Amazon',
+  'com.bol.shop': 'bol',
+  'de.zalando.mobile': 'Zalando',
+  'com.einnovation.temu': 'Temu',
+  'com.zzkko': 'SHEIN',
+  'com.alibaba.aliexpresshd': 'AliExpress',
+  'fr.vinted': 'Vinted',
+  'nl.marktplaats.android': 'Marktplaats',
+};
+
 /** Browsers whose URL bar the Browser AI module may read (SPEC.md §3). */
 export const BROWSER_PACKAGES = [
   'com.android.chrome',

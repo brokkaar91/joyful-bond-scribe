@@ -20,7 +20,12 @@ import java.io.ByteArrayOutputStream
  */
 class AppList(private val context: Context) {
 
-  data class Entry(val packageName: String, val label: String, val iconBase64: String?)
+  /**
+   * `category` is the app's own ApplicationInfo.category (games, video, social,
+   * news…, -1 when it declares none), so the lists can be grouped the way the
+   * Play Store groups them.
+   */
+  data class Entry(val packageName: String, val label: String, val iconBase64: String?, val category: Int)
 
   /** Icons are downscaled to this before they cross the bridge. */
   private val iconSize = 96
@@ -51,6 +56,7 @@ class AppList(private val context: Context) {
           packageName = pkg,
           label = info.loadLabel(pm)?.toString() ?: pkg,
           iconBase64 = if (includeIcons) encodeIcon(info.loadIcon(pm)) else null,
+          category = info.activityInfo?.applicationInfo?.category ?: -1,
         )
       }
       // The same package can resolve more than one launcher activity.
