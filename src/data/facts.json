@@ -405,5 +405,103 @@
       "text": "In tientallen studies hing schermgebruik 's avonds samen met later naar bed gaan en korter slapen bij jongeren.",
       "highlight": "korter slapen"
     }
+  },
+  {
+    "id": "mit-2025-cognitive-debt",
+    "theme": "ai",
+    "text": "In an MIT brain-scan study, people who wrote an essay with ChatGPT showed the weakest brain connectivity, and could barely quote their own essay afterwards.",
+    "highlight": "could barely quote their own essay",
+    "source": "MIT Media Lab (preprint)",
+    "year": 2025,
+    "badge": "early",
+    "url": "https://arxiv.org/abs/2506.08872",
+    "nl": {
+      "text": "In een hersenscan-onderzoek van MIT lieten mensen die een essay met ChatGPT schreven de zwakste hersenverbindingen zien, en konden ze hun eigen essay daarna nauwelijks citeren.",
+      "highlight": "nauwelijks citeren"
+    }
+  },
+  {
+    "id": "pnas-nexus-2025-shallow",
+    "theme": "ai",
+    "text": "People who learned a topic from an AI summary instead of searching themselves ended up with shallower knowledge, and gave less original advice.",
+    "highlight": "shallower knowledge",
+    "source": "PNAS Nexus",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://academic.oup.com/pnasnexus/article/4/10/pgaf316/8303888",
+    "nl": {
+      "text": "Wie een onderwerp leerde via een AI-samenvatting in plaats van zelf te zoeken, hield er oppervlakkiger kennis aan over, en gaf minder originele adviezen.",
+      "highlight": "oppervlakkiger kennis"
+    }
+  },
+  {
+    "id": "sciadv-2024-alike",
+    "theme": "ai",
+    "text": "Stories written with ideas from AI were rated more creative, but they were more alike each other than stories written without it.",
+    "highlight": "more alike each other",
+    "source": "Science Advances",
+    "year": 2024,
+    "badge": "strong",
+    "url": "https://www.science.org/doi/10.1126/sciadv.adn5290",
+    "nl": {
+      "text": "Verhalen geschreven met ideeën van AI werden creatiever gevonden, maar ze leken meer op elkaar dan verhalen zonder AI.",
+      "highlight": "leken meer op elkaar"
+    }
+  },
+  {
+    "id": "bjet-2025-laziness",
+    "theme": "ai",
+    "text": "Students who wrote with ChatGPT got better essay scores, but learned no more than students who wrote without it.",
+    "highlight": "learned no more",
+    "source": "British Journal of Educational Technology",
+    "year": 2025,
+    "badge": "strong",
+    "url": "https://bera-journals.onlinelibrary.wiley.com/doi/10.1111/bjet.13544",
+    "nl": {
+      "text": "Studenten die met ChatGPT schreven, haalden hogere cijfers voor hun essay, maar leerden er niet meer van dan studenten zonder.",
+      "highlight": "leerden er niet meer van"
+    }
+  },
+  {
+    "id": "hbs-2023-jagged",
+    "theme": "ai",
+    "text": "On a task AI was bad at, consultants who used it were 19 percentage points less likely to get it right than those who didn't.",
+    "highlight": "19 percentage points less likely",
+    "source": "Harvard Business School (working paper)",
+    "year": 2023,
+    "badge": "study",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321",
+    "nl": {
+      "text": "Bij een taak waar AI slecht in was, kwamen consultants die AI gebruikten 19 procentpunt minder vaak op het goede antwoord dan wie het zonder deed.",
+      "highlight": "19 procentpunt minder vaak"
+    }
+  },
+  {
+    "id": "science-2011-look-it-up",
+    "theme": "ai",
+    "text": "When people expect to be able to look something up later, they remember less of it, and more of where to find it.",
+    "highlight": "they remember less of it",
+    "source": "Science",
+    "year": 2011,
+    "badge": "study",
+    "url": "https://www.science.org/doi/10.1126/science.1207745",
+    "nl": {
+      "text": "Als mensen verwachten dat ze iets later kunnen opzoeken, onthouden ze er minder van, en vooral waar het staat.",
+      "highlight": "onthouden ze er minder van"
+    }
+  },
+  {
+    "id": "arxiv-2023-copilot",
+    "theme": "ai",
+    "text": "AI helps too: developers with an AI coding assistant finished a task 56% faster. Use it for what it is good at.",
+    "highlight": "56% faster",
+    "source": "Microsoft Research & GitHub (preprint)",
+    "year": 2023,
+    "badge": "study",
+    "url": "https://arxiv.org/abs/2302.06590",
+    "nl": {
+      "text": "AI helpt ook: programmeurs met een AI-codeassistent waren 56% sneller klaar met een taak. Gebruik het waarvoor het goed is.",
+      "highlight": "56% sneller"
+    }
   }
 ]

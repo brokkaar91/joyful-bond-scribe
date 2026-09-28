@@ -91,7 +91,7 @@ BLOCK YOUR WAY
 • Websites: the same blocks for sites in your browser.
 
 THINK FIRST — ONLY IN SCREENLIMIT
-When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI? Try it yourself for two minutes, or write down your first idea before you ask. AI stays useful; your own thinking stays sharp.
+When you open ChatGPT, Gemini or another AI app, ScreenLimit asks what it is for. Looking something up opens right away. For learning, writing or code: think for two minutes yourself, one question at a time, then take along a sentence that asks the AI for hints instead of answers. AI stays useful; your own thinking stays sharp.
 
 FEED FILTER
 Keep the app, lose the feed. Hide Reels, Explore, Shorts and For You, while messages, search and profiles keep working.
@@ -143,7 +143,7 @@ BLOKKEER OP JOUW MANIER
 • Websites: dezelfde blokken voor sites in je browser.
 
 THINK FIRST — ALLEEN IN SCREENLIMIT
-Open je ChatGPT, Gemini of een andere AI-app, dan stelt ScreenLimit eerst één vraag: kun je dit zonder AI? Probeer het twee minuten zelf, of schrijf je eerste idee op voordat je het vraagt. AI blijft handig; je eigen denken blijft scherp.
+Open je ChatGPT, Gemini of een andere AI-app, dan vraagt ScreenLimit waarvoor. Iets opzoeken gaat meteen. Bij leren, schrijven of code: denk eerst twee minuten zelf, met één vraag tegelijk, en neem dan een zin mee die de AI om hints vraagt in plaats van om het antwoord. AI blijft handig; je eigen denken blijft scherp.
 
 FEED FILTER
 Houd de app, verlies de feed. Verberg Reels, Verkennen, Shorts en Voor jou, terwijl berichten, zoeken en profielen gewoon werken.

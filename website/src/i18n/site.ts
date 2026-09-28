@@ -76,7 +76,7 @@ const en = {
     lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
     shotPause: 'The ScreenLimit pause: breathe with the shield while your time today is shown in everyday things.',
-    shotThink: 'Think first: can you do this without AI?',
+    shotThink: 'Think first: two minutes of your own thinking before the AI.',
   },
   recognition: {
     title: 'You open it before you’ve decided to.',
@@ -129,11 +129,11 @@ const en = {
   },
   think: {
     eyebrow: 'Only in ScreenLimit · Think first',
-    title: 'Can you do this without AI?',
-    lead: 'When you open ChatGPT, Gemini or Claude, ScreenLimit asks one question first. Try it yourself for two minutes, or write down your first idea before you ask. AI stays useful; your own thinking stays sharp.',
+    title: 'Think first, then ask for hints.',
+    lead: 'When you open ChatGPT, Gemini or Claude, ScreenLimit asks what it is for. Looking something up? It opens right away. Learning, writing or code? Think for two minutes yourself, with one question at a time, then take a sentence along that asks the AI for hints instead of answers. With hints you still learn.',
     factId: 'pnas-2025-maths-drop',
     link: 'How Think first works',
-    shot: 'Think first in ScreenLimit, before ChatGPT opens.',
+    shot: 'Think first in ScreenLimit: two minutes of your own thinking before ChatGPT opens, with a fact about AI.',
   },
   feed: {
     eyebrow: 'Feed filter',
@@ -334,7 +334,7 @@ const nl: SiteText = {
     lead: 'ScreenLimit zet even een moment tussen de impuls en de app. Dan kies jij wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
     small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
     shotPause: 'De pauze van ScreenLimit: adem mee met het schild, terwijl je tijd van vandaag in gewone dingen staat.',
-    shotThink: 'Think first: kun je dit zonder AI?',
+    shotThink: 'Think first: 2 minuten zelf denken vóór de AI.',
   },
   recognition: {
     title: 'Je hebt hem al open voordat je het besluit.',
@@ -387,11 +387,11 @@ const nl: SiteText = {
   },
   think: {
     eyebrow: 'Alleen in ScreenLimit · Think first',
-    title: 'Kun je dit zonder AI?',
-    lead: 'Open je ChatGPT, Gemini of Claude, dan stelt ScreenLimit eerst één vraag. Probeer het eerst 2 minuten zelf, of schrijf eerst je eigen idee op en vraag het dan. AI blijft handig, en je eigen denken blijft scherp.',
+    title: 'Eerst zelf denken, dan om hints vragen.',
+    lead: 'Open je ChatGPT, Gemini of Claude, dan vraagt ScreenLimit waarvoor. Iets opzoeken? Dan gaat hij meteen open. Leren, schrijven of code? Denk eerst 2 minuten zelf, met één vraag tegelijk, en neem dan een zin mee die de AI om hints vraagt in plaats van om het antwoord. Met hints leer je wél.',
     factId: 'pnas-2025-maths-drop',
     link: 'Zo werkt Think first',
-    shot: 'Think first in ScreenLimit, voordat ChatGPT opent.',
+    shot: 'Think first in ScreenLimit: 2 minuten zelf denken voordat ChatGPT opent, met een feitje over AI.',
   },
   feed: {
     eyebrow: 'Feed filter',

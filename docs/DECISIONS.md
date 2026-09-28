@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-28 — Think first in three steps (B3)
+
+- **Geoff chose B3** (canvas, page "AI-scherm: A2 + A3 + A4 + wetenschap"):
+  1 What for? (learning, writing, code, looking up) → 2 think yourself for two
+  minutes (the shield fills, one question at a time, a sourced AI fact) → 3 a
+  sentence to take along that asks the AI for hints instead of answers,
+  copied to the clipboard when the app opens.
+- **Looking something up opens right away:** AI is fine for that.
+- **More variety in the science:** seven new sourced AI facts (12 in total),
+  from MIT, PNAS Nexus, Science Advances, BJET, HBS, Science and GitHub.
+- The separate think-timer screen is gone; step 2 replaces it. Opening the AI
+  app stays possible at every step (CLAUDE.md rule 5).
+
 ## 2026-09-28 — For everyone from 13, not only adults
 
 - **Geoff wants ScreenLimit for everyone, not 18+ only.** It is now for ages
