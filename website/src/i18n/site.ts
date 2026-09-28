@@ -104,12 +104,12 @@ const en = {
     points: [
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
       ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
-      ['Sooner at night', 'After 22:00 the pause comes after 8 minutes, on a dark screen.'],
-      ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
+      ['Sooner at night', 'After 22:00 the pause comes after 8 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
+      ['A scroll meter', 'See how far your thumb went, in meters, next to a football pitch or the Euromast. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
       ['Your pattern', 'When you get stuck, for how long, and how it felt, in Insights.'],
     ] as Pair[],
-    shotPause: 'The Doomscroll limit in ScreenLimit: 23 minutes in Instagram, with one question and a breath.',
+    shotPause: 'The Doomscroll limit at night: your alarm, the sleep you win by stopping now, and how far your thumb scrolled.',
     shotInsights: 'Insights in ScreenLimit: this week’s long scrolls, the longest, and how they felt.',
   },
   ladder: {
@@ -362,12 +362,12 @@ const nl: SiteText = {
     points: [
       ['Elke keer iets langer', '8, dan 16, dan 24 seconden ademhalen voor ‘Nog 5 minuten’.'],
       ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
-      ['’s Avonds eerder', 'Na 22:00 komt de pauze al na 8 minuten, op een donker scherm.'],
-      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
+      ['’s Avonds eerder', 'Na 22:00 komt de pauze al na 8 minuten, op een donker scherm, en zie je hoeveel slaap er nog over is tot je wekker.'],
+      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters, naast een voetbalveld of de Euromast. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
       ['Jouw patroon', 'Wanneer je blijft hangen, hoe lang, en hoe het voelde, in Inzichten.'],
     ] as Pair[],
-    shotPause: 'De Doomscroll limit in ScreenLimit: 23 minuten in Instagram, met één vraag en even ademhalen.',
+    shotPause: 'De Doomscroll limit ’s nachts: je wekker, de slaap die je wint door nu te stoppen, en hoe ver je duim scrolde.',
     shotInsights: 'Inzichten in ScreenLimit: de lange scrollsessies van deze week, de langste, en hoe ze voelden.',
   },
   ladder: {

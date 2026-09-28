@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-28 — Doomscroll pause: meters by day, sleep at night (D1 + D3)
+
+- **By day** the headline is the distance: "Your thumb scrolled 94 m", next
+  to a landmark (tennis court, Olympic pool, football pitch, Euromast, Eiffel
+  Tower) as two bars. Without a measured distance it falls back to minutes.
+- **At night** (the evening window): the phone's next alarm (Android's
+  `AlarmManager.getNextAlarmClock`, no permission) turns into "Stopping now
+  means 20 more minutes of sleep", with bars for stopping now and for going on
+  as long again, plus a sourced sleep fact. The distance moves to one line.
+- The old ring is replaced by the breathing shield (8, 16, 24 s). The mood
+  question stays. Never a block: "5 more minutes" stays after the breath.
+
 ## 2026-09-28 — Think first in three steps (B3)
 
 - **Geoff chose B3** (canvas, page "AI-scherm: A2 + A3 + A4 + wetenschap"):

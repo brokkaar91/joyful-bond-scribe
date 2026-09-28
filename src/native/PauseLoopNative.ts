@@ -100,6 +100,8 @@ type NativeModuleShape = {
   startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
   stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
+  // Optional: a build from before it has none.
+  getNextAlarm?(): Promise<number | null>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
 
@@ -246,6 +248,11 @@ export const PauseLoopNative = {
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';
+  },
+  /** When the next alarm goes off, or null when none is set (or unknown). */
+  async getNextAlarm(): Promise<Date | null> {
+    const ms = await native?.getNextAlarm?.().catch(() => null);
+    return typeof ms === 'number' && ms > 0 ? new Date(ms) : null;
   },
 
   onForeground(listener: (e: ForegroundEvent) => void): EventSubscription | null {

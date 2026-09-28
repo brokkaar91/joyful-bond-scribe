@@ -26,10 +26,13 @@ export default function BreathingShield({
   seconds,
   size = 150,
   onDone,
+  showLabel = true,
 }: {
   seconds: number;
   size?: number;
   onDone?: () => void;
+  /** "Breathe in… / out…" under the shield; off where the screen says it itself. */
+  showLabel?: boolean;
 }) {
   const { c, t, reducedMotion } = useTheme();
   const [left, setLeft] = useState(seconds);
@@ -112,9 +115,11 @@ export default function BreathingShield({
           </Text>
         </View>
       </Animated.View>
-      <Text style={[t.heading, { fontSize: 20, color: c.textPrimary }]}>
-        {left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}
-      </Text>
+      {showLabel ? (
+        <Text style={[t.heading, { fontSize: 20, color: c.textPrimary }]}>
+          {left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}
+        </Text>
+      ) : null}
     </View>
   );
 }

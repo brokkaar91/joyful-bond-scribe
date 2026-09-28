@@ -123,6 +123,14 @@ class PauseLoopNativeModule : Module() {
     AsyncFunction("openOemAutostartSettings") { settings.openOemAutostart() }
     AsyncFunction("getOemName") { settings.manufacturer() }
 
+    // When the user's next alarm goes off (epoch ms), for the night pause's
+    // "stop now: 7h 09m of sleep". Public without any permission; null when
+    // no alarm is set.
+    AsyncFunction("getNextAlarm") {
+      val alarms = context.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager
+      alarms.nextAlarmClock?.triggerTime?.toDouble()
+    }
+
     AsyncFunction("getInstalledApps") {
       apps.launcherApps().map {
         mapOf(
