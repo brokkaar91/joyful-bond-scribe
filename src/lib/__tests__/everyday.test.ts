@@ -38,7 +38,6 @@ describe('pauseHeadline', () => {
 
   it('tells time spent as an everyday thing', () => {
     const h = pauseHeadline({ ...base, minutesToday: 94, priorOpens: 2, seed: 4 });
-    expect(h.sub).toBe('1h 34m on Instagram today · 3rd time today');
     expect(h.title).toMatch(/today|day|Imagine/);
   });
 

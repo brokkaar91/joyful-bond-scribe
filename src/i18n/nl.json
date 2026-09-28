@@ -1000,8 +1000,6 @@
  "Every day": "Elke dag",
  "Weekdays": "Werkdagen",
  "Weekends": "Weekend",
- "This pause: {seconds} s. Each open today makes it longer; tomorrow it starts short again.": "Deze pauze: {seconds} s. Elke keer dat je hem vandaag opent, duurt hij langer; morgen begint hij weer kort.",
- "A short pause before {app}.": "Een korte pauze voor {app}.",
  "{time} on {app} today. As long as:": "Vandaag {time} op {app}. Zo lang als:",
  "Let it go": "Laat maar",
  "How long do you want?": "Hoe lang wil je?",
@@ -1044,8 +1042,6 @@
  "A full sleep cycle": "Een volle slaapcyclus",
  "{n} sleep cycles": "{n} slaapcycli",
  "about 90 min each": "zo'n 90 min per stuk",
- "{time} on {app} today · {nth} time today": "Vandaag {time} op {app} · {nth} keer vandaag",
- "{nth} time today": "{nth} keer vandaag",
  "It’s late. {app} will still be there tomorrow.": "Het is laat. {app} is er morgen ook nog.",
  "Your sleep is worth more than this scroll.": "Je slaap is meer waard dan dit scrollen.",
  "Tomorrow-you will thank you for putting it down.": "Morgen-jij is je dankbaar als je hem nu weglegt.",
@@ -1064,5 +1060,8 @@
  "{app} can wait a moment.": "{app} kan even wachten.",
  "Was this a choice, or a reflex?": "Was dit een keuze, of een reflex?",
  "Your day is still yours.": "Je dag is nog steeds van jou.",
- "Just breathe for a moment.": "Adem gewoon even."
+ "Just breathe for a moment.": "Adem gewoon even.",
+ "A pause before {app}": "Even pauze voor {app}",
+ "{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.": "{nth} keer vandaag, dus deze pauze duurt {seconds} s. Adem mee, daarna kies jij.",
+ "Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.": "Adem {seconds} s mee. Daarna kies jij: laten gaan, of toch openen."
 }

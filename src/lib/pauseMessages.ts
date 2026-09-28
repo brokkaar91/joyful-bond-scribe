@@ -1,10 +1,10 @@
 import { tr } from '@/i18n';
 
-import { formatDuration, ordinal } from './format';
+import { ordinal } from './format';
 import { inSentence, pickEveryday } from './everyday';
 
 /**
- * The headline of the pause (Geoff, 2026-09-28: "an emotional message, like
+ * The personal message on the pause (Geoff, 2026-09-28: "an emotional message, like
  * Q3, but never the same one"). Several kinds, chosen by the moment — the
  * first open today, time already spent, many opens, late at night, a goal
  * passed — and within a kind by the pause's seed. Warm, never shaming
@@ -22,7 +22,8 @@ export type PauseContext = {
   seed: number;
 };
 
-export type Headline = { title: string; sub: string };
+/** Shown small under the shield; the top of the screen says what the pause is. */
+export type Headline = { title: string };
 
 function pick<T>(list: T[], seed: number): T {
   return list[seed % list.length]!;
@@ -31,12 +32,7 @@ function pick<T>(list: T[], seed: number): T {
 export function pauseHeadline(ctx: PauseContext): Headline {
   const { app } = ctx;
   const nth = ctx.priorOpens + 1;
-  const time = formatDuration(ctx.minutesToday);
   const thing = pickEveryday(ctx.minutesToday, ctx.seed, 1)[0];
-  const sub =
-    ctx.minutesToday >= 1
-      ? tr('{time} on {app} today · {nth} time today', { time, app, nth: ordinal(nth) })
-      : tr('{nth} time today', { nth: ordinal(nth) });
 
   if (ctx.isNight) {
     return {
@@ -48,7 +44,6 @@ export function pauseHeadline(ctx: PauseContext): Headline {
         ],
         ctx.seed,
       ),
-      sub,
     };
   }
   if (ctx.overGoal) {
@@ -57,7 +52,6 @@ export function pauseHeadline(ctx: PauseContext): Headline {
         [tr('You’re past your goal for today. Still your call.'), tr('Your goal for today is used up. What do you really want now?')],
         ctx.seed,
       ),
-      sub,
     };
   }
   if (thing && ctx.minutesToday >= 30) {
@@ -72,7 +66,6 @@ export function pauseHeadline(ctx: PauseContext): Headline {
         ],
         ctx.seed,
       ),
-      sub,
     };
   }
   if (ctx.priorOpens >= 4) {
@@ -85,7 +78,6 @@ export function pauseHeadline(ctx: PauseContext): Headline {
         ],
         ctx.seed,
       ),
-      sub,
     };
   }
   if (ctx.priorOpens === 0) {
@@ -98,7 +90,6 @@ export function pauseHeadline(ctx: PauseContext): Headline {
         ],
         ctx.seed,
       ),
-      sub,
     };
   }
   return {
@@ -111,6 +102,5 @@ export function pauseHeadline(ctx: PauseContext): Headline {
       ],
       ctx.seed,
     ),
-    sub,
   };
 }

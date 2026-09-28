@@ -16,7 +16,7 @@ import {
 } from '@/components';
 import { FACTS } from '@/data/facts';
 import { pickEveryday, seedOf } from '@/lib/everyday';
-import { formatClock, formatDuration } from '@/lib/format';
+import { formatClock, formatDuration, ordinal } from '@/lib/format';
 import { pauseHeadline } from '@/lib/pauseMessages';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
@@ -114,12 +114,24 @@ export default function BlockScreen() {
   const spent = minutesToday ?? 0;
   const things = pickEveryday(spent, seed, 2);
 
-  const headline = block
+  // The top says plainly what this screen is; the personal message sits
+  // smaller, under the shield (Geoff, 2026-09-28).
+  const intro = block
     ? {
         title: tr('{app} is paused', { app }),
         sub: tr('{block} runs until {until}. Messages and calls still reach you.', { block: block.label, until }),
       }
-    : pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed });
+    : {
+        title: tr('A pause before {app}', { app }),
+        sub:
+          priorOpens > 0
+            ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
+                nth: ordinal(priorOpens + 1),
+                seconds,
+              })
+            : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
+      };
+  const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
     if (!active) return;
@@ -152,18 +164,14 @@ export default function BlockScreen() {
 
         <View style={styles.hero}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            {headline.title}
+            {intro.title}
           </Text>
-          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{headline.sub}</Text>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{intro.sub}</Text>
         </View>
 
         <View style={styles.shield}>
           <BreathingShield seconds={seconds} size={140} onDone={() => setPaused(false)} />
-          <Text style={[t.caption, { fontSize: 13, textAlign: 'center', color: c.textSecondary }]}>
-            {priorOpens > 0
-              ? tr('This pause: {seconds} s. Each open today makes it longer; tomorrow it starts short again.', { seconds })
-              : tr('A short pause before {app}.', { app })}
-          </Text>
+          <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text>
         </View>
 
         {things.length > 0 ? (
@@ -260,6 +268,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   hero: { gap: 6 },
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
+  message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
   things: { flexDirection: 'row', gap: space.md },
   thing: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   thingIcon: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
