@@ -22,7 +22,7 @@ export type PauseInput = {
   hardBlocked?: boolean;
   /** A Deep Pause session is running and covers this app (SPEC.md §6 F3). */
   deepPauseActive?: boolean;
-  /** When today's emergency unlock for this app runs out, if one is running. */
+  /** When an early open of a strict block (after its wait) runs out, if one is running. */
   unlockedUntil?: Date | null;
   now: Date;
 };
@@ -46,7 +46,7 @@ export function decidePause(input: PauseInput): PauseDecision {
   if (category === 'other') return { kind: 'none', reason: 'other-app' };
   if (!selected) return { kind: 'none', reason: 'not-selected' };
 
-  // An emergency unlock is the escape from a hard block (CLAUDE.md rule 5): for
+  // Opening early after the wait is the way out of a hard block (CLAUDE.md rule 5): for
   // its duration the app opens without a block or a pause.
   if (input.unlockedUntil && input.unlockedUntil.getTime() > now.getTime()) {
     return { kind: 'none', reason: 'grace' };

@@ -63,8 +63,8 @@ export function isScheduleActive(schedule: DeepPauseSchedule, now: Date): boolea
 
 /**
  * A strict block inside its window cannot be switched off, changed or deleted
- * until it ends; that is what the user asked for. The daily emergency unlock
- * on the block screen still works.
+ * until it ends; that is what the user asked for. Opening an app after the
+ * wait on the block screen (the cooldown) still works.
  */
 export function isScheduleLocked(schedule: DeepPauseSchedule, now: Date): boolean {
   return schedule.unbreakable && isScheduleActive(schedule, now);

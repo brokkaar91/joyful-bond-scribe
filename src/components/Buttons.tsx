@@ -79,8 +79,8 @@ export function GlassButton({ label, style, disabled, ...rest }: Base) {
 
 /**
  * Hold-to-confirm button. Used where opening should cost a deliberate moment:
- * "Open anyway · hold 3 s" (P2), the intention confirm (P5) and the emergency
- * unlock (P6, 5 s). Releasing early cancels; nothing is ever locked shut.
+ * "Open anyway · hold 3 s" (P2) and the intention confirm (P5). Releasing
+ * early cancels; nothing is ever locked shut.
  */
 export function HoldButton({
   label,

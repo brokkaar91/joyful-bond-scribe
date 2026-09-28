@@ -118,7 +118,7 @@ export default function Done() {
       </GlassCard>
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and that still keeps one emergency unlock a day.')}
+        {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and even that opens after a short wait.')}
       </Text>
     </OnboardingStep>
   );

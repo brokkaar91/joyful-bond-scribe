@@ -3,7 +3,7 @@ import { addDays, inTimeWindow, startOfDay } from './day';
 
 /**
  * The hard block (SPEC.md §7). Opt-in, off by default, and always escapable:
- * there is an emergency unlock, and we never use Device Admin or stop the user
+ * there is always a way out after a wait (the cooldown below), and we never use Device Admin or stop the user
  * uninstalling the app (CLAUDE.md rule 4).
  */
 export type HardBlockTrigger = 'over-budget-1h' | 'after-23' | 'deep-pause' | 'always';
@@ -194,14 +194,47 @@ export function scheduleRuleChange(
     : { ...base, effectiveFrom: now.getTime(), previous: [] };
 }
 
-/** One emergency unlock a day, held for 5 seconds (SPEC.md §7). */
-export const EMERGENCY_UNLOCK_HOLD_SEC = 5;
-export const EMERGENCY_UNLOCKS_PER_DAY = 1;
-/** How long an emergency unlock keeps the app open before the block returns. */
-export const EMERGENCY_UNLOCK_MIN = 15;
+/**
+ * The way out of a strict block (DECISIONS.md 2026-09-28, S2): wait first,
+ * then the app opens for a short while. It replaces the 5-second hold, which
+ * was too easy in a weak moment. An urge comes like a wave and usually fades
+ * while you wait; a real need is still there afterwards. The wait grows with
+ * each early open today (15, 30, then 60 minutes) and is 15 again tomorrow.
+ * It is always possible, so no one is ever locked in (CLAUDE.md rule 5).
+ */
+export const COOLDOWN_STEPS_MIN = [15, 30, 60] as const;
+/** How long the app stays open after the wait, before the block returns. */
+export const EARLY_OPEN_MIN = 10;
+/** A finished wait holds this long, so it cannot be saved up for later. */
+export const COOLDOWN_READY_MIN = 30;
 
-export function canEmergencyUnlock(usedToday: number): boolean {
-  return usedToday < EMERGENCY_UNLOCKS_PER_DAY;
+export type Cooldown = { startedAt: number; readyAt: number };
+
+export type CooldownPhase =
+  | { kind: 'none' }
+  | { kind: 'waiting'; leftMs: number; progress: number }
+  | { kind: 'ready' };
+
+/** The wait before the next early open, after `earlyOpensToday` of them. */
+export function cooldownMinutes(earlyOpensToday: number): number {
+  const i = Math.min(Math.max(0, earlyOpensToday), COOLDOWN_STEPS_MIN.length - 1);
+  return COOLDOWN_STEPS_MIN[i]!;
+}
+
+export function startCooldown(earlyOpensToday: number, now: number): Cooldown {
+  return { startedAt: now, readyAt: now + cooldownMinutes(earlyOpensToday) * 60_000 };
+}
+
+/** Where a wait stands: not started (or long expired), running, or done. */
+export function cooldownPhase(cooldown: Cooldown | null | undefined, now: number): CooldownPhase {
+  // A clock set back before the start is treated as no wait at all.
+  if (!cooldown || now < cooldown.startedAt) return { kind: 'none' };
+  if (now < cooldown.readyAt) {
+    const total = cooldown.readyAt - cooldown.startedAt;
+    return { kind: 'waiting', leftMs: cooldown.readyAt - now, progress: total > 0 ? (now - cooldown.startedAt) / total : 1 };
+  }
+  if (now < cooldown.readyAt + COOLDOWN_READY_MIN * 60_000) return { kind: 'ready' };
+  return { kind: 'none' };
 }
 
 /** Messages, calls, maps and banking are never blocked. */

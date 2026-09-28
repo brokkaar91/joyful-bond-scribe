@@ -12,7 +12,7 @@ import {
 import { dayKey } from '@/lib/day';
 import { isSessionActive, startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
-import { EMERGENCY_UNLOCK_HOLD_SEC, scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
+import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useSettings } from '@/store/settings';
@@ -58,7 +58,7 @@ function minutesUntilMorning(now: Date): number {
 
 /**
  * A4 — Strict mode (v2). Start a strict block now — it cannot be ended early,
- * only the daily emergency unlock opens an app — and, below, the automatic
+ * an app opens only after a wait (S2, the cooldown) — and, below, the automatic
  * rules. Loosening a rule only takes effect tomorrow. We never use Device
  * Admin and never stop anyone uninstalling (CLAUDE.md rules 4 and 5).
  */
@@ -195,10 +195,10 @@ export default function StrictMode() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('While it’s on')}</Text>
-        <Point icon="lock" text={tr('The blocked apps show “Not now” instead of a choice')} />
+        <Point icon="lock" text={tr('The blocked apps stay closed instead of offering a choice')} />
         <Point icon="lock" text={tr('It can’t be ended early, not even from Today')} />
         <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>{tr('Always')}</Text>
-        <Point icon="shield" color={c.accent} text={tr('One emergency unlock a day, held for {seconds} seconds', { seconds: EMERGENCY_UNLOCK_HOLD_SEC })} />
+        <Point icon="shield" color={c.accent} text={tr('Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.', { wait: COOLDOWN_STEPS_MIN[0], open: EARLY_OPEN_MIN })} />
         <Point icon="check" color={c.accent} text={tr('Uninstalling is never blocked — your phone stays yours')} />
       </GlassCard>
 

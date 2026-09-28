@@ -47,7 +47,7 @@ export type PauseState = {
   active: ActivePause | null;
   /** Per package: when the grace window ends. Kept in memory, not on disk. */
   grace: Record<string, number>;
-  /** Per package: when an emergency unlock from a hard block runs out. */
+  /** Per package: when an early open of a strict block (after its wait) runs out. */
   unlocked: Record<string, number>;
 
   begin: (params: {
@@ -80,7 +80,7 @@ export type PauseWindows = { grace: Record<string, number>; unlocked: Record<str
 
 /**
  * The windows as saved on disk. They are kept in memory for speed, but a window
- * the user was given — above all today's one emergency unlock — must survive
+ * the user was given — above all an early open they waited for — must survive
  * Android closing the app in the background.
  */
 export async function loadPauseWindows(): Promise<PauseWindows> {

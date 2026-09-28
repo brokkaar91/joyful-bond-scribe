@@ -5,6 +5,25 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-28 — Strict blocks open after a wait (S2)
+
+- **The 5-second hold is gone.** It was too easy in a weak moment. Geoff chose
+  S2 of five strict-mode proposals (canvas, page "Strikte modus"): opening a
+  strictly blocked app early means waiting first, then it opens for 10 minutes
+  and closes again until the block ends.
+- **The wait grows per day:** 15 minutes for the first early open, 30 for the
+  second, 60 after that; tomorrow it is 15 again. A finished wait holds for 30
+  minutes, so it cannot be saved up. Other apps can be used while waiting.
+- **Why it works, said on the screen:** an urge comes like a wave and usually
+  fades while you wait; a real need is still there afterwards. Geoff wants
+  this explanation shown in the app and on the website.
+- **CLAUDE.md rule 5 still holds:** the wait is always possible, so no one is
+  ever locked in. Uninstalling is still never blocked (rule 4).
+- **Two different screens.** The pause (`src/app/pause/pause.tsx`) is for
+  chosen apps and ordinary blocks: breathe, then "Let it go" or "Open anyway".
+  The strict block (`src/app/pause/hard-block.tsx`) is only for Strict blocks
+  and rules: no "Open anyway", only the wait.
+
 ## 2026-09-28 — The figure 8 is no longer the brand
 
 - **PauseLoop8 and its figure 8 are gone.** The product is ScreenLimit and its
@@ -193,8 +212,8 @@ never estimated.
 - **Strict mode and the rules in CLAUDE.md.** Rule 5 says every block has an
   emergency unlock; rule 4 forbids blocking uninstall. AppBlock's strict mode
   does both. Until Geoff decides otherwise, both rules stand: strict mode will
-  have no in-session off switch but keep the once-a-day emergency unlock, and
-  will never block uninstalling.
+  have no in-session off switch but keep a way out, and will never block
+  uninstalling. (Since 2026-09-28 that way out is a wait, not a daily unlock.)
 - **Website blocking widens what the accessibility service reads.** Built on
   2026-09-24 at Geoff's request: the host in the address bar of the supported
   browsers is read while the block list is non-empty or Browser AI is on,

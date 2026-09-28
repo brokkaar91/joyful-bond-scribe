@@ -21,6 +21,7 @@ import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
+import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { weekdayLetter, weekdayName } from '@/lib/format';
 
@@ -211,7 +212,7 @@ export default function BlockEditor() {
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('A firm block instead of a choice. One emergency unlock a day always stays.')}
+            {tr('A firm block instead of a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
           </Text>
         </View>
         <Toggle

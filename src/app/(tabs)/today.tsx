@@ -58,6 +58,7 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
+import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
@@ -381,7 +382,7 @@ export default function Today() {
               <View style={styles.row}>
                 <Icon name="lock" size={18} color={c.accent} />
                 <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
-                  {tr('Strict mode: it ends on its own. Only the daily emergency unlock opens an app.')}
+                  {tr('Strict mode: it ends on its own. Opening an app early takes a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
                 </Text>
               </View>
               {focusSession ? (

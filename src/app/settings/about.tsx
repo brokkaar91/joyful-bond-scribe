@@ -33,7 +33,7 @@ export default function About() {
     },
     {
       title: tr('Every pause is escapable'),
-      body: tr('"Open anyway" is always there. The hard block is opt-in, and always has an emergency unlock.'),
+      body: tr('"Open anyway" is always there. The hard block is opt-in, and you can always get out after a short wait.'),
     },
     {
       title: tr('We never stop you leaving'),

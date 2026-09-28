@@ -1,11 +1,14 @@
 import { dayKey, startOfDay } from '../day';
 import {
-  canEmergencyUnlock,
+  COOLDOWN_READY_MIN,
+  cooldownMinutes,
+  cooldownPhase,
   isRuleActive,
   opensAgainAt,
   rulePackages,
   ruleInForce,
   scheduleRuleChange,
+  startCooldown,
   type HardBlockContext,
   type HardBlockRule,
 } from '../hardBlock';
@@ -139,10 +142,35 @@ describe('opensAgainAt', () => {
   });
 });
 
-describe('emergency unlock', () => {
-  it('is available once a day', () => {
-    expect(canEmergencyUnlock(0)).toBe(true);
-    expect(canEmergencyUnlock(1)).toBe(false);
+describe('the cooldown out of a strict block', () => {
+  const T = new Date(2026, 8, 28, 14, 0).getTime();
+  const MIN = 60_000;
+
+  it('waits longer with every early open today, and never locks anyone in', () => {
+    expect([0, 1, 2, 3, 9].map(cooldownMinutes)).toEqual([15, 30, 60, 60, 60]);
+  });
+
+  it('counts down, then lets the app open', () => {
+    const c = startCooldown(0, T);
+    expect(c.readyAt - c.startedAt).toBe(15 * MIN);
+    const mid = cooldownPhase(c, T + 5 * MIN);
+    expect(mid.kind).toBe('waiting');
+    if (mid.kind === 'waiting') {
+      expect(mid.leftMs).toBe(10 * MIN);
+      expect(mid.progress).toBeCloseTo(1 / 3);
+    }
+    expect(cooldownPhase(c, T + 15 * MIN).kind).toBe('ready');
+  });
+
+  it('cannot be saved up for later', () => {
+    const c = startCooldown(1, T);
+    expect(cooldownPhase(c, c.readyAt + COOLDOWN_READY_MIN * MIN - 1).kind).toBe('ready');
+    expect(cooldownPhase(c, c.readyAt + COOLDOWN_READY_MIN * MIN).kind).toBe('none');
+  });
+
+  it('treats no wait, or a clock set back, as not started', () => {
+    expect(cooldownPhase(null, T).kind).toBe('none');
+    expect(cooldownPhase(startCooldown(0, T), T - MIN).kind).toBe('none');
   });
 });
 

@@ -12,7 +12,7 @@ import { tr } from '@/i18n';
  * Strict means strict: a running strict block, or an automatic strict rule,
  * cannot be switched off in a weak moment through a side door (a module
  * switch, a schedule toggle, the block editor). Uninstalling is never blocked
- * and the daily emergency unlock always works (CLAUDE.md rules 4 and 5).
+ * and the cooldown on the block screen always works (CLAUDE.md rules 4 and 5).
  */
 
 /** True, after telling the user why, when this schedule cannot change now. */
@@ -22,7 +22,7 @@ export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date
   const end = nextWindow(schedule, now)?.end;
   Alert.alert(
     end ? tr('This strict block runs until {time}', { time: formatClock(end) }) : tr('Strict mode is on'),
-    tr('It can’t be switched off, changed or deleted until then. Your daily emergency unlock still works on the block screen.'),
+    tr('It can’t be switched off, changed or deleted until then. On the block screen you can still open an app after a short wait.'),
   );
   return true;
 }
