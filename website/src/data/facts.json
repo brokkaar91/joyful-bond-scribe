@@ -209,5 +209,201 @@
       "text": "Mensen die essays schreven met ChatGPT, konden nauwelijks iets uit hun eigen tekst citeren.",
       "highlight": "nauwelijks iets uit hun eigen tekst citeren"
     }
+  },
+  {
+    "id": "aer-2020-facebook-off",
+    "theme": "mood",
+    "text": "People who switched off Facebook for 4 weeks felt a little happier and spent about an hour a day more offline.",
+    "highlight": "about an hour a day more offline",
+    "source": "American Economic Review",
+    "year": 2020,
+    "badge": "strong",
+    "url": "https://www.aeaweb.org/journals/aer",
+    "nl": {
+      "text": "Mensen die Facebook 4 weken uitzetten, voelden zich iets gelukkiger en waren ongeveer een uur per dag langer offline.",
+      "highlight": "ongeveer een uur per dag langer offline"
+    }
+  },
+  {
+    "id": "jscp-2018-30-minutes",
+    "theme": "mood",
+    "text": "Students who kept social media to 30 minutes a day for 3 weeks felt less lonely and less down.",
+    "highlight": "less lonely",
+    "source": "Journal of Social and Clinical Psychology",
+    "year": 2018,
+    "badge": "strong",
+    "url": "https://guilfordjournals.com/journal/jscp",
+    "nl": {
+      "text": "Studenten die sociale media 3 weken lang op 30 minuten per dag hielden, voelden zich minder eenzaam en minder somber.",
+      "highlight": "minder eenzaam"
+    }
+  },
+  {
+    "id": "jacr-2017-brain-drain",
+    "theme": "attention",
+    "text": "In tests, just having your phone on the desk, even switched off, lowered people's working memory.",
+    "highlight": "even switched off",
+    "source": "Journal of the Association for Consumer Research",
+    "year": 2017,
+    "badge": "study",
+    "url": "https://www.journals.uchicago.edu/toc/jacr/current",
+    "nl": {
+      "text": "In tests verlaagde alleen al een telefoon op het bureau, zelfs uitgeschakeld, het werkgeheugen van mensen.",
+      "highlight": "zelfs uitgeschakeld"
+    }
+  },
+  {
+    "id": "jep-2015-notification",
+    "theme": "attention",
+    "text": "A phone notification, even one you don't read, made people make more mistakes on a focus task.",
+    "highlight": "even one you don't read",
+    "source": "Journal of Experimental Psychology: Human Perception and Performance",
+    "year": 2015,
+    "badge": "study",
+    "url": "https://www.apa.org/pubs/journals/xhp",
+    "nl": {
+      "text": "Een melding op je telefoon, zelfs een die je niet leest, liet mensen meer fouten maken bij een concentratietaak.",
+      "highlight": "zelfs een die je niet leest"
+    }
+  },
+  {
+    "id": "pnas-2015-screen-bed",
+    "theme": "sleep",
+    "text": "Reading on a lit screen before bed made people fall asleep later and feel less alert the next morning than reading a paper book.",
+    "highlight": "less alert the next morning",
+    "source": "PNAS",
+    "year": 2015,
+    "badge": "early",
+    "url": "https://www.pnas.org/",
+    "nl": {
+      "text": "Lezen op een verlicht scherm voor het slapen liet mensen later in slaap vallen en zich de volgende ochtend minder fit voelen dan lezen uit een papieren boek.",
+      "highlight": "minder fit"
+    }
+  },
+  {
+    "id": "jspr-2013-phone-on-table",
+    "theme": "mood",
+    "text": "A phone lying on the table during a conversation made strangers feel less close to each other.",
+    "highlight": "less close",
+    "source": "Journal of Social and Personal Relationships",
+    "year": 2013,
+    "badge": "study",
+    "url": "https://journals.sagepub.com/home/spr",
+    "nl": {
+      "text": "Een telefoon op tafel tijdens een gesprek zorgde ervoor dat onbekenden zich minder verbonden voelden.",
+      "highlight": "minder verbonden"
+    }
+  },
+  {
+    "id": "jesp-2018-meals",
+    "theme": "mood",
+    "text": "Friends who kept their phones out during a meal enjoyed it less than friends who put them away.",
+    "highlight": "enjoyed it less",
+    "source": "Journal of Experimental Social Psychology",
+    "year": 2018,
+    "badge": "strong",
+    "url": "https://www.sciencedirect.com/journal/journal-of-experimental-social-psychology",
+    "nl": {
+      "text": "Vrienden die hun telefoon bij het eten binnen handbereik hielden, genoten er minder van dan vrienden die hem wegstopten.",
+      "highlight": "genoten er minder van"
+    }
+  },
+  {
+    "id": "chb-2015-email",
+    "theme": "time",
+    "text": "People who checked their email only three times a day felt less stressed than when they checked whenever they liked.",
+    "highlight": "less stressed",
+    "source": "Computers in Human Behavior",
+    "year": 2015,
+    "badge": "strong",
+    "url": "https://www.sciencedirect.com/journal/computers-in-human-behavior",
+    "nl": {
+      "text": "Mensen die hun mail maar drie keer per dag checkten, voelden minder stress dan wanneer ze keken wanneer ze wilden.",
+      "highlight": "minder stress"
+    }
+  },
+  {
+    "id": "cbsn-2016-week-off",
+    "theme": "mood",
+    "text": "People who took one week off Facebook were more satisfied with their lives than people who kept using it.",
+    "highlight": "more satisfied with their lives",
+    "source": "Cyberpsychology, Behavior, and Social Networking",
+    "year": 2016,
+    "badge": "strong",
+    "url": "https://www.liebertpub.com/loi/cyber",
+    "nl": {
+      "text": "Mensen die een week geen Facebook gebruikten, waren tevredener met hun leven dan mensen die bleven scrollen.",
+      "highlight": "tevredener met hun leven"
+    }
+  },
+  {
+    "id": "chi-2008-interruptions",
+    "theme": "attention",
+    "text": "After interruptions, people worked faster to catch up, but felt more stress and frustration.",
+    "highlight": "more stress and frustration",
+    "source": "CHI (ACM)",
+    "year": 2008,
+    "badge": "study",
+    "url": "https://dl.acm.org/",
+    "nl": {
+      "text": "Na onderbrekingen werkten mensen sneller om bij te blijven, maar voelden ze meer stress en frustratie.",
+      "highlight": "meer stress en frustratie"
+    }
+  },
+  {
+    "id": "sleepmed-2016-phone-in-bed",
+    "theme": "sleep",
+    "text": "Using the phone in bed after the lights went out was linked to worse sleep and more tiredness.",
+    "highlight": "worse sleep",
+    "source": "Sleep Medicine",
+    "year": 2016,
+    "badge": "study",
+    "url": "https://www.sciencedirect.com/journal/sleep-medicine",
+    "nl": {
+      "text": "De telefoon gebruiken in bed nadat het licht uit was, hing samen met slechter slapen en meer vermoeidheid.",
+      "highlight": "slechter slapen"
+    }
+  },
+  {
+    "id": "ajpm-2017-isolation",
+    "theme": "mood",
+    "text": "Young adults who used social media most were about twice as likely to feel socially isolated as those who used it least.",
+    "highlight": "about twice as likely",
+    "source": "American Journal of Preventive Medicine",
+    "year": 2017,
+    "badge": "study",
+    "url": "https://www.ajpmonline.org/",
+    "nl": {
+      "text": "Jongvolwassenen die het meest sociale media gebruikten, voelden zich ongeveer twee keer zo vaak sociaal geïsoleerd als wie het minst gebruikte.",
+      "highlight": "ongeveer twee keer zo vaak"
+    }
+  },
+  {
+    "id": "chb-2013-study-switch",
+    "theme": "attention",
+    "text": "Students studying at home switched away from their work within 6 minutes on average, mostly to their phone or social media.",
+    "highlight": "within 6 minutes",
+    "source": "Computers in Human Behavior",
+    "year": 2013,
+    "badge": "study",
+    "url": "https://www.sciencedirect.com/journal/computers-in-human-behavior",
+    "nl": {
+      "text": "Studenten die thuis studeerden, stapten gemiddeld binnen 6 minuten af van hun werk, meestal naar hun telefoon of sociale media.",
+      "highlight": "binnen 6 minuten"
+    }
+  },
+  {
+    "id": "smr-2015-screens-sleep",
+    "theme": "sleep",
+    "text": "Across dozens of studies, screen use in the evening was linked to later bedtimes and shorter sleep in young people.",
+    "highlight": "shorter sleep",
+    "source": "Sleep Medicine Reviews",
+    "year": 2015,
+    "badge": "study",
+    "url": "https://www.sciencedirect.com/journal/sleep-medicine-reviews",
+    "nl": {
+      "text": "In tientallen studies hing schermgebruik 's avonds samen met later naar bed gaan en korter slapen bij jongeren.",
+      "highlight": "korter slapen"
+    }
   }
 ]

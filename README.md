@@ -118,8 +118,8 @@ shape the most code:
 - **Never.** `QUERY_ALL_PACKAGES`, Device Admin,
   `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, or anything blocking uninstall.
   `scripts/check-native.py` fails if one appears.
-- **Every pause is escapable.** The hard block is opt-in and always has an
-  emergency unlock.
+- **Every pause is escapable.** The hard block is opt-in and always has a way
+  out: a wait of 15 minutes (longer each time that day), then 10 minutes open.
 - **Facts are data**, each with source, year and an evidence badge. No medical
   claims.
 

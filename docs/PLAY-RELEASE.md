@@ -84,10 +84,10 @@ ScreenLimit puts a short pause between the impulse and the app, so you choose wh
 Most phone use is habit: the hand is faster than the thought. ScreenLimit gives the thought a moment to catch up — without lectures, streaks or guilt.
 
 BLOCK YOUR WAY
-• Pause: a short moment before Instagram, TikTok, YouTube or any app you choose. Close it, or continue for 5, 10 or 15 minutes.
+• Pause: breathe with the shield before Instagram, TikTok, YouTube or any app you choose, a little longer each time you open it that day. See your time today in everyday things. Then let it go, or continue for 5, 10 or 15 minutes.
 • Focus now: one tap and your apps rest for a while.
 • Scheduled blocks: bedtime, study, deep work — blocks that start on their own.
-• Strict mode: a block you can't stop halfway, with one emergency unlock a day.
+• Strict mode: a block you can't stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.
 • Websites: the same blocks for sites in your browser.
 
 THINK FIRST — ONLY IN SCREENLIMIT
@@ -136,10 +136,10 @@ ScreenLimit zet een korte pauze tussen de impuls en de app, zodat jij kiest wat 
 Het meeste telefoongebruik is gewoonte: je hand is sneller dan je gedachte. ScreenLimit geeft je gedachte even de tijd om bij te komen — zonder preken, reeksen of schuldgevoel.
 
 BLOKKEER OP JOUW MANIER
-• Pauze: een kort moment vóór Instagram, TikTok, YouTube of elke app die je kiest. Sluit hem, of ga door voor 5, 10 of 15 minuten.
+• Pauze: adem even mee met het schild vóór Instagram, TikTok, YouTube of elke app die je kiest, elke keer dat je hem die dag opent iets langer. Zie je tijd van vandaag in gewone dingen. Laat hem gaan, of ga door voor 5, 10 of 15 minuten.
 • Nu focussen: één tik en je apps rusten even.
 • Geplande blokken: bedtijd, studeren, diep werk — blokken die vanzelf beginnen.
-• Strikte modus: een blok dat je niet halverwege stopt, met één noodontgrendeling per dag.
+• Strikte modus: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.
 • Websites: dezelfde blokken voor sites in je browser.
 
 THINK FIRST — ALLEEN IN SCREENLIMIT

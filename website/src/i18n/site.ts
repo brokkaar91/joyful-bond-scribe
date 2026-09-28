@@ -75,7 +75,7 @@ const en = {
     title: 'Take back your attention.',
     lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
-    shotPause: 'The ScreenLimit pause screen: Instagram can wait a moment.',
+    shotPause: 'The ScreenLimit pause: breathe with the shield while your time today is shown in everyday things.',
     shotThink: 'Think first: can you do this without AI?',
   },
   recognition: {
@@ -92,8 +92,8 @@ const en = {
     title: 'A moment between impulse and action.',
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
-      ['Open them as usual', 'ScreenLimit notices and steps in with a short pause.'],
-      ['You choose', 'Close it, or continue for 5, 10 or 15 minutes. No lectures.'],
+      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your time there today in everyday things: a film, a walk, 20 songs.'],
+      ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
   doom: {
@@ -118,14 +118,14 @@ const en = {
     lead: 'Start with a pause. Add blocks for the hours that matter. When you really mean it, switch on Strict mode. You decide how far it goes.',
     firmness: 'Firmness {n} of 4',
     rungs: [
-      ['Pause', 'A short pause before the app opens. Close it, or continue for 5, 10 or 15 minutes.', 'Free', 1],
+      ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then let it go, or continue for 5, 10 or 15 minutes.', 'Free', 1],
       ['Focus now', 'One tap and your apps rest for a while. You can stop early.', 'Free up to 25 min', 2],
-      ['Scheduled blocks', 'Bedtime, study, deep work: blocks that start on their own.', '1 free', 3],
-      ['Strict mode', 'A block you can’t stop halfway. One emergency unlock a day.', 'Premium', 4],
+      ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template and pick apps by category. They start on their own.', '1 free', 3],
+      ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.', 'Premium', 4],
       ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
     ] as (readonly [string, string, string, number])[],
     shotBlocks: 'Your blocks in ScreenLimit: bedtime and deep work.',
-    shotStrict: 'Strict mode: not now, you decided that.',
+    shotStrict: 'Strict mode: a 15-minute wait before an app opens early.',
   },
   think: {
     eyebrow: 'Only in ScreenLimit · Think first',
@@ -144,7 +144,7 @@ const en = {
   numbers: {
     eyebrow: 'Honest numbers',
     title: 'See the time you really win back.',
-    lead: 'Measured by Android itself, never guessed, and compared with your week before ScreenLimit. Start with a 7-day challenge and see where you land.',
+    lead: 'Measured by Android itself, never guessed, and told in everyday things you can feel: a whole film, a 6 km walk. Compared with your week before ScreenLimit. Start with a 7-day challenge and see where you land.',
     shot: 'The 7-day challenge: time won back so far.',
   },
   trust: [
@@ -162,6 +162,7 @@ const en = {
     varies: 'Varies',
     rows: [
       ['A pause before an app opens', 'y', 'y*', 'some'],
+      ['A pause that grows each time you open the app', 'y', 'no', 'some'],
       ['Choose gentle or strict', 'y', 'no', 'some'],
       ['Think first for AI apps', 'y', 'no', 'no'],
       ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
@@ -213,7 +214,11 @@ const en = {
     items: [
       [
         'Can I still open my apps?',
-        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then, one emergency unlock a day stays.',
+        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then you can open an app early: wait 15 minutes first (30, then 60 if you do it again that day), and it opens for 10 minutes.',
+      ],
+      [
+        'Why a wait, and not an unlock button?',
+        'An urge to open an app comes like a wave: it rises fast, and usually fades on its own if you don’t follow it straight away. A button is pressed in a second; a wait gives the wave time to pass. If you still need the app after that, it opens.',
       ],
       [
         'What does the Doomscroll limit do?',
@@ -328,7 +333,7 @@ const nl: SiteText = {
     title: 'Gebruik je telefoon. Niet andersom.',
     lead: 'ScreenLimit zet even een moment tussen de impuls en de app. Dan kies jij wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
     small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
-    shotPause: 'Het pauzescherm van ScreenLimit: Instagram kan even wachten.',
+    shotPause: 'De pauze van ScreenLimit: adem mee met het schild, terwijl je tijd van vandaag in gewone dingen staat.',
     shotThink: 'Think first: kun je dit zonder AI?',
   },
   recognition: {
@@ -345,8 +350,8 @@ const nl: SiteText = {
     title: 'Even een moment voordat de app opent.',
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
-      ['Open ze zoals altijd', 'ScreenLimit ziet welke app je opent en laat eerst een korte pauze zien.'],
-      ['Jij kiest', 'Sluit hem, of ga door voor 5, 10 of 15 minuten. Zonder preek.'],
+      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je tijd daar vandaag in gewone dingen: een film, een wandeling, 20 liedjes.'],
+      ['Jij kiest', 'Laat hem gaan, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de volgende pauze iets langer. Zonder preek.'],
     ],
   },
   doom: {
@@ -371,14 +376,14 @@ const nl: SiteText = {
     lead: 'Begin met een pauze. Zet blokken op de uren die ertoe doen. Meen je het echt, zet dan de strikte modus aan. Jij bepaalt hoe ver het gaat.',
     firmness: 'Strengheid {n} van 4',
     rungs: [
-      ['Pauze', 'Een korte pauze voordat de app opent. Sluit hem, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
+      ['Pauze', 'Adem mee met het schild voordat de app opent, elke keer die dag iets langer. Laat hem dan gaan, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
       ['Focus', 'Eén tik en je apps rusten even. Je kunt eerder stoppen.', 'Gratis tot 25 min', 2],
-      ["Schema's", 'Bedtijd, Studeren, Diep werk: blokken die vanzelf beginnen.', '1 gratis', 3],
-      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Eén noodontgrendeling per dag blijft altijd.', 'Premium', 4],
+      ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon en kies apps per categorie. Ze beginnen vanzelf.', '1 gratis', 3],
+      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.', 'Premium', 4],
       ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
     ],
     shotBlocks: "Je schema's in ScreenLimit: Bedtijd en Diep werk.",
-    shotStrict: 'Strikte modus: nu even niet. Dat heb je zelf besloten.',
+    shotStrict: 'Strikte modus: eerst 15 minuten wachten voordat een app eerder opengaat.',
   },
   think: {
     eyebrow: 'Alleen in ScreenLimit · Think first',
@@ -397,7 +402,7 @@ const nl: SiteText = {
   numbers: {
     eyebrow: 'Eerlijke cijfers',
     title: 'Kijk hoeveel tijd je echt terugwint.',
-    lead: 'Gemeten door Android zelf, nooit geschat, en vergeleken met je week vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
+    lead: 'Gemeten door Android zelf, nooit geschat, en vertaald naar gewone dingen die je voelt: een hele film, een wandeling van 6 km. Vergeleken met je week vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
     shot: 'De 7-dagenchallenge: tot nu toe teruggewonnen tijd.',
   },
   trust: [
@@ -415,6 +420,7 @@ const nl: SiteText = {
     varies: 'Wisselend',
     rows: [
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
+      ['Een pauze die langer wordt elke keer dat je de app opent', 'y', 'no', 'some'],
       ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
       ['Think first bij AI-apps', 'y', 'no', 'no'],
       ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
@@ -466,7 +472,11 @@ const nl: SiteText = {
     items: [
       [
         'Kan ik mijn apps nog openen?',
-        'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan blijft er één noodontgrendeling per dag.',
+        'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan kun je een app eerder openen: eerst 15 minuten wachten (30, daarna 60 als je het die dag vaker doet), en dan gaat hij 10 minuten open.',
+      ],
+      [
+        'Waarom wachten, en geen ontgrendelknop?',
+        'De zin om een app te openen komt als een golf: hij komt snel op, en zakt meestal vanzelf weg als je er niet meteen aan toegeeft. Een knop druk je in één tel in; wachten geeft de golf de tijd om weg te zakken. Heb je de app daarna nog nodig, dan gaat hij open.',
       ],
       [
         'Wat doet de Doomscroll limit?',
