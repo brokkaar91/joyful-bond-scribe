@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, LinearGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -104,10 +104,13 @@ export default function BreathingShield({
             strokeDasharray={`${OUTLINE} ${OUTLINE}`}
             strokeDashoffset={dashOffset}
           />
-          <SvgText x="136" y="196" textAnchor="middle" fontSize="96" fontWeight="700" fill="#F1EDFF">
-            {String(left)}
-          </SvgText>
         </Svg>
+        {/* A normal Text over the shield, so the number uses the app's font everywhere. */}
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
+          <Text style={[t.display, { fontSize: (size * 88) / 312, lineHeight: (size * 100) / 312, color: '#F1EDFF' }]}>
+            {String(left)}
+          </Text>
+        </View>
       </Animated.View>
       <Text style={[t.heading, { fontSize: 20, color: c.textPrimary }]}>
         {left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}
@@ -118,4 +121,6 @@ export default function BreathingShield({
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: 6 },
+  // The shield's body sits a little above the middle of its box.
+  center: { alignItems: 'center', justifyContent: 'center', paddingBottom: '6%' },
 });
