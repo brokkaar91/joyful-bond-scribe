@@ -5,6 +5,16 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-28 — The figure 8 is no longer the brand
+
+- **PauseLoop8 and its figure 8 are gone.** The product is ScreenLimit and its
+  mark is the shield with a pause in it (`src/components/Logo.tsx`,
+  `assets/brand`). Where CLAUDE.md or SPEC.md speak of "the 8" as the brand,
+  the logo, the pause animation or the name, the shield replaces it.
+- **The pause keeps its length rules** (8 s, longer for later opens), but it is
+  shown with the shield, for instance its outline filling up, never an 8.
+- Designs for the new pause screen: the canvas page "Pauzescherm: 5 opties".
+
 ## 2026-09-24 — Name ScreenLimit, package id, domain, website analytics
 
 - **Name: ScreenLimit** (capital L) everywhere users see it: app, Android

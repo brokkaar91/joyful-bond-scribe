@@ -1,4 +1,8 @@
-# PauseLoop8 — project context for Claude Code
+# ScreenLimit (formerly PauseLoop8) — project context for Claude Code
+
+> **The product is ScreenLimit and its mark is the shield logo** (`src/components/Logo.tsx`).
+> PauseLoop8 and the figure 8 are gone (docs/DECISIONS.md, 2026-09-28): wherever this file
+> says "PauseLoop8" or "the 8", read ScreenLimit and the shield. Never design with an 8.
 
 > **Read `docs/DECISIONS.md` first.** On 2026-09-23 the product direction changed
 > (blocking is the core, new UI, AppBlock-style onboarding). Where it conflicts
