@@ -1078,5 +1078,6 @@
  "The blocked apps stay closed instead of offering a choice": "De geblokkeerde apps blijven dicht, zonder keuze",
  "Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.": "Toch een app nodig? Wacht {wait} minuten, dan gaat hij {open} minuten open. De zin gaat tijdens het wachten meestal vanzelf weg.",
  "{app} may open for {open} minutes now. Still need it? Open {app}.": "{app} mag nu {open} minuten open. Nog nodig? Open {app}.",
- "It can’t be switched off, changed or deleted until then. On the block screen you can still open an app after a short wait.": "Tot dan kun je hem niet uitzetten, aanpassen of verwijderen. Op het blokscherm kun je een app nog wel openen na even wachten."
+ "It can’t be switched off, changed or deleted until then. On the block screen you can still open an app after a short wait.": "Tot dan kun je hem niet uitzetten, aanpassen of verwijderen. Op het blokscherm kun je een app nog wel openen na even wachten.",
+ "Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.": "Je daglimiet is op, dus deze pauze duurt {seconds} s. Adem mee, daarna kies jij."
 }

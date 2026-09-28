@@ -123,8 +123,9 @@ export default function BlockScreen() {
       }
     : {
         title: tr('A pause before {app}', { app }),
-        sub:
-          priorOpens > 0
+        sub: active.overBudget
+          ? tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
+          : priorOpens > 0
             ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
                 nth: ordinal(priorOpens + 1),
                 seconds,

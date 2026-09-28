@@ -116,9 +116,14 @@ export async function updatePauseOutcome(
 }
 
 /** How many times this app has been opened today — Strict asks every 3rd. */
+/**
+ * Pauses of this app today that the user answered. One left without a choice
+ * (home button, another app) is not an open: counting it made the next pause
+ * jump two steps at once, 8 s straight to 24 s (Geoff, 2026-09-28).
+ */
 export async function openCountToday(packageName: string, now = new Date()): Promise<number> {
   const r = await getDb().getFirstAsync<{ n: number }>(
-    'SELECT COUNT(*) AS n FROM pauses WHERE package = ? AND day_key = ?',
+    'SELECT COUNT(*) AS n FROM pauses WHERE package = ? AND day_key = ? AND outcome IS NOT NULL',
     [packageName, dayKey(now)],
   );
   return r?.n ?? 0;
