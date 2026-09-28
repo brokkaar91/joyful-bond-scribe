@@ -99,7 +99,8 @@ function goalLine(usedMin: number, budgetMin: number, beforeDaily: number): Toda
           usual: formatDuration(beforeDaily),
         })
       : tr('Your goal: under {goal} a day.', { goal });
-  const over = usedMin > budgetMin;
+  // At the goal counts as past it, as budgetStatus does for the greeting.
+  const over = usedMin >= budgetMin;
   const today = over
     ? tr('Past it today. Tomorrow is new.')
     : tr('{left} to go today.', { left: formatDuration(budgetMin - usedMin) });

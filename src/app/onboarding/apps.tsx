@@ -118,7 +118,10 @@ export default function Apps() {
   }
 
   async function save() {
-    for (const a of candidates) {
+    // Only what the user chose, plus the known scrollers they left off: every
+    // other app on the phone stays under "More apps on your phone" in Settings
+    // rather than filling the list with the calculator and the camera.
+    for (const a of candidates.filter((c) => c.selected || c.packageName in SCROLL_PACKAGES)) {
       await upsertApp({
         package: a.packageName,
         label: a.label,

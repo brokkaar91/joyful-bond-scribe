@@ -54,6 +54,7 @@ describe('buildTodaySummary', () => {
     });
     expect(summary(135).goal).toMatchObject({ today: 'Past it today. Tomorrow is new.', over: true });
     expect(summary(94, { beforeDaily: 0 }).goal!.text).toBe('Your goal: under 2 hours a day.');
+    expect(summary(120).goal).toMatchObject({ over: true });
     expect(summary(94, { budgetMin: 0 }).goal).toBeNull();
   });
 });

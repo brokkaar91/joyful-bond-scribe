@@ -133,18 +133,28 @@ export default function Today() {
     return () => clearInterval(id);
   }, []);
 
+  // The chosen apps, and their daily minutes in the week before ScreenLimit.
+  const chosen = useMemo(
+    () => new Set(usage.apps.filter((a) => a.selected).map((a) => a.package)),
+    [usage.apps],
+  );
+  const beforeDaily = useMemo(() => {
+    const perApp = settings.baseline?.perAppDailyMinutes;
+    return perApp ? [...chosen].reduce((sum, pkg) => sum + (perApp[pkg] ?? 0), 0) : 0;
+  }, [chosen, settings.baseline]);
+
   // Time back this week = how far the chosen apps stayed under their
   // pre-install average, on each complete day of the last seven since install.
   useEffect(() => {
-    const baseline = settings.baseline;
-    if (!baseline) return;
-    const chosenNow = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-    const baselineDaily = [...chosenNow].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0);
+    if (beforeDaily <= 0) {
+      setWonBackWeek(null);
+      return;
+    }
     void systemUsage.daysSince(settings.startedAt, 7).then((days) => {
-      const result = timeBack(baselineDaily, days, chosenNow);
+      const result = timeBack(beforeDaily, days, chosen);
       setWonBackWeek(result.days > 0 ? result.totalMinutes : null);
     });
-  }, [settings.baseline, settings.startedAt, usage.apps]);
+  }, [beforeDaily, chosen, settings.startedAt]);
 
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
@@ -220,7 +230,7 @@ export default function Today() {
             : tr('You’re on track for your goal today.');
 
   // The ring is only for a running Focus or strict block: a countdown reads
-  // at a glance. The day itself is told in plain bars (TodayNumbers).
+  // at a glance. The day itself is told as everyday things (TodayNumbers).
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
@@ -230,10 +240,6 @@ export default function Today() {
       }
     : { progress: 0, kicker: '', big: '', small: '' };
 
-  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-  const beforeDaily = settings.baseline
-    ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
-    : 0;
   const summary = buildTodaySummary({
     today: usage.today,
     chosen,

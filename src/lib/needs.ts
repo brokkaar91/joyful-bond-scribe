@@ -24,6 +24,16 @@ const MESSAGES = new Set([
   'com.discord',
   'org.thoughtcrime.securesms',
   'com.bereal.ft',
+  'com.instagram.lite',
+  'com.instagram.barcelona',
+  'com.zhiliaoapp.musically.go',
+  'com.facebook.lite',
+  'com.tumblr',
+  'xyz.blueskyweb.app',
+  'org.joinmastodon.android',
+  'com.tinder',
+  'com.bumble.app',
+  'co.hinge.app',
 ]);
 
 /** Apps you open to watch or listen to one thing. */

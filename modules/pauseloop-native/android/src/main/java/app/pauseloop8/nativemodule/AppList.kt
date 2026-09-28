@@ -29,8 +29,17 @@ class AppList(private val context: Context) {
     val pm = context.packageManager
     val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
 
+    // No flags. MATCH_DEFAULT_ONLY would keep only activities that also declare
+    // CATEGORY_DEFAULT, which most launcher activities do not: Instagram,
+    // TikTok, Snapchat and most other apps from outside Google fell out of the
+    // list, so they could never be chosen.
     val resolved: List<ResolveInfo> =
-      pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+        pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0L))
+      } else {
+        @Suppress("DEPRECATION")
+        pm.queryIntentActivities(intent, 0)
+      }
 
     return resolved
       .asSequence()

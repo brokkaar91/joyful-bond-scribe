@@ -6,17 +6,33 @@ import type { AppCategory } from '@/lib/pauseDecision';
  * listed here is category "other" until the user selects it.
  */
 export const SCROLL_PACKAGES: Record<string, string> = {
+  // Social media
   'com.instagram.android': 'Instagram',
+  'com.instagram.lite': 'Instagram Lite',
+  'com.instagram.barcelona': 'Threads',
   'com.zhiliaoapp.musically': 'TikTok',
   'com.ss.android.ugc.trill': 'TikTok',
+  'com.zhiliaoapp.musically.go': 'TikTok Lite',
   'com.google.android.youtube': 'YouTube',
   'com.snapchat.android': 'Snapchat',
   'com.twitter.android': 'X',
   'com.facebook.katana': 'Facebook',
+  'com.facebook.lite': 'Facebook Lite',
   'com.reddit.frontpage': 'Reddit',
   'com.pinterest': 'Pinterest',
   'tv.twitch.android.app': 'Twitch',
   'com.linkedin.android': 'LinkedIn',
+  'com.bereal.ft': 'BeReal',
+  'com.discord': 'Discord',
+  'com.tumblr': 'Tumblr',
+  'xyz.blueskyweb.app': 'Bluesky',
+  'org.joinmastodon.android': 'Mastodon',
+  'com.ninegag.android.app': '9GAG',
+  'com.bd.nproject': 'Lemon8',
+  // Swiping
+  'com.tinder': 'Tinder',
+  'com.bumble.app': 'Bumble',
+  'co.hinge.app': 'Hinge',
 };
 
 export const AI_PACKAGES: Record<string, string> = {
@@ -26,6 +42,8 @@ export const AI_PACKAGES: Record<string, string> = {
   'com.microsoft.copilot': 'Copilot',
   'ai.perplexity.app.android': 'Perplexity',
   'com.facebook.stella': 'Meta AI',
+  'com.deepseek.chat': 'DeepSeek',
+  'ai.x.grok': 'Grok',
 };
 
 /** Browsers whose URL bar the Browser AI module may read (SPEC.md §3). */
