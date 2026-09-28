@@ -71,7 +71,7 @@ describe('the block never sits empty', () => {
     });
     expect(s.scope).toBe('phone');
     expect(s.minutes).toBe(203);
-    expect(s.things[0]!.title).toBe('2 whole films');
+    expect(s.things.length).toBeGreaterThan(0);
     // The goal stays about the chosen apps.
     expect(s.goal!.today).toBe('1h 57m to go today.');
   });

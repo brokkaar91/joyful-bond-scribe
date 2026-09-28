@@ -1,6 +1,7 @@
 import { tr, trCount } from '@/i18n';
 
 import { formatBudgetLabel, formatDuration } from './format';
+import { pickEveryday, seedOf, type EverydayThing as PickedThing } from './everyday';
 import { sumPackages, type DayUsage } from './usage';
 
 /**
@@ -41,7 +42,7 @@ export type TodaySummary = {
   /** Minutes today in the chosen apps (or on the whole phone, see scope). */
   minutes: number;
   /** What those minutes are as long as; empty while there is hardly any. */
-  things: EverydayThing[];
+  things: PickedThing[];
   /** Times a chosen app was opened today. */
   opens: number;
   /** Times the user closed the app at a pause today. */
@@ -71,7 +72,8 @@ export function buildTodaySummary(params: {
   return {
     scope,
     minutes,
-    things: everydayThings(minutes),
+    // A different pick each day, from the whole catalogue (src/lib/everyday.ts).
+    things: pickEveryday(minutes, seedOf(params.today.key), 3),
     opens,
     letGo: params.pauses.letGo,
     wonBack: wonBackLine(params.wonBackWeek),

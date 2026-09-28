@@ -39,7 +39,7 @@ export default function TodayNumbers({ summary }: { summary: TodaySummary }) {
         <View style={styles.things}>
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>{tr('That is about as long as:')}</Text>
           {summary.things.map((thing) => (
-            <View key={thing.icon} accessible accessibilityLabel={`${thing.title}, ${thing.detail}`} style={styles.thing}>
+            <View key={thing.id} accessible accessibilityLabel={`${thing.title}, ${thing.detail}`} style={styles.thing}>
               <View style={[styles.thingIcon, { backgroundColor: c.violetTint }]}>
                 <Icon name={thing.icon} size={22} color={c.violetText} />
               </View>

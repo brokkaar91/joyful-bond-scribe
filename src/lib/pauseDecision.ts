@@ -14,7 +14,7 @@ export type PauseInput = {
   modules: { scroll: boolean; ai: boolean; budget: boolean; hard: boolean; deep: boolean };
   firmness: { scroll: Firmness; ai: Firmness };
   budget: BudgetState;
-  /** Opens of this app so far today, including this one. */
+  /** Pauses of this app earlier today, not counting this one; the pause grows with them. */
   openCountToday: number;
   /** When the grace window for this app ends, if one is running. */
   graceUntil?: Date | null;
