@@ -19,7 +19,7 @@ import {
   ProgressRing,
   ScreenBackground,
   TAB_BAR_HEIGHT,
-  TodayNumbers,
+  TodayDashboard,
   Toggle,
   useNeedsUsageAccess,
   type IconName,
@@ -31,6 +31,7 @@ import {
   insertDeepPauseSession,
   listDeepPauseSchedules,
   listHardBlockRules,
+  pausesByPackageToday,
   setDeepPauseScheduleEnabled,
 } from '@/db/repositories';
 import {
@@ -47,8 +48,11 @@ import { formatClock, formatDuration } from '@/lib/format';
 import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
+import { knownLabel } from '@/data/apps';
+import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
-import { timeBack } from '@/lib/usage';
+import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
+import { sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -96,16 +100,27 @@ export default function Today() {
   const [refreshing, setRefreshing] = useState(false);
   /** Minutes won back over this week's complete days since install; null before the first. */
   const [wonBackWeek, setWonBackWeek] = useState<number | null>(null);
+  // K1a: where the time went, per period, and the week behind the tiles.
+  const [period, setPeriod] = useState<Period>('day');
+  const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
+  const [monthDays, setMonthDays] = useState<DayUsage[]>([]);
+  const [pausesToday, setPausesToday] = useState<Awaited<ReturnType<typeof pausesByPackageToday>>>({ perPackage: {}, thoughtFirst: 0 });
+  const [meters, setMeters] = useState<Record<string, number> | null>(null);
 
   const load = useCallback(async () => {
-    const [list, sch, feed, rules, sites] = await Promise.all([
+    const [list, sch, feed, rules, sites, byPackage, days] = await Promise.all([
       activeDeepPauseSessions(),
       listDeepPauseSchedules(),
       getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
       getSetting<string[]>('blockedSites', []),
+      pausesByPackageToday(),
+      systemUsage.week(),
     ]);
     setSiteCount(sites.length);
+    setPausesToday(byPackage);
+    setWeekDays(days);
+    setMeters(PauseLoopNative.hasScrollMeter() ? await PauseLoopNative.getScrolledMeters(dayKey(new Date())) : null);
     setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
     setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
     setSchedules(sch);
@@ -156,6 +171,12 @@ export default function Today() {
       setWonBackWeek(result.days > 0 ? result.totalMinutes : null);
     });
   }, [beforeDaily, chosen, settings.startedAt]);
+
+  // The month is read only when the user asks for it.
+  useEffect(() => {
+    if (period !== 'month' || monthDays.length > 0) return;
+    void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, current]) => setMonthDays([...past, current]));
+  }, [period, monthDays.length]);
 
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
@@ -231,7 +252,7 @@ export default function Today() {
             : tr('You’re on track for your goal today.');
 
   // The ring is only for a running Focus or strict block: a countdown reads
-  // at a glance. The day itself is told as everyday things (TodayNumbers).
+  // at a glance. The day itself is told in tiles (TodayDashboard).
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
@@ -250,6 +271,43 @@ export default function Today() {
     // Letting go counts both "Let it go" and closing for something else.
     pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
   });
+
+  const labelOf = (pkg: string) => usage.apps.find((a) => a.package === pkg)?.label ?? knownLabel(pkg) ?? pkg;
+  const where = whereItWent({
+    days: period === 'day' ? [usage.today] : period === 'week' ? (weekDays.length > 0 ? weekDays : [usage.today]) : monthDays.length > 0 ? monthDays : [usage.today],
+    trendDays: weekDays.length > 0 ? [...weekDays.slice(0, -1), usage.today] : [usage.today],
+    chosen,
+    usualPerApp: settings.baseline?.perAppDailyMinutes ?? {},
+    // Today counts only for the part of the day that has passed.
+    usualDays: (period === 'day' ? 0 : period === 'week' ? 6 : 29) + dayFraction(now),
+  });
+  const yesterday = weekDays.length >= 2 ? weekDays[weekDays.length - 2]! : null;
+  const opensYesterday = yesterday ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
+  const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
+  const completeWeek = weekDays.slice(0, -1);
+  const dashboard = (
+    <TodayDashboard
+      period={period}
+      onPeriod={setPeriod}
+      where={where}
+      label={labelOf}
+      pauses={pausesToday.perPackage}
+      insight={biggestWin(where.rows, labelOf)}
+      onSeeAll={() => router.push('/week')}
+      minutesToday={Math.round(sumPackages(usage.today, chosen))}
+      wonBackWeek={wonBackWeek}
+      wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
+      wonBackLine={summary.wonBack}
+      opens={summary.opens}
+      opensYesterday={opensYesterday}
+      letGo={summary.letGo}
+      pausesTotal={usage.pauseStats.total}
+      thoughtFirst={pausesToday.thoughtFirst}
+      meters={metersToday}
+      week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
+      things={summary.things}
+    />
+  );
 
   const stats = [
     { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
@@ -343,6 +401,8 @@ export default function Today() {
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
         </View>
 
+        {!running && !needsUsage ? dashboard : null}
+
         <GlassCard style={styles.hero}>
           {running ? (
             <View style={styles.heroTop}>
@@ -373,8 +433,17 @@ export default function Today() {
                 <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
               </Pressable>
             </View>
+          ) : summary.goal ? (
+            <View accessible style={{ gap: 2 }}>
+              <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{summary.goal.text}</Text>
+              <Text style={[t.body, { fontSize: 15, fontWeight: '600', color: summary.goal.over ? c.amber : c.textPrimary }]}>
+                {summary.goal.today}
+              </Text>
+            </View>
           ) : (
-            <TodayNumbers summary={summary} />
+            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
+              {tr('Focus now')}
+            </Text>
           )}
 
           {running && session.unbreakable ? (

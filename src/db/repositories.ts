@@ -142,6 +142,30 @@ export async function pauseStatsForDay(now = new Date()): Promise<PauseStats> {
   return { total: r?.total ?? 0, letGo: r?.letGo ?? 0, alternatives: r?.alt ?? 0 };
 }
 
+/**
+ * Today's answered pauses per app, and how many of them the user let go, for
+ * the dots on Today; plus how often the user thought first before an AI app.
+ */
+export async function pausesByPackageToday(
+  now = new Date(),
+): Promise<{ perPackage: Record<string, { pauses: number; letGo: number }>; thoughtFirst: number }> {
+  const rows = await getDb().getAllAsync<{ package: string; pauses: number; letGo: number; thought: number }>(
+    `SELECT package,
+            COUNT(*) AS pauses,
+            SUM(CASE WHEN outcome IN ('let-go', 'alternative') THEN 1 ELSE 0 END) AS letGo,
+            SUM(CASE WHEN alternative = 'thought-first' THEN 1 ELSE 0 END) AS thought
+       FROM pauses WHERE day_key = ? AND outcome IS NOT NULL GROUP BY package`,
+    [dayKey(now)],
+  );
+  const perPackage: Record<string, { pauses: number; letGo: number }> = {};
+  let thoughtFirst = 0;
+  for (const r of rows) {
+    perPackage[r.package] = { pauses: r.pauses, letGo: r.letGo ?? 0 };
+    thoughtFirst += r.thought ?? 0;
+  }
+  return { perPackage, thoughtFirst };
+}
+
 /** The need answers behind "Why you reach" (A2 §7 and the weekly report). */
 export async function needCounts(sinceDayKey: string): Promise<Record<string, number>> {
   const rows = await getDb().getAllAsync<{ need: string; n: number }>(

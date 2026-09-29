@@ -5,6 +5,21 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — Today: the K1a dashboard
+
+- **Geoff chose K1a** (canvas, page "Home: K1 uitgebreid"). Today opens with
+  tiles instead of one big number:
+  - **Time back this week**, with a small line of the minutes won back per day.
+  - **Where your time went**: Today / Week / Month, the total against the
+    usual (the week before ScreenLimit) *up to this time of day*, a stacked
+    bar, and per app its minutes, a change chip, its pauses as dots and a
+    seven-day line. One line names the biggest win. "See all apps" opens Week.
+  - Small tiles: opened (against yesterday), let go (ring), thought first,
+    scroll meter; then the week as bars against "before", and what the time
+    back is also (a film, a walk…).
+- The focus card follows with the goal sentence; challenge, up next and the
+  tools stay below. Everything is counted on the phone, as before.
+
 ## 2026-09-28 — Doomscroll pause: meters by day, sleep at night (D1 + D3)
 
 - **By day** the headline is the distance: "Your thumb scrolled 94 m", next
