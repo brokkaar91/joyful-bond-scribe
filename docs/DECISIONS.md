@@ -5,6 +5,13 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — No Attention Bill
+
+- Geoff decided not to build the Attention Bill (what Meta earns from your
+  attention, as a monthly invoice). The designs stay on the canvas (page
+  "Aandachtsrekening", E1–E5 and F1–F5) for reference only. Nothing of it
+  is in the app.
+
 ## 2026-09-29 — App timers that add up to your time back (GM1)
 
 - **Geoff chose GM1** (canvas, page "Doel / limiet ronde 2"): a mix of a timer
