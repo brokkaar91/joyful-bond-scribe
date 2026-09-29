@@ -96,6 +96,18 @@ const en = {
       ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
+  timers: {
+    eyebrow: 'App timers',
+    title: 'A timer per app. See what you win.',
+    lead: 'Give each app its own minutes a day, a bit under what you use now. ScreenLimit adds up what that wins you back: per week, per year, and by the time you are 80.',
+    points: [
+      ['Set in one step', 'Right after choosing your apps, with − and +. Your time back changes as you go.'],
+      ['A heads-up at 80%', 'Open an app with most of its time used, and you hear it once that day.'],
+      ['Then a longer pause, never a lock', '“Instagram’s 30 minutes are up for today.” You can still carry on.'],
+      ['Your goal on Today', 'Time back this week, next to the goal your timers set.'],
+    ] as Pair[],
+    shot: 'App timers in ScreenLimit: a timer per app, and the time back a week they add up to.',
+  },
   doom: {
     chip: 'New: Doomscroll limit',
     eyebrow: 'New · Doomscroll limit',
@@ -109,7 +121,7 @@ const en = {
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
       ['Your pattern', 'When you get stuck, for how long, and how it felt, in Insights.'],
     ] as Pair[],
-    shotPause: 'The Doomscroll limit at night: your alarm, the sleep you win by stopping now, and how far your thumb scrolled.',
+    shotPause: 'The Doomscroll limit by day: how far your thumb scrolled next to a football pitch, with a sourced fact.',
     shotInsights: 'Insights in ScreenLimit: this week’s long scrolls, the longest, and how they felt.',
   },
   ladder: {
@@ -124,7 +136,7 @@ const en = {
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.', 'Premium', 4],
       ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
     ] as (readonly [string, string, string, number])[],
-    shotBlocks: 'Your blocks in ScreenLimit: bedtime and deep work.',
+    shotBlocks: 'Your blocks in ScreenLimit: today at a glance, bedtime and deep work, and ready-made templates.',
     shotStrict: 'Strict mode: a 15-minute wait before an app opens early.',
   },
   think: {
@@ -169,6 +181,7 @@ const en = {
       ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
+      ['A timer per app, with the time it wins you back', 'y', 'some', 'some'],
       ['No account needed', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
     note: '* Android’s built-in pause arrived in 2026. Features of other apps differ; checked on [CHECK DATE]. We only name apps where we can show the source.',
@@ -239,6 +252,10 @@ const en = {
       [
         'Is there an iPhone version?',
         'Android comes first. Choose iPhone on the waitlist and we’ll tell you when it’s ready.',
+      ],
+      [
+        'How do app timers work?',
+        'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your timers set your goal: the time you win back each week.',
       ],
       ['Who is it for?', 'Everyone aged 13 and over who wants a calmer relationship with their phone. It is not a medical app.'],
     ] as Pair[],
@@ -354,6 +371,18 @@ const nl: SiteText = {
       ['Jij kiest', 'Laat hem gaan, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de volgende pauze iets langer. Zonder preek.'],
     ],
   },
+  timers: {
+    eyebrow: 'App-timers',
+    title: 'Zet per app een timer. Zie wat je wint.',
+    lead: 'Geef elke app zijn eigen minuten per dag, iets onder wat je nu gebruikt. ScreenLimit telt op wat je daarmee terugwint: per week, per jaar, en tot je 80e.',
+    points: [
+      ['In één stap ingesteld', 'Meteen nadat je je apps kiest, met − en +. Je tijd terug verandert direct mee.'],
+      ['Een seintje bij 80%', 'Open je een app waarvan de tijd bijna op is, dan hoor je dat één keer die dag.'],
+      ['Daarna een langere pauze, nooit een slot', '‘De 30 minuten van Instagram zijn op voor vandaag.’ Doorgaan kan nog steeds.'],
+      ['Je doel op Vandaag', 'Tijd terug deze week, naast het doel dat je timers samen zetten.'],
+    ] as Pair[],
+    shot: 'App-timers in ScreenLimit: een timer per app, en de tijd per week die je daarmee terugwint.',
+  },
   doom: {
     chip: 'Nieuw: Doomscroll limit',
     eyebrow: 'Nieuw · Doomscroll limit',
@@ -367,7 +396,7 @@ const nl: SiteText = {
       ['Een scherm dat dimt', 'Ga je door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
       ['Jouw patroon', 'Wanneer je blijft hangen, hoe lang, en hoe het voelde, in Inzichten.'],
     ] as Pair[],
-    shotPause: 'De Doomscroll limit ’s nachts: je wekker, de slaap die je wint door nu te stoppen, en hoe ver je duim scrolde.',
+    shotPause: 'De Doomscroll limit overdag: hoe ver je duim scrolde naast een voetbalveld, met een onderbouwd feitje.',
     shotInsights: 'Inzichten in ScreenLimit: de lange scrollsessies van deze week, de langste, en hoe ze voelden.',
   },
   ladder: {
@@ -382,7 +411,7 @@ const nl: SiteText = {
       ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.', 'Premium', 4],
       ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
     ],
-    shotBlocks: "Je schema's in ScreenLimit: Bedtijd en Diep werk.",
+    shotBlocks: "Je schema's in ScreenLimit: vandaag in één oogopslag, Bedtijd en Diep werk, en kant-en-klare sjablonen.",
     shotStrict: 'Strikte modus: eerst 15 minuten wachten voordat een app eerder opengaat.',
   },
   think: {
@@ -427,6 +456,7 @@ const nl: SiteText = {
       ['Websites blokkeren', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
+      ['Een timer per app, met de tijd die je terugwint', 'y', 'some', 'some'],
       ['Geen account nodig', 'y', 'y', 'some'],
     ],
     note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
@@ -497,6 +527,10 @@ const nl: SiteText = {
       [
         'Komt er een iPhone-versie?',
         'Android komt eerst. Kies iPhone op de wachtlijst en we laten je weten wanneer hij er is.',
+      ],
+      [
+        'Hoe werken app-timers?',
+        'Elke gekozen app krijgt zijn eigen minuten per dag, voorgesteld iets onder wat je nu gebruikt; je past ze altijd aan in Instellingen. Bij 80% krijg je één seintje, en is de tijd op, dan krijgt die app een langere pauze. Hij sluit je nooit buiten. Samen zetten je timers je doel: de tijd die je elke week terugwint.',
       ],
       ['Voor wie is het?', 'Voor iedereen vanaf 13 jaar die bewuster met zijn telefoon wil omgaan. Het is geen medische app.'],
     ],

@@ -125,6 +125,31 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     </div>
   </section>
 
+  <!-- App timers: a timer per app, and the time back they add up to -->
+  <section class="wrap" id="timers" aria-labelledby="timers-title">
+    <div class="think timers">
+      <div class="stack think__text">
+        <span class="eyebrow">{t.timers.eyebrow}</span>
+        <h2 id="timers-title">{t.timers.title}</h2>
+        <p class="lead think__lead">{t.timers.lead}</p>
+        <ul class="doom__points timers__points">
+          {
+            t.timers.points.map(([title, text]) => (
+              <li>
+                <Check />
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Phone lang={lang} name="timers" alt={t.timers.shot} width={280} tilt={3} />
+    </div>
+  </section>
+
   <!-- Highlight: the Doomscroll limit -->
   <section class="wrap" id="doomscroll" aria-labelledby="doom-title">
     <div class="doom">
@@ -694,6 +719,15 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
 
   .think__text {
     flex: 1;
+  }
+
+  .timers {
+    background: linear-gradient(160deg, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.08) 50%, rgba(255, 255, 255, 0.02));
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .timers__points {
+    grid-template-columns: 1fr;
   }
 
   .eyebrow--violet {
