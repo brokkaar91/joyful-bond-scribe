@@ -1151,5 +1151,12 @@
  "This week": "Deze week",
  "{n} skips": "{n} keer overgeslagen",
  "Skips per day this week: {list}": "Keer overgeslagen per dag deze week: {list}",
- "{view} for 10 more minutes": "{view} nog 10 minuten"
+ "{view} for 10 more minutes": "{view} nog 10 minuten",
+ "7 days free": "7 dagen gratis",
+ "Day {day}/7": "Dag {day}/7",
+ "Try Premium, 7 days free": "Probeer Premium, 7 dagen gratis",
+ "Your 7-day challenge, day {day}": "Je 7-dagenchallenge, dag {day}",
+ "Your Premium subscription": "Je Premium-abonnement",
+ "ScreenLimit Premium": "ScreenLimit Premium",
+ "Start 7 days free": "Start 7 dagen gratis"
 }

@@ -19,6 +19,7 @@ export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
 export { default as TodayDashboard } from './TodayDashboard';
 export { default as AppTimers } from './AppTimers';
+export { default as PremiumDiamond } from './PremiumDiamond';
 export { default as AppPicker } from './AppPicker';
 export { default as BreathingShield } from './BreathingShield';
 export { default as StrictShield } from './StrictShield';

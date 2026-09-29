@@ -4,6 +4,7 @@ import {
   challengeDay,
   challengeMoments,
   challengeResult,
+  diamondState,
   isChallengeOver,
   startChallenge,
 } from '../challenge';
@@ -120,5 +121,22 @@ describe('challengeMoments', () => {
     expect(challengeMoments(c, START, '€39.99').some((m) => m.id === 'reminder')).toBe(false);
     const later = challengeMoments(c, new Date(2026, 8, 27), '€39.99');
     expect(later.map((m) => m.id)).toEqual(['result']);
+  });
+});
+
+describe('diamondState (PD3)', () => {
+  it('invites to try on the free version', () => {
+    expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
+  });
+
+  it('shows the day while the challenge runs, from day 1', () => {
+    expect(diamondState(true, base(), START)).toEqual({ kind: 'challenge', day: 1 });
+    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'challenge', day: 3 });
+  });
+
+  it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {
+    const after = new Date(START.getTime() + (CHALLENGE_DAYS + 1) * DAY);
+    expect(diamondState(true, base(), after)).toEqual({ kind: 'premium' });
+    expect(diamondState(false, base(), after)).toEqual({ kind: 'try' });
   });
 });

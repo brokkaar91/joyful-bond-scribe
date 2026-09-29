@@ -19,6 +19,7 @@ import {
   ProgressRing,
   ScreenBackground,
   TAB_BAR_HEIGHT,
+  PremiumDiamond,
   TodayDashboard,
   Toggle,
   useNeedsUsageAccess,
@@ -373,9 +374,10 @@ export default function Today() {
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
-        <LogoLockup height={28} fontSize={18} />
+        <LogoLockup height={26} fontSize={16} />
         <View style={styles.headerRight}>
           <StatusPill status={protection} />
+          <PremiumDiamond />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Settings')}
@@ -757,7 +759,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingBottom: space.sm,
   },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  // Room for the status, the Premium diamond and settings on a 360 dp phone.
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   iconBtn: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
@@ -771,7 +774,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.sm,
     minHeight: MIN_TOUCH,
-    paddingHorizontal: 14,
+    paddingHorizontal: 10,
     borderRadius: MIN_TOUCH / 2,
     borderWidth: 1,
   },

@@ -146,3 +146,15 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
   });
   return moments.filter((m) => m.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
 }
+
+/**
+ * What the Premium diamond on Today says (Geoff, 2026-09-29: design PD3):
+ * "7 days free" to someone on the free version, the challenge day while the
+ * challenge runs, and nothing extra once Premium is theirs.
+ */
+export type DiamondState = { kind: 'try' } | { kind: 'challenge'; day: number } | { kind: 'premium' };
+
+export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
+  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: Math.max(1, challengeDay(challenge, now)) };
+  return entitled ? { kind: 'premium' } : { kind: 'try' };
+}

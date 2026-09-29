@@ -5,6 +5,15 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — A Premium diamond on Today (PD3)
+
+- **Geoff chose PD3** (canvas, page "Premium-diamant op Vandaag"): a diamond
+  button in Today's top bar, next to settings.
+- Free version: the diamond with "7 days free" under it; a tap opens a short
+  sheet with the five Premium points and "Start 7 days free" (to the paywall).
+- While the 7-day challenge runs: "Day 3/7", to the challenge.
+- With Premium: a gold diamond without a tag, to the subscription.
+
 ## 2026-09-29 — Everyday things: no songs, no meditations
 
 - Geoff: "8 short meditations" and "20 songs" did not land. Both are gone
