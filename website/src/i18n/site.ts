@@ -92,7 +92,7 @@ const en = {
     title: 'A moment between impulse and action.',
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
-      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your time there today in everyday things: a film, a walk, 20 songs.'],
+      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your time there today in everyday things: a film, a walk, a power nap.'],
       ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
@@ -350,7 +350,7 @@ const nl: SiteText = {
     title: 'Even een moment voordat de app opent.',
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
-      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je tijd daar vandaag in gewone dingen: een film, een wandeling, 20 liedjes.'],
+      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je tijd daar vandaag in gewone dingen: een film, een wandeling, een powernap.'],
       ['Jij kiest', 'Laat hem gaan, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de volgende pauze iets langer. Zonder preek.'],
     ],
   },

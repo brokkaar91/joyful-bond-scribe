@@ -5,6 +5,11 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — Everyday things: no songs, no meditations
+
+- Geoff: "8 short meditations" and "20 songs" did not land. Both are gone
+  from the everyday things (Today, the pause screen, the website).
+
 ## 2026-09-29 — Hold "open anyway" for at most 5 seconds
 
 - The hold on the pause screen grew 3 s per loop (3, 6, 9 s). Geoff: 9 s is

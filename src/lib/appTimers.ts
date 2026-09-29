@@ -78,3 +78,17 @@ export function timeBackFromTimers(timers: AppTimers, usual: Record<string, numb
     measured,
   };
 }
+
+/**
+ * The timers after the chosen apps changed in Settings: a newly chosen app
+ * gets a suggestion, one no longer chosen loses its timer (it would otherwise
+ * keep counting in the daily budget), the rest stay as the user set them.
+ */
+export function syncTimers(chosen: string[], usual: Record<string, number>, existing: AppTimers): AppTimers {
+  return timersFor(chosen, usual, existing);
+}
+
+export function sameTimers(a: AppTimers, b: AppTimers): boolean {
+  const ka = Object.keys(a);
+  return ka.length === Object.keys(b).length && ka.every((k) => a[k] === b[k]);
+}

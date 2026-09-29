@@ -4,6 +4,8 @@ import {
   timeBackFromTimers,
   timersFor,
   timersTotal,
+  sameTimers,
+  syncTimers,
   TIMER_MAX_MIN,
   TIMER_MIN_MIN,
   TIMER_WITHOUT_DATA_MIN,
@@ -70,5 +72,15 @@ describe('timeBackFromTimers', () => {
     const r = timeBackFromTimers({ [IG]: 30 }, {}, 24);
     expect(r.measured).toBe(false);
     expect(r.weekly).toBe(0);
+  });
+});
+
+describe('syncTimers', () => {
+  it('adds a newly chosen app, drops one no longer chosen, keeps the rest', () => {
+    const before = { [IG]: 25, [TT]: 15 };
+    const after = syncTimers([IG, YT], usual, before);
+    expect(after).toEqual({ [IG]: 25, [YT]: 15 });
+    expect(sameTimers(after, before)).toBe(false);
+    expect(sameTimers(syncTimers([IG, TT], usual, before), before)).toBe(true);
   });
 });

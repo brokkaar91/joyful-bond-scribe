@@ -63,9 +63,13 @@ export default function FeedBlockedScreen() {
   useEffect(() => {
     if (demo || !pkg) return;
     void (async () => {
-      skipId.current = await recordFeedSkip(pkg, params.view ?? '');
-      const byDay = await feedSkipsLastWeek(pkg);
-      setWeek(skipWeek(byDay, days.map(dayKey)));
+      try {
+        skipId.current = await recordFeedSkip(pkg, params.view ?? '');
+        const byDay = await feedSkipsLastWeek(pkg);
+        setWeek(skipWeek(byDay, days.map(dayKey)));
+      } catch {
+        // The counter is a bonus: the screen still does its job without it.
+      }
     })();
     // Once per overlay.
     // eslint-disable-next-line react-hooks/exhaustive-deps

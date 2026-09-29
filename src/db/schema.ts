@@ -5,8 +5,6 @@
  * Migrations are append-only: add a new entry to MIGRATIONS, never edit an old
  * one, because a shipped migration has already run on someone's phone.
  */
-export const SCHEMA_VERSION = 3;
-
 export const MIGRATIONS: { version: number; statements: string[] }[] = [
   {
     version: 1,
@@ -177,6 +175,13 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
     ],
   },
 ];
+
+/**
+ * The version the database is brought up to: always the last migration, so a
+ * new migration can never be skipped by forgetting to raise a number (the
+ * feed_skips table was, on 2026-09-29, before this was derived).
+ */
+export const SCHEMA_VERSION = Math.max(...MIGRATIONS.map((m) => m.version));
 
 /** Every table we own, so "Delete all data" cannot miss one (A4). */
 export const ALL_TABLES = [

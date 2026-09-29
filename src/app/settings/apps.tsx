@@ -9,6 +9,7 @@ import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { FREE_LIMITS, activeApps, appsLeft } from '@/lib/premium';
+import { syncAppTimers } from '@/services/appTimers';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -60,9 +61,11 @@ export default function AppsSettings() {
     const row = usage.apps.find((a) => a.package === app.packageName);
     if (!row) {
       if (on) await usage.addApp({ packageName: app.packageName, label: app.label });
-      return;
+    } else if (row.selected !== on) {
+      await usage.toggleApp(app.packageName);
     }
-    if (row.selected !== on) await usage.toggleApp(app.packageName);
+    // A newly chosen app gets a timer; one switched off stops counting.
+    await syncAppTimers(average);
   }
 
   function toggle(app: PickerApp) {

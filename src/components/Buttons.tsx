@@ -111,6 +111,8 @@ export function HoldButton({
 
   const start = () => {
     if (disabled) return;
+    // A second press-in before the first press-out must not leave a timer behind.
+    if (timer.current) clearInterval(timer.current);
     const step = 50;
     const total = seconds * 1000;
     let elapsed = 0;

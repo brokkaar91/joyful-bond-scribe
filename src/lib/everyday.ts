@@ -18,7 +18,7 @@ type Entry = {
   one: () => string;
   many: () => string;
   detail: () => string;
-  /** Beyond this many, the comparison stops meaning anything ("62 songs"). */
+  /** Beyond this many, the comparison stops meaning anything ("62 power naps"). */
   max?: number;
 };
 
@@ -35,7 +35,6 @@ const CATALOGUE: Entry[] = [
   { id: 'walk', icon: 'walk', minutes: 12, one: () => tr('A 1 km walk'), many: () => tr('A {n} km walk'), detail: () => tr('at an easy pace'), max: 40 },
   { id: 'bike', icon: 'globe', minutes: 4, one: () => tr('A 1 km bike ride'), many: () => tr('A {n} km bike ride'), detail: () => tr('at an easy pace'), max: 100 },
   { id: 'pages', icon: 'book', minutes: 1.5, one: () => tr('A page of a book'), many: () => tr('{n} pages of a book'), detail: () => tr('at an easy reading pace'), max: 400 },
-  { id: 'songs', icon: 'wave', minutes: 3.5, one: () => tr('A song'), many: () => tr('{n} songs'), detail: () => tr('about 3.5 min each'), max: 40 },
   { id: 'lesson', icon: 'bulb', minutes: 10, one: () => tr('A language lesson'), many: () => tr('{n} language lessons'), detail: () => tr('10 min each'), max: 20 },
   { id: 'sleep', icon: 'moon', minutes: 90, one: () => tr('A full sleep cycle'), many: () => tr('{n} sleep cycles'), detail: () => tr('about 90 min each') },
 ];
