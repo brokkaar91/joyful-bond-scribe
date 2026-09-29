@@ -98,3 +98,11 @@ export const PAUSE_SETTLE_MS = 2000;
 export function isPauseAbandoned(shownAt: number | null, eventAt: number): boolean {
   return shownAt !== null && eventAt - shownAt > PAUSE_SETTLE_MS;
 }
+
+/** The longest hold on "open anyway" (Geoff, 2026-09-29: 9 s was too long). */
+export const MAX_HOLD_SECONDS = 5;
+
+/** Seconds to hold "open anyway": 3, then one more per extra loop, at most 5. */
+export function holdSeconds(loops: number): number {
+  return Math.min(MAX_HOLD_SECONDS, 2 + Math.max(1, loops));
+}

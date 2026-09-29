@@ -17,6 +17,7 @@ import {
 import { FACTS } from '@/data/facts';
 import { pickEveryday, seedOf } from '@/lib/everyday';
 import { formatClock, formatDuration, ordinal } from '@/lib/format';
+import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { pauseHeadline } from '@/lib/pauseMessages';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
@@ -150,7 +151,7 @@ export default function BlockScreen() {
     await leavePause('app');
   }
 
-  const holdSeconds = 3 * Math.max(1, active.shape.loops);
+  const holdSeconds = holdSecondsFor(active.shape.loops);
 
   return (
     <ScreenBackground>

@@ -1,6 +1,8 @@
 import { pauseShape } from '../firmness';
 import {
   PAUSE_SETTLE_MS,
+  MAX_HOLD_SECONDS,
+  holdSeconds,
   decidePause,
   graceUntil,
   isPauseAbandoned,
@@ -189,5 +191,15 @@ describe('isPauseAbandoned', () => {
 
   it('is never true when no pause is showing', () => {
     expect(isPauseAbandoned(null, shown + 60_000)).toBe(false);
+  });
+});
+
+describe('holdSeconds', () => {
+  it('grows by a second per loop and never passes 5', () => {
+    expect(holdSeconds(1)).toBe(3);
+    expect(holdSeconds(2)).toBe(4);
+    expect(holdSeconds(3)).toBe(MAX_HOLD_SECONDS);
+    expect(holdSeconds(8)).toBe(5);
+    expect(holdSeconds(0)).toBe(3);
   });
 });

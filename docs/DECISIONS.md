@@ -5,6 +5,11 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — Hold "open anyway" for at most 5 seconds
+
+- The hold on the pause screen grew 3 s per loop (3, 6, 9 s). Geoff: 9 s is
+  too long. It is now 3, 4, then 5 s at most.
+
 ## 2026-09-29 — Feed filter: the skip counter (FF2) and the end (FF3)
 
 - **Geoff chose FF2 with a science card** (canvas, page "Feed-filter-
