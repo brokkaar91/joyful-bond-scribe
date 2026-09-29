@@ -3,7 +3,8 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import { AppIcon, GlassCard, Icon, LifeProjection, OnboardingStep } from '@/components';
-import { categoryFor, knownLabel } from '@/data/apps';
+import { categoryFor } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { formatDecimal, formatDuration } from '@/lib/format';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -148,7 +149,7 @@ export default function ScreenTime() {
           <GlassCard style={styles.card}>
             <Text style={[t.label, { color: c.textSecondary }]}>{tr('Where it goes')}</Text>
             {measured!.top.map(({ pkg, minutes }) => {
-              const label = labels[pkg] ?? knownLabel(pkg) ?? pkg;
+              const label = appName(pkg, labels[pkg]);
               const ai = categoryFor(pkg) === 'ai';
               return (
                 <View

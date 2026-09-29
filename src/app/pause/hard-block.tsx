@@ -13,6 +13,7 @@ import {
   opensAgainAt,
   type Cooldown,
 } from '@/lib/hardBlock';
+import { appName } from '@/lib/appName';
 import { formatClock, formatDuration } from '@/lib/format';
 import {
   cancelStrictCooldown,
@@ -59,7 +60,7 @@ export default function HardBlockScreen() {
   }>();
   const demo = params.demo;
   const pkg = params.package ?? '';
-  const label = params.label ?? tr('That app');
+  const label = pkg ? appName(pkg, params.label) : params.label ?? tr('That app');
 
   const [now, setNow] = useState(Date.now());
   const [loaded, setLoaded] = useState(!!demo);

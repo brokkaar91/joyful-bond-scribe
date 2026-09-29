@@ -1,0 +1,37 @@
+import { knownLabel } from '@/data/apps';
+
+/**
+ * The name we show for an app: never its system name ("com.whatsapp"). An app
+ * that is in a block but was never chosen has no stored name, and an old row
+ * may have saved the package name as its label; both fall through to the name
+ * Android gives the app, and only then to a readable guess.
+ */
+
+/** True for text that is a package name, like "com.whatsapp" or "org.telegram.messenger". */
+export function looksLikePackageName(text: string): boolean {
+  return /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i.test(text.trim());
+}
+
+// Words in package names that say nothing about the app itself.
+const GENERIC = new Set(['com', 'org', 'net', 'app', 'apps', 'android', 'mobile', 'client', 'lite', 'main', 'free', 'pro', 'google', 'gm']);
+
+/** A readable last resort from the package name: "org.telegram.messenger" → "Telegram". */
+export function readableAppName(packageName: string): string {
+  const parts = packageName.split('.').slice(1).filter((p) => p && !GENERIC.has(p.toLowerCase()));
+  const word = parts.length > 1 && /^(messenger|messaging|launcher|browser|video|music)$/i.test(parts[parts.length - 1]!)
+    ? parts[parts.length - 2]!
+    : parts[parts.length - 1] ?? packageName;
+  const spaced = word.replace(/[_-]+/g, ' ').trim();
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+/**
+ * The first real name among `names` (stored label, Android's label …), then
+ * ScreenLimit's own list of known apps, then a readable guess.
+ */
+export function appName(packageName: string, ...names: (string | null | undefined)[]): string {
+  for (const name of names) {
+    if (name && name.trim() && name !== packageName && !looksLikePackageName(name)) return name;
+  }
+  return knownLabel(packageName) ?? readableAppName(packageName);
+}

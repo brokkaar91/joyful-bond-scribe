@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
-import { knownLabel } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { allowFeedFor, leavePause } from '@/services/foregroundWatcher';
 import { useAppIcons } from '@/store/icons';
 import { space, useTheme } from '@/theme';
@@ -33,7 +33,7 @@ export default function FeedBlockedScreen() {
   const labels = useAppIcons((s) => s.labels);
 
   const pkg = params.package ?? '';
-  const appLabel = labels[pkg] ?? knownLabel(pkg) ?? tr('this app');
+  const appLabel = pkg ? appName(pkg, labels[pkg]) : tr('this app');
   const view = viewLabel(params.view ?? '') ?? tr('that feed');
 
   // No timer that sends people away on its own: the screen already covers the
@@ -59,7 +59,7 @@ export default function FeedBlockedScreen() {
         <View style={styles.top}>
           {pkg ? <AppIcon packageName={pkg} label={appLabel} size={28} /> : null}
           <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-            {labels[pkg] ?? knownLabel(pkg) ? tr('{app} · Feed filter', { app: appLabel }) : tr('Feed filter')}
+            {pkg ? tr('{app} · Feed filter', { app: appLabel }) : tr('Feed filter')}
           </Text>
         </View>
         <View style={styles.middle}>

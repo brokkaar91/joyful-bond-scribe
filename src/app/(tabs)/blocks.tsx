@@ -15,7 +15,7 @@ import {
   type IconName,
   useNeedsAccessibility,
 } from '@/components';
-import { knownLabel } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
   daySegments,
@@ -311,7 +311,7 @@ export default function Blocks() {
                     onPress={() => router.push('/settings/apps')}
                   >
                     <GlassCard style={[styles.row, styles.appCard]}>
-                      <AppIcon packageName={a.package} label={a.label || knownLabel(a.package) || '?'} size={40} />
+                      <AppIcon packageName={a.package} label={appName(a.package, a.label)} size={40} />
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={[t.heading, { color: c.textPrimary }]}>{a.label}</Text>
                         <Text style={[t.caption, { fontWeight: '600', color: mode.color }]}>{mode.text}</Text>

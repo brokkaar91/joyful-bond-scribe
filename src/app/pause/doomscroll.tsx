@@ -5,13 +5,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, BreathingShield, FactCard, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground } from '@/components';
 import { FACTS } from '@/data/facts';
-import { knownLabel } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
 import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
 import { distanceStory, sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice } from '@/services/doomscroll';
 import { leavePause } from '@/services/foregroundWatcher';
+import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -62,7 +63,8 @@ export default function DoomscrollPause() {
   const demo = params.demo === '1';
 
   const pkg = params.package ?? '';
-  const app = params.label || knownLabel(pkg) || tr('this app');
+  const labels = useAppIcons((s) => s.labels);
+  const app = pkg ? appName(pkg, params.label, labels[pkg]) : params.label || tr('this app');
   const minutes = Number(params.minutes) || DEFAULT_DOOMSCROLL.afterMin;
   const loops = Math.min(3, Math.max(1, Number(params.loops) || 1));
   const meters = Number(params.meters) || 0;

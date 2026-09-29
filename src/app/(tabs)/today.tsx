@@ -48,7 +48,7 @@ import { formatClock, formatDuration } from '@/lib/format';
 import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
-import { knownLabel } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
@@ -58,6 +58,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -82,6 +83,7 @@ export default function Today() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const usage = useUsage();
+  const installedLabels = useAppIcons((s) => s.labels);
   const settings = useSettings();
   const perms = usePermissions();
 
@@ -272,7 +274,7 @@ export default function Today() {
     pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
   });
 
-  const labelOf = (pkg: string) => usage.apps.find((a) => a.package === pkg)?.label ?? knownLabel(pkg) ?? pkg;
+  const labelOf = (pkg: string) => appName(pkg, usage.apps.find((a) => a.package === pkg)?.label, installedLabels[pkg]);
   const where = whereItWent({
     days: period === 'day' ? [usage.today] : period === 'week' ? (weekDays.length > 0 ? weekDays : [usage.today]) : monthDays.length > 0 ? monthDays : [usage.today],
     trendDays: weekDays.length > 0 ? [...weekDays.slice(0, -1), usage.today] : [usage.today],

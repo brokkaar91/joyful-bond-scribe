@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 
-import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
+import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
+import { appName, looksLikePackageName } from '@/lib/appName';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
@@ -30,6 +31,7 @@ import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
+import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
@@ -269,6 +271,19 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   await beginPause(packageName, category, app?.label);
 }
 
+/**
+ * The name the block screens show: the stored one, else the name Android gives
+ * the app, never its system name. An app that is only in a block was never
+ * chosen, so it has no stored name (Geoff, 2026-09-29: "com.…" on a block screen).
+ */
+async function nameOf(packageName: string, ...names: (string | undefined)[]): Promise<string> {
+  const icons = useAppIcons.getState();
+  if (!icons.loaded && !names.some((n) => n && !looksLikePackageName(n))) {
+    await icons.load().catch(() => undefined);
+  }
+  return appName(packageName, ...names, useAppIcons.getState().labels[packageName]);
+}
+
 /** Work out what this app deserves right now, and show it. */
 async function beginPause(
   packageName: string,
@@ -361,7 +376,7 @@ async function decideAndShow(
     // In a chosen app without a pause (a grace window, say): time there counts
     // towards a nudge.
     if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
-      const name = app?.label ?? label ?? knownLabel(packageName) ?? packageName;
+      const name = await nameOf(packageName, app?.label, label);
       void startNudgeSession(packageName, name);
       void doomscrollStart(packageName, name);
     }
@@ -393,7 +408,7 @@ async function decideAndShow(
       pathname: '/pause/hard-block',
       params: {
         package: packageName,
-        label: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
+        label: await nameOf(packageName, label, app?.label),
         source: decision.source,
         rule: hardRule?.id ?? '',
         // When a strict block (focus session or schedule) ends, so the screen
@@ -410,7 +425,7 @@ async function decideAndShow(
     block,
     site,
     packageName,
-    appLabel: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
+    appLabel: await nameOf(packageName, label, app?.label),
     category,
     shape: decision.shape,
     overBudget: decision.kind === 'pause' ? decision.overBudget : false,
