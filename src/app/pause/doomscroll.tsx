@@ -23,6 +23,8 @@ const MOODS: { id: Mood; label: string }[] = [
 ];
 
 const SLEEP_FACTS = FACTS.filter((f) => f.theme === 'sleep');
+/** By day: what scrolling does to mood and attention. */
+const DAY_FACTS = FACTS.filter((f) => f.theme === 'scroll' || f.theme === 'mood' || f.theme === 'attention');
 
 /** "07:30" → the next time the clock shows it (the web preview's made-up alarm). */
 function nextAt(clock: string | undefined): Date | null {
@@ -120,7 +122,9 @@ export default function DoomscrollPause() {
   const story = distanceStory(meters);
   const distance = metersLabel(meters, formatDecimal);
   const sleep = late ? sleepStory(new Date(), alarm, minutes) : null;
-  const nightFact = late && SLEEP_FACTS.length > 0 ? SLEEP_FACTS[new Date().getDate() % SLEEP_FACTS.length]! : null;
+  // A different fact each day, and each pause of the day.
+  const facts = late ? SLEEP_FACTS : DAY_FACTS;
+  const fact = facts.length > 0 ? facts[(new Date().getDate() * 3 + loops) % facts.length]! : null;
 
   const title = late
     ? sleep
@@ -142,8 +146,8 @@ export default function DoomscrollPause() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          // Late at night there is more to say; it still has to fit one screen.
-          { gap: late ? space.sm : space.md, paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          // Distance or sleep, a fact, the breath and the question: one screen.
+          { gap: space.sm, paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
         ]}
       >
         <View style={styles.top}>
@@ -164,7 +168,7 @@ export default function DoomscrollPause() {
         ) : null}
 
         <View style={styles.hero}>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 28, lineHeight: 32, color: c.textPrimary }]}>
             {title}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{body}</Text>
@@ -198,10 +202,10 @@ export default function DoomscrollPause() {
           </GlassCard>
         ) : null}
 
-        {nightFact ? <FactCard fact={nightFact} compact /> : null}
+        {fact ? <FactCard fact={fact} compact /> : null}
 
         <View style={styles.breathe} accessibilityLiveRegion="polite">
-          <BreathingShield seconds={breathe} size={late ? 64 : 88} showLabel={false} />
+          <BreathingShield seconds={breathe} size={64} showLabel={false} />
           <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {left > 0
               ? tr('Take a breath. The longer you keep going, the longer this pause gets.')
@@ -235,11 +239,6 @@ export default function DoomscrollPause() {
               );
             })}
           </View>
-          {late ? null : (
-            <Text style={[t.caption, { color: c.textSecondary }]}>
-              {tr('Only for you: it shows up in Insights, and stays on your phone.')}
-            </Text>
-          )}
         </GlassCard>
 
         <View style={styles.spacer} />

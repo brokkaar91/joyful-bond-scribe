@@ -16,6 +16,8 @@ SPEC.md, **these win**. Newest first.
   as long again, plus a sourced sleep fact. The distance moves to one line.
 - The old ring is replaced by the breathing shield (8, 16, 24 s). The mood
   question stays. Never a block: "5 more minutes" stays after the breath.
+- A sourced fact on both: by day about scrolling, mood or attention; at night
+  about sleep. It changes per day and per pause (Geoff, 2026-09-29).
 
 ## 2026-09-28 — Think first in three steps (B3)
 
