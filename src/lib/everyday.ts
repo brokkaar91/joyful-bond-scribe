@@ -37,7 +37,6 @@ const CATALOGUE: Entry[] = [
   { id: 'pages', icon: 'book', minutes: 1.5, one: () => tr('A page of a book'), many: () => tr('{n} pages of a book'), detail: () => tr('at an easy reading pace'), max: 400 },
   { id: 'songs', icon: 'wave', minutes: 3.5, one: () => tr('A song'), many: () => tr('{n} songs'), detail: () => tr('about 3.5 min each'), max: 40 },
   { id: 'lesson', icon: 'bulb', minutes: 10, one: () => tr('A language lesson'), many: () => tr('{n} language lessons'), detail: () => tr('10 min each'), max: 20 },
-  { id: 'meditate', icon: 'eye', minutes: 10, one: () => tr('A short meditation'), many: () => tr('{n} short meditations'), detail: () => tr('10 min each'), max: 12 },
   { id: 'sleep', icon: 'moon', minutes: 90, one: () => tr('A full sleep cycle'), many: () => tr('{n} sleep cycles'), detail: () => tr('about 90 min each') },
 ];
 
