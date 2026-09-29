@@ -8,7 +8,7 @@ import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
-import { formatBudgetLabel } from '@/lib/format';
+import { formatMinutes } from '@/lib/format';
 import { AGE_RANGES } from '@/lib/years';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -70,8 +70,8 @@ export default function More() {
             }]
           : []),
         {
-          icon: 'bars' as IconName, title: tr('Daily budget'),
-          value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),
+          icon: 'bars' as IconName, title: tr('App timers'),
+          value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
           href: '/settings/budget',
         },
       ],

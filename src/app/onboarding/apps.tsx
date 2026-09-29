@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppPicker, GlassCard, OnboardingStep, SelectPill } from '@/components';
+import { AppPicker, OnboardingStep } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
-import { budgetOptions, suggestedBudget } from '@/lib/budget';
-import { formatBudgetLabel, formatMinutes } from '@/lib/format';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
@@ -14,7 +12,7 @@ import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { FREE_LIMITS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
-import { space, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
@@ -22,24 +20,21 @@ type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
- * O2 — Apps & budget. AI apps are not in this list: they get Think first, on
- * the next step.
+ * O2 — Apps. AI apps are not in this list: they get Think first, a
+ * little later.
  *
  * The list comes from the launcher-intent <queries> block, with real icons and
  * the phone's own 7-day average. Top scrollers and AI apps are preselected, and
- * the budget suggestion is about 20 % below what they use now.
+ * each chosen app gets a timer on the next step (GM1).
  */
 export default function Apps() {
   const { c, t } = useTheme();
   const entitled = usePremium((st) => st.entitled);
-  const setBudgetMin = useSettings((s) => s.setBudgetMin);
   const existingBaseline = useSettings((s) => s.baseline);
   const setBaseline = useSettings((s) => s.setBaseline);
-  const saveBudget = useUsage((s) => s.saveBudget);
   const refresh = useUsage((s) => s.refresh);
 
   const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [budget, setBudget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [measured, setMeasured] = useState<Baseline | null>(null);
 
@@ -101,13 +96,6 @@ export default function Apps() {
     })();
   }, []);
 
-  const totalSelected = candidates
-    .filter((a) => a.selected)
-    .reduce((sum, a) => sum + a.dailyMinutes, 0);
-  const suggestion = suggestedBudget(totalSelected);
-  const options = budgetOptions(totalSelected);
-  const chosen = budget ?? suggestion;
-
   function toggle(packageName: string) {
     setCandidates((prev) =>
       prev.map((a) => (a.packageName === packageName ? { ...a, selected: !a.selected } : a)),
@@ -132,10 +120,8 @@ export default function Apps() {
     if (measured && (!existingBaseline || existingBaseline.daysMeasured === 0)) {
       await setBaseline(measured);
     }
-    await setBudgetMin(chosen);
-    await saveBudget(chosen);
     await refresh();
-    router.push('/onboarding/ai');
+    router.push('/onboarding/timers');
   }
 
 
@@ -169,31 +155,6 @@ export default function Apps() {
         minutesSuffix={tr('a day')}
       />
 
-      <GlassCard style={styles.budget}>
-        <Text style={[t.label, { color: c.textMuted }]}>
-          {tr('Daily budget · currently {totalSelected}', { totalSelected: formatMinutes(totalSelected) })}
-        </Text>
-        <View style={styles.pills}>
-          {options.map((m) => (
-            <SelectPill
-              key={m}
-              label={formatBudgetLabel(m)}
-              {...(m === suggestion ? { tag: tr('suggested') } : {})}
-              selected={chosen === m}
-              onPress={() => setBudget(m)}
-            />
-          ))}
-          <SelectPill
-            label={tr('Measure first')}
-            tag={tr('1 week')}
-            selected={chosen === 0}
-            onPress={() => setBudget(0)}
-          />
-        </View>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('Suggested: about 20% less than now. Change it anytime.')}
-        </Text>
-      </GlassCard>
       {!entitled && candidates.filter((x) => x.selected).length > FREE_LIMITS.scrollApps ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('The free version pauses your {apps} most-used apps. The 7-day challenge, next, lets you try all of them.', { apps: FREE_LIMITS.scrollApps })}
@@ -202,8 +163,3 @@ export default function Apps() {
     </OnboardingStep>
   );
 }
-
-const styles = StyleSheet.create({
-  budget: { gap: space.md },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-});

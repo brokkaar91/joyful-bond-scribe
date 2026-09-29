@@ -32,6 +32,8 @@ export type TodayDashboardProps = {
   wonBackWeek: number | null;
   wonBackSeries: number[];
   wonBackLine: string | null;
+  /** The time back a week the app timers aim for (GM1), when set. */
+  wonBackGoal?: number | null;
   opens: number;
   opensYesterday: number | null;
   letGo: number;
@@ -64,6 +66,11 @@ export default function TodayDashboard(p: TodayDashboardProps) {
               <Text style={[t.numeric, styles.heroNumber, { color: '#6EE7B7' }]}>{formatDuration(p.wonBackWeek)}</Text>
               {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={MINT} width={120} height={44} fill /> : null}
             </View>
+            {p.wonBackGoal ? (
+              <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: '#6EE7B7' }]}>
+                {tr('Goal: {goal} a week', { goal: formatDuration(p.wonBackGoal) })}
+              </Text>
+            ) : null}
             {p.wonBackLine ? <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{p.wonBackLine}</Text> : null}
           </>
         ) : (

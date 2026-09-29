@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { FEATURES, MODULE_DEFAULTS, type ModuleKey } from '@/config/features';
 import { getSetting, setSetting } from '@/db/repositories';
+import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
 import { moduleAllowed } from '@/lib/premium';
@@ -32,6 +33,8 @@ export type SettingsState = {
   firmness: { scroll: Firmness; ai: Firmness };
   /** 0 means "measure a week first" (O4). */
   budgetMin: number;
+  /** Minutes a day per chosen app (GM1); they add up to budgetMin. */
+  appTimers: AppTimers;
   /** What they said they want back (O1), by key. */
   reaches: string[];
   /** Age range midpoint from O4b, used by the years projection. */
@@ -49,6 +52,8 @@ export type SettingsState = {
   setModule: (key: ModuleKey, value: boolean) => Promise<void>;
   setFirmness: (which: 'scroll' | 'ai', value: Firmness) => Promise<void>;
   setBudgetMin: (min: number) => Promise<void>;
+  /** Saves the app timers, and their total as the daily budget. */
+  setAppTimers: (timers: AppTimers) => Promise<void>;
   setReaches: (keys: string[]) => Promise<void>;
   setAge: (age: number) => Promise<void>;
   setNudges: (patch: Partial<NudgeSettings>) => Promise<void>;
@@ -69,6 +74,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   modules: { ...MODULE_DEFAULTS },
   firmness: { scroll: 'balanced', ai: 'balanced' },
   budgetMin: 0,
+  appTimers: {},
   reaches: [],
   age: 24,
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
@@ -80,7 +86,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language] =
+    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language, appTimers] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -94,6 +100,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
         getSetting<LanguageChoice>('language', 'en'),
+        getSetting<AppTimers>('appTimers', {}),
       ]);
     // Before anything renders, so every screen starts in the right language.
     applyLanguage(language);
@@ -106,6 +113,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
       modules: merged,
       firmness,
       budgetMin,
+      appTimers,
       reaches,
       age,
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
@@ -133,6 +141,12 @@ export const useSettings = create<SettingsState>((set, get) => ({
     const firmness = { ...get().firmness, [which]: value };
     set({ firmness });
     await setSetting('firmness', firmness);
+  },
+
+  async setAppTimers(timers) {
+    const budgetMin = timersTotal(timers);
+    set({ appTimers: timers, budgetMin });
+    await Promise.all([setSetting('appTimers', timers), setSetting('budgetMin', budgetMin)]);
   },
 
   async setBudgetMin(min) {

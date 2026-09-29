@@ -58,7 +58,7 @@ export default function AiStep() {
 
   return (
     <OnboardingStep
-      step={3}
+      step={4}
       title={tr('AI is great. Autopilot isn’t.')}
       subtitle={tr('When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?')}
       onContinue={() => void save()}

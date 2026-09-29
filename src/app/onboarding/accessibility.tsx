@@ -16,7 +16,7 @@ export default function AccessibilityDisclosure() {
 
   return (
     <OnboardingStep
-      step={4}
+      step={5}
       title={tr('How ScreenLimit knows when you open an app')}
       subtitle={tr("For this we use Android's Accessibility Service. Here's what that means:")}
       ctaLabel={checked ? tr('Open settings') : tr('Tick the box first')}

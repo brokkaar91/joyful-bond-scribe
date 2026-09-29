@@ -362,7 +362,11 @@ async function decideAndShow(
       deep: settings.isModuleOn('deep'),
     },
     firmness: settings.firmness,
-    budget: budgetStatus(usedMin, budgetMin),
+    // An app with its own timer (GM1) runs out on its own minutes; any other
+    // chosen app on the day's budget for all of them.
+    budget: (settings.appTimers[packageName] ?? 0) > 0
+      ? budgetStatus(todayUsage.perPackage[packageName] ?? 0, settings.appTimers[packageName]!)
+      : budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
     // Windows survive Android closing the app: memory, or what was saved.
     graceUntil: latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),

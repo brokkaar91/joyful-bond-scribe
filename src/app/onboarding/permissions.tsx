@@ -56,7 +56,7 @@ export default function Permissions() {
 
   return (
     <OnboardingStep
-      step={5}
+      step={6}
       title={tr('Two small extras')}
       subtitle={tr('Both optional. ScreenLimit works without them, just a little less smoothly.')}
       ctaLabel={done ? tr('Continue') : perms.overlay ? tr('Allow notifications') : tr('Allow showing on top')}

@@ -182,7 +182,7 @@ const en = {
       'Doomscroll limit',
       'Pauses before 3 apps',
       'Think first for every AI app',
-      'Your daily limit',
+      'A timer per app',
       '1 scheduled block',
       'Focus up to 25 minutes',
     ],
@@ -234,7 +234,7 @@ const en = {
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, Think first, your daily limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'Pauses, Think first, app timers, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -440,7 +440,7 @@ const nl: SiteText = {
       'Doomscroll limit',
       'Pauze vóór 3 apps',
       'Think first bij elke AI-app',
-      'Je daglimiet',
+      'Een timer per app',
       "1 schema",
       'Focus tot 25 minuten',
     ],
@@ -492,7 +492,7 @@ const nl: SiteText = {
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, Think first, je daglimiet, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, Think first, app-timers, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',

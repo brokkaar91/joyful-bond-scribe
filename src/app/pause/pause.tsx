@@ -22,6 +22,7 @@ import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
 import { usePause, type ActivePause } from '@/store/pause';
+import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -67,6 +68,7 @@ export default function BlockScreen() {
   const stored = usePause((s) => s.active);
   const active = demo ? DEMO : stored;
   const resolve = usePause((s) => s.resolve);
+  const appTimers = useSettings((s) => s.appTimers);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [minutes, setMinutes] = useState(5);
@@ -116,6 +118,7 @@ export default function BlockScreen() {
 
   // The top says plainly what this screen is; the personal message sits
   // smaller, under the shield (Geoff, 2026-09-28).
+  const timer = active.site === null ? appTimers[active.packageName] ?? 0 : 0;
   const intro = block
     ? {
         title: tr('{app} is paused', { app }),
@@ -124,7 +127,9 @@ export default function BlockScreen() {
     : {
         title: tr('A pause before {app}', { app }),
         sub: active.overBudget
-          ? tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
+          ? timer > 0
+            ? tr('{app}’s {min} minutes are up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { app, min: timer, seconds })
+            : tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
           : priorOpens > 0
             ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
                 nth: ordinal(priorOpens + 1),

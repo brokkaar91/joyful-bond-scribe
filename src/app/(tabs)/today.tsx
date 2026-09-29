@@ -49,6 +49,7 @@ import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
 import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
+import { timeBackFromTimers } from '@/lib/appTimers';
 import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
@@ -300,6 +301,7 @@ export default function Today() {
       wonBackWeek={wonBackWeek}
       wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
       wonBackLine={summary.wonBack}
+      wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
       opens={summary.opens}
       opensYesterday={opensYesterday}
       letGo={summary.letGo}

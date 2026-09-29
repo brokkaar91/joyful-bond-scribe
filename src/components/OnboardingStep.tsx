@@ -16,7 +16,7 @@ import { tr } from '@/i18n';
  */
 export default function OnboardingStep({
   step,
-  totalSteps = 6,
+  totalSteps = 7,
   title,
   subtitle,
   children,

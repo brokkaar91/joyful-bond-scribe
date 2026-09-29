@@ -5,6 +5,24 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — App timers that add up to your time back (GM1)
+
+- **Geoff chose GM1** (canvas, page "Doel / limiet ronde 2"): a mix of a timer
+  per app (like Digital Wellbeing and Screen Time) and hours back a week as
+  the goal (like Opal).
+- **Onboarding step 3** (after choosing apps): every chosen app gets a timer
+  about 30 % under its usual, in steps of 5 minutes, with − and +. Above
+  them: the time back a week they add up to (usual minus timer, per app,
+  × 7), plus per day, per year and years by 80 (the years formula).
+- The timers together are the daily budget, so everything built on the
+  budget keeps working. An app with a timer runs out on its own minutes:
+  one heads-up at 80 % on opening it, and past it a longer pause that names
+  the app's timer. Never a lock ("5 more minutes" stays).
+- **Settings → App timers** replaces Daily budget, with the same editor.
+  Today shows the goal under "Time back this week".
+- The old budget chips and "Measure first" are gone; an app without
+  measured use gets 30 minutes until there is data.
+
 ## 2026-09-29 — Today: the K1a dashboard
 
 - **Geoff chose K1a** (canvas, page "Home: K1 uitgebreid"). Today opens with
