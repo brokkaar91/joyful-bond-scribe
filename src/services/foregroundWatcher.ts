@@ -5,7 +5,7 @@ import { appName, looksLikePackageName } from '@/lib/appName';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
-import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
+import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
@@ -471,12 +471,15 @@ async function handleFeedView(packageName: string, view: string): Promise<void> 
     return;
   }
   feedShownAt[packageName] = now;
+  // The first feed after a "show it for 10 minutes" window: the end (FF3).
+  const ended = feedEndedAfterGrace(feedGraceUntil[packageName] ?? null, now);
+  delete feedGraceUntil[packageName];
   pausePending = true;
   try {
     const brought = await PauseLoopNative.showPause(packageName, 'feed-blocked');
     if (!brought && PauseLoopNative.available) return;
     pauseShownAt = Date.now();
-    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view } });
+    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view, ended: ended ? '1' : '' } });
   } finally {
     pausePending = false;
   }

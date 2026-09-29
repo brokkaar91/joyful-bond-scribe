@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-09-29 — Feed filter: the skip counter (FF2) and the end (FF3)
+
+- **Geoff chose FF2 with a science card** (canvas, page "Feed-filter-
+  blokscherm"): the overlay shows how often the user kept this feed away
+  today, their week as bars, and a sourced fact about scrolling, mood or
+  attention. Every overlay counts as a skip; "Show Reels for 10 minutes"
+  takes that one back.
+- **FF3 after the 10 minutes:** the first feed after that window gets "You've
+  reached the end" (the feed fades out at the shield), within half an hour
+  of the window ending.
+- The design's "about 40 minutes you kept" is left out: the app cannot
+  measure time inside Reels honestly, only whole-app time.
+
 ## 2026-09-29 — No Attention Bill
 
 - Geoff decided not to build the Attention Bill (what Meta earns from your

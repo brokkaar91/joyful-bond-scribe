@@ -138,8 +138,8 @@ const en = {
   feed: {
     eyebrow: 'Feed filter',
     title: 'Keep the app. Lose the feed.',
-    lead: 'Hide Reels, Explore, Shorts and For You. Messages, search and profiles stay, so you can still reply to your friends.',
-    shot: 'Feed filter settings: Reels and Shorts hidden.',
+    lead: 'Hide Reels, Explore, Shorts and For You. Messages, search and profiles stay, so you can still reply to your friends. Every time, you see how often you skipped the feed today.',
+    shot: 'The Feed filter: Reels skipped 7 times today, with the week and a sourced fact.',
   },
   numbers: {
     eyebrow: 'Honest numbers',
@@ -396,8 +396,8 @@ const nl: SiteText = {
   feed: {
     eyebrow: 'Feed filter',
     title: 'Houd de app, verlies de feed.',
-    lead: 'Verberg Reels, Verkennen, Shorts en Voor jou. Berichten, zoeken en profielen blijven gewoon werken, dus je kunt je vrienden nog steeds antwoorden.',
-    shot: 'Instellingen van Feed filter: Reels en Shorts verborgen.',
+    lead: 'Verberg Reels, Verkennen, Shorts en Voor jou. Berichten, zoeken en profielen blijven gewoon werken, dus je kunt je vrienden nog steeds antwoorden. Elke keer zie je hoe vaak je de feed vandaag oversloeg.',
+    shot: 'Het Feed filter: Reels vandaag 7 keer overgeslagen, met je week en een onderbouwd feitje.',
   },
   numbers: {
     eyebrow: 'Eerlijke cijfers',

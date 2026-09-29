@@ -331,9 +331,6 @@
  "the home feed": "de homefeed",
  "this app": "deze app",
  "that feed": "die feed",
- "{app} · Feed filter": "{app} · Feed filter",
- "You switched {view} off.": "Je hebt {view} uitgezet.",
- "The rest of {app} still works — messages, search and profiles.": "De rest van {app} werkt gewoon — berichten, zoeken en profielen.",
  "Back to home": "Terug naar het beginscherm",
  "Show {view} for 10 minutes": "Toon {view} 10 minuten",
  "That app": "Die app",
@@ -1147,5 +1144,17 @@
  "Together": "Samen",
  "{limit} a day instead of {usual}": "{limit} per dag in plaats van {usual}",
  "{used} of your {budget} on {app} today.": "{used} van je {budget} op {app} vandaag gebruikt.",
- "Goal: {goal} a week": "Doel: {goal} per week"
+ "Goal: {goal} a week": "Doel: {goal} per week",
+ "You’ve reached the end.": "Je bent aan het einde.",
+ "{view} never ends by itself, so you gave it an end. Your messages, search and profiles in {app} are still right here.": "{view} stopt nooit vanzelf, dus jij gaf het een einde. Je berichten, zoeken en profielen in {app} zijn er gewoon nog.",
+ "{view} is off. Messages, search and profiles in {app} still work.": "{view} staat uit. Berichten, zoeken en profielen in {app} werken gewoon.",
+ "{view} you skipped today": "{view} vandaag overgeslagen",
+ "{n} times today": "{n} keer vandaag",
+ "{n}×": "{n}×",
+ "and counting": "en het worden er meer",
+ "a good start": "een goed begin",
+ "This week": "Deze week",
+ "{n} skips": "{n} keer overgeslagen",
+ "Skips per day this week: {list}": "Keer overgeslagen per dag deze week: {list}",
+ "{view} for 10 more minutes": "{view} nog 10 minuten"
 }
