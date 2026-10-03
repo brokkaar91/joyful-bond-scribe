@@ -209,7 +209,7 @@ const en = {
       'Strict mode',
       'Feed filter',
       'Websites and AI sites',
-      'Weekly report and all your time back',
+      'Your week as a shareable story, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
     earlyBody:
@@ -484,7 +484,7 @@ const nl: SiteText = {
       'Strikte modus',
       'Feed filter',
       'Websites en AI-sites',
-      'Weekrapport en al je teruggewonnen tijd',
+      'Je week als deelbare story, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
     earlyBody:

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Share, StyleSheet, Text } from 'react-native';
+import { router } from 'expo-router';
 
 import {
   Chip,
@@ -86,6 +87,7 @@ export default function WeeklyReportScreen() {
               {trCount(report.daysWithData, 'Built from {n} day of data on this phone.', 'Built from {n} days of data on this phone.')}
             </Text>
           </GlassCard>
+          <PrimaryButton label={tr('Play your week')} onPress={() => router.push('/week-story')} />
 
           {report.sections.map((section, i) => (
             <GlassCard key={section.id} style={styles.card}>

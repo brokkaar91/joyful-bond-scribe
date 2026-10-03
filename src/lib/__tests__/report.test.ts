@@ -119,7 +119,7 @@ describe('buildWeeklyReport', () => {
       { id: 'factFirst', alpha: 1, beta: 1 },
     ];
     const lab = buildWeeklyReport(input({ labArms: arms })).sections.find((s) => s.id === 'lab')!;
-    expect(lab.headline).toContain('Dark 8');
+    expect(lab.headline).toContain('The dimmed pause');
     expect(lab.insufficientData).toBeUndefined();
   });
 

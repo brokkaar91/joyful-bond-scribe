@@ -16,24 +16,24 @@ export type LabArm = { id: LabArmId; alpha: number; beta: number };
 
 export const LAB_ARM_META: Record<LabArmId, { label: string; description: string }> = {
   breathing8: {
-    get label() { return tr('Breathing 8'); },
-    get description() { return tr('The 8 with the In/Out cues, 8 s'); },
+    get label() { return tr('Breathe with the shield'); },
+    get description() { return tr('The shield with In and Out cues, 8 s'); },
   },
   dark8: {
-    get label() { return tr('Dark 8'); },
-    get description() { return tr('The 8 on a dimmed screen, 8 s'); },
+    get label() { return tr('The dimmed pause'); },
+    get description() { return tr('The shield on a dimmed screen, 8 s'); },
   },
   double8: {
-    get label() { return tr('Double 8'); },
+    get label() { return tr('A longer pause'); },
     get description() { return tr('Two loops, 16 s'); },
   },
   needFirst: {
     get label() { return tr('Need question first'); },
-    get description() { return tr('What are you looking for, before the 8'); },
+    get description() { return tr('What are you looking for, before the pause'); },
   },
   factFirst: {
     get label() { return tr('Fact first'); },
-    get description() { return tr('The awareness fact before the 8'); },
+    get description() { return tr('The awareness fact before the pause'); },
   },
 };
 

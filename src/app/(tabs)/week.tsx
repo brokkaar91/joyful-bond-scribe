@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   DoomscrollCard,
+  GlassButton,
   GlassCard,
   Icon,
   PrimaryButton,
@@ -266,6 +267,10 @@ export default function Week() {
         ) : null}
 
         <PrimaryButton
+          label={tr('Play your week')}
+          onPress={() => requirePremium('report') && router.push('/week-story')}
+        />
+        <GlassButton
           label={tr('Open your weekly report')}
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />

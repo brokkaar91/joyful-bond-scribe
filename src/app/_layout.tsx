@@ -165,6 +165,7 @@ export default function RootLayout() {
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="challenge" />
             <Stack.Screen name="invite" />
+            <Stack.Screen name="week-story" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
           </Stack>
         ) : (
           <View style={styles.boot} />

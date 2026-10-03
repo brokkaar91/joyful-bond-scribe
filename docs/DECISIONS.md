@@ -5,6 +5,30 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — The weekly story: 10 screens, shareable (WS1–WS10)
+
+- **Geoff chose** the story form (W1) with the 10 most valuable, shareable
+  screens: won back, day by day, hardest hour (heatmap), how often you reached
+  + longest session, on autopilot (opens under a minute), what worked, which
+  pause works for you (lab), best week + goal streak, years by 80, and "what
+  did you do with your time?". At the end: **Share this whole report**.
+- Built from the phone only (`src/lib/weekStory.ts`, tested;
+  `src/services/weekStory.ts` gathers it). A screen without enough data is
+  left out, never guessed: no "before" means no "won back" or years screen.
+- Player: tap right/left, hold to pause, 6.5 s per screen (no auto-advance
+  with reduced motion). Opens from Insights ("Play your week") and the weekly
+  report. Premium, like the report.
+- Sharing: each screen as a 9:16 image (react-native-view-shot + expo-sharing),
+  or the whole week as one image, or every screen in turn. Shared images show
+  totals only: the longest session leaves out the app name. "What did you do
+  with your time" stays on the phone and only appears on the user's own card.
+- The lab's pause names no longer mention the 8 ("Breathe with the shield",
+  "The dimmed pause", "A longer pause").
+- Personal items stay in the full report below: per app, weak spots, blocks,
+  first/last scroll, why you reached, the fact and next week's tip.
+
+---
+
 ## 2026-10-03 — Invite friends for Premium (L3)
 
 - **Geoff chose L3** (canvas, "Uitnodig-ladder R2 in 5 vormen"): three reward
