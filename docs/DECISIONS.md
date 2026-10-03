@@ -5,6 +5,27 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — The 7-day challenge: seven days, seven unlocks (C3/C3T)
+
+- **Geoff chose C3T** (canvas, page "7-dagenchallenge spectaculair"), "also a
+  kind of tutorial", with an explanation of how each part works.
+- Everything is on from the start. Each day puts one feature forward: 1 Strict
+  mode, 2 Feed filter, 3 Websites, 4 Every app, 5 Blocks on a schedule,
+  6 Longer focus, 7 the report (`CHALLENGE_UNLOCKS`, `src/lib/challenge.ts`).
+  Day 5 of the canvas ("a reminder") became Blocks on a schedule: the
+  reminder is a notification, not something to try.
+- "Try it" opens a short sheet: three steps of how it works, then straight to
+  the feature (`src/components/ChallengeUnlocks.tsx`). Each tile in the
+  challenge screen opens the same sheet. Without Premium the feature screens
+  ask for it themselves.
+- The paywall's 0/5/7 timeline became "Something new every day" with the
+  week's grid; the price, the reminder two days before and "Continue with the
+  free version" stay where they were.
+- Days now count 1–7 everywhere (the start day is day 1); before, the start
+  day showed as day 0 on Today.
+
+---
+
 ## 2026-10-03 — Hours are slid, not tapped (U2)
 
 - **Geoff chose U2** (canvas, page "Uren schuiven i.p.v. knoppen"): the

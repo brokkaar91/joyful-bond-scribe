@@ -10,16 +10,19 @@ import {
   PrimaryButton,
   SettingsScreen,
   TextButton,
+  UnlockGrid,
+  UnlockSheet,
   UsageAccessNotice,
   useNeedsUsageAccess,
 } from '@/components';
 import {
   CHALLENGE_DAYS,
   TRIAL_REMINDER_MS,
-  challengeDay,
   challengeResult,
   isChallengeOver,
+  shownDay,
   type ChallengeResult,
+  type ChallengeUnlock,
 } from '@/lib/challenge';
 import { challengeShareText } from '@/lib/feedback';
 import { formatDuration } from '@/lib/format';
@@ -47,6 +50,7 @@ export default function ChallengeScreen() {
   const entitlement = usePremium((s) => s.entitlement);
   const markResultSeen = usePremium((s) => s.markResultSeen);
   const [result, setResult] = useState<ChallengeResult | null>(null);
+  const [howTo, setHowTo] = useState<ChallengeUnlock | null>(null);
   const hasApps = useUsage((s) => s.apps.some((a) => a.selected));
   const needsUsageAccess = useNeedsUsageAccess();
 
@@ -89,7 +93,7 @@ export default function ChallengeScreen() {
   }
 
   const now = new Date();
-  const day = challengeDay(challenge, now);
+  const day = shownDay(challenge, now);
   const over = isChallengeOver(challenge, now);
   const back = result?.minutesBack ?? 0;
   const trialRunning = challenge.withTrial && !over && entitlement.kind === 'trial';
@@ -104,19 +108,17 @@ export default function ChallengeScreen() {
           : tr('Every day under your “before” counts. A day over is just a day, not a debt.')
       }
     >
-      <View accessible accessibilityLabel={tr('Day {day} of {total}', { day, total: CHALLENGE_DAYS })} style={styles.days}>
-        {Array.from({ length: CHALLENGE_DAYS }, (_, i) => i + 1).map((d) => (
-          <View
-            key={d}
-            style={[
-              styles.day,
-              { backgroundColor: d <= day ? c.accent : c.glass, borderColor: d <= day ? c.accent : c.glassBorder },
-            ]}
-          >
-            <Text style={[t.caption, { fontWeight: '700', color: d <= day ? c.textOnAccent : c.textSecondary }]}>{d}</Text>
-          </View>
-        ))}
-      </View>
+      {!over ? (
+        <>
+          <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
+            {entitled
+              ? tr('Everything is on. Each day puts one feature forward: tap it to see how it works.')
+              : tr('Each day puts one Premium feature forward: tap it to see how it works.')}
+          </Text>
+          <UnlockGrid day={day} onPick={setHowTo} />
+          <UnlockSheet unlock={howTo} onClose={() => setHowTo(null)} />
+        </>
+      ) : null}
 
       <GlassCard style={[styles.card, { borderColor: c.accentBorder }]}>
         <Text style={[t.label, { color: c.textSecondary }]}>{over ? tr('Won back this week') : tr('Won back so far')}</Text>
@@ -190,8 +192,6 @@ export default function ChallengeScreen() {
 }
 
 const styles = StyleSheet.create({
-  days: { flexDirection: 'row', gap: space.sm, justifyContent: 'space-between' },
-  day: { flex: 1, aspectRatio: 1, maxWidth: 44, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   card: { gap: space.sm, borderRadius: 24 },
   actions: { gap: space.sm },
 });

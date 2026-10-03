@@ -21,6 +21,7 @@ export { default as TodayDashboard } from './TodayDashboard';
 export { default as AppTimers } from './AppTimers';
 export { default as PremiumDiamond } from './PremiumDiamond';
 export { DurationSlider, HourRangeSlider } from './DurationSlider';
+export { ChallengeTodayCard, UnlockGrid, UnlockSheet, UNLOCKS } from './ChallengeUnlocks';
 export { default as AppPicker } from './AppPicker';
 export { default as BreathingShield } from './BreathingShield';
 export { default as StrictShield } from './StrictShield';

@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
+import { Icon, PrimaryButton, ScreenBackground, TextButton, UnlockGrid, type IconName } from '@/components';
 import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
@@ -192,9 +192,11 @@ export default function Paywall() {
 
         {trial ? (
           <View style={styles.steps}>
-            <Step n="0" on title={tr('Today: everything unlocked')} text={tr('Strict mode, Feed filter, websites')} />
-            <Step n="5" title={tr('Day 5: we remind you')} text={tr('Two days before you pay anything')} />
-            <Step n="7" title={tr('Day 7: your result')} text={tr('Then {price} a year, or stay free', { price: plan?.price ?? '' })} />
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Something new every day')}</Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
+              {tr('Everything is on from the start. Each day we put one feature forward with a short how-to, and day 7 brings your report.')}
+            </Text>
+            <UnlockGrid day={1} />
           </View>
         ) : (
           <View style={styles.steps}>
@@ -257,20 +259,6 @@ export default function Paywall() {
     </ScreenBackground>
   );
 
-  function Step({ n, title, text, on }: { n: string; title: string; text: string; on?: boolean }) {
-    return (
-      <View style={styles.step}>
-        <View style={[styles.dot, on ? { backgroundColor: c.accent } : { backgroundColor: c.glass, borderColor: c.glassBorder, borderWidth: 1 }]}>
-          <Text style={[t.caption, { fontWeight: '700', color: on ? c.textOnAccent : c.textPrimary }]}>{n}</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>{title}</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>{text}</Text>
-        </View>
-      </View>
-    );
-  }
-
   function PlanRow({ plan: p, selected, onPress }: { plan: Plan; selected: boolean; onPress: () => void }) {
     const name = {
       yearly: tr('Yearly'),
@@ -327,7 +315,6 @@ const styles = StyleSheet.create({
   head: { gap: space.sm },
   steps: { gap: space.md },
   step: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  dot: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   included: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   plans: { gap: space.sm },
   plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1.5 },

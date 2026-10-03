@@ -12,6 +12,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  ChallengeTodayCard,
   DurationSlider,
   GlassCard,
   Icon,
@@ -47,7 +48,7 @@ import {
 } from '@/lib/deepPause';
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, formatDuration } from '@/lib/format';
-import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
+import { isChallengeOver } from '@/lib/challenge';
 import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
@@ -513,24 +514,7 @@ export default function Today() {
         </GlassCard>
 
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push('/challenge')}
-            style={({ pressed }) => [
-              styles.challenge,
-              { backgroundColor: c.accentTint, borderColor: c.accentBorder, opacity: pressed ? 0.85 : 1 },
-            ]}
-          >
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.label, { color: c.accent }]}>{tr('7-day challenge')}</Text>
-              <Text style={[t.heading, { color: c.textPrimary }]}>
-                {isChallengeOver(challenge, now)
-                  ? tr('Your result is ready')
-                  : tr('Day {day} of {total}', { day: challengeDay(challenge, now), total: CHALLENGE_DAYS })}
-              </Text>
-            </View>
-            <Icon name="chev" size={18} color={c.textSecondary} />
-          </Pressable>
+          <ChallengeTodayCard challenge={challenge} now={now} />
         ) : null}
 
         <View style={styles.section}>
@@ -768,7 +752,6 @@ const styles = StyleSheet.create({
   stats: { flex: 1, gap: 14 },
   focus: { gap: space.md },
   freeNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  challenge: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 20, borderWidth: 1 },
   row: { flexDirection: 'row', gap: space.sm },
   ghostBtn: {
     minHeight: 52,

@@ -155,6 +155,25 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
 export type DiamondState = { kind: 'try' } | { kind: 'challenge'; day: number } | { kind: 'premium' };
 
 export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
-  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: Math.max(1, challengeDay(challenge, now)) };
+  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: shownDay(challenge, now) };
   return entitled ? { kind: 'premium' } : { kind: 'try' };
+}
+
+/**
+ * C3 (Geoff, 2026-10-03): seven days, seven unlocks. Everything is on from the
+ * start; each day the challenge puts one Premium feature forward, with a short
+ * how-to, and day 7 is the report.
+ */
+export type ChallengeUnlock = 'strict' | 'feed' | 'websites' | 'apps' | 'schedules' | 'focus';
+export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = ['strict', 'feed', 'websites', 'apps', 'schedules', 'focus'];
+
+/** The day shown to people: 1 on the day it starts, 7 on the last. */
+export function shownDay(c: Challenge, now: Date): number {
+  return Math.min(CHALLENGE_DAYS, challengeDay(c, now) + 1);
+}
+
+/** What a day of the challenge puts forward: a feature on days 1–6, the report on day 7. */
+export function unlockForDay(day: number): ChallengeUnlock | 'report' {
+  if (day >= CHALLENGE_DAYS) return 'report';
+  return CHALLENGE_UNLOCKS[Math.max(1, day) - 1]!;
 }
