@@ -47,7 +47,9 @@ async function readForm(request) {
     const body = await request.json().catch(() => ({}));
     return (name) => clean(body?.[name]);
   }
-  const form = await request.formData();
+  // A post without a form body (no or a wrong content type) reads as an empty
+  // form, so it gets "invalid email" instead of a server error.
+  const form = await request.formData().catch(() => new FormData());
   return (name) => clean(form.get(name));
 }
 

@@ -7,7 +7,8 @@ import { isCode, playLink } from '../server/invites.js';
  * The Cloudflare Worker for getscreenlimit.com (the "joyful-bond-scribe"
  * Worker, built from main by Workers Builds). The site itself is static and
  * served from dist/ by the assets binding; only the /api endpoints run code
- * here, plus /i/<code>, the app's invite links. They share their handlers
+ * here, plus /i/<code>, the app's invite links, and the Dutch pages (for their
+ * own "not found" page). They share their handlers
  * with functions/api/*, so the behaviour and the tests are the same wherever
  * the site is hosted.
  */
@@ -33,6 +34,21 @@ function plain(status, text, extra = {}) {
 }
 
 /**
+ * A page from dist/. A Dutch address that does not exist gets the Dutch "not
+ * found" page; the assets binding alone would always serve the English one.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {Record<string, any>} env
+ */
+async function page(request, url, env) {
+  const response = await env.ASSETS.fetch(request);
+  if (response.status !== 404 || !url.pathname.startsWith('/nl/')) return response;
+  const nl = await env.ASSETS.fetch(new Request(new URL('/nl/404/', url), { headers: request.headers }));
+  if (!nl.ok) return response;
+  return new Response(nl.body, { status: 404, headers: nl.headers });
+}
+
+/**
  * @param {Request} request
  * @param {Record<string, any>} env
  */
@@ -41,11 +57,12 @@ export async function route(request, env) {
   // An invite link from the app: straight to Google Play, carrying the code.
   const invite = /^\/i\/([^/]+)\/?$/.exec(url.pathname);
   if (invite) {
+    // Not a code we made: the homepage, with its waitlist, rather than an error.
     if (!isCode(invite[1])) return env.ASSETS.fetch(new Request(new URL('/', url), request));
     return new Response(null, { status: 302, headers: { location: playLink(invite[1]), 'cache-control': 'no-store' } });
   }
   const handler = ROUTES[url.pathname];
-  if (!handler) return env.ASSETS.fetch(request);
+  if (!handler) return page(request, url, env);
   if (request.method !== 'POST') return plain(405, 'Method Not Allowed', { allow: 'POST' });
 
   // Browsers always send Origin on a POST: refuse posts from other websites.
@@ -64,7 +81,13 @@ export async function route(request, env) {
     if (!success) return plain(429, 'Too Many Requests', { 'retry-after': '60' });
   }
 
-  const response = await handler(request, env);
+  let response;
+  try {
+    response = await handler(request, env);
+  } catch {
+    // Never an unhandled exception (Cloudflare's error page, or a stack trace).
+    return plain(500, 'Something went wrong');
+  }
   const headers = new Headers(response.headers);
   headers.set('x-content-type-options', 'nosniff');
   return new Response(response.body, { status: response.status, headers });

@@ -52,3 +52,38 @@ test('answers carry nosniff, and the optional limiter can say no', async () => {
   const limited = await route(post('/api/waitlist'), { ...env, LIMITER: { limit: async () => ({ success: false }) } });
   assert.equal(limited.status, 429);
 });
+
+test('a post without a form body is a bad email, not a server error', async () => {
+  const r = await route(
+    new Request('https://getscreenlimit.com/api/waitlist', { method: 'POST', headers: { origin: 'https://getscreenlimit.com', accept: 'application/json' } }),
+    env,
+  );
+  assert.ok(r.status < 500, String(r.status));
+});
+
+test('a handler that throws answers 500 without details', async () => {
+  const broken = new Request('https://getscreenlimit.com/api/waitlist', {
+    method: 'POST',
+    headers: { origin: 'https://getscreenlimit.com', 'content-type': 'application/json' },
+    body: '{}',
+  });
+  Object.defineProperty(broken, 'json', { value: () => { throw new Error('boom'); } });
+  const r = await route(broken, env);
+  assert.equal(r.status, 500);
+  assert.equal(await r.text(), 'Something went wrong');
+});
+
+test('a Dutch address that does not exist gets the Dutch not-found page', async () => {
+  const site = {
+    fetch: async (req) => {
+      const path = new URL(req.url).pathname;
+      if (path === '/nl/404/') return new Response('niet gevonden', { status: 200 });
+      return new Response('not found', { status: 404 });
+    },
+  };
+  const nl = await route(new Request('https://getscreenlimit.com/nl/bestaat-niet'), { ASSETS: site });
+  assert.equal(nl.status, 404);
+  assert.equal(await nl.text(), 'niet gevonden');
+  const en = await route(new Request('https://getscreenlimit.com/missing'), { ASSETS: site });
+  assert.equal(await en.text(), 'not found');
+});
