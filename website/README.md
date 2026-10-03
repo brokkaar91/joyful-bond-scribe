@@ -123,6 +123,23 @@ Zonder `REFERRAL_SECRET` werkt alles gewoon, alleen zonder uitnodigingslinks.
 gelijk aan 3 → exporteer. Maak in de Play Console per persoon een promotiecode voor een maand
 Premium (**Monetize → Promo codes**) en mail die.
 
+## Vrienden uitnodigen vanuit de app (3 · 5 · 10 vrienden)
+
+In de app staat **Instellingen → Vrienden uitnodigen**. 3 vrienden = een maand Premium, 5 = een
+jaar, 10 = levenslang. Een vriend telt pas na het instellen en 3 dagen gebruik. De server telt en
+zet Premium zelf aan via RevenueCat. Zo aanzetten:
+
+1. RevenueCat → **Project settings → API keys → + New secret API key**. Kies **v1**, geef hem een
+   naam (bijv. `website-invites`) en kopieer de sleutel (begint met `sk_`). Plak hem **nergens**
+   anders dan in stap 2, en nooit in een chat.
+2. Cloudflare → **Workers & Pages → joyful-bond-scribe → Settings → Variables and Secrets → Add**:
+   `REVENUECAT_SECRET` = die sleutel (kies **Encrypt / Secret**).
+3. `REFERRAL_SECRET` (hierboven) moet ook bestaan.
+4. In RevenueCat moet het entitlement `premium` heten (zoals in de app).
+
+Zonder deze twee geheimen toont de app geen uitnodigingskaart. De link is
+`getscreenlimit.com/i/<code>` en stuurt door naar Google Play.
+
 ## Het gratis 7-dagenplan
 
 `/plan/` (en `/nl/plan/`) is een aanmeldpagina voor een gratis plan van 7 dagen. De aanmelding

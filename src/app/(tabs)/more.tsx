@@ -8,6 +8,7 @@ import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
+import { INVITES_ENABLED } from '@/config/billing';
 import { formatMinutes } from '@/lib/format';
 import { AGE_RANGES } from '@/lib/years';
 import { requirePremium, usePremium } from '@/store/premium';
@@ -51,7 +52,12 @@ export default function More() {
   }[] = [
     {
       label: tr('Your plan'),
-      rows: [{ icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' }],
+      rows: [
+        { icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' },
+        ...(INVITES_ENABLED
+          ? [{ icon: 'gift' as IconName, title: tr('Invite friends'), value: tr('3 friends = a month of Premium'), href: '/invite' }]
+          : []),
+      ],
     },
     {
       label: tr('Pause'),

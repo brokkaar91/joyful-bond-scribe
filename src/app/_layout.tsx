@@ -17,6 +17,7 @@ import { openDb } from '@/db';
 import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
 import { fillEmptyChallenge } from '@/services/challenge';
+import { trackInvite } from '@/services/invites';
 import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
 import { doomscrollOnSwitch } from '@/services/doomscroll';
 import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
@@ -117,8 +118,11 @@ export default function RootLayout() {
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
+      void trackInvite().catch(() => undefined);
     });
     void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
+    // An invited friend counts after 3 days of use; each start is a day seen.
+    void trackInvite().catch(() => undefined);
 
     return () => {
       stopForegroundWatcher();
@@ -160,6 +164,7 @@ export default function RootLayout() {
             <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="challenge" />
+            <Stack.Screen name="invite" />
           </Stack>
         ) : (
           <View style={styles.boot} />

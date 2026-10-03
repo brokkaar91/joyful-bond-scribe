@@ -5,6 +5,33 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — Invite friends for Premium (L3)
+
+- **Geoff chose L3** (canvas, "Uitnodig-ladder R2 in 5 vormen"): three reward
+  cards. **3 friends = a month of Premium, 5 = a year, 10 = for life.**
+- **Friends never pay.** A friend counts once they installed from your link,
+  set ScreenLimit up and used it on 3 days. Opal does the same (an account is
+  enough); asking friends to pay would mean almost nobody reaches a reward.
+- **How:** the link is `getscreenlimit.com/i/<code>`, which sends the phone to
+  Google Play with the code; the app reads it back with the install referrer
+  (expo-application). The code is the inviter's anonymous RevenueCat id,
+  encrypted. The website's worker (`website/functions/api/invite.js`) counts on
+  the RevenueCat customers themselves (custom attributes, no database) and
+  grants Premium as a RevenueCat promotional entitlement. A friend's RevenueCat
+  customer must be at least 2 days old, so made-up ids don't count.
+- **Privacy:** this changes CLAUDE.md hard rule 1 a little, like the newsletter
+  did: the anonymous RevenueCat id goes to our own server when someone opens
+  the invite screen, and once for an invited friend. No names, no screen time,
+  no apps. Privacy page and Settings → About say so.
+- **Needs** `REFERRAL_SECRET` (already used by the waitlist) and a new
+  `REVENUECAT_SECRET` in Cloudflare (website/README.md). Without them the
+  server says "off" and the app shows no invite card. Build flag:
+  `INVITES_ENABLED` (src/config/billing.ts).
+- Not built: friends getting 30 days free instead of 7. That needs an extra
+  offer in Play Console first.
+
+---
+
 ## 2026-10-03 — The 7-day challenge: seven days, seven unlocks (C3/C3T)
 
 - **Geoff chose C3T** (canvas, page "7-dagenchallenge spectaculair"), "also a

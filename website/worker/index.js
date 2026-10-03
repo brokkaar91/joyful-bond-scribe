@@ -1,16 +1,21 @@
+import { handleInviteJoin, handleInviteStatus } from '../functions/api/invite.js';
 import { handleReferral } from '../functions/api/referral.js';
 import { handleWaitlist } from '../functions/api/waitlist.js';
+import { isCode, playLink } from '../server/invites.js';
 
 /**
  * The Cloudflare Worker for getscreenlimit.com (the "joyful-bond-scribe"
  * Worker, built from main by Workers Builds). The site itself is static and
- * served from dist/ by the assets binding; only the two form endpoints run
- * code here. They share their handlers with functions/api/*, so the
- * behaviour and the tests are the same wherever the site is hosted.
+ * served from dist/ by the assets binding; only the /api endpoints run code
+ * here, plus /i/<code>, the app's invite links. They share their handlers
+ * with functions/api/*, so the behaviour and the tests are the same wherever
+ * the site is hosted.
  */
 const ROUTES = {
   '/api/waitlist': handleWaitlist,
   '/api/referral': handleReferral,
+  '/api/invite/status': handleInviteStatus,
+  '/api/invite/join': handleInviteJoin,
 };
 
 /** Our own addresses; a form on any other site may not post here. */
@@ -33,6 +38,12 @@ function plain(status, text, extra = {}) {
  */
 export async function route(request, env) {
   const url = new URL(request.url);
+  // An invite link from the app: straight to Google Play, carrying the code.
+  const invite = /^\/i\/([^/]+)\/?$/.exec(url.pathname);
+  if (invite) {
+    if (!isCode(invite[1])) return env.ASSETS.fetch(new Request(new URL('/', url), request));
+    return new Response(null, { status: 302, headers: { location: playLink(invite[1]), 'cache-control': 'no-store' } });
+  }
   const handler = ROUTES[url.pathname];
   if (!handler) return env.ASSETS.fetch(request);
   if (request.method !== 'POST') return plain(405, 'Method Not Allowed', { allow: 'POST' });

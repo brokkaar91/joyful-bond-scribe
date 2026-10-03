@@ -12,6 +12,13 @@ import { language } from '@/i18n';
 /** Build-time switch (CLAUDE.md rule 9). Off = no paywall and everything unlocked. */
 export const BILLING_ENABLED = true;
 
+/**
+ * Invite friends for Premium (docs/DECISIONS.md, 2026-10-03). Needs billing,
+ * and on the website REFERRAL_SECRET and REVENUECAT_SECRET; without those the
+ * server answers "off" and the app shows no invite screen.
+ */
+export const INVITES_ENABLED = BILLING_ENABLED;
+
 /** Public RevenueCat SDK key for Android, set in EAS as an environment variable. */
 export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
 

@@ -16,6 +16,7 @@ import {
   DurationSlider,
   GlassCard,
   Icon,
+  InviteTodayCard,
   LogoLockup,
   PrimaryButton,
   ProgressRing,
@@ -516,6 +517,7 @@ export default function Today() {
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
           <ChallengeTodayCard challenge={challenge} now={now} />
         ) : null}
+        <InviteTodayCard />
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>
