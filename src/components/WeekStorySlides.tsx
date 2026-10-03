@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
@@ -6,6 +6,7 @@ import { formatClock, weekdayName } from '@/lib/format';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { LAB_ARM_META } from '@/lib/lab';
 import { dayInitials } from '@/lib/week';
+import { DOWNLOAD_LINK } from '@/config/contact';
 import { SPENT_ON, keyStart, type SpentOn, type StoryScreenId, type WeekStory } from '@/lib/weekStory';
 import { formatYears } from '@/lib/years';
 import { useAppIcons } from '@/store/icons';
@@ -14,7 +15,7 @@ import { tr, trCount } from '@/i18n';
 
 import { appName } from '@/lib/appName';
 import Icon, { type IconName } from './Icon';
-import Logo from './Logo';
+import Logo, { LIMIT_PURPLE } from './Logo';
 import { ProgressRing } from './Primitives';
 
 /**
@@ -24,6 +25,10 @@ import { ProgressRing } from './Primitives';
  */
 
 export type SlideMode = 'story' | 'share';
+
+/** True inside a shared image: everything a little smaller, so the fixed 9:16 card holds it with our name around it. */
+const Compact = createContext(false);
+const useCompact = () => useContext(Compact);
 
 const MINT = '#34D399';
 const MINT_TEXT = '#6EE7B7';
@@ -76,7 +81,7 @@ function Kicker({ text, color }: { text: string; color: string }) {
 function Title({ lead, accent, color }: { lead: string; accent?: string; color?: string }) {
   const { t } = useTheme();
   return (
-    <Text accessibilityRole="header" style={[t.display, styles.title]}>
+    <Text accessibilityRole="header" style={[t.display, styles.title, useCompact() && { fontSize: 27, lineHeight: 32 }]}>
       {lead}
       {accent ? (
         <>
@@ -90,11 +95,13 @@ function Title({ lead, accent, color }: { lead: string; accent?: string; color?:
 
 function Sub({ text }: { text: string }) {
   const { t } = useTheme();
-  return <Text style={[t.body, styles.sub]}>{text}</Text>;
+  const compact = useCompact();
+  return <Text style={[t.body, styles.sub, compact && { fontSize: 13, lineHeight: 18 }]}>{text}</Text>;
 }
 
 function Card({ children, accent }: { children: React.ReactNode; accent?: string }) {
-  return <View style={[styles.card, accent ? { borderColor: accent } : null]}>{children}</View>;
+  const compact = useCompact();
+  return <View style={[styles.card, compact && { padding: 12, gap: 8 }, accent ? { borderColor: accent } : null]}>{children}</View>;
 }
 
 function Stat({ big, small, color = WHITE }: { big: string; small: string; color?: string }) {
@@ -124,16 +131,17 @@ function Legend({ items }: { items: [string, string][] }) {
 /** Two columns: before and now (or with and without), to scale. */
 function TwoBars({ left, right }: { left: { value: number; label: string; caption: string }; right: { value: number; label: string; caption: string } }) {
   const { t } = useTheme();
+  const compact = useCompact();
   const max = Math.max(left.value, right.value, 1);
   const col = (x: typeof left, good: boolean) => (
     <View style={styles.twoCol}>
       <Text style={[t.display, { fontSize: 22, color: good ? MINT_TEXT : SOFT }]}>{x.label}</Text>
-      <View style={[styles.twoBar, { height: Math.max(8, (x.value / max) * 150), backgroundColor: good ? MINT : 'rgba(255,255,255,0.14)' }]} />
+      <View style={[styles.twoBar, { height: Math.max(8, (x.value / max) * (compact ? 100 : 150)), backgroundColor: good ? MINT : 'rgba(255,255,255,0.14)' }]} />
       <Text style={[t.caption, { color: MUTED }]}>{x.caption}</Text>
     </View>
   );
   return (
-    <View style={styles.two}>
+    <View style={[styles.two, compact && { minHeight: 140 }]}>
       {col(left, false)}
       {col(right, true)}
     </View>
@@ -141,12 +149,13 @@ function TwoBars({ left, right }: { left: { value: number; label: string; captio
 }
 
 /** This week's days against last week's (grey), the best day mint, the hardest amber. */
-function DayBars({ story }: { story: WeekStory }) {
+function DayBars({ story, height }: { story: WeekStory; height?: number }) {
   const { t } = useTheme();
+  const compact = useCompact();
   const max = Math.max(1, ...story.days.map((d) => Math.max(d.total, d.previous)));
   const initials = dayInitials(story.days.map((d) => d.key));
   return (
-    <View style={styles.dayBars}>
+    <View style={[styles.dayBars, compact && { height: 100 }, height !== undefined && { height }]}>
       {story.days.map((d, i) => (
         <View key={d.key} style={styles.dayCol}>
           <View style={styles.dayTrack}>
@@ -171,6 +180,7 @@ function DayBars({ story }: { story: WeekStory }) {
 /** Seven rows, 06:00–24:00, the colour growing with the minutes. */
 function Heat({ story }: { story: WeekStory }) {
   const { t } = useTheme();
+  const compact = useCompact();
   const hours = Array.from({ length: 18 }, (_, i) => i + 6);
   const max = Math.max(1, ...story.heat.flat());
   const initials = dayInitials(story.days.map((d) => d.key));
@@ -188,7 +198,7 @@ function Heat({ story }: { story: WeekStory }) {
         <View key={d} style={styles.heatRow}>
           <Text style={[t.caption, styles.heatDay]}>{initials[d]}</Text>
           {hours.map((h) => (
-            <View key={h} style={[styles.heatCell, { backgroundColor: color(row[h] ?? 0) }]} />
+            <View key={h} style={[styles.heatCell, compact && { height: 14 }, { backgroundColor: color(row[h] ?? 0) }]} />
           ))}
         </View>
       ))}
@@ -283,7 +293,15 @@ export function spentList(list: SpentOn[]): string {
 
 // ------------------------------------------------------------------ the screens
 
-export function SlideBody({
+export function SlideBody(props: { id: StoryScreenId; story: WeekStory; mode: SlideMode; onToggleSpent?: (s: SpentOn) => void }) {
+  return (
+    <Compact.Provider value={props.mode === 'share'}>
+      <SlideContent {...props} />
+    </Compact.Provider>
+  );
+}
+
+function SlideContent({
   id,
   story,
   mode,
@@ -303,7 +321,7 @@ export function SlideBody({
       return story.wonBack > 0 ? (
         <>
           <Kicker text={tr('THIS WEEK YOU WON BACK')} color={MINT_TEXT} />
-          <Text style={[t.display, styles.hero, { color: MINT_TEXT }]}>{formatDuration(story.wonBack)}</Text>
+          <Text style={[t.display, styles.hero, share && styles.heroCompact, { color: MINT_TEXT }]}>{formatDuration(story.wonBack)}</Text>
           <Sub text={tr('Compared with your days before ScreenLimit, in the apps you chose.')} />
           <TwoBars
             left={{ value: story.before, label: formatDuration(story.before), caption: tr('a day, before') }}
@@ -313,7 +331,7 @@ export function SlideBody({
       ) : (
         <>
           <Kicker text={tr('THIS WEEK')} color={MINT_TEXT} />
-          <Text style={[t.display, styles.hero]}>{formatDuration(story.avg)}</Text>
+          <Text style={[t.display, styles.hero, share && styles.heroCompact]}>{formatDuration(story.avg)}</Text>
           <Sub
             text={
               story.previousAvg > story.avg
@@ -377,7 +395,7 @@ export function SlideBody({
           <Title lead={trCount(r.average, '{n} time', '{n} times')} accent={tr('a day.')} color="#7DD3FC" />
           {r.gapMin !== null ? <Sub text={tr('Usually you were back after {n} minutes.', { n: r.gapMin })} /> : null}
           <Card>
-            <View style={styles.dayBars}>
+            <View style={[styles.dayBars, share && { height: 100 }]}>
               {r.perDay.map((n, i) => (
                 <View key={i} style={styles.dayCol}>
                   <View style={styles.dayTrack}>
@@ -585,6 +603,14 @@ export function SlideBody({
 
 /** The one-image summary of the whole week, for "Share this whole report". */
 export function SummaryBody({ story }: { story: WeekStory }) {
+  return (
+    <Compact.Provider value>
+      <SummaryContent story={story} />
+    </Compact.Provider>
+  );
+}
+
+function SummaryContent({ story }: { story: WeekStory }) {
   const { t } = useTheme();
   const tiles: { big: string; small: string; color?: string }[] = [];
   if (story.onTrack !== null) tiles.push({ big: tr('{n}/7', { n: story.onTrack }), small: tr('days on track'), color: MINT_TEXT });
@@ -604,13 +630,14 @@ export function SummaryBody({ story }: { story: WeekStory }) {
         <Title lead={tr('My week:')} accent={tr('{n} a day.', { n: formatDuration(story.avg) })} />
       )}
       <Card>
-        <DayBars story={story} />
+        <DayBars story={story} height={72} />
       </Card>
       <View style={styles.tiles}>
+        {/* Six compact tiles: with the logo above and the download button below, more do not fit a story image. */}
         {tiles.slice(0, 6).map((x) => (
-          <View key={x.small} style={styles.tile}>
+          <View key={x.small} style={[styles.tile, styles.tileCompact]}>
             <Text style={[t.display, { fontSize: 22, lineHeight: 26, color: x.color ?? WHITE }]}>{x.big}</Text>
-            <Text style={[t.caption, { fontSize: 11, color: SOFT }]}>{x.small}</Text>
+            <Text numberOfLines={1} style={[t.caption, { fontSize: 11, lineHeight: 15, color: SOFT }]}>{x.small}</Text>
           </View>
         ))}
       </View>
@@ -623,15 +650,41 @@ export function SummaryBody({ story }: { story: WeekStory }) {
   );
 }
 
-/** The bottom of every shared image: our name and where to find us. */
+/** The top of every shared image: our logo and name, big, and the week it is about. */
+export function ShareHeader({ range }: { range: string }) {
+  const { t } = useTheme();
+  return (
+    <View style={styles.shareHead}>
+      <Logo height={30} />
+      <View style={{ flex: 1 }}>
+        <Text style={[t.display, { fontSize: 22, lineHeight: 26, color: WHITE }]}>
+          Screen<Text style={{ color: LIMIT_PURPLE }}>Limit</Text>
+        </Text>
+        <Text style={[t.caption, { color: SOFT }]}>{range}</Text>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * The bottom of every shared image: the line we stand for, and a download
+ * button with the address under it (Google Play once linked, DOWNLOAD_LINK).
+ */
 export function ShareFooter() {
   const { t } = useTheme();
   return (
     <View style={styles.footer}>
-      <Logo height={24} />
-      <Text style={[t.display, { fontSize: 15, color: WHITE }]}>ScreenLimit</Text>
-      <View style={{ flex: 1 }} />
-      <Text style={[t.caption, { color: SOFT }]}>getscreenlimit.com</Text>
+      <View style={{ flex: 1 }}>
+        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: WHITE }]}>{tr('Use your phone.')}</Text>
+        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: LIMIT_PURPLE }]}>{tr('Don’t let it use you.')}</Text>
+      </View>
+      <View style={{ alignItems: 'center', gap: 4 }}>
+        <View style={styles.download}>
+          <Icon name="download" size={16} color="#06231A" strokeWidth={2.4} />
+          <Text style={[t.button, { fontSize: 13, color: '#06231A' }]}>{tr('Download the app')}</Text>
+        </View>
+        <Text style={[t.caption, { fontSize: 11, color: SOFT }]}>{DOWNLOAD_LINK.replace(/^https?:\/\//, '')}</Text>
+      </View>
     </View>
   );
 }
@@ -639,6 +692,7 @@ export function ShareFooter() {
 const styles = StyleSheet.create({
   title: { fontSize: 34, lineHeight: 40, color: WHITE },
   hero: { fontSize: 76, lineHeight: 82, color: WHITE },
+  heroCompact: { fontSize: 60, lineHeight: 66 },
   sub: { fontSize: 16, lineHeight: 22, color: SOFT },
   card: { gap: 10, padding: space.base, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.06)' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
@@ -668,5 +722,8 @@ const styles = StyleSheet.create({
   chipOn: { borderColor: MINT_TEXT, backgroundColor: 'rgba(52,211,153,0.18)' },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   tile: { width: '48%', flexGrow: 1, padding: space.md, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', backgroundColor: 'rgba(255,255,255,0.06)' },
-  footer: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  tileCompact: { paddingVertical: space.sm },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.md, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.14)' },
+  shareHead: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingBottom: space.sm },
+  download: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14, backgroundColor: MINT },
 });

@@ -6,7 +6,7 @@ import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 
 import { Icon, PrimaryButton, TextButton, useNeedsUsageAccess, UsageAccessNotice } from '@/components';
-import { ShareFooter, SlideBackground, SlideBody, SummaryBody, spentList } from '@/components/WeekStorySlides';
+import { ShareFooter, ShareHeader, SlideBackground, SlideBody, SummaryBody, spentList } from '@/components/WeekStorySlides';
 import { PREMIUM_PREVIEW } from '@/config/billing';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { shareUrl } from '@/lib/feedback';
@@ -280,6 +280,7 @@ function ShareCard({ story, target }: { story: WeekStory; target: Target }) {
     <View style={styles.card}>
       <SlideBackground id={target.kind === 'summary' ? 'summary' : target.id} />
       <View style={styles.cardInner}>
+        <ShareHeader range={formatWeekRange(new Date(keyStart(story.range.first)))} />
         {target.kind === 'summary' ? <SummaryBody story={story} /> : <SlideBody id={target.id} story={story} mode="share" />}
         <View style={{ flex: 1 }} />
         <ShareFooter />
@@ -339,7 +340,7 @@ const styles = StyleSheet.create({
   hint: { textAlign: 'center', fontSize: 11, color: 'rgba(243,246,255,0.55)' },
   offscreen: { position: 'absolute', left: -CARD_W * 4, top: 0 },
   card: { width: CARD_W, height: CARD_H, overflow: 'hidden', borderRadius: 0 },
-  cardInner: { flex: 1, padding: 24, gap: 14 },
+  cardInner: { flex: 1, padding: 22, gap: 11 },
   scrim: { flex: 1, backgroundColor: 'rgba(3,5,10,0.6)' },
   sheet: {
     gap: space.md,
