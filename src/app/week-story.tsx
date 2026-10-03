@@ -8,6 +8,7 @@ import { captureRef } from 'react-native-view-shot';
 import { Icon, PrimaryButton, TextButton, useNeedsUsageAccess, UsageAccessNotice } from '@/components';
 import { ShareFooter, ShareHeader, SlideBackground, SlideBody, SummaryBody, spentList } from '@/components/WeekStorySlides';
 import { PREMIUM_PREVIEW } from '@/config/billing';
+import { APP_DOWNLOAD_URL } from '@/config/contact';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { shareUrl } from '@/lib/feedback';
 import { formatWeekRange } from '@/lib/week';
@@ -309,7 +310,8 @@ function summaryText(story: WeekStory): string {
   const lines = [
     story.wonBack > 0 ? tr('I won back {time} this week with ScreenLimit.', { time: formatDuration(story.wonBack) }) : tr('My week with ScreenLimit: {n} a day.', { n: formatDuration(story.avg) }),
     story.spentOn.length > 0 ? tr('Spent on {list}.', { list: spentList(story.spentOn) }) : null,
-    shareUrl(),
+    // The Play listing once it is linked (src/config/contact.ts), the website until then.
+    APP_DOWNLOAD_URL || shareUrl(),
   ];
   return lines.filter(Boolean).join('\n');
 }

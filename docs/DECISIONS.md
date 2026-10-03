@@ -5,6 +5,22 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — Shared week images: our name and the official Play badge
+
+Geoff: "Maak de deelkaarten wel met logo en naam", then "download de app met
+een playstore official download bottom", seen only on the shared image.
+
+- Every shared image opens with the shield, "ScreenLimit" and the week, and
+  ends with the tagline and Google's official "Get it on Google Play" badge
+  ("Ontdek het op Google Play" in Dutch), with getscreenlimit.com under it.
+  The story inside the app shows neither: it is only on what gets shared.
+- The badge is the official artwork, unchanged, as vectors
+  (`src/components/GooglePlayBadge.tsx`), with a quarter of its height clear
+  around it, per Google's badge guidelines. A shared image cannot be tapped,
+  so the badge tells people where to look; the text sent along with a share
+  links to the Play listing once `APP_DOWNLOAD_URL` in
+  `src/config/contact.ts` is filled in (the website until then).
+
 ## 2026-10-03 — The weekly story: 10 screens, shareable (WS1–WS10)
 
 - **Geoff chose** the story form (W1) with the 10 most valuable, shareable

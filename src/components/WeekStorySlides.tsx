@@ -6,7 +6,7 @@ import { formatClock, weekdayName } from '@/lib/format';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { LAB_ARM_META } from '@/lib/lab';
 import { dayInitials } from '@/lib/week';
-import { DOWNLOAD_LINK } from '@/config/contact';
+import { WEBSITE } from '@/config/contact';
 import { SPENT_ON, keyStart, type SpentOn, type StoryScreenId, type WeekStory } from '@/lib/weekStory';
 import { formatYears } from '@/lib/years';
 import { useAppIcons } from '@/store/icons';
@@ -15,6 +15,7 @@ import { tr, trCount } from '@/i18n';
 
 import { appName } from '@/lib/appName';
 import Icon, { type IconName } from './Icon';
+import GooglePlayBadge from './GooglePlayBadge';
 import Logo, { LIMIT_PURPLE } from './Logo';
 import { ProgressRing } from './Primitives';
 
@@ -667,8 +668,9 @@ export function ShareHeader({ range }: { range: string }) {
 }
 
 /**
- * The bottom of every shared image: the line we stand for, and a download
- * button with the address under it (Google Play once linked, DOWNLOAD_LINK).
+ * The bottom of every shared image: the line we stand for, and Google's
+ * official Play badge with our address under it. Only on the shared image,
+ * never in the story itself.
  */
 export function ShareFooter() {
   const { t } = useTheme();
@@ -678,16 +680,16 @@ export function ShareFooter() {
         <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: WHITE }]}>{tr('Use your phone.')}</Text>
         <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: LIMIT_PURPLE }]}>{tr('Don’t let it use you.')}</Text>
       </View>
-      <View style={{ alignItems: 'center', gap: 4 }}>
-        <View style={styles.download}>
-          <Icon name="download" size={16} color="#06231A" strokeWidth={2.4} />
-          <Text style={[t.button, { fontSize: 13, color: '#06231A' }]}>{tr('Download the app')}</Text>
-        </View>
-        <Text style={[t.caption, { fontSize: 11, color: SOFT }]}>{DOWNLOAD_LINK.replace(/^https?:\/\//, '')}</Text>
+      {/* Clear space of a quarter of the badge height on every side (Google's badge guidelines). */}
+      <View style={{ alignItems: 'center', gap: BADGE_HEIGHT / 4, paddingLeft: BADGE_HEIGHT / 4 }}>
+        <GooglePlayBadge height={BADGE_HEIGHT} />
+        <Text style={[t.caption, { fontSize: 11, lineHeight: 13, color: SOFT }]}>{WEBSITE.replace(/^https?:\/\//, '')}</Text>
       </View>
     </View>
   );
 }
+
+const BADGE_HEIGHT = 40;
 
 const styles = StyleSheet.create({
   title: { fontSize: 34, lineHeight: 40, color: WHITE },
@@ -725,5 +727,4 @@ const styles = StyleSheet.create({
   tileCompact: { paddingVertical: space.sm },
   footer: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingTop: space.md, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.14)' },
   shareHead: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingBottom: space.sm },
-  download: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14, backgroundColor: MINT },
 });
