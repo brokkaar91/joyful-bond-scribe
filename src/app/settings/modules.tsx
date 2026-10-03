@@ -101,7 +101,7 @@ export default function Modules() {
           onChange={(v) => void settings.setFirmness('scroll', v)}
         />
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('AI control')}</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Think first')}</Text>
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,

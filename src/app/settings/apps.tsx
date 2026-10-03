@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppPicker, Chip, SettingsScreen, useNeedsUsageAccess } from '@/components';
+import { AppPicker, Chip, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
 import type { PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
 import { perPackageDaily } from '@/lib/usage';
@@ -14,7 +14,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /** ScreenLimit itself never appears in its own list. */
@@ -29,6 +29,8 @@ export default function AppsSettings() {
   const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
   const paused = activeApps(usage.apps, entitled, before ?? {});
   const left = appsLeft(usage.apps, entitled);
+  const thinkFirstOn = useSettings((s) => s.isModuleOn('ai'));
+  const setModule = useSettings((s) => s.setModule);
 
   // Toggles save as they are tapped, so leaving by Back must update the
   // detector too, not only the Done button.
@@ -94,6 +96,23 @@ export default function AppsSettings() {
         router.back();
       }}
     >
+      <GlassCard style={styles.think}>
+        <Icon name="bulb" size={22} color="#D8B4FE" />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Think first')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            {thinkFirstOn
+              ? tr('A short question before AI apps open.')
+              : tr('Off: AI apps open without a question.')}
+          </Text>
+        </View>
+        <Toggle
+          value={thinkFirstOn}
+          label={tr('Think first before AI apps')}
+          onChange={(v) => void setModule('ai', v).then(() => syncNativeWatchLists())}
+        />
+      </GlassCard>
+
       {!entitled ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {left > 0
@@ -126,3 +145,7 @@ export default function AppsSettings() {
   );
 }
 
+
+const styles = StyleSheet.create({
+  think: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+});

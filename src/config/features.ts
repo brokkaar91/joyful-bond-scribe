@@ -78,7 +78,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   ai: {
-    get title() { return tr('AI control'); },
+    get title() { return tr('Think first'); },
     get description() { return tr('Think first before AI apps open'); },
     premium: false,
   },

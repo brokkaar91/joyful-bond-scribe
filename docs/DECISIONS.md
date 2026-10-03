@@ -5,6 +5,26 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — Think first can be switched off; Strict mode gets an emergency open
+
+- **Think first off switch.** Geoff: "Think first needs a turn-off button."
+  Settings → Your apps (also where the Think first tile on Today goes) now
+  starts with a Think first switch. Off: AI apps open without a question. It
+  is the existing `ai` module, now called "Think first" everywhere (also in
+  Settings → Modules, where it was "AI control").
+- **Emergency open in Strict mode.** Geoff: "Strict mode needs an emergency
+  button." The block screen has "Emergency? Open it now" under the buttons. It
+  explains when it is meant for, then a 3-second hold opens the app right away
+  for 10 minutes, without the wait. 3 per rolling 7 days
+  (`EMERGENCY_PER_WEEK`, `src/lib/hardBlock.ts`); it does not make the next
+  wait longer. When all 3 are used it says on which day the next comes back,
+  and the wait still works. Shown in Strict mode's "Always" list and on the
+  website.
+- Built directly from Geoff's request without a canvas round, because both
+  use existing parts (switch card, hold button) on existing screens.
+
+---
+
 ## 2026-09-29 — A Premium diamond on Today (PD3)
 
 - **Geoff chose PD3** (canvas, page "Premium-diamant op Vandaag"): a diamond

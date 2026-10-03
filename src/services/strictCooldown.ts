@@ -1,5 +1,13 @@
 import { emergencyUnlocksToday, getSetting, recordEmergencyUnlock, setSetting } from '@/db/repositories';
-import { EARLY_OPEN_MIN, cooldownPhase, startCooldown, type Cooldown } from '@/lib/hardBlock';
+import {
+  EARLY_OPEN_MIN,
+  EMERGENCY_OPEN_MIN,
+  cooldownPhase,
+  emergenciesLeft,
+  recentEmergencies,
+  startCooldown,
+  type Cooldown,
+} from '@/lib/hardBlock';
 import { cancelNudge, scheduleCooldownDone } from '@/services/notifications';
 import { usePause } from '@/store/pause';
 
@@ -67,5 +75,28 @@ export async function openAfterCooldown(packageName: string, now = new Date()): 
   await recordEmergencyUnlock(now);
   const { [packageName]: _used, ...rest } = all;
   await save(rest);
+  return true;
+}
+
+const EMERGENCY_KEY = 'strictEmergencies';
+
+/** The emergency opens of the last 7 days (epoch ms). */
+export async function strictEmergencies(now = new Date()): Promise<number[]> {
+  return recentEmergencies(await getSetting<number[]>(EMERGENCY_KEY, []), now.getTime());
+}
+
+/**
+ * The emergency open: the app opens right away for EMERGENCY_OPEN_MIN
+ * minutes, a few times a week. A running wait for it ends. Returns false
+ * when none are left this week.
+ */
+export async function openInEmergency(packageName: string, now = new Date()): Promise<boolean> {
+  const used = await strictEmergencies(now);
+  if (emergenciesLeft(used, now.getTime()) === 0) return false;
+  // Saved first, like the early open: Android closing ScreenLimit must not
+  // cost the user an open they already used.
+  await setSetting(EMERGENCY_KEY, [...used, now.getTime()]);
+  await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));
+  await cancelStrictCooldown(packageName);
   return true;
 }

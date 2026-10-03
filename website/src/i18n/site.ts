@@ -133,7 +133,7 @@ const en = {
       ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then let it go, or continue for 5, 10 or 15 minutes.', 'Free', 1],
       ['Focus now', 'One tap and your apps rest for a while. You can stop early.', 'Free up to 25 min', 2],
       ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template and pick apps by category. They start on their own.', '1 free', 3],
-      ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.', 'Premium', 4],
+      ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency opens it right away, 3 times a week.', 'Premium', 4],
       ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
     ] as (readonly [string, string, string, number])[],
     shotBlocks: 'Your blocks in ScreenLimit: today at a glance, bedtime and deep work, and ready-made templates.',
@@ -227,7 +227,7 @@ const en = {
     items: [
       [
         'Can I still open my apps?',
-        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then you can open an app early: wait 15 minutes first (30, then 60 if you do it again that day), and it opens for 10 minutes.',
+        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then you can open an app early: wait 15 minutes first (30, then 60 if you do it again that day), and it opens for 10 minutes. For a real emergency it opens right away for 10 minutes, 3 times a week.',
       ],
       [
         'Why a wait, and not an unlock button?',
@@ -408,7 +408,7 @@ const nl: SiteText = {
       ['Pauze', 'Adem mee met het schild voordat de app opent, elke keer die dag iets langer. Laat hem dan gaan, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
       ['Focus', 'Eén tik en je apps rusten even. Je kunt eerder stoppen.', 'Gratis tot 25 min', 2],
       ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon en kies apps per categorie. Ze beginnen vanzelf.', '1 gratis', 3],
-      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.', 'Premium', 4],
+      ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg. Bij een echt noodgeval gaat hij meteen open, 3 keer per week.', 'Premium', 4],
       ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
     ],
     shotBlocks: "Je schema's in ScreenLimit: vandaag in één oogopslag, Bedtijd en Diep werk, en kant-en-klare sjablonen.",
@@ -502,7 +502,7 @@ const nl: SiteText = {
     items: [
       [
         'Kan ik mijn apps nog openen?',
-        'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan kun je een app eerder openen: eerst 15 minuten wachten (30, daarna 60 als je het die dag vaker doet), en dan gaat hij 10 minuten open.',
+        'Altijd. Een pauze stelt een vraag, hij verbiedt niets: ‘Toch openen’ is er altijd. Alleen de strikte modus is streng, en alleen als jij hem aanzet. Ook dan kun je een app eerder openen: eerst 15 minuten wachten (30, daarna 60 als je het die dag vaker doet), en dan gaat hij 10 minuten open. Bij een echt noodgeval gaat hij meteen 10 minuten open, 3 keer per week.',
       ],
       [
         'Waarom wachten, en geen ontgrendelknop?',

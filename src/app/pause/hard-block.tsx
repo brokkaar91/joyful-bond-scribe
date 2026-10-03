@@ -3,13 +3,28 @@ import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground, StrictShield, type IconName } from '@/components';
+import {
+  AppIcon,
+  GlassButton,
+  GlassCard,
+  HoldButton,
+  Icon,
+  PrimaryButton,
+  ScreenBackground,
+  StrictShield,
+  TextButton,
+  type IconName,
+} from '@/components';
 import { listHardBlockRules } from '@/db/repositories';
 import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
+  EMERGENCY_OPEN_MIN,
+  EMERGENCY_PER_WEEK,
   cooldownMinutes,
   cooldownPhase,
+  emergenciesLeft,
+  nextEmergencyAt,
   opensAgainAt,
   type Cooldown,
 } from '@/lib/hardBlock';
@@ -19,11 +34,13 @@ import {
   cancelStrictCooldown,
   leavePause,
   openAfterCooldown,
+  openInEmergency,
   startStrictCooldown,
   strictCooldownState,
+  strictEmergencies,
 } from '@/services/foregroundWatcher';
 import { space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { dateLocale, tr } from '@/i18n';
 
 /** "mm:ss" for the time left in a wait. */
 function mmss(ms: number): string {
@@ -44,7 +61,8 @@ function demoCooldown(demo: string | undefined, now: number): Cooldown | null {
  * out is a wait — 15 minutes, longer each time today — after which the app may
  * open for 10 minutes. An urge usually fades while you wait. It is always
  * possible, so no one is locked in, and we never use Device Admin or stop the
- * user uninstalling the app (CLAUDE.md rules 4 and 5).
+ * user uninstalling the app (CLAUDE.md rules 4 and 5). For a real need that
+ * cannot wait there is the emergency open: right away, a few times a week.
  */
 export default function HardBlockScreen() {
   const { c, t } = useTheme();
@@ -67,6 +85,8 @@ export default function HardBlockScreen() {
   const [cooldown, setCooldown] = useState<Cooldown | null>(() => demoCooldown(demo, Date.now()));
   const [earlyOpens, setEarlyOpens] = useState(0);
   const [asking, setAsking] = useState(demo === 'asking');
+  const [emergency, setEmergency] = useState(demo === 'emergency');
+  const [emergencies, setEmergencies] = useState<number[]>([]);
   const [opensAt, setOpensAt] = useState<Date | null>(
     params.until ? new Date(Number(params.until)) : demo ? new Date(Date.now() + 134 * 60_000) : null,
   );
@@ -75,9 +95,10 @@ export default function HardBlockScreen() {
   // screen: a hand-made link must not open anything.
   const reload = useCallback(async () => {
     if (demo || !pkg) return;
-    const state = await strictCooldownState(pkg);
+    const [state, used] = await Promise.all([strictCooldownState(pkg), strictEmergencies()]);
     setCooldown(state.cooldown);
     setEarlyOpens(state.earlyOpensToday);
+    setEmergencies(used);
     setLoaded(true);
   }, [demo, pkg]);
 
@@ -144,6 +165,18 @@ export default function HardBlockScreen() {
     if (await openAfterCooldown(pkg)) await leavePause('app');
     else await reload();
   }
+
+  async function openNow() {
+    if (demo) {
+      router.back();
+      return;
+    }
+    if (await openInEmergency(pkg)) await leavePause('app');
+    else await reload();
+  }
+
+  const emergencyLeft = emergenciesLeft(emergencies, now);
+  const emergencyBack = nextEmergencyAt(emergencies, now);
 
   const source =
     params.source === 'deep-pause'
@@ -261,9 +294,43 @@ export default function HardBlockScreen() {
           </GlassCard>
         ) : null}
 
+        {emergency ? (
+          <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+            <View style={styles.note}>
+              <Icon name="alert" size={22} color={c.amber} />
+              <Text accessibilityRole="header" style={[t.heading, { flex: 1, fontSize: 18, color: c.textPrimary }]}>
+                {tr('Emergency open')}
+              </Text>
+            </View>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+              {tr('For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.', {
+                label,
+                open: EMERGENCY_OPEN_MIN,
+              })}
+            </Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>
+              {emergencyLeft > 0
+                ? tr('{left} of {max} emergency opens left this week.', { left: emergencyLeft, max: EMERGENCY_PER_WEEK })
+                : tr('You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.', {
+                    max: EMERGENCY_PER_WEEK,
+                    day: new Date(emergencyBack ?? now).toLocaleDateString(dateLocale(), { weekday: 'long' }),
+                  })}
+            </Text>
+            {emergencyLeft > 0 ? (
+              <HoldButton
+                label={tr('Hold to open {label} now', { label })}
+                seconds={3}
+                disabled={!loaded || (!pkg && !demo)}
+                onConfirm={() => void openNow()}
+              />
+            ) : null}
+            <GlassButton label={tr('Never mind')} onPress={() => setEmergency(false)} />
+          </GlassCard>
+        ) : null}
+
         <View style={styles.spacer} />
 
-        {asking ? null : phase.kind === 'waiting' ? (
+        {asking || emergency ? null : phase.kind === 'waiting' ? (
           <>
             <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
             <GlassButton label={tr('Put it away')} onPress={() => void goHome()} />
@@ -283,6 +350,9 @@ export default function HardBlockScreen() {
             />
           </>
         )}
+        {!asking && !emergency && phase.kind !== 'ready' ? (
+          <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
+        ) : null}
       </ScrollView>
     </ScreenBackground>
   );

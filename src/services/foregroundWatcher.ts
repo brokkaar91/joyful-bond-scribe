@@ -495,7 +495,14 @@ export function allowFeedFor(packageName: string): void {
   feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
 }
 
-export { cancelStrictCooldown, openAfterCooldown, startStrictCooldown, strictCooldownState } from './strictCooldown';
+export {
+  cancelStrictCooldown,
+  openAfterCooldown,
+  openInEmergency,
+  startStrictCooldown,
+  strictCooldownState,
+  strictEmergencies,
+} from './strictCooldown';
 
 function latest(a: Date | null, b: number | undefined): Date | null {
   const bt = b ?? 0;

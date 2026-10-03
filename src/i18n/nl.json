@@ -508,7 +508,6 @@
  "{source}, {year} · tap to read the source": "{source}, {year} · tik om de bron te lezen",
  "ScreenLimit reports findings. It does not give medical or therapeutic advice, and none of this is a diagnosis.": "ScreenLimit geeft bevindingen weer. Het geeft geen medisch of therapeutisch advies, en niets hiervan is een diagnose.",
  "Scroll control": "Scrollcontrole",
- "AI control": "AI-controle",
  "What ScreenLimit does for you": "Wat ScreenLimit voor je doet",
  "Switch any part on or off. ScreenLimit only does what you want.": "Zet elk onderdeel aan of uit. ScreenLimit doet alleen wat jij wilt.",
  "Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open": "Zacht = korte pauze, makkelijk over te slaan · Midden = pauze + vraag · Strikt = langere pauze, vasthouden om te openen",
@@ -1158,5 +1157,16 @@
  "Your 7-day challenge, day {day}": "Je 7-dagenchallenge, dag {day}",
  "Your Premium subscription": "Je Premium-abonnement",
  "ScreenLimit Premium": "ScreenLimit Premium",
- "Start 7 days free": "Start 7 dagen gratis"
+ "Start 7 days free": "Start 7 dagen gratis",
+ "A short question before AI apps open.": "Een korte vraag voordat AI-apps opengaan.",
+ "Off: AI apps open without a question.": "Uit: AI-apps openen zonder vraag.",
+ "Think first before AI apps": "Think first voor AI-apps",
+ "Emergency open": "Noodopening",
+ "For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.": "Voor iets wat echt niet kan wachten: een ticket, een code, een bericht over iets dringends. {label} gaat meteen open voor {open} minuten, zonder wachten.",
+ "{left} of {max} emergency opens left this week.": "Nog {left} van de {max} noodopeningen deze week.",
+ "You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.": "Je hebt je {max} noodopeningen deze week gebruikt. De volgende komt terug op {day}. Wachten kan nog steeds.",
+ "Hold to open {label} now": "Houd vast om {label} nu te openen",
+ "Never mind": "Laat maar",
+ "Emergency? Open it now": "Noodgeval? Nu openen",
+ "A real emergency? Open the app right away for {open} minutes, {max} times a week.": "Echt een noodgeval? Open de app meteen voor {open} minuten, {max} keer per week."
 }
