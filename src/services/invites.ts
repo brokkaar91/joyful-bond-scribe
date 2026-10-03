@@ -25,6 +25,7 @@ const INVITED_BY = 'invitedBy';
 const REFERRER_READ = 'inviteReferrerRead';
 const ACTIVE_DAYS = 'inviteActiveDays';
 const COUNTED = 'inviteCounted';
+const TRIED_ON = 'inviteTriedOn';
 
 async function appUser(): Promise<string | null> {
   if (!INVITES_ENABLED || !billingAvailable()) return null;
@@ -91,8 +92,14 @@ export async function trackInvite(send: typeof fetch = fetch): Promise<void> {
   await setSetting(ACTIVE_DAYS, days);
   const counted = await getSetting<boolean>(COUNTED, false);
   if (!readyToCount({ invitedBy, counted, setUp: useSettings.getState().onboardingDone, activeDays: days })) return;
+  // At most one try a day: "too new" or an unreachable server is asked again
+  // tomorrow, not at every return to the app.
+  const today = dayKey(new Date());
+  if ((await getSetting<string | null>(TRIED_ON, null)) === today) return;
   const user = await appUser();
   if (!user) return;
-  const body = await post<{ ok?: boolean }>('/api/invite/join', { code: invitedBy, user }, send);
-  if (body?.ok) await setSetting(COUNTED, true);
+  await setSetting(TRIED_ON, today);
+  const body = await post<{ ok?: boolean; error?: string }>('/api/invite/join', { code: invitedBy, user }, send);
+  // Counted, or a code that can never count (not ours, or your own): done either way.
+  if (body?.ok || body?.error === 'invalid') await setSetting(COUNTED, true);
 }

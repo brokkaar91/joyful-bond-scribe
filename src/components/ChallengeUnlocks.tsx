@@ -202,24 +202,33 @@ export function ChallengeTodayCard({ challenge, now }: { challenge: Challenge; n
   const today = unlockForDay(day);
   const feature = today === 'report' ? null : today;
 
+  const openChallenge = () => router.push('/challenge');
+  const label = over ? tr('Your result is ready') : tr('7-day challenge, day {day} of {total}', { day, total: CHALLENGE_DAYS });
+
+  // Not one big button around "Try it": TalkBack reads a button as one item, so
+  // a button inside it could never be reached. The top (and the day bars) open
+  // the challenge; "Try it" is its own button.
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={over ? tr('Your result is ready') : tr('7-day challenge, day {day} of {total}', { day, total: CHALLENGE_DAYS })}
-        onPress={() => router.push('/challenge')}
-        style={({ pressed }) => [styles.card, { backgroundColor: c.glass, borderColor: c.accentBorder, opacity: pressed ? 0.9 : 1 }]}
-      >
-        <View style={styles.cardTop}>
-          <Text style={[t.label, { color: '#E9D5FF' }]}>
-            {over ? tr('7-day challenge') : tr('Challenge · day {day}', { day })}
-          </Text>
-          <Icon name="chev" size={16} color={c.textSecondary} />
-        </View>
+      <View style={[styles.card, { backgroundColor: c.glass, borderColor: c.accentBorder }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          onPress={openChallenge}
+          style={({ pressed }) => [styles.cardHead, { opacity: pressed ? 0.8 : 1 }]}
+        >
+          <View style={styles.cardTop}>
+            <Text style={[t.label, { color: '#E9D5FF' }]}>
+              {over ? tr('7-day challenge') : tr('Challenge · day {day}', { day })}
+            </Text>
+            <Icon name="chev" size={16} color={c.textSecondary} />
+          </View>
+          {over || !feature ? (
+            <Text style={[t.heading, { color: c.textPrimary }]}>{over ? tr('Your result is ready') : tr('Last day. Your report comes tomorrow.')}</Text>
+          ) : null}
+        </Pressable>
 
-        {over || !feature ? (
-          <Text style={[t.heading, { color: c.textPrimary }]}>{over ? tr('Your result is ready') : tr('Last day. Your report comes tomorrow.')}</Text>
-        ) : (
+        {!over && feature ? (
           <View style={[styles.unlock, { borderColor: '#A78BFA', backgroundColor: 'rgba(167,139,250,0.14)' }]}>
             <Icon name={UNLOCKS[feature].icon} size={20} color="#E9D5FF" />
             <View style={{ flex: 1, gap: 2 }}>
@@ -230,14 +239,15 @@ export function ChallengeTodayCard({ challenge, now }: { challenge: Challenge; n
               accessibilityRole="button"
               accessibilityLabel={tr('Try {feature}', { feature: UNLOCKS[feature].title() })}
               onPress={() => setOpen(feature)}
+              hitSlop={6}
               style={[styles.try, { backgroundColor: c.textPrimary }]}
             >
               <Text style={[t.button, { fontSize: 13, color: c.textOnAccent }]}>{tr('Try it')}</Text>
             </Pressable>
           </View>
-        )}
+        ) : null}
 
-        <View style={styles.bars} importantForAccessibility="no-hide-descendants">
+        <Pressable onPress={openChallenge} accessible={false} importantForAccessibility="no-hide-descendants" style={styles.bars}>
           {Array.from({ length: CHALLENGE_DAYS }, (_, i) => (
             <View
               key={i}
@@ -247,8 +257,8 @@ export function ChallengeTodayCard({ challenge, now }: { challenge: Challenge; n
               ]}
             />
           ))}
-        </View>
-      </Pressable>
+        </Pressable>
+      </View>
       <UnlockSheet unlock={open} onClose={() => setOpen(null)} />
     </>
   );
@@ -276,9 +286,10 @@ const styles = StyleSheet.create({
   tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   report: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderRadius: 18, borderWidth: 1.5, padding: space.md },
   card: { gap: space.md, borderRadius: 22, borderWidth: 1, padding: space.base },
+  cardHead: { gap: space.md, minHeight: 44, justifyContent: 'center' },
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   unlock: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: 16, borderWidth: 1 },
   try: { minHeight: 44, paddingHorizontal: space.md, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  bars: { flexDirection: 'row', gap: 4 },
+  bars: { flexDirection: 'row', gap: 4, paddingVertical: 8 },
   bar: { flex: 1, height: 6, borderRadius: 3 },
 });

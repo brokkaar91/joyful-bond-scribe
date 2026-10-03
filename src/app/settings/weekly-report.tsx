@@ -30,6 +30,7 @@ import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/re
 import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
 import * as systemUsage from '@/services/usage';
+import { requirePremium } from '@/store/premium';
 import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { language, tr, trCount } from '@/i18n';
@@ -87,7 +88,7 @@ export default function WeeklyReportScreen() {
               {trCount(report.daysWithData, 'Built from {n} day of data on this phone.', 'Built from {n} days of data on this phone.')}
             </Text>
           </GlassCard>
-          <PrimaryButton label={tr('Play your week')} onPress={() => router.push('/week-story')} />
+          <PrimaryButton label={tr('Play your week')} onPress={() => requirePremium('report') && router.push('/week-story')} />
 
           {report.sections.map((section, i) => (
             <GlassCard key={section.id} style={styles.card}>

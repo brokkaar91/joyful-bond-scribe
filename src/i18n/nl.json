@@ -1354,5 +1354,7 @@
  "Your “time back” goal: met {n} weeks in a row.": "Je doel voor tijd terug: {n} weken op rij gehaald.",
  "{n} week": "{n} week",
  "{n} weeks": "{n} weken",
- "{time} back this week.": "Deze week {time} terug."
+ "{time} back this week.": "Deze week {time} terug.",
+ "Your week could not be read just now.": "Je week kon nu niet gelezen worden.",
+ "Try again": "Probeer opnieuw"
 }

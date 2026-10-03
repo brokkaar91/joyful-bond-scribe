@@ -93,9 +93,7 @@ export async function startForegroundWatcher(): Promise<void> {
   if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
-    const isAi =
-      useSettings.getState().isModuleOn('browserAi') &&
-      AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
+    const isAi = browserAiOn() && AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
     const site = isAi ? null : matchSite(e.host, blockedSites);
     if (!isAi && !site) return;
     // The URL bar is read on every content change; one question per visit.
@@ -156,6 +154,16 @@ async function runningBlocks() {
 }
 
 /**
+ * AI sites in the browser get Think first only while Think first itself is on:
+ * switching Think first off (Settings → Your apps) means no question anywhere,
+ * and the address bar is no longer read for it.
+ */
+function browserAiOn(): boolean {
+  const settings = useSettings.getState();
+  return settings.isModuleOn('ai') && settings.isModuleOn('browserAi');
+}
+
+/**
  * Tell the native side which packages to react to, and — separately — the far
  * smaller list whose window content it may read. Content reading happens only
  * while Feed filter, Browser AI or website blocking is on (CLAUDE.md rule 2).
@@ -185,7 +193,7 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The browsers' address bar is read only for AI sites (Browser AI) or while
   // website blocking is on and there are sites on the list.
   blockedSites = settings.isModuleOn('websites') ? await getSetting<string[]>('blockedSites', []) : [];
-  if (settings.isModuleOn('browserAi') || blockedSites.length > 0) {
+  if (browserAiOn() || blockedSites.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
   }

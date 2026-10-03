@@ -271,7 +271,8 @@ function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period
             accessibilityRole="radio"
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.id)}
-            hitSlop={6}
+            // 30 dp tall; above and below it reaches 48 dp without overlapping its neighbours.
+            hitSlop={{ top: 9, bottom: 9, left: 2, right: 2 }}
             style={[styles.toggleItem, { backgroundColor: on ? c.textPrimary : 'transparent' }]}
           >
             <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary }]}>{o.label}</Text>

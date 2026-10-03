@@ -14,7 +14,7 @@ import { shareUrl } from '@/lib/feedback';
 import { formatWeekRange } from '@/lib/week';
 import { keyStart, type SpentOn, type StoryScreenId, type WeekStory } from '@/lib/weekStory';
 import { exampleWeekStory, loadWeekStory, saveSpentOn } from '@/services/weekStory';
-import { requirePremium, usePremium } from '@/store/premium';
+import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -46,6 +46,10 @@ export default function WeekStoryScreen() {
   const [sequence, setSequence] = useState<number | null>(null);
   const [target, setTarget] = useState<Target | null>(null);
   const [busy, setBusy] = useState(false);
+  // Reading the week can fail (Android's usage log, the database); then say so
+  // instead of "Reading your week…" for ever. `attempt` reads it again.
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const cardRef = useRef<View>(null);
   const progress = useRef(new Animated.Value(0)).current;
   const holding = useRef(false);
@@ -57,12 +61,20 @@ export default function WeekStoryScreen() {
   useEffect(() => {
     if (demo) return;
     if (!entitled && !PREMIUM_PREVIEW) {
-      if (!requirePremium('report')) router.back();
+      // The paywall takes this screen's place. (Pushing it and then going back
+      // closed the paywall again and left "Reading your week…" for ever.)
+      router.replace({ pathname: '/paywall', params: { source: 'feature', feature: 'report' } });
       return;
     }
     if (needsUsage) return;
-    void loadWeekStory().then(setStory).catch(() => setStory(null));
-  }, [demo, entitled, needsUsage]);
+    setFailed(false);
+    void loadWeekStory()
+      .then(setStory)
+      .catch(() => {
+        setStory(null);
+        setFailed(true);
+      });
+  }, [demo, entitled, needsUsage, attempt]);
 
   const screens = story?.screens ?? [];
   const id = screens[index];
@@ -135,6 +147,16 @@ export default function WeekStoryScreen() {
     return (
       <View style={[styles.fill, styles.pad, { paddingTop: insets.top + space.xl, backgroundColor: '#0B1D2E' }]}>
         <UsageAccessNotice what={tr('your week')} />
+        <TextButton label={tr('Close')} onPress={() => router.back()} />
+      </View>
+    );
+  }
+
+  if (failed && !story) {
+    return (
+      <View style={[styles.fill, styles.pad, styles.centerAll, { backgroundColor: '#0B1D2E' }]}>
+        <Text style={[t.body, { color: '#F3F6FF', textAlign: 'center' }]}>{tr('Your week could not be read just now.')}</Text>
+        <PrimaryButton label={tr('Try again')} onPress={() => setAttempt((n) => n + 1)} />
         <TextButton label={tr('Close')} onPress={() => router.back()} />
       </View>
     );
@@ -261,9 +283,19 @@ export default function WeekStoryScreen() {
               </Text>
               <PrimaryButton
                 label={tr('Share image {n} of {total}', { n: sequence + 1, total: screens.length })}
+                // One share at a time: a second tap while the menu opens would skip an image.
+                disabled={busy}
                 onPress={() => {
                   const i = sequence;
-                  void shareCard({ kind: 'slide', id: screens[i]! }).then(() => setSequence(i + 1 < screens.length ? i + 1 : null));
+                  void shareCard({ kind: 'slide', id: screens[i]! }).then(() => {
+                    if (i + 1 < screens.length) {
+                      setSequence(i + 1);
+                    } else {
+                      // All shared: done, rather than back to the two choices.
+                      setSequence(null);
+                      setSheet(false);
+                    }
+                  });
                 }}
               />
             </>
