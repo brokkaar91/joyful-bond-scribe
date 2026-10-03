@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppPicker, GlassCard, Icon, SettingsScreen, TextButton, Toggle } from '@/components';
+import { AppPicker, GlassCard, HourRangeSlider, SettingsScreen, TextButton, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -145,8 +145,7 @@ export default function BlockEditor() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
-        <HourStepper label={tr('From')} value={draft.fromHour} onChange={(fromHour) => set({ fromHour })} />
-        <HourStepper label={tr('Until')} value={draft.toHour} onChange={(toHour) => set({ toHour })} />
+        <HourRangeSlider from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
@@ -230,46 +229,6 @@ export default function BlockEditor() {
   );
 }
 
-function HourStepper({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  onChange: (h: number) => void;
-}) {
-  const { c, t } = useTheme();
-  const clock = `${String(value).padStart(2, '0')}:00`;
-  return (
-    <View style={styles.row} accessible={false}>
-      <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{label}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={tr('{label} one hour earlier', { label })}
-        onPress={() => onChange((value + 23) % 24)}
-        style={[styles.step, { borderColor: c.glassBorder }]}
-      >
-        <Text style={[t.button, { color: c.textPrimary }]}>−</Text>
-      </Pressable>
-      <Text
-        accessibilityLiveRegion="polite"
-        style={[t.stat, { minWidth: 76, textAlign: 'center', color: c.textPrimary }]}
-      >
-        {clock}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={tr('{label} one hour later', { label })}
-        onPress={() => onChange((value + 1) % 24)}
-        style={[styles.step, { borderColor: c.glassBorder }]}
-      >
-        <Icon name="plus" size={18} color={c.textPrimary} />
-      </Pressable>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   card: { gap: space.md },
   input: {
@@ -279,14 +238,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  step: {
-    width: MIN_TOUCH,
-    height: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   days: { flexDirection: 'row', justifyContent: 'space-between' },
   day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },

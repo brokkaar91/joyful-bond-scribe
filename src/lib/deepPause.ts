@@ -26,8 +26,6 @@ export type DeepPauseSchedule = {
   enabled: boolean;
 };
 
-export const DEEP_PAUSE_DURATIONS_MIN = [25, 50, 90];
-
 export function startSession(params: {
   label: string;
   minutes: number;

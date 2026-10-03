@@ -3,10 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import {
   Chip,
+  DurationSlider,
   GlassCard,
   PrimaryButton,
   ProgressRing,
-  SelectPill,
   SettingsScreen,
   Toggle,
 } from '@/components';
@@ -19,7 +19,6 @@ import {
 } from '@/db/repositories';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import {
-  DEEP_PAUSE_DURATIONS_MIN,
   isSessionActive,
   remainingMs,
   startSession,
@@ -29,7 +28,8 @@ import {
 import { formatDuration } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useUsage } from '@/store/usage';
-import { FREE_LIMITS, activeApps, canFocusFor } from '@/lib/premium';
+import { FREE_LIMITS, activeApps } from '@/lib/premium';
+import { FOCUS_STOPS } from '@/lib/slider';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -127,16 +127,15 @@ export default function DeepPauseSettings() {
       ) : (
         <GlassCard style={styles.card}>
           <Text style={[t.label, { color: c.textMuted }]}>{tr('Start a session now')}</Text>
-          <View style={styles.pills}>
-            {DEEP_PAUSE_DURATIONS_MIN.map((m) => (
-              <SelectPill
-                key={m}
-                label={tr('{m} min', { m })}
-                selected={minutes === m}
-                onPress={() => (canFocusFor(m, entitled) || requirePremium('focus') ? setMinutes(m) : undefined)}
-              />
-            ))}
-          </View>
+          <DurationSlider
+            label={tr('Session length')}
+            value={minutes}
+            stops={FOCUS_STOPS}
+            ticks={[25, 60, 120, 240]}
+            size={36}
+            {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
+            onChange={setMinutes}
+          />
           <View style={styles.row}>
             <View style={styles.rowText}>
               <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Unbreakable')}</Text>
@@ -185,7 +184,6 @@ export default function DeepPauseSettings() {
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', gap: space.md },
   card: { gap: space.md },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   scheduleRow: { paddingHorizontal: space.base, paddingVertical: space.md, minHeight: 60 },
   rowText: { flex: 1, gap: 2 },

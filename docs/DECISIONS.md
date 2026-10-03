@@ -5,6 +5,23 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-03 — Hours are slid, not tapped (U2)
+
+- **Geoff chose U2** (canvas, page "Uren schuiven i.p.v. knoppen"): the
+  chosen length big, a slim track to slide over, and − and + for one step.
+  `DurationSlider` and `HourRangeSlider` in `src/components/DurationSlider.tsx`,
+  stops and maths in `src/lib/slider.ts` (tested).
+- Where: Strict mode (15 min → 12 h; quarter hours up to 3 h, then half
+  hours; "Till morning · 07:00" stays as a text link), Focus on Today and the
+  Deep Pause session (5 min → 4 h; free stops at 25 min, the rest striped,
+  sliding past it opens the paywall when you let go), and a block's hours
+  (two thumbs; a block through the night fills both ends).
+- A light tick on every step (the Haptics setting is respected). TalkBack:
+  swipe up or down to step.
+- The pause (5 · 10 · 15 min) and app timers stay as they are.
+
+---
+
 ## 2026-10-03 — Think first can be switched off; Strict mode gets an emergency open
 
 - **Think first off switch.** Geoff: "Think first needs a turn-off button."

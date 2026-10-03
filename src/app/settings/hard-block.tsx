@@ -1,8 +1,19 @@
 import React, { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { AppPicker, Chip, GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, Tile, Toggle } from '@/components';
+import {
+  AppPicker,
+  Chip,
+  DurationSlider,
+  GlassCard,
+  Icon,
+  PrimaryButton,
+  SettingsScreen,
+  TextButton,
+  Tile,
+  Toggle,
+} from '@/components';
 import {
   activeDeepPauseSessions,
   insertDeepPauseSession,
@@ -12,6 +23,7 @@ import {
 import { dayKey } from '@/lib/day';
 import { isSessionActive, startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
+import { STRICT_STOPS, durationLabel } from '@/lib/slider';
 import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
@@ -24,15 +36,9 @@ import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
-import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
-const LENGTHS: { id: string; label: string }[] = [
-  { id: '60', get label() { return tr('{n} h', { n: 1 }); } },
-  { id: '120', get label() { return tr('{n} h', { n: 2 }); } },
-  { id: '240', get label() { return tr('{n} h', { n: 4 }); } },
-  { id: 'morning', get label() { return tr('Till morning'); } },
-];
 
 const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[] = [
   {
@@ -75,7 +81,8 @@ export default function StrictMode() {
   // A strict rule can cover any app on the phone.
   const phoneApps = usePhoneApps(usage.apps);
 
-  const [length, setLength] = useState('120');
+  const [length, setLength] = useState(120);
+  const [tillMorning, setTillMorning] = useState(false);
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   const [rule, setRule] = useState<HardBlockRule>({
     id: RULE_ID,
@@ -102,10 +109,10 @@ export default function StrictMode() {
   );
 
   const now = new Date();
-  const minutes = length === 'morning' ? minutesUntilMorning(now) : Number(length);
+  const minutes = tillMorning ? minutesUntilMorning(now) : length;
   const until = new Date(now.getTime() + minutes * 60_000);
   const running = session !== null && isSessionActive(session, now);
-  const lengthLabel = LENGTHS.find((l) => l.id === length)?.label ?? '';
+  const lengthLabel = durationLabel(minutes);
 
   async function startStrict() {
     if (!requirePremium('strict')) return;
@@ -163,25 +170,22 @@ export default function StrictMode() {
       ) : (
         <GlassCard style={styles.card}>
           <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('How long')}</Text>
-          <View accessibilityRole="radiogroup" style={styles.chips}>
-            {LENGTHS.map((l) => {
-              const on = l.id === length;
-              return (
-                <Pressable
-                  key={l.id}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: on }}
-                  onPress={() => setLength(l.id)}
-                  style={[
-                    styles.chip,
-                    { backgroundColor: on ? c.accent : 'transparent', borderColor: on ? c.accent : 'rgba(255,255,255,0.18)' },
-                  ]}
-                >
-                  <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{l.label}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          <DurationSlider
+            label={tr('How long')}
+            value={minutes}
+            valueLabel={tillMorning ? lengthLabel : undefined}
+            stops={STRICT_STOPS}
+            ticks={[15, 180, 360, 720]}
+            onChange={(m) => {
+              setTillMorning(false);
+              setLength(m);
+            }}
+          />
+          <TextButton
+            label={tillMorning ? tr('Till morning · 07:00 ✓') : tr('Till morning · 07:00')}
+            onPress={() => setTillMorning(true)}
+            style={{ alignSelf: 'center' }}
+          />
           <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>{tr('Until {until}', { until: formatClock(until) })}</Text>
           <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
             {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('No apps chosen yet.')}
@@ -282,7 +286,5 @@ const styles = StyleSheet.create({
   card: { gap: space.md, borderRadius: 24 },
   section: { gap: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: { minHeight: MIN_TOUCH, paddingHorizontal: space.base, borderRadius: MIN_TOUCH / 2, borderWidth: 1.5, justifyContent: 'center' },
   point: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
 });

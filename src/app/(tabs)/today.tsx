@@ -12,6 +12,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  DurationSlider,
   GlassCard,
   Icon,
   LogoLockup,
@@ -47,7 +48,8 @@ import {
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, formatDuration } from '@/lib/format';
 import { challengeDay, isChallengeOver, CHALLENGE_DAYS } from '@/lib/challenge';
-import { activeApps, activeSchedules, canFocusFor, type PremiumFeature } from '@/lib/premium';
+import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
+import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
 import { timeBackFromTimers } from '@/lib/appTimers';
@@ -70,11 +72,10 @@ import { tr, trCount } from '@/i18n';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
-const DURATIONS = [25, 60, 120, 240].map((min) => ({ min }));
 
 /** "25 min", "1 h" — short enough for a chip. */
 function focusLabel(min: number): string {
-  return min < 60 ? tr('{n} min', { n: min }) : tr('{n} h', { n: min / 60 });
+  return durationLabel(min);
 }
 
 /**
@@ -482,42 +483,23 @@ export default function Today() {
             </View>
           ) : (
             <View style={styles.focus}>
-              <View accessibilityRole="radiogroup" accessibilityLabel={tr('Focus length')} style={styles.row}>
-                {DURATIONS.map((d) => {
-                  const on = d.min === focusMin;
-                  const lockedLength = !canFocusFor(d.min, entitled);
-                  return (
-                    <Pressable
-                      key={d.min}
-                      accessibilityRole="radio"
-                      accessibilityState={{ selected: on }}
-                      accessibilityLabel={
-                        lockedLength ? tr('{n} minutes, Premium', { n: d.min }) : tr('{n} minutes', { n: d.min })
-                      }
-                      onPress={() => (lockedLength ? requirePremium('focus') : setFocusMin(d.min))}
-                      style={[
-                        styles.chip,
-                        {
-                          backgroundColor: on ? c.textPrimary : 'transparent',
-                          borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)',
-                        },
-                      ]}
-                    >
-                      <View style={styles.chipInner}>
-                        {lockedLength ? <Icon name="lock" size={13} color={c.textSecondary} /> : null}
-                        <Text
-                          style={[
-                            t.button,
-                            { fontSize: 15, color: on ? c.textOnAccent : lockedLength ? c.textSecondary : c.textPrimary },
-                          ]}
-                        >
-                          {focusLabel(d.min)}
-                        </Text>
-                      </View>
-                    </Pressable>
-                  );
-                })}
-              </View>
+              <DurationSlider
+                label={tr('Focus length')}
+                value={focusMin}
+                stops={FOCUS_STOPS}
+                ticks={[25, 60, 120, 240]}
+                size={36}
+                {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
+                onChange={setFocusMin}
+              />
+              {!entitled ? (
+                <View style={styles.freeNote}>
+                  <Icon name="lock" size={13} color={c.textSecondary} />
+                  <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
+                    {tr('Free: up to {n} minutes. Longer with Premium.', { n: FREE_LIMITS.focusMinutes })}
+                  </Text>
+                </View>
+              ) : null}
               {selected.length === 0 ? (
                 <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
               ) : (
@@ -785,17 +767,9 @@ const styles = StyleSheet.create({
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   stats: { flex: 1, gap: 14 },
   focus: { gap: space.md },
-  chipInner: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  freeNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   challenge: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 20, borderWidth: 1 },
   row: { flexDirection: 'row', gap: space.sm },
-  chip: {
-    flex: 1,
-    minHeight: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1.5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   ghostBtn: {
     minHeight: 52,
     borderRadius: 18,
