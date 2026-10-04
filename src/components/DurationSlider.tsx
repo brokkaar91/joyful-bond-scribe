@@ -65,6 +65,8 @@ export function DurationSlider({
   ticks,
   valueLabel,
   size = 44,
+  format = durationLabel,
+  stepLabels,
 }: {
   value: number;
   /** Shown instead of the stop's own label, for a length between stops ("till morning"). */
@@ -77,6 +79,10 @@ export function DurationSlider({
   /** Stop values labelled under the track. */
   ticks?: readonly number[];
   size?: number;
+  /** How a stop reads; minutes by default ("25m", "1h"). */
+  format?: (value: number) => string;
+  /** The − and + buttons' names for screen readers; "Shorter" and "Longer" by default. */
+  stepLabels?: [string, string];
 }) {
   const { c, t } = useTheme();
   const track = useTrack();
@@ -132,15 +138,15 @@ export function DurationSlider({
   return (
     <View style={styles.wrap}>
       <Text accessibilityElementsHidden importantForAccessibility="no" style={[t.display, styles.big, { fontSize: size, lineHeight: size + 4, color: c.textPrimary }]}>
-        {valueLabel ?? durationLabel(stops[index]!)}
+        {valueLabel ?? format(stops[index]!)}
       </Text>
       <View style={styles.row}>
-        <StepButton sign="minus" label={tr('Shorter')} disabled={index === 0} onPress={() => step(-1)} />
+        <StepButton sign="minus" label={stepLabels?.[0] ?? tr('Shorter')} disabled={index === 0} onPress={() => step(-1)} />
         <View
           accessible
           accessibilityRole="adjustable"
           accessibilityLabel={label}
-          accessibilityValue={{ text: valueLabel ?? durationLabel(stops[index]!) }}
+          accessibilityValue={{ text: valueLabel ?? format(stops[index]!) }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={(e) => step(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
           onLayout={track.onLayout}
@@ -152,7 +158,7 @@ export function DurationSlider({
           <View pointerEvents="none" style={[styles.rail, { width: `${pos * 100}%`, backgroundColor: c.accent }]} />
           <View pointerEvents="none" style={[styles.thumb, { left: `${pos * 100}%`, backgroundColor: c.textPrimary }]} />
         </View>
-        <StepButton sign="plus" label={tr('Longer')} disabled={index >= count - 1} onPress={() => step(1)} />
+        <StepButton sign="plus" label={stepLabels?.[1] ?? tr('Longer')} disabled={index >= count - 1} onPress={() => step(1)} />
       </View>
       {ticks && ticks.length > 0 ? (
         <View style={styles.ticks} importantForAccessibility="no-hide-descendants">
@@ -167,7 +173,7 @@ export function DurationSlider({
                   { left: `${p * 100}%`, color: c.textMuted, transform: [{ translateX: p === 0 ? 0 : p === 1 ? -28 : -14 }] },
                 ]}
               >
-                {durationLabel(v)}
+                {format(v)}
               </Text>
             );
           })}

@@ -83,6 +83,7 @@ export default function Subscription() {
       {subscribed ? (
         <GlassButton label={tr('Manage or cancel in Google Play')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
       ) : null}
+      <GlassButton label={tr('What ScreenLimit brings you')} onPress={() => router.push('/value')} />
       <GlassButton label={challenge ? tr('Your 7-day challenge') : tr('Start a 7-day challenge')} onPress={() => router.push('/challenge')} />
       <TextButton label={tr('Restore purchases')} onPress={() => void onRestore()} />
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}

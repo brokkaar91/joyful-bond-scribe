@@ -41,6 +41,8 @@ export type Entitlement = {
   productId: string | null;
   /** When this was last confirmed by the store. */
   checkedAt: number;
+  /** When it was bought (lifetime: the one purchase). Missing in entitlements saved before 2026-10-04. */
+  purchasedAt?: number | null;
 };
 
 export const FREE_ENTITLEMENT: Entitlement = {

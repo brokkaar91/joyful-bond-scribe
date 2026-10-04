@@ -71,6 +71,7 @@ export function toEntitlement(info: CustomerInfo, now = Date.now()): Entitlement
     willRenew: e.willRenew,
     productId: e.productIdentifier,
     checkedAt: now,
+    purchasedAt: e.originalPurchaseDateMillis ?? null,
   };
 }
 

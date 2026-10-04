@@ -47,25 +47,28 @@ export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';
  * Shown when the store cannot be reached (no key, offline, a web preview). The
  * paywall always prefers the localized prices Google Play returns.
  */
+/** The listed prices in euro, as numbers ("What ScreenLimit brings you" divides by them). */
+export const PLAN_AMOUNTS: Record<PlanKind, number> = { yearly: 39.99, monthly: 6.99, lifetime: 89.99, student: 19.99 };
+
 export const FALLBACK_PRICES: Record<PlanKind, { price: string; perMonth?: string }> = {
   yearly: {
-    get price() { return euro(39.99); },
+    get price() { return euro(PLAN_AMOUNTS.yearly); },
     get perMonth() { return euro(3.33); },
   },
   monthly: {
-    get price() { return euro(6.99); },
+    get price() { return euro(PLAN_AMOUNTS.monthly); },
   },
   lifetime: {
-    get price() { return euro(89.99); },
+    get price() { return euro(PLAN_AMOUNTS.lifetime); },
   },
   student: {
-    get price() { return euro(19.99); },
+    get price() { return euro(PLAN_AMOUNTS.student); },
     get perMonth() { return euro(1.67); },
   },
 };
 
 /** "€39.99", or "€39,99" in Dutch — the way Google Play writes it there. */
-function euro(amount: number): string {
+export function euro(amount: number): string {
   const text = amount.toFixed(2);
   return `€${language() === 'nl' ? text.replace('.', ',') : text}`;
 }

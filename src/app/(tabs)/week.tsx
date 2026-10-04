@@ -165,6 +165,21 @@ export default function Week() {
           </View>
         </GlassCard>
 
+        {hasBefore && savedTotal > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/value')}
+            style={({ pressed }) => [styles.worth, { borderColor: c.accentBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
+          >
+            <Icon name="star" size={22} color={c.accent} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Worth it?')}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('See what ScreenLimit brings you, in five ways')}</Text>
+            </View>
+            <Icon name="chev" size={16} color={c.textMuted} />
+          </Pressable>
+        ) : null}
+
         {days.length > 0 ? (
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>
@@ -287,6 +302,7 @@ export default function Week() {
 }
 
 const styles = StyleSheet.create({
+  worth: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 20, borderWidth: 1 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   content: { paddingHorizontal: space.lg, gap: space.base },
   hero: { gap: space.sm, borderRadius: 28 },
