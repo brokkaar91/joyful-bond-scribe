@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 
 /**
@@ -56,7 +57,10 @@ class Scheduler(private val context: Context) {
 
     val pending = pendingIntent(action, id, packageName)
     try {
-      if (manager.canScheduleExactAlarms()) {
+      // canScheduleExactAlarms() only exists from Android 12 (API 31); before
+      // that exact alarms need no permission. minSdk is 28, so ask first.
+      val exactAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
+      if (exactAllowed) {
         manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pending)
       } else {
         // Inexact is acceptable here, and is the honest choice: the alternative

@@ -243,7 +243,6 @@
  "Open settings": "Instellingen openen",
  "WHAT SCREENLIMIT SEES": "WAT SCREENLIMIT ZIET",
  "ONLY IF YOU SWITCH IT ON": "ALLEEN ALS JE HET AANZET",
- "Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block and AI sites: only the address in your browser, never the page.": "Feed filter: of Reels, Shorts of een feed in beeld is in de apps die je kiest. Websites die je blokkeert en AI-sites: alleen het adres in je browser, nooit de pagina.",
  "WHAT SCREENLIMIT NEVER DOES": "WAT SCREENLIMIT NOOIT DOET",
  "WHY": "WAAROM",
  "Only to step in at the right moment, the way you set it up.": "Alleen om op het juiste moment in te grijpen, zoals jij het hebt ingesteld.",
@@ -1477,5 +1476,6 @@
  "{n} articles": "{n} artikelen",
  "How this works: {title}": "Zo werkt het: {title}",
  "Read it all in the manual": "Lees alles in de handleiding",
- "Slide past {n} minutes, up to 4 hours.": "Schuif voorbij {n} minuten, tot 4 uur."
+ "Slide past {n} minutes, up to 4 hours.": "Schuif voorbij {n} minuten, tot 4 uur.",
+ "Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.": "Feed filter: of Reels, Shorts of een feed in beeld is in de apps die je kiest. Websites die je blokkeert (je eigen lijst, of gok- en pornosites) en AI-sites: alleen het adres in je browser, nooit de pagina."
 }
