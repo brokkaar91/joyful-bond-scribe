@@ -12,6 +12,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  AppIcon,
   ChallengeTodayCard,
   DurationSlider,
   GlassCard,
@@ -21,6 +22,7 @@ import {
   PrimaryButton,
   ProgressRing,
   ScreenBackground,
+  StrictShield,
   TAB_BAR_HEIGHT,
   PremiumDiamond,
   TodayDashboard,
@@ -84,6 +86,31 @@ function focusLabel(min: number): string {
  * Today (v2). At a glance: is blocking working, how the day is going, one
  * button to focus now, what is coming up, and the tools.
  */
+/**
+ * FC3 (Geoff, 2026-10-04): the shield with the apps a Focus closes around it,
+ * so the card shows what it does before a word is read.
+ */
+function ShieldWithApps({ apps }: { apps: { pkg: string; label: string }[] }) {
+  const spots = [
+    { left: 0, top: 14 },
+    { right: 0, top: 14 },
+    { left: 0, bottom: 10 },
+    { right: 0, bottom: 10 },
+  ];
+  return (
+    <View style={styles.shieldWrap} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <StrictShield size={112}>
+        <Icon name="lock" size={34} color="#F1EDFF" strokeWidth={2.4} />
+      </StrictShield>
+      {apps.map((a, i) => (
+        <View key={a.pkg} style={[styles.shieldApp, spots[i]]}>
+          <AppIcon packageName={a.pkg} label={a.label} size={34} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export default function Today() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -408,11 +435,22 @@ export default function Today() {
         <View style={styles.hello}>
           <Text style={[t.title, { color: c.textPrimary }]}>{headline}</Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
+          {needsUsage ? (
+            <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
+              <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
+            </Pressable>
+          ) : null}
+          {/* The goal lives with the greeting; the card below is about Focus only (FC3). */}
+          {!running && !needsUsage && summary.goal ? (
+            <Text style={[t.body, { fontSize: 15, lineHeight: 21, fontWeight: '600', color: summary.goal.over ? c.amber : c.textPrimary }]}>
+              {summary.goal.today}
+            </Text>
+          ) : null}
         </View>
 
         {!running && !needsUsage ? dashboard : null}
 
-        <GlassCard style={styles.hero}>
+        <GlassCard style={[styles.hero, !running && { borderColor: c.accentBorder, backgroundColor: 'rgba(52,211,153,0.08)' }]}>
           {running ? (
             <View style={styles.heroTop}>
               <ProgressRing size={140} stroke={11} progress={ring.progress} id="today">
@@ -429,30 +467,22 @@ export default function Today() {
                 ))}
               </View>
             </View>
-          ) : needsUsage ? (
-            <View style={{ gap: space.sm }}>
-              <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-                {tr('Your numbers come from your phone’s own screen-time log.')}
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => void PauseLoopNative.openUsageAccessSettings()}
-                style={styles.link}
-              >
-                <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
-              </Pressable>
-            </View>
-          ) : summary.goal ? (
-            <View accessible style={{ gap: 2 }}>
-              <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{summary.goal.text}</Text>
-              <Text style={[t.body, { fontSize: 15, fontWeight: '600', color: summary.goal.over ? c.amber : c.textPrimary }]}>
-                {summary.goal.today}
-              </Text>
-            </View>
           ) : (
-            <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
-              {tr('Focus now')}
-            </Text>
+            <View style={styles.shieldHead}>
+              <Text accessibilityRole="header" style={[t.title, styles.shieldTitle, { color: c.textPrimary }]}>
+                {tr('Shield up.')}
+                {'\n'}
+                <Text style={{ color: c.accent }}>{tr('Distractions out.')}</Text>
+              </Text>
+              <ShieldWithApps apps={selected.slice(0, 4).map((a) => ({ pkg: a.package, label: labelOf(a.package) }))} />
+              <Text style={[t.body, { fontSize: 15, lineHeight: 21, textAlign: 'center', color: c.textSecondary }]}>
+                {selected.length === 0
+                  ? tr('Pick the apps that pull you in, and the shield closes them for the time you choose.')
+                  : selected.length <= 4
+                    ? trCount(selected.length, 'For the time you pick, this app stays closed.', 'For the time you pick, these {n} apps stay closed.')
+                    : tr('For the time you pick, your {n} apps stay closed.', { n: selected.length })}
+              </Text>
+            </View>
           )}
 
           {running && session.unbreakable ? (
@@ -506,7 +536,7 @@ export default function Today() {
                 <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
               ) : (
                 <PrimaryButton
-                  label={tr('Focus for {length}', { length: focusLabel(focusMin) })}
+                  label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
                   onPress={() => void startFocus()}
                 />
               )}
@@ -750,6 +780,10 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, paddingTop: space.md, gap: 18 },
   hello: { gap: 4 },
   hero: { gap: 18, borderRadius: 28 },
+  shieldHead: { alignItems: 'center', gap: space.md },
+  shieldTitle: { fontSize: 26, lineHeight: 31, textAlign: 'center' },
+  shieldWrap: { width: 170, height: 150, alignItems: 'center', justifyContent: 'center' },
+  shieldApp: { position: 'absolute' },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   stats: { flex: 1, gap: 14 },
   focus: { gap: space.md },

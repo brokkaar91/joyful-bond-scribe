@@ -37,11 +37,9 @@
  "Block sites in your browser": "Blokkeer sites in je browser",
  "on until {time}": "aan tot {time}",
  "no stopping mid-block": "niet halverwege te stoppen",
- "Your numbers come from your phone’s own screen-time log.": "Je cijfers komen uit het eigen schermtijdlogboek van je telefoon.",
  "End the Focus (strict keeps going)": "Stop de focus (strikt loopt door)",
  "End early": "Eerder stoppen",
  "Focus length": "Duur van de focus",
- "Focus for {length}": "Focus voor {length}",
  "Your result is ready": "Je resultaat staat klaar",
  "Day {day} of {total}": "Dag {day} van {total}",
  "Up next": "Hierna",
@@ -1062,7 +1060,6 @@
  "almost {thing}": "bijna {thing}",
  "about {thing}": "ongeveer {thing}",
  "{n} times {thing}": "{n} keer {thing}",
- "Focus now": "Nu focussen",
  "Time back shows up here after your first full day.": "Je teruggewonnen tijd verschijnt hier na je eerste hele dag.",
  "Where your time went": "Waar je tijd heen ging",
  "Hardly any time in your apps yet.": "Nog bijna geen tijd in je apps.",
@@ -1451,5 +1448,12 @@
  "until {date}": "tot {date}",
  "{name}, can I have my ScreenLimit key? Ask me why first.": "{name}, mag ik mijn ScreenLimit-sleutel? Vraag eerst waarom.",
  "{n} days": "{n} dagen",
- "‹ Back": "‹ Terug"
+ "‹ Back": "‹ Terug",
+ "Shield up.": "Schild omhoog.",
+ "Distractions out.": "Afleiding eruit.",
+ "Pick the apps that pull you in, and the shield closes them for the time you choose.": "Kies de apps die je erin trekken, en het schild sluit ze voor de tijd die jij kiest.",
+ "For the time you pick, your {n} apps stay closed.": "Voor de tijd die je kiest, blijven je {n} apps dicht.",
+ "Shield up for {length}": "Schild omhoog voor {length}",
+ "For the time you pick, this app stays closed.": "Voor de tijd die je kiest, blijft deze app dicht.",
+ "For the time you pick, these {n} apps stay closed.": "Voor de tijd die je kiest, blijven deze {n} apps dicht."
 }
