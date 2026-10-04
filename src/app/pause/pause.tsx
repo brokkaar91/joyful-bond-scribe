@@ -65,7 +65,8 @@ type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
 export default function BlockScreen() {
   const { c, t, isNight } = useTheme();
   const insets = useSafeAreaInsets();
-  const demo = useLocalSearchParams<{ demo?: string }>().demo === '1';
+  const params = useLocalSearchParams<{ demo?: string; from?: string }>();
+  const demo = params.demo === '1';
   const stored = usePause((s) => s.active);
   const active = demo ? DEMO : stored;
   const resolve = usePause((s) => s.resolve);
@@ -213,7 +214,7 @@ export default function BlockScreen() {
                 ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
                 : tr('In real life, Instagram now opens for {minutes} minutes, and ScreenLimit checks in when the time is up.', { minutes: demoResult.minutes })}
             </Text>
-            <PrimaryButton label={tr('Set it up for my apps')} onPress={() => router.back()} />
+            <PrimaryButton label={params.from === 'help' ? tr('Back to the manual') : tr('Set it up for my apps')} onPress={() => router.back()} />
           </GlassCard>
         ) : (
           <>

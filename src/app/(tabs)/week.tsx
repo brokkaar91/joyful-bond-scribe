@@ -13,6 +13,7 @@ import {
   TAB_BAR_HEIGHT,
   UsageAccessNotice,
   useNeedsUsageAccess,
+  HelpButton,
 } from '@/components';
 import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
@@ -123,13 +124,16 @@ export default function Week() {
           { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <View style={{ gap: 2 }}>
-          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
-            {formatWeekRange(startOfWeek(new Date()))}
-          </Text>
-          <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            {tr('Your week')}
-          </Text>
+        <View style={styles.titleRow}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
+              {formatWeekRange(startOfWeek(new Date()))}
+            </Text>
+            <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+              {tr('Your week')}
+            </Text>
+          </View>
+          <HelpButton spot="insights" />
         </View>
 
         <GlassCard style={styles.hero}>
@@ -283,6 +287,7 @@ export default function Week() {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   content: { paddingHorizontal: space.lg, gap: space.base },
   hero: { gap: space.sm, borderRadius: 28 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

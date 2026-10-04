@@ -53,7 +53,7 @@ export default function TimerSettings() {
   }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="timers"
       backLabel={tr('Settings')}
       title={tr('App timers')}
       subtitle={tr('Minutes a day per app, and the time back they add up to.')}

@@ -76,7 +76,7 @@ export default function ChallengeScreen() {
 
   if (!challenge) {
     return (
-      <SettingsScreen backLabel={tr('Back')} title={tr('7-day challenge')} subtitle={tr('Seven days of winning time back, measured against your week before ScreenLimit.')}>
+      <SettingsScreen help="challenge" backLabel={tr('Back')} title={tr('7-day challenge')} subtitle={tr('Seven days of winning time back, measured against your week before ScreenLimit.')}>
         {needsUsageAccess ? <UsageAccessNotice what={tr('your challenge')} /> : null}
         {hasApps ? (
           <PrimaryButton label={tr('Start a 7-day challenge')} disabled={needsUsageAccess} onPress={() => void startMyChallenge({})} />
@@ -99,7 +99,7 @@ export default function ChallengeScreen() {
   const trialRunning = challenge.withTrial && !over && entitlement.kind === 'trial';
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="challenge"
       backLabel={tr('Back')}
       title={over ? tr('Your week is done') : tr('Day {day} of {total}', { day, total: CHALLENGE_DAYS })}
       subtitle={

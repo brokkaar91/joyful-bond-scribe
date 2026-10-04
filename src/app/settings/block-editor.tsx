@@ -123,7 +123,7 @@ export default function BlockEditor() {
   const hours = windowHours(draft.fromHour, draft.toHour);
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="blockEditor"
       backLabel={tr('Blocks')}
       title={existing ? tr('Edit block') : tr('New block')}
       subtitle={tr('Your chosen apps are blocked during this window. Calls and messages keep working.')}

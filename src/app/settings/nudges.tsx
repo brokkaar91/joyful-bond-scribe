@@ -32,7 +32,7 @@ export default function NudgeSettings() {
   }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="nudges"
       backLabel={tr('Settings')}
       title={tr('Nudges')}
       subtitle={tr("A reminder when you've been scrolling a while. Never more than you set here.")}

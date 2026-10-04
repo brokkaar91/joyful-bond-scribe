@@ -43,7 +43,7 @@ export default function Modules() {
   const visible = MODULE_ORDER.filter((key) => FEATURES[key]);
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="modules"
       backLabel={tr('Settings')}
       title={tr('What ScreenLimit does for you')}
       subtitle={tr('Switch any part on or off. ScreenLimit only does what you want.')}

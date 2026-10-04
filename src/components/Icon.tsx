@@ -9,6 +9,8 @@ export type IconName =
   | 'home'
   | 'gift'
   | 'key'
+  | 'help'
+  | 'play'
   | 'dice'
   | 'star'
   | 'shield'
@@ -65,6 +67,10 @@ type P = { stroke: string; strokeWidth: number; strokeLinecap: 'round'; strokeLi
 
 function glyph(name: IconName, p: P): React.ReactNode {
   switch (name) {
+    case 'help':
+      return <Path {...p} d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />;
+    case 'play':
+      return <Path {...p} d="M8 5l11 7-11 7z" />;
     case 'key':
       return <Path {...p} d="M14 10a5 5 0 1 1-1.5-3.5L21 15v4h-4v-2h-2v-2h-2zM8 10h.01" />;
     case 'dice':

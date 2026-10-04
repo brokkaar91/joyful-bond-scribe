@@ -29,6 +29,7 @@ import {
   Toggle,
   useNeedsUsageAccess,
   type IconName,
+  HelpButton,
 } from '@/components';
 import {
   activeDeepPauseSessions,
@@ -433,7 +434,10 @@ export default function Today() {
         }
       >
         <View style={styles.hello}>
-          <Text style={[t.title, { color: c.textPrimary }]}>{headline}</Text>
+          <View style={styles.helloRow}>
+            <Text style={[t.title, { flex: 1, color: c.textPrimary }]}>{headline}</Text>
+            <HelpButton spot="today" />
+          </View>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
           {needsUsage ? (
             <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
@@ -750,6 +754,7 @@ function greetingFor(date: Date): string {
 }
 
 const styles = StyleSheet.create({
+  helloRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

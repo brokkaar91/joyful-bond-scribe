@@ -23,7 +23,7 @@ export default function Oem() {
   const others = OEM_GUIDES.filter((g) => g !== guide);
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="oem"
       backLabel={tr('Settings')}
       title={tr('Keep ScreenLimit running')}
       subtitle={tr('Some phones switch background apps off to save battery. When that happens the pause stops appearing.')}

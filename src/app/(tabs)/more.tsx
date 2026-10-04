@@ -60,6 +60,12 @@ export default function More() {
       ],
     },
     {
+      label: tr('Help'),
+      rows: [
+        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: tr('Every feature, step by step'), href: '/help' },
+      ],
+    },
+    {
       label: tr('Pause'),
       rows: [
         { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },

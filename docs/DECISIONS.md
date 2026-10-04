@@ -5,6 +5,29 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-04 — The manual: help centre, (?) sheets and /help (HM1 + HM5 + HM4)
+
+Geoff asked for an extensive manual with a tutorial and left the choice to us ("kies jij maar, het moet
+duidelijk zijn"). Built from the canvas forms:
+
+- **One source of text.** `src/data/manual.json`: 10 chapters, 34 articles, English and Dutch. Each article
+  has an intro, numbered steps, "Good to know" tips and a "Try it" route into the app. The website copies the
+  file before every build (`npm run sync:facts`), so the app and the site can never explain a feature differently.
+- **HM1 · help centre in the app.** Settings → Help → "How ScreenLimit works" (`/help`): search, chapters,
+  articles, and "Start the tutorial", which walks through all 34 articles with "Next". Works offline.
+- **HM5 · a (?) on key screens.** Today, Blocks (per tab), Insights and the settings screens for Apps, Modules,
+  Permissions, App timers, Nudges, Strict mode, block editor, Feed filter, Doomscroll limit, key holder,
+  Keep it running, Premium, the challenge and invites. It opens a sheet with the first three steps and
+  "Read it all in the manual". The automatic first-visit hint from HM5b is left out for now: the (?) is enough
+  without adding a popup to every screen.
+- **HM4 · the website.** `/help` and `/nl/help` with search (works without JavaScript as a plain chapter list),
+  one page per chapter with every article in full, HowTo structured data, in the sitemap, header and footer.
+- **Kept honest by tests.** `manual.test.ts` checks both languages, that every "Try it" route exists, that every
+  (?) has an article, and that the numbers in the text (free limits, strict-mode waits, emergency opens,
+  doomscroll limits, invite days) match the constants the app enforces. Change a limit and the test says which
+  sentence to update.
+- **Not built yet:** HM2 (spotlight tour after setup) and HM3 (7-day lessons).
+
 ## 2026-10-04 — Gambling and adult sites, always blocked (PK4 + PK5 + PK4)
 
 - **Geoff chose** (canvas, page "Gok/porno: PB1 + slot + hulp + sleutel"): setup PK4,

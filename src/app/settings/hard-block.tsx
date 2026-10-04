@@ -143,7 +143,7 @@ export default function StrictMode() {
   }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="strict"
       backLabel={tr('Today')}
       title={tr('Strict mode')}
       subtitle={tr('For when you really mean it. Once it’s on, you can’t switch it off halfway.')}

@@ -1,0 +1,441 @@
+---
+/**
+ * The manual on the website (Geoff, 2026-10-04: HM4): /help lists every
+ * chapter with a search box, /help/<chapter> shows its articles in full.
+ *
+ * Built from a copy of the app's own src/data/manual.json (`npm run sync:facts`
+ * refreshes it before every build), so the website and the app's help centre
+ * always say the same thing.
+ */
+import Base from '../../layouts/Base.astro';
+import manual from '../../data/manual.json';
+import { localPath, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  /** A chapter id; without it this is the index. */
+  chapter?: string;
+}
+
+const { lang, chapter: chapterId } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'The ScreenLimit manual',
+    description: 'Every ScreenLimit feature, step by step: setting up, pauses, blocks and Focus, the doomscroll limit, Think first, websites, insights, Premium, privacy and fixing problems.',
+    eyebrow: 'Help',
+    lead: 'Every feature, step by step. The same manual is in the app, under Settings → How ScreenLimit works.',
+    search: 'How do I…?',
+    searchLabel: 'Search the manual',
+    noResults: 'Nothing found. Try another word, or browse the chapters below.',
+    articles: (n: number) => (n === 1 ? '1 article' : `${n} articles`),
+    chapter: (n: number) => `Chapter ${n}`,
+    goodToKnow: 'Good to know',
+    inApp: 'In the app',
+    prev: 'Previous chapter',
+    next: 'Next chapter',
+    all: 'All chapters',
+    stuck: 'Still stuck?',
+    contact: 'Tell us what you saw',
+  },
+  nl: {
+    title: 'De handleiding van ScreenLimit',
+    description: 'Elke functie van ScreenLimit, stap voor stap: instellen, pauzes, blokken en Focus, de doomscroll limit, Think first, websites, inzichten, Premium, privacy en problemen oplossen.',
+    eyebrow: 'Hulp',
+    lead: 'Elke functie, stap voor stap. Dezelfde handleiding staat in de app, onder Instellingen → Zo werkt ScreenLimit.',
+    search: 'Hoe doe ik…?',
+    searchLabel: 'Zoek in de handleiding',
+    noResults: 'Niets gevonden. Probeer een ander woord, of blader door de hoofdstukken hieronder.',
+    articles: (n: number) => (n === 1 ? '1 artikel' : `${n} artikelen`),
+    chapter: (n: number) => `Hoofdstuk ${n}`,
+    goodToKnow: 'Goed om te weten',
+    inApp: 'In de app',
+    prev: 'Vorig hoofdstuk',
+    next: 'Volgend hoofdstuk',
+    all: 'Alle hoofdstukken',
+    stuck: 'Kom je er niet uit?',
+    contact: 'Vertel ons wat je zag',
+  },
+}[lang];
+
+const chapters = manual.chapters;
+const index = chapterId ? chapters.findIndex((c) => c.id === chapterId) : -1;
+const chapter = index >= 0 ? chapters[index] : null;
+const help = localPath(lang, '/help');
+const chapterUrl = (id: string) => `${help}/${id}`;
+const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘'`]/g, '');
+
+const title = chapter ? `${chapter.title[lang]} — ${copy.title}` : `${copy.title} — ScreenLimit`;
+const description = chapter
+  ? `${chapter.sub[lang]}. ${chapter.articles.map((a) => a.title[lang]).join(' · ')}`
+  : copy.description;
+
+// Search engines can show each article as step-by-step instructions.
+const jsonLd = chapter
+  ? chapter.articles.map((a) => ({
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: a.title[lang],
+      description: a.intro[lang],
+      inLanguage: lang,
+      step: a.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title[lang], text: s.text[lang] })),
+    }))
+  : undefined;
+---
+
+<Base lang={lang} title={title} description={description} jsonLd={jsonLd}>
+  <section class="wrap page">
+    {
+      chapter ? (
+        <div class="prose">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href={help}>{copy.eyebrow}</a> › <span>{copy.chapter(index + 1)}</span>
+          </nav>
+          <h1>{chapter.title[lang]}</h1>
+          <p class="lead">{chapter.sub[lang]}</p>
+          <ol class="toc" role="list">
+            {chapter.articles.map((a) => (
+              <li>
+                <a href={`#${a.id}`}>{a.title[lang]}</a>
+              </li>
+            ))}
+          </ol>
+
+          {chapter.articles.map((a) => (
+            <article class="article" id={a.id} aria-labelledby={`h-${a.id}`}>
+              <div class="article__head">
+                <h2 id={`h-${a.id}`}>{a.title[lang]}</h2>
+                {'premium' in a && a.premium ? <span class="chip chip--violet">Premium</span> : null}
+              </div>
+              <p class="intro">{a.intro[lang]}</p>
+              <ol class="steps" role="list">
+                {a.steps.map((s, i) => (
+                  <li>
+                    <span class="num" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{s.title[lang]}</h3>
+                      <p>{s.text[lang]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {a.tips.length > 0 ? (
+                <div class="card tips">
+                  <span class="eyebrow">{copy.goodToKnow}</span>
+                  {a.tips.map((tip) => <p>{tip[lang]}</p>)}
+                </div>
+              ) : null}
+            </article>
+          ))}
+
+          <nav class="pager" aria-label={copy.all}>
+            {index > 0 ? (
+              <a class="btn btn--ghost" href={chapterUrl(chapters[index - 1]!.id)} rel="prev">
+                ‹ {chapters[index - 1]!.title[lang]}
+              </a>
+            ) : (
+              <a class="btn btn--ghost" href={help}>‹ {copy.all}</a>
+            )}
+            {index < chapters.length - 1 ? (
+              <a class="btn" href={chapterUrl(chapters[index + 1]!.id)} rel="next">
+                {chapters[index + 1]!.title[lang]} ›
+              </a>
+            ) : (
+              <a class="btn" href={help}>{copy.all} ›</a>
+            )}
+          </nav>
+          <p class="muted">
+            {copy.stuck} <a href={localPath(lang, '/contact')}>{copy.contact}</a>.
+          </p>
+        </div>
+      ) : (
+        <div class="prose">
+          <span class="eyebrow">{copy.eyebrow}</span>
+          <h1>{copy.title}</h1>
+          <p class="lead">{copy.lead}</p>
+
+          <div class="search">
+            <label class="sr-only" for="help-search">{copy.searchLabel}</label>
+            <input id="help-search" type="search" placeholder={copy.search} autocomplete="off" hidden />
+          </div>
+          <ul class="results" role="list" aria-live="polite" hidden>
+            {chapters.flatMap((c) =>
+              c.articles.map((a) => (
+                <li
+                  data-text={plain(
+                    [a.title[lang], a.intro[lang], c.title[lang], ...a.steps.flatMap((s) => [s.title[lang], s.text[lang]]), ...a.tips.map((t) => t[lang])].join(' '),
+                  )}
+                  data-title={plain(a.title[lang])}
+                >
+                  <a href={`${chapterUrl(c.id)}#${a.id}`}>
+                    <strong>{a.title[lang]}</strong>
+                    <span class="muted">{c.title[lang]}</span>
+                  </a>
+                </li>
+              )),
+            )}
+          </ul>
+          <p class="muted noresults" hidden>{copy.noResults}</p>
+
+          <ol class="chapters" role="list">
+            {chapters.map((c, i) => (
+              <li class="card chapter">
+                <a class="chapter__head" href={chapterUrl(c.id)}>
+                  <span class="eyebrow">{copy.chapter(i + 1)} · {copy.articles(c.articles.length)}</span>
+                  <h2>{c.title[lang]}</h2>
+                  <span class="muted">{c.sub[lang]}</span>
+                </a>
+                <ul role="list">
+                  {c.articles.map((a) => (
+                    <li>
+                      <a href={`${chapterUrl(c.id)}#${a.id}`}>{a.title[lang]}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  // Search: only with JavaScript; without it the chapter list is the way in.
+  const input = document.querySelector<HTMLInputElement>('#help-search');
+  const results = document.querySelector<HTMLElement>('.results');
+  const none = document.querySelector<HTMLElement>('.noresults');
+  const chapters = document.querySelector<HTMLElement>('.chapters');
+  if (input && results && none && chapters) {
+    input.hidden = false;
+    const items = [...results.querySelectorAll<HTMLLIElement>('li')];
+    const plain = (s: string) =>
+      s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘'`]/g, '');
+    input.addEventListener('input', () => {
+      const words = plain(input.value).split(/\s+/).filter(Boolean);
+      if (words.length === 0) {
+        results.hidden = true;
+        none.hidden = true;
+        chapters.hidden = false;
+        return;
+      }
+      let shown = 0;
+      for (const li of items) {
+        const hit = words.every((w) => (li.dataset.text ?? '').includes(w));
+        li.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      // Title matches first.
+      items
+        .filter((li) => !li.hidden)
+        .sort((a, b) => Number(words.some((w) => (b.dataset.title ?? '').includes(w))) - Number(words.some((w) => (a.dataset.title ?? '').includes(w))))
+        .forEach((li) => results.appendChild(li));
+      results.hidden = shown === 0;
+      none.hidden = shown > 0;
+      chapters.hidden = shown > 0;
+    });
+  }
+</script>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .crumbs {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .search input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font: inherit;
+    font-size: 17px;
+  }
+
+  .prose ul.results,
+  .prose ol.chapters,
+  .prose ol.toc,
+  .prose ol.steps,
+  .chapter ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .prose ul.results {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .results a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+  }
+
+  .results strong {
+    color: var(--text);
+  }
+
+  .prose ol.chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chapter__head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .chapter__head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+
+  .chapter ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .chapter ul a {
+    display: inline-block;
+    min-height: 24px;
+  }
+
+  .prose ol.toc {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+  }
+
+  .toc li::before {
+    content: counter(toc) '. ';
+    color: var(--accent);
+  }
+
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    scroll-margin-top: 90px;
+  }
+
+  .article__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .article__head h2 {
+    margin: 0;
+  }
+
+  .intro {
+    color: var(--text);
+    font-size: 17px;
+  }
+
+  .prose ol.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .num {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background: var(--accent-tint);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .steps h3 {
+    margin: 2px 0 4px;
+    font-size: 1.05rem;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .tips {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tips p {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  /* The search hides lists with the hidden attribute; a display rule must not undo that. */
+  .chapters[hidden],
+  .results[hidden],
+  .results li[hidden],
+  .noresults[hidden] {
+    display: none !important;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

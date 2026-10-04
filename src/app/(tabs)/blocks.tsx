@@ -15,6 +15,7 @@ import {
   Toggle,
   type IconName,
   useNeedsAccessibility,
+  HelpButton,
 } from '@/components';
 import { SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
@@ -122,9 +123,12 @@ export default function Blocks() {
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.base }]}>
-        <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-          {tr('Blocks')}
-        </Text>
+        <View style={styles.titleRow}>
+          <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+            {tr('Blocks')}
+          </Text>
+          <HelpButton spot={tab === 'websites' ? 'websites' : tab === 'apps' ? 'blocksApps' : 'blocks'} />
+        </View>
         <Segmented<Tab>
           value={tab}
           onChange={setTab}
@@ -526,6 +530,7 @@ function iconFor(s: DeepPauseSchedule): IconName {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   header: { paddingHorizontal: space.lg, gap: 14, paddingBottom: space.sm },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.base },
   card: { gap: space.md, borderRadius: 22 },

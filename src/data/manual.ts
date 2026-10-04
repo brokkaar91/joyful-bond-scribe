@@ -1,0 +1,152 @@
+import type { IconName } from '@/components/Icon';
+import { language, type Language } from '@/i18n';
+
+import raw from './manual.json';
+
+/**
+ * The manual (Geoff, 2026-10-04: HM1 + HM5 + HM4). One source of text, in
+ * English and Dutch, read by the help centre (src/app/help), the (?) sheets on
+ * key screens (src/components/HelpButton.tsx) and the website's /help pages,
+ * which copy this JSON before every build. Pure: no React Native imports.
+ */
+type Text = Record<Language, string>;
+
+type StoredStep = { title: Text; text: Text };
+type StoredArticle = {
+  id: string;
+  title: Text;
+  intro: Text;
+  steps: StoredStep[];
+  tips: Text[];
+  premium?: boolean;
+  try?: { label: Text; route: string };
+};
+type StoredChapter = { id: string; icon: string; title: Text; sub: Text; articles: StoredArticle[] };
+type StoredManual = { chapters: StoredChapter[]; spots: Record<string, string> };
+
+export type ManualStep = { title: string; text: string };
+export type ManualArticle = {
+  id: string;
+  /** "chapter/article", the address used by links and the (?) sheets. */
+  key: string;
+  chapterId: string;
+  title: string;
+  intro: string;
+  steps: ManualStep[];
+  tips: string[];
+  premium: boolean;
+  try: { label: string; route: string } | null;
+};
+export type ManualChapter = { id: string; n: number; icon: IconName; title: string; sub: string; articles: ManualArticle[] };
+
+const MANUAL = raw as StoredManual;
+
+/** Every screen that has a (?) button. */
+export type HelpSpot =
+  | 'today'
+  | 'focus'
+  | 'blocks'
+  | 'blocksApps'
+  | 'websites'
+  | 'insights'
+  | 'apps'
+  | 'modules'
+  | 'permissions'
+  | 'timers'
+  | 'nudges'
+  | 'strict'
+  | 'blockEditor'
+  | 'feed'
+  | 'doomscroll'
+  | 'siteKey'
+  | 'oem'
+  | 'premium'
+  | 'challenge'
+  | 'invite';
+
+function article(chapterId: string, a: StoredArticle, lang: Language): ManualArticle {
+  return {
+    id: a.id,
+    key: `${chapterId}/${a.id}`,
+    chapterId,
+    title: a.title[lang],
+    intro: a.intro[lang],
+    steps: a.steps.map((s) => ({ title: s.title[lang], text: s.text[lang] })),
+    tips: a.tips.map((t) => t[lang]),
+    premium: a.premium === true,
+    try: a.try ? { label: a.try.label[lang], route: a.try.route } : null,
+  };
+}
+
+/** The manual in the app's language (or the one given), looked up each time it is read. */
+export function manualChapters(lang: Language = language()): ManualChapter[] {
+  return MANUAL.chapters.map((c, i) => ({
+    id: c.id,
+    n: i + 1,
+    icon: c.icon as IconName,
+    title: c.title[lang],
+    sub: c.sub[lang],
+    articles: c.articles.map((a) => article(c.id, a, lang)),
+  }));
+}
+
+export function manualChapter(id: string, lang: Language = language()): ManualChapter | null {
+  return manualChapters(lang).find((c) => c.id === id) ?? null;
+}
+
+/** Every article in reading order: the tutorial goes through them one by one. */
+export function manualArticles(lang: Language = language()): ManualArticle[] {
+  return manualChapters(lang).flatMap((c) => c.articles);
+}
+
+export function manualArticle(key: string, lang: Language = language()): ManualArticle | null {
+  return manualArticles(lang).find((a) => a.key === key) ?? null;
+}
+
+/** The article before and after this one, across chapters, for "Next" in the tutorial. */
+export function neighbours(key: string, lang: Language = language()): { prev: ManualArticle | null; next: ManualArticle | null } {
+  const all = manualArticles(lang);
+  const i = all.findIndex((a) => a.key === key);
+  if (i < 0) return { prev: null, next: null };
+  return { prev: all[i - 1] ?? null, next: all[i + 1] ?? null };
+}
+
+export function spotArticle(spot: HelpSpot, lang: Language = language()): ManualArticle | null {
+  const key = MANUAL.spots[spot];
+  return key ? manualArticle(key, lang) : null;
+}
+
+/** Lower case, accents off and curly quotes straight, so "e" finds "é" and "dont" finds "don’t". */
+export function normalise(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[’‘'`]/g, '')
+    .replace(/[“”"]/g, ' ');
+}
+
+/**
+ * Search the manual: every word must appear somewhere in an article. A match
+ * in the title ranks above one in the intro, which ranks above the steps and tips.
+ */
+export function searchManual(query: string, lang: Language = language()): ManualArticle[] {
+  const words = normalise(query).split(/\s+/).filter((w) => w.length > 0);
+  if (words.length === 0) return [];
+  const scored: { a: ManualArticle; score: number; order: number }[] = [];
+  manualArticles(lang).forEach((a, order) => {
+    const chapter = MANUAL.chapters.find((c) => c.id === a.chapterId);
+    const title = normalise(a.title);
+    const intro = normalise(`${a.intro} ${chapter ? chapter.title[lang] : ''}`);
+    const body = normalise([...a.steps.flatMap((s) => [s.title, s.text]), ...a.tips].join(' '));
+    let score = 0;
+    for (const w of words) {
+      if (title.includes(w)) score += 3;
+      else if (intro.includes(w)) score += 2;
+      else if (body.includes(w)) score += 1;
+      else return;
+    }
+    scored.push({ a, score, order });
+  });
+  return scored.sort((x, y) => y.score - x.score || x.order - y.order).map((s) => s.a);
+}

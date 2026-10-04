@@ -86,7 +86,7 @@ export default function AppsSettings() {
   }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="apps"
       backLabel={tr('Settings')}
       title={tr('Your apps')}
       subtitle={tr('Tick the apps that get a pause. AI apps get Think first.')}

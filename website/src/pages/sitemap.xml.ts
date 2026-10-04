@@ -1,8 +1,19 @@
 import type { APIRoute } from 'astro';
 import { SITE_URL } from '../i18n/site';
+import manual from '../data/manual.json';
 
 /** Every indexable page, in both languages, with its translation linked. */
-const PAGES = ['/', '/science', '/plan', '/privacy', '/terms', '/contact', '/delete-account'];
+const PAGES = [
+  '/',
+  '/science',
+  '/help',
+  ...manual.chapters.map((c) => `/help/${c.id}`),
+  '/plan',
+  '/privacy',
+  '/terms',
+  '/contact',
+  '/delete-account',
+];
 
 export const GET: APIRoute = () => {
   const url = (path: string) => new URL(path, SITE_URL).href;
