@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Modal, Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Modal, Platform, Pressable, Share, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
@@ -20,6 +20,25 @@ import { tr } from '@/i18n';
 
 /** How long a screen stays before the next one. */
 const SCREEN_MS = 6500;
+/** The share menu's slide-out, before anything is drawn for the image. */
+const MODAL_CLOSE_MS = 350;
+
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+
+/** A share card that fails to draw must not take the app down: the text is shared instead. */
+class ShareBoundary extends React.Component<{ onError: () => void; children: React.ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override componentDidCatch() {
+    this.props.onError();
+  }
+  override render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 /** The shared images: 9:16, drawn at this size and saved at 1080 × 1920. */
 const CARD_W = 360;
 const CARD_H = 640;
@@ -49,6 +68,8 @@ export default function WeekStoryScreen() {
   // Reading the week can fail (Android's usage log, the database); then say so
   // instead of "Reading your week…" for ever. `attempt` reads it again.
   const [failed, setFailed] = useState(false);
+  const cardFailed = useRef(false);
+  const { width: winW, height: winH } = useWindowDimensions();
   const [attempt, setAttempt] = useState(0);
   const cardRef = useRef<View>(null);
   const progress = useRef(new Animated.Value(0)).current;
@@ -88,12 +109,12 @@ export default function WeekStoryScreen() {
   const run = useCallback(
     (from: number) => {
       progress.setValue(from);
-      if (reduceMotion || last || sheet) return;
+      if (reduceMotion || last || sheet || busy) return;
       Animated.timing(progress, { toValue: 1, duration: SCREEN_MS * (1 - from), useNativeDriver: false }).start(({ finished }) => {
         if (finished && !holding.current) next();
       });
     },
-    [last, next, progress, reduceMotion, sheet],
+    [last, next, progress, reduceMotion, sheet, busy],
   );
 
   useEffect(() => {
@@ -118,25 +139,39 @@ export default function WeekStoryScreen() {
     if (!demo) await saveSpentOn(story.range.first, list);
   }
 
-  /** Draw the card off screen, save it as an image and open Android's share sheet. */
+  /**
+   * Draw the card on screen, save it as an image and open Android's share
+   * sheet. The share menu (a Modal) is closed first and the card is drawn in
+   * view, not off screen: capturing a view off screen, under an open Modal,
+   * closed the app on Android (Geoff, 2026-10-04, "One image").
+   */
   async function shareCard(next: Target): Promise<void> {
-    if (!story) return;
+    if (!story || busy) return;
     if (Platform.OS === 'web') {
-      await Share.share({ message: summaryText(story) });
+      await shareText(story);
       return;
     }
     setBusy(true);
+    if (sheet) {
+      setSheet(false);
+      await wait(MODAL_CLOSE_MS);
+    }
+    cardFailed.current = false;
     setTarget(next);
     try {
-      await new Promise((r) => setTimeout(r, 80));
+      // Two frames and a little more: laid out and painted before the capture.
+      await nextFrame();
+      await nextFrame();
+      await wait(150);
+      if (cardFailed.current || !cardRef.current) throw new Error('card not drawn');
       const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile', width: 1080, height: 1920 });
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: tr('Share your week') });
       } else {
-        await Share.share({ message: summaryText(story) });
+        await shareText(story);
       }
     } catch {
-      await Share.share({ message: summaryText(story) });
+      await shareText(story);
     } finally {
       setBusy(false);
       setTarget(null);
@@ -251,12 +286,17 @@ export default function WeekStoryScreen() {
         </View>
       ) : null}
 
-      {/* The card being shared, drawn off screen at a fixed 9:16. */}
+      {/* The card being shared, in view at a fixed 9:16 (scaled down to fit; the image is not). */}
       {target ? (
-        <View style={styles.offscreen} pointerEvents="none">
-          <View ref={cardRef} collapsable={false}>
-            <ShareCard story={story} target={target} />
+        <View style={[StyleSheet.absoluteFill, styles.centerAll, styles.making]} pointerEvents="none">
+          <View style={{ transform: [{ scale: Math.min(1, (winW - 32) / CARD_W, (winH - insets.top - insets.bottom - 96) / CARD_H) }] }}>
+            <View ref={cardRef} collapsable={false}>
+              <ShareBoundary onError={() => (cardFailed.current = true)}>
+                <ShareCard story={story} target={target} />
+              </ShareBoundary>
+            </View>
           </View>
+          <Text style={[t.caption, { color: 'rgba(243,246,255,0.75)' }]}>{tr('Making your image…')}</Text>
         </View>
       ) : null}
 
@@ -289,7 +329,9 @@ export default function WeekStoryScreen() {
                   const i = sequence;
                   void shareCard({ kind: 'slide', id: screens[i]! }).then(() => {
                     if (i + 1 < screens.length) {
+                      // The menu closed for the capture; back for the next image.
                       setSequence(i + 1);
+                      setSheet(true);
                     } else {
                       // All shared: done, rather than back to the two choices.
                       setSequence(null);
@@ -338,6 +380,11 @@ function Option({ icon, title, sub, onPress }: { icon: 'bars' | 'copy'; title: s
 }
 
 /** Text instead of an image, where an image cannot be made (the web preview). */
+/** The week as text, when an image cannot be made. Never throws: sharing is optional. */
+async function shareText(story: WeekStory): Promise<void> {
+  await Share.share({ message: summaryText(story) }).catch(() => undefined);
+}
+
 function summaryText(story: WeekStory): string {
   const lines = [
     story.wonBack > 0 ? tr('I won back {time} this week with ScreenLimit.', { time: formatDuration(story.wonBack) }) : tr('My week with ScreenLimit: {n} a day.', { n: formatDuration(story.avg) }),
@@ -372,7 +419,7 @@ const styles = StyleSheet.create({
     gap: space.sm,
   },
   hint: { textAlign: 'center', fontSize: 11, color: 'rgba(243,246,255,0.55)' },
-  offscreen: { position: 'absolute', left: -CARD_W * 4, top: 0 },
+  making: { gap: space.md, backgroundColor: '#03050A' },
   card: { width: CARD_W, height: CARD_H, overflow: 'hidden', borderRadius: 0 },
   cardInner: { flex: 1, padding: 22, gap: 11 },
   scrim: { flex: 1, backgroundColor: 'rgba(3,5,10,0.6)' },
