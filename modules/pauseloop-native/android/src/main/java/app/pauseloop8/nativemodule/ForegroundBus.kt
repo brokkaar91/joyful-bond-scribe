@@ -23,7 +23,7 @@ object ForegroundBus {
 
   private const val PREFS = "pauseloop_native"
   private const val KEY_WATCHED = "watched_packages"
-  private const val KEY_WAKE = "wake_packages"
+  private const val KEY_WAKE = "wake_rules"
   private const val KEY_QUIET = "quiet_until"
 
   /** Without JavaScript, bring the app up at most this often for one package. */
@@ -80,7 +80,57 @@ object ForegroundBus {
    * ScreenLimit to the front, which looked like a block (Geoff, 2026-10-04).
    */
   @Volatile
-  var wakePackages: Set<String>? = null
+  var wakeRules: List<WakeRule>? = null
+
+  /**
+   * One rule from JavaScript (src/lib/wakeRules.ts, `encodeWakeRule`):
+   * "pkg" always; "pkg|u|from|until" between two moments (ms);
+   * "pkg|w|days|fromMin|toMin" a weekly window in local time, days 0 = Sunday
+   * counted from the day the window starts.
+   */
+  data class WakeRule(
+    val pkg: String,
+    val from: Long? = null,
+    val until: Long? = null,
+    val days: Set<Int>? = null,
+    val fromMin: Int = 0,
+    val toMin: Int = 0,
+  ) {
+    fun activeAt(now: Long): Boolean {
+      if (until != null) return now >= (from ?: 0L) && now < until
+      val d = days ?: return true
+      val cal = java.util.Calendar.getInstance().apply { timeInMillis = now }
+      val minutes = cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE)
+      val today = cal.get(java.util.Calendar.DAY_OF_WEEK) - 1
+      val wraps = fromMin > toMin
+      val startedYesterday = wraps && minutes < toMin
+      val day = if (startedYesterday) (today + 6) % 7 else today
+      if (!d.contains(day)) return false
+      return if (fromMin <= toMin) minutes in fromMin until toMin else minutes >= fromMin || minutes < toMin
+    }
+
+    companion object {
+      fun parse(raw: String): WakeRule? {
+        val parts = raw.split('|')
+        val pkg = parts.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return null
+        return when (parts.getOrNull(1)) {
+          null -> WakeRule(pkg)
+          "u" -> {
+            val from = parts.getOrNull(2)?.toLongOrNull() ?: return null
+            val until = parts.getOrNull(3)?.toLongOrNull() ?: return null
+            WakeRule(pkg, from = from, until = until)
+          }
+          "w" -> {
+            val days = parts.getOrNull(2).orEmpty().split(',').mapNotNull { it.toIntOrNull() }.toSet()
+            val fromMin = parts.getOrNull(3)?.toIntOrNull() ?: return null
+            val toMin = parts.getOrNull(4)?.toIntOrNull() ?: return null
+            WakeRule(pkg, days = days, fromMin = fromMin, toMin = toMin)
+          }
+          else -> null
+        }
+      }
+    }
+  }
 
   /**
    * Per package, until when it may open without ScreenLimit coming forward:
@@ -108,21 +158,27 @@ object ForegroundBus {
     if (watchedPackages.isEmpty()) {
       watchedPackages = prefs.getStringSet(KEY_WATCHED, null)?.toSet() ?: emptySet()
     }
-    if (wakePackages == null) {
-      wakePackages = prefs.getStringSet(KEY_WAKE, null)?.toSet()
+    if (wakeRules == null) {
+      wakeRules = prefs.getStringSet(KEY_WAKE, null)?.mapNotNull { WakeRule.parse(it) }
     }
     if (quietUntil.isEmpty()) {
       quietUntil = decodeQuiet(prefs.getStringSet(KEY_QUIET, null))
     }
   }
 
-  /** Set, and keep on disk, the packages that may bring the app up without JavaScript. */
-  fun saveWakePackages(context: Context, packages: Set<String>) {
-    wakePackages = packages
+  /** Set, and keep on disk, when a watched app may bring the app up without JavaScript. */
+  fun saveWakeRules(context: Context, rules: List<String>) {
+    wakeRules = rules.mapNotNull { WakeRule.parse(it) }
     context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
       .edit()
-      .putStringSet(KEY_WAKE, HashSet(packages))
+      .putStringSet(KEY_WAKE, HashSet(rules))
       .apply()
+  }
+
+  /** Whether something is switched on for this app right now (no rules yet: every watched app). */
+  private fun mayWake(packageName: String, now: Long): Boolean {
+    val rules = wakeRules ?: return watchedPackages.contains(packageName)
+    return rules.any { it.pkg == packageName && it.activeAt(now) }
   }
 
   /** `packageName` may open without ScreenLimit coming forward until `untilMs`. */
@@ -296,7 +352,7 @@ object ForegroundBus {
     val ctx = appContext ?: return
     // Nothing is switched on that could pause this app, or the user was just
     // let in: stay out of the way instead of coming forward to decide nothing.
-    if (!(wakePackages ?: watchedPackages).contains(packageName)) return
+    if (!mayWake(packageName, now)) return
     if ((quietUntil[packageName] ?: 0L) > now) return
     if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
     lastFallbackPackage = packageName

@@ -9,6 +9,7 @@ import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilter
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
+import { buildWakeRules, encodeWakeRule } from '@/lib/wakeRules';
 import {
   activeDeepPauseSessions,
   getApp,
@@ -146,29 +147,13 @@ function pausedApps(apps: { package: string; category: string; selected: boolean
   return activeApps(apps, isPremium(), useSettings.getState().baseline?.perAppDailyMinutes ?? {});
 }
 
-/**
- * Of the watched apps, the ones a pause or block is switched on for: a chosen
- * app while its kind of pause (Scroll control, Think first) is on, and every
- * app in a block or strict rule (those are only watched while switched on).
- */
-function wakePackages(
-  apps: { package: string; category: string; selected: boolean }[],
-  watched: Set<string>,
-  strict: Set<string>,
-): Set<string> {
+/** The chosen apps whose kind of pause (Scroll control, Think first) is switched on. */
+function pausedAndOn(apps: { package: string; category: string; selected: boolean }[]): Set<string> {
   const settings = useSettings.getState();
-  const chosen = pausedApps(apps);
   const category = new Map(apps.map((a) => [a.package, a.category]));
-  const wake = new Set<string>();
-  for (const p of watched) {
-    if (!chosen.has(p) || strict.has(p)) {
-      wake.add(p);
-      continue;
-    }
-    const on = category.get(p) === 'ai' ? settings.isModuleOn('ai') : settings.isModuleOn('scroll');
-    if (on) wake.add(p);
-  }
-  return wake;
+  return new Set(
+    [...pausedApps(apps)].filter((p) => (category.get(p) === 'ai' ? settings.isModuleOn('ai') : settings.isModuleOn('scroll'))),
+  );
 }
 
 /** The blocks and focus sessions that run, given Premium. */
@@ -200,17 +185,17 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The chosen apps, plus any app a block (schedule or focus session) covers —
   // but only while blocks are switched on.
   const watched = pausedApps(apps);
-  if (settings.isModuleOn('deep')) {
-    const { schedules, sessions } = await runningBlocks();
-    for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
-    for (const session of sessions) session.packages.forEach((p) => watched.add(p));
-  }
-  const strict = settings.isModuleOn('hard') ? rulePackages(await listHardBlockRules()) : new Set<string>();
-  strict.forEach((p) => watched.add(p));
+  const blocksOn = settings.isModuleOn('deep');
+  const { schedules, sessions } = blocksOn ? await runningBlocks() : { schedules: [], sessions: [] };
+  for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
+  for (const session of sessions) session.packages.forEach((p) => watched.add(p));
+  const rules = settings.isModuleOn('hard') ? await listHardBlockRules() : [];
+  rulePackages(rules).forEach((p) => watched.add(p));
   await PauseLoopNative.setWatchedPackages([...watched]);
-  // While ScreenLimit is not running, only an app something is switched on for
-  // may bring it to the front: a chosen app with its pause off must not.
-  await PauseLoopNative.setWakePackages([...wakePackages(apps, watched, strict)]);
+  // While ScreenLimit is not running, the native side may bring it forward only
+  // for an app something is switched on for right now (src/lib/wakeRules.ts).
+  const wake = buildWakeRules({ pausedOn: pausedAndOn(apps), schedules, sessions, rules, now: new Date() });
+  await PauseLoopNative.setWakeRules(wake.map(encodeWakeRule));
 
   // Only the apps with a surface switched on in Settings → Feed filter have
   // their screen read; every other app is never looked into.

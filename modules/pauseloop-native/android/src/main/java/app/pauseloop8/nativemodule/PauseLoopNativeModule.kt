@@ -197,9 +197,9 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.saveWatchedPackages(context, packages.toSet())
     }
 
-    /** The watched packages that may bring the app up while JavaScript is not running. */
-    AsyncFunction("setWakePackages") { packages: List<String> ->
-      ForegroundBus.saveWakePackages(context, packages.toSet())
+    /** When a watched app may bring the app up while JavaScript is not running (src/lib/wakeRules.ts). */
+    AsyncFunction("setWakeRules") { rules: List<String> ->
+      ForegroundBus.saveWakeRules(context, rules)
     }
 
     /** An app the user was let into ("Open anyway", an early open): no coming forward until then. */
