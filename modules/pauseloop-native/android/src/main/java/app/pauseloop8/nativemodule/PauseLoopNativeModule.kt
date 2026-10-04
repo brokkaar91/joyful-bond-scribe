@@ -207,6 +207,11 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.setQuietUntil(context, packageName, untilMs.toLong())
     }
 
+    /** Gambling and adult site rules (src/lib/siteCategories.ts), kept for when JavaScript is not running. */
+    AsyncFunction("setGuardRules") { rules: List<String> ->
+      ForegroundBus.saveGuardRules(context, rules)
+    }
+
     /**
      * The ONLY packages whose window content may be inspected, and only while
      * Feed filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the

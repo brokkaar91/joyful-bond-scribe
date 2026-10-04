@@ -8,6 +8,8 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 export type IconName =
   | 'home'
   | 'gift'
+  | 'key'
+  | 'dice'
   | 'star'
   | 'shield'
   | 'bars'
@@ -63,6 +65,10 @@ type P = { stroke: string; strokeWidth: number; strokeLinecap: 'round'; strokeLi
 
 function glyph(name: IconName, p: P): React.ReactNode {
   switch (name) {
+    case 'key':
+      return <Path {...p} d="M14 10a5 5 0 1 1-1.5-3.5L21 15v4h-4v-2h-2v-2h-2zM8 10h.01" />;
+    case 'dice':
+      return <Path {...p} d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" />;
     case 'gift':
       return <Path {...p} d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7S10 3 7.5 3.5 7 7 12 7zM12 7s2-4 4.5-3.5S17 7 12 7z" />;
     case 'star':

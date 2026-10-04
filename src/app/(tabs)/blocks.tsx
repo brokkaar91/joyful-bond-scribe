@@ -10,11 +10,13 @@ import {
   Icon,
   ScreenBackground,
   Segmented,
+  SiteGuardCard,
   TAB_BAR_HEIGHT,
   Toggle,
   type IconName,
   useNeedsAccessibility,
 } from '@/components';
+import { SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
@@ -392,6 +394,7 @@ function WebsitesPanel() {
 
   return (
     <>
+      {SITE_GUARD_ENABLED ? <SiteGuardCard /> : null}
       {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
         <AccessibilityNotice feature={tr('Website blocking')} />
       ) : null}

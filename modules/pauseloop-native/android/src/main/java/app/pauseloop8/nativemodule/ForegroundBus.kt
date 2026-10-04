@@ -25,6 +25,7 @@ object ForegroundBus {
   private const val KEY_WATCHED = "watched_packages"
   private const val KEY_WAKE = "wake_rules"
   private const val KEY_QUIET = "quiet_until"
+  private const val KEY_GUARD = "guard_rules"
 
   /** Without JavaScript, bring the app up at most this often for one package. */
   private const val FALLBACK_REPEAT_MS = 10_000L
@@ -140,6 +141,60 @@ object ForegroundBus {
   @Volatile
   private var quietUntil: Map<String, Long> = emptyMap()
 
+  /**
+   * Gambling and adult sites (src/lib/siteCategories.ts): the rules for the
+   * categories the user switched on, kept on disk. While there are any, the
+   * browsers' address bar may be read even before JavaScript has started, so
+   * these sites stay blocked when Android has closed ScreenLimit.
+   */
+  @Volatile
+  var guardRules: List<GuardRule> = emptyList()
+
+  /** One category line from JavaScript: "category|domains|tlds|contains|tokens|exceptions". */
+  data class GuardRule(
+    val category: String,
+    val domains: List<String>,
+    val tlds: List<String>,
+    val contains: List<String>,
+    val tokens: List<String>,
+    val exceptions: List<String>,
+  ) {
+    /** The same steps as `matchesRules` in src/lib/siteCategories.ts. */
+    fun matches(rawHost: String): Boolean {
+      val h = rawHost.trim().lowercase().removePrefix("www.").removeSuffix(".")
+      if (!h.contains('.')) return false
+      val labels = h.split('.')
+      fun covers(domain: String) = h == domain || h.endsWith(".$domain")
+      if (exceptions.any { covers(it) || labels.contains(it) }) return false
+      if (domains.any { covers(it) }) return true
+      if (tlds.contains(labels.last())) return true
+      val names = labels.dropLast(1)
+      if (names.any { label -> contains.any { label.contains(it) } }) return true
+      return names.any { label -> label.split('-').any { tokens.contains(it) } }
+    }
+
+    companion object {
+      fun parse(raw: String): GuardRule? {
+        val parts = raw.split('|')
+        if (parts.size != 6 || parts[0].isEmpty()) return null
+        fun list(i: Int) = parts[i].split(',').filter { it.isNotEmpty() }
+        return GuardRule(parts[0], list(1), list(2), list(3), list(4), list(5))
+      }
+    }
+  }
+
+  /** The category of a guarded site, or null. */
+  fun guardCategory(host: String): String? = guardRules.firstOrNull { it.matches(host) }?.category
+
+  /** Set, and keep on disk, the gambling and adult site rules. */
+  fun saveGuardRules(context: Context, rules: List<String>) {
+    guardRules = rules.mapNotNull { GuardRule.parse(it) }
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_GUARD, HashSet(rules))
+      .apply()
+  }
+
   /** Never reported: our own UI, the launcher, system UI, keyboards. */
   @Volatile
   var ignoredPackages: Set<String> = emptySet()
@@ -163,6 +218,9 @@ object ForegroundBus {
     }
     if (quietUntil.isEmpty()) {
       quietUntil = decodeQuiet(prefs.getStringSet(KEY_QUIET, null))
+    }
+    if (guardRules.isEmpty()) {
+      guardRules = prefs.getStringSet(KEY_GUARD, null)?.mapNotNull { GuardRule.parse(it) } ?: emptyList()
     }
   }
 
@@ -256,7 +314,9 @@ object ForegroundBus {
     }
 
   fun mayReadContent(packageName: String): Boolean =
-    contentReadingPackages.contains(packageName)
+    contentReadingPackages.contains(packageName) ||
+      // Gambling and adult sites: browsers only, and only while a category is on.
+      (guardRules.isNotEmpty() && BrowserUrlReader.isBrowser(packageName))
 
   /**
    * Report that `packageName` came to the foreground. Returns true when the
@@ -335,7 +395,12 @@ object ForegroundBus {
 
   fun publishBrowserUrl(packageName: String, host: String) {
     if (!mayReadContent(packageName)) return
-    val target = urlListener ?: return
+    val target = urlListener
+    if (target == null) {
+      // Nobody listening: only a gambling or adult site brings the app up.
+      guardCategory(host)?.let { showSiteWithoutListener(packageName, it, System.currentTimeMillis()) }
+      return
+    }
     deliver("browser url", { target(BrowserUrl(packageName, host, System.currentTimeMillis())) }) {
       if (urlListener === target) urlListener = null
     }
@@ -364,6 +429,25 @@ object ForegroundBus {
       PauseActivity.show(ctx, packageName, "pending")
     } catch (t: Throwable) {
       Log.w(TAG, "Could not start the app for $packageName: ${t.message}")
+    }
+  }
+
+  /**
+   * A guarded site is open while the app's JavaScript is not running. Bring the
+   * app up with "site|category|package" pending; JavaScript shows the block.
+   */
+  private fun showSiteWithoutListener(packageName: String, category: String, now: Long) {
+    val ctx = appContext ?: return
+    val pending = "site|$category|$packageName"
+    if (pending == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
+    lastFallbackPackage = pending
+    lastFallbackAt = now
+    pendingPackage = pending
+    pendingAt = now
+    try {
+      PauseActivity.show(ctx, packageName, "pending")
+    } catch (t: Throwable) {
+      Log.w(TAG, "Could not start the app for a guarded site: ${t.message}")
     }
   }
 

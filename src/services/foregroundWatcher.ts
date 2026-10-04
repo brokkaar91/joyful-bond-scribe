@@ -3,12 +3,15 @@ import { router } from 'expo-router';
 import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
 import { appName, looksLikePackageName } from '@/lib/appName';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
+import { SITE_GUARD_ENABLED } from '@/config/features';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
+import { categoryOf, encodeCategoryRules, type SiteCategory } from '@/lib/siteCategories';
+import { activeCategories } from '@/lib/siteGuard';
 import { buildWakeRules, encodeWakeRule } from '@/lib/wakeRules';
 import {
   activeDeepPauseSessions,
@@ -34,6 +37,7 @@ import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
+import { currentSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
 
@@ -75,6 +79,22 @@ let blockedSites: string[] = [];
 const feedShownAt: Record<string, number> = {};
 const feedGraceUntil: Record<string, number> = {};
 
+/** The site categories that are switched on (gambling, adult), kept for the address-bar events. */
+let guardCategories: SiteCategory[] = [];
+
+/** A gambling or adult site is open in a browser: its own block screen (PK5). */
+async function showSiteBlock(packageName: string, category: SiteCategory): Promise<void> {
+  if (busy()) return;
+  pausePending = true;
+  try {
+    if (!(await PauseLoopNative.showPause(packageName, 'site-blocked')) && PauseLoopNative.available) return;
+    pauseShownAt = Date.now();
+    router.push({ pathname: '/pause/site-blocked', params: { package: packageName, category } });
+  } finally {
+    pausePending = false;
+  }
+}
+
 function busy(): boolean {
   return pausePending || pauseShownAt !== null;
 }
@@ -94,6 +114,15 @@ export async function startForegroundWatcher(): Promise<void> {
   if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
+    // Gambling and adult sites come first: they are blocked, not paused.
+    const guarded = guardCategories.length > 0 ? categoryOf(e.host, guardCategories) : null;
+    if (guarded) {
+      const key = `${e.packageName}|guard`;
+      if (busy() || e.timestamp - (lastBrowserAt[key] ?? 0) < DEBOUNCE_MS) return;
+      lastBrowserAt[key] = e.timestamp;
+      void showSiteBlock(e.packageName, guarded);
+      return;
+    }
     const isAi = browserAiOn() && AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
     const site = isAi ? null : matchSite(e.host, blockedSites);
     if (!isAi && !site) return;
@@ -116,7 +145,11 @@ export async function startForegroundWatcher(): Promise<void> {
   // reboot, or once Android had closed the app). The native side brought the
   // app up for it and left the package here for us to decide on.
   const pending = await PauseLoopNative.consumePendingPause();
-  if (pending) {
+  // A gambling or adult site, opened while nothing was listening: "site|category|package".
+  const site = pending?.startsWith('site|') ? pending.split('|') : null;
+  if (site && (site[1] === 'gambling' || site[1] === 'adult') && site[2]) {
+    await showSiteBlock(site[2], site[1]);
+  } else if (pending) {
     await handleForeground({
       packageName: pending,
       source: 'accessibility',
@@ -207,7 +240,11 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The browsers' address bar is read only for AI sites (Browser AI) or while
   // website blocking is on and there are sites on the list.
   blockedSites = settings.isModuleOn('websites') ? await getSetting<string[]>('blockedSites', []) : [];
-  if (browserAiOn() || blockedSites.length > 0) {
+  // Gambling and adult sites (free, src/lib/siteGuard.ts): the address bar is
+  // read while at least one of the two is switched on.
+  guardCategories = SITE_GUARD_ENABLED ? activeCategories(await currentSiteGuard()) : [];
+  await PauseLoopNative.setGuardRules(encodeCategoryRules(guardCategories));
+  if (browserAiOn() || blockedSites.length > 0 || guardCategories.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
   }
@@ -598,6 +635,17 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   if (to === 'home') await PauseLoopNative.goHome();
   else await PauseLoopNative.closePause();
   closePauseRoutes();
+}
+
+/** Close the pause screens and go somewhere in ScreenLimit itself (Websites, say). */
+export function leavePauseTo(path: '/blocks?tab=websites'): void {
+  pauseScreenClosed();
+  closePauseRoutes();
+  try {
+    router.push(path);
+  } catch {
+    // Navigation not mounted yet.
+  }
 }
 
 function closePauseRoutes(): void {

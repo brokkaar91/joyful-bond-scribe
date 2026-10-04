@@ -5,6 +5,40 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-04 — Gambling and adult sites, always blocked (PK4 + PK5 + PK4)
+
+- **Geoff chose** (canvas, page "Gok/porno: PB1 + slot + hulp + sleutel"): setup PK4,
+  block screen PK5, key screen PK4. **Free.** The friend's key **ends the lock**.
+  Sharing the key: **option B**, a link.
+- **Websites tab, on top:** two switches (gambling sites, adult sites), "Lock it
+  in" for 7, 30 or 90 days or for good, and "When it gets hard": talk to someone,
+  and a friend who holds the key. While locked the switches cannot go off.
+- **Never a trap (rule 5):** the friend's key ends the lock; without it,
+  switching off takes 24 hours and can be cancelled. Without a lock, the switch
+  in Websites. "Talk to someone" is always on the block screen.
+- **Recognition** (`src/lib/siteCategories.ts`, tested): known domains (NL and
+  BE first), their own top-level domains (.casino, .xxx…), and a few words that
+  only mean one thing. No "sex", "nude" or "escort" on their own: sexual-health
+  sites, make-up and Ford Escort clubs must not be blocked. Only the host in
+  the address bar of Chrome, Samsung Internet, Firefox, Brave and Edge is read,
+  and only while a switch is on.
+- **Also without ScreenLimit running:** the native side gets the same rules and
+  checks them itself (ForegroundBus.kt), so a guarded site brings ScreenLimit up.
+- **The friend's key (option B):** the app sends a link
+  `getscreenlimit.com/key#s=<salt>`. The friend's browser makes a 6-digit key,
+  shows it only to them, and a lock code (first 40 bits of SHA-256("salt:key"),
+  8 characters) to send back. The app keeps only salt + lock code. The salt is
+  after "#", so no server sees it; nothing is stored by us. 5 wrong keys: 15
+  minutes of waiting.
+- **Honest limit:** whoever opens the link first gets the key. If the user opens
+  it themselves, they know their own key. The page says it is for the friend;
+  cheating takes a deliberate step, like every other way round a block.
+- **Check before launch:** the help lines (`src/data/help.ts`: Loket Kansspel,
+  Cruks, EPIS, De Luisterlijn, Tele-Onthaal) and their web addresses, and the
+  domain list. Build flag: `SITE_GUARD_ENABLED` (src/config/features.ts).
+
+---
+
 ## 2026-10-03 — Shared week images: our name and the official Play badge
 
 Geoff: "Maak de deelkaarten wel met logo en naam", then "download de app met

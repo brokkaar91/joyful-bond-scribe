@@ -93,6 +93,7 @@ type NativeModuleShape = {
   // Optional: a build from before them has none.
   setWakeRules?(rules: string[]): Promise<void>;
   setQuietUntil?(packageName: string, untilMs: number): Promise<void>;
+  setGuardRules?(rules: string[]): Promise<void>;
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
@@ -213,6 +214,10 @@ export const PauseLoopNative = {
   /** The user was let into this app until then: the native side must not come forward. */
   async setQuietUntil(packageName: string, until: Date): Promise<void> {
     await native?.setQuietUntil?.(packageName, until.getTime());
+  },
+  /** Gambling and adult site rules (src/lib/siteCategories.ts), for when ScreenLimit is not running. */
+  async setGuardRules(rules: string[]): Promise<void> {
+    await native?.setGuardRules?.(rules);
   },
   async consumePendingPause(): Promise<string | null> {
     return (await native?.consumePendingPause()) ?? null;
