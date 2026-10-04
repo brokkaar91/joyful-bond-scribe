@@ -12,6 +12,7 @@ import {
   type Challenge,
   type ChallengeUnlock,
 } from '@/lib/challenge';
+import { FREE_LIMITS } from '@/lib/premium';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -82,7 +83,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     title: () => tr('Longer focus'),
     short: () => tr('Up to 4 hours'),
     steps: () => [
-      tr('Slide past 25 minutes, up to 4 hours.'),
+      tr('Slide past {n} minutes, up to 4 hours.', { n: FREE_LIMITS.focusMinutes }),
       tr('Your chosen apps stay closed while you focus.'),
       tr('Make it unbreakable for the hours that really matter.'),
     ],

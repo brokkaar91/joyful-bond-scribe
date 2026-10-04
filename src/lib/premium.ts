@@ -19,7 +19,7 @@ export const FREE_LIMITS = {
   /** Blocks with set times (Bedtime, Deep work…). */
   schedules: 1,
   /** Longest Focus-now session. */
-  focusMinutes: 25,
+  focusMinutes: 30,
 } as const;
 
 /**

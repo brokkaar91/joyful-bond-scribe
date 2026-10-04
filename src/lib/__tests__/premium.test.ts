@@ -119,11 +119,12 @@ describe('blocks', () => {
     expect(activeSessions(list, true)).toHaveLength(2);
   });
 
-  it('allows one block and a 25-minute focus for free', () => {
+  it('allows one block and a 30-minute focus for free', () => {
     expect(canAddSchedule(0, false)).toBe(true);
     expect(canAddSchedule(1, false)).toBe(false);
     expect(canAddSchedule(5, true)).toBe(true);
-    expect(canFocusFor(25, false)).toBe(true);
+    expect(canFocusFor(30, false)).toBe(true);
+    expect(canFocusFor(35, false)).toBe(false);
     expect(canFocusFor(60, false)).toBe(false);
     expect(canFocusFor(240, true)).toBe(true);
   });

@@ -131,7 +131,7 @@ export default function DeepPauseSettings() {
             label={tr('Session length')}
             value={minutes}
             stops={FOCUS_STOPS}
-            ticks={[25, 60, 120, 240]}
+            ticks={[30, 60, 120, 240]}
             size={36}
             {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
             onChange={setMinutes}

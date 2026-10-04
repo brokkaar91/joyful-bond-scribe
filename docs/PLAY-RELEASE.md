@@ -106,7 +106,7 @@ PRIVATE BY DESIGN
 • Uninstall anytime. Your phone stays yours.
 
 FREE AND PREMIUM
-Free for good: pauses before 3 apps, Think first for every AI app, your daily limit, 1 scheduled block and focus up to 25 minutes.
+Free for good: pauses before 3 apps, Think first for every AI app, your daily limit, 1 scheduled block and focus up to 30 minutes.
 Premium adds every app and block, Strict mode, Feed filter, websites, your full weekly report and all your time back. €39.99 a year with 7 days free, or €6.99 a month. Students €19.99 a year.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
@@ -158,7 +158,7 @@ PRIVACY ZIT IN HET ONTWERP
 • Altijd te verwijderen. Je telefoon blijft van jou.
 
 GRATIS EN PREMIUM
-Voor altijd gratis: pauzes vóór 3 apps, Think first bij elke AI-app, je daglimiet, 1 gepland blok en focus tot 25 minuten.
+Voor altijd gratis: pauzes vóór 3 apps, Think first bij elke AI-app, je daglimiet, 1 gepland blok en focus tot 30 minuten.
 Premium voegt toe: elke app en elk blok, strikte modus, Feed filter, websites, je volledige weekrapport en al je teruggewonnen tijd. € 39,99 per jaar met 7 dagen gratis, of € 6,99 per maand. Studenten € 19,99 per jaar.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID

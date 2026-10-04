@@ -5,6 +5,13 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-04 — Focus: free up to 30 minutes, card under Time back
+
+Geoff: Focus moves up on Today, right under "Time back this week", and the free Focus goes from 25 to 30
+minutes ("een halfuurtje" reads easier than a Pomodoro). `FREE_LIMITS.focusMinutes` is 30; Today and Deep
+Pause start at it, the slider marks 30 · 1h · 2h · 4h, and the challenge, manual, website and Play listing
+say 30. Premium still goes up to 4 hours.
+
 ## 2026-10-04 — The manual: help centre, (?) sheets and /help (HM1 + HM5 + HM4)
 
 Geoff asked for an extensive manual with a tutorial and left the choice to us ("kies jij maar, het moet
@@ -360,7 +367,7 @@ Geoff approved the "Screenlimit verdienmodel" advice and asked to build it.
 This replaces SPEC.md §11.
 
 - **Freemium.** Free for good: pauses, Think first (every AI app), the daily
-  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes.
+  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes (30 since 2026-10-04).
   Premium: every app and block, Strict mode (unbreakable blocks and automatic
   rules), Feed filter, websites and Browser AI, the weekly report and Time
   back history, the lab, the circle. Limits live in `src/lib/premium.ts`.

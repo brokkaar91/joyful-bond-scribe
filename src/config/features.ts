@@ -64,7 +64,7 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
 
 /**
  * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
- * to one block and a 25-minute focus (src/lib/premium.ts FREE_LIMITS).
+ * to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
  */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
   scroll: {

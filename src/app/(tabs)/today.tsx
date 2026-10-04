@@ -78,7 +78,7 @@ import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
 
-/** "25 min", "1 h" — short enough for a chip. */
+/** "30 min", "1 h" — short enough for a chip. */
 function focusLabel(min: number): string {
   return durationLabel(min);
 }
@@ -121,7 +121,7 @@ export default function Today() {
   const perms = usePermissions();
 
   const [now, setNow] = useState(new Date());
-  const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : 25));
+  const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : FREE_LIMITS.focusMinutes));
   const entitled = usePremium((s) => s.entitled);
   const challenge = usePremium((s) => s.challenge);
   /** The session the ring shows: a strict one first, as that is what decides. */
@@ -449,7 +449,7 @@ export default function Today() {
             label={tr('Focus length')}
             value={focusMin}
             stops={FOCUS_STOPS}
-            ticks={[25, 60, 120, 240]}
+            ticks={[30, 60, 120, 240]}
             size={36}
             {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
             onChange={setFocusMin}
