@@ -28,3 +28,4 @@ export { default as BreathingShield } from './BreathingShield';
 export { default as StrictShield } from './StrictShield';
 export { SiteGuardCard, TalkSheet, guardDate } from './SiteGuard';
 export { default as HelpButton, HelpSheet } from './HelpButton';
+export { default as ScreenError } from './ScreenError';

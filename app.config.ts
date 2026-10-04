@@ -11,7 +11,7 @@ const config: ExpoConfig = {
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
   scheme: 'screenlimit',
-  version: '0.1.0',
+  version: '1.0.0',
   orientation: 'portrait',
   platforms: ['android'],
   // The app is dark (Aurora) everywhere, so the system UI matches it.

@@ -26,3 +26,6 @@ export default function PauseLayout() {
     </ThemeProvider>
   );
 }
+
+/** A screen that crashes shows a way out instead of a blank app. */
+export { ScreenError as ErrorBoundary } from '@/components';

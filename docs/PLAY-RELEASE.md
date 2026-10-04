@@ -58,8 +58,8 @@ Daarna voeg je bij **Store presence → Main store listing → Manage translatio
 |---|---|
 | App icon (512 × 512) | `docs/store/play-icon-512.png` |
 | Feature graphic (1024 × 500) | `docs/store/play-feature-graphic.png` |
-| Phone screenshots, Engels | `docs/store/screenshots/en/01 … 06` |
-| Phone screenshots, Nederlands | `docs/store/screenshots/nl/01 … 06` |
+| Phone screenshots, Engels | `docs/store/screenshots/en/01 … 08` |
+| Phone screenshots, Nederlands | `docs/store/screenshots/nl/01 … 08` |
 
 Upload de screenshots in de volgorde van de nummers.
 
@@ -89,6 +89,8 @@ BLOCK YOUR WAY
 • Scheduled blocks: bedtime, study, deep work — blocks that start on their own.
 • Strict mode: a block you can't stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.
 • Websites: the same blocks for sites in your browser.
+• Doomscroll limit: a pause in the middle of a long scroll, sooner late at night.
+• Gambling and adult sites: closed in your browser, free for everyone. Lock it in for days or for good, let a friend hold the key, and find free, anonymous help lines right on the block screen.
 
 THINK FIRST — ONLY IN SCREENLIMIT
 When you open ChatGPT, Gemini or another AI app, ScreenLimit asks what it is for. Looking something up opens right away. For learning, writing or code: think for two minutes yourself, one question at a time, then take along a sentence that asks the AI for hints instead of answers. AI stays useful; your own thinking stays sharp.
@@ -106,7 +108,7 @@ PRIVATE BY DESIGN
 • Uninstall anytime. Your phone stays yours.
 
 FREE AND PREMIUM
-Free for good: pauses before 3 apps, Think first for every AI app, your daily limit, 1 scheduled block and focus up to 30 minutes.
+Free for good: pauses before 3 apps, Think first for every AI app, your daily limit, 1 scheduled block, focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.
 Premium adds every app and block, Strict mode, Feed filter, websites, your full weekly report and all your time back. €39.99 a year with 7 days free, or €6.99 a month. Students €19.99 a year.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
@@ -141,6 +143,8 @@ BLOKKEER OP JOUW MANIER
 • Geplande blokken: bedtijd, studeren, diep werk — blokken die vanzelf beginnen.
 • Strikte modus: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.
 • Websites: dezelfde blokken voor sites in je browser.
+• Doomscroll limit: een pauze midden in een lange scrollsessie, ’s avonds laat eerder.
+• Gok- en 18+-sites: dicht in je browser, gratis voor iedereen. Zet het dagen of voorgoed vast, laat een vriend de sleutel bewaren, en vind gratis, anonieme hulplijnen direct op het blokkadescherm.
 
 THINK FIRST — ALLEEN IN SCREENLIMIT
 Open je ChatGPT, Gemini of een andere AI-app, dan vraagt ScreenLimit waarvoor. Iets opzoeken gaat meteen. Bij leren, schrijven of code: denk eerst twee minuten zelf, met één vraag tegelijk, en neem dan een zin mee die de AI om hints vraagt in plaats van om het antwoord. AI blijft handig; je eigen denken blijft scherp.
@@ -158,11 +162,11 @@ PRIVACY ZIT IN HET ONTWERP
 • Altijd te verwijderen. Je telefoon blijft van jou.
 
 GRATIS EN PREMIUM
-Voor altijd gratis: pauzes vóór 3 apps, Think first bij elke AI-app, je daglimiet, 1 gepland blok en focus tot 30 minuten.
+Voor altijd gratis: pauzes vóór 3 apps, Think first bij elke AI-app, je daglimiet, 1 gepland blok, focus tot 30 minuten, de doomscrollpauze, en gok- en 18+-sites blokkeren.
 Premium voegt toe: elke app en elk blok, strikte modus, Feed filter, websites, je volledige weekrapport en al je teruggewonnen tijd. € 39,99 per jaar met 7 dagen gratis, of € 6,99 per maand. Studenten € 19,99 per jaar.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
-ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Zet je Feed filter of websites blokkeren aan, dan kijkt hij ook welk scherm van die apps open is, of welk adres in je browser. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
+ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de Doomscroll limit telt hij ook hoe ver je scrollt in de apps die je koos (alleen de afstand, nooit wat er op het scherm staat), en kan hij na een lange scrollsessie het scherm dimmen. Zet je Feed filter of websites blokkeren aan, dan kijkt hij ook welk scherm van die apps open is, of welk adres in je browser. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
 
 ScreenLimit is voor iedereen vanaf 13 jaar. Het is geen medisch hulpmiddel en doet geen medische claims.
 ```
@@ -228,7 +232,7 @@ Gegevenstypen die je aanvinkt:
 | Type | Collected | Shared | Waarvoor | Verplicht? |
 |---|---|---|---|---|
 | Financial info → **Purchase history** | Yes | No | App functionality | Required (alleen bij kopen) |
-| Device or other IDs (anoniem RevenueCat-id) | Yes | No | App functionality | Required |
+| Device or other IDs (anoniem RevenueCat-id; ook gebruikt om uitnodigingen te tellen) | Yes | No | App functionality | Required |
 | Personal info → **Email address** | Yes | No | Developer communications, Marketing | **Optional** |
 
 Het e-mailadres gaat naar Brevo (onze mailingdienst). Brevo verwerkt het in opdracht van jou
@@ -258,7 +262,7 @@ bewust niet aan).
 
 **Beschrijving** (Engels):
 ```
-ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on two optional features does it look further: Feed filter checks which screen of the user-selected apps is open (to hide Reels or Shorts), and website blocking reads the address bar of listed browsers. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
+ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on two optional features does it look further: Feed filter checks which screen of the user-selected apps is open (to hide Reels or Shorts), and website blocking (the user's own list, the optional gambling and adult site categories, and Think first on AI sites) reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
 ```
 
 ---
