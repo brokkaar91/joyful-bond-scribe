@@ -90,6 +90,9 @@ type NativeModuleShape = {
   closePause(): Promise<void>;
   consumePendingPause(): Promise<string | null>;
   setWatchedPackages(packages: string[]): Promise<void>;
+  // Optional: a build from before them has none.
+  setWakePackages?(packages: string[]): Promise<void>;
+  setQuietUntil?(packageName: string, untilMs: number): Promise<void>;
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
@@ -203,6 +206,14 @@ export const PauseLoopNative = {
    * The watched app that was opened while this JavaScript was not running, if
    * any. The native side brought our UI up for it; we decide what it gets.
    */
+  /** The watched apps that may bring ScreenLimit up while its JavaScript is not running. */
+  async setWakePackages(packages: string[]): Promise<void> {
+    await native?.setWakePackages?.(packages);
+  },
+  /** The user was let into this app until then: the native side must not come forward. */
+  async setQuietUntil(packageName: string, until: Date): Promise<void> {
+    await native?.setQuietUntil?.(packageName, until.getTime());
+  },
   async consumePendingPause(): Promise<string | null> {
     return (await native?.consumePendingPause()) ?? null;
   },

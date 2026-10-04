@@ -1357,5 +1357,6 @@
  "{time} back this week.": "Deze week {time} terug.",
  "Your week could not be read just now.": "Je week kon nu niet gelezen worden.",
  "Try again": "Probeer opnieuw",
- "Making your image…": "Je afbeelding wordt gemaakt…"
+ "Making your image…": "Je afbeelding wordt gemaakt…",
+ "You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.": "Je hebt deze regel vandaag uitgezet. Dat gaat om middernacht in, zodat een zwak moment het niet ongedaan maakt. Bellen en berichten werken gewoon."
 }

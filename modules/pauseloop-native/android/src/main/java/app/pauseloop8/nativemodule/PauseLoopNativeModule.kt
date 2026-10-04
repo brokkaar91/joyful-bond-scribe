@@ -197,6 +197,16 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.saveWatchedPackages(context, packages.toSet())
     }
 
+    /** The watched packages that may bring the app up while JavaScript is not running. */
+    AsyncFunction("setWakePackages") { packages: List<String> ->
+      ForegroundBus.saveWakePackages(context, packages.toSet())
+    }
+
+    /** An app the user was let into ("Open anyway", an early open): no coming forward until then. */
+    AsyncFunction("setQuietUntil") { packageName: String, untilMs: Double ->
+      ForegroundBus.setQuietUntil(context, packageName, untilMs.toLong())
+    }
+
     /**
      * The ONLY packages whose window content may be inspected, and only while
      * Feed filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the

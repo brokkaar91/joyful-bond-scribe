@@ -26,6 +26,7 @@ import {
   emergenciesLeft,
   nextEmergencyAt,
   opensAgainAt,
+  pendingVersions,
   type Cooldown,
 } from '@/lib/hardBlock';
 import { appName } from '@/lib/appName';
@@ -82,6 +83,7 @@ export default function HardBlockScreen() {
 
   const [now, setNow] = useState(Date.now());
   const [loaded, setLoaded] = useState(!!demo);
+  const [loosenedToday, setLoosenedToday] = useState(false);
   const [cooldown, setCooldown] = useState<Cooldown | null>(() => demoCooldown(demo, Date.now()));
   const [earlyOpens, setEarlyOpens] = useState(0);
   const [asking, setAsking] = useState(demo === 'asking');
@@ -111,7 +113,11 @@ export default function HardBlockScreen() {
     if (params.until || !params.rule) return;
     void listHardBlockRules().then((rules) => {
       const rule = rules.find((r) => r.id === params.rule);
-      if (rule) setOpensAt(opensAgainAt(rule, new Date()));
+      if (!rule) return;
+      setOpensAt(opensAgainAt(rule, new Date()));
+      // Switched off or made lighter today: it still holds until midnight. Say
+      // so, or it looks like blocking that ignores its own switch.
+      setLoosenedToday(pendingVersions(rule, new Date()).length > 0);
     });
   }, [params.rule, params.until]);
 
@@ -213,7 +219,9 @@ export default function HardBlockScreen() {
     sub =
       params.source === 'deep-pause'
         ? tr('You set {block} to strict yourself. Calls and messages still work.', { block: params.blockLabel || tr('this block') })
-        : tr('A rule you set yourself. Calls and messages still work.');
+        : loosenedToday
+          ? tr('You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.')
+          : tr('A rule you set yourself. Calls and messages still work.');
     shield = <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />;
   }
 

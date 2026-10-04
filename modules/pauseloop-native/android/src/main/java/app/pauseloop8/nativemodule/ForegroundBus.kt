@@ -23,6 +23,8 @@ object ForegroundBus {
 
   private const val PREFS = "pauseloop_native"
   private const val KEY_WATCHED = "watched_packages"
+  private const val KEY_WAKE = "wake_packages"
+  private const val KEY_QUIET = "quiet_until"
 
   /** Without JavaScript, bring the app up at most this often for one package. */
   private const val FALLBACK_REPEAT_MS = 10_000L
@@ -70,6 +72,24 @@ object ForegroundBus {
   @Volatile
   var contentReadingPackages: Set<String> = emptySet()
 
+  /**
+   * The watched packages that may bring the app up while its JavaScript is not
+   * running: only those a pause or block is switched on for. Null until
+   * JavaScript has set it (an older build), then the watched packages count.
+   * Without this, a chosen app with pauses switched off still brought
+   * ScreenLimit to the front, which looked like a block (Geoff, 2026-10-04).
+   */
+  @Volatile
+  var wakePackages: Set<String>? = null
+
+  /**
+   * Per package, until when it may open without ScreenLimit coming forward:
+   * "Open anyway", an early open. JavaScript knows these windows, but it is
+   * not running when this is needed.
+   */
+  @Volatile
+  private var quietUntil: Map<String, Long> = emptyMap()
+
   /** Never reported: our own UI, the launcher, system UI, keyboards. */
   @Volatile
   var ignoredPackages: Set<String> = emptySet()
@@ -84,13 +104,43 @@ object ForegroundBus {
     if (appContext != null) return
     val app = context.applicationContext
     appContext = app
+    val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     if (watchedPackages.isEmpty()) {
-      watchedPackages = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        .getStringSet(KEY_WATCHED, null)
-        ?.toSet()
-        ?: emptySet()
+      watchedPackages = prefs.getStringSet(KEY_WATCHED, null)?.toSet() ?: emptySet()
+    }
+    if (wakePackages == null) {
+      wakePackages = prefs.getStringSet(KEY_WAKE, null)?.toSet()
+    }
+    if (quietUntil.isEmpty()) {
+      quietUntil = decodeQuiet(prefs.getStringSet(KEY_QUIET, null))
     }
   }
+
+  /** Set, and keep on disk, the packages that may bring the app up without JavaScript. */
+  fun saveWakePackages(context: Context, packages: Set<String>) {
+    wakePackages = packages
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_WAKE, HashSet(packages))
+      .apply()
+  }
+
+  /** `packageName` may open without ScreenLimit coming forward until `untilMs`. */
+  fun setQuietUntil(context: Context, packageName: String, untilMs: Long, now: Long = System.currentTimeMillis()) {
+    val next = quietUntil.filterValues { it > now }.toMutableMap()
+    if (untilMs > now) next[packageName] = untilMs else next.remove(packageName)
+    quietUntil = next
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_QUIET, HashSet(next.map { (pkg, until) -> "$pkg|$until" }))
+      .apply()
+  }
+
+  private fun decodeQuiet(stored: Set<String>?): Map<String, Long> =
+    stored.orEmpty().mapNotNull { entry ->
+      val cut = entry.lastIndexOf('|')
+      if (cut <= 0) null else entry.substring(cut + 1).toLongOrNull()?.let { entry.substring(0, cut) to it }
+    }.toMap()
 
   /** Set, and keep on disk, the packages the user selected. */
   fun saveWatchedPackages(context: Context, packages: Set<String>) {
@@ -244,6 +294,10 @@ object ForegroundBus {
    */
   private fun showWithoutListener(packageName: String, now: Long) {
     val ctx = appContext ?: return
+    // Nothing is switched on that could pause this app, or the user was just
+    // let in: stay out of the way instead of coming forward to decide nothing.
+    if (!(wakePackages ?: watchedPackages).contains(packageName)) return
+    if ((quietUntil[packageName] ?: 0L) > now) return
     if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
     lastFallbackPackage = packageName
     lastFallbackAt = now

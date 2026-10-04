@@ -146,6 +146,31 @@ function pausedApps(apps: { package: string; category: string; selected: boolean
   return activeApps(apps, isPremium(), useSettings.getState().baseline?.perAppDailyMinutes ?? {});
 }
 
+/**
+ * Of the watched apps, the ones a pause or block is switched on for: a chosen
+ * app while its kind of pause (Scroll control, Think first) is on, and every
+ * app in a block or strict rule (those are only watched while switched on).
+ */
+function wakePackages(
+  apps: { package: string; category: string; selected: boolean }[],
+  watched: Set<string>,
+  strict: Set<string>,
+): Set<string> {
+  const settings = useSettings.getState();
+  const chosen = pausedApps(apps);
+  const category = new Map(apps.map((a) => [a.package, a.category]));
+  const wake = new Set<string>();
+  for (const p of watched) {
+    if (!chosen.has(p) || strict.has(p)) {
+      wake.add(p);
+      continue;
+    }
+    const on = category.get(p) === 'ai' ? settings.isModuleOn('ai') : settings.isModuleOn('scroll');
+    if (on) wake.add(p);
+  }
+  return wake;
+}
+
 /** The blocks and focus sessions that run, given Premium. */
 async function runningBlocks() {
   const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
@@ -180,8 +205,12 @@ export async function syncNativeWatchLists(): Promise<void> {
     for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
     for (const session of sessions) session.packages.forEach((p) => watched.add(p));
   }
-  if (settings.isModuleOn('hard')) rulePackages(await listHardBlockRules()).forEach((p) => watched.add(p));
+  const strict = settings.isModuleOn('hard') ? rulePackages(await listHardBlockRules()) : new Set<string>();
+  strict.forEach((p) => watched.add(p));
   await PauseLoopNative.setWatchedPackages([...watched]);
+  // While ScreenLimit is not running, only an app something is switched on for
+  // may bring it to the front: a chosen app with its pause off must not.
+  await PauseLoopNative.setWakePackages([...wakePackages(apps, watched, strict)]);
 
   // Only the apps with a surface switched on in Settings → Feed filter have
   // their screen read; every other app is never looked into.

@@ -19,6 +19,7 @@ import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { graceUntil } from '@/lib/pauseDecision';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { useSettings } from './settings';
 import { doomscrollStart } from '@/services/doomscroll';
@@ -225,12 +226,15 @@ export const usePause = create<PauseState>((set, get) => ({
 
   grantUnlock(packageName, until) {
     set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+    // Told to the native side too, which decides while ScreenLimit is not running.
+    void PauseLoopNative.setQuietUntil(packageName, until).catch(() => undefined);
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 
   grantGrace(packageName, until) {
     const current = get().grace[packageName] ?? 0;
     set({ grace: { ...get().grace, [packageName]: Math.max(current, until.getTime()) } });
+    void PauseLoopNative.setQuietUntil(packageName, new Date(Math.max(current, until.getTime()))).catch(() => undefined);
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 
