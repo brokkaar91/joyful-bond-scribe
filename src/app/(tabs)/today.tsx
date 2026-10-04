@@ -320,30 +320,6 @@ export default function Today() {
   const opensYesterday = yesterday ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
   const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
   const completeWeek = weekDays.slice(0, -1);
-  const dashboard = (
-    <TodayDashboard
-      period={period}
-      onPeriod={setPeriod}
-      where={where}
-      label={labelOf}
-      pauses={pausesToday.perPackage}
-      insight={biggestWin(where.rows, labelOf)}
-      onSeeAll={() => router.push('/week')}
-      minutesToday={Math.round(sumPackages(usage.today, chosen))}
-      wonBackWeek={wonBackWeek}
-      wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
-      wonBackLine={summary.wonBack}
-      wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
-      opens={summary.opens}
-      opensYesterday={opensYesterday}
-      letGo={summary.letGo}
-      pausesTotal={usage.pauseStats.total}
-      thoughtFirst={pausesToday.thoughtFirst}
-      meters={metersToday}
-      week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
-      things={summary.things}
-    />
-  );
 
   const stats = [
     { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
@@ -402,6 +378,129 @@ export default function Today() {
     },
   ];
 
+  // Focus sits right under Time back (Geoff, 2026-10-04), or on its own while running.
+  const focusCard = (
+    <GlassCard style={[styles.hero, !running && { borderColor: c.accentBorder, backgroundColor: 'rgba(52,211,153,0.08)' }]}>
+      {running ? (
+        <View style={styles.heroTop}>
+          <ProgressRing size={140} stroke={11} progress={ring.progress} id="today">
+            <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{ring.kicker}</Text>
+            <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{ring.big}</Text>
+            <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{ring.small}</Text>
+          </ProgressRing>
+          <View style={styles.stats}>
+            {stats.map((s) => (
+              <View key={s.label} accessible accessibilityLabel={tr('{label}: {value}', { label: s.label, value: s.value })}>
+                <Text style={[t.caption, { color: c.textSecondary }]}>{s.label}</Text>
+                <Text style={[t.stat, { color: s.color }]}>{s.value}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : (
+        <View style={styles.shieldHead}>
+          <Text accessibilityRole="header" style={[t.title, styles.shieldTitle, { color: c.textPrimary }]}>
+            {tr('Shield up.')}
+            {'\n'}
+            <Text style={{ color: c.accent }}>{tr('Distractions out.')}</Text>
+          </Text>
+          <ShieldWithApps apps={selected.slice(0, 4).map((a) => ({ pkg: a.package, label: labelOf(a.package) }))} />
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, textAlign: 'center', color: c.textSecondary }]}>
+            {selected.length === 0
+              ? tr('Pick the apps that pull you in, and the shield closes them for the time you choose.')
+              : selected.length <= 4
+                ? trCount(selected.length, 'For the time you pick, this app stays closed.', 'For the time you pick, these {n} apps stay closed.')
+                : tr('For the time you pick, your {n} apps stay closed.', { n: selected.length })}
+          </Text>
+        </View>
+      )}
+
+      {running && session.unbreakable ? (
+        <View style={{ gap: space.md }}>
+          <View style={styles.row}>
+            <Icon name="lock" size={18} color={c.accent} />
+            <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
+              {tr('Strict mode: it ends on its own. Opening an app early takes a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
+            </Text>
+          </View>
+          {focusSession ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => void endFocus()}
+              style={[styles.ghostBtn, { borderColor: 'rgba(255,255,255,0.18)' }]}
+            >
+              <Text style={[t.button, { color: c.textPrimary }]}>{tr('End the Focus (strict keeps going)')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : running ? (
+        <View style={styles.row}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => void endFocus()}
+            style={[styles.ghostBtn, { flex: 1, borderColor: 'rgba(255,255,255,0.18)' }]}
+          >
+            <Text style={[t.button, { color: c.textPrimary }]}>{tr('End early')}</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <View style={styles.focus}>
+          <DurationSlider
+            label={tr('Focus length')}
+            value={focusMin}
+            stops={FOCUS_STOPS}
+            ticks={[25, 60, 120, 240]}
+            size={36}
+            {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
+            onChange={setFocusMin}
+          />
+          {!entitled ? (
+            <View style={styles.freeNote}>
+              <Icon name="lock" size={13} color={c.textSecondary} />
+              <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
+                {tr('Free: up to {n} minutes. Longer with Premium.', { n: FREE_LIMITS.focusMinutes })}
+              </Text>
+            </View>
+          ) : null}
+          {selected.length === 0 ? (
+            <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+          ) : (
+            <PrimaryButton
+              label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
+              onPress={() => void startFocus()}
+            />
+          )}
+        </View>
+      )}
+    </GlassCard>
+  );
+
+  const dashboard = (
+    <TodayDashboard
+      afterTimeBack={focusCard}
+      period={period}
+      onPeriod={setPeriod}
+      where={where}
+      label={labelOf}
+      pauses={pausesToday.perPackage}
+      insight={biggestWin(where.rows, labelOf)}
+      onSeeAll={() => router.push('/week')}
+      minutesToday={Math.round(sumPackages(usage.today, chosen))}
+      wonBackWeek={wonBackWeek}
+      wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
+      wonBackLine={summary.wonBack}
+      wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
+      opens={summary.opens}
+      opensYesterday={opensYesterday}
+      letGo={summary.letGo}
+      pausesTotal={usage.pauseStats.total}
+      thoughtFirst={pausesToday.thoughtFirst}
+      meters={metersToday}
+      week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
+      things={summary.things}
+    />
+  );
+
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
@@ -454,99 +553,7 @@ export default function Today() {
 
         {!running && !needsUsage ? dashboard : null}
 
-        <GlassCard style={[styles.hero, !running && { borderColor: c.accentBorder, backgroundColor: 'rgba(52,211,153,0.08)' }]}>
-          {running ? (
-            <View style={styles.heroTop}>
-              <ProgressRing size={140} stroke={11} progress={ring.progress} id="today">
-                <Text style={[t.label, { fontSize: 11, color: c.textSecondary }]}>{ring.kicker}</Text>
-                <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{ring.big}</Text>
-                <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{ring.small}</Text>
-              </ProgressRing>
-              <View style={styles.stats}>
-                {stats.map((s) => (
-                  <View key={s.label} accessible accessibilityLabel={tr('{label}: {value}', { label: s.label, value: s.value })}>
-                    <Text style={[t.caption, { color: c.textSecondary }]}>{s.label}</Text>
-                    <Text style={[t.stat, { color: s.color }]}>{s.value}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-          ) : (
-            <View style={styles.shieldHead}>
-              <Text accessibilityRole="header" style={[t.title, styles.shieldTitle, { color: c.textPrimary }]}>
-                {tr('Shield up.')}
-                {'\n'}
-                <Text style={{ color: c.accent }}>{tr('Distractions out.')}</Text>
-              </Text>
-              <ShieldWithApps apps={selected.slice(0, 4).map((a) => ({ pkg: a.package, label: labelOf(a.package) }))} />
-              <Text style={[t.body, { fontSize: 15, lineHeight: 21, textAlign: 'center', color: c.textSecondary }]}>
-                {selected.length === 0
-                  ? tr('Pick the apps that pull you in, and the shield closes them for the time you choose.')
-                  : selected.length <= 4
-                    ? trCount(selected.length, 'For the time you pick, this app stays closed.', 'For the time you pick, these {n} apps stay closed.')
-                    : tr('For the time you pick, your {n} apps stay closed.', { n: selected.length })}
-              </Text>
-            </View>
-          )}
-
-          {running && session.unbreakable ? (
-            <View style={{ gap: space.md }}>
-              <View style={styles.row}>
-                <Icon name="lock" size={18} color={c.accent} />
-                <Text style={[t.caption, { flex: 1, fontSize: 14, color: c.textSecondary }]}>
-                  {tr('Strict mode: it ends on its own. Opening an app early takes a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
-                </Text>
-              </View>
-              {focusSession ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void endFocus()}
-                  style={[styles.ghostBtn, { borderColor: 'rgba(255,255,255,0.18)' }]}
-                >
-                  <Text style={[t.button, { color: c.textPrimary }]}>{tr('End the Focus (strict keeps going)')}</Text>
-                </Pressable>
-              ) : null}
-            </View>
-          ) : running ? (
-            <View style={styles.row}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => void endFocus()}
-                style={[styles.ghostBtn, { flex: 1, borderColor: 'rgba(255,255,255,0.18)' }]}
-              >
-                <Text style={[t.button, { color: c.textPrimary }]}>{tr('End early')}</Text>
-              </Pressable>
-            </View>
-          ) : (
-            <View style={styles.focus}>
-              <DurationSlider
-                label={tr('Focus length')}
-                value={focusMin}
-                stops={FOCUS_STOPS}
-                ticks={[25, 60, 120, 240]}
-                size={36}
-                {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
-                onChange={setFocusMin}
-              />
-              {!entitled ? (
-                <View style={styles.freeNote}>
-                  <Icon name="lock" size={13} color={c.textSecondary} />
-                  <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-                    {tr('Free: up to {n} minutes. Longer with Premium.', { n: FREE_LIMITS.focusMinutes })}
-                  </Text>
-                </View>
-              ) : null}
-              {selected.length === 0 ? (
-                <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
-              ) : (
-                <PrimaryButton
-                  label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
-                  onPress={() => void startFocus()}
-                />
-              )}
-            </View>
-          )}
-        </GlassCard>
+        {!running && !needsUsage ? null : focusCard}
 
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
           <ChallengeTodayCard challenge={challenge} now={now} />
