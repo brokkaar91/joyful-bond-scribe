@@ -31,3 +31,6 @@ export { default as HelpButton, HelpSheet } from './HelpButton';
 export { default as ScreenError } from './ScreenError';
 export { PactCard, PactPartSheet, PactSentence, usePactAppLabels } from './Pact';
 export { PactTurnsInto, ReasonChips } from './PactSetup';
+export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
+export { PauseBackdrop, PauseSceneView } from './PauseScenes';
+export { DoorsShield, FeedBrake, KeyToFriend, LiftAway, PlusOne, SparkToBulb, UnlockShield } from './BlockIntros';

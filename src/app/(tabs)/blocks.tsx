@@ -33,7 +33,7 @@ import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, weekdayLetter } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { activeSchedules, canAddSchedule } from '@/lib/premium';
+import { activeSchedules, canAddSchedule, ownBlockCount } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -245,7 +245,7 @@ export default function Blocks() {
             <Pressable
               accessibilityRole="button"
               onPress={() => {
-                if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
+                if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
                   router.push('/settings/block-editor');
                 }
               }}
@@ -268,7 +268,7 @@ export default function Blocks() {
                     accessibilityRole="button"
                     accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
                     onPress={() => {
-                      if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
+                      if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
                         router.push({ pathname: '/settings/block-editor', params: { template: key } });
                       }
                     }}

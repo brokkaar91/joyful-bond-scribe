@@ -162,6 +162,10 @@
       {
        "en": "A pact only promises what ScreenLimit can measure honestly: minutes in your chosen apps, and whether they stayed closed in the evening.",
        "nl": "Een afspraak belooft alleen wat ScreenLimit eerlijk kan meten: minuten in je gekozen apps, en of ze ’s avonds dicht bleven."
+      },
+      {
+       "en": "The pact is free, and so is its evening block: it comes on top of the one block you can make for free.",
+       "nl": "De afspraak is gratis, en de avondblokkade ervan ook: die komt bovenop het ene blok dat je gratis kunt maken."
       }
      ],
      "try": {
@@ -441,6 +445,10 @@
       }
      ],
      "tips": [
+      {
+       "en": "The pause takes turns between a few pictures, so it stays fresh: the northern lights, dark water, falling sand, and your own pact in its evening. Prefer one? Settings → Pause style.",
+       "nl": "De pauze wisselt tussen een paar beelden, zodat hij fris blijft: noorderlicht, donker water, vallend zand, en je eigen afspraak op de avond ervan. Liever één? Instellingen → Pauzestijl."
+      },
       {
        "en": "After 22:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
        "nl": "Na 22:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus."

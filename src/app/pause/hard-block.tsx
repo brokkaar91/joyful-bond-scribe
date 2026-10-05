@@ -5,14 +5,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
+  DoorsShield,
   GlassButton,
   GlassCard,
   HoldButton,
   Icon,
+  IntroStage,
+  LiftAway,
   PrimaryButton,
+  Reveal,
   ScreenBackground,
   StrictShield,
   TextButton,
+  useIntro,
   type IconName,
 } from '@/components';
 import { listHardBlockRules } from '@/db/repositories';
@@ -89,6 +94,10 @@ export default function HardBlockScreen() {
   const [asking, setAsking] = useState(demo === 'asking');
   const [emergency, setEmergency] = useState(demo === 'emergency');
   const [emergencies, setEmergencies] = useState<number[]>([]);
+  // SP4: the doors close once per block; coming back to it (after a
+  // notification, say) shows it settled. Only on a closed block, never on a wait.
+  const firstTime = useIntro(`${pkg}|${params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
+  const play = firstTime && pkg !== '' && (!demo || demo === 'closed');
   const [opensAt, setOpensAt] = useState<Date | null>(
     params.until ? new Date(Number(params.until)) : demo ? new Date(Date.now() + 134 * 60_000) : null,
   );
@@ -243,18 +252,24 @@ export default function HardBlockScreen() {
           </Text>
         </View>
 
-        <View style={styles.shield}>
-          <StrictShield progress={progress} size={phase.kind === 'waiting' ? 150 : 110}>
+        <Reveal play={play} delay={2750} kind="pop" style={styles.shield}>
+          <StrictShield
+            progress={progress}
+            size={phase.kind === 'waiting' ? 150 : 110}
+            tone={phase.kind === 'waiting' ? 'amber' : phase.kind === 'ready' ? 'mint' : 'violet'}
+          >
             {shield}
           </StrictShield>
-        </View>
+        </Reveal>
 
-        <View style={styles.hero}>
+        <Reveal play={play} delay={2950} style={styles.hero}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
             {title}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{sub}</Text>
-        </View>
+        </Reveal>
+
+        <Reveal play={play} delay={3150} style={styles.rest}>
 
         {phase.kind === 'none' && remaining !== null ? (
           <GlassCard style={styles.card}>
@@ -361,7 +376,20 @@ export default function HardBlockScreen() {
         {!asking && !emergency && phase.kind !== 'ready' ? (
           <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
         ) : null}
+        </Reveal>
       </ScrollView>
+      <IntroStage play={play} hold={2700}>
+        <LiftAway play={play} at={2350}>
+          <DoorsShield play={play} size={200} packageName={pkg} label={label}>
+            <Icon name="lock" size={64} color="#F1EDFF" strokeWidth={2.4} />
+          </DoorsShield>
+          <Reveal play={play} delay={1500} style={{ marginTop: space.lg }}>
+            <Text style={[t.display, { fontSize: 26, lineHeight: 32, color: c.textPrimary, textAlign: 'center' }]}>
+              {tr('{label} is closed.', { label })}
+            </Text>
+          </Reveal>
+        </LiftAway>
+      </IntroStage>
     </ScreenBackground>
   );
 }
@@ -394,6 +422,7 @@ const styles = StyleSheet.create({
   shield: { alignItems: 'center', paddingTop: space.xs },
   inside: { alignItems: 'center' },
   hero: { gap: 6 },
+  rest: { flexGrow: 1, gap: space.base },
   card: { gap: 10, borderRadius: 22, padding: space.base },
   note: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
   steps: { flexDirection: 'row', gap: space.sm },

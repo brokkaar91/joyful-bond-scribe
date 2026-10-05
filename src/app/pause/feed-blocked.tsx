@@ -3,7 +3,21 @@ import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, FactCard, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground, StrictShield } from '@/components';
+import {
+  AppIcon,
+  FactCard,
+  GlassButton,
+  GlassCard,
+  Icon,
+  PlusOne,
+  PrimaryButton,
+  Reveal,
+  ScreenBackground,
+  StrictShield,
+  thud,
+  useCountUp,
+  useIntro,
+} from '@/components';
 import { FACTS } from '@/data/facts';
 import { feedSkipsLastWeek, recordFeedSkip, undoFeedSkip } from '@/db/repositories';
 import { appName } from '@/lib/appName';
@@ -59,6 +73,15 @@ export default function FeedBlockedScreen() {
     demo ? (params.week ?? '3,5,2,6,4,5,7').split(',').map(Number) : days.map(() => 0),
   );
   const skipId = useRef<number | null>(null);
+  // BS4: the feed's last posts come up and an end is stamped on it. BS5: the
+  // skip counter clicks up and the week's bars spring up.
+  const play = useIntro();
+
+  useEffect(() => {
+    if (!play || !ended) return;
+    const timer = setTimeout(() => thud(true), 1150);
+    return () => clearTimeout(timer);
+  }, [play, ended]);
 
   useEffect(() => {
     if (demo || !pkg) return;
@@ -96,6 +119,7 @@ export default function FeedBlockedScreen() {
   const todayCount = demo ? Number(params.count ?? week[6] ?? 0) : week[6] ?? 0;
   const weekTotal = week.reduce((a, b) => a + b, 0);
   const max = Math.max(1, ...week);
+  const counted = useCountUp(todayCount, play, 600, 900);
   const fact = FEED_FACTS.length > 0 ? FEED_FACTS[(today.getDate() * 5 + todayCount) % FEED_FACTS.length]! : null;
 
   return (
@@ -114,23 +138,28 @@ export default function FeedBlockedScreen() {
         {ended ? (
           <>
             <View style={styles.ghosts} importantForAccessibility="no-hide-descendants">
-              {[0.25, 0.5, 0.8].map((o) => (
-                <View key={o} style={[styles.ghost, { opacity: o }]}>
+              {[0.25, 0.5, 0.8].map((o, i) => (
+                <Reveal key={o} play={play} delay={i * 180} duration={900} kind="rise">
+                <View style={[styles.ghost, { opacity: o }]}>
                   <View style={styles.ghostThumb} />
                   <View style={styles.ghostLines}>
                     <View style={[styles.ghostLine, { width: '70%' }]} />
                     <View style={[styles.ghostLine, { width: '45%', opacity: 0.7 }]} />
                   </View>
                 </View>
+                </Reveal>
               ))}
             </View>
             <View style={styles.endLine} importantForAccessibility="no-hide-descendants">
-              <View style={[styles.rule, { backgroundColor: c.accent }]} />
-              <StrictShield size={44}>
-                <Icon name="lock" size={16} color="#F1EDFF" />
-              </StrictShield>
-              <View style={[styles.rule, { backgroundColor: c.accent }]} />
+              <Reveal play={play} delay={700} duration={450} kind="growX" style={[styles.rule, { backgroundColor: c.accent }]} />
+              <Reveal play={play} delay={1150} kind="pop">
+                <StrictShield size={44}>
+                  <Icon name="lock" size={16} color="#F1EDFF" />
+                </StrictShield>
+              </Reveal>
+              <Reveal play={play} delay={700} duration={450} kind="growXEnd" style={[styles.rule, { backgroundColor: c.accent }]} />
             </View>
+            <Reveal play={play} delay={1450} style={styles.endText}>
             <Text accessibilityRole="header" style={[t.display, styles.center, { fontSize: 32, lineHeight: 36, color: c.textPrimary }]}>
               {tr('You’ve reached the end.')}
             </Text>
@@ -140,28 +169,33 @@ export default function FeedBlockedScreen() {
                 app: appLabel,
               })}
             </Text>
+            </Reveal>
           </>
         ) : (
           <>
-            <View style={styles.row}>
+            <Reveal play={play} kind="pop" style={styles.row}>
               <View style={[styles.tile, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
                 <Icon name="filter" size={24} color={c.accent} strokeWidth={2.2} />
               </View>
               <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
                 {tr('{view} is off. Messages, search and profiles in {app} still work.', { view: capitalize(view), app: appLabel })}
               </Text>
-            </View>
+            </Reveal>
 
+            <Reveal play={play} delay={250}>
             <GlassCard style={[styles.card, { borderColor: 'rgba(110,231,183,0.3)', backgroundColor: 'rgba(52,211,153,0.12)' }]}>
               <Text style={[t.label, { color: c.textMuted }]}>{tr('{view} you skipped today', { view: capitalize(view) })}</Text>
               <View style={styles.countRow} accessible accessibilityLabel={tr('{n} times today', { n: todayCount })}>
                 <Text accessibilityRole="header" style={[t.numeric, { fontSize: 64, lineHeight: 68, color: MINT_TEXT }]}>
-                  {tr('{n}×', { n: todayCount })}
+                  {tr('{n}×', { n: counted })}
                 </Text>
                 <Text style={[t.body, { color: c.textSecondary }]}>{todayCount > 1 ? tr('and counting') : tr('a good start')}</Text>
+                {todayCount > 0 ? <PlusOne play={play} delay={1500} /> : null}
               </View>
             </GlassCard>
+            </Reveal>
 
+            <Reveal play={play} delay={450}>
             <GlassCard style={styles.card}>
               <View style={styles.between}>
                 <Text style={[t.label, { color: c.textMuted }]}>{tr('This week')}</Text>
@@ -175,7 +209,10 @@ export default function FeedBlockedScreen() {
                 {week.map((n, i) => (
                   <View key={dayKey(days[i]!)} style={styles.barCol}>
                     <View style={styles.barTrack}>
-                      <View
+                      <Reveal
+                        play={play}
+                        delay={900 + i * 90}
+                        kind="growY"
                         style={{
                           height: `${Math.max(6, (n / max) * 100)}%`,
                           borderRadius: 6,
@@ -190,17 +227,24 @@ export default function FeedBlockedScreen() {
                 ))}
               </View>
             </GlassCard>
+            </Reveal>
 
-            {fact ? <FactCard fact={fact} compact /> : null}
+            {fact ? (
+              <Reveal play={play} delay={700}>
+                <FactCard fact={fact} compact />
+              </Reveal>
+            ) : null}
           </>
         )}
 
         <View style={styles.spacer} />
+        <Reveal play={play} delay={ended ? 1700 : 900} style={styles.buttons}>
         <PrimaryButton label={tr('Back to home')} onPress={() => void leavePause('home')} />
         <GlassButton
           label={ended ? tr('{view} for 10 more minutes', { view: capitalize(view) }) : tr('Show {view} for 10 minutes', { view })}
           onPress={() => void carryOn()}
         />
+        </Reveal>
       </ScrollView>
     </ScreenBackground>
   );
@@ -234,5 +278,7 @@ const styles = StyleSheet.create({
   endLine: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: 2, opacity: 0.7 },
   center: { textAlign: 'center' },
+  endText: { gap: space.md },
+  buttons: { gap: space.md },
   spacer: { flexGrow: 1, minHeight: space.md },
 });

@@ -21,6 +21,12 @@ type PactState = {
   pending: Pending | null;
   loaded: boolean;
   load: () => Promise<void>;
+  /**
+   * Put a waiting change into effect once its day has come. Called on every
+   * app switch, so a pact that was ended yesterday no longer blocks tonight
+   * even if ScreenLimit itself was not opened. Free when nothing waits.
+   */
+  settle: () => Promise<void>;
   /** Sign a pact: save it and turn it into timers and the evening block, now. */
   sign: (pact: Pact) => Promise<void>;
   /** Change it later: firmer works now, lighter starts tomorrow. Returns when it takes effect. */
@@ -62,15 +68,19 @@ export const usePact = create<PactState>((set, get) => ({
       getSetting<Pact | null>('pact', null),
       getSetting<Pending | null>('pactPending', null),
     ]);
-    if (pending && pending.from <= Date.now()) {
-      await setSetting('pact', pending.pact);
-      await setSetting('pactPending', null);
-      set({ pact: pending.pact, pending: null, loaded: true });
-      if (pending.pact) await apply(pending.pact);
-      else await removeBlock();
-      return;
-    }
     set({ pact, pending, loaded: true });
+    await get().settle();
+  },
+
+  async settle() {
+    if (!get().loaded) return get().load();
+    const pending = get().pending;
+    if (!pending || pending.from > Date.now()) return;
+    set({ pact: pending.pact, pending: null });
+    await setSetting('pact', pending.pact);
+    await setSetting('pactPending', null);
+    if (pending.pact) await apply(pending.pact);
+    else await removeBlock();
   },
 
   async sign(pact) {

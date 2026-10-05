@@ -5,6 +5,33 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-05 — A pause that moves: pictures that take turns, and every block screen its own moment
+
+Geoff: "Ik wil toch kijken voor een meer spectaculair pauze scherm", then "Kunnen ze niet roulerend
+voorkomen?" and "Geef alle blockschermen een leuke animatie spectaculair" (canvas pages
+"Spectaculaire pauze", "SP4 uitgewerkt" and "Alle blokschermen spectaculair").
+
+- **The pause has five pictures** (`src/components/PauseScenes.tsx`): SP1 northern lights (the
+  whole screen breathes), SP2 dark water (the app sinks), SP3 falling sand (today's minutes),
+  SP5 your pact in light (word by word) and BS1 for a Focus or block (the app is drawn into the
+  shield). Each holds exactly one breathing shield, so the seconds, the breath and "Open anyway"
+  work as before.
+- **Not a lottery** (`src/lib/pauseScene.ts`, tested): a Focus or block shows BS1; inside the
+  pact's evening, SP5; a timer or the daily limit used up, SP3 (only with usage access).
+  Otherwise SP1 and SP2 take turns, now and then SP3. Settings → Pause style picks one always.
+- **Every block screen opens with its own moment, once, for 2–3 seconds**, then everything
+  that was on it is there: SP4 the shield closes like doors (Strict mode; only the first time
+  per block), BS2/BS3 the feed brakes by day and the moon comes up at night (Doomscroll limit;
+  the breath starts after it), BS4/BS5 the feed gets an end or the skip counter clicks up,
+  BS6 the AI spark turns into a light (Think first), BS7 a key flies to the friend who holds it
+  (calm on purpose: no flash), BS8 the lock opens when the key is right.
+- "Remove animations" on, or `PAUSE_SCENES_ENABLED` off: the last frame, as before.
+- **Found in the audit:** a pact made lighter or ended now takes effect at midnight even when
+  ScreenLimit was not opened (it is checked on every app switch), and the pact's evening block
+  no longer uses up, or gets switched off by, the one free block.
+
+---
+
 ## 2026-10-05 — The pact with yourself (PA1 + PA2 + PA3)
 
 Geoff picked the pact from the five onboarding concepts (ON-D) and three of its five uses:

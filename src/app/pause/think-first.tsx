@@ -10,9 +10,13 @@ import {
   GlassButton,
   GlassCard,
   Icon,
+  IntroStage,
   PrimaryButton,
+  Reveal,
   ScreenBackground,
+  SparkToBulb,
   StrictShield,
+  useIntro,
   type IconName,
 } from '@/components';
 import { THINK_TIMER_SEC } from '@/config/constants';
@@ -56,6 +60,9 @@ function demoPause(factId: string | undefined): ActivePause {
 /** The fact for step 3: why hints, unless step 2 already showed it. */
 const HINTS_FACT = FACTS.find((f) => f.id === 'pnas-2025-hints') ?? null;
 
+/** How long the spark turns into the light before the question comes in. */
+const INTRO_MS = 2300;
+
 /**
  * B3 — Think first (Geoff, 2026-09-28: design B3, in three steps). 1: what is
  * the AI for? Looking something up opens it straight away. 2: two minutes of
@@ -77,6 +84,9 @@ export default function ThinkFirstScreen() {
   const initialKind = (THINK_KINDS as string[]).includes(params.kind ?? '') && params.kind !== 'lookup' ? (params.kind as Kind) : null;
   const [kind, setKind] = useState<Kind | null>(demo ? (initialKind ?? 'learn') : null);
   const [step, setStep] = useState<Step>(demo && ['1', '2', '3'].includes(params.step ?? '') ? (Number(params.step) as Step) : 1);
+  // BS6: an AI spark turns into the shield with a light on: your own idea first.
+  const firstTime = useIntro();
+  const play = firstTime && step === 1;
   const [thought, setThought] = useState(demo && step > 1);
   const [startedAt, setStartedAt] = useState(Date.now() - (demo && step === 2 ? 46_000 : 0));
   const [now, setNow] = useState(Date.now());
@@ -155,29 +165,34 @@ export default function ThinkFirstScreen() {
           <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : tr('Think first')}</Text>
         </View>
 
+        <Reveal play={play} delay={INTRO_MS}>
         <View style={styles.steps} accessibilityRole="progressbar" accessibilityLabel={tr('Step {n} of 3', { n: step })}>
           <StepDot n={1} label={step > 1 && kind ? `${tr('What for?')}\n${kindLabel(kind)}` : tr('What for?')} state={step > 1 ? 'done' : 'now'} />
           <StepDot n={2} label={tr('Think yourself')} state={step > 2 ? 'done' : step === 2 ? 'now' : 'next'} />
           <StepDot n={3} label={tr('With hints to AI')} state={step === 3 ? 'now' : 'next'} />
         </View>
+        </Reveal>
 
         {step === 1 ? (
           <>
+            <Reveal play={play} delay={INTRO_MS + 150} style={styles.intro}>
             <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>
               {tr('What are you opening {app} for?', { app })}
             </Text>
             <Text style={[t.body, styles.sub, { color: c.textSecondary }]}>
               {tr('Not every question is the same. For looking something up, AI is fine. For learning, it helps to think first.')}
             </Text>
+            </Reveal>
             <View style={styles.grid}>
-              {THINK_KINDS.map((k) => (
+              {THINK_KINDS.map((k, i) => (
+                <Reveal key={k} play={play} delay={INTRO_MS + 350 + i * 120} style={styles.tileSlot}>
                 <Pressable
-                  key={k}
                   accessibilityRole="button"
                   accessibilityLabel={kindLabel(k)}
                   onPress={() => choose(k)}
                   style={({ pressed }) => [
                     styles.tile,
+                    styles.inSlot,
                     { borderColor: c.glassBorder, backgroundColor: pressed ? c.violetTint : c.glass },
                   ]}
                 >
@@ -187,6 +202,7 @@ export default function ThinkFirstScreen() {
                     <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens right away')}</Text>
                   ) : null}
                 </Pressable>
+                </Reveal>
               ))}
             </View>
             <View style={styles.spacer} />
@@ -257,6 +273,9 @@ export default function ThinkFirstScreen() {
           </>
         ) : null}
       </ScrollView>
+      <IntroStage play={play} hold={INTRO_MS - 250}>
+        <SparkToBulb play={play} />
+      </IntroStage>
     </ScreenBackground>
   );
 }
@@ -284,6 +303,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, lineHeight: 32 },
   sub: { fontSize: 15, lineHeight: 21 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  intro: { gap: space.sm },
+  tileSlot: { flexBasis: '47%', flexGrow: 1 },
+  inSlot: { flexBasis: 'auto', flexGrow: 1 },
   tile: {
     flexBasis: '47%',
     flexGrow: 1,

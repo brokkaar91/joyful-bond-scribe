@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View 
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GlassButton, Icon, PrimaryButton, ScreenBackground, TalkSheet, TextButton, guardDate } from '@/components';
+import { GlassButton, Icon, PrimaryButton, Reveal, ScreenBackground, TalkSheet, TextButton, UnlockShield, guardDate } from '@/components';
 import { tr, trCount } from '@/i18n';
 import { formatClock } from '@/lib/format';
 import { KEY_LENGTH, keyWaitUntil, offAt, requestOff, settle, tryKey } from '@/lib/siteGuard';
@@ -77,14 +77,19 @@ export default function SiteKeyScreen() {
       <ScreenBackground>
         <View style={[styles.content, { paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.xl }]}>
           <View style={styles.top}>
-            <Icon name="check" size={46} color={c.accent} strokeWidth={2.6} />
-            <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>{tr('The lock is off.')}</Text>
-            <Text style={[t.body, { color: c.textSecondary }]}>{tr('The switches stay on until you switch them off yourself, in Websites.')}</Text>
+            {/* BS8: the one screen where the shield opens. */}
+            <View style={styles.unlock}>
+              <UnlockShield play={done} />
+            </View>
+            <Reveal play={done} delay={900} style={styles.top}>
+              <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>{tr('The lock is off.')}</Text>
+              <Text style={[t.body, { color: c.textSecondary }]}>{tr('The switches stay on until you switch them off yourself, in Websites.')}</Text>
+            </Reveal>
           </View>
-          <View style={styles.actions}>
+          <Reveal play={done} delay={1300} style={styles.actions}>
             <PrimaryButton label={tr('Leave this site')} onPress={() => void (params.demo ? router.back() : leavePause('home'))} />
             <TextButton label={tr('Go to Websites')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
-          </View>
+          </Reveal>
         </View>
       </ScreenBackground>
     );
@@ -113,7 +118,10 @@ export default function SiteKeyScreen() {
             >
               {Array.from({ length: KEY_LENGTH }, (_, i) => (
                 <View key={i} style={[styles.box, { borderColor: i < digits.length ? '#A78BFA' : c.glassBorder, opacity: waitUntil ? 0.4 : 1 }]}>
-                  <Text style={[t.title, { color: c.textPrimary }]}>{digits[i] ?? ''}</Text>
+                  {/* Each digit drops into its box. */}
+                  <Reveal key={`${i}-${digits[i] ?? ''}`} play={digits[i] !== undefined} duration={250} kind="pop">
+                    <Text style={[t.title, { color: c.textPrimary }]}>{digits[i] ?? ''}</Text>
+                  </Reveal>
                 </View>
               ))}
             </Pressable>
@@ -167,6 +175,7 @@ export default function SiteKeyScreen() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.lg, justifyContent: 'space-between', gap: space.xl },
   top: { gap: space.md },
+  unlock: { alignItems: 'flex-start', paddingBottom: space.sm },
   title: { fontSize: 32, lineHeight: 38 },
   actions: { gap: space.md },
   boxes: { flexDirection: 'row', gap: 6, minHeight: 56 },

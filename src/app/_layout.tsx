@@ -22,6 +22,7 @@ import { openNotificationTargets, registerNudgeActions } from '@/services/notifi
 import { doomscrollOnSwitch } from '@/services/doomscroll';
 import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
+import { usePact } from '@/store/pact';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -116,6 +117,8 @@ export default function RootLayout() {
       void nudgeOnSwitch(null);
       void doomscrollOnSwitch(null);
       void usePremium.getState().refresh();
+      // A pact change that waited for today takes effect now.
+      void usePact.getState().settle().catch(() => undefined);
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
       void trackInvite().catch(() => undefined);

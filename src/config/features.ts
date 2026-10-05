@@ -163,3 +163,10 @@ export const NEWSLETTER_ENABLED = true;
  * Free; the user's own switches decide, this only lets a build ship without it.
  */
 export const SITE_GUARD_ENABLED = true;
+
+/**
+ * The moving pictures of the pause and block screens (docs/DECISIONS.md,
+ * 2026-10-05: SP1–SP5, SP4, BS1–BS8). False brings back the plain breathing
+ * shield and screens without intros, for a phone where they would stutter.
+ */
+export const PAUSE_SCENES_ENABLED = true;

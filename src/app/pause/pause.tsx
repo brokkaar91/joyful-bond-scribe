@@ -5,12 +5,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  BreathingShield,
   FactCard,
   GlassButton,
   GlassCard,
   HoldButton,
   Icon,
+  PauseBackdrop,
+  PauseSceneView,
   PrimaryButton,
   ScreenBackground,
 } from '@/components';
@@ -23,6 +24,7 @@ import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
 import { inPactWindow, pactPromise } from '@/lib/pact';
+import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { usePact } from '@/store/pact';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
@@ -67,12 +69,17 @@ type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
 export default function BlockScreen() {
   const { c, t, isNight } = useTheme();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ demo?: string; from?: string }>();
+  const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
   const demo = params.demo === '1';
   const stored = usePause((s) => s.active);
-  const active = demo ? DEMO : stored;
+  // `&block=1` previews the pause during a Focus (BS1).
+  const [demoPause] = useState<ActivePause>(() =>
+    params.block === '1' ? { ...DEMO, block: { label: tr('Focus'), until: Date.now() + 47 * 60_000 } } : DEMO,
+  );
+  const active = demo ? demoPause : stored;
   const resolve = usePause((s) => s.resolve);
   const appTimers = useSettings((s) => s.appTimers);
+  const pauseStyle = useSettings((s) => s.pauseStyle);
   const pact = usePact((s) => s.pact);
   const pactLoaded = usePact((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
@@ -81,6 +88,11 @@ export default function BlockScreen() {
   const [paused, setPaused] = useState(true);
   const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
+  // The picture is chosen once, when today's minutes are in (or after a short
+  // wait without them), so it never changes halfway through the breath.
+  const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
+  const scene = picked && active && picked.id === active.id ? picked.scene : null;
+  const [waited, setWaited] = useState(demo);
 
   useEffect(() => {
     if (!pactLoaded) void usePact.getState().load();
@@ -112,6 +124,31 @@ export default function BlockScreen() {
   }, [closeApp, demo]);
 
   const seed = useMemo(() => seedOf(`${active?.id ?? 0}|${active?.packageName ?? ''}|${active?.startedAt ?? 0}`), [active]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setWaited(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const myPact = !demo && pact && active && active.site === null && pact.apps.includes(active.packageName) ? pact : null;
+  // "Try it" in Settings → Pause style shows the pact picture with an example promise.
+  const demoPact = demo && params.style === 'pact';
+  const pactNow = demoPact || (myPact ? inPactWindow(myPact, new Date()) : false);
+
+  useEffect(() => {
+    if (scene || !active || (minutesToday === null && !waited) || (!demo && !pactLoaded && !waited)) return;
+    setPicked({
+      id: active.id,
+      scene: choosePauseScene({
+        style: params.style ?? pauseStyle,
+        block: active.block !== null,
+        pactNow,
+        overBudget: active.overBudget,
+        minutesKnown: (minutesToday ?? 0) > 0,
+        turn: active.openCountToday + new Date().getDate(),
+      }),
+    });
+  }, [scene, active, minutesToday, waited, demo, pactLoaded, params.style, pauseStyle, pactNow]);
 
   // Only for the moment between the choice being recorded and the screen
   // closing (see leavePause).
@@ -149,8 +186,6 @@ export default function BlockScreen() {
       };
   // The pact (PA2): the person's own words, for the apps it is about. In its
   // evening window they are the main message; the fact steps aside.
-  const myPact = !demo && pact && active.site === null && pact.apps.includes(active.packageName) ? pact : null;
-  const pactNow = myPact ? inPactWindow(myPact, new Date()) : false;
   const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
@@ -168,6 +203,7 @@ export default function BlockScreen() {
 
   return (
     <ScreenBackground>
+      {scene ? <PauseBackdrop scene={scene} /> : null}
       <ScrollView
         contentContainerStyle={[
           styles.content,
@@ -190,11 +226,24 @@ export default function BlockScreen() {
         </View>
 
         <View style={styles.shield}>
-          <BreathingShield seconds={seconds} size={140} onDone={() => setPaused(false)} />
-          <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text>
+          {scene ? (
+            <PauseSceneView
+              scene={scene}
+              seconds={seconds}
+              onDone={() => setPaused(false)}
+              packageName={active.packageName}
+              appLabel={app}
+              site={active.site !== null}
+              minutesToday={spent}
+              promise={myPact ? pactPromise(myPact) : demoPact ? tr('Closed after 23:00, so I can sleep better.') : null}
+            />
+          ) : (
+            <View style={styles.scenePlace} />
+          )}
+          {scene !== 'pact' ? <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text> : null}
         </View>
 
-        {myPact ? (
+        {myPact && scene !== 'pact' ? (
           <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.4)' }]}>
             <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
             <Text style={[t.title, { fontSize: 19, lineHeight: 26, color: c.textPrimary }]}>{pactPromise(myPact)}</Text>
@@ -300,6 +349,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   hero: { gap: 6 },
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
+  // Holds the place for the moment before the picture is chosen.
+  scenePlace: { height: 190 },
   message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
   things: { flexDirection: 'row', gap: space.md },
   thing: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },

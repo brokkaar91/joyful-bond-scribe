@@ -3,7 +3,21 @@ import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'reac
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, BreathingShield, FactCard, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground } from '@/components';
+import {
+  AppIcon,
+  BreathingShield,
+  FactCard,
+  FeedBrake,
+  GlassButton,
+  GlassCard,
+  Icon,
+  IntroStage,
+  PrimaryButton,
+  Reveal,
+  ScreenBackground,
+  useCountUp,
+  useIntro,
+} from '@/components';
 import { FACTS } from '@/data/facts';
 import { appName } from '@/lib/appName';
 import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
@@ -22,6 +36,9 @@ const MOODS: { id: Mood; label: string }[] = [
   { id: 'same', get label() { return tr('The same'); } },
   { id: 'worse', get label() { return tr('Worse'); } },
 ];
+
+/** How long the feed brakes or the moon rises before the screen fills in. */
+const INTRO_MS = 2700;
 
 const SLEEP_FACTS = FACTS.filter((f) => f.theme === 'sleep');
 /** By day: what scrolling does to mood and attention. */
@@ -71,6 +88,10 @@ export default function DoomscrollPause() {
   const late = params.late === '1';
   const breathe = 8 * loops;
 
+  // BS2/BS3: the feed brakes (by day) or the moon comes up (at night) first;
+  // the breath and its seconds start when that has passed.
+  const play = useIntro();
+  const [ready, setReady] = useState(!play);
   const [left, setLeft] = useState(breathe);
   const [mood, setMood] = useState<Mood | null>(null);
   const [busy, setBusy] = useState(false);
@@ -83,10 +104,16 @@ export default function DoomscrollPause() {
   }, [late, demo]);
 
   useEffect(() => {
-    if (left <= 0) return;
+    if (ready) return;
+    const timer = setTimeout(() => setReady(true), INTRO_MS);
+    return () => clearTimeout(timer);
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready || left <= 0) return;
     const timer = setTimeout(() => setLeft((s) => s - 1), 1000);
     return () => clearTimeout(timer);
-  }, [left]);
+  }, [left, ready]);
 
   async function stop() {
     if (busy) return;
@@ -123,6 +150,9 @@ export default function DoomscrollPause() {
 
   const story = distanceStory(meters);
   const distance = metersLabel(meters, formatDecimal);
+  // By day the distance counts up to what the thumb did.
+  const counted = useCountUp(Math.round(meters), play && !late, INTRO_MS, 1300);
+  const shownDistance = counted === Math.round(meters) ? distance : metersLabel(counted, formatDecimal);
   const sleep = late ? sleepStory(new Date(), alarm, minutes) : null;
   // A different fact each day, and each pause of the day.
   const facts = late ? SLEEP_FACTS : DAY_FACTS;
@@ -133,7 +163,7 @@ export default function DoomscrollPause() {
       ? tr('Stopping now means {minutes} more minutes of sleep.', { minutes })
       : tr('Still scrolling at this hour?')
     : story
-      ? tr('Your thumb scrolled {distance}.', { distance })
+      ? tr('Your thumb scrolled {distance}.', { distance: shownDistance })
       : tr('{minutes} minutes in {app}', { minutes, app });
   const body = late
     ? story
@@ -161,29 +191,32 @@ export default function DoomscrollPause() {
         </View>
 
         {late && alarm ? (
-          <View style={styles.alarm}>
+          <Reveal play={play} delay={INTRO_MS} style={styles.alarm}>
             <Icon name="moon" size={20} color={c.amber} />
             <Text style={[t.bodyMedium, { fontSize: 15, color: c.amber }]}>
               {tr('Your alarm goes off at {time}', { time: formatClock(alarm) })}
             </Text>
-          </View>
+          </Reveal>
         ) : null}
 
-        <View style={styles.hero}>
+        <Reveal play={play} delay={INTRO_MS + 100} style={styles.hero}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 28, lineHeight: 32, color: c.textPrimary }]}>
             {title}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{body}</Text>
-        </View>
+        </Reveal>
+
+        <Reveal play={play} delay={INTRO_MS + 300} style={styles.rest}>
 
         {sleep ? (
           <GlassCard style={[styles.card, { borderColor: 'rgba(243,179,122,0.3)' }]}>
-            <Bar label={tr('Stop now')} value={tr('{time} of sleep', { time: formatDuration(sleep.stopNowMin) })} share={1} color={c.amber} strong />
+            <Bar label={tr('Stop now')} value={tr('{time} of sleep', { time: formatDuration(sleep.stopNowMin) })} share={1} color={c.amber} strong play={play} />
             <Bar
               label={tr('Another {minutes} minutes', { minutes })}
               value={tr('{time} of sleep', { time: formatDuration(sleep.laterMin) })}
               share={sleep.laterMin / sleep.stopNowMin}
               color="rgba(243,179,122,0.45)"
+              play={play}
             />
           </GlassCard>
         ) : !late && story ? (
@@ -194,12 +227,14 @@ export default function DoomscrollPause() {
               share={meters / Math.max(meters, story.landmark.meters)}
               color={c.violetText}
               strong
+              play={play}
             />
             <Bar
               label={capitalize(story.landmark.name)}
               value={metersLabel(story.landmark.meters, formatDecimal)}
               share={story.landmark.meters / Math.max(meters, story.landmark.meters)}
               color="rgba(255,255,255,0.22)"
+              play={play}
             />
           </GlassCard>
         ) : null}
@@ -207,7 +242,7 @@ export default function DoomscrollPause() {
         {fact ? <FactCard fact={fact} compact /> : null}
 
         <View style={styles.breathe} accessibilityLiveRegion="polite">
-          <BreathingShield seconds={breathe} size={64} showLabel={false} />
+          {ready ? <BreathingShield seconds={breathe} size={64} showLabel={false} /> : <View style={styles.shieldPlace} />}
           <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {left > 0
               ? tr('Take a breath. The longer you keep going, the longer this pause gets.')
@@ -251,7 +286,11 @@ export default function DoomscrollPause() {
           disabled={left > 0 || busy}
           onPress={() => void more()}
         />
+        </Reveal>
       </ScrollView>
+      <IntroStage play={play} hold={INTRO_MS - 250}>
+        <FeedBrake play={play} night={late} />
+      </IntroStage>
     </ScreenBackground>
   );
 }
@@ -261,7 +300,22 @@ function capitalize(text: string): string {
 }
 
 /** One labelled bar: the distance or the sleep, next to what it is compared with. */
-function Bar({ label, value, share, color, strong = false }: { label: string; value: string; share: number; color: string; strong?: boolean }) {
+function Bar({
+  label,
+  value,
+  share,
+  color,
+  strong = false,
+  play = false,
+}: {
+  label: string;
+  value: string;
+  share: number;
+  color: string;
+  strong?: boolean;
+  /** Grow the bar from the left once the screen has filled in. */
+  play?: boolean;
+}) {
   const { c, t } = useTheme();
   return (
     <View accessible accessibilityLabel={`${label}: ${value}`} style={styles.bar}>
@@ -270,7 +324,13 @@ function Bar({ label, value, share, color, strong = false }: { label: string; va
         <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: strong ? c.textPrimary : c.textSecondary }]}>{value}</Text>
       </View>
       <View style={styles.track}>
-        <View style={[styles.fill, { width: `${Math.round(Math.min(1, Math.max(0.04, share)) * 100)}%`, backgroundColor: color }]} />
+        <Reveal
+          play={play}
+          delay={INTRO_MS + 500}
+          duration={1100}
+          kind="growX"
+          style={[styles.fill, { width: `${Math.round(Math.min(1, Math.max(0.04, share)) * 100)}%`, backgroundColor: color }]}
+        />
       </View>
     </View>
   );
@@ -290,4 +350,6 @@ const styles = StyleSheet.create({
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   spacer: { flexGrow: 1, minHeight: space.md },
   breathe: { flexDirection: 'row', alignItems: 'center', gap: space.base },
+  rest: { flexGrow: 1, gap: space.sm },
+  shieldPlace: { width: 64, height: 75 },
 });

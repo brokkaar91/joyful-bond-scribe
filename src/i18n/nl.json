@@ -1626,5 +1626,22 @@
  "{kept} of {n} day kept.": "{kept} van {n} dag gehouden.",
  "{kept} of {n} days kept.": "{kept} van {n} dagen gehouden.",
  "This evening": "Vanavond",
- "tonight": "vanavond"
+ "tonight": "vanavond",
+ "Pause style": "Pauzestijl",
+ "{label} is closed.": "{label} is dicht.",
+ "Closed after 23:00, so I can sleep better.": "Dicht na 23:00, zodat ik beter slaap.",
+ "The whole screen breathes along with you.": "Het hele scherm ademt met je mee.",
+ "The app sinks slowly into dark water.": "De app zakt langzaam weg in donker water.",
+ "Your minutes today fall like sand. Needs usage access.": "Je minuten van vandaag vallen als zand. Heeft toegang tot gebruik nodig.",
+ "Your own promise appears word by word. Only when you have a pact, in its evening.": "Je eigen belofte verschijnt woord voor woord. Alleen als je een afspraak hebt, op de avond ervan.",
+ "The moment picks: your pact in its evening, the sand when a timer is used up. Otherwise the pictures take turns, so the pause stays fresh.": "Het moment kiest: je afspraak op de avond ervan, het zand als een timer op is. Verder wisselen de beelden elkaar af, zodat de pauze fris blijft.",
+ "What the pause looks like. The breath, the seconds and “Open anyway” stay the same.": "Hoe de pauze eruitziet. De ademhaling, de seconden en “Toch openen” blijven hetzelfde.",
+ "Let it sink. The urge does too.": "Laat het zinken. De drang zakt mee.",
+ "{app} today": "{app} vandaag",
+ "Every grain is a minute.": "Elke korrel is een minuut.",
+ "Northern lights": "Noorderlicht",
+ "Dark water": "Donker water",
+ "Falling sand": "Vallend zand",
+ "Your pact in light": "Je afspraak in licht",
+ "Taking turns": "Wisselend"
 }

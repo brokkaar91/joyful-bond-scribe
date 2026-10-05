@@ -33,6 +33,7 @@ import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
+import { usePact } from '@/store/pact';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
@@ -263,6 +264,10 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     await doomscrollOnSwitch(null, event.timestamp);
     return;
   }
+
+  // A lighter pact or an ended one starts at midnight, even when ScreenLimit
+  // itself has not been opened since (src/store/pact.ts).
+  await usePact.getState().settle().catch(() => undefined);
 
   // The Doomscroll limit's check: the same app is still in front after the
   // limit. Not an app switch, so nothing else below applies.
