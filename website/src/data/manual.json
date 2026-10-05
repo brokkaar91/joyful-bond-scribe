@@ -103,6 +103,76 @@
      }
     },
     {
+     "id": "pact",
+     "title": {
+      "en": "Your pact with yourself",
+      "nl": "Je afspraak met jezelf"
+     },
+     "intro": {
+      "en": "One sentence in your own words. ScreenLimit turns it into your settings and holds you to it, without ever telling you off.",
+      "nl": "Eén zin in je eigen woorden. ScreenLimit maakt er je instellingen van en houdt je eraan, zonder je ooit de les te lezen."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "Write it",
+        "nl": "Schrijf hem"
+       },
+       "text": {
+        "en": "In the setup, or from Today → “Make a pact with yourself”. Tap an underlined word to change it: which apps, how long a day, closed after what time, and why.",
+        "nl": "Bij het instellen, of vanaf Vandaag → “Maak een afspraak met jezelf”. Tik op een onderstreept woord om het te veranderen: welke apps, hoe lang per dag, dicht na hoe laat, en waarom."
+       }
+      },
+      {
+       "title": {
+        "en": "Hold to sign",
+        "nl": "Houd vast om te tekenen"
+       },
+       "text": {
+        "en": "Your pact becomes app timers that add up to your limit, and an evening block for those apps. Calls and messages keep working.",
+        "nl": "Je afspraak wordt app-timers die samen je limiet vormen, en een avondblok voor die apps. Bellen en berichten blijven werken."
+       }
+      },
+      {
+       "title": {
+        "en": "Your words on the pause",
+        "nl": "Jouw woorden in de pauze"
+       },
+       "text": {
+        "en": "When you open one of those apps, the pause shows your own promise. Opening anyway is always possible: that night the pact bends, it doesn’t break.",
+        "nl": "Open je een van die apps, dan laat de pauze je eigen belofte zien. Toch openen kan altijd: die avond buigt de afspraak, hij breekt niet."
+       }
+      },
+      {
+       "title": {
+        "en": "A dot for every day",
+        "nl": "Een stip voor elke dag"
+       },
+       "text": {
+        "en": "Today shows your pact with a dot per day: kept or bent. Tap a dot to see which part held.",
+        "nl": "Vandaag toont je afspraak met een stip per dag: gehouden of gebogen. Tik op een stip om te zien welk deel hield."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "Making your pact firmer works right away. Making it lighter, or ending it, starts tomorrow, so a weak moment can’t loosen it.",
+       "nl": "Je afspraak strenger maken werkt meteen. Lichter maken, of beëindigen, gaat morgen in, zodat een zwak moment hem niet losser kan maken."
+      },
+      {
+       "en": "A pact only promises what ScreenLimit can measure honestly: minutes in your chosen apps, and whether they stayed closed in the evening.",
+       "nl": "Een afspraak belooft alleen wat ScreenLimit eerlijk kan meten: minuten in je gekozen apps, en of ze ’s avonds dicht bleven."
+      }
+     ],
+     "try": {
+      "label": {
+       "en": "Open my pact",
+       "nl": "Open mijn afspraak"
+      },
+      "route": "/settings/pact"
+     }
+    },
+    {
      "id": "permissions",
      "title": {
       "en": "The permissions, and why",
@@ -2340,6 +2410,7 @@
   "focus": "blocks/focus",
   "blocks": "blocks/schedules",
   "blocksApps": "start/apps",
+  "pact": "start/pact",
   "websites": "websites/guard",
   "insights": "insights/insights",
   "apps": "start/apps",

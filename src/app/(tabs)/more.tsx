@@ -68,6 +68,7 @@ export default function More() {
     {
       label: tr('Pause'),
       rows: [
+        { icon: 'pen' as IconName, title: tr('My pact'), value: tr('One sentence that holds you'), href: '/settings/pact' },
         { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: tr('Apps'),

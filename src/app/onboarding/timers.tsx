@@ -36,7 +36,7 @@ export default function TimersStep() {
   async function save() {
     await settings.setAppTimers(timers);
     await usage.saveBudget(timersTotal(timers));
-    router.push('/onboarding/ai');
+    router.push('/onboarding/pact');
   }
 
   const weekly = timeBackFromTimers(timers, usual, settings.age).weekly;

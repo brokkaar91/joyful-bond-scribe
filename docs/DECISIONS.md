@@ -5,6 +5,27 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-05 — The pact with yourself (PA1 + PA2 + PA3)
+
+Geoff picked the pact from the five onboarding concepts (ON-D) and three of its five uses:
+
+- **PA1 · Write and sign it.** A new onboarding step after the timers (step 4 of 8), and later from Today
+  ("Make a pact with yourself") or Settings → My pact. One sentence; the underlined parts (apps, minutes a
+  day, closed after what time, why) open a sheet. Holding the button signs it. Signing turns it into app
+  timers that add up to its limit and an every-day evening block (`id: 'pact'`, a normal block, made strict
+  only if the person does that themselves).
+- **PA2 · Your words in the pause.** For the pact's apps the pause shows "You promised yourself: …" and the
+  main button says "Keep my pact". Inside the evening window the fact steps aside; opening anyway stays
+  possible (rule 5) and is called bending, never breaking.
+- **PA3 · On Today.** The sentence, a dot per day (kept / bent / still running / before the pact) and how many
+  days held. A dot opens the day: which part held, which bent, and for a bent evening an offer to let Strict
+  mode hold it.
+
+Honest by construction (`src/lib/pact.ts`, 13 tests): a pact only promises what is measured — minutes in its
+apps from Android's log, and openings anyway in its evening window from ScreenLimit's own pause records (an
+opening after midnight counts for the evening before). Firmer changes work now; lighter changes and ending
+the pact start tomorrow, like strict rules. Evening times are whole hours, because blocks are.
+
 ## 2026-10-04 — Focus: free up to 30 minutes, card under Time back
 
 Geoff: Focus moves up on Today, right under "Time back this week", and the free Focus goes from 25 to 30

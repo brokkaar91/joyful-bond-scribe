@@ -22,6 +22,8 @@ import { pauseHeadline } from '@/lib/pauseMessages';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
+import { inPactWindow, pactPromise } from '@/lib/pact';
+import { usePact } from '@/store/pact';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -71,12 +73,18 @@ export default function BlockScreen() {
   const active = demo ? DEMO : stored;
   const resolve = usePause((s) => s.resolve);
   const appTimers = useSettings((s) => s.appTimers);
+  const pact = usePact((s) => s.pact);
+  const pactLoaded = usePact((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [minutes, setMinutes] = useState(5);
   const [paused, setPaused] = useState(true);
   const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
+
+  useEffect(() => {
+    if (!pactLoaded) void usePact.getState().load();
+  }, [pactLoaded]);
 
   // Time already spent in this app today, from the phone's own log.
   useEffect(() => {
@@ -139,6 +147,10 @@ export default function BlockScreen() {
               })
             : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
       };
+  // The pact (PA2): the person's own words, for the apps it is about. In its
+  // evening window they are the main message; the fact steps aside.
+  const myPact = !demo && pact && active.site === null && pact.apps.includes(active.packageName) ? pact : null;
+  const pactNow = myPact ? inPactWindow(myPact, new Date()) : false;
   const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
@@ -182,7 +194,14 @@ export default function BlockScreen() {
           <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text>
         </View>
 
-        {things.length > 0 ? (
+        {myPact ? (
+          <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.4)' }]}>
+            <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
+            <Text style={[t.title, { fontSize: 19, lineHeight: 26, color: c.textPrimary }]}>{pactPromise(myPact)}</Text>
+          </GlassCard>
+        ) : null}
+
+        {things.length > 0 && !pactNow ? (
           <GlassCard style={styles.card}>
             <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
               {tr('{time} on {app} today. As long as:', { time: formatDuration(spent), app })}
@@ -200,7 +219,7 @@ export default function BlockScreen() {
           </GlassCard>
         ) : null}
 
-        {active.fact ? <FactCard fact={active.fact} compact /> : null}
+        {active.fact && !pactNow ? <FactCard fact={active.fact} compact /> : null}
 
         <View style={styles.spacer} />
 
@@ -218,12 +237,17 @@ export default function BlockScreen() {
           </GlassCard>
         ) : (
           <>
-            <PrimaryButton label={tr('Let it go')} onPress={() => void closeApp()} />
+            <PrimaryButton label={myPact ? tr('Keep my pact') : tr('Let it go')} onPress={() => void closeApp()} />
             {choosing ? (
               <GlassCard style={styles.card}>
                 <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
                   {tr('How long do you want?')}
                 </Text>
+                {pactNow ? (
+                  <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+                    {tr('That’s okay. Tonight your pact bends; it doesn’t break. Tomorrow counts just as much.')}
+                  </Text>
+                ) : null}
                 <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
                   {MINUTES.map((m) => {
                     const on = m === minutes;

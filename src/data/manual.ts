@@ -47,6 +47,7 @@ export type HelpSpot =
   | 'focus'
   | 'blocks'
   | 'blocksApps'
+  | 'pact'
   | 'websites'
   | 'insights'
   | 'apps'

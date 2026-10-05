@@ -16,7 +16,7 @@ import { tr } from '@/i18n';
  */
 export default function OnboardingStep({
   step,
-  totalSteps = 7,
+  totalSteps = 8,
   title,
   subtitle,
   children,
@@ -26,6 +26,7 @@ export default function OnboardingStep({
   footnote,
   skipLabel,
   onSkip,
+  cta,
 }: {
   step: number;
   totalSteps?: number;
@@ -38,6 +39,8 @@ export default function OnboardingStep({
   footnote?: string;
   skipLabel?: string;
   onSkip?: () => void;
+  /** Shown instead of the Continue button, e.g. a hold-to-sign button. */
+  cta?: React.ReactNode;
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -123,11 +126,7 @@ export default function OnboardingStep({
 
         <View style={styles.body}>{children}</View>
 
-        <PrimaryButton
-          label={ctaLabel}
-          onPress={onContinue}
-          disabled={ctaDisabled}
-        />
+        {cta ?? <PrimaryButton label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} />}
         {footnote ? (
           <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
             {footnote}

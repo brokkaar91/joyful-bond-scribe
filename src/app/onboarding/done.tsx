@@ -58,7 +58,7 @@ export default function Done() {
 
   return (
     <OnboardingStep
-      step={7}
+      step={8}
       title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready

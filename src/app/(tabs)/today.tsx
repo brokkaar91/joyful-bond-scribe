@@ -30,6 +30,7 @@ import {
   useNeedsUsageAccess,
   type IconName,
   HelpButton,
+  PactCard,
 } from '@/components';
 import {
   activeDeepPauseSessions,
@@ -550,6 +551,8 @@ export default function Today() {
             </Text>
           ) : null}
         </View>
+
+        <PactCard />
 
         {!running && !needsUsage ? dashboard : null}
 
