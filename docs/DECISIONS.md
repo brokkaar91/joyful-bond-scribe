@@ -5,6 +5,32 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-06 — A new onboarding: a story in four parts
+
+Geoff: "het moet echt een onboarding worden die gaat laten zien wat je aan de app hebt en je laat zien
+waarom je niet zonder kan" (canvas "Nieuwe onboarding: het hele verhaal", 20 screens). Twelve numbered
+steps, about two and a half minutes:
+
+1. **Recognise:** welcome (your apps pulled in, the shield pushes them back) → usage access asked as a
+   reveal, with a picture of Android's page (`/onboarding/access`; "not now" goes on without numbers) →
+   your last 7 days, the three apps that pull hardest with yesterday's opens, and how late one was open
+   last night (`/onboarding/reveal`, `src/lib/lastNight.ts`) → your life in years (`/onboarding/years`).
+2. **Feel:** the real pause on your own top app (`/onboarding/feel`) → three moves as a short story
+   (`/onboarding/moves`).
+3. **Your plan:** apps already picked → timers, with the years turning back to mint → two evenings
+   (only when last night ran past 23:00) → the pact, signed by holding the shield → Think first (only
+   with an AI app on the phone).
+4. **Why not without:** switch your shield on (accessibility, display over apps, notifications in one
+   checklist; the full Google Play disclosure with consent first) → you're protected (the doors close
+   over your top app) → the paywall with your years, free against Premium row by row, and the trial as
+   a line (day 5 reminder, day 7 you decide). Always "continue with the free version".
+
+Measured numbers come from Android's log, read once (`src/store/onboarding.ts`); won-back numbers from
+the timers the person sets, always "a goal, not a promise". Whether it works shows in RevenueCat (trials
+started); nothing else leaves the phone.
+
+---
+
 ## 2026-10-05 — A pause that moves: pictures that take turns, and every block screen its own moment
 
 Geoff: "Ik wil toch kijken voor een meer spectaculair pauze scherm", then "Kunnen ze niet roulerend

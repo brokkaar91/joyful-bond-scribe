@@ -16,13 +16,14 @@ import Animated, {
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { tr } from '@/i18n';
+import { FREE_LIMITS } from '@/lib/premium';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
 import BreathingShield, { OUTLINE, SHIELD } from './BreathingShield';
 import { DoorsShield } from './BlockIntros';
 import Icon from './Icon';
-import { thud, useCountUp, useMotionOn } from './Motion';
+import { Reveal, thud, useCountUp, useMotionOn } from './Motion';
 import StrictShield from './StrictShield';
 
 /**
@@ -483,6 +484,41 @@ export function TrialLine({ play }: { play: boolean }) {
   );
 }
 
+// ------------------------------------------------------------------ NO14 · free against Premium, row by row
+
+export function FreeVsPremium({ play }: { play: boolean }) {
+  const { c, t } = useTheme();
+  const yes = '✓';
+  const rows: [string, string, string][] = [
+    [tr('A pause before your apps'), tr('{n} apps', { n: FREE_LIMITS.scrollApps }), tr('All apps')],
+    [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
+    [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
+    [tr('Your pact'), yes, yes],
+    [tr('Strict mode: no way around it'), '–', yes],
+    [tr('Feed filter: keep the app, lose the feed'), '–', yes],
+    [tr('Websites, and Think first on AI sites'), '–', yes],
+    [tr('Your full weekly report'), '–', yes],
+  ];
+  return (
+    <View style={[styles.table, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
+      <View style={styles.tableRow}>
+        <View style={{ flex: 1.7 }} />
+        <Text style={[t.label, styles.tableCell, { color: c.textMuted }]}>{tr('Free')}</Text>
+        <Text style={[t.label, styles.tableCell, { color: c.accent }]}>{tr('Premium')}</Text>
+      </View>
+      {rows.map(([name, free, premium], i) => (
+        <Reveal key={name} play={play} delay={300 + i * 160} style={[styles.tableRow, styles.tableLine, { borderTopColor: c.hairline }]}>
+          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: free === '–' ? tr('no') : free, premium })} style={styles.tableAccess}>
+            <Text style={[t.caption, { flex: 1.7, fontSize: 13, color: c.textPrimary }]}>{name}</Text>
+            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: c.textMuted }]}>{free}</Text>
+            <Text style={[t.caption, styles.tableCell, { fontSize: 13, fontWeight: '700', color: premium === yes ? c.accent : c.textPrimary }]}>{premium}</Text>
+          </View>
+        </Reveal>
+      ))}
+    </View>
+  );
+}
+
 /** A number that counts up, as text. */
 export function CountUpText({ to, format, play, delay = 0, style }: { to: number; format: (n: number) => string; play: boolean; delay?: number; style?: object }) {
   const n = useCountUp(to, play, delay, 1400);
@@ -525,4 +561,9 @@ const styles = StyleSheet.create({
   trialPoint: { flex: 1, gap: 3 },
   trialDot: { width: 14, height: 14, borderRadius: 7 },
   bell: { height: 18, justifyContent: 'center' },
+  table: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
+  tableRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
+  tableLine: { borderTopWidth: StyleSheet.hairlineWidth },
+  tableAccess: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  tableCell: { flex: 0.8, textAlign: 'center' },
 });

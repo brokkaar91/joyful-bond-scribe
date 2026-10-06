@@ -19,68 +19,68 @@
       "nl": "ScreenLimit instellen"
      },
      "intro": {
-      "en": "The first time you open ScreenLimit, it walks you through a short setup. Everything you choose here can be changed later in Settings.",
-      "nl": "De eerste keer dat je ScreenLimit opent, loop je een korte installatie door. Alles wat je hier kiest, kun je later aanpassen in Instellingen."
+      "en": "The first time you open ScreenLimit, it shows you what your phone takes, lets you feel the pause, and sets everything up with you in about two minutes. Everything can be changed later in Settings.",
+      "nl": "De eerste keer dat je ScreenLimit opent, laat het zien wat je telefoon van je neemt, laat het je de pauze voelen, en zet het alles samen met je klaar, in ongeveer twee minuten. Alles kun je later wijzigen in Instellingen."
      },
      "steps": [
       {
        "title": {
-        "en": "See your real screen time",
-        "nl": "Zie je echte schermtijd"
+        "en": "See your real numbers",
+        "nl": "Bekijk je echte cijfers"
        },
        "text": {
-        "en": "Allow usage access and ScreenLimit reads Android’s own screen-time log, on your phone. You see your daily average and which apps take the most. No access yet? It measures from today.",
-        "nl": "Geef toegang tot gebruik en ScreenLimit leest het eigen schermtijdlogboek van Android, op je telefoon. Je ziet je daggemiddelde en welke apps de meeste tijd kosten. Nog geen toegang? Dan meet het vanaf vandaag."
+        "en": "Allow usage access and ScreenLimit reads Android’s own log, on your phone: your daily average, the apps that pull hardest, how often you opened them, and how late you were on last night. Not now? It goes on without numbers and measures from today.",
+        "nl": "Geef toegang tot gebruik en ScreenLimit leest het eigen logboek van Android, op je telefoon: je gemiddelde per dag, de apps die het hardst trekken, hoe vaak je ze opende, en hoe laat je gisteravond nog bezig was. Liever niet? Dan gaat het verder zonder cijfers en meet het vanaf vandaag."
        }
       },
       {
        "title": {
-        "en": "Pick what pulls you in",
-        "nl": "Kies wat je meetrekt"
+        "en": "Feel the pause",
+        "nl": "Voel de pauze"
        },
        "text": {
-        "en": "Tick the apps you open without thinking, like Instagram or TikTok. These are the apps that get a pause.",
-        "nl": "Vink de apps aan die je zonder nadenken opent, zoals Instagram of TikTok. Deze apps krijgen een pauze."
+        "en": "A real pause on the app you use most: breathe for 8 seconds, then choose. Then three moves in a short story: a pause, a block, time back.",
+        "nl": "Een echte pauze op de app die je het meest gebruikt: 8 seconden ademen, dan kies je. Daarna drie bewegingen in een kort verhaal: een pauze, een blokkade, tijd terug."
        }
       },
       {
        "title": {
-        "en": "Set a timer per app",
-        "nl": "Zet een timer per app"
+        "en": "Your apps and timers",
+        "nl": "Je apps en timers"
        },
        "text": {
-        "en": "Each timer starts a little under what you use now. Tap − or + to change it, and see how much time a week that wins back.",
-        "nl": "Elke timer begint iets onder wat je nu gebruikt. Tik op − of + om hem aan te passen en zie hoeveel tijd per week je terugwint."
+        "en": "The apps that pull hardest are already ticked. Each gets a timer a little under what you use now; as you set them, you see the years they win back.",
+        "nl": "De apps die het hardst trekken staan al aangevinkt. Elk krijgt een timer net onder wat je nu gebruikt; terwijl je ze zet, zie je de jaren die ze terugwinnen."
        }
       },
       {
        "title": {
-        "en": "Choose Think first for AI apps",
-        "nl": "Kies Think first voor AI-apps"
+        "en": "Your pact",
+        "nl": "Je afspraak"
        },
        "text": {
-        "en": "Before ChatGPT, Gemini or another AI app opens, ScreenLimit can ask one question: can you do this without AI? You can also switch it off.",
-        "nl": "Voordat ChatGPT, Gemini of een andere AI-app opent, kan ScreenLimit één vraag stellen: kun je dit zonder AI? Je kunt het ook uitzetten."
+        "en": "One sentence in your own words, signed by holding the shield for 3 seconds. If last night ran late, you first see last night against tonight.",
+        "nl": "Eén zin in je eigen woorden, getekend door het schild 3 seconden vast te houden. Liep gisteravond laat uit, dan zie je eerst gisteravond tegen vanavond."
        }
       },
       {
        "title": {
-        "en": "Switch on “Notice which app you open”",
-        "nl": "Zet “Zien welke app je opent” aan"
+        "en": "Think first for AI apps",
+        "nl": "Think first voor AI-apps"
        },
        "text": {
-        "en": "This lets the pause step in the moment you open an app. Android asks you to tick a box in its settings; ScreenLimit opens the right page for you.",
-        "nl": "Hiermee komt de pauze tussenbeide op het moment dat je een app opent. Android vraagt je een vinkje te zetten in de instellingen; ScreenLimit opent de juiste pagina voor je."
+        "en": "Only when you have an AI app: one question before it opens, can you do this without AI? You can switch it off.",
+        "nl": "Alleen als je een AI-app hebt: één vraag voordat hij opengaat, kun je dit zonder AI? Je kunt het uitzetten."
        }
       },
       {
        "title": {
-        "en": "Two small extras, then you’re ready",
-        "nl": "Twee kleine extra’s, dan ben je klaar"
+        "en": "Switch your shield on",
+        "nl": "Zet je schild aan"
        },
        "text": {
-        "en": "Showing on top and notifications are optional. On the last screen you see what is on. Tap “Go to ScreenLimit” and open one of your apps to see what happens.",
-        "nl": "Weergeven bovenop en meldingen zijn optioneel. Op het laatste scherm zie je wat er aanstaat. Tik op “Naar ScreenLimit” en open een van je apps om te zien wat er gebeurt."
+        "en": "Three switches in one list: see which app opens (with the full explanation first), show the pause over it, and notifications. Each opens Android’s own page. Then you’re protected, and you choose how you’d like to go on: free, or the 7-day challenge.",
+        "nl": "Drie schakelaars in één lijst: zien welke app opengaat (eerst met de volledige uitleg), de pauze eroverheen tonen, en meldingen. Elk opent de eigen pagina van Android. Dan ben je beschermd, en kies je hoe je verder wilt: gratis, of de 7-dagen-uitdaging."
        }
       }
      ],
@@ -90,8 +90,8 @@
        "nl": "Geen account nodig. Alles wat je instelt, blijft op je telefoon."
       },
       {
-       "en": "On the welcome screen, “Try the pause first” shows a pause without changing anything.",
-       "nl": "Op het welkomstscherm laat “Probeer eerst de pauze” een pauze zien zonder iets te veranderen."
+       "en": "Every step can be skipped. What is still off shows later on Today, with one tap to switch it on.",
+       "nl": "Elke stap kun je overslaan. Wat nog uit staat, zie je later op Vandaag, met één tik om het aan te zetten."
       }
      ],
      "try": {

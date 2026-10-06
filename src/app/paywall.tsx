@@ -3,8 +3,9 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, PrimaryButton, ScreenBackground, TextButton, UnlockGrid, type IconName } from '@/components';
+import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
 import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { timeBackFromTimers } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
 import { formatYears, yearsLost } from '@/lib/years';
@@ -50,6 +51,8 @@ export default function Paywall() {
   const baseline = useSettings((s) => s.baseline);
   const age = useSettings((s) => s.age);
   const apps = useUsage((s) => s.apps);
+  const appTimers = useSettings((s) => s.appTimers);
+  const play = useIntro();
 
   const [student, setStudent] = useState(false);
   const [declared, setDeclared] = useState(false);
@@ -89,6 +92,10 @@ export default function Paywall() {
     const daily = [...packages].reduce((sum, p) => sum + (before[p] ?? 0), 0);
     return daily > 0 ? { daily, years: yearsLost(daily / 60, age) } : null;
   }, [apps, baseline, age]);
+
+  // NO14: the years the timers just set out to win back, from the onboarding.
+  const yearsBack = useMemo(() => timeBackFromTimers(appTimers, baseline?.perAppDailyMinutes ?? {}, age).yearsBy80, [appTimers, baseline, age]);
+  const story = onboarding && !featureLine;
 
   function close() {
     if (onboarding || !router.canGoBack()) router.replace('/(tabs)/today');
@@ -181,16 +188,23 @@ export default function Paywall() {
         <View style={styles.head}>
           <Text style={[t.label, { color: c.accent }]}>{featureLine ? tr('Premium') : tr('Your 7-day challenge')}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {featureLine ?? tr('Win back your evenings.')}
+            {featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {mine
+            {story
+              ? tr('Free gives you the pause and your pact. Premium makes them hold, even at 23:30 on a weak evening.')
+              : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
               : tr('Seven days with everything unlocked. At the end you see what you won back, and you decide.')}
           </Text>
         </View>
 
-        {trial ? (
+        {story ? (
+          <View style={styles.steps}>
+            <FreeVsPremium play={play} />
+            {trial ? <TrialLine play={play} /> : null}
+          </View>
+        ) : trial ? (
           <View style={styles.steps}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Something new every day')}</Text>
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>

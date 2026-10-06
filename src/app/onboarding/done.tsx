@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { GlassCard, Icon, OnboardingStep, Segmented, type IconName } from '@/components';
+import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatBudgetLabel } from '@/lib/format';
+import { STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
+import { usePact } from '@/store/pact';
 import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
@@ -16,7 +17,8 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * O6 — Ready (v2). What is now switched on, in one list, and how firm the
+ * NO13 — you're protected: the shield closes over the person's own top app
+ * like doors (SP4), then what is on now, in a few lines, and how firm the
  * blocks should be. It only says "protected" when detection really runs.
  */
 export default function Done() {
@@ -25,6 +27,8 @@ export default function Done() {
   const usage = useUsage();
   const perms = usePermissions();
   const [firmness, setFirmness] = useState<Firmness>('balanced');
+  const pact = usePact((s) => s.pact);
+  const play = useIntro();
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
@@ -46,8 +50,12 @@ export default function Done() {
     router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
+  const first = scrollApps[0];
   const rows: { icon: IconName; label: string; value: string }[] = [
-    { icon: 'lock', label: tr('Blocked'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
+    { icon: 'lock', label: tr('A pause first'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
+    ...(pact && pact.closedFrom !== null
+      ? [{ icon: 'moon' as IconName, label: tr('Your pact'), value: tr('Closed every evening from {time}', { time: `${pact.closedFrom}:00` }) }]
+      : []),
     { icon: 'bulb', label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') },
     {
       icon: 'bars',
@@ -58,7 +66,7 @@ export default function Done() {
 
   return (
     <OnboardingStep
-      step={8}
+      step={STEP.done}
       title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready
@@ -67,24 +75,22 @@ export default function Done() {
             ? tr('No apps are chosen yet. Pick them in Settings → Apps whenever you are ready.')
             : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
       }
-      ctaLabel={tr('Go to ScreenLimit')}
+      ctaLabel={tr('Continue')}
       onContinue={() => void finish()}
     >
       <View style={styles.badge}>
-        <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-          <Defs>
-            <LinearGradient id="ready" x1="0" y1="0" x2="1" y2="1">
-              <Stop offset="0" stopColor={ready ? c.gradientFrom : c.amber} />
-              <Stop offset="1" stopColor={ready ? c.gradientTo : c.amber} />
-            </LinearGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" rx={24} fill="url(#ready)" />
-        </Svg>
-        <View>
-          <Icon name={ready ? 'check' : 'alert'} size={36} color={c.textOnAccent} strokeWidth={2.6} />
-        </View>
+        {ready && first ? (
+          <DoorsShield play={play} size={150} packageName={first.package} label={first.label}>
+            <Icon name="lock" size={46} color="#F1EDFF" strokeWidth={2.4} />
+          </DoorsShield>
+        ) : (
+          <StrictShield size={110} tone={ready ? 'mint' : 'amber'}>
+            <Icon name={ready ? 'check' : 'alert'} size={36} color="#F1EDFF" strokeWidth={2.6} />
+          </StrictShield>
+        )}
       </View>
 
+      <Reveal play={play && ready} delay={1800} style={styles.rest}>
       <GlassCard padded={false} style={styles.list}>
         {rows.map((r, i) => (
           <View
@@ -120,12 +126,14 @@ export default function Done() {
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
         {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and even that opens after a short wait.')}
       </Text>
+      </Reveal>
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
-  badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', alignSelf: 'center' },
+  badge: { alignItems: 'center', justifyContent: 'center', paddingVertical: space.sm },
+  rest: { gap: space.base },
   list: { paddingHorizontal: space.base, borderRadius: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
   tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
