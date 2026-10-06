@@ -1666,5 +1666,18 @@
  "We remind you": "We herinneren je",
  "Day 7": "Dag 7",
  "Your report. You decide.": "Je rapport. Jij beslist.",
- "Today everything is on. On day 5 we remind you. On day 7 you see your report and decide.": "Vandaag staat alles aan. Op dag 5 herinneren we je. Op dag 7 zie je je rapport en beslis je."
+ "Today everything is on. On day 5 we remind you. On day 7 you see your report and decide.": "Vandaag staat alles aan. Op dag 5 herinneren we je. Op dag 7 zie je je rapport en beslis je.",
+ "You asked {app} {n} times yesterday": "Je stelde {app} gisteren {n} keer een vraag",
+ "Tonight can end differently": "Vanavond kan anders eindigen",
+ "Close my apps at {time}": "Sluit mijn apps om {time}",
+ "Last night": "Gisteravond",
+ "Still on {app}, from your phone’s own log.": "Nog op {app}, uit het eigen logboek van je telefoon.",
+ "Sleep before your alarm": "Slaap voor je wekker",
+ "Tonight": "Vanavond",
+ "{app} closes at {time}. Calls and messages still come through.": "{app} gaat om {time} dicht. Bellen en berichten komen nog door.",
+ "Up to, before your alarm": "Tot, voor je wekker",
+ "Win back {years} years": "Win {years} jaar terug",
+ "Back to you": "Terug naar jou",
+ "+{years} years": "+{years} jaar",
+ "A goal, not a promise. From day 7 you see what really came back.": "Een doel, geen belofte. Vanaf dag 7 zie je wat er echt terugkwam."
 }

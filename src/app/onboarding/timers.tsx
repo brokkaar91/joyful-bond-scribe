@@ -1,12 +1,17 @@
 import React, { useMemo, useState } from 'react';
+import { Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppTimers as AppTimersEditor, OnboardingStep } from '@/components';
+import { AppTimers as AppTimersEditor, GlassCard, OnboardingStep, YearsGrid } from '@/components';
+import { PROJECTION_END_AGE } from '@/config/constants';
 import { timeBackFromTimers, timersFor, timersTotal, type AppTimers } from '@/lib/appTimers';
 import { appName } from '@/lib/appName';
 import { formatDuration } from '@/lib/format';
+import { STEP } from '@/lib/onboardingSteps';
+import { formatYears, yearsLost } from '@/lib/years';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
@@ -15,6 +20,7 @@ import { tr } from '@/i18n';
  * a week they add up to, so Today's "time back" means something from day one.
  */
 export default function TimersStep() {
+  const { c, t } = useTheme();
   const settings = useSettings();
   const usage = useUsage();
 
@@ -36,22 +42,40 @@ export default function TimersStep() {
   async function save() {
     await settings.setAppTimers(timers);
     await usage.saveBudget(timersTotal(timers));
-    router.push('/onboarding/pact');
+    router.push('/onboarding/evenings');
   }
 
-  const weekly = timeBackFromTimers(timers, usual, settings.age).weekly;
+  const back = timeBackFromTimers(timers, usual, settings.age);
+  const weekly = back.weekly;
+  // NO8: the years from the step before, turning back to mint as the timers are set.
+  const phoneDaily = baseline?.phoneDailyMinutes ?? 0;
+  const phoneYears = yearsLost(phoneDaily / 60, settings.age);
 
   return (
     <OnboardingStep
-      step={3}
+      step={STEP.timers}
       title={tr('Set a timer per app. See what you win.')}
       subtitle={tr('Each timer is a bit under what you use now. Tap − or + to change it.')}
-      ctaLabel={weekly > 0 ? tr('Win back {time} a week', { time: formatDuration(weekly) }) : tr('Set these timers')}
+      ctaLabel={
+        back.yearsBy80 >= 0.1 && phoneYears > 0
+          ? tr('Win back {years} years', { years: formatYears(back.yearsBy80) })
+          : weekly > 0
+            ? tr('Win back {time} a week', { time: formatDuration(weekly) })
+            : tr('Set these timers')
+      }
       onContinue={() => void save()}
       ctaDisabled={sorted.length === 0}
       footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your timers any time in Settings.')}
     >
       <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} />
+      {phoneYears > 0 && back.yearsBy80 > 0 ? (
+        <GlassCard style={{ gap: 12, borderColor: 'rgba(110,231,183,0.4)' }}>
+          <Text style={[t.label, { color: c.accent }]}>{tr('Back to you')}</Text>
+          <Text style={[t.display, { fontSize: 30, lineHeight: 34, color: c.accent }]}>{tr('+{years} years', { years: formatYears(back.yearsBy80) })}</Text>
+          <YearsGrid total={Math.max(1, PROJECTION_END_AGE - settings.age)} amber={phoneYears} mint={back.yearsBy80} delay={0} />
+          <Text style={[t.caption, { color: c.textMuted }]}>{tr('A goal, not a promise. From day 7 you see what really came back.')}</Text>
+        </GlassCard>
+      ) : null}
     </OnboardingStep>
   );
 }

@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { router } from 'expo-router';
 
-import { GlassCard, HoldButton, OnboardingStep, PactPartSheet, PactSentence, PactTurnsInto, ReasonChips } from '@/components';
+import { GlassCard, OnboardingStep, PactPartSheet, PactSentence, PactTurnsInto, ReasonChips, ShieldHold } from '@/components';
+import { STEP } from '@/lib/onboardingSteps';
 import { tr } from '@/i18n';
 import { defaultPact, type Pact, type PactPart } from '@/lib/pact';
 import { usePact } from '@/store/pact';
@@ -28,18 +29,19 @@ export default function PactStep() {
   const [phase, setPhase] = useState<'write' | 'sign'>('write');
 
   const next = () => router.push('/onboarding/ai');
+  const [signed, setSigned] = useState(false);
 
   if (draft.apps.length === 0) {
     // No apps to make a pact about: nothing to promise yet.
     return (
-      <OnboardingStep step={4} title={tr('Your pact')} subtitle={tr('Choose the apps that pull you in first. You can make your pact later, from Today.')} onContinue={next} />
+      <OnboardingStep step={STEP.pact} title={tr('Your pact')} subtitle={tr('Choose the apps that pull you in first. You can make your pact later, from Today.')} onContinue={next} />
     );
   }
 
   if (phase === 'write') {
     return (
       <OnboardingStep
-        step={4}
+        step={STEP.pact}
         title={tr('Your pact')}
         subtitle={tr('A promise to yourself, in one sentence. Tap an underlined word to change it.')}
         ctaLabel={tr('This is my pact')}
@@ -58,28 +60,29 @@ export default function PactStep() {
 
   return (
     <OnboardingStep
-      step={4}
+      step={STEP.pact}
       title={tr('Your pact, set up')}
       subtitle={tr('ScreenLimit turns your words into this. Nothing else to set.')}
       onContinue={next}
-      cta={
-        <HoldButton
-          variant="primary"
-          label={tr('Hold to sign · {seconds} s', { seconds: 3 })}
-          seconds={3}
-          onConfirm={() => {
-            void sign({ ...draft, signedAt: Date.now() }).then(next);
-          }}
-        />
-      }
+      ctaLabel={tr('Continue')}
+      ctaDisabled={!signed}
       footnote={tr('You can change your pact any time. Making it lighter starts tomorrow.')}
-      skipLabel={tr('Change my words')}
+      skipLabel={signed ? undefined : tr('Change my words')}
       onSkip={() => setPhase('write')}
     >
       <GlassCard style={{ borderColor: 'rgba(52,211,153,0.35)' }}>
         <PactSentence pact={draft} size={17} />
       </GlassCard>
       <PactTurnsInto pact={draft} />
+      {/* NO10: you sign by holding the shield; its rim fills in 3 seconds. */}
+      <ShieldHold
+        onSigned={() => {
+          void sign({ ...draft, signedAt: Date.now() }).then(() => {
+            setSigned(true);
+            setTimeout(next, 1400);
+          });
+        }}
+      />
     </OnboardingStep>
   );
 }
