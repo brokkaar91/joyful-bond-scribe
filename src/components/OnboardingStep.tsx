@@ -9,6 +9,7 @@ import { PrimaryButton, TextButton } from "./Buttons";
 import Icon from "./Icon";
 import ScreenBackground from "./ScreenBackground";
 import { tr } from '@/i18n';
+import { ONBOARDING_STEPS } from '@/lib/onboardingSteps';
 
 /**
  * The shared frame of every onboarding screen (v2): a back button, a progress
@@ -16,7 +17,7 @@ import { tr } from '@/i18n';
  */
 export default function OnboardingStep({
   step,
-  totalSteps = 8,
+  totalSteps = ONBOARDING_STEPS,
   title,
   subtitle,
   children,
@@ -27,6 +28,7 @@ export default function OnboardingStep({
   skipLabel,
   onSkip,
   cta,
+  backdrop,
 }: {
   step: number;
   totalSteps?: number;
@@ -41,12 +43,15 @@ export default function OnboardingStep({
   onSkip?: () => void;
   /** Shown instead of the Continue button, e.g. a hold-to-sign button. */
   cta?: React.ReactNode;
+  /** Drawn behind the whole screen, e.g. the breathing aurora of the pause. */
+  backdrop?: React.ReactNode;
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
     <ScreenBackground>
+      {backdrop}
       <ScrollView
         contentContainerStyle={[
           styles.content,

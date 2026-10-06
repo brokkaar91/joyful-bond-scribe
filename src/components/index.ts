@@ -34,3 +34,4 @@ export { PactTurnsInto, ReasonChips } from './PactSetup';
 export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
 export { PauseBackdrop, PauseSceneView } from './PauseScenes';
 export { DoorsShield, FeedBrake, KeyToFriend, LiftAway, PlusOne, SparkToBulb, UnlockShield } from './BlockIntros';
+export { AppOrbit, BreathShield, CountUpText, HiddenWeek, SettingsHint, ShieldHold, ShieldSegments, ThreeMoves, TrialLine, YearsGrid } from './OnboardingArt';

@@ -1,56 +1,47 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, GlassCard, Icon, LogoLockup, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
+import { AppOrbit, Icon, LogoLockup, PrimaryButton, Reveal, ScreenBackground, useIntro } from '@/components';
+import { SCROLL_PACKAGES } from '@/data/apps';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
 
-const FEATURES: { icon: IconName; color: 'accent' | 'violet' | 'link'; title: string; body: string }[] = [
-  {
-    icon: 'shield',
-    color: 'accent',
-    get title() { return tr('Block apps and websites'); },
-    get body() { return tr('At bedtime, while you work, or whenever you need a break.'); },
-  },
-  {
-    icon: 'filter',
-    color: 'link',
-    get title() { return tr('Keep the app, lose the feed'); },
-    get body() { return tr('Messages stay. Reels, Shorts and For You go.'); },
-  },
-  {
-    icon: 'bulb',
-    color: 'violet',
-    get title() { return tr('Think before you ask AI'); },
-    get body() { return tr('One question first: can you do this yourself?'); },
-  },
-];
+/** The apps that pull hardest, in the order we show them when we can't see which are installed. */
+const FALLBACK = ['com.instagram.android', 'com.zhiliaoapp.musically', 'com.google.android.youtube', 'com.snapchat.android', 'com.reddit.frontpage', 'com.twitter.android'];
 
 /**
- * O1 — Welcome (v2). Shows what the app does before it asks for anything: a
- * real block screen in miniature, then the three things it does.
+ * NO1 — Welcome (Geoff, 2026-10-06). The promise in one picture before
+ * anything is asked: the apps on this phone pulled to the middle, the way they
+ * feel, until the shield appears and pushes them back where they belong.
  */
 export default function Welcome() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
-  const tone = { accent: c.accent, violet: '#D8B4FE', link: c.link };
   const setLanguage = useSettings((s) => s.setLanguage);
+  const play = useIntro();
   // English first; the other language is one tap away, in its own name.
   const other = language() === 'nl' ? 'en' : 'nl';
+  const [apps, setApps] = useState(() => FALLBACK.map((pkg) => ({ pkg, label: SCROLL_PACKAGES[pkg] ?? pkg })));
+
+  // The pull apps really on this phone, when Android lets us see them.
+  useEffect(() => {
+    void PauseLoopNative.getInstalledApps()
+      .then((installed) => {
+        const mine = installed.filter((a) => a.packageName in SCROLL_PACKAGES).map((a) => ({ pkg: a.packageName, label: a.label }));
+        if (mine.length >= 3) setApps(mine.slice(0, 6));
+      })
+      .catch(() => undefined);
+  }, []);
 
   return (
     <ScreenBackground>
-      <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
-        ]}
-      >
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]}>
         <View style={styles.top}>
-          <LogoLockup height={32} fontSize={20} />
+          <LogoLockup height={30} fontSize={19} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={other === 'nl' ? 'Nederlands' : 'English'}
@@ -61,79 +52,38 @@ export default function Welcome() {
           </Pressable>
         </View>
 
-        <View
-          accessible
-          accessibilityLabel={tr('Example: when you open Instagram at bedtime, ScreenLimit shows a block screen with a Close Instagram button.')}
-          style={styles.hero}
-        >
-          <GlassCard style={[styles.preview, { backgroundColor: 'rgba(17,22,36,0.9)' }]}>
-            <View style={styles.previewTop}>
-              <Icon name="moon" size={14} color={c.textSecondary} />
-              <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('Bedtime · until 07:00')}</Text>
-            </View>
-            <View style={styles.previewApp}>
-              <AppIcon packageName="com.instagram.android" label="Instagram" size={40} />
-              <Text style={[t.stat, { flex: 1, color: c.textPrimary }]}>{tr('Instagram is paused')}</Text>
-            </View>
-            <View style={[styles.previewBtn, { backgroundColor: c.accent }]}>
-              <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Close Instagram')}</Text>
-            </View>
-          </GlassCard>
-          <TextButton
-            label={tr('Try the pause first · 10 seconds')}
-            onPress={() => router.push({ pathname: '/pause/pause', params: { demo: '1' } })}
-          />
-        </View>
+        <AppOrbit apps={apps} />
 
-        <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
-          {tr('Use your phone.')}
-          {'\n'}
-          {tr('Don’t let it use you.')}
-        </Text>
-
-        <View style={styles.features}>
-          {FEATURES.map((f) => (
-            <View key={f.title} style={styles.feature}>
-              <View style={[styles.featureIcon, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
-                <Icon name={f.icon} size={22} color={tone[f.color]} strokeWidth={2.1} />
-              </View>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[t.heading, { color: c.textPrimary }]}>{f.title}</Text>
-                <Text style={[t.caption, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{f.body}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
+        <Reveal play={play} delay={2300} style={styles.text}>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
+            {tr('Use your phone.')}
+            {'\n'}
+            {tr('Don’t let it use you.')}
+          </Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>
+            {tr('Let’s look at what your phone takes from you. Then we win some of it back. Two minutes.')}
+          </Text>
+        </Reveal>
 
         <View style={styles.spacer} />
 
-        <PrimaryButton label={tr('Get started · 2 minutes')} onPress={() => router.push('/onboarding/screen-time')} />
-        <View style={styles.trust}>
-          <Icon name="lock" size={16} color={c.textSecondary} />
-          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>
-        </View>
+        <Reveal play={play} delay={2700} style={styles.text}>
+          <PrimaryButton label={tr('See what my phone takes')} onPress={() => router.push('/onboarding/access')} />
+          <View style={styles.trust}>
+            <Icon name="lock" size={16} color={c.textSecondary} />
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>
+          </View>
+        </Reveal>
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.xl },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   lang: { minHeight: MIN_TOUCH, borderRadius: 999, borderWidth: 1, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
-  hero: { alignItems: 'center', paddingVertical: space.sm, gap: space.sm },
-  preview: {
-    width: '88%',
-    gap: space.md,
-    borderRadius: 26,
-    transform: [{ rotate: '-2deg' }],
-  },
-  previewTop: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  previewApp: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  previewBtn: { minHeight: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  features: { gap: space.lg },
-  feature: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  featureIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  text: { gap: space.md },
   spacer: { flexGrow: 1 },
   trust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

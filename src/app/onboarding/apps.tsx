@@ -13,6 +13,7 @@ import { useUsage } from '@/store/usage';
 import { FREE_LIMITS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
 import { useTheme } from '@/theme';
+import { STEP } from '@/lib/onboardingSteps';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
@@ -127,18 +128,18 @@ export default function Apps() {
 
   return (
     <OnboardingStep
-      step={2}
-      title={tr('What pulls you in?')}
+      step={STEP.apps}
+      title={tr('We picked the ones that pull hardest')}
       subtitle={
         loading
           ? tr('Reading your own screen-time data…')
           : measured && measured.daysMeasured > 0
             ? trCount(
                 measured.daysMeasured,
-                'Your daily average per app over the last full day, measured by your phone. Pick what to block.',
-                'Your daily average per app over the last {n} full days, measured by your phone. Pick what to block.',
+                'From your own last day. Tap to change.',
+                'From your own last {n} days. Tap to change.',
               )
-            : tr('No screen-time history yet. Grant usage access, or pick your apps and measure first.')
+            : tr('Pick the apps that pull you in. ScreenLimit measures from today.')
       }
       onContinue={() => void save()}
       ctaDisabled={loading}

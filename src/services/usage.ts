@@ -1,4 +1,5 @@
 import { dayKey, endOfDay, lastCompleteDays, lastDays } from '@/lib/day';
+import { lastNightWindow, lateNight, type LateNight } from '@/lib/lastNight';
 import { dailyUsage, foregroundIntervals, type DayUsage } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
@@ -90,6 +91,19 @@ export async function daysSince(since: number, maxDays: number, now = new Date()
     const [y, m, dd] = d.key.split('-').map(Number);
     return new Date(y!, m! - 1, dd!).getTime() >= firstFull;
   });
+}
+
+/**
+ * The pull app that was open latest last night, if after 23:00 ("Last night
+ * you were on TikTok until 00:48"). From Android's log; null when there was
+ * no late night, or nothing could be read.
+ */
+export async function lastNightUse(isPull: (pkg: string) => boolean, now = new Date()): Promise<LateNight | null> {
+  const night = lastNightWindow(now);
+  const from = night.start - LOOKBACK_MS;
+  const to = Math.min(night.end, now.getTime());
+  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
+  return lateNight(foregroundIntervals(events, from, to, ignored), isPull, now);
 }
 
 /** For tests and "Delete everything": forget what was cached. */
