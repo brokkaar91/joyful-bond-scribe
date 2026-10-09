@@ -57,6 +57,9 @@ const ANDROID_CATEGORY: Record<number, AppGroupKey> = {
   7: 'productivity',
 };
 
+/** Groups whose apps pull: not chat or e-mail, not AI (Think first has its own step), not tools. */
+export const PULL_GROUPS: AppGroupKey[] = ['social', 'video', 'games', 'shopping', 'news', 'browsers'];
+
 export function groupFor(packageName: string, androidCategory?: number): AppGroupKey {
   if (packageName in AI_PACKAGES) return 'ai';
   if (packageName in VIDEO_PACKAGES) return 'video';

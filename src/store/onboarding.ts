@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { create } from 'zustand';
 
 import { AI_PACKAGES, isNeverPaused } from '@/data/apps';
-import { groupFor, type AppGroupKey } from '@/lib/appGroups';
+import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import type { LateNight } from '@/lib/lastNight';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
@@ -10,8 +10,6 @@ import { useSettings } from '@/store/settings';
 
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
-/** Groups whose apps pull: not messaging, not AI (Think first has its own step), not tools. */
-const PULL_GROUPS: AppGroupKey[] = ['social', 'video', 'games', 'shopping', 'news', 'browsers'];
 const pulls = (pkg: string) => !isNeverPaused(pkg) && pkg !== OWN_PACKAGE && PULL_GROUPS.includes(groupFor(pkg));
 
 export type MeasuredApp = { pkg: string; minutes: number; opensYesterday: number };

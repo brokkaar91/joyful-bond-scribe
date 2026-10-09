@@ -9,6 +9,7 @@ import { appName } from '@/lib/appName';
 import { formatDuration } from '@/lib/format';
 import { STEP } from '@/lib/onboardingSteps';
 import { formatYears, yearsLost } from '@/lib/years';
+import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { useTheme } from '@/theme';
@@ -23,6 +24,7 @@ export default function TimersStep() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const usage = useUsage();
+  const measured = useMeasured();
 
   const apps = useMemo(
     () =>
@@ -48,14 +50,15 @@ export default function TimersStep() {
   const back = timeBackFromTimers(timers, usual, settings.age);
   const weekly = back.weekly;
   // NO8: the years from the step before, turning back to mint as the timers are set.
-  const phoneDaily = baseline?.phoneDailyMinutes ?? 0;
+  // The same number the years step showed, so the squares match.
+  const phoneDaily = measured?.daily ?? baseline?.phoneDailyMinutes ?? 0;
   const phoneYears = yearsLost(phoneDaily / 60, settings.age);
 
   return (
     <OnboardingStep
       step={STEP.timers}
       title={tr('Set a timer per app. See what you win.')}
-      subtitle={tr('Each timer is a bit under what you use now. Tap − or + to change it.')}
+      subtitle={tr('Each timer is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')}
       ctaLabel={
         back.yearsBy80 >= 0.1 && phoneYears > 0
           ? tr('Win back {years} years', { years: formatYears(back.yearsBy80) })
@@ -67,7 +70,7 @@ export default function TimersStep() {
       ctaDisabled={sorted.length === 0}
       footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your timers any time in Settings.')}
     >
-      <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} />
+      <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />
       {phoneYears > 0 && back.yearsBy80 > 0 ? (
         <GlassCard style={{ gap: 12, borderColor: 'rgba(110,231,183,0.4)' }}>
           <Text style={[t.label, { color: c.accent }]}>{tr('Back to you')}</Text>

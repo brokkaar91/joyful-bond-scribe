@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { AppPicker, OnboardingStep } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
+import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
@@ -67,7 +68,10 @@ export default function Apps() {
           const known = app.packageName in SCROLL_PACKAGES;
           // With usage data: the known scrollers they really use, and any app
           // that takes an hour a day. Without it: the known scrollers.
-          const selected = measuredAny ? (known && dailyMinutes > 0) || dailyMinutes >= 60 : known;
+          // Chat and e-mail are never ticked for you (Geoff, 2026-10-09: "WhatsApp wil ik
+          // helemaal niet op beperken, Gmail ook niet"); they stay one tap away.
+          const pulls = PULL_GROUPS.includes(groupFor(app.packageName, app.category));
+          const selected = measuredAny ? (known && dailyMinutes > 0) || (dailyMinutes >= 60 && pulls) : known;
           return { ...app, dailyMinutes, selected };
         })
         .sort(

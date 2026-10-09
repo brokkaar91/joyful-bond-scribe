@@ -181,50 +181,85 @@ export function SettingsHint({ page, text }: { page: string; text: string }) {
 
 /**
  * One square per year until 80. `amber` of them (the last ones) are the
- * phone's; `mint` of those turn back to you. Fractions show as part of a square.
+ * phone's; `mint` of those turn back to you, from the end (bottom right) so
+ * they read as one block. Fractions show as part of a square.
  */
 export function YearsGrid({ total, amber, mint = 0, delay = 400 }: { total: number; amber: number; mint?: number; delay?: number }) {
   const count = Math.max(1, Math.round(total));
   const firstPhone = count - Math.min(count, Math.ceil(amber));
+  // Real pixel sizes, measured once the grid is laid out: eight squares to a
+  // row on every phone, never a percentage that Android rounds into seven.
+  const [width, setWidth] = useState(0);
+  const size = width > 0 ? Math.floor((width - (GRID_COLUMNS - 1) * GRID_GAP) / GRID_COLUMNS) : 0;
   return (
     <View
-      style={styles.grid}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      style={[styles.grid, size === 0 ? { minHeight: 300 } : null]}
       accessible
       accessibilityLabel={tr('{years} of your {total} years until 80 on your phone, at this pace.', { years: amber.toFixed(1), total: count })}
     >
-      {Array.from({ length: count }, (_, i) => {
-        const k = i - firstPhone;
-        const phone = k >= 0;
-        const amberShare = phone ? Math.min(1, amber - (count - 1 - i)) : 0;
-        const mintShare = phone ? Math.max(0, Math.min(1, mint - k)) : 0;
-        return <YearCell key={i} index={phone ? k : -1} amberShare={Math.max(0, amberShare)} mintShare={mintShare} delay={delay} />;
-      })}
+      {size > 0
+        ? Array.from({ length: count }, (_, i) => {
+            const k = i - firstPhone;
+            const phone = k >= 0;
+            const amberShare = phone ? Math.max(0, Math.min(1, amber - (count - 1 - i))) : 0;
+            const fromEnd = count - 1 - i;
+            const mintShare = phone ? Math.max(0, Math.min(1, mint - fromEnd)) : 0;
+            return <YearCell key={i} size={size} index={phone ? k : -1} turnIndex={fromEnd} amberShare={amberShare} mintShare={mintShare} delay={delay} />;
+          })
+        : null}
     </View>
   );
 }
 
-function YearCell({ index, amberShare, mintShare, delay }: { index: number; amberShare: number; mintShare: number; delay: number }) {
+const GRID_COLUMNS = 8;
+const GRID_GAP = 6;
+
+/**
+ * One year. Only opacity and scale move (the properties Android animates on
+ * its own thread); the amber and mint parts have fixed widths in pixels.
+ */
+function YearCell({
+  size,
+  index,
+  turnIndex,
+  amberShare,
+  mintShare,
+  delay,
+}: {
+  size: number;
+  index: number;
+  /** Position counted from the last square: the order the years turn back. */
+  turnIndex: number;
+  amberShare: number;
+  mintShare: number;
+  delay: number;
+}) {
   const motion = useMotionOn();
-  const fill = useSharedValue(motion ? 0 : 1);
-  const turn = useSharedValue(motion ? 0 : mintShare);
+  const fill = useSharedValue(motion && index >= 0 ? 0 : 1);
+  const turn = useSharedValue(motion ? 0 : 1);
+  const minted = mintShare > 0;
+
   useEffect(() => {
     if (index < 0 || !motion) return;
-    fill.value = withDelay(delay + index * 110, withTiming(1, { duration: 220 }));
+    fill.value = withDelay(delay + index * 110, withTiming(1, { duration: 260 }));
   }, [index, motion, delay, fill]);
+
   useEffect(() => {
-    if (index < 0) return;
-    turn.value = motion ? withDelay(index * 160, withTiming(mintShare, { duration: 420, easing: Easing.out(Easing.cubic) })) : mintShare;
-  }, [mintShare, index, motion, turn]);
-  const amberStyle = useAnimatedStyle(() => ({ opacity: fill.value * amberShare > 0 ? 1 : 0, transform: [{ scale: 0.6 + 0.4 * fill.value }] }));
-  const mintStyle = useAnimatedStyle(() => ({ width: `${turn.value * 100}%` }));
+    if (!minted) {
+      turn.value = 0;
+      return;
+    }
+    turn.value = motion ? withDelay(turnIndex * 220, withTiming(1, { duration: 450, easing: Easing.out(Easing.cubic) })) : 1;
+  }, [minted, turnIndex, motion, turn]);
+
+  const amberStyle = useAnimatedStyle(() => ({ opacity: fill.value, transform: [{ scale: 0.6 + 0.4 * fill.value }] }));
+  const mintStyle = useAnimatedStyle(() => ({ opacity: turn.value, transform: [{ scaleX: turn.value }] }));
+
   return (
-    <View style={styles.cell}>
-      {index >= 0 ? (
-        <Animated.View style={[StyleSheet.absoluteFill, styles.cellInner, amberStyle]}>
-          <View style={[styles.cellAmber, { width: `${amberShare * 100}%` }]} />
-          <Animated.View style={[styles.cellMint, mintStyle]} />
-        </Animated.View>
-      ) : null}
+    <View style={[styles.cell, { width: size, height: size }]}>
+      {amberShare > 0 ? <Animated.View style={[styles.cellAmber, { width: Math.round(amberShare * size) }, amberStyle]} /> : null}
+      {minted ? <Animated.View style={[styles.cellMint, { width: Math.round(mintShare * size), transformOrigin: 'right' }, mintStyle]} /> : null}
     </View>
   );
 }
@@ -541,11 +576,10 @@ const styles = StyleSheet.create({
   hintLine: { height: 6, width: '70%', borderRadius: 3, backgroundColor: '#3C4043' },
   toggle: { width: 34, height: 16, borderRadius: 8, justifyContent: 'center', paddingHorizontal: 2 },
   toggleKnob: { width: 12, height: 12, borderRadius: 6, backgroundColor: '#FFFFFF' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  cell: { width: '10.5%', aspectRatio: 1, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.07)', overflow: 'hidden' },
-  cellInner: { flexDirection: 'row', justifyContent: 'flex-end' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
+  cell: { borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.07)', overflow: 'hidden' },
   cellAmber: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: AMBER },
-  cellMint: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: MINT },
+  cellMint: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: MINT },
   moves: { alignItems: 'center', gap: 14, paddingVertical: 8 },
   storyBars: { flexDirection: 'row', gap: 5, alignSelf: 'stretch' },
   storyTrack: { flex: 1, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden' },

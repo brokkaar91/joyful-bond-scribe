@@ -1051,7 +1051,6 @@
  "Not set yet": "Nog niet ingesteld",
  "{limit} a day": "{limit} per dag",
  "Set a timer per app. See what you win.": "Zet per app een timer. Zie wat je wint.",
- "Each timer is a bit under what you use now. Tap − or + to change it.": "Elke timer staat iets onder wat je nu gebruikt. Tik op − of + om hem aan te passen.",
  "Win back {time} a week": "Win {time} per week terug",
  "Set these timers": "Deze timers instellen",
  "At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your timers any time in Settings.": "Bij 80% van de tijd van een app krijg je een seintje. Is de tijd op, dan krijgt die app een langere pauze, nooit een slot. Je past je timers altijd aan in Instellingen.",
@@ -1698,5 +1697,7 @@
  "Strict mode: no way around it": "Strikte modus: er is geen weg omheen",
  "Websites, and Think first on AI sites": "Websites, en Think first op AI-sites",
  "{feature}: free {free}, Premium {premium}": "{feature}: gratis {free}, Premium {premium}",
- "no": "nee"
+ "no": "nee",
+ "No timer for {app}: take it off": "Geen timer voor {app}: haal hem eraf",
+ "Each timer is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.": "Elke timer zit net onder wat je nu gebruikt. Tik op − of + om hem te wijzigen, of op ✕ voor een app waar je geen limiet op wilt."
 }

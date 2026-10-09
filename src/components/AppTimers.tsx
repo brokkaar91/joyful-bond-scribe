@@ -7,6 +7,7 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import AppIcon from './AppIcon';
+import Icon from './Icon';
 import GlassCard from './GlassCard';
 
 const MINT_TEXT = '#6EE7B7';
@@ -24,6 +25,7 @@ export default function AppTimers({
   timers,
   age,
   onChange,
+  onRemove,
 }: {
   apps: TimerApp[];
   /** The usual minutes a day per app, from the week before ScreenLimit. */
@@ -31,6 +33,8 @@ export default function AppTimers({
   timers: Timers;
   age: number;
   onChange: (timers: Timers) => void;
+  /** Take an app off the list (onboarding: "I don't want a limit on WhatsApp"). */
+  onRemove?: (packageName: string) => void;
 }) {
   const { c, t } = useTheme();
   const back = timeBackFromTimers(timers, usual, age);
@@ -66,6 +70,17 @@ export default function AppTimers({
           const saved = back.perApp[app.packageName] ?? 0;
           return (
             <View key={app.packageName} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' }]}>
+              {onRemove ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={tr('No timer for {app}: take it off', { app: app.label })}
+                  onPress={() => onRemove(app.packageName)}
+                  hitSlop={10}
+                  style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}
+                >
+                  <Icon name="close" size={16} color={c.textMuted} />
+                </Pressable>
+              ) : null}
               <AppIcon packageName={app.packageName} label={app.label} size={36} />
               <View style={styles.mid}>
                 <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{app.label}</Text>
@@ -132,6 +147,7 @@ function Step({ sign, label, onPress }: { sign: '−' | '+'; label: string; onPr
 
 const styles = StyleSheet.create({
   wrap: { gap: space.md },
+  remove: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginLeft: -6, marginRight: -4 },
   hero: { gap: space.sm, borderRadius: 22 },
   heroRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   heroNumber: { fontSize: 44, lineHeight: 48 },
