@@ -297,7 +297,7 @@ export default function Week() {
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />
         <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
+          {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. These numbers never leave your phone.')}
         </Text>
       </ScrollView>
     </ScreenBackground>

@@ -54,7 +54,7 @@ export default function Welcome() {
 
         <AppOrbit apps={apps} />
 
-        <Reveal play={play} delay={2300} style={styles.text}>
+        <Reveal play={play} delay={500} style={styles.text}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
             {tr('Use your phone.')}
             {'\n'}
@@ -67,11 +67,11 @@ export default function Welcome() {
 
         <View style={styles.spacer} />
 
-        <Reveal play={play} delay={2700} style={styles.text}>
+        <Reveal play={play} delay={900} style={styles.text}>
           <PrimaryButton label={tr('See what my phone takes')} onPress={() => router.push('/onboarding/access')} />
           <View style={styles.trust}>
             <Icon name="lock" size={16} color={c.textSecondary} />
-            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Your screen time stays on your phone.')}</Text>
           </View>
         </Reveal>
       </ScrollView>

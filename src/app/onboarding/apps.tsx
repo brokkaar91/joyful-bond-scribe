@@ -22,8 +22,8 @@ type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
- * O2 — Apps. AI apps are not in this list: they get Think first, a
- * little later.
+ * O2 — Apps. AI apps are not in this list while Think first gives them a
+ * step of their own (src/data/apps.ts categoryFor).
  *
  * The list comes from the launcher-intent <queries> block, with real icons and
  * the phone's own 7-day average. Top scrollers and AI apps are preselected, and
@@ -58,7 +58,7 @@ export default function Apps() {
       });
 
       const measuredAny = Object.keys(perApp).length > 0;
-      // Every app on the phone that can pull someone in: not AI (next step),
+      // Every app on the phone that can pull someone in: not AI (its own step, when on),
       // not ScreenLimit, not the phone's own dialer, messages or maps.
       const rows: Candidate[] = installed
         .filter((a) => categoryFor(a.packageName) !== 'ai')

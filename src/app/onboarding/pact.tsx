@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { router } from 'expo-router';
 
 import { GlassCard, OnboardingStep, PactPartSheet, PactSentence, PactTurnsInto, ReasonChips, ShieldHold } from '@/components';
-import { STEP } from '@/lib/onboardingSteps';
+import { AFTER_PACT, STEP } from '@/lib/onboardingSteps';
 import { tr } from '@/i18n';
 import { defaultPact, type Pact, type PactPart } from '@/lib/pact';
 import { usePact } from '@/store/pact';
@@ -28,7 +28,7 @@ export default function PactStep() {
   const [part, setPart] = useState<PactPart | null>(null);
   const [phase, setPhase] = useState<'write' | 'sign'>('write');
 
-  const next = () => router.push('/onboarding/ai');
+  const next = () => router.push(AFTER_PACT);
   const [signed, setSigned] = useState(false);
 
   if (draft.apps.length === 0) {

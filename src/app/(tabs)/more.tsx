@@ -160,7 +160,7 @@ export default function More() {
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
         tr('Your data'),
-        tr('{rows} rows across {tables} tables. Nothing has ever left this phone.', {
+        tr('{rows} rows across {tables} tables. Your screen time and apps have never left this phone.', {
           rows,
           tables: Object.keys(data).length,
         }),

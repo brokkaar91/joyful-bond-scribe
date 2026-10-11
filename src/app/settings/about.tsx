@@ -2,6 +2,8 @@ import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
+import { INVITES_ENABLED } from '@/config/billing';
+import { FEATURES, NEWSLETTER_ENABLED, SITE_GUARD_ENABLED } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
 
@@ -16,7 +18,7 @@ export default function About() {
 
   const promises = [
     {
-      title: tr('Your usage never leaves this phone'),
+      title: tr('Your screen time stays on this phone'),
       body: tr('Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.'),
     },
     {
@@ -25,7 +27,10 @@ export default function About() {
     },
     {
       title: tr('We never read your messages'),
-      body: tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
+      body:
+        FEATURES.feed || FEATURES.websites || FEATURES.browserAi || SITE_GUARD_ENABLED
+          ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.')
+          : tr('The accessibility service reports which app is in front and, for the Doomscroll limit, how far you scroll. Never what is on your screen.'),
     },
     {
       title: tr('We never type or tap for you'),
@@ -33,7 +38,7 @@ export default function About() {
     },
     {
       title: tr('Every pause is escapable'),
-      body: tr('"Open anyway" is always there. The hard block is opt-in, and you can always get out after a short wait.'),
+      body: tr('"Open anyway" is always there. Strict mode is opt-in, and you can always get out after a short wait.'),
     },
     {
       title: tr('We never stop you leaving'),
@@ -62,7 +67,14 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.')}
+          {[
+            tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone.'),
+            INVITES_ENABLED ? tr('Inviting friends uses that same anonymous number, to count who joined.') : null,
+            NEWSLETTER_ENABLED ? tr('And your email address, only if you type it in yourself for tips by email.') : null,
+            tr('Your screen time and your apps never go through a server.'),
+          ]
+            .filter(Boolean)
+            .join(' ')}
         </Text>
       </GlassCard>
 

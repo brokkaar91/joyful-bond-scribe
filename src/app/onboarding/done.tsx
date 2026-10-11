@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
-import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, StrictShield, useIntro, type IconName } from '@/components';
+import { FEATURES } from '@/config/features';
 import { formatBudgetLabel } from '@/lib/format';
 import { STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
@@ -18,15 +18,15 @@ import { tr } from '@/i18n';
 
 /**
  * NO13 — you're protected: the shield closes over the person's own top app
- * like doors (SP4), then what is on now, in a few lines, and how firm the
- * blocks should be. It only says "protected" when detection really runs.
+ * like doors (SP4), then what is on now, in a few lines. How firm the pause is
+ * starts at Balanced and is changed in Settings → Modules, not here (v1:
+ * fewer choices up front). It only says "protected" when detection really runs.
  */
 export default function Done() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const usage = useUsage();
   const perms = usePermissions();
-  const [firmness, setFirmness] = useState<Firmness>('balanced');
   const pact = usePact((s) => s.pact);
   const play = useIntro();
 
@@ -40,7 +40,6 @@ export default function Done() {
   const ready = detecting && hasApps;
 
   async function finish() {
-    await settings.setFirmness('scroll', firmness);
     await settings.completeOnboarding();
     await registerNudgeActions();
     await scheduleWeeklyReport();
@@ -56,10 +55,12 @@ export default function Done() {
     ...(pact && pact.closedFrom !== null
       ? [{ icon: 'moon' as IconName, label: tr('Your pact'), value: tr('Closed every evening from {time}', { time: `${pact.closedFrom}:00` }) }]
       : []),
-    { icon: 'bulb', label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') },
+    ...(FEATURES.ai
+      ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }]
+      : []),
     {
       icon: 'bars',
-      label: tr('Daily limit'),
+      label: tr('App timers'),
       value: settings.budgetMin === 0 ? tr('Measuring your first week') : formatBudgetLabel(settings.budgetMin),
     },
   ];
@@ -110,21 +111,8 @@ export default function Done() {
         ))}
       </GlassCard>
 
-      <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>{tr('How firm should ScreenLimit be?')}</Text>
-        <Segmented
-          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
-            value: f,
-            label: FIRMNESS_META[f].label,
-          }))}
-          value={firmness}
-          onChange={setFirmness}
-        />
-        <Text style={[t.caption, { color: c.textSecondary }]}>{FIRMNESS_META[firmness].description}</Text>
-      </GlassCard>
-
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and even that opens after a short wait.')}
+        {tr('You can change all of this later in Settings. Every pause and block can be opened anyway. Only Strict mode, which you switch on yourself, stays shut — and even that opens after a short wait.')}
       </Text>
       </Reveal>
     </OnboardingStep>
@@ -137,5 +125,4 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: space.base, borderRadius: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
   tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  card: { gap: space.md },
 });

@@ -52,7 +52,7 @@ export default function ShieldStep() {
       key: 'accessibility',
       icon: 'eye',
       title: tr('See which app opens'),
-      body: tr('Accessibility. Only the name of the app in front, never what’s on your screen or what you type.'),
+      body: tr('Accessibility. Which app is in front and how far you scroll, never what’s on your screen or what you type.'),
       on: perms.accessibility,
     },
     { key: 'overlay', icon: 'shield', title: tr('Show the pause over it'), body: tr('Display over other apps, so the pause is there at once.'), on: perms.overlay },
