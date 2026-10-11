@@ -209,9 +209,9 @@ export default function BlockEditor() {
 
       <GlassCard style={[styles.card, styles.row]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
+          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict mode')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('A firm block instead of a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
+            {tr('Your apps stay closed instead of offering a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
           </Text>
         </View>
         <Toggle
@@ -220,7 +220,7 @@ export default function BlockEditor() {
             if (unbreakable && !requirePremium('strict')) return;
             set({ unbreakable });
           }}
-          label={tr('Strict')}
+          label={tr('Strict mode')}
         />
       </GlassCard>
 

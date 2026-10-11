@@ -292,7 +292,7 @@ export default function Today() {
   const ring = running
     ? {
         progress: remainingMs(session, now) / (session.endsAt - session.startedAt),
-        kicker: session.unbreakable ? tr('Strict') : tr('Focus'),
+        kicker: session.unbreakable ? tr('Strict mode') : tr('Focus'),
         big: formatDuration(Math.ceil(remainingMs(session, now) / 60_000)),
         small: tr('until {time}', { time: formatClock(new Date(session.endsAt)) }),
       }

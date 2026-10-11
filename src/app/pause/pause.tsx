@@ -176,7 +176,7 @@ export default function BlockScreen() {
         sub: active.overBudget
           ? timer > 0
             ? tr('{app}’s {min} minutes are up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { app, min: timer, seconds })
-            : tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
+            : tr('Your app timers are used up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
           : priorOpens > 0
             ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
                 nth: ordinal(priorOpens + 1),

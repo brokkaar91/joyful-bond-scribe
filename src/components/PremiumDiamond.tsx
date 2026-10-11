@@ -22,7 +22,7 @@ const POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
   ...(FEATURES.feed ? [{ icon: 'filter' as IconName, text: () => tr('Feed filter: keep the app, lose the feed') }] : []),
   ...(FEATURES.websites ? [{ icon: 'globe' as IconName, text: () => tr('Block websites, and Think first on AI sites') }] : []),
-  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, text: () => tr('Doomscroll limit: a pause in the middle of a long scroll') }] : []),
+  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, text: () => tr('Set your own doomscroll limit, and let the screen dim') }] : []),
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
 ];
 

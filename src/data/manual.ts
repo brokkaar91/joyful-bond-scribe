@@ -11,7 +11,7 @@ import raw from './manual.json';
  */
 type Text = Record<Language, string>;
 
-type StoredStep = { title: Text; text: Text };
+type StoredStep = { title: Text; text: Text; module?: string };
 type StoredArticle = {
   id: string;
   title: Text;
@@ -27,7 +27,8 @@ type StoredChapter = { id: string; icon: string; title: Text; sub: Text; article
 /**
  * `off` lists the modules this release ships without (src/config/features.ts;
  * a test keeps the two in step). Their chapters and articles are not shown, in
- * the app or on the website (website/scripts/sync-data.mjs).
+ * the app or on the website (website/scripts/sync-data.mjs). A step can carry
+ * a module too, and is then left out the same way.
  */
 type StoredManual = { off: string[]; chapters: StoredChapter[]; spots: Record<string, string> };
 
@@ -52,7 +53,7 @@ const MANUAL: StoredManual = {
   ...STORED,
   chapters: STORED.chapters
     .filter(shipped)
-    .map((c) => ({ ...c, articles: c.articles.filter(shipped) }))
+    .map((c) => ({ ...c, articles: c.articles.filter(shipped).map((a) => ({ ...a, steps: a.steps.filter(shipped) })) }))
     .filter((c) => c.articles.length > 0),
 };
 

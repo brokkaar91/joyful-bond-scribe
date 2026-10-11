@@ -105,7 +105,7 @@ export default function More() {
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Focus'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
         ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],

@@ -88,13 +88,13 @@ export default function NudgeSettings() {
         </View>
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('At 80% of your budget')}</Text>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('At 80% of your app timers')}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>{tr('One heads-up before it runs out')}</Text>
           </View>
           <Toggle
             value={local.triggers.budget80}
             onChange={(v) => setLocal({ ...local, triggers: { ...local.triggers, budget80: v } })}
-            label={tr('Nudge at 80 per cent of the budget')}
+            label={tr('Nudge at 80 per cent of your app timers')}
           />
         </View>
       </GlassCard>

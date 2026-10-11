@@ -101,7 +101,7 @@ export default function DeepPauseSettings() {
   return (
     <SettingsScreen
       backLabel={tr('Settings')}
-      title={tr('Deep Pause')}
+      title={tr('Focus')}
       subtitle={tr('Protect the hours that matter. Calls and messages always come through.')}
     >
       {running && session ? (
@@ -119,7 +119,7 @@ export default function DeepPauseSettings() {
           </ProgressRing>
           <Text style={[t.heading, { color: c.textPrimary }]}>{session.label}</Text>
           {session.unbreakable ? (
-            <Chip label={tr('Unbreakable · you chose this')} tone="tint" />
+            <Chip label={tr('Strict mode · you chose this')} tone="tint" />
           ) : (
             <PrimaryButton label={tr('End the session')} onPress={() => void stop()} />
           )}
@@ -138,15 +138,15 @@ export default function DeepPauseSettings() {
           />
           <View style={styles.row}>
             <View style={styles.rowText}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Unbreakable')}</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict mode')}</Text>
               <Text style={[t.caption, { color: c.textMuted }]}>
-                {tr('A hard block instead of a pause. You cannot end it early.')}
+                {tr('Your apps stay closed, and you cannot end it early.')}
               </Text>
             </View>
             <Toggle
               value={unbreakable}
               onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
-              label={tr('Unbreakable')}
+              label={tr('Strict mode')}
             />
           </View>
           <PrimaryButton label={tr('Start {minutes} minutes', { minutes })} onPress={() => void start()} />

@@ -66,8 +66,10 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
 };
 
 /**
- * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
- * to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
+ * `premium` marks a module that needs Premium as a whole. Blocks and Focus are
+ * free up to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
+ * In the UI, one word per idea (docs/DECISIONS.md, 2026-10-11): Pause, App
+ * timers, Blocks, Focus, Strict mode; "budget" and "Deep Pause" stay code names.
  */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
   scroll: {
@@ -86,7 +88,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   budget: {
-    get title() { return tr('Daily budget'); },
+    get title() { return tr('App timers'); },
     get description() { return tr('Longer pauses once your time is up'); },
     premium: false,
   },
@@ -111,8 +113,8 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
   deep: {
-    get title() { return tr('Deep Pause'); },
-    get description() { return tr('Scheduled or unbreakable focus sessions'); },
+    get title() { return tr('Blocks and Focus'); },
+    get description() { return tr('Apps closed on a schedule, or right now'); },
     premium: false,
   },
   hard: {

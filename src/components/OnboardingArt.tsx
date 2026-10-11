@@ -445,7 +445,7 @@ export function FreeVsPremium({ play }: { play: boolean }) {
     [tr('Strict mode: no way around it'), '–', yes],
     ...(FEATURES.feed ? [[tr('Feed filter: keep the app, lose the feed'), '–', yes] as [string, string, string]] : []),
     ...(FEATURES.websites ? [[tr('Websites, and Think first on AI sites'), '–', yes] as [string, string, string]] : []),
-    ...(FEATURES.doomscroll ? [[tr('Doomscroll limit: a pause mid-scroll'), '–', yes] as [string, string, string]] : []),
+    ...(FEATURES.doomscroll ? [[tr('Your own doomscroll limit, and dimming'), '–', yes] as [string, string, string]] : []),
     [tr('Your full weekly report'), '–', yes],
   ];
   return (

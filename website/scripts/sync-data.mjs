@@ -11,7 +11,7 @@ const manual = JSON.parse(fs.readFileSync('../src/data/manual.json', 'utf8'));
 const shipped = (item) => !item.module || !manual.off.includes(item.module);
 const chapters = manual.chapters
   .filter(shipped)
-  .map((c) => ({ ...c, articles: c.articles.filter(shipped) }))
+  .map((c) => ({ ...c, articles: c.articles.filter(shipped).map((a) => ({ ...a, steps: a.steps.filter(shipped) })) }))
   .filter((c) => c.articles.length > 0);
 const keys = new Set(chapters.flatMap((c) => c.articles.map((a) => `${c.id}/${a.id}`)));
 const spots = Object.fromEntries(Object.entries(manual.spots).filter(([, key]) => keys.has(key)));

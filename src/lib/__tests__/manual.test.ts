@@ -72,7 +72,12 @@ function sourceFiles(dir: string): string[] {
 describe('the manual', () => {
   it('leaves out exactly the modules this build ships without', () => {
     const on: Record<string, boolean> = { ...FEATURES, siteGuard: SITE_GUARD_ENABLED, invites: INVITES_ENABLED };
-    const tagged = new Set(raw.chapters.flatMap((c) => [('module' in c ? c.module : undefined), ...c.articles.map((a) => ('module' in a ? a.module : undefined))]).filter((m): m is string => !!m));
+    const mod = (item: object) => ('module' in item ? (item.module as string) : undefined);
+    const tagged = new Set(
+      raw.chapters
+        .flatMap((c) => [mod(c), ...c.articles.flatMap((a) => [mod(a), ...a.steps.map(mod)])])
+        .filter((m): m is string => !!m),
+    );
     for (const m of tagged) expect(m in on).toBe(true);
     expect([...tagged].filter((m) => !on[m]).sort()).toEqual([...raw.off].sort());
     const shown = manualArticles('en').map((a) => a.key);
@@ -92,6 +97,8 @@ describe('the manual', () => {
       expect(new Set(ids).size).toBe(ids.length);
       for (const a of c.articles) expect(a.steps.length).toBeGreaterThanOrEqual(2);
     }
+    // Also with the steps of switched-off modules left out.
+    for (const a of manualArticles('en')) expect(a.steps.length).toBeGreaterThanOrEqual(2);
   });
 
   it('only sends "Try it" buttons to screens that exist', () => {

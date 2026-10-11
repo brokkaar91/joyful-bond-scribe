@@ -57,10 +57,11 @@ export const FIRMNESS_META: Record<Firmness, { label: string; description: strin
   },
   balanced: {
     get label() { return tr('Balanced'); },
-    get description() { return tr('Pause plus a question once your budget is gone'); },
+    get description() { return tr('Pause plus a question once your app timers are used up'); },
   },
+  // Shown as "Firm", so it is never mixed up with Strict mode (docs/DECISIONS.md, 2026-10-11).
   strict: {
-    get label() { return tr('Strict'); },
+    get label() { return tr('Firm'); },
     get description() { return tr('Longer pause, hold to open'); },
   },
 };
