@@ -35,7 +35,7 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, hide Reels and Shorts, and think before you ask AI. Android, coming soon.',
+      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Give each app a timer, block apps for the hours that matter, and see the time you win back. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
@@ -86,7 +86,7 @@ const en = {
     moments: [
       ['23:47, in bed', 'One more video turns into forty minutes.'],
       ['Studying', 'You meant to check one message.'],
-      ['The AI reflex', 'You ask before you’ve even thought.'],
+      ['On the couch', 'You pick it up without noticing, again and again.'],
     ] as Pair[],
   },
   how: {
@@ -136,8 +136,6 @@ const en = {
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free up to 30 min', 2],
       ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick apps by category and slide the hours. They start on their own.', '1 free', 3],
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
-      ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
-      ['Gambling and adult sites', 'Two switches, and they stay closed in your browser. Lock them for weeks; a friend can hold the key.', 'Free', 4],
     ] as (readonly [string, string, string, number])[],
     shotBlocks: 'Your blocks in ScreenLimit: today at a glance, bedtime and deep work, and ready-made templates.',
     shotStrict: 'Strict mode: a 15-minute wait before an app opens early.',
@@ -181,8 +179,8 @@ const en = {
     day: 'Day {n}',
     days: [
       ['Strict mode', 'Blocks that hold'],
-      ['Feed filter', 'Reels gone'],
-      ['Websites', 'Blocked too'],
+      ['Doomscroll limit', 'Your own limit'],
+      ['Time back', 'Week, month, since the start'],
       ['Every app', 'No limit of 3'],
       ['Blocks on a schedule', 'Bedtime, work, study'],
       ['Longer focus', 'Up to 4 hours'],
@@ -218,10 +216,7 @@ const en = {
     rows: [
       ['A pause before an app opens', 'y', 'y*', 'some'],
       ['A pause that grows each time you open the app', 'y', 'no', 'some'],
-      ['Choose gentle or strict', 'y', 'no', 'some'],
-      ['Think first for AI apps', 'y', 'no', 'no'],
-      ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
-      ['Block websites', 'y', 'no', 'y'],
+      ['Choose gentle or firm', 'y', 'no', 'some'],
       ['Time back against your own week before', 'y', 'no', 'some'],
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
       ['A timer per app, with the time it wins you back', 'y', 'some', 'some'],
@@ -237,7 +232,6 @@ const en = {
     freeItems: [
       'Doomscroll limit',
       'Pauses before 3 apps',
-      'Think first for every AI app',
       'A timer per app',
       '1 scheduled block',
       'Focus up to 30 minutes',
@@ -250,8 +244,6 @@ const en = {
       'Your own doomscroll limit, with dimming',
       'Every app, every block',
       'Strict mode',
-      'Feed filter',
-      'Websites and AI sites',
       'Your week as a shareable story, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
@@ -282,15 +274,15 @@ const en = {
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
-        'It only needs to know which app is opening, so it can step in. It never reads your messages or what you type. Feed filter and website blocking look only at which screen or address is open.',
+        'It only needs to know which app is opening, so it can step in, and for the Doomscroll limit how far you scroll. It never reads your messages, what you type or what is on your screen.',
       ],
       [
         'Does my data leave my phone?',
-        'No. There is no account and your usage stays on your phone. Payments go through Google Play. Only if you type in your email address yourself do we receive it.',
+        'Your screen time and your apps never leave your phone, and there is no account. Two things do go through a server: a purchase, through Google Play and RevenueCat, with an anonymous number; and your email address, only if you type it in yourself.',
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, Think first, app timers, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'Pauses, app timers, the Doomscroll limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -299,14 +291,6 @@ const en = {
       [
         'How do app timers work?',
         'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your timers set your goal: the time you win back each week.',
-      ],
-      [
-        'Can I switch Think first off?',
-        'Yes. Settings → Your apps → Think first. Switched off, AI apps open without a question.',
-      ],
-      [
-        'Do my friends have to pay?',
-        'No. A friend counts once they installed ScreenLimit from your link, set it up and used it on 3 days. 3 friends give you a month of Premium, 5 a year, 10 for life.',
       ],
       ['Who is it for?', 'Everyone aged 13 and over who wants a calmer relationship with their phone. It is not a medical app.'],
     ] as Pair[],
@@ -379,7 +363,7 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, verberg Reels en Shorts, en denk eerst zelf na voordat je AI iets vraagt. Binnenkort voor Android.',
+      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Geef elke app een timer, blokkeer apps op de uren die ertoe doen, en zie de tijd die je terugwint. Binnenkort voor Android.',
     ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
@@ -430,7 +414,7 @@ const nl: SiteText = {
     moments: [
       ['23:47, in bed', 'Nog één video wordt veertig minuten.'],
       ['Tijdens het studeren', 'Je wilde alleen even één bericht lezen.'],
-      ['De AI-reflex', 'Je vraagt het al voordat je zelf hebt nagedacht.'],
+      ['Op de bank', 'Je pakt hem zonder het te merken, keer op keer.'],
     ],
   },
   how: {
@@ -480,8 +464,6 @@ const nl: SiteText = {
       ['Focus', 'Schuif hoe lang je apps rusten, van 5 minuten tot 4 uur. Je kunt eerder stoppen.', 'Gratis tot 30 min', 2],
       ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon, kies apps per categorie en schuif de uren. Ze beginnen vanzelf.', '1 gratis', 3],
       ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg. Een echt noodgeval? Houd 3 tellen vast en hij gaat meteen open, 3 keer per week.', 'Premium', 4],
-      ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
-      ['Gok- en pornosites', 'Twee schakelaars, en ze blijven dicht in je browser. Zet ze weken vast; een vriend kan de sleutel bewaren.', 'Gratis', 4],
     ],
     shotBlocks: "Je schema's in ScreenLimit: vandaag in één oogopslag, Bedtijd en Diep werk, en kant-en-klare sjablonen.",
     shotStrict: 'Strikte modus: eerst 15 minuten wachten voordat een app eerder opengaat.',
@@ -525,8 +507,8 @@ const nl: SiteText = {
     day: 'Dag {n}',
     days: [
       ['Strikte modus', 'Houdt stand'],
-      ['Feed filter', 'Reels weg'],
-      ['Websites', 'Ook geblokkeerd'],
+      ['Doomscroll limit', 'Je eigen limiet'],
+      ['Tijd terug', 'Week, maand, sinds het begin'],
       ['Elke app', 'Geen limiet van 3'],
       ['Vaste blokken', 'Bed, werk, studie'],
       ['Langer focussen', 'Tot 4 uur'],
@@ -562,10 +544,7 @@ const nl: SiteText = {
     rows: [
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
       ['Een pauze die langer wordt elke keer dat je de app opent', 'y', 'no', 'some'],
-      ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
-      ['Think first bij AI-apps', 'y', 'no', 'no'],
-      ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
-      ['Websites blokkeren', 'y', 'no', 'y'],
+      ['Zelf kiezen: zacht of stevig', 'y', 'no', 'some'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
       ['Een timer per app, met de tijd die je terugwint', 'y', 'some', 'some'],
@@ -581,7 +560,6 @@ const nl: SiteText = {
     freeItems: [
       'Doomscroll limit',
       'Pauze vóór 3 apps',
-      'Think first bij elke AI-app',
       'Een timer per app',
       "1 schema",
       'Focus tot 30 minuten',
@@ -594,8 +572,6 @@ const nl: SiteText = {
       'Je eigen doomscroll limit, met dimmen',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
-      'Feed filter',
-      'Websites en AI-sites',
       'Je week als deelbare story, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
@@ -626,15 +602,15 @@ const nl: SiteText = {
       ],
       [
         'Waarom wil ScreenLimit zien welke app je opent? Leest het mijn berichten?',
-        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of welk adres open is.',
+        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien, en voor de Doomscroll limit hoe ver je scrolt. Het leest nooit je berichten, wat je typt of wat er op je scherm staat.',
       ],
       [
         'Verlaten mijn gegevens mijn telefoon?',
-        'Nee. Er is geen account en je gebruik blijft op je telefoon. Betalen gaat via Google Play. Alleen als je zelf je e-mailadres invult, krijgen wij dat.',
+        'Je schermtijd en je apps verlaten je telefoon nooit, en er is geen account. Twee dingen gaan wel via een server: een aankoop, via Google Play en RevenueCat, met een anoniem nummer; en je e-mailadres, alleen als je het zelf invult.',
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, Think first, app-timers, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, app-timers, de Doomscroll limit, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',
@@ -643,14 +619,6 @@ const nl: SiteText = {
       [
         'Hoe werken app-timers?',
         'Elke gekozen app krijgt zijn eigen minuten per dag, voorgesteld iets onder wat je nu gebruikt; je past ze altijd aan in Instellingen. Bij 80% krijg je één seintje, en is de tijd op, dan krijgt die app een langere pauze. Hij sluit je nooit buiten. Samen zetten je timers je doel: de tijd die je elke week terugwint.',
-      ],
-      [
-        'Kan ik Think first uitzetten?',
-        'Ja. Instellingen → Je apps → Think first. Staat hij uit, dan openen AI-apps zonder vraag.',
-      ],
-      [
-        'Moeten mijn vrienden betalen?',
-        'Nee. Een vriend telt mee zodra die ScreenLimit via jouw link installeerde, instelde en op 3 dagen gebruikte. 3 vrienden geven je een maand Premium, 5 een jaar, 10 levenslang.',
       ],
       ['Voor wie is het?', 'Voor iedereen vanaf 13 jaar die bewuster met zijn telefoon wil omgaan. Het is geen medische app.'],
     ],
