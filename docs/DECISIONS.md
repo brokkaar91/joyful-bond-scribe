@@ -5,6 +5,42 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-11 — v1: simpler, more honest, less confusing (no new features)
+
+Geoff: "de app eenvoudiger, eerlijker en minder verwarrend maken voor de eerste release. Er komen GEEN
+nieuwe functies bij." Shown first on the canvas (page "v1: eenvoudiger en eerlijker", V1–V8); Geoff: "Ik
+vind de onboarding goed. bouw het", and "die a.i think first uit de app te halen … misschien later als
+newest feature erbij."
+
+- **Off for v1, code kept:** Feed filter, Browser AI, Websites, the gambling/adult-site guard
+  (`SITE_GUARD_ENABLED`), The lab, invites (`INVITES_ENABLED`) and **Think first** (`FEATURES.ai`). Nothing
+  points to them any more: Today's tools, Settings, the Websites tab and Feed filter card on Blocks, the
+  paywall and Premium lists, the report and the story, the manual and the website. Without Think first,
+  AI apps get the ordinary pause (`withThinkFirst` in `src/data/apps.ts`). To bring one back: switch its
+  flag on, remove it from `off` in `src/data/manual.json` (a test checks the two agree), and put its
+  lines back in the website copy (`website/src/i18n/site.ts`) and the Play texts.
+- **7-day challenge:** days 2 and 3 are Doomscroll limit and Time back while Feed filter and Websites
+  are off (`challengeUnlocks` in `src/lib/challenge.ts`).
+- **One word per idea:** App timers (not "daily budget"/"daily limit"); the pause firmness is Gentle /
+  Balanced / **Firm** (not "Strict"); blocking is only Blocks (scheduled), Focus (now) and Strict mode
+  ("Deep Pause", "hard block", "Unbreakable" are gone from what people read; the code names stay).
+- **Years:** five age buttons on the years step (22–25 chosen), saved for the timers step and Settings.
+- **Privacy, honestly:** no more "no servers, ever" or "nothing has ever left this phone". What is true:
+  screen time and apps never leave the phone; a purchase (Google Play, RevenueCat) and an email address
+  you type in yourself do go through a server. The accessibility disclosure only names what this build does.
+- **Onboarding:** "three moves" removed, no Think first step, no firmness choice at the end (Balanced,
+  changeable in Settings → Modules), welcome button after about a second: 10 steps instead of 12. The
+  permissions (shield step) stay where they are, near the end: asking before people see the value
+  usually costs more drop-off, and "Not now" always works.
+- **Today:** one number (Time back this week) and one action (Start Focus, which opens the Focus sheet),
+  then the challenge, Up next and the tools (Doomscroll limit, App timers, Strict mode); the pact is a
+  quiet line at the bottom; the invite card is gone. The day in detail moved to the top of Insights
+  (`DayTiles`).
+- **Still to do:** the contact e-mail (`CONTACT_EMAIL`) is not set yet, so "Send feedback" stays hidden;
+  the website's app screenshots still show the old Today.
+
+---
+
 ## 2026-10-06 — A new onboarding: a story in four parts
 
 Geoff: "het moet echt een onboarding worden die gaat laten zien wat je aan de app hebt en je laat zien
