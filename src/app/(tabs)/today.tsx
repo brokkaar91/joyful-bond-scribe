@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import Animated, {
   Easing,
@@ -17,7 +17,6 @@ import {
   DurationSlider,
   GlassCard,
   Icon,
-  InviteTodayCard,
   LogoLockup,
   PrimaryButton,
   ProgressRing,
@@ -25,7 +24,7 @@ import {
   StrictShield,
   TAB_BAR_HEIGHT,
   PremiumDiamond,
-  TodayDashboard,
+  TimeBackHero,
   Toggle,
   useNeedsUsageAccess,
   type IconName,
@@ -39,7 +38,6 @@ import {
   insertDeepPauseSession,
   listDeepPauseSchedules,
   listHardBlockRules,
-  pausesByPackageToday,
   setDeepPauseScheduleEnabled,
 } from '@/db/repositories';
 import {
@@ -52,16 +50,15 @@ import {
   type DeepPauseSession,
 } from '@/lib/deepPause';
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
-import { formatClock, formatDuration } from '@/lib/format';
+import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { isChallengeOver } from '@/lib/challenge';
 import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
 import { timeBackFromTimers } from '@/lib/appTimers';
-import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
-import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
+import { wonBackSeries } from '@/lib/todayDashboard';
 import { sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -84,10 +81,6 @@ function focusLabel(min: number): string {
   return durationLabel(min);
 }
 
-/**
- * Today (v2). At a glance: is blocking working, how the day is going, one
- * button to focus now, what is coming up, and the tools.
- */
 /**
  * FC3 (Geoff, 2026-10-04): the shield with the apps a Focus closes around it,
  * so the card shows what it does before a word is read.
@@ -113,6 +106,12 @@ function ShieldWithApps({ apps }: { apps: { pkg: string; label: string }[] }) {
   );
 }
 
+/**
+ * Today (v1, docs/DECISIONS.md, 2026-10-11; canvas V1): one number at the top
+ * (time back this week) and one action (start Focus, which opens the Focus
+ * sheet), then the challenge, what is coming up, the tools, and the pact as a
+ * quiet line at the bottom. The day in detail lives on Insights (DayTiles).
+ */
 export default function Today() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -134,29 +133,23 @@ export default function Today() {
   const [strictOn, setStrictOn] = useState(false);
   const [siteCount, setSiteCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [focusSheet, setFocusSheet] = useState(false);
   /** Minutes won back over this week's complete days since install; null before the first. */
   const [wonBackWeek, setWonBackWeek] = useState<number | null>(null);
-  // K1a: where the time went, per period, and the week behind the tiles.
-  const [period, setPeriod] = useState<Period>('day');
+  /** The last seven days, for the line under Time back. */
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
-  const [monthDays, setMonthDays] = useState<DayUsage[]>([]);
-  const [pausesToday, setPausesToday] = useState<Awaited<ReturnType<typeof pausesByPackageToday>>>({ perPackage: {}, thoughtFirst: 0 });
-  const [meters, setMeters] = useState<Record<string, number> | null>(null);
 
   const load = useCallback(async () => {
-    const [list, sch, feed, rules, sites, byPackage, days] = await Promise.all([
+    const [list, sch, feed, rules, sites, days] = await Promise.all([
       activeDeepPauseSessions(),
       listDeepPauseSchedules(),
       getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
       getSetting<string[]>('blockedSites', []),
-      pausesByPackageToday(),
       systemUsage.week(),
     ]);
     setSiteCount(sites.length);
-    setPausesToday(byPackage);
     setWeekDays(days);
-    setMeters(PauseLoopNative.hasScrollMeter() ? await PauseLoopNative.getScrolledMeters(dayKey(new Date())) : null);
     setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
     setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
     setSchedules(sch);
@@ -208,12 +201,6 @@ export default function Today() {
     });
   }, [beforeDaily, chosen, settings.startedAt]);
 
-  // The month is read only when the user asks for it.
-  useEffect(() => {
-    if (period !== 'month' || monthDays.length > 0) return;
-    void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, current]) => setMonthDays([...past, current]));
-  }, [period, monthDays.length]);
-
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
   const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
@@ -241,6 +228,7 @@ export default function Today() {
     setSession(next);
     setFocusSession(next);
     setNow(new Date());
+    setFocusSheet(false);
   }
 
   async function endFocus() {
@@ -309,17 +297,6 @@ export default function Today() {
   });
 
   const labelOf = (pkg: string) => appName(pkg, usage.apps.find((a) => a.package === pkg)?.label, installedLabels[pkg]);
-  const where = whereItWent({
-    days: period === 'day' ? [usage.today] : period === 'week' ? (weekDays.length > 0 ? weekDays : [usage.today]) : monthDays.length > 0 ? monthDays : [usage.today],
-    trendDays: weekDays.length > 0 ? [...weekDays.slice(0, -1), usage.today] : [usage.today],
-    chosen,
-    usualPerApp: settings.baseline?.perAppDailyMinutes ?? {},
-    // Today counts only for the part of the day that has passed.
-    usualDays: (period === 'day' ? 0 : period === 'week' ? 6 : 29) + dayFraction(now),
-  });
-  const yesterday = weekDays.length >= 2 ? weekDays[weekDays.length - 2]! : null;
-  const opensYesterday = yesterday ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
-  const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
   const completeWeek = weekDays.slice(0, -1);
 
   const stats = [
@@ -369,6 +346,15 @@ export default function Today() {
       tone: 'glass',
       premium: 'websites',
       shown: FEATURES.websites || FEATURES.browserAi,
+    },
+    {
+      title: tr('App timers'),
+      detail: budget === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(budget) }),
+      on: budget > 0 && settings.isModuleOn('budget'),
+      icon: 'bars',
+      href: '/settings/budget',
+      tone: 'glass',
+      shown: FEATURES.budget,
     },
     {
       title: tr('Strict mode'),
@@ -481,30 +467,27 @@ export default function Today() {
     </GlassCard>
   );
 
-  const dashboard = (
-    <TodayDashboard
-      afterTimeBack={focusCard}
-      period={period}
-      onPeriod={setPeriod}
-      where={where}
-      label={labelOf}
-      pauses={pausesToday.perPackage}
-      insight={biggestWin(where.rows, labelOf)}
-      onSeeAll={() => router.push('/week')}
+  // Today's one action: start Focus. The button opens the Focus sheet (the
+  // shield, how long, and "Shield up"), so the length is still a choice.
+  const hero = (
+    <TimeBackHero
       minutesToday={Math.round(sumPackages(usage.today, chosen))}
       wonBackWeek={wonBackWeek}
       wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
       wonBackLine={summary.wonBack}
       wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
-      opens={summary.opens}
-      opensYesterday={opensYesterday}
-      letGo={summary.letGo}
-      pausesTotal={usage.pauseStats.total}
-      thoughtFirst={pausesToday.thoughtFirst}
-      meters={metersToday}
-      week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
-      things={summary.things}
-    />
+    >
+      {selected.length === 0 ? (
+        <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+      ) : (
+        <>
+          <PrimaryButton label={tr('Start Focus · {length}', { length: focusLabel(focusMin) })} onPress={() => setFocusSheet(true)} />
+          <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>
+            {trCount(selected.length, 'Your app stays closed. Tap to choose how long.', 'Your {n} apps stay closed. Tap to choose how long.')}
+          </Text>
+        </>
+      )}
+    </TimeBackHero>
   );
 
   return (
@@ -557,16 +540,11 @@ export default function Today() {
           ) : null}
         </View>
 
-        <PactCard />
-
-        {!running && !needsUsage ? dashboard : null}
-
-        {!running && !needsUsage ? null : focusCard}
+        {!running && !needsUsage ? hero : focusCard}
 
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
           <ChallengeTodayCard challenge={challenge} now={now} />
         ) : null}
-        <InviteTodayCard />
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>
@@ -700,7 +678,18 @@ export default function Today() {
             })}
           </View>
         </View>
+
+        {/* The pact, quiet and at the bottom (Geoff, 2026-10-09: "meer subtiel ergens onder"). */}
+        <PactCard subtle />
       </ScrollView>
+
+      <Modal visible={focusSheet && !running} transparent animationType="slide" onRequestClose={() => setFocusSheet(false)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} style={styles.scrim} onPress={() => setFocusSheet(false)} />
+        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: insets.bottom + space.lg }]}>
+          <View style={styles.handle} />
+          <ScrollView contentContainerStyle={{ paddingBottom: space.sm }}>{focusCard}</ScrollView>
+        </View>
+      </Modal>
     </ScreenBackground>
   );
 }
@@ -846,4 +835,7 @@ const styles = StyleSheet.create({
   },
   toolTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   badge: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10 },
+  scrim: { flex: 1, backgroundColor: 'rgba(3,5,10,0.6)' },
+  sheet: { maxHeight: '90%', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
+  handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.25)' },
 });

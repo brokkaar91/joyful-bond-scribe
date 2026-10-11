@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  DayTiles,
   DoomscrollCard,
   GlassButton,
   GlassCard,
@@ -136,6 +137,9 @@ export default function Week() {
           </View>
           <HelpButton spot="insights" />
         </View>
+
+        {/* Today in detail, moved here from Today (v1, docs/DECISIONS.md, 2026-10-11). */}
+        <DayTiles />
 
         <GlassCard style={styles.hero}>
           <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>

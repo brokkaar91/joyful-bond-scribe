@@ -1702,5 +1702,8 @@
  "Firm": "Stevig",
  "Days within your app timers": "Dagen binnen je app-timers",
  "No app timers set yet": "Nog geen app-timers ingesteld",
- "Your app timers may be a little tight. Try half an hour more and keep it.": "Je app-timers zijn misschien wat krap. Probeer een halfuur meer en houd dat vol."
+ "Your app timers may be a little tight. Try half an hour more and keep it.": "Je app-timers zijn misschien wat krap. Probeer een halfuur meer en houd dat vol.",
+ "Start Focus · {length}": "Start Focus · {length}",
+ "Your app stays closed. Tap to choose how long.": "Je app blijft dicht. Tik om te kiezen hoe lang.",
+ "Your {n} apps stay closed. Tap to choose how long.": "Je {n} apps blijven dicht. Tik om te kiezen hoe lang."
 }

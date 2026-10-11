@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
+import { FEATURES } from '@/config/features';
 import type { EverydayThing } from '@/lib/everyday';
 import { formatDecimal, formatDuration, weekdayLetter } from '@/lib/format';
 import { metersLabel } from '@/lib/doomscroll';
@@ -29,11 +30,6 @@ export type TodayDashboardProps = {
   insight: string | null;
   onSeeAll: () => void;
   minutesToday: number;
-  wonBackWeek: number | null;
-  wonBackSeries: number[];
-  wonBackLine: string | null;
-  /** The time back a week the app timers aim for (GM1), when set. */
-  wonBackGoal?: number | null;
   opens: number;
   opensYesterday: number | null;
   letGo: number;
@@ -43,12 +39,67 @@ export type TodayDashboardProps = {
   meters: number | null;
   week: WeekBar[];
   things: EverydayThing[];
-  /** Shown full width right under Time back: the Focus card on Today. */
-  afterTimeBack?: React.ReactNode;
+};
+
+export type TimeBackHeroProps = {
+  minutesToday: number;
+  wonBackWeek: number | null;
+  wonBackSeries: number[];
+  wonBackLine: string | null;
+  /** The time back a week the app timers aim for (GM1), when set. */
+  wonBackGoal?: number | null;
+  /** The one action under the number: start Focus. */
+  children?: React.ReactNode;
 };
 
 /**
- * Today as tiles (Geoff, 2026-09-29: design K1a). Time won back this week,
+ * The one number on Today (v1, docs/DECISIONS.md, 2026-10-11): time won back
+ * this week, or today's time while there is no "before" yet, with the one
+ * action under it.
+ */
+export function TimeBackHero(p: TimeBackHeroProps) {
+  const { c, t } = useTheme();
+  return (
+    <GlassCard style={[styles.tile, styles.hero, { borderColor: c.accentBorder, backgroundColor: 'rgba(52,211,153,0.08)' }]}>
+      {p.wonBackWeek !== null ? (
+        <>
+          <HeroLabel text={tr('Time back this week')} />
+          <View style={styles.heroRow}>
+            <Text style={[t.numeric, styles.heroNumber, { color: '#6EE7B7' }]}>{formatDuration(p.wonBackWeek)}</Text>
+            {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={MINT} width={120} height={44} fill /> : null}
+          </View>
+          {p.wonBackGoal ? (
+            <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: '#6EE7B7' }]}>
+              {tr('Goal: {goal} a week', { goal: formatDuration(p.wonBackGoal) })}
+            </Text>
+          ) : null}
+          {p.wonBackLine ? <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{p.wonBackLine}</Text> : null}
+        </>
+      ) : (
+        <>
+          <HeroLabel text={tr('Today in your apps')} />
+          <Text style={[t.numeric, styles.heroNumber, { color: c.textPrimary }]}>{formatDuration(p.minutesToday)}</Text>
+          <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>
+            {tr('Time back shows up here after your first full day.')}
+          </Text>
+        </>
+      )}
+      {p.children ? <View style={styles.heroAction}>{p.children}</View> : null}
+    </GlassCard>
+  );
+}
+
+function HeroLabel({ text }: { text: string }) {
+  const { c, t } = useTheme();
+  return (
+    <Text accessibilityRole="header" style={[t.label, { fontSize: 11, color: c.textSecondary }]}>
+      {text.toUpperCase()}
+    </Text>
+  );
+}
+
+/**
+ * The day as tiles (Geoff, 2026-09-29: design K1a; on Insights since v1):
  * where the time went — per app, against the user's own usual, for today, the
  * week or the month — and small tiles for opened, let go, thought first, the
  * scroll meter, the week and today's time in everyday things. Figures come
@@ -59,35 +110,6 @@ export default function TodayDashboard(p: TodayDashboardProps) {
 
   return (
     <View style={styles.grid}>
-      {/* Time back this week, or today's time while there is no "before" yet. */}
-      <Tile wide>
-        {p.wonBackWeek !== null ? (
-          <>
-            <Label text={tr('Time back this week')} />
-            <View style={styles.heroRow}>
-              <Text style={[t.numeric, styles.heroNumber, { color: '#6EE7B7' }]}>{formatDuration(p.wonBackWeek)}</Text>
-              {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={MINT} width={120} height={44} fill /> : null}
-            </View>
-            {p.wonBackGoal ? (
-              <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: '#6EE7B7' }]}>
-                {tr('Goal: {goal} a week', { goal: formatDuration(p.wonBackGoal) })}
-              </Text>
-            ) : null}
-            {p.wonBackLine ? <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{p.wonBackLine}</Text> : null}
-          </>
-        ) : (
-          <>
-            <Label text={tr('Today in your apps')} />
-            <Text style={[t.numeric, styles.heroNumber, { color: c.textPrimary }]}>{formatDuration(p.minutesToday)}</Text>
-            <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>
-              {tr('Time back shows up here after your first full day.')}
-            </Text>
-          </>
-        )}
-      </Tile>
-
-      {p.afterTimeBack ? <View style={styles.wide}>{p.afterTimeBack}</View> : null}
-
       {/* Where the time went. */}
       <Tile wide>
         <View style={styles.between}>
@@ -191,11 +213,13 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('pauses today')}</Text>
       </Tile>
 
-      <Tile>
-        <Label text={tr('Thought first')} />
-        <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.thoughtFirst}×`}</Text>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('before AI')}</Text>
-      </Tile>
+      {FEATURES.ai ? (
+        <Tile>
+          <Label text={tr('Thought first')} />
+          <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.thoughtFirst}×`}</Text>
+          <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('before AI')}</Text>
+        </Tile>
+      ) : null}
 
       <Tile>
         <Label text={tr('Scroll meter')} />
@@ -345,7 +369,9 @@ const styles = StyleSheet.create({
   wide: { width: '100%' },
   half: { flexGrow: 1, flexBasis: '45%' },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.sm },
-  heroNumber: { fontSize: 38, lineHeight: 42 },
+  heroNumber: { fontSize: 46, lineHeight: 50 },
+  hero: { borderRadius: 28, padding: space.lg },
+  heroAction: { gap: space.sm, marginTop: space.sm },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   stack: { flexDirection: 'row', gap: 2, borderRadius: 6, overflow: 'hidden' },

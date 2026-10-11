@@ -1590,18 +1590,18 @@
       "nl": "Het scherm Vandaag"
      },
      "intro": {
-      "en": "Today is your starting point: how your day is going, and your tools in one place.",
-      "nl": "Vandaag is je startpunt: hoe je dag gaat, en je hulpmiddelen op één plek."
+      "en": "Today is your starting point: one number, one button, and what’s coming up.",
+      "nl": "Vandaag is je startpunt: één getal, één knop, en wat er hierna komt."
      },
      "steps": [
       {
        "title": {
-        "en": "Your day at the top",
-        "nl": "Je dag bovenaan"
+        "en": "Time back at the top",
+        "nl": "Tijd terug bovenaan"
        },
        "text": {
-        "en": "A greeting and how you’re doing against your goal. No usage access yet? A link lets you allow it.",
-        "nl": "Een begroeting en hoe je ervoor staat ten opzichte van je doel. Nog geen toegang tot gebruik? Een link laat je die geven."
+        "en": "How much time you won back this week, against your week before ScreenLimit. Above it, how you’re doing against your goal. No usage access yet? A link lets you allow it.",
+        "nl": "Hoeveel tijd je deze week terugwon, vergeleken met je week voor ScreenLimit. Daarboven hoe je ervoor staat ten opzichte van je doel. Nog geen toegang tot gebruik? Een link laat je die geven."
        }
       },
       {
@@ -1610,8 +1610,8 @@
         "nl": "Focus"
        },
        "text": {
-        "en": "Shield up for the time you pick. See “Shield up with Focus”.",
-        "nl": "Schild omhoog voor de tijd die je kiest. Zie “Schild omhoog met Focus”."
+        "en": "Tap “Start Focus” and choose how long your apps stay closed. See “Shield up with Focus”.",
+        "nl": "Tik op “Start Focus” en kies hoe lang je apps dicht blijven. Zie “Schild omhoog met Focus”."
        }
       },
       {
@@ -1630,8 +1630,8 @@
         "nl": "Je hulpmiddelen"
        },
        "text": {
-        "en": "Doomscroll limit, Think first, Feed filter, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, Think first, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
+        "en": "Doomscroll limit, App timers and Strict mode, each with a switch or a status. Your pact sits quietly at the bottom.",
+        "nl": "Doomscroll limit, App-timers en Strikte modus, elk met een schakelaar of status. Je afspraak staat rustig onderaan."
        }
       }
      ],
@@ -1664,6 +1664,16 @@
       "nl": "Echte cijfers van je telefoon, vergeleken met je “voor”: je daggemiddelde in de 7 dagen voordat je begon."
      },
      "steps": [
+      {
+       "title": {
+        "en": "Your day in detail",
+        "nl": "Je dag in detail"
+       },
+       "text": {
+        "en": "At the top: where your time went today, this week or this month, per app, and how often you opened your apps, let go, and how far you scrolled.",
+        "nl": "Bovenaan: waar je tijd vandaag, deze week of deze maand heen ging, per app, en hoe vaak je je apps opende, losliet en hoe ver je scrolde."
+       }
+      },
       {
        "title": {
         "en": "Time back this week",

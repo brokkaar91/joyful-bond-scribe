@@ -17,7 +17,8 @@ export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibil
 export { default as NewsletterCard } from './NewsletterCard';
 export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
-export { default as TodayDashboard } from './TodayDashboard';
+export { default as TodayDashboard, TimeBackHero } from './TodayDashboard';
+export { default as DayTiles } from './DayTiles';
 export { default as AppTimers } from './AppTimers';
 export { default as PremiumDiamond } from './PremiumDiamond';
 export { DurationSlider, HourRangeSlider } from './DurationSlider';

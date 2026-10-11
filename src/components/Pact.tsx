@@ -206,7 +206,12 @@ function Dots({ days, onPick }: { days: PactWeekDay[]; onPick: (d: PactWeekDay) 
  * The pact on Today (PA3): the sentence, a dot per day, how many days held.
  * Without a pact, an invitation to make one.
  */
-export function PactCard() {
+/**
+ * The pact on Today. `subtle` (v1, Geoff 2026-10-09: "niet zo voorop … meer
+ * subtiel ergens onder") is one quiet line at the bottom of Today: the
+ * sentence and how many days held, tapping through to the pact itself.
+ */
+export function PactCard({ subtle = false }: { subtle?: boolean } = {}) {
   const { c, t } = useTheme();
   const pact = usePact((s) => s.pact);
   const loaded = usePact((s) => s.loaded);
@@ -226,6 +231,29 @@ export function PactCard() {
   );
 
   if (!loaded) return null;
+
+  if (subtle) {
+    const kept = days.filter((d) => d.signed && d.verdict?.state === 'kept').length;
+    const finished = days.filter((d) => d.signed && d.verdict && d.verdict.state !== 'open').length;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/settings/pact')}
+        style={({ pressed }) => [styles.quiet, { borderColor: c.hairline, opacity: pressed ? 0.85 : 1 }]}
+      >
+        <Icon name="pen" size={16} color={c.textMuted} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.caption, { color: c.textMuted }]}>{pact ? tr('My pact') : tr('Make a pact with yourself')}</Text>
+          <Text numberOfLines={2} style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+            {pact
+              ? `${pactSentence(pact, labels)}${finished > 0 ? ` · ${trCount(finished, '{kept} of {n} day kept.', '{kept} of {n} days kept.', { kept })}` : ''}`
+              : tr('One sentence in your own words. ScreenLimit holds you to it.')}
+          </Text>
+        </View>
+        <Icon name="chev" size={14} color={c.textMuted} />
+      </Pressable>
+    );
+  }
 
   if (!pact) {
     return (
@@ -368,6 +396,7 @@ const styles = StyleSheet.create({
   dotCol: { alignItems: 'center', gap: 4, minWidth: 36, minHeight: MIN_TOUCH },
   dot: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   invite: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 20, borderWidth: 1 },
+  quiet: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed' },
   dayRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: MIN_TOUCH },
   mark: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });
