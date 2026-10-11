@@ -17,7 +17,7 @@ import {
   useNeedsAccessibility,
   HelpButton,
 } from '@/components';
-import { SITE_GUARD_ENABLED } from '@/config/features';
+import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
@@ -42,6 +42,9 @@ import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 
 type Tab = 'schedules' | 'apps' | 'websites';
+
+/** The Websites tab only when this build has something on it (v1: off). */
+const WEBSITES_TAB = FEATURES.websites || FEATURES.browserAi || SITE_GUARD_ENABLED;
 
 /** Monday first; values are Date#getDay(). */
 const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
@@ -73,7 +76,7 @@ export default function Blocks() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>('schedules');
   useEffect(() => {
-    if (params.tab === 'apps' || params.tab === 'websites' || params.tab === 'schedules') setTab(params.tab);
+    if (params.tab === 'apps' || (params.tab === 'websites' && WEBSITES_TAB) || params.tab === 'schedules') setTab(params.tab);
   }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const entitled = usePremium((s) => s.entitled);
@@ -135,7 +138,7 @@ export default function Blocks() {
           options={[
             { value: 'schedules', label: tr('Schedules') },
             { value: 'apps', label: tr('Apps') },
-            { value: 'websites', label: tr('Websites') },
+            ...(WEBSITES_TAB ? [{ value: 'websites' as Tab, label: tr('Websites') }] : []),
           ]}
         />
       </View>
@@ -336,20 +339,22 @@ export default function Blocks() {
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
               <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
-              <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
-                </View>
-                <Icon name="chev" size={18} color={c.textSecondary} />
-              </GlassCard>
-            </Pressable>
+            {FEATURES.feed ? (
+              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
+                <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                  <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
+                  </View>
+                  <Icon name="chev" size={18} color={c.textSecondary} />
+                </GlassCard>
+              </Pressable>
+            ) : null}
           </>
         ) : null}
 
-        {tab === 'websites' ? <WebsitesPanel /> : null}
+        {tab === 'websites' && WEBSITES_TAB ? <WebsitesPanel /> : null}
       </ScrollView>
     </ScreenBackground>
   );

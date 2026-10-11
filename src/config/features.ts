@@ -29,16 +29,19 @@ export type ModuleKey =
 export const FEATURES: Record<ModuleKey, boolean> = {
   scroll: true,
   doomscroll: true,
-  ai: true,
+  // Off for v1 (docs/DECISIONS.md, 2026-10-11): simpler and less confusing for
+  // the first release. The code stays, so each can come back as a new feature.
+  // Without Think first, AI apps get the ordinary pause (src/data/apps.ts).
+  ai: false,
   budget: true,
   nudges: true,
   facts: true,
-  lab: true,
-  feed: true,
+  lab: false,
+  feed: false,
   deep: true,
   hard: true,
-  browserAi: true,
-  websites: true,
+  browserAi: false,
+  websites: false,
   // Off until accounts and invites exist (phase 4): a switch that does nothing
   // is a dead end. The screen stays in the code for then.
   circle: false,
@@ -162,7 +165,7 @@ export const NEWSLETTER_ENABLED = true;
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).
  * Free; the user's own switches decide, this only lets a build ship without it.
  */
-export const SITE_GUARD_ENABLED = true;
+export const SITE_GUARD_ENABLED = false; // off for v1 (docs/DECISIONS.md, 2026-10-11)
 
 /**
  * The moving pictures of the pause and block screens (docs/DECISIONS.md,

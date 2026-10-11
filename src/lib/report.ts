@@ -39,6 +39,8 @@ export type WeeklyReportInput = {
   age: number;
   /** Minutes a day in the user's very first week, the baseline for "time back". */
   firstWeekDailyAverage: number;
+  /** Modules this build ships without (src/config/features.ts): their sections are left out. Default: all in. */
+  include?: { ai?: boolean; lab?: boolean };
 };
 
 export type ReportSection = {
@@ -92,9 +94,9 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
     pausesSection(input),
     timeBackSection(input, average, daysWithData),
     needsSection(input),
-    aiSection(input),
+    ...(input.include?.ai === false ? [] : [aiSection(input)]),
     budgetSection(input),
-    labSection(input),
+    ...(input.include?.lab === false ? [] : [labSection(input)]),
   ];
 
   return {
@@ -284,6 +286,7 @@ function suggestionFor(input: WeeklyReportInput): string {
     const over = input.dailyMinutes.filter((m) => m > input.budgetMin).length;
     if (over >= 3) return tr('Your budget may be a little tight. Try half an hour more and keep it.');
   }
+  if (input.include?.lab === false) return tr('Keep going. Every week shows a little more of what works for you.');
   return tr('Keep going. One more week gives the lab enough to pick your best pause.');
 }
 

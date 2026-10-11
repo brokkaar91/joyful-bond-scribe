@@ -15,6 +15,7 @@ import {
   useNeedsUsageAccess,
   HelpButton,
 } from '@/components';
+import { FEATURES } from '@/config/features';
 import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
 import { lastDays, startOfWeek } from '@/lib/day';
@@ -225,13 +226,15 @@ export default function Week() {
               {resist.total === 0 ? tr('No block screens yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
-          <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
-            <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
-            <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
-            <Text style={[t.caption, { color: c.violetText }]}>
-              {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
-            </Text>
-          </GlassCard>
+          {FEATURES.ai ? (
+            <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
+              <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
+              <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
+              <Text style={[t.caption, { color: c.violetText }]}>
+                {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
+              </Text>
+            </GlassCard>
+          ) : null}
         </View>
 
         <GlassCard style={styles.card}>

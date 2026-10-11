@@ -56,6 +56,28 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     ],
     href: '/blocks?tab=websites',
   },
+  doomscroll: {
+    icon: 'wave',
+    title: () => tr('Doomscroll limit'),
+    short: () => tr('A pause mid-scroll'),
+    steps: () => [
+      tr('After a long scroll in one of your apps, a pause opens right there.'),
+      tr('Late in the evening it comes sooner.'),
+      tr('Stop, or take 5 more minutes. It never blocks.'),
+    ],
+    href: '/settings/doomscroll',
+  },
+  timeBack: {
+    icon: 'bars',
+    title: () => tr('Time back'),
+    short: () => tr('Week, month, since the start'),
+    steps: () => [
+      tr('Your chosen apps, compared with the week before you started.'),
+      tr('Switch between this week, this month and since the start.'),
+      tr('Measured on this phone, never estimated.'),
+    ],
+    href: '/settings/time-back',
+  },
   apps: {
     icon: 'shield',
     title: () => tr('Every app'),

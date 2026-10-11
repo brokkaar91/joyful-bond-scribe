@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FEATURES } from '@/config/features';
 import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
 import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { timeBackFromTimers } from '@/lib/appTimers';
@@ -22,8 +23,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
   { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
-  { icon: 'filter', get text() { return tr('Feed filter: keep the app, lose the feed'); } },
-  { icon: 'globe', get text() { return tr('Block websites, and Think first on AI sites'); } },
+  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, get text() { return tr('Feed filter: keep the app, lose the feed'); } }] : []),
+  ...(FEATURES.websites ? [{ icon: 'globe' as IconName, get text() { return tr('Block websites, and Think first on AI sites'); } }] : []),
+  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, get text() { return tr('Doomscroll limit: a pause in the middle of a long scroll'); } }] : []),
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 

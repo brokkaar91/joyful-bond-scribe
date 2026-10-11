@@ -17,7 +17,7 @@ export const BILLING_ENABLED = true;
  * and on the website REFERRAL_SECRET and REVENUECAT_SECRET; without those the
  * server answers "off" and the app shows no invite screen.
  */
-export const INVITES_ENABLED = BILLING_ENABLED;
+export const INVITES_ENABLED = false; // off for v1 (docs/DECISIONS.md, 2026-10-11); was BILLING_ENABLED
 
 /** Public RevenueCat SDK key for Android, set in EAS as an environment variable. */
 export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';

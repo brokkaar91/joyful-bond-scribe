@@ -494,7 +494,6 @@
  "Test version": "Testversie",
  "Premium is unlocked for testing. Nothing is charged.": "Premium is ontgrendeld om te testen. Er wordt niets afgeschreven.",
  "Free": "Gratis",
- "Pauses, Think first, the daily limit, {apps} apps and {blocks} block. Free for good.": "Pauzes, Think first, de daglimiet, {apps} apps en {blocks} blok. Voor altijd gratis.",
  "Paid once. Nothing renews.": "Eenmalig betaald. Er wordt niets verlengd.",
  "Free trial": "Gratis proef",
  "Free until {date}. After that Premium continues and Google Play charges you.": "Gratis tot {date}. Daarna loopt Premium door en rekent Google Play af.",
@@ -1699,5 +1698,17 @@
  "{feature}: free {free}, Premium {premium}": "{feature}: gratis {free}, Premium {premium}",
  "no": "nee",
  "No timer for {app}: take it off": "Geen timer voor {app}: haal hem eraf",
- "Each timer is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.": "Elke timer zit net onder wat je nu gebruikt. Tik op − of + om hem te wijzigen, of op ✕ voor een app waar je geen limiet op wilt."
+ "Each timer is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.": "Elke timer zit net onder wat je nu gebruikt. Tik op − of + om hem te wijzigen, of op ✕ voor een app waar je geen limiet op wilt.",
+ "Doomscroll limit: a pause in the middle of a long scroll": "Doomscroll limit: een pauze midden in een lange scroll",
+ "Tick the apps that get a pause.": "Vink de apps aan die een pauze krijgen.",
+ "Pauses, app timers, {apps} apps and {blocks} block. Free for good.": "Pauzes, app-timers, {apps} apps en {blocks} blok. Voor altijd gratis.",
+ "A pause mid-scroll": "Een pauze midden in de scroll",
+ "After a long scroll in one of your apps, a pause opens right there.": "Na een lange scroll in een van je apps verschijnt daar meteen een pauze.",
+ "Late in the evening it comes sooner.": "Laat op de avond komt hij eerder.",
+ "Stop, or take 5 more minutes. It never blocks.": "Stop, of neem nog 5 minuten. Hij blokkeert nooit.",
+ "Your chosen apps, compared with the week before you started.": "Je gekozen apps, vergeleken met de week voordat je begon.",
+ "Switch between this week, this month and since the start.": "Wissel tussen deze week, deze maand en sinds het begin.",
+ "Measured on this phone, never estimated.": "Gemeten op deze telefoon, nooit geschat.",
+ "Doomscroll limit: a pause mid-scroll": "Doomscroll limit: een pauze midden in de scroll",
+ "Keep going. Every week shows a little more of what works for you.": "Ga zo door. Elke week laat iets meer zien van wat voor jou werkt."
 }

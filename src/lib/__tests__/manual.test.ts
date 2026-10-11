@@ -16,6 +16,8 @@ import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, EMERGENCY_OPEN_MIN, EMERGENCY_PER_W
 import { FREE_LIMITS } from '../premium';
 import { INVITE_ACTIVE_DAYS } from '../invites';
 import { AFTER_CHOICES, DEFAULT_DOOMSCROLL, NIGHT_AFTER_CHOICES } from '../doomscroll';
+import { FEATURES, SITE_GUARD_ENABLED } from '../../config/features';
+import { INVITES_ENABLED } from '../../config/billing';
 
 const SRC = path.join(__dirname, '..', '..');
 const APP = path.join(SRC, 'app');
@@ -42,6 +44,12 @@ function texts(): { where: string; en: string; nl: string }[] {
   return out;
 }
 
+/** "chapter/article" for every article of a module this build ships without. */
+function offArticles(): string[] {
+  const off = (item: object) => 'module' in item && raw.off.includes(item.module as string);
+  return raw.chapters.flatMap((c) => c.articles.filter((a) => off(c) || off(a)).map((a) => `${c.id}/${a.id}`));
+}
+
 /** Does an app route like "/blocks?tab=websites" have a screen file? */
 function routeExists(route: string): boolean {
   const clean = route.split('?')[0]!.replace(/^\//, '');
@@ -62,6 +70,15 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe('the manual', () => {
+  it('leaves out exactly the modules this build ships without', () => {
+    const on: Record<string, boolean> = { ...FEATURES, siteGuard: SITE_GUARD_ENABLED, invites: INVITES_ENABLED };
+    const tagged = new Set(raw.chapters.flatMap((c) => [('module' in c ? c.module : undefined), ...c.articles.map((a) => ('module' in a ? a.module : undefined))]).filter((m): m is string => !!m));
+    for (const m of tagged) expect(m in on).toBe(true);
+    expect([...tagged].filter((m) => !on[m]).sort()).toEqual([...raw.off].sort());
+    const shown = manualArticles('en').map((a) => a.key);
+    for (const key of offArticles()) expect(shown).not.toContain(key);
+  });
+
   it('has every text in English and Dutch, without leftover placeholders', () => {
     const bad = texts().filter((t) => !t.en?.trim() || !t.nl?.trim() || /[{}]/.test(t.en + t.nl));
     expect(bad.map((t) => t.where)).toEqual([]);
@@ -96,16 +113,19 @@ describe('the manual', () => {
       for (const m of src.matchAll(/\b(?:help|spot)="(\w+)"/g)) used.add(m[1]!);
     }
     expect(used.size).toBeGreaterThan(10);
+    const offSpots = new Set(Object.entries(raw.spots).filter(([, key]) => offArticles().includes(key)).map(([spot]) => spot));
     for (const spot of used) {
+      // A screen of a module that is off is never reached, so neither is its (?).
+      if (offSpots.has(spot)) continue;
       expect(spotArticle(spot as HelpSpot, 'en')).not.toBeNull();
       expect(spotArticle(spot as HelpSpot, 'nl')).not.toBeNull();
     }
-    for (const key of Object.values(raw.spots)) expect(manualArticle(key, 'en')).not.toBeNull();
+    for (const key of Object.values(raw.spots)) if (!offArticles().includes(key)) expect(manualArticle(key, 'en')).not.toBeNull();
   });
 
   it('runs as one tutorial from the first article to the last', () => {
     const all = manualArticles('en');
-    expect(all.length).toBeGreaterThan(30);
+    expect(all.length).toBeGreaterThan(20);
     expect(neighbours(all[0]!.key, 'en').prev).toBeNull();
     expect(neighbours(all[0]!.key, 'en').next?.key).toBe(all[1]!.key);
     expect(neighbours(all[all.length - 1]!.key, 'en').next).toBeNull();
@@ -113,15 +133,15 @@ describe('the manual', () => {
   });
 
   it('gives the article in the language asked for', () => {
-    expect(manualArticle('websites/key', 'en')?.title).toBe('A friend holds your key');
-    expect(manualArticle('websites/key', 'nl')?.title).toBe('Een vriend bewaart je sleutel');
+    expect(manualArticle('help/battery', 'en')?.title).toBe('Pauses stop after a while');
+    expect(manualArticle('help/battery', 'nl')?.title).toBe('Pauzes stoppen na een tijdje');
   });
 });
 
 describe('searching the manual', () => {
   it('finds by title first, in either language', () => {
     expect(searchManual('samsung', 'en')[0]?.key).toBe('help/battery');
-    expect(searchManual('sleutel', 'nl')[0]?.key).toBe('websites/key');
+    expect(searchManual('blokkade', 'nl')[0]?.key).toBe('help/unexpected');
     expect(searchManual('strict mode', 'en')[0]?.key).toBe('blocks/strict');
   });
 
@@ -129,7 +149,7 @@ describe('searching the manual', () => {
     expect(searchManual('', 'en')).toEqual([]);
     expect(searchManual('   ', 'en')).toEqual([]);
     expect(searchManual('zzzz samsung', 'en')).toEqual([]);
-    expect(searchManual('CASINOS', 'en').map((a) => a.key)).toContain('websites/guard');
+    expect(searchManual('DOOMSCROLL', 'en').map((a) => a.key)).toContain('doomscroll/how');
     expect(searchManual('doesnt', 'en').map((a) => a.key)).toContain('help/nopause');
     expect(normalise('Café “Don’t”')).toBe('cafe  dont ');
   });

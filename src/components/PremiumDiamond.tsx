@@ -7,6 +7,7 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import { diamondState } from '@/lib/challenge';
 import { usePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 import { PrimaryButton, TextButton } from './Buttons';
@@ -19,8 +20,9 @@ const GOLD = ['#FEF3C7', '#FBBF24', '#F59E0B'] as const;
 const POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('Every app, and as many blocks as you need') },
   { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
-  { icon: 'filter', text: () => tr('Feed filter: keep the app, lose the feed') },
-  { icon: 'globe', text: () => tr('Block websites, and Think first on AI sites') },
+  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, text: () => tr('Feed filter: keep the app, lose the feed') }] : []),
+  ...(FEATURES.websites ? [{ icon: 'globe' as IconName, text: () => tr('Block websites, and Think first on AI sites') }] : []),
+  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, text: () => tr('Doomscroll limit: a pause in the middle of a long scroll') }] : []),
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
 ];
 

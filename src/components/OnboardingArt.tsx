@@ -15,6 +15,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 import { FREE_LIMITS } from '@/lib/premium';
 import { useTheme } from '@/theme';
@@ -530,8 +531,9 @@ export function FreeVsPremium({ play }: { play: boolean }) {
     [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
     [tr('Your pact'), yes, yes],
     [tr('Strict mode: no way around it'), '–', yes],
-    [tr('Feed filter: keep the app, lose the feed'), '–', yes],
-    [tr('Websites, and Think first on AI sites'), '–', yes],
+    ...(FEATURES.feed ? [[tr('Feed filter: keep the app, lose the feed'), '–', yes] as [string, string, string]] : []),
+    ...(FEATURES.websites ? [[tr('Websites, and Think first on AI sites'), '–', yes] as [string, string, string]] : []),
+    ...(FEATURES.doomscroll ? [[tr('Doomscroll limit: a pause mid-scroll'), '–', yes] as [string, string, string]] : []),
     [tr('Your full weekly report'), '–', yes],
   ];
   return (

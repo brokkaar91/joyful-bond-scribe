@@ -13,6 +13,7 @@ import {
   NewsletterCard,
   useNeedsUsageAccess,
 } from '@/components';
+import { FEATURES } from '@/config/features';
 import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
 import {
@@ -222,9 +223,10 @@ async function buildFromDatabase(
       thoughtFirst: ai?.thoughtFirst ?? 0,
       solvedAlone: ai?.solved ?? 0,
     },
-    labArms: await loadLabArms(),
+    labArms: FEATURES.lab ? await loadLabArms() : [],
     age,
     firstWeekDailyAverage,
+    include: { ai: FEATURES.ai, lab: FEATURES.lab },
   });
 }
 

@@ -335,6 +335,8 @@ export default function Today() {
     href: string;
     tone: 'accent' | 'violet' | 'glass';
     premium?: PremiumFeature;
+    /** False when this build ships without it (src/config/features.ts). */
+    shown?: boolean;
   }[] = [
     {
       title: tr('Feed filter'),
@@ -347,6 +349,7 @@ export default function Today() {
       href: '/settings/feed-filter',
       tone: 'accent',
       premium: 'feed',
+      shown: FEATURES.feed,
     },
     {
       title: tr('Think first'),
@@ -355,6 +358,7 @@ export default function Today() {
       icon: 'bulb',
       href: '/settings/apps',
       tone: 'violet',
+      shown: FEATURES.ai,
     },
     {
       title: tr('Websites'),
@@ -364,6 +368,7 @@ export default function Today() {
       href: '/blocks?tab=websites',
       tone: 'glass',
       premium: 'websites',
+      shown: FEATURES.websites || FEATURES.browserAi,
     },
     {
       title: tr('Strict mode'),
@@ -649,7 +654,7 @@ export default function Today() {
             </Pressable>
           ) : null}
           <View style={styles.grid}>
-            {tools.map((raw) => {
+            {tools.filter((x) => x.shown !== false).map((raw) => {
               const locked = !!raw.premium && !entitled;
               const tool = raw;
               const on = !locked && tool.on;

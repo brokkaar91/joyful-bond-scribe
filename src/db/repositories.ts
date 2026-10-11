@@ -6,6 +6,7 @@ import type { HardBlockFirmness, HardBlockRule, HardBlockRuleVersion, HardBlockT
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
+import { withThinkFirst } from '@/data/apps';
 import { getDb } from './index';
 import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
 
@@ -29,7 +30,7 @@ export async function listApps(): Promise<AppRow[]> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps ORDER BY label');
-  return rows.map((r) => ({ ...r, selected: r.selected === 1 }));
+  return rows.map((r) => ({ ...r, category: withThinkFirst(r.category), selected: r.selected === 1 }));
 }
 
 export async function selectedApps(): Promise<AppRow[]> {

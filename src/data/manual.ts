@@ -20,9 +20,16 @@ type StoredArticle = {
   tips: Text[];
   premium?: boolean;
   try?: { label: Text; route: string };
+  /** The module it explains; left out while that module is in `off`. */
+  module?: string;
 };
-type StoredChapter = { id: string; icon: string; title: Text; sub: Text; articles: StoredArticle[] };
-type StoredManual = { chapters: StoredChapter[]; spots: Record<string, string> };
+type StoredChapter = { id: string; icon: string; title: Text; sub: Text; articles: StoredArticle[]; module?: string };
+/**
+ * `off` lists the modules this release ships without (src/config/features.ts;
+ * a test keeps the two in step). Their chapters and articles are not shown, in
+ * the app or on the website (website/scripts/sync-data.mjs).
+ */
+type StoredManual = { off: string[]; chapters: StoredChapter[]; spots: Record<string, string> };
 
 export type ManualStep = { title: string; text: string };
 export type ManualArticle = {
@@ -39,7 +46,15 @@ export type ManualArticle = {
 };
 export type ManualChapter = { id: string; n: number; icon: IconName; title: string; sub: string; articles: ManualArticle[] };
 
-const MANUAL = raw as StoredManual;
+const STORED = raw as StoredManual;
+const shipped = (item: { module?: string }) => !item.module || !STORED.off.includes(item.module);
+const MANUAL: StoredManual = {
+  ...STORED,
+  chapters: STORED.chapters
+    .filter(shipped)
+    .map((c) => ({ ...c, articles: c.articles.filter(shipped) }))
+    .filter((c) => c.articles.length > 0),
+};
 
 /** Every screen that has a (?) button. */
 export type HelpSpot =

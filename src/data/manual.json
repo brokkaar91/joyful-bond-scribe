@@ -1,4 +1,11 @@
 {
+ "off": [
+  "ai",
+  "feed",
+  "websites",
+  "siteGuard",
+  "invites"
+ ],
  "chapters": [
   {
    "id": "start",
@@ -941,6 +948,7 @@
     },
     {
      "id": "feed",
+     "module": "feed",
      "title": {
       "en": "Feed filter: keep the app, lose the feed",
       "nl": "Feed filter: houd de app, verlies de feed"
@@ -1150,6 +1158,7 @@
   },
   {
    "id": "think",
+   "module": "ai",
    "icon": "bulb",
    "title": {
     "en": "Think first",
@@ -1298,6 +1307,7 @@
    "articles": [
     {
      "id": "list",
+     "module": "websites",
      "title": {
       "en": "Block a website",
       "nl": "Blokkeer een website"
@@ -1359,6 +1369,7 @@
     },
     {
      "id": "guard",
+     "module": "siteGuard",
      "title": {
       "en": "Gambling and adult sites",
       "nl": "Gok- en pornosites"
@@ -1425,6 +1436,7 @@
     },
     {
      "id": "lock",
+     "module": "siteGuard",
      "title": {
       "en": "Lock it in",
       "nl": "Zet het vast"
@@ -1481,6 +1493,7 @@
     },
     {
      "id": "key",
+     "module": "siteGuard",
      "title": {
       "en": "A friend holds your key",
       "nl": "Een vriend bewaart je sleutel"
@@ -1967,6 +1980,7 @@
     },
     {
      "id": "invite",
+     "module": "invites",
      "title": {
       "en": "Invite friends",
       "nl": "Vrienden uitnodigen"
