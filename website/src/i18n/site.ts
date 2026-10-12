@@ -158,7 +158,7 @@ const en = {
     eyebrow: 'Honest numbers',
     title: 'See the time you really win back.',
     lead: 'Measured by Android itself, never guessed, and told in everyday things you can feel: a whole film, a 6 km walk. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
-    shot: 'Today in ScreenLimit: time back this week, and where your time went per app.',
+    shot: 'Today in ScreenLimit: time back this week, and one button to start Focus.',
   },
   week: {
     eyebrow: 'Your week · Premium',
@@ -486,7 +486,7 @@ const nl: SiteText = {
     eyebrow: 'Eerlijke cijfers',
     title: 'Kijk hoeveel tijd je echt terugwint.',
     lead: 'Gemeten door Android zelf, nooit geschat, en vertaald naar gewone dingen die je voelt: een hele film, een wandeling van 6 km. Per app, voor vandaag, de week of de maand, vergeleken met je gewone gebruik vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
-    shot: 'Vandaag in ScreenLimit: tijd terug deze week, en waar je tijd heen ging per app.',
+    shot: 'Vandaag in ScreenLimit: tijd terug deze week, en één knop om Focus te starten.',
   },
   week: {
     eyebrow: 'Jouw week · Premium',
