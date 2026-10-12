@@ -23,6 +23,10 @@ export async function upsertApp(app: AppRow): Promise<void> {
   );
 }
 
+/**
+ * Every read of an app goes through withThinkFirst: an app saved as an AI app
+ * while Think first shipped is paused like any other app while it does not.
+ */
 export async function listApps(): Promise<AppRow[]> {
   const rows = await getDb().getAllAsync<{
     package: string;
@@ -44,7 +48,7 @@ export async function getApp(packageName: string): Promise<AppRow | null> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps WHERE package = ?', [packageName]);
-  return r ? { ...r, selected: r.selected === 1 } : null;
+  return r ? { ...r, category: withThinkFirst(r.category), selected: r.selected === 1 } : null;
 }
 
 /* ---------------------------------------------------------- usage events */

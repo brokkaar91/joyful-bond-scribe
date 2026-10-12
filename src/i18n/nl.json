@@ -1405,7 +1405,6 @@
  "Search the manual": "Zoek in de handleiding",
  "Nothing found for “{query}”. Try another word, or browse the chapters.": "Niets gevonden voor “{query}”. Probeer een ander woord, of blader door de hoofdstukken.",
  "The full tutorial": "De volledige tutorial",
- "From setting up to locking a site: every article in order, with “Next” at the bottom.": "Van instellen tot een site vastzetten: elk artikel op volgorde, met “Volgende” onderaan.",
  "Start the tutorial": "Start de tutorial",
  "Chapter {n}: {title}. {sub}": "Hoofdstuk {n}: {title}. {sub}",
  "{n} article": "{n} artikel",
@@ -1705,5 +1704,7 @@
  "Your app timers may be a little tight. Try half an hour more and keep it.": "Je app-timers zijn misschien wat krap. Probeer een halfuur meer en houd dat vol.",
  "Start Focus · {length}": "Start Focus · {length}",
  "Your app stays closed. Tap to choose how long.": "Je app blijft dicht. Tik om te kiezen hoe lang.",
- "Your {n} apps stay closed. Tap to choose how long.": "Je {n} apps blijven dicht. Tik om te kiezen hoe lang."
+ "Your {n} apps stay closed. Tap to choose how long.": "Je {n} apps blijven dicht. Tik om te kiezen hoe lang.",
+ "Pauses on your chosen apps, every time you open one": "Pauzes op je gekozen apps, elke keer dat je er een opent",
+ "From setting up to Strict mode: every article in order, with “Next” at the bottom.": "Van instellen tot de strikte modus: elk artikel op volgorde, met “Volgende” onderaan."
 }

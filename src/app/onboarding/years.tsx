@@ -43,7 +43,7 @@ export default function YearsStep() {
         <Text nativeID="age-label" style={[t.label, { color: c.textMuted }]}>{tr('How old are you?')}</Text>
         <View style={styles.pills} accessibilityLabelledBy="age-label">
           {AGE_RANGES.map((r) => (
-            <SelectPill key={r.label} label={r.label} selected={age === r.age} onPress={() => void setAge(r.age)} />
+            <SelectPill key={r.label} label={r.label} selected={age === r.age} onPress={() => void setAge(r.age)} style={styles.pill} />
           ))}
         </View>
       </View>
@@ -62,5 +62,7 @@ export default function YearsStep() {
 const styles = StyleSheet.create({
   ends: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -space.sm },
   ages: { gap: space.sm },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  // One row of five, as on the canvas (V3).
+  pills: { flexDirection: 'row', gap: 6 },
+  pill: { flex: 1, paddingHorizontal: 0, minWidth: 0 },
 });

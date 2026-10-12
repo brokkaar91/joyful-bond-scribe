@@ -84,7 +84,7 @@ export default function HelpIndex() {
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[t.heading, { color: c.textPrimary }]}>{tr('The full tutorial')}</Text>
                 <Text style={[t.caption, { color: c.textSecondary }]}>
-                  {tr('From setting up to locking a site: every article in order, with “Next” at the bottom.')}
+                  {tr('From setting up to Strict mode: every article in order, with “Next” at the bottom.')}
                 </Text>
               </View>
             </View>
