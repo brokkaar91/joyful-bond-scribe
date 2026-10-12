@@ -36,3 +36,4 @@ export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './M
 export { PauseBackdrop, PauseSceneView } from './PauseScenes';
 export { DoorsShield, FeedBrake, KeyToFriend, LiftAway, PlusOne, SparkToBulb, UnlockShield } from './BlockIntros';
 export { AppOrbit, BreathShield, CountUpText, FreeVsPremium, HiddenWeek, SettingsHint, ShieldHold, ShieldSegments, TrialLine, YearsGrid } from './OnboardingArt';
+export { BADGE_META, DetoxField, DetoxShareCard, DotView, LeagueTodayCard, MemberRow, WeekDots, detoxErrorText, dotLabel, phaseLabel, shareCard } from './Detox';
