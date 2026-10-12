@@ -12,7 +12,7 @@ Dit is de gedeelde kennis voor álle agents in dit project. Lees dit altijd eers
   - **Strict mode**: een harde lockout. De geblokkeerde app gaat echt dicht tot de tijd om is. Eerlijk blijven: er is een noodknop ("Emergency? Open it now", 3× per 7 dagen, 10 minuten). Schrijf dus nooit "impossible to bypass" of "unbreakable".
   - **Doomscroll limit**: remt eindeloos scrollen in feeds af.
   - **Blocks** (op een schema) en **Focus** (nu meteen): apps blokkeren voor een vaste tijd.
-  - **Feed filter**: Geoff noemt hem, maar hij staat in de eerste release (v1) nog uit. Noem hem pas als hier "beschikbaar" staat.
+  - **Feed filter** (beschikbaar, Geoff 2026-10-12): houdt korte-videofeeds weg, zoals Reels (Instagram) en Shorts (YouTube). Berichten, zoeken en profielen blijven gewoon bruikbaar. Wie toch wil kijken, kan Reels 10 minuten aanzetten.
 - Let op: de AI-vraag in de app ("Think first", "Can you do this without AI?") staat in v1 ook uit. Artikelen over denken zonder AI mogen het thema behandelen, maar beloven die functie niet.
 - Prijs: er is **geen studentenprijs** (Geoff, 2026-10-12). Noem nooit korting voor studenten.
 - TODO Geoff: prijsmodel, verwachte lanceerdatum en supportadres. Agents mogen géén features, prijzen of datums verzinnen die hier niet staan.
