@@ -1,7 +1,6 @@
 {
  "off": [
-  "ai",
-  "detox"
+  "ai"
  ],
  "chapters": [
   {
@@ -1977,8 +1976,8 @@
       "nl": "Zo werkt Detox Together"
      },
      "intro": {
-      "en": "A league of 2 to 6 friends. Each of you cuts down on your own goal, for seven days, and you cheer each other on.",
-      "nl": "Een liga van 2 tot 6 vrienden. Ieder mindert op een eigen doel, zeven dagen lang, en jullie moedigen elkaar aan."
+      "en": "A group of 2 to 6 friends. Each of you cuts down on your own goal, for seven days, and you cheer each other on.",
+      "nl": "Een groep van 2 tot 6 vrienden. Ieder mindert op een eigen doel, zeven dagen lang, en jullie moedigen elkaar aan."
      },
      "steps": [
       {
@@ -1987,8 +1986,8 @@
         "nl": "Start een detox"
        },
        "text": {
-        "en": "Today or Settings → Detox Together. Give the league a name. Your goal is your usual day minus an hour (half an hour under two hours); you can change it.",
-        "nl": "Vandaag of Instellingen → Detox Together. Geef de liga een naam. Je doel is je gewone dag min een uur (een half uur als je onder de twee uur zit); je kunt het aanpassen."
+        "en": "Today or Settings → Detox Together. Give the group a name. Your goal is your usual day minus an hour (half an hour under two hours); you can change it.",
+        "nl": "Vandaag of Instellingen → Detox Together. Geef de groep een naam. Je doel is je gewone dag min een uur (een half uur als je onder de twee uur zit); je kunt het aanpassen."
        }
       },
       {
@@ -2007,8 +2006,8 @@
         "nl": "Nodig je mensen uit"
        },
        "text": {
-        "en": "Share the link. Friends install ScreenLimit from it and land straight in your league. It’s free, for 16 and over.",
-        "nl": "Deel de link. Vrienden installeren ScreenLimit ermee en komen meteen in je liga. Het is gratis, vanaf 16 jaar."
+        "en": "Share the link. Friends install ScreenLimit from it and land straight in your group. It’s free, for 16 and over.",
+        "nl": "Deel de link. Vrienden installeren ScreenLimit ermee en komen meteen in je groep. Het is gratis, vanaf 16 jaar."
        }
       },
       {
@@ -2053,8 +2052,8 @@
     {
      "id": "league",
      "title": {
-      "en": "Your league",
-      "nl": "Je liga"
+      "en": "Your group",
+      "nl": "Je groep"
      },
      "intro": {
       "en": "Waves, a wager and what happens after day 7.",
@@ -2087,8 +2086,8 @@
         "nl": "Het ochtendbericht"
        },
        "text": {
-        "en": "Before noon, a short note about yesterday in your league. Never in the evening. Switch it off in Settings → Morning note.",
-        "nl": "Vóór 12 uur een kort bericht over gisteren in je liga. Nooit ’s avonds. Zet het uit in Instellingen → Ochtendbericht."
+        "en": "Before noon, a short note about yesterday in your group. Never in the evening. Switch it off in Settings → Morning note.",
+        "nl": "Vóór 12 uur een kort bericht over gisteren in je groep. Nooit ’s avonds. Zet het uit in Instellingen → Ochtendbericht."
        }
       },
       {
@@ -2097,8 +2096,8 @@
         "nl": "Na dag 7"
        },
        "text": {
-        "en": "“Keep going at this level” sets app timers to what your apps took during the detox. Or start a new round. Your league stays.",
-        "nl": "“Ga door op dit niveau” zet app-timers op wat je apps tijdens de detox kostten. Of start een nieuwe ronde. Je liga blijft."
+        "en": "“Keep going at this level” sets app timers to what your apps took during the detox. Or start a new round. Your group stays.",
+        "nl": "“Ga door op dit niveau” zet app-timers op wat je apps tijdens de detox kostten. Of start een nieuwe ronde. Je groep blijft."
        }
       },
       {
@@ -2107,8 +2106,8 @@
         "nl": "Stil vertrekken"
        },
        "text": {
-        "en": "In your league, at the bottom. Your name, dots and badges are deleted from the server at once. Nobody gets a message.",
-        "nl": "Onderaan in je liga. Je naam, stippen en badges worden meteen van de server gewist. Niemand krijgt een bericht."
+        "en": "In your group, at the bottom. Your name, dots and badges are deleted from the server at once. Nobody gets a message.",
+        "nl": "Onderaan in je groep. Je naam, stippen en badges worden meteen van de server gewist. Niemand krijgt een bericht."
        }
       }
      ],
@@ -2122,8 +2121,8 @@
     {
      "id": "privacy",
      "title": {
-      "en": "What your league sees",
-      "nl": "Wat je liga ziet"
+      "en": "What your group sees",
+      "nl": "Wat je groep ziet"
      },
      "intro": {
       "en": "Only whether you kept your goal. Never how long, never which apps.",
@@ -2132,8 +2131,8 @@
      "steps": [
       {
        "title": {
-        "en": "Shared with your league",
-        "nl": "Gedeeld met je liga"
+        "en": "Shared with your group",
+        "nl": "Gedeeld met je groep"
        },
        "text": {
         "en": "The name you chose, your day dots (kept or bent), points, streaks, badges, waves and, if you wrote one, your “why”.",
@@ -2156,15 +2155,15 @@
         "nl": "Geen account"
        },
        "text": {
-        "en": "No email or password: a random id and the name you chose. Members gone for 30 days are deleted, and so are empty leagues.",
-        "nl": "Geen e-mail of wachtwoord: een willekeurig id en de naam die je koos. Wie 30 dagen weg is wordt gewist, net als lege liga’s."
+        "en": "No email or password: a random id and the name you chose. Members gone for 30 days are deleted, and so are empty groups.",
+        "nl": "Geen e-mail of wachtwoord: een willekeurig id en de naam die je koos. Wie 30 dagen weg is wordt gewist, net als lege groepen."
        }
       }
      ],
      "tips": [
       {
-       "en": "Leave quietly and everything about you in the league is deleted at once.",
-       "nl": "Vertrek stil en alles over jou in de liga wordt meteen gewist."
+       "en": "Leave quietly and everything about you in the group is deleted at once.",
+       "nl": "Vertrek stil en alles over jou in de groep wordt meteen gewist."
       }
      ]
     }

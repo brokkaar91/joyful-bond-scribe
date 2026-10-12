@@ -241,8 +241,8 @@ in hun documentatie); zij houden die bij.
 #### Als Detox Together aangaat (`DETOX_TOGETHER_ENABLED`)
 Zolang de schakelaar uit staat verandert er niets aan het formulier hierboven. Zet je hem
 aan (en staat de D1-database van de website, zie `website/README.md`), werk dan vóór je de
-build uploadt het formulier bij. Wie in een liga zit stuurt dan naar onze server (Cloudflare,
-database in de EU): een zelfgekozen naam, de naam van de liga, optioneel een zin "waarom ik
+build uploadt het formulier bij. Wie in een groep zit stuurt dan naar onze server (Cloudflare,
+database in de EU): een zelfgekozen naam, de naam van de groep, optioneel een zin "waarom ik
 meedoe", de tekst van de weddenschap, zwaaien, badges, de startdagen van de rondes, en per
 afgelopen dag alleen "kept" of "bent". Nooit minuten, apps, tijden of het doel zelf.
 
@@ -250,18 +250,18 @@ Vink extra aan:
 
 | Type | Collected | Shared | Waarvoor | Verplicht? |
 |---|---|---|---|---|
-| Personal info → **Name** (de zelfgekozen naam in de liga) | Yes | No | App functionality | **Optional** |
+| Personal info → **Name** (de zelfgekozen naam in de groep) | Yes | No | App functionality | **Optional** |
 | App activity → **App interactions** (dagstip kept/bent, zwaaien, badges) | Yes | No | App functionality | **Optional** |
-| App activity → **Other user-generated content** (naam liga, "waarom", weddenschap) | Yes | No | App functionality | **Optional** |
+| App activity → **Other user-generated content** (naam groep, "waarom", weddenschap) | Yes | No | App functionality | **Optional** |
 
-- "Shared" blijft **No**: de vrienden in de liga zien het omdat de gebruiker daar zelf om
+- "Shared" blijft **No**: de vrienden in de groep zien het omdat de gebruiker daar zelf om
   vraagt, en Google telt zo'n door de gebruiker gestarte overdracht niet als delen.
   Cloudflare verwerkt in onze opdracht (verwerker), net als Brevo.
 - "Device or other IDs" stond al aangevinkt; zet bij "Waarvoor" ook nu alleen App functionality.
 - De zin "Alles anders (… app-activiteit …): niet aanvinken" hierboven geldt dan niet meer
   voor app-activiteit; wel nog voor locatie, contacten, berichten en webgeschiedenis.
-- **Deletion**: blijft **Yes**. In de app: onderaan je liga → "Leave quietly" wist alles
-  meteen. Leden die 30 dagen weg zijn en lege liga's wist de server zelf (cron, dagelijks).
+- **Deletion**: blijft **Yes**. In de app: onderaan je groep → "Leave quietly" wist alles
+  meteen. Leden die 30 dagen weg zijn en lege groepen wist de server zelf (cron, dagelijks).
 - **Target audience**: Detox Together is 16+; de app vraagt de leeftijd bij aansluiten en
   bewaart die niet. De doelgroep van de app zelf blijft 13+.
 - De privacypagina (`/privacy`), Instellingen → About & privacy en de handleiding tonen de

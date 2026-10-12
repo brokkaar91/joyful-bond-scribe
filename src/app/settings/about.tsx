@@ -69,7 +69,7 @@ export default function About() {
         </Text>
         {DETOX_TOGETHER_ENABLED ? (
           <Text style={[t.body, { color: c.textPrimary }]}>
-            {tr('Detox Together, only if you join a league: the name you choose and, for each day, only “kept” or “bent”. Never minutes or apps. Leave and it is deleted at once.')}
+            {tr('Detox Together, only if you join a group: the name you choose and, for each day, only “kept” or “bent”. Never minutes or apps. Leave and it is deleted at once.')}
           </Text>
         ) : null}
       </GlassCard>

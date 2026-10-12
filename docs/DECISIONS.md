@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Detox Together on for testing, in neutral words
+
+Geoff: "Doe de schakelaar van detox together aan maar maak de termen meer neutraal … geen liga of
+league, gewoon neutrale termen".
+
+- `DETOX_TOGETHER_ENABLED` is on, and the manual shows its chapter (no longer in `off`).
+- Everywhere people read it, a "league"/"liga" is now a **group**/**groep**: the app's texts, the
+  manual, the invite page `/d/<code>`, the privacy page, the default name ("Sanne’s group") and
+  the Play guide. Code names (`league`, `LeagueView`, the API paths) stay as they are.
+- Before a real release: decide whether Detox Together ships; if not, switch it off again.
+
+---
+
 ## 2026-10-12 — Think first off in this version, also in the onboarding
 
 Geoff: "ik wil think first uit deze versie halen ook uit de onboarding".

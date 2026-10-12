@@ -101,7 +101,7 @@ export default function League() {
   }
 
   function confirmLeave() {
-    Alert.alert(tr('Leave {league}?', { league: league!.name }), tr('You leave quietly: nobody is told. Your dots and points are deleted at once.'), [
+    Alert.alert(tr('Leave {group}?', { group: league!.name }), tr('You leave quietly: nobody is told. Your dots and points are deleted at once.'), [
       { text: tr('Stay'), style: 'cancel' },
       {
         text: tr('Leave'),
@@ -257,7 +257,7 @@ export default function League() {
             void newRound().then((r) => {
               if (r.ok) {
                 void set(r.value);
-                Alert.alert(tr('A new round'), tr('Your next 7 days start tomorrow. Your league stays.'));
+                Alert.alert(tr('A new round'), tr('Your next 7 days start tomorrow. Your group stays.'));
               }
             });
           }}

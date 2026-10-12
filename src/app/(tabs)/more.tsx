@@ -78,7 +78,7 @@ export default function More() {
             ...(detox.league
               ? [{
                   icon: 'msg' as IconName, title: tr('Morning note'),
-                  value: tr('Yesterday in your league, before noon'),
+                  value: tr('Yesterday in your group, before noon'),
                   toggle: { value: detox.morningOn, onChange: (v: boolean) => void detox.setMorning(v) },
                 }]
               : []),

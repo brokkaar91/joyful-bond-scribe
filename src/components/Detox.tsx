@@ -156,7 +156,7 @@ export function DetoxStartCard({ onHide }: { onHide: () => void }) {
       <Text style={[t.label, { color: MINT }]}>{tr('Detox Together')}</Text>
       <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Seven days less phone, with friends')}</Text>
       <Text style={[t.caption, { color: c.textSecondary }]}>
-        {tr('Each on your own goal. Your league sees your days kept, never your minutes or apps.')}
+        {tr('Each on your own goal. Your group sees your days kept, never your minutes or apps.')}
       </Text>
       <View style={styles.between}>
         <Pressable accessibilityRole="button" onPress={onHide} style={styles.textBtn}>
@@ -255,9 +255,9 @@ export function detoxErrorText(error: DetoxError): string {
     case 'invalid-name':
       return tr('Pick a name your friends will know you by.');
     case 'full':
-      return tr('This league is full: six is the most.');
+      return tr('This group is full: six is the most.');
     case 'no-league':
-      return tr('That league doesn’t exist any more. Ask your friend for a new link.');
+      return tr('That group doesn’t exist any more. Ask your friend for a new link.');
     case 'no-money':
       return tr('Keep it to something you do, like buying the coffee. Never money.');
     default:

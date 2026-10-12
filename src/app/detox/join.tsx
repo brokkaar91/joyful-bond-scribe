@@ -53,7 +53,7 @@ export default function JoinLeague() {
     if (step === 'access' && perms.usageStats) setStep('name');
   }, [perms.usageStats, step]);
 
-  const title = preview?.by ? tr('Join {name}’s league', { name: preview.by }) : tr('Join the league');
+  const title = preview?.by ? tr('Join {name}’s group', { name: preview.by }) : tr('Join the group');
 
   // One league at a time: already in another one, ask before leaving it.
   useEffect(() => {
@@ -65,8 +65,8 @@ export default function JoinLeague() {
         return;
       }
       Alert.alert(
-        tr('You’re in a league already'),
-        tr('One league at a time. Leave “{name}” quietly and join this one?', { name: current?.name ?? '' }),
+        tr('You’re in a group already'),
+        tr('One group at a time. Leave “{name}” quietly and join this one?', { name: current?.name ?? '' }),
         [
           { text: tr('Stay'), style: 'cancel', onPress: () => router.replace('/detox') },
           { text: tr('Leave and join'), onPress: () => void leaveLeague().then(() => setLeague(null)) },
@@ -105,9 +105,9 @@ export default function JoinLeague() {
         ctaLabel={tr('Allow usage access')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
       >
-        {preview?.full ? <Text style={[t.body, { color: c.amber }]}>{tr('This league is full: six is the most.')}</Text> : null}
+        {preview?.full ? <Text style={[t.body, { color: c.amber }]}>{tr('This group is full: six is the most.')}</Text> : null}
         <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>{tr('Shared with your league')}</Text>
+          <Text style={[t.label, { color: c.textMuted }]}>{tr('Shared with your group')}</Text>
           <Text style={[t.body, { color: c.textPrimary }]}>{tr('Your name, your day dots, points, streaks and badges.')}</Text>
           <Text style={[t.label, { color: c.textMuted }]}>{tr('Never shared')}</Text>
           <Text style={[t.body, { color: c.textPrimary }]}>{tr('Minutes, apps, times or messages.')}</Text>
@@ -122,14 +122,14 @@ export default function JoinLeague() {
         step={2}
         totalSteps={3}
         title={preview ? preview.name : title}
-        subtitle={tr('How your league will know you.')}
+        subtitle={tr('How your group will know you.')}
         ctaLabel={busy ? tr('One moment…') : tr('Join')}
         ctaDisabled={busy || !name.trim() || !age}
         onContinue={() => void join()}
       >
-        <DetoxField label={tr('Your name in the league')} value={name} onChange={setName} placeholder={tr('Joris')} max={24} />
+        <DetoxField label={tr('Your name in the group')} value={name} onChange={setName} placeholder={tr('Joris')} max={24} />
         <DetoxField label={tr('Your age (16+)')} value={age} onChange={(v) => setAge(v.replace(/\D/g, '').slice(0, 3))} placeholder="20" keyboard="number-pad" max={3} />
-        <DetoxField label={tr('Why I’m in (optional, only your league sees it)')} value={why} onChange={setWhy} placeholder={tr('More sleep before my exams')} max={80} />
+        <DetoxField label={tr('Why I’m in (optional, only your group sees it)')} value={why} onChange={setWhy} placeholder={tr('More sleep before my exams')} max={80} />
         {error ? <Text style={[t.caption, { color: c.amber }]}>{error}</Text> : null}
       </OnboardingStep>
     );
@@ -140,7 +140,7 @@ export default function JoinLeague() {
       step={3}
       totalSteps={3}
       title={tr('You’re in')}
-      subtitle={tr('Your detox starts tomorrow: day 1 is your first full day. Your goal is an hour under your usual day (half an hour under two hours), and you can change it in your league.')}
+      subtitle={tr('Your detox starts tomorrow: day 1 is your first full day. Your goal is an hour under your usual day (half an hour under two hours), and you can change it in your group.')}
       ctaLabel={tr('Next: your toolkit')}
       onContinue={() => router.replace({ pathname: '/detox/toolkit', params: { next: 'league' } })}
     >

@@ -220,7 +220,7 @@ const live = shipped('detox');
     }
     const by = p.by;
     const title = by ? (page.dataset.titleBy ?? '').replace('{by}', () => by) : (page.dataset.titleLeague ?? '');
-    $('.detoxpage__title').textContent = title.replace('{league}', () => p.name ?? '');
+    $('.detoxpage__title').textContent = title.replace('{group}', () => p.name ?? '');
     if (p.full) {
       $('.detoxpage__full').hidden = false;
       noLeague();

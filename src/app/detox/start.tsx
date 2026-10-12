@@ -46,7 +46,7 @@ export default function StartDetox() {
     }
     setBusy(true);
     setError(null);
-    const r = await createLeague({ leagueName: leagueName.trim() || tr('{name}’s league', { name: name.trim() }), name, age: ageNumber, why, goal });
+    const r = await createLeague({ leagueName: leagueName.trim() || tr('{name}’s group', { name: name.trim() }), name, age: ageNumber, why, goal });
     setBusy(false);
     if (!r.ok) {
       setError(detoxErrorText(r.error));
@@ -98,16 +98,16 @@ export default function StartDetox() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <DetoxField label={tr('Your league’s name')} value={leagueName} onChange={setLeagueName} placeholder={name ? tr('{name}’s league', { name }) : tr('Exam crew')} max={32} />
-        <DetoxField label={tr('Your name in the league')} value={name} onChange={setName} placeholder={tr('Sanne')} max={24} />
-        <DetoxField label={tr('Why I’m in (optional, only your league sees it)')} value={why} onChange={setWhy} placeholder={tr('More sleep before my exams')} max={80} />
+        <DetoxField label={tr('Your group’s name')} value={leagueName} onChange={setLeagueName} placeholder={name ? tr('{name}’s group', { name }) : tr('Exam crew')} max={32} />
+        <DetoxField label={tr('Your name in the group')} value={name} onChange={setName} placeholder={tr('Sanne')} max={24} />
+        <DetoxField label={tr('Why I’m in (optional, only your group sees it)')} value={why} onChange={setWhy} placeholder={tr('More sleep before my exams')} max={80} />
         <DetoxField label={tr('Your age (16+)')} value={age} onChange={(v) => setAge(v.replace(/\D/g, '').slice(0, 3))} placeholder="19" keyboard="number-pad" max={3} />
       </GlassCard>
 
       <View style={styles.privacy}>
         <Icon name="lock" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          {tr('Your league never sees minutes or apps. Only whether you kept your own goal.')}
+          {tr('Your group never sees minutes or apps. Only whether you kept your own goal.')}
         </Text>
       </View>
 

@@ -56,7 +56,7 @@ export default function DetoxDone() {
   const share = `${title}. ${tr('Detox Together on ScreenLimit: each on our own goal, no minutes shared.')} ${league.link}`;
 
   return (
-    <SettingsScreen backLabel={tr('Back')} title={title} subtitle={tr('Your league stays. Your goal stays at the new level.')}>
+    <SettingsScreen backLabel={tr('Back')} title={title} subtitle={tr('Your group stays. Your goal stays at the new level.')}>
       <GlassCard style={styles.card}>
         <View style={styles.dots}>
           {days.map((d) => (
@@ -82,7 +82,7 @@ export default function DetoxDone() {
         }}
       />
       <GlassButton label={tr('Share your result')} onPress={() => void shareCard(card, share, tr('Share your result'))} />
-      <TextButton label={tr('Back to your league')} onPress={() => router.replace('/detox')} />
+      <TextButton label={tr('Back to your group')} onPress={() => router.replace('/detox')} />
 
       <View style={styles.offscreen} pointerEvents="none">
         <View ref={card} collapsable={false}>

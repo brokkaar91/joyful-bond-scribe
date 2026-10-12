@@ -140,16 +140,16 @@ zet Premium zelf aan via RevenueCat. Zo aanzetten:
 Zonder deze twee geheimen toont de app geen uitnodigingskaart. De link is
 `getscreenlimit.com/i/<code>` en stuurt door naar Google Play.
 
-## Detox Together (nog niet live)
+## Detox Together (staat aan in de testbuild)
 
-Vriendenliga's om samen te minderen (docs/DECISIONS.md, 2026-10-12). Staat in de app uit
+Vriendengroepen om samen te minderen (docs/DECISIONS.md, 2026-10-12). Staat in de app uit
 (`DETOX_TOGETHER_ENABLED` in `src/config/features.ts`). Zonder database antwoorden alle
 `/api/detox/*`-adressen `{ "ok": false, "error": "off" }`, dus er kan niets misgaan.
 
-Wat er op de server staat: per Liga de naam, de weddenschap (alleen tekst) en per persoon een
-anoniem id (onherleidbaar, per Liga anders), de gekozen naam, de optionele zin, de dagen
+Wat er op de server staat: per Groep de naam, de weddenschap (alleen tekst) en per persoon een
+anoniem id (onherleidbaar, per Groep anders), de gekozen naam, de optionele zin, de dagen
 ("kept" of "bent") en badges. **Nooit minuten, apps, tijden of berichten.** Wie vertrekt, is
-meteen weg; wie 30 dagen niets doet en lege Liga's ruimt de nachtelijke opruimtaak op.
+meteen weg; wie 30 dagen niets doet en lege Groepen ruimt de nachtelijke opruimtaak op.
 
 Aanzetten (eenmalig, als Detox Together naar buiten gaat):
 
@@ -161,7 +161,7 @@ Aanzetten (eenmalig, als Detox Together naar buiten gaat):
    ```
 3. Maak de tabellen: `npx wrangler d1 migrations apply screenlimit-detox --remote`
    (de tabellen staan in `migrations/0001_detox.sql`).
-4. `REFERRAL_SECRET` staat er al (van de invites); de Liga-id's worden daarmee gemaakt.
+4. `REFERRAL_SECRET` staat er al (van de invites); de Groep-id's worden daarmee gemaakt.
 5. De opruimtaak draait elke nacht om 03:23 UTC (`triggers` in `wrangler.jsonc`).
 
 ## Het gratis 7-dagenplan
