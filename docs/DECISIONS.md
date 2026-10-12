@@ -5,6 +5,46 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Detox Together: a friends' league, after v1 (built, switched off)
+
+Geoff: "Bouw de functie Detox Together … een vriendenliga om samen minder op je telefoon te zitten."
+Not part of v1: branch `claude/detox-together`, build flag `DETOX_TOGETHER_ENABLED = false`; with it
+off nothing in the app changes. Separate from the 7-day challenge, the trial and Premium (no entry from
+the challenge, no Premium reward).
+
+- **What sets it apart, and never changes:** the group never sees minutes or apps, and you win on your
+  OWN goal, not on the lowest screen time. Each finished day is judged on the phone; only "kept" or
+  "bent" goes to the server.
+- **Rules** (`src/lib/detox.ts`, tested): goal = usual day − 60 min (− 30 under 2 h), never above the
+  usual day; day 1 = the first full day after joining; after day 7 "keeping it"; dots kept / bent /
+  running / resting (two finished days without data); 1 point per day kept, +1 on a group day (at least
+  two people with data, all kept); week Monday–Sunday, finale on Monday, the crown stays until the next
+  winners, ties share; a streak with one joker a week (a day without data ends it); group streak; six
+  badges (night owl is worked out on the phone, so no evening times leave it); the wager is words only.
+- **Server: Cloudflare, not Supabase** (Geoff, 2026-10-12: "gebruik cloudflare"). D1 in the EU, next to
+  the site and the invites; this replaces SPEC §9's backend for leagues. A member is an HMAC of the
+  anonymous RevenueCat id per league, so the id is never stored. Leave = deleted at once; 30 days without
+  a sign of life, and empty leagues, are removed nightly. Setup: website/README.md, "Detox Together".
+- **Later, not now:** Pause Together (offline at the same time), team against team, joining with an
+  iPhone through the website, rewards with Premium. The data model leaves room for the first two
+  (`kind`, `team`).
+- **Where it shows (flag on only):** a Today card (your league, or an invitation with "Not now"), a
+  Together section in Settings (the league, the morning note switch), one line in the pause ("Sanne and
+  Joris are keeping it up today", from the league as last seen, no network), the manual chapter
+  "Detox Together", the privacy page, About & privacy, and the invite page `/d/<code>` on the site.
+- **Morning note without push:** there is no push server, so the note is made on the phone at the first
+  use of the morning (ScreenLimit opened, or an app switch the watcher sees), once a day between 06:00
+  and 12:00, waiting until 10:00 for every friend's yesterday. Never in the evening; a switch turns it off.
+- **Joining:** the link `getscreenlimit.com/d/<code>` shows who invites you and what is shared, then
+  Google Play with `league=<code>` in the install referrer; the app opens in "Join X's league" (three
+  screens, then the toolkit). Already installed: "open in the app" (`screenlimit://detox/join`). iPhone:
+  an honest "not yet" and the waitlist. One league at a time.
+- **To switch it on:** set `DETOX_TOGETHER_ENABLED = true`, remove `detox` from `off` in
+  `src/data/manual.json` (a test checks the two agree), add the D1 binding (website/README.md), and
+  update the Data safety form (docs/PLAY-RELEASE.md, "Als Detox Together aangaat").
+
+---
+
 ## 2026-10-11 — v1: simpler, more honest, less confusing (no new features)
 
 Geoff: "de app eenvoudiger, eerlijker en minder verwarrend maken voor de eerste release. Er komen GEEN

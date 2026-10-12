@@ -14,6 +14,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppIcon,
   ChallengeTodayCard,
+  DetoxStartCard,
+  LeagueTodayCard,
   DurationSlider,
   GlassCard,
   Icon,
@@ -72,7 +74,8 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
-import { FEATURES } from '@/config/features';
+import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
+import { useDetox } from '@/store/detox';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
 
@@ -124,6 +127,7 @@ export default function Today() {
   const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : FREE_LIMITS.focusMinutes));
   const entitled = usePremium((s) => s.entitled);
   const challenge = usePremium((s) => s.challenge);
+  const detox = useDetox();
   /** The session the ring shows: a strict one first, as that is what decides. */
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   /** A breakable Focus running at the same time, which can still be ended. */
@@ -166,6 +170,7 @@ export default function Today() {
     useCallback(() => {
       void usage.refresh();
       void load();
+      if (DETOX_TOGETHER_ENABLED) void detox.refresh();
       // A week in: Google Play's review card, once, after Today has settled.
       const review = setTimeout(() => void maybeRequestReviewAfterWeek(settings.startedAt || null), 2500);
       return () => clearTimeout(review);
@@ -544,6 +549,14 @@ export default function Today() {
 
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
           <ChallengeTodayCard challenge={challenge} now={now} />
+        ) : null}
+
+        {DETOX_TOGETHER_ENABLED && detox.loaded ? (
+          detox.league ? (
+            <LeagueTodayCard league={detox.league} />
+          ) : !detox.startHidden && !detox.mine ? (
+            <DetoxStartCard onHide={() => void detox.hideStart()} />
+          ) : null
         ) : null}
 
         <View style={styles.section}>

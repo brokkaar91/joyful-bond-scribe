@@ -32,6 +32,7 @@ import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
+import { detoxMorningTick } from '@/services/detoxMorning';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { usePact } from '@/store/pact';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
@@ -302,6 +303,8 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // Leaving an app ends its nudge and its doomscroll stretch, too.
   void nudgeOnSwitch(packageName, event.timestamp);
   void doomscrollOnSwitch(packageName, event.timestamp);
+  // The first app switch of the morning brings the Detox Together note.
+  void detoxMorningTick(new Date(event.timestamp));
 
   if (isNeverPaused(packageName)) {
     current = null;

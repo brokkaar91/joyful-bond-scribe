@@ -4,7 +4,8 @@
   "feed",
   "websites",
   "siteGuard",
-  "invites"
+  "invites",
+  "detox"
  ],
  "chapters": [
   {
@@ -2051,6 +2052,219 @@
    ]
   },
   {
+   "id": "together",
+   "module": "detox",
+   "icon": "walk",
+   "title": {
+    "en": "Detox Together",
+    "nl": "Detox Together"
+   },
+   "sub": {
+    "en": "Seven days less phone, with friends",
+    "nl": "Zeven dagen minder telefoon, met vrienden"
+   },
+   "articles": [
+    {
+     "id": "how",
+     "title": {
+      "en": "How Detox Together works",
+      "nl": "Zo werkt Detox Together"
+     },
+     "intro": {
+      "en": "A league of 2 to 6 friends. Each of you cuts down on your own goal, for seven days, and you cheer each other on.",
+      "nl": "Een liga van 2 tot 6 vrienden. Ieder mindert op een eigen doel, zeven dagen lang, en jullie moedigen elkaar aan."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "Start a detox",
+        "nl": "Start een detox"
+       },
+       "text": {
+        "en": "Today or Settings → Detox Together. Give the league a name. Your goal is your usual day minus an hour (half an hour under two hours); you can change it.",
+        "nl": "Vandaag of Instellingen → Detox Together. Geef de liga een naam. Je doel is je gewone dag min een uur (een half uur als je onder de twee uur zit); je kunt het aanpassen."
+       }
+      },
+      {
+       "title": {
+        "en": "Your toolkit",
+        "nl": "Je toolkit"
+       },
+       "text": {
+        "en": "ScreenLimit suggests a pause on your three heaviest apps and a quiet evening from 22:00 to 07:00. Take what helps.",
+        "nl": "ScreenLimit stelt een pauze voor op je drie zwaarste apps en een rustige avond van 22:00 tot 07:00. Neem wat helpt."
+       }
+      },
+      {
+       "title": {
+        "en": "Invite your people",
+        "nl": "Nodig je mensen uit"
+       },
+       "text": {
+        "en": "Share the link. Friends install ScreenLimit from it and land straight in your league. It’s free, for 16 and over.",
+        "nl": "Deel de link. Vrienden installeren ScreenLimit ermee en komen meteen in je liga. Het is gratis, vanaf 16 jaar."
+       }
+      },
+      {
+       "title": {
+        "en": "Seven days, one dot a day",
+        "nl": "Zeven dagen, één stip per dag"
+       },
+       "text": {
+        "en": "Day 1 is your first full day. Under your goal is a kept day (a full dot); over it is a bent day, never a failed one.",
+        "nl": "Dag 1 is je eerste volle dag. Onder je doel is een volgehouden dag (een volle stip); erboven is een gebogen dag, nooit een mislukte."
+       }
+      },
+      {
+       "title": {
+        "en": "Points and the weekly finale",
+        "nl": "Punten en de weekfinale"
+       },
+       "text": {
+        "en": "A kept day is 1 point. When everyone with a dot kept it, it’s a group day: +1 for each of you. On Monday the week’s winner gets the crown and everything starts at zero.",
+        "nl": "Een volgehouden dag is 1 punt. Hield iedereen met een stip het vol, dan is het een groepsdag: +1 voor ieder. Op maandag krijgt de winnaar van de week de kroon en begint alles weer bij nul."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "You win on your own goal, so a heavy user and a light user play on equal terms.",
+       "nl": "Je wint op je eigen doel, dus een zware en een lichte gebruiker spelen gelijk op."
+      },
+      {
+       "en": "One joker a week: a bent day doesn’t break your streak.",
+       "nl": "Eén joker per week: een gebogen dag breekt je reeks niet."
+      }
+     ],
+     "try": {
+      "label": {
+       "en": "Start a detox",
+       "nl": "Start een detox"
+      },
+      "route": "/detox/start"
+     }
+    },
+    {
+     "id": "league",
+     "title": {
+      "en": "Your league",
+      "nl": "Je liga"
+     },
+     "intro": {
+      "en": "Waves, a wager and what happens after day 7.",
+      "nl": "Zwaaien, een weddenschap en wat er na dag 7 gebeurt."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "Wave",
+        "nl": "Zwaai"
+       },
+       "text": {
+        "en": "Tap the wave next to a friend, once a day. There is no chat: a wave says “I see you”.",
+        "nl": "Tik op het zwaaitje naast een vriend, één keer per dag. Er is geen chat: een zwaai zegt “ik zie je”."
+       }
+      },
+      {
+       "title": {
+        "en": "The wager",
+        "nl": "De weddenschap"
+       },
+       "text": {
+        "en": "Agree on something in words, like “Last place buys the coffee”. Never money. It comes out at the weekly finale.",
+        "nl": "Spreek iets af in woorden, zoals “De laatste haalt koffie”. Nooit geld. Bij de weekfinale zie je voor wie hij is."
+       }
+      },
+      {
+       "title": {
+        "en": "The morning note",
+        "nl": "Het ochtendbericht"
+       },
+       "text": {
+        "en": "Before noon, a short note about yesterday in your league. Never in the evening. Switch it off in Settings → Morning note.",
+        "nl": "Vóór 12 uur een kort bericht over gisteren in je liga. Nooit ’s avonds. Zet het uit in Instellingen → Ochtendbericht."
+       }
+      },
+      {
+       "title": {
+        "en": "After day 7",
+        "nl": "Na dag 7"
+       },
+       "text": {
+        "en": "“Keep going at this level” sets app timers to what your apps took during the detox. Or start a new round. Your league stays.",
+        "nl": "“Ga door op dit niveau” zet app-timers op wat je apps tijdens de detox kostten. Of start een nieuwe ronde. Je liga blijft."
+       }
+      },
+      {
+       "title": {
+        "en": "Leave quietly",
+        "nl": "Stil vertrekken"
+       },
+       "text": {
+        "en": "In your league, at the bottom. Your name, dots and badges are deleted from the server at once. Nobody gets a message.",
+        "nl": "Onderaan in je liga. Je naam, stippen en badges worden meteen van de server gewist. Niemand krijgt een bericht."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "Not using it for two days? You show as resting, without points lost for the others.",
+       "nl": "Twee dagen niet gebruikt? Dan sta je op rust, zonder dat de anderen er punten door verliezen."
+      }
+     ]
+    },
+    {
+     "id": "privacy",
+     "title": {
+      "en": "What your league sees",
+      "nl": "Wat je liga ziet"
+     },
+     "intro": {
+      "en": "Only whether you kept your goal. Never how long, never which apps.",
+      "nl": "Alleen of je je doel haalde. Nooit hoe lang, nooit welke apps."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "Shared with your league",
+        "nl": "Gedeeld met je liga"
+       },
+       "text": {
+        "en": "The name you chose, your day dots (kept or bent), points, streaks, badges, waves and, if you wrote one, your “why”.",
+        "nl": "De naam die je koos, je dagstippen (volgehouden of gebogen), punten, reeksen, badges, zwaaien en, als je die schreef, je “waarom”."
+       }
+      },
+      {
+       "title": {
+        "en": "Never shared",
+        "nl": "Nooit gedeeld"
+       },
+       "text": {
+        "en": "Your minutes, your apps, your times, your goal and your messages. They are worked out on your phone and stay there.",
+        "nl": "Je minuten, je apps, je tijden, je doel en je berichten. Die worden op je telefoon uitgerekend en blijven daar."
+       }
+      },
+      {
+       "title": {
+        "en": "No account",
+        "nl": "Geen account"
+       },
+       "text": {
+        "en": "No email or password: a random id and the name you chose. Members gone for 30 days are deleted, and so are empty leagues.",
+        "nl": "Geen e-mail of wachtwoord: een willekeurig id en de naam die je koos. Wie 30 dagen weg is wordt gewist, net als lege liga’s."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "Leave quietly and everything about you in the league is deleted at once.",
+       "nl": "Vertrek stil en alles over jou in de liga wordt meteen gewist."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "privacy",
    "icon": "eye",
    "title": {
@@ -2462,6 +2676,7 @@
   "oem": "help/battery",
   "premium": "premium/plans",
   "challenge": "premium/challenge",
-  "invite": "premium/invite"
+  "invite": "premium/invite",
+  "detox": "together/how"
  }
 }

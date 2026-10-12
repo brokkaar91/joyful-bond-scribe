@@ -140,6 +140,30 @@ zet Premium zelf aan via RevenueCat. Zo aanzetten:
 Zonder deze twee geheimen toont de app geen uitnodigingskaart. De link is
 `getscreenlimit.com/i/<code>` en stuurt door naar Google Play.
 
+## Detox Together (nog niet live)
+
+Vriendenliga's om samen te minderen (docs/DECISIONS.md, 2026-10-12). Staat in de app uit
+(`DETOX_TOGETHER_ENABLED` in `src/config/features.ts`). Zonder database antwoorden alle
+`/api/detox/*`-adressen `{ "ok": false, "error": "off" }`, dus er kan niets misgaan.
+
+Wat er op de server staat: per Liga de naam, de weddenschap (alleen tekst) en per persoon een
+anoniem id (onherleidbaar, per Liga anders), de gekozen naam, de optionele zin, de dagen
+("kept" of "bent") en badges. **Nooit minuten, apps, tijden of berichten.** Wie vertrekt, is
+meteen weg; wie 30 dagen niets doet en lege Liga's ruimt de nachtelijke opruimtaak op.
+
+Aanzetten (eenmalig, als Detox Together naar buiten gaat):
+
+1. Maak de database aan, in de EU:
+   `npx wrangler d1 create screenlimit-detox --jurisdiction eu`
+2. Zet wat dat teruggeeft in `wrangler.jsonc`:
+   ```jsonc
+   "d1_databases": [{ "binding": "DETOX_DB", "database_name": "screenlimit-detox", "database_id": "<id>" }]
+   ```
+3. Maak de tabellen: `npx wrangler d1 migrations apply screenlimit-detox --remote`
+   (de tabellen staan in `migrations/0001_detox.sql`).
+4. `REFERRAL_SECRET` staat er al (van de invites); de Liga-id's worden daarmee gemaakt.
+5. De opruimtaak draait elke nacht om 03:23 UTC (`triggers` in `wrangler.jsonc`).
+
 ## Het gratis 7-dagenplan
 
 `/plan/` (en `/nl/plan/`) is een aanmeldpagina voor een gratis plan van 7 dagen. De aanmelding
