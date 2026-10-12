@@ -26,7 +26,7 @@ export default function FeelStep() {
   const top = measured?.top[0];
   const pkg = top?.pkg ?? FALLBACK_APP;
   const app = appName(pkg, labels[pkg]);
-  const next = () => router.push('/onboarding/apps');
+  const next = () => router.push('/onboarding/moves');
 
   return (
     <OnboardingStep

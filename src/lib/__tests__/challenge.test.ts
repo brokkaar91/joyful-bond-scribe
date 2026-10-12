@@ -1,7 +1,6 @@
 import {
   CHALLENGE_DAYS,
   CHALLENGE_UNLOCKS,
-  challengeUnlocks,
   TRIAL_REMINDER_MS,
   challengeDay,
   challengeMoments,
@@ -157,15 +156,10 @@ describe('seven unlocks', () => {
 
   it('puts one feature forward a day, and the report on day 7', () => {
     expect(unlockForDay(1)).toBe('strict');
-    expect(unlockForDay(3)).toBe(CHALLENGE_UNLOCKS[2]);
+    expect(unlockForDay(3)).toBe('websites');
     expect(unlockForDay(6)).toBe('focus');
     expect(unlockForDay(7)).toBe('report');
     expect(unlockForDay(0)).toBe('strict');
     expect(new Set(CHALLENGE_UNLOCKS).size).toBe(6);
-  });
-
-  it('never puts forward a module the build ships without', () => {
-    expect(challengeUnlocks({ feed: true, websites: true })).toEqual(['strict', 'feed', 'websites', 'apps', 'schedules', 'focus']);
-    expect(challengeUnlocks({ feed: false, websites: false })).toEqual(['strict', 'doomscroll', 'timeBack', 'apps', 'schedules', 'focus']);
   });
 });

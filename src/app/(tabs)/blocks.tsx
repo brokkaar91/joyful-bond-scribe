@@ -17,7 +17,7 @@ import {
   useNeedsAccessibility,
   HelpButton,
 } from '@/components';
-import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
+import { SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
@@ -33,7 +33,7 @@ import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, weekdayLetter } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { activeSchedules, canAddSchedule, ownBlockCount } from '@/lib/premium';
+import { activeSchedules, canAddSchedule } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -42,9 +42,6 @@ import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 
 type Tab = 'schedules' | 'apps' | 'websites';
-
-/** The Websites tab only when this build has something on it (v1: off). */
-const WEBSITES_TAB = FEATURES.websites || FEATURES.browserAi || SITE_GUARD_ENABLED;
 
 /** Monday first; values are Date#getDay(). */
 const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
@@ -76,7 +73,7 @@ export default function Blocks() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>('schedules');
   useEffect(() => {
-    if (params.tab === 'apps' || (params.tab === 'websites' && WEBSITES_TAB) || params.tab === 'schedules') setTab(params.tab);
+    if (params.tab === 'apps' || params.tab === 'websites' || params.tab === 'schedules') setTab(params.tab);
   }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const entitled = usePremium((s) => s.entitled);
@@ -138,7 +135,7 @@ export default function Blocks() {
           options={[
             { value: 'schedules', label: tr('Schedules') },
             { value: 'apps', label: tr('Apps') },
-            ...(WEBSITES_TAB ? [{ value: 'websites' as Tab, label: tr('Websites') }] : []),
+            { value: 'websites', label: tr('Websites') },
           ]}
         />
       </View>
@@ -248,7 +245,7 @@ export default function Blocks() {
             <Pressable
               accessibilityRole="button"
               onPress={() => {
-                if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
+                if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
                   router.push('/settings/block-editor');
                 }
               }}
@@ -271,7 +268,7 @@ export default function Blocks() {
                     accessibilityRole="button"
                     accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
                     onPress={() => {
-                      if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
+                      if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
                         router.push({ pathname: '/settings/block-editor', params: { template: key } });
                       }
                     }}
@@ -339,22 +336,20 @@ export default function Blocks() {
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
               <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
             </Pressable>
-            {FEATURES.feed ? (
-              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
-                <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                  <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
-                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
-                  </View>
-                  <Icon name="chev" size={18} color={c.textSecondary} />
-                </GlassCard>
-              </Pressable>
-            ) : null}
+            <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
+              <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
+                </View>
+                <Icon name="chev" size={18} color={c.textSecondary} />
+              </GlassCard>
+            </Pressable>
           </>
         ) : null}
 
-        {tab === 'websites' && WEBSITES_TAB ? <WebsitesPanel /> : null}
+        {tab === 'websites' ? <WebsitesPanel /> : null}
       </ScrollView>
     </ScreenBackground>
   );

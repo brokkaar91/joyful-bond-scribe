@@ -16,14 +16,12 @@ function about(style: PauseStyle): string {
       return tr('The app sinks slowly into dark water.');
     case 'sand':
       return tr('Your minutes today fall like sand. Needs usage access.');
-    case 'pact':
-      return tr('Your own promise appears word by word. Only when you have a pact, in its evening.');
     default:
-      return tr('The moment picks: your pact in its evening, the sand when a timer is used up. Otherwise the pictures take turns, so the pause stays fresh.');
+      return tr('The moment picks: the sand when a timer is used up. Otherwise the pictures take turns, so the pause stays fresh.');
   }
 }
 
-const ICONS: Record<PauseStyle, IconName> = { rotate: 'star', aurora: 'wave', water: 'moon', sand: 'bars', pact: 'pen' };
+const ICONS: Record<PauseStyle, IconName> = { rotate: 'star', aurora: 'wave', water: 'moon', sand: 'bars' };
 
 /** Settings → Pause style (Geoff, 2026-10-05): taking turns, or one picture always. */
 export default function PauseStyleSettings() {

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { FEATURES } from '@/config/features';
 import { AppPicker, Chip, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
 import type { PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
@@ -90,31 +89,29 @@ export default function AppsSettings() {
     <SettingsScreen help="apps"
       backLabel={tr('Settings')}
       title={tr('Your apps')}
-      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : tr('Tick the apps that get a pause.')}
+      subtitle={tr('Tick the apps that get a pause. AI apps get Think first.')}
       saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
       }}
     >
-      {FEATURES.ai ? (
-        <GlassCard style={styles.think}>
-          <Icon name="bulb" size={22} color="#D8B4FE" />
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Think first')}</Text>
-            <Text style={[t.caption, { color: c.textSecondary }]}>
-              {thinkFirstOn
-                ? tr('A short question before AI apps open.')
-                : tr('Off: AI apps open without a question.')}
-            </Text>
-          </View>
-          <Toggle
-            value={thinkFirstOn}
-            label={tr('Think first before AI apps')}
-            onChange={(v) => void setModule('ai', v).then(() => syncNativeWatchLists())}
-          />
-        </GlassCard>
-      ) : null}
+      <GlassCard style={styles.think}>
+        <Icon name="bulb" size={22} color="#D8B4FE" />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Think first')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            {thinkFirstOn
+              ? tr('A short question before AI apps open.')
+              : tr('Off: AI apps open without a question.')}
+          </Text>
+        </View>
+        <Toggle
+          value={thinkFirstOn}
+          label={tr('Think first before AI apps')}
+          onChange={(v) => void setModule('ai', v).then(() => syncNativeWatchLists())}
+        />
+      </GlassCard>
 
       {!entitled ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>

@@ -43,7 +43,7 @@ import { tr, trCount } from '@/i18n';
 const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[] = [
   {
     value: 'over-budget-1h',
-    get label() { return tr('An hour over my app timers'); },
+    get label() { return tr('An hour over my limit'); },
     get description() { return tr('Closed for the rest of the day'); },
   },
   {
@@ -234,9 +234,9 @@ export default function StrictMode() {
           {rule.trigger === 'over-budget-1h' && usage.budgetMin <= 0 ? (
             <View style={{ gap: space.xs }}>
               <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>
-                {tr('You have no app timers yet, so this rule cannot start.')}
+                {tr('You have no daily limit yet, so this rule cannot start.')}
               </Text>
-              <TextButton label={tr('Set app timers')} onPress={() => router.push('/settings/budget')} />
+              <TextButton label={tr('Set a daily limit')} onPress={() => router.push('/settings/budget')} />
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
 import { tr } from '@/i18n';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import GlassCard from './GlassCard';
@@ -14,24 +13,19 @@ import Icon, { type IconName } from './Icon';
  *
  * This wording is a Play requirement AND a promise. Window content is only read
  * when the user switches on Feed filter, Browser AI or blocks a website, and
- * then only for those apps' packages (CLAUDE.md rule 2). A build without those
- * modules (v1) does not mention them: the disclosure says what this app does.
+ * then only for those apps' packages (CLAUDE.md rule 2).
  */
-const READS_CONTENT = FEATURES.feed || FEATURES.websites || FEATURES.browserAi || SITE_GUARD_ENABLED;
-
 const ROWS = [
   {
     icon: 'eye' as IconName,
     get label() { return tr('WHAT SCREENLIMIT SEES'); },
     get body() { return tr('Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Doomscroll limit.'); },
   },
-  ...(READS_CONTENT
-    ? [{
-        icon: 'filter' as IconName,
-        get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
-        get body() { return tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.'); },
-      }]
-    : []),
+  {
+    icon: 'filter' as IconName,
+    get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
+    get body() { return tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.'); },
+  },
   {
     icon: 'lock' as IconName,
     get label() { return tr('WHAT SCREENLIMIT NEVER DOES'); },
@@ -45,7 +39,7 @@ const ROWS = [
   {
     icon: 'shield' as IconName,
     get label() { return tr('WHERE IT STAYS'); },
-    get body() { return tr('What it sees stays on your phone. It is never shared or sold.'); },
+    get body() { return tr('Only on your phone. Nothing is shared or sold.'); },
   },
 ];
 

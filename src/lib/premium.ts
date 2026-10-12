@@ -1,6 +1,5 @@
 import { MODULE_META, type ModuleKey } from '@/config/features';
 import type { DeepPauseSchedule, DeepPauseSession } from './deepPause';
-import { PACT_ID } from './pact';
 import { tr } from '@/i18n';
 
 /**
@@ -173,16 +172,8 @@ export function appsLeft(apps: AppLike[], entitled: boolean): number {
  */
 export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean): DeepPauseSchedule[] {
   if (entitled) return schedules;
-  // The pact's evening block is part of the pact, which is free; it never
-  // takes the one free block, nor is it switched off by it.
-  const pact = schedules.filter((s) => s.enabled && s.id === PACT_ID);
-  const first = schedules.find((s) => s.enabled && s.id !== PACT_ID);
-  return [...pact, ...(first ? [first] : [])].map((s) => ({ ...s, unbreakable: false }));
-}
-
-/** The blocks that count towards the free limit: all but the pact's own. */
-export function ownBlockCount(schedules: readonly { id: string }[]): number {
-  return schedules.filter((s) => s.id !== PACT_ID).length;
+  const first = schedules.find((s) => s.enabled);
+  return first ? [{ ...first, unbreakable: false }] : [];
 }
 
 /** Free, a strict session ends the moment Premium does; a normal focus keeps going. */

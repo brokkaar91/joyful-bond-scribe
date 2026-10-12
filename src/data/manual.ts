@@ -11,7 +11,7 @@ import raw from './manual.json';
  */
 type Text = Record<Language, string>;
 
-type StoredStep = { title: Text; text: Text; module?: string };
+type StoredStep = { title: Text; text: Text };
 type StoredArticle = {
   id: string;
   title: Text;
@@ -20,17 +20,9 @@ type StoredArticle = {
   tips: Text[];
   premium?: boolean;
   try?: { label: Text; route: string };
-  /** The module it explains; left out while that module is in `off`. */
-  module?: string;
 };
-type StoredChapter = { id: string; icon: string; title: Text; sub: Text; articles: StoredArticle[]; module?: string };
-/**
- * `off` lists the modules this release ships without (src/config/features.ts;
- * a test keeps the two in step). Their chapters and articles are not shown, in
- * the app or on the website (website/scripts/sync-data.mjs). A step can carry
- * a module too, and is then left out the same way.
- */
-type StoredManual = { off: string[]; chapters: StoredChapter[]; spots: Record<string, string> };
+type StoredChapter = { id: string; icon: string; title: Text; sub: Text; articles: StoredArticle[] };
+type StoredManual = { chapters: StoredChapter[]; spots: Record<string, string> };
 
 export type ManualStep = { title: string; text: string };
 export type ManualArticle = {
@@ -47,15 +39,7 @@ export type ManualArticle = {
 };
 export type ManualChapter = { id: string; n: number; icon: IconName; title: string; sub: string; articles: ManualArticle[] };
 
-const STORED = raw as StoredManual;
-const shipped = (item: { module?: string }) => !item.module || !STORED.off.includes(item.module);
-const MANUAL: StoredManual = {
-  ...STORED,
-  chapters: STORED.chapters
-    .filter(shipped)
-    .map((c) => ({ ...c, articles: c.articles.filter(shipped).map((a) => ({ ...a, steps: a.steps.filter(shipped) })) }))
-    .filter((c) => c.articles.length > 0),
-};
+const MANUAL = raw as StoredManual;
 
 /** Every screen that has a (?) button. */
 export type HelpSpot =
@@ -63,7 +47,6 @@ export type HelpSpot =
   | 'focus'
   | 'blocks'
   | 'blocksApps'
-  | 'pact'
   | 'websites'
   | 'insights'
   | 'apps'

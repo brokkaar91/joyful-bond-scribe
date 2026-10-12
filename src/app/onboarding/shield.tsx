@@ -52,11 +52,11 @@ export default function ShieldStep() {
       key: 'accessibility',
       icon: 'eye',
       title: tr('See which app opens'),
-      body: tr('Accessibility. Which app is in front and how far you scroll, never what’s on your screen or what you type.'),
+      body: tr('Accessibility. Only the name of the app in front, never what’s on your screen or what you type.'),
       on: perms.accessibility,
     },
     { key: 'overlay', icon: 'shield', title: tr('Show the pause over it'), body: tr('Display over other apps, so the pause is there at once.'), on: perms.overlay },
-    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: your pact, check-ins, your weekly report. Never more than you set.'), on: perms.notifications },
+    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: check-ins and your weekly report. Never more than you set.'), on: perms.notifications },
   ];
   const allOn = rows.every((r) => r.on);
   const next = () => router.push('/onboarding/done');

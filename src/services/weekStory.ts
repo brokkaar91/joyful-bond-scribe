@@ -1,4 +1,3 @@
-import { FEATURES } from '@/config/features';
 import { getDb } from '@/db';
 import { getBudget, getSetting, listApps, loadLabArms, setSetting } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
@@ -86,11 +85,10 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     limitMin: await getBudget(),
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
-    // Modules this build ships without leave no screens behind (src/config/features.ts).
-    feedSkips: FEATURES.feed ? (feed?.n ?? 0) : 0,
+    feedSkips: feed?.n ?? 0,
     scrollsStopped: scrolls?.n ?? 0,
-    ai: FEATURES.ai ? { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 } : { thoughtFirst: 0, solvedAlone: 0 },
-    labArms: FEATURES.lab ? await loadLabArms() : [],
+    ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },
+    labArms: await loadLabArms(),
     history,
     goalWeekly: goal,
     age: settings.age,

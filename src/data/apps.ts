@@ -1,4 +1,3 @@
-import { FEATURES } from '@/config/features';
 import type { AppCategory } from '@/lib/pauseDecision';
 
 /**
@@ -116,17 +115,8 @@ export const NEVER_PAUSED_PACKAGES = [
   'com.android.settings',
 ] as const;
 
-/**
- * The kind of pause an app gets. Without Think first (FEATURES.ai off for v1),
- * an AI app is paused like any other chosen app, so choosing ChatGPT still does
- * something.
- */
-export function withThinkFirst(category: AppCategory): AppCategory {
-  return category === 'ai' && !FEATURES.ai ? 'scroll' : category;
-}
-
 export function categoryFor(packageName: string): AppCategory {
-  if (packageName in AI_PACKAGES) return withThinkFirst('ai');
+  if (packageName in AI_PACKAGES) return 'ai';
   if (packageName in SCROLL_PACKAGES) return 'scroll';
   return 'other';
 }

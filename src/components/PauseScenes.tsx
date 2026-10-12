@@ -15,7 +15,7 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, RadialGradient, Rect, Stop 
 
 import { PAUSE_SCENES_ENABLED } from '@/config/features';
 import { formatDuration } from '@/lib/format';
-import { promiseWords, type PauseScene } from '@/lib/pauseScene';
+import type { PauseScene } from '@/lib/pauseScene';
 import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -43,8 +43,6 @@ type SceneProps = {
   site: boolean;
   /** Minutes in this app today, for the sand. */
   minutesToday: number;
-  /** The person's own promise, for the pact. */
-  promise: string | null;
 };
 
 export function PauseSceneView(props: SceneProps) {
@@ -54,8 +52,6 @@ export function PauseSceneView(props: SceneProps) {
       return <WaterScene {...props} />;
     case 'sand':
       return <SandScene {...props} />;
-    case 'pact':
-      return <PactScene {...props} />;
     case 'focus':
       return <FocusScene {...props} />;
     default:
@@ -63,11 +59,10 @@ export function PauseSceneView(props: SceneProps) {
   }
 }
 
-/** What sits behind the whole screen: the breathing aurora (SP1) or the night sky (SP5). */
+/** What sits behind the whole screen: the breathing aurora (SP1). */
 export function PauseBackdrop({ scene }: { scene: PauseScene }) {
   if (!PAUSE_SCENES_ENABLED) return null;
   if (scene === 'aurora') return <Aurora />;
-  if (scene === 'pact') return <Stars />;
   return null;
 }
 
@@ -236,60 +231,6 @@ function Grain({ x, delay }: { x: number; delay: number }) {
     transform: [{ translateX: x * 0.4 * p.value }, { translateY: 96 * p.value }],
   }));
   return <Animated.View style={[styles.grain, style]} />;
-}
-
-// ------------------------------------------------------------------ SP5 · your pact in light, word by word
-
-const STARS = Array.from({ length: 36 }, (_, i) => ({ left: `${(i * 53) % 100}%`, top: `${(i * 29) % 70}%`, delay: (i * 290) % 3000 }));
-
-function Stars() {
-  const motion = useMotionOn();
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {STARS.map((s, i) => (
-        <Star key={i} left={s.left} top={s.top} delay={s.delay} motion={motion} />
-      ))}
-    </View>
-  );
-}
-
-function Star({ left, top, delay, motion }: { left: string; top: string; delay: number; motion: boolean }) {
-  const p = useSharedValue(0.5);
-  useEffect(() => {
-    if (!motion) return;
-    p.value = withDelay(delay, withRepeat(withSequence(withTiming(1, { duration: 1500 }), withTiming(0.1, { duration: 1500 })), -1));
-  }, [delay, motion, p]);
-  const style = useAnimatedStyle(() => ({ opacity: p.value }));
-  return <Animated.View style={[styles.star, { left: left as `${number}%`, top: top as `${number}%` }, style]} />;
-}
-
-function PactScene({ seconds, onDone, promise }: SceneProps) {
-  const { c, t } = useTheme();
-  const words = useMemo(() => promiseWords(promise ?? ''), [promise]);
-  return (
-    <View style={[styles.center, { alignItems: 'stretch' }]}>
-      <View style={{ alignItems: 'center' }}>
-        <BreathingShield seconds={seconds} size={96} onDone={onDone} />
-      </View>
-      <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
-      <View accessible accessibilityLabel={promise ?? ''} style={styles.words}>
-        {words.map((w, i) => (
-          <Word key={`${i}-${w}`} word={w} index={i} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function Word({ word, index }: { word: string; index: number }) {
-  const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const p = useSharedValue(motion ? 0 : 1);
-  useEffect(() => {
-    if (motion) p.value = withDelay(400 + index * 550, withTiming(1, { duration: 700, easing: Easing.out(Easing.cubic) }));
-  }, [index, motion, p]);
-  const style = useAnimatedStyle(() => ({ opacity: 0.12 + 0.88 * p.value, transform: [{ translateY: 8 * (1 - p.value) }] }));
-  return <Animated.Text style={[t.display, styles.word, { color: c.textPrimary }, style]}>{word}</Animated.Text>;
 }
 
 // ------------------------------------------------------------------ BS1 · a Focus or block: the app is drawn into the shield

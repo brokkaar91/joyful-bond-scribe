@@ -1,5 +1,4 @@
 ---
-import { shipped } from '../../config/shipped';
 import Logo from './Logo.astro';
 import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
 
@@ -16,7 +15,7 @@ const links = [
   { href: `${home}#how`, label: t.nav.how },
   { href: `${home}#doomscroll`, label: t.nav.doom },
   { href: `${home}#features`, label: t.nav.features },
-  ...(shipped('ai') ? [{ href: `${home}#think`, label: t.nav.think }] : []),
+  { href: `${home}#think`, label: t.nav.think },
   { href: localPath(lang, '/science'), label: t.nav.science },
   { href: localPath(lang, '/help'), label: t.nav.help },
   { href: `${home}#pricing`, label: t.nav.pricing },

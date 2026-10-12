@@ -24,13 +24,11 @@ import { pauseHeadline } from '@/lib/pauseMessages';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
-import { inPactWindow, pactPromise } from '@/lib/pact';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { DETOX_TOGETHER_ENABLED } from '@/config/features';
 import { dayKey } from '@/lib/day';
 import { keepingItUp } from '@/lib/detox';
 import { useDetox } from '@/store/detox';
-import { usePact } from '@/store/pact';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -85,8 +83,6 @@ export default function BlockScreen() {
   const resolve = usePause((s) => s.resolve);
   const appTimers = useSettings((s) => s.appTimers);
   const pauseStyle = useSettings((s) => s.pauseStyle);
-  const pact = usePact((s) => s.pact);
-  const pactLoaded = usePact((s) => s.loaded);
   const league = useDetox((s) => s.league);
   const detoxLoaded = useDetox((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
@@ -100,10 +96,6 @@ export default function BlockScreen() {
   const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
   const scene = picked && active && picked.id === active.id ? picked.scene : null;
   const [waited, setWaited] = useState(demo);
-
-  useEffect(() => {
-    if (!pactLoaded) void usePact.getState().load();
-  }, [pactLoaded]);
 
   // Detox Together: friends who kept their goal yesterday, from the league as last seen (no network here).
   useEffect(() => {
@@ -146,25 +138,19 @@ export default function BlockScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  const myPact = !demo && pact && active && active.site === null && pact.apps.includes(active.packageName) ? pact : null;
-  // "Try it" in Settings → Pause style shows the pact picture with an example promise.
-  const demoPact = demo && params.style === 'pact';
-  const pactNow = demoPact || (myPact ? inPactWindow(myPact, new Date()) : false);
-
   useEffect(() => {
-    if (scene || !active || (minutesToday === null && !waited) || (!demo && !pactLoaded && !waited)) return;
+    if (scene || !active || (minutesToday === null && !waited)) return;
     setPicked({
       id: active.id,
       scene: choosePauseScene({
         style: params.style ?? pauseStyle,
         block: active.block !== null,
-        pactNow,
         overBudget: active.overBudget,
         minutesKnown: (minutesToday ?? 0) > 0,
         turn: active.openCountToday + new Date().getDate(),
       }),
     });
-  }, [scene, active, minutesToday, waited, demo, pactLoaded, params.style, pauseStyle, pactNow]);
+  }, [scene, active, minutesToday, waited, params.style, pauseStyle]);
 
   // Only for the moment between the choice being recorded and the screen
   // closing (see leavePause).
@@ -192,7 +178,7 @@ export default function BlockScreen() {
         sub: active.overBudget
           ? timer > 0
             ? tr('{app}’s {min} minutes are up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { app, min: timer, seconds })
-            : tr('Your app timers are used up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
+            : tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
           : priorOpens > 0
             ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
                 nth: ordinal(priorOpens + 1),
@@ -200,8 +186,6 @@ export default function BlockScreen() {
               })
             : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
       };
-  // The pact (PA2): the person's own words, for the apps it is about. In its
-  // evening window they are the main message; the fact steps aside.
   const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
@@ -251,23 +235,15 @@ export default function BlockScreen() {
               appLabel={app}
               site={active.site !== null}
               minutesToday={spent}
-              promise={myPact ? pactPromise(myPact) : demoPact ? tr('Closed after 23:00, so I can sleep better.') : null}
             />
           ) : (
             <View style={styles.scenePlace} />
           )}
-          {scene !== 'pact' ? <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text> : null}
+          <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text>
           {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
-        {myPact && scene !== 'pact' ? (
-          <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.4)' }]}>
-            <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
-            <Text style={[t.title, { fontSize: 19, lineHeight: 26, color: c.textPrimary }]}>{pactPromise(myPact)}</Text>
-          </GlassCard>
-        ) : null}
-
-        {things.length > 0 && !pactNow ? (
+        {things.length > 0 ? (
           <GlassCard style={styles.card}>
             <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
               {tr('{time} on {app} today. As long as:', { time: formatDuration(spent), app })}
@@ -285,7 +261,7 @@ export default function BlockScreen() {
           </GlassCard>
         ) : null}
 
-        {active.fact && !pactNow ? <FactCard fact={active.fact} compact /> : null}
+        {active.fact ? <FactCard fact={active.fact} compact /> : null}
 
         <View style={styles.spacer} />
 
@@ -303,17 +279,12 @@ export default function BlockScreen() {
           </GlassCard>
         ) : (
           <>
-            <PrimaryButton label={myPact ? tr('Keep my pact') : tr('Let it go')} onPress={() => void closeApp()} />
+            <PrimaryButton label={tr('Let it go')} onPress={() => void closeApp()} />
             {choosing ? (
               <GlassCard style={styles.card}>
                 <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
                   {tr('How long do you want?')}
                 </Text>
-                {pactNow ? (
-                  <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-                    {tr('That’s okay. Tonight your pact bends; it doesn’t break. Tomorrow counts just as much.')}
-                  </Text>
-                ) : null}
                 <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
                   {MINUTES.map((m) => {
                     const on = m === minutes;

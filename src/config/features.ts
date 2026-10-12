@@ -29,19 +29,16 @@ export type ModuleKey =
 export const FEATURES: Record<ModuleKey, boolean> = {
   scroll: true,
   doomscroll: true,
-  // Off for v1 (docs/DECISIONS.md, 2026-10-11): simpler and less confusing for
-  // the first release. The code stays, so each can come back as a new feature.
-  // Without Think first, AI apps get the ordinary pause (src/data/apps.ts).
-  ai: false,
+  ai: true,
   budget: true,
   nudges: true,
   facts: true,
-  lab: false,
-  feed: false,
+  lab: true,
+  feed: true,
   deep: true,
   hard: true,
-  browserAi: false,
-  websites: false,
+  browserAi: true,
+  websites: true,
   // Off until accounts and invites exist (phase 4): a switch that does nothing
   // is a dead end. The screen stays in the code for then.
   circle: false,
@@ -66,10 +63,8 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
 };
 
 /**
- * `premium` marks a module that needs Premium as a whole. Blocks and Focus are
- * free up to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
- * In the UI, one word per idea (docs/DECISIONS.md, 2026-10-11): Pause, App
- * timers, Blocks, Focus, Strict mode; "budget" and "Deep Pause" stay code names.
+ * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
+ * to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
  */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
   scroll: {
@@ -88,7 +83,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   budget: {
-    get title() { return tr('App timers'); },
+    get title() { return tr('Daily budget'); },
     get description() { return tr('Longer pauses once your time is up'); },
     premium: false,
   },
@@ -113,8 +108,8 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
   deep: {
-    get title() { return tr('Blocks and Focus'); },
-    get description() { return tr('Apps closed on a schedule, or right now'); },
+    get title() { return tr('Deep Pause'); },
+    get description() { return tr('Scheduled or unbreakable focus sessions'); },
     premium: false,
   },
   hard: {
@@ -167,7 +162,7 @@ export const NEWSLETTER_ENABLED = true;
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).
  * Free; the user's own switches decide, this only lets a build ship without it.
  */
-export const SITE_GUARD_ENABLED = false; // off for v1 (docs/DECISIONS.md, 2026-10-11)
+export const SITE_GUARD_ENABLED = true;
 
 /**
  * The moving pictures of the pause and block screens (docs/DECISIONS.md,

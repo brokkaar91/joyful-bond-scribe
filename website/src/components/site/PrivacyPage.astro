@@ -6,15 +6,12 @@ import { EMAIL } from '../../config/contact';
  */
 import LegalPage from './LegalPage.astro';
 import { localPath, type Lang } from '../../i18n/site';
-import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-/** v1 ships without Feed filter, website blocking and Browser AI, and without invites (docs/DECISIONS.md, 2026-10-11). */
-const readsMore = shipped('feed') || shipped('websites');
 ---
 
 {
@@ -47,7 +44,7 @@ const readsMore = shipped('feed') || shipped('websites');
         <li>Every pause: when it happened, what you chose, how long you stayed</li>
         <li>What you tapped when a pause asked what you needed</li>
         <li>Your blocks, goals, app timers and settings</li>
-        <li>Which awareness facts you have seen</li>
+        <li>Which awareness facts you have seen, and what the on-device lab learned</li>
         <li>Your weekly reports and your 7-day challenge</li>
       </ul>
       <p>
@@ -74,8 +71,6 @@ const readsMore = shipped('feed') || shipped('websites');
           or type for you, or send anything anywhere.
         </li>
       </ul>
-{readsMore && (
-        <>
       <p>Three optional features look at slightly more, and only while you have them switched on:</p>
       <ul>
         <li>
@@ -88,8 +83,6 @@ const readsMore = shipped('feed') || shipped('websites');
         </li>
       </ul>
       <p>With all three off, the only thing read is the name of the app in front.</p>
-        </>
-      )}
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -142,8 +135,6 @@ const readsMore = shipped('feed') || shipped('websites');
         The legal basis is the contract with you. Google's own privacy policy applies to your Google account.
       </p>
 
-{shipped('invites') && (
-        <>
       <h2>Inviting friends from the app</h2>
       <p>
         When you open "Invite friends", the app sends that same anonymous app user id to our server to get your
@@ -154,8 +145,6 @@ const readsMore = shipped('feed') || shipped('websites');
         names, no email address, no screen time, no apps. The legal basis is our legitimate interest in rewarding
         invites; you can always choose not to open the invite screen or share a link.
       </p>
-        </>
-      )}
 
 {shipped('detox') && (
         <>
@@ -238,7 +227,7 @@ const readsMore = shipped('feed') || shipped('websites');
         <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
         <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
         <li>Je blokken, doelen, app-timers en instellingen</li>
-        <li>Welke feitjes je zag</li>
+        <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
         <li>Je weekrapporten en je 7-dagenchallenge</li>
       </ul>
       <p>
@@ -266,8 +255,6 @@ const readsMore = shipped('feed') || shipped('websites');
           scrollen of typen, of iets ergens naartoe sturen.
         </li>
       </ul>
-{readsMore && (
-        <>
       <p>Drie optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
       <ul>
         <li>
@@ -280,8 +267,6 @@ const readsMore = shipped('feed') || shipped('websites');
         </li>
       </ul>
       <p>Staan alle drie uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
-        </>
-      )}
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>
@@ -334,8 +319,6 @@ const readsMore = shipped('feed') || shipped('websites');
         grondslag is de overeenkomst met jou. Voor je Google-account geldt het privacybeleid van Google.
       </p>
 
-{shipped('invites') && (
-        <>
       <h2>Vrienden uitnodigen vanuit de app</h2>
       <p>
         Open je "Vrienden uitnodigen", dan stuurt de app datzelfde anonieme app-gebruikers-id naar onze server, voor je
@@ -346,8 +329,6 @@ const readsMore = shipped('feed') || shipped('websites');
         geen e-mailadres, geen schermtijd, geen apps. De grondslag is ons gerechtvaardigd belang om uitnodigingen te
         belonen; je kunt altijd kiezen het uitnodigscherm niet te openen of geen link te delen.
       </p>
-        </>
-      )}
 
 {shipped('detox') && (
         <>

@@ -5,7 +5,7 @@ import { getSetting, setSetting } from '@/db/repositories';
 import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
-import type { PauseStyle } from '@/lib/pauseScene';
+import { PAUSE_STYLES, type PauseStyle } from '@/lib/pauseScene';
 import { moduleAllowed } from '@/lib/premium';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
@@ -125,7 +125,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
       nightModeEnabled: night,
       hapticsEnabled: haptics,
-      pauseStyle,
+      // A style that no longer exists (the pact's) falls back to taking turns.
+      pauseStyle: PAUSE_STYLES.includes(pauseStyle) ? pauseStyle : 'rotate',
       language,
       startedAt,
       baseline,

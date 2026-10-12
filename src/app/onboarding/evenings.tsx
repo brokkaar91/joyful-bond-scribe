@@ -4,17 +4,21 @@ import { router } from 'expo-router';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 import { Icon, OnboardingStep, Reveal, StrictShield, useIntro, useMotionOn } from '@/components';
+import { saveDeepPauseSchedule } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import { formatClock, formatDuration } from '@/lib/format';
-import { STEP } from '@/lib/onboardingSteps';
+import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useAppIcons } from '@/store/icons';
+import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { useMeasured } from '@/store/onboarding';
+import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-/** The hour the pact closes the apps by default (src/lib/pact.ts defaultPact). */
+/** The evening block this step sets up: every night from 23:00 to 07:00. */
 const CLOSE_HOUR = 23;
+const OPEN_HOUR = 7;
 
 /** Minutes from `from` until the alarm's time of day, the first time it comes after `from`. */
 function minutesUntilAlarm(from: number, alarm: Date): number {
@@ -37,10 +41,30 @@ export default function EveningsStep() {
   const play = useIntro();
   const [alarm, setAlarm] = useState<Date | null>(null);
   const late = measured?.lastNight ?? null;
-  const next = () => router.push('/onboarding/pact');
+  const apps = useUsage((s) => s.apps);
+  const next = () => router.push('/onboarding/ai');
+
+  // "Close my apps at 23:00": an evening block for the apps chosen to pause.
+  async function closeTonight() {
+    const packages = apps.filter((a) => a.selected && a.category === 'scroll').map((a) => a.package);
+    if (packages.length > 0) {
+      await saveDeepPauseSchedule({
+        id: EVENING_BLOCK_ID,
+        label: tr('Evening'),
+        days: [0, 1, 2, 3, 4, 5, 6],
+        fromHour: CLOSE_HOUR,
+        toHour: OPEN_HOUR,
+        packages,
+        unbreakable: false,
+        enabled: true,
+      });
+      await syncNativeWatchLists().catch(() => undefined);
+    }
+    next();
+  }
 
   useEffect(() => {
-    if (measured && !late) router.replace('/onboarding/pact');
+    if (measured && !late) router.replace('/onboarding/ai');
   }, [measured, late]);
 
   useEffect(() => {
@@ -60,7 +84,7 @@ export default function EveningsStep() {
   const most = Math.max(sleepLast ?? 0, sleepTonight ?? 0, 1);
 
   return (
-    <OnboardingStep step={STEP.evenings} title={tr('Tonight can end differently')} ctaLabel={tr('Close my apps at {time}', { time: `${CLOSE_HOUR}:00` })} onContinue={next}>
+    <OnboardingStep step={STEP.evenings} title={tr('Tonight can end differently')} ctaLabel={tr('Close my apps at {time}', { time: `${CLOSE_HOUR}:00` })} onContinue={() => void closeTonight()} skipLabel={tr('Not now')} onSkip={next}>
       <View style={[styles.card, { backgroundColor: '#0B0D1A', borderColor: c.glassBorder }]}>
         <View style={styles.head}>
           <Text style={[t.label, { color: c.textMuted }]}>{tr('Last night')}</Text>

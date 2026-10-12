@@ -5,6 +5,26 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Back to before the pact, with the new onboarding and the moving pause
+
+Geoff: "draai dit terug maar wel met de geanimeerde nieuwe onboarding en geanimeerde blockschermen"
+(after seeing the app as it was on 4 October, the day before the pact).
+
+- **The app is as it was on 9 October, without the pact:** the new onboarding (2026-10-06) and the
+  pause pictures and block-screen intros (2026-10-05) stay; the pact is gone everywhere (its onboarding
+  step, the Today card, Settings → My pact, the pact picture in the pause, the manual article, its free
+  evening block). A saved "pact" pause style falls back to taking turns.
+- **The evening step keeps its promise without the pact:** "Close my apps at 23:00" now sets up an
+  ordinary evening block (23:00–07:00) for the chosen apps; "Not now" skips it. Onboarding: 11 steps.
+- **v1 (2026-10-11) is undone with it:** Feed filter, Websites, Think first, The lab and Invites are
+  on again, the onboarding keeps "three moves", and the Today screen is the fuller one. The entry below
+  stays as the record of what v1 was. Kept from after 9 October: the contact address.
+- **Watch out before release:** the privacy texts are the ones from before v1 again, including claims
+  that v1 found untrue ("no servers, ever"). They need the v1 wording back before the app goes to Play.
+- The code is not lost: v1 is commit 22a8679, the pact commit 088b649.
+
+---
+
 ## 2026-10-12 — Detox Together: a friends' league, after v1 (built, switched off)
 
 Geoff: "Bouw de functie Detox Together … een vriendenliga om samen minder op je telefoon te zitten."

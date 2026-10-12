@@ -12,7 +12,6 @@ import WaitlistForm from './WaitlistForm.astro';
 import { PLAN } from '../../i18n/plan';
 import facts from '../../data/facts.json';
 import { PRICES, SITE_URL, TEXT, fill, localPath, type Lang } from '../../i18n/site';
-import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
@@ -82,11 +81,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     </div>
     <div class="hero__visual" aria-hidden="false">
       <div class="glow"></div>
-      {shipped('ai') ? (
-        <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
-      ) : (
-        <Phone lang={lang} name="doomscroll" alt={t.doom.shotPause} width={250} tilt={-8} class="hero__back" eager />
-      )}
+      <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
       <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={300} tilt={4} class="hero__front" eager />
     </div>
   </section>
@@ -216,7 +211,6 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   </section>
 
   <!-- USP 2: Think first -->
-  {shipped('ai') && (
   <section class="wrap" id="think" aria-labelledby="think-title">
     <div class="think">
       <Phone lang={lang} name="think" alt={t.think.shot} width={290} tilt={-3} />
@@ -237,18 +231,15 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       </div>
     </div>
   </section>
-  )}
 
   <!-- USP 3 + 4: feed filter and honest numbers -->
-  <section class="wrap section duo" aria-label={shipped('feed') ? `${t.feed.eyebrow}, ${t.numbers.eyebrow}` : t.numbers.eyebrow}>
-    {shipped('feed') && (
-      <div class="stack duo__col">
-        <span class="eyebrow">{t.feed.eyebrow}</span>
-        <h2>{t.feed.title}</h2>
-        <p class="lead">{t.feed.lead}</p>
-        <Phone lang={lang} name="feed" alt={t.feed.shot} width={250} class="duo__phone" />
-      </div>
-    )}
+  <section class="wrap section duo" aria-label={`${t.feed.eyebrow}, ${t.numbers.eyebrow}`}>
+    <div class="stack duo__col">
+      <span class="eyebrow">{t.feed.eyebrow}</span>
+      <h2>{t.feed.title}</h2>
+      <p class="lead">{t.feed.lead}</p>
+      <Phone lang={lang} name="feed" alt={t.feed.shot} width={250} class="duo__phone" />
+    </div>
     <div class="stack duo__col">
       <span class="eyebrow">{t.numbers.eyebrow}</span>
       <h2>{t.numbers.title}</h2>
@@ -309,7 +300,6 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   </section>
 
   <!-- Invite friends: 3, 5 and 10 friends -->
-  {shipped('invites') && (
   <section class="wrap section" id="friends" aria-labelledby="friends-title">
     <div class="think">
       <Phone lang={lang} name="invite" alt={t.friends.shot} width={280} tilt={-3} />
@@ -331,7 +321,6 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       </div>
     </div>
   </section>
-  )}
 
   <!-- Trust -->
   <section class="wrap" aria-label="Privacy">
