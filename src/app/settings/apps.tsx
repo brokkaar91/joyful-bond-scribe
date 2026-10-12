@@ -13,6 +13,7 @@ import { syncAppTimers } from '@/services/appTimers';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { FEATURES } from '@/config/features';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -89,13 +90,14 @@ export default function AppsSettings() {
     <SettingsScreen help="apps"
       backLabel={tr('Settings')}
       title={tr('Your apps')}
-      subtitle={tr('Tick the apps that get a pause. AI apps get Think first.')}
+      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : tr('Tick the apps that get a pause.')}
       saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
       }}
     >
+      {FEATURES.ai ? (
       <GlassCard style={styles.think}>
         <Icon name="bulb" size={22} color="#D8B4FE" />
         <View style={{ flex: 1, gap: 2 }}>
@@ -112,6 +114,7 @@ export default function AppsSettings() {
           onChange={(v) => void setModule('ai', v).then(() => syncNativeWatchLists())}
         />
       </GlassCard>
+      ) : null}
 
       {!entitled ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>

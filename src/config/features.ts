@@ -29,7 +29,10 @@ export type ModuleKey =
 export const FEATURES: Record<ModuleKey, boolean> = {
   scroll: true,
   doomscroll: true,
-  ai: true,
+  // Off (Geoff, 2026-10-12: "think first uit deze versie halen"). The code
+  // stays, so it can come back later. Without Think first, AI apps get the
+  // ordinary pause (src/data/apps.ts withThinkFirst).
+  ai: false,
   budget: true,
   nudges: true,
   facts: true,
@@ -37,7 +40,8 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   feed: true,
   deep: true,
   hard: true,
-  browserAi: true,
+  // Think first on AI sites in the browser: part of Think first, so off with it.
+  browserAi: false,
   websites: true,
   // Off until accounts and invites exist (phase 4): a switch that does nothing
   // is a dead end. The screen stays in the code for then.

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { FEATURES } from '@/config/features';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -225,6 +226,7 @@ export default function Week() {
               {resist.total === 0 ? tr('No block screens yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
+          {FEATURES.ai ? (
           <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
             <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
             <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
@@ -232,6 +234,7 @@ export default function Week() {
               {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
             </Text>
           </GlassCard>
+          ) : null}
         </View>
 
         <GlassCard style={styles.card}>

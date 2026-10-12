@@ -15,6 +15,7 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { dateLocale, tr, trCount } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -23,7 +24,7 @@ const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
   { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
   { icon: 'filter', get text() { return tr('Feed filter: keep the app, lose the feed'); } },
-  { icon: 'globe', get text() { return tr('Block websites, and Think first on AI sites'); } },
+  { icon: 'globe', get text() { return FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser'); } },
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 

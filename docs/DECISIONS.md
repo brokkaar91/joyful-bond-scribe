@@ -5,6 +5,22 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Think first off in this version, also in the onboarding
+
+Geoff: "ik wil think first uit deze versie halen ook uit de onboarding".
+
+- `FEATURES.ai` and `FEATURES.browserAi` (Think first on AI sites) are off; the code stays, so it can
+  come back later as a new feature.
+- AI apps such as ChatGPT get the ordinary pause (`withThinkFirst` in `src/data/apps.ts`), also when
+  they were saved as AI apps before; they can be chosen in the apps step like any other app.
+- The onboarding has no AI step (10 steps). Think first is gone from Today, Settings → Apps and
+  Modules, Insights, Blocks → Websites, the paywall and Premium lists, the onboarding's last screen,
+  the privacy texts, the manual (via its `off` list, which a test keeps in step with the flags) and
+  the website (home, menu, comparison, prices, FAQ, privacy, terms) and the Play texts.
+- The 7-day plan's "Think first" day stays: it is advice to do yourself, not the app feature.
+
+---
+
 ## 2026-10-12 — Back to before the pact, with the new onboarding and the moving pause
 
 Geoff: "draai dit terug maar wel met de geanimeerde nieuwe onboarding en geanimeerde blockschermen"
@@ -18,7 +34,7 @@ Geoff: "draai dit terug maar wel met de geanimeerde nieuwe onboarding en geanime
   ordinary evening block (23:00–07:00) for the chosen apps; "Not now" skips it. Onboarding: 11 steps.
 - **v1 (2026-10-11) is undone with it:** Feed filter, Websites, Think first, The lab and Invites are
   on again, the onboarding keeps "three moves", and the Today screen is the fuller one. The entry below
-  stays as the record of what v1 was. Kept from after 9 October: the contact address.
+  stays as the record of what v1 was. Kept from after 9 October: the contact address, and Detox Together (built, still switched off).
 - **Watch out before release:** the privacy texts are the ones from before v1 again, including claims
   that v1 found untrue ("no servers, ever"). They need the v1 wording back before the app goes to Play.
 - The code is not lost: v1 is commit 22a8679, the pact commit 088b649.

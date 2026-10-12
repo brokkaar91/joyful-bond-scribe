@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { tr } from '@/i18n';
+import { FEATURES } from '@/config/features';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import GlassCard from './GlassCard';
 import Icon, { type IconName } from './Icon';
@@ -24,7 +25,11 @@ const ROWS = [
   {
     icon: 'filter' as IconName,
     get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
-    get body() { return tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.'); },
+    get body() {
+      return FEATURES.browserAi
+        ? tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
+        : tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+    },
   },
   {
     icon: 'lock' as IconName,

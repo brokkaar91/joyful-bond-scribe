@@ -17,6 +17,7 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { tr } from '@/i18n';
 import { FREE_LIMITS } from '@/lib/premium';
+import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
@@ -530,7 +531,7 @@ export function FreeVsPremium({ play }: { play: boolean }) {
     [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
     [tr('Strict mode: no way around it'), '–', yes],
     [tr('Feed filter: keep the app, lose the feed'), '–', yes],
-    [tr('Websites, and Think first on AI sites'), '–', yes],
+    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), '–', yes],
     [tr('Your full weekly report'), '–', yes],
   ];
   return (

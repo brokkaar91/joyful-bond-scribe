@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "sync:facts": "node -e \"for (const f of ['facts.json','manual.json']) require('fs').copyFileSync('../src/data/'+f,'src/data/'+f)\"",
+    "sync:facts": "node scripts/sync-data.mjs",
     "prebuild": "npm run sync:facts",
     "build": "astro build",
     "preview": "astro preview",

@@ -1,24 +1,43 @@
+import { FEATURES } from '@/config/features';
+
 /**
  * The onboarding's steps, in order (docs/DECISIONS.md, 2026-10-06: the new
- * onboarding, canvas "Nieuwe onboarding: het hele verhaal"). Welcome has no
- * number; a step that is skipped (no usage access, no AI apps, no late night)
- * keeps its number, so the bar never jumps back.
+ * onboarding, canvas "Nieuwe onboarding: het hele verhaal"; 2026-10-12: without
+ * the pact, and without the AI step while Think first is off). Welcome has no
+ * number; a step that is skipped (no usage access, no late night) keeps its
+ * number, so the bar never jumps back.
  */
-export const ONBOARDING_STEPS = 11;
+export type OnboardingStepKey =
+  | 'access'
+  | 'reveal'
+  | 'years'
+  | 'feel'
+  | 'moves'
+  | 'apps'
+  | 'timers'
+  | 'evenings'
+  | 'ai'
+  | 'shield'
+  | 'done';
 
-export const STEP = {
-  access: 1,
-  reveal: 2,
-  years: 3,
-  feel: 4,
-  moves: 5,
-  apps: 6,
-  timers: 7,
-  evenings: 8,
-  ai: 9,
-  shield: 10,
-  done: 11,
-} as const;
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'feel', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'done'];
+
+/** The steps this build shows, in order. */
+export function onboardingOrder(withAi: boolean): OnboardingStepKey[] {
+  return ALL.filter((k) => k !== 'ai' || withAi);
+}
+
+const ORDER = onboardingOrder(FEATURES.ai);
+
+export const ONBOARDING_STEPS = ORDER.length;
+
+/** Each step's number. A step the build leaves out shares the number of the step before it. */
+export const STEP = Object.fromEntries(
+  ALL.map((key, i) => [key, Math.max(1, ALL.slice(0, i + 1).filter((k) => ORDER.includes(k)).length)]),
+) as Record<OnboardingStepKey, number>;
+
+/** Where the evening step goes next: the AI step, or straight to switching the shield on. */
+export const AFTER_EVENINGS = FEATURES.ai ? ('/onboarding/ai' as const) : ('/onboarding/shield' as const);
 
 /** The evening block the "two evenings" step sets up (23:00–07:00). */
 export const EVENING_BLOCK_ID = 'evening';

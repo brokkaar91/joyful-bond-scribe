@@ -7,7 +7,7 @@ import { Icon, OnboardingStep, Reveal, StrictShield, useIntro, useMotionOn } fro
 import { saveDeepPauseSchedule } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import { formatClock, formatDuration } from '@/lib/format';
-import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
+import { AFTER_EVENINGS, EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useAppIcons } from '@/store/icons';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -42,7 +42,7 @@ export default function EveningsStep() {
   const [alarm, setAlarm] = useState<Date | null>(null);
   const late = measured?.lastNight ?? null;
   const apps = useUsage((s) => s.apps);
-  const next = () => router.push('/onboarding/ai');
+  const next = () => router.push(AFTER_EVENINGS);
 
   // "Close my apps at 23:00": an evening block for the apps chosen to pause.
   async function closeTonight() {
@@ -64,7 +64,7 @@ export default function EveningsStep() {
   }
 
   useEffect(() => {
-    if (measured && !late) router.replace('/onboarding/ai');
+    if (measured && !late) router.replace(AFTER_EVENINGS);
   }, [measured, late]);
 
   useEffect(() => {

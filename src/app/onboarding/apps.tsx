@@ -22,7 +22,7 @@ type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
- * O2 — Apps. AI apps are not in this list: they get Think first, a
+ * O2 — Apps. AI apps are not in this list while Think first is on: they get it, a
  * little later.
  *
  * The list comes from the launcher-intent <queries> block, with real icons and

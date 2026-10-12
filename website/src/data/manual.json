@@ -1,4 +1,8 @@
 {
+ "off": [
+  "ai",
+  "detox"
+ ],
  "chapters": [
   {
    "id": "start",
@@ -61,16 +65,6 @@
        "text": {
         "en": "If last night ran late, you see last night against tonight. “Close my apps at 23:00” sets up an evening block until 07:00; “Not now” skips it.",
         "nl": "Liep gisteravond laat uit, dan zie je gisteravond tegen vanavond. “Close my apps at 23:00” zet een avondblok tot 07:00 klaar; “Not now” slaat het over."
-       }
-      },
-      {
-       "title": {
-        "en": "Think first for AI apps",
-        "nl": "Think first voor AI-apps"
-       },
-       "text": {
-        "en": "Only when you have an AI app: one question before it opens, can you do this without AI? You can switch it off.",
-        "nl": "Alleen als je een AI-app hebt: één vraag voordat hij opengaat, kun je dit zonder AI? Je kunt het uitzetten."
        }
       },
       {
@@ -211,16 +205,6 @@
       },
       {
        "title": {
-        "en": "AI apps get Think first",
-        "nl": "AI-apps krijgen Think first"
-       },
-       "text": {
-        "en": "ChatGPT, Gemini and other AI apps get a question instead of a pause. Switch “Think first before AI apps” off if you don’t want that.",
-        "nl": "ChatGPT, Gemini en andere AI-apps krijgen een vraag in plaats van een pauze. Zet “Think first voor AI-apps” uit als je dat niet wilt."
-       }
-      },
-      {
-       "title": {
         "en": "Tap Done",
         "nl": "Tik op Klaar"
        },
@@ -265,8 +249,8 @@
         "nl": "Open Instellingen → Modules"
        },
        "text": {
-        "en": "Here you switch any part on or off: the pause, Doomscroll limit, Think first, the daily budget, nudges and more.",
-        "nl": "Hier zet je elk onderdeel aan of uit: de pauze, Doomscroll limit, Think first, het dagbudget, seintjes en meer."
+        "en": "Here you switch any part on or off: the pause, Doomscroll limit, the daily budget, nudges and more.",
+        "nl": "Hier zet je elk onderdeel aan of uit: de pauze, Doomscroll limit, het dagbudget, seintjes en meer."
        }
       },
       {
@@ -277,16 +261,6 @@
        "text": {
         "en": "Gentle: a short pause, easy to skip. Balanced: a pause, plus a longer one once your time is up. Strict: a longer pause, and you hold the button to open.",
         "nl": "Zacht: een korte pauze, makkelijk over te slaan. Midden: een pauze, en een langere zodra je tijd op is. Strikt: een langere pauze, en je houdt de knop vast om te openen."
-       }
-      },
-      {
-       "title": {
-        "en": "Set it for scrolling and for AI",
-        "nl": "Stel het in voor scrollen en voor AI"
-       },
-       "text": {
-        "en": "Scroll control and Think first each have their own setting.",
-        "nl": "Scrollcontrole en Think first hebben elk hun eigen instelling."
        }
       }
      ],
@@ -1075,142 +1049,6 @@
    ]
   },
   {
-   "id": "think",
-   "icon": "bulb",
-   "title": {
-    "en": "Think first",
-    "nl": "Think first"
-   },
-   "sub": {
-    "en": "Before you ask AI",
-    "nl": "Voordat je AI iets vraagt"
-   },
-   "articles": [
-    {
-     "id": "how",
-     "title": {
-      "en": "How Think first works",
-      "nl": "Zo werkt Think first"
-     },
-     "intro": {
-      "en": "AI is great. Autopilot isn’t. Before an AI app opens, ScreenLimit asks what you’re opening it for.",
-      "nl": "AI is geweldig. Op de automatische piloot niet. Voordat een AI-app opent, vraagt ScreenLimit waarvoor je hem opent."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Open ChatGPT or another AI app",
-        "nl": "Open ChatGPT of een andere AI-app"
-       },
-       "text": {
-        "en": "You see: what are you opening it for?",
-        "nl": "Je ziet: waarvoor open je hem?"
-       }
-      },
-      {
-       "title": {
-        "en": "Looking something up?",
-        "nl": "Iets opzoeken?"
-       },
-       "text": {
-        "en": "Then it opens right away. For looking things up, AI is fine.",
-        "nl": "Dan opent hij meteen. Voor opzoeken is AI prima."
-       }
-      },
-      {
-       "title": {
-        "en": "Learning or making something?",
-        "nl": "Iets leren of maken?"
-       },
-       "text": {
-        "en": "Think for 2 minutes yourself first. Got it? Tap “Got it — no AI needed”.",
-        "nl": "Denk eerst 2 minuten zelf na. Gelukt? Tik op “Gelukt, ik heb geen AI nodig”."
-       }
-      },
-      {
-       "title": {
-        "en": "Still want help?",
-        "nl": "Toch hulp nodig?"
-       },
-       "text": {
-        "en": "You get an opening sentence that asks AI for hints, not for the answer. “Copy and open” copies it and opens the app.",
-        "nl": "Je krijgt een openingszin die AI om hints vraagt, niet om het antwoord. “Kopieer en open” kopieert hem en opent de app."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "“Not now” closes the app. No harm done.",
-       "nl": "“Niet nu” sluit de app. Niks aan de hand."
-      }
-     ],
-     "try": {
-      "label": {
-       "en": "Try Think first",
-       "nl": "Probeer Think first"
-      },
-      "route": "/pause/think-first?demo=1"
-     }
-    },
-    {
-     "id": "settings",
-     "title": {
-      "en": "AI sites, and switching it off",
-      "nl": "AI-sites, en uitzetten"
-     },
-     "intro": {
-      "en": "Think first works for AI apps, and with Premium also for AI sites in your browser.",
-      "nl": "Think first werkt voor AI-apps, en met Premium ook voor AI-sites in je browser."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Switch it on or off",
-        "nl": "Zet het aan of uit"
-       },
-       "text": {
-        "en": "Settings → Apps → “Think first before AI apps”. Off: AI apps open without a question.",
-        "nl": "Instellingen → Apps → “Think first voor AI-apps”. Uit: AI-apps openen zonder vraag."
-       }
-      },
-      {
-       "title": {
-        "en": "Also on AI sites",
-        "nl": "Ook op AI-sites"
-       },
-       "text": {
-        "en": "Blocks → Websites → “Think first on AI sites”. ChatGPT, Gemini and others in your browser get the same question.",
-        "nl": "Blokken → Websites → “Think first op AI-sites”. ChatGPT, Gemini en andere in je browser krijgen dezelfde vraag."
-       }
-      },
-      {
-       "title": {
-        "en": "Make it firmer or lighter",
-        "nl": "Maak het strenger of lichter"
-       },
-       "text": {
-        "en": "Settings → Modules → Think first: Gentle, Balanced or Strict.",
-        "nl": "Instellingen → Modules → Think first: Zacht, Midden of Strikt."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "Insights shows how often you tried it yourself first.",
-       "nl": "Inzichten laat zien hoe vaak je het eerst zelf probeerde."
-      }
-     ],
-     "try": {
-      "label": {
-       "en": "Open Apps",
-       "nl": "Open Apps"
-      },
-      "route": "/settings/apps"
-     }
-    }
-   ]
-  },
-  {
    "id": "websites",
    "icon": "globe",
    "title": {
@@ -1540,8 +1378,8 @@
         "nl": "Je hulpmiddelen"
        },
        "text": {
-        "en": "Doomscroll limit, Think first, Feed filter, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, Think first, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
+        "en": "Doomscroll limit, Feed filter, Websites and Strict mode, each with a switch or a status.",
+        "nl": "Doomscroll limit, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
        }
       }
      ],
@@ -1778,8 +1616,8 @@
         "nl": "Gratis, voor altijd"
        },
        "text": {
-        "en": "Pauses, Think first, the daily limit, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
-        "nl": "Pauzes, Think first, de daglimiet, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
+        "en": "Pauses, the daily limit, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
+        "nl": "Pauzes, de daglimiet, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
        }
       },
       {
@@ -1788,8 +1626,8 @@
         "nl": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, Feed filter, website blocking, Think first on AI sites, Focus up to 4 hours, your full weekly report and sharing your week.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, Feed filter, websites blokkeren, Think first op AI-sites, Focus tot 4 uur, je volledige weekrapport en je week delen."
+        "en": "Every app and as many blocks as you need, Strict mode, Feed filter, website blocking, Focus up to 4 hours, your full weekly report and sharing your week.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, Feed filter, websites blokkeren, Focus tot 4 uur, je volledige weekrapport en je week delen."
        }
       },
       {
@@ -1950,219 +1788,6 @@
    ]
   },
   {
-   "id": "together",
-   "module": "detox",
-   "icon": "walk",
-   "title": {
-    "en": "Detox Together",
-    "nl": "Detox Together"
-   },
-   "sub": {
-    "en": "Seven days less phone, with friends",
-    "nl": "Zeven dagen minder telefoon, met vrienden"
-   },
-   "articles": [
-    {
-     "id": "how",
-     "title": {
-      "en": "How Detox Together works",
-      "nl": "Zo werkt Detox Together"
-     },
-     "intro": {
-      "en": "A league of 2 to 6 friends. Each of you cuts down on your own goal, for seven days, and you cheer each other on.",
-      "nl": "Een liga van 2 tot 6 vrienden. Ieder mindert op een eigen doel, zeven dagen lang, en jullie moedigen elkaar aan."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Start a detox",
-        "nl": "Start een detox"
-       },
-       "text": {
-        "en": "Today or Settings → Detox Together. Give the league a name. Your goal is your usual day minus an hour (half an hour under two hours); you can change it.",
-        "nl": "Vandaag of Instellingen → Detox Together. Geef de liga een naam. Je doel is je gewone dag min een uur (een half uur als je onder de twee uur zit); je kunt het aanpassen."
-       }
-      },
-      {
-       "title": {
-        "en": "Your toolkit",
-        "nl": "Je toolkit"
-       },
-       "text": {
-        "en": "ScreenLimit suggests a pause on your three heaviest apps and a quiet evening from 22:00 to 07:00. Take what helps.",
-        "nl": "ScreenLimit stelt een pauze voor op je drie zwaarste apps en een rustige avond van 22:00 tot 07:00. Neem wat helpt."
-       }
-      },
-      {
-       "title": {
-        "en": "Invite your people",
-        "nl": "Nodig je mensen uit"
-       },
-       "text": {
-        "en": "Share the link. Friends install ScreenLimit from it and land straight in your league. It’s free, for 16 and over.",
-        "nl": "Deel de link. Vrienden installeren ScreenLimit ermee en komen meteen in je liga. Het is gratis, vanaf 16 jaar."
-       }
-      },
-      {
-       "title": {
-        "en": "Seven days, one dot a day",
-        "nl": "Zeven dagen, één stip per dag"
-       },
-       "text": {
-        "en": "Day 1 is your first full day. Under your goal is a kept day (a full dot); over it is a bent day, never a failed one.",
-        "nl": "Dag 1 is je eerste volle dag. Onder je doel is een volgehouden dag (een volle stip); erboven is een gebogen dag, nooit een mislukte."
-       }
-      },
-      {
-       "title": {
-        "en": "Points and the weekly finale",
-        "nl": "Punten en de weekfinale"
-       },
-       "text": {
-        "en": "A kept day is 1 point. When everyone with a dot kept it, it’s a group day: +1 for each of you. On Monday the week’s winner gets the crown and everything starts at zero.",
-        "nl": "Een volgehouden dag is 1 punt. Hield iedereen met een stip het vol, dan is het een groepsdag: +1 voor ieder. Op maandag krijgt de winnaar van de week de kroon en begint alles weer bij nul."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "You win on your own goal, so a heavy user and a light user play on equal terms.",
-       "nl": "Je wint op je eigen doel, dus een zware en een lichte gebruiker spelen gelijk op."
-      },
-      {
-       "en": "One joker a week: a bent day doesn’t break your streak.",
-       "nl": "Eén joker per week: een gebogen dag breekt je reeks niet."
-      }
-     ],
-     "try": {
-      "label": {
-       "en": "Start a detox",
-       "nl": "Start een detox"
-      },
-      "route": "/detox/start"
-     }
-    },
-    {
-     "id": "league",
-     "title": {
-      "en": "Your league",
-      "nl": "Je liga"
-     },
-     "intro": {
-      "en": "Waves, a wager and what happens after day 7.",
-      "nl": "Zwaaien, een weddenschap en wat er na dag 7 gebeurt."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Wave",
-        "nl": "Zwaai"
-       },
-       "text": {
-        "en": "Tap the wave next to a friend, once a day. There is no chat: a wave says “I see you”.",
-        "nl": "Tik op het zwaaitje naast een vriend, één keer per dag. Er is geen chat: een zwaai zegt “ik zie je”."
-       }
-      },
-      {
-       "title": {
-        "en": "The wager",
-        "nl": "De weddenschap"
-       },
-       "text": {
-        "en": "Agree on something in words, like “Last place buys the coffee”. Never money. It comes out at the weekly finale.",
-        "nl": "Spreek iets af in woorden, zoals “De laatste haalt koffie”. Nooit geld. Bij de weekfinale zie je voor wie hij is."
-       }
-      },
-      {
-       "title": {
-        "en": "The morning note",
-        "nl": "Het ochtendbericht"
-       },
-       "text": {
-        "en": "Before noon, a short note about yesterday in your league. Never in the evening. Switch it off in Settings → Morning note.",
-        "nl": "Vóór 12 uur een kort bericht over gisteren in je liga. Nooit ’s avonds. Zet het uit in Instellingen → Ochtendbericht."
-       }
-      },
-      {
-       "title": {
-        "en": "After day 7",
-        "nl": "Na dag 7"
-       },
-       "text": {
-        "en": "“Keep going at this level” sets app timers to what your apps took during the detox. Or start a new round. Your league stays.",
-        "nl": "“Ga door op dit niveau” zet app-timers op wat je apps tijdens de detox kostten. Of start een nieuwe ronde. Je liga blijft."
-       }
-      },
-      {
-       "title": {
-        "en": "Leave quietly",
-        "nl": "Stil vertrekken"
-       },
-       "text": {
-        "en": "In your league, at the bottom. Your name, dots and badges are deleted from the server at once. Nobody gets a message.",
-        "nl": "Onderaan in je liga. Je naam, stippen en badges worden meteen van de server gewist. Niemand krijgt een bericht."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "Not using it for two days? You show as resting, without points lost for the others.",
-       "nl": "Twee dagen niet gebruikt? Dan sta je op rust, zonder dat de anderen er punten door verliezen."
-      }
-     ]
-    },
-    {
-     "id": "privacy",
-     "title": {
-      "en": "What your league sees",
-      "nl": "Wat je liga ziet"
-     },
-     "intro": {
-      "en": "Only whether you kept your goal. Never how long, never which apps.",
-      "nl": "Alleen of je je doel haalde. Nooit hoe lang, nooit welke apps."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Shared with your league",
-        "nl": "Gedeeld met je liga"
-       },
-       "text": {
-        "en": "The name you chose, your day dots (kept or bent), points, streaks, badges, waves and, if you wrote one, your “why”.",
-        "nl": "De naam die je koos, je dagstippen (volgehouden of gebogen), punten, reeksen, badges, zwaaien en, als je die schreef, je “waarom”."
-       }
-      },
-      {
-       "title": {
-        "en": "Never shared",
-        "nl": "Nooit gedeeld"
-       },
-       "text": {
-        "en": "Your minutes, your apps, your times, your goal and your messages. They are worked out on your phone and stay there.",
-        "nl": "Je minuten, je apps, je tijden, je doel en je berichten. Die worden op je telefoon uitgerekend en blijven daar."
-       }
-      },
-      {
-       "title": {
-        "en": "No account",
-        "nl": "Geen account"
-       },
-       "text": {
-        "en": "No email or password: a random id and the name you chose. Members gone for 30 days are deleted, and so are empty leagues.",
-        "nl": "Geen e-mail of wachtwoord: een willekeurig id en de naam die je koos. Wie 30 dagen weg is wordt gewist, net als lege liga’s."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "Leave quietly and everything about you in the league is deleted at once.",
-       "nl": "Vertrek stil en alles over jou in de liga wordt meteen gewist."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "privacy",
    "icon": "eye",
    "title": {
@@ -2262,8 +1887,8 @@
         "nl": "Alleen iets meer als jij erom vraagt"
        },
        "text": {
-        "en": "With Feed filter, ScreenLimit checks which screen of those apps is open. With blocked websites or Think first on AI sites, it reads only the address in your browser.",
-        "nl": "Met Feed filter kijkt ScreenLimit welk scherm van die apps open is. Met geblokkeerde websites of Think first op AI-sites leest het alleen het adres in je browser."
+        "en": "With Feed filter, ScreenLimit checks which screen of those apps is open. With blocked websites, it reads only the address in your browser.",
+        "nl": "Met Feed filter kijkt ScreenLimit welk scherm van die apps open is. Met geblokkeerde websites leest het alleen het adres in je browser."
        }
       },
       {
@@ -2352,8 +1977,8 @@
         "nl": "Staat het onderdeel aan?"
        },
        "text": {
-        "en": "Settings → Modules. Scroll control must be on for pauses, Think first for AI apps.",
-        "nl": "Instellingen → Modules. Scrollcontrole moet aan staan voor pauzes, Think first voor AI-apps."
+        "en": "Settings → Modules. Scroll control must be on for pauses.",
+        "nl": "Instellingen → Modules. Scrollcontrole moet aan staan voor pauzes."
        }
       }
      ],
@@ -2572,7 +2197,6 @@
   "oem": "help/battery",
   "premium": "premium/plans",
   "challenge": "premium/challenge",
-  "invite": "premium/invite",
-  "detox": "together/how"
+  "invite": "premium/invite"
  }
 }

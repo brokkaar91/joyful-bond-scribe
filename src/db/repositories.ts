@@ -6,6 +6,7 @@ import type { HardBlockFirmness, HardBlockRule, HardBlockRuleVersion, HardBlockT
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
+import { withThinkFirst } from '@/data/apps';
 import { getDb } from './index';
 import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
 
@@ -22,6 +23,10 @@ export async function upsertApp(app: AppRow): Promise<void> {
   );
 }
 
+/**
+ * Every read of an app goes through withThinkFirst: an app saved as an AI app
+ * while Think first was on is paused like any other app while it is off.
+ */
 export async function listApps(): Promise<AppRow[]> {
   const rows = await getDb().getAllAsync<{
     package: string;
@@ -29,7 +34,7 @@ export async function listApps(): Promise<AppRow[]> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps ORDER BY label');
-  return rows.map((r) => ({ ...r, selected: r.selected === 1 }));
+  return rows.map((r) => ({ ...r, category: withThinkFirst(r.category), selected: r.selected === 1 }));
 }
 
 export async function selectedApps(): Promise<AppRow[]> {
@@ -43,7 +48,7 @@ export async function getApp(packageName: string): Promise<AppRow | null> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps WHERE package = ?', [packageName]);
-  return r ? { ...r, selected: r.selected === 1 } : null;
+  return r ? { ...r, category: withThinkFirst(r.category), selected: r.selected === 1 } : null;
 }
 
 /* ---------------------------------------------------------- usage events */

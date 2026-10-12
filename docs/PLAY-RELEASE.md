@@ -92,9 +92,6 @@ BLOCK YOUR WAY
 • Doomscroll limit: a pause in the middle of a long scroll, sooner late at night.
 • Gambling and adult sites: closed in your browser, free for everyone. Lock it in for days or for good, let a friend hold the key, and find free, anonymous help lines right on the block screen.
 
-THINK FIRST — ONLY IN SCREENLIMIT
-When you open ChatGPT, Gemini or another AI app, ScreenLimit asks what it is for. Looking something up opens right away. For learning, writing or code: think for two minutes yourself, one question at a time, then take along a sentence that asks the AI for hints instead of answers. AI stays useful; your own thinking stays sharp.
-
 FEED FILTER
 Keep the app, lose the feed. Hide Reels, Explore, Shorts and For You, while messages, search and profiles keep working.
 
@@ -108,7 +105,7 @@ PRIVATE BY DESIGN
 • Uninstall anytime. Your phone stays yours.
 
 FREE AND PREMIUM
-Free for good: pauses before 3 apps, Think first for every AI app, your daily limit, 1 scheduled block, focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.
+Free for good: pauses before 3 apps, your daily limit, 1 scheduled block, focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.
 Premium adds every app and block, Strict mode, Feed filter, websites, your full weekly report and all your time back. €39.99 a year with 7 days free, or €6.99 a month. Students €19.99 a year.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
@@ -146,9 +143,6 @@ BLOKKEER OP JOUW MANIER
 • Doomscroll limit: een pauze midden in een lange scrollsessie, ’s avonds laat eerder.
 • Gok- en 18+-sites: dicht in je browser, gratis voor iedereen. Zet het dagen of voorgoed vast, laat een vriend de sleutel bewaren, en vind gratis, anonieme hulplijnen direct op het blokkadescherm.
 
-THINK FIRST — ALLEEN IN SCREENLIMIT
-Open je ChatGPT, Gemini of een andere AI-app, dan vraagt ScreenLimit waarvoor. Iets opzoeken gaat meteen. Bij leren, schrijven of code: denk eerst twee minuten zelf, met één vraag tegelijk, en neem dan een zin mee die de AI om hints vraagt in plaats van om het antwoord. AI blijft handig; je eigen denken blijft scherp.
-
 FEED FILTER
 Houd de app, verlies de feed. Verberg Reels, Verkennen, Shorts en Voor jou, terwijl berichten, zoeken en profielen gewoon werken.
 
@@ -162,7 +156,7 @@ PRIVACY ZIT IN HET ONTWERP
 • Altijd te verwijderen. Je telefoon blijft van jou.
 
 GRATIS EN PREMIUM
-Voor altijd gratis: pauzes vóór 3 apps, Think first bij elke AI-app, je daglimiet, 1 gepland blok, focus tot 30 minuten, de doomscrollpauze, en gok- en 18+-sites blokkeren.
+Voor altijd gratis: pauzes vóór 3 apps, je daglimiet, 1 gepland blok, focus tot 30 minuten, de doomscrollpauze, en gok- en 18+-sites blokkeren.
 Premium voegt toe: elke app en elk blok, strikte modus, Feed filter, websites, je volledige weekrapport en al je teruggewonnen tijd. € 39,99 per jaar met 7 dagen gratis, of € 6,99 per maand. Studenten € 19,99 per jaar.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
@@ -291,7 +285,7 @@ bewust niet aan).
 
 **Beschrijving** (Engels):
 ```
-ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on two optional features does it look further: Feed filter checks which screen of the user-selected apps is open (to hide Reels or Shorts), and website blocking (the user's own list, the optional gambling and adult site categories, and Think first on AI sites) reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
+ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on two optional features does it look further: Feed filter checks which screen of the user-selected apps is open (to hide Reels or Shorts), and website blocking (the user's own list and the optional gambling and adult site categories) reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
 ```
 
 ---
@@ -311,9 +305,8 @@ Neem hem op met de schermopname van je telefoon, zet de telefoon op **Engels**.
 4. (0:45) Kies Instagram (of een andere app) als app om te pauzeren. Rond de onboarding af.
 5. (1:00) Ga naar het beginscherm en **open Instagram**: de ScreenLimit-pauze verschijnt.
    Tik **Close Instagram**.
-6. (1:15) Open ChatGPT (als die er staat): de Think first-vraag verschijnt.
-7. (1:30) Laat in **Settings → About & privacy** zien dat berichten nooit gelezen worden.
-8. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**, open
+6. (1:30) Laat in **Settings → About & privacy** zien dat berichten nooit gelezen worden.
+7. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**, open
    Instagram opnieuw: de pauze komt nog steeds (via de reservedienst, met een melding
    "ScreenLimit is watching"). Dat laat de foreground service zien.
 
@@ -401,7 +394,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
    - Het duurt vaak een paar weken. Zonder deze toestemming kun je de app wel testen op
      je eigen iPhone, maar niet in de App Store zetten.
 3. Technisch werkt iOS anders dan Android: geen toegankelijkheidsservice, maar Apple's
-   eigen afschermscherm. De pauze, blokken en Think first zijn mogelijk; Feed filter
+   eigen afschermscherm. De pauze en blokken zijn mogelijk; Feed filter
    (Reels verbergen) niet. Dat vraagt nieuwe native code in Swift.
 
 ---

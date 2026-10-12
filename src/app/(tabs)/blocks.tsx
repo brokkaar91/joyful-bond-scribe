@@ -17,7 +17,7 @@ import {
   useNeedsAccessibility,
   HelpButton,
 } from '@/components';
-import { SITE_GUARD_ENABLED } from '@/config/features';
+import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
@@ -491,6 +491,7 @@ function WebsitesPanel() {
         </GlassCard>
       ) : null}
 
+      {FEATURES.browserAi ? (
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="bulb" size={22} color="#D8B4FE" />
         <View style={{ flex: 1, gap: 2 }}>
@@ -508,6 +509,7 @@ function WebsitesPanel() {
           }}
         />
       </GlassCard>
+      ) : null}
 
       <View style={[styles.row, { alignItems: 'flex-start' }]}>
         <Icon name="eye" size={16} color={c.textSecondary} />

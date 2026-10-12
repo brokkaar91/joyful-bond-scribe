@@ -35,7 +35,7 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, hide Reels and Shorts, and think before you ask AI. Android, coming soon.',
+      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, and hide Reels and Shorts while the app stays. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
@@ -86,7 +86,7 @@ const en = {
     moments: [
       ['23:47, in bed', 'One more video turns into forty minutes.'],
       ['Studying', 'You meant to check one message.'],
-      ['The AI reflex', 'You ask before you’ve even thought.'],
+      ['On the couch', 'You pick it up without noticing, again and again.'],
     ] as Pair[],
   },
   how: {
@@ -219,7 +219,6 @@ const en = {
       ['A pause before an app opens', 'y', 'y*', 'some'],
       ['A pause that grows each time you open the app', 'y', 'no', 'some'],
       ['Choose gentle or strict', 'y', 'no', 'some'],
-      ['Think first for AI apps', 'y', 'no', 'no'],
       ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
       ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
@@ -237,7 +236,6 @@ const en = {
     freeItems: [
       'Doomscroll limit',
       'Pauses before 3 apps',
-      'Think first for every AI app',
       'A timer per app',
       '1 scheduled block',
       'Focus up to 30 minutes',
@@ -251,7 +249,7 @@ const en = {
       'Every app, every block',
       'Strict mode',
       'Feed filter',
-      'Websites and AI sites',
+      'Websites',
       'Your week as a shareable story, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
@@ -290,7 +288,7 @@ const en = {
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, Think first, app timers, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'Pauses, app timers, the Doomscroll limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -299,10 +297,6 @@ const en = {
       [
         'How do app timers work?',
         'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your timers set your goal: the time you win back each week.',
-      ],
-      [
-        'Can I switch Think first off?',
-        'Yes. Settings → Your apps → Think first. Switched off, AI apps open without a question.',
       ],
       [
         'Do my friends have to pay?',
@@ -406,7 +400,7 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, verberg Reels en Shorts, en denk eerst zelf na voordat je AI iets vraagt. Binnenkort voor Android.',
+      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, en verberg Reels en Shorts terwijl de app blijft. Binnenkort voor Android.',
     ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
@@ -457,7 +451,7 @@ const nl: SiteText = {
     moments: [
       ['23:47, in bed', 'Nog één video wordt veertig minuten.'],
       ['Tijdens het studeren', 'Je wilde alleen even één bericht lezen.'],
-      ['De AI-reflex', 'Je vraagt het al voordat je zelf hebt nagedacht.'],
+      ['Op de bank', 'Je pakt hem zonder het te merken, keer op keer.'],
     ],
   },
   how: {
@@ -590,7 +584,6 @@ const nl: SiteText = {
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
       ['Een pauze die langer wordt elke keer dat je de app opent', 'y', 'no', 'some'],
       ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
-      ['Think first bij AI-apps', 'y', 'no', 'no'],
       ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
       ['Websites blokkeren', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
@@ -608,7 +601,6 @@ const nl: SiteText = {
     freeItems: [
       'Doomscroll limit',
       'Pauze vóór 3 apps',
-      'Think first bij elke AI-app',
       'Een timer per app',
       "1 schema",
       'Focus tot 30 minuten',
@@ -622,7 +614,7 @@ const nl: SiteText = {
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Feed filter',
-      'Websites en AI-sites',
+      'Websites',
       'Je week als deelbare story, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
@@ -661,7 +653,7 @@ const nl: SiteText = {
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, Think first, app-timers, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, app-timers, de Doomscroll limit, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',
@@ -670,10 +662,6 @@ const nl: SiteText = {
       [
         'Hoe werken app-timers?',
         'Elke gekozen app krijgt zijn eigen minuten per dag, voorgesteld iets onder wat je nu gebruikt; je past ze altijd aan in Instellingen. Bij 80% krijg je één seintje, en is de tijd op, dan krijgt die app een langere pauze. Hij sluit je nooit buiten. Samen zetten je timers je doel: de tijd die je elke week terugwint.',
-      ],
-      [
-        'Kan ik Think first uitzetten?',
-        'Ja. Instellingen → Je apps → Think first. Staat hij uit, dan openen AI-apps zonder vraag.',
       ],
       [
         'Moeten mijn vrienden betalen?',

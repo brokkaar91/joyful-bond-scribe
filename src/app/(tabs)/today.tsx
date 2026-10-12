@@ -352,14 +352,16 @@ export default function Today() {
       tone: 'accent',
       premium: 'feed',
     },
-    {
-      title: tr('Think first'),
-      detail: aiCount > 0 ? trCount(aiCount, 'before {n} AI app', 'before {n} AI apps') : tr('before AI apps'),
-      on: settings.isModuleOn('ai'),
-      icon: 'bulb',
-      href: '/settings/apps',
-      tone: 'violet',
-    },
+    ...(FEATURES.ai
+      ? [{
+          title: tr('Think first'),
+          detail: aiCount > 0 ? trCount(aiCount, 'before {n} AI app', 'before {n} AI apps') : tr('before AI apps'),
+          on: settings.isModuleOn('ai'),
+          icon: 'bulb' as IconName,
+          href: '/settings/apps',
+          tone: 'violet' as const,
+        }]
+      : []),
     {
       title: tr('Websites'),
       detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),

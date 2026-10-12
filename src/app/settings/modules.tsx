@@ -101,15 +101,19 @@ export default function Modules() {
           onChange={(v) => void settings.setFirmness('scroll', v)}
         />
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Think first')}</Text>
-        <Segmented
-          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
-            value: f,
-            label: FIRMNESS_META[f].label,
-          }))}
-          value={settings.firmness.ai}
-          onChange={(v) => void settings.setFirmness('ai', v)}
-        />
+        {FEATURES.ai ? (
+          <>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Think first')}</Text>
+            <Segmented
+              options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
+                value: f,
+                label: FIRMNESS_META[f].label,
+              }))}
+              value={settings.firmness.ai}
+              onChange={(v) => void settings.setFirmness('ai', v)}
+            />
+          </>
+        ) : null}
 
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open')}

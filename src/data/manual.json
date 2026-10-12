@@ -1,4 +1,8 @@
 {
+ "off": [
+  "ai",
+  "detox"
+ ],
  "chapters": [
   {
    "id": "start",
@@ -71,7 +75,8 @@
        "text": {
         "en": "Only when you have an AI app: one question before it opens, can you do this without AI? You can switch it off.",
         "nl": "Alleen als je een AI-app hebt: één vraag voordat hij opengaat, kun je dit zonder AI? Je kunt het uitzetten."
-       }
+       },
+       "module": "ai"
       },
       {
        "title": {
@@ -217,7 +222,8 @@
        "text": {
         "en": "ChatGPT, Gemini and other AI apps get a question instead of a pause. Switch “Think first before AI apps” off if you don’t want that.",
         "nl": "ChatGPT, Gemini en andere AI-apps krijgen een vraag in plaats van een pauze. Zet “Think first voor AI-apps” uit als je dat niet wilt."
-       }
+       },
+       "module": "ai"
       },
       {
        "title": {
@@ -265,8 +271,8 @@
         "nl": "Open Instellingen → Modules"
        },
        "text": {
-        "en": "Here you switch any part on or off: the pause, Doomscroll limit, Think first, the daily budget, nudges and more.",
-        "nl": "Hier zet je elk onderdeel aan of uit: de pauze, Doomscroll limit, Think first, het dagbudget, seintjes en meer."
+        "en": "Here you switch any part on or off: the pause, Doomscroll limit, the daily budget, nudges and more.",
+        "nl": "Hier zet je elk onderdeel aan of uit: de pauze, Doomscroll limit, het dagbudget, seintjes en meer."
        }
       },
       {
@@ -287,7 +293,8 @@
        "text": {
         "en": "Scroll control and Think first each have their own setting.",
         "nl": "Scrollcontrole en Think first hebben elk hun eigen instelling."
-       }
+       },
+       "module": "ai"
       }
      ],
      "tips": [
@@ -1208,7 +1215,8 @@
       "route": "/settings/apps"
      }
     }
-   ]
+   ],
+   "module": "ai"
   },
   {
    "id": "websites",
@@ -1540,8 +1548,8 @@
         "nl": "Je hulpmiddelen"
        },
        "text": {
-        "en": "Doomscroll limit, Think first, Feed filter, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, Think first, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
+        "en": "Doomscroll limit, Feed filter, Websites and Strict mode, each with a switch or a status.",
+        "nl": "Doomscroll limit, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
        }
       }
      ],
@@ -1778,8 +1786,8 @@
         "nl": "Gratis, voor altijd"
        },
        "text": {
-        "en": "Pauses, Think first, the daily limit, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
-        "nl": "Pauzes, Think first, de daglimiet, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
+        "en": "Pauses, the daily limit, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
+        "nl": "Pauzes, de daglimiet, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
        }
       },
       {
@@ -1788,8 +1796,8 @@
         "nl": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, Feed filter, website blocking, Think first on AI sites, Focus up to 4 hours, your full weekly report and sharing your week.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, Feed filter, websites blokkeren, Think first op AI-sites, Focus tot 4 uur, je volledige weekrapport en je week delen."
+        "en": "Every app and as many blocks as you need, Strict mode, Feed filter, website blocking, Focus up to 4 hours, your full weekly report and sharing your week.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, Feed filter, websites blokkeren, Focus tot 4 uur, je volledige weekrapport en je week delen."
        }
       },
       {
@@ -2262,8 +2270,8 @@
         "nl": "Alleen iets meer als jij erom vraagt"
        },
        "text": {
-        "en": "With Feed filter, ScreenLimit checks which screen of those apps is open. With blocked websites or Think first on AI sites, it reads only the address in your browser.",
-        "nl": "Met Feed filter kijkt ScreenLimit welk scherm van die apps open is. Met geblokkeerde websites of Think first op AI-sites leest het alleen het adres in je browser."
+        "en": "With Feed filter, ScreenLimit checks which screen of those apps is open. With blocked websites, it reads only the address in your browser.",
+        "nl": "Met Feed filter kijkt ScreenLimit welk scherm van die apps open is. Met geblokkeerde websites leest het alleen het adres in je browser."
        }
       },
       {
@@ -2352,8 +2360,8 @@
         "nl": "Staat het onderdeel aan?"
        },
        "text": {
-        "en": "Settings → Modules. Scroll control must be on for pauses, Think first for AI apps.",
-        "nl": "Instellingen → Modules. Scrollcontrole moet aan staan voor pauzes, Think first voor AI-apps."
+        "en": "Settings → Modules. Scroll control must be on for pauses.",
+        "nl": "Instellingen → Modules. Scrollcontrole moet aan staan voor pauzes."
        }
       }
      ],

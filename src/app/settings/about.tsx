@@ -2,7 +2,7 @@ import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
-import { DETOX_TOGETHER_ENABLED } from '@/config/features';
+import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
 
@@ -26,7 +26,9 @@ export default function About() {
     },
     {
       title: tr('We never read your messages'),
-      body: tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
+      body: FEATURES.browserAi
+        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.')
+        : tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
     },
     {
       title: tr('We never type or tap for you'),

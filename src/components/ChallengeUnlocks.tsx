@@ -14,6 +14,7 @@ import {
 } from '@/lib/challenge';
 import { FREE_LIMITS } from '@/lib/premium';
 import { space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 import { PrimaryButton, TextButton } from './Buttons';
@@ -52,7 +53,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     steps: () => [
       tr('Add the sites you drift to.'),
       tr('They’re blocked in Chrome, Samsung Internet, Firefox, Brave and Edge.'),
-      tr('Switch on Think first for AI sites like ChatGPT.'),
+      ...(FEATURES.ai ? [tr('Switch on Think first for AI sites like ChatGPT.')] : []),
     ],
     href: '/blocks?tab=websites',
   },

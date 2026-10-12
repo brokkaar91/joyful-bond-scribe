@@ -12,6 +12,7 @@ import WaitlistForm from './WaitlistForm.astro';
 import { PLAN } from '../../i18n/plan';
 import facts from '../../data/facts.json';
 import { PRICES, SITE_URL, TEXT, fill, localPath, type Lang } from '../../i18n/site';
+import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
@@ -81,7 +82,11 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     </div>
     <div class="hero__visual" aria-hidden="false">
       <div class="glow"></div>
-      <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
+      {shipped('ai') ? (
+        <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
+      ) : (
+        <Phone lang={lang} name="doomscroll" alt={t.doom.shotPause} width={250} tilt={-8} class="hero__back" eager />
+      )}
       <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={300} tilt={4} class="hero__front" eager />
     </div>
   </section>
@@ -211,6 +216,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   </section>
 
   <!-- USP 2: Think first -->
+  {shipped('ai') && (
   <section class="wrap" id="think" aria-labelledby="think-title">
     <div class="think">
       <Phone lang={lang} name="think" alt={t.think.shot} width={290} tilt={-3} />
@@ -231,6 +237,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       </div>
     </div>
   </section>
+  )}
 
   <!-- USP 3 + 4: feed filter and honest numbers -->
   <section class="wrap section duo" aria-label={`${t.feed.eyebrow}, ${t.numbers.eyebrow}`}>

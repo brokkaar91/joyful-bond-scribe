@@ -14,6 +14,7 @@ import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 /**
@@ -59,7 +60,7 @@ export default function Done() {
     ...(eveningFrom !== null
       ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: `${eveningFrom}:00` }) }]
       : []),
-    { icon: 'bulb', label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') },
+    ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }] : []),
     {
       icon: 'bars',
       label: tr('Daily limit'),
