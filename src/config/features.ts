@@ -175,3 +175,11 @@ export const SITE_GUARD_ENABLED = false; // off for v1 (docs/DECISIONS.md, 2026-
  * shield and screens without intros, for a phone where they would stutter.
  */
 export const PAUSE_SCENES_ENABLED = true;
+
+/**
+ * Detox Together: a league of 2–6 friends who each cut down towards their own
+ * goal (docs/DECISIONS.md, 2026-10-12). Not part of v1. Off = nothing of it in
+ * the app: no screen, no card, no request to any server. The group only ever
+ * sees day dots, points, streaks and badges, never minutes or apps.
+ */
+export const DETOX_TOGETHER_ENABLED = false;
