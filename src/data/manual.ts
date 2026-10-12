@@ -79,7 +79,8 @@ export type HelpSpot =
   | 'oem'
   | 'premium'
   | 'challenge'
-  | 'invite';
+  | 'invite'
+  | 'detox';
 
 function article(chapterId: string, a: StoredArticle, lang: Language): ManualArticle {
   return {

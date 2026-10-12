@@ -8,6 +8,7 @@ import {
   DetoxField,
   GlassButton,
   GlassCard,
+  HelpButton,
   Icon,
   MemberRow,
   PrimaryButton,
@@ -140,6 +141,7 @@ export default function League() {
             <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Week of {range}', { range: weekRange(monday) })}</Text>
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{league.name}</Text>
           </View>
+          <HelpButton spot="detox" />
         </View>
 
         {notice.finale ? (

@@ -70,6 +70,7 @@ export default function StartDetox() {
     <SettingsScreen
       backLabel={tr('Back')}
       title={tr('Start a detox')}
+      help="detox"
       subtitle={tr('Seven days with your friends, each on your own goal. Cut down, don’t stop: that is what lasts.')}
     >
       <GlassCard style={styles.card}>
