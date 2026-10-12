@@ -5,6 +5,32 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Detox Together: a friends' league, after v1 (in progress)
+
+Geoff: "Bouw de functie Detox Together … een vriendenliga om samen minder op je telefoon te zitten."
+Not part of v1: branch `claude/detox-together`, build flag `DETOX_TOGETHER_ENABLED = false`; with it
+off nothing in the app changes. Separate from the 7-day challenge, the trial and Premium (no entry from
+the challenge, no Premium reward).
+
+- **What sets it apart, and never changes:** the group never sees minutes or apps, and you win on your
+  OWN goal, not on the lowest screen time. Each finished day is judged on the phone; only "kept" or
+  "bent" goes to the server.
+- **Rules** (`src/lib/detox.ts`, tested): goal = usual day − 60 min (− 30 under 2 h), never above the
+  usual day; day 1 = the first full day after joining; after day 7 "keeping it"; dots kept / bent /
+  running / resting (two finished days without data); 1 point per day kept, +1 on a group day (at least
+  two people with data, all kept); week Monday–Sunday, finale on Monday, the crown stays until the next
+  winners, ties share; a streak with one joker a week (a day without data ends it); group streak; six
+  badges (night owl is worked out on the phone, so no evening times leave it); the wager is words only.
+- **Server: Cloudflare, not Supabase** (Geoff, 2026-10-12: "gebruik cloudflare"). D1 in the EU, next to
+  the site and the invites; this replaces SPEC §9's backend for leagues. A member is an HMAC of the
+  anonymous RevenueCat id per league, so the id is never stored. Leave = deleted at once; 30 days without
+  a sign of life, and empty leagues, are removed nightly. Setup: website/README.md, "Detox Together".
+- **Later, not now:** Pause Together (offline at the same time), team against team, joining with an
+  iPhone through the website, rewards with Premium. The data model leaves room for the first two
+  (`kind`, `team`).
+
+---
+
 ## 2026-10-11 — v1: simpler, more honest, less confusing (no new features)
 
 Geoff: "de app eenvoudiger, eerlijker en minder verwarrend maken voor de eerste release. Er komen GEEN
