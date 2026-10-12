@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../../config/contact';
 /**
  * How to delete everything. Google Play requires a public page like this for
  * apps with an account feature (the circle), and the app links to it.
@@ -44,7 +45,7 @@ const { lang } = Astro.props;
       <h2>The waitlist</h2>
       <p>
         Every email we send has an unsubscribe link, which removes you from the list straight away. Or email{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> and we delete your address within 30 days.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we delete your address within 30 days.
       </p>
 
       <h2>If you joined a circle</h2>
@@ -52,7 +53,7 @@ const { lang } = Astro.props;
         The circle is the one feature with an account (not available yet). Once it is, you delete it in{' '}
         <strong>Settings → Your circle → Delete my account</strong>, which removes your display name, your circle links,
         unlock requests and any weekly totals you shared. You can also email{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> from the address you signed up with, without the app installed;
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> from the address you signed up with, without the app installed;
         we delete the account and confirm within 30 days. We will not ask why.
       </p>
 
@@ -93,7 +94,7 @@ const { lang } = Astro.props;
       <h2>De wachtlijst</h2>
       <p>
         Elke mail die we sturen heeft een afmeldlink, waarmee je direct van de lijst af bent. Of mail naar{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> en we verwijderen je adres binnen 30 dagen.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> en we verwijderen je adres binnen 30 dagen.
       </p>
 
       <h2>Als je in een kring zat</h2>
@@ -101,7 +102,7 @@ const { lang } = Astro.props;
         De kring is de enige functie met een account (nog niet beschikbaar). Zodra die er is, verwijder je hem via{' '}
         <strong>Instellingen → Jouw kring → Mijn account verwijderen</strong>. Dat wist je weergavenaam, je
         kringverbindingen, ontgrendelverzoeken en eventuele gedeelde weektotalen. Je kunt ook mailen naar{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> vanaf het adres waarmee je je aanmeldde, zonder dat de app
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> vanaf het adres waarmee je je aanmeldde, zonder dat de app
         geïnstalleerd is; we verwijderen het account en bevestigen dat binnen 30 dagen. We vragen niet waarom.
       </p>
 

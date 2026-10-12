@@ -2,6 +2,7 @@
 /** Contact and imprint. [BRACKETS] are placeholders; see website/README.md. */
 import LegalPage from './LegalPage.astro';
 import type { Lang } from '../../i18n/site';
+import { EMAIL } from '../../config/contact';
 
 interface Props {
   lang: Lang;
@@ -22,12 +23,12 @@ const c = {
       ['Address', '[ADDRESS], the Netherlands'],
       ['Chamber of Commerce (KvK)', '[KVK NUMBER]'],
       ['VAT number', '[VAT NUMBER]'],
-      ['General questions and feedback', '[CONTACT EMAIL]'],
-      ['Privacy and deletion', '[PRIVACY EMAIL]'],
+      ['General questions and feedback', EMAIL],
+      ['Privacy and deletion', EMAIL],
     ],
     securityTitle: 'Reporting a security problem',
     security:
-      'Please email [PRIVACY EMAIL] before posting about it publicly. We will fix it and credit you once it is fixed.',
+      `Please email ${EMAIL} before posting about it publicly. We will fix it and credit you once it is fixed.`,
     noForm: 'There is no contact form on this page on purpose: a form would mean a server, and a server would mean logs.',
   },
   nl: {
@@ -42,19 +43,19 @@ const c = {
       ['Adres', '[ADDRESS], Nederland'],
       ['KvK-nummer', '[KVK NUMBER]'],
       ['Btw-nummer', '[VAT NUMBER]'],
-      ['Vragen en feedback', '[CONTACT EMAIL]'],
-      ['Privacy en verwijderen', '[PRIVACY EMAIL]'],
+      ['Vragen en feedback', EMAIL],
+      ['Privacy en verwijderen', EMAIL],
     ],
     securityTitle: 'Een beveiligingsprobleem melden',
     security:
-      'Mail naar [PRIVACY EMAIL] voordat je er openbaar over schrijft. We lossen het op en noemen je naam zodra het is opgelost.',
+      `Mail naar ${EMAIL} voordat je er openbaar over schrijft. We lossen het op en noemen je naam zodra het is opgelost.`,
     noForm:
       'Op deze pagina staat bewust geen contactformulier: een formulier betekent een server, en een server betekent logboeken.',
   },
 }[lang];
 
-/** Shows [PLACEHOLDERS] highlighted, so they stand out until they are filled in. */
-const parts = (text: string) => text.split(/(\[[A-Z ]+\])/g);
+/** Shows [PLACEHOLDERS] highlighted, so they stand out until they are filled in; the address is a link. */
+const parts = (text: string) => text.split(new RegExp(`(\\[[A-Z ]+\\]|${EMAIL.replace(/\./g, '\\.')})`, 'g'));
 ---
 
 <LegalPage lang={lang} title={c.title} description={c.description} eyebrow={c.eyebrow} heading={c.heading}>
@@ -64,13 +65,13 @@ const parts = (text: string) => text.split(/(\[[A-Z ]+\])/g);
       c.rows.map(([label, value]) => (
         <div class="imprint__row">
           <dt>{label}</dt>
-          <dd>{parts(value).map((p) => (p.startsWith('[') ? <span class="placeholder">{p}</span> : p))}</dd>
+          <dd>{parts(value).map((p) => (p === EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : p.startsWith('[') ? <span class="placeholder">{p}</span> : p))}</dd>
         </div>
       ))
     }
   </dl>
   <h2>{c.securityTitle}</h2>
-  <p>{parts(c.security).map((p) => (p.startsWith('[') ? <span class="placeholder">{p}</span> : p))}</p>
+  <p>{parts(c.security).map((p) => (p === EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : p.startsWith('[') ? <span class="placeholder">{p}</span> : p))}</p>
   <p class="muted">{c.noForm}</p>
 </LegalPage>
 

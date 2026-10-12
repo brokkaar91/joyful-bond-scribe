@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../../config/contact';
 /**
  * The privacy policy, for the app, this website and the waitlist.
  * [BRACKETS] are placeholders; see website/README.md, "Before launch".
@@ -36,7 +37,7 @@ const readsMore = shipped('feed') || shipped('websites');
         ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>,{' '}
         <span class="placeholder">[ADDRESS]</span>, the Netherlands, Chamber of Commerce (KvK){' '}
         <span class="placeholder">[KVK NUMBER]</span>. Privacy questions:{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span>.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>In the app: on your phone, and only there</h2>
@@ -130,7 +131,7 @@ const readsMore = shipped('feed') || shipped('websites');
         7-day plan, and short tips. The list is kept with Brevo (Sendinblue SAS, France), in the EU. We ask you to
         confirm by email first (double opt-in); an address that is never confirmed is not added to the list. The legal
         basis is your consent, which you can withdraw at any time with the unsubscribe link in every email, or by
-        writing to <span class="placeholder">[PRIVACY EMAIL]</span>. Your address is removed as soon as you
+        writing to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Your address is removed as soon as you
         unsubscribe.
       </p>
 
@@ -175,7 +176,7 @@ const readsMore = shipped('feed') || shipped('websites');
       <p>
         Under the GDPR you can ask for access to your data, correction, deletion, a copy in a portable format, or object
         to its use. For everything in the app, Settings does this immediately without asking us. For the waitlist, email{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> and we answer within 30 days. You can also complain to
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we answer within 30 days. You can also complain to
         the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your own national authority.{' '}
         <a href={localPath('en', '/delete-account')}>How to delete everything</a>.
       </p>
@@ -204,7 +205,7 @@ const readsMore = shipped('feed') || shipped('websites');
       <p>
         ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>, <span class="placeholder">[ADDRESS]</span>,
         Nederland, KvK <span class="placeholder">[KVK NUMBER]</span>. Vragen over privacy:{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span>.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>In de app: op je telefoon, en alleen daar</h2>
@@ -300,7 +301,7 @@ const readsMore = shipped('feed') || shipped('websites');
         early-bird-aanbod, het 7-dagenplan en korte tips. De lijst staat bij Brevo (Sendinblue SAS, Frankrijk), in de
         EU. We vragen je eerst per mail te bevestigen (dubbele opt-in); een adres dat nooit wordt bevestigd, komt niet
         op de lijst. De grondslag is je toestemming, die je altijd intrekt via de afmeldlink in elke mail, of door te
-        mailen naar <span class="placeholder">[PRIVACY EMAIL]</span>. Je adres verdwijnt zodra je je afmeldt.
+        mailen naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Je adres verdwijnt zodra je je afmeldt.
       </p>
 
       <h2>Aankopen</h2>
@@ -344,7 +345,7 @@ const readsMore = shipped('feed') || shipped('websites');
       <p>
         Onder de AVG kun je vragen om inzage, correctie, verwijdering, een kopie in een overdraagbaar formaat, of bezwaar
         maken tegen het gebruik. Voor alles in de app doe je dat meteen zelf via Instellingen, zonder ons iets te
-        vragen. Voor de wachtlijst mail je naar <span class="placeholder">[PRIVACY EMAIL]</span>; we antwoorden binnen
+        vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
         30 dagen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.{' '}
         <a href={localPath('nl', '/delete-account')}>Zo verwijder je alles</a>.
       </p>

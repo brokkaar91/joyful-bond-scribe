@@ -167,7 +167,7 @@ ScreenLimit is voor iedereen vanaf 13 jaar. Het is geen medisch hulpmiddel en do
 |---|---|
 | App category | Productivity |
 | Tags | Digital wellbeing, Productivity, Focus |
-| Email | je contactadres (verplicht, is openbaar) |
+| Email | `hello@screenlimit.com` (verplicht, is openbaar) |
 | Website | `https://getscreenlimit.com` |
 | Privacy policy | `https://getscreenlimit.com/privacy` |
 
