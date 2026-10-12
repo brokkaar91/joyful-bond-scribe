@@ -18,6 +18,7 @@ import { tr, trCount } from '@/i18n';
 export default function Finale() {
   const { c, t } = useTheme();
   const league = useDetox((s) => s.league);
+  const loaded = useDetox((s) => s.loaded);
   const card = useRef<View>(null);
   const today = dayKey(new Date());
   const monday = finaleWeek(today) ?? shiftDay(weekStartOf(today), -7);
@@ -25,7 +26,12 @@ export default function Finale() {
   useEffect(() => {
     void setSetting('detoxFinaleSeen', monday);
   }, [monday]);
+  // Opened straight from a notification or a link: read the league first.
+  useEffect(() => {
+    if (!loaded) void useDetox.getState().load();
+  }, [loaded]);
 
+  if (!loaded) return null;
   if (!league) return <Redirect href="/detox" />;
   const sunday = shiftDay(monday, 7);
   const scores = weekScores(league.members, monday, sunday);

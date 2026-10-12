@@ -170,9 +170,9 @@ export default function League() {
         <GlassCard padded={false} style={styles.list}>
           <View style={styles.listHead}>
             <Text style={[t.label, { color: c.textMuted }]}>{tr('This week')}</Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>{tr('points')}</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{scores.every((s) => s.points === 0) ? tr('A new week: everyone at zero') : tr('points')}</Text>
           </View>
-          {scores.map((s) => {
+          {scores.map((s, _, all) => {
             const m = league.members.find((x) => x.id === s.id)!;
             return (
               <MemberRow
@@ -181,7 +181,8 @@ export default function League() {
                 members={league.members}
                 me={s.id === league.you}
                 today={today}
-                place={s.place}
+                // Before anyone has a point (a Monday), nobody has a place yet.
+                place={all.some((o) => o.points > 0) ? s.place : 0}
                 points={s.points}
                 crowned={crown.has(s.id)}
                 waved={waved.has(s.id)}

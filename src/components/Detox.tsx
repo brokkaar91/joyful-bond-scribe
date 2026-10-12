@@ -122,6 +122,7 @@ export function LeagueTodayCard({ league }: { league: LeagueView }) {
   const ranked = ranking(weekScores(league.members, weekStartOf(today), today));
   const me = ranked.find((s) => s.id === league.you);
   const keeping = league.members.filter((m) => m.results[shiftDay(today, -1)] === 'kept').length;
+  const fresh = ranked.every((s) => s.points === 0);
   return (
     <Pressable accessibilityRole="button" onPress={() => router.push('/detox')} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
       <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.35)' }]}>
@@ -131,7 +132,7 @@ export function LeagueTodayCard({ league }: { league: LeagueView }) {
         </View>
         <Text style={[t.heading, { color: c.textPrimary }]}>{league.name}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {me ? tr('You’re number {place} this week · {points} points', { place: me.place, points: me.points }) : ''}
+          {fresh ? tr('A new week: everyone at zero') : me ? tr('You’re number {place} this week · {points} points', { place: me.place, points: me.points }) : ''}
           {keeping > 0 ? ` · ${trCount(keeping, '{n} kept it yesterday', '{n} kept it yesterday')}` : ''}
         </Text>
         <View style={{ gap: 6 }}>
@@ -189,7 +190,8 @@ export function MemberRow(props: {
       <View style={styles.between}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text numberOfLines={1} style={[t.heading, { color: c.textPrimary }]}>
-            {props.place}. {member.name}
+            {props.place > 0 ? `${props.place}. ` : ''}
+            {member.name}
             {props.crowned ? ' 👑' : ''}
             {props.me ? <Text style={{ color: c.textMuted, fontWeight: '400' }}>{`  ${tr('you')}`}</Text> : null}
           </Text>

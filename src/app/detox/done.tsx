@@ -21,7 +21,7 @@ import { tr } from '@/i18n';
  */
 export default function DetoxDone() {
   const { c, t } = useTheme();
-  const { league, set } = useDetox();
+  const { loaded, load, league, set } = useDetox();
   const usage = useUsage();
   const settings = useSettings();
   const card = useRef<View>(null);
@@ -32,7 +32,12 @@ export default function DetoxDone() {
   useEffect(() => {
     if (start) void setSetting('detoxDoneSeen', start);
   }, [start]);
+  // Opened straight from a notification or a link: read the league first.
+  useEffect(() => {
+    if (!loaded) void load();
+  }, [loaded, load]);
 
+  if (!loaded) return null;
   if (!league || !me || !start) return <Redirect href="/detox" />;
   const today = dayKey(new Date());
   const result = roundResult(me, start, today);
