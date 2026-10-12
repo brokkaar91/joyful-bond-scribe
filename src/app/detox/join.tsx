@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
 import { DetoxField, GlassCard, Icon, OnboardingStep, StrictShield, detoxErrorText } from '@/components';
 import { MIN_AGE, isLeagueCode } from '@/lib/detox';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { joinLeague, pendingLeagueCode, previewLeague } from '@/services/detox';
+import { cachedLeague, joinLeague, leaveLeague, myDetox, pendingLeagueCode, previewLeague } from '@/services/detox';
 import { useDetox } from '@/store/detox';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
@@ -54,6 +54,27 @@ export default function JoinLeague() {
   }, [perms.usageStats, step]);
 
   const title = preview?.by ? tr('Join {name}’s league', { name: preview.by }) : tr('Join the league');
+
+  // One league at a time: already in another one, ask before leaving it.
+  useEffect(() => {
+    if (!code) return;
+    void Promise.all([myDetox(), cachedLeague()]).then(([mine, current]) => {
+      if (!mine) return;
+      if (mine.code === code) {
+        router.replace('/detox');
+        return;
+      }
+      Alert.alert(
+        tr('You’re in a league already'),
+        tr('One league at a time. Leave “{name}” quietly and join this one?', { name: current?.name ?? '' }),
+        [
+          { text: tr('Stay'), style: 'cancel', onPress: () => router.replace('/detox') },
+          { text: tr('Leave and join'), onPress: () => void leaveLeague().then(() => setLeague(null)) },
+        ],
+        { cancelable: false },
+      );
+    });
+  }, [code, setLeague]);
 
   async function join() {
     if (!code) return;

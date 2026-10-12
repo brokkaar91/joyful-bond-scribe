@@ -1849,5 +1849,8 @@
  "Everyone kept their goal: a group day. 🤝": "Iedereen haalde het eigen doel: een groepsdag. 🤝",
  "{kept} of {of} kept their goal.": "{kept} van de {of} haalden hun doel.",
  "{name} is on a {days}-day streak. 🔥": "{name} zit op een reeks van {days} dagen. 🔥",
- "Yesterday in {league}": "Gisteren in {league}"
+ "Yesterday in {league}": "Gisteren in {league}",
+ "You’re in a league already": "Je zit al in een liga",
+ "One league at a time. Leave “{name}” quietly and join this one?": "Eén liga tegelijk. Stil vertrekken uit ‘{name}’ en bij deze aansluiten?",
+ "Leave and join": "Vertrekken en aansluiten"
 }
