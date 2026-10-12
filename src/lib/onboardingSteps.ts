@@ -3,7 +3,8 @@ import { FEATURES } from '@/config/features';
 /**
  * The onboarding's steps, in order (docs/DECISIONS.md, 2026-10-06: the new
  * onboarding, canvas "Nieuwe onboarding: het hele verhaal"; 2026-10-12: without
- * the pact, and without the AI step while Think first is off). Welcome has no
+ * the pact and "How ScreenLimit helps" (the pause demo already shows it),
+ * and without the AI step while Think first is off). Welcome has no
  * number; a step that is skipped (no usage access, no late night) keeps its
  * number, so the bar never jumps back.
  */
@@ -12,7 +13,6 @@ export type OnboardingStepKey =
   | 'reveal'
   | 'years'
   | 'feel'
-  | 'moves'
   | 'apps'
   | 'timers'
   | 'evenings'
@@ -20,7 +20,7 @@ export type OnboardingStepKey =
   | 'shield'
   | 'done';
 
-const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'feel', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'done'];
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'feel', 'apps', 'timers', 'evenings', 'ai', 'shield', 'done'];
 
 /** The steps this build shows, in order. */
 export function onboardingOrder(withAi: boolean): OnboardingStepKey[] {
