@@ -28,6 +28,7 @@ export { default as BreathingShield } from './BreathingShield';
 export { default as StrictShield } from './StrictShield';
 export { SiteGuardCard, TalkSheet, guardDate } from './SiteGuard';
 export { default as HelpButton, HelpSheet } from './HelpButton';
+export { ChapterBar, ChapterPager } from './ManualNav';
 export { default as ScreenError } from './ScreenError';
 export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
 export { PauseBackdrop, PauseSceneView } from './PauseScenes';

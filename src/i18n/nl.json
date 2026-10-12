@@ -1778,5 +1778,8 @@
  "Websites in your browser": "Websites in je browser",
  "Pauses, the daily limit, {apps} apps and {blocks} block. Free for good.": "Pauzes, de daglimiet, {apps} apps en {blocks} blok. Voor altijd gratis.",
  "Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.": "Feed filter: of Reels, Shorts of een feed in beeld is in de apps die je kiest. Websites die je blokkeert (je eigen lijst, of gok- en pornosites): alleen het adres in je browser, nooit de pagina.",
- "The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.": "De toegankelijkheidsservice meldt welke app op de voorgrond staat. Hij kijkt alleen ín een app als je Feed filter aanzet of een website blokkeert, en dan alleen naar wat die functies nodig hebben: welk scherm open is, of het adres in je browser."
+ "The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.": "De toegankelijkheidsservice meldt welke app op de voorgrond staat. Hij kijkt alleen ín een app als je Feed filter aanzet of een website blokkeert, en dan alleen naar wat die functies nodig hebben: welk scherm open is, of het adres in je browser.",
+ "Chapters": "Hoofdstukken",
+ "Next chapter: {title}": "Volgend hoofdstuk: {title}",
+ "Previous chapter: {title}": "Vorig hoofdstuk: {title}"
 }

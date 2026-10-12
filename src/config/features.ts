@@ -177,9 +177,9 @@ export const PAUSE_SCENES_ENABLED = true;
 
 /**
  * Detox Together: a group of 2–6 friends who each cut down towards their own
- * goal (docs/DECISIONS.md, 2026-10-12). On for testing on phones (Geoff,
- * 2026-10-12). Off = nothing of it in the app: no screen, no card, no request
- * to any server. The group only ever sees day dots, points, streaks and
- * badges, never minutes or apps.
+ * goal (docs/DECISIONS.md, 2026-10-12). Off again (Geoff, 2026-10-12: "take it
+ * out of the app"); the code stays. Off = nothing of it in the app: no screen,
+ * no card, no request to any server. The group only ever sees day dots,
+ * points, streaks and badges, never minutes or apps.
  */
-export const DETOX_TOGETHER_ENABLED = true;
+export const DETOX_TOGETHER_ENABLED = false;

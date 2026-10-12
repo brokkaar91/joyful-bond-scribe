@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — Detox Together out of the app again; equal tool tiles; chapters in the manual
+
+- Geoff, after trying it: "The detox together looks bad take it out of the app". `DETOX_TOGETHER_ENABLED`
+  is off again and the manual hides its chapter; nothing of it shows in the app. The code (and the
+  neutral "group" wording) stays for a redesign later (canvas DX1–DX5).
+- Today's tools are four tiles of the same size, Doomscroll limit included (it was a wide bar above
+  three tiles of different sizes).
+- The manual has a row of every chapter to swipe through at the top of each chapter and article, and
+  "Next chapter" / "Previous chapter" under each chapter.
+
+---
+
 ## 2026-10-12 — Detox Together on for testing, in neutral words
 
 Geoff: "Doe de schakelaar van detox together aan maar maak de termen meer neutraal … geen liga of

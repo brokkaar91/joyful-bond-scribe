@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 
-import { GlassButton, GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
+import { ChapterBar, GlassButton, GlassCard, PrimaryButton, SettingsScreen, TextButton } from '@/components';
 import { manualArticle, manualArticles, manualChapter, neighbours, type ManualArticle } from '@/data/manual';
 import { tr } from '@/i18n';
 import { space, useTheme } from '@/theme';
@@ -37,7 +37,8 @@ export default function HelpArticle() {
 
   return (
     <SettingsScreen backLabel={chapter.title} title={article.title}>
-      <Text style={[t.label, { color: c.accent, marginTop: -space.sm }]}>
+      <ChapterBar current={chapter.id} />
+      <Text style={[t.label, { color: c.accent }]}>
         {tr('Chapter {n} · {title}', { n: chapter.n, title: chapter.title })}
       </Text>
       {article.premium ? (

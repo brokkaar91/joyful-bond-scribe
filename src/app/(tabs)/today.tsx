@@ -340,6 +340,18 @@ export default function Today() {
     tone: 'accent' | 'violet' | 'glass';
     premium?: PremiumFeature;
   }[] = [
+    // Every tool is the same size (Geoff, 2026-10-12): the Doomscroll limit is a
+    // tile like the others, not a bar above them.
+    ...(FEATURES.doomscroll
+      ? [{
+          title: tr('Doomscroll limit'),
+          detail: tr('A pause in the middle of a long scroll'),
+          on: settings.isModuleOn('doomscroll'),
+          icon: 'wave' as IconName,
+          href: '/settings/doomscroll',
+          tone: 'accent' as const,
+        }]
+      : []),
     {
       title: tr('Feed filter'),
       detail:
@@ -629,37 +641,6 @@ export default function Today() {
           <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
             {tr('Your tools')}
           </Text>
-          {FEATURES.doomscroll ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={tr('{title}, {badge}. {detail}', {
-                title: tr('Doomscroll limit'),
-                badge: settings.isModuleOn('doomscroll') ? tr('On') : tr('Off'),
-                detail: tr('A pause in the middle of a long scroll'),
-              })}
-              onPress={() => router.push('/settings/doomscroll')}
-              style={({ pressed }) => [
-                styles.doom,
-                { backgroundColor: c.accentTint, borderColor: c.accentBorder, opacity: pressed ? 0.85 : 1 },
-              ]}
-            >
-              <Icon name="wave" size={22} color={c.accent} strokeWidth={2.1} />
-              <View style={styles.grow}>
-                <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Doomscroll limit')}</Text>
-                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('A pause in the middle of a long scroll')}</Text>
-              </View>
-              <View style={[styles.badge, { backgroundColor: settings.isModuleOn('doomscroll') ? c.accent : 'transparent' }]}>
-                <Text
-                  style={[
-                    t.caption,
-                    { fontSize: 12, fontWeight: '700', color: settings.isModuleOn('doomscroll') ? c.textOnAccent : c.textSecondary },
-                  ]}
-                >
-                  {settings.isModuleOn('doomscroll') ? tr('On') : tr('Off')}
-                </Text>
-              </View>
-            </Pressable>
-          ) : null}
           <View style={styles.grid}>
             {tools.map((raw) => {
               const locked = !!raw.premium && !entitled;
@@ -699,8 +680,8 @@ export default function Today() {
                     </View>
                   </View>
                   <View>
-                    <Text style={[t.heading, { color: c.textPrimary }]}>{tool.title}</Text>
-                    <Text style={[t.caption, { color: c.textSecondary }]}>{tool.detail}</Text>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[t.heading, { color: c.textPrimary }]}>{tool.title}</Text>
+                    <Text numberOfLines={2} style={[t.caption, { color: c.textSecondary }]}>{tool.detail}</Text>
                   </View>
                 </Pressable>
               );
@@ -830,21 +811,12 @@ const styles = StyleSheet.create({
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 72 },
   grow: { flex: 1, gap: 2 },
   iconTile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  doom: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    minHeight: 76,
-    borderRadius: 22,
-    borderWidth: 1,
-    padding: space.base,
-  },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+  // Two equal columns and one fixed height, so every tile is the same size,
+  // also an odd one out at the end.
   tool: {
     width: '48.5%',
-    flexGrow: 1,
-    flexBasis: '45%',
-    minHeight: 116,
+    height: 140,
     borderRadius: 22,
     borderWidth: 1,
     padding: space.base,

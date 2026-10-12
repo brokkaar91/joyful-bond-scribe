@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { GlassCard, Icon, SettingsScreen, TextButton } from '@/components';
+import { ChapterBar, ChapterPager, GlassCard, Icon, SettingsScreen, TextButton } from '@/components';
 import { manualChapter } from '@/data/manual';
 import { tr } from '@/i18n';
 import { space, useTheme } from '@/theme';
@@ -23,7 +23,8 @@ export default function HelpChapter() {
 
   return (
     <SettingsScreen backLabel={tr('How ScreenLimit works')} title={chapter.title} subtitle={chapter.sub}>
-      <Text style={[t.label, { color: c.accent, marginTop: -space.sm }]}>{tr('Chapter {n}', { n: chapter.n })}</Text>
+      <ChapterBar current={chapter.id} />
+      <Text style={[t.label, { color: c.accent }]}>{tr('Chapter {n}', { n: chapter.n })}</Text>
       <GlassCard style={styles.list}>
         {chapter.articles.map((a, i) => (
           <Pressable
@@ -45,6 +46,7 @@ export default function HelpChapter() {
           </Pressable>
         ))}
       </GlassCard>
+      <ChapterPager chapter={chapter} />
     </SettingsScreen>
   );
 }

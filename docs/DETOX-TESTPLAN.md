@@ -14,11 +14,10 @@ als ze voorbij zijn.
    live: zolang de app-schakelaar uit staat, gebruikt niemand ze. Na de merge en de deploy
    moet `https://getscreenlimit.com/d/ABCDEFGH` een pagina tonen en niet de homepage.
 3. **Testbuild met de schakelaar aan.**
-   - De schakelaar staat al aan op de branch `claude/app-build-k3dje8` (PR #9), en de
-     handleiding toont het hoofdstuk Detox Together. Bouw de testbuild van die branch.
-   - Let op: merge je PR #9, dan staat Detox Together ook aan voor iedereen die je daarna
-     een build geeft. Zet hem vóór een echte release weer uit als hij nog niet klaar is
-     (`DETOX_TOGETHER_ENABLED = false` en `"detox"` terug in de `off`-lijst).
+   - Detox Together staat uit (Geoff, 2026-10-12: eerst een nieuw ontwerp). Om te testen:
+     zet `DETOX_TOGETHER_ENABLED = true` in `src/config/features.ts` en haal `"detox"` weg
+     uit de `off`-lijst bovenaan `src/data/manual.json` (een test controleert dat die twee
+     kloppen). Doe dat op een eigen testbranch, niet op main.
    - De build moet een RevenueCat-sleutel hebben, net als voor Premium. Zonder sleutel
      zegt de app "ScreenLimit can't reach its server right now".
    - Bouw met EAS en zet de build op het **interne testkanaal** van Google Play. Voeg telefoon B
