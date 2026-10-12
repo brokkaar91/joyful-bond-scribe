@@ -1,0 +1,231 @@
+---
+/**
+ * getscreenlimit.com/d/<code>: a friend's invite to their Detox Together
+ * league. The Worker serves this page for every /d/<code> (worker/index.js);
+ * the script reads the code from the address and asks /api/detox/preview for
+ * the league's name and who started it — nothing else about the league
+ * leaves the server. What it is, what is and isn't shared, and Google Play
+ * with the code in the install referrer, so the app opens in "Join X's
+ * league". On an iPhone it says honestly that there is no iPhone version yet
+ * and offers the waitlist. While Detox Together is not shipped (the app's
+ * manual "off" list), it only offers the waitlist.
+ */
+import Base from '../../layouts/Base.astro';
+import Logo from './Logo.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { shipped } from '../../config/shipped';
+import { TEXT, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const d = TEXT[lang].detox;
+const live = shipped('detox');
+---
+
+<Base lang={lang} title={`${d.metaTitle} — ScreenLimit`} description={d.lead} noindex>
+  <section
+    class="wrap detoxpage"
+    data-live={live ? '1' : '0'}
+    data-title-by={d.titleBy}
+    data-title-league={d.titleLeague}
+  >
+    <div class="detoxpage__card">
+      <Logo size={36} />
+      <span class="eyebrow">{d.eyebrow}</span>
+      <h1 class="detoxpage__title">{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+
+      <div class="detoxpage__about">
+        <div class="card detoxpage__box">
+          <span class="eyebrow">{d.howTitle}</span>
+          <ol class="detoxpage__how">
+            {d.how.map((line) => <li>{line}</li>)}
+          </ol>
+        </div>
+        <div class="detoxpage__pair">
+          <div class="card detoxpage__box">
+            <span class="eyebrow">{d.sharedTitle}</span>
+            <p>{d.shared}</p>
+          </div>
+          <div class="card detoxpage__box">
+            <span class="eyebrow">{d.neverTitle}</span>
+            <p>{d.never}</p>
+          </div>
+        </div>
+        <p class="muted detoxpage__small">{d.free}</p>
+      </div>
+
+      <p class="lead detoxpage__note detoxpage__full" hidden>{d.full}</p>
+      <p class="lead detoxpage__note detoxpage__gone" hidden>{d.gone}</p>
+
+      <div class="detoxpage__android" hidden>
+        <a class="btn detoxpage__play" href="https://play.google.com/store/apps/details?id=com.getscreenlimit.app">{d.play}</a>
+        <p class="muted detoxpage__small detoxpage__playsub">{d.playSub}</p>
+        <a class="detoxpage__open" href="screenlimit://detox/join">{d.open}</a>
+      </div>
+
+      <div class="card detoxpage__box detoxpage__iphone" hidden>
+        <span class="eyebrow">{d.iphoneTitle}</span>
+        <p>{d.iphone}</p>
+        <WaitlistForm lang={lang} id="detox-iphone" source="detox-invite" centered />
+      </div>
+
+      <div class="card detoxpage__box detoxpage__off" hidden>
+        <p>{d.off}</p>
+        <WaitlistForm lang={lang} id="detox-off" source="detox-invite" centered />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .detoxpage {
+    display: flex;
+    justify-content: center;
+    padding-top: clamp(40px, 8vw, 96px);
+  }
+
+  .detoxpage__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 640px;
+    width: 100%;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .detoxpage__about,
+  .detoxpage__android {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .detoxpage__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .detoxpage__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .detoxpage__how {
+    margin: 0;
+    padding-left: 1.2em;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .detoxpage__small {
+    font-size: 14px;
+  }
+
+  .detoxpage__open {
+    font-size: 15px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  const CODE = /^(?:\/nl)?\/d\/([A-HJKMNP-Z2-9]{8})\/?$/;
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.getscreenlimit.app';
+
+  function isIphone(): boolean {
+    return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  async function preview(code: string): Promise<{ ok: boolean; name?: string; by?: string | null; full?: boolean; error?: string } | null> {
+    try {
+      const res = await fetch('/api/detox/preview', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function show(): Promise<void> {
+    const page = document.querySelector<HTMLElement>('.detoxpage')!;
+    const $ = <T extends HTMLElement>(s: string) => page.querySelector<T>(s)!;
+    const code = CODE.exec(location.pathname)?.[1] ?? null;
+    const iphone = isIphone();
+
+    const offer = (what: 'android' | 'iphone' | 'off') => {
+      $('.detoxpage__android').hidden = what !== 'android';
+      $('.detoxpage__iphone').hidden = what !== 'iphone';
+      $('.detoxpage__off').hidden = what !== 'off';
+      if (what !== 'android') {
+        // The waitlist form, with iPhone already chosen on an iPhone.
+        const radio = page.querySelector<HTMLInputElement>(`.detoxpage__${what} input[name="platform"][value="${iphone ? 'iphone' : 'android'}"]`);
+        if (radio) radio.checked = true;
+      }
+    };
+
+    if (page.dataset.live !== '1' || !code) {
+      offer('off');
+      return;
+    }
+
+    // Google Play, carrying the code: the app reads it from the install referrer.
+    $<HTMLAnchorElement>('.detoxpage__play').href = `${PLAY}&referrer=${encodeURIComponent(`league=${code}`)}`;
+    $<HTMLAnchorElement>('.detoxpage__open').href = `screenlimit://detox/join?code=${code}`;
+    offer(iphone ? 'iphone' : 'android');
+
+    // A league that can't be joined: plain Google Play, to start one's own.
+    const noLeague = () => {
+      $<HTMLAnchorElement>('.detoxpage__play').href = PLAY;
+      $('.detoxpage__playsub').hidden = true;
+      $('.detoxpage__open').hidden = true;
+    };
+
+    const p = await preview(code);
+    if (!p) return; // Offline: the page still works without the league's name.
+    if (!p.ok) {
+      if (p.error === 'off') offer('off');
+      else if (p.error === 'no-league' || p.error === 'invalid-code') {
+        $('.detoxpage__gone').hidden = false;
+        noLeague();
+      }
+      return;
+    }
+    const by = p.by;
+    const title = by ? (page.dataset.titleBy ?? '').replace('{by}', () => by) : (page.dataset.titleLeague ?? '');
+    $('.detoxpage__title').textContent = title.replace('{league}', () => p.name ?? '');
+    if (p.full) {
+      $('.detoxpage__full').hidden = false;
+      noLeague();
+    }
+  }
+
+  void show();
+</script>
