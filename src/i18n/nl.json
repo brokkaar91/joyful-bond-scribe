@@ -1541,10 +1541,6 @@
  "Pick the apps that pull you in. ScreenLimit measures from today.": "Kies de apps die je naar binnen trekken. ScreenLimit meet vanaf vandaag.",
  "From your own last day. Tap to change.": "Uit je eigen laatste dag. Tik om te wijzigen.",
  "From your own last {n} days. Tap to change.": "Uit je eigen laatste {n} dagen. Tik om te wijzigen.",
- "This is what happens every time you open {app}. You always choose.": "Zo gaat het elke keer dat je {app} opent. Jij kiest altijd.",
- "Say you just opened {app}. Try it:": "Stel, je opent net {app}. Probeer het:",
- "You opened it once yesterday.": "Je opende hem gisteren één keer.",
- "You opened it {n} times yesterday.": "Je opende hem gisteren {n} keer.",
  "What does that add up to?": "Wat telt dat op tot?",
  "a day on your phone. Most of it here:": "per dag op je telefoon. Het meeste hier:",
  "a day on your phone.": "per dag op je telefoon.",
@@ -1781,5 +1777,7 @@
  "Premium, free trial day {day} of 7": "Premium, gratis proef dag {day} van 7",
  "Free trial · day {day} of 7": "Gratis proef · dag {day} van 7",
  "All of this is yours during your free trial. Keep it after day 7, or go back to the free version: you choose.": "Dit is allemaal van jou tijdens je gratis proef. Houd het na dag 7, of ga terug naar de gratis versie: jij kiest.",
- "Keep Premium": "Premium houden"
+ "Keep Premium": "Premium houden",
+ "How ScreenLimit helps": "Zo helpt ScreenLimit",
+ "Set it up for me": "Zet het voor me klaar"
 }

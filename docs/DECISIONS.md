@@ -15,8 +15,9 @@ SPEC.md, **these win**. Newest first.
 - The Premium diamond on Today always speaks for Premium: during the 7-day challenge (the free trial)
   it shows "Premium" and opens what Premium gives, with the trial day; it no longer opens the
   challenge, which has its own card on Today.
-- The onboarding no longer explains the app twice: after the pause demo ("A pause before …") it goes
-  straight to choosing apps; "How ScreenLimit helps" (three moves) is gone again, as in v1. 9 steps.
+- The onboarding explains the app once (Geoff: "die pause demo weg … die 3 scherm voorbeelden erin"):
+  the pause demo ("A pause before …") is gone, and "How ScreenLimit helps" stays: three screens that
+  show a pause, a block and time back. 9 steps.
 - After usage access is given, step 2 reads the phone again instead of showing an empty result read
   before access (empty days are no longer cached).
 - The manual has a row of every chapter to swipe through at the top of each chapter and article, and

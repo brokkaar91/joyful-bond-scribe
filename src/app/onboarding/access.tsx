@@ -44,7 +44,7 @@ export default function Access() {
         ctaLabel={tr('Allow it after all')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
         skipLabel={tr('Continue without')}
-        onSkip={() => router.push('/onboarding/feel')}
+        onSkip={() => router.push('/onboarding/moves')}
       >
         <View style={styles.center}>
           <BreathShield size={90} />

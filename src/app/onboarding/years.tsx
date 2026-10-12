@@ -33,7 +33,7 @@ export default function YearsStep() {
       title={tr('That’s {years} years', { years: formatYears(years) })}
       subtitle={tr('Of your waking life, until you’re 80, at this pace. Every square is a year.')}
       ctaLabel={tr('Show me how')}
-      onContinue={() => router.push('/onboarding/feel')}
+      onContinue={() => router.push('/onboarding/moves')}
       footnote={tr('How we count: {hours} h a day × (80 − {age}) ÷ 16 waking hours, from age {age} (change it in Settings). Calls, maps and messages count too — not all screen time is wasted.', { hours: formatDecimal(daily / 60), age })}
     >
       <YearsGrid total={total} amber={years} delay={500} />
