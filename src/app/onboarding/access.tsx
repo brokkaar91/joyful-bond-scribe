@@ -73,7 +73,7 @@ export default function Access() {
       <GlassCard style={[styles.card, styles.row]}>
         <Icon name="shield" size={20} color={c.accent} />
         <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-          {tr('It stays on this phone. No account, no servers, no ads. Ever.')}
+          {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
       <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />

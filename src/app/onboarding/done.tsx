@@ -6,6 +6,7 @@ import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, Segmented, Strict
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatBudgetLabel } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
+import { accountsAvailable } from '@/config/accounts';
 import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
 import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
@@ -49,9 +50,11 @@ export default function Done() {
     await registerNudgeActions();
     await scheduleWeeklyReport();
     await syncNativeWatchLists();
-    // The 7-day challenge comes right after the first success; "Continue with
-    // the free version" is always on that screen.
-    router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
+    // Before the paywall: an optional account (Google or an e-mail code), when
+    // this build has one. Then the 7-day challenge; "Continue with the free
+    // version" is always on that screen.
+    if (accountsAvailable()) router.replace('/onboarding/account');
+    else router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
   const first = scrollApps[0];

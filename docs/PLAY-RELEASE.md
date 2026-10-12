@@ -238,6 +238,27 @@ aanvinken** — het blijft op de telefoon en telt daarom niet als "verzameld".
 Controleer bij het invullen de actuele uitleg van RevenueCat ("Google Play data safety"
 in hun documentatie); zij houden die bij.
 
+#### Als het account aangaat (de Supabase-sleutels in EAS)
+Zonder de sleutels uit `docs/ACCOUNTS-SETUP.md` toont de app geen account en verandert er
+niets. Staan ze erin, dan bewaart Supabase (EU, Frankfurt) per account het e-mailadres, een
+account-id, of iemand "Send me tips" aanvinkte (en wanneer) en de app-taal. Nooit schermtijd
+of apps. Werk dan het formulier bij:
+
+| Type | Collected | Shared | Waarvoor | Verplicht? |
+|---|---|---|---|---|
+| Personal info → **Email address** | Yes | No | **Account management**, Developer communications, Marketing | **Optional** |
+| Personal info → **User IDs** (het account-id) | Yes | No | Account management | **Optional** |
+
+- De regel "Email address" bestond al (de tipkaart): vink daar nu ook **Account management** aan.
+- Bij Google-inloggen geeft Google ook naam en profielfoto mee. De app gebruikt die niet, maar
+  Supabase zet ze wel in de accountgegevens. Vink daarom ook **Personal info → Name** aan
+  (Collected, Optional, Account management).
+- Bij **Data deletion** (onderaan het formulier): "Users can request that their account is
+  deleted" → **Yes**, met de link `https://getscreenlimit.com/delete-account`. In de app zelf
+  kan het ook: Instellingen → Account → Delete my account. Google Play eist allebei.
+- Supabase verwerkt in onze opdracht (verwerker), dus "Shared" blijft **No**. Sluit de
+  verwerkersovereenkomst (DPA) van Supabase af, zie `docs/ACCOUNTS-SETUP.md`.
+
 #### Als Detox Together aangaat (`DETOX_TOGETHER_ENABLED`)
 Zolang de schakelaar uit staat verandert er niets aan het formulier hierboven. Zet je hem
 aan (en staat de D1-database van de website, zie `website/README.md`), werk dan vóór je de

@@ -2,7 +2,8 @@
 import { EMAIL } from '../../config/contact';
 /**
  * How to delete everything. Google Play requires a public page like this for
- * apps with an account feature (the circle), and the app links to it.
+ * apps with accounts (the optional account, later the circle), and the app
+ * links to it.
  */
 import LegalPage from './LegalPage.astro';
 import type { Lang } from '../../i18n/site';
@@ -19,7 +20,7 @@ const { lang } = Astro.props;
     <LegalPage
       lang="en"
       title="Delete your data — ScreenLimit"
-      description="How to delete everything ScreenLimit knows: on your phone, on the waitlist and in a circle."
+      description="How to delete everything ScreenLimit knows: on your phone, your account and the waitlist."
       eyebrow="Deletion"
       heading="Delete everything"
     >
@@ -42,6 +43,22 @@ const { lang } = Astro.props;
         JSON.
       </p>
 
+      <h2>Your account</h2>
+      <p>The account is optional. If you made one:</p>
+      <ol>
+        <li>Open ScreenLimit</li>
+        <li>
+          Go to <strong>Settings → Account → Delete my account</strong>
+        </li>
+        <li>Confirm</li>
+      </ol>
+      <p>
+        That deletes your account at once: your email address, your account id and your email choice. No app any more?
+        Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> from the address you signed in with, and we delete the account
+        and confirm within 30 days. We will not ask why. Signing out, or deleting everything on your phone, does not
+        delete the account.
+      </p>
+
       <h2>The waitlist</h2>
       <p>
         Every email we send has an unsubscribe link, which removes you from the list straight away. Or email{' '}
@@ -50,11 +67,8 @@ const { lang } = Astro.props;
 
       <h2>If you joined a circle</h2>
       <p>
-        The circle is the one feature with an account (not available yet). Once it is, you delete it in{' '}
-        <strong>Settings → Your circle → Delete my account</strong>, which removes your display name, your circle links,
-        unlock requests and any weekly totals you shared. You can also email{' '}
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> from the address you signed up with, without the app installed;
-        we delete the account and confirm within 30 days. We will not ask why.
+        The circle is not available yet. Once it is, deleting your account also removes your display name, your circle
+        links, unlock requests and any weekly totals you shared.
       </p>
 
       <h2>Your subscription</h2>
@@ -68,7 +82,7 @@ const { lang } = Astro.props;
     <LegalPage
       lang="nl"
       title="Je gegevens verwijderen — ScreenLimit"
-      description="Zo verwijder je alles wat ScreenLimit weet: op je telefoon, op de wachtlijst en in een kring."
+      description="Zo verwijder je alles wat ScreenLimit weet: op je telefoon, je account en de wachtlijst."
       eyebrow="Verwijderen"
       heading="Alles verwijderen"
     >
@@ -91,6 +105,22 @@ const { lang } = Astro.props;
         JSON.
       </p>
 
+      <h2>Je account</h2>
+      <p>Het account is optioneel. Als je er een maakte:</p>
+      <ol>
+        <li>Open ScreenLimit</li>
+        <li>
+          Ga naar <strong>Instellingen → Account → Mijn account verwijderen</strong>
+        </li>
+        <li>Bevestig</li>
+      </ol>
+      <p>
+        Dat verwijdert je account meteen: je e-mailadres, je account-id en je keuze voor mails. Geen app meer? Mail naar{' '}
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> vanaf het adres waarmee je inlogde, en we verwijderen het account en
+        bevestigen dat binnen 30 dagen. We vragen niet waarom. Uitloggen, of alles op je telefoon verwijderen,
+        verwijdert het account niet.
+      </p>
+
       <h2>De wachtlijst</h2>
       <p>
         Elke mail die we sturen heeft een afmeldlink, waarmee je direct van de lijst af bent. Of mail naar{' '}
@@ -99,11 +129,8 @@ const { lang } = Astro.props;
 
       <h2>Als je in een kring zat</h2>
       <p>
-        De kring is de enige functie met een account (nog niet beschikbaar). Zodra die er is, verwijder je hem via{' '}
-        <strong>Instellingen → Jouw kring → Mijn account verwijderen</strong>. Dat wist je weergavenaam, je
-        kringverbindingen, ontgrendelverzoeken en eventuele gedeelde weektotalen. Je kunt ook mailen naar{' '}
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> vanaf het adres waarmee je je aanmeldde, zonder dat de app
-        geïnstalleerd is; we verwijderen het account en bevestigen dat binnen 30 dagen. We vragen niet waarom.
+        De kring is er nog niet. Zodra die er is, wist het verwijderen van je account ook je weergavenaam, je
+        kringverbindingen, ontgrendelverzoeken en eventuele gedeelde weektotalen.
       </p>
 
       <h2>Je abonnement</h2>

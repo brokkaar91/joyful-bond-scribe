@@ -5,6 +5,30 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — An optional account before the paywall (Google or e-mail code)
+
+Geoff: "voordat we de paywall bereiken een google login of email login doen voor marketing
+doeleinde en voor de digital detox leaderboards later". His choices: skippable, Supabase in the
+EU, a code by e-mail (no password, no link), marketing as a separate box that is off by default.
+
+- **Where:** a new onboarding step "Save your spot" after "Ready", just before the paywall
+  (`src/app/onboarding/account.tsx`). "Later" goes straight on. Settings → Account signs in later,
+  switches the e-mails, signs out and deletes the account (Google Play requires deletion in the
+  app; the website's /delete-account page covers it without the app).
+- **What is stored:** Supabase (Frankfurt) keeps the e-mail address; our `profiles` table keeps
+  only the marketing choice and when, and the app language (`supabase/migrations/0001_accounts.sql`,
+  row-level security, `delete_my_account()`). Never screen time, apps or pauses: those still never
+  leave the phone. Purchases stay with RevenueCat and are not linked to the account.
+- **Off until set up:** without `EXPO_PUBLIC_SUPABASE_URL` / `_ANON_KEY` in EAS the step and the
+  Settings row are hidden (`accountsAvailable()`), and `ACCOUNTS_ENABLED` in
+  `src/config/accounts.ts` switches it off at build time. Without `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`
+  only the e-mail code is offered. Supabase loads only when the account is used.
+- **Rule 1 of CLAUDE.md** (the only network traffic is RevenueCat and the circle) now also allows
+  this account, at the user's own request. The privacy texts in the app, the privacy policy, the
+  FAQ and the Data Safety guide say so. Setup for Geoff: `docs/ACCOUNTS-SETUP.md`.
+
+---
+
 ## 2026-10-12 — Detox Together out of the app again; equal tool tiles; chapters in the manual
 
 - Geoff, after trying it: "The detox together looks bad take it out of the app". `DETOX_TOGETHER_ENABLED`

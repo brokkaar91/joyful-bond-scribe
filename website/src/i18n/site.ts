@@ -284,7 +284,7 @@ const en = {
       ],
       [
         'Does my data leave my phone?',
-        'No. There is no account and your usage stays on your phone. Payments go through Google Play. Only if you type in your email address yourself do we receive it.',
+        'No. Your usage stays on your phone. Payments go through Google Play. An account is optional: only if you make one, or type in your email address yourself, do we receive your email address — never your screen time.',
       ],
       [
         'What’s free, and what does Premium cost?',
@@ -649,7 +649,7 @@ const nl: SiteText = {
       ],
       [
         'Verlaten mijn gegevens mijn telefoon?',
-        'Nee. Er is geen account en je gebruik blijft op je telefoon. Betalen gaat via Google Play. Alleen als je zelf je e-mailadres invult, krijgen wij dat.',
+        'Nee. Je gebruik blijft op je telefoon. Betalen gaat via Google Play. Een account is optioneel: alleen als je er een maakt, of zelf je e-mailadres invult, krijgen wij je e-mailadres. Nooit je schermtijd.',
       ],
       [
         'Wat is gratis, en wat kost Premium?',

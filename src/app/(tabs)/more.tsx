@@ -12,6 +12,8 @@ import { INVITES_ENABLED } from '@/config/billing';
 import { formatMinutes } from '@/lib/format';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
+import { accountsAvailable } from '@/config/accounts';
+import { useAccount } from '@/store/account';
 import { useDetox } from '@/store/detox';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -27,7 +29,9 @@ export default function More() {
   const settings = useSettings();
   const usage = useUsage();
   const detox = useDetox();
+  const account = useAccount();
   useEffect(() => {
+    if (accountsAvailable() && !account.loaded) void account.load();
     if (DETOX_TOGETHER_ENABLED && !detox.loaded) void detox.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -60,6 +64,14 @@ export default function More() {
     {
       label: tr('Your plan'),
       rows: [
+        ...(accountsAvailable()
+          ? [{
+              icon: 'key' as IconName,
+              title: tr('Account'),
+              value: account.account ? account.account.email ?? tr('Signed in') : tr('Sign in · optional'),
+              href: '/settings/account',
+            }]
+          : []),
         { icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' },
         ...(INVITES_ENABLED
           ? [{ icon: 'gift' as IconName, title: tr('Invite friends'), value: tr('3 friends = a month of Premium'), href: '/invite' }]
@@ -184,7 +196,7 @@ export default function More() {
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
         tr('Your data'),
-        tr('{rows} rows across {tables} tables. Nothing has ever left this phone.', {
+        tr('{rows} rows across {tables} tables. Your screen time has never left this phone.', {
           rows,
           tables: Object.keys(data).length,
         }),

@@ -71,7 +71,7 @@ export default function Welcome() {
           <PrimaryButton label={tr('See what my phone takes')} onPress={() => router.push('/onboarding/access')} />
           <View style={styles.trust}>
             <Icon name="lock" size={16} color={c.textSecondary} />
-            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No account. Everything stays on your phone.')}</Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Your screen time stays on your phone.')}</Text>
           </View>
         </Reveal>
       </ScrollView>

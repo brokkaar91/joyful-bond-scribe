@@ -80,8 +80,8 @@
      ],
      "tips": [
       {
-       "en": "No account needed. Everything you set up stays on your phone.",
-       "nl": "Geen account nodig. Alles wat je instelt, blijft op je telefoon."
+       "en": "An account is optional. Everything you set up stays on your phone.",
+       "nl": "Een account is niet nodig. Alles wat je instelt, blijft op je telefoon."
       },
       {
        "en": "Every step can be skipped. What is still off shows later on Today, with one tap to switch it on.",
@@ -1812,8 +1812,8 @@
      "steps": [
       {
        "title": {
-        "en": "No account, no tracking",
-        "nl": "Geen account, geen tracking"
+        "en": "No tracking",
+        "nl": "Geen tracking"
        },
        "text": {
         "en": "There is no analytics, no ads and no trackers in the app. We genuinely don’t know how you use it.",
@@ -1848,6 +1848,16 @@
        "text": {
         "en": "Settings → Delete everything removes every pause, total and setting. This can’t be undone.",
         "nl": "Instellingen → Alles verwijderen wist elke pauze, elk totaal en elke instelling. Dit kan niet ongedaan worden."
+       }
+      },
+      {
+       "title": {
+        "en": "An account only if you want one",
+        "nl": "Alleen een account als je dat wilt"
+       },
+       "text": {
+        "en": "Signing in with Google or an e-mail code is optional. It keeps your e-mail address, and whether you want our e-mails, with Supabase in the EU. Never your screen time or your apps. Delete it any time in Settings → Account.",
+        "nl": "Inloggen met Google of een code per e-mail is niet verplicht. Het bewaart je e-mailadres, en of je onze e-mails wilt, bij Supabase in de EU. Nooit je schermtijd of je apps. Verwijder het wanneer je wilt via Instellingen → Account."
        }
       }
      ],

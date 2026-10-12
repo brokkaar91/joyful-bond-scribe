@@ -23,7 +23,7 @@ const { lang } = Astro.props;
       description="What ScreenLimit stores, where it stays, and what never leaves your phone."
       eyebrow="Privacy policy"
       heading="What we know about you"
-      updated="25 September 2026"
+      updated="12 October 2026"
     >
       <p>
         Almost nothing. ScreenLimit is built so that the interesting data — which apps you open, for how long, what you
@@ -49,6 +49,7 @@ const { lang } = Astro.props;
         <li>Your weekly reports and your 7-day challenge</li>
       </ul>
       <p>
+        That stays true when you make an account: the account knows who you are, never what you do on your phone.
         You can export all of it as JSON, or delete all of it, from Settings. Uninstalling the app deletes it too. We
         have no copy, so there is nothing for us to give to anyone, sell, lose in a breach, or be made to hand over.
       </p>
@@ -129,6 +130,30 @@ const { lang } = Astro.props;
         unsubscribe.
       </p>
 
+      <h2>Your account (optional)</h2>
+      <p>
+        Before the Premium offer, the app asks if you want an account, with Google or with a code sent to your email.
+        You can skip it, and everything in the app works without one. The account is there so you can take part in
+        group leaderboards later, and so we can email you if you ask us to. With an account we store:
+      </p>
+      <ul>
+        <li>Your email address, and an account id</li>
+        <li>How you signed in (Google or email code), and when you made the account and last signed in</li>
+        <li>Whether you ticked "Send me tips and news by e-mail", and when; it is off unless you tick it</li>
+        <li>The app's language</li>
+        <li>For security, a log of sign-ins with the IP address, kept for a short time</li>
+      </ul>
+      <p>
+        With Google, we get your email address and the basic profile Google shares with every app (your name and
+        picture); we use only the email address. Never your screen time, your apps, your pauses or anything else from
+        your phone. The account is kept by Supabase (Supabase Inc.) on servers in the EU (Frankfurt); only you can
+        read or change your own row. The sign-in emails with your code are sent through Brevo, in the EU. The legal
+        basis for the account is the agreement with you; for the emails it is your consent, which you withdraw with the
+        switch in <strong>Settings → Account</strong>, the unsubscribe link in every email, or by writing to us. You
+        delete the account yourself in <strong>Settings → Account → Delete my account</strong>; it is gone at once,
+        with everything stored with it. Your purchases are not linked to your account.
+      </p>
+
       <h2>Purchases</h2>
       <p>
         If you buy Premium, the purchase goes through Google Play Billing and RevenueCat, our payment service. They
@@ -180,15 +205,16 @@ const { lang } = Astro.props;
 
       <h2>Age</h2>
       <p>
-        ScreenLimit is for everyone aged 13 and over. Leaving your email address (the waitlist, the weekly tip) is for
-        ages 16 and over, the age Dutch privacy law sets for agreeing to this yourself. We do not knowingly collect
+        ScreenLimit is for everyone aged 13 and over. Leaving your email address for our emails (the waitlist, the
+        weekly tip, "Send me tips" with an account) is for ages 16 and over, the age Dutch privacy law sets for agreeing to this yourself. We do not knowingly collect
         anything from anyone younger.
       </p>
 
       <h2>Your rights</h2>
       <p>
         Under the GDPR you can ask for access to your data, correction, deletion, a copy in a portable format, or object
-        to its use. For everything in the app, Settings does this immediately without asking us. For the waitlist, email{' '}
+        to its use. For everything in the app and your account, Settings does this immediately without asking us. For the
+        waitlist, email{' '}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we answer within 30 days. You can also complain to
         the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your own national authority.{' '}
         <a href={localPath('en', '/delete-account')}>How to delete everything</a>.
@@ -207,7 +233,7 @@ const { lang } = Astro.props;
       description="Wat ScreenLimit bewaart, waar het blijft, en wat je telefoon nooit verlaat."
       eyebrow="Privacybeleid"
       heading="Wat we van je weten"
-      updated="25 september 2026"
+      updated="12 oktober 2026"
     >
       <p>
         Bijna niets. ScreenLimit is zo gebouwd dat de interessante gegevens — welke apps je opent, hoe lang, wat je
@@ -232,7 +258,7 @@ const { lang } = Astro.props;
         <li>Je weekrapporten en je 7-dagenchallenge</li>
       </ul>
       <p>
-        Je kunt alles als JSON exporteren, of alles verwijderen, via Instellingen. Als je de app verwijdert, is het ook
+        Dat blijft zo als je een account maakt: het account weet wie je bent, nooit wat je op je telefoon doet. Je kunt alles als JSON exporteren, of alles verwijderen, via Instellingen. Als je de app verwijdert, is het ook
         weg. Wij hebben geen kopie, dus er is niets om aan iemand te geven, te verkopen, te lekken of af te staan.
       </p>
 
@@ -313,6 +339,30 @@ const { lang } = Astro.props;
         mailen naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Je adres verdwijnt zodra je je afmeldt.
       </p>
 
+      <h2>Je account (optioneel)</h2>
+      <p>
+        Voor het Premium-aanbod vraagt de app of je een account wilt, met Google of met een code die we naar je e-mail
+        sturen. Je kunt dat overslaan, en alles in de app werkt ook zonder. Het account is er zodat je later mee kunt
+        doen met groepsranglijsten, en zodat we je kunnen mailen als je daarom vraagt. Met een account bewaren we:
+      </p>
+      <ul>
+        <li>Je e-mailadres, en een account-id</li>
+        <li>Hoe je inlogde (Google of e-mailcode), en wanneer je het account maakte en het laatst inlogde</li>
+        <li>Of je "Stuur me tips en nieuws per e-mail" aanvinkte, en wanneer; het staat uit tenzij jij het aanvinkt</li>
+        <li>De taal van de app</li>
+        <li>Voor de veiligheid een logboek van inlogpogingen met het IP-adres, dat kort bewaard wordt</li>
+      </ul>
+      <p>
+        Met Google krijgen we je e-mailadres en het basisprofiel dat Google met elke app deelt (je naam en foto); we
+        gebruiken alleen het e-mailadres. Nooit je schermtijd, je apps, je pauzes of iets anders van je telefoon. Het
+        account staat bij Supabase (Supabase Inc.) op servers in de EU (Frankfurt); alleen jij kunt je eigen gegevens
+        lezen of wijzigen. De inlogmails met je code gaan via Brevo, in de EU. De grondslag voor het account is de
+        overeenkomst met jou; voor de mails is het je toestemming, die je intrekt met de schakelaar in{' '}
+        <strong>Instellingen → Account</strong>, de afmeldlink in elke mail, of door ons te mailen. Je verwijdert het
+        account zelf via <strong>Instellingen → Account → Mijn account verwijderen</strong>; het is meteen weg, met
+        alles wat erbij bewaard is. Je aankopen zijn niet aan je account gekoppeld.
+      </p>
+
       <h2>Aankopen</h2>
       <p>
         Koop je Premium, dan loopt de aankoop via Google Play Billing en RevenueCat, onze betaaldienst. Zij krijgen wat
@@ -364,16 +414,16 @@ const { lang } = Astro.props;
 
       <h2>Leeftijd</h2>
       <p>
-        ScreenLimit is voor iedereen vanaf 13 jaar. Je e-mailadres achterlaten (de wachtlijst, de wekelijkse tip) kan
-        vanaf 16 jaar, de leeftijd waarop je dat volgens de Nederlandse privacywet zelf mag. We verzamelen bewust niets
+        ScreenLimit is voor iedereen vanaf 13 jaar. Je e-mailadres achterlaten voor onze mails (de wachtlijst, de
+        wekelijkse tip, "Stuur me tips" bij een account) kan vanaf 16 jaar, de leeftijd waarop je dat volgens de Nederlandse privacywet zelf mag. We verzamelen bewust niets
         van jongere mensen.
       </p>
 
       <h2>Je rechten</h2>
       <p>
         Onder de AVG kun je vragen om inzage, correctie, verwijdering, een kopie in een overdraagbaar formaat, of bezwaar
-        maken tegen het gebruik. Voor alles in de app doe je dat meteen zelf via Instellingen, zonder ons iets te
-        vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
+        maken tegen het gebruik. Voor alles in de app en je account doe je dat meteen zelf via Instellingen, zonder
+        ons iets te vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
         30 dagen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.{' '}
         <a href={localPath('nl', '/delete-account')}>Zo verwijder je alles</a>.
       </p>

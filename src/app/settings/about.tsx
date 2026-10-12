@@ -2,6 +2,7 @@ import React from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
+import { accountsAvailable } from '@/config/accounts';
 import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
@@ -65,8 +66,14 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email. Nothing else, ever.')}
+          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email.')}
         </Text>
+        {accountsAvailable() ? (
+          <Text style={[t.body, { color: c.textPrimary }]}>
+            {tr('If you sign in: your e-mail address, and whether you want our e-mails, kept by Supabase in the EU. You can delete the account any time in Settings → Account.')}
+          </Text>
+        ) : null}
+        <Text style={[t.body, { color: c.textPrimary }]}>{tr('Your screen time and your apps never go through a server.')}</Text>
         {DETOX_TOGETHER_ENABLED ? (
           <Text style={[t.body, { color: c.textPrimary }]}>
             {tr('Detox Together, only if you join a group: the name you choose and, for each day, only “kept” or “bent”. Never minutes or apps. Leave and it is deleted at once.')}
