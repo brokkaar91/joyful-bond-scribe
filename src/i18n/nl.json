@@ -1094,9 +1094,7 @@
  "Skips per day this week: {list}": "Keer overgeslagen per dag deze week: {list}",
  "{view} for 10 more minutes": "{view} nog 10 minuten",
  "7 days free": "7 dagen gratis",
- "Day {day}/7": "Dag {day}/7",
  "Try Premium, 7 days free": "Probeer Premium, 7 dagen gratis",
- "Your 7-day challenge, day {day}": "Je 7-dagenchallenge, dag {day}",
  "Your Premium subscription": "Je Premium-abonnement",
  "ScreenLimit Premium": "ScreenLimit Premium",
  "Start 7 days free": "Start 7 dagen gratis",
@@ -1781,5 +1779,9 @@
  "The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.": "De toegankelijkheidsservice meldt welke app op de voorgrond staat. Hij kijkt alleen ín een app als je Feed filter aanzet of een website blokkeert, en dan alleen naar wat die functies nodig hebben: welk scherm open is, of het adres in je browser.",
  "Chapters": "Hoofdstukken",
  "Next chapter: {title}": "Volgend hoofdstuk: {title}",
- "Previous chapter: {title}": "Vorig hoofdstuk: {title}"
+ "Previous chapter: {title}": "Vorig hoofdstuk: {title}",
+ "Premium, free trial day {day} of 7": "Premium, gratis proef dag {day} van 7",
+ "Free trial · day {day} of 7": "Gratis proef · dag {day} van 7",
+ "All of this is yours during your free trial. Keep it after day 7, or go back to the free version: you choose.": "Dit is allemaal van jou tijdens je gratis proef. Houd het na dag 7, of ga terug naar de gratis versie: jij kiest.",
+ "Keep Premium": "Premium houden"
 }

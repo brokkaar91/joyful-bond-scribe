@@ -12,6 +12,9 @@ SPEC.md, **these win**. Newest first.
   neutral "group" wording) stays for a redesign later (canvas DX1–DX5).
 - Today's tools are four tiles of the same size, Doomscroll limit included (it was a wide bar above
   three tiles of different sizes).
+- The Premium diamond on Today always speaks for Premium: during the 7-day challenge (the free trial)
+  it shows "Premium" and opens what Premium gives, with the trial day; it no longer opens the
+  challenge, which has its own card on Today.
 - The manual has a row of every chapter to swipe through at the top of each chapter and article, and
   "Next chapter" / "Previous chapter" under each chapter.
 

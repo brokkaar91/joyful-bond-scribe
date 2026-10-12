@@ -132,9 +132,9 @@ describe('diamondState (PD3)', () => {
     expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
   });
 
-  it('shows the day while the challenge runs, from day 1', () => {
-    expect(diamondState(true, base(), START)).toEqual({ kind: 'challenge', day: 1 });
-    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'challenge', day: 4 });
+  it('speaks for Premium during the trial, with the day of the challenge', () => {
+    expect(diamondState(true, base(), START)).toEqual({ kind: 'trial', day: 1 });
+    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'trial', day: 4 });
   });
 
   it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {

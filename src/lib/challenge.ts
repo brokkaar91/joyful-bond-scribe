@@ -152,10 +152,16 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
  * "7 days free" to someone on the free version, the challenge day while the
  * challenge runs, and nothing extra once Premium is theirs.
  */
-export type DiamondState = { kind: 'try' } | { kind: 'challenge'; day: number } | { kind: 'premium' };
+/**
+ * The Premium diamond on Today always speaks for Premium (Geoff, 2026-10-12):
+ * on the free version it invites to try, during the 7-day challenge (the free
+ * trial) it shows what Premium gives and which day of the trial it is, and once
+ * paid it opens the subscription. The challenge has its own card on Today.
+ */
+export type DiamondState = { kind: 'try' } | { kind: 'trial'; day: number } | { kind: 'premium' };
 
 export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
-  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: shownDay(challenge, now) };
+  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'trial', day: shownDay(challenge, now) };
   return entitled ? { kind: 'premium' } : { kind: 'try' };
 }
 
