@@ -21,7 +21,11 @@ type DayWindow = { key: string; start: Date; end: Date };
  */
 const LOOKBACK_MS = 6 * 60 * 60 * 1000;
 
-/** Complete days never change again, so they are cached until the date moves on. */
+/**
+ * Complete days never change again, so they are cached until the date moves on.
+ * An empty day is not cached: it is what Android returns before usage access is
+ * given, and caching it hid the person's real week right after they allowed it.
+ */
 const completeCache = new Map<string, DayUsage>();
 let cacheDay = '';
 
@@ -53,7 +57,10 @@ export async function completeDays(n: number, now = new Date()): Promise<DayUsag
     const firstMissing = missing[0]!;
     const lastMissing = missing[missing.length - 1]!;
     const range = days.filter((d) => d.key >= firstMissing.key && d.key <= lastMissing.key);
-    for (const day of await read(range, now)) completeCache.set(day.key, day);
+    for (const day of await read(range, now)) {
+      if (day.total > 0) completeCache.set(day.key, day);
+      else completeCache.delete(day.key);
+    }
   }
   return days.map((d) => completeCache.get(d.key) ?? { key: d.key, perPackage: {}, total: 0 });
 }
@@ -106,7 +113,7 @@ export async function lastNightUse(isPull: (pkg: string) => boolean, now = new D
   return lateNight(foregroundIntervals(events, from, to, ignored), isPull, now);
 }
 
-/** For tests and "Delete everything": forget what was cached. */
+/** For tests, "Delete everything" and the moment usage access is given: forget what was cached. */
 export function clearUsageCache(): void {
   completeCache.clear();
   cacheDay = '';

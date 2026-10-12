@@ -6,6 +6,7 @@ import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import type { LateNight } from '@/lib/lastNight';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
+import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 
 const OWN_PACKAGE = 'com.getscreenlimit.app';
@@ -30,6 +31,8 @@ export type Measured = {
   lastNight: LateNight | null;
   /** The AI app opened most yesterday, if any. */
   aiYesterday: { pkg: string; opens: number } | null;
+  /** Usage access was on when this was read, so an empty result is real. */
+  withAccess: boolean;
 };
 
 type OnboardingState = {
@@ -44,11 +47,20 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
   measuring: false,
 
   async measure() {
+    // An empty measurement (read before usage access was given) is not kept:
+    // measure again, so the numbers appear as soon as access is on.
     const known = get().measured;
-    if (known) return known;
+    if (known && known.days > 0) return known;
     set({ measuring: true });
     try {
-      const days = await systemUsage.completeDays(7);
+      const withAccess = usePermissions.getState().usageStats;
+      let days = await systemUsage.completeDays(7);
+      // Right after access is given, Android can take a moment: one more try.
+      if (withAccess && averageDaily(days).days === 0) {
+        await new Promise((r) => setTimeout(r, 1200));
+        systemUsage.clearUsageCache();
+        days = await systemUsage.completeDays(7);
+      }
       const phone = averageDaily(days);
       const perApp = perPackageDaily(days);
       const yesterday = days[days.length - 1];
@@ -69,6 +81,7 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
         top,
         lastNight,
         aiYesterday: ai && ai.opens > 0 ? ai : null,
+        withAccess,
       };
       // "Before ScreenLimit": kept once measured; only replaced if the first
       // attempt had nothing (usage access came later).
@@ -89,8 +102,11 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
 export function useMeasured(): Measured | null {
   const measured = useOnboarding((s) => s.measured);
   const measuring = useOnboarding((s) => s.measuring);
+  const access = usePermissions((s) => s.usageStats);
   useEffect(() => {
-    if (!measured && !measuring) void useOnboarding.getState().measure();
-  }, [measured, measuring]);
+    // Not read yet, or read empty before usage access was given: read (again).
+    const stale = !measured || (measured.days === 0 && access && !measured.withAccess);
+    if (stale && !measuring) void useOnboarding.getState().measure();
+  }, [measured, measuring, access]);
   return measured;
 }
