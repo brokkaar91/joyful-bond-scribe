@@ -5,7 +5,7 @@ import { getSetting, setSetting } from '@/db/repositories';
 import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
-import { PAUSE_STYLES, type PauseStyle } from '@/lib/pauseScene';
+import { DEFAULT_PAUSE_STYLE, PAUSE_STYLES, type PauseStyle } from '@/lib/pauseScene';
 import { moduleAllowed } from '@/lib/premium';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
@@ -84,7 +84,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
   nightModeEnabled: true,
   hapticsEnabled: true,
-  pauseStyle: 'rotate',
+  pauseStyle: DEFAULT_PAUSE_STYLE,
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
   language: 'en',
   startedAt: Date.now(),
@@ -106,7 +106,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting<Baseline | null>('baseline', null),
         getSetting<LanguageChoice>('language', 'en'),
         getSetting<AppTimers>('appTimers', {}),
-        getSetting<PauseStyle>('pauseStyle', 'rotate'),
+        getSetting<PauseStyle>('pauseStyle', DEFAULT_PAUSE_STYLE),
       ]);
     // Before anything renders, so every screen starts in the right language.
     applyLanguage(language);
@@ -125,8 +125,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
       nightModeEnabled: night,
       hapticsEnabled: haptics,
-      // A style that no longer exists (the pact's) falls back to taking turns.
-      pauseStyle: PAUSE_STYLES.includes(pauseStyle) ? pauseStyle : 'rotate',
+      // A style that no longer exists (the pact's) falls back to the default.
+      pauseStyle: PAUSE_STYLES.includes(pauseStyle) ? pauseStyle : DEFAULT_PAUSE_STYLE,
       language,
       startedAt,
       baseline,

@@ -1,5 +1,6 @@
-import { dayKey, endOfDay, lastCompleteDays, lastDays } from '@/lib/day';
+import { dayKey, endOfDay, lastCompleteDays, lastDays, startOfDay } from '@/lib/day';
 import { lastNightWindow, lateNight, type LateNight } from '@/lib/lastNight';
+import { earlierVisits, visitsFor, type Visit } from '@/lib/todayVisits';
 import { dailyUsage, foregroundIntervals, type DayUsage } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
@@ -111,6 +112,17 @@ export async function lastNightUse(isPull: (pkg: string) => boolean, now = new D
   const to = Math.min(night.end, now.getTime());
   const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
   return lateNight(foregroundIntervals(events, from, to, ignored), isPull, now);
+}
+
+/**
+ * Every earlier visit to one app today, for the timeline on the pause. The
+ * visit the pause stands in front of is left out: that one is "now".
+ */
+export async function visitsToday(pkg: string, now = new Date()): Promise<Visit[]> {
+  const from = startOfDay(now).getTime();
+  const to = now.getTime();
+  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), now);
+  return earlierVisits(visitsFor(foregroundIntervals(events, from, to, ignored), pkg), to);
 }
 
 /** For tests, "Delete everything" and the moment usage access is given: forget what was cached. */

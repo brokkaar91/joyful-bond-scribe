@@ -1,5 +1,6 @@
 export { default as ScreenBackground } from './ScreenBackground';
 export { default as GlassCard } from './GlassCard';
+export { default as TodayCard } from './TodayCard';
 export { default as FactCard } from './FactCard';
 export { default as TabBar, TAB_BAR_HEIGHT } from './TabBar';
 export { default as Icon, type IconName } from './Icon';

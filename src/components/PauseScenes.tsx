@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -20,14 +20,15 @@ import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import AppIcon from './AppIcon';
+import { DOORS_CLOSE_MS, DoorsShield } from './BlockIntros';
 import BreathingShield from './BreathingShield';
 import { useMotionOn } from './Motion';
 
 /**
  * The pictures of the pause (docs/DECISIONS.md, 2026-10-05: SP1, SP2, SP3, SP5
- * and BS1). Every one holds exactly one BreathingShield, which counts the
- * seconds, says when to breathe and calls `onDone`, so the pause itself works
- * the same whatever the picture. With "Remove animations" on, each shows its
+ * and BS1; 2026-10-12: SP4's doors on the ordinary pause). Every one holds
+ * exactly one countdown that says when to breathe and calls `onDone`, so the
+ * pause itself works the same whatever the picture. With "Remove animations" on, each shows its
  * last frame and only the number counts down (CLAUDE.md rule 7).
  */
 
@@ -48,6 +49,8 @@ type SceneProps = {
 export function PauseSceneView(props: SceneProps) {
   if (!PAUSE_SCENES_ENABLED) return <BreathingShield seconds={props.seconds} size={140} onDone={props.onDone} />;
   switch (props.scene) {
+    case 'doors':
+      return <DoorsScene {...props} />;
     case 'water':
       return <WaterScene {...props} />;
     case 'sand':
@@ -81,6 +84,86 @@ function useBreath(): SharedValue<number> {
     );
   }, [motion, v]);
   return v;
+}
+
+// ------------------------------------------------------------------ SP4 · the shield closes over the app, then breathes
+
+const DOORS_SIZE = 168;
+const HALF_BREATH_S = HALF_BREATH / 1000;
+
+/**
+ * The doors of the strict block (SP4) on an ordinary pause (Geoff,
+ * 2026-10-12): the two halves of the shield slide over the app and close with
+ * a soft thud; then the closed shield swells with the breath while the seconds
+ * count down inside it.
+ */
+function DoorsScene({ seconds, onDone, packageName, appLabel }: SceneProps) {
+  const { c, t } = useTheme();
+  const motion = useMotionOn();
+  const breath = useBreath();
+  const [left, setLeft] = useState(seconds);
+  const done = useRef(onDone);
+  done.current = onDone;
+
+  useEffect(() => {
+    const started = Date.now();
+    const tick = setInterval(() => {
+      const remaining = Math.max(0, seconds - Math.floor((Date.now() - started) / 1000));
+      setLeft(remaining);
+      if (remaining === 0) {
+        clearInterval(tick);
+        done.current?.();
+      }
+    }, 250);
+    return () => clearInterval(tick);
+  }, [seconds]);
+
+  // The shield only starts to breathe once the doors are shut.
+  const settled = useSharedValue(motion ? 0 : 1);
+  useEffect(() => {
+    if (motion) settled.value = withDelay(DOORS_CLOSE_MS, withTiming(1, { duration: 600 }));
+  }, [motion, settled]);
+  const swell = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.06 * breath.value * settled.value }] }));
+  const glow = useAnimatedStyle(() => ({
+    opacity: settled.value * (0.25 + 0.55 * breath.value),
+    transform: [{ scale: 0.8 + 0.35 * breath.value }],
+  }));
+
+  const elapsed = seconds - left;
+  const breathingIn = Math.floor(elapsed / HALF_BREATH_S) % 2 === 0;
+  const height = (DOORS_SIZE * 366) / 312;
+
+  return (
+    <View
+      accessible
+      accessibilityRole="timer"
+      accessibilityLabel={tr('{seconds} seconds left. Breathe with the shield.', { seconds: left })}
+      style={styles.center}
+    >
+      <View style={{ width: DOORS_SIZE * 1.5, height: height * 1.1, alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View pointerEvents="none" style={[styles.doorsGlow, glow]}>
+          <Svg width={260} height={260}>
+            <Defs>
+              <RadialGradient id="doors-glow" cx="50%" cy="50%" r="50%">
+                <Stop offset="0" stopColor="#9A5CF6" stopOpacity={0.55} />
+                <Stop offset="0.6" stopColor="#6F6BFF" stopOpacity={0.15} />
+                <Stop offset="1" stopColor="#6F6BFF" stopOpacity={0} />
+              </RadialGradient>
+            </Defs>
+            <Circle cx={130} cy={130} r={130} fill="url(#doors-glow)" />
+          </Svg>
+        </Animated.View>
+        <Animated.View style={swell}>
+          <DoorsShield play={motion} size={DOORS_SIZE} packageName={packageName} label={appLabel}>
+            <Text style={[t.display, { fontSize: 50, lineHeight: 58, color: '#F1EDFF' }]}>{String(left)}</Text>
+          </DoorsShield>
+        </Animated.View>
+      </View>
+      <Text style={[t.heading, { fontSize: 20, color: c.textPrimary }]}>
+        {left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}
+      </Text>
+    </View>
+  );
 }
 
 // ------------------------------------------------------------------ SP1 · the aurora breathes along
@@ -318,6 +401,7 @@ const styles = StyleSheet.create({
   star: { position: 'absolute', width: 2, height: 2, borderRadius: 1, backgroundColor: '#FFFFFF' },
   words: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 9 },
   word: { fontSize: 30, lineHeight: 38 },
+  doorsGlow: { position: 'absolute', width: 260, height: 260 },
   flash: { position: 'absolute', width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(110,231,183,0.35)' },
   swallow: { position: 'absolute' },
 });

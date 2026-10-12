@@ -19,15 +19,21 @@ describe('choosePauseScene', () => {
     }
   });
 
-  it('takes turns between the breath and the water, now and then the sand', () => {
+  it('takes turns: the doors most often, the breath and the water, now and then the sand', () => {
     const seen = Array.from({ length: 5 }, (_, turn) => choosePauseScene({ ...base, turn }));
-    expect(seen).toEqual(['aurora', 'water', 'aurora', 'water', 'sand']);
-    expect(choosePauseScene({ ...base, turn: 5 })).toBe('aurora');
+    expect(seen).toEqual(['doors', 'aurora', 'doors', 'water', 'sand']);
+    expect(choosePauseScene({ ...base, turn: 5 })).toBe('doors');
     expect(choosePauseScene({ ...base, turn: -1 })).toBe('sand');
   });
 
-  it('keeps a fixed style, and falls back to the breath when it cannot be shown', () => {
+  it('keeps a fixed style, and falls back to the doors when it cannot be shown', () => {
     expect(choosePauseScene({ ...base, style: 'water', overBudget: true })).toBe('water');
-    expect(choosePauseScene({ ...base, style: 'sand', minutesKnown: false })).toBe('aurora');
+    expect(choosePauseScene({ ...base, style: 'sand', minutesKnown: false })).toBe('doors');
+  });
+
+  it('closes the doors on an ordinary pause by default, also over the limit', () => {
+    expect(choosePauseScene({ ...base, style: 'doors' })).toBe('doors');
+    expect(choosePauseScene({ ...base, style: 'doors', overBudget: true })).toBe('doors');
+    expect(choosePauseScene({ ...base, style: 'doors', block: true })).toBe('focus');
   });
 });

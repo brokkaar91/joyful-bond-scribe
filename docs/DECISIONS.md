@@ -5,6 +5,27 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-12 — The ordinary pause: the shield closes, and your day on a timeline
+
+Geoff: "de normale pause blockscherm is nog niet geanimeerd genoeg". Five designs on a new canvas
+("ScreenLimit pauzescherm in beweging", PM1–PM5); he first picked PM1, then: "Ik vind eigenlijk de
+strict animatie dat het schild dicht gaat beter … maar wel met de tijd en keren erbij".
+
+- **The doors (SP4) on every ordinary pause.** The two halves of the shield slide over the app and
+  close with a soft thud; then the closed shield swells with the breath and counts the seconds down
+  inside (`DoorsScene` in `src/components/PauseScenes.tsx`). It is the new default pause style,
+  "The shield closes"; Settings → Pause style still offers the others and taking turns (where the
+  doors come most often). A Focus or block keeps its own picture (BS1).
+- **"Today on Instagram"** replaces the "As long as" card (`src/components/TodayCard.tsx`): the
+  minutes today and the times opened count up while every earlier visit today rises as a bar on a
+  timeline of the day, the longest two with their time and length, and "now" pulses where this open
+  stands. Then "Each time you open it, you stay about 23m" and the everyday things as chips. The
+  visits come from Android's usage log, with the same "one visit" rule as the opens count
+  (`src/lib/todayVisits.ts`, tested). Shown only when today's minutes are known; not for websites.
+- With "Remove animations" on, the doors are shown closed and the card shows its end state.
+
+---
+
 ## 2026-10-12 — An optional account before the paywall (Google or e-mail code)
 
 Geoff: "voordat we de paywall bereiken een google login of email login doen voor marketing

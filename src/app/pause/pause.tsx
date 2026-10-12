@@ -9,18 +9,19 @@ import {
   GlassButton,
   GlassCard,
   HoldButton,
-  Icon,
   keepingItUpLine,
   PauseBackdrop,
   PauseSceneView,
   PrimaryButton,
   ScreenBackground,
+  TodayCard,
 } from '@/components';
 import { FACTS } from '@/data/facts';
 import { pickEveryday, seedOf } from '@/lib/everyday';
-import { formatClock, formatDuration, ordinal } from '@/lib/format';
+import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { pauseHeadline } from '@/lib/pauseMessages';
+import type { Visit } from '@/lib/todayVisits';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
@@ -55,8 +56,15 @@ const DEMO: ActivePause = {
   site: null,
   startedAt: 0,
 };
-/** What the preview pretends was spent in Instagram today. */
+/** What the preview pretends was spent in Instagram today, and when. */
 const DEMO_MINUTES = 72;
+function demoVisits(now: number): Visit[] {
+  const dayStart = new Date(now).setHours(0, 0, 0, 0);
+  // Two earlier visits today, wherever "now" is: one in the morning, one a while ago.
+  const morning = Math.max(dayStart + 60_000, Math.min(now - 5 * 3_600_000, dayStart + 8.2 * 3_600_000));
+  const later = Math.max(morning + 3_600_000, now - 2 * 3_600_000);
+  return later < now - 120_000 ? [{ at: morning, minutes: 31 }, { at: later, minutes: 41 }] : [{ at: morning, minutes: DEMO_MINUTES }];
+}
 
 type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
 
@@ -91,6 +99,8 @@ export default function BlockScreen() {
   const [paused, setPaused] = useState(true);
   const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
+  const [openedAt] = useState(() => Date.now());
+  const [visits, setVisits] = useState<Visit[]>(() => (demo ? demoVisits(Date.now()) : []));
   // The picture is chosen once, when today's minutes are in (or after a short
   // wait without them), so it never changes halfway through the breath.
   const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
@@ -110,6 +120,8 @@ export default function BlockScreen() {
   useEffect(() => {
     if (demo || !active) return;
     void systemUsage.today().then((day) => setMinutesToday(day.perPackage[active.packageName] ?? 0));
+    // A website's minutes are the browser's, so its visits are not drawn.
+    if (active.site === null) void systemUsage.visitsToday(active.packageName).then(setVisits).catch(() => undefined);
   }, [active, demo]);
 
   const closeApp = useCallback(async () => {
@@ -243,22 +255,15 @@ export default function BlockScreen() {
           {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
-        {things.length > 0 ? (
-          <GlassCard style={styles.card}>
-            <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-              {tr('{time} on {app} today. As long as:', { time: formatDuration(spent), app })}
-            </Text>
-            <View style={styles.things}>
-              {things.map((thing) => (
-                <View key={thing.id} accessible accessibilityLabel={`${thing.title}, ${thing.detail}`} style={styles.thing}>
-                  <View style={[styles.thingIcon, { backgroundColor: c.violetTint }]}>
-                    <Icon name={thing.icon} size={18} color={c.violetText} />
-                  </View>
-                  <Text style={[t.bodyMedium, { flex: 1, fontSize: 14, color: c.textPrimary }]}>{thing.title}</Text>
-                </View>
-              ))}
-            </View>
-          </GlassCard>
+        {spent > 0 ? (
+          <TodayCard
+            appLabel={app}
+            minutes={spent}
+            opens={Math.max(active.openCountToday, visits.length + 1)}
+            visits={visits}
+            things={things}
+            now={openedAt}
+          />
         ) : null}
 
         {active.fact ? <FactCard fact={active.fact} compact /> : null}
@@ -340,9 +345,6 @@ const styles = StyleSheet.create({
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
   message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
-  things: { flexDirection: 'row', gap: space.md },
-  thing: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  thingIcon: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   spacer: { flexGrow: 1 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
   mins: { flexDirection: 'row', gap: space.sm },

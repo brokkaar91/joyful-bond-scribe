@@ -10,6 +10,8 @@ import { tr } from '@/i18n';
 
 function about(style: PauseStyle): string {
   switch (style) {
+    case 'doors':
+      return tr('The shield closes over the app like doors, then breathes with you.');
     case 'aurora':
       return tr('The whole screen breathes along with you.');
     case 'water':
@@ -17,11 +19,11 @@ function about(style: PauseStyle): string {
     case 'sand':
       return tr('Your minutes today fall like sand. Needs usage access.');
     default:
-      return tr('The moment picks: the sand when a timer is used up. Otherwise the pictures take turns, so the pause stays fresh.');
+      return tr('The moment picks: the sand when a timer is used up. Otherwise the pictures take turns, the closing shield most often.');
   }
 }
 
-const ICONS: Record<PauseStyle, IconName> = { rotate: 'star', aurora: 'wave', water: 'moon', sand: 'bars' };
+const ICONS: Record<PauseStyle, IconName> = { doors: 'lock', rotate: 'star', aurora: 'wave', water: 'moon', sand: 'bars' };
 
 /** Settings → Pause style (Geoff, 2026-10-05): taking turns, or one picture always. */
 export default function PauseStyleSettings() {
@@ -61,7 +63,7 @@ export default function PauseStyleSettings() {
       </View>
       <GlassButton
         label={tr('Try it')}
-        onPress={() => router.push({ pathname: '/pause/pause', params: { demo: '1', style: style === 'rotate' ? 'aurora' : style } })}
+        onPress={() => router.push({ pathname: '/pause/pause', params: { demo: '1', style: style === 'rotate' ? 'doors' : style } })}
       />
     </SettingsScreen>
   );
