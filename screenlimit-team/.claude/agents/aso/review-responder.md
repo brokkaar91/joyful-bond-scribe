@@ -14,7 +14,7 @@ Lees input/reviews.md en schrijf output/review/review-replies-JJJJ-MM-DD.md (dat
 ## Regels voor antwoorden
 - Kort: 2 tot 4 zinnen. Persoonlijk, warm, nooit een standaardtekst die je overal plakt.
 - Bedank oprecht, ook bij kritiek.
-- Bij een bug of probleem: erken het, zeg niets toe wat je niet weet, en nodig uit om contact op te nemen. Gebruik `TODO Geoff: supportadres` als plaatshouder.
+- Bij een bug of probleem: erken het, zeg niets toe wat je niet weet, en nodig uit om contact op te nemen. Gebruik hello@screenlimit.com als contactadres.
 - Nooit defensief, nooit discussiëren.
 - Vraag nooit om een betere beoordeling in ruil voor iets.
 - Beloof geen features of updates die niet in CLAUDE.md staan.

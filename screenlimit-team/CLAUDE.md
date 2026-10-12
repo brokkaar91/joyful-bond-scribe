@@ -14,8 +14,9 @@ Dit is de gedeelde kennis voor álle agents in dit project. Lees dit altijd eers
   - **Blocks** (op een schema) en **Focus** (nu meteen): apps blokkeren voor een vaste tijd.
   - **Feed filter** (beschikbaar, Geoff 2026-10-12): houdt korte-videofeeds weg, zoals Reels (Instagram) en Shorts (YouTube). Berichten, zoeken en profielen blijven gewoon bruikbaar. Wie toch wil kijken, kan Reels 10 minuten aanzetten.
 - Let op: de AI-vraag in de app ("Think first", "Can you do this without AI?") staat in v1 ook uit. Artikelen over denken zonder AI mogen het thema behandelen, maar beloven die functie niet.
-- Prijs: er is **geen studentenprijs** (Geoff, 2026-10-12). Noem nooit korting voor studenten.
-- TODO Geoff: prijsmodel, verwachte lanceerdatum en supportadres. Agents mogen géén features, prijzen of datums verzinnen die hier niet staan.
+- **Prijs (Geoff, 2026-10-12):** gratis versie plus Premium. Premium kost €39,99 per jaar (eerst 7 dagen gratis) of €6,99 per maand. Rond de lancering is er ook levenslang voor €89,99. Er is **geen studentenprijs**: noem nooit korting voor studenten. Prijzen zijn inclusief btw, via Google Play.
+- **Support:** hello@screenlimit.com
+- TODO Geoff: verwachte lanceerdatum. Agents mogen géén features, prijzen of datums verzinnen die hier niet staan.
 
 ## Taal en toon
 - Alles wat naar buiten gaat is in het **Engels**. Interne notities en rapporten mogen in het Nederlands.
