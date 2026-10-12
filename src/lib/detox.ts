@@ -328,6 +328,23 @@ export function yesterdaySummary(
 
 /* ------------------------------------------------------------------ joining */
 
+const LEAGUE_CODE = /^[A-HJKMNP-Z2-9]{8}$/;
+
+/** A league code as the server makes it (8 characters, nothing that reads like 0/O or 1/I/L). */
+export function isLeagueCode(code: unknown): code is string {
+  return typeof code === 'string' && LEAGUE_CODE.test(code);
+}
+
+/** The league code in Google Play's install referrer ("league=<code>"), or null. */
+export function leagueFromReferrer(referrer: string | null | undefined): string | null {
+  if (!referrer) return null;
+  for (const part of referrer.split('&')) {
+    const [key, value] = part.split('=');
+    if (key === 'league' && value && isLeagueCode(decodeURIComponent(value))) return decodeURIComponent(value);
+  }
+  return null;
+}
+
 /** Detox Together is for 16 and over. */
 export function oldEnough(age: number): boolean {
   return Number.isFinite(age) && age >= MIN_AGE;

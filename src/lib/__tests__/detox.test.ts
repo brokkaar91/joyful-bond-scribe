@@ -13,7 +13,9 @@ import {
   isResting,
   isStale,
   judgeDay,
+  isLeagueCode,
   keepingItUp,
+  leagueFromReferrer,
   nightOwlTamed,
   oldEnough,
   ranking,
@@ -270,5 +272,16 @@ describe('joining and leaving', () => {
   it('forgets someone after 30 days without a sign of life', () => {
     expect(isStale('2026-10-01', '2026-10-30')).toBe(false);
     expect(isStale('2026-10-01', '2026-10-31')).toBe(true);
+  });
+});
+
+describe('the league code', () => {
+  it('reads the code from Google Play’s install referrer', () => {
+    expect(leagueFromReferrer('league=K7MQ2XRA')).toBe('K7MQ2XRA');
+    expect(leagueFromReferrer('utm_source=x&league=K7MQ2XRA')).toBe('K7MQ2XRA');
+    expect(leagueFromReferrer('ref=abc')).toBeNull();
+    expect(leagueFromReferrer('league=K7MQ0XRA')).toBeNull();
+    expect(leagueFromReferrer(null)).toBeNull();
+    expect(isLeagueCode('ABCDEFGH')).toBe(true);
   });
 });
