@@ -5,7 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
+import HelpButton from './HelpButton';
 import Icon from './Icon';
+import type { HelpSpot } from '@/data/manual';
 import ScreenBackground from './ScreenBackground';
 import { tr } from '@/i18n';
 
@@ -21,6 +23,7 @@ export default function SettingsScreen({
   saveLabel,
   onSave,
   headerRight,
+  help,
 }: {
   backLabel?: string;
   title: string;
@@ -30,6 +33,8 @@ export default function SettingsScreen({
   onSave?: () => void;
   /** Shown to the right of the title, e.g. a module's master switch. */
   headerRight?: React.ReactNode;
+  /** A (?) at the top right that explains this screen from the manual. */
+  help?: HelpSpot;
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -43,14 +48,17 @@ export default function SettingsScreen({
         ]}
         keyboardShouldPersistTaps="handled"
       >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={tr('Back to {screen}', { screen: backLabel })}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
-          style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
-        >
-          <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />
-        </Pressable>
+        <View style={styles.topRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('Back to {screen}', { screen: backLabel })}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
+            style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+          >
+            <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />
+          </Pressable>
+          {help ? <HelpButton spot={help} /> : null}
+        </View>
 
         <View style={styles.titleRow}>
           <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
@@ -79,8 +87,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: space.xs,
   },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   body: { gap: space.base, marginVertical: space.sm },
 });

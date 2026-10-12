@@ -1,16 +1,20 @@
 ---
+import { EMAIL } from '../../config/contact';
 /**
  * The privacy policy, for the app, this website and the waitlist.
  * [BRACKETS] are placeholders; see website/README.md, "Before launch".
  */
 import LegalPage from './LegalPage.astro';
 import { localPath, type Lang } from '../../i18n/site';
+import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+/** v1 ships without Feed filter, website blocking and Browser AI, and without invites (docs/DECISIONS.md, 2026-10-11). */
+const readsMore = shipped('feed') || shipped('websites');
 ---
 
 {
@@ -33,7 +37,7 @@ const { lang } = Astro.props;
         ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>,{' '}
         <span class="placeholder">[ADDRESS]</span>, the Netherlands, Chamber of Commerce (KvK){' '}
         <span class="placeholder">[KVK NUMBER]</span>. Privacy questions:{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span>.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>In the app: on your phone, and only there</h2>
@@ -42,8 +46,8 @@ const { lang } = Astro.props;
         <li>Which apps you chose, and how long you spend in them</li>
         <li>Every pause: when it happened, what you chose, how long you stayed</li>
         <li>What you tapped when a pause asked what you needed</li>
-        <li>Your blocks, goals, daily limit and settings</li>
-        <li>Which awareness facts you have seen, and what the on-device lab learned</li>
+        <li>Your blocks, goals, app timers and settings</li>
+        <li>Which awareness facts you have seen</li>
         <li>Your weekly reports and your 7-day challenge</li>
       </ul>
       <p>
@@ -70,6 +74,8 @@ const { lang } = Astro.props;
           or type for you, or send anything anywhere.
         </li>
       </ul>
+{readsMore && (
+        <>
       <p>Three optional features look at slightly more, and only while you have them switched on:</p>
       <ul>
         <li>
@@ -82,6 +88,8 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>With all three off, the only thing read is the name of the app in front.</p>
+        </>
+      )}
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -123,7 +131,7 @@ const { lang } = Astro.props;
         7-day plan, and short tips. The list is kept with Brevo (Sendinblue SAS, France), in the EU. We ask you to
         confirm by email first (double opt-in); an address that is never confirmed is not added to the list. The legal
         basis is your consent, which you can withdraw at any time with the unsubscribe link in every email, or by
-        writing to <span class="placeholder">[PRIVACY EMAIL]</span>. Your address is removed as soon as you
+        writing to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Your address is removed as soon as you
         unsubscribe.
       </p>
 
@@ -134,6 +142,21 @@ const { lang } = Astro.props;
         The legal basis is the contract with you. Google's own privacy policy applies to your Google account.
       </p>
 
+{shipped('invites') && (
+        <>
+      <h2>Inviting friends from the app</h2>
+      <p>
+        When you open "Invite friends", the app sends that same anonymous app user id to our server to get your
+        invite link and the number of friends who joined. Your link holds that id in encrypted form, so nobody can read
+        it. If you installed ScreenLimit from a friend's link, Google Play passes the link's code to the app; after you
+        have used ScreenLimit on 3 days, the app sends the code and your anonymous id once, so it counts for your
+        friend. We store only counts and a mark that you were counted, with RevenueCat, next to your purchases. No
+        names, no email address, no screen time, no apps. The legal basis is our legitimate interest in rewarding
+        invites; you can always choose not to open the invite screen or share a link.
+      </p>
+        </>
+      )}
+
       <h2>Your circle (optional, not yet available)</h2>
       <p>
         A later version lets you link with a friend, partner or family member. Only then does a small amount of data
@@ -143,13 +166,17 @@ const { lang } = Astro.props;
       </p>
 
       <h2>Age</h2>
-      <p>ScreenLimit is for adults: 18 and over. We do not knowingly collect anything from anyone younger.</p>
+      <p>
+        ScreenLimit is for everyone aged 13 and over. Leaving your email address (the waitlist, the weekly tip) is for
+        ages 16 and over, the age Dutch privacy law sets for agreeing to this yourself. We do not knowingly collect
+        anything from anyone younger.
+      </p>
 
       <h2>Your rights</h2>
       <p>
         Under the GDPR you can ask for access to your data, correction, deletion, a copy in a portable format, or object
         to its use. For everything in the app, Settings does this immediately without asking us. For the waitlist, email{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span> and we answer within 30 days. You can also complain to
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we answer within 30 days. You can also complain to
         the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your own national authority.{' '}
         <a href={localPath('en', '/delete-account')}>How to delete everything</a>.
       </p>
@@ -178,7 +205,7 @@ const { lang } = Astro.props;
       <p>
         ScreenLimit, <span class="placeholder">[COMPANY NAME]</span>, <span class="placeholder">[ADDRESS]</span>,
         Nederland, KvK <span class="placeholder">[KVK NUMBER]</span>. Vragen over privacy:{' '}
-        <span class="placeholder">[PRIVACY EMAIL]</span>.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>In de app: op je telefoon, en alleen daar</h2>
@@ -187,8 +214,8 @@ const { lang } = Astro.props;
         <li>Welke apps je koos, en hoe lang je erin zit</li>
         <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
         <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
-        <li>Je blokken, doelen, daglimiet en instellingen</li>
-        <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
+        <li>Je blokken, doelen, app-timers en instellingen</li>
+        <li>Welke feitjes je zag</li>
         <li>Je weekrapporten en je 7-dagenchallenge</li>
       </ul>
       <p>
@@ -216,6 +243,8 @@ const { lang } = Astro.props;
           scrollen of typen, of iets ergens naartoe sturen.
         </li>
       </ul>
+{readsMore && (
+        <>
       <p>Drie optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
       <ul>
         <li>
@@ -228,6 +257,8 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>Staan alle drie uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
+        </>
+      )}
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>
@@ -270,7 +301,7 @@ const { lang } = Astro.props;
         early-bird-aanbod, het 7-dagenplan en korte tips. De lijst staat bij Brevo (Sendinblue SAS, Frankrijk), in de
         EU. We vragen je eerst per mail te bevestigen (dubbele opt-in); een adres dat nooit wordt bevestigd, komt niet
         op de lijst. De grondslag is je toestemming, die je altijd intrekt via de afmeldlink in elke mail, of door te
-        mailen naar <span class="placeholder">[PRIVACY EMAIL]</span>. Je adres verdwijnt zodra je je afmeldt.
+        mailen naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Je adres verdwijnt zodra je je afmeldt.
       </p>
 
       <h2>Aankopen</h2>
@@ -279,6 +310,21 @@ const { lang } = Astro.props;
         nodig is om hem te beheren — een anoniem app-gebruikers-id en de aankoop zelf — nooit je gebruiksgegevens. De
         grondslag is de overeenkomst met jou. Voor je Google-account geldt het privacybeleid van Google.
       </p>
+
+{shipped('invites') && (
+        <>
+      <h2>Vrienden uitnodigen vanuit de app</h2>
+      <p>
+        Open je "Vrienden uitnodigen", dan stuurt de app datzelfde anonieme app-gebruikers-id naar onze server, voor je
+        uitnodigingslink en het aantal vrienden dat meedoet. Je link bevat dat id versleuteld, zodat niemand het kan
+        lezen. Installeerde je ScreenLimit via de link van een vriend, dan geeft Google Play de code van die link aan de
+        app; na 3 dagen gebruik stuurt de app die code en je anonieme id één keer, zodat je meetelt voor je vriend. We
+        bewaren alleen aantallen en een vinkje dat je bent meegeteld, bij RevenueCat, naast je aankopen. Geen namen,
+        geen e-mailadres, geen schermtijd, geen apps. De grondslag is ons gerechtvaardigd belang om uitnodigingen te
+        belonen; je kunt altijd kiezen het uitnodigscherm niet te openen of geen link te delen.
+      </p>
+        </>
+      )}
 
       <h2>Jouw kring (optioneel, nog niet beschikbaar)</h2>
       <p>
@@ -289,13 +335,17 @@ const { lang } = Astro.props;
       </p>
 
       <h2>Leeftijd</h2>
-      <p>ScreenLimit is voor volwassenen: 18 jaar en ouder. We verzamelen bewust niets van jongere mensen.</p>
+      <p>
+        ScreenLimit is voor iedereen vanaf 13 jaar. Je e-mailadres achterlaten (de wachtlijst, de wekelijkse tip) kan
+        vanaf 16 jaar, de leeftijd waarop je dat volgens de Nederlandse privacywet zelf mag. We verzamelen bewust niets
+        van jongere mensen.
+      </p>
 
       <h2>Je rechten</h2>
       <p>
         Onder de AVG kun je vragen om inzage, correctie, verwijdering, een kopie in een overdraagbaar formaat, of bezwaar
         maken tegen het gebruik. Voor alles in de app doe je dat meteen zelf via Instellingen, zonder ons iets te
-        vragen. Voor de wachtlijst mail je naar <span class="placeholder">[PRIVACY EMAIL]</span>; we antwoorden binnen
+        vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
         30 dagen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.{' '}
         <a href={localPath('nl', '/delete-account')}>Zo verwijder je alles</a>.
       </p>

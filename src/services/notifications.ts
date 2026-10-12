@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
+import { EARLY_OPEN_MIN } from '@/lib/hardBlock';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { usePremium } from '@/store/premium';
@@ -71,6 +72,29 @@ export async function scheduleIntentionCheck(appLabel: string, minutes: number):
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: Math.max(60, minutes * 60),
+      },
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The end of a strict block's cooldown (src/services/strictCooldown.ts). It
+ * says the app may open, and leaves the choice to open it with the user.
+ * Returns its id, or null when notifications are not allowed.
+ */
+export async function scheduleCooldownDone(appLabel: string, minutes: number, inSeconds: number): Promise<string | null> {
+  try {
+    return await Notifications.scheduleNotificationAsync({
+      content: {
+        title: tr('You waited {minutes} minutes.', { minutes }),
+        body: tr('{app} may open for {open} minutes now. Still need it? Open {app}.', { app: appLabel, open: EARLY_OPEN_MIN }),
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: Math.max(1, Math.round(inSeconds)),
       },
     });
   } catch {

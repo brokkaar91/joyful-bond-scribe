@@ -1,6 +1,7 @@
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
-import { addDays, dayKey, startOfDay } from './day';
+import { addDays, calendarDaysBetween, dayKey, startOfDay } from './day';
 import { weekdayName } from './format';
 import type { DayUsage } from './usage';
 
@@ -40,7 +41,7 @@ export function startChallenge(params: {
   const start = params.now.getTime();
   return {
     startedAt: start,
-    endsAt: params.trialEndsAt ?? start + CHALLENGE_DAYS * DAY_MS,
+    endsAt: params.trialEndsAt ?? addDays(params.now, CHALLENGE_DAYS).getTime(),
     withTrial: params.trialEndsAt != null,
     packages: [...new Set(params.packages)],
     baselineDaily: Math.max(0, Math.round(params.baselineDaily)),
@@ -50,7 +51,7 @@ export function startChallenge(params: {
 
 /** Day 0 is the day it started, day 7 the last one. */
 export function challengeDay(c: Challenge, now: Date): number {
-  const days = Math.floor((startOfDay(now).getTime() - startOfDay(new Date(c.startedAt)).getTime()) / DAY_MS);
+  const days = calendarDaysBetween(new Date(c.startedAt), now);
   return Math.min(CHALLENGE_DAYS, Math.max(0, days));
 }
 
@@ -77,7 +78,9 @@ export type ChallengeResult = {
 export function challengeResult(c: Challenge, days: DayUsage[]): ChallengeResult {
   const first = dayKey(addDays(startOfDay(new Date(c.startedAt)), 1));
   const last = dayKey(addDays(startOfDay(new Date(c.startedAt)), CHALLENGE_DAYS));
-  const counted = days.filter((d) => d.key >= first && d.key <= last);
+  // A day without any phone use is a day without data (a trimmed log, the
+  // phone off), not a day of the full "before" won back; see timeBack().
+  const counted = days.filter((d) => d.key >= first && d.key <= last && d.total > 0);
   let net = 0;
   let under = 0;
   let total = 0;
@@ -143,4 +146,45 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
     body: tr('See how much time you won back this week.'),
   });
   return moments.filter((m) => m.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
+}
+
+/**
+ * What the Premium diamond on Today says (Geoff, 2026-09-29: design PD3):
+ * "7 days free" to someone on the free version, the challenge day while the
+ * challenge runs, and nothing extra once Premium is theirs.
+ */
+export type DiamondState = { kind: 'try' } | { kind: 'challenge'; day: number } | { kind: 'premium' };
+
+export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
+  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: shownDay(challenge, now) };
+  return entitled ? { kind: 'premium' } : { kind: 'try' };
+}
+
+/**
+ * C3 (Geoff, 2026-10-03): seven days, seven unlocks. Everything is on from the
+ * start; each day the challenge puts one Premium feature forward, with a short
+ * how-to, and day 7 is the report.
+ */
+export type ChallengeUnlock = 'strict' | 'feed' | 'websites' | 'doomscroll' | 'timeBack' | 'apps' | 'schedules' | 'focus';
+
+/**
+ * The six days, given what this build ships. A module that is off never gets
+ * a day (it would be a button to nowhere): v1 puts Doomscroll limit and Time
+ * back in the place of Feed filter and Websites (docs/DECISIONS.md, 2026-10-11).
+ */
+export function challengeUnlocks(on: { feed: boolean; websites: boolean }): ChallengeUnlock[] {
+  return ['strict', on.feed ? 'feed' : 'doomscroll', on.websites ? 'websites' : 'timeBack', 'apps', 'schedules', 'focus'];
+}
+
+export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = challengeUnlocks(FEATURES);
+
+/** The day shown to people: 1 on the day it starts, 7 on the last. */
+export function shownDay(c: Challenge, now: Date): number {
+  return Math.min(CHALLENGE_DAYS, challengeDay(c, now) + 1);
+}
+
+/** What a day of the challenge puts forward: a feature on days 1–6, the report on day 7. */
+export function unlockForDay(day: number): ChallengeUnlock | 'report' {
+  if (day >= CHALLENGE_DAYS) return 'report';
+  return CHALLENGE_UNLOCKS[Math.max(1, day) - 1]!;
 }

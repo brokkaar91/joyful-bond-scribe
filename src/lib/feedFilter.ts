@@ -49,3 +49,19 @@ export function shouldBlockFeed(params: {
   if (lastShownAt !== null && now - lastShownAt < FEED_BLOCK_REPEAT_MS) return false;
   return true;
 }
+
+/**
+ * FF3: the first feed after a "show it for 10 minutes" window ran out gets
+ * "You've reached the end" instead of the usual screen. Only shortly after
+ * the window: coming back hours later is a new visit.
+ */
+export const FEED_END_WINDOW_MS = 30 * 60_000;
+
+export function feedEndedAfterGrace(graceUntil: number | null, now: number): boolean {
+  return graceUntil !== null && now >= graceUntil && now - graceUntil < FEED_END_WINDOW_MS;
+}
+
+/** FF2's week: skips on each of the 7 days up to today, oldest first. */
+export function skipWeek(byDay: Record<string, number>, dayKeys: string[]): number[] {
+  return dayKeys.map((k) => byDay[k] ?? 0);
+}

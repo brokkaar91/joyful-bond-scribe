@@ -4,7 +4,9 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  DayTiles,
   DoomscrollCard,
+  GlassButton,
   GlassCard,
   Icon,
   PrimaryButton,
@@ -12,7 +14,9 @@ import {
   TAB_BAR_HEIGHT,
   UsageAccessNotice,
   useNeedsUsageAccess,
+  HelpButton,
 } from '@/components';
+import { FEATURES } from '@/config/features';
 import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
 import { lastDays, startOfWeek } from '@/lib/day';
@@ -122,14 +126,20 @@ export default function Week() {
           { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
-        <View style={{ gap: 2 }}>
-          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
-            {formatWeekRange(startOfWeek(new Date()))}
-          </Text>
-          <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            {tr('Your week')}
-          </Text>
+        <View style={styles.titleRow}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
+              {formatWeekRange(startOfWeek(new Date()))}
+            </Text>
+            <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+              {tr('Your week')}
+            </Text>
+          </View>
+          <HelpButton spot="insights" />
         </View>
+
+        {/* Today in detail, moved here from Today (v1, docs/DECISIONS.md, 2026-10-11). */}
+        <DayTiles />
 
         <GlassCard style={styles.hero}>
           <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>
@@ -159,6 +169,21 @@ export default function Week() {
             ) : null}
           </View>
         </GlassCard>
+
+        {hasBefore && savedTotal > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/value')}
+            style={({ pressed }) => [styles.worth, { borderColor: c.accentBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
+          >
+            <Icon name="star" size={22} color={c.accent} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Worth it?')}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('See what ScreenLimit brings you, in five ways')}</Text>
+            </View>
+            <Icon name="chev" size={16} color={c.textMuted} />
+          </Pressable>
+        ) : null}
 
         {days.length > 0 ? (
           <GlassCard style={styles.card}>
@@ -205,13 +230,15 @@ export default function Week() {
               {resist.total === 0 ? tr('No block screens yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
-          <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
-            <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
-            <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
-            <Text style={[t.caption, { color: c.violetText }]}>
-              {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
-            </Text>
-          </GlassCard>
+          {FEATURES.ai ? (
+            <GlassCard style={[styles.tile, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
+              <Text style={[t.caption, { fontWeight: '600', color: c.violetText }]}>{tr('Think first')}</Text>
+              <Text style={[t.numeric, { color: c.textPrimary }]}>{think.total === 0 ? '—' : tr('{thought}/{total}', { thought: think.thought, total: think.total })}</Text>
+              <Text style={[t.caption, { color: c.violetText }]}>
+                {think.total === 0 ? tr('No AI opens this week') : tr('times you tried it yourself first')}
+              </Text>
+            </GlassCard>
+          ) : null}
         </View>
 
         <GlassCard style={styles.card}>
@@ -266,11 +293,15 @@ export default function Week() {
         ) : null}
 
         <PrimaryButton
+          label={tr('Play your week')}
+          onPress={() => requirePremium('report') && router.push('/week-story')}
+        />
+        <GlassButton
           label={tr('Open your weekly report')}
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />
         <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
+          {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. These numbers never leave your phone.')}
         </Text>
       </ScrollView>
     </ScreenBackground>
@@ -278,6 +309,8 @@ export default function Week() {
 }
 
 const styles = StyleSheet.create({
+  worth: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 20, borderWidth: 1 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   content: { paddingHorizontal: space.lg, gap: space.base },
   hero: { gap: space.sm, borderRadius: 28 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

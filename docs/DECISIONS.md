@@ -5,6 +5,445 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-11 — v1: simpler, more honest, less confusing (no new features)
+
+Geoff: "de app eenvoudiger, eerlijker en minder verwarrend maken voor de eerste release. Er komen GEEN
+nieuwe functies bij." Shown first on the canvas (page "v1: eenvoudiger en eerlijker", V1–V8); Geoff: "Ik
+vind de onboarding goed. bouw het", and "die a.i think first uit de app te halen … misschien later als
+newest feature erbij."
+
+- **Off for v1, code kept:** Feed filter, Browser AI, Websites, the gambling/adult-site guard
+  (`SITE_GUARD_ENABLED`), The lab, invites (`INVITES_ENABLED`) and **Think first** (`FEATURES.ai`). Nothing
+  points to them any more: Today's tools, Settings, the Websites tab and Feed filter card on Blocks, the
+  paywall and Premium lists, the report and the story, the manual and the website. Without Think first,
+  AI apps get the ordinary pause (`withThinkFirst` in `src/data/apps.ts`). To bring one back: switch its
+  flag on, remove it from `off` in `src/data/manual.json` (a test checks the two agree), and put its
+  lines back in the website copy (`website/src/i18n/site.ts`) and the Play texts.
+- **7-day challenge:** days 2 and 3 are Doomscroll limit and Time back while Feed filter and Websites
+  are off (`challengeUnlocks` in `src/lib/challenge.ts`).
+- **One word per idea:** App timers (not "daily budget"/"daily limit"); the pause firmness is Gentle /
+  Balanced / **Firm** (not "Strict"); blocking is only Blocks (scheduled), Focus (now) and Strict mode
+  ("Deep Pause", "hard block", "Unbreakable" are gone from what people read; the code names stay).
+- **Years:** five age buttons on the years step (22–25 chosen), saved for the timers step and Settings.
+- **Privacy, honestly:** no more "no servers, ever" or "nothing has ever left this phone". What is true:
+  screen time and apps never leave the phone; a purchase (Google Play, RevenueCat) and an email address
+  you type in yourself do go through a server. The accessibility disclosure only names what this build does.
+- **Onboarding:** "three moves" removed, no Think first step, no firmness choice at the end (Balanced,
+  changeable in Settings → Modules), welcome button after about a second: 10 steps instead of 12. The
+  permissions (shield step) stay where they are, near the end: asking before people see the value
+  usually costs more drop-off, and "Not now" always works.
+- **Today:** one number (Time back this week) and one action (Start Focus, which opens the Focus sheet),
+  then the challenge, Up next and the tools (Doomscroll limit, App timers, Strict mode); the pact is a
+  quiet line at the bottom; the invite card is gone. The day in detail moved to the top of Insights
+  (`DayTiles`).
+- **Still to do:** the contact e-mail (`CONTACT_EMAIL`) is not set yet, so "Send feedback" stays hidden;
+  the website's app screenshots still show the old Today.
+
+---
+
+## 2026-10-06 — A new onboarding: a story in four parts
+
+Geoff: "het moet echt een onboarding worden die gaat laten zien wat je aan de app hebt en je laat zien
+waarom je niet zonder kan" (canvas "Nieuwe onboarding: het hele verhaal", 20 screens). Twelve numbered
+steps, about two and a half minutes:
+
+1. **Recognise:** welcome (your apps pulled in, the shield pushes them back) → usage access asked as a
+   reveal, with a picture of Android's page (`/onboarding/access`; "not now" goes on without numbers) →
+   your last 7 days, the three apps that pull hardest with yesterday's opens, and how late one was open
+   last night (`/onboarding/reveal`, `src/lib/lastNight.ts`) → your life in years (`/onboarding/years`).
+2. **Feel:** the real pause on your own top app (`/onboarding/feel`) → three moves as a short story
+   (`/onboarding/moves`).
+3. **Your plan:** apps already picked → timers, with the years turning back to mint → two evenings
+   (only when last night ran past 23:00) → the pact, signed by holding the shield → Think first (only
+   with an AI app on the phone).
+4. **Why not without:** switch your shield on (accessibility, display over apps, notifications in one
+   checklist; the full Google Play disclosure with consent first) → you're protected (the doors close
+   over your top app) → the paywall with your years, free against Premium row by row, and the trial as
+   a line (day 5 reminder, day 7 you decide). Always "continue with the free version".
+
+Measured numbers come from Android's log, read once (`src/store/onboarding.ts`); won-back numbers from
+the timers the person sets, always "a goal, not a promise". Whether it works shows in RevenueCat (trials
+started); nothing else leaves the phone.
+
+---
+
+## 2026-10-05 — A pause that moves: pictures that take turns, and every block screen its own moment
+
+Geoff: "Ik wil toch kijken voor een meer spectaculair pauze scherm", then "Kunnen ze niet roulerend
+voorkomen?" and "Geef alle blockschermen een leuke animatie spectaculair" (canvas pages
+"Spectaculaire pauze", "SP4 uitgewerkt" and "Alle blokschermen spectaculair").
+
+- **The pause has five pictures** (`src/components/PauseScenes.tsx`): SP1 northern lights (the
+  whole screen breathes), SP2 dark water (the app sinks), SP3 falling sand (today's minutes),
+  SP5 your pact in light (word by word) and BS1 for a Focus or block (the app is drawn into the
+  shield). Each holds exactly one breathing shield, so the seconds, the breath and "Open anyway"
+  work as before.
+- **Not a lottery** (`src/lib/pauseScene.ts`, tested): a Focus or block shows BS1; inside the
+  pact's evening, SP5; a timer or the daily limit used up, SP3 (only with usage access).
+  Otherwise SP1 and SP2 take turns, now and then SP3. Settings → Pause style picks one always.
+- **Every block screen opens with its own moment, once, for 2–3 seconds**, then everything
+  that was on it is there: SP4 the shield closes like doors (Strict mode; only the first time
+  per block), BS2/BS3 the feed brakes by day and the moon comes up at night (Doomscroll limit;
+  the breath starts after it), BS4/BS5 the feed gets an end or the skip counter clicks up,
+  BS6 the AI spark turns into a light (Think first), BS7 a key flies to the friend who holds it
+  (calm on purpose: no flash), BS8 the lock opens when the key is right.
+- "Remove animations" on, or `PAUSE_SCENES_ENABLED` off: the last frame, as before.
+- **Found in the audit:** a pact made lighter or ended now takes effect at midnight even when
+  ScreenLimit was not opened (it is checked on every app switch), and the pact's evening block
+  no longer uses up, or gets switched off by, the one free block.
+
+---
+
+## 2026-10-05 — The pact with yourself (PA1 + PA2 + PA3)
+
+Geoff picked the pact from the five onboarding concepts (ON-D) and three of its five uses:
+
+- **PA1 · Write and sign it.** A new onboarding step after the timers (step 4 of 8), and later from Today
+  ("Make a pact with yourself") or Settings → My pact. One sentence; the underlined parts (apps, minutes a
+  day, closed after what time, why) open a sheet. Holding the button signs it. Signing turns it into app
+  timers that add up to its limit and an every-day evening block (`id: 'pact'`, a normal block, made strict
+  only if the person does that themselves).
+- **PA2 · Your words in the pause.** For the pact's apps the pause shows "You promised yourself: …" and the
+  main button says "Keep my pact". Inside the evening window the fact steps aside; opening anyway stays
+  possible (rule 5) and is called bending, never breaking.
+- **PA3 · On Today.** The sentence, a dot per day (kept / bent / still running / before the pact) and how many
+  days held. A dot opens the day: which part held, which bent, and for a bent evening an offer to let Strict
+  mode hold it.
+
+Honest by construction (`src/lib/pact.ts`, 13 tests): a pact only promises what is measured — minutes in its
+apps from Android's log, and openings anyway in its evening window from ScreenLimit's own pause records (an
+opening after midnight counts for the evening before). Firmer changes work now; lighter changes and ending
+the pact start tomorrow, like strict rules. Evening times are whole hours, because blocks are.
+
+## 2026-10-04 — Focus: free up to 30 minutes, card under Time back
+
+Geoff: Focus moves up on Today, right under "Time back this week", and the free Focus goes from 25 to 30
+minutes ("een halfuurtje" reads easier than a Pomodoro). `FREE_LIMITS.focusMinutes` is 30; Today and Deep
+Pause start at it, the slider marks 30 · 1h · 2h · 4h, and the challenge, manual, website and Play listing
+say 30. Premium still goes up to 4 hours.
+
+## 2026-10-04 — The manual: help centre, (?) sheets and /help (HM1 + HM5 + HM4)
+
+Geoff asked for an extensive manual with a tutorial and left the choice to us ("kies jij maar, het moet
+duidelijk zijn"). Built from the canvas forms:
+
+- **One source of text.** `src/data/manual.json`: 10 chapters, 34 articles, English and Dutch. Each article
+  has an intro, numbered steps, "Good to know" tips and a "Try it" route into the app. The website copies the
+  file before every build (`npm run sync:facts`), so the app and the site can never explain a feature differently.
+- **HM1 · help centre in the app.** Settings → Help → "How ScreenLimit works" (`/help`): search, chapters,
+  articles, and "Start the tutorial", which walks through all 34 articles with "Next". Works offline.
+- **HM5 · a (?) on key screens.** Today, Blocks (per tab), Insights and the settings screens for Apps, Modules,
+  Permissions, App timers, Nudges, Strict mode, block editor, Feed filter, Doomscroll limit, key holder,
+  Keep it running, Premium, the challenge and invites. It opens a sheet with the first three steps and
+  "Read it all in the manual". The automatic first-visit hint from HM5b is left out for now: the (?) is enough
+  without adding a popup to every screen.
+- **HM4 · the website.** `/help` and `/nl/help` with search (works without JavaScript as a plain chapter list),
+  one page per chapter with every article in full, HowTo structured data, in the sitemap, header and footer.
+- **Kept honest by tests.** `manual.test.ts` checks both languages, that every "Try it" route exists, that every
+  (?) has an article, and that the numbers in the text (free limits, strict-mode waits, emergency opens,
+  doomscroll limits, invite days) match the constants the app enforces. Change a limit and the test says which
+  sentence to update.
+- **Not built yet:** HM2 (spotlight tour after setup) and HM3 (7-day lessons).
+
+## 2026-10-04 — Gambling and adult sites, always blocked (PK4 + PK5 + PK4)
+
+- **Geoff chose** (canvas, page "Gok/porno: PB1 + slot + hulp + sleutel"): setup PK4,
+  block screen PK5, key screen PK4. **Free.** The friend's key **ends the lock**.
+  Sharing the key: **option B**, a link.
+- **Websites tab, on top:** two switches (gambling sites, adult sites), "Lock it
+  in" for 7, 30 or 90 days or for good, and "When it gets hard": talk to someone,
+  and a friend who holds the key. While locked the switches cannot go off.
+- **Never a trap (rule 5):** the friend's key ends the lock; without it,
+  switching off takes 24 hours and can be cancelled. Without a lock, the switch
+  in Websites. "Talk to someone" is always on the block screen.
+- **Recognition** (`src/lib/siteCategories.ts`, tested): known domains (NL and
+  BE first), their own top-level domains (.casino, .xxx…), and a few words that
+  only mean one thing. No "sex", "nude" or "escort" on their own: sexual-health
+  sites, make-up and Ford Escort clubs must not be blocked. Only the host in
+  the address bar of Chrome, Samsung Internet, Firefox, Brave and Edge is read,
+  and only while a switch is on.
+- **Also without ScreenLimit running:** the native side gets the same rules and
+  checks them itself (ForegroundBus.kt), so a guarded site brings ScreenLimit up.
+- **The friend's key (option B):** the app sends a link
+  `getscreenlimit.com/key#s=<salt>`. The friend's browser makes a 6-digit key,
+  shows it only to them, and a lock code (first 40 bits of SHA-256("salt:key"),
+  8 characters) to send back. The app keeps only salt + lock code. The salt is
+  after "#", so no server sees it; nothing is stored by us. 5 wrong keys: 15
+  minutes of waiting.
+- **Honest limit:** whoever opens the link first gets the key. If the user opens
+  it themselves, they know their own key. The page says it is for the friend;
+  cheating takes a deliberate step, like every other way round a block.
+- **Check before launch:** the help lines (`src/data/help.ts`: Loket Kansspel,
+  Cruks, EPIS, De Luisterlijn, Tele-Onthaal) and their web addresses, and the
+  domain list. Build flag: `SITE_GUARD_ENABLED` (src/config/features.ts).
+
+---
+
+## 2026-10-03 — Shared week images: our name and the official Play badge
+
+Geoff: "Maak de deelkaarten wel met logo en naam", then "download de app met
+een playstore official download bottom", seen only on the shared image.
+
+- Every shared image opens with the shield, "ScreenLimit" and the week, and
+  ends with the tagline and Google's official "Get it on Google Play" badge
+  ("Ontdek het op Google Play" in Dutch), with getscreenlimit.com under it.
+  The story inside the app shows neither: it is only on what gets shared.
+- The badge is the official artwork, unchanged, as vectors
+  (`src/components/GooglePlayBadge.tsx`), with a quarter of its height clear
+  around it, per Google's badge guidelines. A shared image cannot be tapped,
+  so the badge tells people where to look; the text sent along with a share
+  links to the Play listing once `APP_DOWNLOAD_URL` in
+  `src/config/contact.ts` is filled in (the website until then).
+
+## 2026-10-03 — The weekly story: 10 screens, shareable (WS1–WS10)
+
+- **Geoff chose** the story form (W1) with the 10 most valuable, shareable
+  screens: won back, day by day, hardest hour (heatmap), how often you reached
+  + longest session, on autopilot (opens under a minute), what worked, which
+  pause works for you (lab), best week + goal streak, years by 80, and "what
+  did you do with your time?". At the end: **Share this whole report**.
+- Built from the phone only (`src/lib/weekStory.ts`, tested;
+  `src/services/weekStory.ts` gathers it). A screen without enough data is
+  left out, never guessed: no "before" means no "won back" or years screen.
+- Player: tap right/left, hold to pause, 6.5 s per screen (no auto-advance
+  with reduced motion). Opens from Insights ("Play your week") and the weekly
+  report. Premium, like the report.
+- Sharing: each screen as a 9:16 image (react-native-view-shot + expo-sharing),
+  or the whole week as one image, or every screen in turn. Shared images show
+  totals only: the longest session leaves out the app name. "What did you do
+  with your time" stays on the phone and only appears on the user's own card.
+- The lab's pause names no longer mention the 8 ("Breathe with the shield",
+  "The dimmed pause", "A longer pause").
+- Personal items stay in the full report below: per app, weak spots, blocks,
+  first/last scroll, why you reached, the fact and next week's tip.
+
+---
+
+## 2026-10-03 — Invite friends for Premium (L3)
+
+- **Geoff chose L3** (canvas, "Uitnodig-ladder R2 in 5 vormen"): three reward
+  cards. **3 friends = a month of Premium, 5 = a year, 10 = for life.**
+- **Friends never pay.** A friend counts once they installed from your link,
+  set ScreenLimit up and used it on 3 days. Opal does the same (an account is
+  enough); asking friends to pay would mean almost nobody reaches a reward.
+- **How:** the link is `getscreenlimit.com/i/<code>`, which sends the phone to
+  Google Play with the code; the app reads it back with the install referrer
+  (expo-application). The code is the inviter's anonymous RevenueCat id,
+  encrypted. The website's worker (`website/functions/api/invite.js`) counts on
+  the RevenueCat customers themselves (custom attributes, no database) and
+  grants Premium as a RevenueCat promotional entitlement. A friend's RevenueCat
+  customer must be at least 2 days old, so made-up ids don't count.
+- **Privacy:** this changes CLAUDE.md hard rule 1 a little, like the newsletter
+  did: the anonymous RevenueCat id goes to our own server when someone opens
+  the invite screen, and once for an invited friend. No names, no screen time,
+  no apps. Privacy page and Settings → About say so.
+- **Needs** `REFERRAL_SECRET` (already used by the waitlist) and a new
+  `REVENUECAT_SECRET` in Cloudflare (website/README.md). Without them the
+  server says "off" and the app shows no invite card. Build flag:
+  `INVITES_ENABLED` (src/config/billing.ts).
+- Not built: friends getting 30 days free instead of 7. That needs an extra
+  offer in Play Console first.
+
+---
+
+## 2026-10-03 — The 7-day challenge: seven days, seven unlocks (C3/C3T)
+
+- **Geoff chose C3T** (canvas, page "7-dagenchallenge spectaculair"), "also a
+  kind of tutorial", with an explanation of how each part works.
+- Everything is on from the start. Each day puts one feature forward: 1 Strict
+  mode, 2 Feed filter, 3 Websites, 4 Every app, 5 Blocks on a schedule,
+  6 Longer focus, 7 the report (`CHALLENGE_UNLOCKS`, `src/lib/challenge.ts`).
+  Day 5 of the canvas ("a reminder") became Blocks on a schedule: the
+  reminder is a notification, not something to try.
+- "Try it" opens a short sheet: three steps of how it works, then straight to
+  the feature (`src/components/ChallengeUnlocks.tsx`). Each tile in the
+  challenge screen opens the same sheet. Without Premium the feature screens
+  ask for it themselves.
+- The paywall's 0/5/7 timeline became "Something new every day" with the
+  week's grid; the price, the reminder two days before and "Continue with the
+  free version" stay where they were.
+- Days now count 1–7 everywhere (the start day is day 1); before, the start
+  day showed as day 0 on Today.
+
+---
+
+## 2026-10-03 — Hours are slid, not tapped (U2)
+
+- **Geoff chose U2** (canvas, page "Uren schuiven i.p.v. knoppen"): the
+  chosen length big, a slim track to slide over, and − and + for one step.
+  `DurationSlider` and `HourRangeSlider` in `src/components/DurationSlider.tsx`,
+  stops and maths in `src/lib/slider.ts` (tested).
+- Where: Strict mode (15 min → 12 h; quarter hours up to 3 h, then half
+  hours; "Till morning · 07:00" stays as a text link), Focus on Today and the
+  Deep Pause session (5 min → 4 h; free stops at 25 min, the rest striped,
+  sliding past it opens the paywall when you let go), and a block's hours
+  (two thumbs; a block through the night fills both ends).
+- A light tick on every step (the Haptics setting is respected). TalkBack:
+  swipe up or down to step.
+- The pause (5 · 10 · 15 min) and app timers stay as they are.
+
+---
+
+## 2026-10-03 — Think first can be switched off; Strict mode gets an emergency open
+
+- **Think first off switch.** Geoff: "Think first needs a turn-off button."
+  Settings → Your apps (also where the Think first tile on Today goes) now
+  starts with a Think first switch. Off: AI apps open without a question. It
+  is the existing `ai` module, now called "Think first" everywhere (also in
+  Settings → Modules, where it was "AI control").
+- **Emergency open in Strict mode.** Geoff: "Strict mode needs an emergency
+  button." The block screen has "Emergency? Open it now" under the buttons. It
+  explains when it is meant for, then a 3-second hold opens the app right away
+  for 10 minutes, without the wait. 3 per rolling 7 days
+  (`EMERGENCY_PER_WEEK`, `src/lib/hardBlock.ts`); it does not make the next
+  wait longer. When all 3 are used it says on which day the next comes back,
+  and the wait still works. Shown in Strict mode's "Always" list and on the
+  website.
+- Built directly from Geoff's request without a canvas round, because both
+  use existing parts (switch card, hold button) on existing screens.
+
+---
+
+## 2026-09-29 — A Premium diamond on Today (PD3)
+
+- **Geoff chose PD3** (canvas, page "Premium-diamant op Vandaag"): a diamond
+  button in Today's top bar, next to settings.
+- Free version: the diamond with "7 days free" under it; a tap opens a short
+  sheet with the five Premium points and "Start 7 days free" (to the paywall).
+- While the 7-day challenge runs: "Day 3/7", to the challenge.
+- With Premium: a gold diamond without a tag, to the subscription.
+
+## 2026-09-29 — Everyday things: no songs, no meditations
+
+- Geoff: "8 short meditations" and "20 songs" did not land. Both are gone
+  from the everyday things (Today, the pause screen, the website).
+
+## 2026-09-29 — Hold "open anyway" for at most 5 seconds
+
+- The hold on the pause screen grew 3 s per loop (3, 6, 9 s). Geoff: 9 s is
+  too long. It is now 3, 4, then 5 s at most.
+
+## 2026-09-29 — Feed filter: the skip counter (FF2) and the end (FF3)
+
+- **Geoff chose FF2 with a science card** (canvas, page "Feed-filter-
+  blokscherm"): the overlay shows how often the user kept this feed away
+  today, their week as bars, and a sourced fact about scrolling, mood or
+  attention. Every overlay counts as a skip; "Show Reels for 10 minutes"
+  takes that one back.
+- **FF3 after the 10 minutes:** the first feed after that window gets "You've
+  reached the end" (the feed fades out at the shield), within half an hour
+  of the window ending.
+- The design's "about 40 minutes you kept" is left out: the app cannot
+  measure time inside Reels honestly, only whole-app time.
+
+## 2026-09-29 — No Attention Bill
+
+- Geoff decided not to build the Attention Bill (what Meta earns from your
+  attention, as a monthly invoice). The designs stay on the canvas (page
+  "Aandachtsrekening", E1–E5 and F1–F5) for reference only. Nothing of it
+  is in the app.
+
+## 2026-09-29 — App timers that add up to your time back (GM1)
+
+- **Geoff chose GM1** (canvas, page "Doel / limiet ronde 2"): a mix of a timer
+  per app (like Digital Wellbeing and Screen Time) and hours back a week as
+  the goal (like Opal).
+- **Onboarding step 3** (after choosing apps): every chosen app gets a timer
+  about 30 % under its usual, in steps of 5 minutes, with − and +. Above
+  them: the time back a week they add up to (usual minus timer, per app,
+  × 7), plus per day, per year and years by 80 (the years formula).
+- The timers together are the daily budget, so everything built on the
+  budget keeps working. An app with a timer runs out on its own minutes:
+  one heads-up at 80 % on opening it, and past it a longer pause that names
+  the app's timer. Never a lock ("5 more minutes" stays).
+- **Settings → App timers** replaces Daily budget, with the same editor.
+  Today shows the goal under "Time back this week".
+- The old budget chips and "Measure first" are gone; an app without
+  measured use gets 30 minutes until there is data.
+
+## 2026-09-29 — Today: the K1a dashboard
+
+- **Geoff chose K1a** (canvas, page "Home: K1 uitgebreid"). Today opens with
+  tiles instead of one big number:
+  - **Time back this week**, with a small line of the minutes won back per day.
+  - **Where your time went**: Today / Week / Month, the total against the
+    usual (the week before ScreenLimit) *up to this time of day*, a stacked
+    bar, and per app its minutes, a change chip, its pauses as dots and a
+    seven-day line. One line names the biggest win. "See all apps" opens Week.
+  - Small tiles: opened (against yesterday), let go (ring), thought first,
+    scroll meter; then the week as bars against "before", and what the time
+    back is also (a film, a walk…).
+- The focus card follows with the goal sentence; challenge, up next and the
+  tools stay below. Everything is counted on the phone, as before.
+
+## 2026-09-28 — Doomscroll pause: meters by day, sleep at night (D1 + D3)
+
+- **By day** the headline is the distance: "Your thumb scrolled 94 m", next
+  to a landmark (tennis court, Olympic pool, football pitch, Euromast, Eiffel
+  Tower) as two bars. Without a measured distance it falls back to minutes.
+- **At night** (the evening window): the phone's next alarm (Android's
+  `AlarmManager.getNextAlarmClock`, no permission) turns into "Stopping now
+  means 20 more minutes of sleep", with bars for stopping now and for going on
+  as long again, plus a sourced sleep fact. The distance moves to one line.
+- The old ring is replaced by the breathing shield (8, 16, 24 s). The mood
+  question stays. Never a block: "5 more minutes" stays after the breath.
+- A sourced fact on both: by day about scrolling, mood or attention; at night
+  about sleep. It changes per day and per pause (Geoff, 2026-09-29).
+
+## 2026-09-28 — Think first in three steps (B3)
+
+- **Geoff chose B3** (canvas, page "AI-scherm: A2 + A3 + A4 + wetenschap"):
+  1 What for? (learning, writing, code, looking up) → 2 think yourself for two
+  minutes (the shield fills, one question at a time, a sourced AI fact) → 3 a
+  sentence to take along that asks the AI for hints instead of answers,
+  copied to the clipboard when the app opens.
+- **Looking something up opens right away:** AI is fine for that.
+- **More variety in the science:** seven new sourced AI facts (12 in total),
+  from MIT, PNAS Nexus, Science Advances, BJET, HBS, Science and GitHub.
+- The separate think-timer screen is gone; step 2 replaces it. Opening the AI
+  app stays possible at every step (CLAUDE.md rule 5).
+
+## 2026-09-28 — For everyone from 13, not only adults
+
+- **Geoff wants ScreenLimit for everyone, not 18+ only.** It is now for ages
+  13 and over (age chip 13–17 added; texts in app, site, terms, privacy and the
+  Play guide updated). Young adults (18–29) stay the main marketing audience.
+- **Not under 13:** that puts the app under Google Play's Families policy
+  (extra review, rules for every SDK, parental consent), which does not sit
+  well with an accessibility-based blocker. A separate decision if ever wanted.
+- **Email is 16+.** Leaving an email address (waitlist, weekly tip) is for 16
+  and over, the Dutch age for consenting to this yourself (UAVG art. 5). The
+  circle, which needs an account, is 16+ as well.
+
+## 2026-09-28 — Strict blocks open after a wait (S2)
+
+- **The 5-second hold is gone.** It was too easy in a weak moment. Geoff chose
+  S2 of five strict-mode proposals (canvas, page "Strikte modus"): opening a
+  strictly blocked app early means waiting first, then it opens for 10 minutes
+  and closes again until the block ends.
+- **The wait grows per day:** 15 minutes for the first early open, 30 for the
+  second, 60 after that; tomorrow it is 15 again. A finished wait holds for 30
+  minutes, so it cannot be saved up. Other apps can be used while waiting.
+- **Why it works, said on the screen:** an urge comes like a wave and usually
+  fades while you wait; a real need is still there afterwards. Geoff wants
+  this explanation shown in the app and on the website.
+- **CLAUDE.md rule 5 still holds:** the wait is always possible, so no one is
+  ever locked in. Uninstalling is still never blocked (rule 4).
+- **Two different screens.** The pause (`src/app/pause/pause.tsx`) is for
+  chosen apps and ordinary blocks: breathe, then "Let it go" or "Open anyway".
+  The strict block (`src/app/pause/hard-block.tsx`) is only for Strict blocks
+  and rules: no "Open anyway", only the wait.
+
+## 2026-09-28 — The figure 8 is no longer the brand
+
+- **PauseLoop8 and its figure 8 are gone.** The product is ScreenLimit and its
+  mark is the shield with a pause in it (`src/components/Logo.tsx`,
+  `assets/brand`). Where CLAUDE.md or SPEC.md speak of "the 8" as the brand,
+  the logo, the pause animation or the name, the shield replaces it.
+- **The pause keeps its length rules** (8 s, longer for later opens), but it is
+  shown with the shield, for instance its outline filling up, never an 8.
+- Designs for the new pause screen: the canvas page "Pauzescherm: 5 opties".
+
 ## 2026-09-24 — Name ScreenLimit, package id, domain, website analytics
 
 - **Name: ScreenLimit** (capital L) everywhere users see it: app, Android
@@ -38,7 +477,7 @@ Geoff approved the "Screenlimit verdienmodel" advice and asked to build it.
 This replaces SPEC.md §11.
 
 - **Freemium.** Free for good: pauses, Think first (every AI app), the daily
-  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes.
+  limit, 3 other apps, 1 scheduled block and Focus now up to 25 minutes (30 since 2026-10-04).
   Premium: every app and block, Strict mode (unbreakable blocks and automatic
   rules), Feed filter, websites and Browser AI, the weekly report and Time
   back history, the lab, the circle. Limits live in `src/lib/premium.ts`.
@@ -183,8 +622,8 @@ never estimated.
 - **Strict mode and the rules in CLAUDE.md.** Rule 5 says every block has an
   emergency unlock; rule 4 forbids blocking uninstall. AppBlock's strict mode
   does both. Until Geoff decides otherwise, both rules stand: strict mode will
-  have no in-session off switch but keep the once-a-day emergency unlock, and
-  will never block uninstalling.
+  have no in-session off switch but keep a way out, and will never block
+  uninstalling. (Since 2026-09-28 that way out is a wait, not a daily unlock.)
 - **Website blocking widens what the accessibility service reads.** Built on
   2026-09-24 at Geoff's request: the host in the address bar of the supported
   browsers is read while the block list is non-empty or Browser AI is on,

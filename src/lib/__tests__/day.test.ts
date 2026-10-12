@@ -8,6 +8,7 @@ import {
   splitByDay,
   startOfDay,
   startOfWeek,
+  calendarDaysBetween,
 } from '../day';
 
 describe('day boundaries', () => {
@@ -109,5 +110,18 @@ describe('inTimeWindow', () => {
     expect(inTimeWindow(new Date(2026, 8, 21, 2, 0), 23, 7)).toBe(true);
     expect(inTimeWindow(new Date(2026, 8, 21, 7, 0), 23, 7)).toBe(false);
     expect(inTimeWindow(new Date(2026, 8, 21, 15, 0), 23, 7)).toBe(false);
+  });
+});
+
+describe('calendarDaysBetween (audit probes)', () => {
+  it('counts calendar days, not 24-hour periods', () => {
+    expect(calendarDaysBetween(new Date(2026, 8, 21, 23, 0), new Date(2026, 8, 22, 8, 0))).toBe(1);
+    expect(calendarDaysBetween(new Date(2026, 8, 21, 8, 0), new Date(2026, 8, 21, 23, 0))).toBe(0);
+  });
+
+  it('is exact across the short and the long daylight-saving day', () => {
+    expect(calendarDaysBetween(new Date(2026, 2, 26, 12), new Date(2026, 3, 2, 12))).toBe(7);
+    expect(calendarDaysBetween(new Date(2026, 9, 22, 12), new Date(2026, 9, 29, 12))).toBe(7);
+    expect(calendarDaysBetween(new Date(2026, 2, 29, 0, 0), new Date(2026, 2, 30, 0, 0))).toBe(1);
   });
 });

@@ -58,6 +58,8 @@ export type InstalledApp = {
   label: string;
   /** PNG, base64. Only launcher apps, listed via <queries>. */
   iconBase64: string | null;
+  /** Android's ApplicationInfo.category (0 game, 1 audio, 2 video, 3 image, 4 social, 5 news, 6 maps, 7 productivity), -1 none. */
+  category?: number;
 };
 
 /** The compact form the native side sends; decoded by getUsageEvents. */
@@ -88,6 +90,10 @@ type NativeModuleShape = {
   closePause(): Promise<void>;
   consumePendingPause(): Promise<string | null>;
   setWatchedPackages(packages: string[]): Promise<void>;
+  // Optional: a build from before them has none.
+  setWakeRules?(rules: string[]): Promise<void>;
+  setQuietUntil?(packageName: string, untilMs: number): Promise<void>;
+  setGuardRules?(rules: string[]): Promise<void>;
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
@@ -98,6 +104,8 @@ type NativeModuleShape = {
   startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
   stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
+  // Optional: a build from before it has none.
+  getNextAlarm?(): Promise<number | null>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
 
@@ -199,6 +207,18 @@ export const PauseLoopNative = {
    * The watched app that was opened while this JavaScript was not running, if
    * any. The native side brought our UI up for it; we decide what it gets.
    */
+  /** When a watched app may bring ScreenLimit up while its JavaScript is not running (src/lib/wakeRules.ts). */
+  async setWakeRules(rules: string[]): Promise<void> {
+    await native?.setWakeRules?.(rules);
+  },
+  /** The user was let into this app until then: the native side must not come forward. */
+  async setQuietUntil(packageName: string, until: Date): Promise<void> {
+    await native?.setQuietUntil?.(packageName, until.getTime());
+  },
+  /** Gambling and adult site rules (src/lib/siteCategories.ts), for when ScreenLimit is not running. */
+  async setGuardRules(rules: string[]): Promise<void> {
+    await native?.setGuardRules?.(rules);
+  },
   async consumePendingPause(): Promise<string | null> {
     return (await native?.consumePendingPause()) ?? null;
   },
@@ -244,6 +264,11 @@ export const PauseLoopNative = {
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';
+  },
+  /** When the next alarm goes off, or null when none is set (or unknown). */
+  async getNextAlarm(): Promise<Date | null> {
+    const ms = await native?.getNextAlarm?.().catch(() => null);
+    return typeof ms === 'number' && ms > 0 ? new Date(ms) : null;
   },
 
   onForeground(listener: (e: ForegroundEvent) => void): EventSubscription | null {

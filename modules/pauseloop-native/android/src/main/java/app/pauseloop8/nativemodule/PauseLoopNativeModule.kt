@@ -35,6 +35,10 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.ignoredPackages = buildIgnoredPackages()
     }
 
+    // The JavaScript runtime is going away while the detectors keep running:
+    // they must stop sending to it (see ForegroundBus.deliver).
+    OnDestroy { ForegroundBus.clearListeners() }
+
     // Per event, not for all events at once: JavaScript subscribes to
     // onPermissionChange on its own schedule, and removing that subscription
     // must not silence the foreground detector (or the other way round).
@@ -119,12 +123,21 @@ class PauseLoopNativeModule : Module() {
     AsyncFunction("openOemAutostartSettings") { settings.openOemAutostart() }
     AsyncFunction("getOemName") { settings.manufacturer() }
 
+    // When the user's next alarm goes off (epoch ms), for the night pause's
+    // "stop now: 7h 09m of sleep". Public without any permission; null when
+    // no alarm is set.
+    AsyncFunction("getNextAlarm") {
+      val alarms = context.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager
+      alarms.nextAlarmClock?.triggerTime?.toDouble()
+    }
+
     AsyncFunction("getInstalledApps") {
       apps.launcherApps().map {
         mapOf(
           "packageName" to it.packageName,
           "label" to it.label,
           "iconBase64" to it.iconBase64,
+          "category" to it.category,
         )
       }
     }
@@ -184,6 +197,21 @@ class PauseLoopNativeModule : Module() {
       ForegroundBus.saveWatchedPackages(context, packages.toSet())
     }
 
+    /** When a watched app may bring the app up while JavaScript is not running (src/lib/wakeRules.ts). */
+    AsyncFunction("setWakeRules") { rules: List<String> ->
+      ForegroundBus.saveWakeRules(context, rules)
+    }
+
+    /** An app the user was let into ("Open anyway", an early open): no coming forward until then. */
+    AsyncFunction("setQuietUntil") { packageName: String, untilMs: Double ->
+      ForegroundBus.setQuietUntil(context, packageName, untilMs.toLong())
+    }
+
+    /** Gambling and adult site rules (src/lib/siteCategories.ts), kept for when JavaScript is not running. */
+    AsyncFunction("setGuardRules") { rules: List<String> ->
+      ForegroundBus.saveGuardRules(context, rules)
+    }
+
     /**
      * The ONLY packages whose window content may be inspected, and only while
      * Feed filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the
@@ -226,11 +254,16 @@ class PauseLoopNativeModule : Module() {
      * appear broken.
      */
     OnActivityEntersForeground {
-      emitPermissions()
-      val status = permissions.read()
-      if (!status.serviceHealthy && status.usageStats && !ForegroundPollService.isRunning) {
-        // The fast path died; bring the fallback up so detection keeps working.
-        ForegroundPollService.start(context)
+      // A lifecycle hook that throws takes the app down; nothing here is worth that.
+      try {
+        emitPermissions()
+        val status = permissions.read()
+        if (!status.serviceHealthy && status.usageStats && !ForegroundPollService.isRunning) {
+          // The fast path died; bring the fallback up so detection keeps working.
+          ForegroundPollService.start(context)
+        }
+      } catch (t: Throwable) {
+        android.util.Log.w(ForegroundBus.TAG, "Health check on resume failed: ${t.message}")
       }
     }
   }

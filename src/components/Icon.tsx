@@ -7,6 +7,12 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
  */
 export type IconName =
   | 'home'
+  | 'gift'
+  | 'key'
+  | 'help'
+  | 'play'
+  | 'dice'
+  | 'star'
   | 'shield'
   | 'bars'
   | 'gear'
@@ -26,7 +32,17 @@ export type IconName =
   | 'alert'
   | 'check'
   | 'eye'
-  | 'close';
+  | 'close'
+  | 'film'
+  | 'walk'
+  | 'tv'
+  | 'ball'
+  | 'game'
+  | 'bag'
+  | 'chevDown'
+  | 'code'
+  | 'pen'
+  | 'copy';
 
 export default function Icon({
   name,
@@ -51,6 +67,18 @@ type P = { stroke: string; strokeWidth: number; strokeLinecap: 'round'; strokeLi
 
 function glyph(name: IconName, p: P): React.ReactNode {
   switch (name) {
+    case 'help':
+      return <Path {...p} d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />;
+    case 'play':
+      return <Path {...p} d="M8 5l11 7-11 7z" />;
+    case 'key':
+      return <Path {...p} d="M14 10a5 5 0 1 1-1.5-3.5L21 15v4h-4v-2h-2v-2h-2zM8 10h.01" />;
+    case 'dice':
+      return <Path {...p} d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" />;
+    case 'gift':
+      return <Path {...p} d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7S10 3 7.5 3.5 7 7 12 7zM12 7s2-4 4.5-3.5S17 7 12 7z" />;
+    case 'star':
+      return <Path {...p} d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" />;
     case 'home':
       return <Path {...p} d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />;
     case 'shield':
@@ -94,8 +122,14 @@ function glyph(name: IconName, p: P): React.ReactNode {
           <Path {...p} d="M3 10h18M8 3v4M16 3v4" />
         </>
       );
+    case 'code':
+      return <Path {...p} d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />;
+    case 'pen':
+      return <Path {...p} d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3" />;
+    case 'copy':
+      return <Path {...p} d="M9 9h11v11H9zM5 15H4V4h11v1" />;
     case 'book':
-      return <Path {...p} d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5" />;
+      return <Path {...p} d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13" />;
     case 'chev':
       return <Path {...p} d="m9 6 6 6-6 6" />;
     case 'back':
@@ -117,6 +151,45 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="M12 3 2 20h20zM12 10v4M12 17.5v.5" />;
     case 'check':
       return <Path {...p} d="m5 12 5 5L20 7" />;
+    case 'game':
+      return (
+        <>
+          <Rect {...p} x="2.5" y="7" width="19" height="11" rx="5.5" />
+          <Path {...p} d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01" />
+        </>
+      );
+    case 'bag':
+      return <Path {...p} d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" />;
+    case 'chevDown':
+      return <Path {...p} d="m6 9 6 6 6-6" />;
+    case 'film':
+      return (
+        <>
+          <Rect {...p} x="3" y="5" width="18" height="14" rx="2" />
+          <Path {...p} d="M7 5v14M17 5v14M3 12h18" />
+        </>
+      );
+    case 'walk':
+      return (
+        <>
+          <Circle {...p} cx="13" cy="4.5" r="1.8" />
+          <Path {...p} d="m10 21 2-6 3 3v3M9 11l3-3 3 3 3 1M12 8l-1 6" />
+        </>
+      );
+    case 'tv':
+      return (
+        <>
+          <Rect {...p} x="3" y="6" width="18" height="12" rx="2" />
+          <Path {...p} d="m8 2 4 4 4-4M8 21h8" />
+        </>
+      );
+    case 'ball':
+      return (
+        <>
+          <Circle {...p} cx="12" cy="12" r="9" />
+          <Path {...p} d="m12 7 4 3-1.5 4.5h-5L8 10zM12 3v4M16 10l4.5-1.5M14.5 14.5 17 19M9.5 14.5 7 19M8 10 3.5 8.5" />
+        </>
+      );
     case 'eye':
       return (
         <>

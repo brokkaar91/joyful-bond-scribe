@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "sync:facts": "node -e \"require('fs').copyFileSync('../src/data/facts.json','src/data/facts.json')\"",
+    "sync:facts": "node scripts/sync-data.mjs",
     "prebuild": "npm run sync:facts",
     "build": "astro build",
     "preview": "astro preview",
@@ -14,8 +14,11 @@
     "test": "node --test tests/*.test.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/react": "^7.0.0",
     "@number-flow/react": "^0.6.2",
     "@tailwindcss/vite": "^4.3.3",
     "@visx/curve": "^4.0.1-alpha.0",
@@ -26,7 +29,7 @@
     "@visx/responsive": "^4.0.1-alpha.0",
     "@visx/scale": "^4.0.1-alpha.0",
     "@visx/shape": "^4.0.1-alpha.0",
-    "astro": "^5.1.1",
+    "astro": "^7.3.5",
     "clsx": "^2.1.1",
     "d3-array": "^3.2.4",
     "d3-shape": "^3.2.0",

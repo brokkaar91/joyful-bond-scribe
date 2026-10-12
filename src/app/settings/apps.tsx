@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, Chip, GlassCard, SettingsScreen, useNeedsUsageAccess } from '@/components';
+import { FEATURES } from '@/config/features';
+import { AppPicker, Chip, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
+import type { PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
-import { formatMinutes } from '@/lib/format';
 import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { FREE_LIMITS, activeApps, appsLeft } from '@/lib/premium';
+import { syncAppTimers } from '@/services/appTimers';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -28,12 +30,8 @@ export default function AppsSettings() {
   const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
   const paused = activeApps(usage.apps, entitled, before ?? {});
   const left = appsLeft(usage.apps, entitled);
-
-  function toggle(app: { package: string; category: string; selected: boolean }) {
-    // Free: three apps with a pause; Think first for AI apps is never limited.
-    if (!app.selected && app.category !== 'ai' && left === 0 && !requirePremium('apps')) return;
-    void usage.toggleApp(app.package);
-  }
+  const thinkFirstOn = useSettings((s) => s.isModuleOn('ai'));
+  const setModule = useSettings((s) => s.setModule);
 
   // Toggles save as they are tapped, so leaving by Back must update the
   // detector too, not only the Done button.
@@ -50,115 +48,98 @@ export default function AppsSettings() {
       setAverage(perPackageDaily(days));
     });
   }, []);
+  // Every app: the ones ScreenLimit already knows (chosen or not) and every
+  // other app on the phone, in one grouped list.
   const known = new Set(usage.apps.map((a) => a.package));
-  const others = installed
-    .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
-    .sort((a, b) => (average[b.packageName] ?? 0) - (average[a.packageName] ?? 0) || a.label.localeCompare(b.label));
+  const all: PickerApp[] = [
+    ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
+    ...installed
+      .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
+      .map((a) => ({ packageName: a.packageName, label: a.label })),
+  ];
+  const selected = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
 
-  function add(app: InstalledApp) {
-    // Think first for AI apps is never limited; other apps count towards the free three.
-    if (categoryFor(app.packageName) !== 'ai' && left === 0 && !requirePremium('apps')) return;
-    void usage.addApp({ packageName: app.packageName, label: app.label });
+  /** Switch one app on or off; an app ScreenLimit did not know yet is added, switched on. */
+  async function setApp(app: PickerApp, on: boolean) {
+    const row = usage.apps.find((a) => a.package === app.packageName);
+    if (!row) {
+      if (on) await usage.addApp({ packageName: app.packageName, label: app.label });
+    } else if (row.selected !== on) {
+      await usage.toggleApp(app.packageName);
+    }
+    // A newly chosen app gets a timer; one switched off stops counting.
+    await syncAppTimers(average);
   }
 
-  const groups: { label: string; category: 'scroll' | 'ai' }[] = [
-    { label: tr('Pause before these'), category: 'scroll' },
-    { label: tr('Think first before these'), category: 'ai' },
-  ];
+  function toggle(app: PickerApp) {
+    const on = !selected.has(app.packageName);
+    // Free: three apps with a pause; Think first for AI apps is never limited.
+    if (on && categoryFor(app.packageName) !== 'ai' && left === 0 && !requirePremium('apps')) return;
+    void setApp(app, on);
+  }
+
+  function toggleGroup(apps: PickerApp[], on: boolean) {
+    const adding = apps.filter((a) => !selected.has(a.packageName) && categoryFor(a.packageName) !== 'ai');
+    if (on && adding.length > left && !requirePremium('apps')) return;
+    void (async () => {
+      for (const app of apps) await setApp(app, on);
+    })();
+  }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="apps"
       backLabel={tr('Settings')}
       title={tr('Your apps')}
-      subtitle={tr('Tap an app to switch its pause on or off.')}
+      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : tr('Tick the apps that get a pause.')}
       saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
         router.back();
       }}
     >
-      {groups.map((group) => {
-        const apps = usage.apps.filter((a) => a.category === group.category);
-        if (apps.length === 0) return null;
-        return (
-          <View key={group.category} style={styles.group}>
-            <Text style={[t.label, { color: c.textMuted }]}>{group.label}</Text>
-            {group.category === 'scroll' && !entitled ? (
-              <Text style={[t.caption, { color: c.textSecondary }]}>
-                {left > 0
-                  ? tr('Free: {max} apps, {left} left. With Premium, every app. Apps marked “Resting” wait for Premium.', {
-                      max: FREE_LIMITS.scrollApps,
-                      left,
-                    })
-                  : tr('Free: {max} apps. With Premium, every app. Apps marked “Resting” wait for Premium.', {
-                      max: FREE_LIMITS.scrollApps,
-                    })}
-              </Text>
-            ) : null}
-            <GlassCard padded={false}>
-              {apps.map((app, i) => (
-                <Pressable
-                  key={app.package}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: app.selected }}
-                  accessibilityLabel={app.label}
-                  onPress={() => toggle(app)}
-                  style={[
-                    styles.row,
-                    i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline },
-                  ]}
-                >
-                  <AppIcon packageName={app.package} label={app.label} size={36} />
-                  <View style={styles.rowText}>
-                    <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
-                    {needsUsage ? null : (
-                      <Text style={[t.caption, { color: c.textMuted }]}>
-                        {tr('{time} today', { time: formatMinutes(usage.today.perPackage[app.package] ?? 0) })}
-                      </Text>
-                    )}
-                  </View>
-                  {app.selected && !paused.has(app.package) ? (
-                    <Chip label={tr('Resting')} tone="warning" />
-                  ) : (
-                    <Chip label={app.selected ? tr('On') : tr('Off')} tone={app.selected ? 'tint' : 'neutral'} />
-                  )}
-                </Pressable>
-              ))}
-            </GlassCard>
+      {FEATURES.ai ? (
+        <GlassCard style={styles.think}>
+          <Icon name="bulb" size={22} color="#D8B4FE" />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Think first')}</Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>
+              {thinkFirstOn
+                ? tr('A short question before AI apps open.')
+                : tr('Off: AI apps open without a question.')}
+            </Text>
           </View>
-        );
-      })}
-
-      {others.length > 0 ? (
-        <View style={styles.group}>
-          <Text style={[t.label, { color: c.textMuted }]}>{tr('More apps on your phone')}</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('Most used first. Tap one to add it.')}
-          </Text>
-          <GlassCard padded={false}>
-            {others.map((app, i) => (
-              <Pressable
-                key={app.packageName}
-                accessibilityRole="button"
-                accessibilityLabel={tr('Add {app}', { app: app.label })}
-                onPress={() => add(app)}
-                style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
-              >
-                <AppIcon packageName={app.packageName} label={app.label} size={36} />
-                <View style={styles.rowText}>
-                  <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{app.label}</Text>
-                  {!needsUsage && (average[app.packageName] ?? 0) > 0 ? (
-                    <Text style={[t.caption, { color: c.textMuted }]}>
-                      {tr('{time} a day', { time: formatMinutes(average[app.packageName] ?? 0) })}
-                    </Text>
-                  ) : null}
-                </View>
-                <Chip label={tr('Add')} tone="neutral" />
-              </Pressable>
-            ))}
-          </GlassCard>
-        </View>
+          <Toggle
+            value={thinkFirstOn}
+            label={tr('Think first before AI apps')}
+            onChange={(v) => void setModule('ai', v).then(() => syncNativeWatchLists())}
+          />
+        </GlassCard>
       ) : null}
+
+      {!entitled ? (
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          {left > 0
+            ? tr('Free: {max} apps, {left} left. With Premium, every app. Apps marked “Resting” wait for Premium.', {
+                max: FREE_LIMITS.scrollApps,
+                left,
+              })
+            : tr('Free: {max} apps. With Premium, every app. Apps marked “Resting” wait for Premium.', {
+                max: FREE_LIMITS.scrollApps,
+              })}
+        </Text>
+      ) : null}
+
+      <AppPicker
+        apps={all}
+        selected={selected}
+        onToggle={toggle}
+        onToggleGroup={toggleGroup}
+        minutes={needsUsage ? {} : average}
+        {...(needsUsage ? {} : { minutesSuffix: tr('a day') })}
+        trailing={(app) =>
+          selected.has(app.packageName) && !paused.has(app.packageName) ? <Chip label={tr('Resting')} tone="warning" /> : null
+        }
+      />
 
       <Text style={[t.caption, { color: c.textMuted }]}>
         {tr('Messages, calls, maps and banking are never paused, whatever you pick here.')}
@@ -167,15 +148,7 @@ export default function AppsSettings() {
   );
 }
 
+
 const styles = StyleSheet.create({
-  group: { gap: space.sm },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    paddingHorizontal: space.base,
-    paddingVertical: space.md,
-    minHeight: 60,
-  },
-  rowText: { flex: 1, gap: 2 },
+  think: { flexDirection: 'row', alignItems: 'center', gap: space.md },
 });

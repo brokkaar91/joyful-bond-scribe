@@ -3,8 +3,10 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, PrimaryButton, ScreenBackground, TextButton, type IconName } from '@/components';
+import { FEATURES } from '@/config/features';
+import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
 import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { timeBackFromTimers } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
 import { formatYears, yearsLost } from '@/lib/years';
@@ -21,8 +23,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
   { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
-  { icon: 'filter', get text() { return tr('Feed filter: keep the app, lose the feed'); } },
-  { icon: 'globe', get text() { return tr('Block websites, and Think first on AI sites'); } },
+  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, get text() { return tr('Feed filter: keep the app, lose the feed'); } }] : []),
+  ...(FEATURES.websites ? [{ icon: 'globe' as IconName, get text() { return tr('Block websites, and Think first on AI sites'); } }] : []),
+  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, get text() { return tr('Set your own doomscroll limit, and let the screen dim'); } }] : []),
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 
@@ -50,6 +53,8 @@ export default function Paywall() {
   const baseline = useSettings((s) => s.baseline);
   const age = useSettings((s) => s.age);
   const apps = useUsage((s) => s.apps);
+  const appTimers = useSettings((s) => s.appTimers);
+  const play = useIntro();
 
   const [student, setStudent] = useState(false);
   const [declared, setDeclared] = useState(false);
@@ -89,6 +94,10 @@ export default function Paywall() {
     const daily = [...packages].reduce((sum, p) => sum + (before[p] ?? 0), 0);
     return daily > 0 ? { daily, years: yearsLost(daily / 60, age) } : null;
   }, [apps, baseline, age]);
+
+  // NO14: the years the timers just set out to win back, from the onboarding.
+  const yearsBack = useMemo(() => timeBackFromTimers(appTimers, baseline?.perAppDailyMinutes ?? {}, age).yearsBy80, [appTimers, baseline, age]);
+  const story = onboarding && !featureLine;
 
   function close() {
     if (onboarding || !router.canGoBack()) router.replace('/(tabs)/today');
@@ -181,20 +190,29 @@ export default function Paywall() {
         <View style={styles.head}>
           <Text style={[t.label, { color: c.accent }]}>{featureLine ? tr('Premium') : tr('Your 7-day challenge')}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {featureLine ?? tr('Win back your evenings.')}
+            {featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {mine
+            {story
+              ? tr('Free gives you the pause and your pact. Premium makes them hold, even at 23:30 on a weak evening.')
+              : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
               : tr('Seven days with everything unlocked. At the end you see what you won back, and you decide.')}
           </Text>
         </View>
 
-        {trial ? (
+        {story ? (
           <View style={styles.steps}>
-            <Step n="0" on title={tr('Today: everything unlocked')} text={tr('Strict mode, Feed filter, websites')} />
-            <Step n="5" title={tr('Day 5: we remind you')} text={tr('Two days before you pay anything')} />
-            <Step n="7" title={tr('Day 7: your result')} text={tr('Then {price} a year, or stay free', { price: plan?.price ?? '' })} />
+            <FreeVsPremium play={play} />
+            {trial ? <TrialLine play={play} /> : null}
+          </View>
+        ) : trial ? (
+          <View style={styles.steps}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Something new every day')}</Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
+              {tr('Everything is on from the start. Each day we put one feature forward with a short how-to, and day 7 brings your report.')}
+            </Text>
+            <UnlockGrid day={1} />
           </View>
         ) : (
           <View style={styles.steps}>
@@ -257,20 +275,6 @@ export default function Paywall() {
     </ScreenBackground>
   );
 
-  function Step({ n, title, text, on }: { n: string; title: string; text: string; on?: boolean }) {
-    return (
-      <View style={styles.step}>
-        <View style={[styles.dot, on ? { backgroundColor: c.accent } : { backgroundColor: c.glass, borderColor: c.glassBorder, borderWidth: 1 }]}>
-          <Text style={[t.caption, { fontWeight: '700', color: on ? c.textOnAccent : c.textPrimary }]}>{n}</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>{title}</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>{text}</Text>
-        </View>
-      </View>
-    );
-  }
-
   function PlanRow({ plan: p, selected, onPress }: { plan: Plan; selected: boolean; onPress: () => void }) {
     const name = {
       yearly: tr('Yearly'),
@@ -327,7 +331,6 @@ const styles = StyleSheet.create({
   head: { gap: space.sm },
   steps: { gap: space.md },
   step: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  dot: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   included: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   plans: { gap: space.sm },
   plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1.5 },

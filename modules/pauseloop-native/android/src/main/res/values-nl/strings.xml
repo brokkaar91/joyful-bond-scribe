@@ -1,5 +1,5 @@
 <resources>
-  <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat het op het juiste moment met je pauze kan komen. Het ziet alleen de naam van de app die open is. Het leest nooit wat je typt of je berichten, tikt nooit voor je, en er gaat niets van je telefoon af. Alleen als je Feed filter, Browser AI of het blokkeren van websites aanzet, kijkt het ook welk scherm van die apps open is, of welk adres in je browser, en alleen voor de apps en sites die je koos.</string>
-  <string name="pauseloop_service_channel">ScreenLimit let op</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat het op het juiste moment met je pauze kan komen. Het ziet de naam van de app die open is, en in de apps die je koos hoe ver je scrollt (de afstand, nooit wat er op het scherm staat) voor de Doomscroll limit. Alleen als je Feed filter, websites blokkeren (je eigen lijst, of gok- en pornosites) of Think first op AI-sites aanzet, kijkt het ook welk scherm van die apps open is, of welk adres in je browser, nooit de pagina. Het leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en er gaat niets van je telefoon af.</string>
+  <string name="pauseloop_service_channel">Pauzedetectie</string>
   <string name="pauseloop_service_notification">Klaar om je gekozen apps te pauzeren.</string>
 </resources>

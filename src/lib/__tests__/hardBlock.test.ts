@@ -1,10 +1,18 @@
 import { dayKey, startOfDay } from '../day';
 import {
-  canEmergencyUnlock,
+  COOLDOWN_READY_MIN,
+  EMERGENCY_PER_WEEK,
+  emergenciesLeft,
+  nextEmergencyAt,
+  recentEmergencies,
+  cooldownMinutes,
+  cooldownPhase,
   isRuleActive,
   opensAgainAt,
   rulePackages,
+  ruleInForce,
   scheduleRuleChange,
+  startCooldown,
   type HardBlockContext,
   type HardBlockRule,
 } from '../hardBlock';
@@ -30,7 +38,6 @@ function ctx(over: Partial<HardBlockContext> = {}): HardBlockContext {
     budgetUsedMin: 120,
     budgetMin: 120,
     deepPauseActive: false,
-    cooldownUntil: null,
     ...over,
   };
 }
@@ -66,9 +73,11 @@ describe('isRuleActive', () => {
     expect(isRuleActive(rule({ trigger: 'always' }), ctx({ budgetUsedMin: 0 }))).toBe(true);
   });
 
-  it('ignores a rule that is not in effect yet', () => {
-    const tomorrow = rule({ effectiveFrom: NOW.getTime() + 60_000 });
-    expect(isRuleActive(tomorrow, ctx({ budgetUsedMin: 200 }))).toBe(false);
+  it('keeps a loosened version holding until midnight, then lets it go', () => {
+    const loosened = scheduleRuleChange(rule(), { ...rule(), enabled: false }, NOW);
+    expect(isRuleActive(loosened, ctx({ budgetUsedMin: 200 }))).toBe(true);
+    const tomorrow = new Date(2026, 8, 22, 9, 0);
+    expect(isRuleActive(loosened, ctx({ now: tomorrow, budgetUsedMin: 200 }))).toBe(false);
   });
 });
 
@@ -118,29 +127,54 @@ describe('scheduleRuleChange', () => {
 
 describe('opensAgainAt', () => {
   it('an over-budget block lifts at the next midnight', () => {
-    expect(dayKey(opensAgainAt(rule(), NOW))).toBe('2026-09-22');
-    expect(opensAgainAt(rule(), NOW).getHours()).toBe(0);
+    expect(dayKey(opensAgainAt(rule(), NOW)!)).toBe('2026-09-22');
+    expect(opensAgainAt(rule(), NOW)!.getHours()).toBe(0);
   });
 
   it('a night block lifts at 07:00', () => {
     const night = rule({ trigger: 'after-23' });
-    const at = opensAgainAt(night, new Date(2026, 8, 21, 23, 30));
+    const at = opensAgainAt(night, new Date(2026, 8, 21, 23, 30))!;
     expect(at.getHours()).toBe(7);
     expect(dayKey(at)).toBe('2026-09-22');
   });
 
   it('a night block seen before 07:00 lifts the same morning', () => {
     const night = rule({ trigger: 'after-23' });
-    const at = opensAgainAt(night, new Date(2026, 8, 22, 2, 0));
+    const at = opensAgainAt(night, new Date(2026, 8, 22, 2, 0))!;
     expect(dayKey(at)).toBe('2026-09-22');
     expect(at.getHours()).toBe(7);
   });
 });
 
-describe('emergency unlock', () => {
-  it('is available once a day', () => {
-    expect(canEmergencyUnlock(0)).toBe(true);
-    expect(canEmergencyUnlock(1)).toBe(false);
+describe('the cooldown out of a strict block', () => {
+  const T = new Date(2026, 8, 28, 14, 0).getTime();
+  const MIN = 60_000;
+
+  it('waits longer with every early open today, and never locks anyone in', () => {
+    expect([0, 1, 2, 3, 9].map(cooldownMinutes)).toEqual([15, 30, 60, 60, 60]);
+  });
+
+  it('counts down, then lets the app open', () => {
+    const c = startCooldown(0, T);
+    expect(c.readyAt - c.startedAt).toBe(15 * MIN);
+    const mid = cooldownPhase(c, T + 5 * MIN);
+    expect(mid.kind).toBe('waiting');
+    if (mid.kind === 'waiting') {
+      expect(mid.leftMs).toBe(10 * MIN);
+      expect(mid.progress).toBeCloseTo(1 / 3);
+    }
+    expect(cooldownPhase(c, T + 15 * MIN).kind).toBe('ready');
+  });
+
+  it('cannot be saved up for later', () => {
+    const c = startCooldown(1, T);
+    expect(cooldownPhase(c, c.readyAt + COOLDOWN_READY_MIN * MIN - 1).kind).toBe('ready');
+    expect(cooldownPhase(c, c.readyAt + COOLDOWN_READY_MIN * MIN).kind).toBe('none');
+  });
+
+  it('treats no wait, or a clock set back, as not started', () => {
+    expect(cooldownPhase(null, T).kind).toBe('none');
+    expect(cooldownPhase(startCooldown(0, T), T - MIN).kind).toBe('none');
   });
 });
 
@@ -149,5 +183,120 @@ describe('rulePackages', () => {
     const on = rule({ packages: ['com.instagram.android', 'com.zhiliaoapp.musically'] });
     const off = rule({ id: 'r2', enabled: false, packages: ['com.reddit.frontpage'] });
     expect([...rulePackages([on, off])].sort()).toEqual(['com.instagram.android', 'com.zhiliaoapp.musically']);
+  });
+});
+
+describe('loosening a rule (audit probes)', () => {
+  const IG = 'com.instagram.android';
+  const TT = 'com.zhiliaoapp.musically';
+  const midnight = startOfDay(new Date(2026, 8, 22)).getTime();
+
+  it('removing an app keeps that app blocked today, and the rest stays blocked too', () => {
+    const current = rule({ trigger: 'always', packages: [IG, TT] });
+    const next = scheduleRuleChange(current, { ...current, packages: [IG] }, NOW);
+    expect(next.effectiveFrom).toBe(midnight);
+    expect(isRuleActive(next, ctx({ packageName: IG }))).toBe(true);
+    expect(isRuleActive(next, ctx({ packageName: TT }))).toBe(true);
+    const tomorrow = new Date(2026, 8, 22, 10, 0);
+    expect(isRuleActive(next, ctx({ now: tomorrow, packageName: IG }))).toBe(true);
+    expect(isRuleActive(next, ctx({ now: tomorrow, packageName: TT }))).toBe(false);
+  });
+
+  it('swapping one app for another is a loosening: the old app stays blocked, the new one starts now', () => {
+    const current = rule({ trigger: 'always', packages: [IG] });
+    const next = scheduleRuleChange(current, { ...current, packages: [TT] }, NOW);
+    expect(next.effectiveFrom).toBe(midnight);
+    expect(isRuleActive(next, ctx({ packageName: IG }))).toBe(true);
+    expect(isRuleActive(next, ctx({ packageName: TT }))).toBe(true);
+  });
+
+  it('"Always" to a night rule is a loosening', () => {
+    const current = rule({ trigger: 'always' });
+    const next = scheduleRuleChange(current, { ...current, trigger: 'after-23' }, NOW);
+    expect(next.effectiveFrom).toBe(midnight);
+    expect(isRuleActive(next, ctx({ budgetUsedMin: 0 }))).toBe(true);
+  });
+
+  it('any rule to "Always" is a tightening', () => {
+    const current = rule({ trigger: 'after-23' });
+    const next = scheduleRuleChange(current, { ...current, trigger: 'always' }, NOW);
+    expect(next.effectiveFrom).toBe(NOW.getTime());
+    expect(next.previous).toEqual([]);
+  });
+
+  it('a shorter night window is a loosening, a longer one is not', () => {
+    const current = rule({ trigger: 'after-23', fromHour: 23, toHour: 7 });
+    expect(scheduleRuleChange(current, { ...current, fromHour: 0, toHour: 7 }, NOW).effectiveFrom).toBe(midnight);
+    expect(scheduleRuleChange(current, { ...current, fromHour: 22, toHour: 8 }, NOW).effectiveFrom).toBe(NOW.getTime());
+  });
+
+  it('re-saving after a loosening keeps the stricter version until midnight', () => {
+    const current = rule({ trigger: 'always', packages: [IG, TT] });
+    const once = scheduleRuleChange(current, { ...current, packages: [IG] }, NOW);
+    const later = new Date(NOW.getTime() + 60 * 60_000);
+    const twice = scheduleRuleChange(once, { ...once, enabled: false }, later);
+    expect(twice.effectiveFrom).toBe(midnight);
+    expect(isRuleActive(twice, ctx({ now: later, packageName: TT }))).toBe(true);
+    expect(isRuleActive(twice, ctx({ now: later, packageName: IG }))).toBe(true);
+  });
+
+  it('switching a rule back on right after switching it off holds at once', () => {
+    const off = scheduleRuleChange(rule(), { ...rule(), enabled: false }, NOW);
+    const on = scheduleRuleChange(off, { ...off, enabled: true }, NOW);
+    expect(on.effectiveFrom).toBe(NOW.getTime());
+    expect(on.previous).toEqual([]);
+  });
+
+  it('watches the apps of a loosened version until midnight', () => {
+    const current = rule({ packages: [IG, TT] });
+    const next = scheduleRuleChange(current, { ...current, enabled: false }, NOW);
+    expect(rulePackages([next], NOW)).toEqual(new Set([IG, TT]));
+    expect(rulePackages([next], new Date(2026, 8, 22, 1, 0))).toEqual(new Set());
+  });
+
+  it('a rule switched off today still counts as in force', () => {
+    const off = scheduleRuleChange(rule(), { ...rule(), enabled: false }, NOW);
+    expect(ruleInForce(off, NOW)).toBe(true);
+    expect(ruleInForce(off, new Date(2026, 8, 22, 1, 0))).toBe(false);
+  });
+});
+
+describe('opensAgainAt (audit probes)', () => {
+  it('"Always" has no time it opens again', () => {
+    expect(opensAgainAt(rule({ trigger: 'always' }), NOW)).toBeNull();
+  });
+
+  it('a loosened version lifts at midnight at the latest', () => {
+    const current = rule({ trigger: 'always' });
+    const off = scheduleRuleChange(current, { ...current, enabled: false }, NOW);
+    expect(opensAgainAt(off, NOW)!.getTime()).toBe(startOfDay(new Date(2026, 8, 22)).getTime());
+  });
+
+  it('a custom night window lifts at its own end', () => {
+    const night = rule({ trigger: 'after-23', fromHour: 22, toHour: 6 });
+    const at = opensAgainAt(night, new Date(2026, 8, 21, 22, 30))!;
+    expect(at.getHours()).toBe(6);
+  });
+});
+
+describe('emergency opens', () => {
+  const DAY = 24 * 60 * 60_000;
+  const now = Date.UTC(2026, 9, 3, 12);
+
+  it('allows a few a week', () => {
+    expect(emergenciesLeft([], now)).toBe(EMERGENCY_PER_WEEK);
+    expect(emergenciesLeft([now - DAY], now)).toBe(EMERGENCY_PER_WEEK - 1);
+    expect(emergenciesLeft([now - DAY, now - 2 * DAY, now - 3 * DAY, now - 4 * DAY], now)).toBe(0);
+  });
+
+  it('forgets opens older than 7 days and ignores ones in the future', () => {
+    expect(recentEmergencies([now - 8 * DAY, now - DAY, now + DAY], now)).toEqual([now - DAY]);
+    expect(emergenciesLeft([now - 7 * DAY], now)).toBe(EMERGENCY_PER_WEEK);
+  });
+
+  it('says when the next one comes back', () => {
+    expect(nextEmergencyAt([now - DAY], now)).toBeNull();
+    const used = [now - DAY, now - 3 * DAY, now - 2 * DAY];
+    expect(nextEmergencyAt(used, now)).toBe(now - 3 * DAY + 7 * DAY);
   });
 });

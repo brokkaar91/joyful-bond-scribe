@@ -1,24 +1,28 @@
 import { router } from 'expo-router';
 
-import { AI_HOSTS, categoryFor, isNeverPaused, knownLabel } from '@/data/apps';
+import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
+import { appName, looksLikePackageName } from '@/lib/appName';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
-import { EMERGENCY_UNLOCK_MIN, activeRule, rulePackages } from '@/lib/hardBlock';
+import { SITE_GUARD_ENABLED } from '@/config/features';
+import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
-import { filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
+import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
+import { categoryOf, encodeCategoryRules, type SiteCategory } from '@/lib/siteCategories';
+import { activeCategories } from '@/lib/siteGuard';
+import { buildWakeRules, encodeWakeRule } from '@/lib/wakeRules';
 import {
   activeDeepPauseSessions,
-  emergencyUnlocksToday,
   getApp,
   getBudget,
+  getStrictBudget,
   getSetting,
   listApps,
   listDeepPauseSchedules,
   listHardBlockRules,
   loadLabArms,
-  recordEmergencyUnlock,
   saveLabArms,
   updatePauseOutcome,
 } from '@/db/repositories';
@@ -29,9 +33,12 @@ import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
+import { usePact } from '@/store/pact';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
+import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
+import { currentSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/ThemeProvider';
 
@@ -73,6 +80,22 @@ let blockedSites: string[] = [];
 const feedShownAt: Record<string, number> = {};
 const feedGraceUntil: Record<string, number> = {};
 
+/** The site categories that are switched on (gambling, adult), kept for the address-bar events. */
+let guardCategories: SiteCategory[] = [];
+
+/** A gambling or adult site is open in a browser: its own block screen (PK5). */
+async function showSiteBlock(packageName: string, category: SiteCategory): Promise<void> {
+  if (busy()) return;
+  pausePending = true;
+  try {
+    if (!(await PauseLoopNative.showPause(packageName, 'site-blocked')) && PauseLoopNative.available) return;
+    pauseShownAt = Date.now();
+    router.push({ pathname: '/pause/site-blocked', params: { package: packageName, category } });
+  } finally {
+    pausePending = false;
+  }
+}
+
 function busy(): boolean {
   return pausePending || pauseShownAt !== null;
 }
@@ -92,9 +115,16 @@ export async function startForegroundWatcher(): Promise<void> {
   if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
-    const isAi =
-      useSettings.getState().isModuleOn('browserAi') &&
-      AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
+    // Gambling and adult sites come first: they are blocked, not paused.
+    const guarded = guardCategories.length > 0 ? categoryOf(e.host, guardCategories) : null;
+    if (guarded) {
+      const key = `${e.packageName}|guard`;
+      if (busy() || e.timestamp - (lastBrowserAt[key] ?? 0) < DEBOUNCE_MS) return;
+      lastBrowserAt[key] = e.timestamp;
+      void showSiteBlock(e.packageName, guarded);
+      return;
+    }
+    const isAi = browserAiOn() && AI_HOSTS.some((h) => e.host === h || e.host.endsWith(`.${h}`));
     const site = isAi ? null : matchSite(e.host, blockedSites);
     if (!isAi && !site) return;
     // The URL bar is read on every content change; one question per visit.
@@ -116,7 +146,11 @@ export async function startForegroundWatcher(): Promise<void> {
   // reboot, or once Android had closed the app). The native side brought the
   // app up for it and left the package here for us to decide on.
   const pending = await PauseLoopNative.consumePendingPause();
-  if (pending) {
+  // A gambling or adult site, opened while nothing was listening: "site|category|package".
+  const site = pending?.startsWith('site|') ? pending.split('|') : null;
+  if (site && (site[1] === 'gambling' || site[1] === 'adult') && site[2]) {
+    await showSiteBlock(site[2], site[1]);
+  } else if (pending) {
     await handleForeground({
       packageName: pending,
       source: 'accessibility',
@@ -147,11 +181,30 @@ function pausedApps(apps: { package: string; category: string; selected: boolean
   return activeApps(apps, isPremium(), useSettings.getState().baseline?.perAppDailyMinutes ?? {});
 }
 
+/** The chosen apps whose kind of pause (Scroll control, Think first) is switched on. */
+function pausedAndOn(apps: { package: string; category: string; selected: boolean }[]): Set<string> {
+  const settings = useSettings.getState();
+  const category = new Map(apps.map((a) => [a.package, a.category]));
+  return new Set(
+    [...pausedApps(apps)].filter((p) => (category.get(p) === 'ai' ? settings.isModuleOn('ai') : settings.isModuleOn('scroll'))),
+  );
+}
+
 /** The blocks and focus sessions that run, given Premium. */
 async function runningBlocks() {
   const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
   const premium = isPremium();
   return { schedules: activeSchedules(schedules, premium), sessions: activeSessions(sessions, premium) };
+}
+
+/**
+ * AI sites in the browser get Think first only while Think first itself is on:
+ * switching Think first off (Settings → Your apps) means no question anywhere,
+ * and the address bar is no longer read for it.
+ */
+function browserAiOn(): boolean {
+  const settings = useSettings.getState();
+  return settings.isModuleOn('ai') && settings.isModuleOn('browserAi');
 }
 
 /**
@@ -166,13 +219,17 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The chosen apps, plus any app a block (schedule or focus session) covers —
   // but only while blocks are switched on.
   const watched = pausedApps(apps);
-  if (settings.isModuleOn('deep')) {
-    const { schedules, sessions } = await runningBlocks();
-    for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
-    for (const session of sessions) session.packages.forEach((p) => watched.add(p));
-  }
-  if (settings.isModuleOn('hard')) rulePackages(await listHardBlockRules()).forEach((p) => watched.add(p));
+  const blocksOn = settings.isModuleOn('deep');
+  const { schedules, sessions } = blocksOn ? await runningBlocks() : { schedules: [], sessions: [] };
+  for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
+  for (const session of sessions) session.packages.forEach((p) => watched.add(p));
+  const rules = settings.isModuleOn('hard') ? await listHardBlockRules() : [];
+  rulePackages(rules).forEach((p) => watched.add(p));
   await PauseLoopNative.setWatchedPackages([...watched]);
+  // While ScreenLimit is not running, the native side may bring it forward only
+  // for an app something is switched on for right now (src/lib/wakeRules.ts).
+  const wake = buildWakeRules({ pausedOn: pausedAndOn(apps), schedules, sessions, rules, now: new Date() });
+  await PauseLoopNative.setWakeRules(wake.map(encodeWakeRule));
 
   // Only the apps with a surface switched on in Settings → Feed filter have
   // their screen read; every other app is never looked into.
@@ -184,7 +241,11 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The browsers' address bar is read only for AI sites (Browser AI) or while
   // website blocking is on and there are sites on the list.
   blockedSites = settings.isModuleOn('websites') ? await getSetting<string[]>('blockedSites', []) : [];
-  if (settings.isModuleOn('browserAi') || blockedSites.length > 0) {
+  // Gambling and adult sites (free, src/lib/siteGuard.ts): the address bar is
+  // read while at least one of the two is switched on.
+  guardCategories = SITE_GUARD_ENABLED ? activeCategories(await currentSiteGuard()) : [];
+  await PauseLoopNative.setGuardRules(encodeCategoryRules(guardCategories));
+  if (browserAiOn() || blockedSites.length > 0 || guardCategories.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
   }
@@ -203,6 +264,10 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     await doomscrollOnSwitch(null, event.timestamp);
     return;
   }
+
+  // A lighter pact or an ended one starts at midnight, even when ScreenLimit
+  // itself has not been opened since (src/store/pact.ts).
+  await usePact.getState().settle().catch(() => undefined);
 
   // The Doomscroll limit's check: the same app is still in front after the
   // limit. Not an app switch, so nothing else below applies.
@@ -270,6 +335,19 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   await beginPause(packageName, category, app?.label);
 }
 
+/**
+ * The name the block screens show: the stored one, else the name Android gives
+ * the app, never its system name. An app that is only in a block was never
+ * chosen, so it has no stored name (Geoff, 2026-09-29: "com.…" on a block screen).
+ */
+async function nameOf(packageName: string, ...names: (string | undefined)[]): Promise<string> {
+  const icons = useAppIcons.getState();
+  if (!icons.loaded && !names.some((n) => n && !looksLikePackageName(n))) {
+    await icons.load().catch(() => undefined);
+  }
+  return appName(packageName, ...names, useAppIcons.getState().labels[packageName]);
+}
+
 /** Work out what this app deserves right now, and show it. */
 async function beginPause(
   packageName: string,
@@ -296,10 +374,11 @@ async function decideAndShow(
   const settings = useSettings.getState();
   const pause = usePause.getState();
 
-  const [todayUsage, apps, budgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
+  const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
+    getStrictBudget(),
     listHardBlockRules(),
     runningBlocks(),
     loadPauseWindows(),
@@ -324,9 +403,9 @@ async function decideAndShow(
         now,
         packageName,
         budgetUsedMin: usedMin,
-        budgetMin,
+        // Raising the limit today loosens a strict rule only from tomorrow.
+        budgetMin: strictBudgetMin,
         deepPauseActive: deep.packages.has(packageName),
-        cooldownUntil: null,
       })
     : null;
 
@@ -347,7 +426,11 @@ async function decideAndShow(
       deep: settings.isModuleOn('deep'),
     },
     firmness: settings.firmness,
-    budget: budgetStatus(usedMin, budgetMin),
+    // An app with its own timer (GM1) runs out on its own minutes; any other
+    // chosen app on the day's budget for all of them.
+    budget: (settings.appTimers[packageName] ?? 0) > 0
+      ? budgetStatus(todayUsage.perPackage[packageName] ?? 0, settings.appTimers[packageName]!)
+      : budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
     // Windows survive Android closing the app: memory, or what was saved.
     graceUntil: latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),
@@ -361,31 +444,28 @@ async function decideAndShow(
     // In a chosen app without a pause (a grace window, say): time there counts
     // towards a nudge.
     if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
-      const name = app?.label ?? label ?? knownLabel(packageName) ?? packageName;
+      const name = await nameOf(packageName, app?.label, label);
       void startNudgeSession(packageName, name);
       void doomscrollStart(packageName, name);
     }
     return;
   }
 
-  // Name the block this open falls in, for the block screen's first line.
-  const covering = sessions
-    .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
-    // A strict session is the one that decides, so it names the block.
-    .sort((a, b) => Number(b.unbreakable) - Number(a.unbreakable))[0];
-  const block = !inBlock
-    ? null
-    : covering
-      ? { label: covering.label, until: covering.endsAt }
-      : (() => {
-          const sch = schedules.find((x) => x.packages.includes(packageName) && isScheduleActive(x, now));
-          const win = sch ? nextWindow(sch, now) : null;
-          return sch && win ? { label: sch.label, until: win.end.getTime() } : null;
-        })();
+  // Name the block this open falls in, for the block screen's first line. A
+  // strict one (session or schedule) is the one that decides, so it names the
+  // block; among equals, the one that ends last.
+  const candidates = [
+    ...sessions
+      .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
+      .map((x) => ({ label: x.label, until: x.endsAt, strict: x.unbreakable })),
+    ...schedules
+      .filter((x) => x.packages.includes(packageName) && isScheduleActive(x, now))
+      .map((x) => ({ label: x.label, until: nextWindow(x, now)?.end.getTime() ?? 0, strict: x.unbreakable })),
+  ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
+  const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
 
 
   if (decision.kind === 'hard-block') {
-    const unlocksLeft = 1 - (await emergencyUnlocksToday(now));
     // Bring our own UI forward first; routing alone would leave the user looking
     // at the app they just opened.
     if (!(await PauseLoopNative.showPause(packageName, 'hard-block')) && PauseLoopNative.available) {
@@ -396,14 +476,13 @@ async function decideAndShow(
       pathname: '/pause/hard-block',
       params: {
         package: packageName,
-        label: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
+        label: await nameOf(packageName, label, app?.label),
         source: decision.source,
         rule: hardRule?.id ?? '',
         // When a strict block (focus session or schedule) ends, so the screen
         // can say when the app opens again.
         until: decision.source === 'deep-pause' && block ? String(block.until) : '',
         blockLabel: decision.source === 'deep-pause' && block ? block.label : '',
-        unlocksLeft: String(Math.max(0, unlocksLeft)),
       },
     });
     return;
@@ -414,7 +493,7 @@ async function decideAndShow(
     block,
     site,
     packageName,
-    appLabel: label ?? app?.label ?? knownLabel(packageName) ?? packageName,
+    appLabel: await nameOf(packageName, label, app?.label),
     category,
     shape: decision.shape,
     overBudget: decision.kind === 'pause' ? decision.overBudget : false,
@@ -456,12 +535,15 @@ async function handleFeedView(packageName: string, view: string): Promise<void> 
     return;
   }
   feedShownAt[packageName] = now;
+  // The first feed after a "show it for 10 minutes" window: the end (FF3).
+  const ended = feedEndedAfterGrace(feedGraceUntil[packageName] ?? null, now);
+  delete feedGraceUntil[packageName];
   pausePending = true;
   try {
     const brought = await PauseLoopNative.showPause(packageName, 'feed-blocked');
     if (!brought && PauseLoopNative.available) return;
     pauseShownAt = Date.now();
-    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view } });
+    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view, ended: ended ? '1' : '' } });
   } finally {
     pausePending = false;
   }
@@ -477,16 +559,14 @@ export function allowFeedFor(packageName: string): void {
   feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
 }
 
-/**
- * The emergency unlock on a hard block (SPEC.md §7): recorded against today's
- * allowance, and the app stays open for EMERGENCY_UNLOCK_MIN minutes.
- */
-export async function emergencyUnlock(packageName: string): Promise<void> {
-  // The window is saved before the unlock is counted, so a used unlock can
-  // never be lost to Android closing the app.
-  await usePause.getState().grantUnlock(packageName, new Date(Date.now() + EMERGENCY_UNLOCK_MIN * 60_000));
-  await recordEmergencyUnlock();
-}
+export {
+  cancelStrictCooldown,
+  openAfterCooldown,
+  openInEmergency,
+  startStrictCooldown,
+  strictCooldownState,
+  strictEmergencies,
+} from './strictCooldown';
 
 function latest(a: Date | null, b: number | undefined): Date | null {
   const bt = b ?? 0;
@@ -495,8 +575,15 @@ function latest(a: Date | null, b: number | undefined): Date | null {
 }
 
 /** True when a running focus session or schedule covers this app now. */
+/**
+ * Whether a block or a strict rule covers this app, so an app outside the
+ * scroll and AI lists (a game, a shop) still gets the block screen when the
+ * user put it in one.
+ */
 async function blockCovers(packageName: string): Promise<boolean> {
-  if (!useSettings.getState().isModuleOn('deep')) return false;
+  const settings = useSettings.getState();
+  if (settings.isModuleOn('hard') && rulePackages(await listHardBlockRules()).has(packageName)) return true;
+  if (!settings.isModuleOn('deep')) return false;
   const { sessions, schedules } = await runningBlocks();
   return activePackages(sessions, schedules, new Date()).packages.has(packageName);
 }
@@ -553,6 +640,17 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   if (to === 'home') await PauseLoopNative.goHome();
   else await PauseLoopNative.closePause();
   closePauseRoutes();
+}
+
+/** Close the pause screens and go somewhere in ScreenLimit itself (Websites, say). */
+export function leavePauseTo(path: '/blocks?tab=websites'): void {
+  pauseScreenClosed();
+  closePauseRoutes();
+  try {
+    router.push(path);
+  } catch {
+    // Navigation not mounted yet.
+  }
 }
 
 function closePauseRoutes(): void {

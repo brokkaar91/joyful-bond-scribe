@@ -43,7 +43,7 @@ Every pause is a figure 8 that is travelled once in 8 seconds. It is the brand, 
 | P3 | What are you looking for? | Bottom sheet, need tiles: Bored, Tired, Avoiding something, Lonely, Stressed, Just habit, Looking for something specific |
 | P4 | Alternative | Matching mini version from O2 (e.g. Tired → "Phone on the charger, 3 min breathing"), "Do it" / "Something else" / "Open anyway" |
 | P5 | Intention | "How long?" 5 / 10 / 15 min tiles, confirm by holding the button; a quiet timer notification; gentle check when time is up |
-| P6 | Hard block | Shown instead of P1 when a hard-block rule applies (§7): lock orb, reason ("you set this yesterday"), when it opens, emergency unlock, ask your circle |
+| P6 | Hard block | Shown instead of P1 when a hard-block rule applies (§7): lock orb, reason ("you set this yesterday"), when it opens, open early after a wait (DECISIONS.md 2026-09-28), ask your circle |
 
 Grace window: after "Open anyway" or an intention, no new pause for that app until the time is over (default 10 min).
 
@@ -79,7 +79,7 @@ Grace window: after "Open anyway" or an intention, no new pause for that app unt
 - H1 rules: When: 1 h over budget (rest of the day) · after 23:00 (until 07:00) · during Deep Pause · always for chosen apps.
 - How firm: Cooldown 15 min / Until the rule ends / Ask your circle.
 - Loosening a rule only takes effect the next day; tightening is immediate.
-- Emergency unlock: optional, 1× per day, hold 5 seconds.
+- Emergency unlock: ~~1× per day, hold 5 seconds~~ — replaced on 2026-09-28 by a wait of 15 / 30 / 60 minutes, then 10 minutes open (DECISIONS.md).
 - Honest limits: users can still revoke permissions or uninstall; we never use Device Admin or block uninstalling.
 
 ## 8. Firmness levels

@@ -1,22 +1,74 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { AppIcon, GlassCard, HoldButton, Icon, PrimaryButton, ScreenBackground } from '@/components';
+import {
+  AppIcon,
+  DoorsShield,
+  GlassButton,
+  GlassCard,
+  HoldButton,
+  Icon,
+  IntroStage,
+  LiftAway,
+  PrimaryButton,
+  Reveal,
+  ScreenBackground,
+  StrictShield,
+  TextButton,
+  useIntro,
+  type IconName,
+} from '@/components';
 import { listHardBlockRules } from '@/db/repositories';
-import { EMERGENCY_UNLOCK_HOLD_SEC, EMERGENCY_UNLOCK_MIN, opensAgainAt } from '@/lib/hardBlock';
+import {
+  COOLDOWN_STEPS_MIN,
+  EARLY_OPEN_MIN,
+  EMERGENCY_OPEN_MIN,
+  EMERGENCY_PER_WEEK,
+  cooldownMinutes,
+  cooldownPhase,
+  emergenciesLeft,
+  nextEmergencyAt,
+  opensAgainAt,
+  pendingVersions,
+  type Cooldown,
+} from '@/lib/hardBlock';
+import { appName } from '@/lib/appName';
 import { formatClock, formatDuration } from '@/lib/format';
-import { emergencyUnlock, leavePause } from '@/services/foregroundWatcher';
-import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import {
+  cancelStrictCooldown,
+  leavePause,
+  openAfterCooldown,
+  openInEmergency,
+  startStrictCooldown,
+  strictCooldownState,
+  strictEmergencies,
+} from '@/services/foregroundWatcher';
+import { space, useTheme } from '@/theme';
+import { dateLocale, tr } from '@/i18n';
+
+/** "mm:ss" for the time left in a wait. */
+function mmss(ms: number): string {
+  const s = Math.ceil(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** The web preview (`?demo=closed|asking|waiting|ready`): a made-up block, nothing stored. */
+function demoCooldown(demo: string | undefined, now: number): Cooldown | null {
+  if (demo === 'waiting') return { startedAt: now - 3 * 60_000 - 18_000, readyAt: now + 11 * 60_000 + 42_000 };
+  if (demo === 'ready') return { startedAt: now - 15 * 60_000, readyAt: now };
+  return null;
+}
 
 /**
- * B2 — the hard block (v2): a rule or a Strict block the user set in advance.
- * Firm, but honest: it says when the app opens again, and there is one
- * emergency unlock a day, asked for in two deliberate steps. We never use
- * Device Admin and never stop the user uninstalling the app.
+ * B2 — the strict block (DECISIONS.md 2026-09-28, S2): a rule or a Strict block
+ * the user set in advance. Unlike the pause there is no "Open anyway". The way
+ * out is a wait — 15 minutes, longer each time today — after which the app may
+ * open for 10 minutes. An urge usually fades while you wait. It is always
+ * possible, so no one is locked in, and we never use Device Admin or stop the
+ * user uninstalling the app (CLAUDE.md rules 4 and 5). For a real need that
+ * cannot wait there is the emergency open: right away, a few times a week.
  */
 export default function HardBlockScreen() {
   const { c, t } = useTheme();
@@ -28,136 +80,353 @@ export default function HardBlockScreen() {
     rule?: string;
     until?: string;
     blockLabel?: string;
-    unlocksLeft?: string;
+    demo?: string;
   }>();
+  const demo = params.demo;
+  const pkg = params.package ?? '';
+  const label = pkg ? appName(pkg, params.label) : params.label ?? tr('That app');
 
-  const label = params.label ?? tr('That app');
-  const unlocksLeft = Number(params.unlocksLeft ?? '0');
-  const [opensAt, setOpensAt] = useState<Date | null>(params.until ? new Date(Number(params.until)) : null);
-  const [asking, setAsking] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const [loaded, setLoaded] = useState(!!demo);
+  const [loosenedToday, setLoosenedToday] = useState(false);
+  const [cooldown, setCooldown] = useState<Cooldown | null>(() => demoCooldown(demo, Date.now()));
+  const [earlyOpens, setEarlyOpens] = useState(0);
+  const [asking, setAsking] = useState(demo === 'asking');
+  const [emergency, setEmergency] = useState(demo === 'emergency');
+  const [emergencies, setEmergencies] = useState<number[]>([]);
+  // SP4: the doors close once per block; coming back to it (after a
+  // notification, say) shows it settled. Only on a closed block, never on a wait.
+  const firstTime = useIntro(`${pkg}|${params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
+  const play = firstTime && pkg !== '' && (!demo || demo === 'closed');
+  const [opensAt, setOpensAt] = useState<Date | null>(
+    params.until ? new Date(Number(params.until)) : demo ? new Date(Date.now() + 134 * 60_000) : null,
+  );
+
+  // The wait comes from what is stored, never from the link that opened this
+  // screen: a hand-made link must not open anything.
+  const reload = useCallback(async () => {
+    if (demo || !pkg) return;
+    const [state, used] = await Promise.all([strictCooldownState(pkg), strictEmergencies()]);
+    setCooldown(state.cooldown);
+    setEarlyOpens(state.earlyOpensToday);
+    setEmergencies(used);
+    setLoaded(true);
+  }, [demo, pkg]);
+
+  useEffect(() => {
+    void reload();
+  }, [reload]);
 
   // A rule's end comes from the rule itself; a Strict block's end was passed in.
   useEffect(() => {
     if (params.until || !params.rule) return;
     void listHardBlockRules().then((rules) => {
       const rule = rules.find((r) => r.id === params.rule);
-      if (rule) setOpensAt(opensAgainAt(rule, new Date()));
+      if (!rule) return;
+      setOpensAt(opensAgainAt(rule, new Date()));
+      // Switched off or made lighter today: it still holds until midnight. Say
+      // so, or it looks like blocking that ignores its own switch.
+      setLoosenedToday(pendingVersions(rule, new Date()).length > 0);
     });
   }, [params.rule, params.until]);
 
-  const done = useCallback(async () => {
-    await leavePause('home');
+  // The countdown follows the clock, so it is right after the screen was away.
+  useEffect(() => {
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
   }, []);
+
+  const goHome = useCallback(async () => {
+    if (demo) {
+      router.back();
+      return;
+    }
+    await leavePause('home');
+  }, [demo]);
 
   // Back means "okay, I'm done" — it never opens the blocked app.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      void done();
+      void goHome();
       return true;
     });
     return () => sub.remove();
-  }, [done]);
+  }, [goHome]);
 
-  async function unlock() {
-    // Without an unlock window the app would be blocked again the moment it
-    // came back to the front.
-    if (params.package) await emergencyUnlock(params.package);
-    await leavePause('app');
+  const phase = cooldownPhase(cooldown, now);
+  const nextWait = cooldownMinutes(earlyOpens);
+  const waited = cooldown ? Math.round((cooldown.readyAt - cooldown.startedAt) / 60_000) : nextWait;
+
+  async function startWaiting() {
+    setAsking(false);
+    if (demo) {
+      setCooldown(demoCooldown('waiting', Date.now()));
+      return;
+    }
+    setCooldown(await startStrictCooldown(pkg, label));
   }
 
-  const remaining = opensAt ? Math.max(0, Math.round((opensAt.getTime() - Date.now()) / 60_000)) : null;
+  async function keepClosed() {
+    if (!demo) await cancelStrictCooldown(pkg);
+    setCooldown(null);
+    await goHome();
+  }
+
+  async function open() {
+    if (demo) {
+      router.back();
+      return;
+    }
+    if (await openAfterCooldown(pkg)) await leavePause('app');
+    else await reload();
+  }
+
+  async function openNow() {
+    if (demo) {
+      router.back();
+      return;
+    }
+    if (await openInEmergency(pkg)) await leavePause('app');
+    else await reload();
+  }
+
+  const emergencyLeft = emergenciesLeft(emergencies, now);
+  const emergencyBack = nextEmergencyAt(emergencies, now);
+
   const source =
     params.source === 'deep-pause'
       ? tr('{block} · strict', { block: params.blockLabel || tr('A strict block') })
       : tr('A rule you set yourself');
+  const remaining = opensAt ? Math.max(0, Math.round((opensAt.getTime() - now) / 60_000)) : null;
+
+  let title: string;
+  let sub: string;
+  let shield: React.ReactNode;
+  let progress = 1;
+  if (phase.kind === 'waiting') {
+    title = tr('You’re waiting a moment.');
+    sub = tr('At {time}, {label} may open for {open} minutes. You decide, not the urge.', {
+      time: formatClock(new Date(cooldown!.readyAt)),
+      label,
+      open: EARLY_OPEN_MIN,
+    });
+    progress = phase.progress;
+    shield = (
+      <View style={styles.inside}>
+        <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: '#F1EDFF' }]}>{mmss(phase.leftMs)}</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('left')}</Text>
+      </View>
+    );
+  } else if (phase.kind === 'ready') {
+    title = tr('You waited {minutes} minutes.', { minutes: waited });
+    sub = tr('Still need it? Then {label} opens for {open} minutes, and closes again after.', { label, open: EARLY_OPEN_MIN });
+    shield = <Icon name="check" size={46} color="#6EE7B7" strokeWidth={2.6} />;
+  } else {
+    title = opensAt
+      ? tr('{label} is closed until {time}.', { label, time: formatClock(opensAt) })
+      : tr('{label} is closed for now.', { label });
+    sub =
+      params.source === 'deep-pause'
+        ? tr('You set {block} to strict yourself. Calls and messages still work.', { block: params.blockLabel || tr('this block') })
+        : loosenedToday
+          ? tr('You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.')
+          : tr('A rule you set yourself. Calls and messages still work.');
+    shield = <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />;
+  }
 
   return (
     <ScreenBackground>
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
         ]}
       >
         <View style={styles.top}>
-          {params.package ? <AppIcon packageName={params.package} label={label} size={28} /> : null}
-          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>
-            {label} · {source}
+          {pkg ? <AppIcon packageName={pkg} label={label} size={32} /> : null}
+          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
+            {label}
+          </Text>
+          <Text numberOfLines={1} style={[t.caption, { color: c.textMuted, flexShrink: 1 }]}>
+            {demo ? tr('ScreenLimit · preview') : source}
           </Text>
         </View>
 
-        <View style={styles.middle}>
-          <View style={styles.lock}>
-            <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-              <Defs>
-                <LinearGradient id="lock" x1="0" y1="0" x2="1" y2="1">
-                  <Stop offset="0" stopColor={c.gradientFrom} />
-                  <Stop offset="1" stopColor={c.gradientTo} />
-                </LinearGradient>
-              </Defs>
-              <Rect x="0" y="0" width="100%" height="100%" rx={20} fill="url(#lock)" />
-            </Svg>
-            <View>
-              <Icon name="lock" size={30} color={c.textOnAccent} strokeWidth={2.2} />
+        <Reveal play={play} delay={2750} kind="pop" style={styles.shield}>
+          <StrictShield
+            progress={progress}
+            size={phase.kind === 'waiting' ? 150 : 110}
+            tone={phase.kind === 'waiting' ? 'amber' : phase.kind === 'ready' ? 'mint' : 'violet'}
+          >
+            {shield}
+          </StrictShield>
+        </Reveal>
+
+        <Reveal play={play} delay={2950} style={styles.hero}>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+            {title}
+          </Text>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{sub}</Text>
+        </Reveal>
+
+        <Reveal play={play} delay={3150} style={styles.rest}>
+
+        {phase.kind === 'none' && remaining !== null ? (
+          <GlassCard style={styles.card}>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens again in')}</Text>
+            <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
+          </GlassCard>
+        ) : null}
+
+        {phase.kind === 'waiting' ? (
+          <>
+            <Note icon="msg" text={tr('You can put this screen away and do something else. We’ll send a notification when it’s time.')} />
+            <Note icon="wave" text={tr('No longer needed? Tap “Keep it closed”. An urge usually passes on its own.')} />
+          </>
+        ) : null}
+
+        {phase.kind === 'ready' ? (
+          <Note icon="alert" text={tr('If you open it, the next wait today is {minutes} minutes.', { minutes: cooldownMinutes(earlyOpens + 1) })} />
+        ) : null}
+
+        {asking ? (
+          <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+            <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, color: c.textPrimary }]}>
+              {tr('Open {label} earlier?', { label })}
+            </Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+              {tr('You can, after a wait. An urge comes like a wave: it usually fades on its own while you wait. If you still need {label} after that, it opens for {open} minutes.', {
+                label,
+                open: EARLY_OPEN_MIN,
+              })}
+            </Text>
+            <View style={styles.steps}>
+              <Step n={1} text={tr('Wait {minutes} min', { minutes: nextWait })} on />
+              <Step n={2} text={tr('Open {open} min', { open: EARLY_OPEN_MIN })} />
+              <Step n={3} text={tr('Closed again')} />
             </View>
-          </View>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 40, color: c.textPrimary }]}>
-            {tr('Not now.')}
-            {'\n'}
-            {tr('You decided that.')}
-          </Text>
-          <Text style={[t.body, { color: '#C9D0E0' }]}>
-            {opensAt
-              ? tr('{label} stays closed until {opensAt}. Messages and calls still work.', { label, opensAt: formatClock(opensAt) })
-              : tr('{label} stays closed for now. Messages and calls still work.', { label })}
-          </Text>
-          {remaining !== null ? (
-            <GlassCard style={styles.until}>
-              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens again in')}</Text>
-              <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
-            </GlassCard>
-          ) : null}
-        </View>
+            <Text style={[t.caption, { color: c.textSecondary }]}>
+              {tr('Each time today the wait gets longer: {a}, {b}, then {c} minutes. Tomorrow it starts at {a} again.', {
+                a: COOLDOWN_STEPS_MIN[0],
+                b: COOLDOWN_STEPS_MIN[1],
+                c: COOLDOWN_STEPS_MIN[2],
+              })}
+            </Text>
+            <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
+            <GlassButton label={tr('Start waiting')} onPress={() => void startWaiting()} />
+          </GlassCard>
+        ) : null}
 
-        <PrimaryButton label={tr('Back to what I was doing')} onPress={() => void done()} />
-
-        {unlocksLeft > 0 ? (
-          asking ? (
-            <GlassCard accessibilityRole="alert" style={[styles.ask, { borderColor: 'rgba(243,179,122,0.45)' }]}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Use your one unlock for today?')}</Text>
-              <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: '#C9D0E0' }]}>
-                {tr('{label} opens for {minutes} minutes. The next unlock is there tomorrow.', { label, minutes: EMERGENCY_UNLOCK_MIN })}
+        {emergency ? (
+          <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+            <View style={styles.note}>
+              <Icon name="alert" size={22} color={c.amber} />
+              <Text accessibilityRole="header" style={[t.heading, { flex: 1, fontSize: 18, color: c.textPrimary }]}>
+                {tr('Emergency open')}
               </Text>
-              <PrimaryButton label={tr('Keep it closed')} onPress={() => setAsking(false)} />
+            </View>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+              {tr('For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.', {
+                label,
+                open: EMERGENCY_OPEN_MIN,
+              })}
+            </Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>
+              {emergencyLeft > 0
+                ? tr('{left} of {max} emergency opens left this week.', { left: emergencyLeft, max: EMERGENCY_PER_WEEK })
+                : tr('You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.', {
+                    max: EMERGENCY_PER_WEEK,
+                    day: new Date(emergencyBack ?? now).toLocaleDateString(dateLocale(), { weekday: 'long' }),
+                  })}
+            </Text>
+            {emergencyLeft > 0 ? (
               <HoldButton
-                label={tr('Unlock · hold {seconds} s', { seconds: EMERGENCY_UNLOCK_HOLD_SEC })}
-                seconds={EMERGENCY_UNLOCK_HOLD_SEC}
-                onConfirm={() => void unlock()}
+                label={tr('Hold to open {label} now', { label })}
+                seconds={3}
+                disabled={!loaded || (!pkg && !demo)}
+                onConfirm={() => void openNow()}
               />
-            </GlassCard>
-          ) : (
-            <Pressable accessibilityRole="button" onPress={() => setAsking(true)} style={styles.emergency}>
-              <Icon name="alert" size={18} color={c.amber} />
-              <Text style={[t.button, { fontSize: 15, color: c.amber }]}>{tr('Emergency unlock · 1 left today')}</Text>
-            </Pressable>
-          )
+            ) : null}
+            <GlassButton label={tr('Never mind')} onPress={() => setEmergency(false)} />
+          </GlassCard>
+        ) : null}
+
+        <View style={styles.spacer} />
+
+        {asking || emergency ? null : phase.kind === 'waiting' ? (
+          <>
+            <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
+            <GlassButton label={tr('Put it away')} onPress={() => void goHome()} />
+          </>
+        ) : phase.kind === 'ready' ? (
+          <>
+            <PrimaryButton label={tr('Don’t need it anymore')} onPress={() => void keepClosed()} />
+            <GlassButton label={tr('Open {label} · {open} min', { label, open: EARLY_OPEN_MIN })} onPress={() => void open()} />
+          </>
         ) : (
-          <Text style={[t.caption, styles.centered, { color: c.textSecondary }]}>
-            {tr('You have used today’s emergency unlock. It comes back tomorrow.')}
-          </Text>
+          <>
+            <PrimaryButton label={tr('Back to what I was doing')} onPress={() => void goHome()} />
+            <GlassButton
+              label={tr('Still need it? Wait {minutes} minutes', { minutes: nextWait })}
+              disabled={!loaded || (!pkg && !demo)}
+              onPress={() => setAsking(true)}
+            />
+          </>
         )}
+        {!asking && !emergency && phase.kind !== 'ready' ? (
+          <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
+        ) : null}
+        </Reveal>
       </ScrollView>
+      <IntroStage play={play} hold={2700}>
+        <LiftAway play={play} at={2350}>
+          <DoorsShield play={play} size={200} packageName={pkg} label={label}>
+            <Icon name="lock" size={64} color="#F1EDFF" strokeWidth={2.4} />
+          </DoorsShield>
+          <Reveal play={play} delay={1500} style={{ marginTop: space.lg }}>
+            <Text style={[t.display, { fontSize: 26, lineHeight: 32, color: c.textPrimary, textAlign: 'center' }]}>
+              {tr('{label} is closed.', { label })}
+            </Text>
+          </Reveal>
+        </LiftAway>
+      </IntroStage>
     </ScreenBackground>
   );
 }
 
+function Note({ icon, text }: { icon: IconName; text: string }) {
+  const { c, t } = useTheme();
+  return (
+    <GlassCard style={[styles.card, styles.note]}>
+      <Icon name={icon} size={20} color={c.violetText} />
+      <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>{text}</Text>
+    </GlassCard>
+  );
+}
+
+function Step({ n, text, on = false }: { n: number; text: string; on?: boolean }) {
+  const { c, t } = useTheme();
+  return (
+    <View style={styles.step}>
+      <View style={[styles.stepDot, { backgroundColor: on ? c.amber : 'rgba(255,255,255,0.10)' }]}>
+        <Text style={[t.button, { fontSize: 15, color: on ? '#2A1604' : c.textPrimary }]}>{n}</Text>
+      </View>
+      <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{text}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
-  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  middle: { flexGrow: 1, justifyContent: 'center', gap: space.lg },
-  lock: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  until: { gap: 2, borderRadius: 20, alignSelf: 'flex-start', paddingVertical: space.md },
-  ask: { gap: space.md, borderRadius: 22 },
-  emergency: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
-  centered: { textAlign: 'center' },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.base },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  shield: { alignItems: 'center', paddingTop: space.xs },
+  inside: { alignItems: 'center' },
+  hero: { gap: 6 },
+  rest: { flexGrow: 1, gap: space.base },
+  card: { gap: 10, borderRadius: 22, padding: space.base },
+  note: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
+  steps: { flexDirection: 'row', gap: space.sm },
+  step: { flex: 1, alignItems: 'center', gap: 6 },
+  stepDot: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  spacer: { flexGrow: 1 },
 });

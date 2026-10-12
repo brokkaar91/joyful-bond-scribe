@@ -32,6 +32,15 @@ export function budgetOverrun(usedMin: number, budgetMin: number): number {
 }
 
 /**
+ * The budget a strict rule holds to: the lower of the one the day started
+ * with and the current one, where 0 means "no budget" and never wins.
+ */
+export function strictBudget(startOfDayMin: number, currentMin: number): number {
+  const set = [startOfDayMin, currentMin].filter((m) => m > 0);
+  return set.length === 0 ? 0 : Math.min(...set);
+}
+
+/**
  * The budget suggestion in O4: about 20 % below the current daily average,
  * rounded down to a half hour and never below 30 minutes.
  */

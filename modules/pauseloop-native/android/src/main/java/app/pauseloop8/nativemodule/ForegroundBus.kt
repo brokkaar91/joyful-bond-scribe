@@ -23,6 +23,9 @@ object ForegroundBus {
 
   private const val PREFS = "pauseloop_native"
   private const val KEY_WATCHED = "watched_packages"
+  private const val KEY_WAKE = "wake_rules"
+  private const val KEY_QUIET = "quiet_until"
+  private const val KEY_GUARD = "guard_rules"
 
   /** Without JavaScript, bring the app up at most this often for one package. */
   private const val FALLBACK_REPEAT_MS = 10_000L
@@ -70,6 +73,128 @@ object ForegroundBus {
   @Volatile
   var contentReadingPackages: Set<String> = emptySet()
 
+  /**
+   * The watched packages that may bring the app up while its JavaScript is not
+   * running: only those a pause or block is switched on for. Null until
+   * JavaScript has set it (an older build), then the watched packages count.
+   * Without this, a chosen app with pauses switched off still brought
+   * ScreenLimit to the front, which looked like a block (Geoff, 2026-10-04).
+   */
+  @Volatile
+  var wakeRules: List<WakeRule>? = null
+
+  /**
+   * One rule from JavaScript (src/lib/wakeRules.ts, `encodeWakeRule`):
+   * "pkg" always; "pkg|u|from|until" between two moments (ms);
+   * "pkg|w|days|fromMin|toMin" a weekly window in local time, days 0 = Sunday
+   * counted from the day the window starts.
+   */
+  data class WakeRule(
+    val pkg: String,
+    val from: Long? = null,
+    val until: Long? = null,
+    val days: Set<Int>? = null,
+    val fromMin: Int = 0,
+    val toMin: Int = 0,
+  ) {
+    fun activeAt(now: Long): Boolean {
+      if (until != null) return now >= (from ?: 0L) && now < until
+      val d = days ?: return true
+      val cal = java.util.Calendar.getInstance().apply { timeInMillis = now }
+      val minutes = cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE)
+      val today = cal.get(java.util.Calendar.DAY_OF_WEEK) - 1
+      val wraps = fromMin > toMin
+      val startedYesterday = wraps && minutes < toMin
+      val day = if (startedYesterday) (today + 6) % 7 else today
+      if (!d.contains(day)) return false
+      return if (fromMin <= toMin) minutes in fromMin until toMin else minutes >= fromMin || minutes < toMin
+    }
+
+    companion object {
+      fun parse(raw: String): WakeRule? {
+        val parts = raw.split('|')
+        val pkg = parts.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return null
+        return when (parts.getOrNull(1)) {
+          null -> WakeRule(pkg)
+          "u" -> {
+            val from = parts.getOrNull(2)?.toLongOrNull() ?: return null
+            val until = parts.getOrNull(3)?.toLongOrNull() ?: return null
+            WakeRule(pkg, from = from, until = until)
+          }
+          "w" -> {
+            val days = parts.getOrNull(2).orEmpty().split(',').mapNotNull { it.toIntOrNull() }.toSet()
+            val fromMin = parts.getOrNull(3)?.toIntOrNull() ?: return null
+            val toMin = parts.getOrNull(4)?.toIntOrNull() ?: return null
+            WakeRule(pkg, days = days, fromMin = fromMin, toMin = toMin)
+          }
+          else -> null
+        }
+      }
+    }
+  }
+
+  /**
+   * Per package, until when it may open without ScreenLimit coming forward:
+   * "Open anyway", an early open. JavaScript knows these windows, but it is
+   * not running when this is needed.
+   */
+  @Volatile
+  private var quietUntil: Map<String, Long> = emptyMap()
+
+  /**
+   * Gambling and adult sites (src/lib/siteCategories.ts): the rules for the
+   * categories the user switched on, kept on disk. While there are any, the
+   * browsers' address bar may be read even before JavaScript has started, so
+   * these sites stay blocked when Android has closed ScreenLimit.
+   */
+  @Volatile
+  var guardRules: List<GuardRule> = emptyList()
+
+  /** One category line from JavaScript: "category|domains|tlds|contains|tokens|exceptions". */
+  data class GuardRule(
+    val category: String,
+    val domains: List<String>,
+    val tlds: List<String>,
+    val contains: List<String>,
+    val tokens: List<String>,
+    val exceptions: List<String>,
+  ) {
+    /** The same steps as `matchesRules` in src/lib/siteCategories.ts. */
+    fun matches(rawHost: String): Boolean {
+      val h = rawHost.trim().lowercase().removePrefix("www.").removeSuffix(".")
+      if (!h.contains('.')) return false
+      val labels = h.split('.')
+      fun covers(domain: String) = h == domain || h.endsWith(".$domain")
+      if (exceptions.any { covers(it) || labels.contains(it) }) return false
+      if (domains.any { covers(it) }) return true
+      if (tlds.contains(labels.last())) return true
+      val names = labels.dropLast(1)
+      if (names.any { label -> contains.any { label.contains(it) } }) return true
+      return names.any { label -> label.split('-').any { tokens.contains(it) } }
+    }
+
+    companion object {
+      fun parse(raw: String): GuardRule? {
+        val parts = raw.split('|')
+        if (parts.size != 6 || parts[0].isEmpty()) return null
+        fun list(i: Int) = parts[i].split(',').filter { it.isNotEmpty() }
+        return GuardRule(parts[0], list(1), list(2), list(3), list(4), list(5))
+      }
+    }
+  }
+
+  /** The category of a guarded site, or null. */
+  fun guardCategory(host: String): String? = guardRules.firstOrNull { it.matches(host) }?.category
+
+  /** Set, and keep on disk, the gambling and adult site rules. */
+  fun saveGuardRules(context: Context, rules: List<String>) {
+    guardRules = rules.mapNotNull { GuardRule.parse(it) }
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_GUARD, HashSet(rules))
+      .apply()
+  }
+
   /** Never reported: our own UI, the launcher, system UI, keyboards. */
   @Volatile
   var ignoredPackages: Set<String> = emptySet()
@@ -84,13 +209,52 @@ object ForegroundBus {
     if (appContext != null) return
     val app = context.applicationContext
     appContext = app
+    val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     if (watchedPackages.isEmpty()) {
-      watchedPackages = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        .getStringSet(KEY_WATCHED, null)
-        ?.toSet()
-        ?: emptySet()
+      watchedPackages = prefs.getStringSet(KEY_WATCHED, null)?.toSet() ?: emptySet()
+    }
+    if (wakeRules == null) {
+      wakeRules = prefs.getStringSet(KEY_WAKE, null)?.mapNotNull { WakeRule.parse(it) }
+    }
+    if (quietUntil.isEmpty()) {
+      quietUntil = decodeQuiet(prefs.getStringSet(KEY_QUIET, null))
+    }
+    if (guardRules.isEmpty()) {
+      guardRules = prefs.getStringSet(KEY_GUARD, null)?.mapNotNull { GuardRule.parse(it) } ?: emptyList()
     }
   }
+
+  /** Set, and keep on disk, when a watched app may bring the app up without JavaScript. */
+  fun saveWakeRules(context: Context, rules: List<String>) {
+    wakeRules = rules.mapNotNull { WakeRule.parse(it) }
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_WAKE, HashSet(rules))
+      .apply()
+  }
+
+  /** Whether something is switched on for this app right now (no rules yet: every watched app). */
+  private fun mayWake(packageName: String, now: Long): Boolean {
+    val rules = wakeRules ?: return watchedPackages.contains(packageName)
+    return rules.any { it.pkg == packageName && it.activeAt(now) }
+  }
+
+  /** `packageName` may open without ScreenLimit coming forward until `untilMs`. */
+  fun setQuietUntil(context: Context, packageName: String, untilMs: Long, now: Long = System.currentTimeMillis()) {
+    val next = quietUntil.filterValues { it > now }.toMutableMap()
+    if (untilMs > now) next[packageName] = untilMs else next.remove(packageName)
+    quietUntil = next
+    context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putStringSet(KEY_QUIET, HashSet(next.map { (pkg, until) -> "$pkg|$until" }))
+      .apply()
+  }
+
+  private fun decodeQuiet(stored: Set<String>?): Map<String, Long> =
+    stored.orEmpty().mapNotNull { entry ->
+      val cut = entry.lastIndexOf('|')
+      if (cut <= 0) null else entry.substring(cut + 1).toLongOrNull()?.let { entry.substring(0, cut) to it }
+    }.toMap()
 
   /** Set, and keep on disk, the packages the user selected. */
   fun saveWatchedPackages(context: Context, packages: Set<String>) {
@@ -124,8 +288,35 @@ object ForegroundBus {
     urlListener = block
   }
 
+  /** Drop every listener: the module that set them is gone. */
+  fun clearListeners() {
+    listener = null
+    feedListener = null
+    urlListener = null
+  }
+
+  /**
+   * Hand an event to JavaScript. The detectors run in the accessibility service
+   * and the poll service, which outlive the app's JavaScript: when Android
+   * closes the app's screen, a listener can be left pointing at a module that
+   * no longer exists, and sending to it throws. Uncaught, that crashed the whole
+   * app on every app switch ("ScreenLimit keeps stopping"). A listener that
+   * fails is dropped, so the no-JavaScript path below takes over.
+   */
+  private fun deliver(name: String, send: () -> Unit, drop: () -> Unit): Boolean =
+    try {
+      send()
+      true
+    } catch (t: Throwable) {
+      Log.w(TAG, "Could not deliver $name to JavaScript, dropping the listener: ${t.message}")
+      drop()
+      false
+    }
+
   fun mayReadContent(packageName: String): Boolean =
-    contentReadingPackages.contains(packageName)
+    contentReadingPackages.contains(packageName) ||
+      // Gambling and adult sites: browsers only, and only while a category is on.
+      (guardRules.isNotEmpty() && BrowserUrlReader.isBrowser(packageName))
 
   /**
    * Report that `packageName` came to the foreground. Returns true when the
@@ -155,8 +346,13 @@ object ForegroundBus {
       }
       return false
     }
-    target(Foreground(packageName, source, now, watchedPackages.contains(packageName)))
-    return true
+    val watched = watchedPackages.contains(packageName)
+    val sent = deliver("foreground", { target(Foreground(packageName, source, now, watched)) }) {
+      if (listener === target) listener = null
+    }
+    // JavaScript is gone after all: treat it like nobody listening.
+    if (!sent && watched) showWithoutListener(packageName, now)
+    return sent
   }
 
   /** The last app reported in front (SCREEN_OFF after the screen went off), or null. */
@@ -169,7 +365,10 @@ object ForegroundBus {
    * JavaScript there is nobody to decide, so nothing happens.
    */
   fun publishDoomscroll(packageName: String, now: Long = System.currentTimeMillis()) {
-    listener?.invoke(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName)))
+    val target = listener ?: return
+    deliver("doomscroll", { target(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName))) }) {
+      if (listener === target) listener = null
+    }
   }
 
   /**
@@ -180,17 +379,31 @@ object ForegroundBus {
   fun publishScreenOff(now: Long = System.currentTimeMillis()) {
     lastPackage = SCREEN_OFF
     lastAt = now
-    listener?.invoke(Foreground(SCREEN_OFF, "screen", now, false))
+    val target = listener ?: return
+    deliver("screen off", { target(Foreground(SCREEN_OFF, "screen", now, false)) }) {
+      if (listener === target) listener = null
+    }
   }
 
   fun publishFeedView(packageName: String, view: String) {
     if (!mayReadContent(packageName)) return
-    feedListener?.invoke(FeedView(packageName, view, System.currentTimeMillis()))
+    val target = feedListener ?: return
+    deliver("feed view", { target(FeedView(packageName, view, System.currentTimeMillis())) }) {
+      if (feedListener === target) feedListener = null
+    }
   }
 
   fun publishBrowserUrl(packageName: String, host: String) {
     if (!mayReadContent(packageName)) return
-    urlListener?.invoke(BrowserUrl(packageName, host, System.currentTimeMillis()))
+    val target = urlListener
+    if (target == null) {
+      // Nobody listening: only a gambling or adult site brings the app up.
+      guardCategory(host)?.let { showSiteWithoutListener(packageName, it, System.currentTimeMillis()) }
+      return
+    }
+    deliver("browser url", { target(BrowserUrl(packageName, host, System.currentTimeMillis())) }) {
+      if (urlListener === target) urlListener = null
+    }
   }
 
   /**
@@ -202,6 +415,10 @@ object ForegroundBus {
    */
   private fun showWithoutListener(packageName: String, now: Long) {
     val ctx = appContext ?: return
+    // Nothing is switched on that could pause this app, or the user was just
+    // let in: stay out of the way instead of coming forward to decide nothing.
+    if (!mayWake(packageName, now)) return
+    if ((quietUntil[packageName] ?: 0L) > now) return
     if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
     lastFallbackPackage = packageName
     lastFallbackAt = now
@@ -212,6 +429,25 @@ object ForegroundBus {
       PauseActivity.show(ctx, packageName, "pending")
     } catch (t: Throwable) {
       Log.w(TAG, "Could not start the app for $packageName: ${t.message}")
+    }
+  }
+
+  /**
+   * A guarded site is open while the app's JavaScript is not running. Bring the
+   * app up with "site|category|package" pending; JavaScript shows the block.
+   */
+  private fun showSiteWithoutListener(packageName: String, category: String, now: Long) {
+    val ctx = appContext ?: return
+    val pending = "site|$category|$packageName"
+    if (pending == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
+    lastFallbackPackage = pending
+    lastFallbackAt = now
+    pendingPackage = pending
+    pendingAt = now
+    try {
+      PauseActivity.show(ctx, packageName, "pending")
+    } catch (t: Throwable) {
+      Log.w(TAG, "Could not start the app for a guarded site: ${t.message}")
     }
   }
 

@@ -1,6 +1,8 @@
 import { pauseShape } from '../firmness';
 import {
   PAUSE_SETTLE_MS,
+  MAX_HOLD_SECONDS,
+  holdSeconds,
   decidePause,
   graceUntil,
   isPauseAbandoned,
@@ -17,7 +19,7 @@ function input(over: Partial<PauseInput> = {}): PauseInput {
     modules: { scroll: true, ai: true, budget: true, hard: true, deep: true },
     firmness: { scroll: 'balanced', ai: 'balanced' },
     budget: 'under',
-    openCountToday: 1,
+    openCountToday: 0,
     graceUntil: null,
     hardBlocked: false,
     deepPauseActive: false,
@@ -120,46 +122,38 @@ describe('graceUntil', () => {
   });
 });
 
-describe('pauseShape (SPEC.md §8)', () => {
-  it('Gentle is always one loop and never escalates', () => {
-    expect(pauseShape('gentle', 'under', 1)).toEqual({
-      loops: 1,
-      askNeed: false,
-      holdToOpen: false,
-      suggestHardBlock: false,
-    });
-    expect(pauseShape('gentle', 'over', 9)).toEqual({
-      loops: 1,
-      askNeed: false,
-      holdToOpen: false,
-      suggestHardBlock: false,
-    });
+describe('pauseShape (SPEC.md §8, growing pause 2026-09-28)', () => {
+  it('Gentle starts at one round and grows to two at most', () => {
+    expect(pauseShape('gentle', 'under', 0)).toEqual({ loops: 1, holdToOpen: false, suggestHardBlock: false });
+    expect(pauseShape('gentle', 'under', 1).loops).toBe(2);
+    expect(pauseShape('gentle', 'over', 9).loops).toBe(2);
   });
 
-  it('Balanced is one loop, two once the budget is gone', () => {
-    expect(pauseShape('balanced', 'under', 1).loops).toBe(1);
-    expect(pauseShape('balanced', 'under', 1).askNeed).toBe(false);
-    expect(pauseShape('balanced', 'over', 1).loops).toBe(2);
-    expect(pauseShape('balanced', 'over', 1).askNeed).toBe(true);
+  it('Balanced grows 8 → 16 → 24 s with each open today', () => {
+    expect([0, 1, 2, 3, 9].map((n) => pauseShape('balanced', 'under', n).loops)).toEqual([1, 2, 3, 3, 3]);
+    expect(pauseShape('balanced', 'under', 0).holdToOpen).toBe(false);
+  });
+
+  it('Balanced starts at two rounds, and asks for a hold, once the budget is gone', () => {
+    expect(pauseShape('balanced', 'over', 0).loops).toBe(2);
+    expect(pauseShape('balanced', 'over', 5).loops).toBe(3);
+    expect(pauseShape('balanced', 'over', 0).holdToOpen).toBe(true);
   });
 
   it('a warning is not yet over budget', () => {
-    expect(pauseShape('balanced', 'warning', 1).loops).toBe(1);
+    expect(pauseShape('balanced', 'warning', 0).loops).toBe(1);
   });
 
-  it('Strict is two loops, three over budget, and asks every 3rd open', () => {
-    expect(pauseShape('strict', 'under', 1).loops).toBe(2);
-    expect(pauseShape('strict', 'over', 1).loops).toBe(3);
-    expect(pauseShape('strict', 'under', 1).askNeed).toBe(false);
-    expect(pauseShape('strict', 'under', 3).askNeed).toBe(true);
-    expect(pauseShape('strict', 'under', 6).askNeed).toBe(true);
-    expect(pauseShape('strict', 'under', 4).askNeed).toBe(false);
+  it('Strict starts at two rounds and grows to four', () => {
+    expect([0, 1, 2, 5].map((n) => pauseShape('strict', 'under', n).loops)).toEqual([2, 3, 4, 4]);
+    expect(pauseShape('strict', 'over', 0).loops).toBe(3);
+    expect(pauseShape('strict', 'under', 0).holdToOpen).toBe(true);
   });
 
   it('only Strict over budget suggests the hard block', () => {
-    expect(pauseShape('strict', 'over', 1).suggestHardBlock).toBe(true);
-    expect(pauseShape('strict', 'under', 1).suggestHardBlock).toBe(false);
-    expect(pauseShape('balanced', 'over', 1).suggestHardBlock).toBe(false);
+    expect(pauseShape('strict', 'over', 0).suggestHardBlock).toBe(true);
+    expect(pauseShape('strict', 'under', 0).suggestHardBlock).toBe(false);
+    expect(pauseShape('balanced', 'over', 0).suggestHardBlock).toBe(false);
   });
 });
 
@@ -197,5 +191,15 @@ describe('isPauseAbandoned', () => {
 
   it('is never true when no pause is showing', () => {
     expect(isPauseAbandoned(null, shown + 60_000)).toBe(false);
+  });
+});
+
+describe('holdSeconds', () => {
+  it('grows by a second per loop and never passes 5', () => {
+    expect(holdSeconds(1)).toBe(3);
+    expect(holdSeconds(2)).toBe(4);
+    expect(holdSeconds(3)).toBe(MAX_HOLD_SECONDS);
+    expect(holdSeconds(8)).toBe(5);
+    expect(holdSeconds(0)).toBe(3);
   });
 });

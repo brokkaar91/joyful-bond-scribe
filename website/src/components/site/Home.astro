@@ -12,6 +12,7 @@ import WaitlistForm from './WaitlistForm.astro';
 import { PLAN } from '../../i18n/plan';
 import facts from '../../data/facts.json';
 import { PRICES, SITE_URL, TEXT, fill, localPath, type Lang } from '../../i18n/site';
+import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
@@ -81,7 +82,11 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     </div>
     <div class="hero__visual" aria-hidden="false">
       <div class="glow"></div>
-      <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
+      {shipped('ai') ? (
+        <Phone lang={lang} name="think" alt={t.hero.shotThink} width={250} tilt={-8} class="hero__back" eager />
+      ) : (
+        <Phone lang={lang} name="doomscroll" alt={t.doom.shotPause} width={250} tilt={-8} class="hero__back" eager />
+      )}
       <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={300} tilt={4} class="hero__front" eager />
     </div>
   </section>
@@ -122,6 +127,31 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
         <a class="btn" href="#waitlist">{t.cta}</a>
       </div>
       <Phone lang={lang} name="pause" alt={t.hero.shotPause} width={270} />
+    </div>
+  </section>
+
+  <!-- App timers: a timer per app, and the time back they add up to -->
+  <section class="wrap" id="timers" aria-labelledby="timers-title">
+    <div class="think timers">
+      <div class="stack think__text">
+        <span class="eyebrow">{t.timers.eyebrow}</span>
+        <h2 id="timers-title">{t.timers.title}</h2>
+        <p class="lead think__lead">{t.timers.lead}</p>
+        <ul class="doom__points timers__points">
+          {
+            t.timers.points.map(([title, text]) => (
+              <li>
+                <Check />
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Phone lang={lang} name="timers" alt={t.timers.shot} width={280} tilt={3} />
     </div>
   </section>
 
@@ -186,6 +216,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   </section>
 
   <!-- USP 2: Think first -->
+  {shipped('ai') && (
   <section class="wrap" id="think" aria-labelledby="think-title">
     <div class="think">
       <Phone lang={lang} name="think" alt={t.think.shot} width={290} tilt={-3} />
@@ -206,22 +237,101 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       </div>
     </div>
   </section>
+  )}
 
   <!-- USP 3 + 4: feed filter and honest numbers -->
-  <section class="wrap section duo" aria-label={`${t.feed.eyebrow}, ${t.numbers.eyebrow}`}>
-    <div class="stack duo__col">
-      <span class="eyebrow">{t.feed.eyebrow}</span>
-      <h2>{t.feed.title}</h2>
-      <p class="lead">{t.feed.lead}</p>
-      <Phone lang={lang} name="feed" alt={t.feed.shot} width={250} class="duo__phone" />
-    </div>
+  <section class="wrap section duo" aria-label={shipped('feed') ? `${t.feed.eyebrow}, ${t.numbers.eyebrow}` : t.numbers.eyebrow}>
+    {shipped('feed') && (
+      <div class="stack duo__col">
+        <span class="eyebrow">{t.feed.eyebrow}</span>
+        <h2>{t.feed.title}</h2>
+        <p class="lead">{t.feed.lead}</p>
+        <Phone lang={lang} name="feed" alt={t.feed.shot} width={250} class="duo__phone" />
+      </div>
+    )}
     <div class="stack duo__col">
       <span class="eyebrow">{t.numbers.eyebrow}</span>
       <h2>{t.numbers.title}</h2>
       <p class="lead">{t.numbers.lead}</p>
-      <Phone lang={lang} name="challenge" alt={t.numbers.shot} width={250} class="duo__phone" />
+      <Phone lang={lang} name="today" alt={t.numbers.shot} width={250} class="duo__phone" />
     </div>
   </section>
+
+  <!-- Your week as a story: ten screens, shareable -->
+  <section class="wrap" id="week" aria-labelledby="week-title">
+    <div class="doom week">
+      <div class="stack doom__text">
+        <span class="eyebrow eyebrow--violet">{t.week.eyebrow}</span>
+        <h2 id="week-title">{t.week.title}</h2>
+        <p class="lead">{t.week.lead}</p>
+        <ul class="doom__points timers__points">
+          {
+            t.week.points.map(([title, text]) => (
+              <li>
+                <Check />
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="pair doom__phones">
+        <Phone lang={lang} name="storyhour" alt={t.week.shot} width={260} tilt={-4} class="pair__a" />
+        <Phone lang={lang} name="sharecard" alt={t.week.shotCard} width={250} tilt={5} class="pair__b" card />
+      </div>
+    </div>
+  </section>
+
+  <!-- The 7-day challenge: one feature forward each day -->
+  <section class="wrap" id="challenge" aria-labelledby="challenge-title">
+    <div class="think timers">
+      <div class="stack think__text">
+        <span class="eyebrow">{t.challenge.eyebrow}</span>
+        <h2 id="challenge-title">{t.challenge.title}</h2>
+        <p class="lead think__lead">{t.challenge.lead}</p>
+        <ol class="days">
+          {
+            t.challenge.days.map(([title, text], i) => (
+              <li class:list={['day', { 'day--last': i === t.challenge.days.length - 1 }]}>
+                <span class="day__n">{fill(t.challenge.day, { n: i + 1 })}</span>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <Phone lang={lang} name="challenge" alt={t.challenge.shot} width={280} tilt={3} />
+    </div>
+  </section>
+
+  <!-- Invite friends: 3, 5 and 10 friends -->
+  {shipped('invites') && (
+  <section class="wrap section" id="friends" aria-labelledby="friends-title">
+    <div class="think">
+      <Phone lang={lang} name="invite" alt={t.friends.shot} width={280} tilt={-3} />
+      <div class="stack think__text">
+        <span class="eyebrow eyebrow--violet">{t.friends.eyebrow}</span>
+        <h2 id="friends-title">{t.friends.title}</h2>
+        <p class="lead think__lead">{t.friends.lead}</p>
+        <ul class="tiers">
+          {
+            t.friends.tiers.map(([who, what]) => (
+              <li class="card tier">
+                <span>{who}</span>
+                <strong>{what}</strong>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="tiers__note">{t.friends.privacy}</p>
+      </div>
+    </div>
+  </section>
+  )}
 
   <!-- Trust -->
   <section class="wrap" aria-label="Privacy">
@@ -437,6 +547,12 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     display: flex;
     gap: 10px;
     align-items: flex-start;
+  }
+
+  /* The tick sits on the first line of text, also when the text wraps. */
+  .doom__points li > :global(svg),
+  .trust li > :global(svg) {
+    margin-top: 3px;
   }
 
   .doom__points li > span {
@@ -694,6 +810,114 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
 
   .think__text {
     flex: 1;
+  }
+
+  .timers {
+    background: linear-gradient(160deg, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.08) 50%, rgba(255, 255, 255, 0.02));
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .timers__points {
+    grid-template-columns: 1fr;
+  }
+
+  /* Your week as a story */
+  .week {
+    border-color: rgba(168, 85, 247, 0.35);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgba(168, 85, 247, 0.18), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
+      var(--glass);
+  }
+
+  /* The 7-day challenge */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+  }
+
+  .day--last {
+    border-color: rgba(168, 85, 247, 0.5);
+    background: rgba(168, 85, 247, 0.14);
+  }
+
+  .day__n {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .day--last .day__n {
+    color: var(--violet-text);
+  }
+
+  .day strong {
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .day > span:last-child {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* Invite friends */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tier {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+  }
+
+  .tier span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .tier strong {
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .tiers__note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 560px) {
+    .tiers {
+      grid-template-columns: 1fr;
+    }
   }
 
   .eyebrow--violet {

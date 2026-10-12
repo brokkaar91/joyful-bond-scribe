@@ -77,6 +77,17 @@ Brevo moet ook weten dat je mag mailen vanaf je domein: **Senders, Domains & Ded
 Domains → Add a domain** en zet de DNS-regels die Brevo toont (in Cloudflare → DNS). Dat kan pas
 als je e-mailadres er is.
 
+## Beveiliging van de formulieren
+
+De Worker weigert al: formulieren van andere websites, verzoeken die geen POST zijn en
+te grote verzoeken. Eén ding zet je zelf aan in Cloudflare, zodat niemand het formulier
+honderden keren per minuut kan versturen (en zo bevestigingsmails naar vreemden laat sturen):
+
+1. Cloudflare → **getscreenlimit.com → Security → WAF → Rate limiting rules → Create rule**.
+2. Naam: `Wachtlijst`. Als: **URI Path** *starts with* `/api/`.
+3. Limiet: **5 verzoeken per 1 minuut**, per IP-adres. Actie: **Block** voor 1 minuut.
+4. **Deploy**. (Het gratis abonnement heeft één zo'n regel; dit is de beste plek ervoor.)
+
 ## Zien waar aanmeldingen vandaan komen (links per kanaal)
 
 Zet achter elke link die je deelt `?src=` met een naam van het kanaal. Brevo bewaart die in
@@ -111,6 +122,23 @@ Zonder `REFERRAL_SECRET` werkt alles gewoon, alleen zonder uitnodigingslinks.
 **Beloning uitdelen bij de lancering:** Brevo → Contacts → filter `REFERRALS` groter dan of
 gelijk aan 3 → exporteer. Maak in de Play Console per persoon een promotiecode voor een maand
 Premium (**Monetize → Promo codes**) en mail die.
+
+## Vrienden uitnodigen vanuit de app (3 · 5 · 10 vrienden)
+
+In de app staat **Instellingen → Vrienden uitnodigen**. 3 vrienden = een maand Premium, 5 = een
+jaar, 10 = levenslang. Een vriend telt pas na het instellen en 3 dagen gebruik. De server telt en
+zet Premium zelf aan via RevenueCat. Zo aanzetten:
+
+1. RevenueCat → **Project settings → API keys → + New secret API key**. Kies **v1**, geef hem een
+   naam (bijv. `website-invites`) en kopieer de sleutel (begint met `sk_`). Plak hem **nergens**
+   anders dan in stap 2, en nooit in een chat.
+2. Cloudflare → **Workers & Pages → joyful-bond-scribe → Settings → Variables and Secrets → Add**:
+   `REVENUECAT_SECRET` = die sleutel (kies **Encrypt / Secret**).
+3. `REFERRAL_SECRET` (hierboven) moet ook bestaan.
+4. In RevenueCat moet het entitlement `premium` heten (zoals in de app).
+
+Zonder deze twee geheimen toont de app geen uitnodigingskaart. De link is
+`getscreenlimit.com/i/<code>` en stuurt door naar Google Play.
 
 ## Het gratis 7-dagenplan
 
@@ -147,8 +175,7 @@ gemarkeerd; op de homepage staan ze als gewone tekst:
 
 | Placeholder | Waar | Wat |
 |---|---|---|
-| `[CONTACT EMAIL]` | contactpagina | algemeen adres, bijv. hallo@getscreenlimit.com |
-| `[PRIVACY EMAIL]` | privacy, contact, verwijderen | bijv. privacy@getscreenlimit.com |
+| ~~`[CONTACT EMAIL]`, `[PRIVACY EMAIL]`~~ | contact, privacy, verwijderen | ingevuld: hello@screenlimit.com (`src/config/contact.ts`) |
 | `[COMPANY NAME]` | privacy, contact | je bedrijfsnaam (eenmanszaak) |
 | `[ADDRESS]` | privacy, contact | vestigingsadres (mag een zakelijk adres zijn) |
 | `[KVK NUMBER]` | privacy, contact | KvK-nummer |

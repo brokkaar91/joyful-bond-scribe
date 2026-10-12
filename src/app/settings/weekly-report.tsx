@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Share, StyleSheet, Text } from 'react-native';
+import { router } from 'expo-router';
 
 import {
   Chip,
@@ -12,6 +13,7 @@ import {
   NewsletterCard,
   useNeedsUsageAccess,
 } from '@/components';
+import { FEATURES } from '@/config/features';
 import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
 import {
@@ -22,13 +24,14 @@ import {
   needCounts,
   saveWeeklyReport,
 } from '@/db/repositories';
-import { startOfWeek } from '@/lib/day';
+import { dayKey, startOfWeek } from '@/lib/day';
 import { pickFact } from '@/lib/facts';
 import { shareUrl } from '@/lib/feedback';
 import { buildWeeklyReport, shareableSummary, type WeeklyReport } from '@/lib/report';
 import { sumPackages, type DayUsage } from '@/lib/usage';
 import { formatWeekRange, weekKey } from '@/lib/week';
 import * as systemUsage from '@/services/usage';
+import { requirePremium } from '@/store/premium';
 import { useSettings, type Baseline } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { language, tr, trCount } from '@/i18n';
@@ -86,6 +89,7 @@ export default function WeeklyReportScreen() {
               {trCount(report.daysWithData, 'Built from {n} day of data on this phone.', 'Built from {n} days of data on this phone.')}
             </Text>
           </GlassCard>
+          <PrimaryButton label={tr('Play your week')} onPress={() => requirePremium('report') && router.push('/week-story')} />
 
           {report.sections.map((section, i) => (
             <GlassCard key={section.id} style={styles.card}>
@@ -164,18 +168,22 @@ async function buildFromDatabase(
   const thisWeek = onlyChosen(twoWeeks.slice(7), chosen);
 
   const firstDay = thisWeek[0]?.key ?? key;
+  // The same seven complete days the screen time covers, so today is left out.
+  const today = dayKey(new Date());
   const prevFirstDay = previous[0]?.key ?? key;
 
+  // Only answered pauses count, as on Insights (src/lib/insights.ts): a block
+  // screen offers no choice and a pause left without an answer says nothing.
   const pauses = await db.getFirstAsync<{ total: number; letGo: number }>(
     `SELECT COUNT(*) AS total,
             SUM(CASE WHEN outcome IN ('let-go','alternative') THEN 1 ELSE 0 END) AS letGo
-       FROM pauses WHERE day_key >= ?`,
-    [firstDay],
+       FROM pauses WHERE day_key >= ? AND day_key < ? AND outcome IS NOT NULL AND outcome != 'blocked'`,
+    [firstDay, today],
   );
   const prevPauses = await db.getFirstAsync<{ total: number; letGo: number }>(
     `SELECT COUNT(*) AS total,
             SUM(CASE WHEN outcome IN ('let-go','alternative') THEN 1 ELSE 0 END) AS letGo
-       FROM pauses WHERE day_key >= ? AND day_key < ?`,
+       FROM pauses WHERE day_key >= ? AND day_key < ? AND outcome IS NOT NULL AND outcome != 'blocked'`,
     [prevFirstDay, firstDay],
   );
 
@@ -185,8 +193,8 @@ async function buildFromDatabase(
             SUM(CASE WHEN alternative = 'thought-first' AND outcome = 'let-go' THEN 1 ELSE 0 END) AS solved
        FROM pauses p
        JOIN apps a ON a.package = p.package
-      WHERE a.category = 'ai' AND p.day_key >= ?`,
-    [firstDay],
+      WHERE a.category = 'ai' AND p.day_key >= ? AND p.day_key < ? AND p.outcome IS NOT NULL AND p.outcome != 'blocked'`,
+    [firstDay, today],
   );
 
   // "Time back" is measured against the week BEFORE ScreenLimit, for the same
@@ -215,9 +223,10 @@ async function buildFromDatabase(
       thoughtFirst: ai?.thoughtFirst ?? 0,
       solvedAlone: ai?.solved ?? 0,
     },
-    labArms: await loadLabArms(),
+    labArms: FEATURES.lab ? await loadLabArms() : [],
     age,
     firstWeekDailyAverage,
+    include: { ai: FEATURES.ai, lab: FEATURES.lab },
   });
 }
 

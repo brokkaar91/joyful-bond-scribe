@@ -10,23 +10,38 @@ import type { Lang } from '../../i18n/site';
 
 interface Props {
   lang: Lang;
-  name: 'pause' | 'think' | 'feed' | 'blocks' | 'strict' | 'challenge' | 'doomscroll' | 'doominsights';
+  name:
+    | 'pause'
+    | 'think'
+    | 'feed'
+    | 'blocks'
+    | 'strict'
+    | 'challenge'
+    | 'today'
+    | 'timers'
+    | 'doomscroll'
+    | 'doominsights'
+    | 'storyhour'
+    | 'sharecard'
+    | 'invite';
   alt: string;
   /** CSS width of the phone in px at desktop size. */
   width?: number;
   tilt?: number;
   class?: string;
   eager?: boolean;
+  /** A shared image (9:16) as people receive it: no phone frame around it. */
+  card?: boolean;
 }
 
-const { lang, name, alt, width = 280, tilt = 0, class: className, eager = false } = Astro.props;
+const { lang, name, alt, width = 280, tilt = 0, class: className, eager = false, card = false } = Astro.props;
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/screens/*/*.jpg', { eager: true });
 const shot = shots[`../../assets/screens/${lang}/${name}.jpg`] ?? shots[`../../assets/screens/en/${name}.jpg`];
 if (!shot) throw new Error(`Missing screenshot ${lang}/${name}.jpg`);
 ---
 
-<div class:list={['phone', className]} style={`--w: ${width}px; --tilt: ${tilt}deg;`}>
+<div class:list={['phone', { 'phone--card': card }, className]} style={`--w: ${width}px; --tilt: ${tilt}deg;`}>
   <Image
     src={shot.default}
     alt={alt}
@@ -51,6 +66,12 @@ if (!shot) throw new Error(`Missing screenshot ${lang}/${name}.jpg`);
       0 40px 80px rgba(0, 0, 0, 0.55),
       0 0 0 1px rgba(255, 255, 255, 0.06);
     transform: rotate(var(--tilt));
+  }
+
+  .phone--card {
+    aspect-ratio: 9 / 16;
+    border: 0;
+    border-radius: calc(min(var(--w), 72vw) * 0.06);
   }
 
   .phone :global(img) {

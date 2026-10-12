@@ -39,6 +39,8 @@ export type WeeklyReportInput = {
   age: number;
   /** Minutes a day in the user's very first week, the baseline for "time back". */
   firstWeekDailyAverage: number;
+  /** Modules this build ships without (src/config/features.ts): their sections are left out. Default: all in. */
+  include?: { ai?: boolean; lab?: boolean };
 };
 
 export type ReportSection = {
@@ -87,14 +89,14 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
         : { detail: tr('No week to compare with yet') }),
       insufficientData: thin,
     },
-    appsSection(input),
+    appsSection(input, daysWithData),
     timeOfDaySection(input),
     pausesSection(input),
-    timeBackSection(input, average),
+    timeBackSection(input, average, daysWithData),
     needsSection(input),
-    aiSection(input),
+    ...(input.include?.ai === false ? [] : [aiSection(input)]),
     budgetSection(input),
-    labSection(input),
+    ...(input.include?.lab === false ? [] : [labSection(input)]),
   ];
 
   return {
@@ -115,7 +117,7 @@ function headlineFor(average: number, prevAverage: number, thin: boolean): strin
   return tr('A steady week.');
 }
 
-function appsSection(input: WeeklyReportInput): ReportSection {
+function appsSection(input: WeeklyReportInput, daysWithData: number): ReportSection {
   const entries = Object.entries(input.perPackage).sort((a, b) => b[1] - a[1]);
   const top = entries[0];
   if (!top) {
@@ -125,7 +127,7 @@ function appsSection(input: WeeklyReportInput): ReportSection {
   return {
     id: 'apps',
     title: tr('Your apps'),
-    headline: tr('{app} · {minutes} min/day', { app: input.labels?.[top[0]] ?? top[0], minutes: Math.round(top[1] / 7) }),
+    headline: tr('{app} · {minutes} min/day', { app: input.labels?.[top[0]] ?? top[0], minutes: Math.round(top[1] / Math.max(1, daysWithData)) }),
     ...(prev > 0 ? { detail: tr('{change} vs last week', { change: formatDelta(top[1], prev) }) } : {}),
   };
 }
@@ -166,7 +168,7 @@ function pausesSection(input: WeeklyReportInput): ReportSection {
   };
 }
 
-function timeBackSection(input: WeeklyReportInput, average: number): ReportSection {
+function timeBackSection(input: WeeklyReportInput, average: number, daysWithData: number): ReportSection {
   if (input.firstWeekDailyAverage === 0) {
     return {
       id: 'time-back',
@@ -180,7 +182,8 @@ function timeBackSection(input: WeeklyReportInput, average: number): ReportSecti
   return {
     id: 'time-back',
     title: tr('Time back'),
-    headline: tr('{minutes} min this week', { minutes: savedPerDay * 7 }),
+    // Only the measured days: a day without data won nothing back.
+    headline: tr('{minutes} min this week', { minutes: savedPerDay * daysWithData }),
     detail:
       savedPerDay > 0
         ? tr('About {years} years by age 80, if this pace holds', { years: formatDecimal(years) })
@@ -228,16 +231,16 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
   if (input.budgetMin <= 0) {
     return {
       id: 'budget',
-      title: tr('Budget days kept'),
+      title: tr('Days within your app timers'),
       insufficientData: true,
-      detail: tr('No budget set yet'),
+      detail: tr('No app timers set yet'),
     };
   }
   const withData = measured(input.dailyMinutes, input.phoneUsed);
   const kept = withData.filter((m) => m <= input.budgetMin).length;
   return {
     id: 'budget',
-    title: tr('Budget days kept'),
+    title: tr('Days within your app timers'),
     headline: trCount(withData.length, '{kept} of {n} day under', '{kept} of {n} days under', { kept }),
     detail: tr('One day over does not undo a week'),
   };
@@ -281,8 +284,9 @@ function suggestionFor(input: WeeklyReportInput): string {
   }
   if (input.budgetMin > 0) {
     const over = input.dailyMinutes.filter((m) => m > input.budgetMin).length;
-    if (over >= 3) return tr('Your budget may be a little tight. Try half an hour more and keep it.');
+    if (over >= 3) return tr('Your app timers may be a little tight. Try half an hour more and keep it.');
   }
+  if (input.include?.lab === false) return tr('Keep going. Every week shows a little more of what works for you.');
   return tr('Keep going. One more week gives the lab enough to pick your best pause.');
 }
 

@@ -1,4 +1,4 @@
-import { FEED_BLOCK_REPEAT_MS, filteredPackages, shouldBlockFeed } from '../feedFilter';
+import { FEED_BLOCK_REPEAT_MS, FEED_END_WINDOW_MS, feedEndedAfterGrace, filteredPackages, shouldBlockFeed, skipWeek } from '../feedFilter';
 
 const IG = 'com.instagram.android';
 const NOW = 1_800_000_000_000;
@@ -56,5 +56,26 @@ describe('shouldBlockFeed', () => {
 
   it('never stacks on top of another pause', () => {
     expect(shouldBlockFeed(params({ busy: true }))).toBe(false);
+  });
+});
+
+describe('the end of the feed (FF3)', () => {
+  const end = 1_000_000;
+
+  it('shows once the 10 minutes ran out, shortly after', () => {
+    expect(feedEndedAfterGrace(end, end)).toBe(true);
+    expect(feedEndedAfterGrace(end, end + 5 * 60_000)).toBe(true);
+  });
+
+  it('not while the window runs, not hours later, not without a window', () => {
+    expect(feedEndedAfterGrace(end, end - 1)).toBe(false);
+    expect(feedEndedAfterGrace(end, end + FEED_END_WINDOW_MS)).toBe(false);
+    expect(feedEndedAfterGrace(null, end)).toBe(false);
+  });
+});
+
+describe('skipWeek (FF2)', () => {
+  it('fills the days without skips with 0, oldest first', () => {
+    expect(skipWeek({ '2026-09-27': 3, '2026-09-29': 7 }, ['2026-09-27', '2026-09-28', '2026-09-29'])).toEqual([3, 0, 7]);
   });
 });

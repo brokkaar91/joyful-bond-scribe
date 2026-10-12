@@ -7,6 +7,7 @@ import { FEATURES, MODULE_META, MODULE_ORDER, type ModuleKey } from '@/config/fe
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { moduleAllowed, type PremiumFeature } from '@/lib/premium';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { refuseStrictModuleOff } from '@/services/strictGuard';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -42,7 +43,7 @@ export default function Modules() {
   const visible = MODULE_ORDER.filter((key) => FEATURES[key]);
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="modules"
       backLabel={tr('Settings')}
       title={tr('What ScreenLimit does for you')}
       subtitle={tr('Switch any part on or off. ScreenLimit only does what you want.')}
@@ -74,7 +75,12 @@ export default function Modules() {
               onChange={(v) => {
                 const feature = MODULE_FEATURE[key];
                 if (v && feature && !requirePremium(feature)) return;
-                void settings.setModule(key, v).then(() => syncNativeWatchLists());
+                void (async () => {
+                  // Switching Blocks or Strict off must not end a strict block early.
+                  if (!v && (await refuseStrictModuleOff(key))) return;
+                  await settings.setModule(key, v);
+                  await syncNativeWatchLists();
+                })();
               }}
               label={MODULE_META[key].title}
             />
@@ -85,7 +91,7 @@ export default function Modules() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('How firm should ScreenLimit be?')}</Text>
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Scroll control')}</Text>
+        {FEATURES.ai ? <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Scroll control')}</Text> : null}
         <Segmented
           options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
             value: f,
@@ -95,18 +101,22 @@ export default function Modules() {
           onChange={(v) => void settings.setFirmness('scroll', v)}
         />
 
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('AI control')}</Text>
-        <Segmented
-          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
-            value: f,
-            label: FIRMNESS_META[f].label,
-          }))}
-          value={settings.firmness.ai}
-          onChange={(v) => void settings.setFirmness('ai', v)}
-        />
+        {FEATURES.ai ? (
+          <>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Think first')}</Text>
+            <Segmented
+              options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
+                value: f,
+                label: FIRMNESS_META[f].label,
+              }))}
+              value={settings.firmness.ai}
+              onChange={(v) => void settings.setFirmness('ai', v)}
+            />
+          </>
+        ) : null}
 
         <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open')}
+          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open')}
         </Text>
       </GlassCard>
     </SettingsScreen>

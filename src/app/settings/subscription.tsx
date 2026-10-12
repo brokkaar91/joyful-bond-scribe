@@ -31,7 +31,7 @@ export default function Subscription() {
       : !entitlement.active || !entitled
         ? {
             title: tr('Free'),
-            text: tr('Pauses, Think first, the daily limit, {apps} apps and {blocks} block. Free for good.', {
+            text: tr('Pauses, app timers, {apps} apps and {blocks} block. Free for good.', {
               apps: FREE_LIMITS.scrollApps,
               blocks: FREE_LIMITS.schedules,
             }),
@@ -70,7 +70,7 @@ export default function Subscription() {
   const subscribed = entitlement.active && entitlement.kind !== 'lifetime' && !PREMIUM_PREVIEW;
 
   return (
-    <SettingsScreen backLabel={tr('Settings')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
+    <SettingsScreen help="premium" backLabel={tr('Settings')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
       <GlassCard style={[styles.card, entitled ? { borderColor: c.accentBorder } : null]}>
         <Text style={[t.label, { color: entitled ? c.accent : c.textSecondary }]}>{tr('Your plan')}</Text>
         <Text style={[t.title, { color: c.textPrimary }]}>{status.title}</Text>
@@ -83,6 +83,7 @@ export default function Subscription() {
       {subscribed ? (
         <GlassButton label={tr('Manage or cancel in Google Play')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
       ) : null}
+      <GlassButton label={tr('What ScreenLimit brings you')} onPress={() => router.push('/value')} />
       <GlassButton label={challenge ? tr('Your 7-day challenge') : tr('Start a 7-day challenge')} onPress={() => router.push('/challenge')} />
       <TextButton label={tr('Restore purchases')} onPress={() => void onRestore()} />
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}

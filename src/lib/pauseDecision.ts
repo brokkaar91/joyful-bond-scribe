@@ -14,7 +14,7 @@ export type PauseInput = {
   modules: { scroll: boolean; ai: boolean; budget: boolean; hard: boolean; deep: boolean };
   firmness: { scroll: Firmness; ai: Firmness };
   budget: BudgetState;
-  /** Opens of this app so far today, including this one. */
+  /** Pauses of this app earlier today, not counting this one; the pause grows with them. */
   openCountToday: number;
   /** When the grace window for this app ends, if one is running. */
   graceUntil?: Date | null;
@@ -22,7 +22,7 @@ export type PauseInput = {
   hardBlocked?: boolean;
   /** A Deep Pause session is running and covers this app (SPEC.md §6 F3). */
   deepPauseActive?: boolean;
-  /** When today's emergency unlock for this app runs out, if one is running. */
+  /** When an early open of a strict block (after its wait) runs out, if one is running. */
   unlockedUntil?: Date | null;
   now: Date;
 };
@@ -46,7 +46,7 @@ export function decidePause(input: PauseInput): PauseDecision {
   if (category === 'other') return { kind: 'none', reason: 'other-app' };
   if (!selected) return { kind: 'none', reason: 'not-selected' };
 
-  // An emergency unlock is the escape from a hard block (CLAUDE.md rule 5): for
+  // Opening early after the wait is the way out of a hard block (CLAUDE.md rule 5): for
   // its duration the app opens without a block or a pause.
   if (input.unlockedUntil && input.unlockedUntil.getTime() > now.getTime()) {
     return { kind: 'none', reason: 'grace' };
@@ -97,4 +97,12 @@ export const PAUSE_SETTLE_MS = 2000;
  */
 export function isPauseAbandoned(shownAt: number | null, eventAt: number): boolean {
   return shownAt !== null && eventAt - shownAt > PAUSE_SETTLE_MS;
+}
+
+/** The longest hold on "open anyway" (Geoff, 2026-09-29: 9 s was too long). */
+export const MAX_HOLD_SECONDS = 5;
+
+/** Seconds to hold "open anyway": 3, then one more per extra loop, at most 5. */
+export function holdSeconds(loops: number): number {
+  return Math.min(MAX_HOLD_SECONDS, 2 + Math.max(1, loops));
 }

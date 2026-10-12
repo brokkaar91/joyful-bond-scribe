@@ -1,11 +1,16 @@
 import {
   CHALLENGE_DAYS,
+  CHALLENGE_UNLOCKS,
+  challengeUnlocks,
   TRIAL_REMINDER_MS,
   challengeDay,
   challengeMoments,
   challengeResult,
+  diamondState,
   isChallengeOver,
+  shownDay,
   startChallenge,
+  unlockForDay,
 } from '../challenge';
 
 // Wednesday 23 September 2026, 21:30 — onboarding finished in the evening.
@@ -49,6 +54,14 @@ describe('challengeDay', () => {
     expect(challengeDay(c, new Date(2026, 9, 20))).toBe(7);
   });
 
+  it('reaches day 7 across the spring daylight-saving change (a 23-hour day)', () => {
+    const march = startChallenge({ now: new Date(2026, 2, 26, 21, 30), packages: ['insta'], baselineDaily: 100 });
+    expect(challengeDay(march, new Date(2026, 3, 2, 0, 30))).toBe(7);
+    expect(isChallengeOver(march, new Date(2026, 3, 2, 0, 30))).toBe(true);
+    // The week ends at the same wall-clock time it started.
+    expect(new Date(march.endsAt).getHours()).toBe(21);
+  });
+
   it('is over on day 7 or when the trial ends', () => {
     const c = base();
     expect(isChallengeOver(c, new Date(2026, 8, 29, 23))).toBe(false);
@@ -75,6 +88,12 @@ describe('challengeResult', () => {
     const r = challengeResult(base(), [day('2026-09-24', 300)]);
     expect(r.minutesBack).toBe(0);
     expect(r.daysUnder).toBe(0);
+  });
+
+  it('does not count a day without any phone use as time won back', () => {
+    const r = challengeResult(base(), [day('2026-09-24', 0), day('2026-09-25', 60)]);
+    expect(r.daysMeasured).toBe(1);
+    expect(r.minutesBack).toBe(40);
   });
 
   it('stops counting after day 7 and says nothing without data', () => {
@@ -106,5 +125,47 @@ describe('challengeMoments', () => {
     expect(challengeMoments(c, START, '€39.99').some((m) => m.id === 'reminder')).toBe(false);
     const later = challengeMoments(c, new Date(2026, 8, 27), '€39.99');
     expect(later.map((m) => m.id)).toEqual(['result']);
+  });
+});
+
+describe('diamondState (PD3)', () => {
+  it('invites to try on the free version', () => {
+    expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
+  });
+
+  it('shows the day while the challenge runs, from day 1', () => {
+    expect(diamondState(true, base(), START)).toEqual({ kind: 'challenge', day: 1 });
+    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'challenge', day: 4 });
+  });
+
+  it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {
+    const after = new Date(START.getTime() + (CHALLENGE_DAYS + 1) * DAY);
+    expect(diamondState(true, base(), after)).toEqual({ kind: 'premium' });
+    expect(diamondState(false, base(), after)).toEqual({ kind: 'try' });
+  });
+});
+
+describe('seven unlocks', () => {
+  const start = new Date(2026, 9, 3, 20, 0);
+  const c = startChallenge({ now: start, packages: ['a'], baselineDaily: 60 });
+
+  it('counts the start day as day 1', () => {
+    expect(shownDay(c, start)).toBe(1);
+    expect(shownDay(c, new Date(2026, 9, 4, 9, 0))).toBe(2);
+    expect(shownDay(c, new Date(2026, 9, 9, 9, 0))).toBe(7);
+  });
+
+  it('puts one feature forward a day, and the report on day 7', () => {
+    expect(unlockForDay(1)).toBe('strict');
+    expect(unlockForDay(3)).toBe(CHALLENGE_UNLOCKS[2]);
+    expect(unlockForDay(6)).toBe('focus');
+    expect(unlockForDay(7)).toBe('report');
+    expect(unlockForDay(0)).toBe('strict');
+    expect(new Set(CHALLENGE_UNLOCKS).size).toBe(6);
+  });
+
+  it('never puts forward a module the build ships without', () => {
+    expect(challengeUnlocks({ feed: true, websites: true })).toEqual(['strict', 'feed', 'websites', 'apps', 'schedules', 'focus']);
+    expect(challengeUnlocks({ feed: false, websites: false })).toEqual(['strict', 'doomscroll', 'timeBack', 'apps', 'schedules', 'focus']);
   });
 });

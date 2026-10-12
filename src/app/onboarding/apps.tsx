@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, GlassCard, OnboardingStep, SelectPill, TextButton } from '@/components';
+import { AppPicker, OnboardingStep } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { upsertApp } from '@/db/repositories';
-import { budgetOptions, suggestedBudget } from '@/lib/budget';
-import { formatBudgetLabel, formatMinutes } from '@/lib/format';
+import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
@@ -14,37 +13,32 @@ import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { FREE_LIMITS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
-import { radius, space, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
+import { STEP } from '@/lib/onboardingSteps';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & { dailyMinutes: number; selected: boolean };
 
-/** Shown at first; the rest of the phone's apps are one tap away. */
-const TOP = 8;
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
- * O2 — Apps & budget. AI apps are not in this list: they get Think first, on
- * the next step.
+ * O2 — Apps. AI apps are not in this list while Think first gives them a
+ * step of their own (src/data/apps.ts categoryFor).
  *
  * The list comes from the launcher-intent <queries> block, with real icons and
  * the phone's own 7-day average. Top scrollers and AI apps are preselected, and
- * the budget suggestion is about 20 % below what they use now.
+ * each chosen app gets a timer on the next step (GM1).
  */
 export default function Apps() {
   const { c, t } = useTheme();
   const entitled = usePremium((st) => st.entitled);
-  const setBudgetMin = useSettings((s) => s.setBudgetMin);
   const existingBaseline = useSettings((s) => s.baseline);
   const setBaseline = useSettings((s) => s.setBaseline);
-  const saveBudget = useUsage((s) => s.saveBudget);
   const refresh = useUsage((s) => s.refresh);
 
   const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [budget, setBudget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [measured, setMeasured] = useState<Baseline | null>(null);
-  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -64,7 +58,7 @@ export default function Apps() {
       });
 
       const measuredAny = Object.keys(perApp).length > 0;
-      // Every app on the phone that can pull someone in: not AI (next step),
+      // Every app on the phone that can pull someone in: not AI (its own step, when on),
       // not ScreenLimit, not the phone's own dialer, messages or maps.
       const rows: Candidate[] = installed
         .filter((a) => categoryFor(a.packageName) !== 'ai')
@@ -74,7 +68,10 @@ export default function Apps() {
           const known = app.packageName in SCROLL_PACKAGES;
           // With usage data: the known scrollers they really use, and any app
           // that takes an hour a day. Without it: the known scrollers.
-          const selected = measuredAny ? (known && dailyMinutes > 0) || dailyMinutes >= 60 : known;
+          // Chat and e-mail are never ticked for you (Geoff, 2026-10-09: "WhatsApp wil ik
+          // helemaal niet op beperken, Gmail ook niet"); they stay one tap away.
+          const pulls = PULL_GROUPS.includes(groupFor(app.packageName, app.category));
+          const selected = measuredAny ? (known && dailyMinutes > 0) || (dailyMinutes >= 60 && pulls) : known;
           return { ...app, dailyMinutes, selected };
         })
         .sort(
@@ -104,13 +101,6 @@ export default function Apps() {
     })();
   }, []);
 
-  const totalSelected = candidates
-    .filter((a) => a.selected)
-    .reduce((sum, a) => sum + a.dailyMinutes, 0);
-  const suggestion = suggestedBudget(totalSelected);
-  const options = budgetOptions(totalSelected);
-  const chosen = budget ?? suggestion;
-
   function toggle(packageName: string) {
     setCandidates((prev) =>
       prev.map((a) => (a.packageName === packageName ? { ...a, selected: !a.selected } : a)),
@@ -118,7 +108,10 @@ export default function Apps() {
   }
 
   async function save() {
-    for (const a of candidates) {
+    // Only what the user chose, plus the known scrollers they left off: every
+    // other app on the phone stays under "More apps on your phone" in Settings
+    // rather than filling the list with the calculator and the camera.
+    for (const a of candidates.filter((c) => c.selected || c.packageName in SCROLL_PACKAGES)) {
       await upsertApp({
         package: a.packageName,
         label: a.label,
@@ -132,102 +125,41 @@ export default function Apps() {
     if (measured && (!existingBaseline || existingBaseline.daysMeasured === 0)) {
       await setBaseline(measured);
     }
-    await setBudgetMin(chosen);
-    await saveBudget(chosen);
     await refresh();
-    router.push('/onboarding/ai');
+    router.push('/onboarding/timers');
   }
 
-  const maxMinutes = Math.max(1, ...candidates.map((a) => a.dailyMinutes));
-  // The top of the list, plus anything already chosen; the rest behind "Show all".
-  const visible = showAll ? candidates : candidates.filter((a, i) => i < TOP || a.selected);
-  const hidden = candidates.length - visible.length;
 
   return (
     <OnboardingStep
-      step={2}
-      title={tr('What pulls you in?')}
+      step={STEP.apps}
+      title={tr('We picked the ones that pull hardest')}
       subtitle={
         loading
           ? tr('Reading your own screen-time data…')
           : measured && measured.daysMeasured > 0
             ? trCount(
                 measured.daysMeasured,
-                'Your daily average per app over the last full day, measured by your phone. Pick what to block.',
-                'Your daily average per app over the last {n} full days, measured by your phone. Pick what to block.',
+                'From your own last day. Tap to change.',
+                'From your own last {n} days. Tap to change.',
               )
-            : tr('No screen-time history yet. Grant usage access, or pick your apps and measure first.')
+            : tr('Pick the apps that pull you in. ScreenLimit measures from today.')
       }
       onContinue={() => void save()}
       ctaDisabled={loading}
     >
-      {visible.map((a) => (
-        <Pressable
-          key={a.packageName}
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: a.selected }}
-          accessibilityLabel={tr('{label}, {dailyMinutes} a day', { label: a.label, dailyMinutes: formatMinutes(a.dailyMinutes) })}
-          onPress={() => toggle(a.packageName)}
-        >
-          <GlassCard
-            style={[
-              styles.app,
-              { borderColor: a.selected ? c.accent : c.glassBorder },
-            ]}
-          >
-            <View style={styles.appRow}>
-              <AppIcon packageName={a.packageName} label={a.label} size={40} />
-              <View style={styles.appText}>
-                <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{a.label}</Text>
-                <View style={[styles.bar, { backgroundColor: c.track }]}>
-                  <View
-                    style={[
-                      styles.barFill,
-                      {
-                        backgroundColor: c.gradientFrom,
-                        width: `${Math.round((a.dailyMinutes / maxMinutes) * 100)}%`,
-                      },
-                    ]}
-                  />
-                </View>
-              </View>
-              <Text style={[t.caption, { color: c.textSecondary }]}>
-                {a.dailyMinutes > 0 ? formatMinutes(a.dailyMinutes) : '—'}
-              </Text>
-            </View>
-          </GlassCard>
-        </Pressable>
-      ))}
+      <AppPicker
+        apps={candidates}
+        selected={new Set(candidates.filter((x) => x.selected).map((x) => x.packageName))}
+        onToggle={(app) => toggle(app.packageName)}
+        onToggleGroup={(apps, on) => {
+          const keys = new Set(apps.map((x) => x.packageName));
+          setCandidates((prev) => prev.map((x) => (keys.has(x.packageName) ? { ...x, selected: on } : x)));
+        }}
+        minutes={Object.fromEntries(candidates.map((x) => [x.packageName, x.dailyMinutes]))}
+        minutesSuffix={tr('a day')}
+      />
 
-      {hidden > 0 ? (
-        <TextButton label={trCount(hidden, 'Show {n} more app', 'Show {n} more apps')} onPress={() => setShowAll(true)} />
-      ) : null}
-
-      <GlassCard style={styles.budget}>
-        <Text style={[t.label, { color: c.textMuted }]}>
-          {tr('Daily budget · currently {totalSelected}', { totalSelected: formatMinutes(totalSelected) })}
-        </Text>
-        <View style={styles.pills}>
-          {options.map((m) => (
-            <SelectPill
-              key={m}
-              label={formatBudgetLabel(m)}
-              {...(m === suggestion ? { tag: tr('suggested') } : {})}
-              selected={chosen === m}
-              onPress={() => setBudget(m)}
-            />
-          ))}
-          <SelectPill
-            label={tr('Measure first')}
-            tag={tr('1 week')}
-            selected={chosen === 0}
-            onPress={() => setBudget(0)}
-          />
-        </View>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('Suggested: about 20% less than now. Change it anytime.')}
-        </Text>
-      </GlassCard>
       {!entitled && candidates.filter((x) => x.selected).length > FREE_LIMITS.scrollApps ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('The free version pauses your {apps} most-used apps. The 7-day challenge, next, lets you try all of them.', { apps: FREE_LIMITS.scrollApps })}
@@ -236,13 +168,3 @@ export default function Apps() {
     </OnboardingStep>
   );
 }
-
-const styles = StyleSheet.create({
-  app: { paddingVertical: space.md, paddingHorizontal: space.base, borderRadius: radius.lg },
-  appRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  appText: { flex: 1, gap: space.sm },
-  bar: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  barFill: { height: 6, borderRadius: 3 },
-  budget: { gap: space.md },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-});

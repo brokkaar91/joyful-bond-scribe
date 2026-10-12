@@ -1,10 +1,12 @@
-import { dayKey, startOfDay } from '@/lib/day';
+import { strictBudget } from '@/lib/budget';
+import { addDays, dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
 import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
-import type { HardBlockFirmness, HardBlockRule, HardBlockTrigger } from '@/lib/hardBlock';
+import type { HardBlockFirmness, HardBlockRule, HardBlockRuleVersion, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
+import { withThinkFirst } from '@/data/apps';
 import { getDb } from './index';
 import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
 
@@ -21,6 +23,10 @@ export async function upsertApp(app: AppRow): Promise<void> {
   );
 }
 
+/**
+ * Every read of an app goes through withThinkFirst: an app saved as an AI app
+ * while Think first shipped is paused like any other app while it does not.
+ */
 export async function listApps(): Promise<AppRow[]> {
   const rows = await getDb().getAllAsync<{
     package: string;
@@ -28,7 +34,7 @@ export async function listApps(): Promise<AppRow[]> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps ORDER BY label');
-  return rows.map((r) => ({ ...r, selected: r.selected === 1 }));
+  return rows.map((r) => ({ ...r, category: withThinkFirst(r.category), selected: r.selected === 1 }));
 }
 
 export async function selectedApps(): Promise<AppRow[]> {
@@ -42,7 +48,7 @@ export async function getApp(packageName: string): Promise<AppRow | null> {
     category: AppCategory;
     selected: number;
   }>('SELECT * FROM apps WHERE package = ?', [packageName]);
-  return r ? { ...r, selected: r.selected === 1 } : null;
+  return r ? { ...r, category: withThinkFirst(r.category), selected: r.selected === 1 } : null;
 }
 
 /* ---------------------------------------------------------- usage events */
@@ -115,9 +121,14 @@ export async function updatePauseOutcome(
 }
 
 /** How many times this app has been opened today — Strict asks every 3rd. */
+/**
+ * Pauses of this app today that the user answered. One left without a choice
+ * (home button, another app) is not an open: counting it made the next pause
+ * jump two steps at once, 8 s straight to 24 s (Geoff, 2026-09-28).
+ */
 export async function openCountToday(packageName: string, now = new Date()): Promise<number> {
   const r = await getDb().getFirstAsync<{ n: number }>(
-    'SELECT COUNT(*) AS n FROM pauses WHERE package = ? AND day_key = ?',
+    'SELECT COUNT(*) AS n FROM pauses WHERE package = ? AND day_key = ? AND outcome IS NOT NULL',
     [packageName, dayKey(now)],
   );
   return r?.n ?? 0;
@@ -134,6 +145,30 @@ export async function pauseStatsForDay(now = new Date()): Promise<PauseStats> {
     [dayKey(now)],
   );
   return { total: r?.total ?? 0, letGo: r?.letGo ?? 0, alternatives: r?.alt ?? 0 };
+}
+
+/**
+ * Today's answered pauses per app, and how many of them the user let go, for
+ * the dots on Today; plus how often the user thought first before an AI app.
+ */
+export async function pausesByPackageToday(
+  now = new Date(),
+): Promise<{ perPackage: Record<string, { pauses: number; letGo: number }>; thoughtFirst: number }> {
+  const rows = await getDb().getAllAsync<{ package: string; pauses: number; letGo: number; thought: number }>(
+    `SELECT package,
+            COUNT(*) AS pauses,
+            SUM(CASE WHEN outcome IN ('let-go', 'alternative') THEN 1 ELSE 0 END) AS letGo,
+            SUM(CASE WHEN alternative = 'thought-first' THEN 1 ELSE 0 END) AS thought
+       FROM pauses WHERE day_key = ? AND outcome IS NOT NULL GROUP BY package`,
+    [dayKey(now)],
+  );
+  const perPackage: Record<string, { pauses: number; letGo: number }> = {};
+  let thoughtFirst = 0;
+  for (const r of rows) {
+    perPackage[r.package] = { pauses: r.pauses, letGo: r.letGo ?? 0 };
+    thoughtFirst += r.thought ?? 0;
+  }
+  return { perPackage, thoughtFirst };
 }
 
 /** The need answers behind "Why you reach" (A2 §7 and the weekly report). */
@@ -170,6 +205,23 @@ export async function getBudget(date = new Date()): Promise<number> {
   return r?.budget_min ?? 0;
 }
 
+/**
+ * The budget a strict rule ("an hour over my limit") judges today by: the
+ * lower of the one today started with and today's. Raising the limit then
+ * only loosens the rule from tomorrow, like any other loosening (SPEC.md §7);
+ * lowering it tightens at once. No budget (0) never counts as the lower one.
+ */
+export async function getStrictBudget(date = new Date()): Promise<number> {
+  const [today, before] = await Promise.all([
+    getBudget(date),
+    getDb().getFirstAsync<{ budget_min: number }>(
+      'SELECT budget_min FROM budgets WHERE day_key < ? ORDER BY day_key DESC LIMIT 1',
+      [dayKey(date)],
+    ),
+  ]);
+  return strictBudget(before?.budget_min ?? 0, today);
+}
+
 /* ------------------------------------------------------------ facts seen */
 
 export async function markFactSeen(factId: string, at = new Date()): Promise<void> {
@@ -180,7 +232,7 @@ export async function markFactSeen(factId: string, at = new Date()): Promise<voi
 }
 
 export async function listFactsSeen(sinceDays = 14): Promise<{ id: string; seenAt: number }[]> {
-  const since = startOfDay(new Date()).getTime() - sinceDays * 24 * 60 * 60 * 1000;
+  const since = startOfDay(addDays(new Date(), -sinceDays)).getTime();
   const rows = await getDb().getAllAsync<{ fact_id: string; seen_at: number }>(
     'SELECT fact_id, seen_at FROM facts_seen WHERE seen_at >= ?',
     [since],
@@ -229,6 +281,7 @@ export async function listHardBlockRules(): Promise<HardBlockRule[]> {
     effective_from: number;
     from_hour: number | null;
     to_hour: number | null;
+    previous: string | null;
   }>('SELECT * FROM hard_block_rules');
   return rows.map((r) => ({
     id: r.id,
@@ -239,17 +292,19 @@ export async function listHardBlockRules(): Promise<HardBlockRule[]> {
     effectiveFrom: r.effective_from,
     ...(r.from_hour !== null ? { fromHour: r.from_hour } : {}),
     ...(r.to_hour !== null ? { toHour: r.to_hour } : {}),
+    previous: parseRuleVersions(r.previous),
   }));
 }
 
 export async function saveHardBlockRule(rule: HardBlockRule): Promise<void> {
   await getDb().runAsync(
-    `INSERT INTO hard_block_rules (id, trigger_type, packages, firmness, enabled, effective_from, from_hour, to_hour)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO hard_block_rules (id, trigger_type, packages, firmness, enabled, effective_from, from_hour, to_hour, previous)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET trigger_type = excluded.trigger_type,
        packages = excluded.packages, firmness = excluded.firmness,
        enabled = excluded.enabled, effective_from = excluded.effective_from,
-       from_hour = excluded.from_hour, to_hour = excluded.to_hour`,
+       from_hour = excluded.from_hour, to_hour = excluded.to_hour,
+       previous = excluded.previous`,
     [
       rule.id,
       rule.trigger,
@@ -259,6 +314,7 @@ export async function saveHardBlockRule(rule: HardBlockRule): Promise<void> {
       rule.effectiveFrom,
       rule.fromHour ?? null,
       rule.toHour ?? null,
+      JSON.stringify(rule.previous ?? []),
     ],
   );
 }
@@ -301,6 +357,34 @@ export async function nudgeSentToday(trigger: string, now = new Date()): Promise
     [dayKey(now), trigger],
   );
   return (r?.n ?? 0) > 0;
+}
+
+/* ----------------------------------------------------------- feed skips */
+
+/** The Feed filter kept a feed away (FF2). Returns the row, to undo it. */
+export async function recordFeedSkip(packageName: string, view: string, now = new Date()): Promise<number> {
+  const r = await getDb().runAsync('INSERT INTO feed_skips (day_key, at, package, view) VALUES (?, ?, ?, ?)', [
+    dayKey(now),
+    now.getTime(),
+    packageName,
+    view,
+  ]);
+  return Number(r.lastInsertRowId);
+}
+
+/** "Show it for 10 minutes": that one was not a skip after all. */
+export async function undoFeedSkip(id: number): Promise<void> {
+  await getDb().runAsync('DELETE FROM feed_skips WHERE id = ?', [id]);
+}
+
+/** Skips per day for one app, over the 7 days up to and including `now`. */
+export async function feedSkipsLastWeek(packageName: string, now = new Date()): Promise<Record<string, number>> {
+  const from = dayKey(addDays(startOfDay(now), -6));
+  const rows = await getDb().getAllAsync<{ day_key: string; n: number }>(
+    'SELECT day_key, COUNT(*) AS n FROM feed_skips WHERE package = ? AND day_key >= ? GROUP BY day_key',
+    [packageName, from],
+  );
+  return Object.fromEntries(rows.map((r) => [r.day_key, r.n]));
 }
 
 /* ------------------------------------------------------------ doomscroll */
@@ -410,6 +494,21 @@ export async function loadWeeklyReport<T>(weekStart: string): Promise<T | null> 
 }
 
 /** A stored JSON array that we would rather read as empty than crash on. */
+/** The loosened versions of a strict rule; anything unreadable counts as none. */
+function parseRuleVersions(raw: string | null): HardBlockRuleVersion[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (v): v is HardBlockRuleVersion =>
+        typeof v === 'object' && v !== null && Array.isArray((v as HardBlockRuleVersion).packages),
+    );
+  } catch {
+    return [];
+  }
+}
+
 function safeParseArray(raw: string): string[] {
   try {
     const parsed = JSON.parse(raw);
@@ -539,4 +638,15 @@ export async function setDeepPauseScheduleEnabled(id: string, enabled: boolean):
 
 export async function deleteDeepPauseSchedule(id: string): Promise<void> {
   await getDb().runAsync('DELETE FROM deep_pause_schedules WHERE id = ?', [id]);
+}
+
+/**
+ * The pauses since `since` where the app was opened anyway (straight away or
+ * for a chosen number of minutes): the pact counts these in its evening window.
+ */
+export async function openedPausesSince(since: number): Promise<{ package: string; ts: number }[]> {
+  return getDb().getAllAsync<{ package: string; ts: number }>(
+    `SELECT package, ts FROM pauses WHERE ts >= ? AND outcome IN ('opened', 'intention') ORDER BY ts`,
+    [since],
+  );
 }

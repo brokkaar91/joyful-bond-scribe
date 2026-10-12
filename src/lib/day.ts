@@ -47,6 +47,15 @@ export function sameDay(a: Date, b: Date): boolean {
   return dayKey(a) === dayKey(b);
 }
 
+/**
+ * Whole calendar days from the day `from` falls in to the day `to` falls in:
+ * 1 from 23:00 to 08:00 the next morning. Rounded, because the days that
+ * daylight saving starts and ends are 23 and 25 hours long.
+ */
+export function calendarDaysBetween(from: Date, to: Date): number {
+  return Math.round((startOfDay(to).getTime() - startOfDay(from).getTime()) / 86_400_000);
+}
+
 /** How long the local day containing `date` actually is, in milliseconds. */
 export function dayLengthMs(date: Date): number {
   return endOfDay(date).getTime() - startOfDay(date).getTime();

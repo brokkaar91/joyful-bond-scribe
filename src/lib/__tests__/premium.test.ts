@@ -8,6 +8,7 @@ import {
   activeSessions,
   appsLeft,
   canAddSchedule,
+  ownBlockCount,
   canFocusFor,
   entitlementValid,
   moduleAllowed,
@@ -113,17 +114,28 @@ describe('blocks', () => {
     expect(activeSchedules(list, true)).toBe(list);
   });
 
+  it('keeps the pact’s evening block on for free, next to the one free block', () => {
+    const list = [schedule('bed'), schedule('pact', { unbreakable: true }), schedule('work')];
+    const free = activeSchedules(list, false);
+    expect(free.map((s) => s.id).sort()).toEqual(['bed', 'pact']);
+    expect(free.every((s) => !s.unbreakable)).toBe(true);
+    expect(activeSchedules([schedule('pact', { enabled: false })], false)).toEqual([]);
+    expect(ownBlockCount(list)).toBe(2);
+    expect(canAddSchedule(ownBlockCount([schedule('pact')]), false)).toBe(true);
+  });
+
   it('ends a strict session when Premium ends, but not a normal focus', () => {
     const list = [session('focus', false), session('strict', true)];
     expect(activeSessions(list, false).map((s) => s.id)).toEqual(['focus']);
     expect(activeSessions(list, true)).toHaveLength(2);
   });
 
-  it('allows one block and a 25-minute focus for free', () => {
+  it('allows one block and a 30-minute focus for free', () => {
     expect(canAddSchedule(0, false)).toBe(true);
     expect(canAddSchedule(1, false)).toBe(false);
     expect(canAddSchedule(5, true)).toBe(true);
-    expect(canFocusFor(25, false)).toBe(true);
+    expect(canFocusFor(30, false)).toBe(true);
+    expect(canFocusFor(35, false)).toBe(false);
     expect(canFocusFor(60, false)).toBe(false);
     expect(canFocusFor(240, true)).toBe(true);
   });

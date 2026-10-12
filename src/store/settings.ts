@@ -2,8 +2,10 @@ import { create } from 'zustand';
 
 import { FEATURES, MODULE_DEFAULTS, type ModuleKey } from '@/config/features';
 import { getSetting, setSetting } from '@/db/repositories';
+import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
 import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
+import type { PauseStyle } from '@/lib/pauseScene';
 import { moduleAllowed } from '@/lib/premium';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
@@ -32,6 +34,8 @@ export type SettingsState = {
   firmness: { scroll: Firmness; ai: Firmness };
   /** 0 means "measure a week first" (O4). */
   budgetMin: number;
+  /** Minutes a day per chosen app (GM1); they add up to budgetMin. */
+  appTimers: AppTimers;
   /** What they said they want back (O1), by key. */
   reaches: string[];
   /** Age range midpoint from O4b, used by the years projection. */
@@ -39,6 +43,8 @@ export type SettingsState = {
   nudges: NudgeSettings;
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
+  /** The picture of the pause: taking turns, or one always (SP1–SP5). */
+  pauseStyle: PauseStyle;
   /** The app's language: the phone's, or one picked in Settings. */
   language: LanguageChoice;
   startedAt: number;
@@ -49,11 +55,14 @@ export type SettingsState = {
   setModule: (key: ModuleKey, value: boolean) => Promise<void>;
   setFirmness: (which: 'scroll' | 'ai', value: Firmness) => Promise<void>;
   setBudgetMin: (min: number) => Promise<void>;
+  /** Saves the app timers, and their total as the daily budget. */
+  setAppTimers: (timers: AppTimers) => Promise<void>;
   setReaches: (keys: string[]) => Promise<void>;
   setAge: (age: number) => Promise<void>;
   setNudges: (patch: Partial<NudgeSettings>) => Promise<void>;
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
+  setPauseStyle: (style: PauseStyle) => Promise<void>;
   setLanguage: (choice: LanguageChoice) => Promise<void>;
   completeOnboarding: () => Promise<void>;
   /**
@@ -69,18 +78,20 @@ export const useSettings = create<SettingsState>((set, get) => ({
   modules: { ...MODULE_DEFAULTS },
   firmness: { scroll: 'balanced', ai: 'balanced' },
   budgetMin: 0,
+  appTimers: {},
   reaches: [],
   age: 24,
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
   nightModeEnabled: true,
   hapticsEnabled: true,
+  pauseStyle: 'rotate',
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
   language: 'en',
   startedAt: Date.now(),
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language] =
+    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language, appTimers, pauseStyle] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -94,6 +105,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
         getSetting<LanguageChoice>('language', 'en'),
+        getSetting<AppTimers>('appTimers', {}),
+        getSetting<PauseStyle>('pauseStyle', 'rotate'),
       ]);
     // Before anything renders, so every screen starts in the right language.
     applyLanguage(language);
@@ -106,11 +119,13 @@ export const useSettings = create<SettingsState>((set, get) => ({
       modules: merged,
       firmness,
       budgetMin,
+      appTimers,
       reaches,
       age,
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
       nightModeEnabled: night,
       hapticsEnabled: haptics,
+      pauseStyle,
       language,
       startedAt,
       baseline,
@@ -133,6 +148,12 @@ export const useSettings = create<SettingsState>((set, get) => ({
     const firmness = { ...get().firmness, [which]: value };
     set({ firmness });
     await setSetting('firmness', firmness);
+  },
+
+  async setAppTimers(timers) {
+    const budgetMin = timersTotal(timers);
+    set({ appTimers: timers, budgetMin });
+    await Promise.all([setSetting('appTimers', timers), setSetting('budgetMin', budgetMin)]);
   },
 
   async setBudgetMin(min) {
@@ -166,6 +187,11 @@ export const useSettings = create<SettingsState>((set, get) => ({
   async setHaptics(on) {
     set({ hapticsEnabled: on });
     await setSetting('hapticsEnabled', on);
+  },
+
+  async setPauseStyle(style) {
+    set({ pauseStyle: style });
+    await setSetting('pauseStyle', style);
   },
 
   async setLanguage(choice) {

@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, FactCard, GlassCard, Icon, OnboardingStep, Segmented, Tile } from '@/components';
+import { AppIcon, FactCard, GlassCard, Icon, OnboardingStep, Segmented, SparkToBulb, Tile, useIntro } from '@/components';
 import { AI_PACKAGES } from '@/data/apps';
 import { factById } from '@/data/facts';
 import { upsertApp } from '@/db/repositories';
+import { appName } from '@/lib/appName';
 import type { Firmness } from '@/lib/firmness';
+import { STEP } from '@/lib/onboardingSteps';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -38,6 +42,27 @@ export default function AiStep() {
 
   const [level, setLevel] = useState<'off' | Firmness>('gentle');
   const [apps, setApps] = useState<string[]>(['com.openai.chatgpt']);
+  const measured = useMeasured();
+  const play = useIntro();
+  const asked = measured?.aiYesterday ?? null;
+
+  // NO11 only for people with an AI app: the AI apps on this phone are the
+  // ones chosen; with none, Think first stays on for later and the step is skipped.
+  useEffect(() => {
+    void PauseLoopNative.getInstalledApps()
+      .then(async (installed) => {
+        const mine = installed.map((a) => a.packageName).filter((pkg) => pkg in AI_PACKAGES);
+        if (mine.length > 0) {
+          setApps(mine);
+          return;
+        }
+        for (const [pkg, label] of Object.entries(AI_PACKAGES)) {
+          await upsertApp({ package: pkg, label, category: 'ai', selected: false });
+        }
+        router.replace('/onboarding/shield');
+      })
+      .catch(() => undefined);
+  }, []);
 
   const drop = factById('pnas-2025-maths-drop');
 
@@ -47,7 +72,7 @@ export default function AiStep() {
     for (const [pkg, label] of Object.entries(AI_PACKAGES)) {
       await upsertApp({ package: pkg, label, category: 'ai', selected: apps.includes(pkg) });
     }
-    router.push('/onboarding/accessibility');
+    router.push('/onboarding/shield');
   }
 
   function toggle(pkg: string) {
@@ -58,12 +83,19 @@ export default function AiStep() {
 
   return (
     <OnboardingStep
-      step={3}
-      title={tr('AI is great. Autopilot isn’t.')}
+      step={STEP.ai}
+      title={
+        asked
+          ? tr('You asked {app} {n} times yesterday', { app: appName(asked.pkg, AI_PACKAGES[asked.pkg]), n: asked.opens })
+          : tr('AI is great. Autopilot isn’t.')
+      }
       subtitle={tr('When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?')}
       onContinue={() => void save()}
       footnote={tr('You can change or switch this off anytime in Settings.')}
     >
+      <View style={styles.spark}>
+        <SparkToBulb play={play} />
+      </View>
       <View style={[styles.badge, { backgroundColor: c.violetTint }]}>
         <Icon name="bulb" size={16} color={c.link} />
         <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>{tr('Only in ScreenLimit')}</Text>
@@ -118,6 +150,7 @@ export default function AiStep() {
 }
 
 const styles = StyleSheet.create({
+  spark: { alignItems: 'center', marginVertical: -space.sm },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
   preview: { gap: space.md, borderRadius: 26 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },

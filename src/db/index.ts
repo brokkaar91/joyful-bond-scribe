@@ -27,10 +27,12 @@ async function migrate(handle: SQLite.SQLiteDatabase): Promise<void> {
       for (const statement of migration.statements) {
         await handle.execAsync(statement);
       }
+      // Record each step as it lands, so a migration that is not idempotent
+      // (ALTER TABLE ADD COLUMN) never runs twice after a crash halfway.
+      // PRAGMA does not accept a bound parameter; the value is our own constant.
+      await handle.execAsync(`PRAGMA user_version = ${migration.version}`);
     });
   }
-  // PRAGMA does not accept a bound parameter, and the value is our own constant.
-  await handle.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
 }
 
 export function getDb(): SQLite.SQLiteDatabase {

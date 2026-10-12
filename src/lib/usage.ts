@@ -1,4 +1,4 @@
-import { splitByDay } from './day';
+import { dayKey, splitByDay } from './day';
 
 /**
  * Screen time, computed from Android's own usage events.
@@ -42,6 +42,8 @@ export type DayUsage = {
   perPackage: Record<string, number>;
   /** Minutes across all packages (not ignored ones). */
   total: number;
+  /** How often each package was opened this day (see countOpens). */
+  opens?: Record<string, number>;
 };
 
 type PackageState = { open: Set<number>; since: number | null };
@@ -117,6 +119,33 @@ export function foregroundIntervals(
   return out;
 }
 
+/**
+ * Coming back to the same app this soon, with nothing else in between, is the
+ * same visit: an activity handing over to another, our own pause in front of
+ * it (our package is ignored, so it leaves a gap), or the screen off briefly.
+ */
+export const SAME_VISIT_GAP_MS = 60_000;
+
+/**
+ * When each app was opened: the start of every visit, where a visit is one or
+ * more intervals of the same app with no other app in between and gaps under
+ * SAME_VISIT_GAP_MS. Like Opal's "pickups" or Android's "times opened", but
+ * per chosen app and without counting ScreenLimit's own pause as a second open.
+ */
+export function countOpens(intervals: Interval[]): { pkg: string; at: number }[] {
+  const sorted = [...intervals].sort((a, b) => a.start - b.start);
+  const out: { pkg: string; at: number }[] = [];
+  let lastPkg: string | null = null;
+  let lastEnd = 0;
+  for (const iv of sorted) {
+    const sameVisit = iv.pkg === lastPkg && iv.start - lastEnd < SAME_VISIT_GAP_MS;
+    if (!sameVisit) out.push({ pkg: iv.pkg, at: iv.start });
+    lastEnd = sameVisit ? Math.max(lastEnd, iv.end) : iv.end;
+    lastPkg = iv.pkg;
+  }
+  return out;
+}
+
 /** Per-day, per-package minutes. Sessions crossing midnight count on both days. */
 export function dailyUsage(
   intervals: Interval[],
@@ -134,6 +163,14 @@ export function dailyUsage(
     }
   }
 
+  const opensByDay = new Map<string, Record<string, number>>();
+  for (const open of countOpens(intervals)) {
+    const key = dayKey(new Date(open.at));
+    const day = opensByDay.get(key) ?? {};
+    day[open.pkg] = (day[open.pkg] ?? 0) + 1;
+    opensByDay.set(key, day);
+  }
+
   return days.map((d) => {
     const day = ms.get(d.key) ?? new Map<string, number>();
     const perPackage: Record<string, number> = {};
@@ -144,7 +181,7 @@ export function dailyUsage(
     }
     // The total is rounded once, from milliseconds, so it never drifts from
     // the sum of many individually rounded apps.
-    return { key: d.key, perPackage, total: Math.round(totalMs / 60_000) };
+    return { key: d.key, perPackage, total: Math.round(totalMs / 60_000), opens: opensByDay.get(d.key) ?? {} };
   });
 }
 

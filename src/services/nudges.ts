@@ -58,29 +58,36 @@ export function startNudgeSession(packageName: string, label: string, now = Date
     // The budget nudge, once a day, on opening.
     const usage = useUsage.getState();
     if (settings.isModuleOn('budget') && usage.budgetMin > 0) {
+      // An app with its own timer (GM1) is measured against that timer, once a
+      // day per app; otherwise the chosen apps together against the budget.
+      const timer = settings.appTimers[packageName] ?? 0;
+      const today = await systemUsage.today(at);
       const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-      const usedMin = sumPackages(await systemUsage.today(at), chosen);
+      const usedMin = timer > 0 ? (today.perPackage[packageName] ?? 0) : sumPackages(today, chosen);
+      const limitMin = timer > 0 ? timer : usage.budgetMin;
+      const key = timer > 0 ? `budget80:${packageName}` : 'budget80';
       const sent = await nudgesToday(at);
       const send = shouldBudgetNudge({
         now: at,
         usedMin,
-        budgetMin: usage.budgetMin,
+        budgetMin: limitMin,
         sentToday: sent.count,
         lastSentAt: sent.lastSentAt,
-        budgetNudgeSentToday: await nudgeSentToday('budget80', at),
+        budgetNudgeSentToday: await nudgeSentToday(key, at),
         settings: settings.nudges,
       });
       if (send) {
+        const title =
+          timer > 0
+            ? tr('{used} of your {budget} on {app} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin), app: label })
+            : tr('{used} of your {budget} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin) });
         const id = await scheduleNudge({
-          title: tr('{used} of your {budget} today.', {
-            used: formatDuration(usedMin),
-            budget: formatDuration(usage.budgetMin),
-          }),
+          title,
           body: tr('Still what you came for? Fine if it is.'),
           inSeconds: null,
           data: { nudge: 'budget80', app: label, package: packageName },
         });
-        if (id) await recordNudge('budget80', at);
+        if (id) await recordNudge(key, at);
       }
     }
 

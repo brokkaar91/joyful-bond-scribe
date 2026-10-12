@@ -11,7 +11,7 @@ const config: ExpoConfig = {
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
   scheme: 'screenlimit',
-  version: '0.1.0',
+  version: '1.0.0',
   orientation: 'portrait',
   platforms: ['android'],
   // The app is dark (Aurora) everywhere, so the system UI matches it.
@@ -26,6 +26,9 @@ const config: ExpoConfig = {
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
     package: 'com.getscreenlimit.app',
+    // Usage data never leaves the phone (CLAUDE.md rule 1), so Android's
+    // automatic backup to Google Drive is off too.
+    allowBackup: false,
     // EAS keeps the real versionCode (eas.json: appVersionSource "remote") and
     // raises it on every production build; this is only the starting value.
     versionCode: 1,

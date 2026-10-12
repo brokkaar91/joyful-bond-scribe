@@ -28,9 +28,9 @@ const cta = text.cta ?? t.cta;
   class:list={['waitlist', { 'waitlist--centered': centered }]}
   action="/api/waitlist"
   method="post"
-  novalidate
   data-invalid={f.invalid}
   data-error={f.error}
+  data-offline={f.offline}
   data-sending={f.sending}
   data-test={f.testMode}
 >
@@ -302,6 +302,9 @@ const cta = text.cta ?? t.cta;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
     const label = button.textContent ?? '';
+    // Our own check and message take over; without JavaScript the browser's
+    // own check on the email field still stops a mistyped address.
+    form.noValidate = true;
     form.querySelector<HTMLInputElement>('input[name="ref"]')!.value = ref.slice(0, 400);
     form.querySelector<HTMLInputElement>('input[name="channel"]')!.value = channel.slice(0, 40);
 
@@ -317,12 +320,14 @@ const cta = text.cta ?? t.cta;
       }
       button.disabled = true;
       button.textContent = form.dataset.sending ?? label;
+      let reached = false;
       try {
         const response = await fetch(form.action, {
           method: 'POST',
           headers: { Accept: 'application/json' },
           body: new FormData(form),
         });
+        reached = true;
         const result = (await response.json().catch(() => ({}))) as { ok?: boolean; test?: boolean };
         if (!response.ok || !result.ok) throw new Error(String(response.status));
         form.classList.add('is-done');
@@ -334,7 +339,8 @@ const cta = text.cta ?? t.cta;
         }
         done.focus();
       } catch {
-        status.textContent = form.dataset.error ?? '';
+        // No answer at all is the connection, not us: say so.
+        status.textContent = (reached ? form.dataset.error : form.dataset.offline) ?? '';
       } finally {
         button.disabled = false;
         button.textContent = label;

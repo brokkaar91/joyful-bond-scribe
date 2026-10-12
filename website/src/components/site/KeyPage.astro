@@ -1,0 +1,206 @@
+---
+/**
+ * getscreenlimit.com/key#s=<salt>: a friend holds the key to someone's lock on
+ * gambling and adult sites (the app's src/lib/siteGuard.ts). This page makes
+ * a 6-digit key in the friend's browser, shows it only to them, and gives
+ * them a lock code to send back: the first 40 bits of SHA-256("salt:key"),
+ * 8 Crockford base32 characters. Nothing leaves the phone: the salt is after
+ * "#" (never sent to a server) and the key is kept in this browser only, so
+ * opening the link again shows the same key.
+ */
+import Base from '../../layouts/Base.astro';
+import Logo from './Logo.astro';
+import { TEXT, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const k = TEXT[lang].key;
+---
+
+<Base lang={lang} title={`${k.metaTitle} — ScreenLimit`} description={k.lead} noindex>
+  <section class="wrap keypage" data-copied={k.copied} data-message={k.message}>
+    <div class="keypage__card">
+      <Logo size={36} />
+      <h1>{k.title}</h1>
+      <p class="lead">{k.lead}</p>
+
+      <div class="keypage__ok" hidden>
+        <div class="card keypage__box">
+          <span class="eyebrow">{k.yourKey}</span>
+          <output class="keypage__key" aria-live="polite"></output>
+          <p class="muted">{k.keep}</p>
+        </div>
+
+        <div class="card keypage__box">
+          <span class="eyebrow">{k.sendBack}</span>
+          <output class="keypage__code"></output>
+          <p class="muted">{k.sendBackSub}</p>
+          <div class="keypage__buttons">
+            <button type="button" class="btn keypage__share">{k.share}</button>
+            <button type="button" class="btn btn--ghost keypage__copy">{k.copy}</button>
+          </div>
+        </div>
+
+        <div class="card keypage__box">
+          <span class="eyebrow">{k.whenTitle}</span>
+          <p>{k.when}</p>
+        </div>
+
+        <p class="muted keypage__small">{k.notYou}</p>
+        <p class="muted keypage__small">{k.privacy}</p>
+      </div>
+
+      <p class="lead keypage__broken" hidden>{k.broken}</p>
+      <noscript><p class="lead">{k.broken}</p></noscript>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .keypage {
+    display: flex;
+    justify-content: center;
+    padding-top: clamp(40px, 8vw, 96px);
+  }
+
+  .keypage__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+  }
+
+  .keypage__ok {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .keypage__ok[hidden],
+  .keypage__broken[hidden] {
+    display: none;
+  }
+
+  .keypage__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .keypage__key,
+  .keypage__code {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 10vw, 3rem);
+    letter-spacing: 0.12em;
+    color: var(--text);
+  }
+
+  .keypage__code {
+    color: var(--accent);
+  }
+
+  .keypage__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .keypage__small {
+    font-size: 14px;
+  }
+</style>
+
+<script>
+  const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+  /** The same lock code as the app (src/lib/siteGuard.ts, lockCode). */
+  async function lockCode(salt: string, key: string): Promise<string> {
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${key}`)));
+    let bits = 0;
+    for (let i = 0; i < 5; i++) bits = bits * 256 + digest[i]!;
+    let out = '';
+    for (let i = 7; i >= 0; i--) out += CROCKFORD[Math.floor(bits / 2 ** (i * 5)) % 32];
+    return out;
+  }
+
+  /** Six digits, evenly spread (no modulo bias). */
+  function newKey(): string {
+    const buf = new Uint32Array(1);
+    let n: number;
+    do {
+      crypto.getRandomValues(buf);
+      n = buf[0]!;
+    } while (n >= 4294000000);
+    return String(n % 1000000).padStart(6, '0');
+  }
+
+  function storedKey(salt: string): string {
+    const name = `sl-key:${salt}`;
+    try {
+      const existing = localStorage.getItem(name);
+      if (existing && /^\d{6}$/.test(existing)) return existing;
+    } catch {
+      // Private mode: a new key each time; the lock code below goes with it.
+    }
+    const key = newKey();
+    try {
+      localStorage.setItem(name, key);
+    } catch {
+      // Not kept; the friend should write the key down (the page says so).
+    }
+    return key;
+  }
+
+  async function show(): Promise<void> {
+    const page = document.querySelector<HTMLElement>('.keypage')!;
+    const ok = page.querySelector<HTMLElement>('.keypage__ok')!;
+    const broken = page.querySelector<HTMLElement>('.keypage__broken')!;
+    const salt = new URLSearchParams(location.hash.slice(1)).get('s') ?? '';
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(salt) || !window.crypto?.subtle) {
+      broken.hidden = false;
+      return;
+    }
+    const key = storedKey(salt);
+    const code = await lockCode(salt, key);
+    const pretty = `${code.slice(0, 4)}-${code.slice(4)}`;
+    page.querySelector('.keypage__key')!.textContent = `${key.slice(0, 3)} ${key.slice(3)}`;
+    page.querySelector('.keypage__code')!.textContent = pretty;
+    ok.hidden = false;
+
+    const message = (page.dataset.message ?? '{code}').replace('{code}', pretty);
+    const share = page.querySelector<HTMLButtonElement>('.keypage__share')!;
+    share.addEventListener('click', () => {
+      if (typeof navigator.share === 'function') {
+        navigator.share({ text: message }).catch(() => undefined);
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+      }
+    });
+    const copy = page.querySelector<HTMLButtonElement>('.keypage__copy')!;
+    const label = copy.textContent ?? '';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pretty);
+        copy.textContent = page.dataset.copied ?? label;
+        setTimeout(() => (copy.textContent = label), 1800);
+      } catch {
+        // Nothing to do: the code is on screen to copy by hand.
+      }
+    });
+  }
+
+  void show();
+</script>

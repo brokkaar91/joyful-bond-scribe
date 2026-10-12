@@ -84,7 +84,7 @@ export default function DoomscrollSettingsScreen() {
   ];
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="doomscroll"
       backLabel={tr('Settings')}
       title={tr('Doomscroll limit')}
       subtitle={tr('A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.')}

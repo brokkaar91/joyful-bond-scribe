@@ -7,8 +7,10 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { FEATURES } from '@/config/features';
-import { formatBudgetLabel } from '@/lib/format';
+import { FEATURES, PAUSE_SCENES_ENABLED } from '@/config/features';
+import { INVITES_ENABLED } from '@/config/billing';
+import { formatMinutes } from '@/lib/format';
+import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -51,11 +53,23 @@ export default function More() {
   }[] = [
     {
       label: tr('Your plan'),
-      rows: [{ icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' }],
+      rows: [
+        { icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' },
+        ...(INVITES_ENABLED
+          ? [{ icon: 'gift' as IconName, title: tr('Invite friends'), value: tr('3 friends = a month of Premium'), href: '/invite' }]
+          : []),
+      ],
+    },
+    {
+      label: tr('Help'),
+      rows: [
+        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: tr('Every feature, step by step'), href: '/help' },
+      ],
     },
     {
       label: tr('Pause'),
       rows: [
+        { icon: 'pen' as IconName, title: tr('My pact'), value: tr('One sentence that holds you'), href: '/settings/pact' },
         { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: tr('Apps'),
@@ -70,8 +84,8 @@ export default function More() {
             }]
           : []),
         {
-          icon: 'bars' as IconName, title: tr('Daily budget'),
-          value: settings.budgetMin === 0 ? tr('Measuring first') : formatBudgetLabel(settings.budgetMin),
+          icon: 'bars' as IconName, title: tr('App timers'),
+          value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
           href: '/settings/budget',
         },
       ],
@@ -87,8 +101,11 @@ export default function More() {
             onChange: (v) => void settings.setNightMode(v),
           },
         },
+        ...(PAUSE_SCENES_ENABLED
+          ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
+          : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Focus'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
         ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],
@@ -143,7 +160,7 @@ export default function More() {
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
         tr('Your data'),
-        tr('{rows} rows across {tables} tables. Nothing has ever left this phone.', {
+        tr('{rows} rows across {tables} tables. Your screen time and apps have never left this phone.', {
           rows,
           tables: Object.keys(data).length,
         }),

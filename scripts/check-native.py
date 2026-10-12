@@ -19,6 +19,16 @@ STRINGS = 'modules/pauseloop-native/android/src/main/res/values/strings.xml'
 SERVICE_XML = 'modules/pauseloop-native/android/src/main/res/xml/pauseloop_accessibility_service.xml'
 MODULE_CFG = 'modules/pauseloop-native/expo-module.config.json'
 
+# Calls that only exist on newer Android than minSdk 28. Each use needs a
+# Build.VERSION check for (at least) that version within the lines just above,
+# or the app crashes on older phones with NoSuchMethodError.
+NEWER_API = {
+    'canScheduleExactAlarms': 'S',
+    'FOREGROUND_SERVICE_TYPE_SPECIAL_USE': 'UPSIDE_DOWN_CAKE',
+    'RECEIVER_NOT_EXPORTED': 'TIRAMISU',
+    'ResolveInfoFlags': 'TIRAMISU',
+}
+
 FORBIDDEN_PERMISSIONS = [
     'QUERY_ALL_PACKAGES',
     'BIND_DEVICE_ADMIN',
@@ -58,6 +68,13 @@ def main() -> int:
                 declared.setdefault(match.group(1), name)
 
         lines = src.split('\n')
+        for i, line in enumerate(lines):
+            code = line.split('//')[0]
+            for call, level in NEWER_API.items():
+                if re.search(rf'\b{call}\b', code) and not line.lstrip().startswith('import '):
+                    window = '\n'.join(lines[max(0, i - 6): i + 1])
+                    if f'VERSION_CODES.{level}' not in window:
+                        problems.append(f'{name}:{i + 1}: {call} needs Android {level}; guard it with Build.VERSION_CODES.{level}')
         body = '\n'.join(line for line in lines if not line.startswith('import '))
         for line in (l for l in lines if l.startswith('import ')):
             symbol = line.replace('import ', '').strip().split('.')[-1]

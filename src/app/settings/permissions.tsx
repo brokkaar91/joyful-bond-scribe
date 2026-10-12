@@ -39,7 +39,7 @@ export default function PermissionsSettings() {
   const accessibilityOn = perms.accessibility && perms.serviceHealthy;
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="permissions"
       backLabel={tr('Settings')}
       title={tr('Permissions')}
       subtitle={tr('What ScreenLimit needs, and what each one does for you. You can switch any of them off in Android’s settings.')}

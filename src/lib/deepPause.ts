@@ -26,8 +26,6 @@ export type DeepPauseSchedule = {
   enabled: boolean;
 };
 
-export const DEEP_PAUSE_DURATIONS_MIN = [25, 50, 90];
-
 export function startSession(params: {
   label: string;
   minutes: number;
@@ -59,6 +57,15 @@ export function isScheduleActive(schedule: DeepPauseSchedule, now: Date): boolea
   const day = startedYesterday ? (today + 6) % 7 : today;
   if (!schedule.days.includes(day)) return false;
   return inTimeWindow(now, schedule.fromHour, schedule.toHour);
+}
+
+/**
+ * A strict block inside its window cannot be switched off, changed or deleted
+ * until it ends; that is what the user asked for. Opening an app after the
+ * wait on the block screen (the cooldown) still works.
+ */
+export function isScheduleLocked(schedule: DeepPauseSchedule, now: Date): boolean {
+  return schedule.unbreakable && isScheduleActive(schedule, now);
 }
 
 /** Which apps are covered right now, from the running session and schedules. */
@@ -170,30 +177,102 @@ export function daySegments(
   return out;
 }
 
-/** Ready-made blocks for "Or start from" on the Blocks tab. */
-export const SCHEDULE_TEMPLATES: Record<
-  'study' | 'sleep' | 'work',
-  Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour'>
-> = {
+export type TemplateKey = 'school' | 'focus' | 'study' | 'sleep' | 'morning' | 'dinner' | 'sunday';
+
+export type BlockTemplate = Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour'> & {
+  /** One line on what it is for. */
+  description: string;
+  icon: 'book' | 'cal' | 'moon' | 'wave' | 'eye' | 'check' | 'bulb';
+  /**
+   * The app groups it blocks on top of the chosen apps, like AppBlock's
+   * "block all distracting apps" (src/lib/appGroups.ts).
+   */
+  groups: ('social' | 'video' | 'games' | 'shopping' | 'news')[];
+};
+
+const WEEKDAYS = [1, 2, 3, 4, 5];
+const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
+
+/** Ready-made blocks, shown as cards on the Blocks tab ("Start from a template"). */
+export const SCHEDULE_TEMPLATES: Record<TemplateKey, BlockTemplate> = {
+  school: {
+    get label() { return tr('Back to school'); },
+    get description() { return tr('Lessons without scrolling.'); },
+    icon: 'book',
+    days: WEEKDAYS,
+    fromHour: 8,
+    toHour: 16,
+    groups: ['social', 'video', 'games'],
+  },
+  focus: {
+    get label() { return tr('Deep work'); },
+    get description() { return tr('Work hours for work.'); },
+    icon: 'cal',
+    days: WEEKDAYS,
+    fromHour: 9,
+    toHour: 17,
+    groups: ['social', 'video', 'games', 'shopping'],
+  },
   study: {
     get label() { return tr('Study'); },
-    days: [1, 2, 3, 4, 5],
+    get description() { return tr('A morning to study, phone quiet.'); },
+    icon: 'bulb',
+    days: WEEKDAYS,
     fromHour: 9,
     toHour: 12,
+    groups: ['social', 'video', 'games'],
   },
   sleep: {
     get label() { return tr('Bedtime'); },
-    days: [0, 1, 2, 3, 4, 5, 6],
+    get description() { return tr('Wind down; no feeds in bed.'); },
+    icon: 'moon',
+    days: EVERY_DAY,
     fromHour: 22,
     toHour: 7,
+    groups: ['social', 'video', 'games'],
   },
-  work: {
-    get label() { return tr('Deep work'); },
-    days: [1, 2, 3, 4, 5],
-    fromHour: 9,
-    toHour: 17,
+  morning: {
+    get label() { return tr('Slow morning'); },
+    get description() { return tr('Wake up before you scroll.'); },
+    icon: 'eye',
+    days: EVERY_DAY,
+    fromHour: 7,
+    toHour: 9,
+    groups: ['social', 'video', 'news'],
+  },
+  dinner: {
+    get label() { return tr('Dinner time'); },
+    get description() { return tr('Eat together, phones down.'); },
+    icon: 'check',
+    days: EVERY_DAY,
+    fromHour: 18,
+    toHour: 20,
+    groups: ['social', 'video', 'games'],
+  },
+  sunday: {
+    get label() { return tr('Offline Sunday'); },
+    get description() { return tr('One day a week for yourself.'); },
+    icon: 'wave',
+    days: [0],
+    fromHour: 10,
+    toHour: 18,
+    groups: ['social', 'video', 'games', 'shopping', 'news'],
   },
 };
+
+export const TEMPLATE_ORDER: TemplateKey[] = ['school', 'focus', 'sleep', 'morning', 'dinner', 'study', 'sunday'];
+
+/** "Weekdays", "Every day", "Weekends", "Sundays", or the days themselves. */
+export function daysLabel(days: number[]): string {
+  const set = [...new Set(days)].sort((a, b) => a - b);
+  const key = set.join(',');
+  if (key === '0,1,2,3,4,5,6') return tr('Every day');
+  if (key === '1,2,3,4,5') return tr('Weekdays');
+  if (key === '0,6') return tr('Weekends');
+  if (set.length === 1) return weekdayShort(set[0]!);
+  // Monday first, as the app's week starts on Monday.
+  return [...set.filter((d) => d !== 0), ...(set.includes(0) ? [0] : [])].map(weekdayShort).join(' ');
+}
 
 /** Why a block cannot be saved yet, in the words the editor shows; null when fine. */
 export function scheduleProblem(s: Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour' | 'packages'>): string | null {

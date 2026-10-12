@@ -14,7 +14,7 @@ import {
 import { getDb } from '@/db';
 import { getSetting, loadLabArms, setSetting } from '@/db/repositories';
 import { armTrials, bestArm, LAB_ARM_META } from '@/lib/lab';
-import { lastDays } from '@/lib/day';
+import { calendarDaysBetween, lastDays } from '@/lib/day';
 import { pathState, PHASE_META, PHASE_ORDER, type PathState } from '@/lib/path';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -36,10 +36,12 @@ export default function Path() {
       const lastWeek = lastDays(7)[0]?.key;
       if (!since || !lastWeek) return;
 
+      // Only answered pauses say anything about letting go (as on Insights);
+      // a strict block offers no choice.
       const totals = await getDb().getFirstAsync<{ total: number; letGo: number }>(
         `SELECT COUNT(*) AS total,
                 SUM(CASE WHEN outcome IN ('let-go','alternative') THEN 1 ELSE 0 END) AS letGo
-           FROM pauses WHERE day_key >= ?`,
+           FROM pauses WHERE day_key >= ? AND outcome IS NOT NULL AND outcome != 'blocked'`,
         [since],
       );
       const week = await getDb().getFirstAsync<{ n: number }>(
@@ -49,7 +51,7 @@ export default function Path() {
 
       const total = totals?.total ?? 0;
       const letGoRate = total === 0 ? 0 : (totals?.letGo ?? 0) / total;
-      const days = Math.floor((Date.now() - settings.startedAt) / (24 * 60 * 60 * 1000));
+      const days = calendarDaysBetween(new Date(settings.startedAt), new Date());
       const previous = await getSetting<string | undefined>('pathPhase', undefined);
 
       const next = pathState(

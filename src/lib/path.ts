@@ -1,3 +1,4 @@
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 /**
@@ -13,7 +14,9 @@ export type PathPhase = 'learn' | 'practice' | 'lighter' | 'checkin';
 export const PHASE_META: Record<PathPhase, { label: string; description: string }> = {
   learn: {
     get label() { return tr('Start'); },
-    get description() { return tr('Pauses on your chosen apps, the lab gets to know you'); },
+    get description() {
+      return FEATURES.lab ? tr('Pauses on your chosen apps, the lab gets to know you') : tr('Pauses on your chosen apps, every time you open one');
+    },
   },
   practice: {
     get label() { return tr('Practice'); },

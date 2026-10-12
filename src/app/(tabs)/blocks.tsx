@@ -10,31 +10,41 @@ import {
   Icon,
   ScreenBackground,
   Segmented,
+  SiteGuardCard,
   TAB_BAR_HEIGHT,
   Toggle,
   type IconName,
   useNeedsAccessibility,
+  HelpButton,
 } from '@/components';
-import { knownLabel } from '@/data/apps';
+import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
+import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
   daySegments,
+  daysLabel,
   describeWindow,
   nextWindow,
+  SCHEDULE_TEMPLATES,
+  TEMPLATE_ORDER,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, weekdayLetter } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { activeSchedules, canAddSchedule } from '@/lib/premium';
+import { activeSchedules, canAddSchedule, ownBlockCount } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { refuseLockedSchedule } from '@/services/strictGuard';
 import { tr, trCount } from '@/i18n';
 
 type Tab = 'schedules' | 'apps' | 'websites';
+
+/** The Websites tab only when this build has something on it (v1: off). */
+const WEBSITES_TAB = FEATURES.websites || FEATURES.browserAi || SITE_GUARD_ENABLED;
 
 /** Monday first; values are Date#getDay(). */
 const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
@@ -66,7 +76,7 @@ export default function Blocks() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>('schedules');
   useEffect(() => {
-    if (params.tab === 'apps' || params.tab === 'websites' || params.tab === 'schedules') setTab(params.tab);
+    if (params.tab === 'apps' || (params.tab === 'websites' && WEBSITES_TAB) || params.tab === 'schedules') setTab(params.tab);
   }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const entitled = usePremium((s) => s.entitled);
@@ -88,6 +98,7 @@ export default function Blocks() {
   );
 
   async function toggle(s: DeepPauseSchedule) {
+    if (refuseLockedSchedule(s)) return;
     await setDeepPauseScheduleEnabled(s.id, !s.enabled);
     setSchedules((prev) => prev.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)));
     await syncNativeWatchLists();
@@ -115,16 +126,19 @@ export default function Blocks() {
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.base }]}>
-        <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-          {tr('Blocks')}
-        </Text>
+        <View style={styles.titleRow}>
+          <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+            {tr('Blocks')}
+          </Text>
+          <HelpButton spot={tab === 'websites' ? 'websites' : tab === 'apps' ? 'blocksApps' : 'blocks'} />
+        </View>
         <Segmented<Tab>
           value={tab}
           onChange={setTab}
           options={[
             { value: 'schedules', label: tr('Schedules') },
             { value: 'apps', label: tr('Apps') },
-            { value: 'websites', label: tr('Websites') },
+            ...(WEBSITES_TAB ? [{ value: 'websites' as Tab, label: tr('Websites') }] : []),
           ]}
         />
       </View>
@@ -234,7 +248,7 @@ export default function Blocks() {
             <Pressable
               accessibilityRole="button"
               onPress={() => {
-                if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
+                if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
                   router.push('/settings/block-editor');
                 }
               }}
@@ -245,31 +259,43 @@ export default function Blocks() {
             </Pressable>
 
             <View style={{ gap: space.sm }}>
-              <Text style={[t.label, { color: c.textSecondary }]}>{tr('Or start from')}</Text>
-              <View style={styles.templates}>
-                {(
-                  [
-                    { key: 'study', label: tr('Study'), icon: 'book' },
-                    { key: 'sleep', label: tr('Sleep'), icon: 'moon' },
-                    { key: 'work', label: tr('Deep work'), icon: 'cal' },
-                  ] as const
-                ).map((tpl) => (
+              <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('Start from a template')}</Text>
+              <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
+                {tr('Ready to go: social media, video and games blocked at the right time. Change anything before you save.')}
+              </Text>
+              {TEMPLATE_ORDER.map((key) => {
+                const tpl = SCHEDULE_TEMPLATES[key];
+                return (
                   <Pressable
-                    key={tpl.key}
+                    key={key}
                     accessibilityRole="button"
                     accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
                     onPress={() => {
-                      if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
-                        router.push({ pathname: '/settings/block-editor', params: { template: tpl.key } });
+                      if (canAddSchedule(ownBlockCount(schedules), isPremium()) || requirePremium('schedules')) {
+                        router.push({ pathname: '/settings/block-editor', params: { template: key } });
                       }
                     }}
-                    style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+                    style={({ pressed }) => [
+                      styles.template,
+                      { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.85 : 1 },
+                    ]}
                   >
-                    <Icon name={tpl.icon} size={16} color={c.textPrimary} />
-                    <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{tpl.label}</Text>
+                    <View style={[styles.templateIcon, { backgroundColor: c.violetTint }]}>
+                      <Icon name={tpl.icon} size={24} color={c.violetText} />
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>{tpl.label}</Text>
+                      <Text style={[t.caption, { fontSize: 14, color: c.link }]}>
+                        {`${daysLabel(tpl.days)}, ${String(tpl.fromHour).padStart(2, '0')}:00 – ${String(tpl.toHour).padStart(2, '0')}:00`}
+                      </Text>
+                      <Text style={[t.caption, { color: c.textSecondary }]}>{tpl.description}</Text>
+                    </View>
+                    <View style={[styles.templatePlus, { borderColor: c.glassBorder }]}>
+                      <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
+                    </View>
                   </Pressable>
-                ))}
-              </View>
+                );
+              })}
             </View>
           </>
         ) : null}
@@ -294,7 +320,7 @@ export default function Blocks() {
                     onPress={() => router.push('/settings/apps')}
                   >
                     <GlassCard style={[styles.row, styles.appCard]}>
-                      <AppIcon packageName={a.package} label={a.label || knownLabel(a.package) || '?'} size={40} />
+                      <AppIcon packageName={a.package} label={appName(a.package, a.label)} size={40} />
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={[t.heading, { color: c.textPrimary }]}>{a.label}</Text>
                         <Text style={[t.caption, { fontWeight: '600', color: mode.color }]}>{mode.text}</Text>
@@ -313,20 +339,22 @@ export default function Blocks() {
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
               <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
-              <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
-                </View>
-                <Icon name="chev" size={18} color={c.textSecondary} />
-              </GlassCard>
-            </Pressable>
+            {FEATURES.feed ? (
+              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
+                <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                  <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
+                  </View>
+                  <Icon name="chev" size={18} color={c.textSecondary} />
+                </GlassCard>
+              </Pressable>
+            ) : null}
           </>
         ) : null}
 
-        {tab === 'websites' ? <WebsitesPanel /> : null}
+        {tab === 'websites' && WEBSITES_TAB ? <WebsitesPanel /> : null}
       </ScrollView>
     </ScreenBackground>
   );
@@ -375,6 +403,7 @@ function WebsitesPanel() {
 
   return (
     <>
+      {SITE_GUARD_ENABLED ? <SiteGuardCard /> : null}
       {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
         <AccessibilityNotice feature={tr('Website blocking')} />
       ) : null}
@@ -435,7 +464,7 @@ function WebsitesPanel() {
                 accessibilityRole="button"
                 accessibilityLabel={tr('Block {site}', { site: s })}
                 onPress={() => add(s)}
-                style={[styles.template, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
+                style={[styles.siteChip, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
               >
                 <Icon name="plus" size={14} color={c.accent} strokeWidth={2.4} />
                 <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{s}</Text>
@@ -506,6 +535,7 @@ function iconFor(s: DeepPauseSchedule): IconName {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   header: { paddingHorizontal: space.lg, gap: 14, paddingBottom: space.sm },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.base },
   card: { gap: space.md, borderRadius: 22 },
@@ -530,6 +560,15 @@ const styles = StyleSheet.create({
   },
   templates: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   template: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    minHeight: 84,
+    padding: space.base,
+    borderRadius: 22,
+    borderWidth: 1,
+  },
+  siteChip: {
     minHeight: MIN_TOUCH,
     paddingHorizontal: 14,
     borderRadius: MIN_TOUCH / 2,
@@ -538,6 +577,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
+  templateIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  templatePlus: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   appCard: { borderRadius: 20, paddingVertical: space.md },
   input: { flex: 1, minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: 14, paddingHorizontal: space.md },
   addBtn: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

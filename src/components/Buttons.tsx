@@ -42,7 +42,7 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
       </Svg>
       {/* Wrapped so the icon always paints above the gradient, on every platform. */}
       {icon ? (
-        <View>
+        <View style={styles.icon}>
           <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
         </View>
       ) : null}
@@ -79,8 +79,8 @@ export function GlassButton({ label, style, disabled, ...rest }: Base) {
 
 /**
  * Hold-to-confirm button. Used where opening should cost a deliberate moment:
- * "Open anyway · hold 3 s" (P2), the intention confirm (P5) and the emergency
- * unlock (P6, 5 s). Releasing early cancels; nothing is ever locked shut.
+ * "Open anyway · hold 3 s" (P2) and the intention confirm (P5). Releasing
+ * early cancels; nothing is ever locked shut.
  */
 export function HoldButton({
   label,
@@ -111,6 +111,8 @@ export function HoldButton({
 
   const start = () => {
     if (disabled) return;
+    // A second press-in before the first press-out must not leave a timer behind.
+    if (timer.current) clearInterval(timer.current);
     const step = 50;
     const total = seconds * 1000;
     let elapsed = 0;
@@ -176,13 +178,16 @@ const styles = StyleSheet.create({
     minHeight: 56,
     borderRadius: 18,
     flexDirection: 'row',
-    gap: space.sm,
+    // No \`gap\` here: Android's layout engine counts the absolutely placed
+    // gradient behind the label as a child and adds the gap for it too, which
+    // pushed every label a few pixels off centre. The icon gets a margin.
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
   // Centred on both axes, also when a long (Dutch) label wraps to two lines.
+  icon: { marginRight: space.sm },
   label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   textBtn: {
     minHeight: MIN_TOUCH,

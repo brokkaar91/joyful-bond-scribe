@@ -1,3 +1,4 @@
+import { FEATURES } from '@/config/features';
 import type { AppCategory } from '@/lib/pauseDecision';
 
 /**
@@ -6,17 +7,33 @@ import type { AppCategory } from '@/lib/pauseDecision';
  * listed here is category "other" until the user selects it.
  */
 export const SCROLL_PACKAGES: Record<string, string> = {
+  // Social media
   'com.instagram.android': 'Instagram',
+  'com.instagram.lite': 'Instagram Lite',
+  'com.instagram.barcelona': 'Threads',
   'com.zhiliaoapp.musically': 'TikTok',
   'com.ss.android.ugc.trill': 'TikTok',
+  'com.zhiliaoapp.musically.go': 'TikTok Lite',
   'com.google.android.youtube': 'YouTube',
   'com.snapchat.android': 'Snapchat',
   'com.twitter.android': 'X',
   'com.facebook.katana': 'Facebook',
+  'com.facebook.lite': 'Facebook Lite',
   'com.reddit.frontpage': 'Reddit',
   'com.pinterest': 'Pinterest',
   'tv.twitch.android.app': 'Twitch',
   'com.linkedin.android': 'LinkedIn',
+  'com.bereal.ft': 'BeReal',
+  'com.discord': 'Discord',
+  'com.tumblr': 'Tumblr',
+  'xyz.blueskyweb.app': 'Bluesky',
+  'org.joinmastodon.android': 'Mastodon',
+  'com.ninegag.android.app': '9GAG',
+  'com.bd.nproject': 'Lemon8',
+  // Swiping
+  'com.tinder': 'Tinder',
+  'com.bumble.app': 'Bumble',
+  'co.hinge.app': 'Hinge',
 };
 
 export const AI_PACKAGES: Record<string, string> = {
@@ -26,6 +43,43 @@ export const AI_PACKAGES: Record<string, string> = {
   'com.microsoft.copilot': 'Copilot',
   'ai.perplexity.app.android': 'Perplexity',
   'com.facebook.stella': 'Meta AI',
+  'com.deepseek.chat': 'DeepSeek',
+  'ai.x.grok': 'Grok',
+};
+
+/** Watching and listening: grouped as "Video & music" in every app list. */
+export const VIDEO_PACKAGES: Record<string, string> = {
+  'com.google.android.youtube': 'YouTube',
+  'tv.twitch.android.app': 'Twitch',
+  'com.netflix.mediaclient': 'Netflix',
+  'com.disney.disneyplus': 'Disney+',
+  'com.amazon.avod.thirdpartyclient': 'Prime Video',
+  'com.hbo.hbonow': 'Max',
+  'nl.npo.player': 'NPO Start',
+  'com.videoland.app': 'Videoland',
+  'com.spotify.music': 'Spotify',
+  'com.google.android.apps.youtube.music': 'YouTube Music',
+};
+
+/** Chat apps: grouped as "Messaging"; the phone's own SMS app is never paused. */
+export const MESSAGING_PACKAGES: Record<string, string> = {
+  'com.whatsapp': 'WhatsApp',
+  'com.whatsapp.w4b': 'WhatsApp Business',
+  'org.telegram.messenger': 'Telegram',
+  'com.facebook.orca': 'Messenger',
+  'org.thoughtcrime.securesms': 'Signal',
+};
+
+/** Web shops and delivery apps: grouped as "Shopping". */
+export const SHOPPING_PACKAGES: Record<string, string> = {
+  'com.amazon.mShop.android.shopping': 'Amazon',
+  'com.bol.shop': 'bol',
+  'de.zalando.mobile': 'Zalando',
+  'com.einnovation.temu': 'Temu',
+  'com.zzkko': 'SHEIN',
+  'com.alibaba.aliexpresshd': 'AliExpress',
+  'fr.vinted': 'Vinted',
+  'nl.marktplaats.android': 'Marktplaats',
 };
 
 /** Browsers whose URL bar the Browser AI module may read (SPEC.md §3). */
@@ -62,8 +116,17 @@ export const NEVER_PAUSED_PACKAGES = [
   'com.android.settings',
 ] as const;
 
+/**
+ * The kind of pause an app gets. Without Think first (FEATURES.ai off for v1),
+ * an AI app is paused like any other chosen app, so choosing ChatGPT still does
+ * something.
+ */
+export function withThinkFirst(category: AppCategory): AppCategory {
+  return category === 'ai' && !FEATURES.ai ? 'scroll' : category;
+}
+
 export function categoryFor(packageName: string): AppCategory {
-  if (packageName in AI_PACKAGES) return 'ai';
+  if (packageName in AI_PACKAGES) return withThinkFirst('ai');
   if (packageName in SCROLL_PACKAGES) return 'scroll';
   return 'other';
 }

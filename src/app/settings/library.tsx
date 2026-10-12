@@ -37,6 +37,7 @@ export default function Library() {
           accessibilityRole="button"
           accessibilityState={{ selected: filter === null }}
           onPress={() => setFilter(null)}
+          style={styles.filter}
         >
           <Chip label={tr('All')} tone={filter === null ? 'tint' : 'neutral'} />
         </Pressable>
@@ -46,6 +47,7 @@ export default function Library() {
             accessibilityRole="button"
             accessibilityState={{ selected: filter === theme }}
             onPress={() => setFilter(theme)}
+            style={styles.filter}
           >
             <Chip label={THEME_LABELS[theme]} tone={filter === theme ? 'tint' : 'neutral'} />
           </Pressable>
@@ -78,5 +80,7 @@ export default function Library() {
 
 const styles = StyleSheet.create({
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  // The chip is small; the touch area around it is a full 48 dp.
+  filter: { minHeight: 48, justifyContent: 'center' },
   card: { gap: space.sm },
 });

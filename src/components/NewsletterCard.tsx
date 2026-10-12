@@ -59,7 +59,7 @@ export default function NewsletterCard({ source }: { source: 'app-challenge' | '
     <GlassCard style={styles.card}>
       <Text style={[t.heading, { color: c.textPrimary }]}>{tr('One short tip a week?')}</Text>
       <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-        {tr('Leave your email for one practical tip a week and news about ScreenLimit. Only your address is sent, never your screen time.')}
+        {tr('Leave your email for one practical tip a week and news about ScreenLimit. Only your address is sent, never your screen time. For ages 16 and over.')}
       </Text>
       <TextInput
         accessibilityLabel={tr('Email address')}

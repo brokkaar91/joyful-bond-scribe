@@ -13,11 +13,13 @@ import {
   type PauseOutcome,
 } from '@/db/repositories';
 import { FACTS, type Fact } from '@/data/facts';
+import { calendarDaysBetween } from '@/lib/day';
 import type { NeedKey } from '@/data/goals';
 import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { graceUntil } from '@/lib/pauseDecision';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { useSettings } from './settings';
 import { doomscrollStart } from '@/services/doomscroll';
@@ -46,7 +48,7 @@ export type PauseState = {
   active: ActivePause | null;
   /** Per package: when the grace window ends. Kept in memory, not on disk. */
   grace: Record<string, number>;
-  /** Per package: when an emergency unlock from a hard block runs out. */
+  /** Per package: when an early open of a strict block (after its wait) runs out. */
   unlocked: Record<string, number>;
 
   begin: (params: {
@@ -79,7 +81,7 @@ export type PauseWindows = { grace: Record<string, number>; unlocked: Record<str
 
 /**
  * The windows as saved on disk. They are kept in memory for speed, but a window
- * the user was given — above all today's one emergency unlock — must survive
+ * the user was given — above all an early open they waited for — must survive
  * Android closing the app in the background.
  */
 export async function loadPauseWindows(): Promise<PauseWindows> {
@@ -129,7 +131,7 @@ export const usePause = create<PauseState>((set, get) => ({
     let arm: LabArmId | null = null;
     if (settings.isModuleOn('lab')) {
       const arms = await loadLabArms();
-      const days = Math.floor((Date.now() - settings.startedAt) / (24 * 60 * 60 * 1000));
+      const days = calendarDaysBetween(new Date(settings.startedAt), new Date());
       arm = chooseArm(arms, days);
     }
 
@@ -224,12 +226,15 @@ export const usePause = create<PauseState>((set, get) => ({
 
   grantUnlock(packageName, until) {
     set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
+    // Told to the native side too, which decides while ScreenLimit is not running.
+    void PauseLoopNative.setQuietUntil(packageName, until).catch(() => undefined);
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 
   grantGrace(packageName, until) {
     const current = get().grace[packageName] ?? 0;
     set({ grace: { ...get().grace, [packageName]: Math.max(current, until.getTime()) } });
+    void PauseLoopNative.setQuietUntil(packageName, new Date(Math.max(current, until.getTime()))).catch(() => undefined);
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
   },
 

@@ -43,7 +43,7 @@ export default function FeedFilterSettings() {
   }
 
   return (
-    <SettingsScreen
+    <SettingsScreen help="feed"
       backLabel={tr('Settings')}
       title={tr('Feed filter')}
       subtitle={tr('Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out.')}
