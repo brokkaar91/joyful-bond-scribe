@@ -3,7 +3,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { INVITES_ENABLED } from '@/config/billing';
-import { FEATURES, NEWSLETTER_ENABLED, SITE_GUARD_ENABLED } from '@/config/features';
+import { DETOX_TOGETHER_ENABLED, FEATURES, NEWSLETTER_ENABLED, SITE_GUARD_ENABLED } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
 
@@ -70,6 +70,9 @@ export default function About() {
           {[
             tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone.'),
             INVITES_ENABLED ? tr('Inviting friends uses that same anonymous number, to count who joined.') : null,
+            DETOX_TOGETHER_ENABLED
+              ? tr('Detox Together, only if you join a league: the name you choose and, for each day, only “kept” or “bent”. Never minutes or apps. Leave and it is deleted at once.')
+              : null,
             NEWSLETTER_ENABLED ? tr('And your email address, only if you type it in yourself for tips by email.') : null,
             tr('Your screen time and your apps never go through a server.'),
           ]

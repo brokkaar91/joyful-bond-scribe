@@ -5,7 +5,7 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
-## 2026-10-12 — Detox Together: a friends' league, after v1 (in progress)
+## 2026-10-12 — Detox Together: a friends' league, after v1 (built, switched off)
 
 Geoff: "Bouw de functie Detox Together … een vriendenliga om samen minder op je telefoon te zitten."
 Not part of v1: branch `claude/detox-together`, build flag `DETOX_TOGETHER_ENABLED = false`; with it
@@ -28,6 +28,20 @@ the challenge, no Premium reward).
 - **Later, not now:** Pause Together (offline at the same time), team against team, joining with an
   iPhone through the website, rewards with Premium. The data model leaves room for the first two
   (`kind`, `team`).
+- **Where it shows (flag on only):** a Today card (your league, or an invitation with "Not now"), a
+  Together section in Settings (the league, the morning note switch), one line in the pause ("Sanne and
+  Joris are keeping it up today", from the league as last seen, no network), the manual chapter
+  "Detox Together", the privacy page, About & privacy, and the invite page `/d/<code>` on the site.
+- **Morning note without push:** there is no push server, so the note is made on the phone at the first
+  use of the morning (ScreenLimit opened, or an app switch the watcher sees), once a day between 06:00
+  and 12:00, waiting until 10:00 for every friend's yesterday. Never in the evening; a switch turns it off.
+- **Joining:** the link `getscreenlimit.com/d/<code>` shows who invites you and what is shared, then
+  Google Play with `league=<code>` in the install referrer; the app opens in "Join X's league" (three
+  screens, then the toolkit). Already installed: "open in the app" (`screenlimit://detox/join`). iPhone:
+  an honest "not yet" and the waitlist. One league at a time.
+- **To switch it on:** set `DETOX_TOGETHER_ENABLED = true`, remove `detox` from `off` in
+  `src/data/manual.json` (a test checks the two agree), add the D1 binding (website/README.md), and
+  update the Data safety form (docs/PLAY-RELEASE.md, "Als Detox Together aangaat").
 
 ---
 
