@@ -17,6 +17,7 @@ import {
   type DetoxMember,
   type DetoxPhase,
   type Dot,
+  type Wager,
 } from '@/lib/detox';
 import { weekdayLetter } from '@/lib/format';
 import type { DetoxError, LeagueView } from '@/services/detox';
@@ -67,6 +68,11 @@ export const BADGE_META: Record<BadgeId, { title: () => string; emoji: string }>
   'night-owl': { title: () => tr('Night owl tamed'), emoji: '🦉' },
   comeback: { title: () => tr('Comeback'), emoji: '💫' },
 };
+
+/** "Last place buys the coffee." */
+export function wagerSentence(w: Wager): string {
+  return w.place === 'last' ? tr('Last place {does}.', { does: w.does }) : tr('First place {does}.', { does: w.does });
+}
 
 /** One dot. Kept is full mint, bent a soft amber ring, today an outline, resting faint. */
 export function DotView({ dot, size = 14 }: { dot: Dot | null; size?: number }) {

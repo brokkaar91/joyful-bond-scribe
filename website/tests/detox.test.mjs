@@ -9,6 +9,7 @@ import {
   handleDetoxJoin,
   handleDetoxLeague,
   handleDetoxLeave,
+  handleDetoxPreview,
   handleDetoxRound,
   handleDetoxWager,
   handleDetoxWave,
@@ -167,6 +168,8 @@ test('a wager is words for this week, never money', async () => {
   // Next week, last week's wager is gone.
   league = (await call(handleDetoxLeague, e, { user: JORIS, day: '2026-10-19', code }, Date.parse('2026-10-19T10:00:00Z'))).body.league;
   assert.equal(league.wager, null);
+  // …but Monday's finale still sees it.
+  assert.deepEqual(league.lastWager, { place: 'last', does: 'buys the coffee' });
 });
 
 test('a new round starts tomorrow', async () => {
@@ -220,4 +223,12 @@ test('the worker routes the endpoints, POST only', async () => {
   assert.equal((await r.json()).ok, true);
   const get = await route(new Request('https://getscreenlimit.com/api/detox/league'), e);
   assert.equal(get.status, 405);
+});
+
+test('the invite page sees only the league’s name, who started it and whether there is room', async () => {
+  const { e, code } = await leagueWithTwo();
+  const r = await call(handleDetoxPreview, e, { code });
+  assert.deepEqual(r.body, { ok: true, name: 'Exam crew', by: 'Sanne', full: false });
+  assert.equal((await call(handleDetoxPreview, e, { code: 'ABCDEFGH' })).status, 404);
+  assert.equal((await call(handleDetoxPreview, e, { code: 'nope' })).body.error, 'invalid-code');
 });

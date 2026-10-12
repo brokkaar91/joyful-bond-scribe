@@ -158,7 +158,10 @@ export async function leagueView(db, code, me, today) {
   if (!data) return null;
   const { league, members, days } = data;
   const waves = (await db.prepare('SELECT from_member, day FROM waves WHERE league = ? AND to_member = ? AND day >= ?').bind(code, me, shiftDay(today, -1)).all()).results;
-  const wager = league.wager_does && league.wager_week === mondayOf(today) ? { place: league.wager_place, does: league.wager_does } : null;
+  const set = league.wager_does ? { place: league.wager_place, does: league.wager_does } : null;
+  // This week's wager, and last week's for Monday's finale.
+  const wager = set && league.wager_week === mondayOf(today) ? set : null;
+  const lastWager = set && league.wager_week === shiftDay(mondayOf(today), -7) ? set : null;
   return {
     kind: league.kind,
     code: league.code,
@@ -166,6 +169,7 @@ export async function leagueView(db, code, me, today) {
     link: leagueLink(league.code),
     you: me,
     wager,
+    lastWager,
     members: members.map((m) => ({
       id: m.member,
       name: m.name,

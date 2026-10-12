@@ -4,6 +4,7 @@ import {
   handleDetoxJoin,
   handleDetoxLeague,
   handleDetoxLeave,
+  handleDetoxPreview,
   handleDetoxRound,
   handleDetoxWager,
   handleDetoxWave,
@@ -29,6 +30,7 @@ const ROUTES = {
   '/api/invite/status': handleInviteStatus,
   '/api/invite/join': handleInviteJoin,
   // Detox Together (server/detox.js). Without the DETOX_DB binding they answer "off".
+  '/api/detox/preview': handleDetoxPreview,
   '/api/detox/create': handleDetoxCreate,
   '/api/detox/join': handleDetoxJoin,
   '/api/detox/league': handleDetoxLeague,

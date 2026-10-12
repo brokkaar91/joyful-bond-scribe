@@ -3,6 +3,7 @@
  * all JSON, all with `user` (the phone's anonymous RevenueCat id, never
  * stored) and `day` (today where the phone is):
  *
+ *   /api/detox/preview { code }                                      → { ok, name, by, full }   (for the invite page: no user needed)
  *   /api/detox/create  { user, day, name, me: { name, age, why? } }  → { ok, league }
  *   /api/detox/join    { user, day, code, me: { name, age, why? } }  → { ok, league }
  *   /api/detox/league  { user, day, code }                           → { ok, league }
@@ -91,6 +92,24 @@ function insertMember(db, code, member, who, today) {
   return db
     .prepare('INSERT INTO members (league, member, name, why, joined_day, rounds, device_badges, last_seen_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(code, member, who.name, who.why, today, JSON.stringify([shiftDay(today, 1)]), '[]', today);
+}
+
+/**
+ * What the invite page and "Join <name>'s league" show before joining: the
+ * league's name, the name of whoever started it, and whether there is room.
+ * Nothing about anyone's days.
+ * @param {Request} request @param {Record<string, any>} env
+ */
+export async function handleDetoxPreview(request, env) {
+  if (!env.DETOX_DB || !env.REFERRAL_SECRET) return json(200, { ok: false, error: 'off' });
+  const body = await request.json().catch(() => null);
+  if (!isLeagueCode(body?.code)) return bad('invalid-code');
+  const db = env.DETOX_DB;
+  const league = await db.prepare('SELECT name FROM leagues WHERE code = ?').bind(body.code).first();
+  if (!league) return json(404, { ok: false, error: 'no-league' });
+  const first = await db.prepare('SELECT name FROM members WHERE league = ? ORDER BY joined_day, rowid LIMIT 1').bind(body.code).first();
+  const count = await db.prepare('SELECT COUNT(*) AS n FROM members WHERE league = ?').bind(body.code).first();
+  return json(200, { ok: true, name: league.name, by: first?.name ?? null, full: (count?.n ?? 0) >= LEAGUE_MAX });
 }
 
 /** @param {Request} request @param {Record<string, any>} env @param {number} [now] */

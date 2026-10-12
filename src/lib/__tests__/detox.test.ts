@@ -20,7 +20,9 @@ import {
   oldEnough,
   ranking,
   shiftDay,
+  roundResult,
   startRound,
+  timersAtLevel,
   streak,
   wagerOutcome,
   weekScores,
@@ -283,5 +285,20 @@ describe('the league code', () => {
     expect(leagueFromReferrer('league=K7MQ0XRA')).toBeNull();
     expect(leagueFromReferrer(null)).toBeNull();
     expect(isLeagueCode('ABCDEFGH')).toBe(true);
+  });
+});
+
+describe('after day 7', () => {
+  it('counts the round’s kept days', () => {
+    const m = member('a', ['kept', 'bent', 'kept', 'kept', null, 'kept', 'kept']);
+    expect(roundResult(m, day(0), day(7))).toEqual({ kept: 5, finished: 7 });
+    expect(roundResult(m, day(0), day(3))).toEqual({ kept: 2, finished: 3 });
+  });
+
+  it('keeps going at the level of the detox: timers at what the apps took, never higher', () => {
+    const perDay: Record<string, number>[] = [{ ig: 30, tt: 50 }, { ig: 40, tt: 70 }, { ig: 20 }];
+    expect(timersAtLevel(['ig', 'tt'], perDay, { ig: 45, tt: 30 })).toEqual({ ig: 30, tt: 30 });
+    expect(timersAtLevel(['ig', 'yt'], perDay, {})).toEqual({ ig: 30, yt: 5 });
+    expect(timersAtLevel(['ig'], [], { ig: 45 })).toEqual({ ig: 45 });
   });
 });

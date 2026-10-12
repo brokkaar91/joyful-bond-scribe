@@ -36,7 +36,13 @@ import { usePermissions } from '@/store/permissions';
  */
 
 /** The view of a league the server returns. */
-export type LeagueView = DetoxLeague & { link: string; you: string; waves: { from: string; day: string }[] };
+export type LeagueView = DetoxLeague & {
+  link: string;
+  you: string;
+  waves: { from: string; day: string }[];
+  /** Last week's wager, for Monday's finale. */
+  lastWager?: Wager | null;
+};
 
 /** What this phone keeps about its own detox. Stays on the phone. */
 export type MyDetox = {
@@ -108,6 +114,22 @@ async function remember(league: LeagueView, usual: number, goal: number): Promis
   await setSetting(CACHE, league);
   await setSetting(PENDING, null);
   return league;
+}
+
+/** Before joining: the league's name, who started it, and whether there is room. */
+export async function previewLeague(code: string, send: typeof fetch = fetch): Promise<{ name: string; by: string | null; full: boolean } | null> {
+  if (!DETOX_TOGETHER_ENABLED) return null;
+  try {
+    const r = await send(`${WEBSITE}/api/detox/preview`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ code }),
+    });
+    const json = (await r.json().catch(() => null)) as { ok?: boolean; name?: string; by?: string | null; full?: boolean } | null;
+    return json?.ok && json.name ? { name: json.name, by: json.by ?? null, full: !!json.full } : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Start a league; the starter is its first member. */

@@ -281,6 +281,28 @@ export function badges(member: DetoxMember, members: DetoxMember[], today: strin
   return out;
 }
 
+/** A detox round's result: days kept out of the seven (finished ones only). */
+export function roundResult(member: DetoxMember, roundStart: string, today: string): { kept: number; finished: number } {
+  const days = Array.from({ length: DETOX_DAYS }, (_, i) => shiftDay(roundStart, i)).filter((d) => daysBetween(d, today) > 0);
+  return { kept: days.filter((d) => member.results[d] === 'kept').length, finished: days.length };
+}
+
+/**
+ * "Keep going at this level": each chosen app's timer becomes what it took
+ * on average during the detox, rounded to 5 minutes (at least 5), and never
+ * higher than the timer it already had. Worked out on the phone.
+ */
+export function timersAtLevel(chosen: string[], perDay: Record<string, number>[], existing: Record<string, number>): Record<string, number> {
+  const out: Record<string, number> = { ...existing };
+  if (perDay.length === 0) return out;
+  for (const pkg of chosen) {
+    const avg = perDay.reduce((sum, d) => sum + (d[pkg] ?? 0), 0) / perDay.length;
+    const level = Math.max(5, Math.round(avg / 5) * 5);
+    out[pkg] = existing[pkg] !== undefined ? Math.min(existing[pkg]!, level) : level;
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ the wager */
 
 /**
