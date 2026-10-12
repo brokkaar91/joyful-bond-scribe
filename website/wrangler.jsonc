@@ -10,5 +10,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/i/*", "/nl/*"]
-  }
+  },
+  // Daily clean-up for Detox Together (worker/index.js scheduled). Harmless
+  // without the DETOX_DB binding: it then does nothing. The binding itself is
+  // added once the D1 database exists (website/README.md, "Detox Together").
+  "triggers": { "crons": ["23 3 * * *"] }
 }
