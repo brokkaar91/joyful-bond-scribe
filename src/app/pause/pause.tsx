@@ -10,6 +10,7 @@ import {
   GlassCard,
   HoldButton,
   Icon,
+  keepingItUpLine,
   PauseBackdrop,
   PauseSceneView,
   PrimaryButton,
@@ -25,6 +26,10 @@ import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
 import { inPactWindow, pactPromise } from '@/lib/pact';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
+import { DETOX_TOGETHER_ENABLED } from '@/config/features';
+import { dayKey } from '@/lib/day';
+import { keepingItUp } from '@/lib/detox';
+import { useDetox } from '@/store/detox';
 import { usePact } from '@/store/pact';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
@@ -82,6 +87,8 @@ export default function BlockScreen() {
   const pauseStyle = useSettings((s) => s.pauseStyle);
   const pact = usePact((s) => s.pact);
   const pactLoaded = usePact((s) => s.loaded);
+  const league = useDetox((s) => s.league);
+  const detoxLoaded = useDetox((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [minutes, setMinutes] = useState(5);
@@ -97,6 +104,15 @@ export default function BlockScreen() {
   useEffect(() => {
     if (!pactLoaded) void usePact.getState().load();
   }, [pactLoaded]);
+
+  // Detox Together: friends who kept their goal yesterday, from the league as last seen (no network here).
+  useEffect(() => {
+    if (DETOX_TOGETHER_ENABLED && !detoxLoaded) void useDetox.getState().load();
+  }, [detoxLoaded]);
+  const together = useMemo(
+    () => (DETOX_TOGETHER_ENABLED && !demo && league ? keepingItUpLine(keepingItUp(league.members, league.you, dayKey(new Date()))) : null),
+    [league, demo],
+  );
 
   // Time already spent in this app today, from the phone's own log.
   useEffect(() => {
@@ -241,6 +257,7 @@ export default function BlockScreen() {
             <View style={styles.scenePlace} />
           )}
           {scene !== 'pact' ? <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text> : null}
+          {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
         {myPact && scene !== 'pact' ? (

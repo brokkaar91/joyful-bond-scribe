@@ -1838,5 +1838,16 @@
  "Your detox starts tomorrow: day 1 is your first full day. Your goal is an hour under your usual day (half an hour under two hours), and you can change it in your league.": "Je detox begint morgen: dag 1 is je eerste volle dag. Je doel is een uur onder je gewone dag (een half uur onder de twee uur), en je kunt het aanpassen in je liga.",
  "Last place {does}.": "De laatste {does}.",
  "First place {does}.": "De winnaar {does}.",
- "Your goal: {goal} a day": "Je doel: {goal} per dag"
+ "Your goal: {goal} a day": "Je doel: {goal} per dag",
+ "Seven days less phone, with friends": "Zeven dagen minder telefoon, met vrienden",
+ "Morning note": "Ochtendbericht",
+ "Yesterday in your league, before noon": "Gisteren in je liga, vóór 12 uur",
+ "{name} is keeping it up today.": "{name} houdt het vandaag vol.",
+ "{a} and {b} are keeping it up today.": "{a} en {b} houden het vandaag vol.",
+ "{a}, {b} and {n} more are keeping it up today.": "{a}, {b} en nog {n} houden het vandaag vol.",
+ "Each on your own goal. Your league sees your days kept, never your minutes or apps.": "Ieder op een eigen doel. Je liga ziet je volgehouden dagen, nooit je minuten of apps.",
+ "Everyone kept their goal: a group day. 🤝": "Iedereen haalde het eigen doel: een groepsdag. 🤝",
+ "{kept} of {of} kept their goal.": "{kept} van de {of} haalden hun doel.",
+ "{name} is on a {days}-day streak. 🔥": "{name} zit op een reeks van {days} dagen. 🔥",
+ "Yesterday in {league}": "Gisteren in {league}"
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,11 +7,12 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { FEATURES, PAUSE_SCENES_ENABLED } from '@/config/features';
+import { DETOX_TOGETHER_ENABLED, FEATURES, PAUSE_SCENES_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { formatMinutes } from '@/lib/format';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
+import { useDetox } from '@/store/detox';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -25,6 +26,11 @@ export default function More() {
   const insets = useSafeAreaInsets();
   const settings = useSettings();
   const usage = useUsage();
+  const detox = useDetox();
+  useEffect(() => {
+    if (DETOX_TOGETHER_ENABLED && !detox.loaded) void detox.load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selected = usage.apps.filter((a) => a.selected);
   const premium = usePremium((s) => s.entitlement);
@@ -60,6 +66,25 @@ export default function More() {
           : []),
       ],
     },
+    ...(DETOX_TOGETHER_ENABLED
+      ? [{
+          label: tr('Together'),
+          rows: [
+            {
+              icon: 'walk' as IconName, title: tr('Detox Together'),
+              value: detox.league ? detox.league.name : tr('Seven days less phone, with friends'),
+              href: detox.league ? '/detox' : '/detox/start',
+            },
+            ...(detox.league
+              ? [{
+                  icon: 'msg' as IconName, title: tr('Morning note'),
+                  value: tr('Yesterday in your league, before noon'),
+                  toggle: { value: detox.morningOn, onChange: (v: boolean) => void detox.setMorning(v) },
+                }]
+              : []),
+          ],
+        }]
+      : []),
     {
       label: tr('Help'),
       rows: [

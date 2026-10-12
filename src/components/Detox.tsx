@@ -9,6 +9,7 @@ import {
   detoxPhase,
   dotFor,
   ranking,
+  shiftDay,
   streak,
   weekDays,
   weekScores,
@@ -74,6 +75,14 @@ export function wagerSentence(w: Wager): string {
   return w.place === 'last' ? tr('Last place {does}.', { does: w.does }) : tr('First place {does}.', { does: w.does });
 }
 
+/** The pause line: "Sanne and Joris are keeping it up today." Null when nobody is. */
+export function keepingItUpLine(names: string[]): string | null {
+  if (names.length === 0) return null;
+  if (names.length === 1) return tr('{name} is keeping it up today.', { name: names[0] });
+  if (names.length === 2) return tr('{a} and {b} are keeping it up today.', { a: names[0], b: names[1] });
+  return tr('{a}, {b} and {n} more are keeping it up today.', { a: names[0], b: names[1], n: names.length - 2 });
+}
+
 /** One dot. Kept is full mint, bent a soft amber ring, today an outline, resting faint. */
 export function DotView({ dot, size = 14 }: { dot: Dot | null; size?: number }) {
   const { c } = useTheme();
@@ -112,7 +121,7 @@ export function LeagueTodayCard({ league }: { league: LeagueView }) {
   const today = dayKey(new Date());
   const ranked = ranking(weekScores(league.members, weekStartOf(today), today));
   const me = ranked.find((s) => s.id === league.you);
-  const keeping = league.members.filter((m) => m.results[dayKey(new Date(Date.now() - 86_400_000))] === 'kept').length;
+  const keeping = league.members.filter((m) => m.results[shiftDay(today, -1)] === 'kept').length;
   return (
     <Pressable accessibilityRole="button" onPress={() => router.push('/detox')} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
       <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.35)' }]}>
@@ -135,6 +144,28 @@ export function LeagueTodayCard({ league }: { league: LeagueView }) {
         </View>
       </GlassCard>
     </Pressable>
+  );
+}
+
+/** On Today when you are in no league: an invitation, never a nag. "Not now" hides it; Settings keeps the way in. */
+export function DetoxStartCard({ onHide }: { onHide: () => void }) {
+  const { c, t } = useTheme();
+  return (
+    <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.35)' }]}>
+      <Text style={[t.label, { color: MINT }]}>{tr('Detox Together')}</Text>
+      <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Seven days less phone, with friends')}</Text>
+      <Text style={[t.caption, { color: c.textSecondary }]}>
+        {tr('Each on your own goal. Your league sees your days kept, never your minutes or apps.')}
+      </Text>
+      <View style={styles.between}>
+        <Pressable accessibilityRole="button" onPress={onHide} style={styles.textBtn}>
+          <Text style={[t.button, { fontSize: 14, color: c.textSecondary }]}>{tr('Not now')}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/detox/start')} style={styles.textBtn}>
+          <Text style={[t.button, { fontSize: 14, color: c.link }]}>{tr('Start a detox')}</Text>
+        </Pressable>
+      </View>
+    </GlassCard>
   );
 }
 
@@ -267,5 +298,6 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   member: { gap: space.sm, paddingVertical: space.md, borderTopWidth: 1 },
   wave: { minHeight: MIN_TOUCH - 8, minWidth: MIN_TOUCH, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  textBtn: { minHeight: MIN_TOUCH, justifyContent: 'center' },
   share: { width: 360, height: 640, padding: 24, gap: space.lg, backgroundColor: '#0B1D2E' },
 });

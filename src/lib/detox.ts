@@ -348,6 +348,28 @@ export function yesterdaySummary(
   return { kept, of: there.length, best: best ?? null };
 }
 
+/** The morning note goes out between these hours, never later: no league news in the evening. */
+export const MORNING_FROM_HOUR = 6;
+export const MORNING_UNTIL_HOUR = 12;
+/** From this hour the note goes out even if not every friend's phone has reported yesterday yet. */
+export const MORNING_WAIT_UNTIL_HOUR = 10;
+
+/**
+ * Whether the morning note about yesterday should go out now: once a day,
+ * only in the morning, and only with something to say. It waits until every
+ * active friend's yesterday is in, or until 10:00 at the latest.
+ */
+export function morningNoteDue(now: Date, lastSent: string | null, members: DetoxMember[]): boolean {
+  const hour = now.getHours();
+  if (hour < MORNING_FROM_HOUR || hour >= MORNING_UNTIL_HOUR) return false;
+  const today = dayKey(now);
+  if (lastSent === today) return false;
+  const yesterday = shiftDay(today, -1);
+  const expected = members.filter((m) => dotFor(m, yesterday, today) !== null && !isResting(m, today));
+  if (!expected.some((m) => m.results[yesterday])) return false;
+  return hour >= MORNING_WAIT_UNTIL_HOUR || expected.every((m) => m.results[yesterday]);
+}
+
 /* ------------------------------------------------------------------ joining */
 
 const LEAGUE_CODE = /^[A-HJKMNP-Z2-9]{8}$/;

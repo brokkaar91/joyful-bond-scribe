@@ -15,6 +15,7 @@ import {
   judgeDay,
   isLeagueCode,
   keepingItUp,
+  morningNoteDue,
   leagueFromReferrer,
   nightOwlTamed,
   oldEnough,
@@ -256,6 +257,34 @@ describe('friendly lines', () => {
     expect(s.kept).toBe(2);
     expect(s.of).toBe(3);
     expect(s.best).toEqual({ name: 'Joris', days: 5 });
+  });
+});
+
+describe('the morning note', () => {
+  // Wednesday 7 October: yesterday is Tuesday, index 1.
+  const at = (hour: number) => new Date(`${day(2)}T${String(hour).padStart(2, '0')}:30:00`);
+  const all = [member('me', ['kept', 'kept']), member('Sanne', ['kept', 'bent'])];
+  const partly = [member('me', ['kept', 'kept']), member('Sanne', ['kept'])];
+
+  it('goes out in the morning only, never in the evening', () => {
+    expect(morningNoteDue(at(5), null, all)).toBe(false);
+    expect(morningNoteDue(at(7), null, all)).toBe(true);
+    expect(morningNoteDue(at(12), null, all)).toBe(false);
+    expect(morningNoteDue(at(21), null, all)).toBe(false);
+  });
+
+  it('goes out once a day', () => {
+    expect(morningNoteDue(at(8), day(2), all)).toBe(false);
+    expect(morningNoteDue(at(8), day(1), all)).toBe(true);
+  });
+
+  it('waits for every friend’s yesterday until 10:00', () => {
+    expect(morningNoteDue(at(8), null, partly)).toBe(false);
+    expect(morningNoteDue(at(10), null, partly)).toBe(true);
+  });
+
+  it('says nothing when there is nothing about yesterday', () => {
+    expect(morningNoteDue(at(10), null, [member('me', [])])).toBe(false);
   });
 });
 

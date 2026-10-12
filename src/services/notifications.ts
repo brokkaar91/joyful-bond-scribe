@@ -190,6 +190,23 @@ export async function notifyServiceStopped(): Promise<void> {
   });
 }
 
+/**
+ * Detox Together: the morning note about yesterday in the league, shown at
+ * once. The caller (src/services/detoxMorning.ts) makes sure it is morning.
+ */
+export async function notifyDetoxMorning(title: string, body: string): Promise<void> {
+  await Notifications.scheduleNotificationAsync({
+    identifier: 'detox-morning',
+    content: {
+      title,
+      body,
+      data: { url: '/detox' },
+      ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
+    },
+    trigger: null,
+  });
+}
+
 const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'reminder', 'result'];
 
 /**
