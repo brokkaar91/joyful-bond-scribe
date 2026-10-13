@@ -112,7 +112,7 @@ const en = {
   },
   doom: {
     chip: 'New: Doomscroll limit',
-    eyebrow: 'New · Doomscroll limit',
+    eyebrow: 'New · Doomscroll limit · Premium',
     title: 'Stuck in the scroll? It steps in.',
     lead: 'After 15 minutes of scrolling without a break, a pause opens right inside the app. Keep going and the next one lasts a little longer. It never blocks: carrying on is always possible.',
     points: [
@@ -234,7 +234,6 @@ const en = {
     free: 'Free',
     freeSub: 'For good. No card needed.',
     freeItems: [
-      'Doomscroll limit',
       'Pauses before 3 apps',
       'A timer per app',
       '1 scheduled block',
@@ -245,7 +244,7 @@ const en = {
     perYear: 'a year · {perMonth} a month',
     other: 'Or {monthly} a month · Students {student} a year',
     premiumItems: [
-      'Your own doomscroll limit, with dimming',
+      'Doomscroll limit, with your own limit and dimming',
       'Every app, every block',
       'Strict mode',
       'Feed filter',
@@ -288,7 +287,7 @@ const en = {
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, app timers, the Doomscroll limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'Pauses, app timers, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -477,7 +476,7 @@ const nl: SiteText = {
   },
   doom: {
     chip: 'Nieuw: Doomscroll limit',
-    eyebrow: 'Nieuw · Doomscroll limit',
+    eyebrow: 'Nieuw · Doomscroll limit · Premium',
     title: 'Blijf je hangen in de feed? Hij grijpt in.',
     lead: 'Na 15 minuten scrollen zonder pauze opent er midden in de app een pauze. Ga je door, dan duurt de volgende iets langer. Hij blokkeert nooit: doorgaan kan altijd.',
     points: [
@@ -599,7 +598,6 @@ const nl: SiteText = {
     free: 'Gratis',
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
-      'Doomscroll limit',
       'Pauze vóór 3 apps',
       'Een timer per app',
       "1 schema",
@@ -610,7 +608,7 @@ const nl: SiteText = {
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
-      'Je eigen doomscroll limit, met dimmen',
+      'Doomscroll limit, met je eigen limiet en dimmen',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Feed filter',
@@ -653,7 +651,7 @@ const nl: SiteText = {
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, app-timers, de Doomscroll limit, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, app-timers, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',

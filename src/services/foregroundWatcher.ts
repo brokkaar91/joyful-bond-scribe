@@ -31,7 +31,7 @@ import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { doomscrollCheck, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
+import { doomscrollCheck, doomscrollLater, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
 import { detoxMorningTick } from '@/services/detoxMorning';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
@@ -268,7 +268,8 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // The Doomscroll limit's check: the same app is still in front after the
   // limit. Not an app switch, so nothing else below applies.
   if (event.source === 'doomscroll') {
-    if (!busy()) await doomscrollCheck(packageName, event.timestamp);
+    if (busy()) await doomscrollLater(packageName, event.timestamp);
+    else await doomscrollCheck(packageName, event.timestamp, usePause.getState().graceUntilFor(packageName)?.getTime() ?? 0);
     return;
   }
 

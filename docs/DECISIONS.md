@@ -5,6 +5,29 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-13 — The Doomscroll limit is Premium; features that crossed each other
+
+Geoff: "Ik vind dat de doomscroll premium moet zijn", and: "zijn er bepaalde functies die
+conflicteren met elkaar".
+
+- **Doomscroll limit: Premium as a whole** (`MODULE_META.doomscroll.premium`). Without Premium it is
+  off, and switching it on opens the paywall. It is on during the 7-day challenge. Listed on the
+  paywall, the Premium diamond, the onboarding comparison, the website pricing and the manual.
+- **Fixed: a Focus started after "Open anyway" waited.** The open-anyway window (up to 15 minutes)
+  won over a new Focus, so the app kept opening. Starting a Focus (or a strict session) now ends
+  the window for its apps (`usePause.endGrace`).
+- **Fixed: the Doomscroll limit broke into "Open for 15 min".** Late at night its pause came after
+  8 minutes, inside the time the user chose. It now waits for the end of that time, plus its own
+  5 minutes, so the check-in and the pause no longer arrive together.
+- **Fixed: a Doomscroll check that fell while the Feed filter overlay was up was lost** for the rest
+  of that scroll. It now tries again a minute later.
+- **Left as is (no conflict in practice):** "evening" means 22:00 for the darker pause and the
+  Doomscroll limit's night, but 23:00 for the evening block and quiet hours; a fixed pause style
+  ("The shield closes") never shows the sand when a timer is used up; a browser that is one of the
+  chosen apps gets a pause and, on a blocked site, the site block as well.
+
+---
+
 ## 2026-10-13 — Choosing apps: one list by time (AK4); the consent tick always in view
 
 Geoff, on the apps step ("We picked the ones that pull hardest" with "0 of 7 chosen", Gmail and Meet

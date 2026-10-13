@@ -32,6 +32,7 @@ import {
   scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
@@ -124,6 +125,8 @@ export default function StrictMode() {
       now: new Date(),
     });
     await insertDeepPauseSession(next);
+    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
+    await usePause.getState().endGrace(next.packages);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
     // A strict block is enforced through Deep Pause, so make sure it is on.
     if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);

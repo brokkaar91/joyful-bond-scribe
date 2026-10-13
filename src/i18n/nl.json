@@ -751,9 +751,8 @@
  "How we handle it": "Zo gaan we ermee om",
  "Blocks you can’t stop halfway, only when you switch them on": "Blokken die je niet halverwege stopt, alleen als jij ze aanzet",
  "Doomscroll limit": "Doomscroll limit",
- "A pause in the middle of a long scroll": "Een pauze midden in lang scrollen",
+ "A pause in the middle of a long scroll": "Een pauze midden in een lange scroll",
  "A pause in the middle of a long scroll, a little longer each time": "Een pauze midden in lang scrollen, elke keer iets langer",
- "Set your own doomscroll limit, and let the screen dim": "Kies je eigen doomscroll limit, en laat het scherm dimmen",
  "Better": "Beter",
  "The same": "Hetzelfde",
  "Worse": "Slechter",
@@ -1741,5 +1740,7 @@
  "Hide the apps you hardly use": "Verberg de apps die je amper gebruikt",
  "Show {n} apps you hardly use": "Toon {n} apps die je amper gebruikt",
  "Chat, e-mail and calls are never switched on for you.": "Chat, e-mail en bellen zetten we nooit voor je aan.",
- "hardly used": "amper gebruikt"
+ "hardly used": "amper gebruikt",
+ "Doomscroll limit: a pause in the middle of a long scroll": "Doomscroll limit: een pauze midden in een lange scroll",
+ "Doomscroll limit: a pause mid-scroll": "Doomscroll limit: pauze midden in het scrollen"
 }

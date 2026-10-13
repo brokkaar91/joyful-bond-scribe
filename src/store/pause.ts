@@ -72,6 +72,11 @@ export type PauseState = {
   grantUnlock: (packageName: string, until: Date) => Promise<void>;
   /** A grace window without a pause of its own: the Doomscroll limit's "5 more minutes". */
   grantGrace: (packageName: string, until: Date) => Promise<void>;
+  /**
+   * Ends the grace windows of these apps: a Focus started now covers them at
+   * once, even if "Open anyway" let them in a few minutes ago.
+   */
+  endGrace: (packageNames: string[]) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
   clear: () => void;
 };
@@ -229,6 +234,20 @@ export const usePause = create<PauseState>((set, get) => ({
     // Told to the native side too, which decides while ScreenLimit is not running.
     void PauseLoopNative.setQuietUntil(packageName, until).catch(() => undefined);
     return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+  },
+
+  async endGrace(packageNames) {
+    const ending = new Set(packageNames);
+    const keep = (map: Record<string, number>) => Object.fromEntries(Object.entries(map).filter(([k]) => !ending.has(k)));
+    set({ grace: keep(get().grace) });
+    for (const p of ending) void PauseLoopNative.setQuietUntil(p, new Date(0)).catch(() => undefined);
+    // Not savePauseWindows: that keeps the longest of what is saved and what is in memory.
+    const now = Date.now();
+    const saved = await loadPauseWindows();
+    await setSetting('pauseWindows', {
+      grace: unexpired(keep(merged(saved.grace, get().grace)), now),
+      unlocked: unexpired(merged(saved.unlocked, get().unlocked), now),
+    });
   },
 
   grantGrace(packageName, until) {

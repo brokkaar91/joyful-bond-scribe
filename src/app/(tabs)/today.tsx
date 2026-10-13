@@ -70,6 +70,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -238,6 +239,8 @@ export default function Today() {
       now: new Date(),
     });
     await insertDeepPauseSession(next);
+    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
+    await usePause.getState().endGrace(next.packages);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
     // Focus is enforced through blocks, so make sure they are on.
     if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
@@ -350,6 +353,7 @@ export default function Today() {
           icon: 'wave' as IconName,
           href: '/settings/doomscroll',
           tone: 'accent' as const,
+          premium: 'doomscroll' as const,
         }]
       : []),
     {

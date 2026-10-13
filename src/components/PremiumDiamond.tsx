@@ -16,10 +16,11 @@ import Icon, { type IconName } from './Icon';
 const VIOLET = ['#E9D5FF', '#A78BFA', '#38BDF8'] as const;
 const GOLD = ['#FEF3C7', '#FBBF24', '#F59E0B'] as const;
 
-/** The same five things the paywall lists. */
+/** The same things the paywall lists. */
 const POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('Every app, and as many blocks as you need') },
   { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
+  { icon: 'wave', text: () => tr('Doomscroll limit: a pause in the middle of a long scroll') },
   { icon: 'filter', text: () => tr('Feed filter: keep the app, lose the feed') },
   { icon: 'globe', text: () => (FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser')) },
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },

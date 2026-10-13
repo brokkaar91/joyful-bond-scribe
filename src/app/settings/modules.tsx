@@ -22,6 +22,7 @@ import { tr } from '@/i18n';
  */
 /** The paywall headline for each Premium module. */
 const MODULE_FEATURE: Partial<Record<ModuleKey, PremiumFeature>> = {
+  doomscroll: 'doomscroll',
   lab: 'lab',
   feed: 'feed',
   hard: 'strict',

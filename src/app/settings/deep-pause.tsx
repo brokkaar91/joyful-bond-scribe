@@ -31,6 +31,7 @@ import { useUsage } from '@/store/usage';
 import { FREE_LIMITS, activeApps } from '@/lib/premium';
 import { FOCUS_STOPS } from '@/lib/slider';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
@@ -73,6 +74,8 @@ export default function DeepPauseSettings() {
       now: new Date(),
     });
     await insertDeepPauseSession(next);
+    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
+    await usePause.getState().endGrace(next.packages);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
     await syncNativeWatchLists();
     setSession(next);

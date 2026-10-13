@@ -79,7 +79,8 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   doomscroll: {
     get title() { return tr('Doomscroll limit'); },
     get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
-    premium: false,
+    // Premium as a whole (Geoff, 2026-10-13: "Ik vind dat de doomscroll premium moet zijn").
+    premium: true,
   },
   ai: {
     get title() { return tr('Think first'); },
