@@ -40,8 +40,6 @@ export type TodayDashboardProps = {
   /** Meters scrolled today in the chosen apps; null when the phone cannot measure it. */
   meters: number | null;
   week: WeekBar[];
-  /** Shown full width right under Time back: the Focus card on Today. */
-  afterTimeBack?: React.ReactNode;
 };
 
 /**
@@ -82,8 +80,6 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           </>
         )}
       </Tile>
-
-      {p.afterTimeBack ? <View style={styles.wide}>{p.afterTimeBack}</View> : null}
 
       {/* Where the time went. */}
       <Tile wide>

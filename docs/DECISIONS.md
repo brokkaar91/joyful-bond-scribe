@@ -977,3 +977,7 @@ the block's hours and share of the day in the middle, the times large ("23:00 to
 the days ("Every day · through the night"). The coverage bar from earlier today makes way for
 it. The hour wheels are bigger everywhere they are used: taller rows (48), the chosen hour at 34,
 its neighbours at 22.
+
+## 2026-10-13 · Today: Focus card on top
+Geoff: the Focus shield goes first on Today, with "Today in your apps" / Time back and the
+statistics under it. The Focus card no longer sits inside the dashboard after the first tile.
