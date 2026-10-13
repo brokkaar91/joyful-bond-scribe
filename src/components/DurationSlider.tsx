@@ -1,17 +1,13 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 import {
   durationLabel,
-  hourAt,
-  hourPosition,
   indexAt,
   lastAllowed,
-  nearerThumb,
   nearestIndex,
   positionOf,
-  rangeSpans,
 } from '@/lib/slider';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -183,114 +179,6 @@ export function DurationSlider({
   );
 }
 
-/**
- * The same slider for a block's hours: two thumbs, from and until. A block
- * through the night (22:00 → 07:00) fills both ends of the track.
- */
-export function HourRangeSlider({
-  from,
-  to,
-  onChange,
-}: {
-  from: number;
-  to: number;
-  onChange: (from: number, to: number) => void;
-}) {
-  const { c, t } = useTheme();
-  const track = useTrack();
-  const latest = useRef({ from, to, onChange });
-  latest.current = { from, to, onChange };
-  const grabbed = useRef<'from' | 'to'>('to');
-  const [active, setActive] = useState<'from' | 'to' | null>(null);
-
-  function move(which: 'from' | 'to', fraction: number) {
-    const { from: f, to: u, onChange: change } = latest.current;
-    const h = hourAt(fraction, which === 'to');
-    if (which === 'from' ? h === f : h === u) return;
-    tick();
-    if (which === 'from') {
-      latest.current.from = h;
-      change(h, u);
-    } else {
-      latest.current.to = h;
-      change(f, h);
-    }
-  }
-
-  const pan = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (e) => {
-        const f = track.start(e);
-        grabbed.current = nearerThumb(f, latest.current.from, latest.current.to);
-        setActive(grabbed.current);
-        move(grabbed.current, f);
-      },
-      onPanResponderMove: (e) => move(grabbed.current, track.at(e)),
-      onPanResponderRelease: () => setActive(null),
-      onPanResponderTerminate: () => setActive(null),
-    }),
-  ).current;
-
-  const clock = (h: number) => `${String(h % 24).padStart(2, '0')}:00`;
-  const hourStep = (which: 'from' | 'to', delta: number) => {
-    tick();
-    if (which === 'from') onChange((from + delta + 24) % 24, to);
-    else onChange(from, (to + delta + 24) % 24);
-  };
-
-  return (
-    <View style={styles.wrap}>
-      <View style={styles.clocks} importantForAccessibility="no-hide-descendants">
-        <Text style={[t.display, styles.clock, { color: active === 'from' ? c.accent : c.textPrimary }]}>{clock(from)}</Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('to')}</Text>
-        <Text style={[t.display, styles.clock, { color: active === 'to' ? c.accent : c.textPrimary }]}>{clock(to)}</Text>
-      </View>
-      <View onLayout={track.onLayout} style={styles.track} {...pan.panHandlers}>
-        <View pointerEvents="none" style={[styles.rail, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
-        {rangeSpans(from, to).map(([a, b]) => (
-          <View
-            key={a}
-            pointerEvents="none"
-            style={[styles.rail, { left: `${a * 100}%`, width: `${(b - a) * 100}%`, backgroundColor: c.accent }]}
-          />
-        ))}
-        {(['from', 'to'] as const).map((which) => (
-          <View
-            key={which}
-            accessible
-            accessibilityRole="adjustable"
-            accessibilityLabel={which === 'from' ? tr('From') : tr('Until')}
-            accessibilityValue={{ text: clock(which === 'from' ? from : to) }}
-            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={(e) => hourStep(which, e.nativeEvent.actionName === 'increment' ? 1 : -1)}
-            style={[
-              styles.thumb,
-              { left: `${hourPosition(which === 'from' ? from : to, which === 'to') * 100}%`, backgroundColor: c.textPrimary },
-            ]}
-          />
-        ))}
-      </View>
-      <View style={[styles.ticks, { marginHorizontal: 0 }]} importantForAccessibility="no-hide-descendants">
-        {[0, 6, 12, 18, 24].map((h) => (
-          <Text
-            key={h}
-            style={[
-              t.caption,
-              styles.tick,
-              { left: `${(h / 24) * 100}%`, color: c.textMuted, transform: [{ translateX: h === 0 ? 0 : h === 24 ? -16 : -8 }] },
-            ]}
-          >
-            {String(h).padStart(2, '0')}
-          </Text>
-        ))}
-      </View>
-    </View>
-  );
-}
-
 function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'; label: string; disabled: boolean; onPress: () => void }) {
   const { c, t } = useTheme();
   return (
@@ -354,6 +242,4 @@ const styles = StyleSheet.create({
   },
   ticks: { height: 16, marginHorizontal: MIN_TOUCH + space.md },
   tick: { position: 'absolute', fontSize: 11 },
-  clocks: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  clock: { fontSize: 30, lineHeight: 34 },
 });

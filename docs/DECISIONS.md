@@ -5,6 +5,17 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-13 — Block hours on two wheels (TS2)
+
+Geoff, on the block editor's two-thumb slider ("19:00 to 09:00" with the left thumb at 9 and the right
+at 19): "het werkt niet lekker". Five ways on the canvas "ScreenLimit tijd kiezen" (TS1–TS5); he chose
+TS2, "door de hele app". The block editor was the only place with a time-of-day slider: it now has two
+wheels, From and Until, like an alarm clock (`src/components/TimeWheels.tsx`), with a tick on every
+hour, tap-to-pick and TalkBack increment/decrement. Blocks stay in whole hours. The duration sliders
+(Focus, Strict mode, an hour's worth) are not times of day and stay.
+
+---
+
 ## 2026-10-13 — The Doomscroll limit is Premium; features that crossed each other
 
 Geoff: "Ik vind dat de doomscroll premium moet zijn", and: "zijn er bepaalde functies die
