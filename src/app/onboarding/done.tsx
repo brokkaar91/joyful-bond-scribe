@@ -29,12 +29,9 @@ export default function Done() {
   const usage = useUsage();
   const perms = usePermissions();
   const [firmness, setFirmness] = useState<Firmness>('balanced');
-  const [firstBlock, setFirstBlock] = useState<{ label: string; from: number; to: number } | null>(null);
+  const [eveningFrom, setEveningFrom] = useState<number | null>(null);
   useEffect(() => {
-    void listDeepPauseSchedules().then((list) => {
-      const b = list.find((x) => x.id === EVENING_BLOCK_ID && x.enabled);
-      setFirstBlock(b ? { label: b.label, from: b.fromHour, to: b.toHour } : null);
-    });
+    void listDeepPauseSchedules().then((list) => setEveningFrom(list.find((s) => s.id === EVENING_BLOCK_ID && s.enabled)?.fromHour ?? null));
   }, []);
   const play = useIntro();
 
@@ -63,8 +60,8 @@ export default function Done() {
   const first = scrollApps[0];
   const rows: { icon: IconName; label: string; value: string }[] = [
     { icon: 'lock', label: tr('A pause first'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
-    ...(firstBlock
-      ? [{ icon: 'moon' as IconName, label: tr('Your block'), value: tr('{label}, {from} to {to}', { label: firstBlock.label, from: `${String(firstBlock.from).padStart(2, '0')}:00`, to: `${String(firstBlock.to).padStart(2, '0')}:00` }) }]
+    ...(eveningFrom !== null
+      ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: `${eveningFrom}:00` }) }]
       : []),
     ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }] : []),
     {

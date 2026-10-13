@@ -1,19 +1,19 @@
 import { FEATURES } from '../../config/features';
-import { AFTER_BLOCK, ONBOARDING_STEPS, STEP, onboardingOrder } from '../onboardingSteps';
+import { AFTER_EVENINGS, ONBOARDING_STEPS, STEP, onboardingOrder } from '../onboardingSteps';
 
 describe('the onboarding steps', () => {
   it('leaves out the AI step while Think first is off', () => {
     expect(FEATURES.ai).toBe(false);
     expect(onboardingOrder(false)).not.toContain('ai');
     expect(onboardingOrder(true)).toContain('ai');
-    expect(ONBOARDING_STEPS).toBe(8);
-    expect(AFTER_BLOCK).toBe('/onboarding/shield');
+    expect(ONBOARDING_STEPS).toBe(9);
+    expect(AFTER_EVENINGS).toBe('/onboarding/shield');
   });
 
   it('numbers the shown steps 1 to the end, without a gap', () => {
     expect(STEP.access).toBe(1);
-    expect(STEP.block).toBe(6);
-    expect(STEP.shield).toBe(7);
+    expect(STEP.evenings).toBe(7);
+    expect(STEP.shield).toBe(8);
     expect(STEP.done).toBe(ONBOARDING_STEPS);
   });
 });

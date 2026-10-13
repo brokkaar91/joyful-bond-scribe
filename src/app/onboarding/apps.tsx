@@ -114,7 +114,7 @@ export default function Apps() {
       await setBaseline(measured);
     }
     await refresh();
-    router.push('/onboarding/block');
+    router.push('/onboarding/timers');
   }
 
 

@@ -982,12 +982,8 @@ its neighbours at 22.
 Geoff: the Focus shield goes first on Today, with "Today in your apps" / Time back and the
 statistics under it. The Focus card no longer sits inside the dashboard after the first tile.
 
-## 2026-10-13 · Onboarding: "Your first block" replaces the timers and evening steps (OB2)
-Geoff found "how many minutes do you want to save" confusing: it was unclear how it works in the
-app. The onboarding now asks one thing people understand: when should your apps rest (Bedtime,
-Study, Deep work or your own hours, on the big wheels, with the day ring). It creates the first
-block (id `evening`, so a re-run never duplicates) for the apps just chosen. The timers per app are
-no longer asked: they are saved at the default (a bit under what each app takes now), also when
-the person taps "Not now", so Today's "time back", the 80% heads-up and the paywall's years keep
-working. The old evening step only appeared after a late night; the block step is for everyone.
-Steps go from 9 to 8. Timers can still be changed in Settings → App timers.
+## 2026-10-13 · Onboarding keeps the timers step; the "first block" step is undone
+Geoff first picked OB2 (a "Your first block" step instead of the timers and evening steps), then
+asked to undo it: the onboarding is back as before, with "Set a timer per app" and the evening
+step. Blocks stay a thing you add on the Blocks tab. The design is kept on the canvas
+"ScreenLimit onboarding: je eerste blok" if it comes back.

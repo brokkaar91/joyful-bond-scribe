@@ -15,13 +15,14 @@ export type OnboardingStepKey =
   | 'years'
   | 'moves'
   | 'apps'
-  | 'block'
+  | 'timers'
+  | 'evenings'
   | 'ai'
   | 'shield'
   | 'done'
   | 'account';
 
-const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'block', 'ai', 'shield', 'done', 'account'];
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'done', 'account'];
 
 /** The steps this build shows, in order. */
 export function onboardingOrder(withAi: boolean, withAccount = false): OnboardingStepKey[] {
@@ -37,8 +38,8 @@ export const STEP = Object.fromEntries(
   ALL.map((key, i) => [key, Math.max(1, ALL.slice(0, i + 1).filter((k) => ORDER.includes(k)).length)]),
 ) as Record<OnboardingStepKey, number>;
 
-/** Where the block step goes next: the AI step, or straight to switching the shield on. */
-export const AFTER_BLOCK = FEATURES.ai ? ('/onboarding/ai' as const) : ('/onboarding/shield' as const);
+/** Where the evening step goes next: the AI step, or straight to switching the shield on. */
+export const AFTER_EVENINGS = FEATURES.ai ? ('/onboarding/ai' as const) : ('/onboarding/shield' as const);
 
-/** The first block the block step sets up (Bedtime 23:00–07:00 unless chosen otherwise). */
+/** The evening block the "two evenings" step sets up (23:00–07:00). */
 export const EVENING_BLOCK_ID = 'evening';
