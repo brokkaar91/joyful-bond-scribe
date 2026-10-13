@@ -988,10 +988,6 @@ asked to undo it: the onboarding is back as before, with "Set a timer per app" a
 step. Blocks stay a thing you add on the Blocks tab. The design is kept on the canvas
 "ScreenLimit onboarding: je eerste blok" if it comes back.
 
-## 2026-10-13 · Blocks ring: quieter and clearer, in the app's own style
-Geoff found the five ring designs "too much": it should look like the rest of the app, and be
-clearer. The ring is now one quiet track with rounded arcs in the app's colours and a little air
-between blocks; a night block is one arc across midnight (`joinAtMidnight`); a white dot marks
-now (no clock hand). It stands centred and larger, with "13h · 54% of your day" in the middle.
-Under it each block is a row with its colour, name, hours of the day and length, and one line
-explains the key: in colour your apps are closed, the white dot is now.
+## 2026-10-13 · Blocks ring back as it was
+Geoff: "Maak het zoals het eerst was". The quieter ring with rows under it is undone; the Blocks
+ring is the CV3 ring again (ring with hand and hour labels, block hours beside it).
