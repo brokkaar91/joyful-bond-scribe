@@ -1,5 +1,6 @@
-import { AI_PACKAGES, BROWSER_PACKAGES, MESSAGING_PACKAGES, SCROLL_PACKAGES, SHOPPING_PACKAGES, VIDEO_PACKAGES } from '@/data/apps';
+import { AI_PACKAGES, BROWSER_PACKAGES, MESSAGING_PACKAGES, SCROLL_PACKAGES, SHOPPING_PACKAGES, VIDEO_PACKAGES, WORK_PACKAGES } from '@/data/apps';
 import { tr } from '@/i18n';
+import type { RankedApp } from '@/lib/appRanking';
 
 /**
  * The groups every app list is sorted into, like the Play Store and the
@@ -64,6 +65,7 @@ export function groupFor(packageName: string, androidCategory?: number): AppGrou
   if (packageName in AI_PACKAGES) return 'ai';
   if (packageName in VIDEO_PACKAGES) return 'video';
   if (packageName in MESSAGING_PACKAGES) return 'messaging';
+  if (packageName in WORK_PACKAGES) return 'productivity';
   if (packageName in SCROLL_PACKAGES) return 'social';
   if (packageName in SHOPPING_PACKAGES) return 'shopping';
   if ((BROWSER_PACKAGES as readonly string[]).includes(packageName)) return 'browsers';
@@ -72,6 +74,25 @@ export function groupFor(packageName: string, androidCategory?: number): AppGrou
 }
 
 export type PickerApp = { packageName: string; label: string };
+
+/**
+ * Any list of apps as the ranked list wants it: how long each is used, whether
+ * it pulls (social, video, games…, not chat, mail or tools) and whether
+ * ScreenLimit knows it as a scroller.
+ */
+export function toRanked(
+  apps: PickerApp[],
+  minutes: Record<string, number>,
+  categories: Record<string, number> = {},
+): RankedApp[] {
+  return apps.map((app) => ({
+    packageName: app.packageName,
+    label: app.label,
+    dailyMinutes: minutes[app.packageName] ?? 0,
+    known: app.packageName in SCROLL_PACKAGES,
+    pulls: PULL_GROUPS.includes(groupFor(app.packageName, categories[app.packageName])),
+  }));
+}
 
 export type AppGroup<T extends PickerApp> = { key: AppGroupKey; apps: T[] };
 

@@ -5,7 +5,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollReset } from '@/services/doomscroll';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { clearUsageCache } from '@/services/usage';
-import { usePact } from '@/store/pact';
+import { useAccount } from '@/store/account';
 import { useOnboarding } from '@/store/onboarding';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -22,6 +22,8 @@ export async function deleteEverything(): Promise<void> {
 
   await doomscrollReset();
   await deleteAllData();
+  // Signed out on this phone; deleting the account itself is in Settings → Account.
+  await useAccount.getState().signOut().catch(() => undefined);
   clearUsageCache();
   await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {
     // Notifications not allowed: nothing was scheduled.
@@ -29,7 +31,6 @@ export async function deleteEverything(): Promise<void> {
 
   const premium = usePremium.getState();
   usePremium.setState({ challenge: null });
-  usePact.setState({ pact: null, pending: null, loaded: false });
   useOnboarding.setState({ measured: null, measuring: false });
   await premium.apply(premium.entitlement);
 

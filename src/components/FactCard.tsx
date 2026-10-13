@@ -18,16 +18,16 @@ const badgeLabel = (badge: Fact['badge']): string =>
  * The highlighted part is rendered bold inside the sentence, as in the designs.
  * No medical or therapeutic claims: facts state findings, never advice.
  */
-export default function FactCard({ fact, compact = false }: { fact: Fact; compact?: boolean }) {
+export default function FactCard({ fact, compact = false, small = false }: { fact: Fact; compact?: boolean; small?: boolean }) {
   const { c, t } = useTheme();
   const [before, after] = splitOnHighlight(fact.text, fact.highlight);
 
   return (
-    <View style={[styles.card, { backgroundColor: c.glassSoft, borderColor: c.glassBorder }]}>
+    <View style={[styles.card, small && styles.small, { backgroundColor: c.glassSoft, borderColor: c.glassBorder }]}>
       {compact ? null : (
         <Text style={[t.label, { color: c.textMuted, marginBottom: space.sm }]}>{tr('Did you know')}</Text>
       )}
-      <Text style={[t.body, { color: c.textPrimary }]}>
+      <Text style={[t.body, small && { fontSize: 14, lineHeight: 20 }, { color: c.textPrimary }]}>
         {before}
         {fact.highlight ? (
           <Text style={{ fontWeight: '700', color: c.textPrimary }}>{fact.highlight}</Text>
@@ -54,5 +54,7 @@ function splitOnHighlight(text: string, highlight?: string): [string, string] {
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, borderWidth: 1, padding: space.base, gap: space.md },
+  // On the pause, where everything has to fit on one screen.
+  small: { paddingVertical: space.md, gap: space.sm },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, flexWrap: 'wrap' },
 });

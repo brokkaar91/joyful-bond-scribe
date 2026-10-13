@@ -20,7 +20,7 @@ export function morningNoteText(league: Pick<LeagueView, 'name' | 'members'>, to
       ? tr('Everyone kept their goal: a group day. 🤝')
       : tr('{kept} of {of} kept their goal.', { kept: s.kept, of: s.of });
   const best = s.best ? ` ${tr('{name} is on a {days}-day streak. 🔥', { name: s.best.name, days: s.best.days })}` : '';
-  return { title: tr('Yesterday in {league}', { league: league.name }), body: `${first}${best}` };
+  return { title: tr('Yesterday in {group}', { group: league.name }), body: `${first}${best}` };
 }
 
 /**

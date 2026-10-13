@@ -2,14 +2,11 @@ import {
   FOCUS_STOPS,
   STRICT_STOPS,
   durationLabel,
-  hourAt,
-  hourPosition,
   indexAt,
   lastAllowed,
-  nearerThumb,
   nearestIndex,
   positionOf,
-  rangeSpans,
+  wheelIndex,
 } from '../slider';
 
 describe('duration stops', () => {
@@ -53,29 +50,17 @@ describe('duration stops', () => {
   });
 });
 
-describe('block hours', () => {
-  it('put midnight as an end at the far right', () => {
-    expect(hourPosition(0, true)).toBe(1);
-    expect(hourPosition(0, false)).toBe(0);
-    expect(hourPosition(12, false)).toBe(0.5);
+describe('wheelIndex', () => {
+  it('rests on the nearest whole row', () => {
+    expect(wheelIndex(0, 40, 24)).toBe(0);
+    expect(wheelIndex(19 * 40, 40, 24)).toBe(19);
+    expect(wheelIndex(19 * 40 + 19, 40, 24)).toBe(19);
+    expect(wheelIndex(19 * 40 + 21, 40, 24)).toBe(20);
   });
 
-  it('turn a finger into an hour', () => {
-    expect(hourAt(9 / 24, false)).toBe(9);
-    expect(hourAt(1, false)).toBe(23);
-    expect(hourAt(1, true)).toBe(0);
-    expect(hourAt(0, true)).toBe(1);
-  });
-
-  it('fill one span by day and two through the night', () => {
-    expect(rangeSpans(9, 17)).toEqual([[9 / 24, 17 / 24]]);
-    expect(rangeSpans(22, 7)).toEqual([[22 / 24, 1], [0, 7 / 24]]);
-    expect(rangeSpans(22, 0)).toEqual([[22 / 24, 1]]);
-    expect(rangeSpans(9, 9)).toEqual([]);
-  });
-
-  it('grab the nearer thumb', () => {
-    expect(nearerThumb(0.3, 9, 17)).toBe('from');
-    expect(nearerThumb(0.8, 9, 17)).toBe('to');
+  it('stays within the list when scrolled past an end', () => {
+    expect(wheelIndex(-60, 40, 24)).toBe(0);
+    expect(wheelIndex(5000, 40, 24)).toBe(23);
+    expect(wheelIndex(100, 0, 24)).toBe(0);
   });
 });

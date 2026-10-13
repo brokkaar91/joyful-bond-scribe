@@ -1,16 +1,19 @@
-import { onboardingOrder } from '../onboardingSteps';
+import { FEATURES } from '../../config/features';
+import { AFTER_EVENINGS, ONBOARDING_STEPS, STEP, onboardingOrder } from '../onboardingSteps';
 
 describe('the onboarding steps', () => {
-  it('has no "three moves" step and ends with the shield and done', () => {
-    const order = onboardingOrder(false);
-    expect(order).not.toContain('ai');
-    expect(order.slice(-2)).toEqual(['shield', 'done']);
-    expect(order).toHaveLength(10);
+  it('leaves out the AI step while Think first is off', () => {
+    expect(FEATURES.ai).toBe(false);
+    expect(onboardingOrder(false)).not.toContain('ai');
+    expect(onboardingOrder(true)).toContain('ai');
+    expect(ONBOARDING_STEPS).toBe(9);
+    expect(AFTER_EVENINGS).toBe('/onboarding/shield');
   });
 
-  it('adds the Think first step after the pact only when it ships', () => {
-    const order = onboardingOrder(true);
-    expect(order[order.indexOf('pact') + 1]).toBe('ai');
-    expect(order).toHaveLength(11);
+  it('numbers the shown steps 1 to the end, without a gap', () => {
+    expect(STEP.access).toBe(1);
+    expect(STEP.evenings).toBe(7);
+    expect(STEP.shield).toBe(8);
+    expect(STEP.done).toBe(ONBOARDING_STEPS);
   });
 });

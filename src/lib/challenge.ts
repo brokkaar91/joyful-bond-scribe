@@ -1,4 +1,3 @@
-import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 import { addDays, calendarDaysBetween, dayKey, startOfDay } from './day';
@@ -153,10 +152,16 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
  * "7 days free" to someone on the free version, the challenge day while the
  * challenge runs, and nothing extra once Premium is theirs.
  */
-export type DiamondState = { kind: 'try' } | { kind: 'challenge'; day: number } | { kind: 'premium' };
+/**
+ * The Premium diamond on Today always speaks for Premium (Geoff, 2026-10-12):
+ * on the free version it invites to try, during the 7-day challenge (the free
+ * trial) it shows what Premium gives and which day of the trial it is, and once
+ * paid it opens the subscription. The challenge has its own card on Today.
+ */
+export type DiamondState = { kind: 'try' } | { kind: 'trial'; day: number } | { kind: 'premium' };
 
 export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
-  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'challenge', day: shownDay(challenge, now) };
+  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'trial', day: shownDay(challenge, now) };
   return entitled ? { kind: 'premium' } : { kind: 'try' };
 }
 
@@ -165,18 +170,8 @@ export function diamondState(entitled: boolean, challenge: Challenge | null, now
  * start; each day the challenge puts one Premium feature forward, with a short
  * how-to, and day 7 is the report.
  */
-export type ChallengeUnlock = 'strict' | 'feed' | 'websites' | 'doomscroll' | 'timeBack' | 'apps' | 'schedules' | 'focus';
-
-/**
- * The six days, given what this build ships. A module that is off never gets
- * a day (it would be a button to nowhere): v1 puts Doomscroll limit and Time
- * back in the place of Feed filter and Websites (docs/DECISIONS.md, 2026-10-11).
- */
-export function challengeUnlocks(on: { feed: boolean; websites: boolean }): ChallengeUnlock[] {
-  return ['strict', on.feed ? 'feed' : 'doomscroll', on.websites ? 'websites' : 'timeBack', 'apps', 'schedules', 'focus'];
-}
-
-export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = challengeUnlocks(FEATURES);
+export type ChallengeUnlock = 'strict' | 'feed' | 'websites' | 'apps' | 'schedules' | 'focus';
+export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = ['strict', 'feed', 'websites', 'apps', 'schedules', 'focus'];
 
 /** The day shown to people: 1 on the day it starts, 7 on the last. */
 export function shownDay(c: Challenge, now: Date): number {

@@ -35,7 +35,7 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Give each app a timer, block apps for the hours that matter, and see the time you win back. Android, coming soon.',
+      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, and hide Reels and Shorts while the app stays. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
@@ -77,7 +77,7 @@ const en = {
     title: 'Take back your attention.',
     lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
-    shotPause: 'The ScreenLimit pause: breathe with the shield while your time today is shown in everyday things.',
+    shotPause: 'The ScreenLimit pause: the shield closes over the app and breathes with you, with your minutes and opens today.',
     shotThink: 'Think first: two minutes of your own thinking before the AI.',
   },
   recognition: {
@@ -94,7 +94,7 @@ const en = {
     title: 'A moment between impulse and action.',
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
-      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your time there today in everyday things: a film, a walk, a power nap.'],
+      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your minutes there today and how often you opened it.'],
       ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
@@ -112,18 +112,18 @@ const en = {
   },
   doom: {
     chip: 'New: Doomscroll limit',
-    eyebrow: 'New · Doomscroll limit',
+    eyebrow: 'New · Doomscroll limit · Premium',
     title: 'Stuck in the scroll? It steps in.',
     lead: 'After 15 minutes of scrolling without a break, a pause opens right inside the app. Keep going and the next one lasts a little longer. It never blocks: carrying on is always possible.',
     points: [
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
       ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
-      ['Sooner at night', 'After 22:00 the pause comes after 8 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
-      ['A scroll meter', 'See how far your thumb went, in meters, next to a football pitch or the Euromast. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
+      ['Sooner at night', 'After 23:00 the pause comes after 8 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
+      ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
       ['Your pattern', 'When you get stuck, for how long, and how it felt, in Insights.'],
     ] as Pair[],
-    shotPause: 'The Doomscroll limit by day: how far your thumb scrolled next to a football pitch, with a sourced fact.',
+    shotPause: 'The Doomscroll limit by day: how far your thumb scrolled, with a sourced fact.',
     shotInsights: 'Insights in ScreenLimit: this week’s long scrolls, the longest, and how they felt.',
   },
   ladder: {
@@ -134,8 +134,10 @@ const en = {
     rungs: [
       ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then let it go, or continue for 5, 10 or 15 minutes.', 'Free', 1],
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free up to 30 min', 2],
-      ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick apps by category and slide the hours. They start on their own.', '1 free', 3],
+      ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick the apps that pull you most and turn the hour wheels. They start on their own.', '1 free', 3],
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
+      ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
+      ['Gambling and adult sites', 'Two switches, and they stay closed in your browser. Lock them for weeks; a friend can hold the key.', 'Free', 4],
     ] as (readonly [string, string, string, number])[],
     shotBlocks: 'Your blocks in ScreenLimit: today at a glance, bedtime and deep work, and ready-made templates.',
     shotStrict: 'Strict mode: a 15-minute wait before an app opens early.',
@@ -157,8 +159,8 @@ const en = {
   numbers: {
     eyebrow: 'Honest numbers',
     title: 'See the time you really win back.',
-    lead: 'Measured by Android itself, never guessed, and told in everyday things you can feel: a whole film, a 6 km walk. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
-    shot: 'Today in ScreenLimit: time back this week, and one button to start Focus.',
+    lead: 'Measured by Android itself, never guessed. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
+    shot: 'Today in ScreenLimit: time back this week, and where your time went per app.',
   },
   week: {
     eyebrow: 'Your week · Premium',
@@ -179,8 +181,8 @@ const en = {
     day: 'Day {n}',
     days: [
       ['Strict mode', 'Blocks that hold'],
-      ['Doomscroll limit', 'Your own limit'],
-      ['Time back', 'Week, month, since the start'],
+      ['Feed filter', 'Reels gone'],
+      ['Websites', 'Blocked too'],
       ['Every app', 'No limit of 3'],
       ['Blocks on a schedule', 'Bedtime, work, study'],
       ['Longer focus', 'Up to 4 hours'],
@@ -216,7 +218,9 @@ const en = {
     rows: [
       ['A pause before an app opens', 'y', 'y*', 'some'],
       ['A pause that grows each time you open the app', 'y', 'no', 'some'],
-      ['Choose gentle or firm', 'y', 'no', 'some'],
+      ['Choose gentle or strict', 'y', 'no', 'some'],
+      ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
+      ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
       ['A timer per app, with the time it wins you back', 'y', 'some', 'some'],
@@ -230,7 +234,6 @@ const en = {
     free: 'Free',
     freeSub: 'For good. No card needed.',
     freeItems: [
-      'Doomscroll limit',
       'Pauses before 3 apps',
       'A timer per app',
       '1 scheduled block',
@@ -241,9 +244,11 @@ const en = {
     perYear: 'a year · {perMonth} a month',
     other: 'Or {monthly} a month · Students {student} a year',
     premiumItems: [
-      'Your own doomscroll limit, with dimming',
+      'Doomscroll limit, with your own limit and dimming',
       'Every app, every block',
       'Strict mode',
+      'Feed filter',
+      'Websites',
       'Your week as a shareable story, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
@@ -270,19 +275,19 @@ const en = {
       ],
       [
         'What does the Doomscroll limit do?',
-        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 22:00 it comes after 8 minutes. It measures how far you scroll, never what you see.',
+        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 23:00 it comes after 8 minutes. It measures how far you scroll, never what you see.',
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
-        'It only needs to know which app is opening, so it can step in, and for the Doomscroll limit how far you scroll. It never reads your messages, what you type or what is on your screen.',
+        'It only needs to know which app is opening, so it can step in. It never reads your messages or what you type. Feed filter and website blocking look only at which screen or address is open.',
       ],
       [
         'Does my data leave my phone?',
-        'Your screen time and your apps never leave your phone, and there is no account. Two things do go through a server: a purchase, through Google Play and RevenueCat, with an anonymous number; and your email address, only if you type it in yourself.',
+        'No. Your usage stays on your phone. Payments go through Google Play. An account is optional: only if you make one, or type in your email address yourself, do we receive your email address — never your screen time.',
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, app timers, the Doomscroll limit, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'Pauses, app timers, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -291,6 +296,10 @@ const en = {
       [
         'How do app timers work?',
         'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your timers set your goal: the time you win back each week.',
+      ],
+      [
+        'Do my friends have to pay?',
+        'No. A friend counts once they installed ScreenLimit from your link, set it up and used it on 3 days. 3 friends give you a month of Premium, 5 a year, 10 for life.',
       ],
       ['Who is it for?', 'Everyone aged 13 and over who wants a calmer relationship with their phone. It is not a medical app.'],
     ] as Pair[],
@@ -350,11 +359,11 @@ const en = {
     broken: 'This link is incomplete. Ask your friend to send it again.',
   },
   detox: {
-    metaTitle: 'Join a detox league',
+    metaTitle: 'Join a detox group',
     eyebrow: 'Detox Together',
-    titleBy: '{by} invites you to “{league}”',
-    titleLeague: 'You’re invited to “{league}”',
-    title: 'You’re invited to a detox league',
+    titleBy: '{by} invites you to “{group}”',
+    titleLeague: 'You’re invited to “{group}”',
+    title: 'You’re invited to a detox group',
     lead: 'Seven days less phone, with friends. Each of you on your own goal: cut down, don’t stop.',
     howTitle: 'How it works',
     how: [
@@ -362,18 +371,18 @@ const en = {
       'Every day under your goal is a kept day and a point. When everyone keeps it, you all get a bonus point.',
       'On Monday the week’s winner gets the crown, and everything starts at zero.',
     ],
-    sharedTitle: 'Your league sees',
+    sharedTitle: 'Your group sees',
     shared: 'The name you choose, your day dots (kept or bent), points, streaks and badges.',
     neverTitle: 'Never shared',
     never: 'Your minutes, your apps, your times or your messages. They stay on your phone.',
     free: 'Free for everyone, 16 and over. No account, no email: just a name. Leave whenever you like, quietly.',
     play: 'Get it on Google Play',
-    playSub: 'Install it from this button and ScreenLimit opens straight in this league.',
-    open: 'Already have ScreenLimit? Open the league in the app',
+    playSub: 'Install it from this button and ScreenLimit opens straight in this group.',
+    open: 'Already have ScreenLimit? Open the group in the app',
     iphoneTitle: 'No iPhone version yet',
     iphone: 'ScreenLimit is Android-only for now, so you can’t join from an iPhone yet. Leave your email and we’ll tell you when it’s ready.',
-    full: 'This league is full: six is the most. Install ScreenLimit and start your own.',
-    gone: 'This invite has expired, or the league no longer exists. You can still install ScreenLimit and start your own league.',
+    full: 'This group is full: six is the most. Install ScreenLimit and start your own.',
+    gone: 'This invite has expired, or the group no longer exists. You can still install ScreenLimit and start your own group.',
     off: 'Detox Together isn’t open yet. Leave your email and we’ll tell you when it is.',
   },
   notFound: {
@@ -390,7 +399,7 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Geef elke app een timer, blokkeer apps op de uren die ertoe doen, en zie de tijd die je terugwint. Binnenkort voor Android.',
+      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, en verberg Reels en Shorts terwijl de app blijft. Binnenkort voor Android.',
     ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
@@ -432,7 +441,7 @@ const nl: SiteText = {
     title: 'Gebruik je telefoon. Niet andersom.',
     lead: 'ScreenLimit zet even een moment tussen de impuls en de app. Dan kies jij wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
     small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
-    shotPause: 'De pauze van ScreenLimit: adem mee met het schild, terwijl je tijd van vandaag in gewone dingen staat.',
+    shotPause: 'De pauze van ScreenLimit: het schild sluit over de app en ademt met je mee, met je minuten en keren geopend van vandaag.',
     shotThink: 'Think first: 2 minuten zelf denken vóór de AI.',
   },
   recognition: {
@@ -449,7 +458,7 @@ const nl: SiteText = {
     title: 'Even een moment voordat de app opent.',
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
-      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je tijd daar vandaag in gewone dingen: een film, een wandeling, een powernap.'],
+      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je minuten daar vandaag en hoe vaak je hem opende.'],
       ['Jij kiest', 'Laat hem gaan, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de volgende pauze iets langer. Zonder preek.'],
     ],
   },
@@ -467,18 +476,18 @@ const nl: SiteText = {
   },
   doom: {
     chip: 'Nieuw: Doomscroll limit',
-    eyebrow: 'Nieuw · Doomscroll limit',
+    eyebrow: 'Nieuw · Doomscroll limit · Premium',
     title: 'Blijf je hangen in de feed? Hij grijpt in.',
     lead: 'Na 15 minuten scrollen zonder pauze opent er midden in de app een pauze. Ga je door, dan duurt de volgende iets langer. Hij blokkeert nooit: doorgaan kan altijd.',
     points: [
       ['Elke keer iets langer', '8, dan 16, dan 24 seconden ademhalen voor ‘Nog 5 minuten’.'],
       ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
-      ['’s Avonds eerder', 'Na 22:00 komt de pauze al na 8 minuten, op een donker scherm, en zie je hoeveel slaap er nog over is tot je wekker.'],
-      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters, naast een voetbalveld of de Euromast. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
+      ['’s Avonds eerder', 'Na 23:00 komt de pauze al na 8 minuten, op een donker scherm, en zie je hoeveel slaap er nog over is tot je wekker.'],
+      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
       ['Jouw patroon', 'Wanneer je blijft hangen, hoe lang, en hoe het voelde, in Inzichten.'],
     ] as Pair[],
-    shotPause: 'De Doomscroll limit overdag: hoe ver je duim scrolde naast een voetbalveld, met een onderbouwd feitje.',
+    shotPause: 'De Doomscroll limit overdag: hoe ver je duim scrolde, met een onderbouwd feitje.',
     shotInsights: 'Inzichten in ScreenLimit: de lange scrollsessies van deze week, de langste, en hoe ze voelden.',
   },
   ladder: {
@@ -489,8 +498,10 @@ const nl: SiteText = {
     rungs: [
       ['Pauze', 'Adem mee met het schild voordat de app opent, elke keer die dag iets langer. Laat hem dan gaan, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
       ['Focus', 'Schuif hoe lang je apps rusten, van 5 minuten tot 4 uur. Je kunt eerder stoppen.', 'Gratis tot 30 min', 2],
-      ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon, kies apps per categorie en schuif de uren. Ze beginnen vanzelf.', '1 gratis', 3],
+      ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon, kies de apps die je het meest trekken en draai de uurwielen. Ze beginnen vanzelf.', '1 gratis', 3],
       ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg. Een echt noodgeval? Houd 3 tellen vast en hij gaat meteen open, 3 keer per week.', 'Premium', 4],
+      ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
+      ['Gok- en pornosites', 'Twee schakelaars, en ze blijven dicht in je browser. Zet ze weken vast; een vriend kan de sleutel bewaren.', 'Gratis', 4],
     ],
     shotBlocks: "Je schema's in ScreenLimit: vandaag in één oogopslag, Bedtijd en Diep werk, en kant-en-klare sjablonen.",
     shotStrict: 'Strikte modus: eerst 15 minuten wachten voordat een app eerder opengaat.',
@@ -512,8 +523,8 @@ const nl: SiteText = {
   numbers: {
     eyebrow: 'Eerlijke cijfers',
     title: 'Kijk hoeveel tijd je echt terugwint.',
-    lead: 'Gemeten door Android zelf, nooit geschat, en vertaald naar gewone dingen die je voelt: een hele film, een wandeling van 6 km. Per app, voor vandaag, de week of de maand, vergeleken met je gewone gebruik vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
-    shot: 'Vandaag in ScreenLimit: tijd terug deze week, en één knop om Focus te starten.',
+    lead: 'Gemeten door Android zelf, nooit geschat. Per app, voor vandaag, de week of de maand, vergeleken met je gewone gebruik vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
+    shot: 'Vandaag in ScreenLimit: tijd terug deze week, en waar je tijd heen ging per app.',
   },
   week: {
     eyebrow: 'Jouw week · Premium',
@@ -534,8 +545,8 @@ const nl: SiteText = {
     day: 'Dag {n}',
     days: [
       ['Strikte modus', 'Houdt stand'],
-      ['Doomscroll limit', 'Je eigen limiet'],
-      ['Tijd terug', 'Week, maand, sinds het begin'],
+      ['Feed filter', 'Reels weg'],
+      ['Websites', 'Ook geblokkeerd'],
       ['Elke app', 'Geen limiet van 3'],
       ['Vaste blokken', 'Bed, werk, studie'],
       ['Langer focussen', 'Tot 4 uur'],
@@ -571,7 +582,9 @@ const nl: SiteText = {
     rows: [
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
       ['Een pauze die langer wordt elke keer dat je de app opent', 'y', 'no', 'some'],
-      ['Zelf kiezen: zacht of stevig', 'y', 'no', 'some'],
+      ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
+      ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
+      ['Websites blokkeren', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
       ['Een timer per app, met de tijd die je terugwint', 'y', 'some', 'some'],
@@ -585,7 +598,6 @@ const nl: SiteText = {
     free: 'Gratis',
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
-      'Doomscroll limit',
       'Pauze vóór 3 apps',
       'Een timer per app',
       "1 schema",
@@ -596,9 +608,11 @@ const nl: SiteText = {
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
-      'Je eigen doomscroll limit, met dimmen',
+      'Doomscroll limit, met je eigen limiet en dimmen',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
+      'Feed filter',
+      'Websites',
       'Je week als deelbare story, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
@@ -625,19 +639,19 @@ const nl: SiteText = {
       ],
       [
         'Wat doet de Doomscroll limit?',
-        'Scrol je 15 minuten zonder pauze in een van je apps, dan opent er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 22:00 komt hij al na 8 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
+        'Scrol je 15 minuten zonder pauze in een van je apps, dan opent er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 23:00 komt hij al na 8 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
       ],
       [
         'Waarom wil ScreenLimit zien welke app je opent? Leest het mijn berichten?',
-        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien, en voor de Doomscroll limit hoe ver je scrolt. Het leest nooit je berichten, wat je typt of wat er op je scherm staat.',
+        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of welk adres open is.',
       ],
       [
         'Verlaten mijn gegevens mijn telefoon?',
-        'Je schermtijd en je apps verlaten je telefoon nooit, en er is geen account. Twee dingen gaan wel via een server: een aankoop, via Google Play en RevenueCat, met een anoniem nummer; en je e-mailadres, alleen als je het zelf invult.',
+        'Nee. Je gebruik blijft op je telefoon. Betalen gaat via Google Play. Een account is optioneel: alleen als je er een maakt, of zelf je e-mailadres invult, krijgen wij je e-mailadres. Nooit je schermtijd.',
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, app-timers, de Doomscroll limit, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Pauzes, app-timers, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, de eerste 7 dagen gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',
@@ -646,6 +660,10 @@ const nl: SiteText = {
       [
         'Hoe werken app-timers?',
         'Elke gekozen app krijgt zijn eigen minuten per dag, voorgesteld iets onder wat je nu gebruikt; je past ze altijd aan in Instellingen. Bij 80% krijg je één seintje, en is de tijd op, dan krijgt die app een langere pauze. Hij sluit je nooit buiten. Samen zetten je timers je doel: de tijd die je elke week terugwint.',
+      ],
+      [
+        'Moeten mijn vrienden betalen?',
+        'Nee. Een vriend telt mee zodra die ScreenLimit via jouw link installeerde, instelde en op 3 dagen gebruikte. 3 vrienden geven je een maand Premium, 5 een jaar, 10 levenslang.',
       ],
       ['Voor wie is het?', 'Voor iedereen vanaf 13 jaar die bewuster met zijn telefoon wil omgaan. Het is geen medische app.'],
     ],
@@ -705,11 +723,11 @@ const nl: SiteText = {
     broken: 'Deze link is niet compleet. Vraag je vriend hem opnieuw te sturen.',
   },
   detox: {
-    metaTitle: 'Doe mee met een detox-liga',
+    metaTitle: 'Doe mee met een detoxgroep',
     eyebrow: 'Detox Together',
-    titleBy: '{by} nodigt je uit voor “{league}”',
-    titleLeague: 'Je bent uitgenodigd voor “{league}”',
-    title: 'Je bent uitgenodigd voor een detox-liga',
+    titleBy: '{by} nodigt je uit voor “{group}”',
+    titleLeague: 'Je bent uitgenodigd voor “{group}”',
+    title: 'Je bent uitgenodigd voor een detoxgroep',
     lead: 'Zeven dagen minder telefoon, met vrienden. Ieder op een eigen doel: minderen, niet stoppen.',
     howTitle: 'Zo werkt het',
     how: [
@@ -717,18 +735,18 @@ const nl: SiteText = {
       'Elke dag onder je doel is een volgehouden dag en een punt. Houdt iedereen het vol, dan krijgen jullie allemaal een bonuspunt.',
       'Op maandag krijgt de winnaar van de week de kroon, en begint alles weer bij nul.',
     ],
-    sharedTitle: 'Je liga ziet',
+    sharedTitle: 'Je groep ziet',
     shared: 'De naam die je kiest, je dagstippen (volgehouden of gebogen), punten, reeksen en badges.',
     neverTitle: 'Nooit gedeeld',
     never: 'Je minuten, je apps, je tijden of je berichten. Die blijven op je telefoon.',
     free: 'Gratis voor iedereen vanaf 16 jaar. Geen account, geen e-mail: alleen een naam. Stop wanneer je wilt, zonder dat iemand een bericht krijgt.',
     play: 'Download via Google Play',
-    playSub: 'Installeer via deze knop en ScreenLimit opent meteen in deze liga.',
-    open: 'Heb je ScreenLimit al? Open de liga in de app',
+    playSub: 'Installeer via deze knop en ScreenLimit opent meteen in deze groep.',
+    open: 'Heb je ScreenLimit al? Open de groep in de app',
     iphoneTitle: 'Nog geen iPhone-versie',
     iphone: 'ScreenLimit is voorlopig alleen voor Android, dus vanaf een iPhone kun je nog niet meedoen. Laat je e-mail achter en we laten het weten als hij er is.',
-    full: 'Deze liga is vol: zes is het maximum. Installeer ScreenLimit en start je eigen liga.',
-    gone: 'Deze uitnodiging is verlopen, of de liga bestaat niet meer. Je kunt ScreenLimit nog steeds installeren en je eigen liga starten.',
+    full: 'Deze groep is vol: zes is het maximum. Installeer ScreenLimit en start je eigen groep.',
+    gone: 'Deze uitnodiging is verlopen, of de groep bestaat niet meer. Je kunt ScreenLimit nog steeds installeren en je eigen groep starten.',
     off: 'Detox Together is nog niet open. Laat je e-mail achter en we laten het weten zodra het zover is.',
   },
   notFound: {

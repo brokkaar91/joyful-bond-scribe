@@ -148,15 +148,41 @@ export function doomscrollOnSwitch(packageName: string | null, now = Date.now())
 }
 
 /**
+ * "5 more minutes" also opens a grace window, ending when the next check is
+ * due; a window ending within this much is not a reason to wait.
+ */
+const GRACE_SLACK_MS = 60_000;
+
+/**
+ * The check came due while another pause of ours was up (the Feed filter, say):
+ * try again a minute later, instead of letting the stretch go unwatched.
+ */
+export function doomscrollLater(packageName: string, now = Date.now()): Promise<void> {
+  return inOrder(async () => {
+    const s = stretch;
+    if (!isOn() || !s || s.packageName !== packageName || s.showing) return;
+    await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(now + 60_000)).catch(() => undefined);
+  });
+}
+
+/**
  * The native check came due with the app still in front. With the scroll
  * meter, a sample: still scrolling, and long enough? Then (or at the limit,
  * without the meter) the doomscroll pause opens. Returns true when it did.
+ * `graceUntil`: when the app's "Open for N min" window ends, if one runs.
  */
-export function doomscrollCheck(packageName: string, now = Date.now()): Promise<boolean> {
+export function doomscrollCheck(packageName: string, now = Date.now(), graceUntil = 0): Promise<boolean> {
   return inOrder(async () => {
     const s = stretch;
     if (!isOn() || !s || s.packageName !== packageName || s.showing) return false;
     const settings = await doomscrollSettings();
+    // The user chose "Open for 15 min" (or 10, or 5): that time is theirs, with
+    // no pause in it (Geoff, 2026-10-13: features must not cross each other).
+    // The limit waits for the check-in at its end, and a little longer.
+    if (graceUntil - now > GRACE_SLACK_MS) {
+      await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(graceUntil + settings.repeatMin * 60_000)).catch(() => undefined);
+      return false;
+    }
     const meters = measured() ? await metersNow(packageName) : null;
     const sample = sampleRun(s.run, now, meters, settings);
     s.run = sample.run;

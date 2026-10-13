@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -15,19 +15,20 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, RadialGradient, Rect, Stop 
 
 import { PAUSE_SCENES_ENABLED } from '@/config/features';
 import { formatDuration } from '@/lib/format';
-import { promiseWords, type PauseScene } from '@/lib/pauseScene';
+import type { PauseScene } from '@/lib/pauseScene';
 import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import AppIcon from './AppIcon';
+import { DOORS_CLOSE_MS, DoorsShield } from './BlockIntros';
 import BreathingShield from './BreathingShield';
 import { useMotionOn } from './Motion';
 
 /**
  * The pictures of the pause (docs/DECISIONS.md, 2026-10-05: SP1, SP2, SP3, SP5
- * and BS1). Every one holds exactly one BreathingShield, which counts the
- * seconds, says when to breathe and calls `onDone`, so the pause itself works
- * the same whatever the picture. With "Remove animations" on, each shows its
+ * and BS1; 2026-10-12: SP4's doors on the ordinary pause). Every one holds
+ * exactly one countdown that says when to breathe and calls `onDone`, so the
+ * pause itself works the same whatever the picture. With "Remove animations" on, each shows its
  * last frame and only the number counts down (CLAUDE.md rule 7).
  */
 
@@ -43,19 +44,17 @@ type SceneProps = {
   site: boolean;
   /** Minutes in this app today, for the sand. */
   minutesToday: number;
-  /** The person's own promise, for the pact. */
-  promise: string | null;
 };
 
 export function PauseSceneView(props: SceneProps) {
   if (!PAUSE_SCENES_ENABLED) return <BreathingShield seconds={props.seconds} size={140} onDone={props.onDone} />;
   switch (props.scene) {
+    case 'doors':
+      return <DoorsScene {...props} />;
     case 'water':
       return <WaterScene {...props} />;
     case 'sand':
       return <SandScene {...props} />;
-    case 'pact':
-      return <PactScene {...props} />;
     case 'focus':
       return <FocusScene {...props} />;
     default:
@@ -63,11 +62,10 @@ export function PauseSceneView(props: SceneProps) {
   }
 }
 
-/** What sits behind the whole screen: the breathing aurora (SP1) or the night sky (SP5). */
+/** What sits behind the whole screen: the breathing aurora (SP1). */
 export function PauseBackdrop({ scene }: { scene: PauseScene }) {
   if (!PAUSE_SCENES_ENABLED) return null;
   if (scene === 'aurora') return <Aurora />;
-  if (scene === 'pact') return <Stars />;
   return null;
 }
 
@@ -86,6 +84,86 @@ function useBreath(): SharedValue<number> {
     );
   }, [motion, v]);
   return v;
+}
+
+// ------------------------------------------------------------------ SP4 · the shield closes over the app, then breathes
+
+const DOORS_SIZE = 140;
+const HALF_BREATH_S = HALF_BREATH / 1000;
+
+/**
+ * The doors of the strict block (SP4) on an ordinary pause (Geoff,
+ * 2026-10-12): the two halves of the shield slide over the app and close with
+ * a soft thud; then the closed shield swells with the breath while the seconds
+ * count down inside it.
+ */
+function DoorsScene({ seconds, onDone, packageName, appLabel }: SceneProps) {
+  const { c, t } = useTheme();
+  const motion = useMotionOn();
+  const breath = useBreath();
+  const [left, setLeft] = useState(seconds);
+  const done = useRef(onDone);
+  done.current = onDone;
+
+  useEffect(() => {
+    const started = Date.now();
+    const tick = setInterval(() => {
+      const remaining = Math.max(0, seconds - Math.floor((Date.now() - started) / 1000));
+      setLeft(remaining);
+      if (remaining === 0) {
+        clearInterval(tick);
+        done.current?.();
+      }
+    }, 250);
+    return () => clearInterval(tick);
+  }, [seconds]);
+
+  // The shield only starts to breathe once the doors are shut.
+  const settled = useSharedValue(motion ? 0 : 1);
+  useEffect(() => {
+    if (motion) settled.value = withDelay(DOORS_CLOSE_MS, withTiming(1, { duration: 600 }));
+  }, [motion, settled]);
+  const swell = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.06 * breath.value * settled.value }] }));
+  const glow = useAnimatedStyle(() => ({
+    opacity: settled.value * (0.25 + 0.55 * breath.value),
+    transform: [{ scale: 0.8 + 0.35 * breath.value }],
+  }));
+
+  const elapsed = seconds - left;
+  const breathingIn = Math.floor(elapsed / HALF_BREATH_S) % 2 === 0;
+  const height = (DOORS_SIZE * 366) / 312;
+
+  return (
+    <View
+      accessible
+      accessibilityRole="timer"
+      accessibilityLabel={tr('{seconds} seconds left. Breathe with the shield.', { seconds: left })}
+      style={styles.center}
+    >
+      <View style={{ width: DOORS_SIZE * 1.6, height: height + 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View pointerEvents="none" style={[styles.doorsGlow, glow]}>
+          <Svg width={220} height={220}>
+            <Defs>
+              <RadialGradient id="doors-glow" cx="50%" cy="50%" r="50%">
+                <Stop offset="0" stopColor="#9A5CF6" stopOpacity={0.55} />
+                <Stop offset="0.6" stopColor="#6F6BFF" stopOpacity={0.15} />
+                <Stop offset="1" stopColor="#6F6BFF" stopOpacity={0} />
+              </RadialGradient>
+            </Defs>
+            <Circle cx={110} cy={110} r={110} fill="url(#doors-glow)" />
+          </Svg>
+        </Animated.View>
+        <Animated.View style={swell}>
+          <DoorsShield play={motion} size={DOORS_SIZE} packageName={packageName} label={appLabel}>
+            <Text style={[t.display, { fontSize: 44, lineHeight: 50, color: '#F1EDFF' }]}>{String(left)}</Text>
+          </DoorsShield>
+        </Animated.View>
+      </View>
+      <Text style={[t.heading, { fontSize: 20, color: c.textPrimary }]}>
+        {left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}
+      </Text>
+    </View>
+  );
 }
 
 // ------------------------------------------------------------------ SP1 · the aurora breathes along
@@ -238,60 +316,6 @@ function Grain({ x, delay }: { x: number; delay: number }) {
   return <Animated.View style={[styles.grain, style]} />;
 }
 
-// ------------------------------------------------------------------ SP5 · your pact in light, word by word
-
-const STARS = Array.from({ length: 36 }, (_, i) => ({ left: `${(i * 53) % 100}%`, top: `${(i * 29) % 70}%`, delay: (i * 290) % 3000 }));
-
-function Stars() {
-  const motion = useMotionOn();
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {STARS.map((s, i) => (
-        <Star key={i} left={s.left} top={s.top} delay={s.delay} motion={motion} />
-      ))}
-    </View>
-  );
-}
-
-function Star({ left, top, delay, motion }: { left: string; top: string; delay: number; motion: boolean }) {
-  const p = useSharedValue(0.5);
-  useEffect(() => {
-    if (!motion) return;
-    p.value = withDelay(delay, withRepeat(withSequence(withTiming(1, { duration: 1500 }), withTiming(0.1, { duration: 1500 })), -1));
-  }, [delay, motion, p]);
-  const style = useAnimatedStyle(() => ({ opacity: p.value }));
-  return <Animated.View style={[styles.star, { left: left as `${number}%`, top: top as `${number}%` }, style]} />;
-}
-
-function PactScene({ seconds, onDone, promise }: SceneProps) {
-  const { c, t } = useTheme();
-  const words = useMemo(() => promiseWords(promise ?? ''), [promise]);
-  return (
-    <View style={[styles.center, { alignItems: 'stretch' }]}>
-      <View style={{ alignItems: 'center' }}>
-        <BreathingShield seconds={seconds} size={96} onDone={onDone} />
-      </View>
-      <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
-      <View accessible accessibilityLabel={promise ?? ''} style={styles.words}>
-        {words.map((w, i) => (
-          <Word key={`${i}-${w}`} word={w} index={i} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function Word({ word, index }: { word: string; index: number }) {
-  const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const p = useSharedValue(motion ? 0 : 1);
-  useEffect(() => {
-    if (motion) p.value = withDelay(400 + index * 550, withTiming(1, { duration: 700, easing: Easing.out(Easing.cubic) }));
-  }, [index, motion, p]);
-  const style = useAnimatedStyle(() => ({ opacity: 0.12 + 0.88 * p.value, transform: [{ translateY: 8 * (1 - p.value) }] }));
-  return <Animated.Text style={[t.display, styles.word, { color: c.textPrimary }, style]}>{word}</Animated.Text>;
-}
-
 // ------------------------------------------------------------------ BS1 · a Focus or block: the app is drawn into the shield
 
 const RING = 196;
@@ -377,6 +401,7 @@ const styles = StyleSheet.create({
   star: { position: 'absolute', width: 2, height: 2, borderRadius: 1, backgroundColor: '#FFFFFF' },
   words: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 9 },
   word: { fontSize: 30, lineHeight: 38 },
+  doorsGlow: { position: 'absolute', width: 220, height: 220 },
   flash: { position: 'absolute', width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(110,231,183,0.35)' },
   swallow: { position: 'absolute' },
 });

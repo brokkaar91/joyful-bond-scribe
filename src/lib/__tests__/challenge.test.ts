@@ -1,7 +1,6 @@
 import {
   CHALLENGE_DAYS,
   CHALLENGE_UNLOCKS,
-  challengeUnlocks,
   TRIAL_REMINDER_MS,
   challengeDay,
   challengeMoments,
@@ -133,9 +132,9 @@ describe('diamondState (PD3)', () => {
     expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
   });
 
-  it('shows the day while the challenge runs, from day 1', () => {
-    expect(diamondState(true, base(), START)).toEqual({ kind: 'challenge', day: 1 });
-    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'challenge', day: 4 });
+  it('speaks for Premium during the trial, with the day of the challenge', () => {
+    expect(diamondState(true, base(), START)).toEqual({ kind: 'trial', day: 1 });
+    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'trial', day: 4 });
   });
 
   it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {
@@ -157,15 +156,10 @@ describe('seven unlocks', () => {
 
   it('puts one feature forward a day, and the report on day 7', () => {
     expect(unlockForDay(1)).toBe('strict');
-    expect(unlockForDay(3)).toBe(CHALLENGE_UNLOCKS[2]);
+    expect(unlockForDay(3)).toBe('websites');
     expect(unlockForDay(6)).toBe('focus');
     expect(unlockForDay(7)).toBe('report');
     expect(unlockForDay(0)).toBe('strict');
     expect(new Set(CHALLENGE_UNLOCKS).size).toBe(6);
-  });
-
-  it('never puts forward a module the build ships without', () => {
-    expect(challengeUnlocks({ feed: true, websites: true })).toEqual(['strict', 'feed', 'websites', 'apps', 'schedules', 'focus']);
-    expect(challengeUnlocks({ feed: false, websites: false })).toEqual(['strict', 'doomscroll', 'timeBack', 'apps', 'schedules', 'focus']);
   });
 });

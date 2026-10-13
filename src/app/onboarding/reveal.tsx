@@ -44,7 +44,7 @@ export default function RevealStep() {
         step={STEP.reveal}
         title={tr('Nothing to measure yet')}
         subtitle={tr('This phone has no screen-time history yet. ScreenLimit measures from today, so your numbers will be real ones.')}
-        onContinue={() => router.push('/onboarding/feel')}
+        onContinue={() => router.push('/onboarding/moves')}
       />
     );
   }

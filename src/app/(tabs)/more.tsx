@@ -12,6 +12,8 @@ import { INVITES_ENABLED } from '@/config/billing';
 import { formatMinutes } from '@/lib/format';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
+import { accountsAvailable } from '@/config/accounts';
+import { useAccount } from '@/store/account';
 import { useDetox } from '@/store/detox';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -27,7 +29,9 @@ export default function More() {
   const settings = useSettings();
   const usage = useUsage();
   const detox = useDetox();
+  const account = useAccount();
   useEffect(() => {
+    if (accountsAvailable() && !account.loaded) void account.load();
     if (DETOX_TOGETHER_ENABLED && !detox.loaded) void detox.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -60,6 +64,14 @@ export default function More() {
     {
       label: tr('Your plan'),
       rows: [
+        ...(accountsAvailable()
+          ? [{
+              icon: 'key' as IconName,
+              title: tr('Account'),
+              value: account.account ? account.account.email ?? tr('Signed in') : tr('Sign in · optional'),
+              href: '/settings/account',
+            }]
+          : []),
         { icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' },
         ...(INVITES_ENABLED
           ? [{ icon: 'gift' as IconName, title: tr('Invite friends'), value: tr('3 friends = a month of Premium'), href: '/invite' }]
@@ -78,7 +90,7 @@ export default function More() {
             ...(detox.league
               ? [{
                   icon: 'msg' as IconName, title: tr('Morning note'),
-                  value: tr('Yesterday in your league, before noon'),
+                  value: tr('Yesterday in your group, before noon'),
                   toggle: { value: detox.morningOn, onChange: (v: boolean) => void detox.setMorning(v) },
                 }]
               : []),
@@ -94,7 +106,6 @@ export default function More() {
     {
       label: tr('Pause'),
       rows: [
-        { icon: 'pen' as IconName, title: tr('My pact'), value: tr('One sentence that holds you'), href: '/settings/pact' },
         { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: tr('Apps'),
@@ -120,7 +131,7 @@ export default function More() {
       rows: [
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
-          value: tr('A darker pause after 22:00'),
+          value: tr('A darker pause after 23:00'),
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),
@@ -130,7 +141,7 @@ export default function More() {
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Focus'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
+        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
         ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],
@@ -185,7 +196,7 @@ export default function More() {
       const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
       Alert.alert(
         tr('Your data'),
-        tr('{rows} rows across {tables} tables. Your screen time and apps have never left this phone.', {
+        tr('{rows} rows across {tables} tables. Your screen time has never left this phone.', {
           rows,
           tables: Object.keys(data).length,
         }),

@@ -9,18 +9,20 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
+  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 import { FREE_LIMITS } from '@/lib/premium';
+import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
-import { OUTLINE, SHIELD } from './BreathingShield';
+import BreathingShield, { OUTLINE, SHIELD } from './BreathingShield';
+import { DoorsShield } from './BlockIntros';
 import Icon from './Icon';
 import { Reveal, thud, useCountUp, useMotionOn } from './Motion';
 import StrictShield from './StrictShield';
@@ -263,6 +265,92 @@ function YearCell({
   );
 }
 
+// ------------------------------------------------------------------ NO6 · three moves, as a short story
+
+const SLIDE_MS = 4000;
+
+export function ThreeMoves({ topPkg, topLabel }: { topPkg: string; topLabel: string }) {
+  const { c, t } = useTheme();
+  const motion = useMotionOn();
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (!motion || slide >= 2) return;
+    const timer = setTimeout(() => setSlide((s) => Math.min(2, s + 1)), SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [slide, motion]);
+
+  const slides = [
+    { title: tr('A pause'), text: tr('Before the apps that pull you in. You breathe, then you choose.') },
+    { title: tr('A block'), text: tr('At night or while you work, {app} simply stays closed. Calls and messages still come through.', { app: topLabel }) },
+    { title: tr('Time back'), text: tr('Every day you see what came back. Measured on this phone, never guessed.') },
+  ];
+  const s = slides[slide]!;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${s.title}. ${s.text}`}
+      accessibilityHint={tr('Tap for the next one')}
+      onPress={() => setSlide((x) => (x + 1) % 3)}
+      style={styles.moves}
+    >
+      <View style={styles.storyBars}>
+        {slides.map((_, i) => (
+          <StoryBar key={`${i}-${slide}`} state={i < slide ? 'done' : i === slide ? 'now' : 'next'} motion={motion} />
+        ))}
+      </View>
+      <View style={styles.moveArt} key={slide}>
+        {slide === 0 ? <BreathingShield seconds={8} size={120} showLabel={false} /> : null}
+        {slide === 1 ? (
+          <DoorsShield play={motion} size={130} packageName={topPkg} label={topLabel}>
+            <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />
+          </DoorsShield>
+        ) : null}
+        {slide === 2 ? <WeekGrowing /> : null}
+      </View>
+      <Text style={[t.display, { fontSize: 28, lineHeight: 32, color: c.textPrimary, textAlign: 'center' }]}>{s.title}</Text>
+      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary, textAlign: 'center' }]}>{s.text}</Text>
+    </Pressable>
+  );
+}
+
+function StoryBar({ state, motion }: { state: 'done' | 'now' | 'next'; motion: boolean }) {
+  const p = useSharedValue(state === 'done' || (state === 'now' && !motion) ? 1 : 0);
+  useEffect(() => {
+    if (state === 'now' && motion) p.value = withTiming(1, { duration: SLIDE_MS, easing: Easing.linear });
+  }, [state, motion, p]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
+  return (
+    <View style={styles.storyTrack}>
+      <Animated.View style={[styles.storyFill, { transformOrigin: 'left' }, style]} />
+    </View>
+  );
+}
+
+function WeekGrowing() {
+  const { c } = useTheme();
+  return (
+    <View style={[styles.bars, { width: 200, height: 120 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {[0.3, 0.45, 0.4, 0.6, 0.7, 0.85, 1].map((h, i) => (
+        <View key={i} style={styles.barSlot}>
+          <GrowBarColor height={h} delay={i * 120} color={i === 6 ? c.accent : 'rgba(52,211,153,0.4)'} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function GrowBarColor({ height, delay, color }: { height: number; delay: number; color: string }) {
+  const motion = useMotionOn();
+  const p = useSharedValue(motion ? 0 : 1);
+  useEffect(() => {
+    if (motion) p.value = withDelay(delay, withSpring(1, { damping: 12 }));
+  }, [motion, delay, p]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: p.value }] }));
+  return <Animated.View style={[styles.bar, { height: `${height * 100}%`, backgroundColor: color, transformOrigin: 'bottom' }, style]} />;
+}
+
 // ------------------------------------------------------------------ NO10 · sign by holding the shield
 
 export function ShieldHold({ seconds = 3, size = 150, onSigned }: { seconds?: number; size?: number; onSigned: () => void }) {
@@ -441,11 +529,10 @@ export function FreeVsPremium({ play }: { play: boolean }) {
     [tr('A pause before your apps'), tr('{n} apps', { n: FREE_LIMITS.scrollApps }), tr('All apps')],
     [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
     [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
-    [tr('Your pact'), yes, yes],
     [tr('Strict mode: no way around it'), '–', yes],
-    ...(FEATURES.feed ? [[tr('Feed filter: keep the app, lose the feed'), '–', yes] as [string, string, string]] : []),
-    ...(FEATURES.websites ? [[tr('Websites, and Think first on AI sites'), '–', yes] as [string, string, string]] : []),
-    ...(FEATURES.doomscroll ? [[tr('Your own doomscroll limit, and dimming'), '–', yes] as [string, string, string]] : []),
+    ...(FEATURES.doomscroll ? [[tr('Doomscroll limit: a pause mid-scroll'), '–', yes] as [string, string, string]] : []),
+    [tr('Feed filter: keep the app, lose the feed'), '–', yes],
+    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), '–', yes],
     [tr('Your full weekly report'), '–', yes],
   ];
   return (

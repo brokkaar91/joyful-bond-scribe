@@ -119,7 +119,7 @@ export async function handleDetoxCreate(request, env, now = Date.now()) {
   const { body, db, today } = s;
   const who = joiner(body.me);
   if (who.error) return bad(who.error);
-  const name = cleanText(body.name, LEAGUE_NAME_MAX) || `${who.name}’s league`;
+  const name = cleanText(body.name, LEAGUE_NAME_MAX) || `${who.name}’s group`;
   await purge(db, today);
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = newLeagueCode();

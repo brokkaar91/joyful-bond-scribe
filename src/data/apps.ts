@@ -22,7 +22,6 @@ export const SCROLL_PACKAGES: Record<string, string> = {
   'com.reddit.frontpage': 'Reddit',
   'com.pinterest': 'Pinterest',
   'tv.twitch.android.app': 'Twitch',
-  'com.linkedin.android': 'LinkedIn',
   'com.bereal.ft': 'BeReal',
   'com.discord': 'Discord',
   'com.tumblr': 'Tumblr',
@@ -61,13 +60,32 @@ export const VIDEO_PACKAGES: Record<string, string> = {
   'com.google.android.apps.youtube.music': 'YouTube Music',
 };
 
-/** Chat apps: grouped as "Messaging"; the phone's own SMS app is never paused. */
+/** Chat, e-mail and call apps: grouped as "Messaging", never switched on for you; the phone's own SMS app is never paused. */
 export const MESSAGING_PACKAGES: Record<string, string> = {
   'com.whatsapp': 'WhatsApp',
   'com.whatsapp.w4b': 'WhatsApp Business',
   'org.telegram.messenger': 'Telegram',
   'com.facebook.orca': 'Messenger',
   'org.thoughtcrime.securesms': 'Signal',
+  // E-mail and calls: like chat, never switched on for you (Geoff, 2026-10-13:
+  // Gmail and Meet showed up under "Social media", from Android's own category).
+  'com.google.android.gm': 'Gmail',
+  'com.microsoft.office.outlook': 'Outlook',
+  'com.samsung.android.email.provider': 'Samsung Email',
+  'ch.protonmail.android': 'Proton Mail',
+  'com.google.android.apps.tachyon': 'Meet',
+  'com.google.android.apps.meetings': 'Meet',
+  'com.microsoft.teams': 'Teams',
+  'us.zoom.videomeetings': 'Zoom',
+  'com.skype.raider': 'Skype',
+};
+
+/**
+ * Networks that are mostly for work: grouped as "Productivity", so they wait
+ * under "apps you hardly use" (Geoff, 2026-10-13: LinkedIn belongs with the others).
+ */
+export const WORK_PACKAGES: Record<string, string> = {
+  'com.linkedin.android': 'LinkedIn',
 };
 
 /** Web shops and delivery apps: grouped as "Shopping". */
@@ -117,8 +135,8 @@ export const NEVER_PAUSED_PACKAGES = [
 ] as const;
 
 /**
- * The kind of pause an app gets. Without Think first (FEATURES.ai off for v1),
- * an AI app is paused like any other chosen app, so choosing ChatGPT still does
+ * The kind of pause an app gets. Without Think first (FEATURES.ai off), an AI
+ * app is paused like any other chosen app, so choosing ChatGPT still does
  * something.
  */
 export function withThinkFirst(category: AppCategory): AppCategory {

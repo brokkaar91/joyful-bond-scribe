@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import {
-  AppPicker,
+  RankedAppList,
   Chip,
   DurationSlider,
   GlassCard,
@@ -32,8 +32,10 @@ import {
   scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
+import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
@@ -43,7 +45,7 @@ import { tr, trCount } from '@/i18n';
 const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[] = [
   {
     value: 'over-budget-1h',
-    get label() { return tr('An hour over my app timers'); },
+    get label() { return tr('An hour over my limit'); },
     get description() { return tr('Closed for the rest of the day'); },
   },
   {
@@ -80,6 +82,7 @@ export default function StrictMode() {
   const chosen = usage.apps.filter((a) => a.selected);
   // A strict rule can cover any app on the phone.
   const phoneApps = usePhoneApps(usage.apps);
+  const ranked = useRankedApps(phoneApps);
 
   const [length, setLength] = useState(120);
   const [tillMorning, setTillMorning] = useState(false);
@@ -124,6 +127,8 @@ export default function StrictMode() {
       now: new Date(),
     });
     await insertDeepPauseSession(next);
+    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
+    await usePause.getState().endGrace(next.packages);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
     // A strict block is enforced through Deep Pause, so make sure it is on.
     if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
@@ -234,34 +239,22 @@ export default function StrictMode() {
           {rule.trigger === 'over-budget-1h' && usage.budgetMin <= 0 ? (
             <View style={{ gap: space.xs }}>
               <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>
-                {tr('You have no app timers yet, so this rule cannot start.')}
+                {tr('You have no daily limit yet, so this rule cannot start.')}
               </Text>
-              <TextButton label={tr('Set app timers')} onPress={() => router.push('/settings/budget')} />
+              <TextButton label={tr('Set a daily limit')} onPress={() => router.push('/settings/budget')} />
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
-          <AppPicker
-            apps={phoneApps}
+          <RankedAppList
+            apps={ranked}
             selected={new Set(rule.packages)}
-            onToggle={(app) => {
+            onToggle={(pkg) => {
               setRule({
                 ...rule,
-                packages: rule.packages.includes(app.packageName)
-                  ? rule.packages.filter((p) => p !== app.packageName)
-                  : [...rule.packages, app.packageName],
+                packages: rule.packages.includes(pkg) ? rule.packages.filter((p) => p !== pkg) : [...rule.packages, pkg],
               });
               setSaved(false);
             }}
-            onToggleGroup={(apps, on) => {
-              const keys = new Set(apps.map((a) => a.packageName));
-              setRule({
-                ...rule,
-                packages: on ? [...new Set([...rule.packages, ...keys])] : rule.packages.filter((p) => !keys.has(p)),
-              });
-              setSaved(false);
-            }}
-            minutes={usage.today.perPackage}
-            minutesSuffix={tr('today')}
           />
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}

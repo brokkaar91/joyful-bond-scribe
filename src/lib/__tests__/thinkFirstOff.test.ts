@@ -1,7 +1,7 @@
 import { FEATURES } from '../../config/features';
 import { categoryFor, withThinkFirst } from '../../data/apps';
 
-describe('AI apps while Think first is off (v1)', () => {
+describe('AI apps while Think first is off (switched off)', () => {
   it('pauses an AI app like any other chosen app', () => {
     expect(FEATURES.ai).toBe(false);
     expect(withThinkFirst('ai')).toBe('scroll');

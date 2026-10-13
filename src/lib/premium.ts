@@ -1,6 +1,5 @@
 import { MODULE_META, type ModuleKey } from '@/config/features';
 import type { DeepPauseSchedule, DeepPauseSession } from './deepPause';
-import { PACT_ID } from './pact';
 import { tr } from '@/i18n';
 
 /**
@@ -10,6 +9,7 @@ import { tr } from '@/i18n';
  *
  * The free version must be good enough to recommend (docs/DECISIONS.md,
  * 2026-09-24): pauses, Think first, the daily limit, three apps and one block.
+ * The Doomscroll limit is Premium (2026-10-13).
  * When Premium ends nothing locks anyone in: strict blocks end, extra blocks
  * rest, and the chosen apps beyond three simply stop being paused.
  */
@@ -75,7 +75,7 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
     return tr('Block every app that pulls you in');
   },
   get doomscroll() {
-    return tr('Set your own doomscroll limit, and let the screen dim');
+    return tr('A pause in the middle of a long scroll');
   },
   get schedules() {
     return tr('As many blocks as your days need');
@@ -111,6 +111,7 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
 
 /** The module a paywalled feature belongs to, if any. */
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
+  doomscroll: 'doomscroll',
   strict: 'hard',
   feed: 'feed',
   websites: 'websites',
@@ -173,16 +174,8 @@ export function appsLeft(apps: AppLike[], entitled: boolean): number {
  */
 export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean): DeepPauseSchedule[] {
   if (entitled) return schedules;
-  // The pact's evening block is part of the pact, which is free; it never
-  // takes the one free block, nor is it switched off by it.
-  const pact = schedules.filter((s) => s.enabled && s.id === PACT_ID);
-  const first = schedules.find((s) => s.enabled && s.id !== PACT_ID);
-  return [...pact, ...(first ? [first] : [])].map((s) => ({ ...s, unbreakable: false }));
-}
-
-/** The blocks that count towards the free limit: all but the pact's own. */
-export function ownBlockCount(schedules: readonly { id: string }[]): number {
-  return schedules.filter((s) => s.id !== PACT_ID).length;
+  const first = schedules.find((s) => s.enabled);
+  return first ? [{ ...first, unbreakable: false }] : [];
 }
 
 /** Free, a strict session ends the moment Premium does; a normal focus keeps going. */

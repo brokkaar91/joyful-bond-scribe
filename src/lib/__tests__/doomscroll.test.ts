@@ -29,8 +29,8 @@ describe('firstCheckAt', () => {
   });
 
   it('uses the evening limit once the evening starts mid-stretch', () => {
-    expect(firstCheckAt(at(21, 55), S)).toEqual(at(22, 8));
-    expect(firstCheckAt(at(21, 40), S)).toEqual(at(21, 55));
+    expect(firstCheckAt(at(22, 55), S)).toEqual(at(23, 8));
+    expect(firstCheckAt(at(22, 40), S)).toEqual(at(22, 55));
   });
 });
 
@@ -69,7 +69,7 @@ describe('summarizeWeek', () => {
   it('counts stretches, the longest, stops, the time of day and how it felt', () => {
     const week = summarizeWeek([
       s(23, 40, { mood: 'worse', outcome: 'stopped' }),
-      s(22, 25, { mood: 'worse' }),
+      s(0, 25, { mood: 'worse' }),
       s(13, 18, { mood: 'same' }),
     ]);
     expect(week).toEqual({

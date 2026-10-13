@@ -58,30 +58,8 @@ export function durationLabel(min: number): string {
   return r === 0 ? tr('{h}h', { h }) : tr('{h}h {m}m', { h, m: r });
 }
 
-/** A block's hours on a 0–24 track. `to` is stored 0–23, where 0 means midnight at the end of the day. */
-export function hourPosition(hour: number, end: boolean): number {
-  const h = end && hour === 0 ? 24 : hour;
-  return Math.min(24, Math.max(0, h)) / 24;
-}
-
-/** The hour a finger at `fraction` points to: a start is 0–23, an end 1–24 (24 is stored as 0). */
-export function hourAt(fraction: number, end: boolean): number {
-  const h = Math.round(Math.min(1, Math.max(0, fraction)) * 24);
-  if (end) return Math.max(1, h) % 24;
-  return Math.min(23, h);
-}
-
-/** The filled parts of the track: one span, or two when the block runs through the night. */
-export function rangeSpans(from: number, to: number): [number, number][] {
-  const a = hourPosition(from, false);
-  const b = hourPosition(to, true);
-  if (a === b) return [];
-  return a < b ? [[a, b]] : [[a, 1], [0, b]];
-}
-
-/** Which thumb a touch at `fraction` grabs: the nearer one, the end on a tie. */
-export function nearerThumb(fraction: number, from: number, to: number): 'from' | 'to' {
-  const df = Math.abs(fraction - hourPosition(from, false));
-  const dt = Math.abs(fraction - hourPosition(to, true));
-  return df < dt ? 'from' : 'to';
+/** The item a wheel rests on: its scroll offset in whole rows, kept within the list. */
+export function wheelIndex(offset: number, itemHeight: number, count: number): number {
+  if (!(itemHeight > 0) || count <= 0) return 0;
+  return Math.min(count - 1, Math.max(0, Math.round(offset / itemHeight)));
 }

@@ -31,6 +31,7 @@ import { useUsage } from '@/store/usage';
 import { FREE_LIMITS, activeApps } from '@/lib/premium';
 import { FOCUS_STOPS } from '@/lib/slider';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
@@ -73,6 +74,8 @@ export default function DeepPauseSettings() {
       now: new Date(),
     });
     await insertDeepPauseSession(next);
+    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
+    await usePause.getState().endGrace(next.packages);
     await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
     await syncNativeWatchLists();
     setSession(next);
@@ -101,7 +104,7 @@ export default function DeepPauseSettings() {
   return (
     <SettingsScreen
       backLabel={tr('Settings')}
-      title={tr('Focus')}
+      title={tr('Deep Pause')}
       subtitle={tr('Protect the hours that matter. Calls and messages always come through.')}
     >
       {running && session ? (
@@ -119,7 +122,7 @@ export default function DeepPauseSettings() {
           </ProgressRing>
           <Text style={[t.heading, { color: c.textPrimary }]}>{session.label}</Text>
           {session.unbreakable ? (
-            <Chip label={tr('Strict mode · you chose this')} tone="tint" />
+            <Chip label={tr('Unbreakable · you chose this')} tone="tint" />
           ) : (
             <PrimaryButton label={tr('End the session')} onPress={() => void stop()} />
           )}
@@ -138,15 +141,15 @@ export default function DeepPauseSettings() {
           />
           <View style={styles.row}>
             <View style={styles.rowText}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict mode')}</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Unbreakable')}</Text>
               <Text style={[t.caption, { color: c.textMuted }]}>
-                {tr('Your apps stay closed, and you cannot end it early.')}
+                {tr('A hard block instead of a pause. You cannot end it early.')}
               </Text>
             </View>
             <Toggle
               value={unbreakable}
               onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
-              label={tr('Strict mode')}
+              label={tr('Unbreakable')}
             />
           </View>
           <PrimaryButton label={tr('Start {minutes} minutes', { minutes })} onPress={() => void start()} />

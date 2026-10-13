@@ -8,6 +8,7 @@ import { FREE_LIMITS } from '@/lib/premium';
 import { restore } from '@/services/billing';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { dateLocale, tr } from '@/i18n';
 
 function formatDay(ms: number): string {
@@ -31,10 +32,15 @@ export default function Subscription() {
       : !entitlement.active || !entitled
         ? {
             title: tr('Free'),
-            text: tr('Pauses, app timers, {apps} apps and {blocks} block. Free for good.', {
-              apps: FREE_LIMITS.scrollApps,
-              blocks: FREE_LIMITS.schedules,
-            }),
+            text: FEATURES.ai
+              ? tr('Pauses, Think first, the daily limit, {apps} apps and {blocks} block. Free for good.', {
+                  apps: FREE_LIMITS.scrollApps,
+                  blocks: FREE_LIMITS.schedules,
+                })
+              : tr('Pauses, the daily limit, {apps} apps and {blocks} block. Free for good.', {
+                  apps: FREE_LIMITS.scrollApps,
+                  blocks: FREE_LIMITS.schedules,
+                }),
           }
         : entitlement.kind === 'lifetime'
           ? { title: tr('Premium for life'), text: tr('Paid once. Nothing renews.') }

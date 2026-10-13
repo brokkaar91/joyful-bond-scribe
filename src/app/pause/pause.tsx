@@ -9,28 +9,24 @@ import {
   GlassButton,
   GlassCard,
   HoldButton,
-  Icon,
   keepingItUpLine,
   PauseBackdrop,
   PauseSceneView,
   PrimaryButton,
   ScreenBackground,
+  TodayCard,
 } from '@/components';
 import { FACTS } from '@/data/facts';
-import { pickEveryday, seedOf } from '@/lib/everyday';
-import { formatClock, formatDuration, ordinal } from '@/lib/format';
+import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
-import { pauseHeadline } from '@/lib/pauseMessages';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
-import { inPactWindow, pactPromise } from '@/lib/pact';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { DETOX_TOGETHER_ENABLED } from '@/config/features';
 import { dayKey } from '@/lib/day';
 import { keepingItUp } from '@/lib/detox';
 import { useDetox } from '@/store/detox';
-import { usePact } from '@/store/pact';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -63,16 +59,16 @@ const DEMO_MINUTES = 72;
 type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
 
 /**
- * B1 — the pause (Geoff, 2026-09-28: design Q2 with Q3's headline). The
- * ScreenLimit shield breathes while its outline fills; the seconds count down
- * inside it and grow with every open of the app today (8 → 16 → 24 s). Above
- * it a headline that fits the moment; below it the time already spent today,
- * told as everyday things, and a sourced fact. Closing is the big button;
+ * B1 — the pause (Geoff, 2026-09-28; 2026-10-13: everything on one screen).
+ * The shield closes over the app and breathes while the seconds count down
+ * inside it; they grow with every open of the app today (8 → 16 → 24 s).
+ * Below it the minutes in the app today and the times opened, and a sourced
+ * fact. Closing is the big button;
  * opening stays possible (CLAUDE.md rule 5) once the pause has run, for a
  * number of minutes the user picks. Nothing here shames.
  */
 export default function BlockScreen() {
-  const { c, t, isNight } = useTheme();
+  const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
   const demo = params.demo === '1';
@@ -85,8 +81,6 @@ export default function BlockScreen() {
   const resolve = usePause((s) => s.resolve);
   const appTimers = useSettings((s) => s.appTimers);
   const pauseStyle = useSettings((s) => s.pauseStyle);
-  const pact = usePact((s) => s.pact);
-  const pactLoaded = usePact((s) => s.loaded);
   const league = useDetox((s) => s.league);
   const detoxLoaded = useDetox((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
@@ -100,10 +94,6 @@ export default function BlockScreen() {
   const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
   const scene = picked && active && picked.id === active.id ? picked.scene : null;
   const [waited, setWaited] = useState(demo);
-
-  useEffect(() => {
-    if (!pactLoaded) void usePact.getState().load();
-  }, [pactLoaded]);
 
   // Detox Together: friends who kept their goal yesterday, from the league as last seen (no network here).
   useEffect(() => {
@@ -139,32 +129,24 @@ export default function BlockScreen() {
     return () => sub.remove();
   }, [closeApp, demo]);
 
-  const seed = useMemo(() => seedOf(`${active?.id ?? 0}|${active?.packageName ?? ''}|${active?.startedAt ?? 0}`), [active]);
-
   useEffect(() => {
     const timer = setTimeout(() => setWaited(true), 800);
     return () => clearTimeout(timer);
   }, []);
 
-  const myPact = !demo && pact && active && active.site === null && pact.apps.includes(active.packageName) ? pact : null;
-  // "Try it" in Settings → Pause style shows the pact picture with an example promise.
-  const demoPact = demo && params.style === 'pact';
-  const pactNow = demoPact || (myPact ? inPactWindow(myPact, new Date()) : false);
-
   useEffect(() => {
-    if (scene || !active || (minutesToday === null && !waited) || (!demo && !pactLoaded && !waited)) return;
+    if (scene || !active || (minutesToday === null && !waited)) return;
     setPicked({
       id: active.id,
       scene: choosePauseScene({
         style: params.style ?? pauseStyle,
         block: active.block !== null,
-        pactNow,
         overBudget: active.overBudget,
         minutesKnown: (minutesToday ?? 0) > 0,
         turn: active.openCountToday + new Date().getDate(),
       }),
     });
-  }, [scene, active, minutesToday, waited, demo, pactLoaded, params.style, pauseStyle, pactNow]);
+  }, [scene, active, minutesToday, waited, params.style, pauseStyle]);
 
   // Only for the moment between the choice being recorded and the screen
   // closing (see leavePause).
@@ -177,10 +159,8 @@ export default function BlockScreen() {
   const priorOpens = Math.max(0, active.openCountToday - 1);
   const seconds = Math.max(1, active.shape.loops) * 8;
   const spent = minutesToday ?? 0;
-  const things = pickEveryday(spent, seed, 2);
 
-  // The top says plainly what this screen is; the personal message sits
-  // smaller, under the shield (Geoff, 2026-09-28).
+  // The top says plainly what this screen is, and why the pause is this long.
   const timer = active.site === null ? appTimers[active.packageName] ?? 0 : 0;
   const intro = block
     ? {
@@ -192,7 +172,7 @@ export default function BlockScreen() {
         sub: active.overBudget
           ? timer > 0
             ? tr('{app}’s {min} minutes are up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { app, min: timer, seconds })
-            : tr('Your app timers are used up for today, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
+            : tr('Your daily limit is used up, so this pause takes {seconds} s. Breathe along, then you choose.', { seconds })
           : priorOpens > 0
             ? tr('{nth} time today, so this pause takes {seconds} s. Breathe along, then you choose.', {
                 nth: ordinal(priorOpens + 1),
@@ -200,9 +180,6 @@ export default function BlockScreen() {
               })
             : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
       };
-  // The pact (PA2): the person's own words, for the apps it is about. In its
-  // evening window they are the main message; the fact steps aside.
-  const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
     if (!active) return;
@@ -223,7 +200,7 @@ export default function BlockScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.base },
         ]}
       >
         <View style={styles.top}>
@@ -251,41 +228,22 @@ export default function BlockScreen() {
               appLabel={app}
               site={active.site !== null}
               minutesToday={spent}
-              promise={myPact ? pactPromise(myPact) : demoPact ? tr('Closed after 23:00, so I can sleep better.') : null}
             />
           ) : (
             <View style={styles.scenePlace} />
           )}
-          {scene !== 'pact' ? <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text> : null}
           {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
-        {myPact && scene !== 'pact' ? (
-          <GlassCard style={[styles.card, { borderColor: 'rgba(52,211,153,0.4)' }]}>
-            <Text style={[t.label, { color: c.accent }]}>{tr('You promised yourself')}</Text>
-            <Text style={[t.title, { fontSize: 19, lineHeight: 26, color: c.textPrimary }]}>{pactPromise(myPact)}</Text>
-          </GlassCard>
+        {spent > 0 ? (
+          <TodayCard
+            appLabel={app}
+            minutes={spent}
+            opens={active.openCountToday}
+          />
         ) : null}
 
-        {things.length > 0 && !pactNow ? (
-          <GlassCard style={styles.card}>
-            <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-              {tr('{time} on {app} today. As long as:', { time: formatDuration(spent), app })}
-            </Text>
-            <View style={styles.things}>
-              {things.map((thing) => (
-                <View key={thing.id} accessible accessibilityLabel={`${thing.title}, ${thing.detail}`} style={styles.thing}>
-                  <View style={[styles.thingIcon, { backgroundColor: c.violetTint }]}>
-                    <Icon name={thing.icon} size={18} color={c.violetText} />
-                  </View>
-                  <Text style={[t.bodyMedium, { flex: 1, fontSize: 14, color: c.textPrimary }]}>{thing.title}</Text>
-                </View>
-              ))}
-            </View>
-          </GlassCard>
-        ) : null}
-
-        {active.fact && !pactNow ? <FactCard fact={active.fact} compact /> : null}
+        {active.fact ? <FactCard fact={active.fact} compact small /> : null}
 
         <View style={styles.spacer} />
 
@@ -303,17 +261,12 @@ export default function BlockScreen() {
           </GlassCard>
         ) : (
           <>
-            <PrimaryButton label={myPact ? tr('Keep my pact') : tr('Let it go')} onPress={() => void closeApp()} />
+            <PrimaryButton label={tr('Let it go')} onPress={() => void closeApp()} />
             {choosing ? (
               <GlassCard style={styles.card}>
                 <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
                   {tr('How long do you want?')}
                 </Text>
-                {pactNow ? (
-                  <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-                    {tr('That’s okay. Tonight your pact bends; it doesn’t break. Tomorrow counts just as much.')}
-                  </Text>
-                ) : null}
                 <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
                   {MINUTES.map((m) => {
                     const on = m === minutes;
@@ -362,16 +315,13 @@ export default function BlockScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.base },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   hero: { gap: 6 },
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
   message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
-  things: { flexDirection: 'row', gap: space.md },
-  thing: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  thingIcon: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   spacer: { flexGrow: 1 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
   mins: { flexDirection: 'row', gap: space.sm },

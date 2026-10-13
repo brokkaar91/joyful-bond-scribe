@@ -3,7 +3,6 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FEATURES } from '@/config/features';
 import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
 import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { timeBackFromTimers } from '@/lib/appTimers';
@@ -16,6 +15,7 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { dateLocale, tr, trCount } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -23,9 +23,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
   { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
-  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, get text() { return tr('Feed filter: keep the app, lose the feed'); } }] : []),
-  ...(FEATURES.websites ? [{ icon: 'globe' as IconName, get text() { return tr('Block websites, and Think first on AI sites'); } }] : []),
-  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, get text() { return tr('Set your own doomscroll limit, and let the screen dim'); } }] : []),
+  { icon: 'wave', get text() { return tr('Doomscroll limit: a pause in the middle of a long scroll'); } },
+  { icon: 'filter', get text() { return tr('Feed filter: keep the app, lose the feed'); } },
+  { icon: 'globe', get text() { return FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser'); } },
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 
@@ -194,7 +194,7 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {story
-              ? tr('Free gives you the pause and your pact. Premium makes them hold, even at 23:30 on a weak evening.')
+              ? tr('Free gives you the pause. Premium makes it hold, even at 23:30 on a weak evening.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
               : tr('Seven days with everything unlocked. At the end you see what you won back, and you decide.')}

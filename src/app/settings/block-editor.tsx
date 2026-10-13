@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppPicker, GlassCard, HourRangeSlider, SettingsScreen, TextButton, Toggle } from '@/components';
+import { GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -17,6 +17,7 @@ import {
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { groupFor } from '@/lib/appGroups';
 import { useAppIcons, usePhoneApps } from '@/store/icons';
+import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -92,6 +93,9 @@ export default function BlockEditor() {
     setDraft((d) => ({ ...d, packages: [...new Set([...d.packages, ...inGroups])] }));
   }, [template, existing, phoneApps, categories]);
 
+  // The apps by relevance, as in setup (Geoff, 2026-10-13).
+  const ranked = useRankedApps(phoneApps);
+
   const problem = scheduleProblem(draft);
   const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));
 
@@ -145,7 +149,7 @@ export default function BlockEditor() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
-        <HourRangeSlider from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
+        <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
@@ -184,34 +188,22 @@ export default function BlockEditor() {
       {phoneApps.length === 0 ? (
         <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
       ) : (
-        <AppPicker
-          apps={phoneApps}
+        <RankedAppList
+          apps={ranked}
           selected={new Set(draft.packages)}
-          onToggle={(app) =>
+          onToggle={(pkg) =>
             set({
-              packages: draft.packages.includes(app.packageName)
-                ? draft.packages.filter((p) => p !== app.packageName)
-                : [...draft.packages, app.packageName],
+              packages: draft.packages.includes(pkg) ? draft.packages.filter((p) => p !== pkg) : [...draft.packages, pkg],
             })
           }
-          onToggleGroup={(apps, on) => {
-            const keys = new Set(apps.map((a) => a.packageName));
-            set({
-              packages: on
-                ? [...new Set([...draft.packages, ...keys])]
-                : draft.packages.filter((p) => !keys.has(p)),
-            });
-          }}
-          minutes={usage.today.perPackage}
-          minutesSuffix={tr('today')}
         />
       )}
 
       <GlassCard style={[styles.card, styles.row]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict mode')}</Text>
+          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('Your apps stay closed instead of offering a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
+            {tr('A firm block instead of a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
           </Text>
         </View>
         <Toggle
@@ -220,7 +212,7 @@ export default function BlockEditor() {
             if (unbreakable && !requirePremium('strict')) return;
             set({ unbreakable });
           }}
-          label={tr('Strict mode')}
+          label={tr('Strict')}
         />
       </GlassCard>
 

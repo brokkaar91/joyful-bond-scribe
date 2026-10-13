@@ -5,6 +5,194 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-13 — Block hours on two wheels (TS2)
+
+Geoff, on the block editor's two-thumb slider ("19:00 to 09:00" with the left thumb at 9 and the right
+at 19): "het werkt niet lekker". Five ways on the canvas "ScreenLimit tijd kiezen" (TS1–TS5); he chose
+TS2, "door de hele app". The block editor was the only place with a time-of-day slider: it now has two
+wheels, From and Until, like an alarm clock (`src/components/TimeWheels.tsx`), with a tick on every
+hour, tap-to-pick and TalkBack increment/decrement. Blocks stay in whole hours. The duration sliders
+(Focus, Strict mode, an hour's worth) are not times of day and stay.
+
+---
+
+## 2026-10-13 — The Doomscroll limit is Premium; features that crossed each other
+
+Geoff: "Ik vind dat de doomscroll premium moet zijn", and: "zijn er bepaalde functies die
+conflicteren met elkaar".
+
+- **Doomscroll limit: Premium as a whole** (`MODULE_META.doomscroll.premium`). Without Premium it is
+  off, and switching it on opens the paywall. It is on during the 7-day challenge. Listed on the
+  paywall, the Premium diamond, the onboarding comparison, the website pricing and the manual.
+- **Fixed: a Focus started after "Open anyway" waited.** The open-anyway window (up to 15 minutes)
+  won over a new Focus, so the app kept opening. Starting a Focus (or a strict session) now ends
+  the window for its apps (`usePause.endGrace`).
+- **Fixed: the Doomscroll limit broke into "Open for 15 min".** Late at night its pause came after
+  8 minutes, inside the time the user chose. It now waits for the end of that time, plus its own
+  5 minutes, so the check-in and the pause no longer arrive together.
+- **Fixed: a Doomscroll check that fell while the Feed filter overlay was up was lost** for the rest
+  of that scroll. It now tries again a minute later.
+- **One evening for everything: 23:00** (Geoff chose it). The darker pause, the Doomscroll limit's
+  night (8 minutes), the Bedtime template, the "After 11pm" row in Insights and the evening block all
+  start at 23:00 now, like quiet hours already did. A Doomscroll night hour someone set themselves stays.
+- **Left as is (no conflict in practice):** a fixed pause style
+  ("The shield closes") never shows the sand when a timer is used up; a browser that is one of the
+  chosen apps gets a pause and, on a blocked site, the site block as well.
+
+---
+
+## 2026-10-13 — Choosing apps: one list by time (AK4); the consent tick always in view
+
+Geoff, on the apps step ("We picked the ones that pull hardest" with "0 of 7 chosen", Gmail and Meet
+under Social media): "Deze moet anders". Five designs on the canvas "ScreenLimit apps kiezen"
+(AK1–AK5); he chose AK4.
+
+- **One list by time, no groups to open** (`src/components/RankedAppList.tsx`): the five apps that
+  pull most on top, numbered, each with its minutes a day and a switch; the three biggest are
+  switched on for you (the free version's three). The rest folds away under "Show N apps you hardly
+  use". A search button finds any app. A summary says how many are on and their minutes a day.
+- **Never switched on for you:** chat, e-mail and calls. Gmail, Outlook, Meet, Teams, Zoom and a few
+  more now count as "Messaging" (`src/data/apps.ts`), whatever category Android gives them.
+- The choice logic is pure and tested (`src/lib/appRanking.ts`): with nothing measured yet, the known
+  scrollers on the phone are switched on instead.
+- **The Accessibility sheet** (shield step): the tick box now sits right above "Open settings",
+  always in view, and the facts above it use smaller type. Geoff: "This one shouldnt scroll down to
+  find the bottom to tick".
+
+---
+
+## 2026-10-13 — No more comparisons with everyday things
+
+Geoff: "Ik zit te overwegen om vergelijking met gewone dingen eruit te halen. Het is wat rommelig in de
+app en de 8 coffies vind ik ook raar", then: "Haal het overal weg".
+
+- **Today:** the tile "47m is also" (films, walks, naps, coffees, picked at random each day) is gone,
+  and "This week you won back 1h 12m" no longer adds "about a 6 km walk".
+- **What ScreenLimit brings you:** "Five ways to see it" is now two: in years by 80 (the years
+  formula) and in money. Films, nights of sleep and books are gone, also from the shared text.
+- **Doomscroll pause and the scroll-meter tile:** the distance in meters stands on its own; no
+  football pitch, Euromast or Eiffel Tower next to it, and no comparison bar.
+- **The pause** already lost its "As long as" card (2026-10-13 entry below).
+- `src/lib/everyday.ts` and the unused `src/lib/pauseMessages.ts` are removed. The website copy is
+  updated (EN+NL); its app screenshots still show the old screens until they are retaken.
+
+---
+
+## 2026-10-12 — The ordinary pause: the shield closes, and your day on a timeline
+
+Geoff: "de normale pause blockscherm is nog niet geanimeerd genoeg". Five designs on a new canvas
+("ScreenLimit pauzescherm in beweging", PM1–PM5); he first picked PM1, then: "Ik vind eigenlijk de
+strict animatie dat het schild dicht gaat beter … maar wel met de tijd en keren erbij".
+
+- **The doors (SP4) on every ordinary pause.** The two halves of the shield slide over the app and
+  close with a soft thud; then the closed shield swells with the breath and counts the seconds down
+  inside (`DoorsScene` in `src/components/PauseScenes.tsx`). It is the new default pause style,
+  "The shield closes"; Settings → Pause style still offers the others and taking turns (where the
+  doors come most often). A Focus or block keeps its own picture (BS1).
+- **Minutes and opens** replace the "As long as" card (`src/components/TodayCard.tsx`): two big
+  numbers that count up, the minutes in the app today and the times opened (the same count the line
+  at the top uses). Shown only when today's minutes are known.
+- **One screen (2026-10-13):** Geoff: "Maak de tijdlijn en tijd in normale dingen weg zodat het in 1
+  scherm past". A first version had a timeline of today's visits and the everyday things; both are
+  gone. The italic line under the shield is gone too (the line at the top already says which open
+  this is), the shield is a little smaller and the fact uses smaller type. The sourced fact stays.
+- With "Remove animations" on, the doors are shown closed and the card shows its end state.
+
+---
+
+## 2026-10-12 — An optional account before the paywall (Google or e-mail code)
+
+Geoff: "voordat we de paywall bereiken een google login of email login doen voor marketing
+doeleinde en voor de digital detox leaderboards later". His choices: skippable, Supabase in the
+EU, a code by e-mail (no password, no link), marketing as a separate box that is off by default.
+
+- **Where:** a new onboarding step "Save your spot" after "Ready", just before the paywall
+  (`src/app/onboarding/account.tsx`). "Later" goes straight on. Settings → Account signs in later,
+  switches the e-mails, signs out and deletes the account (Google Play requires deletion in the
+  app; the website's /delete-account page covers it without the app).
+- **What is stored:** Supabase (Frankfurt) keeps the e-mail address; our `profiles` table keeps
+  only the marketing choice and when, and the app language (`supabase/migrations/0001_accounts.sql`,
+  row-level security, `delete_my_account()`). Never screen time, apps or pauses: those still never
+  leave the phone. Purchases stay with RevenueCat and are not linked to the account.
+- **Off until set up:** without `EXPO_PUBLIC_SUPABASE_URL` / `_ANON_KEY` in EAS the step and the
+  Settings row are hidden (`accountsAvailable()`), and `ACCOUNTS_ENABLED` in
+  `src/config/accounts.ts` switches it off at build time. Without `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`
+  only the e-mail code is offered. Supabase loads only when the account is used.
+- **Rule 1 of CLAUDE.md** (the only network traffic is RevenueCat and the circle) now also allows
+  this account, at the user's own request. The privacy texts in the app, the privacy policy, the
+  FAQ and the Data Safety guide say so. Setup for Geoff: `docs/ACCOUNTS-SETUP.md`.
+
+---
+
+## 2026-10-12 — Detox Together out of the app again; equal tool tiles; chapters in the manual
+
+- Geoff, after trying it: "The detox together looks bad take it out of the app". `DETOX_TOGETHER_ENABLED`
+  is off again and the manual hides its chapter; nothing of it shows in the app. The code (and the
+  neutral "group" wording) stays for a redesign later (canvas DX1–DX5).
+- Today's tools are four tiles of the same size, Doomscroll limit included (it was a wide bar above
+  three tiles of different sizes).
+- The Premium diamond on Today always speaks for Premium: during the 7-day challenge (the free trial)
+  it shows "Premium" and opens what Premium gives, with the trial day; it no longer opens the
+  challenge, which has its own card on Today.
+- The onboarding explains the app once (Geoff: "die pause demo weg … die 3 scherm voorbeelden erin"):
+  the pause demo ("A pause before …") is gone, and "How ScreenLimit helps" stays: three screens that
+  show a pause, a block and time back. 9 steps.
+- After usage access is given, step 2 reads the phone again instead of showing an empty result read
+  before access (empty days are no longer cached).
+- The manual has a row of every chapter to swipe through at the top of each chapter and article, and
+  "Next chapter" / "Previous chapter" under each chapter.
+
+---
+
+## 2026-10-12 — Detox Together on for testing, in neutral words
+
+Geoff: "Doe de schakelaar van detox together aan maar maak de termen meer neutraal … geen liga of
+league, gewoon neutrale termen".
+
+- `DETOX_TOGETHER_ENABLED` is on, and the manual shows its chapter (no longer in `off`).
+- Everywhere people read it, a "league"/"liga" is now a **group**/**groep**: the app's texts, the
+  manual, the invite page `/d/<code>`, the privacy page, the default name ("Sanne’s group") and
+  the Play guide. Code names (`league`, `LeagueView`, the API paths) stay as they are.
+- Before a real release: decide whether Detox Together ships; if not, switch it off again.
+
+---
+
+## 2026-10-12 — Think first off in this version, also in the onboarding
+
+Geoff: "ik wil think first uit deze versie halen ook uit de onboarding".
+
+- `FEATURES.ai` and `FEATURES.browserAi` (Think first on AI sites) are off; the code stays, so it can
+  come back later as a new feature.
+- AI apps such as ChatGPT get the ordinary pause (`withThinkFirst` in `src/data/apps.ts`), also when
+  they were saved as AI apps before; they can be chosen in the apps step like any other app.
+- The onboarding has no AI step (10 steps). Think first is gone from Today, Settings → Apps and
+  Modules, Insights, Blocks → Websites, the paywall and Premium lists, the onboarding's last screen,
+  the privacy texts, the manual (via its `off` list, which a test keeps in step with the flags) and
+  the website (home, menu, comparison, prices, FAQ, privacy, terms) and the Play texts.
+- The 7-day plan's "Think first" day stays: it is advice to do yourself, not the app feature.
+
+---
+
+## 2026-10-12 — Back to before the pact, with the new onboarding and the moving pause
+
+Geoff: "draai dit terug maar wel met de geanimeerde nieuwe onboarding en geanimeerde blockschermen"
+(after seeing the app as it was on 4 October, the day before the pact).
+
+- **The app is as it was on 9 October, without the pact:** the new onboarding (2026-10-06) and the
+  pause pictures and block-screen intros (2026-10-05) stay; the pact is gone everywhere (its onboarding
+  step, the Today card, Settings → My pact, the pact picture in the pause, the manual article, its free
+  evening block). A saved "pact" pause style falls back to taking turns.
+- **The evening step keeps its promise without the pact:** "Close my apps at 23:00" now sets up an
+  ordinary evening block (23:00–07:00) for the chosen apps; "Not now" skips it. Onboarding: 11 steps.
+- **v1 (2026-10-11) is undone with it:** Feed filter, Websites, Think first, The lab and Invites are
+  on again, the onboarding keeps "three moves", and the Today screen is the fuller one. The entry below
+  stays as the record of what v1 was. Kept from after 9 October: the contact address, and Detox Together (built, still switched off).
+- **Watch out before release:** the privacy texts are the ones from before v1 again, including claims
+  that v1 found untrue ("no servers, ever"). They need the v1 wording back before the app goes to Play.
+- The code is not lost: v1 is commit 22a8679, the pact commit 088b649.
+
+---
+
 ## 2026-10-12 — Detox Together: a friends' league, after v1 (built, switched off)
 
 Geoff: "Bouw de functie Detox Together … een vriendenliga om samen minder op je telefoon te zitten."
@@ -748,3 +936,24 @@ no sense for the app or the moment.
    protected" only when detection runs and at least one app is chosen.
 4. **Button labels centred on Android:** no font padding, a line height
    that fits the size, and wrapped labels centred.
+
+## 2026-10-13 · Edit block: apps by relevance, wheels and Strict stay
+Geoff: keep the time wheels and the Strict switch; the apps in a block must be sorted by
+relevance, the grouped list felt like searching. The block editor now uses the same ranked
+list as setup (AK4): the apps that pull on top by their 7-day average, the rest folded away
+and sorted by relevance (apps that pull, then known scrollers, then time), so a busy Gmail
+or WhatsApp never leads. Search still finds any app.
+
+## 2026-10-13 · One ranked app list everywhere; LinkedIn with the other apps
+Geoff: the same relevance list in every app picker, and LinkedIn belongs with "the other apps".
+Settings → Apps, the block editor and Strict mode now all use the ranked list from setup
+(RankedAppList): apps that pull on top by their 7-day average, the rest folded away, most
+relevant first. The grouped picker (AppPicker) is gone. LinkedIn moved from the scrollers to
+`WORK_PACKAGES` (group Productivity), so it never leads and is never switched on for you.
+
+## 2026-10-13 · Detox Together stays off; manual and site follow the app
+Geoff: "zet Detox Together ook uit en update de hele app". Detox Together was already off in
+this build (`DETOX_TOGETHER_ENABLED = false`, "detox" in the manual's off list, so its privacy
+text and the site's /d/ page only offer the waitlist); that is confirmed, nothing of it
+shows. The manual and the site now describe what the app does: the ranked app list instead of
+categories, and the hour wheels instead of sliding the hours.

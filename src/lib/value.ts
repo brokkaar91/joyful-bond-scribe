@@ -109,21 +109,6 @@ export function valueSummary(perDayMinutes: readonly number[], cost: Cost, hourV
   };
 }
 
-/** The other ways to see the same time, each rounded down so nothing is exaggerated. */
-export const FILM_MINUTES = 90;
-export const NIGHT_MINUTES = 8 * 60;
-/** A 250-page book at 1.5 minutes a page (the pace src/lib/everyday.ts uses). */
-export const BOOK_MINUTES = 250 * 1.5;
-
-export function waysToSee(minutesBack: number): { films: number; nights: number; books: number } {
-  const m = Math.max(0, minutesBack);
-  return {
-    films: Math.floor(m / FILM_MINUTES),
-    nights: Math.floor(m / NIGHT_MINUTES),
-    books: Math.floor(m / BOOK_MINUTES),
-  };
-}
-
 /** The hour values the slider offers, in euro. */
 export const HOUR_VALUE_STOPS = [5, 7.5, 10, 12.5, 15, 17.5, 20, 25, 30, 35, 40, 45, 50] as const;
 export const DEFAULT_HOUR_VALUE = 15;

@@ -16,13 +16,13 @@ import Icon, { type IconName } from './Icon';
 const VIOLET = ['#E9D5FF', '#A78BFA', '#38BDF8'] as const;
 const GOLD = ['#FEF3C7', '#FBBF24', '#F59E0B'] as const;
 
-/** The same five things the paywall lists. */
+/** The same things the paywall lists. */
 const POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('Every app, and as many blocks as you need') },
   { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
-  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, text: () => tr('Feed filter: keep the app, lose the feed') }] : []),
-  ...(FEATURES.websites ? [{ icon: 'globe' as IconName, text: () => tr('Block websites, and Think first on AI sites') }] : []),
-  ...(FEATURES.doomscroll ? [{ icon: 'wave' as IconName, text: () => tr('Set your own doomscroll limit, and let the screen dim') }] : []),
+  { icon: 'wave', text: () => tr('Doomscroll limit: a pause in the middle of a long scroll') },
+  { icon: 'filter', text: () => tr('Feed filter: keep the app, lose the feed') },
+  { icon: 'globe', text: () => (FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser')) },
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
 ];
 
@@ -56,19 +56,19 @@ export default function PremiumDiamond() {
   const [open, setOpen] = useState(false);
   const state = diamondState(entitled, challenge, new Date());
 
-  const tag =
-    state.kind === 'try' ? tr('7 days free') : state.kind === 'challenge' ? tr('Day {day}/7', { day: state.day }) : null;
+  const trial = state.kind === 'trial';
+  const tag = state.kind === 'try' ? tr('7 days free') : trial ? 'Premium' : null;
   const label =
     state.kind === 'try'
       ? tr('Try Premium, 7 days free')
-      : state.kind === 'challenge'
-        ? tr('Your 7-day challenge, day {day}', { day: state.day })
+      : trial
+        ? tr('Premium, free trial day {day} of 7', { day: state.day })
         : tr('Your Premium subscription');
 
+  // Free and during the trial: what Premium gives. Paid: the subscription.
   function press() {
-    if (state.kind === 'try') setOpen(true);
-    else if (state.kind === 'challenge') router.push('/challenge');
-    else router.push('/settings/subscription');
+    if (state.kind === 'premium') router.push('/settings/subscription');
+    else setOpen(true);
   }
 
   return (
@@ -106,7 +106,9 @@ export default function PremiumDiamond() {
                 {tr('ScreenLimit Premium')}
               </Text>
               <View style={styles.freeTag}>
-                <Text style={[t.caption, { fontWeight: '800', color: '#E9D5FF' }]}>{tr('7 days free')}</Text>
+                <Text style={[t.caption, { fontWeight: '800', color: '#E9D5FF' }]}>
+                  {trial ? tr('Free trial · day {day} of 7', { day: state.day }) : tr('7 days free')}
+                </Text>
               </View>
             </View>
           </View>
@@ -116,11 +118,17 @@ export default function PremiumDiamond() {
               <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{p.text()}</Text>
             </View>
           ))}
+          {trial ? (
+            <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
+              {tr('All of this is yours during your free trial. Keep it after day 7, or go back to the free version: you choose.')}
+            </Text>
+          ) : null}
           <PrimaryButton
-            label={tr('Start 7 days free')}
+            label={trial ? tr('Keep Premium') : tr('Start 7 days free')}
             onPress={() => {
               setOpen(false);
-              router.push({ pathname: '/paywall', params: { source: 'today' } });
+              if (trial) router.push('/settings/subscription');
+              else router.push({ pathname: '/paywall', params: { source: 'today' } });
             }}
           />
           <TextButton label={tr('Not now')} onPress={() => setOpen(false)} />

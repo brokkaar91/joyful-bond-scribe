@@ -13,8 +13,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-/** v1 ships without Feed filter, website blocking and Browser AI, and without invites (docs/DECISIONS.md, 2026-10-11). */
-const readsMore = shipped('feed') || shipped('websites');
 ---
 
 {
@@ -25,7 +23,7 @@ const readsMore = shipped('feed') || shipped('websites');
       description="What ScreenLimit stores, where it stays, and what never leaves your phone."
       eyebrow="Privacy policy"
       heading="What we know about you"
-      updated="25 September 2026"
+      updated="12 October 2026"
     >
       <p>
         Almost nothing. ScreenLimit is built so that the interesting data — which apps you open, for how long, what you
@@ -47,10 +45,11 @@ const readsMore = shipped('feed') || shipped('websites');
         <li>Every pause: when it happened, what you chose, how long you stayed</li>
         <li>What you tapped when a pause asked what you needed</li>
         <li>Your blocks, goals, app timers and settings</li>
-        <li>Which awareness facts you have seen</li>
+        <li>Which awareness facts you have seen, and what the on-device lab learned</li>
         <li>Your weekly reports and your 7-day challenge</li>
       </ul>
       <p>
+        That stays true when you make an account: the account knows who you are, never what you do on your phone.
         You can export all of it as JSON, or delete all of it, from Settings. Uninstalling the app deletes it too. We
         have no copy, so there is nothing for us to give to anyone, sell, lose in a breach, or be made to hand over.
       </p>
@@ -74,22 +73,18 @@ const readsMore = shipped('feed') || shipped('websites');
           or type for you, or send anything anywhere.
         </li>
       </ul>
-{readsMore && (
-        <>
-      <p>Three optional features look at slightly more, and only while you have them switched on:</p>
+      <p>Two optional features look at slightly more, and only while you have them switched on:</p>
       <ul>
         <li>
           <strong>Feed filter</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
           apps you picked.
         </li>
         <li>
-          <strong>Website blocking</strong> and <strong>Browser AI</strong> read the address in your browser's address
+          <strong>Website blocking</strong> reads the address in your browser's address
           bar, in the listed browsers only. Not the page, not your tabs, not your searches.
         </li>
       </ul>
-      <p>With all three off, the only thing read is the name of the app in front.</p>
-        </>
-      )}
+      <p>With both off, the only thing read is the name of the app in front.</p>
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -135,6 +130,30 @@ const readsMore = shipped('feed') || shipped('websites');
         unsubscribe.
       </p>
 
+      <h2>Your account (optional)</h2>
+      <p>
+        Before the Premium offer, the app asks if you want an account, with Google or with a code sent to your email.
+        You can skip it, and everything in the app works without one. The account is there so you can take part in
+        group leaderboards later, and so we can email you if you ask us to. With an account we store:
+      </p>
+      <ul>
+        <li>Your email address, and an account id</li>
+        <li>How you signed in (Google or email code), and when you made the account and last signed in</li>
+        <li>Whether you ticked "Send me tips and news by e-mail", and when; it is off unless you tick it</li>
+        <li>The app's language</li>
+        <li>For security, a log of sign-ins with the IP address, kept for a short time</li>
+      </ul>
+      <p>
+        With Google, we get your email address and the basic profile Google shares with every app (your name and
+        picture); we use only the email address. Never your screen time, your apps, your pauses or anything else from
+        your phone. The account is kept by Supabase (Supabase Inc.) on servers in the EU (Frankfurt); only you can
+        read or change your own row. The sign-in emails with your code are sent through Brevo, in the EU. The legal
+        basis for the account is the agreement with you; for the emails it is your consent, which you withdraw with the
+        switch in <strong>Settings → Account</strong>, the unsubscribe link in every email, or by writing to us. You
+        delete the account yourself in <strong>Settings → Account → Delete my account</strong>; it is gone at once,
+        with everything stored with it. Your purchases are not linked to your account.
+      </p>
+
       <h2>Purchases</h2>
       <p>
         If you buy Premium, the purchase goes through Google Play Billing and RevenueCat, our payment service. They
@@ -142,8 +161,6 @@ const readsMore = shipped('feed') || shipped('websites');
         The legal basis is the contract with you. Google's own privacy policy applies to your Google account.
       </p>
 
-{shipped('invites') && (
-        <>
       <h2>Inviting friends from the app</h2>
       <p>
         When you open "Invite friends", the app sends that same anonymous app user id to our server to get your
@@ -154,15 +171,13 @@ const readsMore = shipped('feed') || shipped('websites');
         names, no email address, no screen time, no apps. The legal basis is our legitimate interest in rewarding
         invites; you can always choose not to open the invite screen or share a link.
       </p>
-        </>
-      )}
 
 {shipped('detox') && (
         <>
       <h2>Detox Together (optional)</h2>
       <p>
-        Detox Together is a league of 2 to 6 friends who each cut down on their own goal. Only when you start or join
-        a league does the app send our server, which runs on Cloudflare with its database in the EU: the league's
+        Detox Together is a group of 2 to 6 friends who each cut down on their own goal. Only when you start or join
+        a group does the app send our server, which runs on Cloudflare with its database in the EU: the group's
         name, the name you choose, the sentence about why you're in if you write one, the days your detox rounds
         start, and for each finished day only one word: "kept" (you stayed under your goal) or "bent" (you didn't).
         Waves, the wager text and the badges you earn are stored too. Your id there is made from the anonymous app
@@ -170,11 +185,11 @@ const readsMore = shipped('feed') || shipped('websites');
         your age.
       </p>
       <p>
-        Your league sees your name, your day dots, points, streaks, badges, waves and your "why". Your minutes, your
+        Your group sees your name, your day dots, points, streaks, badges, waves and your "why". Your minutes, your
         apps, your times, your goal and your messages are never sent: the app works out "kept" or "bent" on your
-        phone. The morning note is made on your phone too. Someone who opens your invite link sees the league's name
-        and the first member's name. Leave the league and everything about you in it is deleted at once; a member
-        not seen for 30 days is deleted, and so is a league with nobody left. The legal basis is the agreement with
+        phone. The morning note is made on your phone too. Someone who opens your invite link sees the group's name
+        and the first member's name. Leave the group and everything about you in it is deleted at once; a member
+        not seen for 30 days is deleted, and so is a group with nobody left. The legal basis is the agreement with
         you: you ask to take part, and you can stop whenever you like.
       </p>
         </>
@@ -190,15 +205,16 @@ const readsMore = shipped('feed') || shipped('websites');
 
       <h2>Age</h2>
       <p>
-        ScreenLimit is for everyone aged 13 and over. Leaving your email address (the waitlist, the weekly tip) is for
-        ages 16 and over, the age Dutch privacy law sets for agreeing to this yourself. We do not knowingly collect
+        ScreenLimit is for everyone aged 13 and over. Leaving your email address for our emails (the waitlist, the
+        weekly tip, "Send me tips" with an account) is for ages 16 and over, the age Dutch privacy law sets for agreeing to this yourself. We do not knowingly collect
         anything from anyone younger.
       </p>
 
       <h2>Your rights</h2>
       <p>
         Under the GDPR you can ask for access to your data, correction, deletion, a copy in a portable format, or object
-        to its use. For everything in the app, Settings does this immediately without asking us. For the waitlist, email{' '}
+        to its use. For everything in the app and your account, Settings does this immediately without asking us. For the
+        waitlist, email{' '}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we answer within 30 days. You can also complain to
         the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your own national authority.{' '}
         <a href={localPath('en', '/delete-account')}>How to delete everything</a>.
@@ -217,7 +233,7 @@ const readsMore = shipped('feed') || shipped('websites');
       description="Wat ScreenLimit bewaart, waar het blijft, en wat je telefoon nooit verlaat."
       eyebrow="Privacybeleid"
       heading="Wat we van je weten"
-      updated="25 september 2026"
+      updated="12 oktober 2026"
     >
       <p>
         Bijna niets. ScreenLimit is zo gebouwd dat de interessante gegevens — welke apps je opent, hoe lang, wat je
@@ -238,11 +254,11 @@ const readsMore = shipped('feed') || shipped('websites');
         <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
         <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
         <li>Je blokken, doelen, app-timers en instellingen</li>
-        <li>Welke feitjes je zag</li>
+        <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
         <li>Je weekrapporten en je 7-dagenchallenge</li>
       </ul>
       <p>
-        Je kunt alles als JSON exporteren, of alles verwijderen, via Instellingen. Als je de app verwijdert, is het ook
+        Dat blijft zo als je een account maakt: het account weet wie je bent, nooit wat je op je telefoon doet. Je kunt alles als JSON exporteren, of alles verwijderen, via Instellingen. Als je de app verwijdert, is het ook
         weg. Wij hebben geen kopie, dus er is niets om aan iemand te geven, te verkopen, te lekken of af te staan.
       </p>
 
@@ -266,22 +282,18 @@ const readsMore = shipped('feed') || shipped('websites');
           scrollen of typen, of iets ergens naartoe sturen.
         </li>
       </ul>
-{readsMore && (
-        <>
-      <p>Drie optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
+      <p>Twee optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
       <ul>
         <li>
           <strong>Feed filter</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
           de apps die je koos.
         </li>
         <li>
-          <strong>Websites blokkeren</strong> en <strong>Browser-AI</strong> lezen het adres in de adresbalk van je
+          <strong>Websites blokkeren</strong> leest het adres in de adresbalk van je
           browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
         </li>
       </ul>
-      <p>Staan alle drie uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
-        </>
-      )}
+      <p>Staan ze allebei uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>
@@ -327,6 +339,30 @@ const readsMore = shipped('feed') || shipped('websites');
         mailen naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Je adres verdwijnt zodra je je afmeldt.
       </p>
 
+      <h2>Je account (optioneel)</h2>
+      <p>
+        Voor het Premium-aanbod vraagt de app of je een account wilt, met Google of met een code die we naar je e-mail
+        sturen. Je kunt dat overslaan, en alles in de app werkt ook zonder. Het account is er zodat je later mee kunt
+        doen met groepsranglijsten, en zodat we je kunnen mailen als je daarom vraagt. Met een account bewaren we:
+      </p>
+      <ul>
+        <li>Je e-mailadres, en een account-id</li>
+        <li>Hoe je inlogde (Google of e-mailcode), en wanneer je het account maakte en het laatst inlogde</li>
+        <li>Of je "Stuur me tips en nieuws per e-mail" aanvinkte, en wanneer; het staat uit tenzij jij het aanvinkt</li>
+        <li>De taal van de app</li>
+        <li>Voor de veiligheid een logboek van inlogpogingen met het IP-adres, dat kort bewaard wordt</li>
+      </ul>
+      <p>
+        Met Google krijgen we je e-mailadres en het basisprofiel dat Google met elke app deelt (je naam en foto); we
+        gebruiken alleen het e-mailadres. Nooit je schermtijd, je apps, je pauzes of iets anders van je telefoon. Het
+        account staat bij Supabase (Supabase Inc.) op servers in de EU (Frankfurt); alleen jij kunt je eigen gegevens
+        lezen of wijzigen. De inlogmails met je code gaan via Brevo, in de EU. De grondslag voor het account is de
+        overeenkomst met jou; voor de mails is het je toestemming, die je intrekt met de schakelaar in{' '}
+        <strong>Instellingen → Account</strong>, de afmeldlink in elke mail, of door ons te mailen. Je verwijdert het
+        account zelf via <strong>Instellingen → Account → Mijn account verwijderen</strong>; het is meteen weg, met
+        alles wat erbij bewaard is. Je aankopen zijn niet aan je account gekoppeld.
+      </p>
+
       <h2>Aankopen</h2>
       <p>
         Koop je Premium, dan loopt de aankoop via Google Play Billing en RevenueCat, onze betaaldienst. Zij krijgen wat
@@ -334,8 +370,6 @@ const readsMore = shipped('feed') || shipped('websites');
         grondslag is de overeenkomst met jou. Voor je Google-account geldt het privacybeleid van Google.
       </p>
 
-{shipped('invites') && (
-        <>
       <h2>Vrienden uitnodigen vanuit de app</h2>
       <p>
         Open je "Vrienden uitnodigen", dan stuurt de app datzelfde anonieme app-gebruikers-id naar onze server, voor je
@@ -346,27 +380,25 @@ const readsMore = shipped('feed') || shipped('websites');
         geen e-mailadres, geen schermtijd, geen apps. De grondslag is ons gerechtvaardigd belang om uitnodigingen te
         belonen; je kunt altijd kiezen het uitnodigscherm niet te openen of geen link te delen.
       </p>
-        </>
-      )}
 
 {shipped('detox') && (
         <>
       <h2>Detox Together (optioneel)</h2>
       <p>
-        Detox Together is een liga van 2 tot 6 vrienden die ieder op een eigen doel minderen. Pas als je een liga
+        Detox Together is een groep van 2 tot 6 vrienden die ieder op een eigen doel minderen. Pas als je een groep
         start of je aansluit, stuurt de app naar onze server, die draait bij Cloudflare met de database in de EU: de
-        naam van de liga, de naam die je kiest, de zin over waarom je meedoet als je die schrijft, de startdagen van
+        naam van de groep, de naam die je kiest, de zin over waarom je meedoet als je die schrijft, de startdagen van
         je detoxrondes, en per afgelopen dag maar één woord: "volgehouden" (je bleef onder je doel) of "gebogen"
         (niet). Zwaaien, de tekst van de weddenschap en je badges worden ook bewaard. Je id daar is met een
         eenrichtingssleutel gemaakt van het anonieme app-gebruikers-id, zodat het niet terug te leiden is. Je
         bevestigt dat je 16 of ouder bent; je leeftijd bewaren we niet.
       </p>
       <p>
-        Je liga ziet je naam, je dagstippen, punten, reeksen, badges, zwaaien en je "waarom". Je minuten, je apps, je
+        Je groep ziet je naam, je dagstippen, punten, reeksen, badges, zwaaien en je "waarom". Je minuten, je apps, je
         tijden, je doel en je berichten worden nooit verstuurd: de app rekent "volgehouden" of "gebogen" uit op je
         telefoon. Ook het ochtendbericht wordt op je telefoon gemaakt. Wie je uitnodigingslink opent, ziet de naam van
-        de liga en de naam van het eerste lid. Vertrek je uit de liga, dan wordt alles over jou daarin meteen gewist;
-        een lid dat 30 dagen niet gezien is wordt gewist, net als een liga zonder leden. De grondslag is de
+        de groep en de naam van het eerste lid. Vertrek je uit de groep, dan wordt alles over jou daarin meteen gewist;
+        een lid dat 30 dagen niet gezien is wordt gewist, net als een groep zonder leden. De grondslag is de
         overeenkomst met jou: je vraagt zelf om mee te doen, en je kunt stoppen wanneer je wilt.
       </p>
         </>
@@ -382,16 +414,16 @@ const readsMore = shipped('feed') || shipped('websites');
 
       <h2>Leeftijd</h2>
       <p>
-        ScreenLimit is voor iedereen vanaf 13 jaar. Je e-mailadres achterlaten (de wachtlijst, de wekelijkse tip) kan
-        vanaf 16 jaar, de leeftijd waarop je dat volgens de Nederlandse privacywet zelf mag. We verzamelen bewust niets
+        ScreenLimit is voor iedereen vanaf 13 jaar. Je e-mailadres achterlaten voor onze mails (de wachtlijst, de
+        wekelijkse tip, "Stuur me tips" bij een account) kan vanaf 16 jaar, de leeftijd waarop je dat volgens de Nederlandse privacywet zelf mag. We verzamelen bewust niets
         van jongere mensen.
       </p>
 
       <h2>Je rechten</h2>
       <p>
         Onder de AVG kun je vragen om inzage, correctie, verwijdering, een kopie in een overdraagbaar formaat, of bezwaar
-        maken tegen het gebruik. Voor alles in de app doe je dat meteen zelf via Instellingen, zonder ons iets te
-        vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
+        maken tegen het gebruik. Voor alles in de app en je account doe je dat meteen zelf via Instellingen, zonder
+        ons iets te vragen. Voor de wachtlijst mail je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we antwoorden binnen
         30 dagen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.{' '}
         <a href={localPath('nl', '/delete-account')}>Zo verwijder je alles</a>.
       </p>

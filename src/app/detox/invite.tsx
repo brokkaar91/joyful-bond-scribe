@@ -18,7 +18,7 @@ export default function InviteToLeague() {
   const { c, t } = useTheme();
   const league = useDetox((s) => s.league);
   const card = useRef<View>(null);
-  const [message, setMessage] = useState(tr('Join my detox league? We each cut down on our own goal. No one sees minutes or apps.'));
+  const [message, setMessage] = useState(tr('Join my detox group? We each cut down on our own goal. No one sees minutes or apps.'));
   const [copied, setCopied] = useState(false);
 
   if (!league) return null;
@@ -57,7 +57,7 @@ export default function InviteToLeague() {
       </View>
 
       <PrimaryButton label={tr('Share invite')} onPress={() => void Share.share({ message: text }).catch(() => undefined)} />
-      <GlassButton label={tr('Share a picture of your league')} onPress={() => void shareCard(card, text, tr('Invite your people'))} />
+      <GlassButton label={tr('Share a picture of your group')} onPress={() => void shareCard(card, text, tr('Invite your people'))} />
       <GlassButton
         label={copied ? tr('Copied') : tr('Copy link')}
         onPress={() => {

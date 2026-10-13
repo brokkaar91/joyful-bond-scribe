@@ -14,6 +14,7 @@ import {
 } from '@/lib/challenge';
 import { FREE_LIMITS } from '@/lib/premium';
 import { space, useTheme } from '@/theme';
+import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 import { PrimaryButton, TextButton } from './Buttons';
@@ -52,31 +53,9 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     steps: () => [
       tr('Add the sites you drift to.'),
       tr('They’re blocked in Chrome, Samsung Internet, Firefox, Brave and Edge.'),
-      tr('Switch on Think first for AI sites like ChatGPT.'),
+      ...(FEATURES.ai ? [tr('Switch on Think first for AI sites like ChatGPT.')] : []),
     ],
     href: '/blocks?tab=websites',
-  },
-  doomscroll: {
-    icon: 'wave',
-    title: () => tr('Doomscroll limit'),
-    short: () => tr('Your own limit'),
-    steps: () => [
-      tr('After a long scroll in one of your apps, a pause opens right there.'),
-      tr('Choose after how many minutes it comes, by day and late in the evening.'),
-      tr('If you like, the screen slowly gets darker after “5 more minutes”.'),
-    ],
-    href: '/settings/doomscroll',
-  },
-  timeBack: {
-    icon: 'bars',
-    title: () => tr('Time back'),
-    short: () => tr('Week, month, since the start'),
-    steps: () => [
-      tr('Your chosen apps, compared with the week before you started.'),
-      tr('Switch between this week, this month and since the start.'),
-      tr('Measured on this phone, never estimated.'),
-    ],
-    href: '/settings/time-back',
   },
   apps: {
     icon: 'shield',

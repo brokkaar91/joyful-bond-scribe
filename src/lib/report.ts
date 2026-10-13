@@ -39,8 +39,6 @@ export type WeeklyReportInput = {
   age: number;
   /** Minutes a day in the user's very first week, the baseline for "time back". */
   firstWeekDailyAverage: number;
-  /** Modules this build ships without (src/config/features.ts): their sections are left out. Default: all in. */
-  include?: { ai?: boolean; lab?: boolean };
 };
 
 export type ReportSection = {
@@ -94,9 +92,9 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
     pausesSection(input),
     timeBackSection(input, average, daysWithData),
     needsSection(input),
-    ...(input.include?.ai === false ? [] : [aiSection(input)]),
+    aiSection(input),
     budgetSection(input),
-    ...(input.include?.lab === false ? [] : [labSection(input)]),
+    labSection(input),
   ];
 
   return {
@@ -231,16 +229,16 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
   if (input.budgetMin <= 0) {
     return {
       id: 'budget',
-      title: tr('Days within your app timers'),
+      title: tr('Budget days kept'),
       insufficientData: true,
-      detail: tr('No app timers set yet'),
+      detail: tr('No budget set yet'),
     };
   }
   const withData = measured(input.dailyMinutes, input.phoneUsed);
   const kept = withData.filter((m) => m <= input.budgetMin).length;
   return {
     id: 'budget',
-    title: tr('Days within your app timers'),
+    title: tr('Budget days kept'),
     headline: trCount(withData.length, '{kept} of {n} day under', '{kept} of {n} days under', { kept }),
     detail: tr('One day over does not undo a week'),
   };
@@ -284,9 +282,8 @@ function suggestionFor(input: WeeklyReportInput): string {
   }
   if (input.budgetMin > 0) {
     const over = input.dailyMinutes.filter((m) => m > input.budgetMin).length;
-    if (over >= 3) return tr('Your app timers may be a little tight. Try half an hour more and keep it.');
+    if (over >= 3) return tr('Your budget may be a little tight. Try half an hour more and keep it.');
   }
-  if (input.include?.lab === false) return tr('Keep going. Every week shows a little more of what works for you.');
   return tr('Keep going. One more week gives the lab enough to pick your best pause.');
 }
 

@@ -15,7 +15,8 @@ export const PROJECTION_END_AGE = 80;
 export const THINK_TIMER_SEC = 120;
 
 /** Night variant of the pause screen starts at this hour (SPEC.md §2 P1n). */
-export const NIGHT_MODE_START_HOUR = 22;
+// One evening for everything: 23:00 (Geoff, 2026-10-13).
+export const NIGHT_MODE_START_HOUR = 23;
 
 /** A fact is not shown again within this many days (SPEC.md §4 L1). */
 export const FACT_COOLDOWN_DAYS = 7;

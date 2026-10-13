@@ -25,7 +25,7 @@ export async function upsertApp(app: AppRow): Promise<void> {
 
 /**
  * Every read of an app goes through withThinkFirst: an app saved as an AI app
- * while Think first shipped is paused like any other app while it does not.
+ * while Think first was on is paused like any other app while it is off.
  */
 export async function listApps(): Promise<AppRow[]> {
   const rows = await getDb().getAllAsync<{
@@ -638,15 +638,4 @@ export async function setDeepPauseScheduleEnabled(id: string, enabled: boolean):
 
 export async function deleteDeepPauseSchedule(id: string): Promise<void> {
   await getDb().runAsync('DELETE FROM deep_pause_schedules WHERE id = ?', [id]);
-}
-
-/**
- * The pauses since `since` where the app was opened anyway (straight away or
- * for a chosen number of minutes): the pact counts these in its evening window.
- */
-export async function openedPausesSince(since: number): Promise<{ package: string; ts: number }[]> {
-  return getDb().getAllAsync<{ package: string; ts: number }>(
-    `SELECT package, ts FROM pauses WHERE ts >= ? AND outcome IN ('opened', 'intention') ORDER BY ts`,
-    [since],
-  );
 }

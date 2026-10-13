@@ -1,7 +1,7 @@
 # Detox Together testen met twee telefoons
 
 Detox Together staat in gewone builds uit. Dit plan zet hem aan in een aparte testbuild en
-test hem met twee telefoons: **telefoon A** (jij, je start een Liga) en **telefoon B** (een
+test hem met twee telefoons: **telefoon A** (jij, je start een groep) en **telefoon B** (een
 vriend die een dag later via de link meedoet). Reken op 3 tot 9 dagen, omdat dagen pas tellen
 als ze voorbij zijn.
 
@@ -14,52 +14,52 @@ als ze voorbij zijn.
    live: zolang de app-schakelaar uit staat, gebruikt niemand ze. Na de merge en de deploy
    moet `https://getscreenlimit.com/d/ABCDEFGH` een pagina tonen en niet de homepage.
 3. **Testbuild met de schakelaar aan.**
-   - Zet in `src/config/features.ts` `DETOX_TOGETHER_ENABLED = true`.
-   - Haal `"detox"` weg uit de `off`-lijst bovenaan `src/data/manual.json`. Een test
-     controleert dat die twee kloppen.
+   - Detox Together staat uit (Geoff, 2026-10-12: eerst een nieuw ontwerp). Om te testen:
+     zet `DETOX_TOGETHER_ENABLED = true` in `src/config/features.ts` en haal `"detox"` weg
+     uit de `off`-lijst bovenaan `src/data/manual.json` (een test controleert dat die twee
+     kloppen). Doe dat op een eigen testbranch, niet op main.
    - De build moet een RevenueCat-sleutel hebben, net als voor Premium. Zonder sleutel
      zegt de app "ScreenLimit can't reach its server right now".
-   - Commit dit **niet naar main**. Gebruik een eigen branch of een lokale wijziging.
    - Bouw met EAS en zet de build op het **interne testkanaal** van Google Play. Voeg telefoon B
-     toe als tester. Alleen een installatie via Google Play geeft de Liga-code door.
+     toe als tester. Alleen een installatie via Google Play geeft de groepscode door.
 
-## 1. Dag 0, telefoon A: een Liga starten
+## 1. Dag 0, telefoon A: een groep starten
 
 1. Open ScreenLimit. Op **Vandaag** staat de kaart "Detox Together – Seven days less phone,
    with friends". Controleer dat "Not now" de kaart laat verdwijnen. Je komt dan nog steeds
    bij Detox Together via Instellingen → Together → Detox Together.
 2. Tik **Start a detox** (DT1). Controleer:
    - Je doel is je gewone dag min een uur, en met − en + verandert het per 15 minuten.
-   - Je kunt een naam voor de Liga, je eigen naam en een "waarom" invullen.
+   - Je kunt een naam voor de groep, je eigen naam en een "waarom" invullen.
    - Leeftijd 15 wordt geweigerd ("16 and over") en 16 werkt.
 3. **Your toolkit** (DT2): de drie zwaarste apps en de rustige avond van 22:00 tot 07:00.
    Zet ze aan en controleer in Blocks dat er een avondblok "Bedtime" van 22:00 tot 07:00 bij staat.
 4. **Invite your people** (DT3): tik "Share invite" en stuur de link via WhatsApp naar
    telefoon B. Controleer dat de link er zo uitziet: `getscreenlimit.com/d/XXXXXXXX`.
    Probeer ook "Share a picture".
-5. Je komt in de Liga (DT4): "Starts tomorrow", één persoon, en je doel staat onder "You".
+5. Je komt in de groep (DT4): "Starts tomorrow", één persoon, en je doel staat onder "You".
 
 ## 2. Dag 1, telefoon B: meedoen via de link (een dag later)
 
 1. Open de link uit WhatsApp in de browser. Controleer:
-   - Je ziet "**[jouw naam] invites you to "[Liga]"**".
+   - Je ziet "**[jouw naam] invites you to "[groepsnaam]"**".
    - De pagina legt uit hoe het werkt, en wat wel en niet gedeeld wordt.
    - Er staat een knop "Get it on Google Play".
 2. Open dezelfde link op een **iPhone**, als je er een hebt. Je ziet dan eerlijk "No iPhone
    version yet" met de wachtlijst, en iPhone staat al aangevinkt.
 3. Op telefoon B: tik de Play-knop en installeer vanuit het interne testkanaal.
-4. Open de app. Je komt meteen in **"Join [naam]'s league"**, en niet in de gewone
+4. Open de app. Je komt meteen in **"Join [naam]'s group"**, en niet in de gewone
    onboarding:
    - Stap 1: toegang tot schermtijd.
    - Stap 2: naam, leeftijd en waarom.
    - Stap 3: "You're in".
    - Daarna de toolkit.
 5. Lukt de Play-route niet (bijvoorbeeld omdat ScreenLimit al op B stond)? Tik dan op de
-   webpagina "Already have ScreenLimit? Open the league in the app".
+   webpagina "Already have ScreenLimit? Open the group in the app".
 
 ## 3. Dag 1 en verder: elke dag even kijken (beide telefoons)
 
-- **Liga-scherm** (via de kaart op Vandaag):
+- **Groepsscherm** (via de kaart op Vandaag):
   - A staat op "Day 1 of 7" en B op "Starts tomorrow".
   - Vanaf dag 2 staan er stippen: groen is volgehouden, oranje is gebogen.
   - Punten, 🔥 reeks en badges kloppen met wat jullie deden.
@@ -72,7 +72,7 @@ als ze voorbij zijn.
 - **Pauze:** open een gepauzeerde app. Onder de pauze staat "🤝 [naam] is keeping it up
   today" als die ander gisteren zijn doel haalde.
 - **Ochtendbericht:** de eerste keer dat je 's ochtends tussen 06:00 en 12:00 je telefoon
-  gebruikt, krijg je "Yesterday in [Liga]". Je krijgt het maar één keer per dag en nooit
+  gebruikt, krijg je "Yesterday in [groepsnaam]". Je krijgt het maar één keer per dag en nooit
   's avonds. Zet het uit via Instellingen → Morning note en controleer dat het de volgende
   ochtend wegblijft.
 - **Groepsdag:** laat jullie allebei een dag onder je doel blijven. De dag erna staat er
@@ -80,7 +80,7 @@ als ze voorbij zijn.
 
 ## 4. Maandag: de weekfinale
 
-- Op maandag staat in de Liga "Last week's finale is in". Daar zie je:
+- Op maandag staat in de groep "Last week's finale is in". Daar zie je:
   - de winnaar met 👑
   - de top 3
   - het aantal groepsdagen
@@ -92,17 +92,17 @@ als ze voorbij zijn.
 
 ## 5. Na dag 7 (DT5)
 
-- In de Liga staat "Your 7 days are done". Je ziet het aantal volgehouden dagen, maar geen
+- In de groep staat "Your 7 days are done". Je ziet het aantal volgehouden dagen, maar geen
   minuten.
 - **Keep going at this level:** controleer in Instellingen → App timers dat de timers zijn
   ingesteld, en nooit hoger dan wat er al stond.
-- **Start a new round:** je staat weer op "Day 1 of 7" en de Liga blijft bestaan.
+- **Start a new round:** je staat weer op "Day 1 of 7" en de groep blijft bestaan.
 
 ## 6. Stil vertrekken
 
-- Op telefoon B: Liga → onderaan **Leave quietly** → bevestigen. B komt terug op Vandaag.
+- Op telefoon B: Groep → onderaan **Leave quietly** → bevestigen. B komt terug op Vandaag.
 - Op telefoon A verdwijnt B na een verversing uit de lijst, zonder bericht.
-- Open de oude link opnieuw. Telefoon A staat er nog in, dus de Liga bestaat nog.
+- Open de oude link opnieuw. Telefoon A staat er nog in, dus de groep bestaat nog.
   Vertrekt A ook, dan zegt de link "This invite has expired".
 
 ## Wat je mij terugstuurt

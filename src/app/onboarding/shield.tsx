@@ -52,11 +52,11 @@ export default function ShieldStep() {
       key: 'accessibility',
       icon: 'eye',
       title: tr('See which app opens'),
-      body: tr('Accessibility. Which app is in front and how far you scroll, never what’s on your screen or what you type.'),
+      body: tr('Accessibility. Only the name of the app in front, never what’s on your screen or what you type.'),
       on: perms.accessibility,
     },
     { key: 'overlay', icon: 'shield', title: tr('Show the pause over it'), body: tr('Display over other apps, so the pause is there at once.'), on: perms.overlay },
-    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: your pact, check-ins, your weekly report. Never more than you set.'), on: perms.notifications },
+    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: check-ins and your weekly report. Never more than you set.'), on: perms.notifications },
   ];
   const allOn = rows.every((r) => r.on);
   const next = () => router.push('/onboarding/done');
@@ -132,11 +132,12 @@ export default function ShieldStep() {
                 {tr('How ScreenLimit knows when you open an app')}
               </Text>
               <Text style={[t.body, { color: c.textSecondary }]}>{tr("For this we use Android's Accessibility Service. Here's what that means:")}</Text>
-              <AccessibilityFacts />
-              <ConsentCheck checked={consent} onChange={setConsent} />
+              <AccessibilityFacts compact />
               <SettingsHint page={tr('Installed apps')} text={tr('On the next page, tap ScreenLimit, switch it on and allow. Then tap back.')} />
               <RestrictedSettingsHelp />
             </ScrollView>
+            {/* Always in view, right above the button: no scrolling to find it (Geoff, 2026-10-13). */}
+            <ConsentCheck checked={consent} onChange={setConsent} />
             <PrimaryButton label={consent ? tr('Open settings') : tr('Tick the box first')} disabled={!consent} onPress={openAccessibility} />
             <TextButton label={tr('Not now (blocks may come a little later)')} onPress={() => setSheet(false)} />
           </View>

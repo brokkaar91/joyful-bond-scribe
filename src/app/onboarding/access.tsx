@@ -40,11 +40,11 @@ export default function Access() {
       <OnboardingStep
         step={STEP.access}
         title={tr('No problem. We start without your numbers.')}
-        subtitle={tr('You still get the pause, blocks and your pact. Your numbers appear as soon as you allow usage access, any time, from Today.')}
+        subtitle={tr('You still get the pause and blocks. Your numbers appear as soon as you allow usage access, any time, from Today.')}
         ctaLabel={tr('Allow it after all')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
         skipLabel={tr('Continue without')}
-        onSkip={() => router.push('/onboarding/feel')}
+        onSkip={() => router.push('/onboarding/moves')}
       >
         <View style={styles.center}>
           <BreathShield size={90} />
@@ -73,7 +73,7 @@ export default function Access() {
       <GlassCard style={[styles.card, styles.row]}>
         <Icon name="shield" size={20} color={c.accent} />
         <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-          {tr('Your screen time and your apps stay on this phone. No account, no ads.')}
+          {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
       <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />

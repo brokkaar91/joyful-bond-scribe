@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { PauseLoopNative, type PermissionStatus } from '@/native/PauseLoopNative';
+import { clearUsageCache } from '@/services/usage';
 
 export type PermissionsState = PermissionStatus & {
   /** False on a simulator or any build without the native module. */
@@ -25,11 +26,16 @@ export const usePermissions = create<PermissionsState>((set, get) => ({
 
   async refresh() {
     const status = await PauseLoopNative.getPermissionStatus();
+    // Usage access just given: what was read before it came back empty.
+    if (status.usageStats && !get().usageStats) clearUsageCache();
     set({ ...status, checked: true });
   },
 
   watch() {
-    const sub = PauseLoopNative.onPermissionChange((status) => set({ ...status, checked: true }));
+    const sub = PauseLoopNative.onPermissionChange((status) => {
+      if (status.usageStats && !get().usageStats) clearUsageCache();
+      set({ ...status, checked: true });
+    });
     return () => sub?.remove();
   },
 
