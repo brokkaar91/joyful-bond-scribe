@@ -1,0 +1,166 @@
+import React, { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { tr } from '@/i18n';
+import { selectedMinutes, splitTop, type RankedApp } from '@/lib/appRanking';
+import { formatMinutes } from '@/lib/format';
+import { MIN_TOUCH, space, useTheme } from '@/theme';
+
+import AppIcon from './AppIcon';
+import GlassCard from './GlassCard';
+import Icon from './Icon';
+import { Toggle } from './Primitives';
+
+/**
+ * AK4 (Geoff, 2026-10-13): the apps as one calm list by time, no groups to
+ * open. The apps that pull most stand on top with a switch, numbered; the rest
+ * fold away under "Show N apps you hardly use". A search finds any app.
+ */
+export default function RankedAppList({
+  apps,
+  selected,
+  onToggle,
+}: {
+  apps: RankedApp[];
+  selected: ReadonlySet<string>;
+  onToggle: (packageName: string) => void;
+}) {
+  const { c, t } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const { top, rest } = useMemo(() => splitTop(apps, selected), [apps, selected]);
+  const most = Math.max(1, ...apps.map((a) => a.dailyMinutes));
+  const total = selectedMinutes(apps, selected);
+  const q = query.trim().toLowerCase();
+  const found = q ? [...top, ...rest].filter((a) => a.label.toLowerCase().includes(q)) : null;
+
+  return (
+    <View style={styles.wrap}>
+      <View style={styles.summary}>
+        <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('{n} on', { n: selected.size })}</Text>
+        {total > 0 ? (
+          <Text style={[t.heading, { fontSize: 15, color: c.accent }]}>{tr('{time} a day', { time: formatMinutes(total) })}</Text>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('Search apps')}
+          accessibilityState={{ expanded: searching }}
+          onPress={() => {
+            setSearching((v) => !v);
+            setQuery('');
+          }}
+          style={[styles.searchButton, { borderColor: c.glassBorder, backgroundColor: c.glassSoft }]}
+        >
+          <Icon name={searching ? 'close' : 'search'} size={18} color={c.textPrimary} />
+        </Pressable>
+      </View>
+
+      {searching ? (
+        <TextInput
+          autoFocus
+          accessibilityLabel={tr('Search apps')}
+          value={query}
+          onChangeText={setQuery}
+          placeholder={tr('Search apps')}
+          placeholderTextColor={c.textMuted}
+          autoCorrect={false}
+          returnKeyType="search"
+          style={[t.body, styles.search, { color: c.textPrimary, borderColor: c.glassBorder, backgroundColor: c.glassSoft }]}
+        />
+      ) : null}
+
+      <GlassCard padded={false} style={styles.card}>
+        {found ? (
+          found.length > 0 ? (
+            found.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />)
+          ) : (
+            <Text style={[t.body, styles.empty, { color: c.textSecondary }]}>{tr('No app with that name on this phone.')}</Text>
+          )
+        ) : (
+          <>
+            {top.map((app, i) => (
+              <Row key={app.packageName} app={app} rank={i + 1} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />
+            ))}
+            {open ? rest.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />) : null}
+            {rest.length > 0 ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ expanded: open }}
+                onPress={() => setOpen((v) => !v)}
+                style={[styles.more, { borderTopColor: c.hairline }]}
+              >
+                <Text style={[t.button, { fontSize: 15, color: c.link }]}>
+                  {open ? tr('Hide the apps you hardly use') : tr('Show {n} apps you hardly use', { n: rest.length })}
+                </Text>
+                <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
+                  <Icon name="chevDown" size={18} color={c.link} />
+                </View>
+              </Pressable>
+            ) : null}
+          </>
+        )}
+      </GlassCard>
+
+      <Text style={[t.caption, { color: c.textSecondary }]}>
+        {tr('Chat, e-mail and calls are never switched on for you.')}
+      </Text>
+    </View>
+  );
+}
+
+function Row({
+  app,
+  rank,
+  on,
+  most,
+  onToggle,
+}: {
+  app: RankedApp;
+  rank: number | null;
+  on: boolean;
+  most: number;
+  onToggle: (packageName: string) => void;
+}) {
+  const { c, t } = useTheme();
+  const m = app.dailyMinutes;
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={m > 0 ? `${app.label}, ${tr('{time} a day', { time: formatMinutes(m) })}` : app.label}
+      onPress={() => onToggle(app.packageName)}
+      style={[styles.row, { borderTopColor: c.hairline }]}
+    >
+      {rank !== null ? <Text style={[t.caption, styles.rank, { color: c.textMuted }]}>{rank}</Text> : null}
+      <AppIcon packageName={app.packageName} label={app.label} size={40} />
+      <View style={{ flex: 1, gap: 5 }}>
+        <Text numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]}>{app.label}</Text>
+        <View style={styles.usage}>
+          {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: c.violet, opacity: on ? 1 : 0.6 }]} /> : null}
+          <Text numberOfLines={1} style={[t.caption, { flexShrink: 0, color: c.textSecondary }]}>
+            {m > 0 ? formatMinutes(m) : tr('hardly used')}
+          </Text>
+        </View>
+      </View>
+      <View pointerEvents="none">
+        <Toggle value={on} onChange={() => undefined} label={app.label} />
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.md },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  searchButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  search: { minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: MIN_TOUCH / 2, paddingHorizontal: space.base, paddingVertical: 10 },
+  card: { borderRadius: 22, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingHorizontal: space.base, paddingVertical: space.sm, borderTopWidth: StyleSheet.hairlineWidth },
+  rank: { width: 16, textAlign: 'center' },
+  usage: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  bar: { height: 5, borderRadius: 3 },
+  more: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 52, borderTopWidth: StyleSheet.hairlineWidth },
+  empty: { padding: space.base },
+});

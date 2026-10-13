@@ -5,6 +5,26 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-13 — Choosing apps: one list by time (AK4); the consent tick always in view
+
+Geoff, on the apps step ("We picked the ones that pull hardest" with "0 of 7 chosen", Gmail and Meet
+under Social media): "Deze moet anders". Five designs on the canvas "ScreenLimit apps kiezen"
+(AK1–AK5); he chose AK4.
+
+- **One list by time, no groups to open** (`src/components/RankedAppList.tsx`): the five apps that
+  pull most on top, numbered, each with its minutes a day and a switch; the three biggest are
+  switched on for you (the free version's three). The rest folds away under "Show N apps you hardly
+  use". A search button finds any app. A summary says how many are on and their minutes a day.
+- **Never switched on for you:** chat, e-mail and calls. Gmail, Outlook, Meet, Teams, Zoom and a few
+  more now count as "Messaging" (`src/data/apps.ts`), whatever category Android gives them.
+- The choice logic is pure and tested (`src/lib/appRanking.ts`): with nothing measured yet, the known
+  scrollers on the phone are switched on instead.
+- **The Accessibility sheet** (shield step): the tick box now sits right above "Open settings",
+  always in view, and the facts above it use smaller type. Geoff: "This one shouldnt scroll down to
+  find the bottom to tick".
+
+---
+
 ## 2026-10-13 — No more comparisons with everyday things
 
 Geoff: "Ik zit te overwegen om vergelijking met gewone dingen eruit te halen. Het is wat rommelig in de

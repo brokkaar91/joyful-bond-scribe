@@ -25,6 +25,7 @@ export { DurationSlider, HourRangeSlider } from './DurationSlider';
 export { default as InviteTodayCard } from './InviteTodayCard';
 export { ChallengeTodayCard, UnlockGrid, UnlockSheet, UNLOCKS } from './ChallengeUnlocks';
 export { default as AppPicker } from './AppPicker';
+export { default as RankedAppList } from './RankedAppList';
 export { default as BreathingShield } from './BreathingShield';
 export { default as StrictShield } from './StrictShield';
 export { SiteGuardCard, TalkSheet, guardDate } from './SiteGuard';

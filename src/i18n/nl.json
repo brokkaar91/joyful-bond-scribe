@@ -1442,10 +1442,6 @@
  "Your week is already on your phone": "Je week staat al op je telefoon",
  "Android keeps track of every minute. One switch, and you see it clearly, for the first time.": "Android houdt elke minuut bij. Eén schakelaar, en je ziet het voor het eerst helder.",
  "Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.": "Zoek ScreenLimit en zet het aan. Tik dan terug: we wachten met je cijfers.",
- "We picked the ones that pull hardest": "We hebben de apps gekozen die het hardst trekken",
- "Pick the apps that pull you in. ScreenLimit measures from today.": "Kies de apps die je naar binnen trekken. ScreenLimit meet vanaf vandaag.",
- "From your own last day. Tap to change.": "Uit je eigen laatste dag. Tik om te wijzigen.",
- "From your own last {n} days. Tap to change.": "Uit je eigen laatste {n} dagen. Tik om te wijzigen.",
  "What does that add up to?": "Wat telt dat op tot?",
  "a day on your phone. Most of it here:": "per dag op je telefoon. Het meeste hier:",
  "a day on your phone.": "per dag op je telefoon.",
@@ -1736,5 +1732,14 @@
  "In {minutes} minutes without a break.": "In {minutes} minuten zonder pauze.",
  "ScreenLimit gave me {time} back in {days} days. It cost me nothing.": "ScreenLimit gaf me {time} terug in {days} dagen. Het kostte me niets.",
  "ScreenLimit gave me {time} back in {days} days, for {cost}. About {perHour} an hour.": "ScreenLimit gaf me {time} terug in {days} dagen, voor {cost}. Zo'n {perHour} per uur.",
- "Two ways to see it": "Twee manieren om het te zien"
+ "Two ways to see it": "Twee manieren om het te zien",
+ "Your apps, by time": "Je apps, op tijd",
+ "Switch on the apps that pull you in. ScreenLimit measures from today.": "Zet de apps aan die je naar zich toe trekken. ScreenLimit meet vanaf vandaag.",
+ "Your last day. The biggest ones are switched on; switch any of them.": "Je laatste dag. De grootste staan aan; zet er zelf een aan of uit.",
+ "Your last {n} days. The biggest ones are switched on; switch any of them.": "Je laatste {n} dagen. De grootste staan aan; zet er zelf een aan of uit.",
+ "{n} on": "{n} aan",
+ "Hide the apps you hardly use": "Verberg de apps die je amper gebruikt",
+ "Show {n} apps you hardly use": "Toon {n} apps die je amper gebruikt",
+ "Chat, e-mail and calls are never switched on for you.": "Chat, e-mail en bellen zetten we nooit voor je aan.",
+ "hardly used": "amper gebruikt"
 }

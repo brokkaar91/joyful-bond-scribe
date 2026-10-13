@@ -132,11 +132,12 @@ export default function ShieldStep() {
                 {tr('How ScreenLimit knows when you open an app')}
               </Text>
               <Text style={[t.body, { color: c.textSecondary }]}>{tr("For this we use Android's Accessibility Service. Here's what that means:")}</Text>
-              <AccessibilityFacts />
-              <ConsentCheck checked={consent} onChange={setConsent} />
+              <AccessibilityFacts compact />
               <SettingsHint page={tr('Installed apps')} text={tr('On the next page, tap ScreenLimit, switch it on and allow. Then tap back.')} />
               <RestrictedSettingsHelp />
             </ScrollView>
+            {/* Always in view, right above the button: no scrolling to find it (Geoff, 2026-10-13). */}
+            <ConsentCheck checked={consent} onChange={setConsent} />
             <PrimaryButton label={consent ? tr('Open settings') : tr('Tick the box first')} disabled={!consent} onPress={openAccessibility} />
             <TextButton label={tr('Not now (blocks may come a little later)')} onPress={() => setSheet(false)} />
           </View>
