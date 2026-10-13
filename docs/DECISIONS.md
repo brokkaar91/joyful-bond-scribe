@@ -991,3 +991,12 @@ step. Blocks stay a thing you add on the Blocks tab. The design is kept on the c
 ## 2026-10-13 · Blocks ring back as it was
 Geoff: "Maak het zoals het eerst was". The quieter ring with rows under it is undone; the Blocks
 ring is the CV3 ring again (ring with hand and hour labels, block hours beside it).
+
+## 2026-10-13 · Today: numbers on top again; period toggle fits
+Geoff: "Today in your apps" and "Where your time went" go back to the top of Today, with the
+Focus card where it was (right under Time back). The Today / Week / Month toggle ran past the
+card's edge in Dutch ("Vandaag Week Maand"); it now sits on its own row under the label.
+
+Later the same evening: "Today in your apps" and "Where your time went" both on top, the Focus
+card under them (not between). And the Blocks tab is one step back: the "Today at a glance" bar
+instead of the ring. The ring stays only in the block editor's summary card (BV5b).

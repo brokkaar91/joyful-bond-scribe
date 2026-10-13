@@ -40,6 +40,8 @@ export type TodayDashboardProps = {
   /** Meters scrolled today in the chosen apps; null when the phone cannot measure it. */
   meters: number | null;
   week: WeekBar[];
+  /** Shown full width right under "Where your time went": the Focus card on Today. */
+  afterWhere?: React.ReactNode;
 };
 
 /**
@@ -83,10 +85,9 @@ export default function TodayDashboard(p: TodayDashboardProps) {
 
       {/* Where the time went. */}
       <Tile wide>
-        <View style={styles.between}>
-          <Label text={tr('Where your time went')} />
-          <PeriodToggle value={p.period} onChange={p.onPeriod} />
-        </View>
+        {/* The toggle on its own row: in Dutch ("Vandaag Week Maand") it no longer fits beside the label. */}
+        <Label text={tr('Where your time went')} />
+        <PeriodToggle value={p.period} onChange={p.onPeriod} />
         <View style={styles.totalRow}>
           <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{formatDuration(p.where.total)}</Text>
           {p.where.deltaPct !== null ? (
@@ -160,6 +161,8 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           </Pressable>
         ) : null}
       </Tile>
+
+      {p.afterWhere ? <View style={styles.wide}>{p.afterWhere}</View> : null}
 
       <Tile>
         <Label text={tr('Opened')} />
@@ -338,8 +341,8 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   insight: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 14 },
   seeAll: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-  toggle: { flexDirection: 'row', padding: 3, borderRadius: 12, gap: 2 },
-  toggleItem: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },
+  toggle: { flexDirection: 'row', alignSelf: 'stretch', padding: 3, borderRadius: 12, gap: 2 },
+  toggleItem: { flex: 1, alignItems: 'center', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },
   small: { fontSize: 26, lineHeight: 30 },
   ringRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   week: { flexDirection: 'row', gap: 4 },

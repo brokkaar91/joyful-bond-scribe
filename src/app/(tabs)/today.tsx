@@ -500,6 +500,7 @@ export default function Today() {
 
   const dashboard = (
     <TodayDashboard
+      afterWhere={focusCard}
       period={period}
       onPeriod={setPeriod}
       where={where}
@@ -572,10 +573,9 @@ export default function Today() {
           ) : null}
         </View>
 
-        {/* Focus first, then today's numbers under it (Geoff, 2026-10-13). */}
-        {focusCard}
-
         {!running && !needsUsage ? dashboard : null}
+
+        {!running && !needsUsage ? null : focusCard}
 
         {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
           <ChallengeTodayCard challenge={challenge} now={now} />
