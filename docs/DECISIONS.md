@@ -950,3 +950,10 @@ Settings → Apps, the block editor and Strict mode now all use the ranked list 
 (RankedAppList): apps that pull on top by their 7-day average, the rest folded away, most
 relevant first. The grouped picker (AppPicker) is gone. LinkedIn moved from the scrollers to
 `WORK_PACKAGES` (group Productivity), so it never leads and is never switched on for you.
+
+## 2026-10-13 · Detox Together stays off; manual and site follow the app
+Geoff: "zet Detox Together ook uit en update de hele app". Detox Together was already off in
+this build (`DETOX_TOGETHER_ENABLED = false`, "detox" in the manual's off list, so its privacy
+text and the site's /d/ page only offer the waitlist); that is confirmed, nothing of it
+shows. The manual and the site now describe what the app does: the ranked app list instead of
+categories, and the hour wheels instead of sliding the hours.

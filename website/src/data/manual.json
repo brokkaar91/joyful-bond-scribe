@@ -199,8 +199,8 @@
         "nl": "Vink de apps aan die je meetrekken"
        },
        "text": {
-        "en": "Search by name, or browse by category. The bars show how much you use each app.",
-        "nl": "Zoek op naam of blader per categorie. De balkjes laten zien hoeveel je elke app gebruikt."
+        "en": "The apps you use most come first, and the bars show how much. Search finds any app, and the rest wait under “apps you hardly use”.",
+        "nl": "De apps die je het meest gebruikt staan bovenaan, met een balkje voor hoeveel. Zoeken vindt elke app, de rest staat onder “apps die je nauwelijks gebruikt”."
        }
       },
       {
@@ -581,8 +581,8 @@
       },
       {
        "title": {
-        "en": "Slide the hours, choose the days",
-        "nl": "Schuif de uren, kies de dagen"
+        "en": "Turn the hour wheels, choose the days",
+        "nl": "Draai de uurwielen, kies de dagen"
        },
        "text": {
         "en": "A block through the night works too, like 23:00 to 07:00.",
@@ -595,8 +595,8 @@
         "nl": "Kies de apps"
        },
        "text": {
-        "en": "Social media, video and games are ticked in the templates. Change anything you like.",
-        "nl": "Bij de sjablonen zijn sociale media, video en games al aangevinkt. Pas aan wat je wilt."
+        "en": "The apps that pull you most come first. Switch on the ones you want; the templates already do it for you.",
+        "nl": "De apps die je het meest trekken staan bovenaan. Zet aan wat je wilt; de sjablonen doen het al voor je."
        }
       },
       {

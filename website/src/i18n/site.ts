@@ -134,7 +134,7 @@ const en = {
     rungs: [
       ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then let it go, or continue for 5, 10 or 15 minutes.', 'Free', 1],
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free up to 30 min', 2],
-      ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick apps by category and slide the hours. They start on their own.', '1 free', 3],
+      ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick the apps that pull you most and turn the hour wheels. They start on their own.', '1 free', 3],
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
       ['Websites', 'The same blocks for sites in your browser.', 'Premium', 4],
       ['Gambling and adult sites', 'Two switches, and they stay closed in your browser. Lock them for weeks; a friend can hold the key.', 'Free', 4],
@@ -498,7 +498,7 @@ const nl: SiteText = {
     rungs: [
       ['Pauze', 'Adem mee met het schild voordat de app opent, elke keer die dag iets langer. Laat hem dan gaan, of ga door voor 5, 10 of 15 minuten.', 'Gratis', 1],
       ['Focus', 'Schuif hoe lang je apps rusten, van 5 minuten tot 4 uur. Je kunt eerder stoppen.', 'Gratis tot 30 min', 2],
-      ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon, kies apps per categorie en schuif de uren. Ze beginnen vanzelf.', '1 gratis', 3],
+      ["Schema's", 'Bedtijd, Studeren, Diep werk: begin met een kant-en-klaar sjabloon, kies de apps die je het meest trekken en draai de uurwielen. Ze beginnen vanzelf.', '1 gratis', 3],
       ['Strikte modus', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg. Een echt noodgeval? Houd 3 tellen vast en hij gaat meteen open, 3 keer per week.', 'Premium', 4],
       ['Websites', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
       ['Gok- en pornosites', 'Twee schakelaars, en ze blijven dicht in je browser. Zet ze weken vast; een vriend kan de sleutel bewaren.', 'Gratis', 4],
