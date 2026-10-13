@@ -59,7 +59,7 @@ HOW IT WORKS
 3. Go about your day. ScreenLimit steps in when you reach for those apps.
 
 WHO IT IS FOR
-Anyone who wants more say over their screen time, at any age. Maybe you doomscroll late at night. Maybe you want to keep Reels and Shorts out of your day. Maybe you need to focus for an hour without the usual apps.
+Anyone aged 13 and up who wants more say over their screen time. Maybe you doomscroll late at night. Maybe you want to keep Reels and Shorts out of your day. Maybe you need to focus for an hour without the usual apps.
 
 ScreenLimit is not against phones or technology. It is against scrolling without noticing. No guilt, no lectures. Just tools that help you choose.
 
