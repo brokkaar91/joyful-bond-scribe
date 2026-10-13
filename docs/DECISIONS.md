@@ -16,12 +16,13 @@ strict animatie dat het schild dicht gaat beter … maar wel met de tijd en kere
   inside (`DoorsScene` in `src/components/PauseScenes.tsx`). It is the new default pause style,
   "The shield closes"; Settings → Pause style still offers the others and taking turns (where the
   doors come most often). A Focus or block keeps its own picture (BS1).
-- **"Today on Instagram"** replaces the "As long as" card (`src/components/TodayCard.tsx`): the
-  minutes today and the times opened count up while every earlier visit today rises as a bar on a
-  timeline of the day, the longest two with their time and length, and "now" pulses where this open
-  stands. Then "Each time you open it, you stay about 23m" and the everyday things as chips. The
-  visits come from Android's usage log, with the same "one visit" rule as the opens count
-  (`src/lib/todayVisits.ts`, tested). Shown only when today's minutes are known; not for websites.
+- **Minutes and opens** replace the "As long as" card (`src/components/TodayCard.tsx`): two big
+  numbers that count up, the minutes in the app today and the times opened (the same count the line
+  at the top uses). Shown only when today's minutes are known.
+- **One screen (2026-10-13):** Geoff: "Maak de tijdlijn en tijd in normale dingen weg zodat het in 1
+  scherm past". A first version had a timeline of today's visits and the everyday things; both are
+  gone. The italic line under the shield is gone too (the line at the top already says which open
+  this is), the shield is a little smaller and the fact uses smaller type. The sourced fact stays.
 - With "Remove animations" on, the doors are shown closed and the card shows its end state.
 
 ---

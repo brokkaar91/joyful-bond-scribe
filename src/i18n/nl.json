@@ -1817,14 +1817,9 @@
  "The shield closes over the app like doors, then breathes with you.": "Het schild sluit als deuren over de app, en ademt dan met je mee.",
  "The moment picks: the sand when a timer is used up. Otherwise the pictures take turns, the closing shield most often.": "Het moment kiest: het zand als een timer op is. Verder wisselen de beelden elkaar af, het sluitende schild het vaakst.",
  "Today on {app}: {time}, opened {n} times.": "Vandaag op {app}: {time}, {n} keer geopend.",
- "{clock} for {time}.": "{clock}, {time} lang.",
- "Today on {app}": "Vandaag op {app}",
  "min": "min",
- "gone to it": "eraan kwijt",
- "opened, this is the {nth}": "geopend, dit is de {nth}",
  "the first time today": "de eerste keer vandaag",
- "Each time you open it, you stay about {time}.": "Elke keer dat je hem opent, blijf je zo'n {time}.",
- "{time} is as long as:": "{time} is net zo lang als:",
- "now": "nu",
- "The shield closes": "Het schild sluit"
+ "The shield closes": "Het schild sluit",
+ "on {app} today": "op {app} vandaag",
+ "opened today, this is the {nth}": "keer geopend, dit is de {nth}"
 }

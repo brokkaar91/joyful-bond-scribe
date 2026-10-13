@@ -17,11 +17,8 @@ import {
   TodayCard,
 } from '@/components';
 import { FACTS } from '@/data/facts';
-import { pickEveryday, seedOf } from '@/lib/everyday';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
-import { pauseHeadline } from '@/lib/pauseMessages';
-import type { Visit } from '@/lib/todayVisits';
 import { leavePause } from '@/services/foregroundWatcher';
 import { startIntentionCheck } from '@/services/nudges';
 import * as systemUsage from '@/services/usage';
@@ -56,29 +53,22 @@ const DEMO: ActivePause = {
   site: null,
   startedAt: 0,
 };
-/** What the preview pretends was spent in Instagram today, and when. */
+/** What the preview pretends was spent in Instagram today. */
 const DEMO_MINUTES = 72;
-function demoVisits(now: number): Visit[] {
-  const dayStart = new Date(now).setHours(0, 0, 0, 0);
-  // Two earlier visits today, wherever "now" is: one in the morning, one a while ago.
-  const morning = Math.max(dayStart + 60_000, Math.min(now - 5 * 3_600_000, dayStart + 8.2 * 3_600_000));
-  const later = Math.max(morning + 3_600_000, now - 2 * 3_600_000);
-  return later < now - 120_000 ? [{ at: morning, minutes: 31 }, { at: later, minutes: 41 }] : [{ at: morning, minutes: DEMO_MINUTES }];
-}
 
 type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
 
 /**
- * B1 — the pause (Geoff, 2026-09-28: design Q2 with Q3's headline). The
- * ScreenLimit shield breathes while its outline fills; the seconds count down
- * inside it and grow with every open of the app today (8 → 16 → 24 s). Above
- * it a headline that fits the moment; below it the time already spent today,
- * told as everyday things, and a sourced fact. Closing is the big button;
+ * B1 — the pause (Geoff, 2026-09-28; 2026-10-13: everything on one screen).
+ * The shield closes over the app and breathes while the seconds count down
+ * inside it; they grow with every open of the app today (8 → 16 → 24 s).
+ * Below it the minutes in the app today and the times opened, and a sourced
+ * fact. Closing is the big button;
  * opening stays possible (CLAUDE.md rule 5) once the pause has run, for a
  * number of minutes the user picks. Nothing here shames.
  */
 export default function BlockScreen() {
-  const { c, t, isNight } = useTheme();
+  const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
   const demo = params.demo === '1';
@@ -99,8 +89,6 @@ export default function BlockScreen() {
   const [paused, setPaused] = useState(true);
   const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
-  const [openedAt] = useState(() => Date.now());
-  const [visits, setVisits] = useState<Visit[]>(() => (demo ? demoVisits(Date.now()) : []));
   // The picture is chosen once, when today's minutes are in (or after a short
   // wait without them), so it never changes halfway through the breath.
   const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
@@ -120,8 +108,6 @@ export default function BlockScreen() {
   useEffect(() => {
     if (demo || !active) return;
     void systemUsage.today().then((day) => setMinutesToday(day.perPackage[active.packageName] ?? 0));
-    // A website's minutes are the browser's, so its visits are not drawn.
-    if (active.site === null) void systemUsage.visitsToday(active.packageName).then(setVisits).catch(() => undefined);
   }, [active, demo]);
 
   const closeApp = useCallback(async () => {
@@ -142,8 +128,6 @@ export default function BlockScreen() {
     });
     return () => sub.remove();
   }, [closeApp, demo]);
-
-  const seed = useMemo(() => seedOf(`${active?.id ?? 0}|${active?.packageName ?? ''}|${active?.startedAt ?? 0}`), [active]);
 
   useEffect(() => {
     const timer = setTimeout(() => setWaited(true), 800);
@@ -175,10 +159,8 @@ export default function BlockScreen() {
   const priorOpens = Math.max(0, active.openCountToday - 1);
   const seconds = Math.max(1, active.shape.loops) * 8;
   const spent = minutesToday ?? 0;
-  const things = pickEveryday(spent, seed, 2);
 
-  // The top says plainly what this screen is; the personal message sits
-  // smaller, under the shield (Geoff, 2026-09-28).
+  // The top says plainly what this screen is, and why the pause is this long.
   const timer = active.site === null ? appTimers[active.packageName] ?? 0 : 0;
   const intro = block
     ? {
@@ -198,7 +180,6 @@ export default function BlockScreen() {
               })
             : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
       };
-  const message = pauseHeadline({ app, minutesToday: spent, priorOpens, isNight, overGoal: active.overBudget, seed }).title;
 
   async function open() {
     if (!active) return;
@@ -219,7 +200,7 @@ export default function BlockScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.base },
         ]}
       >
         <View style={styles.top}>
@@ -251,7 +232,6 @@ export default function BlockScreen() {
           ) : (
             <View style={styles.scenePlace} />
           )}
-          <Text style={[t.body, styles.message, { color: c.textSecondary }]}>{message}</Text>
           {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
@@ -259,14 +239,11 @@ export default function BlockScreen() {
           <TodayCard
             appLabel={app}
             minutes={spent}
-            opens={Math.max(active.openCountToday, visits.length + 1)}
-            visits={visits}
-            things={things}
-            now={openedAt}
+            opens={active.openCountToday}
           />
         ) : null}
 
-        {active.fact ? <FactCard fact={active.fact} compact /> : null}
+        {active.fact ? <FactCard fact={active.fact} compact small /> : null}
 
         <View style={styles.spacer} />
 
@@ -338,7 +315,7 @@ export default function BlockScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.base },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   hero: { gap: 6 },
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },

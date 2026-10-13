@@ -88,7 +88,7 @@ function useBreath(): SharedValue<number> {
 
 // ------------------------------------------------------------------ SP4 · the shield closes over the app, then breathes
 
-const DOORS_SIZE = 168;
+const DOORS_SIZE = 140;
 const HALF_BREATH_S = HALF_BREATH / 1000;
 
 /**
@@ -140,9 +140,9 @@ function DoorsScene({ seconds, onDone, packageName, appLabel }: SceneProps) {
       accessibilityLabel={tr('{seconds} seconds left. Breathe with the shield.', { seconds: left })}
       style={styles.center}
     >
-      <View style={{ width: DOORS_SIZE * 1.5, height: height * 1.1, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: DOORS_SIZE * 1.6, height: height + 8, alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View pointerEvents="none" style={[styles.doorsGlow, glow]}>
-          <Svg width={260} height={260}>
+          <Svg width={220} height={220}>
             <Defs>
               <RadialGradient id="doors-glow" cx="50%" cy="50%" r="50%">
                 <Stop offset="0" stopColor="#9A5CF6" stopOpacity={0.55} />
@@ -150,12 +150,12 @@ function DoorsScene({ seconds, onDone, packageName, appLabel }: SceneProps) {
                 <Stop offset="1" stopColor="#6F6BFF" stopOpacity={0} />
               </RadialGradient>
             </Defs>
-            <Circle cx={130} cy={130} r={130} fill="url(#doors-glow)" />
+            <Circle cx={110} cy={110} r={110} fill="url(#doors-glow)" />
           </Svg>
         </Animated.View>
         <Animated.View style={swell}>
           <DoorsShield play={motion} size={DOORS_SIZE} packageName={packageName} label={appLabel}>
-            <Text style={[t.display, { fontSize: 50, lineHeight: 58, color: '#F1EDFF' }]}>{String(left)}</Text>
+            <Text style={[t.display, { fontSize: 44, lineHeight: 50, color: '#F1EDFF' }]}>{String(left)}</Text>
           </DoorsShield>
         </Animated.View>
       </View>
@@ -401,7 +401,7 @@ const styles = StyleSheet.create({
   star: { position: 'absolute', width: 2, height: 2, borderRadius: 1, backgroundColor: '#FFFFFF' },
   words: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 9 },
   word: { fontSize: 30, lineHeight: 38 },
-  doorsGlow: { position: 'absolute', width: 260, height: 260 },
+  doorsGlow: { position: 'absolute', width: 220, height: 220 },
   flash: { position: 'absolute', width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(110,231,183,0.35)' },
   swallow: { position: 'absolute' },
 });
