@@ -32,6 +32,7 @@ Varieer elke dag een beetje met de zoekwoorden.
 ## Regels
 - Noteer geen gebruikersnamen, profielinfo of andere persoonsgegevens.
 - Alleen openbare gesprekken. Niets achter een login.
+- Noteer altijd de **originele link** op het platform zelf (bijv. `https://www.reddit.com/r/nosurf/comments/...`). Nooit een link naar een kopie, archief of mirror-site: daar kan Geoff niet reageren. Vind je alleen een kopie, zoek dan de originele link of sla het gesprek over.
 - Sla gesprekken over over crisis, zelfbeschadiging of ernstige psychische nood. Daar hoort geen merk bij.
 
 Schrijf alles naar output/community/scout-JJJJ-MM-DD.md, gesorteerd op relevantie, maximaal 10 gesprekken.

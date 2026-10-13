@@ -19,6 +19,7 @@ Je krijgt: een link, een samenvatting en of ScreenLimit genoemd mag worden.
 - 2 of 3 concrete, praktische tips die zonder app werken, met een korte uitleg waarom
 - Toon: warm, nuchter, niet belerend, geen marketingtaal, geen uitroeptekens-enthousiasme
 - Elke reactie uniek; geen vaste openings- of slotzinnen
+- **Verzin nooit persoonlijke ervaringen** ("this helped me", "for me the line is", "my kids…"). Je weet niet wat Geoff zelf heeft meegemaakt. Geef tips als tips ("one thing that often helps is…"), niet als eigen verhaal. Zet waar een eigen ervaring zou passen `[Geoff: eigen ervaring?]`, zodat hij die zelf kan invullen.
 
 ## Als ScreenLimit genoemd mag worden
 - Alleen aan het eind, kort, en alleen als het echt past bij de vraag

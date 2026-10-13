@@ -29,7 +29,7 @@ Controleer elk bestand in output/review/ op deze checklist:
 - [ ] Communityregels gerespecteerd
 
 ## Uitkomst per bestand
-- **Goedgekeurd**: verplaats naar output/ready/. Kleine taalfouten mag je zelf eerst verbeteren.
+- **Goedgekeurd**: verplaats naar output/ready/. Kleine taalfouten mag je zelf eerst verbeteren. Is het een artikel, zet dan de status in docs/content-plan.md op `klaar`.
 - **Afgekeurd**: verplaats naar output/rework/ en zet bovenaan een blok `## Feedback brand-guardian` met concreet wat er moet veranderen.
 
 Maak de mappen aan als ze nog niet bestaan. Rapporteer een tabel: bestand | oordeel | reden in één zin.

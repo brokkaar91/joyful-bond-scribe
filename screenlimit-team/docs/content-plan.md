@@ -6,7 +6,7 @@ De content-lead kiest altijd het bovenste onderwerp met status `open`, tenzij he
 ## Pijler 1 — Doomscrolling
 | # | Werktitel (Engels) | Status |
 |---|--------------------|--------|
-| 1 | How to stop doomscrolling at night | open |
+| 1 | How to stop doomscrolling at night | klaar |
 | 2 | Why you can't stop scrolling (and why it's not a willpower problem) | open |
 | 3 | What endless scrolling does to your attention | open |
 | 4 | App blockers vs. mindful pauses: what actually works | open |
