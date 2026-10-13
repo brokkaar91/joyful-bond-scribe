@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  FactCard,
   GlassButton,
   GlassCard,
   HoldButton,
@@ -242,8 +241,6 @@ export default function BlockScreen() {
             opens={active.openCountToday}
           />
         ) : null}
-
-        {active.fact ? <FactCard fact={active.fact} compact small /> : null}
 
         <View style={styles.spacer} />
 

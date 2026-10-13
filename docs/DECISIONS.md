@@ -1000,3 +1000,8 @@ card's edge in Dutch ("Vandaag Week Maand"); it now sits on its own row under th
 Later the same evening: "Today in your apps" and "Where your time went" both on top, the Focus
 card under them (not between). And the Blocks tab is one step back: the "Today at a glance" bar
 instead of the ring. The ring stays only in the block editor's summary card (BV5b).
+
+## 2026-10-13 · Pause screen: no awareness fact
+Geoff: the pause screen is still too tall; the buttons need a scroll. The awareness fact card is
+gone from the pause screen, so "Let it go" and "Open anyway" sit higher. The facts stay in the
+app's data and the weekly report; they are just not on the pause.
