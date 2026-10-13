@@ -131,7 +131,7 @@ export default function More() {
       rows: [
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
-          value: tr('A darker pause after 22:00'),
+          value: tr('A darker pause after 23:00'),
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),

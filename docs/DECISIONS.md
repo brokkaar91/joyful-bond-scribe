@@ -21,8 +21,10 @@ conflicteren met elkaar".
   5 minutes, so the check-in and the pause no longer arrive together.
 - **Fixed: a Doomscroll check that fell while the Feed filter overlay was up was lost** for the rest
   of that scroll. It now tries again a minute later.
-- **Left as is (no conflict in practice):** "evening" means 22:00 for the darker pause and the
-  Doomscroll limit's night, but 23:00 for the evening block and quiet hours; a fixed pause style
+- **One evening for everything: 23:00** (Geoff chose it). The darker pause, the Doomscroll limit's
+  night (8 minutes), the Bedtime template, the "After 11pm" row in Insights and the evening block all
+  start at 23:00 now, like quiet hours already did. A Doomscroll night hour someone set themselves stays.
+- **Left as is (no conflict in practice):** a fixed pause style
   ("The shield closes") never shows the sand when a timer is used up; a browser that is one of the
   chosen apps gets a pause and, on a blocked site, the site block as well.
 

@@ -15,7 +15,7 @@ import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-/** The evening block the toolkit offers: every night 22:00–07:00, like the Bedtime template. */
+/** The evening block the toolkit offers: every night 23:00–07:00, like the Bedtime template. */
 const EVENING_ID = 'detox-evening';
 
 /**
@@ -63,7 +63,7 @@ export default function DetoxToolkit() {
         id: EVENING_ID,
         label: tr('Bedtime'),
         days: [0, 1, 2, 3, 4, 5, 6],
-        fromHour: 22,
+        fromHour: 23,
         toHour: 7,
         packages: [...new Set([...chosen, ...(pauseOn ? heaviest : [])])],
         unbreakable: false,
@@ -105,7 +105,7 @@ export default function DetoxToolkit() {
           <Icon name="moon" size={22} color={c.accent} />
           <View style={{ flex: 1 }}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{tr('An evening block')}</Text>
-            <Text style={[t.caption, { color: c.textMuted }]}>{eveningExists ? tr('You already have a block at night.') : tr('Every night 22:00 – 07:00')}</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{eveningExists ? tr('You already have a block at night.') : tr('Every night 23:00 – 07:00')}</Text>
           </View>
           {eveningExists ? <Icon name="check" size={20} color={c.accent} /> : <Toggle value={eveningOn} onChange={setEveningOn} label={tr('An evening block')} />}
         </View>

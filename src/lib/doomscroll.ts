@@ -28,7 +28,7 @@ export type DoomscrollSettings = {
 export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
   afterMin: 15,
   nightAfterMin: 8,
-  nightFrom: 22,
+  nightFrom: 23,
   nightTo: 6,
   repeatMin: 5,
   dim: true,

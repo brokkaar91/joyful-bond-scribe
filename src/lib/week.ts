@@ -5,7 +5,7 @@ import { dayKey, lastDays, startOfWeek } from './day';
 /**
  * The 7×4 heatmap on A2: which part of the day someone reaches for the phone.
  * Four bands keep it readable on a 390pt frame, and they match the design's
- * Morning / Midday / Evening / After 10pm rows.
+ * Morning / Midday / Evening / After 11pm rows.
  */
 export type TimeBand = 'morning' | 'midday' | 'evening' | 'late';
 
@@ -14,7 +14,7 @@ export function bandLabel(band: TimeBand): string {
     morning: tr('Morning'),
     midday: tr('Midday'),
     evening: tr('Evening'),
-    late: tr('After 10pm'),
+    late: tr('After 11pm'),
   }[band];
 }
 
@@ -22,7 +22,7 @@ export const BANDS: TimeBand[] = ['morning', 'midday', 'evening', 'late'];
 
 export function bandFor(date: Date): TimeBand {
   const h = date.getHours();
-  if (h >= 22 || h < 6) return 'late';
+  if (h >= 23 || h < 6) return 'late';
   if (h < 12) return 'morning';
   if (h < 18) return 'midday';
   return 'evening';

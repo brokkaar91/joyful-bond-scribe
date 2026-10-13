@@ -136,7 +136,6 @@
  "None chosen": "Niets gekozen",
  "Moments": "Momenten",
  "Evening mode": "Avondmodus",
- "A darker pause after 22:00": "Een donkerdere pauze na 22:00",
  "When and how often": "Wanneer en hoe vaak",
  "Protect the hours that matter": "Bescherm de uren die ertoe doen",
  "A block you can’t stop halfway": "Een blok dat je niet halverwege stopt",
@@ -701,7 +700,6 @@
  "Morning": "Ochtend",
  "Midday": "Middag",
  "Evening": "Avond",
- "After 10pm": "Na 22:00",
  "Purchases are not available in this version.": "Aankopen zijn in deze versie niet beschikbaar.",
  "The purchase went through, but Premium is not active yet. Try Restore.": "De aankoop is gelukt, maar Premium is nog niet actief. Probeer Herstellen.",
  "No connection to Google Play. Check your internet and try again.": "Geen verbinding met Google Play. Controleer je internet en probeer het opnieuw.",
@@ -1554,7 +1552,6 @@
  "A few seconds before the app opens is often enough to choose differently.": "Een paar seconden voordat de app opent, is vaak genoeg om anders te kiezen.",
  "An evening block": "Een avondblok",
  "You already have a block at night.": "Je hebt al een blok in de nacht.",
- "Every night 22:00 – 07:00": "Elke nacht 22:00 – 07:00",
  "Most extra screen time happens late at night. A block takes the choice away.": "De meeste extra schermtijd valt laat op de avond. Een blok neemt de keuze weg.",
  "“Open anyway” always works. You can change all of this in Blocks and Settings.": "‘Toch openen’ werkt altijd. Je kunt dit allemaal aanpassen bij Blokken en Instellingen.",
  "Keeping it": "Houdt het vol",
@@ -1742,5 +1739,8 @@
  "Chat, e-mail and calls are never switched on for you.": "Chat, e-mail en bellen zetten we nooit voor je aan.",
  "hardly used": "amper gebruikt",
  "Doomscroll limit: a pause in the middle of a long scroll": "Doomscroll limit: een pauze midden in een lange scroll",
- "Doomscroll limit: a pause mid-scroll": "Doomscroll limit: pauze midden in het scrollen"
+ "Doomscroll limit: a pause mid-scroll": "Doomscroll limit: pauze midden in het scrollen",
+ "A darker pause after 23:00": "Een donkerdere pauze na 23:00",
+ "Every night 23:00 – 07:00": "Elke nacht 23:00 – 07:00",
+ "After 11pm": "Na 23:00"
 }

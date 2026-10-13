@@ -227,7 +227,7 @@ export const SCHEDULE_TEMPLATES: Record<TemplateKey, BlockTemplate> = {
     get description() { return tr('Wind down; no feeds in bed.'); },
     icon: 'moon',
     days: EVERY_DAY,
-    fromHour: 22,
+    fromHour: 23,
     toHour: 7,
     groups: ['social', 'video', 'games'],
   },

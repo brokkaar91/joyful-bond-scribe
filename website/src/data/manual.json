@@ -350,8 +350,8 @@
        "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende. Liever een ander beeld, of afwisselen? Instellingen → Pauzestijl."
       },
       {
-       "en": "After 22:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
-       "nl": "Na 22:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus."
+       "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
+       "nl": "Na 23:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus."
       },
       {
        "en": "Haptics gives a small tick at each breath. Settings → Haptics.",
@@ -585,8 +585,8 @@
         "nl": "Schuif de uren, kies de dagen"
        },
        "text": {
-        "en": "A block through the night works too, like 22:00 to 07:00.",
-        "nl": "Een blok door de nacht heen kan ook, zoals 22:00 tot 07:00."
+        "en": "A block through the night works too, like 23:00 to 07:00.",
+        "nl": "Een blok door de nacht heen kan ook, zoals 23:00 tot 07:00."
        }
       },
       {
@@ -941,8 +941,8 @@
         "nl": "Laat op de avond komt hij eerder"
        },
        "text": {
-        "en": "From 22:00, after 8 minutes. It also shows when your alarm goes off.",
-        "nl": "Vanaf 22:00 al na 8 minuten. Je ziet dan ook hoe laat je wekker gaat."
+        "en": "From 23:00, after 8 minutes. It also shows when your alarm goes off.",
+        "nl": "Vanaf 23:00 al na 8 minuten. Je ziet dan ook hoe laat je wekker gaat."
        }
       },
       {
