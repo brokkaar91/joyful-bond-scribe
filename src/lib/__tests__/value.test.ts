@@ -1,5 +1,5 @@
 import { PLAN_AMOUNTS } from '../../config/billing';
-import { monthlyCost, planKindOf, valueSummary, waysToSee } from '../value';
+import { monthlyCost, planKindOf, valueSummary } from '../value';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date(2026, 9, 4, 12).getTime();
@@ -83,13 +83,5 @@ describe('valueSummary', () => {
     expect(v.multiple).toBeNull();
     expect(v.breakEvenDay).toBe(0);
     expect(v.perHour).toBe(0);
-  });
-});
-
-describe('waysToSee', () => {
-  it('rounds every comparison down', () => {
-    expect(waysToSee(1872)).toEqual({ films: 20, nights: 3, books: 4 });
-    expect(waysToSee(89)).toEqual({ films: 0, nights: 0, books: 0 });
-    expect(waysToSee(-5)).toEqual({ films: 0, nights: 0, books: 0 });
   });
 });

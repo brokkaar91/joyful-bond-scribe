@@ -22,7 +22,7 @@ import { FACTS } from '@/data/facts';
 import { appName } from '@/lib/appName';
 import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
 import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
-import { distanceStory, sleepStory } from '@/lib/scrollStory';
+import { sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice } from '@/services/doomscroll';
 import { leavePause } from '@/services/foregroundWatcher';
@@ -57,8 +57,8 @@ function nextAt(clock: string | undefined): Date | null {
 /**
  * The Doomscroll limit's pause, over an app someone has been scrolling in for
  * a long, unbroken stretch (Geoff, 2026-09-28: D1 + D3). By day the distance
- * the thumb scrolled is the headline, next to something you can picture ("94 m,
- * almost a football pitch"). Late at night it turns to sleep: when the alarm
+ * the thumb scrolled is the headline (no landmark next to it since
+ * 2026-10-13). Late at night it turns to sleep: when the alarm
  * goes off and what stopping now is worth, with a sourced sleep fact. The
  * shield breathes a little longer each time (8, 16, 24 seconds) before "5 more
  * minutes"; "Stop scrolling" is always right there. Never a block, never a
@@ -148,7 +148,8 @@ export default function DoomscrollPause() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mood]);
 
-  const story = distanceStory(meters);
+  // Under 20 m the distance says little; then the minutes tell it.
+  const measured = meters >= 20;
   const distance = metersLabel(meters, formatDecimal);
   // By day the distance counts up to what the thumb did.
   const counted = useCountUp(Math.round(meters), play && !late, INTRO_MS, 1300);
@@ -162,15 +163,15 @@ export default function DoomscrollPause() {
     ? sleep
       ? tr('Stopping now means {minutes} more minutes of sleep.', { minutes })
       : tr('Still scrolling at this hour?')
-    : story
+    : measured
       ? tr('Your thumb scrolled {distance}.', { distance: shownDistance })
       : tr('{minutes} minutes in {app}', { minutes, app });
   const body = late
-    ? story
-      ? tr('Your thumb already scrolled {distance}: {phrase}.', { distance, phrase: story.phrase })
+    ? measured
+      ? tr('Your thumb already scrolled {distance}.', { distance })
       : tr('{minutes} minutes in {app}, and the night is getting shorter.', { minutes, app })
-    : story
-      ? tr('In {minutes} minutes without a break: {phrase}.', { minutes, phrase: story.phrase })
+    : measured
+      ? tr('In {minutes} minutes without a break.', { minutes })
       : tr('Without a break. Fine if you chose it — did you?');
 
   return (
@@ -216,24 +217,6 @@ export default function DoomscrollPause() {
               value={tr('{time} of sleep', { time: formatDuration(sleep.laterMin) })}
               share={sleep.laterMin / sleep.stopNowMin}
               color="rgba(243,179,122,0.45)"
-              play={play}
-            />
-          </GlassCard>
-        ) : !late && story ? (
-          <GlassCard style={styles.card}>
-            <Bar
-              label={tr('You, now')}
-              value={distance}
-              share={meters / Math.max(meters, story.landmark.meters)}
-              color={c.violetText}
-              strong
-              play={play}
-            />
-            <Bar
-              label={capitalize(story.landmark.name)}
-              value={metersLabel(story.landmark.meters, formatDecimal)}
-              share={story.landmark.meters / Math.max(meters, story.landmark.meters)}
-              color="rgba(255,255,255,0.22)"
               play={play}
             />
           </GlassCard>
@@ -295,11 +278,7 @@ export default function DoomscrollPause() {
   );
 }
 
-function capitalize(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-/** One labelled bar: the distance or the sleep, next to what it is compared with. */
+/** One labelled bar: the sleep if you stop now, or after another stretch. */
 function Bar({
   label,
   value,

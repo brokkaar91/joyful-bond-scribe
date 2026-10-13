@@ -5,13 +5,11 @@ import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-
 import {
   DurationSlider,
   GlassCard,
-  Icon,
   PrimaryButton,
   Segmented,
   SettingsScreen,
   UsageAccessNotice,
   useNeedsUsageAccess,
-  type IconName,
 } from '@/components';
 import { PLAN_AMOUNTS, PREMIUM_PREVIEW, euro } from '@/config/billing';
 import { getSetting, setSetting } from '@/db/repositories';
@@ -23,7 +21,6 @@ import {
   HOUR_VALUE_STOPS,
   monthlyCost,
   valueSummary,
-  waysToSee,
   type Cost,
 } from '@/lib/value';
 import { formatYears, yearsWonBack } from '@/lib/years';
@@ -33,7 +30,7 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
-type Way = 'money' | 'films' | 'sleep' | 'books' | 'life';
+type Way = 'life' | 'money';
 
 const MINT = '#6EE7B7';
 const AMBER = '#F3B37A';
@@ -64,7 +61,7 @@ function planName(cost: Cost): string {
 /**
  * "What ScreenLimit brings you" (Geoff, 2026-10-04: VV1, with VW3 and VW4 up
  * front). The last 30 complete days since the start: the time that came back,
- * told five ways, what an hour of yours is worth (you choose), the scale, and
+ * told two ways (in years by 80, and in money), what an hour of yours is worth (you choose), the scale, and
  * the day it paid for itself. Hours are measured (src/lib/usage.ts timeBack),
  * the price is the plan's listed price, and nothing here is a promise.
  */
@@ -76,7 +73,7 @@ export default function ValueScreen() {
   const entitlement = usePremium((s) => s.entitlement);
   const [perDay, setPerDay] = useState<number[] | null>(null);
   const [hourValue, setHourValue] = useState(DEFAULT_HOUR_VALUE);
-  const [way, setWay] = useState<Way>('films');
+  const [way, setWay] = useState<Way>('life');
 
   const chosen = useMemo(() => new Set(apps.filter((a) => a.selected).map((a) => a.package)), [apps]);
   const baseline = settings.baseline;
@@ -129,7 +126,6 @@ export default function ValueScreen() {
   }
 
   const v = valueSummary(perDay, cost, hourValue);
-  const ways = waysToSee(v.minutesBack);
   const back = formatDuration(Math.round(v.minutesBack));
   const years = yearsWonBack(v.minutesBack / v.days / 60, settings.age);
   const free = v.cost === 0;
@@ -137,9 +133,9 @@ export default function ValueScreen() {
 
   function share() {
     const text = free
-      ? tr('ScreenLimit gave me {time} back in {days} days. That is {films} films. It cost me nothing.', { time: back, days: v.days, films: ways.films })
-      : tr('ScreenLimit gave me {time} back in {days} days, for {cost}. That is {films} films, about {perHour} an hour.', {
-          time: back, days: v.days, cost: money(v.cost), films: ways.films, perHour: money(v.perHour ?? 0),
+      ? tr('ScreenLimit gave me {time} back in {days} days. It cost me nothing.', { time: back, days: v.days })
+      : tr('ScreenLimit gave me {time} back in {days} days, for {cost}. About {perHour} an hour.', {
+          time: back, days: v.days, cost: money(v.cost), perHour: money(v.perHour ?? 0),
         });
     void Share.share({ message: text }).catch(() => undefined);
   }
@@ -150,21 +146,18 @@ export default function ValueScreen() {
       title={tr('What ScreenLimit brings you')}
       subtitle={`${period} · ${planName(cost)} · ${tr('measured on this phone')}`}
     >
-      {/* 1 · Five ways to see it (VW3) */}
-      <Section n={1} title={tr('{time} back. What is that?', { time: back })} sub={tr('Five ways to see it')} />
+      {/* 1 · Two ways to see it (VW3; films, sleep and books went on 2026-10-13) */}
+      <Section n={1} title={tr('{time} back. What is that?', { time: back })} sub={tr('Two ways to see it')} />
       <Segmented<Way>
         value={way}
         onChange={setWay}
         options={[
-          { value: 'money', label: tr('Money') },
-          { value: 'films', label: tr('Films') },
-          { value: 'sleep', label: tr('Sleep') },
-          { value: 'books', label: tr('Books') },
           { value: 'life', label: tr('Life') },
+          { value: 'money', label: tr('Money') },
         ]}
       />
       <GlassCard style={[styles.way, { borderColor: 'rgba(167,139,250,0.4)' }]}>
-        <WayCard way={way} v={v} ways={ways} years={years} free={free} />
+        <WayCard way={way} v={v} years={years} free={free} />
       </GlassCard>
 
       {/* 2 · What is an hour of yours worth? (VW4) */}
@@ -256,26 +249,16 @@ function Section({ n, title, sub }: { n: number; title: string; sub: string }) {
 }
 
 function WayCard({
-  way, v, ways, years, free,
+  way, v, years, free,
 }: {
   way: Way;
   v: ReturnType<typeof valueSummary>;
-  ways: ReturnType<typeof waysToSee>;
   years: number;
   free: boolean;
 }) {
   const { c, t } = useTheme();
   const big = (text: string) => <Text style={[t.display, { fontSize: 40, lineHeight: 46, color: c.textPrimary }]}>{text}</Text>;
   const say = (text: string) => <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{text}</Text>;
-  const icons = (name: IconName, n: number) => (
-    <View style={styles.icons} importantForAccessibility="no-hide-descendants">
-      {Array.from({ length: Math.min(n, 24) }, (_, i) => (
-        <View key={i} style={[styles.iconTile, { backgroundColor: 'rgba(167,139,250,0.5)' }]}>
-          <Icon name={name} size={14} color="#F3F6FF" />
-        </View>
-      ))}
-    </View>
-  );
   switch (way) {
     case 'money':
       return (
@@ -284,30 +267,6 @@ function WayCard({
           {say(free
             ? tr('Everything that came back cost you nothing.')
             : tr('You paid {cost} for these days: that is what every hour that came back cost you.', { cost: money(v.cost) }))}
-        </>
-      );
-    case 'films':
-      return (
-        <>
-          {big(ways.films === 0 ? tr('Not a whole film yet') : trCount(ways.films, '{n} film', '{n} films'))}
-          {say(tr('Films of 1 h 30 min, back to back.') + (!free && ways.films > 0 ? ' ' + tr('About {price} a film.', { price: money(v.cost / ways.films) }) : ''))}
-          {ways.films > 0 ? icons('film', ways.films) : null}
-        </>
-      );
-    case 'sleep':
-      return (
-        <>
-          {big(ways.nights === 0 ? tr('Not a whole night yet') : trCount(ways.nights, '{n} night of sleep', '{n} nights of sleep'))}
-          {say(tr('Eight hours each. Time that went to a screen before.'))}
-          {ways.nights > 0 ? icons('moon', ways.nights) : null}
-        </>
-      );
-    case 'books':
-      return (
-        <>
-          {big(ways.books === 0 ? tr('Not a whole book yet') : trCount(ways.books, '{n} book', '{n} books'))}
-          {say(tr('Books of 250 pages, at an easy reading pace.'))}
-          {ways.books > 0 ? icons('book', ways.books) : null}
         </>
       );
     case 'life':
@@ -383,8 +342,6 @@ function BreakEven({ perDay, costMinutes, breakEvenDay }: { perDay: number[]; co
 const styles = StyleSheet.create({
   section: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start', marginTop: space.sm },
   way: { gap: space.sm },
-  icons: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 4 },
-  iconTile: { width: 26, height: 34, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   pair: { flexDirection: 'row', gap: space.sm },
   half: { flex: 1, gap: 2, borderWidth: 1, borderRadius: 16, padding: space.md },
   multiple: { alignItems: 'center', gap: 4, paddingVertical: space.sm },

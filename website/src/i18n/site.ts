@@ -77,7 +77,7 @@ const en = {
     title: 'Take back your attention.',
     lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
-    shotPause: 'The ScreenLimit pause: breathe with the shield while your time today is shown in everyday things.',
+    shotPause: 'The ScreenLimit pause: the shield closes over the app and breathes with you, with your minutes and opens today.',
     shotThink: 'Think first: two minutes of your own thinking before the AI.',
   },
   recognition: {
@@ -94,7 +94,7 @@ const en = {
     title: 'A moment between impulse and action.',
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
-      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your time there today in everyday things: a film, a walk, a power nap.'],
+      ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your minutes there today and how often you opened it.'],
       ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
@@ -119,11 +119,11 @@ const en = {
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
       ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
       ['Sooner at night', 'After 22:00 the pause comes after 8 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
-      ['A scroll meter', 'See how far your thumb went, in meters, next to a football pitch or the Euromast. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
+      ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
       ['Your pattern', 'When you get stuck, for how long, and how it felt, in Insights.'],
     ] as Pair[],
-    shotPause: 'The Doomscroll limit by day: how far your thumb scrolled next to a football pitch, with a sourced fact.',
+    shotPause: 'The Doomscroll limit by day: how far your thumb scrolled, with a sourced fact.',
     shotInsights: 'Insights in ScreenLimit: this week’s long scrolls, the longest, and how they felt.',
   },
   ladder: {
@@ -159,7 +159,7 @@ const en = {
   numbers: {
     eyebrow: 'Honest numbers',
     title: 'See the time you really win back.',
-    lead: 'Measured by Android itself, never guessed, and told in everyday things you can feel: a whole film, a 6 km walk. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
+    lead: 'Measured by Android itself, never guessed. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
     shot: 'Today in ScreenLimit: time back this week, and where your time went per app.',
   },
   week: {
@@ -442,7 +442,7 @@ const nl: SiteText = {
     title: 'Gebruik je telefoon. Niet andersom.',
     lead: 'ScreenLimit zet even een moment tussen de impuls en de app. Dan kies jij wat er gebeurt. Zacht als je dat wilt, streng als het moet.',
     small: 'Gratis beginnen · Geen account nodig · Je gegevens blijven op je telefoon',
-    shotPause: 'De pauze van ScreenLimit: adem mee met het schild, terwijl je tijd van vandaag in gewone dingen staat.',
+    shotPause: 'De pauze van ScreenLimit: het schild sluit over de app en ademt met je mee, met je minuten en keren geopend van vandaag.',
     shotThink: 'Think first: 2 minuten zelf denken vóór de AI.',
   },
   recognition: {
@@ -459,7 +459,7 @@ const nl: SiteText = {
     title: 'Even een moment voordat de app opent.',
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube, alles wat je erin trekt.'],
-      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je tijd daar vandaag in gewone dingen: een film, een wandeling, een powernap.'],
+      ['Open ze zoals altijd', 'ScreenLimit laat eerst een korte ademhalingspauze zien, met je minuten daar vandaag en hoe vaak je hem opende.'],
       ['Jij kiest', 'Laat hem gaan, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de volgende pauze iets langer. Zonder preek.'],
     ],
   },
@@ -484,11 +484,11 @@ const nl: SiteText = {
       ['Elke keer iets langer', '8, dan 16, dan 24 seconden ademhalen voor ‘Nog 5 minuten’.'],
       ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
       ['’s Avonds eerder', 'Na 22:00 komt de pauze al na 8 minuten, op een donker scherm, en zie je hoeveel slaap er nog over is tot je wekker.'],
-      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters, naast een voetbalveld of de Euromast. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
+      ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet hij ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
       ['Jouw patroon', 'Wanneer je blijft hangen, hoe lang, en hoe het voelde, in Inzichten.'],
     ] as Pair[],
-    shotPause: 'De Doomscroll limit overdag: hoe ver je duim scrolde naast een voetbalveld, met een onderbouwd feitje.',
+    shotPause: 'De Doomscroll limit overdag: hoe ver je duim scrolde, met een onderbouwd feitje.',
     shotInsights: 'Inzichten in ScreenLimit: de lange scrollsessies van deze week, de langste, en hoe ze voelden.',
   },
   ladder: {
@@ -524,7 +524,7 @@ const nl: SiteText = {
   numbers: {
     eyebrow: 'Eerlijke cijfers',
     title: 'Kijk hoeveel tijd je echt terugwint.',
-    lead: 'Gemeten door Android zelf, nooit geschat, en vertaald naar gewone dingen die je voelt: een hele film, een wandeling van 6 km. Per app, voor vandaag, de week of de maand, vergeleken met je gewone gebruik vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
+    lead: 'Gemeten door Android zelf, nooit geschat. Per app, voor vandaag, de week of de maand, vergeleken met je gewone gebruik vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
     shot: 'Vandaag in ScreenLimit: tijd terug deze week, en waar je tijd heen ging per app.',
   },
   week: {

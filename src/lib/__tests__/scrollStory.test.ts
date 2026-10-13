@@ -1,22 +1,4 @@
-import { distanceStory, sleepStory } from '../scrollStory';
-
-describe('distanceStory', () => {
-  it('stays quiet for a short scroll', () => {
-    expect(distanceStory(0)).toBeNull();
-    expect(distanceStory(12)).toBeNull();
-  });
-
-  it('picks the landmark the distance nearly reaches', () => {
-    expect(distanceStory(94)).toEqual(expect.objectContaining({ phrase: 'almost a football pitch' }));
-    expect(distanceStory(110)?.phrase).toBe('about a football pitch');
-    expect(distanceStory(52)?.phrase).toBe('about an Olympic pool');
-    expect(distanceStory(21)?.phrase).toBe('almost a tennis court');
-  });
-
-  it('counts in Eiffel Towers for a very long scroll', () => {
-    expect(distanceStory(1000)?.phrase).toBe('3 times the Eiffel Tower');
-  });
-});
+import { sleepStory } from '../scrollStory';
 
 describe('sleepStory', () => {
   const now = new Date(2026, 8, 29, 0, 21);

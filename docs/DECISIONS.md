@@ -5,6 +5,23 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-10-13 — No more comparisons with everyday things
+
+Geoff: "Ik zit te overwegen om vergelijking met gewone dingen eruit te halen. Het is wat rommelig in de
+app en de 8 coffies vind ik ook raar", then: "Haal het overal weg".
+
+- **Today:** the tile "47m is also" (films, walks, naps, coffees, picked at random each day) is gone,
+  and "This week you won back 1h 12m" no longer adds "about a 6 km walk".
+- **What ScreenLimit brings you:** "Five ways to see it" is now two: in years by 80 (the years
+  formula) and in money. Films, nights of sleep and books are gone, also from the shared text.
+- **Doomscroll pause and the scroll-meter tile:** the distance in meters stands on its own; no
+  football pitch, Euromast or Eiffel Tower next to it, and no comparison bar.
+- **The pause** already lost its "As long as" card (2026-10-13 entry below).
+- `src/lib/everyday.ts` and the unused `src/lib/pauseMessages.ts` are removed. The website copy is
+  updated (EN+NL); its app screenshots still show the old screens until they are retaken.
+
+---
+
 ## 2026-10-12 — The ordinary pause: the shield closes, and your day on a timeline
 
 Geoff: "de normale pause blockscherm is nog niet geanimeerd genoeg". Five designs on a new canvas

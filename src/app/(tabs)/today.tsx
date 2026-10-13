@@ -516,7 +516,6 @@ export default function Today() {
       thoughtFirst={pausesToday.thoughtFirst}
       meters={metersToday}
       week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
-      things={summary.things}
     />
   );
 

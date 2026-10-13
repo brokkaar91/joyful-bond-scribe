@@ -2,10 +2,8 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
-import type { EverydayThing } from '@/lib/everyday';
 import { formatDecimal, formatDuration, weekdayLetter } from '@/lib/format';
 import { metersLabel } from '@/lib/doomscroll';
-import { distanceStory } from '@/lib/scrollStory';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -42,7 +40,6 @@ export type TodayDashboardProps = {
   /** Meters scrolled today in the chosen apps; null when the phone cannot measure it. */
   meters: number | null;
   week: WeekBar[];
-  things: EverydayThing[];
   /** Shown full width right under Time back: the Focus card on Today. */
   afterTimeBack?: React.ReactNode;
 };
@@ -51,7 +48,7 @@ export type TodayDashboardProps = {
  * Today as tiles (Geoff, 2026-09-29: design K1a). Time won back this week,
  * where the time went — per app, against the user's own usual, for today, the
  * week or the month — and small tiles for opened, let go, thought first, the
- * scroll meter, the week and today's time in everyday things. Figures come
+ * scroll meter and the week. Figures come
  * from src/lib/todayDashboard.ts; this only draws them.
  */
 export default function TodayDashboard(p: TodayDashboardProps) {
@@ -201,7 +198,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         <Label text={tr('Scroll meter')} />
         <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{p.meters !== null ? metersLabel(p.meters, formatDecimal) : '—'}</Text>
         <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>
-          {p.meters === null ? tr('not measured on this phone') : distanceStory(p.meters)?.phrase ?? tr('your thumb today')}
+          {p.meters === null ? tr('not measured on this phone') : tr('your thumb today')}
         </Text>
       </Tile>
 
@@ -217,19 +214,6 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         </Tile>
       ) : null}
 
-      {p.things.length > 0 ? (
-        <Tile wide>
-          <Label text={tr('{time} is also', { time: formatDuration(p.minutesToday) })} />
-          <View style={styles.things}>
-            {p.things.map((thing) => (
-              <View key={thing.id} accessible accessibilityLabel={`${thing.title}, ${thing.detail}`} style={[styles.thing, { backgroundColor: c.violetTint }]}>
-                <Icon name={thing.icon} size={18} color={c.violetText} />
-                <Text style={[t.heading, { fontSize: 13, lineHeight: 17, color: c.textPrimary }]}>{thing.title}</Text>
-              </View>
-            ))}
-          </View>
-        </Tile>
-      ) : null}
     </View>
   );
 
@@ -366,6 +350,4 @@ const styles = StyleSheet.create({
   weekCol: { flex: 1, alignItems: 'center', gap: 4 },
   weekBars: { height: 70, width: '100%', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 2 },
   bar: { width: 7, borderRadius: 3 },
-  things: { flexDirection: 'row', gap: 8 },
-  thing: { flex: 1, gap: 6, padding: 10, borderRadius: 16 },
 });
