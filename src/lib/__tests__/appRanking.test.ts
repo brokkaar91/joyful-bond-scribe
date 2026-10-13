@@ -1,4 +1,4 @@
-import { preselect, selectedMinutes, splitTop, type RankedApp } from '../appRanking';
+import { byRelevance, preselect, selectedMinutes, splitTop, type RankedApp } from '../appRanking';
 
 const app = (packageName: string, dailyMinutes: number, pulls = true, known = false): RankedApp => ({
   packageName,
@@ -46,12 +46,20 @@ describe('splitTop', () => {
   it('puts the five apps that pull most on top, by time', () => {
     const { top, rest } = splitTop(phone, preselect(phone));
     expect(top.map((a) => a.packageName)).toEqual(['instagram', 'youtube', 'tiktok', 'facebook', 'reddit']);
-    expect(rest.map((a) => a.packageName)).toEqual(['whatsapp', 'gmail', 'pinterest', 'linkedin', 'meet']);
+    expect(rest.map((a) => a.packageName)).toEqual(['pinterest', 'linkedin', 'whatsapp', 'gmail', 'meet']);
   });
 
   it('keeps an app switched on further down on top', () => {
     const { top } = splitTop(phone, new Set(['instagram', 'pinterest']));
     expect(top.map((a) => a.packageName)).toContain('pinterest');
+  });
+});
+
+describe('byRelevance', () => {
+  it('puts apps that pull before chat and mail, however much those are used', () => {
+    expect(byRelevance(phone).map((a) => a.packageName)).toEqual([
+      'instagram', 'youtube', 'tiktok', 'facebook', 'reddit', 'pinterest', 'linkedin', 'whatsapp', 'gmail', 'meet',
+    ]);
   });
 });
 

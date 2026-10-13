@@ -936,3 +936,10 @@ no sense for the app or the moment.
    protected" only when detection runs and at least one app is chosen.
 4. **Button labels centred on Android:** no font padding, a line height
    that fits the size, and wrapped labels centred.
+
+## 2026-10-13 · Edit block: apps by relevance, wheels and Strict stay
+Geoff: keep the time wheels and the Strict switch; the apps in a block must be sorted by
+relevance, the grouped list felt like searching. The block editor now uses the same ranked
+list as setup (AK4): the apps that pull on top by their 7-day average, the rest folded away
+and sorted by relevance (apps that pull, then known scrollers, then time), so a busy Gmail
+or WhatsApp never leads. Search still finds any app.

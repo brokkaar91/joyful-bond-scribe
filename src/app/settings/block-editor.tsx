@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppPicker, GlassCard, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
+import { GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -15,7 +15,11 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { groupFor } from '@/lib/appGroups';
+import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
+import type { RankedApp } from '@/lib/appRanking';
+import { perPackageDaily } from '@/lib/usage';
+import { SCROLL_PACKAGES } from '@/data/apps';
+import * as systemUsage from '@/services/usage';
 import { useAppIcons, usePhoneApps } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
@@ -91,6 +95,26 @@ export default function BlockEditor() {
       .map((app) => app.packageName);
     setDraft((d) => ({ ...d, packages: [...new Set([...d.packages, ...inGroups])] }));
   }, [template, existing, phoneApps, categories]);
+
+  // The apps by relevance, as in setup (Geoff, 2026-10-13): the ones that pull
+  // on top by their daily average, chat and mail folded away below.
+  const [average, setAverage] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    void systemUsage
+      .completeDays(7)
+      .then((days) => setAverage(perPackageDaily(days)))
+      .catch(() => setAverage({}));
+  }, []);
+  const ranked = useMemo<RankedApp[]>(() => {
+    const minutes = average && Object.keys(average).length > 0 ? average : usage.today.perPackage;
+    return phoneApps.map((app) => ({
+      packageName: app.packageName,
+      label: app.label,
+      dailyMinutes: minutes[app.packageName] ?? 0,
+      known: app.packageName in SCROLL_PACKAGES,
+      pulls: PULL_GROUPS.includes(groupFor(app.packageName, categories[app.packageName])),
+    }));
+  }, [phoneApps, average, usage.today.perPackage, categories]);
 
   const problem = scheduleProblem(draft);
   const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));
@@ -184,26 +208,14 @@ export default function BlockEditor() {
       {phoneApps.length === 0 ? (
         <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
       ) : (
-        <AppPicker
-          apps={phoneApps}
+        <RankedAppList
+          apps={ranked}
           selected={new Set(draft.packages)}
-          onToggle={(app) =>
+          onToggle={(pkg) =>
             set({
-              packages: draft.packages.includes(app.packageName)
-                ? draft.packages.filter((p) => p !== app.packageName)
-                : [...draft.packages, app.packageName],
+              packages: draft.packages.includes(pkg) ? draft.packages.filter((p) => p !== pkg) : [...draft.packages, pkg],
             })
           }
-          onToggleGroup={(apps, on) => {
-            const keys = new Set(apps.map((a) => a.packageName));
-            set({
-              packages: on
-                ? [...new Set([...draft.packages, ...keys])]
-                : draft.packages.filter((p) => !keys.has(p)),
-            });
-          }}
-          minutes={usage.today.perPackage}
-          minutesSuffix={tr('today')}
         />
       )}
 

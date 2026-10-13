@@ -40,8 +40,23 @@ export function preselect(apps: RankedApp[], count = PRESELECT_COUNT): Set<strin
 }
 
 /**
+ * Most relevant first: apps that pull before chat, mail and tools, the
+ * scrollers ScreenLimit knows before other apps, then by time (Geoff,
+ * 2026-10-13: "op relevantie gesorteerd", so a busy Gmail never leads).
+ */
+export function byRelevance<T extends RankedApp>(apps: T[]): T[] {
+  return [...apps].sort(
+    (a, b) =>
+      Number(b.pulls) - Number(a.pulls) ||
+      Number(b.known) - Number(a.known) ||
+      b.dailyMinutes - a.dailyMinutes ||
+      a.label.localeCompare(b.label),
+  );
+}
+
+/**
  * The list on screen: on top the apps that pull most (and any app switched on
- * further down, so a choice never hides); the rest folded away, most used first.
+ * further down, so a choice never hides); the rest folded away, most relevant first.
  */
 export function splitTop<T extends RankedApp>(apps: T[], selected: ReadonlySet<string>, count = TOP_COUNT): { top: T[]; rest: T[] } {
   const sorted = byTime(apps);
@@ -51,7 +66,7 @@ export function splitTop<T extends RankedApp>(apps: T[], selected: ReadonlySet<s
   for (const a of sorted) if (selected.has(a.packageName)) onTop.add(a.packageName);
   return {
     top: sorted.filter((a) => onTop.has(a.packageName)),
-    rest: sorted.filter((a) => !onTop.has(a.packageName)),
+    rest: byRelevance(sorted.filter((a) => !onTop.has(a.packageName))),
   };
 }
 
