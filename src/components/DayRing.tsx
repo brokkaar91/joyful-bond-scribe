@@ -23,6 +23,7 @@ export default function DayRing({
   centerBottom,
   label,
   size = 168,
+  compact = false,
 }: {
   segments: RingSegment[];
   /** Hours from midnight, with minutes as a fraction. */
@@ -31,11 +32,13 @@ export default function DayRing({
   centerBottom: string;
   label: string;
   size?: number;
+  /** No hand and no hour labels: a small ring in a summary card. */
+  compact?: boolean;
 }) {
   const { c, t } = useTheme();
   const per = CIRC / 24;
   return (
-    <View accessible accessibilityLabel={label} style={{ width: size, height: size }}>
+    <View accessible={label.length > 0} accessibilityLabel={label || undefined} style={{ width: size, height: size }}>
       <View importantForAccessibility="no-hide-descendants">
         <Svg width={size} height={size} viewBox={`0 0 ${SIZE} ${SIZE}`}>
           <Circle cx={100} cy={100} r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={STROKE} />
@@ -57,16 +60,20 @@ export default function DayRing({
               );
             })}
           </G>
-          <G rotation={(nowHour / 24) * 360} origin="100, 100">
-            <Line x1={100} y1={14} x2={100} y2={40} stroke={c.textPrimary} strokeWidth={3} strokeLinecap="round" />
-          </G>
-          <SvgText x={100} y={12} textAnchor="middle" fontSize={10} fill={c.textMuted}>00</SvgText>
-          <SvgText x={193} y={104} textAnchor="end" fontSize={10} fill={c.textMuted}>06</SvgText>
-          <SvgText x={100} y={196} textAnchor="middle" fontSize={10} fill={c.textMuted}>12</SvgText>
-          <SvgText x={7} y={104} textAnchor="start" fontSize={10} fill={c.textMuted}>18</SvgText>
+          {compact ? null : (
+            <>
+              <G rotation={(nowHour / 24) * 360} origin="100, 100">
+                <Line x1={100} y1={14} x2={100} y2={40} stroke={c.textPrimary} strokeWidth={3} strokeLinecap="round" />
+              </G>
+              <SvgText x={100} y={12} textAnchor="middle" fontSize={10} fill={c.textMuted}>00</SvgText>
+              <SvgText x={193} y={104} textAnchor="end" fontSize={10} fill={c.textMuted}>06</SvgText>
+              <SvgText x={100} y={196} textAnchor="middle" fontSize={10} fill={c.textMuted}>12</SvgText>
+              <SvgText x={7} y={104} textAnchor="start" fontSize={10} fill={c.textMuted}>18</SvgText>
+            </>
+          )}
         </Svg>
         <View style={styles.center} pointerEvents="none">
-          <Text style={[t.title, { fontSize: 32, lineHeight: 36, color: c.textPrimary }]}>{centerTop}</Text>
+          <Text style={[t.title, { fontSize: compact ? 24 : 32, lineHeight: compact ? 28 : 36, color: c.textPrimary }]}>{centerTop}</Text>
           <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{centerBottom}</Text>
         </View>
       </View>

@@ -21,7 +21,7 @@ import { tr } from '@/i18n';
  * confusing through the night). Whole hours, as blocks are stored.
  */
 
-const ITEM_H = 40;
+const ITEM_H = 48;
 const VISIBLE = 5;
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const VIOLET = '#C9B4FF';
@@ -134,7 +134,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
                 <Text
                   style={[
                     on ? t.display : t.body,
-                    on ? styles.on : styles.off,
+                    on ? styles.on : near ? styles.near : styles.off,
                     { color: on ? c.textPrimary : c.textMuted, opacity: on ? 1 : near ? 0.85 : 0.45 },
                   ]}
                 >
@@ -153,18 +153,19 @@ const styles = StyleSheet.create({
   pair: { flexDirection: 'row', gap: space.md },
   column: { flex: 1, gap: 6 },
   label: { textAlign: 'center' },
-  wheel: { height: ITEM_H * VISIBLE, borderRadius: 18, overflow: 'hidden' },
+  wheel: { height: ITEM_H * VISIBLE, borderRadius: 22, overflow: 'hidden' },
   band: {
     position: 'absolute',
     left: 6,
     right: 6,
     top: ITEM_H * Math.floor(VISIBLE / 2),
     height: ITEM_H,
-    borderRadius: 12,
-    borderWidth: 1,
+    borderRadius: 16,
+    borderWidth: 1.5,
   },
   items: { paddingVertical: ITEM_H * Math.floor(VISIBLE / 2) },
   item: { height: ITEM_H, alignItems: 'center', justifyContent: 'center' },
-  on: { fontSize: 26, lineHeight: 32 },
-  off: { fontSize: 18, lineHeight: 24 },
+  on: { fontSize: 34, lineHeight: 40 },
+  near: { fontSize: 22, lineHeight: 28 },
+  off: { fontSize: 19, lineHeight: 24 },
 });

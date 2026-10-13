@@ -970,3 +970,10 @@ of the 24 hours (design CV3): an arc per running block, a hand for now, "13 h ·
 middle and each block's hours beside it. Only blocks that run count (on the free plan the others
 rest), and overlaps count once (`coveredHours`). The block editor also shows a bar with the
 window and "8 hours · 33% of the day" under the wheels.
+
+## 2026-10-13 · Edit block: BV5b summary card and bigger wheels
+Geoff chose BV5b. The block editor opens with a summary card: a small ring of the 24 hours with
+the block's hours and share of the day in the middle, the times large ("23:00 to 07:00") and
+the days ("Every day · through the night"). The coverage bar from earlier today makes way for
+it. The hour wheels are bigger everywhere they are used: taller rows (48), the chosen hour at 34,
+its neighbours at 22.

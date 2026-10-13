@@ -383,13 +383,10 @@
  "Save block": "Blok opslaan",
  "Name": "Naam",
  "Bedtime, Study, Deep work…": "Bedtijd, Studeren, Diep werk…",
- "When": "Wanneer",
  "From": "Van",
  "Until": "Tot",
  "Pick an end time": "Kies een eindtijd",
  "Delete this block": "Verwijder dit blok",
- "{n} hour, through the night": "{n} uur, door de nacht heen",
- "{n} hours, through the night": "{n} uur, door de nacht heen",
  "{n} hour": "{n} uur",
  "{n} hours": "{n} uur",
  "Save": "Opslaan",
@@ -1738,6 +1735,9 @@
  "After 11pm": "Na 23:00",
  "{pct}% of 24": "{pct}% van 24",
  "Blocks cover {time} of 24 hours today, {pct} percent. {blocks}": "Blokken dekken vandaag {time} van de 24 uur, {pct} procent. {blocks}",
- "This block covers {n} hours, {pct} percent of the day.": "Dit blok dekt {n} uur, {pct} procent van de dag.",
- "{pct}% of the day": "{pct}% van de dag"
+ "{from} to {to}, {days}. This block covers {n} hours, {pct} percent of the day.": "{from} tot {to}, {days}. Dit blok dekt {n} uur, {pct} procent van de dag.",
+ "The shield is up": "Het schild is op",
+ "to": "tot",
+ "{days} · through the night": "{days} · door de nacht",
+ "Change the times": "Tijden aanpassen"
 }

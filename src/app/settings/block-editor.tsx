@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
+import { DayRing, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
   saveDeepPauseSchedule,
 } from '@/db/repositories';
 import {
+  daysLabel,
   SCHEDULE_TEMPLATES,
   scheduleProblem,
   windowHours,
@@ -28,6 +29,8 @@ import { weekdayLetter, weekdayName } from '@/lib/format';
 
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
 const DAYS = [1, 2, 3, 4, 5, 6, 0];
+
+const clock = (h: number) => `${String(h).padStart(2, '0')}:00`;
 
 /** The window as parts of one day bar (0–24); a night window is two parts. */
 function dayParts(from: number, to: number): { from: number; to: number }[] {
@@ -131,6 +134,7 @@ export default function BlockEditor() {
   }
 
   const hours = windowHours(draft.fromHour, draft.toHour);
+  const coverPct = Math.round((hours / 24) * 100);
 
   return (
     <SettingsScreen help="blockEditor"
@@ -140,6 +144,46 @@ export default function BlockEditor() {
       saveLabel={problem ?? tr('Save block')}
       onSave={() => void save()}
     >
+      {/* BV5b (Geoff, 2026-10-13): the block at a glance, with how much of the day it covers. */}
+      <View
+        accessible
+        accessibilityLabel={
+          draft.fromHour === draft.toHour
+            ? tr('Pick an end time')
+            : tr('{from} to {to}, {days}. This block covers {n} hours, {pct} percent of the day.', {
+                from: clock(draft.fromHour),
+                to: clock(draft.toHour),
+                days: daysLabel(draft.days),
+                n: hours,
+                pct: coverPct,
+              })
+        }
+        style={[styles.hero, { borderColor: c.violetBorder, backgroundColor: c.violetTint }]}
+      >
+        <DayRing
+          compact
+          size={112}
+          nowHour={0}
+          segments={dayParts(draft.fromHour, draft.toHour).map((p) => ({ ...p, color: c.accent }))}
+          centerTop={draft.fromHour === draft.toHour ? '–' : trCount(hours, '{n} h', '{n} h')}
+          centerBottom={draft.fromHour === draft.toHour ? '' : `${coverPct}%`}
+          label=""
+        />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[t.label, { color: c.textSecondary }]}>{tr('The shield is up')}</Text>
+          <Text style={[t.title, { fontSize: 28, lineHeight: 34, color: c.textPrimary }]}>
+            {clock(draft.fromHour)}
+            <Text style={[t.body, { fontSize: 17, color: c.textSecondary }]}>{` ${tr('to')} `}</Text>
+            {clock(draft.toHour)}
+          </Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            {draft.fromHour > draft.toHour
+              ? tr('{days} · through the night', { days: daysLabel(draft.days) })
+              : daysLabel(draft.days)}
+          </Text>
+        </View>
+      </View>
+
       <GlassCard style={styles.card}>
         <Text nativeID="block-name" style={[t.label, { color: c.textSecondary }]}>{tr('Name')}</Text>
         <TextInput
@@ -154,34 +198,11 @@ export default function BlockEditor() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('Change the times')}</Text>
         <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
-        <View
-          accessible
-          accessibilityLabel={tr('This block covers {n} hours, {pct} percent of the day.', { n: draft.fromHour === draft.toHour ? 0 : hours, pct: draft.fromHour === draft.toHour ? 0 : Math.round((hours / 24) * 100) })}
-          style={{ gap: 4 }}
-        >
-          <View style={[styles.dayBar, { backgroundColor: 'rgba(255,255,255,0.07)' }]}>
-            {dayParts(draft.fromHour, draft.toHour).map((part, i) => (
-              <View
-                key={i}
-                style={[styles.dayPart, { left: `${(part.from / 24) * 100}%`, width: `${((part.to - part.from) / 24) * 100}%`, backgroundColor: c.accent }]}
-              />
-            ))}
-          </View>
-          <View style={styles.dayTicks} importantForAccessibility="no-hide-descendants">
-            {['00', '06', '12', '18', '24'].map((h) => (
-              <Text key={h} style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{h}</Text>
-            ))}
-          </View>
-        </View>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {draft.fromHour === draft.toHour
-            ? tr('Pick an end time')
-            : draft.fromHour > draft.toHour
-              ? `${trCount(hours, '{n} hour, through the night', '{n} hours, through the night')} · ${tr('{pct}% of the day', { pct: Math.round((hours / 24) * 100) })}`
-              : `${trCount(hours, '{n} hour', '{n} hours')} · ${tr('{pct}% of the day', { pct: Math.round((hours / 24) * 100) })}`}
-        </Text>
+        {draft.fromHour === draft.toHour ? (
+          <Text style={[t.caption, { color: c.amber }]}>{tr('Pick an end time')}</Text>
+        ) : null}
         <View accessibilityRole="none" style={styles.days}>
           {DAYS.map((d) => {
             const on = draft.days.includes(d);
@@ -256,9 +277,7 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   days: { flexDirection: 'row', justifyContent: 'space-between' },
-  dayBar: { height: 14, borderRadius: 7, overflow: 'hidden' },
-  dayPart: { position: 'absolute', top: 0, bottom: 0 },
-  dayTicks: { flexDirection: 'row', justifyContent: 'space-between' },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: space.base, padding: space.base, borderRadius: 28, borderWidth: 1 },
   day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },
 });
