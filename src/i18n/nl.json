@@ -1733,11 +1733,12 @@
  "A darker pause after 23:00": "Een donkerdere pauze na 23:00",
  "Every night 23:00 – 07:00": "Elke nacht 23:00 – 07:00",
  "After 11pm": "Na 23:00",
- "{pct}% of 24": "{pct}% van 24",
  "Blocks cover {time} of 24 hours today, {pct} percent. {blocks}": "Blokken dekken vandaag {time} van de 24 uur, {pct} procent. {blocks}",
  "{from} to {to}, {days}. This block covers {n} hours, {pct} percent of the day.": "{from} tot {to}, {days}. Dit blok dekt {n} uur, {pct} procent van de dag.",
  "The shield is up": "Het schild is op",
  "to": "tot",
  "{days} · through the night": "{days} · door de nacht",
- "Change the times": "Tijden aanpassen"
+ "Change the times": "Tijden aanpassen",
+ "{pct}% of your day": "{pct}% van je dag",
+ "In colour: your apps are closed. The white dot is now.": "In kleur: je apps zijn dicht. De witte stip is nu."
 }

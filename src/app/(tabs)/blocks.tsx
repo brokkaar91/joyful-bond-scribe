@@ -169,7 +169,8 @@ export default function Blocks() {
                   segments={segments.map((s) => ({ from: s.from, to: s.to, color: ringColor(s.id) }))}
                   nowHour={nowHour}
                   centerTop={formatMinutes(Math.round(covered * 60))}
-                  centerBottom={tr('{pct}% of 24', { pct: coveredPct })}
+                  size={200}
+                  centerBottom={tr('{pct}% of your day', { pct: coveredPct })}
                   label={
                     segments.length === 0
                       ? tr('Nothing is blocked today')
@@ -187,9 +188,10 @@ export default function Blocks() {
                     <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Nothing is blocked today')}</Text>
                   ) : (
                     legend.map((s) => (
-                      <View key={s.id} style={styles.legendRow}>
+                      <View key={s.id} style={[styles.legendRow, { borderTopColor: c.hairline }]}>
                         <View style={[styles.legendDot, { backgroundColor: ringColor(s.id) }]} />
-                        <Text numberOfLines={1} style={[t.body, { flex: 1, fontSize: 14, color: c.textPrimary }]}>{s.label}</Text>
+                        <Text numberOfLines={1} style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{s.label}</Text>
+                        <Text style={[t.caption, { color: c.textSecondary }]}>{`${hh(s.fromHour)} – ${hh(s.toHour)}`}</Text>
                         <Text style={[t.body, { fontSize: 14, fontWeight: '700', color: c.textPrimary }]}>
                           {formatMinutes(Math.round(hoursOf(s.id) * 60))}
                         </Text>
@@ -198,6 +200,11 @@ export default function Blocks() {
                   )}
                 </View>
               </View>
+              {legend.length > 0 ? (
+                <Text style={[t.caption, { color: c.textMuted }]}>
+                  {tr('In colour: your apps are closed. The white dot is now.')}
+                </Text>
+              ) : null}
             </GlassCard>
 
             {schedules.map((s) => {
@@ -547,9 +554,9 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.base },
   card: { gap: space.md, borderRadius: 22 },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  ringRow: { flexDirection: 'row', alignItems: 'center', gap: space.base },
-  legend: { flex: 1, gap: space.sm },
-  legendRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  ringRow: { alignItems: 'center', gap: space.md },
+  legend: { alignSelf: 'stretch' },
+  legendRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 44, borderTopWidth: StyleSheet.hairlineWidth },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   iconTile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
