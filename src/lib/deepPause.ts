@@ -177,6 +177,24 @@ export function daySegments(
   return out;
 }
 
+/**
+ * Hours of the day that at least one segment covers, overlaps counted once
+ * (the ring on the Blocks tab: "13 of 24 hours").
+ */
+export function coveredHours(segments: { from: number; to: number }[]): number {
+  const sorted = [...segments].filter((s) => s.to > s.from).sort((a, b) => a.from - b.from);
+  let total = 0;
+  let end = 0;
+  for (const s of sorted) {
+    const from = Math.max(s.from, end);
+    if (s.to > from) {
+      total += s.to - from;
+      end = s.to;
+    }
+  }
+  return Math.min(24, total);
+}
+
 export type TemplateKey = 'school' | 'focus' | 'study' | 'sleep' | 'morning' | 'dinner' | 'sunday';
 
 export type BlockTemplate = Pick<DeepPauseSchedule, 'label' | 'days' | 'fromHour' | 'toHour'> & {

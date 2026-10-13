@@ -3,6 +3,7 @@ import {
   daysLabel,
   SCHEDULE_TEMPLATES,
   TEMPLATE_ORDER,
+  coveredHours,
   daySegments,
   scheduleProblem,
   windowHours,
@@ -178,6 +179,18 @@ describe('daySegments', () => {
 
   it('leaves out schedules that are off', () => {
     expect(daySegments([{ ...bedtime, enabled: false }], new Date(2026, 8, 22))).toEqual([]);
+  });
+});
+
+describe('coveredHours', () => {
+  it('adds up what is covered and counts an overlap once', () => {
+    expect(coveredHours([])).toBe(0);
+    expect(coveredHours([{ from: 0, to: 7 }, { from: 9, to: 12 }, { from: 23, to: 24 }])).toBe(11);
+    expect(coveredHours([{ from: 9, to: 12 }, { from: 10, to: 14 }, { from: 11, to: 12 }])).toBe(5);
+  });
+
+  it('never goes past a whole day', () => {
+    expect(coveredHours([{ from: 0, to: 24 }, { from: 0, to: 24 }])).toBe(24);
   });
 });
 

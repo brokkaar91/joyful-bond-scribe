@@ -963,3 +963,10 @@ Geoff (screenshot of "Shield up for 1h"): the colour of the big button stopped s
 label looked off-centre. An `<Svg width="100%">` on Android can keep the width of its first
 layout. `GradientFill` measures the view and draws the gradient at that size; the primary
 button, the tab pill and the onboarding progress bar use it.
+
+## 2026-10-13 · How much of the day a block covers (CV3 ring + bar in the editor)
+Geoff: Blocks lacked how much of the day is covered. The "Today at a glance" bar is now a ring
+of the 24 hours (design CV3): an arc per running block, a hand for now, "13 h · 54% of 24" in the
+middle and each block's hours beside it. Only blocks that run count (on the free plan the others
+rest), and overlaps count once (`coveredHours`). The block editor also shows a bar with the
+window and "8 hours · 33% of the day" under the wheels.

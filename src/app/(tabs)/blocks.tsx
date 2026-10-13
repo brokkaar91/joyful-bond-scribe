@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AccessibilityNotice,
   AppIcon,
+  DayRing,
   GlassCard,
   Icon,
   ScreenBackground,
@@ -21,6 +22,7 @@ import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
 import { appName } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
+  coveredHours,
   daySegments,
   daysLabel,
   describeWindow,
@@ -30,7 +32,7 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
-import { formatClock, weekdayLetter } from '@/lib/format';
+import { formatClock, formatMinutes, weekdayLetter } from '@/lib/format';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { activeSchedules, canAddSchedule } from '@/lib/premium';
@@ -47,8 +49,10 @@ type Tab = 'schedules' | 'apps' | 'websites';
 const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
 
 
-/** Colours for the day bar, one per schedule in turn. */
+/** Colours for the schedule tiles, one per schedule in turn. */
 const SEGMENT_COLORS = ['rgba(52,211,153,0.55)', 'rgba(125,211,252,0.5)', 'rgba(168,85,247,0.5)'];
+/** The same colours, solid, for the arcs of the day ring. */
+const RING_COLORS = ['#34D399', '#7DD3FC', '#A855F7'];
 
 const surfaceName = (key: string): string =>
   ({
@@ -102,8 +106,15 @@ export default function Blocks() {
   }
 
   const colorFor = (id: string) => SEGMENT_COLORS[schedules.findIndex((s) => s.id === id) % SEGMENT_COLORS.length]!;
-  const segments = daySegments(schedules, now);
-  const nowPct = ((now.getHours() * 60 + now.getMinutes()) / (24 * 60)) * 100;
+  // Only blocks that really run count: on the free plan the others rest.
+  const running = activeSchedules(schedules, entitled);
+  const segments = daySegments(running, now);
+  const nowHour = now.getHours() + now.getMinutes() / 60;
+  const covered = coveredHours(segments);
+  const coveredPct = Math.round((covered / 24) * 100);
+  const ringColor = (id: string) => RING_COLORS[Math.max(0, schedules.findIndex((s) => s.id === id)) % RING_COLORS.length]!;
+  const hoursOf = (id: string) => segments.filter((s) => s.id === id).reduce((sum, s) => sum + (s.to - s.from), 0);
+  const legend = running.filter((s) => hoursOf(s.id) > 0);
 
   const chosen = usage.apps.filter((a) => a.selected);
   const inSchedule = new Set(schedules.filter((s) => s.enabled).flatMap((s) => s.packages));
@@ -153,40 +164,39 @@ export default function Blocks() {
                 <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{tr('Today at a glance')}</Text>
                 <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>{tr('now {now}', { now: formatClock(now) })}</Text>
               </View>
-              <View
-                accessible
-                accessibilityLabel={
-                  segments.length === 0
-                    ? tr('Nothing is blocked today')
-                    : tr('Blocked today: {blocks}', {
-                        blocks: segments
-                          .map((s) =>
-                            tr('{label}, {from} to {to}', {
-                              label: schedules.find((x) => x.id === s.id)?.label,
-                              from: hh(s.from),
-                              to: hh(s.to),
-                            }),
-                          )
-                          .join('; '),
-                      })
-                }
-                style={[styles.bar, { backgroundColor: 'rgba(255,255,255,0.06)' }]}
-              >
-                {segments.map((s, i) => (
-                  <View
-                    key={`${s.id}-${i}`}
-                    style={[
-                      styles.segment,
-                      { left: `${(s.from / 24) * 100}%`, width: `${((s.to - s.from) / 24) * 100}%`, backgroundColor: colorFor(s.id) },
-                    ]}
-                  />
-                ))}
-                <View style={[styles.now, { left: `${nowPct}%`, backgroundColor: c.textPrimary }]} />
-              </View>
-              <View style={styles.hours} importantForAccessibility="no-hide-descendants">
-                {['00', '06', '12', '18'].map((h) => (
-                  <Text key={h} style={[t.caption, { flex: 1, fontSize: 11, color: c.textSecondary }]}>{h}</Text>
-                ))}
+              <View style={styles.ringRow}>
+                <DayRing
+                  segments={segments.map((s) => ({ from: s.from, to: s.to, color: ringColor(s.id) }))}
+                  nowHour={nowHour}
+                  centerTop={formatMinutes(Math.round(covered * 60))}
+                  centerBottom={tr('{pct}% of 24', { pct: coveredPct })}
+                  label={
+                    segments.length === 0
+                      ? tr('Nothing is blocked today')
+                      : tr('Blocks cover {time} of 24 hours today, {pct} percent. {blocks}', {
+                          time: formatMinutes(Math.round(covered * 60)),
+                          pct: coveredPct,
+                          blocks: legend
+                            .map((s) => tr('{label}, {from} to {to}', { label: s.label, from: hh(s.fromHour), to: hh(s.toHour) }))
+                            .join('; '),
+                        })
+                  }
+                />
+                <View style={styles.legend}>
+                  {legend.length === 0 ? (
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Nothing is blocked today')}</Text>
+                  ) : (
+                    legend.map((s) => (
+                      <View key={s.id} style={styles.legendRow}>
+                        <View style={[styles.legendDot, { backgroundColor: ringColor(s.id) }]} />
+                        <Text numberOfLines={1} style={[t.body, { flex: 1, fontSize: 14, color: c.textPrimary }]}>{s.label}</Text>
+                        <Text style={[t.body, { fontSize: 14, fontWeight: '700', color: c.textPrimary }]}>
+                          {formatMinutes(Math.round(hoursOf(s.id) * 60))}
+                        </Text>
+                      </View>
+                    ))
+                  )}
+                </View>
               </View>
             </GlassCard>
 
@@ -537,10 +547,10 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.base },
   card: { gap: space.md, borderRadius: 22 },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  bar: { height: 34, borderRadius: 10, overflow: 'hidden' },
-  segment: { position: 'absolute', top: 0, bottom: 0 },
-  now: { position: 'absolute', top: 0, bottom: 0, width: 2, borderRadius: 1 },
-  hours: { flexDirection: 'row' },
+  ringRow: { flexDirection: 'row', alignItems: 'center', gap: space.base },
+  legend: { flex: 1, gap: space.sm },
+  legendRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  legendDot: { width: 10, height: 10, borderRadius: 5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   iconTile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   dayRow: { flexDirection: 'row', gap: 6 },

@@ -29,6 +29,12 @@ import { weekdayLetter, weekdayName } from '@/lib/format';
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
 const DAYS = [1, 2, 3, 4, 5, 6, 0];
 
+/** The window as parts of one day bar (0–24); a night window is two parts. */
+function dayParts(from: number, to: number): { from: number; to: number }[] {
+  if (from === to) return [];
+  return from < to ? [{ from, to }] : [{ from: 0, to }, { from, to: 24 }].filter((p) => p.to > p.from);
+}
+
 /**
  * Create or edit a block (v2): when it runs, on which days, and which apps it
  * covers. Stored as a Deep Pause schedule, which the pause decision already
@@ -150,12 +156,31 @@ export default function BlockEditor() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
         <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
+        <View
+          accessible
+          accessibilityLabel={tr('This block covers {n} hours, {pct} percent of the day.', { n: draft.fromHour === draft.toHour ? 0 : hours, pct: draft.fromHour === draft.toHour ? 0 : Math.round((hours / 24) * 100) })}
+          style={{ gap: 4 }}
+        >
+          <View style={[styles.dayBar, { backgroundColor: 'rgba(255,255,255,0.07)' }]}>
+            {dayParts(draft.fromHour, draft.toHour).map((part, i) => (
+              <View
+                key={i}
+                style={[styles.dayPart, { left: `${(part.from / 24) * 100}%`, width: `${((part.to - part.from) / 24) * 100}%`, backgroundColor: c.accent }]}
+              />
+            ))}
+          </View>
+          <View style={styles.dayTicks} importantForAccessibility="no-hide-descendants">
+            {['00', '06', '12', '18', '24'].map((h) => (
+              <Text key={h} style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{h}</Text>
+            ))}
+          </View>
+        </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
             : draft.fromHour > draft.toHour
-              ? trCount(hours, '{n} hour, through the night', '{n} hours, through the night')
-              : trCount(hours, '{n} hour', '{n} hours')}
+              ? `${trCount(hours, '{n} hour, through the night', '{n} hours, through the night')} · ${tr('{pct}% of the day', { pct: Math.round((hours / 24) * 100) })}`
+              : `${trCount(hours, '{n} hour', '{n} hours')} · ${tr('{pct}% of the day', { pct: Math.round((hours / 24) * 100) })}`}
         </Text>
         <View accessibilityRole="none" style={styles.days}>
           {DAYS.map((d) => {
@@ -231,6 +256,9 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   days: { flexDirection: 'row', justifyContent: 'space-between' },
+  dayBar: { height: 14, borderRadius: 7, overflow: 'hidden' },
+  dayPart: { position: 'absolute', top: 0, bottom: 0 },
+  dayTicks: { flexDirection: 'row', justifyContent: 'space-between' },
   day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },
 });
