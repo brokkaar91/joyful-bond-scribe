@@ -374,6 +374,8 @@ productie mag aanvragen.
 5. Na 14 dagen: **Dashboard → Apply for production**. Google stelt een paar vragen over
    de test (hoe je testers vond, wat je verbeterde). Antwoord eerlijk en concreet.
 
+Wat testers moeten doen en wat jij terugvraagt, staat in **`docs/TESTER-GUIDE.md`**: stuur Deel A mee in plaats van alleen de link.
+
 Tip: de Premium-producten test je met **License testing** (Settings → License testing): voeg
 de Google-accounts van testers toe, dan betalen ze niets bij een testaankoop.
 
