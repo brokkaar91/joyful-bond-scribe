@@ -5,7 +5,7 @@ Dit is de gedeelde kennis voor álle agents in dit project. Lees dit altijd eers
 ## Het product
 - **ScreenLimit** is een Android-app die mensen helpt minder te scrollen. Het werkt in twee standen: een pauze vóór een gekozen app opent (een moment van bewustzijn), en echte blokkades als je een muur nodig hebt. In marketing mag je de harde lockout met Strict mode gewoon noemen.
 - Breder thema: bewustzijn rond schermtijd én rond te veel leunen op AI ("Can you do this without AI?"). Tegen het afkalven van eigen denkvermogen.
-- Doelgroep: **13 jaar en ouder** (Geoff, 2026-10-13). Richt je nooit op kinderen onder 13. Let op: aanmelden voor de waitlist (e-mail) mag pas vanaf **16**. Richt de call-to-action in content voor tieners van 13–15 daarom op hun ouders, niet op de tiener zelf.
+- Doelgroep: **alle leeftijden** (Geoff, 2026-10-13). Schermtijd is een breed probleem. Noem geen leeftijdsgrenzen in content.
 - Website: https://getscreenlimit.com (nu een waitlist, later de download).
 - Status: **pre-launch**. Belangrijkste doel nu: waitlist-aanmeldingen.
 - **Features (bevestigd door Geoff, 2026-10-12).** Gebruik deze namen zoals de app ze noemt:

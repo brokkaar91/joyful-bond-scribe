@@ -120,9 +120,9 @@ First, a small relief: reaching for the phone when you're awake at night is a ve
 
 If you work night shifts or have caring duties and your phone has to stay on, don't switch everything off. Use Do Not Disturb so that only the people who truly matter can reach you.
 
-## For parents: phones in the bedroom (ages 13 to 15)
+## For parents: phones in the bedroom
 
-We couldn't find an official recommendation for this age group that we can verify, so this section is practical advice, not a rule from a health body.
+We couldn't find an official recommendation for teens that we can verify, so this section is practical advice, not a rule from a health body.
 
 What tends to work better than a punishment is a family agreement:
 
@@ -159,4 +159,4 @@ Choose a charging spot in another room, like a hallway or kitchen, and buy a bas
 
 You don't need a perfect routine. Pick one thing for tonight: a stop time, a new spot for your phone, or a book on your pillow. If you slip, you just try again tomorrow.
 
-If you'd like extra support when your willpower runs out, ScreenLimit is coming soon to Android. [Join the waitlist at getscreenlimit.com](https://getscreenlimit.com) and we'll let you know. The waitlist sign-up is for people aged 16 and older. If you're a parent of a 13- to 15-year-old, you can join the waitlist yourself and decide together with your teen.
+If you'd like extra support when your willpower runs out, ScreenLimit is coming soon to Android. [Join the waitlist at getscreenlimit.com](https://getscreenlimit.com) and we'll let you know.
