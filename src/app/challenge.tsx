@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Share, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
 import {
   GlassButton,
@@ -45,6 +45,7 @@ function formatDay(ms: number): string {
  */
 export default function ChallengeScreen() {
   const { c, t } = useTheme();
+  const { first } = useLocalSearchParams<{ first?: string }>();
   const challenge = usePremium((s) => s.challenge);
   const entitled = usePremium((s) => s.entitled);
   const entitlement = usePremium((s) => s.entitlement);
@@ -101,6 +102,9 @@ export default function ChallengeScreen() {
   return (
     <SettingsScreen help="challenge"
       backLabel={tr('Back')}
+      // Arriving from the end of setup, there is nothing to go back to: a way on.
+      saveLabel={first === '1' ? tr('Go to Today') : undefined}
+      onSave={first === '1' ? () => router.replace('/(tabs)/today') : undefined}
       title={over ? tr('Your week is done') : tr('Day {day} of {total}', { day, total: CHALLENGE_DAYS })}
       subtitle={
         over

@@ -110,7 +110,7 @@ export default function Paywall() {
     if (PREMIUM_PREVIEW) {
       // Test builds: the whole week can be tried without a purchase.
       await startMyChallenge({ trialEndsAt: Date.now() + 7 * DAY_MS, yearlyPrice: yearly.price });
-      router.replace('/challenge');
+      router.replace({ pathname: '/challenge', params: { first: '1' } });
       return;
     }
     if (!live) {
@@ -131,7 +131,7 @@ export default function Paywall() {
     if (e.kind === 'trial' || !runningNow) {
       await startMyChallenge({ trialEndsAt: e.kind === 'trial' ? e.expiresAt : null, yearlyPrice: yearly.price });
     }
-    router.replace('/challenge');
+    router.replace({ pathname: '/challenge', params: { first: '1' } });
   }
 
   async function onRestore() {
