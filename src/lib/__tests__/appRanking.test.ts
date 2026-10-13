@@ -13,7 +13,7 @@ const phone = [
   app('facebook', 13, true, true),
   app('gmail', 4, false),
   app('instagram', 175, true, true),
-  app('linkedin', 0),
+  app('linkedin', 0, false),
   app('meet', 0, false),
   app('youtube', 48, true, true),
   app('whatsapp', 90, false),
@@ -46,7 +46,7 @@ describe('splitTop', () => {
   it('puts the five apps that pull most on top, by time', () => {
     const { top, rest } = splitTop(phone, preselect(phone));
     expect(top.map((a) => a.packageName)).toEqual(['instagram', 'youtube', 'tiktok', 'facebook', 'reddit']);
-    expect(rest.map((a) => a.packageName)).toEqual(['pinterest', 'linkedin', 'whatsapp', 'gmail', 'meet']);
+    expect(rest.map((a) => a.packageName)).toEqual(['pinterest', 'whatsapp', 'gmail', 'linkedin', 'meet']);
   });
 
   it('keeps an app switched on further down on top', () => {
@@ -58,7 +58,7 @@ describe('splitTop', () => {
 describe('byRelevance', () => {
   it('puts apps that pull before chat and mail, however much those are used', () => {
     expect(byRelevance(phone).map((a) => a.packageName)).toEqual([
-      'instagram', 'youtube', 'tiktok', 'facebook', 'reddit', 'pinterest', 'linkedin', 'whatsapp', 'gmail', 'meet',
+      'instagram', 'youtube', 'tiktok', 'facebook', 'reddit', 'pinterest', 'whatsapp', 'gmail', 'linkedin', 'meet',
     ]);
   });
 });

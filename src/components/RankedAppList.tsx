@@ -20,10 +20,19 @@ export default function RankedAppList({
   apps,
   selected,
   onToggle,
+  measured = true,
+  trailing,
+  note = true,
 }: {
   apps: RankedApp[];
   selected: ReadonlySet<string>;
   onToggle: (packageName: string) => void;
+  /** False without usage access: no "hardly used" under every app. */
+  measured?: boolean;
+  /** Something to show instead of the switch for one app (a "Resting" chip). */
+  trailing?: (app: RankedApp) => React.ReactNode;
+  /** The line about chat and e-mail under the list. */
+  note?: boolean;
 }) {
   const { c, t } = useTheme();
   const [open, setOpen] = useState(false);
@@ -74,16 +83,16 @@ export default function RankedAppList({
       <GlassCard padded={false} style={styles.card}>
         {found ? (
           found.length > 0 ? (
-            found.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />)
+            found.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} measured={measured} trailing={trailing} onToggle={onToggle} />)
           ) : (
             <Text style={[t.body, styles.empty, { color: c.textSecondary }]}>{tr('No app with that name on this phone.')}</Text>
           )
         ) : (
           <>
             {top.map((app, i) => (
-              <Row key={app.packageName} app={app} rank={i + 1} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />
+              <Row key={app.packageName} app={app} rank={i + 1} on={selected.has(app.packageName)} most={most} measured={measured} trailing={trailing} onToggle={onToggle} />
             ))}
-            {open ? rest.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} onToggle={onToggle} />) : null}
+            {open ? rest.map((app) => <Row key={app.packageName} app={app} rank={null} on={selected.has(app.packageName)} most={most} measured={measured} trailing={trailing} onToggle={onToggle} />) : null}
             {rest.length > 0 ? (
               <Pressable
                 accessibilityRole="button"
@@ -103,9 +112,11 @@ export default function RankedAppList({
         )}
       </GlassCard>
 
-      <Text style={[t.caption, { color: c.textSecondary }]}>
-        {tr('Chat, e-mail and calls are never switched on for you.')}
-      </Text>
+      {note ? (
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          {tr('Chat, e-mail and calls are never switched on for you.')}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -115,12 +126,16 @@ function Row({
   rank,
   on,
   most,
+  measured,
+  trailing,
   onToggle,
 }: {
   app: RankedApp;
   rank: number | null;
   on: boolean;
   most: number;
+  measured: boolean;
+  trailing?: (app: RankedApp) => React.ReactNode;
   onToggle: (packageName: string) => void;
 }) {
   const { c, t } = useTheme();
@@ -137,16 +152,20 @@ function Row({
       <AppIcon packageName={app.packageName} label={app.label} size={40} />
       <View style={{ flex: 1, gap: 5 }}>
         <Text numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]}>{app.label}</Text>
+        {measured ? (
         <View style={styles.usage}>
           {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: c.violet, opacity: on ? 1 : 0.6 }]} /> : null}
           <Text numberOfLines={1} style={[t.caption, { flexShrink: 0, color: c.textSecondary }]}>
             {m > 0 ? formatMinutes(m) : tr('hardly used')}
           </Text>
         </View>
+        ) : null}
       </View>
-      <View pointerEvents="none">
-        <Toggle value={on} onChange={() => undefined} label={app.label} />
-      </View>
+      {trailing?.(app) ?? (
+        <View pointerEvents="none">
+          <Toggle value={on} onChange={() => undefined} label={app.label} />
+        </View>
+      )}
     </Pressable>
   );
 }

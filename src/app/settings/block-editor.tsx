@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
@@ -15,12 +15,9 @@ import {
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
-import type { RankedApp } from '@/lib/appRanking';
-import { perPackageDaily } from '@/lib/usage';
-import { SCROLL_PACKAGES } from '@/data/apps';
-import * as systemUsage from '@/services/usage';
+import { groupFor } from '@/lib/appGroups';
 import { useAppIcons, usePhoneApps } from '@/store/icons';
+import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -96,25 +93,8 @@ export default function BlockEditor() {
     setDraft((d) => ({ ...d, packages: [...new Set([...d.packages, ...inGroups])] }));
   }, [template, existing, phoneApps, categories]);
 
-  // The apps by relevance, as in setup (Geoff, 2026-10-13): the ones that pull
-  // on top by their daily average, chat and mail folded away below.
-  const [average, setAverage] = useState<Record<string, number> | null>(null);
-  useEffect(() => {
-    void systemUsage
-      .completeDays(7)
-      .then((days) => setAverage(perPackageDaily(days)))
-      .catch(() => setAverage({}));
-  }, []);
-  const ranked = useMemo<RankedApp[]>(() => {
-    const minutes = average && Object.keys(average).length > 0 ? average : usage.today.perPackage;
-    return phoneApps.map((app) => ({
-      packageName: app.packageName,
-      label: app.label,
-      dailyMinutes: minutes[app.packageName] ?? 0,
-      known: app.packageName in SCROLL_PACKAGES,
-      pulls: PULL_GROUPS.includes(groupFor(app.packageName, categories[app.packageName])),
-    }));
-  }, [phoneApps, average, usage.today.perPackage, categories]);
+  // The apps by relevance, as in setup (Geoff, 2026-10-13).
+  const ranked = useRankedApps(phoneApps);
 
   const problem = scheduleProblem(draft);
   const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));

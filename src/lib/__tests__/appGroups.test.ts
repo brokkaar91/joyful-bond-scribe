@@ -1,4 +1,4 @@
-import { groupApps, groupFor } from '../appGroups';
+import { groupApps, groupFor, toRanked } from '../appGroups';
 
 describe('groupFor', () => {
   it('uses our own lists for well-known apps', () => {
@@ -42,5 +42,26 @@ describe('groupApps', () => {
     const groups = groupApps(apps, { query: 'insta' });
     expect(groups).toHaveLength(1);
     expect(groups[0]!.apps[0]!.label).toBe('Instagram');
+  });
+});
+
+describe('LinkedIn and toRanked', () => {
+  it('keeps LinkedIn with the other apps, even when Android calls it social', () => {
+    expect(groupFor('com.linkedin.android', 4)).toBe('productivity');
+  });
+
+  it('marks what pulls, what is known and how long each is used', () => {
+    const [insta, mail, linkedin] = toRanked(
+      [
+        { packageName: 'com.instagram.android', label: 'Instagram' },
+        { packageName: 'com.google.android.gm', label: 'Gmail' },
+        { packageName: 'com.linkedin.android', label: 'LinkedIn' },
+      ],
+      { 'com.instagram.android': 120, 'com.google.android.gm': 40 },
+      { 'com.google.android.gm': 4 },
+    );
+    expect(insta).toMatchObject({ pulls: true, known: true, dailyMinutes: 120 });
+    expect(mail).toMatchObject({ pulls: false, known: false, dailyMinutes: 40 });
+    expect(linkedin).toMatchObject({ pulls: false, dailyMinutes: 0 });
   });
 });

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppPicker, Chip, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
-import type { PickerApp } from '@/lib/appGroups';
+import { Chip, RankedAppList, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
+import { toRanked, type PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
 import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
@@ -14,6 +14,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
+import { useAppIcons } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -50,14 +51,18 @@ export default function AppsSettings() {
   }, []);
   // Every app: the ones ScreenLimit already knows (chosen or not) and every
   // other app on the phone, in one grouped list.
-  const known = new Set(usage.apps.map((a) => a.package));
-  const all: PickerApp[] = [
-    ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
-    ...installed
-      .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
-      .map((a) => ({ packageName: a.packageName, label: a.label })),
-  ];
+  const all = useMemo<PickerApp[]>(() => {
+    const known = new Set(usage.apps.map((a) => a.package));
+    return [
+      ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
+      ...installed
+        .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
+        .map((a) => ({ packageName: a.packageName, label: a.label })),
+    ];
+  }, [usage.apps, installed]);
   const selected = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+  const categories = useAppIcons((s) => s.categories);
+  const ranked = useMemo(() => toRanked(all, needsUsage ? {} : average, categories), [all, needsUsage, average, categories]);
 
   /** Switch one app on or off; an app ScreenLimit did not know yet is added, switched on. */
   async function setApp(app: PickerApp, on: boolean) {
@@ -76,14 +81,6 @@ export default function AppsSettings() {
     // Free: three apps with a pause; Think first for AI apps is never limited.
     if (on && categoryFor(app.packageName) !== 'ai' && left === 0 && !requirePremium('apps')) return;
     void setApp(app, on);
-  }
-
-  function toggleGroup(apps: PickerApp[], on: boolean) {
-    const adding = apps.filter((a) => !selected.has(a.packageName) && categoryFor(a.packageName) !== 'ai');
-    if (on && adding.length > left && !requirePremium('apps')) return;
-    void (async () => {
-      for (const app of apps) await setApp(app, on);
-    })();
   }
 
   return (
@@ -129,13 +126,15 @@ export default function AppsSettings() {
         </Text>
       ) : null}
 
-      <AppPicker
-        apps={all}
+      <RankedAppList
+        apps={ranked}
         selected={selected}
-        onToggle={toggle}
-        onToggleGroup={toggleGroup}
-        minutes={needsUsage ? {} : average}
-        {...(needsUsage ? {} : { minutesSuffix: tr('a day') })}
+        measured={!needsUsage}
+        note={false}
+        onToggle={(pkg) => {
+          const app = all.find((a) => a.packageName === pkg);
+          if (app) toggle(app);
+        }}
         trailing={(app) =>
           selected.has(app.packageName) && !paused.has(app.packageName) ? <Chip label={tr('Resting')} tone="warning" /> : null
         }

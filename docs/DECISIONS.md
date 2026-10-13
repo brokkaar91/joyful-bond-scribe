@@ -943,3 +943,10 @@ relevance, the grouped list felt like searching. The block editor now uses the s
 list as setup (AK4): the apps that pull on top by their 7-day average, the rest folded away
 and sorted by relevance (apps that pull, then known scrollers, then time), so a busy Gmail
 or WhatsApp never leads. Search still finds any app.
+
+## 2026-10-13 · One ranked app list everywhere; LinkedIn with the other apps
+Geoff: the same relevance list in every app picker, and LinkedIn belongs with "the other apps".
+Settings → Apps, the block editor and Strict mode now all use the ranked list from setup
+(RankedAppList): apps that pull on top by their 7-day average, the rest folded away, most
+relevant first. The grouped picker (AppPicker) is gone. LinkedIn moved from the scrollers to
+`WORK_PACKAGES` (group Productivity), so it never leads and is never switched on for you.

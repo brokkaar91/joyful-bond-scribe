@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import {
-  AppPicker,
+  RankedAppList,
   Chip,
   DurationSlider,
   GlassCard,
@@ -35,6 +35,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
+import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
@@ -81,6 +82,7 @@ export default function StrictMode() {
   const chosen = usage.apps.filter((a) => a.selected);
   // A strict rule can cover any app on the phone.
   const phoneApps = usePhoneApps(usage.apps);
+  const ranked = useRankedApps(phoneApps);
 
   const [length, setLength] = useState(120);
   const [tillMorning, setTillMorning] = useState(false);
@@ -243,28 +245,16 @@ export default function StrictMode() {
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
-          <AppPicker
-            apps={phoneApps}
+          <RankedAppList
+            apps={ranked}
             selected={new Set(rule.packages)}
-            onToggle={(app) => {
+            onToggle={(pkg) => {
               setRule({
                 ...rule,
-                packages: rule.packages.includes(app.packageName)
-                  ? rule.packages.filter((p) => p !== app.packageName)
-                  : [...rule.packages, app.packageName],
+                packages: rule.packages.includes(pkg) ? rule.packages.filter((p) => p !== pkg) : [...rule.packages, pkg],
               });
               setSaved(false);
             }}
-            onToggleGroup={(apps, on) => {
-              const keys = new Set(apps.map((a) => a.packageName));
-              setRule({
-                ...rule,
-                packages: on ? [...new Set([...rule.packages, ...keys])] : rule.packages.filter((p) => !keys.has(p)),
-              });
-              setSaved(false);
-            }}
-            minutes={usage.today.perPackage}
-            minutesSuffix={tr('today')}
           />
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}

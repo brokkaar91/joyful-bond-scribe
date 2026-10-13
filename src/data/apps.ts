@@ -22,7 +22,6 @@ export const SCROLL_PACKAGES: Record<string, string> = {
   'com.reddit.frontpage': 'Reddit',
   'com.pinterest': 'Pinterest',
   'tv.twitch.android.app': 'Twitch',
-  'com.linkedin.android': 'LinkedIn',
   'com.bereal.ft': 'BeReal',
   'com.discord': 'Discord',
   'com.tumblr': 'Tumblr',
@@ -79,6 +78,14 @@ export const MESSAGING_PACKAGES: Record<string, string> = {
   'com.microsoft.teams': 'Teams',
   'us.zoom.videomeetings': 'Zoom',
   'com.skype.raider': 'Skype',
+};
+
+/**
+ * Networks that are mostly for work: grouped as "Productivity", so they wait
+ * under "apps you hardly use" (Geoff, 2026-10-13: LinkedIn belongs with the others).
+ */
+export const WORK_PACKAGES: Record<string, string> = {
+  'com.linkedin.android': 'LinkedIn',
 };
 
 /** Web shops and delivery apps: grouped as "Shopping". */
