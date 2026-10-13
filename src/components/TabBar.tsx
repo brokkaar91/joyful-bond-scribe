@@ -2,9 +2,9 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import GradientFill from './GradientFill';
 import Icon, { type IconName } from './Icon';
 
 /** Only these routes are tabs; the others (settings, path) are reached from them. */
@@ -45,15 +45,7 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
           >
             <View style={styles.pill}>
               {focused ? (
-                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-                  <Defs>
-                    <LinearGradient id="tab-on" x1="0" y1="0" x2="1" y2="1">
-                      <Stop offset="0" stopColor={c.gradientFrom} />
-                      <Stop offset="1" stopColor={c.gradientTo} />
-                    </LinearGradient>
-                  </Defs>
-                  <Rect x="0" y="0" width="100%" height="100%" rx={15} fill="url(#tab-on)" />
-                </Svg>
+                <GradientFill id="tab-on" from={c.gradientFrom} to={c.gradientTo} radius={15} />
               ) : null}
               <View>
                 <Icon name={icon} size={22} color={focused ? c.textOnAccent : c.textSecondary} />

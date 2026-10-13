@@ -2,10 +2,10 @@ import React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { MIN_TOUCH, space, useTheme } from "@/theme";
 import { PrimaryButton, TextButton } from "./Buttons";
+import GradientFill from "./GradientFill";
 import Icon from "./Icon";
 import ScreenBackground from "./ScreenBackground";
 import { tr } from '@/i18n';
@@ -90,28 +90,7 @@ export default function OnboardingStep({
               <View
                 style={{ width: `${(step / totalSteps) * 100}%`, height: 6 }}
               >
-                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-                  <Defs>
-                    <LinearGradient
-                      id="onb-progress"
-                      x1="0"
-                      y1="0"
-                      x2="1"
-                      y2="0"
-                    >
-                      <Stop offset="0" stopColor={c.gradientFrom} />
-                      <Stop offset="1" stopColor={c.gradientTo} />
-                    </LinearGradient>
-                  </Defs>
-                  <Rect
-                    x="0"
-                    y="0"
-                    width="100%"
-                    height="6"
-                    rx="3"
-                    fill="url(#onb-progress)"
-                  />
-                </Svg>
+                <GradientFill id="onb-progress" from={c.gradientFrom} to={c.gradientTo} radius={3} horizontal />
               </View>
             </View>
             <Text

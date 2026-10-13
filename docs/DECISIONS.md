@@ -957,3 +957,9 @@ this build (`DETOX_TOGETHER_ENABLED = false`, "detox" in the manual's off list, 
 text and the site's /d/ page only offer the waitlist); that is confirmed, nothing of it
 shows. The manual and the site now describe what the app does: the ranked app list instead of
 categories, and the hour wheels instead of sliding the hours.
+
+## 2026-10-13 · Gradient buttons follow their real width
+Geoff (screenshot of "Shield up for 1h"): the colour of the big button stopped short, so the
+label looked off-centre. An `<Svg width="100%">` on Android can keep the width of its first
+layout. `GradientFill` measures the view and draws the gradient at that size; the primary
+button, the tab pill and the onboarding progress bar use it.
