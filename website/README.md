@@ -201,7 +201,7 @@ gemarkeerd; op de homepage staan ze als gewone tekst:
 
 | Placeholder | Waar | Wat |
 |---|---|---|
-| ~~`[CONTACT EMAIL]`, `[PRIVACY EMAIL]`~~ | contact, privacy, verwijderen | ingevuld: hello@screenlimit.com (`src/config/contact.ts`) |
+| ~~`[CONTACT EMAIL]`, `[PRIVACY EMAIL]`~~ | contact, privacy, verwijderen | ingevuld: hello@getscreenlimit.com (`src/config/contact.ts`) |
 | `[COMPANY NAME]` | privacy, contact | je bedrijfsnaam (eenmanszaak) |
 | `[ADDRESS]` | privacy, contact | vestigingsadres (mag een zakelijk adres zijn) |
 | `[KVK NUMBER]` | privacy, contact | KvK-nummer |

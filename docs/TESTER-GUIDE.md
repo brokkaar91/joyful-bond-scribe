@@ -65,7 +65,7 @@ Je hoeft niet elke dag iets te doen. Slaat een dag over? Geen probleem, pak de v
 
 ### Iets kapot of raar? Zo meld je het
 
-Mail **hello@screenlimit.com** of stuur je contactpersoon een bericht met:
+Mail **hello@getscreenlimit.com** of stuur je contactpersoon een bericht met:
 
 - **Wat deed je?** ("Ik opende Instagram om 23:05.")
 - **Wat verwachtte je?** ("Een pauze.")

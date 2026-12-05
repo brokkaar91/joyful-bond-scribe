@@ -2,7 +2,7 @@
  * Contact details shown in the app (Geoff, 2026-10-12). While the address is
  * empty, "Send feedback" is simply not shown. The website uses the same one.
  */
-export const CONTACT_EMAIL = 'hello@screenlimit.com';
+export const CONTACT_EMAIL = 'hello@getscreenlimit.com';
 export const WEBSITE = 'https://getscreenlimit.com';
 
 /**
