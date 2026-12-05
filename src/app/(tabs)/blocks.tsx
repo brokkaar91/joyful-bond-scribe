@@ -109,7 +109,7 @@ export default function Blocks() {
   const inSchedule = new Set(schedules.filter((s) => s.enabled).flatMap((s) => s.packages));
 
   function modeFor(pkg: string, category: string): { text: string; color: string } {
-    if (category === 'ai') return { text: tr('Think first'), color: '#D8B4FE' };
+    if (category === 'ai' && settings.isModuleOn('ai')) return { text: tr('Think first'), color: '#D8B4FE' };
     const hidden = Object.entries(feed)
       .filter(([k, on]) => on && k.startsWith(`${pkg}:`))
       .map(([k]) => surfaceName(k.slice(pkg.length + 1)));
@@ -336,16 +336,18 @@ export default function Blocks() {
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
               <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
-              <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
-                </View>
-                <Icon name="chev" size={18} color={c.textSecondary} />
-              </GlassCard>
-            </Pressable>
+            {FEATURES.feed ? (
+              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
+                <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                  <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
+                  </View>
+                  <Icon name="chev" size={18} color={c.textSecondary} />
+                </GlassCard>
+              </Pressable>
+            ) : null}
           </>
         ) : null}
 

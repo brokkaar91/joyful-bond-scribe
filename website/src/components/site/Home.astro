@@ -239,7 +239,8 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   </section>
   )}
 
-  <!-- USP 3 + 4: feed filter and honest numbers -->
+  <!-- USP 3 + 4: feed filter and honest numbers (honest numbers alone while the app ships without the Feed filter) -->
+  {shipped('feed') ? (
   <section class="wrap section duo" aria-label={`${t.feed.eyebrow}, ${t.numbers.eyebrow}`}>
     <div class="stack duo__col">
       <span class="eyebrow">{t.feed.eyebrow}</span>
@@ -254,6 +255,16 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       <Phone lang={lang} name="today" alt={t.numbers.shot} width={250} class="duo__phone" />
     </div>
   </section>
+  ) : (
+  <section class="wrap section split" aria-labelledby="numbers-title">
+    <div class="stack split__text">
+      <span class="eyebrow">{t.numbers.eyebrow}</span>
+      <h2 id="numbers-title">{t.numbers.title}</h2>
+      <p class="lead">{t.numbers.lead}</p>
+    </div>
+    <Phone lang={lang} name="today" alt={t.numbers.shot} width={250} />
+  </section>
+  )}
 
   <!-- Your week as a story: ten screens, shareable -->
   <section class="wrap" id="week" aria-labelledby="week-title">

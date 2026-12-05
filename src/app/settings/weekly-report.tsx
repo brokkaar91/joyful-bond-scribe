@@ -222,7 +222,7 @@ async function buildFromDatabase(
       thoughtFirst: ai?.thoughtFirst ?? 0,
       solvedAlone: ai?.solved ?? 0,
     },
-    labArms: await loadLabArms(),
+    labArms: useSettings.getState().isModuleOn('lab') ? await loadLabArms() : null,
     age,
     firstWeekDailyAverage,
   });

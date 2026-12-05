@@ -1,4 +1,5 @@
 import { tr } from '@/i18n';
+import { FEATURES } from '@/config/features';
 
 import { addDays, calendarDaysBetween, dayKey, startOfDay } from './day';
 import { weekdayName } from './format';
@@ -170,8 +171,9 @@ export function diamondState(entitled: boolean, challenge: Challenge | null, now
  * start; each day the challenge puts one Premium feature forward, with a short
  * how-to, and day 7 is the report.
  */
-export type ChallengeUnlock = 'strict' | 'feed' | 'websites' | 'apps' | 'schedules' | 'focus';
-export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = ['strict', 'feed', 'websites', 'apps', 'schedules', 'focus'];
+export type ChallengeUnlock = 'strict' | 'feed' | 'doomscroll' | 'websites' | 'apps' | 'schedules' | 'focus';
+// Day 2 is the Feed filter, or the Doomscroll limit while the Feed filter is off.
+export const CHALLENGE_UNLOCKS: ChallengeUnlock[] = ['strict', FEATURES.feed ? 'feed' : 'doomscroll', 'websites', 'apps', 'schedules', 'focus'];
 
 /** The day shown to people: 1 on the day it starts, 7 on the last. */
 export function shownDay(c: Challenge, now: Date): number {

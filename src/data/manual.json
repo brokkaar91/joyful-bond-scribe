@@ -1,7 +1,8 @@
 {
  "off": [
   "ai",
-  "detox"
+  "detox",
+  "feed"
  ],
  "chapters": [
   {
@@ -379,8 +380,8 @@
      ],
      "tips": [
       {
-       "en": "The shield closes over the app like doors, then breathes with you. Under it: your minutes in the app today and how often you opened it. Prefer another picture, or taking turns? Settings → Pause style.",
-       "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende. Liever een ander beeld, of afwisselen? Instellingen → Pauzestijl."
+       "en": "The shield closes over the app like doors, then breathes with you. Under it: your minutes in the app today and how often you opened it.",
+       "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende."
       },
       {
        "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
@@ -931,7 +932,8 @@
        "nl": "Open Feed filter"
       },
       "route": "/settings/feed-filter"
-     }
+     },
+     "module": "feed"
     }
    ]
   },
@@ -1548,8 +1550,8 @@
         "nl": "Je hulpmiddelen"
        },
        "text": {
-        "en": "Doomscroll limit, Feed filter, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, Feed filter, Websites en Strikte modus, elk met een schakelaar of status."
+        "en": "Doomscroll limit, App timers, Websites and Strict mode, each with a switch or a status.",
+        "nl": "Doomscroll limit, App-timers, Websites en Strikte modus, elk met een schakelaar of status."
        }
       }
      ],
@@ -1701,12 +1703,12 @@
     {
      "id": "report",
      "title": {
-      "en": "Weekly report, Time back and Your path",
-      "nl": "Weekrapport, Tijd terug en Jouw pad"
+      "en": "Weekly report and Time back",
+      "nl": "Weekrapport en Tijd terug"
      },
      "intro": {
-      "en": "The full picture of your week, and how ScreenLimit gets lighter as you do it on your own.",
-      "nl": "Het volledige beeld van je week, en hoe ScreenLimit lichter wordt naarmate je het zelf doet."
+      "en": "The full picture of your week, and all the time you won back.",
+      "nl": "Het volledige beeld van je week, en alle tijd die je terugwon."
      },
      "steps": [
       {
@@ -1727,16 +1729,6 @@
        "text": {
         "en": "Settings → Time back: your week, your month and everything since the start.",
         "nl": "Instellingen → Tijd terug: je week, je maand en alles sinds het begin."
-       }
-      },
-      {
-       "title": {
-        "en": "Your path",
-        "nl": "Jouw pad"
-       },
-       "text": {
-        "en": "Settings → Your path: ScreenLimit learns which pause works for you, and suggests making pauses lighter when you’re ready.",
-        "nl": "Instellingen → Jouw pad: ScreenLimit leert welke pauze voor jou werkt, en stelt voor de pauzes lichter te maken als je eraan toe bent."
        }
       }
      ],
@@ -1796,8 +1788,8 @@
         "nl": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, Feed filter, website blocking, Focus up to 4 hours, your full weekly report and sharing your week.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, Feed filter, websites blokkeren, Focus tot 4 uur, je volledige weekrapport en je week delen."
+        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your full weekly report and sharing your week.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je volledige weekrapport en je week delen."
        }
       },
       {
@@ -2280,8 +2272,8 @@
         "nl": "Alleen iets meer als jij erom vraagt"
        },
        "text": {
-        "en": "With Feed filter, ScreenLimit checks which screen of those apps is open. With blocked websites, it reads only the address in your browser.",
-        "nl": "Met Feed filter kijkt ScreenLimit welk scherm van die apps open is. Met geblokkeerde websites leest het alleen het adres in je browser."
+        "en": "With blocked websites, ScreenLimit reads only the address in your browser.",
+        "nl": "Met geblokkeerde websites leest ScreenLimit alleen het adres in je browser."
        }
       },
       {
@@ -2489,8 +2481,8 @@
      ],
      "tips": [
       {
-       "en": "Feed filter, website blocking and the scroll meter need it. Without it, they do nothing yet.",
-       "nl": "Feed filter, websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets."
+       "en": "Website blocking and the scroll meter need it. Without it, they do nothing yet.",
+       "nl": "Websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets."
       }
      ],
      "try": {

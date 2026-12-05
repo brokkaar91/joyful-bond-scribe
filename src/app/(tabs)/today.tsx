@@ -53,7 +53,7 @@ import {
   type DeepPauseSession,
 } from '@/lib/deepPause';
 import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
-import { formatClock, formatDuration } from '@/lib/format';
+import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { isChallengeOver } from '@/lib/challenge';
 import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
@@ -356,18 +356,20 @@ export default function Today() {
           premium: 'doomscroll' as const,
         }]
       : []),
-    {
-      title: tr('Feed filter'),
-      detail:
-        feedOn > 0 && settings.isModuleOn('feed')
-          ? trCount(feedOn, '{n} feed hidden', '{n} feeds hidden')
-          : tr('Keep the app, lose the feed'),
-      on: feedOn > 0 && settings.isModuleOn('feed'),
-      icon: 'filter',
-      href: '/settings/feed-filter',
-      tone: 'accent',
-      premium: 'feed',
-    },
+    ...(FEATURES.feed
+      ? [{
+          title: tr('Feed filter'),
+          detail:
+            feedOn > 0 && settings.isModuleOn('feed')
+              ? trCount(feedOn, '{n} feed hidden', '{n} feeds hidden')
+              : tr('Keep the app, lose the feed'),
+          on: feedOn > 0 && settings.isModuleOn('feed'),
+          icon: 'filter' as IconName,
+          href: '/settings/feed-filter',
+          tone: 'accent' as const,
+          premium: 'feed' as const,
+        }]
+      : []),
     ...(FEATURES.ai
       ? [{
           title: tr('Think first'),
@@ -378,6 +380,17 @@ export default function Today() {
           tone: 'violet' as const,
         }]
       : []),
+    {
+      title: tr('App timers'),
+      detail:
+        settings.budgetMin === 0
+          ? tr('Not set yet')
+          : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
+      on: settings.budgetMin > 0,
+      icon: 'bars',
+      href: '/settings/budget',
+      tone: 'glass',
+    },
     {
       title: tr('Websites'),
       detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),

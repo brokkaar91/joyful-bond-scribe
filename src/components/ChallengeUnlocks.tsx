@@ -46,6 +46,17 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     ],
     href: '/settings/feed-filter',
   },
+  doomscroll: {
+    icon: 'wave',
+    title: () => tr('Doomscroll limit'),
+    short: () => tr('A pause mid-scroll'),
+    steps: () => [
+      tr('Choose after how many minutes of scrolling the pause comes.'),
+      tr('Late in the evening it comes sooner.'),
+      tr('Keep going for 5 more minutes, or put the phone away.'),
+    ],
+    href: '/settings/doomscroll',
+  },
   websites: {
     icon: 'globe',
     title: () => tr('Websites'),

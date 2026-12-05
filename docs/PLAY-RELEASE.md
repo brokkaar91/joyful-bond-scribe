@@ -61,7 +61,8 @@ Daarna voeg je bij **Store presence → Main store listing → Manage translatio
 | Phone screenshots, Engels | `docs/store/screenshots/en/01 … 08` |
 | Phone screenshots, Nederlands | `docs/store/screenshots/nl/01 … 08` |
 
-Upload de screenshots in de volgorde van de nummers.
+Upload de screenshots in de volgorde van de nummers, **behalve `05-think` en `07-feed`**: Think first
+en de Feed filter zitten niet in versie 1. Zes screenshots is genoeg.
 
 ### Engels (en-GB)
 
@@ -70,9 +71,9 @@ Upload de screenshots in de volgorde van de nummers.
 ScreenLimit – App Blocker
 ```
 
-**Short description** (73/80)
+**Short description** (70/80)
 ```
-Pause before you scroll. Block apps, hide Reels, think before you ask AI.
+Pause before you scroll. Block apps and sites, and win your time back.
 ```
 
 **Full description**
@@ -84,16 +85,13 @@ ScreenLimit puts a short pause between the impulse and the app, so you choose wh
 Most phone use is habit: the hand is faster than the thought. ScreenLimit gives the thought a moment to catch up — without lectures, streaks or guilt.
 
 BLOCK YOUR WAY
-• Pause: breathe with the shield before Instagram, TikTok, YouTube or any app you choose, a little longer each time you open it that day. See your time today in everyday things. Then let it go, or continue for 5, 10 or 15 minutes.
+• Pause: breathe with the shield before Instagram, TikTok, YouTube or any app you choose, a little longer each time you open it that day. See your minutes and opens today. Then let it go, or continue for 5, 10 or 15 minutes.
 • Focus now: one tap and your apps rest for a while.
 • Scheduled blocks: bedtime, study, deep work — blocks that start on their own.
 • Strict mode: a block you can't stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own.
 • Websites: the same blocks for sites in your browser.
 • Doomscroll limit: a pause in the middle of a long scroll, sooner late at night.
 • Gambling and adult sites: closed in your browser, free for everyone. Lock it in for days or for good, let a friend hold the key, and find free, anonymous help lines right on the block screen.
-
-FEED FILTER
-Keep the app, lose the feed. Hide Reels, Explore, Shorts and For You, while messages, search and profiles keep working.
 
 HONEST NUMBERS
 Measured by Android itself, never guessed, and compared with your own week before ScreenLimit. Start with a 7-day challenge and see how much time you win back.
@@ -106,10 +104,10 @@ PRIVATE BY DESIGN
 
 FREE AND PREMIUM
 Free for good: pauses before 3 apps, your daily limit, 1 scheduled block, focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.
-Premium adds every app and block, Strict mode, Feed filter, websites, your full weekly report and all your time back. €39.99 a year with 7 days free, or €6.99 a month. Students €19.99 a year.
+Premium adds every app and block, Strict mode, the Doomscroll limit, websites, your full weekly report and all your time back. €39.99 a year with 7 days free, or €6.99 a month. Students €19.99 a year.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
-ScreenLimit uses Android's Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Doomscroll limit it also counts how far you scroll in the apps you chose (distance only, never what is on screen), and can lay a dimming layer over the screen after a long scroll. If you switch on Feed filter or website blocking, it also checks which screen of those apps is open, or the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
+ScreenLimit uses Android's Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Doomscroll limit it also counts how far you scroll in the apps you chose (distance only, never what is on screen), and can lay a dimming layer over the screen after a long scroll. If you switch on website blocking, it also reads the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
 
 ScreenLimit is for everyone aged 13 and over. It is not a medical device and makes no medical claims.
 ```
@@ -121,9 +119,9 @@ ScreenLimit is for everyone aged 13 and over. It is not a medical device and mak
 ScreenLimit – Apps blokkeren
 ```
 
-**Short description** (78/80)
+**Short description** (67/80)
 ```
-Pauze voor je scrolt. Blokkeer apps, verberg Reels, denk na voor je AI vraagt.
+Pauze voor je scrolt. Blokkeer apps en sites, en win je tijd terug.
 ```
 
 **Full description**
@@ -135,16 +133,13 @@ ScreenLimit zet een korte pauze tussen de impuls en de app, zodat jij kiest wat 
 Het meeste telefoongebruik is gewoonte: je hand is sneller dan je gedachte. ScreenLimit geeft je gedachte even de tijd om bij te komen — zonder preken, reeksen of schuldgevoel.
 
 BLOKKEER OP JOUW MANIER
-• Pauze: adem even mee met het schild vóór Instagram, TikTok, YouTube of elke app die je kiest, elke keer dat je hem die dag opent iets langer. Zie je tijd van vandaag in gewone dingen. Laat hem gaan, of ga door voor 5, 10 of 15 minuten.
+• Pauze: adem even mee met het schild vóór Instagram, TikTok, YouTube of elke app die je kiest, elke keer dat je hem die dag opent iets langer. Zie je minuten en keren van vandaag. Laat hem gaan, of ga door voor 5, 10 of 15 minuten.
 • Nu focussen: één tik en je apps rusten even.
 • Geplande blokken: bedtijd, studeren, diep werk — blokken die vanzelf beginnen.
 • Strikte modus: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: de zin gaat meestal vanzelf weg.
 • Websites: dezelfde blokken voor sites in je browser.
 • Doomscroll limit: een pauze midden in een lange scrollsessie, ’s avonds laat eerder.
 • Gok- en 18+-sites: dicht in je browser, gratis voor iedereen. Zet het dagen of voorgoed vast, laat een vriend de sleutel bewaren, en vind gratis, anonieme hulplijnen direct op het blokkadescherm.
-
-FEED FILTER
-Houd de app, verlies de feed. Verberg Reels, Verkennen, Shorts en Voor jou, terwijl berichten, zoeken en profielen gewoon werken.
 
 EERLIJKE CIJFERS
 Gemeten door Android zelf, nooit geschat, en vergeleken met je eigen week vóór ScreenLimit. Begin met een 7-dagenchallenge en zie hoeveel tijd je terugwint.
@@ -157,10 +152,10 @@ PRIVACY ZIT IN HET ONTWERP
 
 GRATIS EN PREMIUM
 Voor altijd gratis: pauzes vóór 3 apps, je daglimiet, 1 gepland blok, focus tot 30 minuten, de doomscrollpauze, en gok- en 18+-sites blokkeren.
-Premium voegt toe: elke app en elk blok, strikte modus, Feed filter, websites, je volledige weekrapport en al je teruggewonnen tijd. € 39,99 per jaar met 7 dagen gratis, of € 6,99 per maand. Studenten € 19,99 per jaar.
+Premium voegt toe: elke app en elk blok, strikte modus, de Doomscroll limit, websites, je volledige weekrapport en al je teruggewonnen tijd. € 39,99 per jaar met 7 dagen gratis, of € 6,99 per maand. Studenten € 19,99 per jaar.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
-ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de Doomscroll limit telt hij ook hoe ver je scrollt in de apps die je koos (alleen de afstand, nooit wat er op het scherm staat), en kan hij na een lange scrollsessie het scherm dimmen. Zet je Feed filter of websites blokkeren aan, dan kijkt hij ook welk scherm van die apps open is, of welk adres in je browser. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
+ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de Doomscroll limit telt hij ook hoe ver je scrollt in de apps die je koos (alleen de afstand, nooit wat er op het scherm staat), en kan hij na een lange scrollsessie het scherm dimmen. Zet je websites blokkeren aan, dan kijkt hij ook welk adres er in je browser staat. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
 
 ScreenLimit is voor iedereen vanaf 13 jaar. Het is geen medisch hulpmiddel en doet geen medische claims.
 ```
@@ -187,7 +182,7 @@ Te vinden onder **Policy and programs → App content**. Vul ze allemaal in.
 ### App access
 Kies **All or some functionality is restricted** en voeg deze uitleg toe (Engels):
 ```
-No login is needed. On first launch the app walks through a short setup. To see a pause: pick Instagram (or any installed app) on the "What pulls you in?" step, allow the Accessibility Service when asked (the app explains what it does on the screen before), then open that app — the ScreenLimit pause appears. Premium features (Strict mode, Feed filter, websites) are behind a subscription with a 7-day free trial on the yearly plan; the free version works without any purchase.
+No login is needed. On first launch the app walks through a short setup. To see a pause: pick Instagram (or any installed app) on the "What pulls you in?" step, allow the Accessibility Service when asked (the app explains what it does on the screen before), then open that app — the ScreenLimit pause appears. Premium features (Strict mode, the Doomscroll limit, websites) are behind a subscription with a 7-day free trial on the yearly plan; the free version works without any purchase.
 ```
 
 ### Ads
@@ -306,7 +301,7 @@ bewust niet aan).
 
 **Beschrijving** (Engels):
 ```
-ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on two optional features does it look further: Feed filter checks which screen of the user-selected apps is open (to hide Reels or Shorts), and website blocking (the user's own list and the optional gambling and adult site categories) reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
+ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on website blocking (the user's own list and the optional gambling and adult site categories) does it look further: it then reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
 ```
 
 ---

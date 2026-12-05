@@ -7,7 +7,7 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { DETOX_TOGETHER_ENABLED, FEATURES, PAUSE_SCENES_ENABLED } from '@/config/features';
+import { DETOX_TOGETHER_ENABLED, FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { formatMinutes } from '@/lib/format';
 import { pauseStyleName } from '@/lib/pauseScene';
@@ -137,7 +137,7 @@ export default function More() {
             onChange: (v) => void settings.setNightMode(v),
           },
         },
-        ...(PAUSE_SCENES_ENABLED
+        ...(PAUSE_SCENES_ENABLED && PAUSE_STYLE_PICKER_ENABLED
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
@@ -150,7 +150,7 @@ export default function More() {
       label: tr('Your numbers'),
       rows: [
         { icon: 'wave' as IconName, title: tr('Time back'), value: tr('Week, month, since the start'), onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
-        { icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' },
+        ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
         { icon: 'book' as IconName, title: tr('Weekly report'), value: tr('The full picture'), onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
         {
           icon: 'check' as IconName, title: tr('Your age'),

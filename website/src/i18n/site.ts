@@ -35,7 +35,7 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, and hide Reels and Shorts while the app stays. Android, coming soon.',
+      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, and see the time you win back. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
@@ -165,7 +165,7 @@ const en = {
   week: {
     eyebrow: 'Your week · Premium',
     title: 'Your week, as a story.',
-    lead: 'Every week, ten screens about your own seven days: what you won back, your hardest hour, how often you reached for your phone, and which pause works best for you. Only what your phone measured: a screen without enough data is left out, never guessed.',
+    lead: 'Every week, ten screens about your own seven days: what you won back, your hardest hour, and how often you reached for your phone. Only what your phone measured: a screen without enough data is left out, never guessed.',
     points: [
       ['Tap through it like a story', 'Ten screens, a few seconds each. Hold to pause.'],
       ['Share one screen, or the whole week', 'As an image for your story or a group chat.'],
@@ -181,7 +181,7 @@ const en = {
     day: 'Day {n}',
     days: [
       ['Strict mode', 'Blocks that hold'],
-      ['Feed filter', 'Reels gone'],
+      ['Doomscroll limit', 'A pause mid-scroll'],
       ['Websites', 'Blocked too'],
       ['Every app', 'No limit of 3'],
       ['Blocks on a schedule', 'Bedtime, work, study'],
@@ -219,7 +219,6 @@ const en = {
       ['A pause before an app opens', 'y', 'y*', 'some'],
       ['A pause that grows each time you open the app', 'y', 'no', 'some'],
       ['Choose gentle or strict', 'y', 'no', 'some'],
-      ['Hide Reels and Shorts, keep the app', 'y', 'no', 'some'],
       ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
@@ -247,7 +246,6 @@ const en = {
       'Doomscroll limit, with your own limit and dimming',
       'Every app, every block',
       'Strict mode',
-      'Feed filter',
       'Websites',
       'Your week as a shareable story, and all your time back',
     ],
@@ -279,7 +277,7 @@ const en = {
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
-        'It only needs to know which app is opening, so it can step in. It never reads your messages or what you type. Feed filter and website blocking look only at which screen or address is open.',
+        'It only needs to know which app is opening, so it can step in. It never reads your messages or what you type. Website blocking looks only at the address in your browser.',
       ],
       [
         'Does my data leave my phone?',
@@ -399,7 +397,7 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Gebruik je telefoon. Niet andersom.',
     description:
-      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, en verberg Reels en Shorts terwijl de app blijft. Binnenkort voor Android.',
+      'ScreenLimit zet even een moment tussen de impuls en de app, en grijpt in als je blijft hangen in doomscrollen. Blokkeer apps en websites, en zie hoeveel tijd je terugwint. Binnenkort voor Android.',
     ogAlt: 'ScreenLimit: gebruik je telefoon. Niet andersom.',
   },
   skip: 'Naar de inhoud',
@@ -529,7 +527,7 @@ const nl: SiteText = {
   week: {
     eyebrow: 'Jouw week · Premium',
     title: 'Je week, als een story.',
-    lead: 'Elke week tien schermen over je eigen zeven dagen: wat je terugwon, je lastigste uur, hoe vaak je je telefoon pakte, en welke pauze bij jou het best werkt. Alleen wat je telefoon mat: een scherm zonder genoeg gegevens valt weg, er wordt nooit gegokt.',
+    lead: 'Elke week tien schermen over je eigen zeven dagen: wat je terugwon, je lastigste uur, en hoe vaak je je telefoon pakte. Alleen wat je telefoon mat: een scherm zonder genoeg gegevens valt weg, er wordt nooit gegokt.',
     points: [
       ['Tik erdoorheen, als een story', 'Tien schermen, een paar tellen per scherm. Houd vast om te pauzeren.'],
       ['Deel één scherm, of de hele week', 'Als plaatje voor je story of een groepsapp.'],
@@ -545,7 +543,7 @@ const nl: SiteText = {
     day: 'Dag {n}',
     days: [
       ['Strikte modus', 'Houdt stand'],
-      ['Feed filter', 'Reels weg'],
+      ['Doomscroll limit', 'Een pauze midden in het scrollen'],
       ['Websites', 'Ook geblokkeerd'],
       ['Elke app', 'Geen limiet van 3'],
       ['Vaste blokken', 'Bed, werk, studie'],
@@ -583,7 +581,6 @@ const nl: SiteText = {
       ['Een pauze voordat een app opent', 'y', 'y*', 'some'],
       ['Een pauze die langer wordt elke keer dat je de app opent', 'y', 'no', 'some'],
       ['Zelf kiezen: zacht of streng', 'y', 'no', 'some'],
-      ['Reels en Shorts weg, de app blijft', 'y', 'no', 'some'],
       ['Websites blokkeren', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
@@ -611,7 +608,6 @@ const nl: SiteText = {
       'Doomscroll limit, met je eigen limiet en dimmen',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
-      'Feed filter',
       'Websites',
       'Je week als deelbare story, en al je teruggewonnen tijd',
     ],
@@ -643,7 +639,7 @@ const nl: SiteText = {
       ],
       [
         'Waarom wil ScreenLimit zien welke app je opent? Leest het mijn berichten?',
-        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien. Het leest nooit je berichten of wat je typt. Feed filter en websites blokkeren kijken alleen welk scherm of welk adres open is.',
+        'ScreenLimit gebruikt de toegankelijkheidsservice van Android alleen om te zien welke app opent, zodat het op tijd een pauze kan laten zien. Het leest nooit je berichten of wat je typt. Websites blokkeren kijkt alleen naar het adres in je browser.',
       ],
       [
         'Verlaten mijn gegevens mijn telefoon?',

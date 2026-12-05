@@ -26,6 +26,11 @@ const ROWS = [
     icon: 'filter' as IconName,
     get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
     get body() {
+      if (!FEATURES.feed) {
+        return FEATURES.browserAi
+          ? tr('Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
+          : tr('Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+      }
       return FEATURES.browserAi
         ? tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
         : tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');

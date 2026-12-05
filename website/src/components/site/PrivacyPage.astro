@@ -73,18 +73,24 @@ const { lang } = Astro.props;
           or type for you, or send anything anywhere.
         </li>
       </ul>
-      <p>Two optional features look at slightly more, and only while you have them switched on:</p>
+      <p>
+        {shipped('feed')
+          ? 'Two optional features look at slightly more, and only while you have them switched on:'
+          : 'One optional feature looks at slightly more, and only while you have it switched on:'}
+      </p>
       <ul>
+        {shipped('feed') && (
         <li>
           <strong>Feed filter</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
           apps you picked.
         </li>
+        )}
         <li>
           <strong>Website blocking</strong> reads the address in your browser's address
           bar, in the listed browsers only. Not the page, not your tabs, not your searches.
         </li>
       </ul>
-      <p>With both off, the only thing read is the name of the app in front.</p>
+      <p>{shipped('feed') ? 'With both off' : 'With it off'}, the only thing read is the name of the app in front.</p>
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -282,18 +288,24 @@ const { lang } = Astro.props;
           scrollen of typen, of iets ergens naartoe sturen.
         </li>
       </ul>
-      <p>Twee optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:</p>
+      <p>
+        {shipped('feed')
+          ? 'Twee optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:'
+          : 'Eén optionele functie kijkt iets verder, en alleen zolang jij hem aan hebt staan:'}
+      </p>
       <ul>
+        {shipped('feed') && (
         <li>
           <strong>Feed filter</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
           de apps die je koos.
         </li>
+        )}
         <li>
           <strong>Websites blokkeren</strong> leest het adres in de adresbalk van je
           browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
         </li>
       </ul>
-      <p>Staan ze allebei uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
+      <p>{shipped('feed') ? 'Staan ze allebei uit' : 'Staat hij uit'}, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>

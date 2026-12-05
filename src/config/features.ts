@@ -36,8 +36,10 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   budget: true,
   nudges: true,
   facts: true,
-  lab: true,
-  feed: true,
+  // Off for v1 (Geoff, 2026-12-05: fewer features, a clearer app). The code
+  // stays, so they can come back later.
+  lab: false,
+  feed: false,
   deep: true,
   hard: true,
   // Think first on AI sites in the browser: part of Think first, so off with it.
@@ -175,6 +177,19 @@ export const SITE_GUARD_ENABLED = true;
  * shield and screens without intros, for a phone where they would stutter.
  */
 export const PAUSE_SCENES_ENABLED = true;
+
+/**
+ * Settings → Pause style (doors, taking turns, northern lights, water, sand).
+ * Off for v1 (Geoff, 2026-12-05): every ordinary pause is the shield closing.
+ * A Focus, a block and a used-up timer keep their own picture.
+ */
+export const PAUSE_STYLE_PICKER_ENABLED = false;
+
+/**
+ * Your path (Start → Practice → …). Off for v1 (Geoff, 2026-12-05): Insights
+ * already tells the story of the weeks. The screen stays in the code.
+ */
+export const PATH_ENABLED = false;
 
 /**
  * Detox Together: a group of 2–6 friends who each cut down towards their own

@@ -88,7 +88,8 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     feedSkips: feed?.n ?? 0,
     scrollsStopped: scrolls?.n ?? 0,
     ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },
-    labArms: await loadLabArms(),
+    // No "which pause worked" slide while the lab is off.
+    labArms: settings.isModuleOn('lab') ? await loadLabArms() : [],
     history,
     goalWeekly: goal,
     age: settings.age,

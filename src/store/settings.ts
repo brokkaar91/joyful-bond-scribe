@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { FEATURES, MODULE_DEFAULTS, type ModuleKey } from '@/config/features';
+import { FEATURES, MODULE_DEFAULTS, PAUSE_STYLE_PICKER_ENABLED, type ModuleKey } from '@/config/features';
 import { getSetting, setSetting } from '@/db/repositories';
 import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
@@ -126,7 +126,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
       nightModeEnabled: night,
       hapticsEnabled: haptics,
       // A style that no longer exists (the pact's) falls back to the default.
-      pauseStyle: PAUSE_STYLES.includes(pauseStyle) ? pauseStyle : DEFAULT_PAUSE_STYLE,
+      // Without the picker every ordinary pause is the default, whatever was chosen before.
+      pauseStyle: PAUSE_STYLE_PICKER_ENABLED && PAUSE_STYLES.includes(pauseStyle) ? pauseStyle : DEFAULT_PAUSE_STYLE,
       language,
       startedAt,
       baseline,

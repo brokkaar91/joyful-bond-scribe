@@ -5,6 +5,31 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-05 — Fewer features in v1: no Feed filter, lab, pause styles or Your path
+
+Geoff: "Ik vind de feed filter functionaliteit misschien teveel, de app voelt onduidelijk met de vele
+functionaliteiten", then: "Zet uit: feedfilter, the lab en pauzestijlen, path tabblad".
+
+- **Off at build time, code kept** (like Think first and Detox Together): `FEATURES.feed` and
+  `FEATURES.lab` are false; `PAUSE_STYLE_PICKER_ENABLED` and `PATH_ENABLED` are new and false
+  (`src/config/features.ts`).
+- **Feed filter:** gone from Today, Blocks, Settings, the paywall, the Premium diamond and the
+  onboarding comparison. Day 2 of the 7-day challenge is now the Doomscroll limit. The Accessibility
+  disclosure, About & privacy, the privacy page and the Play declaration only mention website
+  blocking as the one thing that looks further than the app's name.
+- **The lab:** no lab section in the weekly report and no "which pause worked" screen in the week
+  story. Every pause is the ordinary pause.
+- **Pause style:** the Settings row is gone and every ordinary pause is "The shield closes", also for
+  someone who picked another style before. A Focus, a block and a used-up timer keep their own picture.
+- **Your path:** the Settings row is gone; Insights tells the story of the weeks.
+- **Today's tools** are Doomscroll limit, App timers, Websites and Strict mode: App timers took the
+  Feed filter's place, so the four tiles stay a square.
+- Fixed on the way: Blocks still said "Think first" under AI apps while Think first is off.
+- Manual (app and website), the website's home and pricing, the store texts: updated to match.
+  The store screenshots `05-think` and `07-feed` are not uploaded.
+
+---
+
 ## 2026-10-13 — Block hours on two wheels (TS2)
 
 Geoff, on the block editor's two-thumb slider ("19:00 to 09:00" with the left thumb at 9 and the right

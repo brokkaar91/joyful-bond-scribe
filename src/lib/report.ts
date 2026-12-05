@@ -35,7 +35,8 @@ export type WeeklyReportInput = {
   previousPauses: { total: number; letGo: number };
   needs: Record<string, number>;
   aiMoments: { total: number; thoughtFirst: number; solvedAlone: number };
-  labArms: LabArm[];
+  /** Null when the lab is off: then the report has no lab section. */
+  labArms: LabArm[] | null;
   age: number;
   /** Minutes a day in the user's very first week, the baseline for "time back". */
   firstWeekDailyAverage: number;
@@ -94,7 +95,7 @@ export function buildWeeklyReport(input: WeeklyReportInput): WeeklyReport {
     needsSection(input),
     aiSection(input),
     budgetSection(input),
-    labSection(input),
+    ...(input.labArms ? [labSection(input.labArms)] : []),
   ];
 
   return {
@@ -244,8 +245,8 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
   };
 }
 
-function labSection(input: WeeklyReportInput): ReportSection {
-  const tried = input.labArms.filter((a) => armTrials(a) >= MIN_TRIALS_PER_ARM);
+function labSection(labArms: LabArm[]): ReportSection {
+  const tried = labArms.filter((a) => armTrials(a) >= MIN_TRIALS_PER_ARM);
   if (tried.length < 2) {
     return {
       id: 'lab',
