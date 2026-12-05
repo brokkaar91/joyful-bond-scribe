@@ -80,8 +80,10 @@ als je e-mailadres er is.
 ## Beveiliging van de formulieren
 
 De Worker weigert al: formulieren van andere websites, verzoeken die geen POST zijn en
-te grote verzoeken. Eén ding zet je zelf aan in Cloudflare, zodat niemand het formulier
-honderden keren per minuut kan versturen (en zo bevestigingsmails naar vreemden laat sturen):
+te grote verzoeken. Daarnaast staat er een limiet in `wrangler.jsonc` (`LIMITER`): hooguit
+5 keer per minuut per bezoeker per formulier, zodat niemand bevestigingsmails naar vreemden
+kan laten sturen. Die gaat vanzelf mee bij elke publicatie. Wil je er een extra slot op,
+ook voor bots die van IP wisselen, zet dan ook deze regel aan in Cloudflare:
 
 1. Cloudflare → **getscreenlimit.com → Security → WAF → Rate limiting rules → Create rule**.
 2. Naam: `Wachtlijst`. Als: **URI Path** *starts with* `/api/`.
