@@ -16,7 +16,7 @@ import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { useDetox } from '@/store/detox';
-import { requirePremium, usePremium } from '@/store/premium';
+import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -62,23 +62,6 @@ export default function More() {
       onPress?: () => void;
     }[];
   }[] = [
-    {
-      label: tr('Your plan'),
-      rows: [
-        ...(accountsAvailable()
-          ? [{
-              icon: 'key' as IconName,
-              title: tr('Account'),
-              value: account.account ? account.account.email ?? tr('Signed in') : tr('Sign in · optional'),
-              href: '/settings/account',
-            }]
-          : []),
-        { icon: 'shield' as IconName, title: 'Premium', value: planValue, href: '/settings/subscription' },
-        ...(INVITES_ENABLED
-          ? [{ icon: 'gift' as IconName, title: tr('Invite friends'), value: tr('3 friends = a month of Premium'), href: '/invite' }]
-          : []),
-      ],
-    },
     ...(DETOX_TOGETHER_ENABLED
       ? [{
           label: tr('Together'),
@@ -99,19 +82,18 @@ export default function More() {
         }]
       : []),
     {
-      label: tr('Help'),
+      label: tr('Your apps & blocks'),
       rows: [
-        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: tr('Every feature, step by step'), href: '/help' },
-      ],
-    },
-    {
-      label: tr('Pause'),
-      rows: [
-        { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: tr('Apps'),
           value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
           href: '/settings/apps',
+        },
+        { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
+        {
+          icon: 'bars' as IconName, title: tr('App timers'),
+          value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
+          href: '/settings/budget',
         },
         ...(FEATURES.doomscroll
           ? [{
@@ -120,16 +102,8 @@ export default function More() {
               href: '/settings/doomscroll',
             }]
           : []),
-        {
-          icon: 'bars' as IconName, title: tr('App timers'),
-          value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
-          href: '/settings/budget',
-        },
-      ],
-    },
-    {
-      label: tr('Moments'),
-      rows: [
+        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
+        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
           value: tr('A darker pause after 23:00'),
@@ -142,30 +116,20 @@ export default function More() {
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
+        ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
       ],
     },
     {
-      label: tr('Your numbers'),
+      label: tr('Your phone'),
       rows: [
-        { icon: 'wave' as IconName, title: tr('Time back'), value: tr('Week, month, since the start'), onPress: () => requirePremium('timeBack') && router.push('/settings/time-back') },
-        ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
-        { icon: 'book' as IconName, title: tr('Weekly report'), value: tr('The full picture'), onPress: () => requirePremium('report') && router.push('/settings/weekly-report') },
+        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
+        { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
+        { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
         {
           icon: 'check' as IconName, title: tr('Your age'),
           value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
           href: '/settings/age',
         },
-        { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
-      ],
-    },
-    {
-      label: tr('Phone'),
-      rows: [
-        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
-        { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
-        { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         {
           icon: 'wave' as IconName, title: tr('Haptics'),
           value: tr('A small tick at each breath'),
@@ -174,9 +138,11 @@ export default function More() {
       ],
     },
     {
-      label: tr('Privacy'),
+      label: tr('Privacy & help'),
       rows: [
+        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: tr('Every feature, step by step'), href: '/help' },
         { icon: 'shield' as IconName, title: tr('About & privacy'), value: tr('What we do and do not do'), href: '/settings/about' },
+        { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
         ...(CONTACT_EMAIL
           ? [{
               icon: 'msg' as IconName, title: tr('Send feedback'), value: tr('Tell us what you miss'),
@@ -244,6 +210,48 @@ export default function More() {
           <Text style={[t.title, { color: c.textPrimary }]}>{tr('Settings')}</Text>
         </View>
 
+        {/* IS1 (Geoff, 2026-12-05): the plan on top, with account and invites as small buttons. */}
+        <GlassCard style={[styles.plan, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('Premium. {plan}', { plan: planValue })}
+            onPress={() => router.push('/settings/subscription')}
+            style={styles.planTop}
+          >
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.title, { fontSize: 20, lineHeight: 24, color: c.textPrimary }]}>Premium</Text>
+              <Text style={[t.caption, { fontSize: 14, color: c.violetText }]}>{planValue}</Text>
+            </View>
+            <Icon name="chev" size={20} color={c.violetText} />
+          </Pressable>
+          {accountsAvailable() || INVITES_ENABLED ? (
+            <View style={styles.planChips}>
+              {accountsAvailable() ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push('/settings/account')}
+                  style={[styles.planChip, { backgroundColor: c.tint }]}
+                >
+                  <Icon name="key" size={16} color={c.textSecondary} />
+                  <Text style={[t.caption, { fontSize: 13, color: c.textPrimary }]}>
+                    {account.account ? account.account.email ?? tr('Signed in') : tr('Account · optional')}
+                  </Text>
+                </Pressable>
+              ) : null}
+              {INVITES_ENABLED ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push('/invite')}
+                  style={[styles.planChip, { backgroundColor: c.tint }]}
+                >
+                  <Icon name="gift" size={16} color={c.textSecondary} />
+                  <Text style={[t.caption, { fontSize: 13, color: c.textPrimary }]}>{tr('Invite friends')}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
+        </GlassCard>
+
         {sections.map((section) => (
           <View key={section.label} style={styles.section}>
             <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>
@@ -273,6 +281,7 @@ export default function More() {
           </View>
         ))}
 
+        <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{tr('Time back and the weekly report live in Insights.')}</Text>
         <Chip label={tr('No analytics. No trackers. No ads.')} tone="tint" style={styles.centered} />
       </ScrollView>
     </ScreenBackground>
@@ -286,4 +295,9 @@ const styles = StyleSheet.create({
   section: { gap: space.sm },
   card: { paddingHorizontal: space.base, borderRadius: 24 },
   centered: { alignSelf: 'center' },
+  note: { marginTop: -space.sm, paddingHorizontal: space.xs },
+  plan: { gap: space.md, borderRadius: 24 },
+  planTop: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  planChips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  planChip: { minHeight: 48, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

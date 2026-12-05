@@ -5,6 +5,20 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-05 — Settings in three groups (IS1)
+
+Five ways on the canvas "ScreenLimit instellingen opruimen" (now, IS1–IS4); Geoff chose IS1.
+
+- **Premium on top** as a card, with Account and Invite friends as small buttons in it.
+- **Three groups** instead of seven: *Your apps & blocks* (Apps, Your pause, App timers, Doomscroll
+  limit, Strict mode, Evening mode, Nudges), *Your phone* (Permissions, Keep it running, Language,
+  Your age, Haptics) and *Privacy & help* (How ScreenLimit works, About & privacy, Awareness library,
+  Send feedback, Export, Delete everything).
+- **Time back and the weekly report** left Settings; Insights has "See all your time back" next to
+  "Open your weekly report", and a line under the groups says where they went.
+
+---
+
 ## 2026-12-05 — One name per feature, no Modules screen, the app in one sentence
 
 Geoff chose points 1, 2, 3 and 5 of a clarity review ("1,2,3,5 doe dit").

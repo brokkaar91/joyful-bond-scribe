@@ -1717,8 +1717,8 @@
         "nl": "Weekrapport"
        },
        "text": {
-        "en": "Insights → “Open your weekly report”, or Settings → Weekly report. You also get a notification when it’s ready.",
-        "nl": "Inzichten → “Open je weekrapport”, of Instellingen → Weekrapport. Je krijgt ook een melding als het klaar is."
+        "en": "Insights → “Open your weekly report”. You also get a notification when it’s ready.",
+        "nl": "Inzichten → “Open je weekrapport”. Je krijgt ook een melding als het klaar is."
        }
       },
       {
@@ -1727,8 +1727,8 @@
         "nl": "Tijd terug"
        },
        "text": {
-        "en": "Settings → Time back: your week, your month and everything since the start.",
-        "nl": "Instellingen → Tijd terug: je week, je maand en alles sinds het begin."
+        "en": "Insights → “See all your time back”: your week, your month and everything since the start.",
+        "nl": "Inzichten → “Bekijk al je teruggewonnen tijd”: je week, je maand en alles sinds het begin."
        }
       }
      ],

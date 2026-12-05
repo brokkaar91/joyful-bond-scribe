@@ -296,6 +296,10 @@ export default function Week() {
           label={tr('Open your weekly report')}
           onPress={() => requirePremium('report') && router.push('/settings/weekly-report')}
         />
+        <GlassButton
+          label={tr('See all your time back')}
+          onPress={() => requirePremium('timeBack') && router.push('/settings/time-back')}
+        />
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
         </Text>
