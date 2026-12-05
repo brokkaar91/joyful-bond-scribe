@@ -230,16 +230,16 @@ function budgetSection(input: WeeklyReportInput): ReportSection {
   if (input.budgetMin <= 0) {
     return {
       id: 'budget',
-      title: tr('Budget days kept'),
+      title: tr('Days within your timers'),
       insufficientData: true,
-      detail: tr('No budget set yet'),
+      detail: tr('No app timers set yet'),
     };
   }
   const withData = measured(input.dailyMinutes, input.phoneUsed);
   const kept = withData.filter((m) => m <= input.budgetMin).length;
   return {
     id: 'budget',
-    title: tr('Budget days kept'),
+    title: tr('Days within your timers'),
     headline: trCount(withData.length, '{kept} of {n} day under', '{kept} of {n} days under', { kept }),
     detail: tr('One day over does not undo a week'),
   };
@@ -283,7 +283,7 @@ function suggestionFor(input: WeeklyReportInput): string {
   }
   if (input.budgetMin > 0) {
     const over = input.dailyMinutes.filter((m) => m > input.budgetMin).length;
-    if (over >= 3) return tr('Your budget may be a little tight. Try half an hour more and keep it.');
+    if (over >= 3) return tr('Your app timers may be a little tight. Try half an hour more and keep to them.');
   }
   return tr('Keep going. One more week gives the lab enough to pick your best pause.');
 }

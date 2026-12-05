@@ -9,6 +9,7 @@ import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { DETOX_TOGETHER_ENABLED, FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
+import { FIRMNESS_META } from '@/lib/firmness';
 import { formatMinutes } from '@/lib/format';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
@@ -106,7 +107,7 @@ export default function More() {
     {
       label: tr('Pause'),
       rows: [
-        { icon: 'gear' as IconName, title: tr('Modules'), value: tr('Choose what ScreenLimit does'), href: '/settings/modules' },
+        { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
         {
           icon: 'home' as IconName, title: tr('Apps'),
           value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
@@ -141,7 +142,6 @@ export default function More() {
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(FEATURES.deep ? [{ icon: 'cal' as IconName, title: tr('Deep Pause'), value: tr('Protect the hours that matter'), href: '/settings/deep-pause' }] : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
         ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
       ],

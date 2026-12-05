@@ -282,6 +282,7 @@ export default function Today() {
   const budget = usage.budgetMin;
 
   const headline = running ? tr('You’re in focus.') : greetingFor(now);
+  const firstWeek = settings.startedAt > 0 && Date.now() - settings.startedAt < 7 * 24 * 60 * 60 * 1000;
   const sub = running
     ? tr('Your apps wait until {time}. Calls and chats still work.', { time: formatClock(new Date(session.endsAt)) })
     : needsUsage
@@ -573,6 +574,10 @@ export default function Today() {
             <HelpButton spot="today" />
           </View>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
+          {/* The app in one sentence, as in the onboarding, during the first week only. */}
+          {firstWeek ? (
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('A pause before your apps, and blocks whenever you want.')}</Text>
+          ) : null}
           {needsUsage ? (
             <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
               <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>

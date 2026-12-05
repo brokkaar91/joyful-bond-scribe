@@ -71,9 +71,9 @@ en de Feed filter zitten niet in versie 1. Zes screenshots is genoeg.
 ScreenLimit – App Blocker
 ```
 
-**Short description** (70/80)
+**Short description** (55/80)
 ```
-Pause before you scroll. Block apps and sites, and win your time back.
+A pause before your apps, and blocks whenever you want.
 ```
 
 **Full description**
@@ -119,9 +119,9 @@ ScreenLimit is for everyone aged 13 and over. It is not a medical device and mak
 ScreenLimit – Apps blokkeren
 ```
 
-**Short description** (67/80)
+**Short description** (52/80)
 ```
-Pauze voor je scrolt. Blokkeer apps en sites, en win je tijd terug.
+Een pauze vóór je apps, en blokken wanneer jij wilt.
 ```
 
 **Full description**

@@ -104,7 +104,7 @@ export default function DeepPauseSettings() {
   return (
     <SettingsScreen
       backLabel={tr('Settings')}
-      title={tr('Deep Pause')}
+      title={tr('Focus')}
       subtitle={tr('Protect the hours that matter. Calls and messages always come through.')}
     >
       {running && session ? (

@@ -57,7 +57,7 @@ export default function About() {
     <SettingsScreen backLabel={tr('Settings')} title={tr('About & privacy')}>
       <LogoLockup height={56} fontSize={28} />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        {tr("ScreenLimit is an awareness app for phone and AI use. Use your phone. Don't let it use you.")}
+        {tr('A pause before your apps, and blocks whenever you want.')}
       </Text>
 
       {promises.map((p) => (

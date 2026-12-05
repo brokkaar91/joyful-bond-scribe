@@ -5,6 +5,25 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-05 — One name per feature, no Modules screen, the app in one sentence
+
+Geoff chose points 1, 2, 3 and 5 of a clarity review ("1,2,3,5 doe dit").
+
+- **Focus, not Deep Pause.** The Focus screen is called Focus; the Settings row "Deep Pause" is gone
+  (Focus starts from Today, schedules live in Blocks).
+- **App timers, not budget.** Every "budget" the user reads is now about app timers (the nudge at 80%,
+  the Balanced firmness, the weekly report, the manual).
+- **No Modules screen.** It was a second list of switches next to each feature's own screen. It is now
+  **Your pause** (`src/app/settings/modules.tsx`, same route): how firm the pause is, and the awareness
+  facts on or off. Doomscroll, Strict mode and Websites keep their own switches. Pause, App timers,
+  Nudges and Focus have no switch any more and always count as on (`MODULES_WITHOUT_SWITCH`): they only
+  act once set up, and someone who switched one off before would otherwise have no way back.
+- **The app in one sentence:** "A pause before your apps, and blocks whenever you want." On the
+  welcome screen, under Today's greeting during the first week, in About & privacy and as the Play
+  Store short description.
+
+---
+
 ## 2026-12-05 — Fewer features in v1: no Feed filter, lab, pause styles or Your path
 
 Geoff: "Ik vind de feed filter functionaliteit misschien teveel, de app voelt onduidelijk met de vele

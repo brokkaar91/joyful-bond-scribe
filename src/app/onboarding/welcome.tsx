@@ -60,6 +60,10 @@ export default function Welcome() {
             {'\n'}
             {tr('Don’t let it use you.')}
           </Text>
+          {/* The app in one sentence, the same on Today and in the store (Geoff, 2026-12-05). */}
+          <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, color: c.textPrimary }]}>
+            {tr('A pause before your apps, and blocks whenever you want.')}
+          </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {tr('Let’s look at what your phone takes from you. Then we win some of it back. Two minutes.')}
           </Text>

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { FEATURES, MODULE_DEFAULTS, PAUSE_STYLE_PICKER_ENABLED, type ModuleKey } from '@/config/features';
+import { FEATURES, MODULE_DEFAULTS, MODULES_WITHOUT_SWITCH, PAUSE_STYLE_PICKER_ENABLED, type ModuleKey } from '@/config/features';
 import { getSetting, setSetting } from '@/db/repositories';
 import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
@@ -210,6 +210,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   },
 
   isModuleOn(key) {
-    return FEATURES[key] && get().modules[key] && moduleAllowed(key, isPremium());
+    const on = MODULES_WITHOUT_SWITCH.includes(key) || get().modules[key];
+    return FEATURES[key] && on && moduleAllowed(key, isPremium());
   },
 }));

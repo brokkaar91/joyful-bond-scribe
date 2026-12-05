@@ -262,18 +262,18 @@
       "nl": "Hoe streng mag het zijn?"
      },
      "intro": {
-      "en": "You decide how much ScreenLimit does, and how firm it is.",
-      "nl": "Jij bepaalt hoeveel ScreenLimit doet, en hoe streng het is."
+      "en": "You decide how firm the pause is.",
+      "nl": "Jij bepaalt hoe streng de pauze is."
      },
      "steps": [
       {
        "title": {
-        "en": "Open Settings → Modules",
-        "nl": "Open Instellingen → Modules"
+        "en": "Open Settings → Your pause",
+        "nl": "Open Instellingen → Je pauze"
        },
        "text": {
-        "en": "Here you switch any part on or off: the pause, Doomscroll limit, the daily budget, nudges and more.",
-        "nl": "Hier zet je elk onderdeel aan of uit: de pauze, Doomscroll limit, het dagbudget, seintjes en meer."
+        "en": "Here you choose how firm the pause is, and whether it shows a short fact.",
+        "nl": "Hier kies je hoe streng de pauze is, en of hij een kort feitje laat zien."
        }
       },
       {
@@ -306,8 +306,8 @@
      ],
      "try": {
       "label": {
-       "en": "Open Modules",
-       "nl": "Open Modules"
+       "en": "Open Your pause",
+       "nl": "Open Je pauze"
       },
       "route": "/settings/modules"
      }
@@ -427,8 +427,8 @@
         "nl": "Nog eens: een ronde langer"
        },
        "text": {
-        "en": "The second time it fills twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Modules.",
-        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe streng je het instelt bij Modules."
+        "en": "The second time it fills twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Your pause.",
+        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe streng je het instelt bij Je pauze."
        }
       },
       {
@@ -450,8 +450,8 @@
      ],
      "try": {
       "label": {
-       "en": "Open Modules",
-       "nl": "Open Modules"
+       "en": "Open Your pause",
+       "nl": "Open Je pauze"
       },
       "route": "/settings/modules"
      }
@@ -459,8 +459,8 @@
     {
      "id": "timers",
      "title": {
-      "en": "App timers and your daily limit",
-      "nl": "App-timers en je daglimiet"
+      "en": "App timers",
+      "nl": "App-timers"
      },
      "intro": {
       "en": "A timer is how many minutes a day you want to give an app. Together they add up to time back.",
@@ -529,8 +529,8 @@
         "nl": "Open Instellingen → Seintjes"
        },
        "text": {
-        "en": "Choose when a nudge may come: when a session runs long, and at 80% of your budget.",
-        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je budget."
+        "en": "Choose when a nudge may come: when a session runs long, and at 80% of your app timer.",
+        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je app-timer."
        }
       },
       {
@@ -1778,8 +1778,8 @@
         "nl": "Gratis, voor altijd"
        },
        "text": {
-        "en": "Pauses, the daily limit, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
-        "nl": "Pauzes, de daglimiet, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
+        "en": "Pauses, app timers, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
+        "nl": "Pauzes, app-timers, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
        }
       },
       {
@@ -2354,16 +2354,6 @@
        "text": {
         "en": "After “Open anyway” the app opens without a pause for the minutes you chose.",
         "nl": "Na “Toch openen” opent de app zonder pauze voor de minuten die je koos."
-       }
-      },
-      {
-       "title": {
-        "en": "Is the part switched on?",
-        "nl": "Staat het onderdeel aan?"
-       },
-       "text": {
-        "en": "Settings → Modules. Scroll control must be on for pauses.",
-        "nl": "Instellingen → Modules. Scrollcontrole moet aan staan voor pauzes."
        }
       }
      ],

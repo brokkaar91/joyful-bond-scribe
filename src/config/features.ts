@@ -90,7 +90,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   budget: {
-    get title() { return tr('Daily budget'); },
+    get title() { return tr('App timers'); },
     get description() { return tr('Longer pauses once your time is up'); },
     premium: false,
   },
@@ -115,7 +115,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
   deep: {
-    get title() { return tr('Deep Pause'); },
+    get title() { return tr('Focus'); },
     get description() { return tr('Scheduled or unbreakable focus sessions'); },
     premium: false,
   },
@@ -140,6 +140,13 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
 };
+
+/**
+ * Modules without a switch of their own since the Modules screen went
+ * (Geoff, 2026-12-05): they only act once set up (a timer, a Focus, a nudge
+ * trigger), so they count as on, also for someone who switched one off before.
+ */
+export const MODULES_WITHOUT_SWITCH: ModuleKey[] = ['scroll', 'budget', 'nudges', 'deep'];
 
 /** The order modules are listed in A5. */
 export const MODULE_ORDER: ModuleKey[] = [
