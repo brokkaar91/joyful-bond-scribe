@@ -42,7 +42,8 @@ export type IconName =
   | 'chevDown'
   | 'code'
   | 'pen'
-  | 'copy';
+  | 'copy'
+  | 'share';
 
 export default function Icon({
   name,
@@ -136,6 +137,8 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="m15 6-6 6 6 6" />;
     case 'plus':
       return <Path {...p} d="M12 5v14M5 12h14" />;
+    case 'share':
+      return <Path {...p} d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" />;
     case 'msg':
       return <Path {...p} d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />;
     case 'search':

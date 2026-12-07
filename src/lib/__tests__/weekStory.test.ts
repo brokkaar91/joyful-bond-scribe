@@ -1,4 +1,4 @@
-import { buildWeekStory, heatmap, keyStart, pauseRanking, peakHour, visits, type StoryInput } from '../weekStory';
+import { appSplit, buildWeekStory, heatmap, keyStart, pauseRanking, peakHour, visits, type StoryInput } from '../weekStory';
 
 const KEYS = ['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04'];
 const at = (key: string, h: number, m = 0) => keyStart(key) + (h * 60 + m) * 60_000;
@@ -112,5 +112,45 @@ describe('screens', () => {
     expect(full.screens[0]).toBe('number');
     expect(full.screens[full.screens.length - 1]).toBe('spent');
     expect(full.screens.length).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('week report (WR2A)', () => {
+  const app = (pkg: string, minutes: number, previous: number) => ({ pkg, label: pkg, minutes, previous });
+
+  it('keeps up to four apps, biggest first, and folds the rest into one row', () => {
+    const four = appSplit([app('a', 10, 5), app('b', 40, 50), app('c', 20, 20), app('d', 5, 0)]);
+    expect(four.map((a) => a.pkg)).toEqual(['b', 'c', 'a', 'd']);
+    expect(four.some((a) => a.other)).toBe(false);
+    const six = appSplit([app('a', 10, 5), app('b', 40, 50), app('c', 20, 20), app('d', 5, 0), app('e', 3, 9), app('f', 0, 0)]);
+    expect(six).toHaveLength(4);
+    expect(six.at(-1)).toMatchObject({ other: true, minutes: 8, previous: 9 });
+  });
+
+  it('says per day whether it stayed within the limit, and nothing without one', () => {
+    const s = buildWeekStory(input({ limitMin: 100 }));
+    expect(s.timerDays).toEqual([false, true, true, false, true, false, true]);
+    expect(buildWeekStory(input({ limitMin: 0 })).timerDays.every((d) => d === null)).toBe(true);
+    const gap = buildWeekStory(input({ days: KEYS.map((key, i) => ({ key, total: i === 2 ? 0 : 50 })) }));
+    expect(gap.timerDays.at(2)).toBeNull();
+  });
+
+  it('compares won back with the week before, only when both are known', () => {
+    expect(buildWeekStory(input()).wonBackChange).toBe((125 - 94) * 7);
+    expect(buildWeekStory(input({ beforeDaily: 0 })).wonBackChange).toBeNull();
+    expect(buildWeekStory(input({ previousDays: KEYS.map((key) => ({ key, total: 0 })) })).wonBackChange).toBeNull();
+  });
+
+  it('takes opens from Android when it has them, and has no week before without', () => {
+    expect(buildWeekStory(input({ opensPerDay: { now: 31, previous: 37 } })).opens).toEqual({ now: 31, previous: 37 });
+    expect(buildWeekStory(input()).opens.previous).toBeNull();
+  });
+
+  it('adds the week up per hour of the day', () => {
+    const iv = [{ pkg: 'x', start: at(KEYS[0]!, 22, 0), end: at(KEYS[0]!, 22, 30) }, { pkg: 'x', start: at(KEYS[3]!, 22, 10), end: at(KEYS[3]!, 22, 40) }];
+    const s = buildWeekStory(input({ intervals: iv }));
+    expect(s.hours).toHaveLength(24);
+    expect(s.hours.at(22)).toBe(60);
+    expect(s.hours.reduce((a, b) => a + b, 0)).toBe(60);
   });
 });

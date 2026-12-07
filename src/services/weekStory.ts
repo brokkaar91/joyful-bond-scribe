@@ -22,6 +22,18 @@ function chosenTotals(days: DayUsage[], chosen: ReadonlySet<string>) {
   return days.map((d) => ({ key: d.key, total: sumPackages(d, chosen) }));
 }
 
+/** Opens a day of the chosen apps from Android's own counts; null when it gave none for these days. */
+function opensPerDay(days: DayUsage[], chosen: ReadonlySet<string>): number | null {
+  const counted = days.filter((d) => d.opens && d.total > 0);
+  if (counted.length === 0) return null;
+  const sum = counted.reduce((acc, d) => acc + [...chosen].reduce((n, pkg) => n + (d.opens?.[pkg] ?? 0), 0), 0);
+  return Math.round(sum / counted.length);
+}
+
+function minutesOf(days: DayUsage[], pkg: string): number {
+  return Math.round(days.reduce((acc, d) => acc + (d.perPackage[pkg] ?? 0), 0));
+}
+
 /** Daily averages per earlier week since the start: kept on the phone, filled from Android's log while it still has them. */
 async function weekHistory(days28: DayUsage[], chosen: ReadonlySet<string>, startedAt: number): Promise<{ week: string; avg: number }[]> {
   const stored = await getSetting<Record<string, number>>(WEEK_AVERAGES, {});
@@ -94,13 +106,12 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     goalWeekly: goal,
     age: settings.age,
     spentOn: await getSetting<SpentOn[]>(spentKey(first), []),
+    apps: apps
+      .filter((a) => a.selected)
+      .map((a) => ({ pkg: a.package, label: a.label, minutes: minutesOf(thisWeek, a.package), previous: minutesOf(previous, a.package) })),
+    opensPerDay: { now: opensPerDay(thisWeek, chosen), previous: opensPerDay(previous, chosen) },
   };
   return buildWeekStory(input);
-}
-
-/** What the user did with their time this week; only ever on their own share card. */
-export async function saveSpentOn(firstDay: string, spentOn: SpentOn[]): Promise<void> {
-  await setSetting(spentKey(firstDay), spentOn);
 }
 
 /** An example week for previews and the web build, so the story can be seen without data. */
@@ -140,5 +151,12 @@ export function exampleWeekStory(): WeekStory {
     goalWeekly: 210,
     age: 22,
     spentOn: [],
+    apps: [
+      { pkg: 'com.instagram.android', label: 'Instagram', minutes: 302, previous: 380 },
+      { pkg: 'com.zhiliaoapp.musically', label: 'TikTok', minutes: 216, previous: 260 },
+      { pkg: 'com.google.android.youtube', label: 'YouTube', minutes: 98, previous: 92 },
+      { pkg: 'com.snapchat.android', label: 'Snapchat', minutes: 42, previous: 143 },
+    ],
+    opensPerDay: { now: 31, previous: 37 },
   });
 }

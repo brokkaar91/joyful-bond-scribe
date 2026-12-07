@@ -1646,32 +1646,32 @@
     {
      "id": "story",
      "title": {
-      "en": "Play and share your week",
-      "nl": "Speel en deel je week"
+      "en": "Your week report, and sharing it",
+      "nl": "Je weekrapport, en het delen"
      },
      "intro": {
-      "en": "Your week as a short story, screen by screen, and as images to share.",
-      "nl": "Je week als kort verhaal, scherm voor scherm, en als afbeeldingen om te delen."
+      "en": "Your whole week on one screen: what you won back, the trend, where the time went and when.",
+      "nl": "Je hele week op één scherm: wat je terugwon, de trend, waar de tijd heen ging en wanneer."
      },
      "steps": [
       {
        "title": {
-        "en": "Tap “Play your week” in Insights",
-        "nl": "Tik op “Speel je week af” bij Inzichten"
+        "en": "Tap “Open your week report” in Insights",
+        "nl": "Tik op “Open je weekrapport” bij Inzichten"
        },
        "text": {
-        "en": "Tap to continue, hold to pause.",
-        "nl": "Tik om verder te gaan, houd vast om te pauzeren."
+        "en": "The tiles show what your phone measured. A tile without enough data stays away instead of guessing.",
+        "nl": "De tegels laten zien wat je telefoon mat. Een tegel zonder genoeg gegevens blijft weg in plaats van te gokken."
        }
       },
       {
        "title": {
-        "en": "Tap “Share your week”",
-        "nl": "Tik op “Deel je week”"
+        "en": "Tap “Share” at the top",
+        "nl": "Tik bovenaan op “Delen”"
        },
        "text": {
-        "en": "Choose “One image” with all the highlights, or every screen as its own story image.",
-        "nl": "Kies “Eén afbeelding” met alle hoogtepunten, of elk scherm als eigen story-afbeelding."
+        "en": "ScreenLimit makes one image in the size of a story, with your week in numbers.",
+        "nl": "ScreenLimit maakt één afbeelding in het formaat van een story, met je week in cijfers."
        }
       },
       {
@@ -1694,8 +1694,8 @@
      "premium": true,
      "try": {
       "label": {
-       "en": "Play your week",
-       "nl": "Speel je week af"
+       "en": "Open your week report",
+       "nl": "Open je weekrapport"
       },
       "route": "/week-story"
      }
@@ -1703,24 +1703,14 @@
     {
      "id": "report",
      "title": {
-      "en": "Weekly report and Time back",
-      "nl": "Weekrapport en Tijd terug"
+      "en": "Time back",
+      "nl": "Tijd terug"
      },
      "intro": {
-      "en": "The full picture of your week, and all the time you won back.",
-      "nl": "Het volledige beeld van je week, en alle tijd die je terugwon."
+      "en": "All the time you won back, week by week.",
+      "nl": "Alle tijd die je terugwon, week voor week."
      },
      "steps": [
-      {
-       "title": {
-        "en": "Weekly report",
-        "nl": "Weekrapport"
-       },
-       "text": {
-        "en": "Insights → “Open your weekly report”. You also get a notification when it’s ready.",
-        "nl": "Inzichten → “Open je weekrapport”. Je krijgt ook een melding als het klaar is."
-       }
-      },
       {
        "title": {
         "en": "Time back",
@@ -1729,6 +1719,16 @@
        "text": {
         "en": "Insights → “See all your time back”: your week, your month and everything since the start.",
         "nl": "Inzichten → “Bekijk al je teruggewonnen tijd”: je week, je maand en alles sinds het begin."
+       }
+      },
+      {
+       "title": {
+        "en": "A notification on Sunday",
+        "nl": "Een melding op zondag"
+       },
+       "text": {
+        "en": "On Sunday evening ScreenLimit tells you your week report is ready.",
+        "nl": "Op zondagavond laat ScreenLimit weten dat je weekrapport klaarstaat."
        }
       }
      ],
@@ -1788,8 +1788,8 @@
         "nl": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your full weekly report and sharing your week.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je volledige weekrapport en je week delen."
+        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your week report and sharing it.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je weekrapport en het delen ervan."
        }
       },
       {

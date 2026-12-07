@@ -5,6 +5,30 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-07 — The week report on one screen (WR2A)
+
+Geoff: "het weekraport moet in 1 scherm komen te staan niet 10 schermen … het moet ook deelbaar".
+Five ways on the canvas "ScreenLimit weekrapport op één scherm" (WR1–WR5); he liked WR2 (tiles),
+asked for more analytics, and chose WR2A ("Alles in beeld") of three richer versions.
+
+- **One screen instead of ten** (`src/app/week-story.tsx`, `src/components/WeekReport.tsx`): won
+  back with the week's bars against "before" and the change since last week; time a day over the
+  last six weeks with the streak; where the time went per app, with the change per app; opens a day
+  with the share put away within a minute; pauses let go and long scrolls stopped; the hours of the
+  day with the hardest one; days within the timers; years back by 80. A tile without enough data is
+  left out.
+- **Share** (top right) makes one 9:16 image (1080 × 1920) with totals only, never app names, drawn
+  in view as before (capturing off screen closed the app on Android).
+- **New numbers, tested** (`src/lib/weekStory.ts`): minutes per app this week and last
+  (`appSplit`, the smallest folded into "Other apps" past four), opens a day from Android's own
+  counts for both weeks, minutes per hour, per day within the limit, and the change in time won back.
+- **Gone:** the ten-screen story, its share menu and "what did you spend it on", and the separate
+  weekly report screen (`settings/weekly-report.tsx`, `lib/report.ts`). Insights has one button,
+  "Open your week report". The Sunday notification says "Your week on one screen, ready to share."
+- Manual and website updated; the website's week screenshots still show the old story.
+
+---
+
 ## 2026-12-05 — Settings in three groups (IS1)
 
 Five ways on the canvas "ScreenLimit instellingen opruimen" (now, IS1–IS4); Geoff chose IS1.

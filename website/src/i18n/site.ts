@@ -164,12 +164,12 @@ const en = {
   },
   week: {
     eyebrow: 'Your week · Premium',
-    title: 'Your week, as a story.',
-    lead: 'Every week, ten screens about your own seven days: what you won back, your hardest hour, and how often you reached for your phone. Only what your phone measured: a screen without enough data is left out, never guessed.',
+    title: 'Your whole week, on one screen.',
+    lead: 'Every week, one report about your own seven days: what you won back, your trend over the weeks, where the time went, when you reach for your phone and how often you let it go. Only what your phone measured: a tile without enough data is left out, never guessed.',
     points: [
-      ['Tap through it like a story', 'Ten screens, a few seconds each. Hold to pause.'],
-      ['Share one screen, or the whole week', 'As an image for your story or a group chat.'],
-      ['Totals only', 'A shared image never names the app you spent longest in. What you did with your time stays yours.'],
+      ['Everything at a glance', 'Small charts per tile, no scrolling through screens.'],
+      ['Share your week in one tap', 'One image in story size, for your Instagram story or a group chat.'],
+      ['Totals only', 'A shared image never names your apps. What you did with your time stays yours.'],
     ] as Pair[],
     shot: 'Your week in ScreenLimit: your hardest hour, in a heatmap of the week.',
     shotCard: 'A shared week from ScreenLimit: 8h 17m won back, day by day, with six numbers.',
@@ -247,7 +247,7 @@ const en = {
       'Every app, every block',
       'Strict mode',
       'Websites',
-      'Your week as a shareable story, and all your time back',
+      'Your week report to share, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
     earlyBody:
@@ -526,12 +526,12 @@ const nl: SiteText = {
   },
   week: {
     eyebrow: 'Jouw week · Premium',
-    title: 'Je week, als een story.',
-    lead: 'Elke week tien schermen over je eigen zeven dagen: wat je terugwon, je lastigste uur, en hoe vaak je je telefoon pakte. Alleen wat je telefoon mat: een scherm zonder genoeg gegevens valt weg, er wordt nooit gegokt.',
+    title: 'Je hele week, op één scherm.',
+    lead: 'Elke week één rapport over je eigen zeven dagen: wat je terugwon, je trend over de weken, waar de tijd heen ging, wanneer je naar je telefoon grijpt en hoe vaak je losliet. Alleen wat je telefoon mat: een tegel zonder genoeg gegevens valt weg, er wordt nooit gegokt.',
     points: [
-      ['Tik erdoorheen, als een story', 'Tien schermen, een paar tellen per scherm. Houd vast om te pauzeren.'],
-      ['Deel één scherm, of de hele week', 'Als plaatje voor je story of een groepsapp.'],
-      ['Alleen totalen', 'Een gedeeld plaatje noemt nooit de app waar je het langst in zat. Wat je met je tijd deed, blijft van jou.'],
+      ['Alles in één oogopslag', 'Kleine grafieken per tegel, niet door schermen heen tikken.'],
+      ['Deel je week met één tik', 'Eén plaatje in story-formaat, voor je Instagram-story of een groepsapp.'],
+      ['Alleen totalen', 'Een gedeeld plaatje noemt nooit je apps. Wat je met je tijd deed, blijft van jou.'],
     ] as Pair[],
     shot: 'Jouw week in ScreenLimit: je lastigste uur, in een heatmap van de week.',
     shotCard: 'Een gedeelde week uit ScreenLimit: 8u 17m teruggewonnen, dag voor dag, met zes cijfers.',
@@ -609,7 +609,7 @@ const nl: SiteText = {
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Websites',
-      'Je week als deelbare story, en al je teruggewonnen tijd',
+      'Je weekrapport om te delen, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
     earlyBody:

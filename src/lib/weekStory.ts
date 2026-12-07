@@ -3,11 +3,11 @@ import { SAME_VISIT_GAP_MS, type Interval } from './usage';
 import { yearsLost } from './years';
 
 /**
- * The weekly story (Geoff, 2026-10-03: design WS1–WS10). Ten screens with the
- * most valuable, shareable things about the last seven complete days, built
- * only from what the phone measured. A screen without enough data is left out
- * instead of filled with a guess. Everything here is pure; the screens and
- * the share images read the result.
+ * The week report (Geoff, 2026-12-07: WR2A, one screen instead of the ten of
+ * WS1–WS10). The most valuable things about the last seven complete days,
+ * built only from what the phone measured. A tile without enough data is left
+ * out instead of filled with a guess. Everything here is pure; the screen and
+ * the share image read the result.
  */
 
 export type StoryScreenId = 'number' | 'days' | 'hour' | 'reach' | 'autopilot' | 'wins' | 'pause' | 'best' | 'years' | 'spent';
@@ -37,7 +37,13 @@ export type StoryInput = {
   goalWeekly: number;
   age: number;
   spentOn: SpentOn[];
+  /** Minutes per chosen app this week and the week before. */
+  apps?: AppWeek[];
+  /** Opens a day from Android's own counts, this week and the week before; null when it gave none. */
+  opensPerDay?: { now: number | null; previous: number | null };
 };
+
+export type AppWeek = { pkg: string; label: string; minutes: number; previous: number };
 
 export type Visit = { pkg: string; start: number; end: number };
 
@@ -67,6 +73,16 @@ export type WeekStory = {
   years: { before: number; now: number; back: number } | null;
   spentOn: SpentOn[];
   screens: StoryScreenId[];
+  /** The apps that took the time, biggest first; the rest folded into one `other` row. */
+  apps: (AppWeek & { other: boolean })[];
+  /** Minutes in the chosen apps per hour of the day (0–23), the week together. */
+  hours: number[];
+  /** Per day: within the daily limit or not; null without a limit or without data that day. */
+  timerDays: (boolean | null)[];
+  /** Opens a day, and the week before when known. */
+  opens: { now: number; previous: number | null };
+  /** Won back this week minus won back the week before; null when either is unknown. */
+  wonBackChange: number | null;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -145,6 +161,24 @@ export function pauseRanking(arms: LabArm[]): WeekStory['pause'] {
     })
     .filter((a) => a.n >= MIN_ARM_TRIES)
     .sort((a, b) => b.rate - a.rate);
+}
+
+/** The biggest apps first; past `max` rows the smallest are folded into one "other" row. */
+export function appSplit(apps: AppWeek[], max = 4): WeekStory['apps'] {
+  const used = apps.filter((a) => a.minutes > 0 || a.previous > 0).sort((a, b) => b.minutes - a.minutes);
+  if (used.length <= max) return used.map((a) => ({ ...a, other: false }));
+  const keep = used.slice(0, max - 1).map((a) => ({ ...a, other: false }));
+  const rest = used.slice(max - 1);
+  return [
+    ...keep,
+    {
+      pkg: '',
+      label: '',
+      minutes: rest.reduce((s, a) => s + a.minutes, 0),
+      previous: rest.reduce((s, a) => s + a.previous, 0),
+      other: true,
+    },
+  ];
 }
 
 export function buildWeekStory(input: StoryInput): WeekStory {
@@ -242,5 +276,13 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     years,
     spentOn: input.spentOn,
     screens,
+    apps: appSplit(input.apps ?? []),
+    hours: Array.from({ length: 24 }, (_, h) => Math.round(heat.reduce((a, row) => a + (row[h] ?? 0), 0))),
+    timerDays: totals.map((t) => (input.limitMin > 0 && t > 0 ? t <= input.limitMin : null)),
+    opens: {
+      now: input.opensPerDay?.now ?? Math.round(mean(perDay)),
+      previous: input.opensPerDay?.previous ?? null,
+    },
+    wonBackChange: before > 0 && previousAvg > 0 ? (previousAvg - avg) * 7 : null,
   };
 }

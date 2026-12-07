@@ -154,7 +154,7 @@ export async function scheduleWeeklyReport(): Promise<void> {
     identifier: 'weekly-report',
     content: {
       title: tr('Your week is ready.'),
-      body: tr('Ten minutes of honest numbers, and one thing to try.'),
+      body: tr('Your week on one screen, ready to share.'),
       data: { url: '/week' },
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },
