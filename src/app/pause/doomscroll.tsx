@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, BackHandler, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  BreathingShield,
   FactCard,
   FeedBrake,
   GlassButton,
-  GlassCard,
   Icon,
   IntroStage,
   PrimaryButton,
@@ -159,28 +158,18 @@ export default function DoomscrollPause() {
   const facts = late ? SLEEP_FACTS : DAY_FACTS;
   const fact = facts.length > 0 ? facts[(new Date().getDate() * 3 + loops) % facts.length]! : null;
 
-  const title = late
-    ? sleep
-      ? tr('Stopping now means {minutes} more minutes of sleep.', { minutes })
-      : tr('Still scrolling at this hour?')
-    : measured
-      ? tr('Your thumb scrolled {distance}.', { distance: shownDistance })
-      : tr('{minutes} minutes in {app}', { minutes, app });
-  const body = late
-    ? measured
-      ? tr('Your thumb already scrolled {distance}.', { distance })
-      : tr('{minutes} minutes in {app}, and the night is getting shorter.', { minutes, app })
-    : measured
-      ? tr('In {minutes} minutes without a break.', { minutes })
-      : tr('Without a break. Fine if you chose it — did you?');
+  const tint = late ? c.amber : c.accent;
+  const lead = measured
+    ? tr('{minutes} minutes without a break · {distance} scrolled', { minutes, distance: shownDistance })
+    : tr('{minutes} minutes without a break in {app}', { minutes, app });
 
   return (
     <ScreenBackground>
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          // Distance or sleep, a fact, the breath and the question: one screen.
-          { gap: space.sm, paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          // DS1 (Geoff, 2026-12-07): the breath is the centre of the screen.
+          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
         ]}
       >
         <View style={styles.top}>
@@ -188,87 +177,83 @@ export default function DoomscrollPause() {
           <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
             {app}
           </Text>
-          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : tr('Doomscroll limit')}</Text>
+          <Text style={[t.caption, { color: c.textMuted }]}>
+            {demo ? tr('ScreenLimit · preview') : late ? formatClock(new Date()) : tr('Doomscroll limit')}
+          </Text>
         </View>
 
-        {late && alarm ? (
-          <Reveal play={play} delay={INTRO_MS} style={styles.alarm}>
-            <Icon name="moon" size={20} color={c.amber} />
-            <Text style={[t.bodyMedium, { fontSize: 15, color: c.amber }]}>
-              {tr('Your alarm goes off at {time}', { time: formatClock(alarm) })}
+        <Reveal play={play} delay={INTRO_MS} style={styles.hero}>
+          {late && alarm ? (
+            <View style={styles.alarm}>
+              <Icon name="moon" size={18} color={c.amber} />
+              <Text style={[t.bodyMedium, { fontSize: 15, color: c.amber }]}>
+                {tr('Your alarm goes off at {time}', { time: formatClock(alarm) })}
+              </Text>
+            </View>
+          ) : (
+            <Text accessibilityRole="header" style={[t.body, styles.center, { fontSize: 14, color: c.textSecondary }]}>
+              {lead}
             </Text>
-          </Reveal>
-        ) : null}
+          )}
+        </Reveal>
 
-        <Reveal play={play} delay={INTRO_MS + 100} style={styles.hero}>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 28, lineHeight: 32, color: c.textPrimary }]}>
-            {title}
-          </Text>
-          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{body}</Text>
+        <Reveal play={play} delay={INTRO_MS + 100} style={styles.ringWrap}>
+          <BreathRing total={breathe} left={left} color={tint} night={late} />
+          {late ? null : (
+            <Text style={[t.body, styles.center, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+              {left > 0 ? tr('The longer you keep going, the longer this pause gets.') : tr('Your call now.')}
+            </Text>
+          )}
         </Reveal>
 
         <Reveal play={play} delay={INTRO_MS + 300} style={styles.rest}>
+          {sleep ? (
+            <View style={styles.tiles}>
+              <SleepTile label={tr('Stop now')} time={formatDuration(sleep.stopNowMin)} strong />
+              <SleepTile label={tr('Another {minutes} minutes', { minutes })} time={formatDuration(sleep.laterMin)} />
+            </View>
+          ) : null}
 
-        {sleep ? (
-          <GlassCard style={[styles.card, { borderColor: 'rgba(243,179,122,0.3)' }]}>
-            <Bar label={tr('Stop now')} value={tr('{time} of sleep', { time: formatDuration(sleep.stopNowMin) })} share={1} color={c.amber} strong play={play} />
-            <Bar
-              label={tr('Another {minutes} minutes', { minutes })}
-              value={tr('{time} of sleep', { time: formatDuration(sleep.laterMin) })}
-              share={sleep.laterMin / sleep.stopNowMin}
-              color="rgba(243,179,122,0.45)"
-              play={play}
-            />
-          </GlassCard>
-        ) : null}
+          {fact ? <FactCard fact={fact} compact /> : null}
 
-        {fact ? <FactCard fact={fact} compact /> : null}
+          {late ? null : (
+            <View style={styles.question}>
+              <Text accessibilityRole="header" style={[t.heading, { fontSize: 14, color: c.textPrimary }]}>
+                {tr('Feel better than when you started?')}
+              </Text>
+              <View accessibilityRole="radiogroup" style={styles.moods}>
+                {MOODS.map((m) => {
+                  const on = mood === m.id;
+                  return (
+                    <Pressable
+                      key={m.id}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: on }}
+                      onPress={() => setMood(on ? null : m.id)}
+                      style={[
+                        styles.mood,
+                        {
+                          backgroundColor: on ? c.accentTint : 'rgba(255,255,255,0.05)',
+                          borderColor: on ? c.accentBorder : 'rgba(255,255,255,0.14)',
+                        },
+                      ]}
+                    >
+                      <Text style={[t.bodyMedium, { fontSize: 15, color: on ? c.textPrimary : c.textSecondary }]}>{m.label}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          )}
 
-        <View style={styles.breathe} accessibilityLiveRegion="polite">
-          {ready ? <BreathingShield seconds={breathe} size={64} showLabel={false} /> : <View style={styles.shieldPlace} />}
-          <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-            {left > 0
-              ? tr('Take a breath. The longer you keep going, the longer this pause gets.')
-              : tr('Your call now.')}
-          </Text>
-        </View>
+          <View style={styles.spacer} />
 
-        <GlassCard style={styles.card}>
-          <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
-            {tr('Do you feel better than when you started?')}
-          </Text>
-          <View accessibilityRole="radiogroup" style={styles.moods}>
-            {MOODS.map((m) => {
-              const on = mood === m.id;
-              return (
-                <Pressable
-                  key={m.id}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: on }}
-                  onPress={() => setMood(on ? null : m.id)}
-                  style={[
-                    styles.mood,
-                    {
-                      backgroundColor: on ? c.accentTint : 'rgba(255,255,255,0.05)',
-                      borderColor: on ? c.accentBorder : 'rgba(255,255,255,0.14)',
-                    },
-                  ]}
-                >
-                  <Text style={[t.bodyMedium, { fontSize: 15, color: on ? c.textPrimary : c.textSecondary }]}>{m.label}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </GlassCard>
-
-        <View style={styles.spacer} />
-
-        <PrimaryButton label={late ? tr('Good night — stop scrolling') : tr('Stop scrolling')} onPress={() => void stop()} />
-        <GlassButton
-          label={left > 0 ? tr('5 more minutes · {seconds} s', { seconds: left }) : tr('5 more minutes')}
-          disabled={left > 0 || busy}
-          onPress={() => void more()}
-        />
+          <PrimaryButton label={late ? tr('Good night — stop scrolling') : tr('Stop scrolling')} onPress={() => void stop()} />
+          <GlassButton
+            label={left > 0 ? tr('5 more minutes · {seconds} s', { seconds: left }) : tr('5 more minutes')}
+            disabled={left > 0 || busy}
+            onPress={() => void more()}
+          />
         </Reveal>
       </ScrollView>
       <IntroStage play={play} hold={INTRO_MS - 250}>
@@ -278,57 +263,108 @@ export default function DoomscrollPause() {
   );
 }
 
-/** One labelled bar: the sleep if you stop now, or after another stretch. */
-function Bar({
-  label,
-  value,
-  share,
-  color,
-  strong = false,
-  play = false,
-}: {
-  label: string;
-  value: string;
-  share: number;
-  color: string;
-  strong?: boolean;
-  /** Grow the bar from the left once the screen has filled in. */
-  play?: boolean;
-}) {
-  const { c, t } = useTheme();
+const RING = 220;
+const STROKE = 10;
+const RADIUS = (RING - STROKE) / 2 - 1;
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+/**
+ * DS1's ring: it fills as the seconds run out, and says when to breathe in
+ * and out (four seconds each). The fill glides between seconds.
+ */
+function BreathRing({ total, left, color, night }: { total: number; left: number; color: string; night: boolean }) {
+  const { c, t, reducedMotion: reduce } = useTheme();
+  const around = 2 * Math.PI * RADIUS;
+  const done = useRef(new Animated.Value(0)).current;
+  const gone = total - left;
+
+  useEffect(() => {
+    const to = total > 0 ? gone / total : 1;
+    if (reduce) {
+      done.setValue(to);
+      return;
+    }
+    const run = Animated.timing(done, { toValue: to, duration: 950, easing: Easing.linear, useNativeDriver: false });
+    run.start();
+    return () => run.stop();
+  }, [gone, total, reduce, done]);
+
+  const phase = left <= 0 ? tr('Your call') : Math.floor(gone / 4) % 2 === 0 ? tr('Breathe in') : tr('Breathe out');
+  const offset = done.interpolate({ inputRange: [0, 1], outputRange: [around, 0] });
+
   return (
-    <View accessible accessibilityLabel={`${label}: ${value}`} style={styles.bar}>
-      <View style={styles.barHead}>
-        <Text style={[t.caption, { fontSize: 13, color: strong ? c.textPrimary : c.textSecondary }]}>{label}</Text>
-        <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: strong ? c.textPrimary : c.textSecondary }]}>{value}</Text>
-      </View>
-      <View style={styles.track}>
-        <Reveal
-          play={play}
-          delay={INTRO_MS + 500}
-          duration={1100}
-          kind="growX"
-          style={[styles.fill, { width: `${Math.round(Math.min(1, Math.max(0.04, share)) * 100)}%`, backgroundColor: color }]}
+    <View
+      accessible
+      accessibilityRole="timer"
+      accessibilityLabel={left > 0 ? `${phase}. ${tr('{seconds} seconds left', { seconds: left })}` : phase}
+      style={styles.ring}
+    >
+      <Svg width={RING} height={RING} viewBox={`0 0 ${RING} ${RING}`}>
+        <Circle
+          cx={RING / 2}
+          cy={RING / 2}
+          r={RADIUS}
+          fill={night ? 'rgba(243,179,122,0.05)' : 'rgba(52,211,153,0.06)'}
+          stroke="rgba(255,255,255,0.10)"
+          strokeWidth={STROKE}
         />
+        <AnimatedCircle
+          cx={RING / 2}
+          cy={RING / 2}
+          r={RADIUS}
+          fill="none"
+          stroke={color}
+          strokeWidth={STROKE}
+          strokeLinecap="round"
+          strokeDasharray={`${around} ${around}`}
+          strokeDashoffset={offset}
+          transform={`rotate(-90 ${RING / 2} ${RING / 2})`}
+        />
+      </Svg>
+      <View style={styles.ringText} pointerEvents="none">
+        <Text style={[t.bodyMedium, { fontSize: 14, color: night ? '#FCD9B8' : '#A7F3D0' }]}>{phase}</Text>
+        <Text style={[t.display, { fontSize: 64, lineHeight: 68, color: c.textPrimary }]}>{Math.max(0, left)}</Text>
+        <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{tr('seconds')}</Text>
       </View>
     </View>
   );
 }
 
+/** At night: the sleep if you stop now, or after another stretch. */
+function SleepTile({ label, time, strong = false }: { label: string; time: string; strong?: boolean }) {
+  const { c, t } = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${label}: ${tr('{time} of sleep', { time })}`}
+      style={[
+        styles.tile,
+        strong
+          ? { backgroundColor: 'rgba(243,179,122,0.12)', borderColor: 'rgba(243,179,122,0.45)' }
+          : { backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.12)' },
+      ]}
+    >
+      <Text style={[t.caption, { fontSize: 12, fontWeight: '600', color: strong ? c.amber : c.textSecondary }]}>{label}</Text>
+      <Text style={[t.display, { fontSize: 24, lineHeight: 28, color: strong ? c.textPrimary : c.textSecondary }]}>{time}</Text>
+      <Text style={[t.caption, { fontSize: 12, color: c.textMuted }]}>{tr('of sleep')}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, gap: space.md, paddingHorizontal: space.xl },
+  content: { flexGrow: 1, gap: space.base, paddingHorizontal: space.xl },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  alarm: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  alarm: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
   hero: { gap: 6 },
-  card: { gap: space.sm, borderRadius: 22 },
-  bar: { gap: 4 },
-  barHead: { flexDirection: 'row', justifyContent: 'space-between' },
-  track: { height: 10, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.06)', overflow: 'hidden' },
-  fill: { height: 10, borderRadius: 5 },
+  center: { textAlign: 'center' },
+  ringWrap: { alignItems: 'center', gap: space.md },
+  ring: { width: RING, height: RING, alignItems: 'center', justifyContent: 'center' },
+  ringText: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  tiles: { flexDirection: 'row', gap: space.md },
+  tile: { flex: 1, padding: 14, borderRadius: 18, borderWidth: 1, gap: 2 },
+  question: { gap: space.sm },
   moods: { flexDirection: 'row', gap: space.sm },
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   spacer: { flexGrow: 1, minHeight: space.md },
-  breathe: { flexDirection: 'row', alignItems: 'center', gap: space.base },
-  rest: { flexGrow: 1, gap: space.sm },
-  shieldPlace: { width: 64, height: 75 },
+  rest: { flexGrow: 1, gap: space.base },
 });

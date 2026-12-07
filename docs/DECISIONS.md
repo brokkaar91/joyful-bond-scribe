@@ -5,6 +5,23 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-07 — Doomscroll pause: breathe first (DS1)
+
+Geoff: "De doomscroll screen kan beter" — five ways on the canvas "ScreenLimit doomscroll-pauze"
+(DS1–DS5, each with a night version), then five richer takes on DS1 (DS1A–DS1E). He chose
+the plain DS1 ("DS1 doen we").
+
+- A large breathing ring is the centre of the screen: it fills as the seconds run out and says
+  "Breathe in" / "Breathe out" every four seconds. Length still 8, 16, 24 s per loop.
+- By day: one line above it ("15 minutes without a break · 84 m scrolled"), one sourced fact,
+  the mood question, Stop scrolling / 5 more minutes.
+- At night (after 23:00): amber ring, the alarm time, two tiles "Stop now 7h 43m" and
+  "Another 8 minutes 7h 35m", a sleep fact; no mood question.
+- DS1A–DS1E stay on the canvas as ideas for later (today's sessions, own mood history,
+  evening-light meter).
+
+---
+
 ## 2026-12-07 — The week report on one screen (WR2A)
 
 Geoff: "het weekraport moet in 1 scherm komen te staan niet 10 schermen … het moet ook deelbaar".
