@@ -5,6 +5,20 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-09 — The Play Store page: one orbit, eight screenshots
+
+Geoff compared A, B, C, four panoramas and six triptychs on the canvas "ScreenLimit Play
+Store-pagina" and picked triptych 5 ("Je dag in een baan"), to be made Play Store ready with ASO.
+
+- Eight 1080 × 1920 screenshots per language (EN, NL), cut from one panorama. 1–3 are one
+  picture: the Today screen on a big tilted phone across 1 and 2, the day's numbers on an orbit.
+  4–8: doomscroll pause, pause, blocks, night, week; the orbit line runs on through all eight.
+- A phone frame was asked for, so the screenshots keep one. Captions stay under 20% of the image.
+- Name "ScreenLimit: App Blocker" / "ScreenLimit: Apps blokkeren"; texts and keyword reasoning in
+  `docs/store/LISTING.md`. Old screenshots (Think first, Feed filter) are gone.
+
+---
+
 ## 2026-12-07 — Doomscroll pause: breathe first (DS1)
 
 Geoff: "De doomscroll screen kan beter" — five ways on the canvas "ScreenLimit doomscroll-pauze"
