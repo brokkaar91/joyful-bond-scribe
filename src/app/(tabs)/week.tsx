@@ -290,7 +290,7 @@ export default function Week() {
 
         <PrimaryButton
           label={tr('Open your week report')}
-          onPress={() => requirePremium('report') && router.push('/week-story')}
+          onPress={() => router.push('/week-story')}
         />
         <GlassButton
           label={tr('See all your time back')}

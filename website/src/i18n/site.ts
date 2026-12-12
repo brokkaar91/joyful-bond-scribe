@@ -247,7 +247,7 @@ const en = {
       'Every app, every block',
       'Strict mode',
       'Websites',
-      'Your week report to share, and all your time back',
+      'Your full week report to share, and all your time back',
     ],
     earlyTitle: 'Early bird: lifetime at the launch price',
     earlyBody:
@@ -612,7 +612,7 @@ const nl: SiteText = {
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strikte modus',
       'Websites',
-      'Je weekrapport om te delen, en al je teruggewonnen tijd',
+      'Je hele weekrapport om te delen, en al je teruggewonnen tijd',
     ],
     earlyTitle: 'Vroege vogels: Premium voor altijd',
     earlyBody:

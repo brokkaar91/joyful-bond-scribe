@@ -103,10 +103,14 @@ function Tile({ children, wide, tone = 'glass', label }: { children: React.React
   );
 }
 
-/** The screen's tiles. `labels` are the apps' names as the user knows them. */
-export function WeekReportTiles({ story, labels }: { story: WeekStory; labels: Record<string, string> }) {
+/**
+ * The screen's tiles. `labels` are the apps' names as the user knows them.
+ * `teaser` (free users): only the headline and your top app; the rest is Premium.
+ */
+export function WeekReportTiles({ story, labels, teaser = false }: { story: WeekStory; labels: Record<string, string>; teaser?: boolean }) {
   const { c, t } = useTheme();
   const f = facts(story);
+  const apps = teaser ? story.apps.filter((a) => !a.other).slice(0, 1) : story.apps;
   const totalApps = story.apps.reduce((a, x) => a + x.minutes, 0);
   const compareApps = story.previousAvg > 0;
   const initials = dayInitials(story.days.map((d) => d.key));
@@ -222,7 +226,7 @@ export function WeekReportTiles({ story, labels }: { story: WeekStory; labels: R
         </View>
       </Tile>
 
-      {f.weeks ? (
+      {f.weeks && !teaser ? (
         <Tile wide label={tr('Time a day went from {from} to {to}', { from: formatDuration(f.weeks[0]!.avg), to: formatDuration(f.weeks.at(-1)!.avg) })}>
           <View style={styles.spread}>
             <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{trCount(f.weeks.length, 'Time a day · last {n} week', 'Time a day · last {n} weeks')}</Text>
@@ -242,19 +246,23 @@ export function WeekReportTiles({ story, labels }: { story: WeekStory; labels: R
         </Tile>
       ) : null}
 
-      {totalApps > 0 ? (
+      {totalApps > 0 && apps.length > 0 ? (
         <Tile wide>
           <View style={styles.spread}>
-            <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Where it went · {time}', { time: formatDuration(totalApps) })}</Text>
+            <Text style={[styles.tileLabel, { color: c.textSecondary }]}>
+              {teaser ? tr('Your top app') : tr('Where it went · {time}', { time: formatDuration(totalApps) })}
+            </Text>
             {compareApps ? <Text style={[styles.note, { color: c.textMuted }]}>{tr('vs last week')}</Text> : null}
           </View>
-          <View style={styles.stack} accessible={false} importantForAccessibility="no-hide-descendants">
-            {story.apps.map((a, i) => (
-              <View key={a.pkg || 'other'} style={{ flex: a.minutes, backgroundColor: a.other ? OTHER_COLOR : APP_COLORS[i] }} />
-            ))}
-          </View>
+          {teaser ? null : (
+            <View style={styles.stack} accessible={false} importantForAccessibility="no-hide-descendants">
+              {story.apps.map((a, i) => (
+                <View key={a.pkg || 'other'} style={{ flex: a.minutes, backgroundColor: a.other ? OTHER_COLOR : APP_COLORS[i] }} />
+              ))}
+            </View>
+          )}
           <View style={styles.legend}>
-            {story.apps.map((a, i) => {
+            {apps.map((a, i) => {
               const delta = a.minutes - a.previous;
               return (
                 <View
@@ -277,9 +285,9 @@ export function WeekReportTiles({ story, labels }: { story: WeekStory; labels: R
         </Tile>
       ) : null}
 
-      {small.map((tile, i) => tile(small.length % 2 === 1 && i === small.length - 1))}
+      {teaser ? null : small.map((tile, i) => tile(small.length % 2 === 1 && i === small.length - 1))}
 
-      {f.years !== null ? (
+      {f.years !== null && !teaser ? (
         <Tile wide tone="violet" label={tr('Kept up, that is {n} years back by age 80', { n: formatYears(f.years) })}>
           <View style={styles.spread}>
             <Text style={[t.body, { fontSize: 13, color: c.violetText }]}>{tr('Kept up, by age 80')}</Text>

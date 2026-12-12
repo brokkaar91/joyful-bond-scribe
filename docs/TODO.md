@@ -35,7 +35,7 @@ Laatst bijgewerkt: 12 december 2026.
 
 ## 5. Beslissingen die nog open staan
 - [ ] Lifetime-aankoop ook na de lancering houden? Zo ja: welke prijs daarna?
-- [ ] Gratis voorproefje van het weekrapport voor gratis gebruikers (nu krijgen ze meteen het betaalscherm)
+- [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 
 ## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")
 - [ ] Store listing experiment: korte beschrijving, daarna screenshots (elk minstens 7 dagen)

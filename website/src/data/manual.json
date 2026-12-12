@@ -1418,8 +1418,8 @@
       "nl": "Je weekrapport, en het delen"
      },
      "intro": {
-      "en": "Your whole week on one screen: what you won back, the trend, where the time went and when.",
-      "nl": "Je hele week op één scherm: wat je terugwon, de trend, waar de tijd heen ging en wanneer."
+      "en": "Your whole week on one screen: what you won back, the trend, where the time went and when. Free, you see the top: your time won back and your top app. The rest, and sharing it, come with Premium.",
+      "nl": "Je hele week op één scherm: wat je terugwon, de trend, waar de tijd heen ging en wanneer. Gratis zie je de bovenkant: je teruggewonnen tijd en je topapp. De rest, en het delen, krijg je met Premium."
      },
      "steps": [
       {
@@ -1556,8 +1556,8 @@
         "nl": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your week report and sharing it.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je weekrapport en het delen ervan."
+        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your full week report and sharing it.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je hele weekrapport en het delen ervan."
        }
       },
       {

@@ -42,7 +42,8 @@ class ShareBoundary extends React.Component<{ onError: () => void; children: Rea
 
 /**
  * Your week on one screen (Geoff, 2026-12-07: WR2A, in place of the ten-screen
- * story). Premium. Share makes one 9:16 image with totals only.
+ * story). Free users see the top of it and the rest with Premium (Geoff,
+ * 2026-12-12). Share (Premium) makes one 9:16 image with totals only.
  */
 export default function WeekReportScreen() {
   const { c, t } = useTheme();
@@ -63,12 +64,7 @@ export default function WeekReportScreen() {
 
   useEffect(() => {
     if (demo) return;
-    if (!entitled && !PREMIUM_PREVIEW) {
-      // The paywall takes this screen's place. (Pushing it and then going back
-      // closed the paywall again and left "Reading your week…" for ever.)
-      router.replace({ pathname: '/paywall', params: { source: 'feature', feature: 'report' } });
-      return;
-    }
+    // Free users read their week too and see the top of it (`teaser`).
     if (needsUsage) return;
     setFailed(false);
     void loadWeekStory()
@@ -77,7 +73,10 @@ export default function WeekReportScreen() {
         setStory(null);
         setFailed(true);
       });
-  }, [demo, entitled, needsUsage, attempt]);
+  }, [demo, needsUsage, attempt]);
+
+  /** Free: the headline and your top app, then the rest behind Premium (Geoff, 2026-12-12). */
+  const teaser = !demo && !entitled && !PREMIUM_PREVIEW;
 
   /**
    * Draw the image on screen, save it and open Android's share sheet. It is
@@ -172,20 +171,37 @@ export default function WeekReportScreen() {
           <Text accessibilityRole="header" style={[t.title, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary }]}>{range}</Text>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityHint={tr('Only totals are shared: never which apps.')}
-          disabled={making}
-          onPress={() => void share()}
-          style={({ pressed }) => [styles.share, { backgroundColor: c.accent, opacity: pressed || making ? 0.8 : 1 }]}
-        >
-          <Icon name="share" size={16} color={c.textOnAccent} />
-          <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Share')}</Text>
-        </Pressable>
+        {teaser ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityHint={tr('Only totals are shared: never which apps.')}
+            disabled={making}
+            onPress={() => void share()}
+            style={({ pressed }) => [styles.share, { backgroundColor: c.accent, opacity: pressed || making ? 0.8 : 1 }]}
+          >
+            <Icon name="share" size={16} color={c.textOnAccent} />
+            <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Share')}</Text>
+          </Pressable>
+        )}
       </View>
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xl }]}>
-        <WeekReportTiles story={story} labels={labels} />
+        <WeekReportTiles story={story} labels={labels} teaser={teaser} />
+        {teaser ? (
+          <View style={[styles.locked, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
+            <View style={[styles.lockIcon, { backgroundColor: c.violetTint }]}>
+              <Icon name="lock" size={20} color={c.violetText} />
+            </View>
+            <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('There is more in your week')}</Text>
+            <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary, textAlign: 'center' }]}>
+              {tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses you let go and how your weeks are changing.')}
+            </Text>
+            <PrimaryButton
+              label={tr('See your full week with Premium')}
+              onPress={() => router.push({ pathname: '/paywall', params: { source: 'feature', feature: 'report' } })}
+            />
+          </View>
+        ) : null}
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log. The image you share shows totals only, never which apps.')}
         </Text>
@@ -233,4 +249,6 @@ const styles = StyleSheet.create({
   share: { minHeight: 48, paddingHorizontal: space.base, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
   content: { paddingHorizontal: space.base, gap: space.md },
   making: { gap: space.md, backgroundColor: '#03050A' },
+  locked: { padding: space.lg, borderRadius: 20, borderWidth: 1, gap: space.md, alignItems: 'center' },
+  lockIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

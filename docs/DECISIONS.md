@@ -5,6 +5,16 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-12 — Free users see the top of their week; the website shows today's app
+
+- **Week report teaser.** Free users open "Your week" too: they see the headline (time won back,
+  or time a day) and their top app. The trend, where all the time went, opens a day, the hardest
+  hour, pauses, timers and years sit behind one card: "See your full week with Premium". Sharing
+  the image stays Premium. Before, free users got the paywall without seeing anything.
+- **Website screens** (pause, today, doomscroll, blocks) are now made from the same templates as
+  the Play Store images (`docs/store/source/screens.py`), so the site and the store show the same
+  app. The old Insights screen is gone.
+
 ## 2026-12-12 — Dutch slogan, natural Dutch, and one change everywhere
 
 - Dutch slogan: **"Minder scherm. Meer leven."** The English one stays "Use your phone. Don’t
