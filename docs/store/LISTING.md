@@ -74,7 +74,7 @@ Apps blokkeren, focusmodus en inzicht in je schermtijd in één app, voor iedere
 
 ZO WERKT HET
 • Een pauze vóór je apps: vóór Instagram, TikTok, YouTube of elke andere sociale media-app die je kiest, adem je 8 seconden mee. Open je hem die dag opnieuw, dan duurt de pauze iets langer. Daarna kies jij: laat maar, of open hem voor 5, 10 of 15 minuten.
-• Stop met doomscrollen: de doomscroll-limiet zet een pauze midden in een lange scroll. ’s Avonds laat zie je wat nu stoppen betekent voor je nachtrust.
+• Stop met doomscrollen: de doomscroll-limiet zet een pauze midden in lang scrollen. ’s Avonds laat zie je wat nu stoppen betekent voor je nachtrust.
 • Focusmodus: één tik en je afleidende apps rusten een halfuur of langer. Bellen en chatten blijft werken.
 • Blokken op schema: bedtijd, studeren, diep werk, of een hele avond digitale detox. Blokken die vanzelf beginnen.
 • Strikte modus: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten.

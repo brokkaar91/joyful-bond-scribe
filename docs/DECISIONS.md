@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-12 — Dutch slogan, natural Dutch, and one change everywhere
+
+- Dutch slogan: **"Minder scherm. Meer leven."** The English one stays "Use your phone. Don’t
+  let it use you." "Gebruik je telefoon. Niet andersom." is gone everywhere.
+- Dutch is written, not translated. The website’s Dutch homepage and about 140 app strings were
+  rewritten in plain spoken Dutch (for example "we checken even bij je in", "onder je ‘vóór’" and
+  "Laat hem jou niet gebruiken" are gone). The manual, store text and Dutch screenshot 05 followed.
+- Standing rule (Geoff): a change is made in every place it shows up, at once: app, website,
+  manual, store listing and screenshots, docs. Written into CLAUDE.md.
+
+---
+
 ## 2026-12-09 — The Play Store page: one orbit, eight screenshots
 
 Geoff compared A, B, C, four panoramas and six triptychs on the canvas "ScreenLimit Play

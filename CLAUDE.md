@@ -11,6 +11,7 @@
 ## What we are building
 PauseLoop8 is an Android-first awareness app about phone and AI overuse for young adults (18–29) in the Netherlands and Flanders.
 Tagline: "Use your phone. Don't let it use you." Subline: "Pause before you scroll. Think before you prompt."
+Dutch tagline (Geoff, 2026-12-12): "Minder scherm. Meer leven." — never a word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok, ChatGPT), PauseLoop8 shows an 8-second pause
 in the shape of a figure 8 — THE core idea and the reason for the name: a light travels the 8 once (top loop = breathe in 4 s,
@@ -84,6 +85,15 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 - Daily budget warning at 80 %, pause gets longer (2 loops = 16 s) when the budget is used up.
 
 ## How to work with Geoff
+- **One change, everywhere (Geoff, 2026-12-12).** Any change to copy, a feature, a price, a limit, a
+  name or the slogan is made in every place it shows up, in the same piece of work, without being asked:
+  the app (`src/i18n` English and `nl.json`), the website (`website/src/i18n`, English and Dutch, and the
+  manual via `src/data/manual.json` + `cd website && node scripts/sync-data.mjs`), the store listing and its screenshots
+  (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), `docs/PLAY-RELEASE.md`,
+  `docs/TODO.md` and `docs/DECISIONS.md`. Before finishing, grep the whole repo for the old wording.
+  Historic design files in `design/` are archive and stay as they are.
+- **Dutch is written, not translated.** Dutch copy reads like it was thought up in Dutch: plain spoken
+  Dutch, warm, never a word-for-word copy of the English sentence.
 - He is an entrepreneur, not a developer. Before big steps, explain in 2–3 Dutch sentences what you will do and why.
 - After each milestone: tell him exactly how to test it on his phone.
 - Commit small, with clear messages. Never commit secrets or keystores.

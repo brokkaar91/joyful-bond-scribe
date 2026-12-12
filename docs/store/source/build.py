@@ -78,7 +78,7 @@ T = {
         distr='Afleiding eruit.', shieldbtn='Schild omhoog', upnext='Hierna', bedtime='Bedtijd', deep='Diep werk',
         tomorrow='morgen 09:00', tools='Je hulpmiddelen', doomlimit='Doomscroll limit', doomon='Aan · na 15 min',
         timers='App-timers', perday='1u per dag',
-        pausebefore='Even pauze voor Instagram', nth='2e keer vandaag, dus deze pauze duurt 16 s. Adem mee, daarna kies jij.',
+        pausebefore='Even pauze vóór Instagram', nth='2e keer vandaag, dus deze pauze duurt 16 s. Adem mee, daarna kies jij.',
         bout='Adem uit…', bin='Adem in', bout2='Adem uit', naps='1u 12m op Instagram vandaag. Zo lang als 3 powernaps.',
         fact='Ongeveer een derde van het gebruik van sociale media komt door gewoonte, niet door vrije keuze.', strong='STERK', early='VROEG',
         letitgo='Laat maar', openany='Toch openen · 9 s',

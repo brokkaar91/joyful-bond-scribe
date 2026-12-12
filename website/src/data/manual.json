@@ -131,7 +131,7 @@
       {
        "title": {
         "en": "Show on top of other apps",
-        "nl": "Weergeven bovenop andere apps"
+        "nl": "Bovenop andere apps"
        },
        "text": {
         "en": "Puts the pause screen on top at once, instead of a moment later.",
@@ -337,7 +337,7 @@
       {
        "title": {
         "en": "When the time is up, we check in",
-        "nl": "Als de tijd om is, checken we in"
+        "nl": "Als de tijd om is, komen we even kijken"
        },
        "text": {
         "en": "A short check-in asks if you’re done. Keep going and the next pause comes.",
@@ -825,7 +825,7 @@
      "tips": [
       {
        "en": "A real emergency, like a ticket or a code? “Emergency open” opens the app right away for 10 minutes, 3 times a week. Hold the button to use it.",
-       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, 3 keer per week. Houd de knop vast om het te gebruiken."
+       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, 3 keer per week. Houd de knop ingedrukt om hem te gebruiken."
       },
       {
        "en": "Don’t need it after all? Tap “Keep it closed”.",
