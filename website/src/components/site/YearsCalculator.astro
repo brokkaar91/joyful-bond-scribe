@@ -1,0 +1,166 @@
+---
+/**
+ * "How many years of your life go to your phone?" — the same formula as the
+ * app (CLAUDE.md, Key formulas): daily hours × (80 − age) ÷ 16 waking hours.
+ * Works out the answer in the browser; nothing is sent anywhere. The result
+ * can be shared as a sentence with a link back to the article.
+ */
+import type { Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  url: string;
+}
+
+const { lang, url } = Astro.props;
+const copy = {
+  en: {
+    eyebrow: 'Work it out',
+    title: 'How many years of your life go to your phone?',
+    hours: 'Hours on your phone per day',
+    age: 'Your age',
+    result: 'years of waking life, if nothing changes',
+    gain: 'Win back one hour a day and you get',
+    gainUnit: 'years back',
+    how: 'Daily hours × (80 − your age) ÷ 16 waking hours a day. A rough picture, not a prediction.',
+    share: 'Share my result',
+    shareText: 'At my current screen time, about {years} years of my waking life go to my phone. Work out yours:',
+  },
+  nl: {
+    eyebrow: 'Reken het uit',
+    title: 'Hoeveel jaar van je leven gaat naar je telefoon?',
+    hours: 'Uren per dag op je telefoon',
+    age: 'Je leeftijd',
+    result: 'jaar van je wakkere leven, als er niets verandert',
+    gain: 'Win je één uur per dag terug, dan krijg je',
+    gainUnit: 'jaar terug',
+    how: 'Uren per dag × (80 − je leeftijd) ÷ 16 wakkere uren per dag. Een ruw beeld, geen voorspelling.',
+    share: 'Deel mijn uitkomst',
+    shareText: 'Met mijn huidige schermtijd gaat zo’n {years} jaar van mijn wakkere leven naar mijn telefoon. Reken het zelf uit:',
+  },
+}[lang];
+
+const years = (h: number, age: number) => (h * Math.max(0, 80 - age)) / 16;
+const initial = { hours: 4, age: 25 };
+const fmt = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: 1 });
+---
+
+<section class="calc card" aria-labelledby="calc-title" data-lang={lang} data-url={url} data-share={copy.shareText}>
+  <span class="eyebrow">{copy.eyebrow}</span>
+  <h2 id="calc-title" class="calc__title">{copy.title}</h2>
+  <div class="calc__inputs">
+    <label>
+      <span>{copy.hours}: <strong class="calc__hours-out">{fmt(initial.hours)}</strong></span>
+      <input class="calc__hours" type="range" min="0.5" max="10" step="0.5" value={initial.hours} />
+    </label>
+    <label>
+      <span>{copy.age}: <strong class="calc__age-out">{initial.age}</strong></span>
+      <input class="calc__age" type="range" min="13" max="75" step="1" value={initial.age} />
+    </label>
+  </div>
+  <p class="calc__result" aria-live="polite">
+    <strong class="calc__years">{fmt(years(initial.hours, initial.age))}</strong>
+    <span>{copy.result}</span>
+  </p>
+  <p class="calc__gain">{copy.gain} <strong class="calc__gain-out">{fmt(years(1, initial.age))}</strong> {copy.gainUnit}.</p>
+  <p class="muted">{copy.how}</p>
+  <a class="btn btn--small calc__share" href={`https://wa.me/?text=${encodeURIComponent(copy.shareText.replace('{years}', fmt(years(initial.hours, initial.age))) + ' ' + url)}`} target="_blank" rel="noopener noreferrer">{copy.share}</a>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.calc')) {
+    const lang = box.dataset.lang === 'nl' ? 'nl-NL' : 'en-GB';
+    const fmt = (n: number) => n.toLocaleString(lang, { maximumFractionDigits: 1 });
+    const q = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const hours = q<HTMLInputElement>('.calc__hours');
+    const age = q<HTMLInputElement>('.calc__age');
+    const share = q<HTMLAnchorElement>('.calc__share');
+    const update = () => {
+      const h = Number(hours.value);
+      const a = Number(age.value);
+      const y = (h * Math.max(0, 80 - a)) / 16;
+      q('.calc__hours-out').textContent = fmt(h);
+      q('.calc__age-out').textContent = String(a);
+      q('.calc__years').textContent = fmt(y);
+      q('.calc__gain-out').textContent = fmt(Math.max(0, 80 - a) / 16);
+      const text = `${(box.dataset.share ?? '').replace('{years}', fmt(y))} ${box.dataset.url ?? location.href}`;
+      share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      share.dataset.text = text;
+    };
+    hours.addEventListener('input', update);
+    age.addEventListener('input', update);
+    share.addEventListener('click', (e) => {
+      if (typeof navigator.share !== 'function') return;
+      e.preventDefault();
+      navigator.share({ text: share.dataset.text ?? share.href }).catch(() => {});
+    });
+    update();
+  }
+</script>
+
+<style>
+  .calc {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .calc__title {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  }
+
+  .calc__inputs {
+    display: grid;
+    gap: 16px;
+  }
+
+  .calc label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+
+  .calc input[type='range'] {
+    width: 100%;
+    min-height: 32px;
+    accent-color: var(--accent);
+  }
+
+  .calc__result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin: 4px 0 0;
+    color: var(--text);
+  }
+
+  .calc__years {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 3.6rem);
+    line-height: 1;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .calc__gain {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .calc__share {
+    align-self: flex-start;
+  }
+
+  @media (forced-colors: active) {
+    .calc__years {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+    }
+  }
+</style>
