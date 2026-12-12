@@ -1,0 +1,43 @@
+# Takenlijst ScreenLimit
+
+Wat er nog moet gebeuren tot de lancering, in een logische volgorde. Vink af met `[x]`.
+Laatst bijgewerkt: 12 december 2026.
+
+## 1. Mail en website
+- [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
+- [ ] In Play Console het contact-e-mailadres vervangen door `hello@getscreenlimit.com`
+- [ ] Wachtlijst op de website koppelen aan Brevo (stappen in `website/README.md`, "De wachtlijst koppelen aan Brevo"):
+  - [ ] Brevo: lijst `Waitlist` aanmaken, lijst-id noteren
+  - [ ] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`
+  - [ ] Brevo: twee Double opt-in-templates (EN en NL), afzender `hello@getscreenlimit.com`, template-id's noteren
+  - [ ] Brevo: API key maken (begint met `xkeysib-`)
+  - [ ] Cloudflare: `BREVO_API_KEY` (Secret), `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL`
+  - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
+- [ ] Bedrijfsgegevens doorgeven aan Claude, zodat de lege plekken op de website (contact- en privacypagina) gevuld worden: bedrijfsnaam, adres, KVK-nummer, btw-nummer. Google kan een privacybeleid met lege plekken afkeuren.
+
+## 2. Google Play: testen
+- [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)
+- [ ] Interne test live zetten en de app zelf via de testlink installeren
+- [ ] Bij een persoonlijk account: gesloten test met minstens 12 testers, 14 dagen achter elkaar (uitnodiging in `docs/PLAY-RELEASE.md`, hoofdstuk 6)
+
+## 3. Betalingen (RevenueCat), stappen in `docs/PREMIUM-SETUP.md`
+- [ ] Play Console: abonnementen `screenlimit_premium` (`yearly`, `monthly`) en `screenlimit_student` (`yearly`), eenmalig product `screenlimit_lifetime`
+- [ ] RevenueCat: account, project, Google Play koppelen via service account
+- [ ] RevenueCat: entitlement `premium`, offerings `default` en `student`
+- [ ] Publieke sleutel (`goog_…`) in EAS zetten en een nieuwe build maken
+- [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat) en `REFERRAL_SECRET`
+- [ ] Jezelf als licentietester toevoegen en een aankoop testen zonder echt geld
+
+## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
+- [ ] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
+- [ ] Verklaring toegankelijkheid (Accessibility API) met de video
+- [ ] Verklaring foreground service (Special use) met dezelfde video
+
+## 5. Beslissingen die nog open staan
+- [ ] Lifetime-aankoop ook na de lancering houden? Zo ja: welke prijs daarna?
+- [ ] Gratis voorproefje van het weekrapport voor gratis gebruikers (nu krijgen ze meteen het betaalscherm)
+
+## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")
+- [ ] Store listing experiment: korte beschrijving, daarna screenshots (elk minstens 7 dagen)
+- [ ] Reviews beantwoorden in Play Console
+- [ ] Na een maand de zoektermen bekijken en de tekst bijstellen
