@@ -122,3 +122,40 @@ Then in `blog-plan.json` set the topic's `"status": "published"` and add `"publi
    only exists when the app's packages are installed. Create a stand-in first (it is
    git-ignored): `mkdir -p ../node_modules/expo && echo '{"compilerOptions":{}}' > ../node_modules/expo/tsconfig.base.json`
 4. Publish (see the scheduled task) and check the live page once Cloudflare has built it.
+
+## 8. Comparison pages (weekly)
+
+Every week one comparison from `comparisons` in `blog-plan.json`, written in both
+languages as a normal blog article (`cluster: apps`). People who search
+"one sec alternative android" are about to choose an app, so these pages convert well,
+but only if they are fair. Everything in sections 1–7 applies, plus:
+
+- **Check the other app today, at its own source:** its website, its Google Play and
+  App Store pages, its pricing page. Write what it does and costs as of today, with the
+  date in the text ("prices checked on 18 December 2026"). Never use memory.
+- **A comparison table near the top:** platform (Android/iPhone), price (free part,
+  monthly, yearly), what it blocks or pauses, account needed, what data leaves the phone,
+  standout feature. Only facts you checked; leave a cell out rather than guess.
+- **Say where the other app wins.** Every comparison names at least two real strengths
+  of the other app and says who it suits better. This is what makes readers trust it.
+- **No put-downs,** no claims about the other company's intentions, no "best" without
+  saying for whom. Use the other app's name only to describe it.
+- ScreenLimit may be named more than twice here (it is a comparison), but every claim
+  about it follows section 5. Until launch: "coming to Android in January 2027, join
+  the waitlist".
+- Title pattern: "ScreenLimit vs one sec: which pause app fits you? (2026)" or
+  "Opal for Android? 5 alternatives that work on Android".
+
+## 9. Refreshing older articles (monthly)
+
+Once a month, take the four articles whose `updated` (or else `published`) date is
+oldest and at least 60 days ago:
+
+1. Open every source again. Replace a dead link; replace a number that has a newer
+   version (and say what changed in the text if it matters).
+2. Search the article's keyword again. If the top results now cover something ours
+   misses, add a short section or FAQ.
+3. Check every internal link and add links to newer articles on the same topic.
+4. Set `updated:` to today in both languages. Do not change `published` or the slug.
+5. Sections 7.2–7.4 (share images are not remade unless the title changed:
+   `python3 scripts/blog-og.py --all` only then).

@@ -85,7 +85,7 @@ for (const [lang, posts] of [['en', en], ['nl', nl]]) {
         assert.ok(dutch > n / 20, 'body: does not read as Dutch');
       }
 
-      const planned = PLAN.topics.find((t) => t.slug === slug);
+      const planned = [...PLAN.topics, ...(PLAN.comparisons ?? [])].find((t) => t.slug === slug);
       assert.ok(planned, 'blog-plan.json: add this slug');
       assert.equal(planned.status, 'published', 'blog-plan.json: set status to "published"');
     });
@@ -93,7 +93,8 @@ for (const [lang, posts] of [['en', en], ['nl', nl]]) {
 }
 
 test('the content plan has unique slugs and known statuses', () => {
-  const slugs = PLAN.topics.map((t) => t.slug);
+  const all = [...PLAN.topics, ...(PLAN.comparisons ?? [])];
+  const slugs = all.map((t) => t.slug);
   assert.equal(new Set(slugs).size, slugs.length, 'duplicate slug in blog-plan.json');
-  for (const t of PLAN.topics) assert.ok(['todo', 'published', 'skipped'].includes(t.status), `${t.slug}: unknown status ${t.status}`);
+  for (const t of all) assert.ok(['todo', 'published', 'skipped'].includes(t.status), `${t.slug}: unknown status ${t.status}`);
 });
