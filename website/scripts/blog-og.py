@@ -23,6 +23,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "src/content/blog"
 OUT = ROOT / "public/og/blog"
+PAGES = ROOT / "src/content/pages"
+OUT_PAGES = ROOT / "public/og/pages"
+KINDS = {
+    "landing": ("Android", "Android"),
+    "feature": ("Feature", "Functie"),
+    "compare": ("Compare", "Vergelijken"),
+    "tool": ("Calculator", "Rekentool"),
+}
 W, H = 1200, 630
 BG = (7, 10, 18)
 TEXT = (243, 246, 255)
@@ -96,15 +104,15 @@ def background() -> Image.Image:
     return Image.blend(img, glow, 0.9)
 
 
-def make(lang: str, slug: str, data: dict) -> None:
+def make(lang: str, slug: str, data: dict, out: Path | None = None, label: str | None = None, title: str | None = None, url: str | None = None) -> None:
     img = background()
     d = ImageDraw.Draw(img)
     pad = 80
     eyebrow = font("dm-sans", 26, 700)
-    label = CLUSTERS[data["cluster"]][0 if lang == "en" else 1].upper()
+    label = (label or CLUSTERS[data["cluster"]][0 if lang == "en" else 1]).upper()
     d.text((pad, 78), " ".join(label), font=eyebrow, fill=ACCENT)
 
-    title = data["title"]
+    title = title or data["title"]
     size = 76
     while size > 44:
         tf = font("bricolage-grotesque", size, 800)
@@ -129,10 +137,10 @@ def make(lang: str, slug: str, data: dict) -> None:
     wf = font("bricolage-grotesque", 34, 800)
     d.text((x, H - 110), "Screen", font=wf, fill=TEXT)
     d.text((x + d.textlength("Screen", font=wf), H - 110), "Limit", font=wf, fill=LIMIT)
-    url = "getscreenlimit.com/nl/blog" if lang == "nl" else "getscreenlimit.com/blog"
+    url = url or ("getscreenlimit.com/nl/blog" if lang == "nl" else "getscreenlimit.com/blog")
     d.text((W - pad - d.textlength(url, font=foot), H - 104), url, font=foot, fill=MUTED)
 
-    out = OUT / lang / f"{slug}.png"
+    out = out or OUT / lang / f"{slug}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
     print(f"made {out.relative_to(ROOT)}")
@@ -148,6 +156,20 @@ def main() -> None:
         if not m:
             sys.exit(f"{md}: no frontmatter")
         make(lang, slug, yaml.safe_load(m.group(1)))
+    # SEO pages (src/content/pages): title = h1, label = the kind of page.
+    for md in sorted(PAGES.glob("*/**/*.md")):
+        lang = md.relative_to(PAGES).parts[0]
+        slug = "/".join(md.relative_to(PAGES / lang).with_suffix("").parts)
+        out = OUT_PAGES / lang / f"{slug.replace('/', '-')}.png"
+        if not redo and out.exists():
+            continue
+        m = re.match(r"^---\n(.*?)\n---\n", md.read_text(encoding="utf-8"), re.S)
+        if not m:
+            sys.exit(f"{md}: no frontmatter")
+        data = yaml.safe_load(m.group(1))
+        label = KINDS[data["kind"]][0 if lang == "en" else 1]
+        url = "getscreenlimit.com" + ("/nl/" if lang == "nl" else "/") + slug
+        make(lang, slug, data, out=out, label=label, title=data["h1"], url=url)
 
 
 if __name__ == "__main__":

@@ -39,6 +39,8 @@ function pageExists(href, lang) {
   const blog = clean.match(/^(\/nl)?\/blog\/([^/]+)$/);
   if (blog) return (blog[1] ? nl : en).has(blog[2]) && (blog[1] ? 'nl' : 'en') === lang;
   const rel = clean === '/' ? 'index' : clean.slice(1);
+  const seoRel = rel.replace(/^nl\//, '');
+  if (fs.existsSync(new URL(`../src/content/pages/${lang}/${seoRel}.md`, import.meta.url))) return true;
   return [`${rel}.astro`, `${rel}/index.astro`, `${rel}.xml.ts`].some((f) => fs.existsSync(path.join(PAGES, f))) || /^\/(nl\/)?help\/[a-z-]+$/.test(clean);
 }
 

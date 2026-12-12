@@ -1,0 +1,54 @@
+---
+title: "Doomscrollen stoppen met een app voor Android"
+h1: "Een app om te stoppen met doomscrollen, zonder preek"
+description: "ScreenLimit helpt je stoppen met doomscrollen op Android: een pauze vóór de apps die je meetrekken en een rustige check midden in een lange scroll."
+lead: "Doomscrollen is geen kwestie van wilskracht. Een feed is gebouwd zonder einde. ScreenLimit geeft je het einde dat ze weglaten: een pauze voordat je begint, en een check als je te lang blijft hangen."
+keyword: "doomscrollen stoppen app"
+kind: landing
+updated: 2026-12-12
+faq:
+  - q: "Wat is het verschil tussen de pauze en de Doomscroll limit?"
+    a: "De pauze komt voordat een app opengaat. De Doomscroll limit komt midden in een lange scroll in de app, standaard na 15 minuten overdag of na 8 minuten 's avonds laat."
+  - q: "Telt een video kijken als scrollen?"
+    a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
+  - q: "Sluit ScreenLimit me buiten mijn apps?"
+    a: "Alleen als je daar zelf om vraagt. De pauze en de Doomscroll limit laten je altijd verder. Alleen Strikte modus, die je zelf aanzet, houdt apps dicht."
+  - q: "Heb ik Premium nodig?"
+    a: "De pauze vóór 3 apps is gratis. De Doomscroll limit hoort bij Premium en staat aan tijdens de gratis 7-dagen challenge, zodat je hem kunt proberen."
+related:
+  - /blog/how-to-stop-doomscrolling
+  - /features/doomscroll-limit
+  - /features/pause-before-apps
+  - /screen-time-calculator
+---
+
+Het lastige aan doomscrollen is niet het beginnen. Het is het stoppen, want een feed geeft je nooit een natuurlijk moment om je telefoon weg te leggen. ScreenLimit voegt er twee toe: één voordat de app opengaat, en één midden in een scroll die te lang duurt.
+
+## Moment één: voordat de app opengaat
+
+Je kiest de apps die je meetrekken, bijvoorbeeld TikTok, Instagram en YouTube. Open je er een, dan vult een schild zich 8 seconden terwijl je meeademt, met één kort feit en de bron erbij. Daarna kies jij: "Laat maar" brengt je terug naar je beginscherm, "Toch openen" opent de app voor 5, 10 of 15 minuten. Open je hem dezelfde dag opnieuw, dan duurt de pauze iets langer. Morgen begint hij weer kort.
+
+Waarom dit werkt: in een gecontroleerd experiment bleek het belangrijkste deel van zo'n pauze een duidelijke optie om te stoppen, meer nog dan het wachten zelf. We lopen het onderzoek door in [Doomscrollen stoppen: 7 stappen die echt werken](/nl/blog/how-to-stop-doomscrolling). Meer over de pauze op [de eigen pagina](/nl/features/pause-before-apps).
+
+## Moment twee: midden in de scroll
+
+De [Doomscroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: na 15 minuten overdag, en vanaf 23:00 na 8 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
+
+## Stel het in twee minuten in
+
+1. Kies de twee of drie apps waar je de meeste tijd verliest. Niet alles: apps voor werk of berichten blijven vrij.
+2. Kies hoe streng de pauze is: Zacht (kort en makkelijk over te slaan), Midden (langer zodra je tijd op is) of Strikt (langer, en je houdt de knop ingedrukt om te openen).
+3. Geef elke app eventueel een dagtimer. Bij 80% krijg je een seintje; is de tijd op, dan krijgt die app een langere pauze, nooit een slot.
+4. Maak één blok voor het moment waarop je het vaakst verliest, bijvoorbeeld bedtijd.
+
+Dat is alles. Daarna werkt de app op de achtergrond en verschijnt hij alleen op de momenten die ertoe doen.
+
+## Voor de avonden waarvan je weet hoe ze aflopen
+
+Soms weet je al hoe een avond eindigt. Een blok vanaf 23:00 sluit je apps tot de ochtend, en [Strikte modus](/nl/features/strict-mode) zorgt dat je hem niet halverwege uitzet. Bellen en berichten blijven werken.
+
+## Zie wat er verandert
+
+ScreenLimit vergelijkt je schermtijd met je eigen week voordat je begon, gemeten door Android zelf en nooit geschat. Wil je weten waar het om gaat? De [schermtijd-rekentool](/nl/screen-time-calculator) laat zien hoeveel jaar van je wakkere leven in je huidige tempo naar je telefoon gaat.
+
+ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, of begin vandaag met het gratis [7-dagenplan](/nl/plan).

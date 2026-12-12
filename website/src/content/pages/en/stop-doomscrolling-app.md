@@ -1,0 +1,54 @@
+---
+title: "Stop doomscrolling app for Android: break the scroll"
+h1: "An app to stop doomscrolling, without lectures"
+description: "ScreenLimit helps you stop doomscrolling on Android: a pause before the apps that pull you in and a gentle check in the middle of a long scroll."
+lead: "Doomscrolling is not a willpower problem. Feeds are built without an end. ScreenLimit gives you the end they leave out: a pause before you start, and a check-in when you have been scrolling too long."
+keyword: "stop doomscrolling app"
+kind: landing
+updated: 2026-12-12
+faq:
+  - q: "What is the difference between the pause and the Doomscroll limit?"
+    a: "The pause comes before an app opens. The Doomscroll limit comes in the middle of a long scroll inside the app, after 15 minutes during the day or 8 minutes late at night by default."
+  - q: "Does watching a video count as scrolling?"
+    a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
+  - q: "Will ScreenLimit lock me out of my apps?"
+    a: "Not unless you ask it to. The pause and the Doomscroll limit always let you continue. Only Strict mode, which you switch on yourself, keeps apps closed."
+  - q: "Do I need Premium?"
+    a: "The pause before 3 apps is free. The Doomscroll limit is part of Premium, and it is switched on during the free 7-day challenge so you can try it."
+related:
+  - /blog/how-to-stop-doomscrolling
+  - /features/doomscroll-limit
+  - /features/pause-before-apps
+  - /screen-time-calculator
+---
+
+The hard part of doomscrolling is not starting. It is stopping, because a feed never gives you a natural moment to put the phone down. ScreenLimit adds two of those moments: one before the app opens, and one in the middle of a scroll that has gone on too long.
+
+## Moment one: before the app opens
+
+You pick the apps that pull you in, for example TikTok, Instagram and YouTube. When you open one, a shield fills for 8 seconds while you breathe along, with one short fact and its source. Then you choose: "Let it go" takes you back to your home screen, "Open anyway" opens the app for 5, 10 or 15 minutes. Open it again the same day and the pause gets a little longer. Tomorrow it starts short again.
+
+Why this works: in a controlled experiment, the most effective part of such a pause was being offered a clear way to stop, more than the waiting itself. We go through the research in [How to stop doomscrolling: 7 steps backed by research](/blog/how-to-stop-doomscrolling). More about the pause on [its own page](/features/pause-before-apps).
+
+## Moment two: in the middle of the scroll
+
+The [Doomscroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break: after 15 minutes during the day, and from 23:00 after 8 minutes. A pause opens right there and asks one question: do you feel better than when you started? Then you stop, or take 5 more minutes. If you keep going, the next pause is longer, and if you switch on dimming, the screen slowly gets darker and warmer until you leave the app. Late at night it also shows when your alarm goes off.
+
+## For the nights you know you will lose
+
+Some evenings you already know how it will end. A scheduled block from 23:00 closes your apps until morning, and [Strict mode](/features/strict-mode) makes sure you can't switch it off halfway. Calls and messages keep working.
+
+## Set it up in two minutes
+
+1. Pick the two or three apps where you lose the most time. Not everything: the apps you need for work or messages stay free.
+2. Choose how firm the pause is: Gentle (short and easy to skip), Balanced (longer once your time is up) or Strict (longer, and you hold the button to open).
+3. Give each app a daily timer if you like. At 80% you get a heads-up; when the time is up, that app gets a longer pause, never a lock.
+4. Add one block for the moment you lose most often, for example bedtime.
+
+That is all. From then on the app works in the background and only shows up at the moments that count.
+
+## See what changes
+
+ScreenLimit compares your screen time with your own week before you started, measured by Android itself and never guessed. Want to know what is at stake? The [screen time calculator](/screen-time-calculator) shows how many years of your waking life go to your phone at your current pace.
+
+ScreenLimit launches on Android in January 2027. Join the waitlist, or start the free [7-day reset plan](/plan) today.

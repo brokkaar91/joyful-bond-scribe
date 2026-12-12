@@ -1,5 +1,5 @@
 {
-  "_readme": "Daily task: first 'todo' in topics. Weekly comparison task: first 'todo' in comparisons. Set status to 'published' (with \"published\": date) or 'skipped' (with \"reason\"). Order is priority. See BLOG.md.",
+  "_readme": "Daily blog task: first 'todo' in topics (src/content/blog). Weekly comparison task: first 'todo' in comparisons, written as an SEO page at src/content/pages/{en,nl}/<path>.md. Set status to 'published' (with \"published\": date) or 'skipped' (with \"reason\"). Order is priority. See BLOG.md.",
   "topics": [
     {
       "slug": "how-to-stop-doomscrolling",
@@ -586,84 +586,92 @@
   ],
   "comparisons": [
     {
-      "slug": "opal-alternative-android",
+      "slug": "opal",
       "cluster": "apps",
       "keyword": {
         "en": "opal alternative android",
         "nl": "opal alternatief android"
       },
       "angle": "Opal is iPhone-only: what Android users can use instead, honestly compared",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/opal"
     },
     {
-      "slug": "screenlimit-vs-one-sec",
+      "slug": "one-sec",
       "cluster": "apps",
       "keyword": {
         "en": "one sec alternative android",
         "nl": "one sec alternatief android"
       },
       "angle": "Both put a pause before apps; where each is stronger, prices, privacy",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/one-sec"
     },
     {
-      "slug": "screenlimit-vs-digital-wellbeing",
+      "slug": "digital-wellbeing",
       "cluster": "apps",
       "keyword": {
         "en": "digital wellbeing alternative",
         "nl": "digitaal welzijn alternatief"
       },
       "angle": "What Android's free built-in tools do well and where a pause app adds something",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/digital-wellbeing"
     },
     {
-      "slug": "screenlimit-vs-stayfree",
+      "slug": "stayfree",
       "cluster": "apps",
       "keyword": {
         "en": "stayfree alternative",
         "nl": "stayfree alternatief"
       },
       "angle": "Tracker versus pause: which fits which person",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/stayfree"
     },
     {
-      "slug": "screenlimit-vs-appblock",
+      "slug": "appblock",
       "cluster": "apps",
       "keyword": {
         "en": "appblock alternative",
         "nl": "appblock alternatief"
       },
       "angle": "Hard blocking versus a pause with a way out",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/appblock"
     },
     {
-      "slug": "screenzen-alternative",
+      "slug": "screenzen",
       "cluster": "apps",
       "keyword": {
         "en": "screenzen alternative",
         "nl": "screenzen alternatief"
       },
       "angle": "Free with tips versus freemium: features side by side",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/screenzen"
     },
     {
-      "slug": "clearspace-alternative-android",
+      "slug": "clearspace",
       "cluster": "apps",
       "keyword": {
         "en": "clearspace alternative android",
         "nl": "clearspace alternatief android"
       },
       "angle": "Clearspace is iPhone-only: Android options compared",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/clearspace"
     },
     {
-      "slug": "brick-alternative-app",
+      "slug": "brick",
       "cluster": "apps",
       "keyword": {
         "en": "brick alternative without device",
         "nl": "brick alternatief zonder apparaat"
       },
       "angle": "What a physical blocker does that an app cannot, and the other way round",
-      "status": "todo"
+      "status": "todo",
+      "path": "compare/brick"
     }
   ]
 }

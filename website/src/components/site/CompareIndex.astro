@@ -1,0 +1,80 @@
+---
+/** /compare and /nl/compare: every comparison page. Hidden from search until there is one. */
+import Base from '../../layouts/Base.astro';
+import { type Lang } from '../../i18n/site';
+import { pagePath, type SeoPage } from '../../lib/pages';
+
+interface Props {
+  lang: Lang;
+  pages: SeoPage[];
+}
+
+const { lang, pages } = Astro.props;
+const copy = {
+  en: {
+    title: 'Compare ScreenLimit with other screen time apps',
+    description: 'Honest comparisons of ScreenLimit with one sec, Opal, Digital Wellbeing and other screen time apps: prices, platforms, privacy and who each one suits.',
+    eyebrow: 'Compare',
+    lead: 'Honest side-by-side comparisons, checked at the source. Every page says where the other app is better.',
+    empty: 'The first comparisons are on their way.',
+  },
+  nl: {
+    title: 'ScreenLimit vergelijken met andere schermtijd-apps',
+    description: 'Eerlijke vergelijkingen van ScreenLimit met one sec, Opal, Digitaal welzijn en andere schermtijd-apps: prijzen, platforms, privacy en voor wie welke app past.',
+    eyebrow: 'Vergelijken',
+    lead: 'Eerlijke vergelijkingen naast elkaar, gecontroleerd bij de bron. Elke pagina zegt waar de andere app beter is.',
+    empty: 'De eerste vergelijkingen zijn onderweg.',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={`${copy.title} — ScreenLimit`} description={copy.description} noindex={pages.length === 0}>
+  <section class="wrap page">
+    <div class="prose">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.title}</h1>
+      <p class="lead">{copy.lead}</p>
+      {
+        pages.length ? (
+          <ul class="list" role="list">
+            {pages.map((p) => (
+              <li class="card">
+                <a href={pagePath(lang, p.slug)}>
+                  <strong>{p.data.h1}</strong>
+                  <span class="muted">{p.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">{copy.empty}</p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .prose ul.list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .list a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .list strong {
+    color: var(--text);
+    font-size: 1.15rem;
+  }
+</style>

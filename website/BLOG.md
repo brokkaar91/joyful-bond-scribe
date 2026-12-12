@@ -44,7 +44,8 @@ this bar, it is not published.
 - **`faq`**: 3–5 real questions people search for (check "People also ask"),
   answered in 2–3 sentences each.
 - **Internal links**: 2–4 links to other blog articles (same language) or pages such
-  as `/plan`, `/science`, `/help` (Dutch: `/nl/plan`, …). Only to pages that exist.
+  as `/plan`, `/science`, `/help`, a feature page (`/features/focus-mode`) or
+  `/screen-time-calculator` (Dutch: `/nl/…`). Only to pages that exist.
 
 ## 4. Voice
 
@@ -123,28 +124,66 @@ Then in `blog-plan.json` set the topic's `"status": "published"` and add `"publi
    git-ignored): `mkdir -p ../node_modules/expo && echo '{"compilerOptions":{}}' > ../node_modules/expo/tsconfig.base.json`
 4. Publish (see the scheduled task) and check the live page once Cloudflare has built it.
 
-## 8. Comparison pages (weekly)
+## 8. Comparison pages (weekly) — SEO pages, not blog articles
 
-Every week one comparison from `comparisons` in `blog-plan.json`, written in both
-languages as a normal blog article (`cluster: apps`). People who search
-"one sec alternative android" are about to choose an app, so these pages convert well,
-but only if they are fair. Everything in sections 1–7 applies, plus:
+Every week one comparison from `comparisons` in `blog-plan.json`. Comparisons are
+**SEO pages**: no date in the URL, kept up to date, aimed at people who are choosing
+an app. They live at `src/content/pages/{en,nl}/compare/<slug>.md` and appear at
+`/compare/<slug>` and `/nl/compare/<slug>` (the `path` in the plan). The overview at
+`/compare` lists them automatically. `tests/pages.test.mjs` checks them.
+
+Everything in sections 2, 4 and 5 applies, plus:
 
 - **Check the other app today, at its own source:** its website, its Google Play and
-  App Store pages, its pricing page. Write what it does and costs as of today, with the
-  date in the text ("prices checked on 18 December 2026"). Never use memory.
+  App Store pages, its pricing page. Write what it does and costs as of today, set
+  `checked:` to today, and list those pages in `sources` (at least two). Never use memory.
 - **A comparison table near the top:** platform (Android/iPhone), price (free part,
   monthly, yearly), what it blocks or pauses, account needed, what data leaves the phone,
   standout feature. Only facts you checked; leave a cell out rather than guess.
-- **Say where the other app wins.** Every comparison names at least two real strengths
-  of the other app and says who it suits better. This is what makes readers trust it.
+- **Say where the other app wins.** At least two real strengths of the other app, and
+  who it suits better. This is what makes readers trust the page.
 - **No put-downs,** no claims about the other company's intentions, no "best" without
   saying for whom. Use the other app's name only to describe it.
-- ScreenLimit may be named more than twice here (it is a comparison), but every claim
-  about it follows section 5. Until launch: "coming to Android in January 2027, join
-  the waitlist".
-- Title pattern: "ScreenLimit vs one sec: which pause app fits you? (2026)" or
-  "Opal for Android? 5 alternatives that work on Android".
+- At least 800 words, at least two `##` sections, 3–5 FAQ, at least two internal links
+  (feature pages such as `/features/pause-before-apps`, blog articles), `related` with
+  3–4 paths.
+- Title pattern (≤ 65 characters): "ScreenLimit vs one sec: which pause app fits you?" or
+  "Opal for Android? Alternatives that work on Android".
+
+The file:
+
+```markdown
+---
+title: "…"                 # ≤ 65 characters, keyword first
+h1: "…"                    # the visible heading
+description: "…"           # 110–165 characters
+lead: "…"                  # 1–2 sentences under the heading
+keyword: "one sec alternative android"
+kind: compare
+updated: 2026-12-17
+checked: 2026-12-17
+faq:
+  - q: "…"
+    a: "…"
+related:
+  - /features/pause-before-apps
+  - /blog/how-to-stop-doomscrolling
+sources:
+  - title: "one sec on Google Play"
+    publisher: "Google Play"
+    year: 2026
+    url: "https://…"
+---
+```
+
+## SEO pages in general
+
+Besides comparisons there are landing pages (`/app-blocker-android`,
+`/stop-doomscrolling-app`), a tool (`/screen-time-calculator`) and feature pages
+(`/features/…`), all in `src/content/pages/`. Blog articles should link to them where
+it helps the reader: the feature that matches the advice, or the calculator. Keep feature
+pages in line with the app's own manual (`src/data/manual.json`) and its Dutch labels
+(`src/i18n/nl.json` in the app).
 
 ## 9. Refreshing older articles (monthly)
 

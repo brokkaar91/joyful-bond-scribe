@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_URL } from '../i18n/site';
 import manual from '../data/manual.json';
 import { getPosts, postPath, slugOf } from '../lib/blog';
+import { getPages, pagePath } from '../lib/pages';
 
 /** Every indexable page, in both languages, with its translation linked. */
 const PAGES = [
@@ -50,6 +51,24 @@ export const GET: APIRoute = async () => {
       .join('\n');
   });
   entries.push(...blogEntries);
+  // SEO pages (src/lib/pages.ts), and /compare once a comparison exists.
+  const seo = getPages('en');
+  const seoPaths = [
+    ...(seo.some((p) => p.data.kind === 'compare') ? [{ slug: 'compare', lastmod: '' }] : []),
+    ...seo.map((p) => ({ slug: p.slug, lastmod: p.data.updated.toISOString().slice(0, 10) })),
+  ];
+  for (const { slug, lastmod } of seoPaths) {
+    const en = url(pagePath('en', slug));
+    const nlUrl = url(pagePath('nl', slug));
+    for (const loc of [en, nlUrl]) {
+      entries.push(`  <url>
+    <loc>${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
+    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="${nlUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>
+  </url>`);
+    }
+  }
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.join('\n')}

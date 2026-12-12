@@ -1,0 +1,13 @@
+---
+/** SEO pages from src/content/pages/en/ (src/lib/pages.ts). */
+import SeoPageView from '../components/site/SeoPage.astro';
+import { getPages, type SeoPage } from '../lib/pages';
+
+export function getStaticPaths() {
+  return getPages('en').map((page) => ({ params: { page: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: SeoPage };
+---
+
+<SeoPageView lang="en" page={page} />

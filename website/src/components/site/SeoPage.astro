@@ -1,0 +1,317 @@
+---
+/**
+ * One SEO page (src/lib/pages.ts): a landing page, a feature page, a tool or
+ * a comparison. Short and to the point, with the invitation near the top and
+ * again at the end, questions people search for, and links onwards.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import YearsCalculator from './YearsCalculator.astro';
+import ShareButtons from './ShareButtons.astro';
+import { SITE_URL, localPath, type Lang } from '../../i18n/site';
+import { findPage, pagePath, type SeoPage } from '../../lib/pages';
+import { getPosts, postPath } from '../../lib/blog';
+
+interface Props {
+  lang: Lang;
+  page: SeoPage;
+}
+
+const { lang, page } = Astro.props;
+const { Content } = page;
+const d = page.data;
+const url = new URL(pagePath(lang, page.slug), SITE_URL).href;
+const ogOwn = `/og/pages/${lang}/${page.slug.replace(/\//g, '-')}.png`;
+const image = existsSync(join(process.cwd(), 'public', ogOwn)) ? ogOwn : `/og-${lang}.png`;
+const fmt = (date: Date) => date.toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const copy = {
+  en: {
+    home: 'ScreenLimit',
+    section: { landing: 'ScreenLimit', feature: 'Features', compare: 'Compare', tool: 'Tools' },
+    join: 'Join the waitlist',
+    plan: 'Or start the free 7-day reset plan',
+    soon: 'Android, launching January 2027. No account needed, no ads, no trackers.',
+    faq: 'Questions',
+    more: 'Read more',
+    sources: 'Sources',
+    checked: (d: string) => `Checked on ${d}. Apps change: tell us if something here is out of date.`,
+    updated: (d: string) => `Updated ${d}`,
+    ctaTitle: 'A calm pause before the apps that pull you in',
+    ctaBody: 'Be the first to try ScreenLimit on Android.',
+    staticTitles: { '/plan': 'The free 7-day reset plan', '/science': 'The science behind ScreenLimit', '/help': 'The ScreenLimit manual', '/blog': 'The ScreenLimit blog', '/compare': 'Compare ScreenLimit' } as Record<string, string>,
+  },
+  nl: {
+    home: 'ScreenLimit',
+    section: { landing: 'ScreenLimit', feature: 'Functies', compare: 'Vergelijken', tool: 'Tools' },
+    join: 'Zet me op de wachtlijst',
+    plan: 'Of begin met het gratis 7-dagenplan',
+    soon: 'Android, vanaf januari 2027. Geen account nodig, geen advertenties, geen trackers.',
+    faq: 'Vragen',
+    more: 'Lees verder',
+    sources: 'Bronnen',
+    checked: (d: string) => `Gecontroleerd op ${d}. Apps veranderen: laat het ons weten als iets hier niet meer klopt.`,
+    updated: (d: string) => `Bijgewerkt ${d}`,
+    ctaTitle: 'Een rustige pauze vóór de apps die je meetrekken',
+    ctaBody: 'Probeer ScreenLimit als een van de eersten op Android.',
+    staticTitles: { '/plan': 'Het gratis 7-dagenplan', '/science': 'De wetenschap achter ScreenLimit', '/help': 'De handleiding van ScreenLimit', '/blog': 'De ScreenLimit-blog', '/compare': 'ScreenLimit vergelijken' } as Record<string, string>,
+  },
+}[lang];
+
+// Links at the bottom: other SEO pages, blog articles or fixed pages.
+const posts = await getPosts(lang);
+const related = (d.related ?? [])
+  .map((path) => {
+    const blog = path.match(/^\/blog\/(.+)$/);
+    if (blog) {
+      const post = posts.find((p) => p.slug === blog[1]);
+      return post ? { href: postPath(lang, post.slug), title: post.data.title, text: post.data.description } : null;
+    }
+    const other = findPage(lang, path.replace(/^\//, ''));
+    if (other) return { href: pagePath(lang, other.slug), title: other.data.h1, text: other.data.description };
+    const fixed = copy.staticTitles[path];
+    return fixed ? { href: localPath(lang, path), title: fixed, text: '' } : null;
+  })
+  .filter((x): x is { href: string; title: string; text: string } => x !== null);
+
+const crumbs = [
+  { name: copy.home, item: new URL(localPath(lang, '/'), SITE_URL).href },
+  ...(d.kind === 'compare' ? [{ name: copy.section.compare, item: new URL(localPath(lang, '/compare'), SITE_URL).href }] : []),
+  { name: d.h1, item: url },
+];
+const jsonLd: object[] = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) },
+];
+if (d.kind !== 'compare') {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScreenLimit',
+    operatingSystem: 'Android',
+    applicationCategory: 'LifestyleApplication',
+    url: SITE_URL,
+    description: d.description,
+    inLanguage: lang,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  });
+}
+if (d.faq?.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+
+<Base lang={lang} title={d.title} description={d.description} jsonLd={jsonLd} image={image} imageAlt={d.h1}>
+  <article class="wrap page">
+    <div class="prose seo">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={localPath(lang, '/')}>{copy.home}</a>
+        {d.kind === 'compare' ? <span> › <a href={localPath(lang, '/compare')}>{copy.section.compare}</a></span> : d.kind === 'feature' ? <span> › {copy.section.feature}</span> : null}
+      </nav>
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="actions">
+        <a class="btn" href="#join">{copy.join}</a>
+        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+      </div>
+      <p class="muted soon">{copy.soon}</p>
+
+      {d.tool === 'years' ? <YearsCalculator lang={lang} url={url} /> : null}
+
+      <div class="body">
+        <Content />
+      </div>
+
+      {
+        d.faq?.length ? (
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">{copy.faq}</h2>
+            {d.faq.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        ) : null
+      }
+
+      {
+        d.sources?.length ? (
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">{copy.sources}</h2>
+            <ol>
+              {d.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener">{s.title}</a> — {s.publisher}, {s.year}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null
+      }
+
+      <p class="muted">{d.checked ? copy.checked(fmt(d.checked)) : copy.updated(fmt(d.updated))}</p>
+
+      {d.kind === 'tool' ? <ShareButtons lang={lang} url={url} title={d.h1} /> : null}
+
+      <section class="card cta" id="join" aria-labelledby="cta-title">
+        <h2 id="cta-title">{copy.ctaTitle}</h2>
+        <p>{copy.ctaBody}</p>
+        <WaitlistForm lang={lang} id="seo" source={`seo-${page.slug.replace(/\//g, '-')}`} />
+        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+      </section>
+
+      {
+        related.length ? (
+          <section class="more" aria-labelledby="more-title">
+            <h2 id="more-title">{copy.more}</h2>
+            <ul>
+              {related.map((r) => (
+                <li class="card">
+                  <a href={r.href}>
+                    <strong>{r.title}</strong>
+                    {r.text ? <span class="muted">{r.text}</span> : null}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .seo {
+    gap: 20px;
+  }
+
+  .crumbs {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .seo h1 {
+    font-size: clamp(2.1rem, 5.4vw, 3.2rem);
+    line-height: 1.08;
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .soon {
+    margin: 0;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 17.5px;
+    line-height: 1.7;
+  }
+
+  .body :global(h2) {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    margin: 28px 0 0;
+    color: var(--text);
+    scroll-margin-top: 90px;
+  }
+
+  .body :global(h3) {
+    margin: 12px 0 0;
+    color: var(--text);
+  }
+
+  .body :global(p),
+  .body :global(ul),
+  .body :global(ol) {
+    margin: 0;
+  }
+
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+
+  .body :global(th) {
+    color: var(--text);
+  }
+
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .faq details {
+    border-bottom: 1px solid var(--hairline);
+    padding: 4px 0;
+  }
+
+  .faq details p {
+    margin: 0 0 12px;
+  }
+
+  .sources ol {
+    font-size: 15px;
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cta h2,
+  .cta p {
+    margin: 0;
+  }
+
+  .more ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .more a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .more strong {
+    color: var(--text);
+  }
+</style>
