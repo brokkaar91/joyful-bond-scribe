@@ -1,0 +1,606 @@
+{
+  "_readme": "The daily blog task takes the first topic with status 'todo', writes it in English and Dutch, and sets status to 'published' (or 'skipped' with a reason). Add new topics at any place in the list: order is priority. See BLOG.md.",
+  "topics": [
+    {
+      "slug": "how-to-stop-doomscrolling",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "how to stop doomscrolling",
+        "nl": "doomscrollen stoppen"
+      },
+      "angle": "Seven steps that each rest on a study, plus the years calculator",
+      "status": "published",
+      "published": "2026-12-12"
+    },
+    {
+      "slug": "how-many-years-on-your-phone",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "how much of my life will I spend on my phone",
+        "nl": "hoeveel jaar van je leven zit je op je telefoon"
+      },
+      "angle": "The calculator as the centrepiece: a number people share",
+      "status": "todo"
+    },
+    {
+      "slug": "why-cant-i-stop-scrolling",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "why can't I stop scrolling",
+        "nl": "waarom kan ik niet stoppen met scrollen"
+      },
+      "angle": "Variable rewards, infinite scroll and autopilot, explained without blame",
+      "status": "todo"
+    },
+    {
+      "slug": "things-to-do-instead-of-scrolling",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "things to do instead of scrolling",
+        "nl": "wat te doen in plaats van scrollen"
+      },
+      "angle": "50 ideas sorted by how much time you have: 2, 10 or 60 minutes",
+      "status": "todo"
+    },
+    {
+      "slug": "best-app-blockers-android",
+      "cluster": "apps",
+      "keyword": {
+        "en": "best app blocker android",
+        "nl": "beste app blocker android"
+      },
+      "angle": "Honest comparison table, including free options and where ScreenLimit fits",
+      "status": "todo"
+    },
+    {
+      "slug": "reduce-screen-time-android",
+      "cluster": "apps",
+      "keyword": {
+        "en": "how to reduce screen time on android",
+        "nl": "schermtijd verminderen android"
+      },
+      "angle": "Step by step with Android's own Digital Wellbeing, then what it misses",
+      "status": "todo"
+    },
+    {
+      "slug": "average-screen-time",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "average screen time per day",
+        "nl": "gemiddelde schermtijd per dag"
+      },
+      "angle": "Latest figures for NL, BE and the world in one place, with sources",
+      "status": "todo"
+    },
+    {
+      "slug": "study-without-phone-distractions",
+      "cluster": "study",
+      "keyword": {
+        "en": "how to study without phone distractions",
+        "nl": "studeren zonder afleiding van je telefoon"
+      },
+      "angle": "The brain-drain study: why the phone in another room matters",
+      "status": "todo"
+    },
+    {
+      "slug": "phone-before-bed",
+      "cluster": "sleep",
+      "keyword": {
+        "en": "is using your phone before bed bad",
+        "nl": "telefoon voor het slapengaan"
+      },
+      "angle": "What the evidence says about blue light versus mental arousal",
+      "status": "todo"
+    },
+    {
+      "slug": "brain-rot-meaning",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "brain rot meaning",
+        "nl": "brain rot betekenis"
+      },
+      "angle": "Oxford word of the year: what it means and what research says",
+      "status": "todo"
+    },
+    {
+      "slug": "what-is-doomscrolling",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "what is doomscrolling",
+        "nl": "wat is doomscrollen"
+      },
+      "angle": "Origin of the word, why it happens, how to tell if you do it",
+      "status": "todo"
+    },
+    {
+      "slug": "add-friction-to-break-habits",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "add friction to break bad habits",
+        "nl": "frictie toevoegen om gewoontes te doorbreken"
+      },
+      "angle": "The one sec study (57% less) and the 20-second rule",
+      "status": "todo"
+    },
+    {
+      "slug": "screen-time-challenge",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "7 day screen time challenge",
+        "nl": "schermtijd challenge 7 dagen"
+      },
+      "angle": "A day-by-day plan, linking to the free 7-day plan",
+      "status": "todo"
+    },
+    {
+      "slug": "revenge-bedtime-procrastination",
+      "cluster": "sleep",
+      "keyword": {
+        "en": "revenge bedtime procrastination",
+        "nl": "wraakuitstelgedrag voor het slapen"
+      },
+      "angle": "Why we steal time back at night and how to stop",
+      "status": "todo"
+    },
+    {
+      "slug": "dopamine-detox",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "does dopamine detox work",
+        "nl": "dopamine detox werkt het"
+      },
+      "angle": "Myth versus evidence, and what actually helps",
+      "status": "todo"
+    },
+    {
+      "slug": "phone-in-another-room",
+      "cluster": "focus",
+      "keyword": {
+        "en": "phone in another room concentration",
+        "nl": "telefoon in een andere kamer concentratie"
+      },
+      "angle": "Ward et al. 2017 explained, with a simple experiment",
+      "status": "todo"
+    },
+    {
+      "slug": "attention-span-goldfish-myth",
+      "cluster": "focus",
+      "keyword": {
+        "en": "goldfish attention span myth",
+        "nl": "aandachtsspanne goudvis mythe"
+      },
+      "angle": "Myth-busting: where the 8-second claim came from",
+      "status": "todo"
+    },
+    {
+      "slug": "phone-addiction-signs",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "signs of phone addiction",
+        "nl": "signalen telefoonverslaving"
+      },
+      "angle": "Careful, non-medical: habits versus problems, and when to get help",
+      "status": "todo"
+    },
+    {
+      "slug": "digital-detox-weekend",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "digital detox weekend plan",
+        "nl": "digitale detox weekend plan"
+      },
+      "angle": "A 48-hour plan with a printable checklist",
+      "status": "todo"
+    },
+    {
+      "slug": "turn-off-notifications",
+      "cluster": "focus",
+      "keyword": {
+        "en": "which notifications to turn off",
+        "nl": "welke meldingen uitzetten"
+      },
+      "angle": "A keep/batch/kill system for notifications",
+      "status": "todo"
+    },
+    {
+      "slug": "instagram-time-limit",
+      "cluster": "apps",
+      "keyword": {
+        "en": "how to set instagram time limit",
+        "nl": "instagram tijdslimiet instellen"
+      },
+      "angle": "How to set it, and why built-in limits are easy to skip",
+      "status": "todo"
+    },
+    {
+      "slug": "tiktok-screen-time-limit",
+      "cluster": "apps",
+      "keyword": {
+        "en": "tiktok screen time limit",
+        "nl": "tiktok schermtijd limiet"
+      },
+      "angle": "How it works, how people bypass it, what works better",
+      "status": "todo"
+    },
+    {
+      "slug": "youtube-shorts-limit",
+      "cluster": "apps",
+      "keyword": {
+        "en": "how to limit youtube shorts",
+        "nl": "youtube shorts beperken"
+      },
+      "angle": "Every setting that exists, tested",
+      "status": "todo"
+    },
+    {
+      "slug": "grayscale-phone",
+      "cluster": "apps",
+      "keyword": {
+        "en": "does grayscale phone help",
+        "nl": "telefoon zwart-wit scherm"
+      },
+      "angle": "What studies show and how to switch it on in Android",
+      "status": "todo"
+    },
+    {
+      "slug": "how-long-to-break-a-habit",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "how long does it take to break a habit",
+        "nl": "hoe lang duurt het om een gewoonte te doorbreken"
+      },
+      "angle": "The 21-day myth versus the 66-day study",
+      "status": "todo"
+    },
+    {
+      "slug": "doomscrolling-at-night",
+      "cluster": "sleep",
+      "keyword": {
+        "en": "doomscrolling at night",
+        "nl": "s nachts doomscrollen"
+      },
+      "angle": "Why nights are worst and a 3-step evening fix",
+      "status": "todo"
+    },
+    {
+      "slug": "morning-phone-habit",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "checking phone first thing in the morning",
+        "nl": "telefoon checken bij het wakker worden"
+      },
+      "angle": "What the first ten minutes do to your day",
+      "status": "todo"
+    },
+    {
+      "slug": "smartphone-ban-schools",
+      "cluster": "parents",
+      "keyword": {
+        "en": "phone ban in schools evidence",
+        "nl": "smartphoneverbod op school onderzoek"
+      },
+      "angle": "NL and Flanders data, balanced: what changed and what did not",
+      "status": "todo"
+    },
+    {
+      "slug": "phubbing",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "what is phubbing",
+        "nl": "wat is phubbing"
+      },
+      "angle": "Research on phones and relationships, with fixes for couples and friends",
+      "status": "todo"
+    },
+    {
+      "slug": "quit-social-media-what-happens",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "what happens when you quit social media",
+        "nl": "wat gebeurt er als je stopt met social media"
+      },
+      "angle": "The large deactivation studies, honestly summarised",
+      "status": "todo"
+    },
+    {
+      "slug": "short-videos-attention",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "do short videos affect attention",
+        "nl": "korte video's en concentratie"
+      },
+      "angle": "What research says about Reels, Shorts and TikTok",
+      "status": "todo"
+    },
+    {
+      "slug": "task-switching-cost",
+      "cluster": "focus",
+      "keyword": {
+        "en": "cost of task switching",
+        "nl": "kosten van taakwisselen"
+      },
+      "angle": "Checking the famous 23-minutes claim",
+      "status": "todo"
+    },
+    {
+      "slug": "deep-work-phone",
+      "cluster": "focus",
+      "keyword": {
+        "en": "deep work tips phone",
+        "nl": "diep werken tips telefoon"
+      },
+      "angle": "A phone setup for two hours of real focus",
+      "status": "todo"
+    },
+    {
+      "slug": "pomodoro-technique",
+      "cluster": "study",
+      "keyword": {
+        "en": "pomodoro technique how to",
+        "nl": "pomodoro techniek uitleg"
+      },
+      "angle": "How to do it well, with a focus mode on your phone",
+      "status": "todo"
+    },
+    {
+      "slug": "exam-week-phone",
+      "cluster": "study",
+      "keyword": {
+        "en": "how to focus during exams",
+        "nl": "focussen tijdens tentamenweek"
+      },
+      "angle": "A plan for students in exam weeks",
+      "status": "todo"
+    },
+    {
+      "slug": "benefits-of-boredom",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "benefits of boredom",
+        "nl": "voordelen van verveling"
+      },
+      "angle": "Boredom and creativity research",
+      "status": "todo"
+    },
+    {
+      "slug": "fomo-social-media",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "fomo social media",
+        "nl": "fomo sociale media"
+      },
+      "angle": "Where FOMO comes from and what lowers it",
+      "status": "todo"
+    },
+    {
+      "slug": "social-media-and-mood",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "does social media affect mood",
+        "nl": "sociale media en je stemming"
+      },
+      "angle": "The research debate, fairly explained",
+      "status": "todo"
+    },
+    {
+      "slug": "news-doomscrolling-anxiety",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "news doomscrolling anxiety",
+        "nl": "nieuws doomscrollen en stress"
+      },
+      "angle": "How to stay informed without the spiral",
+      "status": "todo"
+    },
+    {
+      "slug": "infinite-scroll-design",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "why infinite scroll is addictive",
+        "nl": "waarom oneindig scrollen verslavend is"
+      },
+      "angle": "The design history, in the inventor's own words",
+      "status": "todo"
+    },
+    {
+      "slug": "phantom-vibrations",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "phantom vibration syndrome",
+        "nl": "fantoomtrillingen telefoon"
+      },
+      "angle": "A light explainer with the studies behind it",
+      "status": "todo"
+    },
+    {
+      "slug": "healthy-screen-time-adults",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "how much screen time is healthy for adults",
+        "nl": "hoeveel schermtijd is gezond voor volwassenen"
+      },
+      "angle": "Why there is no magic number, and what to measure instead",
+      "status": "todo"
+    },
+    {
+      "slug": "phone-free-evening-routine",
+      "cluster": "sleep",
+      "keyword": {
+        "en": "evening routine without phone",
+        "nl": "avondroutine zonder telefoon"
+      },
+      "angle": "A checklist routine that replaces the scroll",
+      "status": "todo"
+    },
+    {
+      "slug": "alarm-clock-instead-of-phone",
+      "cluster": "sleep",
+      "keyword": {
+        "en": "alarm clock instead of phone",
+        "nl": "wekker in plaats van je telefoon"
+      },
+      "angle": "The single change with the biggest effect on nights",
+      "status": "todo"
+    },
+    {
+      "slug": "check-screen-time-android",
+      "cluster": "apps",
+      "keyword": {
+        "en": "how to check screen time on android",
+        "nl": "schermtijd bekijken op android"
+      },
+      "angle": "Where to find it and how to read the numbers",
+      "status": "todo"
+    },
+    {
+      "slug": "android-focus-mode",
+      "cluster": "apps",
+      "keyword": {
+        "en": "android focus mode",
+        "nl": "focusmodus android"
+      },
+      "angle": "Focus and bedtime mode step by step",
+      "status": "todo"
+    },
+    {
+      "slug": "minimalist-phone-setup",
+      "cluster": "apps",
+      "keyword": {
+        "en": "minimalist phone setup",
+        "nl": "minimalistische telefoon inrichten"
+      },
+      "angle": "A home screen that does not pull you in",
+      "status": "todo"
+    },
+    {
+      "slug": "one-sec-alternative-android",
+      "cluster": "apps",
+      "keyword": {
+        "en": "one sec alternative android",
+        "nl": "one sec alternatief android"
+      },
+      "angle": "Honest comparison for Android users",
+      "status": "todo"
+    },
+    {
+      "slug": "opal-alternative-android",
+      "cluster": "apps",
+      "keyword": {
+        "en": "opal app for android",
+        "nl": "opal alternatief android"
+      },
+      "angle": "What Android users can use instead, honestly compared",
+      "status": "todo"
+    },
+    {
+      "slug": "habit-loop-phone",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "phone habit loop",
+        "nl": "gewoontelus telefoon doorbreken"
+      },
+      "angle": "Cue, routine, reward applied to unlocking your phone",
+      "status": "todo"
+    },
+    {
+      "slug": "phone-at-work",
+      "cluster": "focus",
+      "keyword": {
+        "en": "phone use at work productivity",
+        "nl": "telefoon op het werk productiviteit"
+      },
+      "angle": "Interruptions research and a workday setup",
+      "status": "todo"
+    },
+    {
+      "slug": "does-ai-make-us-dumber",
+      "cluster": "ai",
+      "keyword": {
+        "en": "does ai make us dumber",
+        "nl": "maakt ai ons dommer"
+      },
+      "angle": "Cognitive offloading research, balanced",
+      "status": "todo"
+    },
+    {
+      "slug": "cognitive-offloading",
+      "cluster": "ai",
+      "keyword": {
+        "en": "cognitive offloading",
+        "nl": "cognitief uitbesteden"
+      },
+      "angle": "The Google effect and what it means for memory",
+      "status": "todo"
+    },
+    {
+      "slug": "students-and-chatgpt",
+      "cluster": "ai",
+      "keyword": {
+        "en": "should students use chatgpt",
+        "nl": "studenten en chatgpt"
+      },
+      "angle": "Learning versus outsourcing: what studies show",
+      "status": "todo"
+    },
+    {
+      "slug": "parents-phone-use-kids",
+      "cluster": "parents",
+      "keyword": {
+        "en": "parents phone use effect on children",
+        "nl": "telefoongebruik ouders effect op kinderen"
+      },
+      "angle": "Technoference research and small fixes",
+      "status": "todo"
+    },
+    {
+      "slug": "first-smartphone-age",
+      "cluster": "parents",
+      "keyword": {
+        "en": "what age first smartphone",
+        "nl": "op welke leeftijd een eerste smartphone"
+      },
+      "angle": "Advice in NL and Flanders, side by side",
+      "status": "todo"
+    },
+    {
+      "slug": "screen-time-guidelines-children",
+      "cluster": "parents",
+      "keyword": {
+        "en": "screen time guidelines children",
+        "nl": "richtlijnen schermtijd kinderen"
+      },
+      "angle": "Official guidance summarised with sources",
+      "status": "todo"
+    },
+    {
+      "slug": "social-media-age-limit",
+      "cluster": "parents",
+      "keyword": {
+        "en": "social media age limit europe",
+        "nl": "leeftijdsgrens sociale media"
+      },
+      "angle": "The EU and Dutch debate explained",
+      "status": "todo"
+    },
+    {
+      "slug": "screen-time-and-eyes",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "screen time and eyes",
+        "nl": "schermtijd en je ogen"
+      },
+      "angle": "The 20-20-20 rule and what evidence supports",
+      "status": "todo"
+    },
+    {
+      "slug": "walk-without-phone",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "benefits of walking without phone",
+        "nl": "wandelen zonder telefoon"
+      },
+      "angle": "Attention restoration and a simple weekly habit",
+      "status": "todo"
+    }
+  ]
+}

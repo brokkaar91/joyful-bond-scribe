@@ -1,0 +1,123 @@
+---
+/**
+ * Share an article. Plain links to each network's own share page: no scripts,
+ * pixels or buttons from third parties, so sharing tells nobody anything until
+ * the reader taps. With JavaScript a "Share…" button opens the phone's own
+ * share sheet, and "Copy link" copies the address.
+ */
+import type { Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  url: string;
+  title: string;
+}
+
+const { lang, url, title } = Astro.props;
+const copy = {
+  en: { label: 'Share this article', share: 'Share…', copy: 'Copy link', copied: 'Link copied', email: 'Email' },
+  nl: { label: 'Deel dit artikel', share: 'Delen…', copy: 'Kopieer link', copied: 'Link gekopieerd', email: 'Mail' },
+}[lang];
+
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const links = [
+  { name: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}` },
+  { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: copy.email, href: `mailto:?subject=${t}&body=${u}` },
+];
+---
+
+<div class="share" role="group" aria-label={copy.label}>
+  <span class="share__label">{copy.label}</span>
+  <div class="share__row">
+    <button type="button" class="share__btn share__native" data-url={url} data-title={title} hidden>{copy.share}</button>
+    {
+      links.map((l) => (
+        <a class="share__btn" href={l.href} target="_blank" rel="noopener noreferrer">
+          {l.name}
+        </a>
+      ))
+    }
+    <button type="button" class="share__btn share__copy" data-url={url} data-done={copy.copied} hidden>{copy.copy}</button>
+  </div>
+</div>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.share__native')) {
+    if (typeof navigator.share !== 'function') continue;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      navigator.share({ title: btn.dataset.title, url: btn.dataset.url }).catch(() => {});
+    });
+  }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.share__copy')) {
+    if (!navigator.clipboard) continue;
+    btn.hidden = false;
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url ?? location.href);
+        btn.textContent = btn.dataset.done ?? label;
+        setTimeout(() => (btn.textContent = label), 2000);
+      } catch {
+        /* the reader can still copy the address bar */
+      }
+    });
+  }
+</script>
+
+<style>
+  .share {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .share__label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .share__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .share__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .share__btn:hover {
+    background: var(--glass-strong);
+    color: var(--text);
+  }
+
+  .share__native {
+    background: var(--accent-tint);
+    border-color: transparent;
+    color: var(--accent);
+  }
+
+  .share__btn[hidden] {
+    display: none;
+  }
+</style>

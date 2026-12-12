@@ -1,0 +1,445 @@
+---
+/**
+ * One blog article: the key points first, then the text, sources, questions,
+ * an invitation to ScreenLimit and three more articles. Everything a search
+ * engine or a social network needs (dates, author, sources, share image) is in
+ * the head; see BLOG.md for how articles are written.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import ShareButtons from './ShareButtons.astro';
+import YearsCalculator from './YearsCalculator.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { SITE_URL, localPath, type Lang } from '../../i18n/site';
+import {
+  CLUSTER_LABEL,
+  blogPath,
+  formatDate,
+  ogImageFor,
+  postPath,
+  readingMinutes,
+  related,
+  slugOf,
+  type Post,
+} from '../../lib/blog';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+  posts: Post[];
+}
+
+const { lang, post, posts } = Astro.props;
+const { Content, headings } = post;
+const d = post.data;
+const slug = slugOf(post);
+const url = new URL(postPath(lang, slug), SITE_URL).href;
+const image = ogImageFor(lang, slug, (p) => existsSync(join(process.cwd(), 'public', p)));
+const minutes = readingMinutes(post.body);
+const toc = headings.filter((h) => h.depth === 2);
+const more = related(post, posts);
+
+const copy = {
+  en: {
+    blog: 'Blog',
+    by: 'By Geoff, maker of ScreenLimit',
+    min: (n: number) => `${n} min read`,
+    updated: 'Updated',
+    takeaways: 'In short',
+    inThis: 'In this article',
+    faq: 'Questions people ask',
+    sources: 'Sources',
+    aboutTitle: 'About the author',
+    about:
+      'Geoff builds ScreenLimit, an Android app that puts a short pause between you and the apps that pull you in. He writes about attention, phones and habits, and checks every claim against its source.',
+    ctaTitle: 'Want a calm pause before your apps?',
+    ctaBody: 'ScreenLimit is coming to Android. Join the waitlist, or start the free 7-day reset plan today, no app needed.',
+    plan: 'Start the free 7-day plan',
+    more: 'Read next',
+    note: 'This article is general information, not medical advice.',
+    calcJump: 'Work out how many years of your life go to your phone',
+  },
+  nl: {
+    blog: 'Blog',
+    by: 'Door Geoff, maker van ScreenLimit',
+    min: (n: number) => `${n} min lezen`,
+    updated: 'Bijgewerkt',
+    takeaways: 'In het kort',
+    inThis: 'In dit artikel',
+    faq: 'Vragen die mensen stellen',
+    sources: 'Bronnen',
+    aboutTitle: 'Over de schrijver',
+    about:
+      'Geoff bouwt ScreenLimit, een Android-app die een korte pauze zet tussen jou en de apps die je meetrekken. Hij schrijft over aandacht, telefoons en gewoontes, en controleert elke bewering aan de bron.',
+    ctaTitle: 'Zin in een rustige pauze vóór je apps?',
+    ctaBody: 'ScreenLimit komt naar Android. Zet je op de wachtlijst, of begin vandaag nog met het gratis 7-dagenplan, zonder app.',
+    plan: 'Start het gratis 7-dagenplan',
+    more: 'Lees ook',
+    note: 'Dit artikel is algemene informatie, geen medisch advies.',
+    calcJump: 'Reken uit hoeveel jaar van je leven naar je telefoon gaat',
+  },
+}[lang];
+
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    inLanguage: lang,
+    datePublished: d.published.toISOString(),
+    dateModified: (d.updated ?? d.published).toISOString(),
+    mainEntityOfPage: url,
+    image: new URL(image, SITE_URL).href,
+    keywords: d.keyword,
+    author: { '@type': 'Person', name: 'Geoff', jobTitle: lang === 'nl' ? 'Maker van ScreenLimit' : 'Maker of ScreenLimit' },
+    publisher: { '@type': 'Organization', name: 'ScreenLimit', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` } },
+    citation: d.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScreenLimit', item: new URL(localPath(lang, '/'), SITE_URL).href },
+      { '@type': 'ListItem', position: 2, name: copy.blog, item: new URL(blogPath(lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faq?.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+
+<Base
+  lang={lang}
+  title={`${d.title} — ScreenLimit`}
+  description={d.description}
+  jsonLd={jsonLd}
+  ogType="article"
+  image={image}
+  imageAlt={d.title}
+  article={{ published: d.published, modified: d.updated }}
+  rss={{ href: `${blogPath(lang)}/rss.xml`, title: `ScreenLimit ${copy.blog}` }}
+>
+  <article class="wrap page">
+    <div class="prose post">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={blogPath(lang)}>{copy.blog}</a> › <span>{CLUSTER_LABEL[d.cluster][lang]}</span>
+      </nav>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <p class="meta muted">
+        {copy.by} · <time datetime={d.published.toISOString()}>{formatDate(d.published, lang)}</time> · {copy.min(minutes)}
+        {d.updated ? <span> · {copy.updated} <time datetime={d.updated.toISOString()}>{formatDate(d.updated, lang)}</time></span> : null}
+      </p>
+
+      {
+        d.stat ? (
+          <figure class="stat card">
+            <span class="stat__value">{d.stat.value}</span>
+            <figcaption>
+              {d.stat.label}{' '}
+              <a href={d.stat.url} target="_blank" rel="noopener">
+                ({d.stat.source})
+              </a>
+            </figcaption>
+          </figure>
+        ) : null
+      }
+
+      <aside class="card takeaways" aria-labelledby="takeaways-title">
+        <span class="eyebrow" id="takeaways-title">{copy.takeaways}</span>
+        <ul>
+          {d.takeaways.map((t) => <li>{t}</li>)}
+        </ul>
+      </aside>
+
+      {
+        d.calculator === 'years' ? (
+          <a class="jump" href="#calc-title">
+            {copy.calcJump} ↓
+          </a>
+        ) : null
+      }
+
+      {
+        toc.length >= 3 ? (
+          <details class="toc">
+            <summary>{copy.inThis}</summary>
+            <ul>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null
+      }
+
+      <div class="body">
+        <Content />
+      </div>
+
+      {d.calculator === 'years' ? <YearsCalculator lang={lang} url={url} /> : null}
+
+      {
+        d.faq?.length ? (
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">{copy.faq}</h2>
+            {d.faq.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        ) : null
+      }
+
+      <ShareButtons lang={lang} url={url} title={d.title} />
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">{copy.sources}</h2>
+        <ol>
+          {d.sources.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener">{s.title}</a> — {s.publisher}, {s.year}
+            </li>
+          ))}
+        </ol>
+        <p class="muted">{copy.note}</p>
+      </section>
+
+      <aside class="card author" aria-labelledby="author-title">
+        <span class="eyebrow" id="author-title">{copy.aboutTitle}</span>
+        <p>{copy.about}</p>
+      </aside>
+
+      <section class="card cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">{copy.ctaTitle}</h2>
+        <p>{copy.ctaBody}</p>
+        <WaitlistForm lang={lang} id="blog" source="blog" />
+        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+      </section>
+
+      {
+        more.length ? (
+          <section class="more" aria-labelledby="more-title">
+            <h2 id="more-title">{copy.more}</h2>
+            <ul>
+              {more.map((p) => (
+                <li class="card">
+                  <a href={postPath(lang, slugOf(p))}>
+                    <span class="eyebrow">{CLUSTER_LABEL[p.data.cluster][lang]}</span>
+                    <strong>{p.data.title}</strong>
+                    <span class="muted">{p.data.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+
+  .post {
+    gap: 20px;
+  }
+
+  .crumbs {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .post h1 {
+    font-size: clamp(2.1rem, 5.4vw, 3.2rem);
+    line-height: 1.08;
+    margin: 0;
+  }
+
+  .meta {
+    margin: 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat figcaption {
+    color: var(--text);
+  }
+
+  .takeaways {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .takeaways ul {
+    color: var(--text);
+  }
+
+  .toc summary,
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .toc ul {
+    margin-top: 8px;
+  }
+
+  .toc {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .jump {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 17.5px;
+    line-height: 1.7;
+  }
+
+  .body :global(h2) {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    margin: 28px 0 0;
+    color: var(--text);
+    scroll-margin-top: 90px;
+  }
+
+  .body :global(h3) {
+    margin: 12px 0 0;
+    color: var(--text);
+  }
+
+  .body :global(p),
+  .body :global(ul),
+  .body :global(ol) {
+    margin: 0;
+  }
+
+  .body :global(blockquote) {
+    margin: 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--glass);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text);
+  }
+
+  .body :global(blockquote p) {
+    margin: 0;
+  }
+
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+
+  .body :global(th) {
+    color: var(--text);
+  }
+
+  .faq details {
+    border-bottom: 1px solid var(--hairline);
+    padding: 4px 0;
+  }
+
+  .faq details p {
+    margin: 0 0 12px;
+  }
+
+  .sources ol {
+    font-size: 15px;
+  }
+
+  .author,
+  .cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .author p,
+  .cta p {
+    margin: 0;
+  }
+
+  .cta h2 {
+    margin: 0;
+  }
+
+  .more ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .more a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .more strong {
+    color: var(--text);
+  }
+
+  @media (forced-colors: active) {
+    .stat__value {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+    }
+  }
+</style>

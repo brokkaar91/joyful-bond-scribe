@@ -1,0 +1,170 @@
+---
+/** /blog and /nl/blog: every article, newest first, the latest one large. */
+import Base from '../../layouts/Base.astro';
+import { SITE_URL, type Lang } from '../../i18n/site';
+import { CLUSTER_LABEL, blogPath, formatDate, postPath, readingMinutes, slugOf, type Post } from '../../lib/blog';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+}
+
+const { lang, posts } = Astro.props;
+const copy = {
+  en: {
+    title: 'The ScreenLimit blog: screen time, focus and calm',
+    description: 'Practical, sourced articles about doomscrolling, screen time, sleep, focus and living well with your phone. Every claim checked against its source.',
+    eyebrow: 'Blog',
+    h1: 'Use your phone. Don’t let it use you.',
+    lead: 'Practical, sourced articles about doomscrolling, screen time, sleep and focus. No guilt, no lectures, every claim checked.',
+    min: (n: number) => `${n} min`,
+    empty: 'The first articles are on their way.',
+    rss: 'RSS feed',
+  },
+  nl: {
+    title: 'De ScreenLimit-blog: schermtijd, focus en rust',
+    description: 'Praktische artikelen met bronnen over doomscrollen, schermtijd, slaap, focus en gezond omgaan met je telefoon. Elke bewering gecontroleerd.',
+    eyebrow: 'Blog',
+    h1: 'Gebruik je telefoon. Niet andersom.',
+    lead: 'Praktische artikelen met bronnen over doomscrollen, schermtijd, slaap en focus. Zonder schuldgevoel of preek, elke bewering gecontroleerd.',
+    min: (n: number) => `${n} min`,
+    empty: 'De eerste artikelen zijn onderweg.',
+    rss: 'RSS-feed',
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: copy.title,
+  description: copy.description,
+  inLanguage: lang,
+  url: new URL(blogPath(lang), SITE_URL).href,
+  blogPost: posts.slice(0, 20).map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(postPath(lang, slugOf(p)), SITE_URL).href,
+    datePublished: p.data.published.toISOString(),
+  })),
+};
+const [first, ...rest] = posts;
+---
+
+<Base lang={lang} title={copy.title} description={copy.description} jsonLd={jsonLd} rss={{ href: `${blogPath(lang)}/rss.xml`, title: `ScreenLimit ${copy.eyebrow}` }}>
+  <section class="wrap page">
+    <header class="head">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+    </header>
+
+    {
+      first ? (
+        <a class="card featured" href={postPath(lang, slugOf(first))}>
+          <span class="eyebrow">{CLUSTER_LABEL[first.data.cluster][lang]}</span>
+          <h2>{first.data.title}</h2>
+          <p>{first.data.description}</p>
+          <span class="muted">
+            {formatDate(first.data.published, lang)} · {copy.min(readingMinutes(first.body))}
+          </span>
+        </a>
+      ) : (
+        <p class="muted">{copy.empty}</p>
+      )
+    }
+
+    {
+      rest.length ? (
+        <ul class="grid" role="list">
+          {rest.map((p) => (
+            <li>
+              <a class="card item" href={postPath(lang, slugOf(p))}>
+                <span class="eyebrow">{CLUSTER_LABEL[p.data.cluster][lang]}</span>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.description}</p>
+                <span class="muted">
+                  {formatDate(p.data.published, lang)} · {copy.min(readingMinutes(p.body))}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null
+    }
+
+    <p class="muted rss"><a href={`${blogPath(lang)}/rss.xml`}>{copy.rss}</a></p>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 6vw, 80px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .head h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+  }
+
+  .featured,
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: background 180ms ease;
+  }
+
+  .featured:hover,
+  .item:hover {
+    background: var(--glass-strong);
+    color: var(--text-secondary);
+  }
+
+  .featured {
+    max-width: 960px;
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .featured h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    color: var(--text);
+  }
+
+  .featured p,
+  .item p {
+    margin: 0;
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .item {
+    height: 100%;
+  }
+
+  .item h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+</style>
