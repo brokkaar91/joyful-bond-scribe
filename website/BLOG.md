@@ -113,8 +113,8 @@ Then in `blog-plan.json` set the topic's `"status": "published"` and add `"publi
 
 ## 7. Before it goes online
 
-1. A separate review pass, as a strict editor who did not write it (a sub-agent if
-   you can start one): check every number against the opened source, every link,
+1. A separate review pass: reread the whole article as a strict editor who did not
+   write it. Check every number against the opened source, every link,
    the voice rules and the ScreenLimit rules. Fix what it finds.
 2. `python3 scripts/blog-og.py` makes the share images (look at one).
 3. `npm test` and `npm run build` must both pass. Building outside Geoff's own
