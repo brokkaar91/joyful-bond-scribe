@@ -12,3 +12,15 @@ python3 build.py && node export.js
 `out/en/01.jpg … 08.jpg` and `out/nl/…` are the 1080 × 1920 screenshots (cut from one panorama;
 1, 2 and 3 form one picture), `out/feature-en.jpg` and `out/feature-nl.jpg` the 1024 × 500 feature
 graphics. Copy them over the files in `docs/store/`. `out/` and `node_modules/` are not committed.
+
+## Website screens
+
+The phone screens on the website (`website/src/assets/screens/{en,nl}/pause.jpg`, `today.jpg`,
+`doomscroll.jpg`, `blocks.jpg`) come from the same templates, so the site and the store always show
+the same app. After a change in `build.py`:
+
+```
+python3 screens.py && node export-screens.js
+```
+
+Copy `out/web/en/*.jpg` and `out/web/nl/*.jpg` over the files in `website/src/assets/screens/en/` and `nl/`.
