@@ -39,7 +39,7 @@ De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze b
 
 1. Kies de twee of drie apps waar je de meeste tijd verliest. Niet alles: apps voor werk of berichten blijven vrij.
 2. Kies hoe streng de pauze is: Zacht (kort en makkelijk over te slaan), Midden (langer zodra je tijd op is) of Strikt (langer, en je houdt de knop ingedrukt om te openen).
-3. Geef elke app eventueel een dagtimer. Bij 80% krijg je een seintje; is de tijd op, dan krijgt die app een langere pauze, nooit een slot.
+3. Geef elke app eventueel een App limit. Bij 80% krijg je een seintje; is de tijd op, dan krijgt die app een langere pauze, nooit een slot.
 4. Maak één blok voor het moment waarop je het vaakst verliest, bijvoorbeeld bedtijd.
 
 Dat is alles. Daarna werkt de app op de achtergrond en verschijnt hij alleen op de momenten die ertoe doen.

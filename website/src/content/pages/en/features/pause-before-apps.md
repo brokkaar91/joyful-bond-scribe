@@ -38,7 +38,7 @@ Most of the time you don't decide to open Instagram. Your thumb does. A pause of
 The more often you open the same app on one day, the longer its pause: one round, then two, then three. How far it grows depends on how firm you set it:
 
 - **Gentle:** a short pause, easy to skip.
-- **Balanced:** a pause, plus a longer one once your [app timer](/features/app-timers) is used up.
+- **Balanced:** a pause, plus a longer one once your [App limit](/features/app-timers) is used up.
 - **Strict:** a longer pause, and you hold the button to open.
 
 The pause screen always says why it is longer, for example "3rd time today".

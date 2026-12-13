@@ -2,7 +2,7 @@
 title: "Block websites on Android in Chrome and other browsers"
 h1: "Block websites on Android, in every major browser"
 description: "Block the sites that pull you in, in Chrome, Samsung Internet, Firefox, Brave and Edge. Blocking gambling and adult sites is free for everyone."
-lead: "Block the sites that pull you in, like reddit.com, in the browsers you use. Blocking gambling and adult sites is free for everyone, with anonymous help lines right on the block screen."
+lead: "With Site block you block the sites that pull you in, like reddit.com, in the browsers you use. Blocking gambling and adult sites is free for everyone, with anonymous help lines right on the block screen."
 keyword: "block websites android"
 kind: feature
 updated: 2026-12-12
@@ -22,7 +22,7 @@ related:
 
 ## Block your own list
 
-1. **Open Blocks, then Websites.**
+1. **Open Blocks, then Site block.**
 2. **Type the address,** for example reddit.com, and tap "Add website".
 3. **That's it.** In Chrome, Samsung Internet, Firefox, Brave and Edge the site gets a block screen.
 
@@ -30,7 +30,7 @@ This needs Android's "Notice which app you open" permission. ScreenLimit reads o
 
 ## Gambling and adult sites, free for everyone
 
-At the top of Websites are two switches that block whole categories:
+At the top of Site block are two switches that block whole categories:
 
 - **Gambling sites:** casinos, sports betting, poker, lotteries.
 - **Adult sites:** porn, cams and escort sites.

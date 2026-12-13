@@ -40,7 +40,7 @@ An app blocker should make the impulse visible, not make you feel guilty. That i
 | Scheduled blocks | Close apps at set times | Free: 1 block, Premium: unlimited |
 | [Strict mode](/features/strict-mode) | A block you can't stop halfway | Premium |
 | [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Premium |
-| [Block websites](/features/block-websites) | Block sites in your browser | Premium; gambling and adult sites free |
+| [Site block](/features/block-websites) | Block sites in your browser | Premium; gambling and adult sites free |
 
 ## How it compares to Android's own tools
 

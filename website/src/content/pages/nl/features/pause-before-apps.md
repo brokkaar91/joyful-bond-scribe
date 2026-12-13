@@ -38,7 +38,7 @@ Meestal besluit je niet om Instagram te openen. Je duim doet het. Een pauze van 
 Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze: één ronde, dan twee, dan drie. Hoe ver hij groeit hangt af van hoe streng je hem instelt, onder Instellingen → Je pauze:
 
 - **Zacht:** een korte pauze, makkelijk over te slaan.
-- **Midden:** een pauze, plus een langere zodra je [app-timer](/nl/features/app-timers) op is.
+- **Midden:** een pauze, plus een langere zodra je [App limit](/nl/features/app-timers) op is.
 - **Strikt:** een langere pauze, en je houdt de knop ingedrukt om te openen.
 
 Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld "3e keer vandaag".

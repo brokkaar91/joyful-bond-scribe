@@ -62,7 +62,7 @@ for (const file of pages) {
 
   const desc = decode(attr(metas(html, 'name', 'description')[0] ?? '', 'content') ?? '');
   if (!desc) err(page, 'no meta description');
-  else if (desc.length < 70 || desc.length > 170) warn(page, `meta description is ${desc.length} characters (aim for 110–165)`);
+  else if (!noindex && (desc.length < 70 || desc.length > 170)) warn(page, `meta description is ${desc.length} characters (aim for 110–165)`);
   if (!noindex && desc) descriptions.set(desc, [...(descriptions.get(desc) ?? []), page]);
 
   const h1s = (html.match(/<h1\b/g) ?? []).length;

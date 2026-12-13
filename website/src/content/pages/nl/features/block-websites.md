@@ -2,7 +2,7 @@
 title: "Websites blokkeren op Android in Chrome en andere browsers"
 h1: "Websites blokkeren op Android, in alle grote browsers"
 description: "Blokkeer de sites die je meetrekken in Chrome, Samsung Internet, Firefox, Brave en Edge. Gok- en pornosites blokkeren is gratis voor iedereen."
-lead: "Blokkeer de sites die je meetrekken, zoals reddit.com, in de browsers die je gebruikt. Gok- en pornosites blokkeren is gratis voor iedereen, met anonieme hulplijnen direct op het blokscherm."
+lead: "Met Site block blokkeer je de sites die je meetrekken, zoals reddit.com, in de browsers die je gebruikt. Gok- en pornosites blokkeren is gratis voor iedereen, met anonieme hulplijnen direct op het blokscherm."
 keyword: "websites blokkeren android"
 kind: feature
 updated: 2026-12-12
@@ -22,7 +22,7 @@ related:
 
 ## Blokkeer je eigen lijst
 
-1. **Open Blokken, dan Websites.**
+1. **Open Blocks, dan Site block.**
 2. **Typ het adres,** bijvoorbeeld reddit.com, en tik op "Website toevoegen".
 3. **Klaar.** In Chrome, Samsung Internet, Firefox, Brave en Edge krijgt de site een blokscherm.
 
@@ -30,7 +30,7 @@ Hiervoor is de Android-toestemming "Zien welke app je opent" nodig. ScreenLimit 
 
 ## Gok- en pornosites, gratis voor iedereen
 
-Bovenaan bij Websites staan twee schakelaars die hele categorieën blokkeren:
+Bovenaan bij Site block staan twee schakelaars die hele categorieën blokkeren:
 
 - **Goksites:** casino's, sportweddenschappen, poker, loterijen.
 - **Sites voor volwassenen:** porno, cams en escortsites.

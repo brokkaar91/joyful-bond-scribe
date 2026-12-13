@@ -65,12 +65,20 @@ this bar, it is not published.
 
 - Mention ScreenLimit at most twice, only where it genuinely helps the reader, and
   honestly (it is our app; say so). The invitation box under each article is automatic.
-- Only features that are in the app now: a pause before chosen apps, the Doomscroll
-  limit (Premium), app timers, scheduled blocks, Focus, Strict mode (Premium), website
-  blocking (Premium; gambling and adult sites free), the weekly overview, the 7-day
-  challenge. No account; usage stays on the phone; no ads or trackers.
+- Only features that are in the app now, by their exact names (English in every
+  language, like a brand name; only the Dutch pause is "Pauze"): Pause (before the apps
+  you choose), Daily limit, App limit (minutes per app per day), Scroll limit (a pause in
+  the middle of a long scroll; Premium), App block (blocks on a schedule), Site block
+  (Premium; gambling and adult sites free), Strict mode (Premium), Focus, the weekly
+  overview and the 7-day challenge. Never the old names (App timers, Doomscroll limit,
+  Feed filter, Websites); the tests fail on "Doomscroll limit". URLs such as
+  /features/app-timers and search keywords like "app timer android" stay as they are,
+  because that is what people type. No account; usage stays on the phone; no ads or
+  trackers.
 - Prices: free version; Premium €6.99/month or €39.99/year with 7 days free; students
-  €19.99/year. Android only, launching January 2027 (until then: waitlist).
+  €19.99/year (with a code sent to a school email address); lifetime €59.99 as a launch
+  offer (regular €119.99). Android only, launching January 2027 (until then: waitlist).
+- English is American English: behavior, realize, program, canceled, gray.
 - Never mention Think first, Detox Together or hiding Reels/Shorts: not in this version.
   The tests fail if you do.
 - Comparisons with other apps (one sec, Opal, StayFree, Digital Wellbeing) are fair:

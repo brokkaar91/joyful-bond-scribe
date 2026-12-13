@@ -6,7 +6,7 @@ cluster: doomscrolling
 keyword: why can't I stop scrolling
 takeaways:
   - "It is not a lack of willpower: feeds remove every natural stopping point, and in February 2026 the European Commission said that design can push users into 'autopilot mode'."
-  - "Likes and new posts work as unpredictable rewards, which is the kind of reward that keeps behaviour going longest."
+  - "Likes and new posts work as unpredictable rewards, which is the kind of reward that keeps behavior going longest."
   - "Most phone checks start before you have decided anything: a typical check lasts under 30 seconds."
   - "Switching from video to video makes you more bored, not less, so the urge to keep switching feeds itself."
   - "Each reason has its own fix: give the feed an ending, add a pause before the app, and keep the phone out of reach when you are tired."
@@ -19,7 +19,7 @@ faq:
   - q: "Am I addicted to my phone if I can't stop scrolling?"
     a: "Probably not in the medical sense. Phone addiction and social media addiction are not official diagnoses. For most people, endless scrolling is a strong habit that app design keeps reinforcing. If it seriously harms your sleep, work, relationships or mood and cutting down does not work, talk to your GP or a mental health professional."
   - q: "Is it dopamine that keeps me scrolling?"
-    a: "Dopamine is part of how the brain learns which actions are worth repeating, but 'dopamine hit' is an oversimplification. What research on social media shows more directly is reward learning: people repeat behaviour that is followed by likes and interesting posts, especially when those rewards are unpredictable."
+    a: "Dopamine is part of how the brain learns which actions are worth repeating, but 'dopamine hit' is an oversimplification. What research on social media shows more directly is reward learning: people repeat behavior that is followed by likes and interesting posts, especially when those rewards are unpredictable."
   - q: "Why can't I stop scrolling at night?"
     a: "At night you are tired, the day's tasks are done and nothing pulls you out of the feed. When you are tired, habits take over more easily, and bed is a strong cue for picking up the phone. A fixed time and place where the phone goes, ideally outside the bedroom, works better than deciding in the moment."
   - q: "Why do I keep scrolling when I'm not even enjoying it?"
@@ -57,7 +57,7 @@ sources:
     url: "https://www.npr.org/2026/04/07/nx-s1-5775917/why-infinite-scrolls-inventor-wants-to-kill-his-creation"
 ---
 
-You can't stop scrolling because the feed is built so that stopping never feels like the obvious next step. It has no last page, it rewards you at unpredictable moments, and opening it has become a reflex that starts before you decide anything. Add tiredness or boredom, and your thumb keeps going long after you stopped enjoying it. That is not a character flaw. In February 2026 the European Commission said, in its [preliminary findings against TikTok](https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act), that infinite scroll, autoplay, push notifications and a highly personalised feed "fuel the urge to keep scrolling" and can shift users into "autopilot mode".
+You can't stop scrolling because the feed is built so that stopping never feels like the obvious next step. It has no last page, it rewards you at unpredictable moments, and opening it has become a reflex that starts before you decide anything. Add tiredness or boredom, and your thumb keeps going long after you stopped enjoying it. That is not a character flaw. In February 2026 the European Commission said, in its [preliminary findings against TikTok](https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act), that infinite scroll, autoplay, push notifications and a highly personalized feed "fuel the urge to keep scrolling" and can shift users into "autopilot mode".
 
 Below are the five reasons research points to, explained without blame, and for each one the change that weakens it. If you want the full step-by-step plan, our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) builds on this.
 
@@ -73,11 +73,11 @@ Even the man widely credited with inventing infinite scroll, Aza Raskin, now wan
 
 ## 2. The next post might be the good one
 
-Most posts are fine. Some are boring. Every now and then one is hilarious, or shocking, or from someone you care about. You never know which swipe brings the good one, and that uncertainty is exactly what keeps you swiping. Psychologists have known since the experiments with rats and pigeons in the mid-twentieth century that rewards that come at unpredictable moments keep behaviour going longer than rewards that come every time.
+Most posts are fine. Some are boring. Every now and then one is hilarious, or shocking, or from someone you care about. You never know which swipe brings the good one, and that uncertainty is exactly what keeps you swiping. Psychologists have known since the experiments with rats and pigeons in the mid-twentieth century that rewards that come at unpredictable moments keep behavior going longer than rewards that come every time.
 
 Does that apply to people on social media? A team led by Björn Lindström at the University of Amsterdam analysed [more than one million posts from over 4,000 users](https://pmc.ncbi.nlm.nih.gov/articles/PMC7910435) on Instagram and three online forums, published in Nature Communications in 2021. People timed their posts in a way that matched reward learning: they posted more often after getting many likes and less often after getting few. In an online experiment with 176 people on an Instagram-like platform, the researchers confirmed that likes changed how often people posted. As Lindström put it in the [university's press release](https://www.uva.nl/en/content/news/press-releases/2021/02/we-post-so-much-on-social-media-because-we-learn-from-rewards.html): "They post more frequently after they get a high number of likes and less often when they receive fewer likes."
 
-One honest caveat: that study measured posting, not scrolling. But it shows that social rewards drive behaviour on these platforms through the same basic learning process as other rewards. A feed full of unpredictable likes, comments and posts is a machine for that process.
+One honest caveat: that study measured posting, not scrolling. But it shows that social rewards drive behavior on these platforms through the same basic learning process as other rewards. A feed full of unpredictable likes, comments and posts is a machine for that process.
 
 You will often read that scrolling gives you a "dopamine hit". Dopamine does play a role in how the brain learns what is worth repeating, but the phrase makes it sound like a drug, and that is more than the evidence on social media shows. Reward learning is the better description, and it is good news: what was learned can be weakened.
 
@@ -93,9 +93,9 @@ A habit is a shortcut. A cue (a quiet moment, a notification, lying in bed, a ha
 
 ## 4. You drift into a kind of trance
 
-Have you ever closed an app and realised you could not name a single thing you saw? You are not alone. Researchers at the University of Washington gave 43 Twitter users a custom app for a month and occasionally asked them how much they agreed with the statement "I am currently using Chirp without really paying attention to what I am doing." [42% of them](https://www.washington.edu/news/2022/05/23/people-enter-a-dissociative-state-when-using-social-media/) agreed at least once. The researchers describe this as everyday dissociation, the same absorbed, zoned-out state as daydreaming or getting lost in a good book. "We all naturally dissociate in many ways throughout our day," Baughan said. It is not a disorder.
+Have you ever closed an app and realized you could not name a single thing you saw? You are not alone. Researchers at the University of Washington gave 43 Twitter users a custom app for a month and occasionally asked them how much they agreed with the statement "I am currently using Chirp without really paying attention to what I am doing." [42% of them](https://www.washington.edu/news/2022/05/23/people-enter-a-dissociative-state-when-using-social-media/) agreed at least once. The researchers describe this as everyday dissociation, the same absorbed, zoned-out state as daydreaming or getting lost in a good book. "We all naturally dissociate in many ways throughout our day," Baughan said. It is not a disorder.
 
-The difference is what happens afterwards. After a good book you feel you were somewhere. After an hour of feed, many people feel they lost time. The researchers also tested design changes. People liked a "you're all caught up" message once they had seen all new posts, and sorting the accounts they followed into lists, because it meant reading would only take a few minutes. Timers and pop-ups asking whether they wanted to continue got more mixed reactions. Lead author Amanda Baughan said: "I think people experience a lot of shame around social media use." The problem, the researchers said, "is not that people lack the self-control needed to not get sucked in", but that the platforms are not designed to maximise what people value.
+The difference is what happens afterwards. After a good book you feel you were somewhere. After an hour of feed, many people feel they lost time. The researchers also tested design changes. People liked a "you're all caught up" message once they had seen all new posts, and sorting the accounts they followed into lists, because it meant reading would only take a few minutes. Timers and pop-ups asking whether they wanted to continue got more mixed reactions. Lead author Amanda Baughan said: "I think people experience a lot of shame around social media use." The problem, the researchers said, "is not that people lack the self-control needed to not get sucked in", but that the platforms are not designed to maximize what people value.
 
 **What helps:** build in a moment that brings you back to yourself. A question works better than a warning: "Do I feel better than when I started?" If the honest answer is no, that is your stopping point. Lists or a following-only feed, where your apps offer them, also give you a natural end.
 

@@ -40,7 +40,7 @@ Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te 
 | Blokken op schema | Apps dicht op vaste tijden | Gratis: 1 blok, Premium: onbeperkt |
 | [Strict mode](/nl/features/strict-mode) | Een blok dat je niet halverwege stopt | Premium |
 | [Scroll limit](/nl/features/doomscroll-limit) | Een pauze midden in een lange scroll | Premium |
-| [Websites blokkeren](/nl/features/block-websites) | Sites blokkeren in je browser | Premium; gok- en pornosites gratis |
+| [Site block](/nl/features/block-websites) | Sites blokkeren in je browser | Premium; gok- en pornosites gratis |
 
 ## Wat het toevoegt aan Digitaal welzijn
 

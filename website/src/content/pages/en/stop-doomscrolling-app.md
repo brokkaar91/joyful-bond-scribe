@@ -43,7 +43,7 @@ Some evenings you already know how it will end. A scheduled block from 23:00 clo
 
 1. Pick the two or three apps where you lose the most time. Not everything: the apps you need for work or messages stay free.
 2. Choose how firm the pause is: Gentle (short and easy to skip), Balanced (longer once your time is up) or Strict (longer, and you hold the button to open).
-3. Give each app a daily timer if you like. At 80% you get a heads-up; when the time is up, that app gets a longer pause, never a lock.
+3. Give each app an App limit if you like. At 80% you get a heads-up; when the time is up, that app gets a longer pause, never a lock.
 4. Add one block for the moment you lose most often, for example bedtime.
 
 That is all. From then on the app works in the background and only shows up at the moments that count.

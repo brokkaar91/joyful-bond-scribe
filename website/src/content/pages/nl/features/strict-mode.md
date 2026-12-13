@@ -23,7 +23,7 @@ related:
 ## Drie manieren om te starten
 
 1. **Nu meteen.** Open Instellingen, dan Strict mode. Kies de apps en hoe lang: tot een tijdstip, of tot de ochtend. Tik op "Start Strict mode". Hij stopt vanzelf.
-2. **Vanzelf, met een regel.** Onder "Automatische regels": "Na 23:00", of "Een uur over mijn limiet" van je [app-timer](/nl/features/app-timers). Tik op "Regels opslaan".
+2. **Vanzelf, met een regel.** Onder "Automatische regels": "Na 23:00", of "Een uur over mijn limiet" van je [App limit](/nl/features/app-timers). Tik op "Regels opslaan".
 3. **Als onderdeel van een blok.** Open een [blok op schema](/nl/features/focus-mode) en zet "Strikt" aan.
 
 ## Gemaakt voor je zwakke momenten

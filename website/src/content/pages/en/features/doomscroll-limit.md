@@ -38,7 +38,7 @@ Open Settings, then Scroll limit.
 
 ## Why ask how you feel?
 
-A long scroll rarely ends because you decided it should. Asking one plain question turns autopilot into a choice again. Over time, your own answers show a pattern: many people find the late-night scrolls are the ones that leave them feeling worse. Research on doomscrolling, which we summarise in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling), links long sessions of negative content to more anxiety, although most studies cannot prove cause and effect.
+A long scroll rarely ends because you decided it should. Asking one plain question turns autopilot into a choice again. Over time, your own answers show a pattern: many people find the late-night scrolls are the ones that leave them feeling worse. Research on doomscrolling, which we summarize in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling), links long sessions of negative content to more anxiety, although most studies cannot prove cause and effect.
 
 ## Good to know
 
