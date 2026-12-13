@@ -33,6 +33,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)
 - [ ] Interne test live zetten en de app zelf via de testlink installeren
 - [ ] Bij een persoonlijk account: gesloten test met minstens 12 testers, 14 dagen achter elkaar (uitnodiging in `docs/PLAY-RELEASE.md`, hoofdstuk 6)
+- [ ] Na het uploaden naar een testtrack: Play Console → Testen → **Pre-launch-rapport** bekijken (Google test de app automatisch op echte toestellen: crashes, screenshots, toegankelijkheid). Stuur Claude de crashes of screenshots.
 
 ## 3. Betalingen (RevenueCat), stappen in `docs/PREMIUM-SETUP.md`
 - [ ] Play Console: abonnementen `screenlimit_premium` (`yearly`, `monthly`) en `screenlimit_student` (`yearly`), eenmalig product `screenlimit_lifetime`
@@ -49,6 +50,8 @@ Laatst bijgewerkt: 13 december 2026.
 
 ## 5. Beslissingen die nog open staan
 - [ ] Play Console: landen kiezen (advies: EU, CH, VK, IE, VS, CA, AU) en ronde dollarprijzen zetten (`docs/PREMIUM-SETUP.md`)
+- [ ] Versie 1 kleiner maken? Claude maakt een voorstel welke functies aan blijven en welke voorlopig uit gaan (uitzetten kan met één schakelaar, de code blijft)
+- [ ] Studentencheck: D1-database `screenlimit-students` (EU) aanmaken en het Database ID aan Claude geven (staat ook bij 1. Mail en website)
 - [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 
