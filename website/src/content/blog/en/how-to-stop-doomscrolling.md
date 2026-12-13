@@ -58,7 +58,7 @@ sources:
 
 To stop doomscrolling, don't rely on willpower. Change the moment before the scroll starts and the moment it should end. The two changes with the best evidence are a short pause before the apps that pull you in, with an easy way to close them, and keeping notifications and the phone itself out of your way when you need to focus or sleep. The seven steps below each rest on a study, and together they take about fifteen minutes to set up.
 
-First, a fair word about why it is so hard. A feed has no last page. Each swipe might bring something funny, shocking or useful, and that uncertainty is exactly what keeps a thumb moving. A 2025 [systematic review of doomscrolling research](https://www.emerald.com/mhdt/article-abstract/doi/10.1108/MHDT-10-2025-0068/1338079/The-influence-of-doomscrolling-on-mental-health-a) points to habit formation and algorithmic reinforcement as the forces that keep it going. If you keep losing that fight, that says more about the design than about you.
+First, a fair word about why it is so hard. A feed has no last page. Each swipe might bring something funny, shocking or useful, and that uncertainty is exactly what keeps a thumb moving. A 2025 [systematic review of doomscrolling research](https://www.emerald.com/mhdt/article-abstract/doi/10.1108/MHDT-10-2025-0068/1338079/The-influence-of-doomscrolling-on-mental-health-a) points to habit formation and algorithmic reinforcement as the forces that keep it going. If you keep losing that fight, that [says more about the design than about you](/blog/why-cant-i-stop-scrolling).
 
 > You don't need more willpower. You need a two-second gap between the itch and the app.
 

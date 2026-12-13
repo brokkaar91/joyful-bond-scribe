@@ -131,7 +131,7 @@ Research backs up some calm here. An [Oxford study of more than 300,000 teenager
 A more useful split is between chosen hours and autopilot hours:
 
 - **Chosen**: you opened the phone for something and closed it when you were done. A call, a route, a recipe, an article you wanted to read.
-- **Autopilot**: you picked it up without deciding to, and the feed decided when you stopped. The three-minute check that became forty minutes in bed.
+- **Autopilot**: you picked it up without deciding to, and [the feed decided when you stopped](/blog/why-cant-i-stop-scrolling). The three-minute check that became forty minutes in bed.
 
 Look at your app list in Digital Wellbeing and mark which apps are mostly chosen and which are mostly autopilot. Run the calculator again with only the autopilot hours. That number is the one worth changing, and it is usually the one that feels worst.
 

@@ -20,6 +20,7 @@ related:
   - /features/doomscroll-limit
   - /features/pause-before-apps
   - /screen-time-calculator
+  - /blog/why-cant-i-stop-scrolling
 ---
 
 The hard part of doomscrolling is not starting. It is stopping, because a feed never gives you a natural moment to put the phone down. ScreenLimit adds two of those moments: one before the app opens, and one in the middle of a scroll that has gone on too long.
