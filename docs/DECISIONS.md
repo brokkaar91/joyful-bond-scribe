@@ -11,9 +11,14 @@ price in the buyer's own currency (the paywall uses the store's price), and the 
 already serves everyone. What did change, so the US, Canada, the UK, Ireland and Australia
 work well from day one: help lines there (988 Lifeline, 1-800-GAMBLER, 9-8-8, Samaritans,
 GamCare, GAMSTOP, Lifeline, Gambling Help Online, BetStop; English with an unknown country
-shows the US and UK ones); the clock follows the phone (9:30 PM on a 12-hour phone, English
-only) and dates are American on an American phone; American spelling in the few places that
-were British (Battery "optimisation" stays: it is the name of the Android menu). Advice:
+shows the US and UK ones); the clock and units follow the phone's country, not the language
+(Geoff: "alleen als ze die metrics gebruiken in dat land"): 9:30 PM only in a 12-hour country
+(US, CA, AU, NZ, IN, …) on a phone set to 12 hours, in English; feet and miles only in the
+US; American dates only on an American phone. English in the Netherlands or the UK stays
+24 hours and meters; American spelling in the few places that
+were British (Battery "optimisation" stays: it is the name of the Android menu). English is
+American English everywhere: app, website, manual and the en-US store listing; the English
+site shows the US dollar prices next to the euro ones. Advice:
 launch in the EU, CH, UK, IE, US, CA and AU at once, with round dollar prices set by hand.
 
 ## 2026-12-13 — Lifetime as a launch offer, help lines abroad, whole-phone widget

@@ -1,3 +1,5 @@
+import { usesImperial } from '@/i18n';
+
 import { inTimeWindow } from './day';
 import { bandFor, type TimeBand } from './week';
 
@@ -238,8 +240,16 @@ export function summarizeWeek(sessions: DoomscrollSession[], now = Date.now()): 
 }
 
 /** Meters in words: "85 m", or "1.2 km" from a kilometre. */
-export function metersLabel(meters: number, decimal: (n: number, digits: number) => string): string {
+export function metersLabel(
+  meters: number,
+  decimal: (n: number, digits: number) => string,
+  imperial: boolean = usesImperial(),
+): string {
   // A no-break space, so the number and its unit stay on one line.
+  if (imperial) {
+    if (meters >= 1609.344) return `${decimal(meters / 1609.344, 1)}\u00A0mi`;
+    return `${Math.round(meters * 3.28084)}\u00A0ft`;
+  }
   if (meters >= 1000) return `${decimal(meters / 1000, 1)}\u00A0km`;
   return `${Math.round(meters)}\u00A0m`;
 }

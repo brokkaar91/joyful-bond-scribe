@@ -64,12 +64,21 @@ describe('formatClock', () => {
     expect(formatClock(new Date(2026, 8, 21, 0, 0))).toBe('00:00');
   });
 
-  it('follows a 12-hour phone in English only', () => {
+  it('uses AM/PM only in a 12-hour country, on a 12-hour phone, in English', () => {
     setLocaleHints({ region: 'US', clock24: false });
     setLanguage('en');
     expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('11:48 PM');
     expect(formatClock(new Date(2026, 8, 21, 0, 5))).toBe('12:05 AM');
     setLanguage('nl');
+    expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
+    // English in the Netherlands or the UK keeps 24 hours, whatever the phone says.
+    setLanguage('en');
+    setLocaleHints({ region: 'NL', clock24: false });
+    expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
+    setLocaleHints({ region: 'GB', clock24: false });
+    expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
+    // An American phone set to 24 hours keeps them.
+    setLocaleHints({ region: 'US', clock24: true });
     expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
     setLanguage('en');
     setLocaleHints({ region: null, clock24: true });

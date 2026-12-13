@@ -1,7 +1,7 @@
 ---
 /** Terms of use. [BRACKETS] are placeholders; see website/README.md. */
 import LegalPage from './LegalPage.astro';
-import { PRICES, localPath, type Lang } from '../../i18n/site';
+import { PRICES, USD_PRICES, localPath, type Lang } from '../../i18n/site';
 
 interface Props {
   lang: Lang;
@@ -61,12 +61,13 @@ const price = PRICES[lang];
           Play before then, you pay nothing.
         </li>
         <li>
-          A subscription renews until you cancel it, which you do in Google Play. Cancelling stops the next renewal;
+          A subscription renews until you cancel it, which you do in Google Play. Canceling stops the next renewal;
           Premium stays until the end of the period you paid for.
         </li>
         <li>
           Premium for life is a one-off purchase, for as long as ScreenLimit is offered. During the launch offer it costs
-          {price.lifetime} instead of the regular {price.lifetimeLater}; afterwards it costs {price.lifetimeLater}.
+          {price.lifetime} instead of the regular {price.lifetimeLater}; afterwards it costs {price.lifetimeLater}. Outside the
+          euro, Google Play shows the price in your own currency (in the US {USD_PRICES.lifetime}, later {USD_PRICES.lifetimeLater}).
         </li>
         <li>Refunds follow Google Play's policy. Prices shown in Google Play before you buy are the ones that count.</li>
         <li>

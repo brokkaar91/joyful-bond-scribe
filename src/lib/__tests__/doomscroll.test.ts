@@ -93,6 +93,12 @@ describe('metersLabel', () => {
     expect(metersLabel(84.6, dec)).toBe('85\u00A0m');
     expect(metersLabel(1234, dec)).toBe('1.2\u00A0km');
   });
+
+  it('shows feet, and miles from a mile, only where people measure that way', () => {
+    expect(metersLabel(84, dec, true)).toBe('276\u00A0ft');
+    expect(metersLabel(2000, dec, true)).toBe('1.2\u00A0mi');
+    expect(metersLabel(84, dec, false)).toBe('84\u00A0m');
+  });
 });
 
 describe('scrolling, not watching', () => {

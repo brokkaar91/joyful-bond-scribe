@@ -30,15 +30,31 @@ export function language(): Language {
   return current;
 }
 
-/** The phone's country and clock, so English follows the American or British way. */
+/**
+ * Countries that write the time with AM/PM (CLDR's 12-hour regions we expect
+ * to see). Only there, and only when the phone itself is on a 12-hour clock,
+ * does ScreenLimit write "9:30 PM" (Geoff, 2026-12-13: by country, not by
+ * language). Dutch, German and French text keeps 24 hours everywhere.
+ */
+const TWELVE_HOUR = new Set(['US', 'CA', 'AU', 'NZ', 'IN', 'PH', 'PK', 'BD', 'EG', 'SA', 'MY', 'MX', 'CO']);
+
+/** Countries that measure in feet and miles. */
+const IMPERIAL = new Set(['US', 'LR', 'MM']);
+
+/** The phone's country and clock, so English follows the local way. */
 export function setLocaleHints(hints: { region: string | null; clock24: boolean }): void {
   region = hints.region;
   clock24 = hints.clock24;
 }
 
-/** True unless the phone is set to a 12-hour clock and the app speaks English. */
+/** False only in English, in a 12-hour country, on a phone set to 12 hours. */
 export function uses24hClock(): boolean {
-  return current !== 'en' || clock24;
+  return current !== 'en' || clock24 || !region || !TWELVE_HOUR.has(region);
+}
+
+/** Feet and miles instead of meters, only in countries that use them. */
+export function usesImperial(): boolean {
+  return region !== null && IMPERIAL.has(region);
 }
 
 export type Vars = Record<string, string | number | null | undefined>;

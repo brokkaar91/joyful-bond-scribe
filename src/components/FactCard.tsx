@@ -8,7 +8,7 @@ import { tr } from '@/i18n';
 
 const badgeLabel = (badge: Fact['badge']): string =>
   ({
-    strong: tr('Strong · randomised trial'),
+    strong: tr('Strong · randomized trial'),
     study: tr('Study · association'),
     early: tr('Early · small study'),
   })[badge];

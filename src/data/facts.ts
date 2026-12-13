@@ -9,7 +9,7 @@ import raw from './facts.json';
  */
 export type FactTheme = 'scroll' | 'ai' | 'sleep' | 'mood' | 'attention' | 'time';
 
-/** Strong = randomised trial · Study = association · Early = small or preprint. */
+/** Strong = randomized trial · Study = association · Early = small or preprint. */
 export type FactBadge = 'strong' | 'study' | 'early';
 
 export type Fact = {

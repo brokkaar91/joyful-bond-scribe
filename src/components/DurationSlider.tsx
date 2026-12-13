@@ -72,7 +72,7 @@ export function DurationSlider({
   label: string;
   maxAllowed?: number;
   onLocked?: () => void;
-  /** Stop values labelled under the track. */
+  /** Stop values labeled under the track. */
   ticks?: readonly number[];
   size?: number;
   /** How a stop reads; minutes by default ("25m", "1h"). */

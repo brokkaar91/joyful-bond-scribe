@@ -266,7 +266,7 @@ export function detoxErrorText(error: DetoxError): string {
 }
 
 
-/** A labelled text field, as on the Detox Together screens. */
+/** A labeled text field, as on the Detox Together screens. */
 export function DetoxField(props: {
   label: string;
   value: string;

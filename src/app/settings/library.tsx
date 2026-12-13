@@ -7,7 +7,7 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 const BADGE_LABEL = {
-  get strong() { return tr('Strong · randomised trial'); },
+  get strong() { return tr('Strong · randomized trial'); },
   get study() { return tr('Study · association'); },
   get early() { return tr('Early · small study'); },
 } as const;

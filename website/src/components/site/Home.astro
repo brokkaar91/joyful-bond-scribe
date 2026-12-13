@@ -11,7 +11,7 @@ import Phone from './Phone.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { PLAN } from '../../i18n/plan';
 import facts from '../../data/facts.json';
-import { PRICES, SITE_URL, TEXT, fill, localPath, type Lang } from '../../i18n/site';
+import { PRICES, SITE_URL, TEXT, USD_PRICES, fill, localPath, type Lang } from '../../i18n/site';
 import { shipped } from '../../config/shipped';
 
 interface Props {
@@ -416,6 +416,12 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
             <span>{fill(t.pricing.perYear, { perMonth: price.perMonth })}</span>
           </p>
           <p class="muted">{fill(t.pricing.other, { monthly: price.monthly, student: price.student })}</p>
+          {lang === 'en' ? (
+            <p class="muted">
+              In the US: {USD_PRICES.yearly} a year, {USD_PRICES.monthly} a month, students {USD_PRICES.student}. Google
+              Play always shows the price in your own currency.
+            </p>
+          ) : null}
           <ul>{t.pricing.premiumItems.map((item) => <li><Check />{item}</li>)}</ul>
         </div>
       </div>
@@ -423,6 +429,9 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
         <div class="stack-sm">
           <h3>{t.pricing.earlyTitle}</h3>
           <p>{fill(t.pricing.earlyBody, { lifetime: price.lifetime, later: price.lifetimeLater, discount: price.discount })}</p>
+          {lang === 'en' ? (
+            <p class="muted">In the US: {USD_PRICES.lifetime} instead of {USD_PRICES.lifetimeLater}.</p>
+          ) : null}
         </div>
         <a class="btn" href="#waitlist">{t.cta}</a>
       </div>

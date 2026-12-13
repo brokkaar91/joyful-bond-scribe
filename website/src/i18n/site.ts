@@ -63,6 +63,12 @@ export const PRICES = {
   fr: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '59,99 €', lifetimeLater: '119,99 €', discount: '50 %' },
 } as const;
 
+/**
+ * The US prices set by hand in Play Console (docs/PREMIUM-SETUP.md), shown next to
+ * the euro prices on the English site only. Google Play shows every buyer their own currency.
+ */
+export const USD_PRICES = { yearly: '$39.99', monthly: '$6.99', student: '$19.99', lifetime: '$59.99', lifetimeLater: '$119.99' } as const;
+
 type Pair = readonly [string, string];
 
 const en = {
@@ -425,7 +431,7 @@ const en = {
     body: 'It doesn’t exist, or it moved.',
     back: 'Back to the homepage',
   },
-  badge: { strong: 'Strong · randomised trial', study: 'Study · association', early: 'Early · small study' },
+  badge: { strong: 'Strong · randomized trial', study: 'Study · association', early: 'Early · small study' },
 };
 
 export type SiteText = typeof en;
