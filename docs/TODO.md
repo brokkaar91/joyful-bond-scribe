@@ -26,6 +26,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Nieuwe build, dan op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
 - [ ] Gratis account: op 60 tikken opent het betaalscherm
+- [ ] Instellingen → Widgets op je beginscherm: schermtijd-widget plaatsen, kijken of het getal klopt met Android's Digitaal welzijn, en wisselen tussen “Eén getal” en “Je week”
 
 ## 2. Google Play: testen
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)

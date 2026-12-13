@@ -6,15 +6,20 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { FOCUS_WIDGET } from './focusWidgetState';
 
 /**
- * "Put Focus on your home screen": Android asks the user in its own dialog.
+ * "Put … on your home screen": Android asks the user in its own dialog.
  * Launchers that can't do that get the long-press steps instead. Android never
  * places a widget by itself.
  */
-export async function addFocusWidget(): Promise<void> {
-  const asked = await PauseLoopNative.requestPinWidget(FOCUS_WIDGET);
+export async function addWidget(name: string): Promise<void> {
+  const asked = await PauseLoopNative.requestPinWidget(name);
   if (asked) return;
   Alert.alert(
-    tr('Put Focus on your home screen'),
-    tr('Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag “ScreenLimit Focus” to where you want it.'),
+    tr('Add a widget'),
+    tr('Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag the widget to where you want it.'),
   );
+}
+
+/** The Focus widget, from the Focus card on Today. */
+export function addFocusWidget(): Promise<void> {
+  return addWidget(FOCUS_WIDGET);
 }

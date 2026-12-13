@@ -13,6 +13,7 @@ import { categoryFor } from '@/data/apps';
 import { budgetStatus, type BudgetState } from '@/lib/budget';
 import { averageDaily, sumPackages, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
+import { updateScreenTimeWidget } from '@/widgets/screenTimeState';
 
 /**
  * Every screen-time number the UI shows comes from this store, and the store
@@ -83,6 +84,8 @@ export const useUsage = create<UsageState>((set, get) => ({
         selectedDailyAvg: averageDaily(complete, selected).minutes,
         phoneDailyAvg: averageDaily(complete).minutes,
       });
+      // The screen-time widget on the home screen shows the same numbers.
+      void updateScreenTimeWidget(week, complete);
     } finally {
       set({ loading: false });
     }

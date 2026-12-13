@@ -97,6 +97,16 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."
 - **Dutch is written, not translated.** Dutch copy reads like it was thought up in Dutch: plain spoken
   Dutch, warm, never a word-for-word copy of the English sentence.
+- **Do it yourself (Geoff, 2026-12-13).** Whatever he asks that can be done from here, do it right
+  away, start to finish, without asking first: code, docs, store files, the website, and pull
+  requests (open them, check them, merge them once the checks are green). Only what truly needs him
+  (his accounts, his phone, payments, legal choices) goes back to him, and then with a very clear
+  step-by-step explanation: where to click, what to type, what he should see.
+- **Keep testing.** Before every push run what GitHub runs (`.github/workflows/checks.yml`): app
+  typecheck, lint, tests, `scripts/check-native.py`, `npm run check:bundle`; website tests,
+  `astro check`, build. After pushing, check that the GitHub run is green; if it fails, fix it.
+- **Speak up.** Share new ideas, say when something in the app will be unclear for customers, and say
+  what could be better, unasked. Short, with a recommendation.
 - He is an entrepreneur, not a developer. Before big steps, explain in 2–3 Dutch sentences what you will do and why.
 - After each milestone: tell him exactly how to test it on his phone.
 - Commit small, with clear messages. Never commit secrets or keystores.

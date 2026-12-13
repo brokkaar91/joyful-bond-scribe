@@ -25,6 +25,11 @@ SPEC.md, **these win**. Newest first.
   Android's own dialog) or by long-pressing the home screen → Widgets. Android never adds one by
   itself. Built with react-native-android-widget 0.17.2 (the last version for Expo 53).
   The other widget ideas (W1–W4, W6–W8) stay on the canvas.
+- **Screen-time widget built** ("ScreenLimit Screen time"): the shield and today's screen time
+  against the usual day (average of the last complete days), green under it, amber over it.
+  Two looks, picked in Settings → Home-screen widgets: "One number" (ST1, the default) and
+  "Your week" (ST2, bars; a widget narrower than four cells shows the number). Numbers come from
+  Android's log: stored by the app on every refresh, read fresh by the widget every ~30 minutes.
 
 ## 2026-12-12 — Free users see the top of their week; the website shows today's app
 

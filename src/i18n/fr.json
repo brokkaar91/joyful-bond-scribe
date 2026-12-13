@@ -1613,5 +1613,21 @@
  "Your chosen apps are closed for now": "Tes apps choisies sont fermées pour l’instant",
  "Open ScreenLimit": "Ouvrir ScreenLimit",
  "Put Focus on your home screen": "Mettre Focus sur ton écran d’accueil",
- "Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag “ScreenLimit Focus” to where you want it.": "Maintiens un espace vide de ton écran d’accueil, touche Widgets, trouve ScreenLimit et fais glisser « ScreenLimit Focus » là où tu veux."
+ "Home-screen widgets": "Widgets de l’écran d’accueil",
+ "Screen time and Focus on your home screen": "Temps d’écran et Focus sur ton écran d’accueil",
+ "Your screen time and Focus on your home screen, with the shield. You choose what it shows.": "Ton temps d’écran et Focus sur ton écran d’accueil, avec le bouclier. C’est toi qui choisis ce qu’il affiche.",
+ "Screen time": "Temps d’écran",
+ "One number": "Un seul chiffre",
+ "Today’s screen time in one number, against your usual day. Fits a small widget.": "Ton temps d’écran du jour en un seul chiffre, face à ta journée habituelle. Tient dans un petit widget.",
+ "Today next to your week in bars. Needs a wide widget; a small one shows the number.": "Aujourd’hui à côté de ta semaine en barres. Demande un widget large ; un petit affiche le chiffre.",
+ "Put screen time on your home screen": "Mettre le temps d’écran sur ton écran d’accueil",
+ "Start a Focus of 15, 30 or 60 minutes or 2 hours with one tap.": "Lance en une touche un Focus de 15, 30 ou 60 minutes ou 2 heures.",
+ "Measured on this phone from Android’s screen-time log. The widget updates about every half hour, and as soon as you open ScreenLimit.": "Mesuré sur ce téléphone à partir du journal de temps d’écran d’Android. Le widget se met à jour environ toutes les demi-heures, et dès que tu ouvres ScreenLimit.",
+ "Screen time today": "Temps d’écran aujourd’hui",
+ "▼ {n} min under your usual day": "▼ {n} min sous ta journée habituelle",
+ "▲ {n} min over your usual day": "▲ {n} min au-dessus de ta journée habituelle",
+ "Usual day: {time}": "Journée habituelle : {time}",
+ "Week: {time} a day": "Semaine : {time} par jour",
+ "Add a widget": "Ajouter un widget",
+ "Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag the widget to where you want it.": "Maintiens un espace vide de ton écran d’accueil, touche Widgets, trouve ScreenLimit et fais glisser le widget là où tu veux."
 }

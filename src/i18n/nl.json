@@ -1613,5 +1613,21 @@
  "Your chosen apps are closed for now": "Je gekozen apps zijn even dicht",
  "Open ScreenLimit": "ScreenLimit openen",
  "Put Focus on your home screen": "Zet Focus op je beginscherm",
- "Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag “ScreenLimit Focus” to where you want it.": "Houd een lege plek op je beginscherm ingedrukt, tik op Widgets, zoek ScreenLimit en sleep “ScreenLimit Focus” naar de plek die je wilt."
+ "Home-screen widgets": "Widgets op je beginscherm",
+ "Screen time and Focus on your home screen": "Schermtijd en Focus op je beginscherm",
+ "Your screen time and Focus on your home screen, with the shield. You choose what it shows.": "Je schermtijd en Focus op je beginscherm, met het schild. Jij kiest wat hij laat zien.",
+ "Screen time": "Schermtijd",
+ "One number": "Eén getal",
+ "Today’s screen time in one number, against your usual day. Fits a small widget.": "Je schermtijd van vandaag in één getal, tegen je gewone dag. Past in een kleine widget.",
+ "Today next to your week in bars. Needs a wide widget; a small one shows the number.": "Vandaag naast je week in staafjes. Heeft een brede widget nodig; een kleine laat het getal zien.",
+ "Put screen time on your home screen": "Zet schermtijd op je beginscherm",
+ "Start a Focus of 15, 30 or 60 minutes or 2 hours with one tap.": "Start met één tik een Focus van 15, 30 of 60 minuten of 2 uur.",
+ "Measured on this phone from Android’s screen-time log. The widget updates about every half hour, and as soon as you open ScreenLimit.": "Gemeten op deze telefoon, uit het schermtijdlogboek van Android. De widget ververst ongeveer elk halfuur, en meteen als je ScreenLimit opent.",
+ "Screen time today": "Schermtijd vandaag",
+ "▼ {n} min under your usual day": "▼ {n} min onder je gewone dag",
+ "▲ {n} min over your usual day": "▲ {n} min boven je gewone dag",
+ "Usual day: {time}": "Gewone dag: {time}",
+ "Week: {time} a day": "Week: {time} per dag",
+ "Add a widget": "Widget toevoegen",
+ "Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag the widget to where you want it.": "Houd een lege plek op je beginscherm ingedrukt, tik op Widgets, zoek ScreenLimit en sleep de widget naar de plek die je wilt."
 }

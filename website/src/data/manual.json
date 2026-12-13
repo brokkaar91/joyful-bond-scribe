@@ -954,18 +954,32 @@
     {
      "id": "widget",
      "title": {
-      "en": "Focus from your home screen",
-      "nl": "Focus vanaf je beginscherm",
-      "de": "Fokus vom Startbildschirm",
-      "fr": "Focus depuis ton écran d’accueil"
+      "en": "Widgets on your home screen",
+      "nl": "Widgets op je beginscherm",
+      "de": "Widgets auf dem Startbildschirm",
+      "fr": "Des widgets sur ton écran d’accueil"
      },
      "intro": {
-      "en": "The ScreenLimit Focus widget starts a Focus with one tap, without looking for the app first.",
-      "nl": "De widget ScreenLimit Focus start met één tik een Focus, zonder dat je eerst de app hoeft te zoeken.",
-      "de": "Das Widget ScreenLimit Focus startet mit einem Tipp einen Fokus, ohne dass du erst die App suchen musst.",
-      "fr": "Le widget ScreenLimit Focus lance un Focus en une touche, sans chercher l’app d’abord."
+      "en": "Two widgets with the shield: your screen time today, and Focus with one tap.",
+      "nl": "Twee widgets met het schild: je schermtijd van vandaag, en Focus met één tik.",
+      "de": "Zwei Widgets mit dem Schild: deine Bildschirmzeit von heute und Fokus mit einem Tipp.",
+      "fr": "Deux widgets avec le bouclier : ton temps d’écran du jour, et Focus en une touche."
      },
      "steps": [
+      {
+       "title": {
+        "en": "Open Settings → Home-screen widgets",
+        "nl": "Open Instellingen → Widgets op je beginscherm",
+        "de": "Öffne Einstellungen → Widgets auf dem Startbildschirm",
+        "fr": "Ouvre Réglages → Widgets de l’écran d’accueil"
+       },
+       "text": {
+        "en": "Choose how the screen-time widget looks: “One number” (the standard) or “Your week” in bars.",
+        "nl": "Kies hoe de schermtijd-widget eruitziet: “Eén getal” (standaard) of “Je week” in staafjes.",
+        "de": "Wähl, wie das Bildschirmzeit-Widget aussieht: „Eine Zahl“ (Standard) oder „Deine Woche“ in Balken.",
+        "fr": "Choisis l’apparence du widget de temps d’écran : « Un seul chiffre » (par défaut) ou « Ta semaine » en barres."
+       }
+      },
       {
        "title": {
         "en": "Put it on your home screen",
@@ -974,57 +988,57 @@
         "fr": "Mets-le sur ton écran d’accueil"
        },
        "text": {
-        "en": "On Today, under Focus, tap “Put Focus on your home screen” and confirm. Or touch and hold an empty spot on your home screen, tap Widgets and drag “ScreenLimit Focus” into place.",
-        "nl": "Tik op Vandaag, onder Focus, op “Zet Focus op je beginscherm” en bevestig. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep “ScreenLimit Focus” naar zijn plek.",
-        "de": "Tipp unter „Heute“ bei Fokus auf „Fokus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh „ScreenLimit Focus“ an seinen Platz.",
-        "fr": "Dans Aujourd’hui, sous Focus, touche « Mettre Focus sur ton écran d’accueil » et confirme. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais glisser « ScreenLimit Focus » à sa place."
+        "en": "Tap “Put screen time on your home screen” or “Put Focus on your home screen” and confirm. Or touch and hold an empty spot on your home screen, tap Widgets and drag a ScreenLimit widget into place.",
+        "nl": "Tik op “Zet schermtijd op je beginscherm” of “Zet Focus op je beginscherm” en bevestig. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep een ScreenLimit-widget naar zijn plek.",
+        "de": "Tipp auf „Bildschirmzeit auf den Startbildschirm legen“ oder „Fokus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh ein ScreenLimit-Widget an seinen Platz.",
+        "fr": "Touche « Mettre le temps d’écran sur ton écran d’accueil » ou « Mettre Focus sur ton écran d’accueil » et confirme. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais glisser un widget ScreenLimit à sa place."
        }
       },
       {
        "title": {
-        "en": "Tap a time",
-        "nl": "Tik op een tijd",
-        "de": "Tipp auf eine Zeit",
-        "fr": "Touche une durée"
+        "en": "Your screen time at a glance",
+        "nl": "Je schermtijd in één oogopslag",
+        "de": "Deine Bildschirmzeit auf einen Blick",
+        "fr": "Ton temps d’écran d’un coup d’œil"
        },
        "text": {
-        "en": "15, 30 or 60 minutes, or 2 hours. ScreenLimit opens with your Focus already running. Free goes up to 30 minutes; longer needs Premium.",
-        "nl": "15, 30 of 60 minuten, of 2 uur. ScreenLimit opent met je Focus al aan. Gratis gaat tot 30 minuten; langer hoort bij Premium.",
-        "de": "15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Fokus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
-        "fr": "15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé. En gratuit, c’est jusqu’à 30 minutes ; plus long avec Premium."
+        "en": "Green when you are under your usual day, amber when you are over it. “Your week” needs a wide widget; a small one shows the number.",
+        "nl": "Groen als je onder je gewone dag zit, amber als je erboven zit. “Je week” heeft een brede widget nodig; een kleine laat het getal zien.",
+        "de": "Grün, wenn du unter deinem normalen Tag bist, bernsteinfarben, wenn du darüber bist. „Deine Woche“ braucht ein breites Widget; ein kleines zeigt die Zahl.",
+        "fr": "Vert quand tu es sous ta journée habituelle, ambre quand tu es au-dessus. « Ta semaine » demande un widget large ; un petit affiche le chiffre."
        }
       },
       {
        "title": {
-        "en": "See it running",
-        "nl": "Zie dat hij loopt",
-        "de": "Sieh, dass er läuft",
-        "fr": "Vois qu’il tourne"
+        "en": "Focus with one tap",
+        "nl": "Focus met één tik",
+        "de": "Fokus mit einem Tipp",
+        "fr": "Focus en une touche"
        },
        "text": {
-        "en": "While a Focus runs, the widget turns green and shows until when.",
-        "nl": "Zolang een Focus loopt, kleurt de widget groen en zie je tot hoe laat.",
-        "de": "Solange ein Fokus läuft, wird das Widget grün und zeigt, bis wann.",
-        "fr": "Tant qu’un Focus tourne, le widget passe au vert et affiche jusqu’à quelle heure."
+        "en": "On the Focus widget, tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running. Free goes up to 30 minutes; longer needs Premium.",
+        "nl": "Tik op de Focus-widget op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan. Gratis gaat tot 30 minuten; langer hoort bij Premium.",
+        "de": "Tipp auf dem Fokus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Fokus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
+        "fr": "Sur le widget Focus, touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé. En gratuit, c’est jusqu’à 30 minutes ; plus long avec Premium."
        }
       }
      ],
      "tips": [
       {
-       "en": "Android never puts a widget on your home screen by itself: you choose where it goes.",
-       "nl": "Android zet nooit zelf een widget op je beginscherm: jij kiest waar hij komt.",
-       "de": "Android legt nie von selbst ein Widget auf deinen Startbildschirm: Du wählst, wo es hinkommt.",
-       "fr": "Android ne place jamais un widget tout seul sur ton écran d’accueil : c’est toi qui choisis où il va."
+       "en": "Android never puts a widget on your home screen by itself: you choose where it goes. The numbers update about every half hour, and as soon as you open ScreenLimit.",
+       "nl": "Android zet nooit zelf een widget op je beginscherm: jij kiest waar hij komt. De cijfers verversen ongeveer elk halfuur, en meteen als je ScreenLimit opent.",
+       "de": "Android legt nie von selbst ein Widget auf deinen Startbildschirm: Du wählst, wo es hinkommt. Die Zahlen aktualisieren sich etwa jede halbe Stunde und sofort, wenn du ScreenLimit öffnest.",
+       "fr": "Android ne place jamais un widget tout seul sur ton écran d’accueil : c’est toi qui choisis où il va. Les chiffres se mettent à jour environ toutes les demi-heures, et dès que tu ouvres ScreenLimit."
       }
      ],
      "try": {
       "label": {
-       "en": "Go to Focus",
-       "nl": "Naar Focus",
-       "de": "Zum Fokus",
-       "fr": "Aller au Focus"
+       "en": "Choose your widgets",
+       "nl": "Kies je widgets",
+       "de": "Wähl deine Widgets",
+       "fr": "Choisis tes widgets"
       },
-      "route": "/today"
+      "route": "/settings/widgets"
      }
     },
     {
