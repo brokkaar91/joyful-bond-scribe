@@ -5,11 +5,17 @@ import raw from './manual.json';
 
 /**
  * The manual (Geoff, 2026-10-04: HM1 + HM5 + HM4). One source of text, in
- * English and Dutch, read by the help centre (src/app/help), the (?) sheets on
+ * English, Dutch, German and French, read by the help centre (src/app/help), the (?) sheets on
  * key screens (src/components/HelpButton.tsx) and the website's /help pages,
  * which copy this JSON before every build. Pure: no React Native imports.
  */
-type Text = Record<Language, string>;
+/**
+ * English and Dutch everywhere; German and French for everything this release
+ * ships (a test checks it). Text of a module that is `off` may lack them and
+ * then reads in English, until that module ships.
+ */
+type Text = { en: string; nl: string; de?: string; fr?: string };
+const pick = (text: Text, lang: Language): string => text[lang] ?? text.en;
 
 type StoredStep = { title: Text; text: Text; module?: string };
 type StoredArticle = {
@@ -86,12 +92,12 @@ function article(chapterId: string, a: StoredArticle, lang: Language): ManualArt
     id: a.id,
     key: `${chapterId}/${a.id}`,
     chapterId,
-    title: a.title[lang],
-    intro: a.intro[lang],
-    steps: a.steps.map((s) => ({ title: s.title[lang], text: s.text[lang] })),
-    tips: a.tips.map((t) => t[lang]),
+    title: pick(a.title, lang),
+    intro: pick(a.intro, lang),
+    steps: a.steps.map((s) => ({ title: pick(s.title, lang), text: pick(s.text, lang) })),
+    tips: a.tips.map((t) => pick(t, lang)),
     premium: a.premium === true,
-    try: a.try ? { label: a.try.label[lang], route: a.try.route } : null,
+    try: a.try ? { label: pick(a.try.label, lang), route: a.try.route } : null,
   };
 }
 
@@ -101,8 +107,8 @@ export function manualChapters(lang: Language = language()): ManualChapter[] {
     id: c.id,
     n: i + 1,
     icon: c.icon as IconName,
-    title: c.title[lang],
-    sub: c.sub[lang],
+    title: pick(c.title, lang),
+    sub: pick(c.sub, lang),
     articles: c.articles.map((a) => article(c.id, a, lang)),
   }));
 }
@@ -154,7 +160,7 @@ export function searchManual(query: string, lang: Language = language()): Manual
   manualArticles(lang).forEach((a, order) => {
     const chapter = MANUAL.chapters.find((c) => c.id === a.chapterId);
     const title = normalise(a.title);
-    const intro = normalise(`${a.intro} ${chapter ? chapter.title[lang] : ''}`);
+    const intro = normalise(`${a.intro} ${chapter ? pick(chapter.title, lang) : ''}`);
     const body = normalise([...a.steps.flatMap((s) => [s.title, s.text]), ...a.tips].join(' '));
     let score = 0;
     for (const w of words) {

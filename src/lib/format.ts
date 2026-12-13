@@ -1,11 +1,11 @@
-import { language, tr, trCount } from '@/i18n';
+import { decimalComma, language, tr, trCount } from '@/i18n';
 
 /** Human-readable durations, matching the copy in the designs. */
 
-/** 1.5 → "1.5", or "1,5" in Dutch. */
+/** 1.5 → "1.5", or "1,5" in Dutch, German and French. */
 export function formatDecimal(value: number, digits = 1): string {
   const text = value.toFixed(digits);
-  return language() === 'nl' ? text.replace('.', ',') : text;
+  return decimalComma() ? text.replace('.', ',') : text;
 }
 
 /** A whole number as is, anything else with one decimal: 2 → "2", 1.5 → "1.5". */
@@ -40,6 +40,8 @@ export function formatBudgetLabel(min: number): string {
 /** "3rd time today" for the app chip on a pause. */
 export function ordinal(n: number): string {
   if (language() === 'nl') return `${n}e`;
+  if (language() === 'de') return `${n}.`;
+  if (language() === 'fr') return n === 1 ? '1re' : `${n}e`;
   const rem100 = n % 100;
   if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
   switch (n % 10) {

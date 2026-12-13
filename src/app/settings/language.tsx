@@ -3,12 +3,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { GlassCard, SelectPill, SettingsScreen } from '@/components';
 import { tr } from '@/i18n';
-import { languageName, type LanguageChoice } from '@/i18n/detect';
+import { LANGUAGES, languageName, type LanguageChoice } from '@/i18n/detect';
 import { rescheduleForLanguage } from '@/services/notifications';
 import { useSettings } from '@/store/settings';
 import { space } from '@/theme';
 
-const CHOICES: LanguageChoice[] = ['en', 'nl', 'system'];
+const CHOICES: LanguageChoice[] = [...LANGUAGES, 'system'];
 
 /** Settings → Language. A choice applies at once; the screens are rebuilt in it. */
 export default function LanguageSettings() {
@@ -17,7 +17,7 @@ export default function LanguageSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Language')}
-      subtitle={tr('ScreenLimit speaks English and Dutch. English unless you pick another, or let it follow your phone.')}
+      subtitle={tr('ScreenLimit speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.')}
     >
       <GlassCard style={styles.card}>
         <View style={styles.pills}>

@@ -3,7 +3,7 @@ import { Linking, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { WEBSITE } from '@/config/contact';
 import { NEWSLETTER_ENABLED } from '@/config/features';
-import { language, tr } from '@/i18n';
+import { sitePrefix, tr } from '@/i18n';
 import {
   dismissNewsletter,
   newsletterState,
@@ -94,7 +94,7 @@ export default function NewsletterCard({ source }: { source: 'app-challenge' | '
             void dismissNewsletter();
           }}
         />
-        <TextButton label={tr('How we handle it')} onPress={() => void Linking.openURL(`${WEBSITE}${language() === 'nl' ? '/nl' : ''}/privacy/`)} />
+        <TextButton label={tr('How we handle it')} onPress={() => void Linking.openURL(`${WEBSITE}${sitePrefix()}/privacy/`)} />
       </View>
     </GlassCard>
   );

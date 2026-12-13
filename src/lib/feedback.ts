@@ -1,5 +1,5 @@
 import { WEBSITE } from '@/config/contact';
-import { language, tr, trCount } from '@/i18n';
+import { sitePrefix, tr, trCount } from '@/i18n';
 
 import { formatDuration } from './format';
 import type { ChallengeResult } from './challenge';
@@ -32,7 +32,7 @@ export function shouldRequestReview(params: {
  * language, marked so the waitlist can tell sign-ups came from a share.
  */
 export function shareUrl(): string {
-  return `${WEBSITE}${language() === 'nl' ? '/nl/' : '/'}?src=share`;
+  return `${WEBSITE}${sitePrefix()}/?src=share`;
 }
 
 /** After this many days of use, Google Play's review card is asked for once. */

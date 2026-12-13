@@ -10,89 +10,123 @@
    "icon": "play",
    "title": {
     "en": "Getting started",
-    "nl": "Aan de slag"
+    "nl": "Aan de slag",
+    "de": "Los geht’s",
+    "fr": "Bien démarrer"
    },
    "sub": {
     "en": "Set up in a few minutes",
-    "nl": "In een paar minuten ingesteld"
+    "nl": "In een paar minuten ingesteld",
+    "de": "In ein paar Minuten eingerichtet",
+    "fr": "Configuré en quelques minutes"
    },
    "articles": [
     {
      "id": "setup",
      "title": {
       "en": "Set up ScreenLimit",
-      "nl": "ScreenLimit instellen"
+      "nl": "ScreenLimit instellen",
+      "de": "ScreenLimit einrichten",
+      "fr": "Configurer ScreenLimit"
      },
      "intro": {
       "en": "The first time you open ScreenLimit, it shows you what your phone takes, lets you feel the pause, and sets everything up with you in about two minutes. Everything can be changed later in Settings.",
-      "nl": "De eerste keer dat je ScreenLimit opent, laat het zien wat je telefoon van je neemt, laat het je de pauze voelen, en zet het alles samen met je klaar, in ongeveer twee minuten. Alles kun je later wijzigen in Instellingen."
+      "nl": "De eerste keer dat je ScreenLimit opent, laat het zien wat je telefoon van je neemt, laat het je de pauze voelen, en zet het alles samen met je klaar, in ongeveer twee minuten. Alles kun je later wijzigen in Instellingen.",
+      "de": "Wenn du ScreenLimit zum ersten Mal öffnest, zeigt es dir, was dein Handy dir nimmt, lässt dich die Pause spüren und richtet alles in etwa zwei Minuten mit dir ein. Alles lässt sich später in den Einstellungen ändern.",
+      "fr": "La première fois que tu ouvres ScreenLimit, il te montre ce que ton téléphone te prend, te fait sentir la pause, et configure tout avec toi en deux minutes environ. Tout peut être modifié plus tard dans les réglages."
      },
      "steps": [
       {
        "title": {
         "en": "See your real numbers",
-        "nl": "Bekijk je echte cijfers"
+        "nl": "Bekijk je echte cijfers",
+        "de": "Deine echten Zahlen sehen",
+        "fr": "Voir tes vrais chiffres"
        },
        "text": {
         "en": "Allow usage access and ScreenLimit reads Android’s own log, on your phone: your daily average, the apps that pull hardest, how often you opened them, and how late you were on last night. Not now? It goes on without numbers and measures from today.",
-        "nl": "Geef toegang tot gebruik en ScreenLimit leest het eigen logboek van Android, op je telefoon: je gemiddelde per dag, de apps die het hardst trekken, hoe vaak je ze opende, en hoe laat je gisteravond nog bezig was. Liever niet? Dan gaat het verder zonder cijfers en meet het vanaf vandaag."
+        "nl": "Geef toegang tot gebruik en ScreenLimit leest het eigen logboek van Android, op je telefoon: je gemiddelde per dag, de apps die het hardst trekken, hoe vaak je ze opende, en hoe laat je gisteravond nog bezig was. Liever niet? Dan gaat het verder zonder cijfers en meet het vanaf vandaag.",
+        "de": "Erlaube den Nutzungszugriff, und ScreenLimit liest das Protokoll, das Android selbst auf deinem Handy führt: deinen Tagesdurchschnitt, die Apps, die am stärksten ziehen, wie oft du sie geöffnet hast und wie lange du gestern Nacht noch dran warst. Jetzt nicht? Dann geht es ohne Zahlen weiter und misst ab heute.",
+        "fr": "Autorise l’accès à l’utilisation, et ScreenLimit lit le journal qu’Android tient lui-même sur ton téléphone : ta moyenne par jour, les apps qui t’aspirent le plus, combien de fois tu les as ouvertes et jusqu’à quelle heure tu y étais hier soir. Pas maintenant ? Il continue sans chiffres et mesure à partir d’aujourd’hui."
        }
       },
       {
        "title": {
         "en": "See how it works",
-        "nl": "Zie hoe het werkt"
+        "nl": "Zie hoe het werkt",
+        "de": "Sehen, wie es funktioniert",
+        "fr": "Voir comment ça marche"
        },
        "text": {
         "en": "Three short screens show what ScreenLimit does: a pause before the apps that pull you in, a block that keeps an app closed, and the time you win back.",
-        "nl": "Drie korte schermen laten zien wat ScreenLimit doet: een pauze vóór de apps die je meetrekken, een blok dat een app dicht houdt, en de tijd die je terugwint."
+        "nl": "Drie korte schermen laten zien wat ScreenLimit doet: een pauze vóór de apps die je meetrekken, een blok dat een app dicht houdt, en de tijd die je terugwint.",
+        "de": "Drei kurze Bildschirme zeigen, was ScreenLimit macht: eine Pause vor den Apps, die dich reinziehen, eine Sperre, die eine App zu lässt, und die Zeit, die du zurückgewinnst.",
+        "fr": "Trois écrans courts montrent ce que fait ScreenLimit : une pause avant les apps qui t’aspirent, un blocage qui garde une app fermée, et le temps que tu regagnes."
        }
       },
       {
        "title": {
         "en": "Your apps and timers",
-        "nl": "Je apps en timers"
+        "nl": "Je apps en timers",
+        "de": "Deine Apps und Timer",
+        "fr": "Tes apps et tes minuteurs"
        },
        "text": {
         "en": "Your apps stand in one list, most used first, and the three biggest are already switched on. Each gets a timer a little under what you use now; as you set them, you see the years they win back.",
-        "nl": "Je apps staan in één lijst, meest gebruikt bovenaan, en de drie grootste staan al aan. Elk krijgt een timer net onder wat je nu gebruikt; terwijl je ze zet, zie je de jaren die ze terugwinnen."
+        "nl": "Je apps staan in één lijst, meest gebruikt bovenaan, en de drie grootste staan al aan. Elk krijgt een timer net onder wat je nu gebruikt; terwijl je ze zet, zie je de jaren die ze terugwinnen.",
+        "de": "Deine Apps stehen in einer Liste, die meistgenutzten zuerst, und die drei größten sind schon eingeschaltet. Jede bekommt einen Timer etwas unter deiner jetzigen Nutzung; beim Einstellen siehst du, wie viele Jahre sie zurückholen.",
+        "fr": "Tes apps sont dans une seule liste, les plus utilisées en premier, et les trois plus grosses sont déjà activées. Chacune reçoit un minuteur un peu sous ton utilisation actuelle ; en les réglant, tu vois les années qu’ils te font regagner."
        }
       },
       {
        "title": {
         "en": "Your evening",
-        "nl": "Je avond"
+        "nl": "Je avond",
+        "de": "Dein Abend",
+        "fr": "Ta soirée"
        },
        "text": {
         "en": "If last night ran late, you see last night against tonight. “Close my apps at 23:00” sets up an evening block until 07:00; “Not now” skips it.",
-        "nl": "Liep gisteravond laat uit, dan zie je gisteravond tegen vanavond. “Close my apps at 23:00” zet een avondblok tot 07:00 klaar; “Not now” slaat het over."
+        "nl": "Liep gisteravond laat uit, dan zie je gisteravond tegen vanavond. “Close my apps at 23:00” zet een avondblok tot 07:00 klaar; “Not now” slaat het over.",
+        "de": "War es gestern spät, siehst du gestern Nacht neben heute Abend. „Meine Apps um 23:00 schließen“ legt eine Abend-Sperre bis 07:00 an; „Jetzt nicht“ überspringt sie.",
+        "fr": "Si hier soir s’est fini tard, tu vois hier soir face à ce soir. « Fermer mes apps à 23:00 » crée un blocage du soir jusqu’à 07:00 ; « Pas maintenant » le passe."
        }
       },
       {
        "title": {
         "en": "Switch your shield on",
-        "nl": "Zet je schild aan"
+        "nl": "Zet je schild aan",
+        "de": "Schalt dein Schild ein",
+        "fr": "Active ton bouclier"
        },
        "text": {
         "en": "Three switches in one list: see which app opens (with the full explanation first), show the pause over it, and notifications. Each opens Android’s own page. Then you’re protected, and you choose how you’d like to go on: free, or the 7-day challenge.",
-        "nl": "Drie schakelaars in één lijst: zien welke app opengaat (eerst met de volledige uitleg), de pauze eroverheen tonen, en meldingen. Elk opent de eigen pagina van Android. Dan ben je beschermd, en kies je hoe je verder wilt: gratis, of de 7-dagen-uitdaging."
+        "nl": "Drie schakelaars in één lijst: zien welke app opengaat (eerst met de volledige uitleg), de pauze eroverheen tonen, en meldingen. Elk opent de eigen pagina van Android. Dan ben je beschermd, en kies je hoe je verder wilt: gratis, of de 7-dagen-uitdaging.",
+        "de": "Drei Schalter in einer Liste: sehen, welche App aufgeht (vorher mit der ganzen Erklärung), die Pause darüber legen und Benachrichtigungen. Jeder öffnet die passende Android-Seite. Dann bist du geschützt und wählst, wie es weitergeht: gratis oder mit der 7-Tage-Challenge.",
+        "fr": "Trois boutons dans une liste : voir quelle app s’ouvre (avec toute l’explication d’abord), afficher la pause par-dessus, et les notifications. Chacun ouvre la page d’Android concernée. Ensuite, tu es protégé·e, et tu choisis la suite : gratuit, ou le défi de 7 jours."
        }
       }
      ],
      "tips": [
       {
        "en": "An account is optional. Everything you set up stays on your phone.",
-       "nl": "Een account is niet nodig. Alles wat je instelt, blijft op je telefoon."
+       "nl": "Een account is niet nodig. Alles wat je instelt, blijft op je telefoon.",
+       "de": "Ein Konto ist optional. Alles, was du einrichtest, bleibt auf deinem Handy.",
+       "fr": "Un compte est facultatif. Tout ce que tu configures reste sur ton téléphone."
       },
       {
        "en": "Every step can be skipped. What is still off shows later on Today, with one tap to switch it on.",
-       "nl": "Elke stap kun je overslaan. Wat nog uit staat, zie je later op Vandaag, met één tik om het aan te zetten."
+       "nl": "Elke stap kun je overslaan. Wat nog uit staat, zie je later op Vandaag, met één tik om het aan te zetten.",
+       "de": "Jeder Schritt lässt sich überspringen. Was noch aus ist, siehst du später unter „Heute“, mit einem Tipp zum Einschalten.",
+       "fr": "Chaque étape peut être passée. Ce qui est encore désactivé apparaît plus tard dans Aujourd’hui, avec un bouton pour l’activer."
       }
      ],
      "try": {
       "label": {
        "en": "Try the pause",
-       "nl": "Probeer de pauze"
+       "nl": "Probeer de pauze",
+       "de": "Die Pause ausprobieren",
+       "fr": "Essayer la pause"
       },
       "route": "/pause/pause?demo=1&from=help"
      }
@@ -101,74 +135,102 @@
      "id": "permissions",
      "title": {
       "en": "The permissions, and why",
-      "nl": "De toestemmingen, en waarom"
+      "nl": "De toestemmingen, en waarom",
+      "de": "Die Berechtigungen und warum",
+      "fr": "Les autorisations, et pourquoi"
      },
      "intro": {
       "en": "ScreenLimit asks for four things. Each one has one job, and you can switch any of them off in Android’s settings.",
-      "nl": "ScreenLimit vraagt om vier dingen. Elk heeft één taak, en je kunt ze allemaal uitzetten in de instellingen van Android."
+      "nl": "ScreenLimit vraagt om vier dingen. Elk heeft één taak, en je kunt ze allemaal uitzetten in de instellingen van Android.",
+      "de": "ScreenLimit fragt nach vier Dingen. Jedes hat eine Aufgabe, und du kannst jedes davon in den Android-Einstellungen ausschalten.",
+      "fr": "ScreenLimit demande quatre choses. Chacune a un rôle, et tu peux toutes les couper dans les paramètres d’Android."
      },
      "steps": [
       {
        "title": {
         "en": "Notice which app you open",
-        "nl": "Zien welke app je opent"
+        "nl": "Zien welke app je opent",
+        "de": "Merken, welche App du öffnest",
+        "fr": "Remarquer quelle app tu ouvres"
        },
        "text": {
         "en": "Android’s accessibility service tells ScreenLimit which app comes to the front, so a pause or block appears right away. This is the important one.",
-        "nl": "De toegankelijkheidsdienst van Android vertelt ScreenLimit welke app naar voren komt, zodat een pauze of blokkade meteen verschijnt. Dit is de belangrijkste."
+        "nl": "De toegankelijkheidsdienst van Android vertelt ScreenLimit welke app naar voren komt, zodat een pauze of blokkade meteen verschijnt. Dit is de belangrijkste.",
+        "de": "Der Bedienungshilfen-Dienst von Android sagt ScreenLimit, welche App nach vorne kommt, damit eine Pause oder Sperre sofort erscheint. Das ist die wichtigste.",
+        "fr": "Le service d’accessibilité d’Android dit à ScreenLimit quelle app passe au premier plan, pour qu’une pause ou un blocage apparaisse tout de suite. C’est la plus importante."
        }
       },
       {
        "title": {
         "en": "Usage access",
-        "nl": "Toegang tot gebruiksgegevens"
+        "nl": "Toegang tot gebruiksgegevens",
+        "de": "Nutzungszugriff",
+        "fr": "Accès à l’utilisation"
        },
        "text": {
         "en": "Shows your real screen time, and is the backup: if the first one is ever switched off, blocks keep working, only a little slower.",
-        "nl": "Laat je echte schermtijd zien en is de reserve: staat de eerste ooit uit, dan blijven blokkades werken, alleen iets trager."
+        "nl": "Laat je echte schermtijd zien en is de reserve: staat de eerste ooit uit, dan blijven blokkades werken, alleen iets trager.",
+        "de": "Zeigt deine echte Bildschirmzeit und ist der Ersatzweg: Ist die erste mal aus, funktionieren Sperren weiter, nur etwas langsamer.",
+        "fr": "Affiche ton vrai temps d’écran et sert de solution de secours : si la première est un jour coupée, les blocages continuent, juste un peu plus lentement."
        }
       },
       {
        "title": {
         "en": "Show on top of other apps",
-        "nl": "Bovenop andere apps"
+        "nl": "Bovenop andere apps",
+        "de": "Über anderen Apps anzeigen",
+        "fr": "Afficher par-dessus les autres apps"
        },
        "text": {
         "en": "Puts the pause screen on top at once, instead of a moment later.",
-        "nl": "Zet het pauzescherm meteen bovenop, in plaats van een moment later."
+        "nl": "Zet het pauzescherm meteen bovenop, in plaats van een moment later.",
+        "de": "Legt den Pausenbildschirm sofort nach vorne statt einen Moment später.",
+        "fr": "Affiche l’écran de pause tout de suite, au lieu d’un instant plus tard."
        }
       },
       {
        "title": {
         "en": "Notifications",
-        "nl": "Meldingen"
+        "nl": "Meldingen",
+        "de": "Benachrichtigungen",
+        "fr": "Notifications"
        },
        "text": {
         "en": "For your check-ins, nudges, the weekly report and the 7-day challenge. Never more than you set.",
-        "nl": "Voor je check-ins, seintjes, het weekrapport en de 7-dagenchallenge. Nooit meer dan je zelf instelt."
+        "nl": "Voor je check-ins, seintjes, het weekrapport en de 7-dagenchallenge. Nooit meer dan je zelf instelt.",
+        "de": "Für deine Check-ins, Stupser, den Wochenbericht und die 7-Tage-Challenge. Nie mehr, als du einstellst.",
+        "fr": "Pour tes points d’étape, rappels, le bilan hebdo et le défi de 7 jours. Jamais plus que ce que tu règles."
        }
       },
       {
        "title": {
         "en": "Check them any time",
-        "nl": "Controleer ze wanneer je wilt"
+        "nl": "Controleer ze wanneer je wilt",
+        "de": "Jederzeit prüfen",
+        "fr": "Les vérifier à tout moment"
        },
        "text": {
         "en": "Go to Settings → Permissions. Each row says On or Off, with a button that opens the right Android page.",
-        "nl": "Ga naar Instellingen → Toestemmingen. Bij elke regel staat Aan of Uit, met een knop die de juiste Android-pagina opent."
+        "nl": "Ga naar Instellingen → Toestemmingen. Bij elke regel staat Aan of Uit, met een knop die de juiste Android-pagina opent.",
+        "de": "Geh zu Einstellungen → Berechtigungen. Jede Zeile zeigt An oder Aus, mit einem Knopf, der die richtige Android-Seite öffnet.",
+        "fr": "Va dans Réglages → Autorisations. Chaque ligne indique Activé ou Désactivé, avec un bouton qui ouvre la bonne page d’Android."
        }
       }
      ],
      "tips": [
       {
        "en": "ScreenLimit never asks for Device Admin and never blocks uninstalling. Your phone stays yours.",
-       "nl": "ScreenLimit vraagt nooit om apparaatbeheer en blokkeert nooit het verwijderen. Je telefoon blijft van jou."
+       "nl": "ScreenLimit vraagt nooit om apparaatbeheer en blokkeert nooit het verwijderen. Je telefoon blijft van jou.",
+       "de": "ScreenLimit fragt nie nach dem Geräteadministrator und blockiert nie das Deinstallieren. Dein Handy bleibt deins.",
+       "fr": "ScreenLimit ne demande jamais l’administrateur de l’appareil et ne bloque jamais la désinstallation. Ton téléphone reste à toi."
       }
      ],
      "try": {
       "label": {
        "en": "Open Permissions",
-       "nl": "Open Toestemmingen"
+       "nl": "Open Toestemmingen",
+       "de": "Berechtigungen öffnen",
+       "fr": "Ouvrir Autorisations"
       },
       "route": "/settings/permissions"
      }
@@ -177,58 +239,80 @@
      "id": "apps",
      "title": {
       "en": "Choose your apps",
-      "nl": "Kies je apps"
+      "nl": "Kies je apps",
+      "de": "Deine Apps wählen",
+      "fr": "Choisir tes apps"
      },
      "intro": {
       "en": "Only the apps you choose get a pause. Everything else opens as usual.",
-      "nl": "Alleen de apps die je kiest krijgen een pauze. Al het andere opent gewoon."
+      "nl": "Alleen de apps die je kiest krijgen een pauze. Al het andere opent gewoon.",
+      "de": "Nur die Apps, die du wählst, bekommen eine Pause. Alles andere geht ganz normal auf.",
+      "fr": "Seules les apps que tu choisis ont une pause. Tout le reste s’ouvre normalement."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Apps",
-        "nl": "Open Instellingen → Apps"
+        "nl": "Open Instellingen → Apps",
+        "de": "Öffne Einstellungen → Apps",
+        "fr": "Ouvre Réglages → Apps"
        },
        "text": {
         "en": "Or tap “Choose apps” on Today or in Blocks → Apps.",
-        "nl": "Of tik op “Kies apps” op Vandaag of bij Blokken → Apps."
+        "nl": "Of tik op “Kies apps” op Vandaag of bij Blokken → Apps.",
+        "de": "Oder tipp unter „Heute“ oder unter Sperren → Apps auf „Apps wählen“.",
+        "fr": "Ou touche « Choisir des apps » dans Aujourd’hui ou dans Blocages → Apps."
        }
       },
       {
        "title": {
         "en": "Tick the apps that pull you in",
-        "nl": "Vink de apps aan die je meetrekken"
+        "nl": "Vink de apps aan die je meetrekken",
+        "de": "Hak die Apps an, die dich reinziehen",
+        "fr": "Coche les apps qui t’aspirent"
        },
        "text": {
         "en": "The apps you use most come first, and the bars show how much. Search finds any app, and the rest wait under “apps you hardly use”.",
-        "nl": "De apps die je het meest gebruikt staan bovenaan, met een balkje voor hoeveel. Zoeken vindt elke app, de rest staat onder “apps die je nauwelijks gebruikt”."
+        "nl": "De apps die je het meest gebruikt staan bovenaan, met een balkje voor hoeveel. Zoeken vindt elke app, de rest staat onder “apps die je nauwelijks gebruikt”.",
+        "de": "Die Apps, die du am meisten nutzt, stehen oben, und die Balken zeigen, wie viel. Die Suche findet jede App, der Rest wartet unter „selten genutzte Apps“.",
+        "fr": "Les apps que tu utilises le plus arrivent en premier, et les barres montrent combien. La recherche trouve n’importe quelle app, et les autres attendent sous « apps que tu utilises à peine »."
        }
       },
       {
        "title": {
         "en": "Tap Done",
-        "nl": "Tik op Klaar"
+        "nl": "Tik op Klaar",
+        "de": "Tipp auf „Fertig“",
+        "fr": "Touche Terminé"
        },
        "text": {
         "en": "Your choice works straight away.",
-        "nl": "Je keuze werkt meteen."
+        "nl": "Je keuze werkt meteen.",
+        "de": "Deine Wahl gilt sofort.",
+        "fr": "Ton choix s’applique tout de suite."
        }
       }
      ],
      "tips": [
       {
        "en": "Free: 3 apps with a pause. With Premium, every app. Apps marked “Resting” wait for Premium.",
-       "nl": "Gratis: 3 apps met een pauze. Met Premium elke app. Apps met “Rust” wachten op Premium."
+       "nl": "Gratis: 3 apps met een pauze. Met Premium elke app. Apps met “Rust” wachten op Premium.",
+       "de": "Gratis: 3 Apps mit Pause. Mit Premium jede App. Apps mit „Pausiert“ warten auf Premium.",
+       "fr": "Gratuit : 3 apps avec une pause. Avec Premium, toutes les apps. Les apps marquées « En pause » attendent Premium."
       },
       {
        "en": "Messages, calls, maps and banking are never paused, whatever you pick.",
-       "nl": "Berichten, bellen, kaarten en bankieren worden nooit gepauzeerd, wat je ook kiest."
+       "nl": "Berichten, bellen, kaarten en bankieren worden nooit gepauzeerd, wat je ook kiest.",
+       "de": "Nachrichten, Anrufe, Karten und Banking werden nie pausiert, egal was du wählst.",
+       "fr": "Les messages, les appels, les cartes et la banque ne sont jamais mis en pause, quoi que tu choisisses."
       }
      ],
      "try": {
       "label": {
        "en": "Choose apps",
-       "nl": "Kies apps"
+       "nl": "Kies apps",
+       "de": "Apps wählen",
+       "fr": "Choisir des apps"
       },
       "route": "/settings/apps"
      }
@@ -237,44 +321,60 @@
      "id": "firmness",
      "title": {
       "en": "How firm should it be?",
-      "nl": "Hoe streng mag het zijn?"
+      "nl": "Hoe streng mag het zijn?",
+      "de": "Wie konsequent soll es sein?",
+      "fr": "Ça doit être ferme à quel point ?"
      },
      "intro": {
       "en": "You decide how firm the pause is.",
-      "nl": "Jij bepaalt hoe streng de pauze is."
+      "nl": "Jij bepaalt hoe streng de pauze is.",
+      "de": "Du entscheidest, wie konsequent die Pause ist.",
+      "fr": "C’est toi qui décides à quel point la pause est ferme."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Your pause",
-        "nl": "Open Instellingen → Je pauze"
+        "nl": "Open Instellingen → Je pauze",
+        "de": "Öffne Einstellungen → Deine Pause",
+        "fr": "Ouvre Réglages → Ta pause"
        },
        "text": {
         "en": "Here you choose how firm the pause is, and whether it shows a short fact.",
-        "nl": "Hier kies je hoe streng de pauze is, en of hij een kort feitje laat zien."
+        "nl": "Hier kies je hoe streng de pauze is, en of hij een kort feitje laat zien.",
+        "de": "Hier wählst du, wie konsequent die Pause ist und ob sie einen kurzen Fakt zeigt.",
+        "fr": "Ici, tu choisis à quel point la pause est ferme, et si elle affiche un petit fait."
        }
       },
       {
        "title": {
         "en": "Choose Gentle, Balanced or Strict",
-        "nl": "Kies Zacht, Midden of Strikt"
+        "nl": "Kies Zacht, Midden of Strikt",
+        "de": "Wähl Sanft, Ausgewogen oder Streng",
+        "fr": "Choisis Douce, Équilibrée ou Stricte"
        },
        "text": {
         "en": "Gentle: a short pause, easy to skip. Balanced: a pause, plus a longer one once your time is up. Strict: a longer pause, and you hold the button to open.",
-        "nl": "Zacht: een korte pauze, makkelijk over te slaan. Midden: een pauze, en een langere zodra je tijd op is. Strikt: een langere pauze, en je houdt de knop vast om te openen."
+        "nl": "Zacht: een korte pauze, makkelijk over te slaan. Midden: een pauze, en een langere zodra je tijd op is. Strikt: een langere pauze, en je houdt de knop vast om te openen.",
+        "de": "Sanft: eine kurze Pause, leicht zu überspringen. Ausgewogen: eine Pause, plus eine längere, wenn deine Zeit um ist. Streng: eine längere Pause, und zum Öffnen hältst du den Knopf gedrückt.",
+        "fr": "Douce : une pause courte, facile à passer. Équilibrée : une pause, plus une plus longue quand ton temps est écoulé. Stricte : une pause plus longue, et tu maintiens le bouton pour ouvrir."
        }
       }
      ],
      "tips": [
       {
        "en": "“Strict” here only makes the pause longer. It is not the same as Strict mode, which closes apps completely.",
-       "nl": "“Strikt” maakt hier alleen de pauze langer. Het is iets anders dan Strikte modus, die apps helemaal dichtzet."
+       "nl": "“Strikt” maakt hier alleen de pauze langer. Het is iets anders dan Strikte modus, die apps helemaal dichtzet.",
+       "de": "„Streng“ macht hier nur die Pause länger. Das ist nicht dasselbe wie der Strenge Modus, der Apps ganz zumacht.",
+       "fr": "« Stricte » rend ici seulement la pause plus longue. Ce n’est pas la même chose que le mode strict, qui ferme complètement les apps."
       }
      ],
      "try": {
       "label": {
        "en": "Open Your pause",
-       "nl": "Open Je pauze"
+       "nl": "Open Je pauze",
+       "de": "Deine Pause öffnen",
+       "fr": "Ouvrir Ta pause"
       },
       "route": "/settings/modules"
      }
@@ -286,83 +386,115 @@
    "icon": "shield",
    "title": {
     "en": "The pause",
-    "nl": "De pauze"
+    "nl": "De pauze",
+    "de": "Die Pause",
+    "fr": "La pause"
    },
    "sub": {
     "en": "Breathe, then choose",
-    "nl": "Adem, en kies dan"
+    "nl": "Adem, en kies dan",
+    "de": "Atmen, dann entscheiden",
+    "fr": "Respirer, puis choisir"
    },
    "articles": [
     {
      "id": "how",
      "title": {
       "en": "How a pause works",
-      "nl": "Zo werkt een pauze"
+      "nl": "Zo werkt een pauze",
+      "de": "So funktioniert eine Pause",
+      "fr": "Comment marche une pause"
      },
      "intro": {
       "en": "When you open one of your apps, ScreenLimit shows a short pause first. It never says no: you always choose.",
-      "nl": "Als je een van je apps opent, laat ScreenLimit eerst een korte pauze zien. Het zegt nooit nee: jij kiest altijd."
+      "nl": "Als je een van je apps opent, laat ScreenLimit eerst een korte pauze zien. Het zegt nooit nee: jij kiest altijd.",
+      "de": "Wenn du eine deiner Apps öffnest, zeigt ScreenLimit zuerst eine kurze Pause. Es sagt nie Nein: Du entscheidest immer selbst.",
+      "fr": "Quand tu ouvres une de tes apps, ScreenLimit affiche d’abord une courte pause. Il ne dit jamais non : c’est toujours toi qui choisis."
      },
      "steps": [
       {
        "title": {
         "en": "The shield fills up",
-        "nl": "Het schild loopt vol"
+        "nl": "Het schild loopt vol",
+        "de": "Das Schild füllt sich",
+        "fr": "Le bouclier se remplit"
        },
        "text": {
         "en": "Breathe along: in while it fills, out while it empties. A first pause takes 8 seconds, with one short fact and its source.",
-        "nl": "Adem mee: in terwijl het volloopt, uit terwijl het leegloopt. Een eerste pauze duurt 8 seconden, met één kort feit en de bron."
+        "nl": "Adem mee: in terwijl het volloopt, uit terwijl het leegloopt. Een eerste pauze duurt 8 seconden, met één kort feit en de bron.",
+        "de": "Atme mit: ein, während es sich füllt, aus, während es sich leert. Eine erste Pause dauert 8 Sekunden, mit einem kurzen Fakt und seiner Quelle.",
+        "fr": "Respire avec lui : inspire pendant qu’il se remplit, expire pendant qu’il se vide. Une première pause dure 8 secondes, avec un petit fait et sa source."
        }
       },
       {
        "title": {
         "en": "Then you choose",
-        "nl": "Dan kies jij"
+        "nl": "Dan kies jij",
+        "de": "Dann entscheidest du",
+        "fr": "Puis tu choisis"
        },
        "text": {
         "en": "“Let it go” closes the app and takes you back to your home screen. No lecture, no streak lost.",
-        "nl": "“Laat maar” sluit de app en brengt je terug naar je startscherm. Geen preek, geen reeks kwijt."
+        "nl": "“Laat maar” sluit de app en brengt je terug naar je startscherm. Geen preek, geen reeks kwijt.",
+        "de": "„Lass gut sein“ schließt die App und bringt dich zurück auf den Startbildschirm. Keine Predigt, keine verlorene Serie.",
+        "fr": "« Laisse tomber » ferme l’app et te ramène sur ton écran d’accueil. Pas de sermon, pas de série perdue."
        }
       },
       {
        "title": {
         "en": "Or open it anyway",
-        "nl": "Of open het toch"
+        "nl": "Of open het toch",
+        "de": "Oder trotzdem öffnen",
+        "fr": "Ou ouvre-la quand même"
        },
        "text": {
         "en": "Tap “Open anyway” and choose how long: 5, 10 or 15 minutes. For that time the app opens without a new pause.",
-        "nl": "Tik op “Toch openen” en kies hoe lang: 5, 10 of 15 minuten. Zo lang opent de app zonder nieuwe pauze."
+        "nl": "Tik op “Toch openen” en kies hoe lang: 5, 10 of 15 minuten. Zo lang opent de app zonder nieuwe pauze.",
+        "de": "Tipp auf „Trotzdem öffnen“ und wähl, wie lange: 5, 10 oder 15 Minuten. So lange geht die App ohne neue Pause auf.",
+        "fr": "Touche « Ouvrir quand même » et choisis combien de temps : 5, 10 ou 15 minutes. Pendant ce temps, l’app s’ouvre sans nouvelle pause."
        }
       },
       {
        "title": {
         "en": "When the time is up, we check in",
-        "nl": "Als de tijd om is, komen we even kijken"
+        "nl": "Als de tijd om is, komen we even kijken",
+        "de": "Wenn die Zeit um ist, fragen wir kurz nach",
+        "fr": "Quand le temps est écoulé, on prend de tes nouvelles"
        },
        "text": {
         "en": "A short check-in asks if you’re done. Keep going and the next pause comes.",
-        "nl": "Een korte check-in vraagt of je klaar bent. Ga je door, dan volgt de volgende pauze."
+        "nl": "Een korte check-in vraagt of je klaar bent. Ga je door, dan volgt de volgende pauze.",
+        "de": "Ein kurzer Check-in fragt, ob du fertig bist. Machst du weiter, kommt die nächste Pause.",
+        "fr": "Un petit point te demande si tu as fini. Si tu continues, la pause suivante arrive."
        }
       }
      ],
      "tips": [
       {
        "en": "The shield closes over the app like doors, then breathes with you. Under it: your minutes in the app today and how often you opened it.",
-       "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende."
+       "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende.",
+       "de": "Das Schild schließt sich wie Türen über der App und atmet dann mit dir. Darunter: deine Minuten in der App heute und wie oft du sie geöffnet hast.",
+       "fr": "Le bouclier se referme sur l’app comme des portes, puis respire avec toi. En dessous : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
       },
       {
        "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
-       "nl": "Na 23:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus."
+       "nl": "Na 23:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus.",
+       "de": "Nach 23:00 wird die Pause dunkler, damit sie dein Zimmer nicht erhellt. Ausschalten kannst du das unter Einstellungen → Abendmodus.",
+       "fr": "Après 23:00, la pause devient plus sombre, pour ne pas éclairer ta chambre. Désactive ça dans Réglages → Mode soir."
       },
       {
        "en": "Haptics gives a small tick at each breath. Settings → Haptics.",
-       "nl": "Trillingen geeft een klein tikje bij elke ademhaling. Instellingen → Trillingen."
+       "nl": "Trillingen geeft een klein tikje bij elke ademhaling. Instellingen → Trillingen.",
+       "de": "Vibration gibt bei jedem Atemzug ein kleines Ticken. Einstellungen → Vibration.",
+       "fr": "Les vibrations donnent une petite secousse à chaque respiration. Réglages → Vibrations."
       }
      ],
      "try": {
       "label": {
        "en": "Try the pause",
-       "nl": "Probeer de pauze"
+       "nl": "Probeer de pauze",
+       "de": "Die Pause ausprobieren",
+       "fr": "Essayer la pause"
       },
       "route": "/pause/pause?demo=1&from=help"
      }
@@ -371,54 +503,74 @@
      "id": "longer",
      "title": {
       "en": "Why the pause gets longer",
-      "nl": "Waarom de pauze langer wordt"
+      "nl": "Waarom de pauze langer wordt",
+      "de": "Warum die Pause länger wird",
+      "fr": "Pourquoi la pause s’allonge"
      },
      "intro": {
       "en": "The more often you open the same app on one day, the longer its pause. Tomorrow it starts short again.",
-      "nl": "Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze. Morgen begint hij weer kort."
+      "nl": "Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze. Morgen begint hij weer kort.",
+      "de": "Je öfter du dieselbe App an einem Tag öffnest, desto länger ihre Pause. Morgen fängt sie wieder kurz an.",
+      "fr": "Plus tu ouvres la même app dans la journée, plus sa pause est longue. Demain, elle redevient courte."
      },
      "steps": [
       {
        "title": {
         "en": "First time today: 8 seconds",
-        "nl": "Eerste keer vandaag: 8 seconden"
+        "nl": "Eerste keer vandaag: 8 seconden",
+        "de": "Das erste Mal heute: 8 Sekunden",
+        "fr": "Première fois aujourd’hui : 8 secondes"
        },
        "text": {
         "en": "The shield fills once.",
-        "nl": "Het schild loopt één keer vol."
+        "nl": "Het schild loopt één keer vol.",
+        "de": "Das Schild füllt sich einmal.",
+        "fr": "Le bouclier se remplit une fois."
        }
       },
       {
        "title": {
         "en": "Again: one round longer",
-        "nl": "Nog eens: een ronde langer"
+        "nl": "Nog eens: een ronde langer",
+        "de": "Noch mal: eine Runde länger",
+        "fr": "Encore : un tour de plus"
        },
        "text": {
         "en": "The second time it fills twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Your pause.",
-        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe streng je het instelt bij Je pauze."
+        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe streng je het instelt bij Je pauze.",
+        "de": "Beim zweiten Mal füllt es sich zweimal (16 s), beim dritten Mal dreimal (24 s). Wie weit es wächst, hängt davon ab, wie konsequent du es unter „Deine Pause“ eingestellt hast.",
+        "fr": "La deuxième fois, il se remplit deux fois (16 s), la troisième fois trois fois (24 s). Jusqu’où ça monte dépend de la fermeté réglée dans Ta pause."
        }
       },
       {
        "title": {
         "en": "Time used up: longer still",
-        "nl": "Tijd op: nog langer"
+        "nl": "Tijd op: nog langer",
+        "de": "Zeit aufgebraucht: noch länger",
+        "fr": "Temps écoulé : encore plus long"
        },
        "text": {
         "en": "When an app’s timer is used up for today, its pause gets longer, and on Strict you hold the button to open. It never locks.",
-        "nl": "Is de timer van een app voor vandaag op, dan wordt de pauze langer, en bij Strikt houd je de knop vast om te openen. Het gaat nooit op slot."
+        "nl": "Is de timer van een app voor vandaag op, dan wordt de pauze langer, en bij Strikt houd je de knop vast om te openen. Het gaat nooit op slot.",
+        "de": "Ist der Timer einer App für heute aufgebraucht, wird ihre Pause länger, und bei Streng hältst du zum Öffnen den Knopf gedrückt. Sie sperrt nie.",
+        "fr": "Quand le minuteur d’une app est écoulé pour aujourd’hui, sa pause s’allonge, et en Stricte tu maintiens le bouton pour ouvrir. Elle ne verrouille jamais."
        }
       }
      ],
      "tips": [
       {
        "en": "The pause screen always says why it is longer, for example “3rd time today”.",
-       "nl": "Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld “3e keer vandaag”."
+       "nl": "Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld “3e keer vandaag”.",
+       "de": "Der Pausenbildschirm sagt immer, warum sie länger ist, zum Beispiel „Zum 3. Mal heute“.",
+       "fr": "L’écran de pause dit toujours pourquoi elle est plus longue, par exemple « 3e fois aujourd’hui »."
       }
      ],
      "try": {
       "label": {
        "en": "Open Your pause",
-       "nl": "Open Je pauze"
+       "nl": "Open Je pauze",
+       "de": "Deine Pause öffnen",
+       "fr": "Ouvrir Ta pause"
       },
       "route": "/settings/modules"
      }
@@ -427,54 +579,74 @@
      "id": "timers",
      "title": {
       "en": "App timers",
-      "nl": "App-timers"
+      "nl": "App-timers",
+      "de": "App-Timer",
+      "fr": "Minuteurs d’app"
      },
      "intro": {
       "en": "A timer is how many minutes a day you want to give an app. Together they add up to time back.",
-      "nl": "Een timer is hoeveel minuten per dag je een app wilt geven. Samen tellen ze op tot tijd terug."
+      "nl": "Een timer is hoeveel minuten per dag je een app wilt geven. Samen tellen ze op tot tijd terug.",
+      "de": "Ein Timer ist, wie viele Minuten pro Tag du einer App geben willst. Zusammen ergeben sie deine zurückgewonnene Zeit.",
+      "fr": "Un minuteur, c’est le nombre de minutes par jour que tu veux donner à une app. Ensemble, ils font ton temps regagné."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → App timers",
-        "nl": "Open Instellingen → App-timers"
+        "nl": "Open Instellingen → App-timers",
+        "de": "Öffne Einstellungen → App-Timer",
+        "fr": "Ouvre Réglages → Minuteurs d’app"
        },
        "text": {
         "en": "You see each of your apps with its timer and your usual time.",
-        "nl": "Je ziet elk van je apps met de timer en je gebruikelijke tijd."
+        "nl": "Je ziet elk van je apps met de timer en je gebruikelijke tijd.",
+        "de": "Du siehst jede deiner Apps mit ihrem Timer und deiner üblichen Zeit.",
+        "fr": "Tu vois chacune de tes apps avec son minuteur et ton temps habituel."
        }
       },
       {
        "title": {
         "en": "Change the minutes",
-        "nl": "Pas de minuten aan"
+        "nl": "Pas de minuten aan",
+        "de": "Minuten ändern",
+        "fr": "Modifier les minutes"
        },
        "text": {
         "en": "Tap − or +. At the top you see how much time a week your timers win back.",
-        "nl": "Tik op − of +. Bovenaan zie je hoeveel tijd per week je timers terugwinnen."
+        "nl": "Tik op − of +. Bovenaan zie je hoeveel tijd per week je timers terugwinnen.",
+        "de": "Tipp auf − oder +. Oben siehst du, wie viel Zeit pro Woche deine Timer zurückholen.",
+        "fr": "Touche − ou +. En haut, tu vois combien de temps par semaine tes minuteurs te font regagner."
        }
       },
       {
        "title": {
         "en": "Save",
-        "nl": "Opslaan"
+        "nl": "Opslaan",
+        "de": "Speichern",
+        "fr": "Enregistrer"
        },
        "text": {
         "en": "At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock.",
-        "nl": "Bij 80% van de tijd van een app krijg je een seintje. Is de tijd op, dan krijgt die app een langere pauze, nooit een slot."
+        "nl": "Bij 80% van de tijd van een app krijg je een seintje. Is de tijd op, dan krijgt die app een langere pauze, nooit een slot.",
+        "de": "Bei 80 % der Zeit einer App bekommst du einen Hinweis. Ist sie um, bekommt diese App eine längere Pause, nie eine Sperre.",
+        "fr": "À 80 % du temps d’une app, tu reçois un avertissement. Quand il est écoulé, cette app a une pause plus longue, jamais un verrou."
        }
       }
      ],
      "tips": [
       {
        "en": "Want a real lock when the time is up? Use the automatic rule “An hour over my limit” in Strict mode.",
-       "nl": "Wil je echt een slot als de tijd op is? Gebruik de automatische regel “Een uur over mijn limiet” in Strikte modus."
+       "nl": "Wil je echt een slot als de tijd op is? Gebruik de automatische regel “Een uur over mijn limiet” in Strikte modus.",
+       "de": "Willst du eine echte Sperre, wenn die Zeit um ist? Nutz die automatische Regel „Eine Stunde über meinem Limit“ im Strengen Modus.",
+       "fr": "Tu veux un vrai verrou quand le temps est écoulé ? Utilise la règle automatique « Une heure au-delà de ma limite » dans le mode strict."
       }
      ],
      "try": {
       "label": {
        "en": "Open App timers",
-       "nl": "Open App-timers"
+       "nl": "Open App-timers",
+       "de": "App-Timer öffnen",
+       "fr": "Ouvrir Minuteurs d’app"
       },
       "route": "/settings/budget"
      }
@@ -483,54 +655,74 @@
      "id": "nudges",
      "title": {
       "en": "Nudges",
-      "nl": "Seintjes"
+      "nl": "Seintjes",
+      "de": "Stupser",
+      "fr": "Petits rappels"
      },
      "intro": {
       "en": "Nudges are small notifications: an invitation, never a telling-off.",
-      "nl": "Seintjes zijn kleine meldingen: een uitnodiging, nooit een standje."
+      "nl": "Seintjes zijn kleine meldingen: een uitnodiging, nooit een standje.",
+      "de": "Stupser sind kleine Benachrichtigungen: eine Einladung, nie eine Standpauke.",
+      "fr": "Les petits rappels sont de petites notifications : une invitation, jamais une leçon."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Nudges",
-        "nl": "Open Instellingen → Seintjes"
+        "nl": "Open Instellingen → Seintjes",
+        "de": "Öffne Einstellungen → Stupser",
+        "fr": "Ouvre Réglages → Petits rappels"
        },
        "text": {
         "en": "Choose when a nudge may come: when a session runs long, and at 80% of your app timer.",
-        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je app-timer."
+        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je app-timer.",
+        "de": "Wähl, wann ein Stupser kommen darf: wenn eine Session lang wird und bei 80 % deines App-Timers.",
+        "fr": "Choisis quand un rappel peut arriver : quand une session s’éternise, et à 80 % de ton minuteur d’app."
        }
       },
       {
        "title": {
         "en": "Set how often",
-        "nl": "Stel in hoe vaak"
+        "nl": "Stel in hoe vaak",
+        "de": "Wie oft festlegen",
+        "fr": "Régler la fréquence"
        },
        "text": {
         "en": "Pick the first nudge after so many minutes, and how many a day at most.",
-        "nl": "Kies het eerste seintje na zoveel minuten, en hoeveel per dag maximaal."
+        "nl": "Kies het eerste seintje na zoveel minuten, en hoeveel per dag maximaal.",
+        "de": "Wähl den ersten Stupser nach so vielen Minuten und wie viele höchstens pro Tag.",
+        "fr": "Choisis le premier rappel après tant de minutes, et combien par jour au maximum."
        }
       },
       {
        "title": {
         "en": "Set quiet hours",
-        "nl": "Stel stille uren in"
+        "nl": "Stel stille uren in",
+        "de": "Ruhezeiten festlegen",
+        "fr": "Régler les heures calmes"
        },
        "text": {
         "en": "No nudges at all during these hours. Tap Save.",
-        "nl": "Geen seintjes tijdens deze uren. Tik op Opslaan."
+        "nl": "Geen seintjes tijdens deze uren. Tik op Opslaan.",
+        "de": "In diesen Stunden gar keine Stupser. Tipp auf „Speichern“.",
+        "fr": "Aucun rappel pendant ces heures. Touche Enregistrer."
        }
       }
      ],
      "tips": [
       {
        "en": "Nudges need notifications. If they are off, ScreenLimit shows a button to switch them on.",
-       "nl": "Seintjes hebben meldingen nodig. Staan die uit, dan toont ScreenLimit een knop om ze aan te zetten."
+       "nl": "Seintjes hebben meldingen nodig. Staan die uit, dan toont ScreenLimit een knop om ze aan te zetten.",
+       "de": "Stupser brauchen Benachrichtigungen. Sind sie aus, zeigt ScreenLimit einen Knopf zum Einschalten.",
+       "fr": "Les rappels ont besoin des notifications. Si elles sont désactivées, ScreenLimit affiche un bouton pour les activer."
       }
      ],
      "try": {
       "label": {
        "en": "Open Nudges",
-       "nl": "Open Seintjes"
+       "nl": "Open Seintjes",
+       "de": "Stupser öffnen",
+       "fr": "Ouvrir Petits rappels"
       },
       "route": "/settings/nudges"
      }
@@ -542,93 +734,129 @@
    "icon": "lock",
    "title": {
     "en": "Blocks and Focus",
-    "nl": "Blokken en Focus"
+    "nl": "Blokken en Focus",
+    "de": "Sperren und Fokus",
+    "fr": "Blocages et Focus"
    },
    "sub": {
     "en": "Schedules, Focus, Strict mode",
-    "nl": "Schema’s, Focus, Strikte modus"
+    "nl": "Schema’s, Focus, Strikte modus",
+    "de": "Zeitpläne, Fokus, Strenger Modus",
+    "fr": "Programmes, Focus, mode strict"
    },
    "articles": [
     {
      "id": "schedules",
      "title": {
       "en": "Make a block",
-      "nl": "Maak een blok"
+      "nl": "Maak een blok",
+      "de": "Eine Sperre anlegen",
+      "fr": "Créer un blocage"
      },
      "intro": {
       "en": "A block closes your chosen apps at set times, like at bedtime or while you work. It switches on by itself.",
-      "nl": "Een blok sluit je gekozen apps op vaste tijden, zoals bij het slapengaan of tijdens het werk. Het gaat vanzelf aan."
+      "nl": "Een blok sluit je gekozen apps op vaste tijden, zoals bij het slapengaan of tijdens het werk. Het gaat vanzelf aan.",
+      "de": "Eine Sperre schließt deine gewählten Apps zu festen Zeiten, etwa zur Schlafenszeit oder beim Arbeiten. Sie geht von selbst an.",
+      "fr": "Un blocage ferme tes apps choisies à heures fixes, comme au coucher ou pendant le travail. Il s’active tout seul."
      },
      "steps": [
       {
        "title": {
         "en": "Open Blocks → Schedules",
-        "nl": "Open Blokken → Schema’s"
+        "nl": "Open Blokken → Schema’s",
+        "de": "Öffne Sperren → Zeitpläne",
+        "fr": "Ouvre Blocages → Programmes"
        },
        "text": {
         "en": "Tap the Blocks tab at the bottom.",
-        "nl": "Tik onderaan op het tabblad Blokken."
+        "nl": "Tik onderaan op het tabblad Blokken.",
+        "de": "Tipp unten auf den Tab „Sperren“.",
+        "fr": "Touche l’onglet Blocages en bas."
        }
       },
       {
        "title": {
         "en": "Start from a template, or make your own",
-        "nl": "Begin met een sjabloon, of maak je eigen"
+        "nl": "Begin met een sjabloon, of maak je eigen",
+        "de": "Mit einer Vorlage starten oder selbst bauen",
+        "fr": "Pars d’un modèle, ou crée le tien"
        },
        "text": {
         "en": "Bedtime, Deep work, Study, Slow morning, Dinner time, Offline Sunday or Back to school. Or tap “New block”.",
-        "nl": "Bedtijd, Diep werk, Studeren, Rustige ochtend, Etenstijd, Offline zondag of Terug naar school. Of tik op “Nieuw blok”."
+        "nl": "Bedtijd, Diep werk, Studeren, Rustige ochtend, Etenstijd, Offline zondag of Terug naar school. Of tik op “Nieuw blok”.",
+        "de": "Schlafenszeit, Konzentriert arbeiten, Lernen, Ruhiger Morgen, Essenszeit, Offline-Sonntag oder Zurück in die Schule. Oder tipp auf „Neue Sperre“.",
+        "fr": "Coucher, Travail concentré, Révisions, Matin tranquille, À table, Dimanche hors ligne ou Retour en cours. Ou touche « Nouveau blocage »."
        }
       },
       {
        "title": {
         "en": "Turn the hour wheels, choose the days",
-        "nl": "Draai de uurwielen, kies de dagen"
+        "nl": "Draai de uurwielen, kies de dagen",
+        "de": "Dreh die Stundenräder, wähl die Tage",
+        "fr": "Tourne les roues des heures, choisis les jours"
        },
        "text": {
         "en": "A block through the night works too, like 23:00 to 07:00.",
-        "nl": "Een blok door de nacht heen kan ook, zoals 23:00 tot 07:00."
+        "nl": "Een blok door de nacht heen kan ook, zoals 23:00 tot 07:00.",
+        "de": "Eine Sperre über Nacht geht auch, etwa 23:00 bis 07:00.",
+        "fr": "Un blocage pendant la nuit marche aussi, comme de 23:00 à 07:00."
        }
       },
       {
        "title": {
         "en": "Choose the apps",
-        "nl": "Kies de apps"
+        "nl": "Kies de apps",
+        "de": "Wähl die Apps",
+        "fr": "Choisis les apps"
        },
        "text": {
         "en": "The apps that pull you most come first. Switch on the ones you want; the templates already do it for you.",
-        "nl": "De apps die je het meest trekken staan bovenaan. Zet aan wat je wilt; de sjablonen doen het al voor je."
+        "nl": "De apps die je het meest trekken staan bovenaan. Zet aan wat je wilt; de sjablonen doen het al voor je.",
+        "de": "Die Apps, die am stärksten ziehen, stehen oben. Schalte die ein, die du willst; die Vorlagen machen das schon für dich.",
+        "fr": "Les apps qui t’aspirent le plus arrivent en premier. Active celles que tu veux ; les modèles le font déjà pour toi."
        }
       },
       {
        "title": {
         "en": "Tap “Save block”",
-        "nl": "Tik op “Blok opslaan”"
+        "nl": "Tik op “Blok opslaan”",
+        "de": "Tipp auf „Sperre speichern“",
+        "fr": "Touche « Enregistrer le blocage »"
        },
        "text": {
         "en": "In those hours your apps get a block screen. Calls and messages keep working.",
-        "nl": "Tijdens die uren krijgen je apps een blokkadescherm. Bellen en berichten blijven werken."
+        "nl": "Tijdens die uren krijgen je apps een blokkadescherm. Bellen en berichten blijven werken.",
+        "de": "In diesen Stunden bekommen deine Apps einen Sperrbildschirm. Anrufe und Nachrichten funktionieren weiter.",
+        "fr": "Pendant ces heures, tes apps ont un écran de blocage. Les appels et les messages continuent de fonctionner."
        }
       }
      ],
      "tips": [
       {
        "en": "Free: 1 block. With Premium, as many as you need.",
-       "nl": "Gratis: 1 blok. Met Premium zoveel als je nodig hebt."
+       "nl": "Gratis: 1 blok. Met Premium zoveel als je nodig hebt.",
+       "de": "Gratis: 1 Sperre. Mit Premium so viele, wie du brauchst.",
+       "fr": "Gratuit : 1 blocage. Avec Premium, autant que tu veux."
       },
       {
        "en": "Switch “Strict” on in a block and it can’t be stopped halfway. See “Strict mode”.",
-       "nl": "Zet “Strikt” aan in een blok en het kan niet halverwege stoppen. Zie “Strikte modus”."
+       "nl": "Zet “Strikt” aan in een blok en het kan niet halverwege stoppen. Zie “Strikte modus”.",
+       "de": "Schaltest du in einer Sperre „Streng“ ein, lässt sie sich nicht mittendrin abbrechen. Siehe „Strenger Modus“.",
+       "fr": "Active « Strict » dans un blocage et il ne pourra plus être arrêté en cours. Voir « Mode strict »."
       },
       {
        "en": "Blocks → Today at a glance shows what is blocked today.",
-       "nl": "Blokken → Vandaag in één oogopslag laat zien wat er vandaag geblokkeerd is."
+       "nl": "Blokken → Vandaag in één oogopslag laat zien wat er vandaag geblokkeerd is.",
+       "de": "Sperren → Heute auf einen Blick zeigt, was heute gesperrt ist.",
+       "fr": "Blocages → Aujourd’hui en un coup d’œil montre ce qui est bloqué aujourd’hui."
       }
      ],
      "try": {
       "label": {
        "en": "Open Blocks",
-       "nl": "Open Blokken"
+       "nl": "Open Blokken",
+       "de": "Sperren öffnen",
+       "fr": "Ouvrir Blocages"
       },
       "route": "/blocks?tab=schedules"
      }
@@ -637,64 +865,88 @@
      "id": "focus",
      "title": {
       "en": "Shield up with Focus",
-      "nl": "Schild omhoog met Focus"
+      "nl": "Schild omhoog met Focus",
+      "de": "Schild hoch mit Fokus",
+      "fr": "Bouclier levé avec Focus"
      },
      "intro": {
       "en": "Focus closes your chosen apps right now, for the time you pick. For studying, work or just a quiet hour.",
-      "nl": "Focus sluit je gekozen apps nu meteen, voor de tijd die je kiest. Voor studeren, werk of gewoon een rustig uur."
+      "nl": "Focus sluit je gekozen apps nu meteen, voor de tijd die je kiest. Voor studeren, werk of gewoon een rustig uur.",
+      "de": "Fokus schließt deine gewählten Apps sofort, für die Zeit, die du wählst. Zum Lernen, Arbeiten oder einfach für eine ruhige Stunde.",
+      "fr": "Focus ferme tes apps choisies tout de suite, pour la durée que tu choisis. Pour réviser, travailler ou juste une heure au calme."
      },
      "steps": [
       {
        "title": {
         "en": "Open Today",
-        "nl": "Open Vandaag"
+        "nl": "Open Vandaag",
+        "de": "Öffne „Heute“",
+        "fr": "Ouvre Aujourd’hui"
        },
        "text": {
         "en": "Find the card “Shield up. Distractions out.”",
-        "nl": "Zoek de kaart “Schild omhoog. Afleiding eruit.”"
+        "nl": "Zoek de kaart “Schild omhoog. Afleiding eruit.”",
+        "de": "Such die Karte „Schild hoch. Ablenkung raus.“",
+        "fr": "Trouve la carte « Bouclier levé. Distractions dehors. »"
        }
       },
       {
        "title": {
         "en": "Slide how long",
-        "nl": "Schuif hoe lang"
+        "nl": "Schuif hoe lang",
+        "de": "Stell die Dauer ein",
+        "fr": "Choisis la durée"
        },
        "text": {
         "en": "Free up to 30 minutes. With Premium up to 4 hours.",
-        "nl": "Gratis tot 30 minuten. Met Premium tot 4 uur."
+        "nl": "Gratis tot 30 minuten. Met Premium tot 4 uur.",
+        "de": "Gratis bis 30 Minuten. Mit Premium bis 4 Stunden.",
+        "fr": "Gratuit jusqu’à 30 minutes. Avec Premium, jusqu’à 4 heures."
        }
       },
       {
        "title": {
         "en": "Tap “Shield up”",
-        "nl": "Tik op “Schild omhoog”"
+        "nl": "Tik op “Schild omhoog”",
+        "de": "Tipp auf „Schild hoch“",
+        "fr": "Touche « Bouclier levé »"
        },
        "text": {
         "en": "Your apps stay closed until the time is up. Calls and chats still work.",
-        "nl": "Je apps blijven dicht tot de tijd om is. Bellen en chatten blijft werken."
+        "nl": "Je apps blijven dicht tot de tijd om is. Bellen en chatten blijft werken.",
+        "de": "Deine Apps bleiben zu, bis die Zeit um ist. Anrufe und Chats gehen weiter.",
+        "fr": "Tes apps restent fermées jusqu’à la fin. Les appels et les messages passent toujours."
        }
       },
       {
        "title": {
         "en": "Done early?",
-        "nl": "Eerder klaar?"
+        "nl": "Eerder klaar?",
+        "de": "Früher fertig?",
+        "fr": "Fini plus tôt ?"
        },
        "text": {
         "en": "Tap “End early” on Today. Only a strict block keeps going.",
-        "nl": "Tik op “Eerder stoppen” op Vandaag. Alleen een strikt blok gaat door."
+        "nl": "Tik op “Eerder stoppen” op Vandaag. Alleen een strikt blok gaat door.",
+        "de": "Tipp unter „Heute“ auf „Früher beenden“. Nur eine strenge Sperre läuft weiter.",
+        "fr": "Touche « Arrêter plus tôt » dans Aujourd’hui. Seul un blocage strict continue."
        }
       }
      ],
      "tips": [
       {
        "en": "No apps chosen yet? The card asks you to choose them first.",
-       "nl": "Nog geen apps gekozen? Dan vraagt de kaart je die eerst te kiezen."
+       "nl": "Nog geen apps gekozen? Dan vraagt de kaart je die eerst te kiezen.",
+       "de": "Noch keine Apps gewählt? Dann bittet dich die Karte, sie zuerst zu wählen.",
+       "fr": "Pas encore d’apps choisies ? La carte te demande de les choisir d’abord."
       }
      ],
      "try": {
       "label": {
        "en": "Go to Focus",
-       "nl": "Naar Focus"
+       "nl": "Naar Focus",
+       "de": "Zum Fokus",
+       "fr": "Aller au Focus"
       },
       "route": "/today"
      }
@@ -703,69 +955,95 @@
      "id": "strict",
      "title": {
       "en": "Strict mode",
-      "nl": "Strikte modus"
+      "nl": "Strikte modus",
+      "de": "Strenger Modus",
+      "fr": "Mode strict"
      },
      "intro": {
       "en": "For when you really mean it. A strict block can’t be switched off halfway: the apps stay closed instead of offering a choice.",
-      "nl": "Voor als je het echt meent. Een strikt blok kun je niet halverwege uitzetten: de apps blijven dicht in plaats van je een keuze te geven."
+      "nl": "Voor als je het echt meent. Een strikt blok kun je niet halverwege uitzetten: de apps blijven dicht in plaats van je een keuze te geven.",
+      "de": "Für die Momente, in denen du es ernst meinst. Eine strenge Sperre lässt sich nicht mittendrin ausschalten: Die Apps bleiben zu, statt dir eine Wahl zu lassen.",
+      "fr": "Pour quand tu es vraiment décidé·e. Un blocage strict ne peut pas être désactivé en cours : les apps restent fermées au lieu de te laisser le choix."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Strict mode",
-        "nl": "Open Instellingen → Strikte modus"
+        "nl": "Open Instellingen → Strikte modus",
+        "de": "Öffne Einstellungen → Strenger Modus",
+        "fr": "Ouvre Réglages → Mode strict"
        },
        "text": {
         "en": "Choose which apps, and how long: until a time, or till morning.",
-        "nl": "Kies welke apps, en hoe lang: tot een tijdstip, of tot de ochtend."
+        "nl": "Kies welke apps, en hoe lang: tot een tijdstip, of tot de ochtend.",
+        "de": "Wähl, welche Apps und wie lange: bis zu einer Uhrzeit oder bis morgen früh.",
+        "fr": "Choisis quelles apps, et combien de temps : jusqu’à une heure précise, ou jusqu’au matin."
        }
       },
       {
        "title": {
         "en": "Start it now",
-        "nl": "Start het nu"
+        "nl": "Start het nu",
+        "de": "Jetzt starten",
+        "fr": "Le lancer maintenant"
        },
        "text": {
         "en": "Tap “Start strict mode”. It ends on its own when the time is up.",
-        "nl": "Tik op “Start strikte modus”. Het stopt vanzelf als de tijd om is."
+        "nl": "Tik op “Start strikte modus”. Het stopt vanzelf als de tijd om is.",
+        "de": "Tipp auf „Strengen Modus starten“. Er endet von selbst, wenn die Zeit um ist.",
+        "fr": "Touche « Lancer le mode strict ». Il s’arrête tout seul quand le temps est écoulé."
        }
       },
       {
        "title": {
         "en": "Or let it start by itself",
-        "nl": "Of laat het vanzelf beginnen"
+        "nl": "Of laat het vanzelf beginnen",
+        "de": "Oder lass ihn von selbst starten",
+        "fr": "Ou le laisser démarrer tout seul"
        },
        "text": {
         "en": "Under “Automatic rules”: after 23:00, or when you’re an hour over your limit. Tap “Save rules”.",
-        "nl": "Bij “Automatische regels”: na 23:00, of als je een uur over je limiet bent. Tik op “Regels opslaan”."
+        "nl": "Bij “Automatische regels”: na 23:00, of als je een uur over je limiet bent. Tik op “Regels opslaan”.",
+        "de": "Unter „Automatische Regeln“: nach 23:00 oder wenn du eine Stunde über deinem Limit bist. Tipp auf „Regeln speichern“.",
+        "fr": "Dans « Règles automatiques » : après 23:00, ou quand tu dépasses ta limite d’une heure. Touche « Enregistrer les règles »."
        }
       },
       {
        "title": {
         "en": "Or make a block strict",
-        "nl": "Of maak een blok strikt"
+        "nl": "Of maak een blok strikt",
+        "de": "Oder mach eine Sperre streng",
+        "fr": "Ou rendre un blocage strict"
        },
        "text": {
         "en": "In Blocks, open a block and switch “Strict” on.",
-        "nl": "Open bij Blokken een blok en zet “Strikt” aan."
+        "nl": "Open bij Blokken een blok en zet “Strikt” aan.",
+        "de": "Öffne unter Sperren eine Sperre und schalte „Streng“ ein.",
+        "fr": "Dans Blocages, ouvre un blocage et active « Strict »."
        }
       }
      ],
      "tips": [
       {
        "en": "Switching a rule off, or making it lighter, takes effect tomorrow, so it can’t be undone in a weak moment. Making it firmer works right away.",
-       "nl": "Een regel uitzetten of lichter maken gaat morgen in, zodat het in een zwak moment niet ongedaan kan. Strenger maken werkt meteen."
+       "nl": "Een regel uitzetten of lichter maken gaat morgen in, zodat het in een zwak moment niet ongedaan kan. Strenger maken werkt meteen.",
+       "de": "Eine Regel ausschalten oder lockerer machen gilt erst ab morgen, damit du es nicht in einem schwachen Moment rückgängig machst. Strenger machen gilt sofort.",
+       "fr": "Désactiver une règle ou l’assouplir ne prend effet que demain, pour que tu ne puisses pas l’annuler dans un moment de faiblesse. La rendre plus ferme marche tout de suite."
       },
       {
        "en": "Uninstalling is never blocked. Your phone stays yours.",
-       "nl": "Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou."
+       "nl": "Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou.",
+       "de": "Deinstallieren wird nie blockiert. Dein Handy bleibt deins.",
+       "fr": "La désinstallation n’est jamais bloquée. Ton téléphone reste à toi."
       }
      ],
      "premium": true,
      "try": {
       "label": {
        "en": "Open Strict mode",
-       "nl": "Open Strikte modus"
+       "nl": "Open Strikte modus",
+       "de": "Strengen Modus öffnen",
+       "fr": "Ouvrir Mode strict"
       },
       "route": "/settings/hard-block"
      }
@@ -774,68 +1052,94 @@
      "id": "early",
      "title": {
       "en": "Opening a strict block early",
-      "nl": "Een strikt blok eerder openen"
+      "nl": "Een strikt blok eerder openen",
+      "de": "Eine strenge Sperre früher öffnen",
+      "fr": "Ouvrir un blocage strict plus tôt"
      },
      "intro": {
       "en": "There is always a way out, after a wait. An urge comes like a wave: it usually fades while you wait. A real need is still there afterwards.",
-      "nl": "Er is altijd een uitweg, na even wachten. Een impuls komt als een golf: meestal zakt hij terwijl je wacht. Een echte behoefte is er daarna nog steeds."
+      "nl": "Er is altijd een uitweg, na even wachten. Een impuls komt als een golf: meestal zakt hij terwijl je wacht. Een echte behoefte is er daarna nog steeds.",
+      "de": "Es gibt immer einen Weg raus, nach einer Wartezeit. Ein Impuls kommt wie eine Welle: Meistens ebbt er beim Warten ab. Ein echter Bedarf ist danach immer noch da.",
+      "fr": "Il y a toujours une sortie, après une attente. Une envie arrive comme une vague : elle retombe généralement pendant que tu attends. Un vrai besoin est toujours là après."
      },
      "steps": [
       {
        "title": {
         "en": "Open the app",
-        "nl": "Open de app"
+        "nl": "Open de app",
+        "de": "Öffne die App",
+        "fr": "Ouvre l’app"
        },
        "text": {
         "en": "You see the block screen. Tap “Still need it? Wait 15 minutes”.",
-        "nl": "Je ziet het blokkadescherm. Tik op “Nog steeds nodig? Wacht 15 minuten”."
+        "nl": "Je ziet het blokkadescherm. Tik op “Nog steeds nodig? Wacht 15 minuten”.",
+        "de": "Du siehst den Sperrbildschirm. Tipp auf „Brauchst du es noch? Warte 15 Minuten“.",
+        "fr": "Tu vois l’écran de blocage. Touche « Tu en as encore besoin ? Attends 15 minutes »."
        }
       },
       {
        "title": {
         "en": "Start waiting",
-        "nl": "Start met wachten"
+        "nl": "Start met wachten",
+        "de": "Warten starten",
+        "fr": "Commencer l’attente"
        },
        "text": {
         "en": "You can put the screen away and do something else. A notification comes when it’s time.",
-        "nl": "Je kunt het scherm wegleggen en iets anders doen. Je krijgt een melding als het zover is."
+        "nl": "Je kunt het scherm wegleggen en iets anders doen. Je krijgt een melding als het zover is.",
+        "de": "Du kannst den Bildschirm weglegen und etwas anderes machen. Wenn es so weit ist, kommt eine Benachrichtigung.",
+        "fr": "Tu peux poser l’écran et faire autre chose. Une notification arrive quand c’est l’heure."
        }
       },
       {
        "title": {
         "en": "Then it opens for 10 minutes",
-        "nl": "Daarna opent het voor 10 minuten"
+        "nl": "Daarna opent het voor 10 minuten",
+        "de": "Dann geht sie für 10 Minuten auf",
+        "fr": "Puis elle s’ouvre pour 10 minutes"
        },
        "text": {
         "en": "After that the block returns.",
-        "nl": "Daarna komt de blokkade terug."
+        "nl": "Daarna komt de blokkade terug.",
+        "de": "Danach ist die Sperre wieder da.",
+        "fr": "Ensuite, le blocage revient."
        }
       },
       {
        "title": {
         "en": "Each time today the wait gets longer",
-        "nl": "Elke keer vandaag wordt het wachten langer"
+        "nl": "Elke keer vandaag wordt het wachten langer",
+        "de": "Jedes Mal heute wird die Wartezeit länger",
+        "fr": "À chaque fois aujourd’hui, l’attente s’allonge"
        },
        "text": {
         "en": "15, then 30, then 60 minutes. Tomorrow it starts at 15 again.",
-        "nl": "15, dan 30, dan 60 minuten. Morgen begint het weer bij 15."
+        "nl": "15, dan 30, dan 60 minuten. Morgen begint het weer bij 15.",
+        "de": "15, dann 30, dann 60 Minuten. Morgen fängt sie wieder bei 15 an.",
+        "fr": "15, puis 30, puis 60 minutes. Demain, elle repart à 15."
        }
       }
      ],
      "tips": [
       {
        "en": "A real emergency, like a ticket or a code? “Emergency open” opens the app right away for 10 minutes, 3 times a week. Hold the button to use it.",
-       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, 3 keer per week. Houd de knop ingedrukt om hem te gebruiken."
+       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, 3 keer per week. Houd de knop ingedrukt om hem te gebruiken.",
+       "de": "Ein echter Notfall, etwa ein Ticket oder ein Code? „Notfall-Öffnen“ öffnet die App sofort für 10 Minuten, 3-mal pro Woche. Halte den Knopf gedrückt, um es zu nutzen.",
+       "fr": "Une vraie urgence, comme un billet ou un code ? « Ouverture d’urgence » ouvre l’app tout de suite pour 10 minutes, 3 fois par semaine. Maintiens le bouton pour l’utiliser."
       },
       {
        "en": "Don’t need it after all? Tap “Keep it closed”.",
-       "nl": "Toch niet nodig? Tik op “Laat maar dicht”."
+       "nl": "Toch niet nodig? Tik op “Laat maar dicht”.",
+       "de": "Brauchst du es doch nicht? Tipp auf „Geschlossen lassen“.",
+       "fr": "Finalement pas besoin ? Touche « La laisser fermée »."
       }
      ],
      "try": {
       "label": {
        "en": "See the block screen",
-       "nl": "Bekijk het blokkadescherm"
+       "nl": "Bekijk het blokkadescherm",
+       "de": "Den Sperrbildschirm ansehen",
+       "fr": "Voir l’écran de blocage"
       },
       "route": "/pause/hard-block?demo=closed"
      }
@@ -847,75 +1151,103 @@
    "icon": "wave",
    "title": {
     "en": "Doomscroll limit",
-    "nl": "Doomscroll limit"
+    "nl": "Doomscroll limit",
+    "de": "Doomscroll-Limit",
+    "fr": "Limite de doomscroll"
    },
    "sub": {
     "en": "When you’re stuck in the scroll",
-    "nl": "Als je blijft hangen in het scrollen"
+    "nl": "Als je blijft hangen in het scrollen",
+    "de": "Wenn du im Scrollen festhängst",
+    "fr": "Quand tu es coincé·e dans le scroll"
    },
    "articles": [
     {
      "id": "how",
      "title": {
       "en": "How the doomscroll limit works",
-      "nl": "Zo werkt de doomscroll limit"
+      "nl": "Zo werkt de doomscroll limit",
+      "de": "So funktioniert das Doomscroll-Limit",
+      "fr": "Comment marche la limite de doomscroll"
      },
      "intro": {
       "en": "A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.",
-      "nl": "Een pauze midden in een lange scrollsessie. Het blokkeert nooit: “Nog 5 minuten” is er altijd."
+      "nl": "Een pauze midden in een lange scrollsessie. Het blokkeert nooit: “Nog 5 minuten” is er altijd.",
+      "de": "Eine Pause mitten in langem Scrollen. Sie sperrt nie: „5 Minuten mehr“ ist immer da.",
+      "fr": "Une pause au milieu d’un long scroll. Elle ne bloque jamais : « 5 minutes de plus » est toujours là."
      },
      "steps": [
       {
        "title": {
         "en": "Scroll without a break",
-        "nl": "Scroll zonder pauze"
+        "nl": "Scroll zonder pauze",
+        "de": "Scrollen ohne Pause",
+        "fr": "Scroller sans pause"
        },
        "text": {
         "en": "During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there.",
-        "nl": "Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze."
+        "nl": "Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze.",
+        "de": "Tagsüber geht nach 15 Minuten Scrollen in einer deiner Apps genau dort eine Pause auf.",
+        "fr": "En journée, après 15 minutes de scroll dans une de tes apps, une pause s’ouvre juste là."
        }
       },
       {
        "title": {
         "en": "Late in the evening it comes sooner",
-        "nl": "Laat op de avond komt hij eerder"
+        "nl": "Laat op de avond komt hij eerder",
+        "de": "Spät am Abend kommt sie früher",
+        "fr": "Tard le soir, elle arrive plus tôt"
        },
        "text": {
         "en": "From 23:00, after 8 minutes. It also shows when your alarm goes off.",
-        "nl": "Vanaf 23:00 al na 8 minuten. Je ziet dan ook hoe laat je wekker gaat."
+        "nl": "Vanaf 23:00 al na 8 minuten. Je ziet dan ook hoe laat je wekker gaat.",
+        "de": "Ab 23:00 nach 8 Minuten. Sie zeigt dann auch, wann dein Wecker klingelt.",
+        "fr": "À partir de 23:00, après 8 minutes. Elle affiche aussi l’heure de ton réveil."
        }
       },
       {
        "title": {
         "en": "Answer one question",
-        "nl": "Beantwoord één vraag"
+        "nl": "Beantwoord één vraag",
+        "de": "Beantworte eine Frage",
+        "fr": "Répondre à une question"
        },
        "text": {
         "en": "Do you feel better than when you started? Better, the same, or worse.",
-        "nl": "Voel je je beter dan toen je begon? Beter, hetzelfde of slechter."
+        "nl": "Voel je je beter dan toen je begon? Beter, hetzelfde of slechter.",
+        "de": "Fühlst du dich besser als am Anfang? Besser, gleich oder schlechter.",
+        "fr": "Tu te sens mieux qu’au début ? Mieux, pareil, ou moins bien."
        }
       },
       {
        "title": {
         "en": "Stop, or 5 more minutes",
-        "nl": "Stop, of nog 5 minuten"
+        "nl": "Stop, of nog 5 minuten",
+        "de": "Aufhören oder 5 Minuten mehr",
+        "fr": "Arrêter, ou 5 minutes de plus"
        },
        "text": {
         "en": "Keep going and the next pause is longer: 8, then 16, then 24 seconds.",
-        "nl": "Ga je door, dan is de volgende pauze langer: 8, dan 16, dan 24 seconden."
+        "nl": "Ga je door, dan is de volgende pauze langer: 8, dan 16, dan 24 seconden.",
+        "de": "Machst du weiter, wird die nächste Pause länger: 8, dann 16, dann 24 Sekunden.",
+        "fr": "Si tu continues, la pause suivante est plus longue : 8, puis 16, puis 24 secondes."
        }
       }
      ],
      "tips": [
       {
        "en": "Watching a video or listening to a podcast does not count. Only scrolling does.",
-       "nl": "Een video kijken of naar een podcast luisteren telt niet. Alleen scrollen telt."
+       "nl": "Een video kijken of naar een podcast luisteren telt niet. Alleen scrollen telt.",
+       "de": "Ein Video schauen oder einen Podcast hören zählt nicht. Nur Scrollen.",
+       "fr": "Regarder une vidéo ou écouter un podcast ne compte pas. Seul le scroll compte."
       }
      ],
      "try": {
       "label": {
        "en": "See the doomscroll pause",
-       "nl": "Bekijk de doomscrollpauze"
+       "nl": "Bekijk de doomscrollpauze",
+       "de": "Die Doomscroll-Pause ansehen",
+       "fr": "Voir la pause doomscroll"
       },
       "route": "/pause/doomscroll?demo=1"
      }
@@ -924,64 +1256,88 @@
      "id": "settings",
      "title": {
       "en": "Your limit, the scroll meter and dimming",
-      "nl": "Je limiet, de scrollmeter en dimmen"
+      "nl": "Je limiet, de scrollmeter en dimmen",
+      "de": "Dein Limit, der Scroll-Meter und das Dimmen",
+      "fr": "Ta limite, le compteur de scroll et l’assombrissement"
      },
      "intro": {
       "en": "Change when the pause comes, and see your pattern.",
-      "nl": "Pas aan wanneer de pauze komt, en zie je patroon."
+      "nl": "Pas aan wanneer de pauze komt, en zie je patroon.",
+      "de": "Ändere, wann die Pause kommt, und sieh dein Muster.",
+      "fr": "Change le moment où la pause arrive, et vois ton schéma."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Doomscroll limit",
-        "nl": "Open Instellingen → Doomscroll limit"
+        "nl": "Open Instellingen → Doomscroll limit",
+        "de": "Öffne Einstellungen → Doomscroll-Limit",
+        "fr": "Ouvre Réglages → Limite de doomscroll"
        },
        "text": {
         "en": "Switch it on or off at the top.",
-        "nl": "Zet het bovenaan aan of uit."
+        "nl": "Zet het bovenaan aan of uit.",
+        "de": "Oben schaltest du es ein oder aus.",
+        "fr": "Active-la ou désactive-la en haut."
        }
       },
       {
        "title": {
         "en": "Set your own limit",
-        "nl": "Stel je eigen limiet in"
+        "nl": "Stel je eigen limiet in",
+        "de": "Leg dein eigenes Limit fest",
+        "fr": "Fixe ta propre limite"
        },
        "text": {
         "en": "During the day: 10, 15, 20 or 30 minutes. Late in the evening: 5, 8, 10 or 15.",
-        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5, 8, 10 of 15."
+        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5, 8, 10 of 15.",
+        "de": "Tagsüber: 10, 15, 20 oder 30 Minuten. Spät am Abend: 5, 8, 10 oder 15.",
+        "fr": "En journée : 10, 15, 20 ou 30 minutes. Tard le soir : 5, 8, 10 ou 15."
        }
       },
       {
        "title": {
         "en": "Dim the screen",
-        "nl": "Scherm dimmen"
+        "nl": "Scherm dimmen",
+        "de": "Bildschirm dimmen",
+        "fr": "Assombrir l’écran"
        },
        "text": {
         "en": "After “5 more minutes” the screen slowly gets darker and warmer. It lifts the moment you leave the app.",
-        "nl": "Na “Nog 5 minuten” wordt het scherm langzaam donkerder en warmer. Het verdwijnt zodra je de app verlaat."
+        "nl": "Na “Nog 5 minuten” wordt het scherm langzaam donkerder en warmer. Het verdwijnt zodra je de app verlaat.",
+        "de": "Nach „5 Minuten mehr“ wird der Bildschirm langsam dunkler und wärmer. Das hört auf, sobald du die App verlässt.",
+        "fr": "Après « 5 minutes de plus », l’écran devient peu à peu plus sombre et plus chaud. Ça s’arrête dès que tu quittes l’app."
        }
       },
       {
        "title": {
         "en": "See your pattern",
-        "nl": "Zie je patroon"
+        "nl": "Zie je patroon",
+        "de": "Sieh dein Muster",
+        "fr": "Voir ton schéma"
        },
        "text": {
         "en": "Insights shows your longest scroll, when it happens most, and how you felt afterwards.",
-        "nl": "Inzichten laat je langste scrollsessie zien, wanneer het het vaakst gebeurt en hoe je je daarna voelde."
+        "nl": "Inzichten laat je langste scrollsessie zien, wanneer het het vaakst gebeurt en hoe je je daarna voelde.",
+        "de": "Unter Einblicke siehst du dein längstes Scrollen, wann es am häufigsten passiert und wie du dich danach gefühlt hast.",
+        "fr": "Bilan montre ton plus long scroll, quand ça arrive le plus, et comment tu te sentais après."
        }
       }
      ],
      "tips": [
       {
        "en": "The Doomscroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the 7-day challenge.",
-       "nl": "De Doomscroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Tijdens de 7-dagenchallenge staat hij aan."
+       "nl": "De Doomscroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Tijdens de 7-dagenchallenge staat hij aan.",
+       "de": "Das Doomscroll-Limit gehört zu Premium, mit deinem eigenen Limit, dem Scroll-Meter und dem Dimmen. Während der 7-Tage-Challenge ist es an.",
+       "fr": "La limite de doomscroll fait partie de Premium, avec ta propre limite, le compteur de scroll et l’assombrissement. Elle est activée pendant le défi de 7 jours."
       }
      ],
      "try": {
       "label": {
        "en": "Open Doomscroll limit",
-       "nl": "Open Doomscroll limit"
+       "nl": "Open Doomscroll limit",
+       "de": "Doomscroll-Limit öffnen",
+       "fr": "Ouvrir Limite de doomscroll"
       },
       "route": "/settings/doomscroll"
      }
@@ -993,70 +1349,96 @@
    "icon": "globe",
    "title": {
     "en": "Websites",
-    "nl": "Websites"
+    "nl": "Websites",
+    "de": "Websites",
+    "fr": "Sites web"
    },
    "sub": {
     "en": "Including gambling and adult sites",
-    "nl": "Ook gok- en pornosites"
+    "nl": "Ook gok- en pornosites",
+    "de": "Auch Glücksspiel- und Erwachsenen-Websites",
+    "fr": "Y compris les jeux d’argent et les sites pour adultes"
    },
    "articles": [
     {
      "id": "list",
      "title": {
       "en": "Block a website",
-      "nl": "Blokkeer een website"
+      "nl": "Blokkeer een website",
+      "de": "Eine Website sperren",
+      "fr": "Bloquer un site"
      },
      "intro": {
       "en": "Block the sites that pull you in, like reddit.com, in your browser.",
-      "nl": "Blokkeer de sites die je meetrekken, zoals reddit.com, in je browser."
+      "nl": "Blokkeer de sites die je meetrekken, zoals reddit.com, in je browser.",
+      "de": "Sperr die Websites, die dich reinziehen, wie reddit.com, in deinem Browser.",
+      "fr": "Bloque les sites qui t’aspirent, comme reddit.com, dans ton navigateur."
      },
      "steps": [
       {
        "title": {
         "en": "Open Blocks → Websites",
-        "nl": "Open Blokken → Websites"
+        "nl": "Open Blokken → Websites",
+        "de": "Öffne Sperren → Websites",
+        "fr": "Ouvre Blocages → Sites web"
        },
        "text": {
         "en": "Tap the Websites tab at the top of Blocks.",
-        "nl": "Tik bovenaan bij Blokken op Websites."
+        "nl": "Tik bovenaan bij Blokken op Websites.",
+        "de": "Tipp oben in Sperren auf den Tab „Websites“.",
+        "fr": "Touche l’onglet Sites web en haut de Blocages."
        }
       },
       {
        "title": {
         "en": "Type the address",
-        "nl": "Typ het adres"
+        "nl": "Typ het adres",
+        "de": "Gib die Adresse ein",
+        "fr": "Tape l’adresse"
        },
        "text": {
         "en": "For example reddit.com, and tap “Add website”.",
-        "nl": "Bijvoorbeeld reddit.com, en tik op “Website toevoegen”."
+        "nl": "Bijvoorbeeld reddit.com, en tik op “Website toevoegen”.",
+        "de": "Zum Beispiel reddit.com, und tipp auf „Website hinzufügen“.",
+        "fr": "Par exemple reddit.com, puis touche « Ajouter un site »."
        }
       },
       {
        "title": {
         "en": "It works in your browser",
-        "nl": "Het werkt in je browser"
+        "nl": "Het werkt in je browser",
+        "de": "Es funktioniert in deinem Browser",
+        "fr": "Ça marche dans ton navigateur"
        },
        "text": {
         "en": "In Chrome, Samsung Internet, Firefox, Brave and Edge. The site gets a block screen.",
-        "nl": "In Chrome, Samsung Internet, Firefox, Brave en Edge. De site krijgt een blokkadescherm."
+        "nl": "In Chrome, Samsung Internet, Firefox, Brave en Edge. De site krijgt een blokkadescherm.",
+        "de": "In Chrome, Samsung Internet, Firefox, Brave und Edge. Die Website bekommt einen Sperrbildschirm.",
+        "fr": "Dans Chrome, Samsung Internet, Firefox, Brave et Edge. Le site affiche un écran de blocage."
        }
       }
      ],
      "tips": [
       {
        "en": "ScreenLimit reads only the address, never the page, and only while something is on your list.",
-       "nl": "ScreenLimit leest alleen het adres, nooit de pagina, en alleen zolang er iets op je lijst staat."
+       "nl": "ScreenLimit leest alleen het adres, nooit de pagina, en alleen zolang er iets op je lijst staat.",
+       "de": "ScreenLimit liest nur die Adresse, nie die Seite, und nur, solange etwas auf deiner Liste steht.",
+       "fr": "ScreenLimit lit seulement l’adresse, jamais la page, et seulement tant que ta liste n’est pas vide."
       },
       {
        "en": "This needs “Notice which app you open”. Without it, website blocking does nothing yet.",
-       "nl": "Hiervoor is “Zien welke app je opent” nodig. Zonder dat doet websites blokkeren nog niets."
+       "nl": "Hiervoor is “Zien welke app je opent” nodig. Zonder dat doet websites blokkeren nog niets.",
+       "de": "Das braucht „Merken, welche App du öffnest“. Ohne das bewirkt das Sperren von Websites noch nichts.",
+       "fr": "Ça demande « Remarquer quelle app tu ouvres ». Sans ça, le blocage de sites ne fait encore rien."
       }
      ],
      "premium": true,
      "try": {
       "label": {
        "en": "Open Websites",
-       "nl": "Open Websites"
+       "nl": "Open Websites",
+       "de": "Websites öffnen",
+       "fr": "Ouvrir Sites web"
       },
       "route": "/blocks?tab=websites"
      }
@@ -1065,64 +1447,88 @@
      "id": "guard",
      "title": {
       "en": "Gambling and adult sites",
-      "nl": "Gok- en pornosites"
+      "nl": "Gok- en pornosites",
+      "de": "Glücksspiel- und Erwachsenen-Websites",
+      "fr": "Jeux d’argent et sites pour adultes"
      },
      "intro": {
       "en": "Two switches that block whole categories of sites, free for everyone. There is no “open anyway” here: you switched them off on purpose.",
-      "nl": "Twee schakelaars die hele categorieën sites blokkeren, gratis voor iedereen. Hier is geen “Toch openen”: je hebt ze met een reden uitgezet."
+      "nl": "Twee schakelaars die hele categorieën sites blokkeren, gratis voor iedereen. Hier is geen “Toch openen”: je hebt ze met een reden uitgezet.",
+      "de": "Zwei Schalter, die ganze Kategorien von Websites sperren, gratis für alle. Hier gibt es kein „Trotzdem öffnen“: Du hast sie mit Absicht ausgeschaltet.",
+      "fr": "Deux boutons qui bloquent des catégories entières de sites, gratuits pour tout le monde. Ici, pas de « Ouvrir quand même » : tu les as coupés exprès."
      },
      "steps": [
       {
        "title": {
         "en": "Open Blocks → Websites",
-        "nl": "Open Blokken → Websites"
+        "nl": "Open Blokken → Websites",
+        "de": "Öffne Sperren → Websites",
+        "fr": "Ouvre Blocages → Sites web"
        },
        "text": {
         "en": "At the top: “Blocking gambling and adult sites”.",
-        "nl": "Bovenaan: “Gok- en pornosites blokkeren”."
+        "nl": "Bovenaan: “Gok- en pornosites blokkeren”.",
+        "de": "Ganz oben: „Glücksspiel- und Erwachsenen-Websites sperren“.",
+        "fr": "Tout en haut : « Bloquer les jeux d’argent et les sites pour adultes »."
        }
       },
       {
        "title": {
         "en": "Switch on what you want",
-        "nl": "Zet aan wat je wilt"
+        "nl": "Zet aan wat je wilt",
+        "de": "Schalte ein, was du willst",
+        "fr": "Active ce que tu veux"
        },
        "text": {
         "en": "Gambling sites: casinos, sports betting, poker, lotteries. Adult sites: porn, cams and escort sites.",
-        "nl": "Goksites: casino’s, sportweddenschappen, poker, loterijen. Pornosites: porno, cams en escortsites."
+        "nl": "Goksites: casino’s, sportweddenschappen, poker, loterijen. Pornosites: porno, cams en escortsites.",
+        "de": "Glücksspiel-Websites: Casinos, Sportwetten, Poker, Lotterien. Erwachsenen-Websites: Porno-, Cam- und Escort-Websites.",
+        "fr": "Sites de jeux d’argent : casinos, paris sportifs, poker, loteries. Sites pour adultes : sites porno, de cam et d’escorte."
        }
       },
       {
        "title": {
         "en": "When you open one",
-        "nl": "Als je er een opent"
+        "nl": "Als je er een opent",
+        "de": "Wenn du eine öffnest",
+        "fr": "Quand tu en ouvres un"
        },
        "text": {
         "en": "You see “Not this site.” Tap “Leave this site” to go back.",
-        "nl": "Je ziet “Niet deze site.” Tik op “Verlaat deze site” om terug te gaan."
+        "nl": "Je ziet “Niet deze site.” Tik op “Verlaat deze site” om terug te gaan.",
+        "de": "Du siehst „Nicht diese Website.“ Tipp auf „Diese Website verlassen“, um zurückzugehen.",
+        "fr": "Tu vois « Pas ce site. » Touche « Quitter ce site » pour revenir."
        }
       },
       {
        "title": {
         "en": "Talk to someone",
-        "nl": "Praat met iemand"
+        "nl": "Praat met iemand",
+        "de": "Mit jemandem reden",
+        "fr": "Parler à quelqu’un"
        },
        "text": {
         "en": "Always on the block screen: free and anonymous help lines in the Netherlands and Belgium, by chat or phone.",
-        "nl": "Altijd op het blokkadescherm: gratis en anonieme hulplijnen in Nederland en België, via chat of telefoon."
+        "nl": "Altijd op het blokkadescherm: gratis en anonieme hulplijnen in Nederland en België, via chat of telefoon.",
+        "de": "Immer auf dem Sperrbildschirm: kostenlose und anonyme Hilfe-Hotlines in den Niederlanden und Belgien, per Chat oder Telefon.",
+        "fr": "Toujours sur l’écran de blocage : des lignes d’écoute gratuites et anonymes aux Pays-Bas et en Belgique, par chat ou téléphone."
        }
       }
      ],
      "tips": [
       {
        "en": "Not locked? Then you can switch them off again in Websites whenever you want. Want it firmer? See “Lock it in”.",
-       "nl": "Niet vastgezet? Dan kun je ze bij Websites altijd weer uitzetten. Wil je het steviger? Zie “Zet het vast”."
+       "nl": "Niet vastgezet? Dan kun je ze bij Websites altijd weer uitzetten. Wil je het steviger? Zie “Zet het vast”.",
+       "de": "Nicht festgeschlossen? Dann kannst du sie unter Websites jederzeit wieder ausschalten. Willst du es fester? Siehe „Festschließen“.",
+       "fr": "Pas verrouillé ? Alors tu peux les désactiver dans Sites web quand tu veux. Tu veux plus ferme ? Voir « Verrouiller »."
       }
      ],
      "try": {
       "label": {
        "en": "Open Websites",
-       "nl": "Open Websites"
+       "nl": "Open Websites",
+       "de": "Websites öffnen",
+       "fr": "Ouvrir Sites web"
       },
       "route": "/blocks?tab=websites"
      }
@@ -1131,54 +1537,74 @@
      "id": "lock",
      "title": {
       "en": "Lock it in",
-      "nl": "Zet het vast"
+      "nl": "Zet het vast",
+      "de": "Festschließen",
+      "fr": "Verrouiller"
      },
      "intro": {
       "en": "On a strong day you decide for the weak moments: while locked, the switches can’t go off.",
-      "nl": "Op een sterke dag beslis je voor de zwakke momenten: zolang het vastzit, kunnen de schakelaars niet uit."
+      "nl": "Op een sterke dag beslis je voor de zwakke momenten: zolang het vastzit, kunnen de schakelaars niet uit.",
+      "de": "An einem starken Tag entscheidest du für die schwachen Momente: Solange festgeschlossen ist, lassen sich die Schalter nicht ausschalten.",
+      "fr": "Un jour où tu es fort·e, tu décides pour les moments de faiblesse : tant que c’est verrouillé, les boutons ne peuvent pas être désactivés."
      },
      "steps": [
       {
        "title": {
         "en": "Switch a category on first",
-        "nl": "Zet eerst een categorie aan"
+        "nl": "Zet eerst een categorie aan",
+        "de": "Schalte zuerst eine Kategorie ein",
+        "fr": "Active d’abord une catégorie"
        },
        "text": {
         "en": "Then “Lock it in” appears below the switches.",
-        "nl": "Dan verschijnt “Zet het vast” onder de schakelaars."
+        "nl": "Dan verschijnt “Zet het vast” onder de schakelaars.",
+        "de": "Dann erscheint „Festschließen“ unter den Schaltern.",
+        "fr": "Ensuite, « Verrouiller » apparaît sous les boutons."
        }
       },
       {
        "title": {
         "en": "Choose how long",
-        "nl": "Kies hoe lang"
+        "nl": "Kies hoe lang",
+        "de": "Wähl, wie lange",
+        "fr": "Choisis la durée"
        },
        "text": {
         "en": "7, 30 or 90 days, or for good. Confirm with “Lock it”.",
-        "nl": "7, 30 of 90 dagen, of voorgoed. Bevestig met “Zet vast”."
+        "nl": "7, 30 of 90 dagen, of voorgoed. Bevestig met “Zet vast”.",
+        "de": "7, 30 oder 90 Tage oder für immer. Bestätige mit „Sperren“.",
+        "fr": "7, 30 ou 90 jours, ou pour de bon. Confirme avec « Verrouiller »."
        }
       },
       {
        "title": {
         "en": "Ways out",
-        "nl": "Uitwegen"
+        "nl": "Uitwegen",
+        "de": "Wege raus",
+        "fr": "Pour en sortir"
        },
        "text": {
         "en": "A friend’s key ends the lock early. Or ask to switch off: that takes 24 hours, and you can change your mind until then.",
-        "nl": "De sleutel van een vriend haalt het slot er eerder af. Of vraag om uitzetten: dat duurt 24 uur, en tot die tijd kun je je bedenken."
+        "nl": "De sleutel van een vriend haalt het slot er eerder af. Of vraag om uitzetten: dat duurt 24 uur, en tot die tijd kun je je bedenken.",
+        "de": "Der Schlüssel eines Freundes beendet die Sperre früher. Oder du beantragst das Ausschalten: Das dauert 24 Stunden, und bis dahin kannst du es dir noch anders überlegen.",
+        "fr": "La clé d’un·e ami·e met fin au verrouillage plus tôt. Ou demande la désactivation : ça prend 24 heures, et tu peux changer d’avis d’ici là."
        }
       }
      ],
      "tips": [
       {
        "en": "Once the time is up, the lock ends by itself. The switches stay on until you switch them off.",
-       "nl": "Is de tijd om, dan gaat het slot er vanzelf af. De schakelaars blijven aan tot je ze zelf uitzet."
+       "nl": "Is de tijd om, dan gaat het slot er vanzelf af. De schakelaars blijven aan tot je ze zelf uitzet.",
+       "de": "Ist die Zeit um, endet die Sperre von selbst. Die Schalter bleiben an, bis du sie ausschaltest.",
+       "fr": "Une fois le temps écoulé, le verrouillage s’arrête tout seul. Les boutons restent activés jusqu’à ce que tu les désactives."
       }
      ],
      "try": {
       "label": {
        "en": "Open Websites",
-       "nl": "Open Websites"
+       "nl": "Open Websites",
+       "de": "Websites öffnen",
+       "fr": "Ouvrir Sites web"
       },
       "route": "/blocks?tab=websites"
      }
@@ -1187,72 +1613,100 @@
      "id": "key",
      "title": {
       "en": "A friend holds your key",
-      "nl": "Een vriend bewaart je sleutel"
+      "nl": "Een vriend bewaart je sleutel",
+      "de": "Ein Freund bewahrt deinen Schlüssel auf",
+      "fr": "Un·e ami·e garde ta clé"
      },
      "intro": {
       "en": "Someone you trust holds a 6-digit key that ends your lock. You never see it, so you can’t use it in a weak moment.",
-      "nl": "Iemand die je vertrouwt bewaart een sleutel van 6 cijfers die je slot eraf haalt. Jij ziet hem nooit, dus je kunt hem niet in een zwak moment gebruiken."
+      "nl": "Iemand die je vertrouwt bewaart een sleutel van 6 cijfers die je slot eraf haalt. Jij ziet hem nooit, dus je kunt hem niet in een zwak moment gebruiken.",
+      "de": "Jemand, dem du vertraust, bewahrt einen 6-stelligen Schlüssel auf, der deine Sperre beendet. Du siehst ihn nie, also kannst du ihn nicht in einem schwachen Moment nutzen.",
+      "fr": "Quelqu’un de confiance garde une clé à 6 chiffres qui met fin à ton verrouillage. Tu ne la vois jamais, donc tu ne peux pas l’utiliser dans un moment de faiblesse."
      },
      "steps": [
       {
        "title": {
         "en": "Tap “Ask a friend to hold your key”",
-        "nl": "Tik op “Vraag een vriend je sleutel te bewaren”"
+        "nl": "Tik op “Vraag een vriend je sleutel te bewaren”",
+        "de": "Tipp auf „Bitte einen Freund, deinen Schlüssel aufzubewahren“",
+        "fr": "Touche « Demande à un·e ami·e de garder ta clé »"
        },
        "text": {
         "en": "You find it in Blocks → Websites. Type their name and tap “Send the link”.",
-        "nl": "Je vindt het bij Blokken → Websites. Typ hun naam en tik op “Stuur de link”."
+        "nl": "Je vindt het bij Blokken → Websites. Typ hun naam en tik op “Stuur de link”.",
+        "de": "Du findest es unter Sperren → Websites. Gib den Namen ein und tipp auf „Link schicken“.",
+        "fr": "C’est dans Blocages → Sites web. Tape son prénom et touche « Envoyer le lien »."
        }
       },
       {
        "title": {
         "en": "They open the link",
-        "nl": "Zij openen de link"
+        "nl": "Zij openen de link",
+        "de": "Die andere Person öffnet den Link",
+        "fr": "La personne ouvre le lien"
        },
        "text": {
         "en": "Their phone makes your key and shows it only to them, with a lock code to send back to you.",
-        "nl": "Hun telefoon maakt je sleutel en laat hem alleen aan hen zien, met een slotcode om naar jou terug te sturen."
+        "nl": "Hun telefoon maakt je sleutel en laat hem alleen aan hen zien, met een slotcode om naar jou terug te sturen.",
+        "de": "Ihr Handy erstellt deinen Schlüssel und zeigt ihn nur ihr, mit einem Sperrcode, den sie dir zurückschickt.",
+        "fr": "Son téléphone crée ta clé et ne la montre qu’à elle, avec un code de verrouillage à te renvoyer."
        }
       },
       {
        "title": {
         "en": "Type in their lock code",
-        "nl": "Typ hun slotcode in"
+        "nl": "Typ hun slotcode in",
+        "de": "Gib ihren Sperrcode ein",
+        "fr": "Tape son code de verrouillage"
        },
        "text": {
         "en": "Eight letters and numbers, like 7K2M-9QXD. Tap “Save the key”. Now they hold your key.",
-        "nl": "Acht letters en cijfers, zoals 7K2M-9QXD. Tik op “Bewaar de sleutel”. Nu bewaren zij je sleutel."
+        "nl": "Acht letters en cijfers, zoals 7K2M-9QXD. Tik op “Bewaar de sleutel”. Nu bewaren zij je sleutel.",
+        "de": "Acht Buchstaben und Zahlen, wie 7K2M-9QXD. Tipp auf „Schlüssel speichern“. Jetzt hat sie deinen Schlüssel.",
+        "fr": "Huit lettres et chiffres, comme 7K2M-9QXD. Touche « Enregistrer la clé ». Elle garde maintenant ta clé."
        }
       },
       {
        "title": {
         "en": "Really need it?",
-        "nl": "Echt nodig?"
+        "nl": "Echt nodig?",
+        "de": "Brauchst du es wirklich?",
+        "fr": "Tu en as vraiment besoin ?"
        },
        "text": {
         "en": "On the block screen, tap “Ask … for the key”, with your friend’s name. Message them, type the 6 digits, and the lock ends.",
-        "nl": "Tik op het blokkadescherm op “Vraag … om de sleutel”, met de naam van je vriend. Stuur een bericht, typ de 6 cijfers, en het slot is eraf."
+        "nl": "Tik op het blokkadescherm op “Vraag … om de sleutel”, met de naam van je vriend. Stuur een bericht, typ de 6 cijfers, en het slot is eraf.",
+        "de": "Tipp auf dem Sperrbildschirm auf „Bitte … um den Schlüssel“, mit dem Namen deines Freundes. Schreib ihm, gib die 6 Ziffern ein, und die Sperre endet.",
+        "fr": "Sur l’écran de blocage, touche « Demander la clé à … », avec le prénom de ton ami·e. Écris-lui, tape les 6 chiffres, et le verrouillage s’arrête."
        }
       }
      ],
      "tips": [
       {
        "en": "Send the link only to your friend: whoever opens it first gets the key.",
-       "nl": "Stuur de link alleen naar je vriend: wie hem als eerste opent, krijgt de sleutel."
+       "nl": "Stuur de link alleen naar je vriend: wie hem als eerste opent, krijgt de sleutel.",
+       "de": "Schick den Link nur an deinen Freund: Wer ihn zuerst öffnet, bekommt den Schlüssel.",
+       "fr": "N’envoie le lien qu’à ton ami·e : la première personne qui l’ouvre reçoit la clé."
       },
       {
        "en": "5 wrong keys in a row means a 15-minute wait.",
-       "nl": "5 keer een verkeerde sleutel betekent 15 minuten wachten."
+       "nl": "5 keer een verkeerde sleutel betekent 15 minuten wachten.",
+       "de": "5 falsche Schlüssel hintereinander bedeuten 15 Minuten Wartezeit.",
+       "fr": "5 mauvaises clés d’affilée, c’est 15 minutes d’attente."
       },
       {
        "en": "No account and nothing stored on a server: the key is made on their phone.",
-       "nl": "Geen account en niets op een server: de sleutel wordt op hun telefoon gemaakt."
+       "nl": "Geen account en niets op een server: de sleutel wordt op hun telefoon gemaakt.",
+       "de": "Kein Konto und nichts auf einem Server: Der Schlüssel entsteht auf dem Handy der anderen Person.",
+       "fr": "Pas de compte et rien sur un serveur : la clé est créée sur son téléphone."
       }
      ],
      "try": {
       "label": {
        "en": "Choose who holds your key",
-       "nl": "Kies wie je sleutel bewaart"
+       "nl": "Kies wie je sleutel bewaart",
+       "de": "Wähl, wer deinen Schlüssel aufbewahrt",
+       "fr": "Choisir qui garde ta clé"
       },
       "route": "/settings/site-key"
      }
@@ -1264,79 +1718,109 @@
    "icon": "bars",
    "title": {
     "en": "Insights and your week",
-    "nl": "Inzichten en je week"
+    "nl": "Inzichten en je week",
+    "de": "Einblicke und deine Woche",
+    "fr": "Bilan et ta semaine"
    },
    "sub": {
     "en": "Your numbers, your story",
-    "nl": "Je cijfers, je verhaal"
+    "nl": "Je cijfers, je verhaal",
+    "de": "Deine Zahlen, deine Geschichte",
+    "fr": "Tes chiffres, ton histoire"
    },
    "articles": [
     {
      "id": "today",
      "title": {
       "en": "The Today screen",
-      "nl": "Het scherm Vandaag"
+      "nl": "Het scherm Vandaag",
+      "de": "Der Bildschirm „Heute“",
+      "fr": "L’écran Aujourd’hui"
      },
      "intro": {
       "en": "Today is your starting point: how your day is going, and your tools in one place.",
-      "nl": "Vandaag is je startpunt: hoe je dag gaat, en je hulpmiddelen op één plek."
+      "nl": "Vandaag is je startpunt: hoe je dag gaat, en je hulpmiddelen op één plek.",
+      "de": "„Heute“ ist dein Startpunkt: wie dein Tag läuft, und deine Werkzeuge an einem Ort.",
+      "fr": "Aujourd’hui, c’est ton point de départ : comment se passe ta journée, et tes outils au même endroit."
      },
      "steps": [
       {
        "title": {
         "en": "Your day at the top",
-        "nl": "Je dag bovenaan"
+        "nl": "Je dag bovenaan",
+        "de": "Dein Tag ganz oben",
+        "fr": "Ta journée en haut"
        },
        "text": {
         "en": "A greeting and how you’re doing against your goal. No usage access yet? A link lets you allow it.",
-        "nl": "Een begroeting en hoe je ervoor staat ten opzichte van je doel. Nog geen toegang tot gebruik? Een link laat je die geven."
+        "nl": "Een begroeting en hoe je ervoor staat ten opzichte van je doel. Nog geen toegang tot gebruik? Een link laat je die geven.",
+        "de": "Eine Begrüßung und wie du im Vergleich zu deinem Ziel stehst. Noch kein Nutzungszugriff? Ein Link lässt dich ihn erlauben.",
+        "fr": "Un bonjour et où tu en es par rapport à ton objectif. Pas encore d’accès à l’utilisation ? Un lien te permet de l’autoriser."
        }
       },
       {
        "title": {
         "en": "Focus",
-        "nl": "Focus"
+        "nl": "Focus",
+        "de": "Fokus",
+        "fr": "Focus"
        },
        "text": {
         "en": "Shield up for the time you pick. See “Shield up with Focus”.",
-        "nl": "Schild omhoog voor de tijd die je kiest. Zie “Schild omhoog met Focus”."
+        "nl": "Schild omhoog voor de tijd die je kiest. Zie “Schild omhoog met Focus”.",
+        "de": "Schild hoch für die Zeit, die du wählst. Siehe „Schild hoch mit Fokus“.",
+        "fr": "Bouclier levé pour la durée que tu choisis. Voir « Bouclier levé avec Focus »."
        }
       },
       {
        "title": {
         "en": "Up next and All blocks",
-        "nl": "Hierna en Alle blokken"
+        "nl": "Hierna en Alle blokken",
+        "de": "Als Nächstes und Alle Sperren",
+        "fr": "À venir et Tous les blocages"
        },
        "text": {
         "en": "Which block comes next, and what is on or off right now.",
-        "nl": "Welk blok hierna komt, en wat er nu aan of uit staat."
+        "nl": "Welk blok hierna komt, en wat er nu aan of uit staat.",
+        "de": "Welche Sperre als Nächstes kommt und was gerade an oder aus ist.",
+        "fr": "Quel blocage arrive ensuite, et ce qui est activé ou non en ce moment."
        }
       },
       {
        "title": {
         "en": "Your tools",
-        "nl": "Je hulpmiddelen"
+        "nl": "Je hulpmiddelen",
+        "de": "Deine Werkzeuge",
+        "fr": "Tes outils"
        },
        "text": {
         "en": "Doomscroll limit, App timers, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, App-timers, Websites en Strikte modus, elk met een schakelaar of status."
+        "nl": "Doomscroll limit, App-timers, Websites en Strikte modus, elk met een schakelaar of status.",
+        "de": "Doomscroll-Limit, App-Timer, Websites und Strenger Modus, jeweils mit Schalter oder Status.",
+        "fr": "Limite de doomscroll, minuteurs d’app, sites web et mode strict, chacun avec un bouton ou un état."
        }
       }
      ],
      "tips": [
       {
        "en": "The label at the top says if you’re protected. Tap it to see what needs attention.",
-       "nl": "Het label bovenaan zegt of je beschermd bent. Tik erop om te zien wat aandacht nodig heeft."
+       "nl": "Het label bovenaan zegt of je beschermd bent. Tik erop om te zien wat aandacht nodig heeft.",
+       "de": "Das Label oben sagt, ob du geschützt bist. Tipp drauf, um zu sehen, was Aufmerksamkeit braucht.",
+       "fr": "L’étiquette en haut dit si tu es protégé·e. Touche-la pour voir ce qui demande ton attention."
       },
       {
        "en": "Pull down to refresh your numbers.",
-       "nl": "Trek omlaag om je cijfers te verversen."
+       "nl": "Trek omlaag om je cijfers te verversen.",
+       "de": "Zieh nach unten, um deine Zahlen zu aktualisieren.",
+       "fr": "Tire vers le bas pour actualiser tes chiffres."
       }
      ],
      "try": {
       "label": {
        "en": "Go to Today",
-       "nl": "Naar Vandaag"
+       "nl": "Naar Vandaag",
+       "de": "Zu Heute",
+       "fr": "Aller à Aujourd’hui"
       },
       "route": "/today"
      }
@@ -1345,68 +1829,94 @@
      "id": "insights",
      "title": {
       "en": "Insights: your week",
-      "nl": "Inzichten: je week"
+      "nl": "Inzichten: je week",
+      "de": "Einblicke: deine Woche",
+      "fr": "Bilan : ta semaine"
      },
      "intro": {
       "en": "Real numbers from your phone, compared with your “before”: your daily average in the 7 days before you started.",
-      "nl": "Echte cijfers van je telefoon, vergeleken met je “voor”: je daggemiddelde in de 7 dagen voordat je begon."
+      "nl": "Echte cijfers van je telefoon, vergeleken met je “voor”: je daggemiddelde in de 7 dagen voordat je begon.",
+      "de": "Echte Zahlen von deinem Handy, verglichen mit deinem „Vorher“: deinem Tagesdurchschnitt in den 7 Tagen, bevor du angefangen hast.",
+      "fr": "De vrais chiffres de ton téléphone, comparés à ton « avant » : ta moyenne par jour sur les 7 jours avant ton début."
      },
      "steps": [
       {
        "title": {
         "en": "Time back this week",
-        "nl": "Tijd terug deze week"
+        "nl": "Tijd terug deze week",
+        "de": "Zeit zurück diese Woche",
+        "fr": "Temps regagné cette semaine"
        },
        "text": {
         "en": "How much time you won back in your chosen apps, and what that adds up to by age 80 at this pace.",
-        "nl": "Hoeveel tijd je terugwon in je gekozen apps, en wat dat in dit tempo oplevert tot je 80e."
+        "nl": "Hoeveel tijd je terugwon in je gekozen apps, en wat dat in dit tempo oplevert tot je 80e.",
+        "de": "Wie viel Zeit du in deinen gewählten Apps zurückgewonnen hast und was das in diesem Tempo bis 80 ausmacht.",
+        "fr": "Combien de temps tu as regagné dans tes apps choisies, et ce que ça représente d’ici tes 80 ans à ce rythme."
        }
       },
       {
        "title": {
         "en": "Day by day",
-        "nl": "Dag voor dag"
+        "nl": "Dag voor dag",
+        "de": "Tag für Tag",
+        "fr": "Jour après jour"
        },
        "text": {
         "en": "Each day against your “before”. Every day under it counts.",
-        "nl": "Elke dag tegenover je “voor”. Elke dag eronder telt."
+        "nl": "Elke dag tegenover je “voor”. Elke dag eronder telt.",
+        "de": "Jeder Tag im Vergleich zu deinem „Vorher“. Jeder Tag darunter zählt.",
+        "fr": "Chaque jour face à ton « avant ». Chaque jour en dessous compte."
        }
       },
       {
        "title": {
         "en": "Urges resisted",
-        "nl": "Impulsen weerstaan"
+        "nl": "Impulsen weerstaan",
+        "de": "Impulsen widerstanden",
+        "fr": "Envies surmontées"
        },
        "text": {
         "en": "Of the pauses you answered, how often you didn’t open the app.",
-        "nl": "Van de pauzes die je beantwoordde, hoe vaak je de app niet opende."
+        "nl": "Van de pauzes die je beantwoordde, hoe vaak je de app niet opende.",
+        "de": "Bei den Pausen, die du beantwortet hast: wie oft du die App nicht geöffnet hast.",
+        "fr": "Parmi les pauses auxquelles tu as répondu, combien de fois tu n’as pas ouvert l’app."
        }
       },
       {
        "title": {
         "en": "When the pull is strongest",
-        "nl": "Wanneer de drang het sterkst is"
+        "nl": "Wanneer de drang het sterkst is",
+        "de": "Wann der Sog am stärksten ist",
+        "fr": "Quand l’envie est la plus forte"
        },
        "text": {
         "en": "The hours you open your apps most, with one idea to try next week.",
-        "nl": "De uren waarop je je apps het vaakst opent, met één idee om volgende week te proberen."
+        "nl": "De uren waarop je je apps het vaakst opent, met één idee om volgende week te proberen.",
+        "de": "Die Stunden, in denen du deine Apps am meisten öffnest, mit einer Idee für nächste Woche.",
+        "fr": "Les heures où tu ouvres le plus tes apps, avec une idée à essayer la semaine prochaine."
        }
       }
      ],
      "tips": [
       {
        "en": "Your age is used for the “by 80” number. Change it in Settings → Your age.",
-       "nl": "Je leeftijd wordt gebruikt voor het getal “tot je 80e”. Pas hem aan bij Instellingen → Je leeftijd."
+       "nl": "Je leeftijd wordt gebruikt voor het getal “tot je 80e”. Pas hem aan bij Instellingen → Je leeftijd.",
+       "de": "Dein Alter wird für die Zahl „bis 80“ genutzt. Ändern kannst du es unter Einstellungen → Dein Alter.",
+       "fr": "Ton âge sert au chiffre « d’ici tes 80 ans ». Modifie-le dans Réglages → Ton âge."
       },
       {
        "en": "Nothing is estimated and nothing leaves your phone.",
-       "nl": "Niets is geschat en niets verlaat je telefoon."
+       "nl": "Niets is geschat en niets verlaat je telefoon.",
+       "de": "Nichts wird geschätzt, und nichts verlässt dein Handy.",
+       "fr": "Rien n’est estimé et rien ne quitte ton téléphone."
       }
      ],
      "try": {
       "label": {
        "en": "Open Insights",
-       "nl": "Open Inzichten"
+       "nl": "Open Inzichten",
+       "de": "Einblicke öffnen",
+       "fr": "Ouvrir Bilan"
       },
       "route": "/week"
      }
@@ -1415,55 +1925,75 @@
      "id": "story",
      "title": {
       "en": "Your week report, and sharing it",
-      "nl": "Je weekrapport, en het delen"
+      "nl": "Je weekrapport, en het delen",
+      "de": "Dein Wochenbericht und wie du ihn teilst",
+      "fr": "Ton bilan de la semaine, et le partager"
      },
      "intro": {
       "en": "Your whole week on one screen: what you won back, the trend, where the time went and when. Free, you see the top: your time won back and your top app. The rest, and sharing it, come with Premium.",
-      "nl": "Je hele week op één scherm: wat je terugwon, de trend, waar de tijd heen ging en wanneer. Gratis zie je de bovenkant: je teruggewonnen tijd en je topapp. De rest, en het delen, krijg je met Premium."
+      "nl": "Je hele week op één scherm: wat je terugwon, de trend, waar de tijd heen ging en wanneer. Gratis zie je de bovenkant: je teruggewonnen tijd en je topapp. De rest, en het delen, krijg je met Premium.",
+      "de": "Deine ganze Woche auf einem Bildschirm: was du zurückgewonnen hast, der Trend, wohin die Zeit ging und wann. Gratis siehst du den oberen Teil: deine zurückgewonnene Zeit und deine Top-App. Den Rest und das Teilen gibt es mit Premium.",
+      "fr": "Toute ta semaine sur un seul écran : ce que tu as regagné, la tendance, où est passé ton temps et quand. En gratuit, tu vois le haut : ton temps regagné et ton app n° 1. Le reste, et le partage, viennent avec Premium."
      },
      "steps": [
       {
        "title": {
         "en": "Tap “Open your week report” in Insights",
-        "nl": "Tik op “Open je weekrapport” bij Inzichten"
+        "nl": "Tik op “Open je weekrapport” bij Inzichten",
+        "de": "Tipp unter Einblicke auf „Deinen Wochenbericht öffnen“",
+        "fr": "Touche « Ouvrir ton bilan de la semaine » dans Bilan"
        },
        "text": {
         "en": "The tiles show what your phone measured. A tile without enough data stays away instead of guessing.",
-        "nl": "De tegels laten zien wat je telefoon mat. Een tegel zonder genoeg gegevens blijft weg in plaats van te gokken."
+        "nl": "De tegels laten zien wat je telefoon mat. Een tegel zonder genoeg gegevens blijft weg in plaats van te gokken.",
+        "de": "Die Kacheln zeigen, was dein Handy gemessen hat. Eine Kachel ohne genug Daten bleibt weg, statt zu raten.",
+        "fr": "Les tuiles montrent ce que ton téléphone a mesuré. Une tuile sans assez de données n’apparaît pas, au lieu de deviner."
        }
       },
       {
        "title": {
         "en": "Tap “Share” at the top",
-        "nl": "Tik bovenaan op “Delen”"
+        "nl": "Tik bovenaan op “Delen”",
+        "de": "Tipp oben auf „Teilen“",
+        "fr": "Touche « Partager » en haut"
        },
        "text": {
         "en": "ScreenLimit makes one image in the size of a story, with your week in numbers.",
-        "nl": "ScreenLimit maakt één afbeelding in het formaat van een story, met je week in cijfers."
+        "nl": "ScreenLimit maakt één afbeelding in het formaat van een story, met je week in cijfers.",
+        "de": "ScreenLimit macht ein Bild im Story-Format, mit deiner Woche in Zahlen.",
+        "fr": "ScreenLimit crée une image au format story, avec ta semaine en chiffres."
        }
       },
       {
        "title": {
         "en": "Pick where to share",
-        "nl": "Kies waar je deelt"
+        "nl": "Kies waar je deelt",
+        "de": "Wähl, wo du teilst",
+        "fr": "Choisis où partager"
        },
        "text": {
         "en": "Your share menu opens, for example for your Instagram story or a chat.",
-        "nl": "Je deelmenu opent, bijvoorbeeld voor je Instagram-story of een chat."
+        "nl": "Je deelmenu opent, bijvoorbeeld voor je Instagram-story of een chat.",
+        "de": "Dein Teilen-Menü geht auf, zum Beispiel für deine Instagram-Story oder einen Chat.",
+        "fr": "Ton menu de partage s’ouvre, par exemple pour ta story Instagram ou une conversation."
        }
       }
      ],
      "tips": [
       {
        "en": "Only totals are shared, never which apps.",
-       "nl": "Alleen totalen worden gedeeld, nooit welke apps."
+       "nl": "Alleen totalen worden gedeeld, nooit welke apps.",
+       "de": "Geteilt werden nur Summen, nie welche Apps.",
+       "fr": "Seuls les totaux sont partagés, jamais les apps."
       }
      ],
      "premium": true,
      "try": {
       "label": {
        "en": "Open your week report",
-       "nl": "Open je weekrapport"
+       "nl": "Open je weekrapport",
+       "de": "Deinen Wochenbericht öffnen",
+       "fr": "Ouvrir ton bilan de la semaine"
       },
       "route": "/week-story"
      }
@@ -1472,45 +2002,61 @@
      "id": "report",
      "title": {
       "en": "Time back",
-      "nl": "Tijd terug"
+      "nl": "Tijd terug",
+      "de": "Zeit zurück",
+      "fr": "Temps regagné"
      },
      "intro": {
       "en": "All the time you won back, week by week.",
-      "nl": "Alle tijd die je terugwon, week voor week."
+      "nl": "Alle tijd die je terugwon, week voor week.",
+      "de": "All die Zeit, die du zurückgewonnen hast, Woche für Woche.",
+      "fr": "Tout le temps que tu as regagné, semaine après semaine."
      },
      "steps": [
       {
        "title": {
         "en": "Time back",
-        "nl": "Tijd terug"
+        "nl": "Tijd terug",
+        "de": "Zeit zurück",
+        "fr": "Temps regagné"
        },
        "text": {
         "en": "Insights → “See all your time back”: your week, your month and everything since the start.",
-        "nl": "Inzichten → “Bekijk al je teruggewonnen tijd”: je week, je maand en alles sinds het begin."
+        "nl": "Inzichten → “Bekijk al je teruggewonnen tijd”: je week, je maand en alles sinds het begin.",
+        "de": "Einblicke → „All deine zurückgewonnene Zeit ansehen“: deine Woche, dein Monat und alles seit dem Start.",
+        "fr": "Bilan → « Voir tout ton temps regagné » : ta semaine, ton mois et tout depuis le début."
        }
       },
       {
        "title": {
         "en": "A notification on Sunday",
-        "nl": "Een melding op zondag"
+        "nl": "Een melding op zondag",
+        "de": "Eine Benachrichtigung am Sonntag",
+        "fr": "Une notification le dimanche"
        },
        "text": {
         "en": "On Sunday evening ScreenLimit tells you your week report is ready.",
-        "nl": "Op zondagavond laat ScreenLimit weten dat je weekrapport klaarstaat."
+        "nl": "Op zondagavond laat ScreenLimit weten dat je weekrapport klaarstaat.",
+        "de": "Am Sonntagabend sagt dir ScreenLimit, dass dein Wochenbericht fertig ist.",
+        "fr": "Le dimanche soir, ScreenLimit te prévient que ton bilan de la semaine est prêt."
        }
       }
      ],
      "tips": [
       {
        "en": "Every fact in the app, with its source, is in Settings → Awareness library.",
-       "nl": "Elk feit in de app, met de bron, staat in Instellingen → Feitenbibliotheek."
+       "nl": "Elk feit in de app, met de bron, staat in Instellingen → Feitenbibliotheek.",
+       "de": "Jeden Fakt aus der App, mit Quelle, findest du unter Einstellungen → Wissensbibliothek.",
+       "fr": "Chaque fait de l’app, avec sa source, se trouve dans Réglages → Bibliothèque de faits."
       }
      ],
      "premium": true,
      "try": {
       "label": {
        "en": "Open Insights",
-       "nl": "Open Inzichten"
+       "nl": "Open Inzichten",
+       "de": "Einblicke öffnen",
+       "fr": "Ouvrir Bilan"
       },
       "route": "/week"
      }
@@ -1522,79 +2068,109 @@
    "icon": "star",
    "title": {
     "en": "Premium and friends",
-    "nl": "Premium en vrienden"
+    "nl": "Premium en vrienden",
+    "de": "Premium und Freunde",
+    "fr": "Premium et ami·es"
    },
    "sub": {
     "en": "Free, Premium, the challenge, invites",
-    "nl": "Gratis, Premium, de challenge, uitnodigen"
+    "nl": "Gratis, Premium, de challenge, uitnodigen",
+    "de": "Gratis, Premium, die Challenge, Einladungen",
+    "fr": "Gratuit, Premium, le défi, les invitations"
    },
    "articles": [
     {
      "id": "plans",
      "title": {
       "en": "Free and Premium",
-      "nl": "Gratis en Premium"
+      "nl": "Gratis en Premium",
+      "de": "Gratis und Premium",
+      "fr": "Gratuit et Premium"
      },
      "intro": {
       "en": "The free version is good on its own. Premium adds more apps, more blocks and the firmer tools.",
-      "nl": "De gratis versie is op zichzelf al goed. Premium voegt meer apps, meer blokken en de stevigere hulpmiddelen toe."
+      "nl": "De gratis versie is op zichzelf al goed. Premium voegt meer apps, meer blokken en de stevigere hulpmiddelen toe.",
+      "de": "Die Gratisversion ist für sich schon gut. Premium gibt mehr Apps, mehr Sperren und die festeren Werkzeuge dazu.",
+      "fr": "La version gratuite est déjà bien toute seule. Premium ajoute plus d’apps, plus de blocages et les outils les plus fermes."
      },
      "steps": [
       {
        "title": {
         "en": "Free, for good",
-        "nl": "Gratis, voor altijd"
+        "nl": "Gratis, voor altijd",
+        "de": "Gratis, für immer",
+        "fr": "Gratuit, pour toujours"
        },
        "text": {
         "en": "Pauses, app timers, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
-        "nl": "Pauzes, app-timers, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren."
+        "nl": "Pauzes, app-timers, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren.",
+        "de": "Pausen, App-Timer, 3 Apps, 1 Sperre, Fokus bis 30 Minuten, die Doomscroll-Pause und das Sperren von Glücksspiel- und Erwachsenen-Websites.",
+        "fr": "Pauses, minuteurs d’app, 3 apps, 1 blocage, Focus jusqu’à 30 minutes, la pause doomscroll, et le blocage des jeux d’argent et des sites pour adultes."
        }
       },
       {
        "title": {
         "en": "Premium",
-        "nl": "Premium"
+        "nl": "Premium",
+        "de": "Premium",
+        "fr": "Premium"
        },
        "text": {
         "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your full week report and sharing it.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je hele weekrapport en het delen ervan."
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je hele weekrapport en het delen ervan.",
+        "de": "Jede App und so viele Sperren, wie du brauchst, Strenger Modus, das Doomscroll-Limit, Websites sperren, Fokus bis 4 Stunden, dein kompletter Wochenbericht und das Teilen.",
+        "fr": "Toutes les apps et autant de blocages que tu veux, le mode strict, la limite de doomscroll, le blocage de sites, Focus jusqu’à 4 heures, ton bilan de la semaine complet et son partage."
        }
       },
       {
        "title": {
         "en": "Choose a plan",
-        "nl": "Kies een abonnement"
+        "nl": "Kies een abonnement",
+        "de": "Wähl ein Abo",
+        "fr": "Choisir une formule"
        },
        "text": {
         "en": "Settings → Premium: monthly, yearly, or once for life. Students see a student price.",
-        "nl": "Instellingen → Premium: maandelijks, jaarlijks, of één keer voor altijd. Studenten zien een studentenprijs."
+        "nl": "Instellingen → Premium: maandelijks, jaarlijks, of één keer voor altijd. Studenten zien een studentenprijs.",
+        "de": "Einstellungen → Premium: monatlich, jährlich oder einmal für immer. Studierende sehen einen Studi-Preis.",
+        "fr": "Réglages → Premium : mensuel, annuel, ou une seule fois à vie. Les étudiant·es voient un prix étudiant."
        }
       },
       {
        "title": {
         "en": "New phone?",
-        "nl": "Nieuwe telefoon?"
+        "nl": "Nieuwe telefoon?",
+        "de": "Neues Handy?",
+        "fr": "Nouveau téléphone ?"
        },
        "text": {
         "en": "Tap “Restore purchases” with the same Google account.",
-        "nl": "Tik op “Aankopen herstellen” met hetzelfde Google-account."
+        "nl": "Tik op “Aankopen herstellen” met hetzelfde Google-account.",
+        "de": "Tipp mit demselben Google-Konto auf „Käufe wiederherstellen“.",
+        "fr": "Touche « Restaurer les achats » avec le même compte Google."
        }
       }
      ],
      "tips": [
       {
        "en": "Payments go through Google Play. Cancel any time in Google Play.",
-       "nl": "Betalen gaat via Google Play. Opzeggen kan altijd in Google Play."
+       "nl": "Betalen gaat via Google Play. Opzeggen kan altijd in Google Play.",
+       "de": "Bezahlt wird über Google Play. Kündigen kannst du jederzeit bei Google Play.",
+       "fr": "Le paiement passe par Google Play. Résilie à tout moment dans Google Play."
       },
       {
        "en": "When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and your settings stay.",
-       "nl": "Stopt Premium, dan zit je nergens aan vast: een strikt blok stopt, extra blokken rusten, en je instellingen blijven."
+       "nl": "Stopt Premium, dan zit je nergens aan vast: een strikt blok stopt, extra blokken rusten, en je instellingen blijven.",
+       "de": "Wenn Premium endet, hält dich nichts fest: Eine strenge Sperre endet, zusätzliche Sperren pausieren, und deine Einstellungen bleiben.",
+       "fr": "Quand Premium s’arrête, rien ne t’enferme : un blocage strict se termine, les blocages en plus se mettent en pause, et tes réglages restent."
       }
      ],
      "try": {
       "label": {
        "en": "See your plan",
-       "nl": "Bekijk je abonnement"
+       "nl": "Bekijk je abonnement",
+       "de": "Dein Abo ansehen",
+       "fr": "Voir ta formule"
       },
       "route": "/settings/subscription"
      }
@@ -1603,58 +2179,80 @@
      "id": "challenge",
      "title": {
       "en": "The 7-day challenge",
-      "nl": "De 7-dagenchallenge"
+      "nl": "De 7-dagenchallenge",
+      "de": "Die 7-Tage-Challenge",
+      "fr": "Le défi de 7 jours"
      },
      "intro": {
       "en": "Seven days with everything unlocked. At the end you see what you won back, and you decide.",
-      "nl": "Zeven dagen met alles ontgrendeld. Aan het eind zie je wat je terugwon, en jij beslist."
+      "nl": "Zeven dagen met alles ontgrendeld. Aan het eind zie je wat je terugwon, en jij beslist.",
+      "de": "Sieben Tage mit allem freigeschaltet. Am Ende siehst du, was du zurückgewonnen hast, und entscheidest selbst.",
+      "fr": "Sept jours avec tout débloqué. À la fin, tu vois ce que tu as regagné, et c’est toi qui décides."
      },
      "steps": [
       {
        "title": {
         "en": "Start it",
-        "nl": "Start hem"
+        "nl": "Start hem",
+        "de": "Starten",
+        "fr": "Le lancer"
        },
        "text": {
         "en": "From Premium or the paywall: “Start my 7-day challenge”.",
-        "nl": "Via Premium of het betaalscherm: “Start mijn 7-dagenchallenge”."
+        "nl": "Via Premium of het betaalscherm: “Start mijn 7-dagenchallenge”.",
+        "de": "Über Premium oder den Bezahlbildschirm: „Meine 7-Tage-Challenge starten“.",
+        "fr": "Depuis Premium ou l’écran de paiement : « Lancer mon défi de 7 jours »."
        }
       },
       {
        "title": {
         "en": "One feature a day",
-        "nl": "Elke dag één functie"
+        "nl": "Elke dag één functie",
+        "de": "Eine Funktion pro Tag",
+        "fr": "Une fonction par jour"
        },
        "text": {
         "en": "Everything is on from the start. Each day puts one feature forward with a short how-to.",
-        "nl": "Alles staat vanaf het begin aan. Elke dag zet één functie in de schijnwerpers, met een korte uitleg."
+        "nl": "Alles staat vanaf het begin aan. Elke dag zet één functie in de schijnwerpers, met een korte uitleg.",
+        "de": "Alles ist von Anfang an an. Jeden Tag stellen wir eine Funktion mit kurzer Anleitung vor.",
+        "fr": "Tout est activé dès le début. Chaque jour, on met une fonction en avant avec un petit mode d’emploi."
        }
       },
       {
        "title": {
         "en": "Day 7: your result",
-        "nl": "Dag 7: je resultaat"
+        "nl": "Dag 7: je resultaat",
+        "de": "Tag 7: dein Ergebnis",
+        "fr": "Jour 7 : ton résultat"
        },
        "text": {
         "en": "What you won back, against your week before ScreenLimit.",
-        "nl": "Wat je terugwon, vergeleken met je week voor ScreenLimit."
+        "nl": "Wat je terugwon, vergeleken met je week voor ScreenLimit.",
+        "de": "Was du zurückgewonnen hast, im Vergleich zu deiner Woche vor ScreenLimit.",
+        "fr": "Ce que tu as regagné, par rapport à ta semaine avant ScreenLimit."
        }
       }
      ],
      "tips": [
       {
        "en": "We remind you before it ends. Don’t want to continue? Cancel in Google Play before then and you pay nothing.",
-       "nl": "We herinneren je eraan voordat hij afloopt. Wil je niet verder? Zeg dan op tijd op in Google Play en je betaalt niets."
+       "nl": "We herinneren je eraan voordat hij afloopt. Wil je niet verder? Zeg dan op tijd op in Google Play en je betaalt niets.",
+       "de": "Wir erinnern dich, bevor sie endet. Willst du nicht weitermachen? Kündige vorher bei Google Play und du zahlst nichts.",
+       "fr": "On te prévient avant la fin. Tu ne veux pas continuer ? Résilie dans Google Play avant et tu ne paies rien."
       },
       {
        "en": "A day over your “before” is just a day, not a debt.",
-       "nl": "Een dag boven je “voor” is gewoon een dag, geen schuld."
+       "nl": "Een dag boven je “voor” is gewoon een dag, geen schuld.",
+       "de": "Ein Tag über deinem „Vorher“ ist einfach ein Tag, keine Schuld.",
+       "fr": "Un jour au-dessus de ton « avant », c’est juste un jour, pas une dette."
       }
      ],
      "try": {
       "label": {
        "en": "Open the challenge",
-       "nl": "Open de challenge"
+       "nl": "Open de challenge",
+       "de": "Die Challenge öffnen",
+       "fr": "Ouvrir le défi"
       },
       "route": "/challenge"
      }
@@ -1663,54 +2261,74 @@
      "id": "invite",
      "title": {
       "en": "Invite friends",
-      "nl": "Vrienden uitnodigen"
+      "nl": "Vrienden uitnodigen",
+      "de": "Freunde einladen",
+      "fr": "Inviter des ami·es"
      },
      "intro": {
       "en": "Invite friends and earn Premium. They don’t pay anything.",
-      "nl": "Nodig vrienden uit en verdien Premium. Zij betalen niets."
+      "nl": "Nodig vrienden uit en verdien Premium. Zij betalen niets.",
+      "de": "Lade Freunde ein und verdien dir Premium. Sie zahlen nichts.",
+      "fr": "Invite des ami·es et gagne Premium. Ils ne paient rien."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Invite friends",
-        "nl": "Open Instellingen → Vrienden uitnodigen"
+        "nl": "Open Instellingen → Vrienden uitnodigen",
+        "de": "Öffne Einstellungen → Freunde einladen",
+        "fr": "Ouvre Réglages → Inviter des ami·es"
        },
        "text": {
         "en": "Tap “Share my invite”, or copy your invite link.",
-        "nl": "Tik op “Deel mijn uitnodiging”, of kopieer je uitnodigingslink."
+        "nl": "Tik op “Deel mijn uitnodiging”, of kopieer je uitnodigingslink.",
+        "de": "Tipp auf „Meine Einladung teilen“ oder kopier deinen Einladungslink.",
+        "fr": "Touche « Partager mon invitation », ou copie ton lien d’invitation."
        }
       },
       {
        "title": {
         "en": "They install and set it up",
-        "nl": "Zij installeren en stellen het in"
+        "nl": "Zij installeren en stellen het in",
+        "de": "Sie installieren und richten es ein",
+        "fr": "Ils l’installent et le configurent"
        },
        "text": {
         "en": "After 3 days of using it, they count for you.",
-        "nl": "Na 3 dagen gebruik tellen ze voor je mee."
+        "nl": "Na 3 dagen gebruik tellen ze voor je mee.",
+        "de": "Nach 3 Tagen Nutzung zählen sie für dich.",
+        "fr": "Après 3 jours d’utilisation, ils comptent pour toi."
        }
       },
       {
        "title": {
         "en": "Collect the rewards",
-        "nl": "Verzamel de beloningen"
+        "nl": "Verzamel de beloningen",
+        "de": "Sammle die Belohnungen",
+        "fr": "Récupère les récompenses"
        },
        "text": {
         "en": "3 friends: a month of Premium. 5 friends: a year. 10 friends: for life.",
-        "nl": "3 vrienden: een maand Premium. 5 vrienden: een jaar. 10 vrienden: voor altijd."
+        "nl": "3 vrienden: een maand Premium. 5 vrienden: een jaar. 10 vrienden: voor altijd.",
+        "de": "3 Freunde: ein Monat Premium. 5 Freunde: ein Jahr. 10 Freunde: für immer.",
+        "fr": "3 ami·es : un mois de Premium. 5 ami·es : un an. 10 ami·es : à vie."
        }
       }
      ],
      "tips": [
       {
        "en": "We never see who your friends are, only that one joined. No screen time or apps are shared.",
-       "nl": "We zien nooit wie je vrienden zijn, alleen dat er een bij kwam. Er wordt geen schermtijd of app gedeeld."
+       "nl": "We zien nooit wie je vrienden zijn, alleen dat er een bij kwam. Er wordt geen schermtijd of app gedeeld.",
+       "de": "Wir sehen nie, wer deine Freunde sind, nur dass jemand dazugekommen ist. Keine Bildschirmzeit und keine Apps werden geteilt.",
+       "fr": "On ne voit jamais qui sont tes ami·es, seulement que quelqu’un a rejoint. Aucun temps d’écran ni aucune app n’est partagé."
       }
      ],
      "try": {
       "label": {
        "en": "Invite friends",
-       "nl": "Vrienden uitnodigen"
+       "nl": "Vrienden uitnodigen",
+       "de": "Freunde einladen",
+       "fr": "Inviter des ami·es"
       },
       "route": "/invite"
      }
@@ -1722,72 +2340,100 @@
    "icon": "eye",
    "title": {
     "en": "Privacy",
-    "nl": "Privacy"
+    "nl": "Privacy",
+    "de": "Datenschutz",
+    "fr": "Confidentialité"
    },
    "sub": {
     "en": "What stays on your phone",
-    "nl": "Wat op je telefoon blijft"
+    "nl": "Wat op je telefoon blijft",
+    "de": "Was auf deinem Handy bleibt",
+    "fr": "Ce qui reste sur ton téléphone"
    },
    "articles": [
     {
      "id": "data",
      "title": {
       "en": "Your data stays on your phone",
-      "nl": "Je gegevens blijven op je telefoon"
+      "nl": "Je gegevens blijven op je telefoon",
+      "de": "Deine Daten bleiben auf deinem Handy",
+      "fr": "Tes données restent sur ton téléphone"
      },
      "intro": {
       "en": "Which apps you open, for how long, and what you answered during a pause: all of it lives on your phone and nowhere else.",
-      "nl": "Welke apps je opent, hoe lang, en wat je antwoordde tijdens een pauze: het staat allemaal op je telefoon en nergens anders."
+      "nl": "Welke apps je opent, hoe lang, en wat je antwoordde tijdens een pauze: het staat allemaal op je telefoon en nergens anders.",
+      "de": "Welche Apps du öffnest, wie lange und was du in einer Pause geantwortet hast: Das alles liegt auf deinem Handy und nirgendwo sonst.",
+      "fr": "Les apps que tu ouvres, combien de temps, et ce que tu as répondu pendant une pause : tout ça vit sur ton téléphone et nulle part ailleurs."
      },
      "steps": [
       {
        "title": {
         "en": "No tracking",
-        "nl": "Geen tracking"
+        "nl": "Geen tracking",
+        "de": "Kein Tracking",
+        "fr": "Pas de pistage"
        },
        "text": {
         "en": "There is no analytics, no ads and no trackers in the app. We genuinely don’t know how you use it.",
-        "nl": "Er zit geen analytics, geen reclame en geen tracker in de app. We weten echt niet hoe je hem gebruikt."
+        "nl": "Er zit geen analytics, geen reclame en geen tracker in de app. We weten echt niet hoe je hem gebruikt.",
+        "de": "In der App gibt es keine Analyse-Tools, keine Werbung und keine Tracker. Wir wissen wirklich nicht, wie du sie nutzt.",
+        "fr": "Il n’y a ni outil d’analyse, ni pub, ni traceur dans l’app. On ne sait vraiment pas comment tu l’utilises."
        }
       },
       {
        "title": {
         "en": "The only network traffic",
-        "nl": "Het enige netwerkverkeer"
+        "nl": "Het enige netwerkverkeer",
+        "de": "Der einzige Netzwerkverkehr",
+        "fr": "Le seul trafic réseau"
        },
        "text": {
         "en": "Purchases through Google Play, counting invites with an anonymous number, and your email address only if you type it in yourself for tips.",
-        "nl": "Aankopen via Google Play, uitnodigingen tellen met een anoniem nummer, en je e-mailadres alleen als je het zelf intypt voor tips."
+        "nl": "Aankopen via Google Play, uitnodigingen tellen met een anoniem nummer, en je e-mailadres alleen als je het zelf intypt voor tips.",
+        "de": "Käufe über Google Play, das Zählen von Einladungen mit einer anonymen Nummer und deine E-Mail-Adresse, nur wenn du sie selbst für Tipps eingibst.",
+        "fr": "Les achats via Google Play, le comptage des invitations avec un numéro anonyme, et ton adresse e-mail seulement si tu la tapes toi-même pour recevoir des astuces."
        }
       },
       {
        "title": {
         "en": "See everything",
-        "nl": "Bekijk alles"
+        "nl": "Bekijk alles",
+        "de": "Alles ansehen",
+        "fr": "Tout voir"
        },
        "text": {
         "en": "Settings → Export my data shows what is stored.",
-        "nl": "Instellingen → Mijn gegevens exporteren laat zien wat er is opgeslagen."
+        "nl": "Instellingen → Mijn gegevens exporteren laat zien wat er is opgeslagen.",
+        "de": "Einstellungen → Meine Daten exportieren zeigt, was gespeichert ist.",
+        "fr": "Réglages → Exporter mes données montre ce qui est stocké."
        }
       },
       {
        "title": {
         "en": "Delete everything",
-        "nl": "Alles verwijderen"
+        "nl": "Alles verwijderen",
+        "de": "Alles löschen",
+        "fr": "Tout supprimer"
        },
        "text": {
         "en": "Settings → Delete everything removes every pause, total and setting. This can’t be undone.",
-        "nl": "Instellingen → Alles verwijderen wist elke pauze, elk totaal en elke instelling. Dit kan niet ongedaan worden."
+        "nl": "Instellingen → Alles verwijderen wist elke pauze, elk totaal en elke instelling. Dit kan niet ongedaan worden.",
+        "de": "Einstellungen → Alles löschen entfernt jede Pause, jede Summe und jede Einstellung. Das lässt sich nicht rückgängig machen.",
+        "fr": "Réglages → Tout supprimer efface chaque pause, chaque total et chaque réglage. Impossible de revenir en arrière."
        }
       },
       {
        "title": {
         "en": "An account only if you want one",
-        "nl": "Alleen een account als je dat wilt"
+        "nl": "Alleen een account als je dat wilt",
+        "de": "Ein Konto nur, wenn du eins willst",
+        "fr": "Un compte seulement si tu en veux un"
        },
        "text": {
         "en": "Signing in with Google or an e-mail code is optional. It keeps your e-mail address, and whether you want our e-mails, with Supabase in the EU. Never your screen time or your apps. Delete it any time in Settings → Account.",
-        "nl": "Inloggen met Google of een code per e-mail is niet verplicht. Het bewaart je e-mailadres, en of je onze e-mails wilt, bij Supabase in de EU. Nooit je schermtijd of je apps. Verwijder het wanneer je wilt via Instellingen → Account."
+        "nl": "Inloggen met Google of een code per e-mail is niet verplicht. Het bewaart je e-mailadres, en of je onze e-mails wilt, bij Supabase in de EU. Nooit je schermtijd of je apps. Verwijder het wanneer je wilt via Instellingen → Account.",
+        "de": "Anmelden mit Google oder einem E-Mail-Code ist optional. Dabei werden deine E-Mail-Adresse und ob du unsere E-Mails willst bei Supabase in der EU gespeichert. Nie deine Bildschirmzeit oder deine Apps. Löschen kannst du es jederzeit unter Einstellungen → Konto.",
+        "fr": "Se connecter avec Google ou un code par e-mail est facultatif. Ça garde ton adresse e-mail, et si tu veux nos e-mails, chez Supabase dans l’UE. Jamais ton temps d’écran ni tes apps. Supprime-le à tout moment dans Réglages → Compte."
        }
       }
      ],
@@ -1795,7 +2441,9 @@
      "try": {
       "label": {
        "en": "Open About & privacy",
-       "nl": "Open Over & privacy"
+       "nl": "Open Over & privacy",
+       "de": "Über uns & Datenschutz öffnen",
+       "fr": "Ouvrir À propos et confidentialité"
       },
       "route": "/settings/about"
      }
@@ -1804,54 +2452,74 @@
      "id": "reading",
      "title": {
       "en": "What ScreenLimit looks at",
-      "nl": "Waar ScreenLimit naar kijkt"
+      "nl": "Waar ScreenLimit naar kijkt",
+      "de": "Worauf ScreenLimit schaut",
+      "fr": "Ce que regarde ScreenLimit"
      },
      "intro": {
       "en": "ScreenLimit shows a screen and gets out of the way. It does not drive other apps.",
-      "nl": "ScreenLimit laat een scherm zien en gaat dan uit de weg. Het bestuurt geen andere apps."
+      "nl": "ScreenLimit laat een scherm zien en gaat dan uit de weg. Het bestuurt geen andere apps.",
+      "de": "ScreenLimit zeigt einen Bildschirm und geht dann aus dem Weg. Es steuert keine anderen Apps.",
+      "fr": "ScreenLimit affiche un écran, puis s’efface. Il ne pilote aucune autre app."
      },
      "steps": [
       {
        "title": {
         "en": "Which app is in front",
-        "nl": "Welke app vooraan staat"
+        "nl": "Welke app vooraan staat",
+        "de": "Welche App vorne ist",
+        "fr": "Quelle app est au premier plan"
        },
        "text": {
         "en": "That is all “Notice which app you open” reports, most of the time.",
-        "nl": "Dat is meestal alles wat “Zien welke app je opent” doorgeeft."
+        "nl": "Dat is meestal alles wat “Zien welke app je opent” doorgeeft.",
+        "de": "Mehr meldet „Merken, welche App du öffnest“ meistens nicht.",
+        "fr": "C’est tout ce que « Remarquer quelle app tu ouvres » signale, la plupart du temps."
        }
       },
       {
        "title": {
         "en": "Only a little more, when you ask for it",
-        "nl": "Alleen iets meer als jij erom vraagt"
+        "nl": "Alleen iets meer als jij erom vraagt",
+        "de": "Nur ein bisschen mehr, wenn du darum bittest",
+        "fr": "Juste un peu plus, quand tu le demandes"
        },
        "text": {
         "en": "With blocked websites, ScreenLimit reads only the address in your browser.",
-        "nl": "Met geblokkeerde websites leest ScreenLimit alleen het adres in je browser."
+        "nl": "Met geblokkeerde websites leest ScreenLimit alleen het adres in je browser.",
+        "de": "Bei gesperrten Websites liest ScreenLimit nur die Adresse in deinem Browser.",
+        "fr": "Avec des sites bloqués, ScreenLimit lit seulement l’adresse dans ton navigateur."
        }
       },
       {
        "title": {
         "en": "Never your messages",
-        "nl": "Nooit je berichten"
+        "nl": "Nooit je berichten",
+        "de": "Nie deine Nachrichten",
+        "fr": "Jamais tes messages"
        },
        "text": {
         "en": "ScreenLimit never reads messages, never types or taps for you, and never stops you leaving.",
-        "nl": "ScreenLimit leest nooit berichten, typt of tikt nooit voor je, en houdt je nooit tegen als je weg wilt."
+        "nl": "ScreenLimit leest nooit berichten, typt of tikt nooit voor je, en houdt je nooit tegen als je weg wilt.",
+        "de": "ScreenLimit liest nie Nachrichten, tippt oder klickt nie für dich und hält dich nie fest.",
+        "fr": "ScreenLimit ne lit jamais tes messages, ne tape ni ne touche rien à ta place, et ne t’empêche jamais de partir."
        }
       }
      ],
      "tips": [
       {
        "en": "Facts, not advice: every fact shows its source, its year and how strong the evidence is. ScreenLimit makes no medical claims.",
-       "nl": "Feiten, geen advies: bij elk feit staan de bron, het jaar en hoe sterk het bewijs is. ScreenLimit doet geen medische claims."
+       "nl": "Feiten, geen advies: bij elk feit staan de bron, het jaar en hoe sterk het bewijs is. ScreenLimit doet geen medische claims.",
+       "de": "Fakten, keine Ratschläge: Jeder Fakt zeigt Quelle, Jahr und wie stark die Belege sind. ScreenLimit macht keine medizinischen Versprechen.",
+       "fr": "Des faits, pas des conseils : chaque fait indique sa source, son année et la solidité des preuves. ScreenLimit ne fait aucune promesse médicale."
       }
      ],
      "try": {
       "label": {
        "en": "Open About & privacy",
-       "nl": "Open Over & privacy"
+       "nl": "Open Over & privacy",
+       "de": "Über uns & Datenschutz öffnen",
+       "fr": "Ouvrir À propos et confidentialité"
       },
       "route": "/settings/about"
      }
@@ -1863,65 +2531,89 @@
    "icon": "help",
    "title": {
     "en": "When something is off",
-    "nl": "Als iets niet werkt"
+    "nl": "Als iets niet werkt",
+    "de": "Wenn etwas nicht stimmt",
+    "fr": "Quand quelque chose cloche"
    },
    "sub": {
     "en": "Pauses, battery, permissions",
-    "nl": "Pauzes, batterij, toestemmingen"
+    "nl": "Pauzes, batterij, toestemmingen",
+    "de": "Pausen, Akku, Berechtigungen",
+    "fr": "Pauses, batterie, autorisations"
    },
    "articles": [
     {
      "id": "nopause",
      "title": {
       "en": "The pause doesn’t come",
-      "nl": "De pauze komt niet"
+      "nl": "De pauze komt niet",
+      "de": "Die Pause kommt nicht",
+      "fr": "La pause n’arrive pas"
      },
      "intro": {
       "en": "Go through these checks in order. Usually it’s the first one.",
-      "nl": "Loop deze punten op volgorde na. Meestal is het de eerste."
+      "nl": "Loop deze punten op volgorde na. Meestal is het de eerste.",
+      "de": "Geh diese Punkte der Reihe nach durch. Meistens ist es der erste.",
+      "fr": "Fais ces vérifications dans l’ordre. En général, c’est la première."
      },
      "steps": [
       {
        "title": {
         "en": "Is “Notice which app you open” on?",
-        "nl": "Staat “Zien welke app je opent” aan?"
+        "nl": "Staat “Zien welke app je opent” aan?",
+        "de": "Ist „Merken, welche App du öffnest“ an?",
+        "fr": "« Remarquer quelle app tu ouvres » est activé ?"
        },
        "text": {
         "en": "Settings → Permissions. If it says Off, tap “Switch on” and tick ScreenLimit in Android’s list.",
-        "nl": "Instellingen → Toestemmingen. Staat er Uit, tik dan op “Aanzetten” en vink ScreenLimit aan in de lijst van Android."
+        "nl": "Instellingen → Toestemmingen. Staat er Uit, tik dan op “Aanzetten” en vink ScreenLimit aan in de lijst van Android.",
+        "de": "Einstellungen → Berechtigungen. Steht dort Aus, tipp auf „Einschalten“ und hak ScreenLimit in der Android-Liste an.",
+        "fr": "Réglages → Autorisations. S’il est indiqué Désactivé, touche « Activer » et coche ScreenLimit dans la liste d’Android."
        }
       },
       {
        "title": {
         "en": "Is the app chosen?",
-        "nl": "Is de app gekozen?"
+        "nl": "Is de app gekozen?",
+        "de": "Ist die App gewählt?",
+        "fr": "L’app est choisie ?"
        },
        "text": {
         "en": "Settings → Apps. An app marked “Resting” waits for Premium: free is 3 apps.",
-        "nl": "Instellingen → Apps. Een app met “Rust” wacht op Premium: gratis zijn het 3 apps."
+        "nl": "Instellingen → Apps. Een app met “Rust” wacht op Premium: gratis zijn het 3 apps.",
+        "de": "Einstellungen → Apps. Eine App mit „Pausiert“ wartet auf Premium: Gratis sind es 3 Apps.",
+        "fr": "Réglages → Apps. Une app marquée « En pause » attend Premium : en gratuit, c’est 3 apps."
        }
       },
       {
        "title": {
         "en": "Did you just open it anyway?",
-        "nl": "Opende je hem net toch?"
+        "nl": "Opende je hem net toch?",
+        "de": "Hast du sie gerade trotzdem geöffnet?",
+        "fr": "Tu viens de l’ouvrir quand même ?"
        },
        "text": {
         "en": "After “Open anyway” the app opens without a pause for the minutes you chose.",
-        "nl": "Na “Toch openen” opent de app zonder pauze voor de minuten die je koos."
+        "nl": "Na “Toch openen” opent de app zonder pauze voor de minuten die je koos.",
+        "de": "Nach „Trotzdem öffnen“ geht die App für die gewählten Minuten ohne Pause auf.",
+        "fr": "Après « Ouvrir quand même », l’app s’ouvre sans pause pendant les minutes choisies."
        }
       }
      ],
      "tips": [
       {
        "en": "The label at the top of Today shows if something needs attention. Tap it and ScreenLimit takes you to the fix.",
-       "nl": "Het label bovenaan Vandaag laat zien of iets aandacht nodig heeft. Tik erop en ScreenLimit brengt je naar de oplossing."
+       "nl": "Het label bovenaan Vandaag laat zien of iets aandacht nodig heeft. Tik erop en ScreenLimit brengt je naar de oplossing.",
+       "de": "Das Label oben unter „Heute“ zeigt, ob etwas Aufmerksamkeit braucht. Tipp drauf, und ScreenLimit bringt dich zur Lösung.",
+       "fr": "L’étiquette en haut d’Aujourd’hui montre si quelque chose demande ton attention. Touche-la et ScreenLimit t’emmène vers la solution."
       }
      ],
      "try": {
       "label": {
        "en": "Open Permissions",
-       "nl": "Open Toestemmingen"
+       "nl": "Open Toestemmingen",
+       "de": "Berechtigungen öffnen",
+       "fr": "Ouvrir Autorisations"
       },
       "route": "/settings/permissions"
      }
@@ -1930,54 +2622,74 @@
      "id": "battery",
      "title": {
       "en": "Pauses stop after a while",
-      "nl": "Pauzes stoppen na een tijdje"
+      "nl": "Pauzes stoppen na een tijdje",
+      "de": "Pausen hören nach einer Weile auf",
+      "fr": "Les pauses s’arrêtent au bout d’un moment"
      },
      "intro": {
       "en": "Some phones switch background apps off to save battery, especially Samsung, Xiaomi, Oppo, Huawei and OnePlus. Then the pause stops appearing.",
-      "nl": "Sommige telefoons zetten apps op de achtergrond uit om batterij te sparen, vooral Samsung, Xiaomi, Oppo, Huawei en OnePlus. Dan verschijnt de pauze niet meer."
+      "nl": "Sommige telefoons zetten apps op de achtergrond uit om batterij te sparen, vooral Samsung, Xiaomi, Oppo, Huawei en OnePlus. Dan verschijnt de pauze niet meer.",
+      "de": "Manche Handys schalten Apps im Hintergrund ab, um Akku zu sparen, vor allem Samsung, Xiaomi, Oppo, Huawei und OnePlus. Dann erscheint die Pause nicht mehr.",
+      "fr": "Certains téléphones coupent les apps en arrière-plan pour économiser la batterie, surtout Samsung, Xiaomi, Oppo, Huawei et OnePlus. La pause n’apparaît alors plus."
      },
      "steps": [
       {
        "title": {
         "en": "Open Settings → Keep it running",
-        "nl": "Open Instellingen → Laat het draaien"
+        "nl": "Open Instellingen → Laat het draaien",
+        "de": "Öffne Einstellungen → Am Laufen halten",
+        "fr": "Ouvre Réglages → Le garder actif"
        },
        "text": {
         "en": "ScreenLimit sees which phone you have and shows the steps for your brand.",
-        "nl": "ScreenLimit ziet welke telefoon je hebt en laat de stappen voor jouw merk zien."
+        "nl": "ScreenLimit ziet welke telefoon je hebt en laat de stappen voor jouw merk zien.",
+        "de": "ScreenLimit erkennt, welches Handy du hast, und zeigt die Schritte für deine Marke.",
+        "fr": "ScreenLimit voit quel téléphone tu as et affiche les étapes pour ta marque."
        }
       },
       {
        "title": {
         "en": "Tap “Open the right setting”",
-        "nl": "Tik op “Open de juiste instelling”"
+        "nl": "Tik op “Open de juiste instelling”",
+        "de": "Tipp auf „Die richtige Einstellung öffnen“",
+        "fr": "Touche « Ouvrir le bon réglage »"
        },
        "text": {
         "en": "On a Samsung, for example: Settings → Battery → Background usage limits, and make sure ScreenLimit is not in “Sleeping apps”.",
-        "nl": "Op een Samsung bijvoorbeeld: Instellingen → Batterij → Limieten voor achtergrondgebruik, en zorg dat ScreenLimit niet bij “Slapende apps” staat."
+        "nl": "Op een Samsung bijvoorbeeld: Instellingen → Batterij → Limieten voor achtergrondgebruik, en zorg dat ScreenLimit niet bij “Slapende apps” staat.",
+        "de": "Auf einem Samsung zum Beispiel: Einstellungen → Akku → Limits für die Hintergrundnutzung, und achte darauf, dass ScreenLimit nicht unter „Apps im Standby“ steht.",
+        "fr": "Sur un Samsung, par exemple : Paramètres → Batterie → Limites d’utilisation en arrière-plan, et vérifie que ScreenLimit n’est pas dans « Applications en veille »."
        }
       },
       {
        "title": {
         "en": "Lock it in recent apps",
-        "nl": "Zet hem vast in recente apps"
+        "nl": "Zet hem vast in recente apps",
+        "de": "In den letzten Apps festmachen",
+        "fr": "Le verrouiller dans les apps récentes"
        },
        "text": {
         "en": "On some phones: open recent apps, hold ScreenLimit and tap the padlock, so it isn’t swiped away.",
-        "nl": "Op sommige telefoons: open recente apps, houd ScreenLimit vast en tik op het slotje, zodat hij niet weggeveegd wordt."
+        "nl": "Op sommige telefoons: open recente apps, houd ScreenLimit vast en tik op het slotje, zodat hij niet weggeveegd wordt.",
+        "de": "Auf manchen Handys: Öffne die letzten Apps, halte ScreenLimit gedrückt und tipp auf das Schloss, damit es nicht weggewischt wird.",
+        "fr": "Sur certains téléphones : ouvre les apps récentes, maintiens ScreenLimit et touche le cadenas, pour qu’il ne soit pas balayé."
        }
       }
      ],
      "tips": [
       {
        "en": "ScreenLimit never asks to be exempt from battery optimisation and never uses Device Admin.",
-       "nl": "ScreenLimit vraagt nooit om uitzondering op batterijoptimalisatie en gebruikt nooit apparaatbeheer."
+       "nl": "ScreenLimit vraagt nooit om uitzondering op batterijoptimalisatie en gebruikt nooit apparaatbeheer.",
+       "de": "ScreenLimit bittet nie darum, von der Akku-Optimierung ausgenommen zu werden, und nutzt nie den Geräteadministrator.",
+       "fr": "ScreenLimit ne demande jamais à être exclu de l’optimisation de la batterie et n’utilise jamais l’administrateur de l’appareil."
       }
      ],
      "try": {
       "label": {
        "en": "Open Keep it running",
-       "nl": "Open Laat het draaien"
+       "nl": "Open Laat het draaien",
+       "de": "Am Laufen halten öffnen",
+       "fr": "Ouvrir Le garder actif"
       },
       "route": "/settings/oem"
      }
@@ -1986,54 +2698,74 @@
      "id": "accessibility",
      "title": {
       "en": "“Notice which app you open” switched itself off",
-      "nl": "“Zien welke app je opent” ging vanzelf uit"
+      "nl": "“Zien welke app je opent” ging vanzelf uit",
+      "de": "„Merken, welche App du öffnest“ hat sich selbst ausgeschaltet",
+      "fr": "« Remarquer quelle app tu ouvres » s’est désactivé tout seul"
      },
      "intro": {
       "en": "Android sometimes switches it off, for example after an update, or when the phone is in Advanced Protection mode.",
-      "nl": "Android zet het soms uit, bijvoorbeeld na een update, of als de telefoon in de modus Geavanceerde bescherming staat."
+      "nl": "Android zet het soms uit, bijvoorbeeld na een update, of als de telefoon in de modus Geavanceerde bescherming staat.",
+      "de": "Android schaltet es manchmal aus, zum Beispiel nach einem Update oder wenn das Handy im erweiterten Schutzmodus ist.",
+      "fr": "Android le coupe parfois, par exemple après une mise à jour, ou quand le téléphone est en mode Protection avancée."
      },
      "steps": [
       {
        "title": {
         "en": "ScreenLimit keeps working, a bit slower",
-        "nl": "ScreenLimit blijft werken, iets trager"
+        "nl": "ScreenLimit blijft werken, iets trager",
+        "de": "ScreenLimit funktioniert weiter, etwas langsamer",
+        "fr": "ScreenLimit continue de marcher, un peu plus lentement"
        },
        "text": {
         "en": "With usage access on, blocks still come, just a moment later.",
-        "nl": "Met toegang tot gebruik komen blokkades nog steeds, alleen iets later."
+        "nl": "Met toegang tot gebruik komen blokkades nog steeds, alleen iets later.",
+        "de": "Mit eingeschaltetem Nutzungszugriff kommen Sperren trotzdem, nur einen Moment später.",
+        "fr": "Avec l’accès à l’utilisation activé, les blocages arrivent quand même, juste un instant plus tard."
        }
       },
       {
        "title": {
         "en": "Switch it back on",
-        "nl": "Zet het weer aan"
+        "nl": "Zet het weer aan",
+        "de": "Wieder einschalten",
+        "fr": "Le réactiver"
        },
        "text": {
         "en": "Settings → Permissions → “Notice which app you open” → Switch on. Tick ScreenLimit in Android’s list.",
-        "nl": "Instellingen → Toestemmingen → “Zien welke app je opent” → Aanzetten. Vink ScreenLimit aan in de lijst van Android."
+        "nl": "Instellingen → Toestemmingen → “Zien welke app je opent” → Aanzetten. Vink ScreenLimit aan in de lijst van Android.",
+        "de": "Einstellungen → Berechtigungen → „Merken, welche App du öffnest“ → Einschalten. Hak ScreenLimit in der Android-Liste an.",
+        "fr": "Réglages → Autorisations → « Remarquer quelle app tu ouvres » → Activer. Coche ScreenLimit dans la liste d’Android."
        }
       },
       {
        "title": {
         "en": "Greyed out?",
-        "nl": "Grijs en niet aan te tikken?"
+        "nl": "Grijs en niet aan te tikken?",
+        "de": "Ausgegraut?",
+        "fr": "Grisé ?"
        },
        "text": {
         "en": "Android blocks it for apps from outside the Play Store. Open Android Settings → Apps → ScreenLimit → ⋮ → “Allow restricted settings”, then try again.",
-        "nl": "Android blokkeert het voor apps van buiten de Play Store. Open Android-instellingen → Apps → ScreenLimit → ⋮ → “Beperkte instellingen toestaan” en probeer het opnieuw."
+        "nl": "Android blokkeert het voor apps van buiten de Play Store. Open Android-instellingen → Apps → ScreenLimit → ⋮ → “Beperkte instellingen toestaan” en probeer het opnieuw.",
+        "de": "Android sperrt es bei Apps, die nicht aus dem Play Store kommen. Öffne Android-Einstellungen → Apps → ScreenLimit → ⋮ → „Eingeschränkte Einstellungen zulassen“ und versuch es dann noch mal.",
+        "fr": "Android le bloque pour les apps installées hors du Play Store. Ouvre Paramètres Android → Applications → ScreenLimit → ⋮ → « Autoriser les paramètres restreints », puis réessaie."
        }
       }
      ],
      "tips": [
       {
        "en": "Website blocking and the scroll meter need it. Without it, they do nothing yet.",
-       "nl": "Websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets."
+       "nl": "Websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets.",
+       "de": "Das Sperren von Websites und der Scroll-Meter brauchen es. Ohne das bewirken sie noch nichts.",
+       "fr": "Le blocage de sites et le compteur de scroll en ont besoin. Sans lui, ils ne font encore rien."
       }
      ],
      "try": {
       "label": {
        "en": "Open Permissions",
-       "nl": "Open Toestemmingen"
+       "nl": "Open Toestemmingen",
+       "de": "Berechtigungen öffnen",
+       "fr": "Ouvrir Autorisations"
       },
       "route": "/settings/permissions"
      }
@@ -2042,64 +2774,88 @@
      "id": "unexpected",
      "title": {
       "en": "A block I didn’t expect",
-      "nl": "Een blokkade die ik niet verwachtte"
+      "nl": "Een blokkade die ik niet verwachtte",
+      "de": "Eine Sperre, mit der ich nicht gerechnet habe",
+      "fr": "Un blocage que je n’attendais pas"
      },
      "intro": {
       "en": "ScreenLimit only steps in while something is on for that app, right now. These are the usual reasons.",
-      "nl": "ScreenLimit komt alleen tussenbeide als er op dat moment iets aanstaat voor die app. Dit zijn de gebruikelijke redenen."
+      "nl": "ScreenLimit komt alleen tussenbeide als er op dat moment iets aanstaat voor die app. Dit zijn de gebruikelijke redenen.",
+      "de": "ScreenLimit greift nur ein, wenn gerade etwas für diese App an ist. Das sind die üblichen Gründe.",
+      "fr": "ScreenLimit n’intervient que si quelque chose est activé pour cette app, en ce moment. Voici les raisons habituelles."
      },
      "steps": [
       {
        "title": {
         "en": "A block is running",
-        "nl": "Er loopt een blok"
+        "nl": "Er loopt een blok",
+        "de": "Eine Sperre läuft",
+        "fr": "Un blocage est en cours"
        },
        "text": {
         "en": "Blocks → Today at a glance shows which blocks are on now.",
-        "nl": "Blokken → Vandaag in één oogopslag laat zien welke blokken nu aanstaan."
+        "nl": "Blokken → Vandaag in één oogopslag laat zien welke blokken nu aanstaan.",
+        "de": "Sperren → Heute auf einen Blick zeigt, welche Sperren gerade an sind.",
+        "fr": "Blocages → Aujourd’hui en un coup d’œil montre quels blocages sont actifs maintenant."
        }
       },
       {
        "title": {
         "en": "A strict rule you switched off today",
-        "nl": "Een strikte regel die je vandaag uitzette"
+        "nl": "Een strikte regel die je vandaag uitzette",
+        "de": "Eine strenge Regel, die du heute ausgeschaltet hast",
+        "fr": "Une règle stricte que tu as désactivée aujourd’hui"
        },
        "text": {
         "en": "Switching off a strict rule starts at midnight. The block screen says so.",
-        "nl": "Een strikte regel uitzetten gaat om middernacht in. Het blokkadescherm zegt dat ook."
+        "nl": "Een strikte regel uitzetten gaat om middernacht in. Het blokkadescherm zegt dat ook.",
+        "de": "Das Ausschalten einer strengen Regel gilt ab Mitternacht. Das steht auch auf dem Sperrbildschirm.",
+        "fr": "La désactivation d’une règle stricte prend effet à minuit. L’écran de blocage le dit."
        }
       },
       {
        "title": {
         "en": "Focus or Strict mode is still on",
-        "nl": "Focus of Strikte modus staat nog aan"
+        "nl": "Focus of Strikte modus staat nog aan",
+        "de": "Fokus oder Strenger Modus ist noch an",
+        "fr": "Focus ou le mode strict est encore actif"
        },
        "text": {
         "en": "Today shows how long it runs. Focus can end early; strict mode ends on its own.",
-        "nl": "Vandaag laat zien hoe lang het nog duurt. Focus kun je eerder stoppen; strikte modus stopt vanzelf."
+        "nl": "Vandaag laat zien hoe lang het nog duurt. Focus kun je eerder stoppen; strikte modus stopt vanzelf.",
+        "de": "Unter „Heute“ siehst du, wie lange es noch läuft. Fokus kannst du früher beenden; der Strenge Modus endet von selbst.",
+        "fr": "Aujourd’hui montre combien de temps ça dure. Focus peut s’arrêter plus tôt ; le mode strict s’arrête tout seul."
        }
       },
       {
        "title": {
         "en": "The time on an app is up",
-        "nl": "De tijd van een app is op"
+        "nl": "De tijd van een app is op",
+        "de": "Die Zeit für eine App ist um",
+        "fr": "Le temps d’une app est écoulé"
        },
        "text": {
         "en": "Then the pause is longer, not a block. Change it in Settings → App timers.",
-        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Instellingen → App-timers."
+        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Instellingen → App-timers.",
+        "de": "Dann ist die Pause länger, aber es ist keine Sperre. Ändern kannst du das unter Einstellungen → App-Timer.",
+        "fr": "Alors la pause est plus longue, ce n’est pas un blocage. Modifie ça dans Réglages → Minuteurs d’app."
        }
       }
      ],
      "tips": [
       {
        "en": "Still something odd? Tell us what you saw through the contact page on getscreenlimit.com.",
-       "nl": "Nog steeds iets vreemds? Vertel ons wat je zag via de contactpagina op getscreenlimit.com."
+       "nl": "Nog steeds iets vreemds? Vertel ons wat je zag via de contactpagina op getscreenlimit.com.",
+       "de": "Immer noch etwas komisch? Erzähl uns, was du gesehen hast, über die Kontaktseite auf getscreenlimit.com.",
+       "fr": "Toujours quelque chose de bizarre ? Dis-nous ce que tu as vu via la page de contact sur getscreenlimit.com."
       }
      ],
      "try": {
       "label": {
        "en": "Open Blocks",
-       "nl": "Open Blokken"
+       "nl": "Open Blokken",
+       "de": "Sperren öffnen",
+       "fr": "Ouvrir Blocages"
       },
       "route": "/blocks"
      }

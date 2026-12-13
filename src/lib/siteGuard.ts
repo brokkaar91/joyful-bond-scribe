@@ -160,6 +160,6 @@ export function newSalt(random: () => number = Math.random): string {
 }
 
 /** The link the friend opens. The salt is after "#", so it never reaches any server. */
-export function keyLink(website: string, salt: string, lang: 'en' | 'nl'): string {
-  return `${website}${lang === 'nl' ? '/nl' : ''}/key#s=${salt}`;
+export function keyLink(website: string, salt: string, lang: 'en' | 'nl' | 'de' | 'fr'): string {
+  return `${website}${lang === 'en' ? '' : `/${lang}`}/key#s=${salt}`;
 }

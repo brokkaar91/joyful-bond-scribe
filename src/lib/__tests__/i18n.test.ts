@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import de from '../../i18n/de.json';
+import fr from '../../i18n/fr.json';
 import nl from '../../i18n/nl.json';
 import { setLanguage, tr, trCount } from '../../i18n';
 import { FACTS } from '../../data/facts';
@@ -35,43 +37,52 @@ function keysInSource(): { key: string; file: string }[] {
 }
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
-const dict = nl as Record<string, string>;
+const TABLES: [string, Record<string, string>][] = [
+  ['Dutch', nl],
+  ['German', de],
+  ['French', fr],
+];
 
-describe('Dutch translations', () => {
+describe.each(TABLES)('%s translations', (name, dict) => {
   const keys = keysInSource();
 
   it('finds the translated strings in the source', () => {
     expect(keys.length).toBeGreaterThan(0);
   });
 
-  it('has a Dutch text for every tr() string', () => {
+  it(`has a ${name} text for every tr() string`, () => {
     const missing = [...new Set(keys.filter((k) => !(k.key in dict)).map((k) => `${path.basename(k.file)}: ${k.key}`))];
     expect(missing).toEqual([]);
   });
 
-  it('keeps the same {placeholders} in Dutch', () => {
-    const wrong = Object.entries(dict).filter(([en, nlText]) => placeholders(en) !== placeholders(nlText)).map(([en]) => en);
+  it(`keeps the same {placeholders} in ${name}`, () => {
+    const wrong = Object.entries(dict).filter(([en, text]) => placeholders(en) !== placeholders(text)).map(([en]) => en);
     expect(wrong).toEqual([]);
   });
 
-  it('has no leftover Dutch entries the app no longer uses', () => {
+  it(`has no leftover ${name} entries the app no longer uses`, () => {
     const used = new Set(keys.map((k) => k.key));
     const unused = Object.keys(dict).filter((k) => !used.has(k) && !k.startsWith('data:'));
     expect(unused).toEqual([]);
   });
 });
 
-describe('Dutch data', () => {
+describe('Translated data', () => {
   afterEach(() => setLanguage('en'));
 
-  it('has every fact in Dutch, with its highlight inside the sentence', () => {
-    setLanguage('nl');
+  it.each(['nl', 'de', 'fr'] as const)('has every fact in %s, with its highlight inside the sentence', (lang) => {
+    setLanguage(lang);
+    const local = new Set<string>();
     for (const fact of FACTS) {
       expect(fact.text.length).toBeGreaterThan(0);
       if (fact.highlight) expect(fact.text).toContain(fact.highlight);
+      local.add(fact.text);
     }
     setLanguage('en');
-    for (const fact of FACTS) if (fact.highlight) expect(fact.text).toContain(fact.highlight);
+    for (const fact of FACTS) {
+      if (fact.highlight) expect(fact.text).toContain(fact.highlight);
+      expect(local.has(fact.text)).toBe(false);
+    }
   });
 });
 

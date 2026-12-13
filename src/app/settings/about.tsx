@@ -5,12 +5,12 @@ import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/comp
 import { accountsAvailable } from '@/config/accounts';
 import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
-import { language, tr } from '@/i18n';
+import { sitePrefix, tr } from '@/i18n';
 
 const SITE = 'https://getscreenlimit.com';
 
-/** A page of the website, in Dutch when the app is. */
-const page = (path: string) => `${SITE}${language() === 'nl' ? '/nl' : ''}${path}`;
+/** A page of the website, in the app's language. */
+const page = (path: string) => `${SITE}${sitePrefix()}${path}`;
 
 /** About & privacy — the promises, in plain words. */
 export default function About() {

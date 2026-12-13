@@ -9,6 +9,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { language, tr } from '@/i18n';
+import { LANGUAGES, languageName } from '@/i18n/detect';
 
 /** The apps that pull hardest, in the order we show them when we can't see which are installed. */
 const FALLBACK = ['com.instagram.android', 'com.zhiliaoapp.musically', 'com.google.android.youtube', 'com.snapchat.android', 'com.reddit.frontpage', 'com.twitter.android'];
@@ -23,8 +24,8 @@ export default function Welcome() {
   const insets = useSafeAreaInsets();
   const setLanguage = useSettings((s) => s.setLanguage);
   const play = useIntro();
-  // English first; the other language is one tap away, in its own name.
-  const other = language() === 'nl' ? 'en' : 'nl';
+  // The phone's language first; the others are one tap away, each in its own name.
+  const [picking, setPicking] = useState(false);
   const [apps, setApps] = useState(() => FALLBACK.map((pkg) => ({ pkg, label: SCROLL_PACKAGES[pkg] ?? pkg })));
 
   // The pull apps really on this phone, when Android lets us see them.
@@ -44,13 +45,31 @@ export default function Welcome() {
           <LogoLockup height={30} fontSize={19} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={other === 'nl' ? 'Nederlands' : 'English'}
-            onPress={() => void setLanguage(other)}
+            accessibilityState={{ expanded: picking }}
+            accessibilityLabel={`${tr('Language')}: ${languageName(language())}`}
+            onPress={() => setPicking((p) => !p)}
             style={[styles.lang, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
           >
-            <Text style={[t.button, { fontSize: 14, color: c.textSecondary }]}>{other === 'nl' ? 'Nederlands' : 'English'}</Text>
+            <Text style={[t.button, { fontSize: 14, color: c.textSecondary }]}>{`${language().toUpperCase()} ▾`}</Text>
           </Pressable>
         </View>
+        {picking ? (
+          <View style={styles.langs}>
+            {LANGUAGES.filter((l) => l !== language()).map((l) => (
+              <Pressable
+                key={l}
+                accessibilityRole="button"
+                onPress={() => {
+                  setPicking(false);
+                  void setLanguage(l);
+                }}
+                style={[styles.lang, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
+              >
+                <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{languageName(l)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
 
         <AppOrbit apps={apps} />
 
@@ -86,6 +105,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
+  langs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: space.sm },
   lang: { minHeight: MIN_TOUCH, borderRadius: 999, borderWidth: 1, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
   text: { gap: space.md },
   spacer: { flexGrow: 1 },

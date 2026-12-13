@@ -24,27 +24,35 @@ export type Fact = {
   url: string;
 };
 
-/** How a fact is stored: English, plus its Dutch under `nl`. */
+/** One fact in one language. `source` only where the name itself is translated (Meta-analysis). */
+type LocalFact = { text: string; highlight?: string; source?: string };
+
+/** How a fact is stored: English, plus its Dutch, German and French under `nl`, `de`, `fr`. */
 type StoredFact = Omit<Fact, 'text' | 'highlight'> & {
   text: string;
   highlight?: string;
-  /** `source` only where the name itself is translated (Meta-analysis). */
-  nl: { text: string; highlight?: string; source?: string };
+  nl: LocalFact;
+  de: LocalFact;
+  fr: LocalFact;
 };
 
 /** The facts in the app's language, looked up each time they are read. */
-export const FACTS: Fact[] = (raw as StoredFact[]).map(({ nl, text, highlight, source, ...rest }) => ({
-  ...rest,
-  get source() {
-    return language() === 'nl' ? nl.source ?? source : source;
-  },
-  get text() {
-    return language() === 'nl' ? nl.text : text;
-  },
-  get highlight() {
-    return language() === 'nl' ? nl.highlight : highlight;
-  },
-}));
+export const FACTS: Fact[] = (raw as StoredFact[]).map(({ nl, de, fr, text, highlight, source, ...rest }) => {
+  const local = (): LocalFact | null => ({ en: null, nl, de, fr })[language()];
+  return {
+    ...rest,
+    get source() {
+      return local()?.source ?? source;
+    },
+    get text() {
+      return local()?.text ?? text;
+    },
+    get highlight() {
+      const l = local();
+      return l ? l.highlight : highlight;
+    },
+  };
+});
 
 export const THEME_LABELS: Record<FactTheme, string> = {
   get scroll() { return tr('Scroll'); },

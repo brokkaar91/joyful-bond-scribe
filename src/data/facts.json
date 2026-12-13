@@ -11,6 +11,14 @@
     "nl": {
       "text": "Studenten die hun telefoon 3 weken lang onder de 2 uur per dag hielden, sliepen 18% beter en hadden 27% minder depressieve klachten.",
       "highlight": "27% minder"
+    },
+    "de": {
+      "text": "Studierende, die ihr Handy 3 Wochen lang unter 2 Stunden am Tag hielten, schliefen 18 % besser und hatten 27 % weniger depressive Beschwerden.",
+      "highlight": "27 % weniger"
+    },
+    "fr": {
+      "text": "Des étudiants qui ont gardé leur téléphone sous 2 heures par jour pendant 3 semaines ont mieux dormi de 18 % et eu 27 % de symptômes dépressifs en moins.",
+      "highlight": "27 % de symptômes dépressifs en moins"
     }
   },
   {
@@ -25,6 +33,14 @@
     "nl": {
       "text": "Studenten die hun telefoon 30 min voor het slapen weglegden, vielen ongeveer 12 min sneller in slaap.",
       "highlight": "ongeveer 12 min sneller"
+    },
+    "de": {
+      "text": "Studierende, die ihr Handy 30 Min. vor dem Schlafen weglegten, schliefen etwa 12 Min. schneller ein.",
+      "highlight": "etwa 12 Min. schneller"
+    },
+    "fr": {
+      "text": "Des étudiants qui posaient leur téléphone 30 min avant de dormir s’endormaient environ 12 min plus vite.",
+      "highlight": "environ 12 min plus vite"
     }
   },
   {
@@ -39,6 +55,14 @@
     "nl": {
       "text": "Mensen die hun telefoongebruik met ongeveer 2 uur per dag verminderden, liepen zo’n 800 stappen meer.",
       "highlight": "800 stappen meer"
+    },
+    "de": {
+      "text": "Menschen, die ihre Handynutzung um etwa 2 Stunden am Tag senkten, gingen rund 800 Schritte mehr.",
+      "highlight": "800 Schritte mehr"
+    },
+    "fr": {
+      "text": "Des personnes qui ont réduit leur téléphone d’environ 2 heures par jour ont fait environ 800 pas de plus.",
+      "highlight": "800 pas de plus"
     }
   },
   {
@@ -53,6 +77,14 @@
     "nl": {
       "text": "Twee weken zonder mobiel internet verbeterde de aandacht evenveel als het terugdraaien van 10 jaar achteruitgang door leeftijd.",
       "highlight": "het terugdraaien van 10 jaar"
+    },
+    "de": {
+      "text": "Zwei Wochen ohne mobiles Internet verbesserten die Aufmerksamkeit so stark, als würde man 10 Jahre altersbedingten Abbau zurückdrehen.",
+      "highlight": "10 Jahre altersbedingten Abbau zurückdrehen"
+    },
+    "fr": {
+      "text": "Deux semaines sans internet mobile ont amélioré l’attention autant que d’effacer 10 ans de déclin lié à l’âge.",
+      "highlight": "effacer 10 ans"
     }
   },
   {
@@ -67,6 +99,14 @@
     "nl": {
       "text": "Mensen die 2 weken mobiel internet blokkeerden, voelden zich beter en konden zich beter concentreren. Een uur offline vanavond?",
       "highlight": "voelden zich beter en konden zich beter concentreren"
+    },
+    "de": {
+      "text": "Menschen, die 2 Wochen lang mobiles Internet sperrten, fühlten sich besser und konnten sich besser konzentrieren. Heute Abend eine Stunde offline?",
+      "highlight": "fühlten sich besser und konnten sich besser konzentrieren"
+    },
+    "fr": {
+      "text": "Des personnes qui ont bloqué l’internet mobile pendant 2 semaines se sentaient mieux et se concentraient mieux. Une heure hors ligne ce soir ?",
+      "highlight": "se sentaient mieux et se concentraient mieux"
     }
   },
   {
@@ -81,6 +121,14 @@
     "nl": {
       "text": "Toen mensen minder op hun telefoon zaten, kwam de winst uit meer tijd met mensen, bewegen en buiten zijn.",
       "highlight": "meer tijd met mensen"
+    },
+    "de": {
+      "text": "Als Menschen ihre Handynutzung senkten, kam der Gewinn aus mehr Zeit mit anderen, Bewegung und draußen sein.",
+      "highlight": "mehr Zeit mit anderen"
+    },
+    "fr": {
+      "text": "Quand les gens réduisaient leur téléphone, le bénéfice venait de plus de temps avec les autres, de mouvement et de temps dehors.",
+      "highlight": "plus de temps avec les autres"
     }
   },
   {
@@ -96,6 +144,16 @@
       "text": "Minder sociale media gebruiken hielp de mentale gezondheid ongeveer evenveel als er helemaal mee stoppen.",
       "highlight": "ongeveer evenveel als er helemaal mee stoppen",
       "source": "Meta-analyse"
+    },
+    "de": {
+      "text": "Social Media einzuschränken half der psychischen Gesundheit etwa so viel wie ganz aufzuhören.",
+      "highlight": "etwa so viel wie ganz aufzuhören",
+      "source": "Metaanalyse"
+    },
+    "fr": {
+      "text": "Réduire les réseaux sociaux a aidé la santé mentale à peu près autant que d’arrêter complètement.",
+      "highlight": "à peu près autant que d’arrêter complètement",
+      "source": "Méta-analyse"
     }
   },
   {
@@ -110,6 +168,14 @@
     "nl": {
       "text": "Ongeveer een derde van het gebruik van sociale media komt door gewoonte en gebrek aan zelfbeheersing, niet door een vrije keuze.",
       "highlight": "een derde"
+    },
+    "de": {
+      "text": "Etwa ein Drittel der Social-Media-Nutzung kommt aus Gewohnheit und fehlender Selbstkontrolle, nicht aus freier Wahl.",
+      "highlight": "ein Drittel"
+    },
+    "fr": {
+      "text": "Environ un tiers de l’usage des réseaux sociaux vient de l’habitude et du manque de contrôle, pas d’un libre choix.",
+      "highlight": "un tiers"
     }
   },
   {
@@ -124,6 +190,14 @@
     "nl": {
       "text": "Mensen die vooraf hun eigen limieten konden instellen, gebruikten sociale media merkbaar minder.",
       "highlight": "hun eigen limieten"
+    },
+    "de": {
+      "text": "Menschen, die sich vorab ihre eigenen Limits setzen konnten, nutzten Social Media spürbar weniger.",
+      "highlight": "ihre eigenen Limits"
+    },
+    "fr": {
+      "text": "Les personnes qui pouvaient fixer leurs propres limites à l’avance utilisaient nettement moins les réseaux sociaux.",
+      "highlight": "leurs propres limites"
     }
   },
   {
@@ -138,6 +212,14 @@
     "nl": {
       "text": "In onderzoek openden mensen met een pauze-app hun apps na 6 weken 57% minder vaak.",
       "highlight": "57% minder vaak"
+    },
+    "de": {
+      "text": "In einer Studie öffneten Menschen mit einer Pausen-App ihre Apps nach 6 Wochen 57 % seltener.",
+      "highlight": "57 % seltener"
+    },
+    "fr": {
+      "text": "Dans une étude, les utilisateurs d’une app de pause ouvraient leurs apps 57 % moins souvent au bout de 6 semaines.",
+      "highlight": "57 % moins souvent"
     }
   },
   {
@@ -152,6 +234,14 @@
     "nl": {
       "text": "Scholieren die wiskunde oefenden met ChatGPT, scoorden 17% slechter op de toets zodra het werd weggenomen.",
       "highlight": "17% slechter"
+    },
+    "de": {
+      "text": "Schüler, die Mathe mit ChatGPT geübt hatten, schnitten in der Prüfung 17 % schlechter ab, sobald es weg war.",
+      "highlight": "17 % schlechter"
+    },
+    "fr": {
+      "text": "Des élèves qui s’entraînaient en maths avec ChatGPT ont eu 17 % de moins à l’examen une fois l’outil retiré.",
+      "highlight": "17 % de moins"
     }
   },
   {
@@ -166,6 +256,14 @@
     "nl": {
       "text": "Een AI-tutor die hints gaf in plaats van antwoorden, veroorzaakte die daling niet. Hoe je AI gebruikt, maakt uit.",
       "highlight": "hints gaf in plaats van antwoorden"
+    },
+    "de": {
+      "text": "Ein KI-Tutor, der Hinweise statt Antworten gab, führte nicht zu diesem Einbruch. Wie du KI nutzt, macht den Unterschied.",
+      "highlight": "Hinweise statt Antworten"
+    },
+    "fr": {
+      "text": "Un tuteur IA qui donnait des indices plutôt que des réponses n’a pas causé cette baisse. Ta façon d’utiliser l’IA compte.",
+      "highlight": "des indices plutôt que des réponses"
     }
   },
   {
@@ -180,6 +278,14 @@
     "nl": {
       "text": "Veel AI-gebruik gaat samen met zwakker kritisch denken, doordat je het denken uitbesteedt.",
       "highlight": "zwakker kritisch denken"
+    },
+    "de": {
+      "text": "Häufige KI-Nutzung geht mit schwächerem kritischem Denken einher, weil man das Denken abgibt.",
+      "highlight": "schwächerem kritischem Denken"
+    },
+    "fr": {
+      "text": "Un usage fréquent de l’IA va de pair avec un esprit critique plus faible, parce qu’on lui délègue la réflexion.",
+      "highlight": "un esprit critique plus faible"
     }
   },
   {
@@ -194,6 +300,14 @@
     "nl": {
       "text": "Hoe meer mensen AI vertrouwden, hoe minder kritisch ze nadachten. Zelfvertrouwen werkte juist andersom.",
       "highlight": "hoe minder kritisch ze nadachten"
+    },
+    "de": {
+      "text": "Je mehr Menschen der KI vertrauten, desto weniger kritisch dachten sie. Selbstvertrauen wirkte genau andersherum.",
+      "highlight": "desto weniger kritisch dachten sie"
+    },
+    "fr": {
+      "text": "Plus les gens faisaient confiance à l’IA, moins ils réfléchissaient de façon critique. La confiance en soi jouait dans l’autre sens.",
+      "highlight": "moins ils réfléchissaient de façon critique"
     }
   },
   {
@@ -208,6 +322,14 @@
     "nl": {
       "text": "Mensen die essays schreven met ChatGPT, konden nauwelijks iets uit hun eigen tekst citeren.",
       "highlight": "nauwelijks iets uit hun eigen tekst citeren"
+    },
+    "de": {
+      "text": "Wer Aufsätze mit ChatGPT schrieb, konnte kaum aus der eigenen Arbeit zitieren.",
+      "highlight": "konnte kaum aus der eigenen Arbeit zitieren"
+    },
+    "fr": {
+      "text": "Ceux qui écrivaient leurs dissertations avec ChatGPT pouvaient à peine citer leur propre travail.",
+      "highlight": "pouvaient à peine citer leur propre travail"
     }
   },
   {
@@ -222,6 +344,14 @@
     "nl": {
       "text": "Mensen die Facebook 4 weken uitzetten, voelden zich iets gelukkiger en waren ongeveer een uur per dag langer offline.",
       "highlight": "ongeveer een uur per dag langer offline"
+    },
+    "de": {
+      "text": "Menschen, die Facebook 4 Wochen lang abschalteten, waren etwas glücklicher und verbrachten etwa eine Stunde am Tag mehr offline.",
+      "highlight": "etwa eine Stunde am Tag mehr offline"
+    },
+    "fr": {
+      "text": "Des personnes qui ont coupé Facebook pendant 4 semaines étaient un peu plus heureuses et passaient environ une heure de plus par jour hors ligne.",
+      "highlight": "environ une heure de plus par jour hors ligne"
     }
   },
   {
@@ -236,6 +366,14 @@
     "nl": {
       "text": "Studenten die sociale media 3 weken lang op 30 minuten per dag hielden, voelden zich minder eenzaam en minder somber.",
       "highlight": "minder eenzaam"
+    },
+    "de": {
+      "text": "Studierende, die Social Media 3 Wochen lang auf 30 Minuten am Tag begrenzten, fühlten sich weniger einsam und weniger niedergeschlagen.",
+      "highlight": "weniger einsam"
+    },
+    "fr": {
+      "text": "Des étudiants qui limitaient les réseaux sociaux à 30 minutes par jour pendant 3 semaines se sentaient moins seuls et moins déprimés.",
+      "highlight": "moins seuls"
     }
   },
   {
@@ -250,6 +388,14 @@
     "nl": {
       "text": "In tests verlaagde alleen al een telefoon op het bureau, zelfs uitgeschakeld, het werkgeheugen van mensen.",
       "highlight": "zelfs uitgeschakeld"
+    },
+    "de": {
+      "text": "In Tests senkte schon ein Handy auf dem Tisch, sogar ausgeschaltet, das Arbeitsgedächtnis.",
+      "highlight": "sogar ausgeschaltet"
+    },
+    "fr": {
+      "text": "Dans des tests, le simple fait d’avoir son téléphone sur le bureau, même éteint, réduisait la mémoire de travail.",
+      "highlight": "même éteint"
     }
   },
   {
@@ -264,6 +410,14 @@
     "nl": {
       "text": "Een melding op je telefoon, zelfs een die je niet leest, liet mensen meer fouten maken bij een concentratietaak.",
       "highlight": "zelfs een die je niet leest"
+    },
+    "de": {
+      "text": "Eine Benachrichtigung, selbst eine ungelesene, ließ Menschen bei einer Konzentrationsaufgabe mehr Fehler machen.",
+      "highlight": "selbst eine ungelesene"
+    },
+    "fr": {
+      "text": "Une notification, même non lue, faisait faire plus d’erreurs lors d’une tâche demandant de la concentration.",
+      "highlight": "même non lue"
     }
   },
   {
@@ -278,6 +432,14 @@
     "nl": {
       "text": "Lezen op een verlicht scherm voor het slapen liet mensen later in slaap vallen en zich de volgende ochtend minder fit voelen dan lezen uit een papieren boek.",
       "highlight": "minder fit"
+    },
+    "de": {
+      "text": "Lesen auf einem leuchtenden Bildschirm vor dem Schlafen ließ Menschen später einschlafen und sich am nächsten Morgen weniger wach fühlen als Lesen in einem Papierbuch.",
+      "highlight": "weniger wach"
+    },
+    "fr": {
+      "text": "Lire sur un écran lumineux avant de dormir faisait s’endormir plus tard et se sentir moins alerte le lendemain matin que lire un livre papier.",
+      "highlight": "moins alerte le lendemain matin"
     }
   },
   {
@@ -292,6 +454,14 @@
     "nl": {
       "text": "Een telefoon op tafel tijdens een gesprek zorgde ervoor dat onbekenden zich minder verbonden voelden.",
       "highlight": "minder verbonden"
+    },
+    "de": {
+      "text": "Ein Handy auf dem Tisch während eines Gesprächs ließ Fremde sich weniger verbunden fühlen.",
+      "highlight": "weniger verbunden"
+    },
+    "fr": {
+      "text": "Un téléphone posé sur la table pendant une conversation rendait des inconnus moins proches l’un de l’autre.",
+      "highlight": "moins proches"
     }
   },
   {
@@ -306,6 +476,14 @@
     "nl": {
       "text": "Vrienden die hun telefoon bij het eten binnen handbereik hielden, genoten er minder van dan vrienden die hem wegstopten.",
       "highlight": "genoten er minder van"
+    },
+    "de": {
+      "text": "Freunde, deren Handys beim Essen auf dem Tisch lagen, genossen es weniger als Freunde, die sie weggelegt hatten.",
+      "highlight": "genossen es weniger"
+    },
+    "fr": {
+      "text": "Des ami·es qui laissaient leur téléphone sur la table pendant un repas l’appréciaient moins que celles et ceux qui l’avaient rangé.",
+      "highlight": "l’appréciaient moins"
     }
   },
   {
@@ -320,6 +498,14 @@
     "nl": {
       "text": "Mensen die hun mail maar drie keer per dag checkten, voelden minder stress dan wanneer ze keken wanneer ze wilden.",
       "highlight": "minder stress"
+    },
+    "de": {
+      "text": "Wer seine E-Mails nur dreimal am Tag checkte, fühlte sich weniger gestresst als beim Checken, wann immer man wollte.",
+      "highlight": "weniger gestresst"
+    },
+    "fr": {
+      "text": "Les personnes qui ne consultaient leurs e-mails que trois fois par jour étaient moins stressées que quand elles les consultaient à volonté.",
+      "highlight": "moins stressées"
     }
   },
   {
@@ -334,6 +520,14 @@
     "nl": {
       "text": "Mensen die een week geen Facebook gebruikten, waren tevredener met hun leven dan mensen die bleven scrollen.",
       "highlight": "tevredener met hun leven"
+    },
+    "de": {
+      "text": "Menschen, die eine Woche Facebook-Pause machten, waren zufriedener mit ihrem Leben als die, die es weiter nutzten.",
+      "highlight": "zufriedener mit ihrem Leben"
+    },
+    "fr": {
+      "text": "Les personnes qui ont fait une semaine de pause de Facebook étaient plus satisfaites de leur vie que celles qui ont continué.",
+      "highlight": "plus satisfaites de leur vie"
     }
   },
   {
@@ -348,6 +542,14 @@
     "nl": {
       "text": "Na onderbrekingen werkten mensen sneller om bij te blijven, maar voelden ze meer stress en frustratie.",
       "highlight": "meer stress en frustratie"
+    },
+    "de": {
+      "text": "Nach Unterbrechungen arbeiteten Menschen schneller, um aufzuholen, fühlten aber mehr Stress und Frust.",
+      "highlight": "mehr Stress und Frust"
+    },
+    "fr": {
+      "text": "Après des interruptions, les gens travaillaient plus vite pour rattraper, mais ressentaient plus de stress et de frustration.",
+      "highlight": "plus de stress et de frustration"
     }
   },
   {
@@ -362,6 +564,14 @@
     "nl": {
       "text": "De telefoon gebruiken in bed nadat het licht uit was, hing samen met slechter slapen en meer vermoeidheid.",
       "highlight": "slechter slapen"
+    },
+    "de": {
+      "text": "Das Handy im Bett zu nutzen, nachdem das Licht aus war, hing mit schlechterem Schlaf und mehr Müdigkeit zusammen.",
+      "highlight": "schlechterem Schlaf"
+    },
+    "fr": {
+      "text": "Utiliser son téléphone au lit après avoir éteint la lumière était lié à un moins bon sommeil et à plus de fatigue.",
+      "highlight": "un moins bon sommeil"
     }
   },
   {
@@ -376,6 +586,14 @@
     "nl": {
       "text": "Jongvolwassenen die het meest sociale media gebruikten, voelden zich ongeveer twee keer zo vaak sociaal geïsoleerd als wie het minst gebruikte.",
       "highlight": "ongeveer twee keer zo vaak"
+    },
+    "de": {
+      "text": "Junge Erwachsene, die Social Media am meisten nutzten, fühlten sich etwa doppelt so oft sozial isoliert wie die, die es am wenigsten nutzten.",
+      "highlight": "etwa doppelt so oft"
+    },
+    "fr": {
+      "text": "Les jeunes adultes qui utilisaient le plus les réseaux sociaux avaient environ deux fois plus de risques de se sentir isolés que ceux qui les utilisaient le moins.",
+      "highlight": "environ deux fois plus"
     }
   },
   {
@@ -390,6 +608,14 @@
     "nl": {
       "text": "Studenten die thuis studeerden, stapten gemiddeld binnen 6 minuten af van hun werk, meestal naar hun telefoon of sociale media.",
       "highlight": "binnen 6 minuten"
+    },
+    "de": {
+      "text": "Studierende, die zu Hause lernten, wechselten im Schnitt innerhalb von 6 Minuten weg, meistens zum Handy oder zu Social Media.",
+      "highlight": "innerhalb von 6 Minuten"
+    },
+    "fr": {
+      "text": "Des étudiants qui révisaient chez eux décrochaient de leur travail en moins de 6 minutes en moyenne, surtout pour leur téléphone ou les réseaux sociaux.",
+      "highlight": "en moins de 6 minutes"
     }
   },
   {
@@ -404,6 +630,14 @@
     "nl": {
       "text": "In tientallen studies hing schermgebruik 's avonds samen met later naar bed gaan en korter slapen bij jongeren.",
       "highlight": "korter slapen"
+    },
+    "de": {
+      "text": "In Dutzenden Studien hing Bildschirmnutzung am Abend mit späterem Schlafengehen und kürzerem Schlaf bei jungen Menschen zusammen.",
+      "highlight": "kürzerem Schlaf"
+    },
+    "fr": {
+      "text": "Dans des dizaines d’études, les écrans le soir étaient liés à des couchers plus tardifs et à un sommeil plus court chez les jeunes.",
+      "highlight": "un sommeil plus court"
     }
   },
   {
@@ -418,6 +652,16 @@
     "nl": {
       "text": "In een hersenscan-onderzoek van MIT lieten mensen die een essay met ChatGPT schreven de zwakste hersenverbindingen zien, en konden ze hun eigen essay daarna nauwelijks citeren.",
       "highlight": "nauwelijks citeren"
+    },
+    "de": {
+      "text": "In einer MIT-Studie mit Hirnscans zeigten Menschen, die einen Aufsatz mit ChatGPT schrieben, die schwächste Vernetzung im Gehirn und konnten danach kaum aus dem eigenen Aufsatz zitieren.",
+      "highlight": "konnten danach kaum aus dem eigenen Aufsatz zitieren",
+      "source": "MIT Media Lab (Preprint)"
+    },
+    "fr": {
+      "text": "Dans une étude du MIT avec imagerie cérébrale, ceux qui écrivaient une dissertation avec ChatGPT avaient la connectivité cérébrale la plus faible, et pouvaient à peine citer leur texte ensuite.",
+      "highlight": "pouvaient à peine citer leur texte",
+      "source": "MIT Media Lab (prépublication)"
     }
   },
   {
@@ -432,6 +676,14 @@
     "nl": {
       "text": "Wie een onderwerp leerde via een AI-samenvatting in plaats van zelf te zoeken, hield er oppervlakkiger kennis aan over, en gaf minder originele adviezen.",
       "highlight": "oppervlakkiger kennis"
+    },
+    "de": {
+      "text": "Wer sich ein Thema über eine KI-Zusammenfassung statt eigener Suche aneignete, hatte flacheres Wissen und gab weniger originelle Ratschläge.",
+      "highlight": "flacheres Wissen"
+    },
+    "fr": {
+      "text": "Les personnes qui découvraient un sujet par un résumé d’IA plutôt qu’en cherchant elles-mêmes avaient des connaissances plus superficielles, et donnaient des conseils moins originaux.",
+      "highlight": "plus superficielles"
     }
   },
   {
@@ -446,6 +698,14 @@
     "nl": {
       "text": "Verhalen geschreven met ideeën van AI werden creatiever gevonden, maar ze leken meer op elkaar dan verhalen zonder AI.",
       "highlight": "leken meer op elkaar"
+    },
+    "de": {
+      "text": "Geschichten mit Ideen von KI wurden als kreativer bewertet, ähnelten sich aber stärker als Geschichten ohne KI.",
+      "highlight": "ähnelten sich aber stärker"
+    },
+    "fr": {
+      "text": "Les histoires écrites avec des idées d’IA étaient jugées plus créatives, mais elles se ressemblaient davantage que celles écrites sans.",
+      "highlight": "se ressemblaient davantage"
     }
   },
   {
@@ -460,6 +720,14 @@
     "nl": {
       "text": "Studenten die met ChatGPT schreven, haalden hogere cijfers voor hun essay, maar leerden er niet meer van dan studenten zonder.",
       "highlight": "leerden er niet meer van"
+    },
+    "de": {
+      "text": "Studierende, die mit ChatGPT schrieben, bekamen bessere Noten für ihre Aufsätze, lernten aber nicht mehr als die ohne.",
+      "highlight": "lernten aber nicht mehr"
+    },
+    "fr": {
+      "text": "Les étudiants qui écrivaient avec ChatGPT avaient de meilleures notes à leurs dissertations, mais n’apprenaient pas plus que les autres.",
+      "highlight": "n’apprenaient pas plus"
     }
   },
   {
@@ -474,6 +742,16 @@
     "nl": {
       "text": "Bij een taak waar AI slecht in was, kwamen consultants die AI gebruikten 19 procentpunt minder vaak op het goede antwoord dan wie het zonder deed.",
       "highlight": "19 procentpunt minder vaak"
+    },
+    "de": {
+      "text": "Bei einer Aufgabe, die KI schlecht konnte, lagen Berater mit KI um 19 Prozentpunkte seltener richtig als die ohne.",
+      "highlight": "19 Prozentpunkte seltener richtig",
+      "source": "Harvard Business School (Arbeitspapier)"
+    },
+    "fr": {
+      "text": "Sur une tâche où l’IA était mauvaise, les consultants qui l’utilisaient avaient 19 points de pourcentage de chances en moins de réussir que les autres.",
+      "highlight": "19 points de pourcentage",
+      "source": "Harvard Business School (document de travail)"
     }
   },
   {
@@ -488,6 +766,14 @@
     "nl": {
       "text": "Als mensen verwachten dat ze iets later kunnen opzoeken, onthouden ze er minder van, en vooral waar het staat.",
       "highlight": "onthouden ze er minder van"
+    },
+    "de": {
+      "text": "Wenn Menschen erwarten, etwas später nachschlagen zu können, merken sie sich weniger davon, und eher, wo es steht.",
+      "highlight": "merken sie sich weniger davon"
+    },
+    "fr": {
+      "text": "Quand on s’attend à pouvoir retrouver une info plus tard, on en retient moins, et on retient plutôt où la trouver.",
+      "highlight": "on en retient moins"
     }
   },
   {
@@ -502,6 +788,16 @@
     "nl": {
       "text": "AI helpt ook: programmeurs met een AI-codeassistent waren 56% sneller klaar met een taak. Gebruik het waarvoor het goed is.",
       "highlight": "56% sneller"
+    },
+    "de": {
+      "text": "KI hilft auch: Entwickler mit einem KI-Coding-Assistenten erledigten eine Aufgabe 56 % schneller. Nutz sie für das, was sie gut kann.",
+      "highlight": "56 % schneller",
+      "source": "Microsoft Research & GitHub (Preprint)"
+    },
+    "fr": {
+      "text": "L’IA aide aussi : des développeurs avec un assistant de code IA ont terminé une tâche 56 % plus vite. Utilise-la pour ce qu’elle fait bien.",
+      "highlight": "56 % plus vite",
+      "source": "Microsoft Research & GitHub (prépublication)"
     }
   }
 ]

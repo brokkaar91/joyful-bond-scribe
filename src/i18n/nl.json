@@ -721,7 +721,6 @@
  "Still what you came for? Fine if it is.": "Is dit nog waarvoor je kwam? Prima als dat zo is.",
  "No apps are chosen yet. Pick them in Settings → Apps whenever you are ready.": "Je hebt nog geen apps gekozen. Kies ze in Instellingen → Apps wanneer je er klaar voor bent.",
  "Allowed": "Toegestaan",
- "ScreenLimit speaks English and Dutch. English unless you pick another, or let it follow your phone.": "ScreenLimit spreekt Engels en Nederlands. Engels, tenzij je een andere kiest of hem je telefoon laat volgen.",
  "How we count: {hours} h a day × (80 − {age}) ÷ 16 waking hours, from age {age} (change it in Settings). Calls, maps and messages count too — not all screen time is wasted.": "Zo rekenen we: {hours} u per dag × (80 − {age}) ÷ 16 wakkere uren, vanaf {age} jaar (aan te passen in Instellingen). Bellen, kaarten en berichten tellen ook mee — niet alle schermtijd is verspild.",
  "{years} years of your waking life on your phone by the time you are 80, if nothing changes.": "{years} jaar van je wakkere leven op je telefoon tegen de tijd dat je 80 bent, als er niets verandert.",
  "By the time you’re 80": "Tegen de tijd dat je 80 bent",
@@ -1606,5 +1605,6 @@
  "Your top app": "Je topapp",
  "There is more in your week": "Er zit meer in je week",
  "Where all your time went, how often you picked up your phone, your hardest hour, the pauses you let go and how your weeks are changing.": "Waar al je tijd heen ging, hoe vaak je je telefoon pakte, je lastigste uur, hoeveel pauzes je losliet en hoe je weken veranderen.",
- "See your full week with Premium": "Zie je hele week met Premium"
+ "See your full week with Premium": "Zie je hele week met Premium",
+ "ScreenLimit speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.": "ScreenLimit spreekt Nederlands, Engels, Duits en Frans. Standaard Engels, tenzij je een andere taal kiest of je telefoon laat beslissen."
 }

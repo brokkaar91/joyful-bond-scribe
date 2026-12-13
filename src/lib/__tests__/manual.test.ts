@@ -89,6 +89,34 @@ describe('the manual', () => {
     expect(bad.map((t) => t.where)).toEqual([]);
   });
 
+  it('has everything this build ships in German and French too', () => {
+    const off = (item: object) => 'module' in item && raw.off.includes(item.module as string);
+    const missing: string[] = [];
+    const check = (where: string, text: object) => {
+      const t = text as { de?: string; fr?: string };
+      if (!t.de?.trim() || !t.fr?.trim() || /[{}]/.test((t.de ?? '') + (t.fr ?? ''))) missing.push(where);
+    };
+    for (const c of raw.chapters) {
+      if (off(c)) continue;
+      check(`${c.id} title`, c.title);
+      check(`${c.id} sub`, c.sub);
+      for (const a of c.articles) {
+        if (off(a)) continue;
+        const at = `${c.id}/${a.id}`;
+        check(`${at} title`, a.title);
+        check(`${at} intro`, a.intro);
+        a.steps.forEach((st, i) => {
+          if (off(st)) return;
+          check(`${at} step ${i + 1} title`, st.title);
+          check(`${at} step ${i + 1} text`, st.text);
+        });
+        a.tips.forEach((t, i) => check(`${at} tip ${i + 1}`, t));
+        if ('try' in a && a.try) check(`${at} try`, a.try.label);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('has unique chapter and article ids, and at least two steps per article', () => {
     const chapters = raw.chapters.map((c) => c.id);
     expect(new Set(chapters).size).toBe(chapters.length);
@@ -142,6 +170,8 @@ describe('the manual', () => {
   it('gives the article in the language asked for', () => {
     expect(manualArticle('help/battery', 'en')?.title).toBe('Pauses stop after a while');
     expect(manualArticle('help/battery', 'nl')?.title).toBe('Pauzes stoppen na een tijdje');
+    expect(manualArticle('help/battery', 'de')?.title).toBe('Pausen hören nach einer Weile auf');
+    expect(manualArticle('help/battery', 'fr')?.title).toBe('Les pauses s’arrêtent au bout d’un moment');
   });
 });
 

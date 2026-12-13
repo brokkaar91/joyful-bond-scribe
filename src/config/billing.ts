@@ -67,10 +67,12 @@ export const FALLBACK_PRICES: Record<PlanKind, { price: string; perMonth?: strin
   },
 };
 
-/** "€39.99", or "€39,99" in Dutch — the way Google Play writes it there. */
+/** "€39.99", "€39,99" in Dutch, "39,99 €" in German and French — the way Google Play writes it there. */
 export function euro(amount: number): string {
   const text = amount.toFixed(2);
-  return `€${language() === 'nl' ? text.replace('.', ',') : text}`;
+  const lang = language();
+  if (lang === 'de' || lang === 'fr') return `${text.replace('.', ',')} €`;
+  return `€${lang === 'nl' ? text.replace('.', ',') : text}`;
 }
 
 /** Where Google Play lets people manage or cancel a subscription. */

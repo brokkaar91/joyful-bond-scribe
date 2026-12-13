@@ -1,19 +1,23 @@
+import deStrings from './de.json';
+import frStrings from './fr.json';
 import nlStrings from './nl.json';
 
 /**
  * Translations (docs/DECISIONS.md, 2026-09-24). The English text is the key:
- * `tr('Close {app}', { app })` returns the Dutch text when the app runs in
- * Dutch and the English text otherwise, so a missing translation can never
+ * `tr('Close {app}', { app })` returns the Dutch, German or French text when
+ * the app runs in that language and the English text otherwise, so a missing translation can never
  * blank a screen. src/lib/__tests__/i18n.test.ts checks that every `tr()` call
- * has a Dutch entry with the same {placeholders}.
+ * has a Dutch, German and French entry with the same {placeholders}.
+ * German and French are written for those readers (du / tu), not translated
+ * word for word (Geoff, 2026-12-13).
  *
  * Pure on purpose: no React Native imports, so the logic in src/lib can use it
  * and stay unit-tested. The language is chosen at start-up (src/i18n/detect.ts).
  */
 
-export type Language = 'en' | 'nl';
+export type Language = 'en' | 'nl' | 'de' | 'fr';
 
-const nl: Record<string, string> = nlStrings;
+const TABLES: Record<Exclude<Language, 'en'>, Record<string, string>> = { nl: nlStrings, de: deStrings, fr: frStrings };
 let current: Language = 'en';
 
 export function setLanguage(language: Language): void {
@@ -27,7 +31,7 @@ export function language(): Language {
 export type Vars = Record<string, string | number | null | undefined>;
 
 export function tr(en: string, vars?: Vars): string {
-  const text = current === 'nl' ? (nl[en] ?? en) : en;
+  const text = current === 'en' ? en : (TABLES[current][en] ?? en);
   if (!vars) return text;
   return text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole));
 }
@@ -39,5 +43,15 @@ export function trCount(count: number, one: string, many: string, vars?: Vars): 
 
 /** For toLocaleDateString / toLocaleTimeString. */
 export function dateLocale(): string {
-  return current === 'nl' ? 'nl-NL' : 'en-GB';
+  return { en: 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' }[current];
+}
+
+/** Dutch, German and French write 1,5 and 6,99: a comma, not a point. */
+export function decimalComma(): boolean {
+  return current !== 'en';
+}
+
+/** The website's folder for this language: '' (English), '/nl', '/de' or '/fr'. */
+export function sitePrefix(): string {
+  return current === 'en' ? '' : `/${current}`;
 }
