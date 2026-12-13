@@ -163,7 +163,9 @@ const { lang } = Astro.props;
       <h2>The student check</h2>
       <p>
         For the student price, you type your school email address in the app. We use it for one thing: sending a
-        6-digit code there through Brevo, in the EU. We don't store the address or link it to anything. The code
+        6-digit code there through Brevo, in the EU. We don't store the address or link it to anything. So that one
+        school address unlocks the student price only once, we keep a scrambled fingerprint of it (a keyed hash that
+        can't be turned back into the address) and the date, with Cloudflare in the EU. The code
         has no time limit, so until you type it in, your phone keeps the address; after that the app keeps only the
         date the check passed. Brevo keeps a log of sent emails for a short time,
         as every mail service does. The legal basis is the agreement with you (the student price you ask for).
@@ -388,6 +390,8 @@ const { lang } = Astro.props;
       <p>
         Voor de studentenprijs typ je in de app het mailadres van je school. Dat gebruiken we voor één ding: er via
         Brevo, in de EU, een code van 6 cijfers naartoe sturen. Wij bewaren het adres niet en koppelen het nergens aan.
+        Zodat één schooladres de studentenprijs maar één keer opent, bewaren we er een onherkenbare vingerafdruk van
+        (een versleutelde hash waar het adres niet uit terug te halen is) en de datum, bij Cloudflare in de EU.
         De code heeft geen tijdslimiet, dus tot je hem invult bewaart je telefoon het adres; daarna onthoudt de app
         alleen de datum waarop de check lukte. Brevo houdt zoals elke maildienst kort
         bij welke mails er verstuurd zijn. De grondslag is de overeenkomst met jou (de studentenprijs waar je om vraagt).

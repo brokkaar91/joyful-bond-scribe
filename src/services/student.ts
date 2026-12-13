@@ -14,7 +14,7 @@ import { isPersonalEmail } from '@/lib/studentEmail';
  * passed stays.
  */
 
-export type StudentError = 'invalid-email' | 'not-school' | 'unavailable' | 'wrong-code' | 'too-many' | 'network' | 'error';
+export type StudentError = 'invalid-email' | 'not-school' | 'used' | 'unavailable' | 'wrong-code' | 'too-many' | 'network' | 'error';
 export type StudentStart = { ok: true; ticket: string } | { ok: false; error: StudentError };
 export type StudentVerify = { ok: true } | { ok: false; error: StudentError };
 
@@ -56,6 +56,7 @@ function errorOf(error: string | undefined): StudentError {
   switch (error) {
     case 'invalid-email':
     case 'not-school':
+    case 'used':
     case 'too-many':
       return error;
     case 'wrong-code':

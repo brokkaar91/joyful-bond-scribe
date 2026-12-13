@@ -129,6 +129,10 @@ De studentenprijs verschijnt pas na een code op een school-mailadres. Nodig in C
 `BREVO_API_KEY` (dezelfde als de wachtlijst) en `STUDENT_SECRET` (een lange willekeurige
 tekst, **Secret**; zonder deze wordt `REFERRAL_SECRET` gebruikt). Brevo moet het domein
 getscreenlimit.com bevestigd hebben, zodat mail van `hello@getscreenlimit.com` aankomt.
+**Eén schooladres, één keer** (optioneel, aangeraden): maak in Cloudflare een D1-database
+`screenlimit-students` (**Storage & Databases → D1 → Create**, locatie **EU**) en geef Claude het
+*Database ID*. Dat komt in `wrangler.jsonc` als binding `STUDENT_DB`; de tabel maakt de Worker zelf.
+Zonder deze database werkt de check ook, maar kan één adres op meer telefoons gebruikt worden.
 Scholenlijst: `server/school-domains.js`, gemaakt door `node scripts/build-school-domains.mjs`
 uit de open Hipo-lijst plus `scripts/school-domains-extra.txt` (Nederlandse en Belgische
 hogescholen en mbo's). Mist er een school: zet het domein in dat bestand en draai het script.

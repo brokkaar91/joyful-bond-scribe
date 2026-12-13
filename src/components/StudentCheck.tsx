@@ -15,6 +15,8 @@ function errorText(error: StudentError): string {
       return tr('That doesn’t look like an e-mail address.');
     case 'not-school':
       return tr('Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.');
+    case 'used':
+      return tr('This school address already unlocked the student price. Bought it on another phone? Tap “Restore purchases”. Something not right? Mail hello@getscreenlimit.com.');
     case 'wrong-code':
       return tr('That code doesn’t work. Check the latest e-mail, or send a new code.');
     case 'too-many':

@@ -92,3 +92,45 @@ test('without Brevo or a secret it says so, and Brevo failing is reported', asyn
   const nonsense = await handleStudent(post({ action: 'dance' }), env, brevo.send);
   assert.equal(nonsense.status, 400);
 });
+
+/** Cloudflare D1, played by an in-memory SQLite (node:sqlite). */
+async function fakeD1() {
+  const { DatabaseSync } = await import('node:sqlite');
+  const sqlite = new DatabaseSync(':memory:');
+  const statement = (sql, values = []) => ({
+    bind: (...v) => statement(sql, v),
+    first: async () => sqlite.prepare(sql).get(...values) ?? null,
+    run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...values).changes) } }),
+  });
+  return { sqlite, prepare: (sql) => statement(sql) };
+}
+
+test('one school address unlocks the student price once, and only a hash is kept', async () => {
+  const db = await fakeD1();
+  const withDb = { ...env, STUDENT_DB: db };
+  const brevo = fakeBrevo();
+  const start = async () => handleStudent(post({ action: 'start', email: 'jan@student.uva.nl' }), withDb, brevo.send);
+  const codeOf = (i) => /(\d{6})/.exec(brevo.mails[i].body.subject)[1];
+
+  // Two phones ask before either confirms: both get a code, only the first one counts.
+  const first = await (await start()).json();
+  const second = await (await start()).json();
+  const ok = await handleStudent(post({ action: 'verify', ticket: first.ticket, code: codeOf(0) }), withDb, brevo.send);
+  assert.deepEqual(await ok.json(), { ok: true });
+  const late = await handleStudent(post({ action: 'verify', ticket: second.ticket, code: codeOf(1) }), withDb, brevo.send);
+  assert.equal(late.status, 409);
+  assert.deepEqual(await late.json(), { ok: false, error: 'used' });
+
+  // A third phone is told straight away, and no mail goes out.
+  const again = await start();
+  assert.deepEqual(await again.json(), { ok: false, error: 'used' });
+  assert.equal(brevo.mails.length, 2);
+
+  // Another student is not affected.
+  const other = await handleStudent(post({ action: 'start', email: 'piet@student.uva.nl' }), withDb, brevo.send);
+  assert.equal(other.status, 200);
+
+  const rows = JSON.stringify(db.sqlite.prepare('SELECT * FROM student_checks').all());
+  assert.equal(rows.includes('jan'), false);
+  assert.equal(rows.includes('uva'), false);
+});

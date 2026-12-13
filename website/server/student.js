@@ -58,6 +58,31 @@ export function isSchoolEmail(email) {
   return false;
 }
 
+/**
+ * One school address, one student price (Geoff, 2026-12-13). Optional: only
+ * with the STUDENT_DB binding (Cloudflare D1). The table is made on first use.
+ * @typedef {{ prepare: (sql: string) => { bind: (...v: unknown[]) => any, first: () => Promise<any>, run: () => Promise<unknown> } }} D1
+ */
+const TABLE = 'CREATE TABLE IF NOT EXISTS student_checks (who TEXT PRIMARY KEY, checked_at INTEGER NOT NULL)';
+
+/** Whether this address already unlocked the student price. @param {D1} db @param {string} who */
+export async function alreadyUsed(db, who) {
+  await db.prepare(TABLE).run();
+  return !!(await db.prepare('SELECT who FROM student_checks WHERE who = ?').bind(who).first());
+}
+
+/** Remember that it did; false when another phone got there first. @param {D1} db @param {string} who @param {number} now */
+export async function markUsed(db, who, now) {
+  await db.prepare(TABLE).run();
+  const result = await db.prepare('INSERT OR IGNORE INTO student_checks (who, checked_at) VALUES (?, ?)').bind(who, now).run();
+  return (/** @type {any} */ (result)?.meta?.changes ?? /** @type {any} */ (result)?.changes ?? 0) > 0;
+}
+
+/** The keyed hash of an address, as the ticket and the table hold it. @param {string} email @param {string} secret */
+export function whoOf(email, secret) {
+  return hmac(secret, `who:${email}`);
+}
+
 /** @param {Uint8Array} bytes */
 function toBase64Url(bytes) {
   let s = '';
@@ -88,7 +113,7 @@ export function newCode() {
  * @param {string} email @param {string} code @param {string} secret
  */
 export async function makeTicket(email, code, secret) {
-  const who = await hmac(secret, `who:${email}`);
+  const who = await whoOf(email, secret);
   const sig = await hmac(secret, `ticket:${who}:${code}`);
   return `${who}.${sig}`;
 }

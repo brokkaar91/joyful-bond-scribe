@@ -45,6 +45,7 @@ describe('startStudentCheck', () => {
     expect(await startStudentCheck('a@uva.nl', reply(400, { ok: false, error: 'not-school' }))).toEqual({ ok: false, error: 'not-school' });
     expect(await startStudentCheck('a@uva.nl', reply(503, { ok: false, error: 'not-configured' }))).toEqual({ ok: false, error: 'unavailable' });
     expect(await startStudentCheck('a@uva.nl', reply(429, {}))).toEqual({ ok: false, error: 'too-many' });
+    expect(await startStudentCheck('a@uva.nl', reply(409, { ok: false, error: 'used' }))).toEqual({ ok: false, error: 'used' });
     const offline = jest.fn(async () => {
       throw new Error('offline');
     }) as unknown as typeof fetch;

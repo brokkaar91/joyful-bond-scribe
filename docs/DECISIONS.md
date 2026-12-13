@@ -10,7 +10,12 @@ Geoff: the tick box ("I'm a student") was open to anyone. Now the app asks for a
 address; the website (`/api/student`) mails a 6-digit code through Brevo and returns a signed
 ticket (a keyed hash of the address, signed with the code, no database). A code never
 expires (Geoff: some school mail arrives hours late); the phone keeps the pending ticket and
-address until the code is typed in, also when the app is closed. Right code → the app remembers
+address until the code is typed in, also when the app is closed. One school address unlocks
+the student price once (Geoff): with the `STUDENT_DB` D1 binding the Worker keeps the keyed hash
+of each confirmed address; a second phone gets "used" before any mail goes out. A code alone
+can't be passed on (it only works with the ticket on the phone that asked); the real way round
+was a student forwarding new codes to friends, and that is what the hash stops. A student who
+bought on one phone restores the purchase on the next one. Right code → the app remembers
 the date and shows the student plan. Gmail, Hotmail, Outlook, Yahoo, iCloud and other personal
 providers are refused in the app and on the server. Schools: the open Hipo list (~10,000
 universities) plus Dutch and Belgian hogescholen and MBO colleges it misses, and academic

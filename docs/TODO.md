@@ -15,6 +15,7 @@ Laatst bijgewerkt: 13 december 2026.
   - [ ] Optioneel: Duitse en Franse templates (`BREVO_TEMPLATE_DE`, `BREVO_TEMPLATE_FR`); tot dan krijgen zij de Engelse mail
   - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
   - [ ] Cloudflare: `STUDENT_SECRET` (Secret, lange willekeurige tekst) voor de studentencheck; daarna in de app testen met een school-mailadres
+  - [ ] Cloudflare: D1-database `screenlimit-students` (EU) aanmaken en het Database ID aan Claude geven, zodat één schooladres maar één keer werkt
 - [ ] Bedrijfsgegevens doorgeven aan Claude, zodat de lege plekken op de website (contact- en privacypagina) gevuld worden: bedrijfsnaam, adres, KVK-nummer, btw-nummer. Google kan een privacybeleid met lege plekken afkeuren.
 
 ## 1b. Duits en Frans afmaken
