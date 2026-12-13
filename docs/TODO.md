@@ -14,6 +14,7 @@ Laatst bijgewerkt: 13 december 2026.
   - [ ] Cloudflare: `BREVO_API_KEY` (Secret), `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL`
   - [ ] Optioneel: Duitse en Franse templates (`BREVO_TEMPLATE_DE`, `BREVO_TEMPLATE_FR`); tot dan krijgen zij de Engelse mail
   - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
+  - [ ] Cloudflare: `STUDENT_SECRET` (Secret, lange willekeurige tekst) voor de studentencheck; daarna in de app testen met een school-mailadres
 - [ ] Bedrijfsgegevens doorgeven aan Claude, zodat de lege plekken op de website (contact- en privacypagina) gevuld worden: bedrijfsnaam, adres, KVK-nummer, btw-nummer. Google kan een privacybeleid met lege plekken afkeuren.
 
 ## 1b. Duits en Frans afmaken

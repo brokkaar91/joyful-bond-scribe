@@ -47,7 +47,7 @@ export const LIFETIME_OFFER_PRICE = 59.99;
 /** "50": how much lower the launch offer is than the regular lifetime price. */
 export const LIFETIME_DISCOUNT = Math.round((1 - LIFETIME_OFFER_PRICE / LIFETIME_REGULAR) * 100);
 
-/** Students declare it themselves for now; switch off if it gets abused. */
+/** The student plan, behind a code sent to a school address (services/student.ts). */
 export const STUDENT_PLAN = true;
 
 export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';

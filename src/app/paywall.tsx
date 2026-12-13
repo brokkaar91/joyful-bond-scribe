@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { StudentCheck } from '@/components/StudentCheck';
 import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
 import { LIFETIME_DISCOUNT, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { timeBackFromTimers } from '@/lib/appTimers';
@@ -11,6 +12,7 @@ import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/pre
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { startMyChallenge } from '@/services/challenge';
+import { studentVerifiedAt } from '@/services/student';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -57,7 +59,11 @@ export default function Paywall() {
   const play = useIntro();
 
   const [student, setStudent] = useState(false);
-  const [declared, setDeclared] = useState(false);
+  // The student price needs the school-email check (StudentCheck); it stays done on this phone.
+  const [verified, setVerified] = useState(false);
+  useEffect(() => {
+    void studentVerifiedAt().then((at) => setVerified(at !== null));
+  }, []);
   const [plans, setPlans] = useState<Plan[]>(() => fallbackPlans(false));
   const [live, setLive] = useState(false);
   const [loading, setLoading] = useState(available);
@@ -173,7 +179,7 @@ export default function Paywall() {
         : plan.kind === 'monthly'
           ? tr('{price} a month. Renews automatically; cancel anytime in Google Play.', { price: plan.price })
           : tr('{price} a year. Renews automatically; cancel anytime in Google Play.', { price: plan.price });
-  const needsDeclaration = student && !declared;
+  const needsCheck = student && !verified;
 
   return (
     <ScreenBackground>
@@ -237,23 +243,9 @@ export default function Paywall() {
           ))}
         </View>
 
-        {student ? (
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: declared }}
-            onPress={() => setDeclared(!declared)}
-            style={styles.declare}
-          >
-            <View style={[styles.box, { borderColor: declared ? c.accent : c.glassBorder, backgroundColor: declared ? c.accent : 'transparent' }]}>
-              {declared ? <Icon name="check" size={14} color={c.textOnAccent} strokeWidth={3} /> : null}
-            </View>
-            <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-              {tr('I’m a student at an MBO, a university of applied sciences or a university.')}
-            </Text>
-          </Pressable>
-        ) : null}
+        {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
 
-        <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsDeclaration} onPress={() => void start()} />
+        <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
         {fine ? <Text style={[t.caption, styles.center, { color: c.textMuted }]}>{fine}</Text> : null}
         {error ? (
           <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>
@@ -352,8 +344,6 @@ const styles = StyleSheet.create({
   radioDot: { width: 10, height: 10, borderRadius: 5 },
   badge: { paddingHorizontal: 6, paddingVertical: 3, borderRadius: 6 },
   badgeText: { fontSize: 10, fontWeight: '800', letterSpacing: 0.4 },
-  declare: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start', minHeight: MIN_TOUCH },
-  box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   center: { textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: space.lg },
   link: { minHeight: MIN_TOUCH, textAlignVertical: 'center', paddingTop: 14, fontWeight: '600' },

@@ -122,6 +122,17 @@ die link aan en bevestigt die vriend de aanmelding, dan telt dat mee. Zo aanzett
 
 Zonder `REFERRAL_SECRET` werkt alles gewoon, alleen zonder uitnodigingslinks.
 
+### Studentencheck (`/api/student`)
+
+De studentenprijs verschijnt pas na een code op een school-mailadres. Nodig in Cloudflare
+(**Workers & Pages → joyful-bond-scribe → Settings → Variables and Secrets**):
+`BREVO_API_KEY` (dezelfde als de wachtlijst) en `STUDENT_SECRET` (een lange willekeurige
+tekst, **Secret**; zonder deze wordt `REFERRAL_SECRET` gebruikt). Brevo moet het domein
+getscreenlimit.com bevestigd hebben, zodat mail van `hello@getscreenlimit.com` aankomt.
+Scholenlijst: `server/school-domains.js`, gemaakt door `node scripts/build-school-domains.mjs`
+uit de open Hipo-lijst plus `scripts/school-domains-extra.txt` (Nederlandse en Belgische
+hogescholen en mbo's). Mist er een school: zet het domein in dat bestand en draai het script.
+
 **Beloning uitdelen bij de lancering:** Brevo → Contacts → filter `REFERRALS` groter dan of
 gelijk aan 3 → exporteer. Maak in de Play Console per persoon een promotiecode voor een maand
 Premium (**Monetize → Promo codes**) en mail die.

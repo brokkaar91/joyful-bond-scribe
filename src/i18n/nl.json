@@ -322,7 +322,6 @@
  "Win back your evenings.": "Win je avonden terug.",
  "You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.": "Je zit {daily} per dag in je gekozen apps. In dit tempo is dat {years} jaar van je wakkere leven tot je 80e. Tijd om daar wat van terug te winnen.",
  "Seven days with everything unlocked. At the end you see what you won back, and you decide.": "Zeven dagen met alles ontgrendeld. Aan het eind zie je wat je hebt teruggewonnen, en beslis jij.",
- "I’m a student at an MBO, a university of applied sciences or a university.": "Ik studeer aan een mbo, hogeschool of universiteit.",
  "One moment…": "Even geduld…",
  "Continue with the free version": "Doorgaan met de gratis versie",
  "Show all plans": "Alle abonnementen bekijken",
@@ -1651,5 +1650,12 @@
  "About gambling: free and confidential, by phone or chat, day and night": "Over gokken: gratis en vertrouwelijk, via telefoon of chat, dag en nacht",
  "Close every licensed British gambling site and app to yourself, for 6 months or longer": "Sluit elke legale Britse goksite en gokapp voor jezelf af, voor 6 maanden of langer",
  "Close every licensed Australian betting site and app to yourself, for 3 months or longer": "Sluit elke legale Australische goksite en gokapp voor jezelf af, voor 3 maanden of langer",
- "Someone who listens, day and night, by phone, text or chat": "Iemand die luistert, dag en nacht, via telefoon, sms of chat"
+ "Someone who listens, day and night, by phone, text or chat": "Iemand die luistert, dag en nacht, via telefoon, sms of chat",
+ "Show that you’re a student": "Laat zien dat je student bent",
+ "Type the e-mail address from your university, university of applied sciences or MBO. We send a code there. We don’t keep the address.": "Typ het mailadres van je universiteit, hogeschool of mbo. We sturen daar een code naartoe. Het adres bewaren we niet.",
+ "Your school e-mail address": "Het mailadres van je school",
+ "you@student.school.nl": "jij@student.school.nl",
+ "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Gebruik het mailadres van je school. Gmail, Hotmail, Outlook en andere privéadressen werken niet.",
+ "That code has expired. Send a new one.": "Die code is verlopen. Vraag een nieuwe aan.",
+ "The student check isn’t available yet. Try again later, or pick another plan.": "De studentencheck werkt nog niet. Probeer het later nog eens, of kies een ander abonnement."
 }

@@ -81,5 +81,8 @@ Daarna een nieuwe build maken (`npm run build:apk`).
   wat Google eist.
 - Laat de abonnementsvoorwaarden (en de tekst op de website onder /terms)
   juridisch nakijken.
-- Studentenprijs: nu op eerlijkheid ("ik ben student"). Als het misbruikt
-  wordt, zet `STUDENT_PLAN` uit of stap over op codes via scholen.
+- Studentenprijs: alleen na een code op een school-mailadres (de website stuurt die via Brevo;
+  Gmail, Hotmail en andere privéadressen worden geweigerd). Daarvoor moeten in Cloudflare
+  `BREVO_API_KEY` en `STUDENT_SECRET` (of `REFERRAL_SECRET`) staan; zonder die twee zegt de app
+  "de studentencheck werkt nog niet". Mist er een school? Zet het domein in
+  `website/scripts/school-domains-extra.txt` en draai `node scripts/build-school-domains.mjs`.

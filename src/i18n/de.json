@@ -322,7 +322,6 @@
  "Win back your evenings.": "Hol dir deine Abende zurück.",
  "You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.": "Du verbringst {daily} pro Tag in deinen gewählten Apps. In diesem Tempo sind das bis 80 ganze {years} Jahre deiner wachen Zeit. Holen wir uns etwas davon zurück.",
  "Seven days with everything unlocked. At the end you see what you won back, and you decide.": "Sieben Tage mit allem freigeschaltet. Am Ende siehst du, was du zurückgewonnen hast, und entscheidest selbst.",
- "I’m a student at an MBO, a university of applied sciences or a university.": "Ich studiere an einer Hochschule oder Uni oder mache eine Ausbildung.",
  "One moment…": "Einen Moment …",
  "Continue with the free version": "Mit der Gratisversion weitermachen",
  "Show all plans": "Alle Abos zeigen",
@@ -1651,5 +1650,12 @@
  "About gambling: free and confidential, by phone or chat, day and night": "Rund ums Glücksspiel: kostenlos und vertraulich, per Telefon oder Chat, Tag und Nacht",
  "Close every licensed British gambling site and app to yourself, for 6 months or longer": "Sperr dich selbst für alle legalen britischen Glücksspielseiten und -Apps, 6 Monate oder länger",
  "Close every licensed Australian betting site and app to yourself, for 3 months or longer": "Sperr dich selbst für alle legalen australischen Wettseiten und -Apps, 3 Monate oder länger",
- "Someone who listens, day and night, by phone, text or chat": "Jemand, der zuhört, Tag und Nacht, per Telefon, SMS oder Chat"
+ "Someone who listens, day and night, by phone, text or chat": "Jemand, der zuhört, Tag und Nacht, per Telefon, SMS oder Chat",
+ "Show that you’re a student": "Zeig, dass du studierst",
+ "Type the e-mail address from your university, university of applied sciences or MBO. We send a code there. We don’t keep the address.": "Gib die Mailadresse deiner Uni, Hochschule oder Berufsschule ein. Wir schicken dir dorthin einen Code. Die Adresse speichern wir nicht.",
+ "Your school e-mail address": "Die Mailadresse deiner Uni oder Schule",
+ "you@student.school.nl": "du@stud.hochschule.de",
+ "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Nimm die Mailadresse deiner Uni oder Schule. Gmail, Hotmail, Outlook und andere private Adressen funktionieren nicht.",
+ "That code has expired. Send a new one.": "Der Code ist abgelaufen. Lass dir einen neuen schicken.",
+ "The student check isn’t available yet. Try again later, or pick another plan.": "Der Studierenden-Check ist noch nicht verfügbar. Versuch es später noch mal oder wähl einen anderen Tarif."
 }

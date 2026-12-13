@@ -322,7 +322,6 @@
  "Win back your evenings.": "Reprends tes soirées.",
  "You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.": "Tu passes {daily} par jour dans les apps que tu as choisies. À ce rythme, ça fait {years} ans de ta vie éveillée d’ici tes 80 ans. Reprenons-en un peu.",
  "Seven days with everything unlocked. At the end you see what you won back, and you decide.": "Sept jours avec tout débloqué. À la fin, tu vois ce que tu as regagné, et c’est toi qui décides.",
- "I’m a student at an MBO, a university of applied sciences or a university.": "Je suis étudiant·e (université, haute école, BTS ou formation pro).",
  "One moment…": "Un instant…",
  "Continue with the free version": "Continuer avec la version gratuite",
  "Show all plans": "Voir toutes les formules",
@@ -1651,5 +1650,12 @@
  "About gambling: free and confidential, by phone or chat, day and night": "Sur les jeux d’argent : gratuit et confidentiel, par téléphone ou chat, jour et nuit",
  "Close every licensed British gambling site and app to yourself, for 6 months or longer": "Ferme-toi l’accès à tous les sites et applis de jeux légaux au Royaume-Uni, pour 6 mois ou plus",
  "Close every licensed Australian betting site and app to yourself, for 3 months or longer": "Ferme-toi l’accès à tous les sites et applis de paris légaux en Australie, pour 3 mois ou plus",
- "Someone who listens, day and night, by phone, text or chat": "Quelqu’un qui t’écoute, jour et nuit, par téléphone, SMS ou chat"
+ "Someone who listens, day and night, by phone, text or chat": "Quelqu’un qui t’écoute, jour et nuit, par téléphone, SMS ou chat",
+ "Show that you’re a student": "Montre que tu es étudiant·e",
+ "Type the e-mail address from your university, university of applied sciences or MBO. We send a code there. We don’t keep the address.": "Saisis l’adresse e-mail de ton université, de ta haute école ou de ton école. On t’y envoie un code. On ne garde pas l’adresse.",
+ "Your school e-mail address": "L’adresse e-mail de ton école",
+ "you@student.school.nl": "toi@etu.universite.fr",
+ "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Utilise l’adresse e-mail de ton école. Gmail, Hotmail, Outlook et les autres adresses perso ne marchent pas.",
+ "That code has expired. Send a new one.": "Ce code a expiré. Demande-en un nouveau.",
+ "The student check isn’t available yet. Try again later, or pick another plan.": "La vérification étudiante n’est pas encore disponible. Réessaie plus tard, ou choisis une autre formule."
 }

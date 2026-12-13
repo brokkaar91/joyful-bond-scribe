@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-13 — Student price only after a school-email code
+Geoff: the tick box ("I'm a student") was open to anyone. Now the app asks for a school
+address; the website (`/api/student`) mails a 6-digit code through Brevo and returns a signed
+ticket (a keyed hash of the address + expiry, no database). Right code → the app remembers
+the date and shows the student plan. Gmail, Hotmail, Outlook, Yahoo, iCloud and other personal
+providers are refused in the app and on the server. Schools: the open Hipo list (~10,000
+universities) plus Dutch and Belgian hogescholen and MBO colleges it misses, and academic
+endings (.edu, .ac.uk, …); subdomains match (student.uva.nl → uva.nl). The address is never
+stored. Rate limit: the Worker's 5 posts a minute per visitor. Checked once, not every year:
+Google Play can't raise one person's subscription price, and a prepaid plan would lose the
+free week. Rejected: SheerID (quote-only, too costly now) and UNiDAYS / Student Beans
+(commission, built for web shops).
+
 ## 2026-12-13 — No separate US version; English follows the phone
 Geoff asked whether a US-English version with dollars is needed. No: Google Play shows every
 price in the buyer's own currency (the paywall uses the store's price), and the English text
@@ -906,7 +919,7 @@ This replaces SPEC.md §11.
   rules), Feed filter, websites and Browser AI, the weekly report and Time
   back history, the lab, the circle. Limits live in `src/lib/premium.ts`.
 - **Prices** (Google Play, incl. VAT): €39.99/year (default, 7 days free),
-  €6.99/month, €19.99/year for students (self-declared for now), lifetime
+  €6.99/month, €19.99/year for students (school-email code since 2026-12-13), lifetime
   always for sale: a temporary launch offer of €59.99 instead of the regular
   €119.99 ("−50%", `LIFETIME_OFFER` in `src/config/billing.ts`; see 2026-12-13).
 - **The trial is the 7-day challenge.** After onboarding the paywall offers

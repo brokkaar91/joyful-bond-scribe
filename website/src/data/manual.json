@@ -2220,10 +2220,10 @@
         "fr": "Choisir une formule"
        },
        "text": {
-        "en": "Settings → Premium: monthly, yearly, or once for life. Students see a student price.",
-        "nl": "Instellingen → Premium: maandelijks, jaarlijks, of één keer voor altijd. Studenten zien een studentenprijs.",
-        "de": "Einstellungen → Premium: monatlich, jährlich oder einmal für immer. Studierende sehen einen Studi-Preis.",
-        "fr": "Réglages → Premium : mensuel, annuel, ou une seule fois à vie. Les étudiant·es voient un prix étudiant."
+        "en": "Settings → Premium: monthly, yearly, or once for life. Students see a student price after a code sent to their school email address (Gmail and other personal addresses don’t work).",
+        "nl": "Instellingen → Premium: maandelijks, jaarlijks, of één keer voor altijd. Studenten zien een studentenprijs, na een code op het mailadres van hun school (Gmail en andere privéadressen werken niet).",
+        "de": "Einstellungen → Premium: monatlich, jährlich oder einmal für immer. Studierende sehen einen Studi-Preis, nach einem Code an die Mailadresse ihrer Uni oder Schule (Gmail und andere private Adressen gehen nicht).",
+        "fr": "Réglages → Premium : mensuel, annuel, ou une seule fois à vie. Les étudiant·es voient un prix étudiant, après un code envoyé à l’adresse e-mail de leur école (Gmail et les autres adresses perso ne marchent pas)."
        }
       },
       {

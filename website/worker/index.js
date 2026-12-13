@@ -12,6 +12,7 @@ import {
 } from '../functions/api/detox.js';
 import { handleInviteJoin, handleInviteStatus } from '../functions/api/invite.js';
 import { handleReferral } from '../functions/api/referral.js';
+import { handleStudent } from '../functions/api/student.js';
 import { handleWaitlist } from '../functions/api/waitlist.js';
 import { isLeagueCode } from '../server/detox.js';
 import { isCode, playLink } from '../server/invites.js';
@@ -28,6 +29,8 @@ import { isCode, playLink } from '../server/invites.js';
 const ROUTES = {
   '/api/waitlist': handleWaitlist,
   '/api/referral': handleReferral,
+  // The student check (server/student.js): a code to a school address.
+  '/api/student': handleStudent,
   '/api/invite/status': handleInviteStatus,
   '/api/invite/join': handleInviteJoin,
   // Detox Together (server/detox.js). Without the DETOX_DB binding they answer "off".
