@@ -1644,5 +1644,7 @@
  "A small widget with the shield: the screen time of your whole phone today, next to your usual day. You see it without opening ScreenLimit.": "Een kleine widget met het schild: de schermtijd van je hele telefoon vandaag, naast je gewone dag. Je ziet het zonder ScreenLimit te openen.",
  "Add the widget": "Widget toevoegen",
  "Check your home screen": "Kijk op je beginscherm",
- "Not now? It is always in Settings → Home-screen widgets.": "Niet nu? Hij staat altijd in Instellingen → Widgets op je beginscherm."
+ "Not now? It is always in Settings → Home-screen widgets.": "Niet nu? Hij staat altijd in Instellingen → Widgets op je beginscherm.",
+ "▼ {n} min": "▼ {n} min",
+ "▲ {n} min": "▲ {n} min"
 }

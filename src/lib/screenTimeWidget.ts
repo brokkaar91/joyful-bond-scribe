@@ -30,6 +30,12 @@ export function screenTimeView(week: DayUsage[], usual: number) {
       : diff <= 0
         ? tr('▼ {n} min under your usual day', { n: Math.round(-diff) })
         : tr('▲ {n} min over your usual day', { n: Math.round(diff) }),
+    /** The same, short, for the narrow column next to the week bars. */
+    deltaShort: !known
+      ? ''
+      : diff <= 0
+        ? tr('▼ {n} min', { n: Math.round(-diff) })
+        : tr('▲ {n} min', { n: Math.round(diff) }),
     under: !known || diff <= 0,
     fill: known ? Math.min(1, today / usual) : 0,
     usualLabel: known ? tr('Usual day: {time}', { time: formatDuration(usual) }) : '',

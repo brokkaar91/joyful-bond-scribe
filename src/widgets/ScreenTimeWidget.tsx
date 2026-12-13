@@ -16,6 +16,8 @@ export type ScreenTimeView = {
   label: string;
   /** "Whole phone · today". */
   scope: string;
+  /** "▼ 34 min", for the week layout. */
+  deltaShort: string;
   /** "1h 48m". */
   big: string;
   /** "▼ 34 min under your usual day", or '' when there is no usual day yet. */
@@ -69,17 +71,17 @@ function WeekLayout({ v }: { v: ScreenTimeView }) {
   const BAR = 70;
   return (
     <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'row', flexGap: 14 }}>
-      <FlexWidget style={{ width: 118, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <FlexWidget style={{ width: 132, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
         <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
           <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
           <FlexWidget style={{ flexDirection: 'column' }}>
             <TextWidget text={v.label} style={{ fontSize: 12, fontWeight: '700', color: '#E2E7F5' }} maxLines={1} truncate="END" />
-            <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={1} truncate="END" />
+            <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={2} />
           </FlexWidget>
         </FlexWidget>
         <FlexWidget style={{ flexDirection: 'column' }}>
           <TextWidget text={v.big} style={{ fontSize: 28, fontWeight: '800', color: '#F3F6FF' }} />
-          {v.delta ? <TextWidget text={v.delta} style={{ fontSize: 12, fontWeight: '700', color: v.under ? MINT : AMBER }} maxLines={1} /> : null}
+          {v.deltaShort ? <TextWidget text={v.deltaShort} style={{ fontSize: 12, fontWeight: '700', color: v.under ? MINT : AMBER }} maxLines={1} /> : null}
         </FlexWidget>
         <TextWidget text={v.weekLabel} style={{ fontSize: 11, color: '#8E97AE' }} maxLines={1} />
       </FlexWidget>

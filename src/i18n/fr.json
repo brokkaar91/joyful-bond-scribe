@@ -1644,5 +1644,7 @@
  "A small widget with the shield: the screen time of your whole phone today, next to your usual day. You see it without opening ScreenLimit.": "Un petit widget avec le bouclier : le temps d’écran de tout ton téléphone aujourd’hui, à côté de ta journée habituelle. Tu le vois sans ouvrir ScreenLimit.",
  "Add the widget": "Ajouter le widget",
  "Check your home screen": "Regarde ton écran d’accueil",
- "Not now? It is always in Settings → Home-screen widgets.": "Pas maintenant ? Il est toujours dans Réglages → Widgets de l’écran d’accueil."
+ "Not now? It is always in Settings → Home-screen widgets.": "Pas maintenant ? Il est toujours dans Réglages → Widgets de l’écran d’accueil.",
+ "▼ {n} min": "▼ {n} min",
+ "▲ {n} min": "▲ {n} min"
 }
