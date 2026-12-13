@@ -106,6 +106,7 @@ type NativeModuleShape = {
   getOemName(): Promise<string>;
   // Optional: a build from before it has none.
   getNextAlarm?(): Promise<number | null>;
+  requestPinWidget?(name: string): Promise<boolean>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
 
@@ -264,6 +265,10 @@ export const PauseLoopNative = {
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';
+  },
+  /** Asks Android to put a widget on the home screen; false when it can't (then: long-press the home screen). */
+  async requestPinWidget(name: string): Promise<boolean> {
+    return (await native?.requestPinWidget?.(name).catch(() => false)) ?? false;
   },
   /** When the next alarm goes off, or null when none is set (or unknown). */
   async getNextAlarm(): Promise<Date | null> {

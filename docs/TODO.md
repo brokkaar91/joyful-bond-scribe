@@ -22,6 +22,11 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Hulplijnen voor gokken in Duitsland (bijv. BZgA "Check dein Spiel", OASIS-sperre) en Frankrijk (Joueurs Info Service, ANJ) toevoegen; nu staan alleen Nederlandse en Belgische lijnen in de app
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
+## 1c. Focus-widget testen
+- [ ] Nieuwe build, dan op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
+- [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
+- [ ] Gratis account: op 60 tikken opent het betaalscherm
+
 ## 2. Google Play: testen
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)
 - [ ] Interne test live zetten en de app zelf via de testlink installeren

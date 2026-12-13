@@ -60,6 +60,26 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     './modules/pauseloop-native/plugin/withPauseLoopNative',
+    // The Focus widget on the home screen (src/widgets, Geoff 2026-12-13: W5).
+    [
+      'react-native-android-widget',
+      {
+        widgets: [
+          {
+            name: 'Focus',
+            label: 'ScreenLimit Focus',
+            description: 'Start Focus in one tap: 15, 30 or 60 minutes, or 2 hours.',
+            minWidth: '250dp',
+            minHeight: '110dp',
+            targetCellWidth: 4,
+            targetCellHeight: 2,
+            resizeMode: 'horizontal|vertical',
+            previewImage: './assets/widget-focus-preview.png',
+            updatePeriodMillis: 1800000,
+          },
+        ],
+      },
+    ],
     [
       'expo-notifications',
       {

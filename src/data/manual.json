@@ -985,6 +985,82 @@
      }
     },
     {
+     "id": "widget",
+     "title": {
+      "en": "Focus from your home screen",
+      "nl": "Focus vanaf je beginscherm",
+      "de": "Fokus vom Startbildschirm",
+      "fr": "Focus depuis ton écran d’accueil"
+     },
+     "intro": {
+      "en": "The ScreenLimit Focus widget starts a Focus with one tap, without looking for the app first.",
+      "nl": "De widget ScreenLimit Focus start met één tik een Focus, zonder dat je eerst de app hoeft te zoeken.",
+      "de": "Das Widget ScreenLimit Focus startet mit einem Tipp einen Fokus, ohne dass du erst die App suchen musst.",
+      "fr": "Le widget ScreenLimit Focus lance un Focus en une touche, sans chercher l’app d’abord."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "Put it on your home screen",
+        "nl": "Zet hem op je beginscherm",
+        "de": "Leg es auf den Startbildschirm",
+        "fr": "Mets-le sur ton écran d’accueil"
+       },
+       "text": {
+        "en": "On Today, under Focus, tap “Put Focus on your home screen” and confirm. Or touch and hold an empty spot on your home screen, tap Widgets and drag “ScreenLimit Focus” into place.",
+        "nl": "Tik op Vandaag, onder Focus, op “Zet Focus op je beginscherm” en bevestig. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep “ScreenLimit Focus” naar zijn plek.",
+        "de": "Tipp unter „Heute“ bei Fokus auf „Fokus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh „ScreenLimit Focus“ an seinen Platz.",
+        "fr": "Dans Aujourd’hui, sous Focus, touche « Mettre Focus sur ton écran d’accueil » et confirme. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais glisser « ScreenLimit Focus » à sa place."
+       }
+      },
+      {
+       "title": {
+        "en": "Tap a time",
+        "nl": "Tik op een tijd",
+        "de": "Tipp auf eine Zeit",
+        "fr": "Touche une durée"
+       },
+       "text": {
+        "en": "15, 30 or 60 minutes, or 2 hours. ScreenLimit opens with your Focus already running. Free goes up to 30 minutes; longer needs Premium.",
+        "nl": "15, 30 of 60 minuten, of 2 uur. ScreenLimit opent met je Focus al aan. Gratis gaat tot 30 minuten; langer hoort bij Premium.",
+        "de": "15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Fokus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
+        "fr": "15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé. En gratuit, c’est jusqu’à 30 minutes ; plus long avec Premium."
+       }
+      },
+      {
+       "title": {
+        "en": "See it running",
+        "nl": "Zie dat hij loopt",
+        "de": "Sieh, dass er läuft",
+        "fr": "Vois qu’il tourne"
+       },
+       "text": {
+        "en": "While a Focus runs, the widget turns green and shows until when.",
+        "nl": "Zolang een Focus loopt, kleurt de widget groen en zie je tot hoe laat.",
+        "de": "Solange ein Fokus läuft, wird das Widget grün und zeigt, bis wann.",
+        "fr": "Tant qu’un Focus tourne, le widget passe au vert et affiche jusqu’à quelle heure."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "Android never puts a widget on your home screen by itself: you choose where it goes.",
+       "nl": "Android zet nooit zelf een widget op je beginscherm: jij kiest waar hij komt.",
+       "de": "Android legt nie von selbst ein Widget auf deinen Startbildschirm: Du wählst, wo es hinkommt.",
+       "fr": "Android ne place jamais un widget tout seul sur ton écran d’accueil : c’est toi qui choisis où il va."
+      }
+     ],
+     "try": {
+      "label": {
+       "en": "Go to Focus",
+       "nl": "Naar Focus",
+       "de": "Zum Fokus",
+       "fr": "Aller au Focus"
+      },
+      "route": "/today"
+     }
+    },
+    {
      "id": "strict",
      "title": {
       "en": "Strict mode",

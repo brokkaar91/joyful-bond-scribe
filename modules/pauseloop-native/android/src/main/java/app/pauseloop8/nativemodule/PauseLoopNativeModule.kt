@@ -131,6 +131,19 @@ class PauseLoopNativeModule : Module() {
       alarms.nextAlarmClock?.triggerTime?.toDouble()
     }
 
+    // Asks the launcher to put a ScreenLimit widget on the home screen (Android 8+).
+    // Android shows its own dialog; false when the launcher can't pin widgets,
+    // so the app explains the long-press way instead. `name` is the widget's
+    // name in app.config.ts; react-native-android-widget makes the receiver
+    // <package>.widget.<name>.
+    AsyncFunction("requestPinWidget") { name: String ->
+      if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return@AsyncFunction false
+      val manager = android.appwidget.AppWidgetManager.getInstance(context)
+      if (!manager.isRequestPinAppWidgetSupported) return@AsyncFunction false
+      val provider = android.content.ComponentName(context.packageName, "${context.packageName}.widget.$name")
+      manager.requestPinAppWidget(provider, null, null)
+    }
+
     AsyncFunction("getInstalledApps") {
       apps.launcherApps().map {
         mapOf(

@@ -27,6 +27,8 @@ import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { runningFocus } from '@/services/focus';
+import { updateFocusWidget } from '@/widgets/focusWidgetState';
 import { ThemeProvider } from '@/theme';
 
 export default function RootLayout() {
@@ -90,6 +92,14 @@ export default function RootLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The Focus widget follows the app: its language, and whether a Focus runs.
+  useEffect(() => {
+    if (!ready) return;
+    void runningFocus()
+      .then((f) => updateFocusWidget(f?.endsAt ?? null))
+      .catch(() => undefined);
+  }, [ready, language]);
+
   // The watcher may navigate straight away (a pause left waiting while the app
   // was closed), so it starts only once the screens below are mounted.
   useEffect(() => {
@@ -121,6 +131,10 @@ export default function RootLayout() {
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
       void trackInvite().catch(() => undefined);
       void detoxMorningTick();
+      // A Focus may have ended while the app was away.
+      void runningFocus()
+        .then((f) => updateFocusWidget(f?.endsAt ?? null))
+        .catch(() => undefined);
     });
     void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
     // An invited friend counts after 3 days of use; each start is a day seen.

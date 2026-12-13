@@ -18,8 +18,13 @@ SPEC.md, **these win**. Newest first.
 - **Share images** (og-en/nl/de/fr.png) are new, in the Play Store style; the old ones still had
   the old slogan and an Instagram logo.
 - **Nacht-meter:** not built (Geoff: "word teveel").
-- **Widgets:** Geoff likes the logo widget and the quick Focus button; five more ideas (W4–W8)
-  are on the design canvas. Not built yet.
+- **Focus widget (W5) built.** "ScreenLimit Focus" on the home screen: the shield and four times
+  (15, 30, 60 min, 2 h). A tap opens screenlimit://focus?minutes=N, which starts the Focus and
+  shows Today; over 30 minutes without Premium opens the paywall. While a Focus runs the widget is
+  green with "Focus until 10:47". People add it from Today ("Put Focus on your home screen":
+  Android's own dialog) or by long-pressing the home screen → Widgets. Android never adds one by
+  itself. Built with react-native-android-widget 0.17.2 (the last version for Expo 53).
+  The other widget ideas (W1–W4, W6–W8) stay on the canvas.
 
 ## 2026-12-12 — Free users see the top of their week; the website shows today's app
 

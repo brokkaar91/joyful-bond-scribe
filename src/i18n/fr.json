@@ -1606,5 +1606,12 @@
  "There is more in your week": "Il y a plus dans ta semaine",
  "Where all your time went, how often you picked up your phone, your hardest hour, the pauses you let go and how your weeks are changing.": "Où est passé tout ton temps, combien de fois tu as pris ton téléphone, ton heure la plus dure, les pauses où tu as laissé tomber et comment tes semaines évoluent.",
  "See your full week with Premium": "Vois toute ta semaine avec Premium",
- "ScreenLimit speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.": "ScreenLimit parle allemand, anglais, français et néerlandais. L’anglais par défaut, sauf si tu choisis une autre langue ou le laisses suivre ton téléphone."
+ "ScreenLimit speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.": "ScreenLimit parle allemand, anglais, français et néerlandais. L’anglais par défaut, sauf si tu choisis une autre langue ou le laisses suivre ton téléphone.",
+ "Start Focus": "Lancer le Focus",
+ "Choose how long. One tap.": "Choisis la durée. Une touche.",
+ "Focus until {time}": "Focus jusqu’à {time}",
+ "Your chosen apps are closed for now": "Tes apps choisies sont fermées pour l’instant",
+ "Open ScreenLimit": "Ouvrir ScreenLimit",
+ "Put Focus on your home screen": "Mettre Focus sur ton écran d’accueil",
+ "Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag “ScreenLimit Focus” to where you want it.": "Maintiens un espace vide de ton écran d’accueil, touche Widgets, trouve ScreenLimit et fais glisser « ScreenLimit Focus » là où tu veux."
 }

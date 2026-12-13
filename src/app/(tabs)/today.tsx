@@ -32,12 +32,11 @@ import {
   useNeedsUsageAccess,
   type IconName,
   HelpButton,
+  TextButton,
 } from '@/components';
 import {
   activeDeepPauseSessions,
-  deleteDeepPauseSession,
   getSetting,
-  insertDeepPauseSession,
   listDeepPauseSchedules,
   listHardBlockRules,
   pausesByPackageToday,
@@ -48,7 +47,6 @@ import {
   isSessionActive,
   nextWindow,
   remainingMs,
-  startSession,
   type DeepPauseSchedule,
   type DeepPauseSession,
 } from '@/lib/deepPause';
@@ -70,11 +68,12 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
-import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
+import { endFocus as endFocusNow, startFocus as startFocusNow } from '@/services/focus';
+import { addFocusWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
@@ -231,20 +230,8 @@ export default function Today() {
   const needsUsage = useNeedsUsageAccess();
 
   async function startFocus() {
-    const next = startSession({
-      label: tr('Focus'),
-      minutes: focusMin,
-      packages: selected.map((a) => a.package),
-      unbreakable: false,
-      now: new Date(),
-    });
-    await insertDeepPauseSession(next);
-    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
-    await usePause.getState().endGrace(next.packages);
-    await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
-    // Focus is enforced through blocks, so make sure they are on.
-    if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
-    await syncNativeWatchLists();
+    // Shared with the home-screen widget (src/services/focus.ts).
+    const next = await startFocusNow(focusMin, selected.map((a) => a.package));
     setSession(next);
     setFocusSession(next);
     setNow(new Date());
@@ -254,9 +241,7 @@ export default function Today() {
     // Only a breakable Focus ends early; a strict block is not cancellable —
     // that is what the user asked for.
     if (!focusSession) return;
-    await deleteDeepPauseSession(focusSession.id);
-    await PauseLoopNative.cancelDeepPause(focusSession.id);
-    await syncNativeWatchLists();
+    await endFocusNow(focusSession);
     await load();
   }
 
@@ -502,10 +487,13 @@ export default function Today() {
           {selected.length === 0 ? (
             <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
           ) : (
-            <PrimaryButton
-              label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
-              onPress={() => void startFocus()}
-            />
+            <>
+              <PrimaryButton
+                label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
+                onPress={() => void startFocus()}
+              />
+              <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addFocusWidget()} />
+            </>
           )}
         </View>
       )}
