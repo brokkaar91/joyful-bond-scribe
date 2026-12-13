@@ -135,7 +135,8 @@ test('takes only "kept" or "bent" for a finished day of the detox, never minutes
   assert.equal((await day('2026-10-14', 'great')).body.error, 'invalid-result');
   const stored = e.DETOX_DB.sqlite.prepare('SELECT * FROM days').all();
   assert.deepEqual(stored.map((d) => [d.day, d.result]), [['2026-10-14', 'kept'], ['2026-10-15', 'kept']]);
-  assert.ok(!JSON.stringify(stored).includes('93'));
+  // No minutes are stored: no column for them, and the 93 sent along is in no field (a random id or time may contain the digits).
+  assert.ok(stored.every((d) => !Object.keys(d).some((k) => /minute/i.test(k)) && !Object.values(d).some((v) => v === 93 || v === '93')));
   const view = await call(handleDetoxLeague, e, { user: SANNE, day: '2026-10-16', code }, Date.parse('2026-10-16T10:00:00Z'));
   assert.deepEqual(view.body.league.members.find((m) => m.name === 'Joris').results, { '2026-10-14': 'kept', '2026-10-15': 'kept' });
 });
