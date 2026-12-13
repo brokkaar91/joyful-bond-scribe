@@ -1,7 +1,7 @@
 # Takenlijst ScreenLimit
 
 Wat er nog moet gebeuren tot de lancering, in een logische volgorde. Vink af met `[x]`.
-Laatst bijgewerkt: 12 december 2026.
+Laatst bijgewerkt: 13 december 2026.
 
 ## 1. Mail en website
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
@@ -12,8 +12,15 @@ Laatst bijgewerkt: 12 december 2026.
   - [ ] Brevo: twee Double opt-in-templates (EN en NL), afzender `hello@getscreenlimit.com`, template-id's noteren
   - [ ] Brevo: API key maken (begint met `xkeysib-`)
   - [ ] Cloudflare: `BREVO_API_KEY` (Secret), `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL`
+  - [ ] Optioneel: Duitse en Franse templates (`BREVO_TEMPLATE_DE`, `BREVO_TEMPLATE_FR`); tot dan krijgen zij de Engelse mail
   - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
 - [ ] Bedrijfsgegevens doorgeven aan Claude, zodat de lege plekken op de website (contact- en privacypagina) gevuld worden: bedrijfsnaam, adres, KVK-nummer, btw-nummer. Google kan een privacybeleid met lege plekken afkeuren.
+
+## 1b. Duits en Frans afmaken
+- [ ] Play Console: Duits (de-DE) en Frans (fr-FR) toevoegen bij Manage translations, met teksten en beelden uit `docs/store/LISTING.md`
+- [ ] Privacybeleid en voorwaarden in het Duits en Frans (nu Engels; voor gebruikers in Duitsland en Frankrijk is een eigen taal netter)
+- [ ] Hulplijnen voor gokken in Duitsland (bijv. BZgA "Check dein Spiel", OASIS-sperre) en Frankrijk (Joueurs Info Service, ANJ) toevoegen; nu staan alleen Nederlandse en Belgische lijnen in de app
+- [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 2. Google Play: testen
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)

@@ -1,0 +1,9 @@
+---
+// Cloudflare Pages serves the nearest 404.html, so paths under /de/ get this one.
+import MessagePage from '../../components/site/MessagePage.astro';
+import { TEXT } from '../../i18n/site';
+
+const t = TEXT.de.notFound;
+---
+
+<MessagePage lang="de" title={t.title} body={t.body} />

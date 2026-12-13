@@ -23,7 +23,7 @@ const t = TEXT[lang];
 const price = PRICES[lang];
 
 type Fact = (typeof facts)[number];
-const factText = (f: Fact) => (lang === 'nl' ? f.nl : f);
+const factText = (f: Fact) => (lang === 'en' ? f : f[lang]);
 const factById = (id: string) => facts.find((f) => f.id === id)!;
 
 /** A fact sentence with its highlight in bold, as in the app. */
@@ -78,7 +78,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       <p class="lead">{t.hero.lead}</p>
       <WaitlistForm lang={lang} id="hero" source="hero" />
       <p class="muted">{t.hero.small}</p>
-      <p class="hero__plan"><a href={localPath(lang, '/plan')}>{PLAN[lang].teaser} →</a></p>
+      {lang === 'en' || lang === 'nl' ? <p class="hero__plan"><a href={localPath(lang, '/plan')}>{PLAN[lang].teaser} →</a></p> : null}
     </div>
     <div class="hero__visual" aria-hidden="false">
       <div class="glow"></div>
@@ -439,7 +439,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
           <li class="card fact">
             <p>{factText(f).text}</p>
             <span class="fact__meta">
-              <a href={f.url} rel="noopener">{(lang === 'nl' && f.nl.source) || f.source}, {f.year}</a>
+              <a href={f.url} rel="noopener">{(lang !== 'en' && f[lang].source) || f.source}, {f.year}</a>
               <span class="chip">{t.badge[f.badge as 'strong' | 'study' | 'early']}</span>
             </span>
           </li>

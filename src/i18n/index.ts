@@ -51,7 +51,13 @@ export function decimalComma(): boolean {
   return current !== 'en';
 }
 
-/** The website's folder for this language: '' (English), '/nl', '/de' or '/fr'. */
-export function sitePrefix(): string {
-  return current === 'en' ? '' : `/${current}`;
+/**
+ * A website page in the app's language: '/privacy' → '/nl/privacy'. German and
+ * French have the homepage, the key page and the manual (website/src/i18n/site.ts,
+ * PARTIAL_PAGES); their other pages are in English.
+ */
+export function sitePath(path: string): string {
+  const partial = path === '/' || path.startsWith('/key') || path.startsWith('/help');
+  if (current === 'en' || ((current === 'de' || current === 'fr') && !partial)) return path;
+  return `/${current}${path}`;
 }

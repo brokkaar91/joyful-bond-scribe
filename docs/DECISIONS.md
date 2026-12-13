@@ -5,6 +5,22 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-13 — German and French, written for those readers; widgets; no Nacht-meter
+
+- **German and French** (Geoff: "geen vertaling maar zelfstandig geschreven"). The whole app
+  (1608 texts, 36 facts, the manual for everything that ships, the Android accessibility text),
+  the Play Store page (texts with their own search words, 8 screenshots, feature graphic) and the
+  website's homepage, waitlist pages, key page and manual (/de/, /fr/) exist in German (*du*) and
+  French (*tu*). Slogans: "Weniger Bildschirm. Mehr Leben." and "Moins d’écran. Plus de vie."
+  The phone's language picks it; Settings → Language and the welcome screen offer all four.
+  Prices read 39,99 € in both. Privacy, terms, blog and the other pages stay English for now;
+  links from German and French go there.
+- **Share images** (og-en/nl/de/fr.png) are new, in the Play Store style; the old ones still had
+  the old slogan and an Instagram logo.
+- **Nacht-meter:** not built (Geoff: "word teveel").
+- **Widgets:** Geoff likes the logo widget and the quick Focus button; five more ideas (W4–W8)
+  are on the design canvas. Not built yet.
+
 ## 2026-12-12 — Free users see the top of their week; the website shows today's app
 
 - **Week report teaser.** Free users open "Your week" too: they see the headline (time won back,

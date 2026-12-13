@@ -4,7 +4,7 @@
  * page shows the day titles; /plan/start/, reached from the confirmation
  * email, shows the whole plan.
  */
-import type { Lang } from './site';
+import type { FullLang } from './site';
 
 export type PlanDay = {
   title: string;
@@ -39,7 +39,7 @@ type PlanText = {
   days: PlanDay[];
 };
 
-export const PLAN: Record<Lang, PlanText> = {
+export const PLAN: Record<FullLang, PlanText> = {
   en: {
     metaTitle: 'The 7-day screen-time reset — free — ScreenLimit',
     metaDescription:

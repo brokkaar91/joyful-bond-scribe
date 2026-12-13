@@ -1,7 +1,7 @@
 ---
 import { shipped } from '../../config/shipped';
 import Logo from './Logo.astro';
-import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
+import { LANG_NAMES, TEXT, localPath, pageLangs, type Lang } from '../../i18n/site';
 
 interface Props {
   lang: Lang;
@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = TEXT[lang];
 const home = localPath(lang, '/');
-const other = otherPath(Astro.url.pathname);
+const others = pageLangs(Astro.url.pathname).filter((o) => o.lang !== lang);
 
 const links = [
   { href: `${home}#how`, label: t.nav.how },
@@ -39,9 +39,20 @@ const links = [
     </nav>
 
     <div class="header__end">
-      <a class="header__lang" href={other.path} hreflang={other.lang} lang={other.lang} aria-label={t.nav.languageLabel}>
-        {other.lang.toUpperCase()}
-      </a>
+      {others.length === 1 ? (
+        <a class="header__lang" href={others[0]!.path} hreflang={others[0]!.lang} lang={others[0]!.lang} aria-label={LANG_NAMES[others[0]!.lang]}>
+          {others[0]!.lang.toUpperCase()}
+        </a>
+      ) : (
+        <details class="langs">
+          <summary class="header__lang" aria-label={t.nav.languageLabel}>{lang.toUpperCase()}</summary>
+          <ul class="langs__panel">
+            {others.map((o) => (
+              <li><a href={o.path} hreflang={o.lang} lang={o.lang}>{LANG_NAMES[o.lang]}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <a class="btn btn--small header__cta" href={`${home}#waitlist`}>{t.cta}</a>
       <details class="menu">
         <summary aria-label={t.nav.menu}>
@@ -52,9 +63,11 @@ const links = [
         <nav class="menu__panel" aria-label="Main">
           <ul>
             {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-            <li>
-              <a href={other.path} hreflang={other.lang} lang={other.lang}>{t.nav.language}</a>
-            </li>
+            {others.map((o) => (
+              <li>
+                <a href={o.path} hreflang={o.lang} lang={o.lang}>{LANG_NAMES[o.lang]}</a>
+              </li>
+            ))}
           </ul>
           <a class="btn" href={`${home}#waitlist`}>{t.cta}</a>
         </nav>
@@ -132,6 +145,55 @@ const links = [
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
+  }
+
+  .langs {
+    position: relative;
+  }
+
+  .langs summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .langs summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .langs summary::after {
+    content: '▾';
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  .langs__panel {
+    position: absolute;
+    right: 0;
+    top: 52px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    min-width: 160px;
+    border-radius: 18px;
+    background: #0d1220;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .langs__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .langs__panel a:hover,
+  .langs__panel a:focus-visible {
+    background: var(--glass);
   }
 
   .menu {

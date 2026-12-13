@@ -1,0 +1,11 @@
+---
+import InviteCard from '../../../components/site/InviteCard.astro';
+import MessagePage from '../../../components/site/MessagePage.astro';
+import { TEXT } from '../../../i18n/site';
+
+const t = TEXT.de.waitlist;
+---
+
+<MessagePage lang="de" title={t.confirmedTitle} body={t.confirmedBody}>
+  <InviteCard lang="de" />
+</MessagePage>

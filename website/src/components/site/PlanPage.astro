@@ -7,10 +7,10 @@
 import Base from '../../layouts/Base.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { PLAN } from '../../i18n/plan';
-import { type Lang } from '../../i18n/site';
+import { type FullLang } from '../../i18n/site';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
 }
 
 const { lang } = Astro.props;

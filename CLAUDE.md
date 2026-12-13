@@ -87,11 +87,14 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 ## How to work with Geoff
 - **One change, everywhere (Geoff, 2026-12-12).** Any change to copy, a feature, a price, a limit, a
   name or the slogan is made in every place it shows up, in the same piece of work, without being asked:
-  the app (`src/i18n` English and `nl.json`), the website (`website/src/i18n`, English and Dutch, and the
+  the app (`src/i18n` English, `nl.json`, `de.json`, `fr.json`, and facts in `src/data/facts.json`), the website (`website/src/i18n`: English, Dutch,
+  and German/French in `site-de.ts`/`site-fr.ts` for the pages they have; and the
   manual via `src/data/manual.json` + `cd website && node scripts/sync-data.mjs`), the store listing and its screenshots
   (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), `docs/PLAY-RELEASE.md`,
   `docs/TODO.md` and `docs/DECISIONS.md`. Before finishing, grep the whole repo for the old wording.
   Historic design files in `design/` are archive and stay as they are.
+- **German and French (Geoff, 2026-12-13) are written, not translated, too:** German with *du*, French with *tu*.
+  German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."
 - **Dutch is written, not translated.** Dutch copy reads like it was thought up in Dutch: plain spoken
   Dutch, warm, never a word-for-word copy of the English sentence.
 - He is an entrepreneur, not a developer. Before big steps, explain in 2–3 Dutch sentences what you will do and why.

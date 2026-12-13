@@ -1,32 +1,66 @@
-/**
- * Every text on the site, in English and Dutch. English lives at /, Dutch at
- * /nl/. Words in [BRACKETS] are placeholders Geoff fills in before launch
- * (see website/README.md, "Before launch").
- */
-export type Lang = 'en' | 'nl';
+import { de } from './site-de';
+import { fr } from './site-fr';
 
-export const LANGS: Lang[] = ['en', 'nl'];
+/**
+ * Every text on the site. English lives at /, Dutch at /nl/, German at /de/
+ * and French at /fr/. English and Dutch have every page; German and French
+ * (Geoff, 2026-12-13) have the pages in PARTIAL_PAGES, and link to the English
+ * version of the rest. Words in [BRACKETS] are placeholders Geoff fills in
+ * before launch (see website/README.md, "Before launch").
+ */
+export type Lang = 'en' | 'nl' | 'de' | 'fr';
+
+/** The languages that have every page of the site. */
+export type FullLang = 'en' | 'nl';
+
+export const LANGS: Lang[] = ['en', 'nl', 'de', 'fr'];
+
+/** Each language in its own name, for the language switch. */
+export const LANG_NAMES: Record<Lang, string> = { en: 'English', nl: 'Nederlands', de: 'Deutsch', fr: 'Français' };
+
+/** For og:locale and dates. */
+export const LOCALES: Record<Lang, string> = { en: 'en_GB', nl: 'nl_NL', de: 'de_DE', fr: 'fr_FR' };
 
 export const SITE_URL = 'https://getscreenlimit.com';
 
-/** A path on the site in the given language: '/privacy' → '/nl/privacy'. */
-export function localPath(lang: Lang, path: string): string {
-  if (lang === 'en') return path;
-  return path === '/' ? '/nl/' : `/nl${path}`;
+/** The pages German and French have: the homepage, the waitlist pages, the key page and the manual. */
+const PARTIAL_PAGES = [/^\/$/, /^\/waitlist\/(check-email|confirmed)\/?$/, /^\/key\/?$/, /^\/help(\/[a-z-]+)?\/?$/];
+
+/** Whether a page ('/privacy', '/help/blocks') exists in a language. */
+export function hasPage(lang: Lang, path: string): boolean {
+  if (lang === 'en' || lang === 'nl') return true;
+  return PARTIAL_PAGES.some((re) => re.test(path));
 }
 
-/** The same page in the other language, for the language switch and hreflang. */
-export function otherPath(pathname: string): { lang: Lang; path: string } {
+/**
+ * A path on the site in the given language: '/privacy' → '/nl/privacy'. A page
+ * German or French doesn't have stays on its English address.
+ */
+export function localPath(lang: Lang, path: string): string {
+  if (lang === 'en' || !hasPage(lang, path.split('#')[0]!.split('?')[0]!)) return path;
+  return path === '/' ? `/${lang}/` : `/${lang}${path}`;
+}
+
+/** Splits '/de/help/' into its language and its page path ('/help/'). */
+export function splitPath(pathname: string): { lang: Lang; path: string } {
+  const m = /^\/(nl|de|fr)(\/.*)?$/.exec(pathname);
+  if (!m) return { lang: 'en', path: pathname };
+  return { lang: m[1] as Lang, path: m[2] && m[2] !== '' ? m[2] : '/' };
+}
+
+/** This page in every language that has it, for the language switch and hreflang. */
+export function pageLangs(pathname: string): { lang: Lang; path: string }[] {
   // The "not found" pages have no counterpart at a fixed address: go home.
-  if (/\/404(\.html|\/)?$/.test(pathname)) return pathname.startsWith('/nl') ? { lang: 'en', path: '/' } : { lang: 'nl', path: '/nl/' };
-  if (pathname === '/nl' || pathname === '/nl/') return { lang: 'en', path: '/' };
-  if (pathname.startsWith('/nl/')) return { lang: 'en', path: pathname.slice(3) };
-  return { lang: 'nl', path: pathname === '/' ? '/nl/' : `/nl${pathname}` };
+  const { path } = splitPath(pathname);
+  const page = /\/404(\.html|\/)?$/.test(pathname) ? '/' : path;
+  return LANGS.filter((l) => hasPage(l, page)).map((l) => ({ lang: l, path: l === 'en' ? page : page === '/' ? `/${l}/` : `/${l}${page}` }));
 }
 
 export const PRICES = {
   en: { yearly: '€39.99', perMonth: '€3.33', monthly: '€6.99', student: '€19.99', lifetime: '€89.99' },
   nl: { yearly: '€39,99', perMonth: '€3,33', monthly: '€6,99', student: '€19,99', lifetime: '€89,99' },
+  de: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '89,99 €' },
+  fr: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '89,99 €' },
 } as const;
 
 type Pair = readonly [string, string];
@@ -51,8 +85,8 @@ const en = {
     faq: 'FAQ',
     menu: 'Menu',
     home: 'ScreenLimit home',
-    language: 'Nederlands',
-    languageLabel: 'Deze website in het Nederlands',
+    language: 'Language',
+    languageLabel: 'Choose a language',
   },
   cta: 'Join the waitlist',
   form: {
@@ -416,8 +450,8 @@ const nl: SiteText = {
     faq: 'Vragen',
     menu: 'Menu',
     home: 'ScreenLimit, naar de homepage',
-    language: 'English',
-    languageLabel: 'This website in English',
+    language: 'Taal',
+    languageLabel: 'Kies een taal',
   },
   cta: 'Zet me op de wachtlijst',
   form: {
@@ -759,7 +793,7 @@ const nl: SiteText = {
   badge: { strong: 'Sterk · gerandomiseerd onderzoek', study: 'Onderzoek · verband', early: 'Vroeg · klein onderzoek' },
 };
 
-export const TEXT: Record<Lang, SiteText> = { en, nl };
+export const TEXT: Record<Lang, SiteText> = { en, nl, de, fr };
 
 /** Fills {name} placeholders. */
 export function fill(text: string, vars: Record<string, string | number>): string {

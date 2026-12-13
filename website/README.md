@@ -69,6 +69,7 @@ Zonder Brevo-sleutel draait de wachtlijst in **testmodus**: het formulier zegt d
    - `BREVO_LIST_ID` = het lijst-id
    - `BREVO_TEMPLATE_EN` = het Engelse template-id
    - `BREVO_TEMPLATE_NL` = het Nederlandse template-id
+   - Optioneel `BREVO_TEMPLATE_DE` en `BREVO_TEMPLATE_FR` = Duitse en Franse templates. Zolang ze er niet zijn, krijgen Duitse en Franse aanmeldingen de Engelse mail.
 7. Klaar: een geheim werkt direct, zonder nieuwe build.
 8. Test: vul je eigen adres in, klik de link in de mail, en je komt uit op
    `/waitlist/confirmed`. In Brevo staat je adres dan in de lijst.

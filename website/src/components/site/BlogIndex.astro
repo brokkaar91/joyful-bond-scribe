@@ -1,11 +1,11 @@
 ---
 /** /blog and /nl/blog: every article, newest first, the latest one large. */
 import Base from '../../layouts/Base.astro';
-import { SITE_URL, type Lang } from '../../i18n/site';
+import { SITE_URL, type FullLang } from '../../i18n/site';
 import { CLUSTER_LABEL, blogPath, formatDate, postPath, readingMinutes, slugOf, type Post } from '../../lib/blog';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
   posts: Post[];
 }
 

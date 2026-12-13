@@ -11,6 +11,7 @@
  *   BREVO_LIST_ID         the waitlist's list id in Brevo
  *   BREVO_TEMPLATE_EN     the id of the English double opt-in template
  *   BREVO_TEMPLATE_NL     the id of the Dutch double opt-in template
+ *   BREVO_TEMPLATE_DE / _FR  optional: German and French templates (English until set)
  *   BREVO_TEMPLATE_PLAN_EN / _NL
  *                         optional: the confirmation email for the free 7-day
  *                         plan; without them the waitlist templates are used
@@ -62,8 +63,9 @@ async function readForm(request) {
 export async function handleWaitlist(request, env, send = fetch) {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const field = await readForm(request);
-  const lang = field('lang') === 'nl' ? 'nl' : 'en';
-  const prefix = lang === 'nl' ? '/nl' : '';
+  const asked = field('lang');
+  const lang = asked === 'nl' || asked === 'de' || asked === 'fr' ? asked : 'en';
+  const prefix = lang === 'en' ? '' : `/${lang}`;
 
   /** @param {number} status @param {object} body */
   const reply = (status, body) => {
@@ -95,7 +97,9 @@ export async function handleWaitlist(request, env, send = fetch) {
   if (!env.BREVO_API_KEY) return reply(200, { ok: true, test: true });
 
   const planTemplate = lang === 'nl' ? env.BREVO_TEMPLATE_PLAN_NL : env.BREVO_TEMPLATE_PLAN_EN;
-  const template = Number((plan && planTemplate) || (lang === 'nl' ? env.BREVO_TEMPLATE_NL : env.BREVO_TEMPLATE_EN));
+  // German and French use their own template once it is set, and the English one until then.
+  const own = { en: env.BREVO_TEMPLATE_EN, nl: env.BREVO_TEMPLATE_NL, de: env.BREVO_TEMPLATE_DE, fr: env.BREVO_TEMPLATE_FR }[lang];
+  const template = Number((plan && planTemplate) || own || env.BREVO_TEMPLATE_EN);
   const listId = Number(env.BREVO_LIST_ID);
   if (!template || !listId) return reply(500, { ok: false, error: 'not-configured' });
 

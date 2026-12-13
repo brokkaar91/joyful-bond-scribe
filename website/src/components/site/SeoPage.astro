@@ -10,12 +10,12 @@ import Base from '../../layouts/Base.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import YearsCalculator from './YearsCalculator.astro';
 import ShareButtons from './ShareButtons.astro';
-import { SITE_URL, localPath, type Lang } from '../../i18n/site';
+import { SITE_URL, localPath, type FullLang } from '../../i18n/site';
 import { findPage, pagePath, type SeoPage } from '../../lib/pages';
 import { getPosts, postPath } from '../../lib/blog';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
   page: SeoPage;
 }
 

@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
-import { SITE_URL } from '../i18n/site';
+import { SITE_URL, pageLangs } from '../i18n/site';
 import manual from '../data/manual.json';
 import { getPosts, postPath, slugOf } from '../lib/blog';
 import { getPages, pagePath } from '../lib/pages';
 
-/** Every indexable page, in both languages, with its translation linked. */
+/** Every indexable page, in every language that has it, with its translations linked. */
 const PAGES = [
   '/',
   '/science',
@@ -20,17 +20,17 @@ const PAGES = [
 
 export const GET: APIRoute = async () => {
   const url = (path: string) => new URL(path, SITE_URL).href;
-  const nl = (path: string) => (path === '/' ? '/nl/' : `/nl${path}`);
-  const entries = PAGES.flatMap((path) =>
-    [path, nl(path)].map(
-      (loc) => `  <url>
-    <loc>${url(loc)}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${url(path)}"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="${url(nl(path))}"/>
+  const entries = PAGES.flatMap((path) => {
+    const versions = pageLangs(path);
+    const links = versions.map((v) => `    <xhtml:link rel="alternate" hreflang="${v.lang}" href="${url(v.path)}"/>`).join('\n');
+    return versions.map(
+      (v) => `  <url>
+    <loc>${url(v.path)}</loc>
+${links}
     <xhtml:link rel="alternate" hreflang="x-default" href="${url(path)}"/>
   </url>`,
-    ),
-  );
+    );
+  });
   // Blog articles: both languages share a slug (tests/blog.test.mjs checks the pair exists).
   const posts = await getPosts('en');
   const blogEntries = posts.map((p) => {

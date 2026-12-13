@@ -1,0 +1,12 @@
+---
+import HelpPage from '../../../components/site/HelpPage.astro';
+import manual from '../../../data/manual.json';
+
+export function getStaticPaths() {
+  return manual.chapters.map((c) => ({ params: { chapter: c.id } }));
+}
+
+const { chapter } = Astro.params;
+---
+
+<HelpPage lang="fr" chapter={chapter} />

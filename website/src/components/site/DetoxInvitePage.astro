@@ -14,10 +14,10 @@ import Base from '../../layouts/Base.astro';
 import Logo from './Logo.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { shipped } from '../../config/shipped';
-import { TEXT, type Lang } from '../../i18n/site';
+import { TEXT, type FullLang } from '../../i18n/site';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
 }
 
 const { lang } = Astro.props;

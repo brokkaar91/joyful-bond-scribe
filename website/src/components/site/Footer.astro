@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { TEXT, localPath, otherPath, type Lang } from '../../i18n/site';
+import { LANG_NAMES, TEXT, localPath, pageLangs, type Lang } from '../../i18n/site';
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = TEXT[lang];
 const home = localPath(lang, '/');
-const other = otherPath(Astro.url.pathname);
+const others = pageLangs(Astro.url.pathname).filter((o) => o.lang !== lang);
 
 const links = [
   { href: `${home}#how`, label: t.nav.how },
@@ -39,9 +39,11 @@ const links = [
     <nav aria-label="Footer">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li>
-          <a href={other.path} hreflang={other.lang} lang={other.lang}>{t.nav.language}</a>
-        </li>
+        {others.map((o) => (
+          <li>
+            <a href={o.path} hreflang={o.lang} lang={o.lang}>{LANG_NAMES[o.lang]}</a>
+          </li>
+        ))}
       </ul>
     </nav>
     <p class="muted">{t.footer.legal}</p>

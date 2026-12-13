@@ -1,11 +1,11 @@
 ---
 /** /compare and /nl/compare: every comparison page. Hidden from search until there is one. */
 import Base from '../../layouts/Base.astro';
-import { type Lang } from '../../i18n/site';
+import { type FullLang } from '../../i18n/site';
 import { pagePath, type SeoPage } from '../../lib/pages';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
   pages: SeoPage[];
 }
 

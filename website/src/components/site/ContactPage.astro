@@ -1,11 +1,11 @@
 ---
 /** Contact and imprint. [BRACKETS] are placeholders; see website/README.md. */
 import LegalPage from './LegalPage.astro';
-import type { Lang } from '../../i18n/site';
+import type { FullLang } from '../../i18n/site';
 import { EMAIL } from '../../config/contact';
 
 interface Props {
-  lang: Lang;
+  lang: FullLang;
 }
 
 const { lang } = Astro.props;
