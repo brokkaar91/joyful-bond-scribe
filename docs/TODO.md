@@ -33,6 +33,16 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)
 - [ ] Interne test live zetten en de app zelf via de testlink installeren
 - [ ] Bij een persoonlijk account: gesloten test met minstens 12 testers, 14 dagen achter elkaar (uitnodiging in `docs/PLAY-RELEASE.md`, hoofdstuk 6)
+- [ ] **Firebase Test Lab: automatisch testen op echte toestellen, mét toegankelijkheid en gebruiksgegevens aan.**
+  Het kan: een testprogramma (instrumentatietest) mag op het testtoestel zelf de toegankelijkheidsdienst en
+  gebruiksgegevens aanzetten, wat een gewone robot niet kan. Daarna opent het een kleine nep-scroll-app die we
+  zelf meeleveren (Instagram staat niet op die toestellen) en kijkt of de pauze verschijnt, de doomscroll-pauze
+  komt en een blok werkt. Gratis: ongeveer 5 echte toestellen per dag.
+  - Geoff: Firebase-project aanmaken (console.firebase.google.com → Project toevoegen, naam `screenlimit`, Analytics
+    **uit**), Test Lab aanzetten, en een serviceaccount-sleutel als GitHub-secret `FIREBASE_TEST_LAB_KEY` zetten
+    (nooit in de chat). Claude geeft de klikstappen als het zover is.
+  - Claude: het testprogramma, de nep-scroll-app en een GitHub-taak die bij elke versie bouwt en op 3–5 toestellen
+    test (Samsung, Pixel, Xiaomi; Android 10 tot 16), met video's en crashlogs.
 - [ ] Na het uploaden naar een testtrack: Play Console → Testen → **Pre-launch-rapport** bekijken (Google test de app automatisch op echte toestellen: crashes, screenshots, toegankelijkheid). Stuur Claude de crashes of screenshots.
 
 ## 3. Betalingen (RevenueCat), stappen in `docs/PREMIUM-SETUP.md`
