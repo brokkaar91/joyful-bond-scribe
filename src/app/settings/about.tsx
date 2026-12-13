@@ -32,8 +32,8 @@ export default function About() {
           ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Browser AI or block a website, and then only at the address in your browser.')
           : tr('The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.')
         : FEATURES.browserAi
-        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.')
-        : tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed filter or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
+        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed block, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.')
+        : tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed block or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
     },
     {
       title: tr('We never type or tap for you'),

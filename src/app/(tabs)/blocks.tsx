@@ -114,7 +114,7 @@ export default function Blocks() {
       .filter(([k, on]) => on && k.startsWith(`${pkg}:`))
       .map(([k]) => surfaceName(k.slice(pkg.length + 1)));
     if (hidden.length > 0 && settings.isModuleOn('feed')) {
-      return { text: tr('Feed filter · {surfaces} hidden', { surfaces: hidden.join(', ') }), color: c.accent };
+      return { text: tr('Feed block · {surfaces} hidden', { surfaces: hidden.join(', ') }), color: c.accent };
     }
     if (inSchedule.has(pkg)) return { text: tr('Blocked in your schedules'), color: c.link };
     return { text: tr('A moment before it opens'), color: c.textSecondary };
@@ -133,9 +133,9 @@ export default function Blocks() {
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'schedules', label: tr('Schedules') },
+            { value: 'schedules', label: tr('App block') },
             { value: 'apps', label: tr('Apps') },
-            { value: 'websites', label: tr('Websites') },
+            { value: 'websites', label: tr('Site block') },
           ]}
         />
       </View>
@@ -341,7 +341,7 @@ export default function Blocks() {
                 <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
                   <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
                   <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed filter')}</Text>
+                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed block')}</Text>
                     <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
                   </View>
                   <Icon name="chev" size={18} color={c.textSecondary} />
@@ -402,19 +402,19 @@ function WebsitesPanel() {
     <>
       {SITE_GUARD_ENABLED ? <SiteGuardCard /> : null}
       {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
-        <AccessibilityNotice feature={tr('Website blocking')} />
+        <AccessibilityNotice feature={tr('Site block')} />
       ) : null}
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="globe" size={22} color={c.link} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Website blocking')}</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Site block')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
             {websitesOn ? tr('The sites below are blocked in your browser.') : tr('Off — the list is kept, nothing is blocked.')}
           </Text>
         </View>
         <Toggle
           value={websitesOn}
-          label={tr('Website blocking')}
+          label={tr('Site block')}
           onChange={(v) => {
             if (v && !requirePremium('websites')) return;
             void settings.setModule('websites', v).then(() => syncNativeWatchLists());

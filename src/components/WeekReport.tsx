@@ -184,8 +184,8 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   const within = f.within;
   if (within) {
     small.push((wide) => (
-      <Tile key="timers" wide={wide} label={tr('{ok} of {of} days within your timers', { ok: within.ok, of: within.of })}>
-        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Within your timers')}</Text>
+      <Tile key="timers" wide={wide} label={tr('{ok} of {of} days within your limits', { ok: within.ok, of: within.of })}>
+        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Within your limits')}</Text>
         <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>{tr('{ok} of {of}', { ok: within.ok, of: within.of })}</Text>
         <View style={styles.dayDots}>
           {story.timerDays.map((d, i) => (
@@ -314,7 +314,7 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
     });
   }
   if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of pauses, I let it go') });
-  if (f.within) stats.push({ big: tr('{ok} of {of}', { ok: f.within.ok, of: f.within.of }), small: tr('days within my timers') });
+  if (f.within) stats.push({ big: tr('{ok} of {of}', { ok: f.within.ok, of: f.within.of }), small: tr('days within my limits') });
   if (f.years !== null) stats.push({ big: tr('+{n} yrs', { n: formatYears(f.years) }), small: tr('back by age 80'), violet: true });
 
   return (

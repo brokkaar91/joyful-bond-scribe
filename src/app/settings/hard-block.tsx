@@ -200,7 +200,7 @@ export default function StrictMode() {
           ) : (
             <PrimaryButton
               icon="lock"
-              label={tr('Start strict mode · {length}', { length: lengthLabel })}
+              label={tr('Start Strict mode · {length}', { length: lengthLabel })}
               onPress={() => void startStrict()}
             />
           )}
@@ -239,9 +239,9 @@ export default function StrictMode() {
           {rule.trigger === 'over-budget-1h' && usage.budgetMin <= 0 ? (
             <View style={{ gap: space.xs }}>
               <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>
-                {tr('You have no daily limit yet, so this rule cannot start.')}
+                {tr('You have no Daily limit yet, so this rule cannot start.')}
               </Text>
-              <TextButton label={tr('Set a daily limit')} onPress={() => router.push('/settings/budget')} />
+              <TextButton label={tr('Set a Daily limit')} onPress={() => router.push('/settings/budget')} />
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>

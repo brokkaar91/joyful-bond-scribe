@@ -48,7 +48,7 @@ Once a category is on, "Lock it in" keeps the switches on for 7, 30 or 90 days, 
 
 - **Block the site, keep the app?** If you use an app's website to get around a pause or block, add the site here too, for example instagram.com or reddit.com.
 - **Help is one tap away.** The help lines on the gambling and adult block screen are free and anonymous. Using them is a strong step, not a weak one.
-- **Not locked yet?** Then you can switch the categories off again any time in Websites. Lock them only when you are sure.
+- **Not locked yet?** Then you can switch the categories off again any time in Site block. Lock them only when you are sure.
 - **Five wrong keys in a row** means a 15-minute wait, so the friend's key can't be guessed.
 
 ## Free or Premium

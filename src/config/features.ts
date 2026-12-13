@@ -79,7 +79,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   doomscroll: {
-    get title() { return tr('Doomscroll limit'); },
+    get title() { return tr('Scroll limit'); },
     get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
     // Premium as a whole (Geoff, 2026-10-13: "Ik vind dat de doomscroll premium moet zijn").
     premium: true,
@@ -90,7 +90,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: false,
   },
   budget: {
-    get title() { return tr('App timers'); },
+    get title() { return tr('App limit'); },
     get description() { return tr('Longer pauses once your time is up'); },
     premium: false,
   },
@@ -110,7 +110,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
   feed: {
-    get title() { return tr('Feed filter'); },
+    get title() { return tr('Feed block'); },
     get description() { return tr('Hide Reels, Shorts and Explore'); },
     premium: true,
   },
@@ -130,7 +130,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     premium: true,
   },
   websites: {
-    get title() { return tr('Websites'); },
+    get title() { return tr('Site block'); },
     get description() { return tr('Block the sites on your list in your browser'); },
     premium: true,
   },

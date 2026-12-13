@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Is ScreenLimit free?"
-    a: "Yes. The free version includes pauses before 3 apps, app timers, 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, the Doomscroll limit and website blocking."
+    a: "Yes. The free version includes pauses before 3 apps, App limits, 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, the Scroll limit and website blocking."
   - q: "Does ScreenLimit need an account?"
     a: "No. You can use it without an account, and your usage stays on your phone. An account is optional."
   - q: "Can I still use an app when I really need it?"
@@ -35,11 +35,11 @@ An app blocker should make the impulse visible, not make you feel guilty. That i
 | Feature | What it does | Free or Premium |
 | --- | --- | --- |
 | [Pause before apps](/features/pause-before-apps) | A breathing pause, then you choose | Free for 3 apps, Premium for every app |
-| [App timers](/features/app-timers) | Minutes per app per day; a longer pause when time is up | Free |
+| [App limit](/features/app-timers) | Minutes per app per day; a longer pause when time is up | Free |
 | [Focus](/features/focus-mode) | Close apps right now | Free up to 30 minutes, Premium up to 4 hours |
 | Scheduled blocks | Close apps at set times | Free: 1 block, Premium: unlimited |
 | [Strict mode](/features/strict-mode) | A block you can't stop halfway | Premium |
-| [Doomscroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Premium |
+| [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Premium |
 | [Block websites](/features/block-websites) | Block sites in your browser | Premium; gambling and adult sites free |
 
 ## How it compares to Android's own tools

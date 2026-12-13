@@ -72,7 +72,7 @@ export default function DetoxDone() {
         </Text>
       </GlassCard>
 
-      <PrimaryButton label={kept ? tr('Your app timers are set') : tr('Keep going at this level')} disabled={kept} onPress={() => void keepGoing()} />
+      <PrimaryButton label={kept ? tr('Your App limits are set') : tr('Keep going at this level')} disabled={kept} onPress={() => void keepGoing()} />
       <GlassButton
         label={tr('Start a new round')}
         onPress={() => {

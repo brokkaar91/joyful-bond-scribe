@@ -1,18 +1,18 @@
 ---
-title: "Strikte modus: apps blokkeren die je niet uitzet | ScreenLimit"
-h1: "Strikte modus: een blok dat je niet halverwege uitzet"
-description: "Voor als je het echt meent: Strikte modus houdt je gekozen apps dicht tot het einde, met een eerlijke uitweg na een wachttijd en een noodopening."
+title: "Strict mode: apps blokkeren die je niet uitzet | ScreenLimit"
+h1: "Strict mode: een blok dat je niet halverwege uitzet"
+description: "Voor als je het echt meent: Strict mode houdt je gekozen apps dicht tot het einde, met een eerlijke uitweg na een wachttijd en een noodopening."
 lead: "Voor de uren dat je het echt meent. Een strikt blok kun je niet halverwege uitzetten: de apps blijven dicht in plaats van je een keuze te geven. Er is altijd een eerlijke uitweg, na een wachttijd."
 keyword: "strikte modus app blokkeren"
 kind: feature
 updated: 2026-12-12
 faq:
-  - q: "Kan ik ScreenLimit verwijderen tijdens Strikte modus?"
+  - q: "Kan ik ScreenLimit verwijderen tijdens Strict mode?"
     a: "Ja. Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou."
   - q: "Wat als ik een app echt nodig heb tijdens een strikt blok?"
     a: "Tik op 'Toch nodig? Wacht 15 minuten'. Na het wachten gaat de app 10 minuten open. Voor een echte noodsituatie, zoals een ticket of een code, werkt 'Noodopening' meteen, drie keer per week."
-  - q: "Is Strikte modus gratis?"
-    a: "Strikte modus hoort bij Premium. Hij staat aan tijdens de gratis 7-dagenchallenge."
+  - q: "Is Strict mode gratis?"
+    a: "Strict mode hoort bij Premium. Hij staat aan tijdens de gratis 7-dagenchallenge."
 related:
   - /features/focus-mode
   - /features/app-timers
@@ -22,7 +22,7 @@ related:
 
 ## Drie manieren om te starten
 
-1. **Nu meteen.** Open Instellingen, dan Strikte modus. Kies de apps en hoe lang: tot een tijdstip, of tot de ochtend. Tik op "Start strikte modus". Hij stopt vanzelf.
+1. **Nu meteen.** Open Instellingen, dan Strict mode. Kies de apps en hoe lang: tot een tijdstip, of tot de ochtend. Tik op "Start Strict mode". Hij stopt vanzelf.
 2. **Vanzelf, met een regel.** Onder "Automatische regels": "Na 23:00", of "Een uur over mijn limiet" van je [app-timer](/nl/features/app-timers). Tik op "Regels opslaan".
 3. **Als onderdeel van een blok.** Open een [blok op schema](/nl/features/focus-mode) en zet "Strikt" aan.
 
@@ -32,7 +32,7 @@ Een regel uitzetten of lichter maken gaat pas morgen in. Strenger maken werkt me
 
 ## Een eerlijke uitweg
 
-Een blok dat nooit opengaat, wordt voorgoed uitgezet. Strikte modus heeft een uitweg die de reden respecteert waarom je hem aanzette:
+Een blok dat nooit opengaat, wordt voorgoed uitgezet. Strict mode heeft een uitweg die de reden respecteert waarom je hem aanzette:
 
 - **Wachten, dan openen.** Tik op "Toch nodig? Wacht 15 minuten". Intussen kun je iets anders doen; je krijgt een melding als het zover is. De app gaat dan 10 minuten open, daarna komt het blok terug.
 - **Het wachten groeit.** 15, dan 30, dan 60 minuten op dezelfde dag. Morgen begint het weer bij 15. Een drang zakt meestal weg terwijl je wacht; een echte noodzaak is er daarna nog.
@@ -40,9 +40,9 @@ Een blok dat nooit opengaat, wordt voorgoed uitgezet. Strikte modus heeft een ui
 
 Toch niet nodig? Tik op "Laat maar dicht".
 
-## Strikte modus is iets anders dan een strikte pauze
+## Strict mode is iets anders dan een strikte pauze
 
-Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/features/pause-before-apps) langer. Strikte modus sluit apps helemaal.
+Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/features/pause-before-apps) langer. Strict mode sluit apps helemaal.
 
 ## Goed om te weten
 
@@ -52,4 +52,4 @@ Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/feature
 
 ## Gratis of Premium
 
-Strikte modus hoort bij Premium, en staat aan tijdens de gratis 7-dagenchallenge zodat je hem kunt proberen.
+Strict mode hoort bij Premium, en staat aan tijdens de gratis 7-dagenchallenge zodat je hem kunt proberen.

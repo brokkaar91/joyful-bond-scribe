@@ -46,7 +46,7 @@ export default function DoomscrollCard() {
     <GlassCard style={styles.card}>
       <View style={styles.head}>
         <Icon name="wave" size={20} color={c.accent} />
-        <Text style={[t.label, { color: c.accent }]}>{tr('Doomscroll limit')}</Text>
+        <Text style={[t.label, { color: c.accent }]}>{tr('Scroll limit')}</Text>
       </View>
 
       {!on ? (
@@ -97,7 +97,7 @@ export default function DoomscrollCard() {
               onPress={() => router.push({ pathname: '/settings/block-editor', params: { template: 'sleep' } })}
             />
           ) : (
-            <Link label={tr('Your doomscroll limit')} onPress={() => router.push('/settings/doomscroll')} />
+            <Link label={tr('Your Scroll limit')} onPress={() => router.push('/settings/doomscroll')} />
           )}
         </>
       )}

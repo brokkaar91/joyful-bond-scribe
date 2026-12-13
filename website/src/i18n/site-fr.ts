@@ -17,7 +17,7 @@ export const fr: SiteText = {
   skip: 'Aller au contenu',
   nav: {
     how: 'Comment ça marche',
-    doom: 'Limite de doomscroll',
+    doom: 'Scroll limit',
     features: 'Fonctions',
     think: 'Réfléchir d’abord',
     science: 'Science',
@@ -76,8 +76,8 @@ export const fr: SiteText = {
     ] as Pair[],
   },
   timers: {
-    eyebrow: 'Minuteurs d’app',
-    title: 'Un minuteur par app. Vois ce que tu gagnes.',
+    eyebrow: 'App limit',
+    title: 'Une limite par app. Vois ce que tu gagnes.',
     lead: 'Donne à chaque app ses propres minutes par jour, un peu sous ton usage actuel. ScreenLimit additionne ce que ça te fait regagner : par semaine, par an, et d’ici tes 80 ans.',
     points: [
       ['Réglé en une étape', 'Juste après avoir choisi tes apps, avec − et +. Ton temps regagné change au fur et à mesure.'],
@@ -85,11 +85,11 @@ export const fr: SiteText = {
       ['Puis une pause plus longue, jamais un verrou', '« Les 30 minutes d’Instagram sont écoulées pour aujourd’hui. » Tu peux quand même continuer.'],
       ['Ton objectif dans Aujourd’hui', 'Le temps regagné cette semaine, à côté de l’objectif fixé par tes minuteurs.'],
     ] as Pair[],
-    shot: 'Les minuteurs d’app dans ScreenLimit : un minuteur par app, et le temps regagné par semaine qu’ils représentent.',
+    shot: 'Les App limits dans ScreenLimit : une limite par app, et le temps regagné par semaine qu’ils représentent.',
   },
   doom: {
-    chip: 'Nouveau : limite de doomscroll',
-    eyebrow: 'Nouveau · Limite de doomscroll · Premium',
+    chip: 'Nouveau : Scroll limit',
+    eyebrow: 'Nouveau · Scroll limit · Premium',
     title: 'Coincé·e dans le scroll ? Il intervient.',
     lead: 'Après 15 minutes de scroll sans pause, une pause s’ouvre directement dans l’app. Si tu continues, la suivante dure un peu plus longtemps. Elle ne bloque jamais : continuer reste toujours possible.',
     points: [
@@ -99,24 +99,24 @@ export const fr: SiteText = {
       ['Un compteur de scroll', 'Vois jusqu’où ton pouce est allé, en mètres. Il fait aussi la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
       ['Un écran qui s’assombrit', 'Si tu continues, l’écran devient peu à peu plus sombre et plus chaud. Premium.'],
     ] as Pair[],
-    shotPause: 'La limite de doomscroll en journée : la distance scrollée par ton pouce, avec un fait sourcé.',
+    shotPause: 'La Scroll limit en journée : la distance scrollée par ton pouce, avec un fait sourcé.',
     shotToday: 'Aujourd’hui dans ScreenLimit : le temps regagné cette semaine, et combien de fois tu as laissé tomber.',
   },
   ladder: {
     eyebrow: 'Bloque à ta façon',
     title: 'Aussi doux, ou aussi ferme, que nécessaire.',
-    lead: 'Commence par une pause. Ajoute des blocages pour les heures qui comptent. Et quand tu es vraiment décidé·e, active le mode strict. C’est toi qui décides jusqu’où ça va.',
+    lead: 'Commence par une pause. Ajoute des blocages pour les heures qui comptent. Et quand tu es vraiment décidé·e, active le Strict mode. C’est toi qui décides jusqu’où ça va.',
     firmness: 'Fermeté {n} sur 4',
     rungs: [
       ['Pause', 'Respire avec le bouclier avant l’ouverture de l’app, un peu plus longtemps à chaque fois dans la journée. Puis laisse tomber, ou continue 5, 10 ou 15 minutes.', 'Gratuit', 1],
       ['Focus maintenant', 'Choisis combien de temps tes apps se reposent, de 5 minutes à 4 heures. Tu peux arrêter plus tôt.', 'Gratuit jusqu’à 30 min', 2],
       ['Blocages programmés', 'Coucher, révisions, travail concentré : pars d’un modèle tout prêt, choisis les apps qui t’aspirent le plus et tourne les roues des heures. Ils démarrent tout seuls.', '1 gratuit', 3],
-      ['Mode strict', 'Un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes : l’envie passe généralement toute seule. Une vraie urgence ? Maintiens 3 secondes et elle s’ouvre tout de suite, 3 fois par semaine.', 'Premium', 4],
-      ['Sites web', 'Les mêmes blocages pour les sites de ton navigateur.', 'Premium', 4],
+      ['Strict mode', 'Un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes : l’envie passe généralement toute seule. Une vraie urgence ? Maintiens 3 secondes et elle s’ouvre tout de suite, 3 fois par semaine.', 'Premium', 4],
+      ['Site block', 'Les mêmes blocages pour les sites de ton navigateur.', 'Premium', 4],
       ['Jeux d’argent et sites pour adultes', 'Deux boutons, et ils restent fermés dans ton navigateur. Verrouille-les pour des semaines ; un·e ami·e peut garder la clé.', 'Gratuit', 4],
     ] as (readonly [string, string, string, number])[],
     shotBlocks: 'Tes blocages dans ScreenLimit : aujourd’hui en un coup d’œil, coucher et travail concentré, et des modèles tout prêts.',
-    shotStrict: 'Mode strict : 15 minutes d’attente avant qu’une app s’ouvre plus tôt.',
+    shotStrict: 'Strict mode : 15 minutes d’attente avant qu’une app s’ouvre plus tôt.',
   },
   think: {
     eyebrow: 'Seulement dans ScreenLimit · Réfléchir d’abord',
@@ -127,10 +127,10 @@ export const fr: SiteText = {
     shot: 'Réfléchir d’abord dans ScreenLimit : deux minutes de réflexion à toi avant l’ouverture de ChatGPT, avec un fait sur l’IA.',
   },
   feed: {
-    eyebrow: 'Filtre de fil',
+    eyebrow: 'Feed block',
     title: 'Garde l’app. Perds le fil.',
     lead: 'Masque les Reels, Explorer, les Shorts et Pour toi. Les messages, la recherche et les profils restent, pour que tu puisses toujours répondre à tes ami·es. À chaque fois, tu vois combien de fois tu as évité le fil aujourd’hui.',
-    shot: 'Le filtre de fil : Reels évités 7 fois aujourd’hui, avec la semaine et un fait sourcé.',
+    shot: 'Le Feed block : Reels évités 7 fois aujourd’hui, avec la semaine et un fait sourcé.',
   },
   numbers: {
     eyebrow: 'Des chiffres honnêtes',
@@ -156,9 +156,9 @@ export const fr: SiteText = {
     lead: 'Premium commence par 7 jours gratuits, et le défi démarre avec. Tout est activé dès le premier jour ; chaque jour met une partie en avant, avec trois petites étapes pour comprendre comment elle marche. Le jour 7, tu vois ce que tu as regagné.',
     day: 'Jour {n}',
     days: [
-      ['Mode strict', 'Des blocages qui tiennent'],
-      ['Limite de doomscroll', 'Une pause en plein scroll'],
-      ['Sites web', 'Bloqués aussi'],
+      ['Strict mode', 'Des blocages qui tiennent'],
+      ['Scroll limit', 'Une pause en plein scroll'],
+      ['Site block', 'Bloqués aussi'],
       ['Toutes les apps', 'Plus de limite à 3'],
       ['Blocages programmés', 'Coucher, travail, révisions'],
       ['Un focus plus long', 'Jusqu’à 4 heures'],
@@ -198,7 +198,7 @@ export const fr: SiteText = {
       ['Bloquer des sites', 'y', 'no', 'y'],
       ['Le temps regagné par rapport à ta propre semaine d’avant', 'y', 'no', 'some'],
       ['Une pause au milieu d’un long scroll', 'y', 'no', 'some'],
-      ['Un minuteur par app, avec le temps qu’il te fait regagner', 'y', 'some', 'some'],
+      ['Une limite par app, avec le temps qu’elle te fait regagner', 'y', 'some', 'some'],
       ['Aucun compte nécessaire', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
     note: '* La pause intégrée d’Android est arrivée en 2026. Les fonctions des autres apps varient ; vérifié le [CHECK DATE]. On ne cite que les apps dont on peut montrer la source.',
@@ -208,16 +208,16 @@ export const fr: SiteText = {
     title: 'Gratuit pour commencer. Premium quand tu veux plus.',
     free: 'Gratuit',
     freeSub: 'Pour toujours. Pas de carte nécessaire.',
-    freeItems: ['Des pauses avant 3 apps', 'Un minuteur par app', '1 blocage programmé', 'Focus jusqu’à 30 minutes'],
+    freeItems: ['Des pauses avant 3 apps', 'Une limite par app', '1 blocage programmé', 'Focus jusqu’à 30 minutes'],
     premium: 'Premium',
     trial: '7 jours gratuits',
     perYear: 'par an · {perMonth} par mois',
     other: 'Ou {monthly} par mois · Étudiant·es {student} par an',
     premiumItems: [
-      'Limite de doomscroll, avec ta propre limite et l’assombrissement',
+      'Scroll limit, avec ta propre limite et l’assombrissement',
       'Toutes les apps, tous les blocages',
-      'Mode strict',
-      'Sites web',
+      'Strict mode',
+      'Site block',
       'Ton bilan de la semaine complet à partager, et tout ton temps regagné',
     ],
     earlyTitle: 'Offre de lancement : Premium à vie à −50 %',
@@ -235,19 +235,19 @@ export const fr: SiteText = {
     items: [
       [
         'Je peux quand même ouvrir mes apps ?',
-        'Toujours. Une pause demande, elle n’interdit pas. Seul le mode strict est ferme, et seulement si tu l’actives. Même là, tu peux ouvrir une app plus tôt : attends d’abord 15 minutes (30, puis 60 si tu recommences le même jour), et elle s’ouvre pour 10 minutes. Pour une vraie urgence, elle s’ouvre tout de suite pour 10 minutes, 3 fois par semaine.',
+        'Toujours. Une pause demande, elle n’interdit pas. Seul le Strict mode est ferme, et seulement si tu l’actives. Même là, tu peux ouvrir une app plus tôt : attends d’abord 15 minutes (30, puis 60 si tu recommences le même jour), et elle s’ouvre pour 10 minutes. Pour une vraie urgence, elle s’ouvre tout de suite pour 10 minutes, 3 fois par semaine.',
       ],
       [
         'Pourquoi une attente, et pas un bouton de déblocage ?',
         'L’envie d’ouvrir une app arrive comme une vague : elle monte vite, et retombe généralement toute seule si tu ne la suis pas tout de suite. Un bouton se presse en une seconde ; une attente laisse à la vague le temps de passer. Si tu as encore besoin de l’app après, elle s’ouvre.',
       ],
       [
-        'Que fait la limite de doomscroll ?',
+        'Que fait la Scroll limit ?',
         'Scrolle 15 minutes sans pause dans une de tes apps, et une pause s’ouvre dans cette app. Arrête, ou continue 5 minutes ; chaque pause suivante est un peu plus longue. Après 23:00, elle arrive au bout de 8 minutes. Elle mesure la distance que tu scrolles, jamais ce que tu vois.',
       ],
       [
         'Pourquoi a-t-il besoin de l’accessibilité ? Il lit mes messages ?',
-        'Il a seulement besoin de savoir quelle app s’ouvre, pour pouvoir intervenir. Il ne lit jamais tes messages ni ce que tu tapes. Le blocage de sites ne regarde que l’adresse dans ton navigateur.',
+        'Il a seulement besoin de savoir quelle app s’ouvre, pour pouvoir intervenir. Il ne lit jamais tes messages ni ce que tu tapes. Le Site block ne regarde que l’adresse dans ton navigateur.',
       ],
       [
         'Mes données quittent-elles mon téléphone ?',
@@ -255,11 +255,11 @@ export const fr: SiteText = {
       ],
       [
         'Qu’est-ce qui est gratuit, et combien coûte Premium ?',
-        'Les pauses, les minuteurs d’app, 3 apps et 1 blocage sont gratuits pour toujours. Premium coûte {yearly} par an avec 7 jours gratuits, ou {monthly} par mois.',
+        'Les pauses, les App limits, 3 apps et 1 blocage sont gratuits pour toujours. Premium coûte {yearly} par an avec 7 jours gratuits, ou {monthly} par mois.',
       ],
       ['Y a-t-il une version iPhone ?', 'Android d’abord. Choisis iPhone sur la liste d’attente et on te prévient quand elle sera prête.'],
       [
-        'Comment marchent les minuteurs d’app ?',
+        'Comment marchent les App limits ?',
         'Chaque app choisie a ses propres minutes par jour, proposées un peu sous ton usage actuel ; modifie-les à tout moment dans les réglages. À 80 %, tu reçois un avertissement, et une fois le temps écoulé, l’app a une pause plus longue. Elle ne te bloque jamais. Ensemble, tes minuteurs fixent ton objectif : le temps que tu regagnes chaque semaine.',
       ],
       [

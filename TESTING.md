@@ -195,7 +195,7 @@ Elke module moet je apart aan en uit kunnen zetten bij Instellingen → Modules.
 | 3.6 | Kijk naar de nood-ontgrendeling | 5 seconden vasthouden, 1× per dag. Daarna staat er dat hij morgen terugkomt |
 | 3.7 | **Belangrijk:** zet het hard block weer uit | Er verschijnt "Your change starts on \<morgen\>" — uitzetten kan dus pas morgen |
 | 3.8 | Zet het hard block strenger | Dat gaat wél meteen in |
-| 3.9 | Feed filter: zet Reels uit | Reels openen leidt naar een vriendelijk scherm; berichten en zoeken blijven werken |
+| 3.9 | Feed block: zet Reels uit | Reels openen leidt naar een vriendelijk scherm; berichten en zoeken blijven werken |
 
 ---
 

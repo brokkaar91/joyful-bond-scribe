@@ -5,6 +5,20 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-13 — One set of feature names, in English everywhere
+Geoff: name everything along the lines of "Scroll limit, Feed limit, App limit" to avoid
+confusion. Two words, so the name says what it does: **limit** = up to an amount, **block** =
+closed. Pause · Daily limit · App limit (was App timers) · Scroll limit (was Doomscroll limit)
+· App block (the scheduled blocks; the Blocks tab keeps its name and holds App block, Apps and
+Site block) · Feed block (was Feed filter, still off in v1) · Site block (was Websites) ·
+Strict mode · Focus. Not "Feed limit": the Feed block closes Reels outright, a limit would
+promise minutes. The names are English in all four languages (like a brand name), the
+sentences around them stay in each language. One exception: the Dutch pause stays "Pauze",
+because "Pause" reads as a spelling mistake in Dutch. Search words on the website (URLs such
+as /features/app-timers, keywords like "app timer android") stay, because that is what people
+type. Changed in the app, Android texts, manual, website, store text and all store and
+website screenshots.
+
 ## 2026-12-13 — Student price only after a school-email code
 Geoff: the tick box ("I'm a student") was open to anyone. Now the app asks for a school
 address; the website (`/api/student`) mails a 6-digit code through Brevo and returns a signed

@@ -91,19 +91,19 @@ export default function More() {
         },
         { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
         {
-          icon: 'bars' as IconName, title: tr('App timers'),
+          icon: 'bars' as IconName, title: tr('App limit'),
           value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
           href: '/settings/budget',
         },
         ...(FEATURES.doomscroll
           ? [{
-              icon: 'wave' as IconName, title: tr('Doomscroll limit'),
+              icon: 'wave' as IconName, title: tr('Scroll limit'),
               value: settings.isModuleOn('doomscroll') ? tr('A pause in the middle of a long scroll') : tr('Off'),
               href: '/settings/doomscroll',
             }]
           : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed filter'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
+        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed block'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
           value: tr('A darker pause after 23:00'),

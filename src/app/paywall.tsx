@@ -25,8 +25,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
   { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
-  { icon: 'wave', get text() { return tr('Doomscroll limit: a pause in the middle of a long scroll'); } },
-  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, get text() { return tr('Feed filter: keep the app, lose the feed'); } }] : []),
+  { icon: 'wave', get text() { return tr('Scroll limit: a pause in the middle of a long scroll'); } },
+  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, get text() { return tr('Feed block: keep the app, lose the feed'); } }] : []),
   { icon: 'globe', get text() { return FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser'); } },
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];

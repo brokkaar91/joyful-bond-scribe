@@ -44,7 +44,7 @@ const { lang } = Astro.props;
         <li>Which apps you chose, and how long you spend in them</li>
         <li>Every pause: when it happened, what you chose, how long you stayed</li>
         <li>What you tapped when a pause asked what you needed</li>
-        <li>Your blocks, goals, app timers and settings</li>
+        <li>Your blocks, goals, App limits and settings</li>
         <li>Which awareness facts you have seen, and what the on-device lab learned</li>
         <li>Your weekly reports and your 7-day challenge</li>
       </ul>
@@ -64,9 +64,9 @@ const { lang } = Astro.props;
           <strong>It sees:</strong> which app is in front, and when.
         </li>
         <li>
-          <strong>Doomscroll limit:</strong> in the apps you chose, how far you scroll (the distance a list moved), never
+          <strong>Scroll limit:</strong> in the apps you chose, how far you scroll (the distance a list moved), never
           what is on screen. After a long scroll it can lay a dimming layer over the screen, if you want that; it takes
-          no taps and goes when you leave the app. You can switch the Doomscroll limit off.
+          no taps and goes when you leave the app. You can switch the Scroll limit off.
         </li>
         <li>
           <strong>It does not:</strong> read what you type, read your messages, read the content of apps, tap, scroll
@@ -81,12 +81,12 @@ const { lang } = Astro.props;
       <ul>
         {shipped('feed') && (
         <li>
-          <strong>Feed filter</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
+          <strong>Feed block</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
           apps you picked.
         </li>
         )}
         <li>
-          <strong>Website blocking</strong> reads the address in your browser's address
+          <strong>Site block</strong> reads the address in your browser's address
           bar, in the listed browsers only. Not the page, not your tabs, not your searches.
         </li>
       </ul>
@@ -270,7 +270,7 @@ const { lang } = Astro.props;
         <li>Welke apps je koos, en hoe lang je erin zit</li>
         <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
         <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
-        <li>Je blokken, doelen, app-timers en instellingen</li>
+        <li>Je blokken, doelen, App limits en instellingen</li>
         <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
         <li>Je weekrapporten en je 7-dagenchallenge</li>
       </ul>
@@ -289,9 +289,9 @@ const { lang } = Astro.props;
           <strong>Hij ziet:</strong> welke app op de voorgrond staat, en wanneer.
         </li>
         <li>
-          <strong>Doomscroll limit:</strong> in de apps die je koos hoe ver je scrolt (de afstand die een lijst
+          <strong>Scroll limit:</strong> in de apps die je koos hoe ver je scrolt (de afstand die een lijst
           verschuift), nooit wat er op het scherm staat. Na lang scrollen kan hij een dimlaag over het scherm leggen, als
-          je dat wilt; die neemt geen tikken over en verdwijnt zodra je de app verlaat. Je kunt de Doomscroll limit
+          je dat wilt; die neemt geen tikken over en verdwijnt zodra je de app verlaat. Je kunt de Scroll limit
           uitzetten.
         </li>
         <li>
@@ -307,12 +307,12 @@ const { lang } = Astro.props;
       <ul>
         {shipped('feed') && (
         <li>
-          <strong>Feed filter</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
+          <strong>Feed block</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
           de apps die je koos.
         </li>
         )}
         <li>
-          <strong>Websites blokkeren</strong> leest het adres in de adresbalk van je
+          <strong>Site block</strong> leest het adres in de adresbalk van je
           browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
         </li>
       </ul>

@@ -1,18 +1,18 @@
 ---
-title: "Doomscroll limit: a pause in the middle of a long scroll"
-h1: "The Doomscroll limit: a pause in the middle of a long scroll"
+title: "Scroll limit: a pause in the middle of a long scroll"
+h1: "The Scroll limit: a pause in the middle of a long scroll"
 description: "ScreenLimit notices when you have been scrolling too long and asks one question: do you feel better than when you started? Then you stop, or take 5 more minutes."
 lead: "A pause in the middle of a long scroll. It never blocks: '5 more minutes' is always there. But it makes you notice, which is often all it takes."
 keyword: "doomscroll limit"
 kind: feature
 updated: 2026-12-12
 faq:
-  - q: "When does the Doomscroll limit come?"
+  - q: "When does the Scroll limit come?"
     a: "By default after 15 minutes of scrolling without a break during the day, and after 8 minutes from 23:00. You can set your own limit."
   - q: "Does watching videos count?"
     a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
   - q: "Does ScreenLimit read what I scroll past?"
-    a: "No. For the Doomscroll limit it counts how far you scroll in the apps you chose: distance only, never what is on screen."
+    a: "No. For the Scroll limit it counts how far you scroll in the apps you chose: distance only, never what is on screen."
 related:
   - /stop-doomscrolling-app
   - /features/pause-before-apps
@@ -30,7 +30,7 @@ related:
 
 ## Make it yours
 
-Open Settings, then Doomscroll limit.
+Open Settings, then Scroll limit.
 
 - **Your own limit:** during the day 10, 15, 20 or 30 minutes; late in the evening 5, 8, 10 or 15.
 - **Dim the screen:** after "5 more minutes" the screen slowly gets darker and warmer. It lifts the moment you leave the app.
@@ -52,4 +52,4 @@ To notice a long scroll, ScreenLimit counts how far you scroll in the apps you c
 
 ## Free or Premium
 
-The Doomscroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the free 7-day challenge. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.
+The Scroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the free 7-day challenge. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.

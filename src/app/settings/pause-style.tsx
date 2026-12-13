@@ -19,7 +19,7 @@ function about(style: PauseStyle): string {
     case 'sand':
       return tr('Your minutes today fall like sand. Needs usage access.');
     default:
-      return tr('The moment picks: the sand when a timer is used up. Otherwise the pictures take turns, the closing shield most often.');
+      return tr('The moment picks: the sand when a limit is used up. Otherwise the pictures take turns, the closing shield most often.');
   }
 }
 

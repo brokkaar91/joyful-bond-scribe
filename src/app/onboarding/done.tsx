@@ -62,7 +62,7 @@ export default function Done() {
 
   const first = scrollApps[0];
   const rows: { icon: IconName; label: string; value: string }[] = [
-    { icon: 'lock', label: tr('A pause first'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
+    { icon: 'lock', label: tr('Pause'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
     ...(eveningFrom !== null
       ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: `${eveningFrom}:00` }) }]
       : []),

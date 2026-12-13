@@ -29,12 +29,12 @@ App blocker, focus mode and screen time tracker in one, for people who want to u
 
 HOW IT WORKS
 • A pause before your apps: before Instagram, TikTok, YouTube or any social media app you pick, you breathe along for 8 seconds. Open it again that day and the pause gets a little longer. Then you choose: let it go, or open it for 5, 10 or 15 minutes.
-• Stop doomscrolling: the Doomscroll limit puts a pause right in the middle of a long scroll. Late at night it shows what stopping now means for your sleep.
-• Focus mode: one tap and your distracting apps rest for half an hour or longer. Calls and chats keep working.
-• Blocks on a schedule: bedtime, study, deep work, or a whole digital detox evening. Blocks that start on their own.
+• Stop doomscrolling: the Scroll limit puts a pause right in the middle of a long scroll. Late at night it shows what stopping now means for your sleep.
+• Focus: one tap and your distracting apps rest for half an hour or longer. Calls and chats keep working.
+• App block: apps closed on a schedule. Bedtime, study, deep work, or a whole digital detox evening. Blocks that start on their own.
 • Strict mode: a block you can’t stop halfway. Still need an app? Wait 15 minutes first.
-• App timers: a daily screen time limit for each app.
-• Block websites: the same blocks for sites in your browser. Close gambling and adult sites for free, with anonymous help lines right on the block screen.
+• App limit: a daily screen time limit for each app.
+• Site block: the same blocks for sites in your browser. Close gambling and adult sites for free, with anonymous help lines right on the block screen.
 • Your week on one screen: time won back, your top apps and how often you opened them. Share it as one image.
 
 HONEST NUMBERS
@@ -46,11 +46,11 @@ PRIVATE BY DESIGN
 • No ads, no trackers, no analytics.
 
 FREE AND PREMIUM
-Free for as long as you like: pauses before 3 apps, your daily limit, 1 scheduled block, focus mode up to 30 minutes, and closing gambling and adult sites.
-Premium adds every app, unlimited blocks, strict mode, the Doomscroll limit, website blocking, your full weekly report and all your time back since day one. Try the yearly plan free for 7 days, or pay monthly. Students pay less.
+Free for as long as you like: pauses before 3 apps, your Daily limit, 1 scheduled block, Focus up to 30 minutes, and closing gambling and adult sites.
+Premium adds every app, unlimited blocks, Strict mode, the Scroll limit, Site block, your full weekly report and all your time back since day one. Try the yearly plan free for 7 days, or pay monthly. Students pay less.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
-ScreenLimit uses Android’s Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Doomscroll limit it also counts how far you scroll in the apps you chose: distance only, never what is on screen. If you switch on website blocking, it also reads the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
+ScreenLimit uses Android’s Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Scroll limit it also counts how far you scroll in the apps you chose: distance only, never what is on screen. If you switch on Site block, it also reads the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
 
 ScreenLimit is for everyone aged 13 and over. It is a digital wellbeing tool, not a medical device, and makes no medical claims.
 ```
@@ -71,16 +71,16 @@ Blokkeer apps, stop met doomscrollen en verlaag je schermtijd. Adem eerst even.
 ```
 ScreenLimit is een app blocker die één rustige ademhaling zet tussen jou en de apps die je meetrekken. Verlaag je schermtijd, stop met doomscrollen en krijg je focus terug, zonder preken, streaks of schuldgevoel.
 
-Apps blokkeren, focusmodus en inzicht in je schermtijd in één app, voor iedereen die minder op zijn telefoon wil zitten zonder hem kwijt te raken.
+Apps blokkeren, Focus en inzicht in je schermtijd in één app, voor iedereen die minder op zijn telefoon wil zitten zonder hem kwijt te raken.
 
 ZO WERKT HET
 • Een pauze vóór je apps: vóór Instagram, TikTok, YouTube of elke andere sociale media-app die je kiest, adem je 8 seconden mee. Open je hem die dag opnieuw, dan duurt de pauze iets langer. Daarna kies jij: laat maar, of open hem voor 5, 10 of 15 minuten.
-• Stop met doomscrollen: de doomscroll-limiet zet een pauze midden in lang scrollen. ’s Avonds laat zie je wat nu stoppen betekent voor je nachtrust.
-• Focusmodus: één tik en je afleidende apps rusten een halfuur of langer. Bellen en chatten blijft werken.
-• Blokken op schema: bedtijd, studeren, diep werk, of een hele avond digitale detox. Blokken die vanzelf beginnen.
-• Strikte modus: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten.
-• App-timers: een daglimiet voor je schermtijd per app.
-• Websites blokkeren: dezelfde blokken voor sites in je browser. Gok- en 18+-sites sluit je gratis af, met anonieme hulplijnen direct op het blokkadescherm.
+• Stop met doomscrollen: de Scroll limit zet een pauze midden in lang scrollen. ’s Avonds laat zie je wat nu stoppen betekent voor je nachtrust.
+• Focus: één tik en je afleidende apps rusten een halfuur of langer. Bellen en chatten blijft werken.
+• App block: apps dicht op vaste tijden. Bedtijd, studeren, diep werk, of een hele avond digitale detox. Blokken die vanzelf beginnen.
+• Strict mode: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten.
+• App limit: een daglimiet voor je schermtijd per app.
+• Site block: dezelfde blokken voor sites in je browser. Gok- en 18+-sites sluit je gratis af, met anonieme hulplijnen direct op het blokkadescherm.
 • Je week op één scherm: teruggewonnen tijd, je topapps en hoe vaak je ze opende. Te delen als één afbeelding.
 
 EERLIJKE CIJFERS
@@ -92,11 +92,11 @@ PRIVACY ZIT IN HET ONTWERP
 • Geen advertenties, geen trackers, geen analytics.
 
 GRATIS EN PREMIUM
-Gratis, zolang je wilt: pauzes vóór 3 apps, je daglimiet, 1 vast blok, focusmodus tot 30 minuten en gok- en 18+-sites afsluiten.
-Premium voegt toe: elke app, onbeperkt blokken, strikte modus, de doomscroll-limiet, websites blokkeren, je volledige weekrapport en al je teruggewonnen tijd sinds dag één. Probeer het jaarabonnement 7 dagen gratis, of betaal per maand. Studenten betalen minder.
+Gratis, zolang je wilt: pauzes vóór 3 apps, je Daily limit, 1 vast blok, Focus tot 30 minuten en gok- en 18+-sites afsluiten.
+Premium voegt toe: elke app, onbeperkt blokken, Strict mode, de Scroll limit, Site block, je volledige weekrapport en al je teruggewonnen tijd sinds dag één. Probeer het jaarabonnement 7 dagen gratis, of betaal per maand. Studenten betalen minder.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
-ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de doomscroll-limiet telt hij ook hoe ver je scrolt in de apps die je koos: alleen de afstand, nooit wat er op het scherm staat. Zet je websites blokkeren aan, dan kijkt hij ook welk adres er in je browser staat. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
+ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de Scroll limit telt hij ook hoe ver je scrolt in de apps die je koos: alleen de afstand, nooit wat er op het scherm staat. Zet je Site block aan, dan kijkt hij ook welk adres er in je browser staat. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
 
 ScreenLimit is voor iedereen vanaf 13 jaar. Het is een hulpmiddel voor digitaal welzijn, geen medisch hulpmiddel, en doet geen medische claims.
 ```
@@ -119,16 +119,16 @@ Apps sperren, Doomscrolling stoppen, Bildschirmzeit senken. Erst mal atmen.
 ```
 ScreenLimit ist ein App-Blocker, der einen ruhigen Atemzug zwischen dich und die Apps setzt, die dich reinziehen. Senk deine Bildschirmzeit, hör auf mit Doomscrolling und hol dir deinen Fokus zurück – ohne Predigten, Streaks oder schlechtes Gewissen.
 
-App-Blocker, Fokus-Modus und Bildschirmzeit im Blick, alles in einer App. Für alle, die weniger am Handy hängen wollen, ohne es wegzuwerfen.
+App-Blocker, Focus und Bildschirmzeit im Blick, alles in einer App. Für alle, die weniger am Handy hängen wollen, ohne es wegzuwerfen.
 
 SO FUNKTIONIERT’S
 • Eine Pause vor deinen Apps: Vor Instagram, TikTok, YouTube oder jeder anderen Social-Media-App, die du wählst, atmest du 8 Sekunden mit. Öffnest du sie am selben Tag wieder, wird die Pause etwas länger. Dann entscheidest du: gut sein lassen oder für 5, 10 oder 15 Minuten öffnen.
-• Doomscrolling stoppen: Das Doomscroll-Limit setzt eine Pause mitten ins lange Scrollen. Spät abends zeigt es dir, was Aufhören jetzt für deinen Schlaf bedeutet.
-• Fokus-Modus: Ein Tipp, und deine ablenkenden Apps haben eine halbe Stunde oder länger Pause. Anrufe und Chats gehen weiter.
-• Sperren nach Zeitplan: Schlafenszeit, Lernen, konzentriertes Arbeiten oder ein ganzer Digital-Detox-Abend. Sperren, die von selbst starten.
-• Strenger Modus: eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten.
-• App-Timer: ein Tageslimit für deine Bildschirmzeit, für jede App einzeln.
-• Websites sperren: dieselben Sperren für Websites in deinem Browser. Glücksspiel- und Erwachsenen-Websites sperrst du gratis.
+• Doomscrolling stoppen: Das Scroll limit setzt eine Pause mitten ins lange Scrollen. Spät abends zeigt es dir, was Aufhören jetzt für deinen Schlaf bedeutet.
+• Focus: Ein Tipp, und deine ablenkenden Apps haben eine halbe Stunde oder länger Pause. Anrufe und Chats gehen weiter.
+• App block: Apps zu festen Zeiten zu. Schlafenszeit, Lernen, konzentriertes Arbeiten oder ein ganzer Digital-Detox-Abend. Sperren, die von selbst starten.
+• Strict mode: eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten.
+• App limit: ein Tageslimit für deine Bildschirmzeit, für jede App einzeln.
+• Site block: dieselben Sperren für Websites in deinem Browser. Glücksspiel- und Erwachsenen-Websites sperrst du gratis.
 • Deine Woche auf einem Bildschirm: zurückgewonnene Zeit, deine Top-Apps und wie oft du sie geöffnet hast. Als ein Bild teilbar.
 
 EHRLICHE ZAHLEN
@@ -140,11 +140,11 @@ DATENSCHUTZ VON ANFANG AN
 • Keine Werbung, keine Tracker, keine Analyse-Tools.
 
 GRATIS UND PREMIUM
-Gratis, so lange du willst: Pausen vor 3 Apps, dein Tageslimit, 1 feste Sperre, Fokus-Modus bis 30 Minuten und das Sperren von Glücksspiel- und Erwachsenen-Websites.
-Premium bringt jede App, unbegrenzte Sperren, den Strengen Modus, das Doomscroll-Limit, Websites sperren, deinen kompletten Wochenbericht und all deine zurückgewonnene Zeit seit dem ersten Tag. Teste das Jahresabo 7 Tage gratis oder zahl monatlich. Studierende zahlen weniger.
+Gratis, so lange du willst: Pausen vor 3 Apps, dein Daily limit, 1 feste Sperre, Focus bis 30 Minuten und das Sperren von Glücksspiel- und Erwachsenen-Websites.
+Premium bringt jede App, unbegrenzte Sperren, den Strict mode, das Scroll limit, Site block, deinen kompletten Wochenbericht und all deine zurückgewonnene Zeit seit dem ersten Tag. Teste das Jahresabo 7 Tage gratis oder zahl monatlich. Studierende zahlen weniger.
 
 SO NUTZT SCREENLIMIT DIE BEDIENUNGSHILFEN
-ScreenLimit nutzt den Bedienungshilfen-Dienst von Android, um zu merken, welche App du öffnest, damit genau dann eine Pause erscheinen kann. Für das Doomscroll-Limit zählt es außerdem, wie weit du in den gewählten Apps scrollst: nur die Strecke, nie was auf dem Bildschirm ist. Schaltest du das Sperren von Websites ein, liest es auch die Adresse in deinem Browser. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich und schickt nichts irgendwohin. Du wirst vorher um Erlaubnis gefragt und kannst es jederzeit ausschalten.
+ScreenLimit nutzt den Bedienungshilfen-Dienst von Android, um zu merken, welche App du öffnest, damit genau dann eine Pause erscheinen kann. Für das Scroll limit zählt es außerdem, wie weit du in den gewählten Apps scrollst: nur die Strecke, nie was auf dem Bildschirm ist. Schaltest du den Site block ein, liest es auch die Adresse in deinem Browser. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich und schickt nichts irgendwohin. Du wirst vorher um Erlaubnis gefragt und kannst es jederzeit ausschalten.
 
 ScreenLimit ist für alle ab 13 Jahren. Es ist ein Werkzeug für digitales Wohlbefinden, kein Medizinprodukt, und macht keine medizinischen Versprechen.
 ```
@@ -171,12 +171,12 @@ Bloqueur d’apps, mode focus et suivi du temps d’écran dans une seule app, p
 
 COMMENT ÇA MARCHE
 • Une pause avant tes apps : avant Instagram, TikTok, YouTube ou n’importe quel réseau social que tu choisis, tu respires 8 secondes. Tu la rouvres le même jour ? La pause s’allonge un peu. Ensuite, c’est toi qui choisis : laisser tomber, ou l’ouvrir pour 5, 10 ou 15 minutes.
-• Stopper le doomscroll : la limite de doomscroll place une pause en plein milieu d’un long scroll. Tard le soir, elle te montre ce qu’arrêter maintenant change pour ton sommeil.
-• Mode focus : une touche, et tes apps qui distraient se mettent en pause pour une demi-heure ou plus. Les appels et les messages passent toujours.
-• Blocages programmés : coucher, révisions, travail concentré, ou toute une soirée de détox digitale. Des blocages qui démarrent tout seuls.
-• Mode strict : un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes.
-• Minuteurs d’app : une limite de temps d’écran par jour, pour chaque app.
-• Bloquer des sites : les mêmes blocages pour les sites de ton navigateur. Les jeux d’argent et les sites pour adultes se bloquent gratuitement.
+• Stopper le doomscroll : la Scroll limit place une pause en plein milieu d’un long scroll. Tard le soir, elle te montre ce qu’arrêter maintenant change pour ton sommeil.
+• Focus : une touche, et tes apps qui distraient se mettent en pause pour une demi-heure ou plus. Les appels et les messages passent toujours.
+• App block : des apps fermées à heures fixes. Coucher, révisions, travail concentré, ou toute une soirée de détox digitale. Des blocages qui démarrent tout seuls.
+• Strict mode : un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes.
+• App limit : une limite de temps d’écran par jour, pour chaque app.
+• Site block : les mêmes blocages pour les sites de ton navigateur. Les jeux d’argent et les sites pour adultes se bloquent gratuitement.
 • Ta semaine sur un seul écran : le temps regagné, tes apps les plus utilisées et combien de fois tu les as ouvertes. À partager en une image.
 
 DES CHIFFRES HONNÊTES
@@ -188,11 +188,11 @@ LA CONFIDENTIALITÉ DÈS LA CONCEPTION
 • Pas de pub, pas de traceurs, pas d’outils d’analyse.
 
 GRATUIT ET PREMIUM
-Gratuit aussi longtemps que tu veux : des pauses avant 3 apps, ta limite quotidienne, 1 blocage programmé, le mode focus jusqu’à 30 minutes et le blocage des jeux d’argent et des sites pour adultes.
-Premium ajoute toutes les apps, des blocages illimités, le mode strict, la limite de doomscroll, le blocage de sites, ton bilan de la semaine complet et tout ton temps regagné depuis le premier jour. Essaie la formule annuelle gratuitement pendant 7 jours, ou paie au mois. Les étudiant·es paient moins.
+Gratuit aussi longtemps que tu veux : des pauses avant 3 apps, ta Daily limit, 1 blocage programmé, Focus jusqu’à 30 minutes et le blocage des jeux d’argent et des sites pour adultes.
+Premium ajoute toutes les apps, des blocages illimités, le Strict mode, la Scroll limit, le Site block, ton bilan de la semaine complet et tout ton temps regagné depuis le premier jour. Essaie la formule annuelle gratuitement pendant 7 jours, ou paie au mois. Les étudiant·es paient moins.
 
 COMMENT SCREENLIMIT UTILISE L’ACCESSIBILITÉ
-ScreenLimit utilise le service d’accessibilité d’Android pour remarquer quelle app tu ouvres, afin qu’une pause puisse apparaître à ce moment-là. Pour la limite de doomscroll, il compte aussi la distance que tu scrolles dans les apps choisies : la distance seulement, jamais ce qui est à l’écran. Si tu actives le blocage de sites, il lit aussi l’adresse dans ton navigateur. Il ne lit jamais tes messages ni ce que tu tapes, ne tape ni ne touche jamais rien à ta place, et n’envoie rien nulle part. On te demande d’abord ton autorisation, et tu peux le couper à tout moment.
+ScreenLimit utilise le service d’accessibilité d’Android pour remarquer quelle app tu ouvres, afin qu’une pause puisse apparaître à ce moment-là. Pour la Scroll limit, il compte aussi la distance que tu scrolles dans les apps choisies : la distance seulement, jamais ce qui est à l’écran. Si tu actives le Site block, il lit aussi l’adresse dans ton navigateur. Il ne lit jamais tes messages ni ce que tu tapes, ne tape ni ne touche jamais rien à ta place, et n’envoie rien nulle part. On te demande d’abord ton autorisation, et tu peux le couper à tout moment.
 
 ScreenLimit est pour tout le monde à partir de 13 ans. C’est un outil de bien-être numérique, pas un dispositif médical, et il ne fait aucune promesse médicale.
 ```

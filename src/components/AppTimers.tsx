@@ -73,7 +73,7 @@ export default function AppTimers({
               {onRemove ? (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={tr('No timer for {app}: take it off', { app: app.label })}
+                  accessibilityLabel={tr('No limit for {app}: take it off', { app: app.label })}
                   onPress={() => onRemove(app.packageName)}
                   hitSlop={10}
                   style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}

@@ -20,7 +20,7 @@ const ROWS = [
   {
     icon: 'eye' as IconName,
     get label() { return tr('WHAT SCREENLIMIT SEES'); },
-    get body() { return tr('Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Doomscroll limit.'); },
+    get body() { return tr('Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Scroll limit.'); },
   },
   {
     icon: 'filter' as IconName,
@@ -32,8 +32,8 @@ const ROWS = [
           : tr('Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
       }
       return FEATURES.browserAi
-        ? tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
-        : tr('Feed filter: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+        ? tr('Feed block: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
+        : tr('Feed block: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
     },
   },
   {

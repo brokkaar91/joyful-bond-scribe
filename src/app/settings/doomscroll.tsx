@@ -87,12 +87,12 @@ export default function DoomscrollSettingsScreen() {
   return (
     <SettingsScreen help="doomscroll"
       backLabel={tr('Settings')}
-      title={tr('Doomscroll limit')}
+      title={tr('Scroll limit')}
       subtitle={tr('A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.')}
       headerRight={
         <Toggle
           value={on}
-          label={tr('Doomscroll limit')}
+          label={tr('Scroll limit')}
           onChange={(v) => {
             if (v && !requirePremium('doomscroll')) return;
             void settings.setModule('doomscroll', v);

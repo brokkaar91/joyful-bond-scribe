@@ -81,7 +81,7 @@ Te vinden onder **Policy and programs → App content**. Vul ze allemaal in.
 ### App access
 Kies **All or some functionality is restricted** en voeg deze uitleg toe (Engels):
 ```
-No login is needed. On first launch the app walks through a short setup. To see a pause: pick Instagram (or any installed app) on the "What pulls you in?" step, allow the Accessibility Service when asked (the app explains what it does on the screen before), then open that app — the ScreenLimit pause appears. Premium features (Strict mode, the Doomscroll limit, websites) are behind a subscription with a 7-day free trial on the yearly plan; the free version works without any purchase.
+No login is needed. On first launch the app walks through a short setup. To see a pause: pick Instagram (or any installed app) on the "What pulls you in?" step, allow the Accessibility Service when asked (the app explains what it does on the screen before), then open that app — the ScreenLimit pause appears. Premium features (Strict mode, the Scroll limit, Site block) are behind a subscription with a 7-day free trial on the yearly plan; the free version works without any purchase.
 ```
 
 ### Ads
@@ -200,7 +200,7 @@ bewust niet aan).
 
 **Beschrijving** (Engels):
 ```
-ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Doomscroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on website blocking (the user's own list and the optional gambling and adult site categories) does it look further: it then reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
+ScreenLimit helps people use their phone more consciously by showing a short pause before apps they chose themselves (for example Instagram or TikTok), and blocks during hours they set themselves. The Accessibility Service is used for one core purpose: to notice which app has just come to the foreground (TYPE_WINDOW_STATE_CHANGED, package name only), so the pause or block screen can appear at that moment. For the Scroll limit (on by default, can be switched off) it receives scroll events (TYPE_VIEW_SCROLLED) for the user-selected apps only, to count scroll distance in pixels — no content — and it can draw a non-interactive dimming overlay (TYPE_ACCESSIBILITY_OVERLAY, never taking touches) that is removed as soon as the user leaves the app. Only when the user switches on Site block (the user's own list and the optional gambling and adult site categories) does it look further: it then reads only the address bar of listed browsers, never the page. The service never reads messages or text input, never performs actions or gestures on behalf of the user, and sends no data off the device. Before the service is enabled, the app shows a prominent disclosure explaining exactly this and asks for explicit consent. Users can switch the service off at any time; the app then falls back to usage access, with slower detection.
 ```
 
 ---
@@ -314,7 +314,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
    - Het duurt vaak een paar weken. Zonder deze toestemming kun je de app wel testen op
      je eigen iPhone, maar niet in de App Store zetten.
 3. Technisch werkt iOS anders dan Android: geen toegankelijkheidsservice, maar Apple's
-   eigen afschermscherm. De pauze en blokken zijn mogelijk; Feed filter
+   eigen afschermscherm. De pauze en blokken zijn mogelijk; Feed block
    (Reels verbergen) niet. Dat vraagt nieuwe native code in Swift.
 
 ---

@@ -22,7 +22,7 @@ related:
 
 ## Three ways to start it
 
-1. **Right now.** Open Settings, then Strict mode. Choose the apps and how long: until a time, or till morning. Tap "Start strict mode". It ends on its own.
+1. **Right now.** Open Settings, then Strict mode. Choose the apps and how long: until a time, or till morning. Tap "Start Strict mode". It ends on its own.
 2. **By itself, with a rule.** Under "Automatic rules": after 23:00, or when you are an hour over your [app timer](/features/app-timers). Tap "Save rules".
 3. **As part of a block.** Open a [scheduled block](/features/focus-mode) and switch "Strict" on.
 

@@ -69,7 +69,7 @@ Almost everything else in life has a natural stopping point. A book has chapters
 
 Even the man widely credited with inventing infinite scroll, Aza Raskin, now wants to undo it. In a [2026 NPR episode](https://www.npr.org/2026/04/07/nx-s1-5775917/why-infinite-scrolls-inventor-wants-to-kill-his-creation) titled "Why infinite scroll's inventor wants to kill his creation", he talks about the changes platforms should make to help people take their attention back. He also testified against Meta in a case over claims that its apps are addictive to children. (In fairness, NPR notes that others have claimed the invention too, including a Microsoft team that filed a patent in 2006.) The European Commission went further in its TikTok case and said the platform may need to disable infinite scroll over time and add real screen-time breaks, including at night. Those findings are preliminary and do not decide the outcome, but they show that "the feed never ends" is now treated as a design problem, not a user problem.
 
-**What helps:** give the feed an ending yourself. Decide before you open the app when you will stop: a five-minute timer, the end of your coffee, the moment your train arrives. A pause in the middle of a long scroll does the same from the outside; that is what the [Doomscroll limit](/features/doomscroll-limit) in ScreenLimit, the app we make, is for.
+**What helps:** give the feed an ending yourself. Decide before you open the app when you will stop: a five-minute timer, the end of your coffee, the moment your train arrives. A pause in the middle of a long scroll does the same from the outside; that is what the [Scroll limit](/features/doomscroll-limit) in ScreenLimit, the app we make, is for.
 
 ## 2. The next post might be the good one
 

@@ -48,9 +48,9 @@ Staat een categorie aan, dan houdt "Zet vast" de schakelaars 7, 30 of 90 dagen a
 
 - **Site blokkeren, app houden?** Gebruik je de website van een app om een pauze of blok te omzeilen, zet die site dan ook op je lijst, bijvoorbeeld instagram.com of reddit.com.
 - **Hulp is één tik weg.** De hulplijnen op het blokscherm voor gok- en pornosites zijn gratis en anoniem. Ze gebruiken is een sterke stap, geen zwakke.
-- **Nog niet vastgezet?** Dan kun je de categorieën altijd weer uitzetten bij Websites. Zet ze pas vast als je het zeker weet.
+- **Nog niet vastgezet?** Dan kun je de categorieën altijd weer uitzetten bij Site block. Zet ze pas vast als je het zeker weet.
 - **Vijf keer achter elkaar een verkeerde sleutel** betekent 15 minuten wachten, zodat de sleutel van je vriend niet te raden is.
 
 ## Gratis of Premium
 
-Gok- en pornosites blokkeren, inclusief vastzetten en de sleutel van een vriend, is gratis. Je eigen lijst met websites blokkeren hoort bij Premium. Voor apps: zie [Strikte modus](/nl/features/strict-mode) en [Focus en blokken](/nl/features/focus-mode). Stap voor stap hulp staat in [de handleiding](/nl/help).
+Gok- en pornosites blokkeren, inclusief vastzetten en de sleutel van een vriend, is gratis. Je eigen lijst met websites blokkeren hoort bij Premium. Voor apps: zie [Strict mode](/nl/features/strict-mode) en [Focus en blokken](/nl/features/focus-mode). Stap voor stap hulp staat in [de handleiding](/nl/help).

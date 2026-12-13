@@ -73,7 +73,7 @@ Bijna alles in je leven heeft een natuurlijk eindpunt. Een boek heeft hoofdstukk
 
 Onderzoekers van de Universiteit van Amsterdam vroegen in het project SpaceTeen [bijna 1.000 kinderen en tieners](https://www.uva.nl/nieuws/2026/jongeren-ontwerpen-alternatieven-voor-verslavende-sociale-media) wat hen aan hun scherm houdt. De jongeren noemden zelf "eindeloze feeds, korte video's, gepersonaliseerde content en notificaties". Projectleider en communicatiewetenschapper Sindy Sumter vat het samen: "De digitale omgeving is ontworpen om onze aandacht vast te houden, daar zit het grote probleem." Ook Brussel ziet dat zo: volgens de Europese Commissie moet TikTok eindeloos scrollen op termijn mogelijk uitzetten en echte schermtijdpauzes inbouwen, ook 's nachts. Die bevindingen zijn voorlopig en zeggen nog niets over de uitkomst, maar ze laten zien dat de eindeloze feed inmiddels als ontwerpprobleem wordt gezien, niet als probleem van de gebruiker.
 
-**Wat helpt:** geef de feed zelf een einde. Spreek vóór je de app opent af wanneer je stopt: een timer van vijf minuten, je kop koffie leeg, de trein die het station binnenrijdt. Een pauze midden in een lange scroll doet hetzelfde van buitenaf. Daarvoor is de [Doomscroll limit](/nl/features/doomscroll-limit) in ScreenLimit, de app die wij maken.
+**Wat helpt:** geef de feed zelf een einde. Spreek vóór je de app opent af wanneer je stopt: een timer van vijf minuten, je kop koffie leeg, de trein die het station binnenrijdt. Een pauze midden in een lange scroll doet hetzelfde van buitenaf. Daarvoor is de [Scroll limit](/nl/features/doomscroll-limit) in ScreenLimit, de app die wij maken.
 
 ## 2. De volgende post kan de leuke zijn
 

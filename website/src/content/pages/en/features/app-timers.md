@@ -1,6 +1,6 @@
 ---
 title: "App timers for Android: a daily limit per app | ScreenLimit"
-h1: "App timers: a daily limit per app that adds up to time back"
+h1: "App limit: a daily limit per app that adds up to time back"
 description: "Give each app the minutes a day you want to spend on it. ScreenLimit warns you at 80% and makes the pause longer when the time is up, without locking you out."
 lead: "A timer is how many minutes a day you want to give an app. ScreenLimit shows how much time your timers win back each week, warns you before the time is up, and makes the next pause longer when it is."
 keyword: "app timer android"
@@ -9,8 +9,8 @@ updated: 2026-12-12
 faq:
   - q: "What happens when my time is up?"
     a: "That app gets a longer pause the next time you open it. It never locks: you can still choose to open it. Want a real lock? Use Strict mode's rule 'An hour over my limit'."
-  - q: "Are app timers free?"
-    a: "Yes. App timers are part of the free version."
+  - q: "Are App limits free?"
+    a: "Yes. App limits are part of the free version."
   - q: "How is my screen time measured?"
     a: "By Android itself, never estimated. ScreenLimit compares it with your usual time before you started."
 related:
@@ -22,7 +22,7 @@ related:
 
 ## How to set a timer
 
-1. **Open Settings, then App timers.** You see each of your apps with its timer and your usual time per day.
+1. **Open Settings, then App limit.** You see each of your apps with its timer and your usual time per day.
 2. **Change the minutes** with − and +. At the top you see how much time a week your timers win back together.
 3. **Save.** That's it.
 
@@ -47,4 +47,4 @@ Your timers add up to a number: the time a week you win back compared with your 
 
 ## Free or Premium
 
-App timers are free. They work best together with a pause before the same apps, which is free for 3 apps and part of Premium for more.
+App limits are free. They work best together with a pause before the same apps, which is free for 3 apps and part of Premium for more.

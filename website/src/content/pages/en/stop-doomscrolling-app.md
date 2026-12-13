@@ -7,14 +7,14 @@ keyword: "stop doomscrolling app"
 kind: landing
 updated: 2026-12-12
 faq:
-  - q: "What is the difference between the pause and the Doomscroll limit?"
-    a: "The pause comes before an app opens. The Doomscroll limit comes in the middle of a long scroll inside the app, after 15 minutes during the day or 8 minutes late at night by default."
+  - q: "What is the difference between the pause and the Scroll limit?"
+    a: "The pause comes before an app opens. The Scroll limit comes in the middle of a long scroll inside the app, after 15 minutes during the day or 8 minutes late at night by default."
   - q: "Does watching a video count as scrolling?"
     a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
   - q: "Will ScreenLimit lock me out of my apps?"
-    a: "Not unless you ask it to. The pause and the Doomscroll limit always let you continue. Only Strict mode, which you switch on yourself, keeps apps closed."
+    a: "Not unless you ask it to. The pause and the Scroll limit always let you continue. Only Strict mode, which you switch on yourself, keeps apps closed."
   - q: "Do I need Premium?"
-    a: "The pause before 3 apps is free. The Doomscroll limit is part of Premium, and it is switched on during the free 7-day challenge so you can try it."
+    a: "The pause before 3 apps is free. The Scroll limit is part of Premium, and it is switched on during the free 7-day challenge so you can try it."
 related:
   - /blog/how-to-stop-doomscrolling
   - /features/doomscroll-limit
@@ -33,7 +33,7 @@ Why this works: in a controlled experiment, the most effective part of such a pa
 
 ## Moment two: in the middle of the scroll
 
-The [Doomscroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break: after 15 minutes during the day, and from 23:00 after 8 minutes. A pause opens right there and asks one question: do you feel better than when you started? Then you stop, or take 5 more minutes. If you keep going, the next pause is longer, and if you switch on dimming, the screen slowly gets darker and warmer until you leave the app. Late at night it also shows when your alarm goes off.
+The [Scroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break: after 15 minutes during the day, and from 23:00 after 8 minutes. A pause opens right there and asks one question: do you feel better than when you started? Then you stop, or take 5 more minutes. If you keep going, the next pause is longer, and if you switch on dimming, the screen slowly gets darker and warmer until you leave the app. Late at night it also shows when your alarm goes off.
 
 ## For the nights you know you will lose
 

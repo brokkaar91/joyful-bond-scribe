@@ -132,7 +132,7 @@ export default function FeedBlockedScreen() {
           <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
             {appLabel}
           </Text>
-          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : tr('Feed filter')}</Text>
+          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : tr('Feed block')}</Text>
         </View>
 
         {ended ? (

@@ -51,7 +51,7 @@ Alleen al je telefoon binnen handbereik kan aandacht kosten: in een [studie uit 
 - **Sjablonen schelen tijd.** Bedtijd, Diep werk en Studeren kiezen de gebruikelijke afleiders al; pas de lijst één keer aan en je bent klaar.
 - **Berichten blijven werken.** Blokken en Focus sluiten de apps die jij kiest, niet je telefoon. Bellen, chatten en alles wat je niet koos blijft bereikbaar.
 - **'s Nachts levert het het meest op.** Maak je maar één blok, maak dan een bedtijdblok, en zet een simpele wekker naast je bed zodat je telefoon in een andere kamer kan blijven.
-- **Geen weg terug?** Zet "Strikt" aan voor dat blok. Zie [Strikte modus](/nl/features/strict-mode).
+- **Geen weg terug?** Zet "Strikt" aan voor dat blok. Zie [Strict mode](/nl/features/strict-mode).
 
 ## Gratis of Premium
 

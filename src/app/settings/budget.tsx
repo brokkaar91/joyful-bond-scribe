@@ -55,7 +55,7 @@ export default function TimerSettings() {
   return (
     <SettingsScreen help="timers"
       backLabel={tr('Settings')}
-      title={tr('App timers')}
+      title={tr('App limit')}
       subtitle={tr('Minutes a day per app, and the time back they add up to.')}
       saveLabel={tr('Save')}
       onSave={() => void save()}

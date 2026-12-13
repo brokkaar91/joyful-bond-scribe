@@ -8,11 +8,11 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Is ScreenLimit gratis?"
-    a: "Ja. De gratis versie heeft pauzes voor 3 apps, app-timers, 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strikte modus, de Doomscroll limit en websites blokkeren."
+    a: "Ja. De gratis versie heeft pauzes voor 3 apps, App limits, 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strict mode, de Scroll limit en websites blokkeren."
   - q: "Heb ik een account nodig?"
     a: "Nee. Je gebruikt ScreenLimit zonder account, en je gebruik blijft op je telefoon. Een account is optioneel."
   - q: "Kan ik een app nog openen als ik hem echt nodig heb?"
-    a: "Ja. Bij een pauze kies je altijd zelf 'Toch openen'. Zelfs Strikte modus heeft een uitweg na een wachttijd, plus een noodopening drie keer per week."
+    a: "Ja. Bij een pauze kies je altijd zelf 'Toch openen'. Zelfs Strict mode heeft een uitweg na een wachttijd, plus een noodopening drie keer per week."
   - q: "Is ScreenLimit er ook voor iPhone?"
     a: "Nog niet. ScreenLimit is eerst voor Android gemaakt en komt in januari 2027. Op de homepage kun je je aanmelden voor de iPhone-wachtlijst."
 related:
@@ -28,18 +28,18 @@ Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te 
 
 **Een pauze vóór je apps.** De eerste keer die dag dat je Instagram, TikTok of YouTube opent, vult een schild zich 8 seconden terwijl je meeademt. Open je hem die dag opnieuw, dan duurt de pauze langer. Onderzoek naar zo'n pauze is veelbelovend: in een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak. We leggen die studie uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling). Hoe de pauze werkt lees je op [de pauzepagina](/nl/features/pause-before-apps).
 
-**Echte blokken als je het meent.** Blokken op schema sluiten apps op vaste tijden, bijvoorbeeld van 23:00 tot 07:00. [Focus](/nl/features/focus-mode) sluit ze nu meteen, zo lang als jij wilt. [Strikte modus](/nl/features/strict-mode) is een blok dat je niet halverwege uitzet, met een eerlijke uitweg na een wachttijd.
+**Echte blokken als je het meent.** Blokken op schema sluiten apps op vaste tijden, bijvoorbeeld van 23:00 tot 07:00. [Focus](/nl/features/focus-mode) sluit ze nu meteen, zo lang als jij wilt. [Strict mode](/nl/features/strict-mode) is een blok dat je niet halverwege uitzet, met een eerlijke uitweg na een wachttijd.
 
 ## Alles in ScreenLimit
 
 | Functie | Wat het doet | Gratis of Premium |
 | --- | --- | --- |
 | [Pauze vóór apps](/nl/features/pause-before-apps) | Een ademhalingspauze, daarna kies jij | Gratis voor 3 apps, Premium voor alle apps |
-| [App-timers](/nl/features/app-timers) | Minuten per app per dag; langere pauze als je tijd op is | Gratis |
+| [App limit](/nl/features/app-timers) | Minuten per app per dag; langere pauze als je tijd op is | Gratis |
 | [Focus](/nl/features/focus-mode) | Apps nu meteen dicht | Gratis tot 30 minuten, Premium tot 4 uur |
 | Blokken op schema | Apps dicht op vaste tijden | Gratis: 1 blok, Premium: onbeperkt |
-| [Strikte modus](/nl/features/strict-mode) | Een blok dat je niet halverwege stopt | Premium |
-| [Doomscroll limit](/nl/features/doomscroll-limit) | Een pauze midden in een lange scroll | Premium |
+| [Strict mode](/nl/features/strict-mode) | Een blok dat je niet halverwege stopt | Premium |
+| [Scroll limit](/nl/features/doomscroll-limit) | Een pauze midden in een lange scroll | Premium |
 | [Websites blokkeren](/nl/features/block-websites) | Sites blokkeren in je browser | Premium; gok- en pornosites gratis |
 
 ## Wat het toevoegt aan Digitaal welzijn

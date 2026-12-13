@@ -45,4 +45,4 @@ Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld "3e keer vandaag"
 
 ## Gratis of Premium
 
-Pauzes vóór 3 apps zijn gratis, voor altijd. Premium pauzeert alle apps die je kiest. Wil je ook een pauze midden in een lange scroll? Dat is de [Doomscroll limit](/nl/features/doomscroll-limit). Wil je apps op bepaalde uren helemaal dicht? Zie [Focus en blokken](/nl/features/focus-mode).
+Pauzes vóór 3 apps zijn gratis, voor altijd. Premium pauzeert alle apps die je kiest. Wil je ook een pauze midden in een lange scroll? Dat is de [Scroll limit](/nl/features/doomscroll-limit). Wil je apps op bepaalde uren helemaal dicht? Zie [Focus en blokken](/nl/features/focus-mode).

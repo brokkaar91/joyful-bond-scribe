@@ -113,7 +113,7 @@ export default function SiteBlockedScreen() {
           </Pressable>
           <PrimaryButton label={tr('Leave this site')} onPress={() => void leave()} />
           {!lock ? (
-            <TextButton label={tr('Change this in Websites')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
+            <TextButton label={tr('Change this in Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
           ) : !friend ? (
             <TextButton label={tr('Switch off · takes 24 hours')} onPress={() => router.push('/pause/site-key')} />
           ) : null}

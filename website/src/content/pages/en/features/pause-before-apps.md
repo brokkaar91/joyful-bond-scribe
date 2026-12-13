@@ -45,4 +45,4 @@ The pause screen always says why it is longer, for example "3rd time today".
 
 ## Free or Premium
 
-Pauses before 3 apps are free, for good. Premium pauses every app you choose. Want a pause in the middle of a long scroll as well? That is the [Doomscroll limit](/features/doomscroll-limit). Want apps closed completely at certain hours? See [Focus and blocks](/features/focus-mode).
+Pauses before 3 apps are free, for good. Premium pauses every app you choose. Want a pause in the middle of a long scroll as well? That is the [Scroll limit](/features/doomscroll-limit). Want apps closed completely at certain hours? See [Focus and blocks](/features/focus-mode).

@@ -1,18 +1,18 @@
 ---
-title: "Doomscroll limit: een pauze midden in een lange scroll"
-h1: "De Doomscroll limit: een pauze midden in een lange scroll"
+title: "Scroll limit: een pauze midden in een lange scroll"
+h1: "De Scroll limit: een pauze midden in een lange scroll"
 description: "ScreenLimit merkt wanneer je te lang scrolt en stelt één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten."
 lead: "Een pauze midden in een lange scroll. Hij blokkeert nooit: 'Nog 5 minuten' kan altijd. Maar je merkt het, en vaak is dat genoeg."
 keyword: "doomscroll limiet"
 kind: feature
 updated: 2026-12-12
 faq:
-  - q: "Wanneer komt de Doomscroll limit?"
+  - q: "Wanneer komt de Scroll limit?"
     a: "Standaard na 15 minuten scrollen zonder pauze overdag, en na 8 minuten vanaf 23:00. Je kunt zelf een limiet kiezen."
   - q: "Telt video's kijken mee?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Leest ScreenLimit wat ik voorbij zie komen?"
-    a: "Nee. Voor de Doomscroll limit telt het alleen hoe ver je scrolt in de apps die je koos: afstand, nooit wat er op je scherm staat."
+    a: "Nee. Voor de Scroll limit telt het alleen hoe ver je scrolt in de apps die je koos: afstand, nooit wat er op je scherm staat."
 related:
   - /stop-doomscrolling-app
   - /features/pause-before-apps
@@ -30,7 +30,7 @@ related:
 
 ## Maak hem van jou
 
-Open Instellingen, dan Doomscroll limit.
+Open Instellingen, dan Scroll limit.
 
 - **Je eigen limiet:** overdag 10, 15, 20 of 30 minuten; 's avonds laat 5, 8, 10 of 15.
 - **Scherm dimmen:** na "Nog 5 minuten" wordt je scherm langzaam donkerder en warmer. Dat verdwijnt zodra je de app verlaat.
@@ -52,4 +52,4 @@ Om een lange scroll op te merken telt ScreenLimit hoe ver je scrolt in de apps d
 
 ## Gratis of Premium
 
-De Doomscroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Hij staat aan tijdens de gratis 7-dagenchallenge. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.
+De Scroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Hij staat aan tijdens de gratis 7-dagenchallenge. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.

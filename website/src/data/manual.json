@@ -259,9 +259,9 @@
        },
        "text": {
         "en": "Or tap “Choose apps” on Today or in Blocks → Apps.",
-        "nl": "Of tik op “Kies apps” op Vandaag of bij Blokken → Apps.",
-        "de": "Oder tipp unter „Heute“ oder unter Sperren → Apps auf „Apps wählen“.",
-        "fr": "Ou touche « Choisir des apps » dans Aujourd’hui ou dans Blocages → Apps."
+        "nl": "Of tik op “Kies apps” op Vandaag of bij Blocks → Apps.",
+        "de": "Oder tipp unter „Heute“ oder unter Blocks → Apps auf „Apps wählen“.",
+        "fr": "Ou touche « Choisir des apps » dans Aujourd’hui ou dans Blocks → Apps."
        }
       },
       {
@@ -364,9 +364,9 @@
      "tips": [
       {
        "en": "“Strict” here only makes the pause longer. It is not the same as Strict mode, which closes apps completely.",
-       "nl": "“Strikt” maakt hier alleen de pauze langer. Het is iets anders dan Strikte modus, die apps helemaal dichtzet.",
-       "de": "„Streng“ macht hier nur die Pause länger. Das ist nicht dasselbe wie der Strenge Modus, der Apps ganz zumacht.",
-       "fr": "« Stricte » rend ici seulement la pause plus longue. Ce n’est pas la même chose que le mode strict, qui ferme complètement les apps."
+       "nl": "“Strikt” maakt hier alleen de pauze langer. Het is iets anders dan Strict mode, die apps helemaal dichtzet.",
+       "de": "„Streng“ macht hier nur die Pause länger. Das ist nicht dasselbe wie der Strict mode, der Apps ganz zumacht.",
+       "fr": "« Stricte » rend ici seulement la pause plus longue. Ce n’est pas la même chose que le Strict mode, qui ferme complètement les apps."
       }
      ],
      "try": {
@@ -578,10 +578,10 @@
     {
      "id": "timers",
      "title": {
-      "en": "App timers",
-      "nl": "App-timers",
-      "de": "App-Timer",
-      "fr": "Minuteurs d’app"
+      "en": "App limit",
+      "nl": "App limit",
+      "de": "App limit",
+      "fr": "App limit"
      },
      "intro": {
       "en": "A timer is how many minutes a day you want to give an app. Together they add up to time back.",
@@ -592,10 +592,10 @@
      "steps": [
       {
        "title": {
-        "en": "Open Settings → App timers",
-        "nl": "Open Instellingen → App-timers",
-        "de": "Öffne Einstellungen → App-Timer",
-        "fr": "Ouvre Réglages → Minuteurs d’app"
+        "en": "Open Settings → App limit",
+        "nl": "Open Instellingen → App limit",
+        "de": "Öffne Einstellungen → App limit",
+        "fr": "Ouvre Réglages → App limit"
        },
        "text": {
         "en": "You see each of your apps with its timer and your usual time.",
@@ -636,17 +636,17 @@
      "tips": [
       {
        "en": "Want a real lock when the time is up? Use the automatic rule “An hour over my limit” in Strict mode.",
-       "nl": "Wil je echt een slot als de tijd op is? Gebruik de automatische regel “Een uur over mijn limiet” in Strikte modus.",
-       "de": "Willst du eine echte Sperre, wenn die Zeit um ist? Nutz die automatische Regel „Eine Stunde über meinem Limit“ im Strengen Modus.",
-       "fr": "Tu veux un vrai verrou quand le temps est écoulé ? Utilise la règle automatique « Une heure au-delà de ma limite » dans le mode strict."
+       "nl": "Wil je echt een slot als de tijd op is? Gebruik de automatische regel “Een uur over mijn limiet” in Strict mode.",
+       "de": "Willst du eine echte Sperre, wenn die Zeit um ist? Nutz die automatische Regel „Eine Stunde über meinem Limit“ im Strict mode.",
+       "fr": "Tu veux un vrai verrou quand le temps est écoulé ? Utilise la règle automatique « Une heure au-delà de ma limite » dans le Strict mode."
       }
      ],
      "try": {
       "label": {
-       "en": "Open App timers",
-       "nl": "Open App-timers",
-       "de": "App-Timer öffnen",
-       "fr": "Ouvrir Minuteurs d’app"
+       "en": "Open App limit",
+       "nl": "Open App limit",
+       "de": "App limit öffnen",
+       "fr": "Ouvrir App limit"
       },
       "route": "/settings/budget"
      }
@@ -674,10 +674,10 @@
         "fr": "Ouvre Réglages → Petits rappels"
        },
        "text": {
-        "en": "Choose when a nudge may come: when a session runs long, and at 80% of your app timer.",
-        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je app-timer.",
-        "de": "Wähl, wann ein Stupser kommen darf: wenn eine Session lang wird und bei 80 % deines App-Timers.",
-        "fr": "Choisis quand un rappel peut arriver : quand une session s’éternise, et à 80 % de ton minuteur d’app."
+        "en": "Choose when a nudge may come: when a session runs long, and at 80% of your App limit.",
+        "nl": "Kies wanneer een seintje mag komen: als een sessie lang duurt, en bij 80% van je App limit.",
+        "de": "Wähl, wann ein Stupser kommen darf: wenn eine Session lang wird und bei 80 % deines App limits.",
+        "fr": "Choisis quand un rappel peut arriver : quand une session s’éternise, et à 80 % de ton App limit."
        }
       },
       {
@@ -734,15 +734,15 @@
    "icon": "lock",
    "title": {
     "en": "Blocks and Focus",
-    "nl": "Blokken en Focus",
-    "de": "Sperren und Fokus",
-    "fr": "Blocages et Focus"
+    "nl": "Blocks en Focus",
+    "de": "Blocks und Focus",
+    "fr": "Blocks et Focus"
    },
    "sub": {
     "en": "Schedules, Focus, Strict mode",
-    "nl": "Schema’s, Focus, Strikte modus",
-    "de": "Zeitpläne, Fokus, Strenger Modus",
-    "fr": "Programmes, Focus, mode strict"
+    "nl": "App block, Focus, Strict mode",
+    "de": "App block, Focus, Strict mode",
+    "fr": "App block, Focus, Strict mode"
    },
    "articles": [
     {
@@ -762,16 +762,16 @@
      "steps": [
       {
        "title": {
-        "en": "Open Blocks → Schedules",
-        "nl": "Open Blokken → Schema’s",
-        "de": "Öffne Sperren → Zeitpläne",
-        "fr": "Ouvre Blocages → Programmes"
+        "en": "Open Blocks → App block",
+        "nl": "Open Blocks → App block",
+        "de": "Öffne Blocks → App block",
+        "fr": "Ouvre Blocks → App block"
        },
        "text": {
         "en": "Tap the Blocks tab at the bottom.",
-        "nl": "Tik onderaan op het tabblad Blokken.",
+        "nl": "Tik onderaan op het tabblad Blocks.",
         "de": "Tipp unten auf den Tab „Sperren“.",
-        "fr": "Touche l’onglet Blocages en bas."
+        "fr": "Touche l’onglet Blocks en bas."
        }
       },
       {
@@ -840,23 +840,23 @@
       },
       {
        "en": "Switch “Strict” on in a block and it can’t be stopped halfway. See “Strict mode”.",
-       "nl": "Zet “Strikt” aan in een blok en het kan niet halverwege stoppen. Zie “Strikte modus”.",
-       "de": "Schaltest du in einer Sperre „Streng“ ein, lässt sie sich nicht mittendrin abbrechen. Siehe „Strenger Modus“.",
-       "fr": "Active « Strict » dans un blocage et il ne pourra plus être arrêté en cours. Voir « Mode strict »."
+       "nl": "Zet “Strikt” aan in een blok en het kan niet halverwege stoppen. Zie “Strict mode”.",
+       "de": "Schaltest du in einer Sperre „Streng“ ein, lässt sie sich nicht mittendrin abbrechen. Siehe „Strict mode“.",
+       "fr": "Active « Strict » dans un blocage et il ne pourra plus être arrêté en cours. Voir « Strict mode »."
       },
       {
        "en": "Blocks → Today at a glance shows what is blocked today.",
-       "nl": "Blokken → Vandaag in één oogopslag laat zien wat er vandaag geblokkeerd is.",
-       "de": "Sperren → Heute auf einen Blick zeigt, was heute gesperrt ist.",
-       "fr": "Blocages → Aujourd’hui en un coup d’œil montre ce qui est bloqué aujourd’hui."
+       "nl": "Blocks → Vandaag in één oogopslag laat zien wat er vandaag geblokkeerd is.",
+       "de": "Blocks → Heute auf einen Blick zeigt, was heute gesperrt ist.",
+       "fr": "Blocks → Aujourd’hui en un coup d’œil montre ce qui est bloqué aujourd’hui."
       }
      ],
      "try": {
       "label": {
        "en": "Open Blocks",
-       "nl": "Open Blokken",
+       "nl": "Open Blocks",
        "de": "Sperren öffnen",
-       "fr": "Ouvrir Blocages"
+       "fr": "Ouvrir Blocks"
       },
       "route": "/blocks?tab=schedules"
      }
@@ -866,13 +866,13 @@
      "title": {
       "en": "Shield up with Focus",
       "nl": "Schild omhoog met Focus",
-      "de": "Schild hoch mit Fokus",
+      "de": "Schild hoch mit Focus",
       "fr": "Bouclier levé avec Focus"
      },
      "intro": {
       "en": "Focus closes your chosen apps right now, for the time you pick. For studying, work or just a quiet hour.",
       "nl": "Focus sluit je gekozen apps nu meteen, voor de tijd die je kiest. Voor studeren, werk of gewoon een rustig uur.",
-      "de": "Fokus schließt deine gewählten Apps sofort, für die Zeit, die du wählst. Zum Lernen, Arbeiten oder einfach für eine ruhige Stunde.",
+      "de": "Focus schließt deine gewählten Apps sofort, für die Zeit, die du wählst. Zum Lernen, Arbeiten oder einfach für eine ruhige Stunde.",
       "fr": "Focus ferme tes apps choisies tout de suite, pour la durée que tu choisis. Pour réviser, travailler ou juste une heure au calme."
      },
      "steps": [
@@ -945,7 +945,7 @@
       "label": {
        "en": "Go to Focus",
        "nl": "Naar Focus",
-       "de": "Zum Fokus",
+       "de": "Zum Focus",
        "fr": "Aller au Focus"
       },
       "route": "/today"
@@ -962,7 +962,7 @@
      "intro": {
       "en": "Two widgets with the shield: the screen time of your whole phone today, and Focus with one tap. You can also add the screen-time widget at the end of setup.",
       "nl": "Twee widgets met het schild: de schermtijd van je hele telefoon vandaag, en Focus met één tik. De schermtijd-widget kun je ook meteen aan het eind van de installatie toevoegen.",
-      "de": "Zwei Widgets mit dem Schild: die Bildschirmzeit deines ganzen Handys heute und Fokus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
+      "de": "Zwei Widgets mit dem Schild: die Bildschirmzeit deines ganzen Handys heute und Focus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
       "fr": "Deux widgets avec le bouclier : le temps d’écran de tout ton téléphone aujourd’hui, et Focus en une touche. Tu peux aussi ajouter le widget temps d’écran à la fin de la configuration."
      },
      "steps": [
@@ -990,7 +990,7 @@
        "text": {
         "en": "Tap “Put screen time on your home screen” or “Put Focus on your home screen” and confirm. Or touch and hold an empty spot on your home screen, tap Widgets and drag a ScreenLimit widget into place.",
         "nl": "Tik op “Zet schermtijd op je beginscherm” of “Zet Focus op je beginscherm” en bevestig. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep een ScreenLimit-widget naar zijn plek.",
-        "de": "Tipp auf „Bildschirmzeit auf den Startbildschirm legen“ oder „Fokus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh ein ScreenLimit-Widget an seinen Platz.",
+        "de": "Tipp auf „Bildschirmzeit auf den Startbildschirm legen“ oder „Focus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh ein ScreenLimit-Widget an seinen Platz.",
         "fr": "Touche « Mettre le temps d’écran sur ton écran d’accueil » ou « Mettre Focus sur ton écran d’accueil » et confirme. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais glisser un widget ScreenLimit à sa place."
        }
       },
@@ -1012,13 +1012,13 @@
        "title": {
         "en": "Focus with one tap",
         "nl": "Focus met één tik",
-        "de": "Fokus mit einem Tipp",
+        "de": "Focus mit einem Tipp",
         "fr": "Focus en une touche"
        },
        "text": {
         "en": "On the Focus widget, tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running. Free goes up to 30 minutes; longer needs Premium.",
         "nl": "Tik op de Focus-widget op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan. Gratis gaat tot 30 minuten; langer hoort bij Premium.",
-        "de": "Tipp auf dem Fokus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Fokus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
+        "de": "Tipp auf dem Focus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Focus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
         "fr": "Sur le widget Focus, touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé. En gratuit, c’est jusqu’à 30 minutes ; plus long avec Premium."
        }
       }
@@ -1045,9 +1045,9 @@
      "id": "strict",
      "title": {
       "en": "Strict mode",
-      "nl": "Strikte modus",
-      "de": "Strenger Modus",
-      "fr": "Mode strict"
+      "nl": "Strict mode",
+      "de": "Strict mode",
+      "fr": "Strict mode"
      },
      "intro": {
       "en": "For when you really mean it. A strict block can’t be switched off halfway: the apps stay closed instead of offering a choice.",
@@ -1059,9 +1059,9 @@
       {
        "title": {
         "en": "Open Settings → Strict mode",
-        "nl": "Open Instellingen → Strikte modus",
-        "de": "Öffne Einstellungen → Strenger Modus",
-        "fr": "Ouvre Réglages → Mode strict"
+        "nl": "Open Instellingen → Strict mode",
+        "de": "Öffne Einstellungen → Strict mode",
+        "fr": "Ouvre Réglages → Strict mode"
        },
        "text": {
         "en": "Choose which apps, and how long: until a time, or till morning.",
@@ -1078,10 +1078,10 @@
         "fr": "Le lancer maintenant"
        },
        "text": {
-        "en": "Tap “Start strict mode”. It ends on its own when the time is up.",
-        "nl": "Tik op “Start strikte modus”. Het stopt vanzelf als de tijd om is.",
-        "de": "Tipp auf „Strengen Modus starten“. Er endet von selbst, wenn die Zeit um ist.",
-        "fr": "Touche « Lancer le mode strict ». Il s’arrête tout seul quand le temps est écoulé."
+        "en": "Tap “Start Strict mode”. It ends on its own when the time is up.",
+        "nl": "Tik op “Start Strict mode”. Het stopt vanzelf als de tijd om is.",
+        "de": "Tipp auf „Strict mode starten“. Er endet von selbst, wenn die Zeit um ist.",
+        "fr": "Touche « Lancer le Strict mode ». Il s’arrête tout seul quand le temps est écoulé."
        }
       },
       {
@@ -1107,9 +1107,9 @@
        },
        "text": {
         "en": "In Blocks, open a block and switch “Strict” on.",
-        "nl": "Open bij Blokken een blok en zet “Strikt” aan.",
+        "nl": "Open bij Blocks een blok en zet “Strikt” aan.",
         "de": "Öffne unter Sperren eine Sperre und schalte „Streng“ ein.",
-        "fr": "Dans Blocages, ouvre un blocage et active « Strict »."
+        "fr": "Dans Blocks, ouvre un blocage et active « Strict »."
        }
       }
      ],
@@ -1131,9 +1131,9 @@
      "try": {
       "label": {
        "en": "Open Strict mode",
-       "nl": "Open Strikte modus",
-       "de": "Strengen Modus öffnen",
-       "fr": "Ouvrir Mode strict"
+       "nl": "Open Strict mode",
+       "de": "Strict mode öffnen",
+       "fr": "Ouvrir Strict mode"
       },
       "route": "/settings/hard-block"
      }
@@ -1240,10 +1240,10 @@
    "id": "doomscroll",
    "icon": "wave",
    "title": {
-    "en": "Doomscroll limit",
-    "nl": "Doomscroll limit",
-    "de": "Doomscroll-Limit",
-    "fr": "Limite de doomscroll"
+    "en": "Scroll limit",
+    "nl": "Scroll limit",
+    "de": "Scroll limit",
+    "fr": "Scroll limit"
    },
    "sub": {
     "en": "When you’re stuck in the scroll",
@@ -1255,16 +1255,16 @@
     {
      "id": "how",
      "title": {
-      "en": "How the doomscroll limit works",
-      "nl": "Zo werkt de doomscroll limit",
-      "de": "So funktioniert das Doomscroll-Limit",
-      "fr": "Comment marche la limite de doomscroll"
+      "en": "How the Scroll limit works",
+      "nl": "Zo werkt de Scroll limit",
+      "de": "So funktioniert das Scroll limit",
+      "fr": "Comment marche la Scroll limit"
      },
      "intro": {
-      "en": "A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.",
-      "nl": "Een pauze midden in een lange scrollsessie. Het blokkeert nooit: “Nog 5 minuten” is er altijd.",
-      "de": "Eine Pause mitten in langem Scrollen. Sie sperrt nie: „5 Minuten mehr“ ist immer da.",
-      "fr": "Une pause au milieu d’un long scroll. Elle ne bloque jamais : « 5 minutes de plus » est toujours là."
+      "en": "Against doomscrolling: a pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.",
+      "nl": "Tegen doomscrollen: een pauze midden in een lange scrollsessie. Het blokkeert nooit: “Nog 5 minuten” is er altijd.",
+      "de": "Gegen Doomscrolling: eine Pause mitten in langem Scrollen. Sie sperrt nie: „5 Minuten mehr“ ist immer da.",
+      "fr": "Contre le doomscroll : une pause au milieu d’un long scroll. Elle ne bloque jamais : « 5 minutes de plus » est toujours là."
      },
      "steps": [
       {
@@ -1359,10 +1359,10 @@
      "steps": [
       {
        "title": {
-        "en": "Open Settings → Doomscroll limit",
-        "nl": "Open Instellingen → Doomscroll limit",
-        "de": "Öffne Einstellungen → Doomscroll-Limit",
-        "fr": "Ouvre Réglages → Limite de doomscroll"
+        "en": "Open Settings → Scroll limit",
+        "nl": "Open Instellingen → Scroll limit",
+        "de": "Öffne Einstellungen → Scroll limit",
+        "fr": "Ouvre Réglages → Scroll limit"
        },
        "text": {
         "en": "Switch it on or off at the top.",
@@ -1416,18 +1416,18 @@
      ],
      "tips": [
       {
-       "en": "The Doomscroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the 7-day challenge.",
-       "nl": "De Doomscroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Tijdens de 7-dagenchallenge staat hij aan.",
-       "de": "Das Doomscroll-Limit gehört zu Premium, mit deinem eigenen Limit, dem Scroll-Meter und dem Dimmen. Während der 7-Tage-Challenge ist es an.",
-       "fr": "La limite de doomscroll fait partie de Premium, avec ta propre limite, le compteur de scroll et l’assombrissement. Elle est activée pendant le défi de 7 jours."
+       "en": "The Scroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the 7-day challenge.",
+       "nl": "De Scroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Tijdens de 7-dagenchallenge staat hij aan.",
+       "de": "Das Scroll limit gehört zu Premium, mit deinem eigenen Limit, dem Scroll-Meter und dem Dimmen. Während der 7-Tage-Challenge ist es an.",
+       "fr": "La Scroll limit fait partie de Premium, avec ta propre limite, le compteur de scroll et l’assombrissement. Elle est activée pendant le défi de 7 jours."
       }
      ],
      "try": {
       "label": {
-       "en": "Open Doomscroll limit",
-       "nl": "Open Doomscroll limit",
-       "de": "Doomscroll-Limit öffnen",
-       "fr": "Ouvrir Limite de doomscroll"
+       "en": "Open Scroll limit",
+       "nl": "Open Scroll limit",
+       "de": "Scroll limit öffnen",
+       "fr": "Ouvrir Scroll limit"
       },
       "route": "/settings/doomscroll"
      }
@@ -1467,16 +1467,16 @@
      "steps": [
       {
        "title": {
-        "en": "Open Blocks → Websites",
-        "nl": "Open Blokken → Websites",
-        "de": "Öffne Sperren → Websites",
-        "fr": "Ouvre Blocages → Sites web"
+        "en": "Open Blocks → Site block",
+        "nl": "Open Blocks → Site block",
+        "de": "Öffne Blocks → Site block",
+        "fr": "Ouvre Blocks → Site block"
        },
        "text": {
-        "en": "Tap the Websites tab at the top of Blocks.",
-        "nl": "Tik bovenaan bij Blokken op Websites.",
-        "de": "Tipp oben in Sperren auf den Tab „Websites“.",
-        "fr": "Touche l’onglet Sites web en haut de Blocages."
+        "en": "Tap the Site block tab at the top of Blocks.",
+        "nl": "Tik bovenaan bij Blocks op Site block.",
+        "de": "Tipp oben in Blocks auf den Tab „Site block“.",
+        "fr": "Touche l’onglet Site block en haut de Blocks."
        }
       },
       {
@@ -1516,16 +1516,16 @@
        "fr": "ScreenLimit lit seulement l’adresse, jamais la page, et seulement tant que ta liste n’est pas vide."
       },
       {
-       "en": "This needs “Notice which app you open”. Without it, website blocking does nothing yet.",
-       "nl": "Hiervoor is “Zien welke app je opent” nodig. Zonder dat doet websites blokkeren nog niets.",
+       "en": "This needs “Notice which app you open”. Without it, Site block does nothing yet.",
+       "nl": "Hiervoor is “Zien welke app je opent” nodig. Zonder dat doet Site block nog niets.",
        "de": "Das braucht „Merken, welche App du öffnest“. Ohne das bewirkt das Sperren von Websites noch nichts.",
-       "fr": "Ça demande « Remarquer quelle app tu ouvres ». Sans ça, le blocage de sites ne fait encore rien."
+       "fr": "Ça demande « Remarquer quelle app tu ouvres ». Sans ça, le Site block ne fait encore rien."
       }
      ],
      "premium": true,
      "try": {
       "label": {
-       "en": "Open Websites",
+       "en": "Open Site block",
        "nl": "Open Websites",
        "de": "Websites öffnen",
        "fr": "Ouvrir Sites web"
@@ -1550,10 +1550,10 @@
      "steps": [
       {
        "title": {
-        "en": "Open Blocks → Websites",
-        "nl": "Open Blokken → Websites",
-        "de": "Öffne Sperren → Websites",
-        "fr": "Ouvre Blocages → Sites web"
+        "en": "Open Blocks → Site block",
+        "nl": "Open Blocks → Site block",
+        "de": "Öffne Blocks → Site block",
+        "fr": "Ouvre Blocks → Site block"
        },
        "text": {
         "en": "At the top: “Blocking gambling and adult sites”.",
@@ -1607,7 +1607,7 @@
      ],
      "tips": [
       {
-       "en": "Not locked? Then you can switch them off again in Websites whenever you want. Want it firmer? See “Lock it in”.",
+       "en": "Not locked? Then you can switch them off again in Site block whenever you want. Want it firmer? See “Lock it in”.",
        "nl": "Niet vastgezet? Dan kun je ze bij Websites altijd weer uitzetten. Wil je het steviger? Zie “Zet het vast”.",
        "de": "Nicht festgeschlossen? Dann kannst du sie unter Websites jederzeit wieder ausschalten. Willst du es fester? Siehe „Festschließen“.",
        "fr": "Pas verrouillé ? Alors tu peux les désactiver dans Sites web quand tu veux. Tu veux plus ferme ? Voir « Verrouiller »."
@@ -1615,7 +1615,7 @@
      ],
      "try": {
       "label": {
-       "en": "Open Websites",
+       "en": "Open Site block",
        "nl": "Open Websites",
        "de": "Websites öffnen",
        "fr": "Ouvrir Sites web"
@@ -1691,7 +1691,7 @@
      ],
      "try": {
       "label": {
-       "en": "Open Websites",
+       "en": "Open Site block",
        "nl": "Open Websites",
        "de": "Websites öffnen",
        "fr": "Ouvrir Sites web"
@@ -1722,10 +1722,10 @@
         "fr": "Touche « Demande à un·e ami·e de garder ta clé »"
        },
        "text": {
-        "en": "You find it in Blocks → Websites. Type their name and tap “Send the link”.",
-        "nl": "Je vindt het bij Blokken → Websites. Typ hun naam en tik op “Stuur de link”.",
-        "de": "Du findest es unter Sperren → Websites. Gib den Namen ein und tipp auf „Link schicken“.",
-        "fr": "C’est dans Blocages → Sites web. Tape son prénom et touche « Envoyer le lien »."
+        "en": "You find it in Blocks → Site block. Type their name and tap “Send the link”.",
+        "nl": "Je vindt het bij Blocks → Site block. Typ hun naam en tik op “Stuur de link”.",
+        "de": "Du findest es unter Blocks → Site block. Gib den Namen ein und tipp auf „Link schicken“.",
+        "fr": "C’est dans Blocks → Site block. Tape son prénom et touche « Envoyer le lien »."
        }
       },
       {
@@ -1852,13 +1852,13 @@
        "title": {
         "en": "Focus",
         "nl": "Focus",
-        "de": "Fokus",
+        "de": "Focus",
         "fr": "Focus"
        },
        "text": {
         "en": "Shield up for the time you pick. See “Shield up with Focus”.",
         "nl": "Schild omhoog voor de tijd die je kiest. Zie “Schild omhoog met Focus”.",
-        "de": "Schild hoch für die Zeit, die du wählst. Siehe „Schild hoch mit Fokus“.",
+        "de": "Schild hoch für die Zeit, die du wählst. Siehe „Schild hoch mit Focus“.",
         "fr": "Bouclier levé pour la durée que tu choisis. Voir « Bouclier levé avec Focus »."
        }
       },
@@ -1884,10 +1884,10 @@
         "fr": "Tes outils"
        },
        "text": {
-        "en": "Doomscroll limit, App timers, Websites and Strict mode, each with a switch or a status.",
-        "nl": "Doomscroll limit, App-timers, Websites en Strikte modus, elk met een schakelaar of status.",
-        "de": "Doomscroll-Limit, App-Timer, Websites und Strenger Modus, jeweils mit Schalter oder Status.",
-        "fr": "Limite de doomscroll, minuteurs d’app, sites web et mode strict, chacun avec un bouton ou un état."
+        "en": "Scroll limit, App limit, Site block and Strict mode, each with a switch or a status.",
+        "nl": "Scroll limit, App limit, Site block en Strict mode, elk met een schakelaar of status.",
+        "de": "Scroll limit, App limit, Site block und Strict mode, jeweils mit Schalter oder Status.",
+        "fr": "Scroll limit, App limit, Site block et Strict mode, chacun avec un bouton ou un état."
        }
       }
      ],
@@ -2192,10 +2192,10 @@
         "fr": "Gratuit, pour toujours"
        },
        "text": {
-        "en": "Pauses, app timers, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
-        "nl": "Pauzes, app-timers, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren.",
-        "de": "Pausen, App-Timer, 3 Apps, 1 Sperre, Fokus bis 30 Minuten, die Doomscroll-Pause und das Sperren von Glücksspiel- und Erwachsenen-Websites.",
-        "fr": "Pauses, minuteurs d’app, 3 apps, 1 blocage, Focus jusqu’à 30 minutes, la pause doomscroll, et le blocage des jeux d’argent et des sites pour adultes."
+        "en": "Pauses, App limits, 3 apps, 1 block, Focus up to 30 minutes, the doomscroll pause, and blocking gambling and adult sites.",
+        "nl": "Pauzes, App limits, 3 apps, 1 blok, Focus tot 30 minuten, de doomscrollpauze, en gok- en pornosites blokkeren.",
+        "de": "Pausen, App limit, 3 Apps, 1 Sperre, Focus bis 30 Minuten, die Doomscroll-Pause und das Sperren von Glücksspiel- und Erwachsenen-Websites.",
+        "fr": "Pauses, App limits, 3 apps, 1 blocage, Focus jusqu’à 30 minutes, la pause doomscroll, et le blocage des jeux d’argent et des sites pour adultes."
        }
       },
       {
@@ -2206,10 +2206,10 @@
         "fr": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, the Doomscroll limit, website blocking, Focus up to 4 hours, your full week report and sharing it.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strikte modus, de Doomscroll limit, websites blokkeren, Focus tot 4 uur, je hele weekrapport en het delen ervan.",
-        "de": "Jede App und so viele Sperren, wie du brauchst, Strenger Modus, das Doomscroll-Limit, Websites sperren, Fokus bis 4 Stunden, dein kompletter Wochenbericht und das Teilen.",
-        "fr": "Toutes les apps et autant de blocages que tu veux, le mode strict, la limite de doomscroll, le blocage de sites, Focus jusqu’à 4 heures, ton bilan de la semaine complet et son partage."
+        "en": "Every app and as many blocks as you need, Strict mode, the Scroll limit, Site block, Focus up to 4 hours, your full week report and sharing it.",
+        "nl": "Elke app en zoveel blokken als je nodig hebt, Strict mode, de Scroll limit, Site block, Focus tot 4 uur, je hele weekrapport en het delen ervan.",
+        "de": "Jede App und so viele Sperren, wie du brauchst, Strict mode, das Scroll limit, Site block, Focus bis 4 Stunden, dein kompletter Wochenbericht und das Teilen.",
+        "fr": "Toutes les apps et autant de blocages que tu veux, le Strict mode, la Scroll limit, le Site block, Focus jusqu’à 4 heures, ton bilan de la semaine complet et son partage."
        }
       },
       {
@@ -2847,7 +2847,7 @@
        "en": "Website blocking and the scroll meter need it. Without it, they do nothing yet.",
        "nl": "Websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets.",
        "de": "Das Sperren von Websites und der Scroll-Meter brauchen es. Ohne das bewirken sie noch nichts.",
-       "fr": "Le blocage de sites et le compteur de scroll en ont besoin. Sans lui, ils ne font encore rien."
+       "fr": "Le Site block et le compteur de scroll en ont besoin. Sans lui, ils ne font encore rien."
       }
      ],
      "try": {
@@ -2884,9 +2884,9 @@
        },
        "text": {
         "en": "Blocks → Today at a glance shows which blocks are on now.",
-        "nl": "Blokken → Vandaag in één oogopslag laat zien welke blokken nu aanstaan.",
-        "de": "Sperren → Heute auf einen Blick zeigt, welche Sperren gerade an sind.",
-        "fr": "Blocages → Aujourd’hui en un coup d’œil montre quels blocages sont actifs maintenant."
+        "nl": "Blocks → Vandaag in één oogopslag laat zien welke blokken nu aanstaan.",
+        "de": "Blocks → Heute auf einen Blick zeigt, welche Sperren gerade an sind.",
+        "fr": "Blocks → Aujourd’hui en un coup d’œil montre quels blocages sont actifs maintenant."
        }
       },
       {
@@ -2906,15 +2906,15 @@
       {
        "title": {
         "en": "Focus or Strict mode is still on",
-        "nl": "Focus of Strikte modus staat nog aan",
-        "de": "Fokus oder Strenger Modus ist noch an",
-        "fr": "Focus ou le mode strict est encore actif"
+        "nl": "Focus of Strict mode staat nog aan",
+        "de": "Focus oder Strict mode ist noch an",
+        "fr": "Focus ou le Strict mode est encore actif"
        },
        "text": {
-        "en": "Today shows how long it runs. Focus can end early; strict mode ends on its own.",
-        "nl": "Vandaag laat zien hoe lang het nog duurt. Focus kun je eerder stoppen; strikte modus stopt vanzelf.",
-        "de": "Unter „Heute“ siehst du, wie lange es noch läuft. Fokus kannst du früher beenden; der Strenge Modus endet von selbst.",
-        "fr": "Aujourd’hui montre combien de temps ça dure. Focus peut s’arrêter plus tôt ; le mode strict s’arrête tout seul."
+        "en": "Today shows how long it runs. Focus can end early; Strict mode ends on its own.",
+        "nl": "Vandaag laat zien hoe lang het nog duurt. Focus kun je eerder stoppen; Strict mode stopt vanzelf.",
+        "de": "Unter „Heute“ siehst du, wie lange es noch läuft. Focus kannst du früher beenden; der Strict mode endet von selbst.",
+        "fr": "Aujourd’hui montre combien de temps ça dure. Focus peut s’arrêter plus tôt ; le Strict mode s’arrête tout seul."
        }
       },
       {
@@ -2925,10 +2925,10 @@
         "fr": "Le temps d’une app est écoulé"
        },
        "text": {
-        "en": "Then the pause is longer, not a block. Change it in Settings → App timers.",
-        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Instellingen → App-timers.",
-        "de": "Dann ist die Pause länger, aber es ist keine Sperre. Ändern kannst du das unter Einstellungen → App-Timer.",
-        "fr": "Alors la pause est plus longue, ce n’est pas un blocage. Modifie ça dans Réglages → Minuteurs d’app."
+        "en": "Then the pause is longer, not a block. Change it in Settings → App limit.",
+        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Instellingen → App limit.",
+        "de": "Dann ist die Pause länger, aber es ist keine Sperre. Ändern kannst du das unter Einstellungen → App limit.",
+        "fr": "Alors la pause est plus longue, ce n’est pas un blocage. Modifie ça dans Réglages → App limit."
        }
       }
      ],
@@ -2943,9 +2943,9 @@
      "try": {
       "label": {
        "en": "Open Blocks",
-       "nl": "Open Blokken",
+       "nl": "Open Blocks",
        "de": "Sperren öffnen",
-       "fr": "Ouvrir Blocages"
+       "fr": "Ouvrir Blocks"
       },
       "route": "/blocks"
      }

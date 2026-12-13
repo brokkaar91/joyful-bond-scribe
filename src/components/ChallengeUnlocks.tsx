@@ -37,7 +37,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   },
   feed: {
     icon: 'filter',
-    title: () => tr('Feed filter'),
+    title: () => tr('Feed block'),
     short: () => tr('Reels gone'),
     steps: () => [
       tr('Pick the feeds to hide: Reels, Shorts, Explore.'),
@@ -48,7 +48,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   },
   doomscroll: {
     icon: 'wave',
-    title: () => tr('Doomscroll limit'),
+    title: () => tr('Scroll limit'),
     short: () => tr('A pause mid-scroll'),
     steps: () => [
       tr('Choose after how many minutes of scrolling the pause comes.'),
@@ -59,7 +59,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   },
   websites: {
     icon: 'globe',
-    title: () => tr('Websites'),
+    title: () => tr('Site block'),
     short: () => tr('Blocked too'),
     steps: () => [
       tr('Add the sites you drift to.'),
@@ -74,7 +74,7 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     short: () => tr('No limit of 3'),
     steps: () => [
       tr('Free pauses 3 apps. Now add every app you want.'),
-      tr('Each app gets its own timer.'),
+      tr('Each app gets its own limit.'),
       tr('Together they add up to your time back each week.'),
     ],
     href: '/settings/apps',

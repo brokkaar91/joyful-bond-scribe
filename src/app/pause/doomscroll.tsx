@@ -178,7 +178,7 @@ export default function DoomscrollPause() {
             {app}
           </Text>
           <Text style={[t.caption, { color: c.textMuted }]}>
-            {demo ? tr('ScreenLimit · preview') : late ? formatClock(new Date()) : tr('Doomscroll limit')}
+            {demo ? tr('ScreenLimit · preview') : late ? formatClock(new Date()) : tr('Scroll limit')}
           </Text>
         </View>
 

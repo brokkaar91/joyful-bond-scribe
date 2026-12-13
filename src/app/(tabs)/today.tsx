@@ -333,7 +333,7 @@ export default function Today() {
     // tile like the others, not a bar above them.
     ...(FEATURES.doomscroll
       ? [{
-          title: tr('Doomscroll limit'),
+          title: tr('Scroll limit'),
           detail: tr('A pause in the middle of a long scroll'),
           on: settings.isModuleOn('doomscroll'),
           icon: 'wave' as IconName,
@@ -344,7 +344,7 @@ export default function Today() {
       : []),
     ...(FEATURES.feed
       ? [{
-          title: tr('Feed filter'),
+          title: tr('Feed block'),
           detail:
             feedOn > 0 && settings.isModuleOn('feed')
               ? trCount(feedOn, '{n} feed hidden', '{n} feeds hidden')
@@ -367,7 +367,7 @@ export default function Today() {
         }]
       : []),
     {
-      title: tr('App timers'),
+      title: tr('App limit'),
       detail:
         settings.budgetMin === 0
           ? tr('Not set yet')
@@ -378,7 +378,7 @@ export default function Today() {
       tone: 'glass',
     },
     {
-      title: tr('Websites'),
+      title: tr('Site block'),
       detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),
       on: (siteCount > 0 && settings.isModuleOn('websites')) || settings.isModuleOn('browserAi'),
       icon: 'globe',

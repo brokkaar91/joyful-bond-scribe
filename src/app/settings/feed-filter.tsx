@@ -45,11 +45,11 @@ export default function FeedFilterSettings() {
   return (
     <SettingsScreen help="feed"
       backLabel={tr('Settings')}
-      title={tr('Feed filter')}
+      title={tr('Feed block')}
       subtitle={tr('Keep the parts of an app you need. When a hidden part opens, ScreenLimit covers it and takes you back out.')}
-      headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label={tr('Feed filter')} />}
+      headerRight={<Toggle value={on} onChange={(v) => void setMaster(v)} label={tr('Feed block')} />}
     >
-      {on && needsAccessibility ? <AccessibilityNotice feature={tr('Feed filter')} /> : null}
+      {on && needsAccessibility ? <AccessibilityNotice feature={tr('Feed block')} /> : null}
       {FEED_FILTER_APPS.map((app) => (
         <GlassCard key={app.packageName} padded={false} style={[styles.card, { opacity: on ? 1 : 0.5 }]}>
           <View style={styles.head}>

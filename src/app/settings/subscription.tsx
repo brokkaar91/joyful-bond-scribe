@@ -33,11 +33,11 @@ export default function Subscription() {
         ? {
             title: tr('Free'),
             text: FEATURES.ai
-              ? tr('Pauses, Think first, the daily limit, {apps} apps and {blocks} block. Free for good.', {
+              ? tr('Pauses, Think first, the Daily limit, {apps} apps and {blocks} block. Free for good.', {
                   apps: FREE_LIMITS.scrollApps,
                   blocks: FREE_LIMITS.schedules,
                 })
-              : tr('Pauses, the daily limit, {apps} apps and {blocks} block. Free for good.', {
+              : tr('Pauses, the Daily limit, {apps} apps and {blocks} block. Free for good.', {
                   apps: FREE_LIMITS.scrollApps,
                   blocks: FREE_LIMITS.schedules,
                 }),

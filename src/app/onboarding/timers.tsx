@@ -57,18 +57,18 @@ export default function TimersStep() {
   return (
     <OnboardingStep
       step={STEP.timers}
-      title={tr('Set a timer per app. See what you win.')}
-      subtitle={tr('Each timer is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')}
+      title={tr('Give each app its own limit. See what you win.')}
+      subtitle={tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')}
       ctaLabel={
         back.yearsBy80 >= 0.1 && phoneYears > 0
           ? tr('Win back {years} years', { years: formatYears(back.yearsBy80) })
           : weekly > 0
             ? tr('Win back {time} a week', { time: formatDuration(weekly) })
-            : tr('Set these timers')
+            : tr('Set these limits')
       }
       onContinue={() => void save()}
       ctaDisabled={sorted.length === 0}
-      footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your timers any time in Settings.')}
+      footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your App limits any time in Settings.')}
     >
       <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />
       {phoneYears > 0 && back.yearsBy80 > 0 ? (
