@@ -46,7 +46,9 @@ In Play Console: **Create app**.
 | Declarations | Beide vinkjes aan (beleid en Amerikaanse exportregels) |
 
 Daarna voeg je bij **Store presence → Main store listing → Manage translations** het
-**Nederlands (nl-NL)** toe, en eventueel ook **Nederlands (België)** met dezelfde tekst.
+**Nederlands (nl-NL)**, **Duits (de-DE)** en **Frans (fr-FR)** toe, met de teksten en
+afbeeldingen uit `docs/store/LISTING.md`. Dezelfde tekst kan ook bij Nederlands (België),
+Duits (Oostenrijk, Zwitserland) en Frans (België, Canada).
 
 ---
 
@@ -317,7 +319,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
 ## Checklist
 
 - [ ] Ontwikkelaarsaccount (organisatie met D-U-N-S, of persoonlijk)
-- [ ] App aangemaakt, Nederlands toegevoegd
+- [ ] App aangemaakt, Nederlands, Duits en Frans toegevoegd
 - [ ] Winkelteksten EN + NL (`docs/store/LISTING.md`), icon, feature graphic, 8 screenshots per taal
 - [ ] Privacybeleid online (website live, zie `website/README.md`)
 - [ ] App access, Ads, Content rating, Target audience 13+, Data safety

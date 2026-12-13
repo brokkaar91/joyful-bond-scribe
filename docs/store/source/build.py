@@ -1,5 +1,5 @@
 """Builds the Play Store screenshot panorama and feature graphic as plain HTML,
-in English and Dutch, for export to exact-size images by export.js."""
+in English, Dutch, German and French, for export to exact-size images by export.js."""
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +98,70 @@ T = {
         k4n='84 m', k4='gescrold in 15 min', k5n='8 → 16 → 24 s', k5='elke keer iets langer', k6n='30 min', k6='focus, één tik',
         k7='slaap als je nu stopt', k8='Geen advertenties · Geen tracking · Blijft op je telefoon',
         fg='Blokkeer apps.<br>Stop met doomscrollen.',
+    ),
+    'de': dict(
+        cap1='Sperr die Apps, die dich reinziehen.', cap3='Hol dir deine Bildschirmzeit zurück.',
+        cap4='Stopp Doomscrolling, mitten im Scrollen.', cap5='Ein Atemzug vor jeder App.',
+        cap6='Fokus und Sperren nach Plan.', cap7='Weniger scrollen, mehr schlafen.',
+        cap8='Weniger Handyzeit, jede Woche.',
+        h='h', protected='Geschützt', evening='Guten Abend', ontrack='Du liegst heute gut im Rennen.',
+        timeback='Zeit zurück diese Woche', goal='Ziel: 5h pro Woche', todayapps='Heute in deinen Apps', opened='Geöffnet',
+        fewer='▼ 9 weniger als gestern', letgo='Gut sein lassen', pausestoday='Pausen heute', shield='Schild hoch.',
+        distr='Ablenkung raus.', shieldbtn='Schild hoch', upnext='Als Nächstes', bedtime='Schlafenszeit', deep='Konzentriert arbeiten',
+        tomorrow='morgen 09:00', tools='Deine Werkzeuge', doomlimit='Doomscroll-Limit', doomon='An · nach 15 Min.',
+        timers='App-Timer', perday='1h pro Tag',
+        pausebefore='Eine Pause vor Instagram', nth='Zum 2. Mal heute, deshalb dauert diese Pause 16 s. Atme mit, dann entscheidest du.',
+        bout='Ausatmen …', bin='Einatmen', bout2='Ausatmen', naps='Heute 1h 12m auf Instagram. So lang wie 3 Powernaps.',
+        fact='Etwa ein Drittel der Social-Media-Nutzung kommt aus Gewohnheit, nicht aus freier Wahl.', strong='STARK', early='FRÜH',
+        letitgo='Lass gut sein', openany='Trotzdem öffnen · 9 s',
+        nobreak='15 Minuten ohne Pause · 84 m gescrollt', seconds='Sekunden',
+        longer='Je länger du weitermachst, desto länger wird diese Pause.', feel='Fühlst du dich besser als am Anfang?',
+        better='Besser', same='Gleich', worse='Schlechter', stopscroll='Aufhören zu scrollen', more12='5 Minuten mehr · 12 s',
+        blocks='Sperren', schedules='Zeitpläne', apps='Apps', websites='Websites', glance='Heute auf einen Blick', now='jetzt 22:07',
+        onnow='22:00 – 07:00 · läuft gerade', everyday='Jeden Tag', apps3='3 Apps', monfri='Mo – Fr', apps4='4 Apps',
+        study='Lernen', newblock='+ Neue Sperre',
+        alarm='Dein Wecker klingelt um 07:30', stopnow='Jetzt aufhören', ofsleep='Schlaf', another='Noch 8 Minuten',
+        sleepfact='Studierende, die ihr Handy 30 Min. vor dem Schlafen weglegten, schliefen etwa 12 Min. schneller ein.',
+        goodnight='Gute Nacht – hör auf zu scrollen', more10='5 Minuten mehr · 10 s',
+        yourweek='Deine Woche', dates='1. – 7. Dez.', compared='im Vergleich zu deiner Woche vor ScreenLimit',
+        where='Wohin deine Zeit ging', other='Sonstige', opensday='Geöffnet pro Tag', pauseslet='Pausen gut sein lassen', share='Teil deine Woche',
+        c_pause='Pause vor TikTok', c_scroll='mitten im Scrollen gestoppt', c_letgo='heute gut sein lassen', c_bed='Schlafenszeit-Sperre',
+        c_focus='Fokus', c_sleep='Schlaf', c_back='zurück diese Woche',
+        k4n='84 m', k4='gescrollt in 15 Min.', k5n='8 → 16 → 24 s', k5='jedes Mal etwas länger', k6n='30 Min.', k6='Fokus, ein Tipp',
+        k7='Schlaf, wenn du jetzt aufhörst', k8='Keine Werbung · Kein Tracking · Bleibt auf deinem Handy',
+        fg='Apps sperren.<br>Doomscrolling stoppen.',
+    ),
+    'fr': dict(
+        cap1='Bloque les apps qui t’aspirent.', cap3='Reprends ton temps d’écran.',
+        cap4='Stoppe le doomscroll, en plein scroll.', cap5='Une respiration avant chaque app.',
+        cap6='Focus et blocages planifiés.', cap7='Moins scroller la nuit. Mieux dormir.',
+        cap8='Regarde ton temps d’écran baisser.',
+        h='h', protected='Protégé', evening='Bonsoir', ontrack='Tu es en bonne voie pour ton objectif aujourd’hui.',
+        timeback='Temps regagné cette semaine', goal='Objectif : 5h par semaine', todayapps='Aujourd’hui dans tes apps', opened='Ouvertures',
+        fewer='▼ 9 de moins qu’hier', letgo='Laissé tomber', pausestoday='pauses aujourd’hui', shield='Bouclier levé.',
+        distr='Distractions dehors.', shieldbtn='Bouclier levé', upnext='À venir', bedtime='Coucher', deep='Travail concentré',
+        tomorrow='demain 09:00', tools='Tes outils', doomlimit='Limite de doomscroll', doomon='Activée · après 15 min',
+        timers='Minuteurs d’app', perday='1h par jour',
+        pausebefore='Une pause avant Instagram', nth='2e fois aujourd’hui, alors cette pause dure 16 s. Respire avec elle, puis tu choisis.',
+        bout='Expire…', bin='Inspire', bout2='Expire', naps='1h 12m sur Instagram aujourd’hui. Autant que 3 siestes éclair.',
+        fact='Environ un tiers de l’usage des réseaux sociaux vient de l’habitude, pas d’un libre choix.', strong='SOLIDE', early='INDICE',
+        letitgo='Laisse tomber', openany='Ouvrir quand même · 9 s',
+        nobreak='15 minutes sans pause · 84 m scrollés', seconds='secondes',
+        longer='Plus tu continues, plus cette pause s’allonge.', feel='Tu te sens mieux qu’au début ?',
+        better='Mieux', same='Pareil', worse='Moins bien', stopscroll='Arrêter de scroller', more12='5 minutes de plus · 12 s',
+        blocks='Blocages', schedules='Programmes', apps='Apps', websites='Sites web', glance='Aujourd’hui en un coup d’œil', now='maintenant 22:07',
+        onnow='22:00 – 07:00 · en cours', everyday='Tous les jours', apps3='3 apps', monfri='lun. – ven.', apps4='4 apps',
+        study='Révisions', newblock='+ Nouveau blocage',
+        alarm='Ton réveil sonne à 07:30', stopnow='Arrêter maintenant', ofsleep='de sommeil', another='Encore 8 minutes',
+        sleepfact='Des étudiants qui posaient leur téléphone 30 min avant de dormir s’endormaient environ 12 min plus vite.',
+        goodnight='Bonne nuit – arrête de scroller', more10='5 minutes de plus · 10 s',
+        yourweek='Ta semaine', dates='1 – 7 déc.', compared='par rapport à ta semaine avant ScreenLimit',
+        where='Où est passé ton temps', other='Autres', opensday='Ouvertures par jour', pauseslet='Pauses laissées tomber', share='Partager ta semaine',
+        c_pause='pause avant TikTok', c_scroll='stoppé en plein scroll', c_letgo='laissées tomber aujourd’hui', c_bed='blocage coucher',
+        c_focus='focus', c_sleep='de sommeil', c_back='regagnées cette semaine',
+        k4n='84 m', k4='scrollés en 15 min', k5n='8 → 16 → 24 s', k5='un peu plus long à chaque fois', k6n='30 min', k6='focus, une touche',
+        k7='de sommeil si tu arrêtes maintenant', k8='Pas de pub · Pas de pistage · Reste sur ton téléphone',
+        fg='Bloque tes apps.<br>Stoppe le doomscroll.',
     ),
 }
 
@@ -324,7 +388,7 @@ def feature(lang):
             + '</div></body></html>')
 
 
-for lang in ('en', 'nl'):
+for lang in ('en', 'nl', 'de', 'fr'):
     open(os.path.join(OUT, 'panorama-%s.html' % lang), 'w').write(panorama(lang))
     open(os.path.join(OUT, 'feature-%s.html' % lang), 'w').write(feature(lang))
 print('built', sorted(os.listdir(OUT)))

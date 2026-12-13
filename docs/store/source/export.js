@@ -8,7 +8,7 @@ const OUT = path.join(__dirname, 'out');
 
 (async () => {
   const browser = await chromium.launch();
-  for (const lang of ['en', 'nl']) {
+  for (const lang of ['en', 'nl', 'de', 'fr']) {
     fs.mkdirSync(path.join(OUT, lang), { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: 4320, height: 960 }, deviceScaleFactor: 2 });
     const page = await ctx.newPage();

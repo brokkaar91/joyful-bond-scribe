@@ -7,7 +7,7 @@ OUT = os.path.join(build.OUT, 'web')
 os.makedirs(OUT, exist_ok=True)
 SCREENS = {'pause': (build.s_pause, False), 'today': (build.s_home, True),
            'doomscroll': (build.s_doom, False), 'blocks': (build.s_blocks, False)}
-for lang in ('en', 'nl'):
+for lang in ('en', 'nl', 'de', 'fr'):
     t = build.T[lang]
     for name, (fn, native) in SCREENS.items():
         inner = fn(t) if native else '<div style="transform:scale(1.3732);transform-origin:top left">%s</div>' % fn(t)
