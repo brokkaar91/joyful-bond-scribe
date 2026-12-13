@@ -35,7 +35,7 @@ const en = {
   meta: {
     title: 'ScreenLimit — Take back your attention',
     description:
-      'ScreenLimit puts a short pause between the impulse and the app, and steps in when you get stuck doomscrolling. Block apps and websites, and see the time you win back. Android, coming soon.',
+      'ScreenLimit puts a short pause before the apps you choose and steps in when you get stuck doomscrolling. Block apps and websites. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
   },
   skip: 'Skip to content',
@@ -400,7 +400,7 @@ const nl: SiteText = {
   meta: {
     title: 'ScreenLimit — Minder scherm. Meer leven.',
     description:
-      'ScreenLimit laat je even ademhalen voordat een app opengaat, en zet een pauze midden in eindeloos scrollen. Blokkeer apps en websites, en zie hoeveel tijd je terugkrijgt. Binnenkort voor Android.',
+      'ScreenLimit laat je even ademhalen voordat een app opengaat en grijpt in als je blijft hangen in eindeloos scrollen. Blokkeer apps en sites. Binnenkort op Android.',
     ogAlt: 'ScreenLimit: minder scherm, meer leven.',
   },
   skip: 'Naar de inhoud',
