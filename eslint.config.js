@@ -3,7 +3,8 @@ const expo = require('eslint-config-expo/flat');
 module.exports = [
   ...expo,
   {
-    ignores: ['dist/*', 'android/*', 'website/*', 'design/*', 'node_modules/*'],
+    // docs/store/source: Node scripts that render the store images on a computer, not app code.
+    ignores: ['dist/*', 'android/*', 'website/*', 'design/*', 'docs/store/source/*', 'node_modules/*'],
   },
   {
     rules: {
