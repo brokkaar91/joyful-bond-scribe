@@ -12,7 +12,8 @@
     "check": "astro check",
     "mcp:shadcn": "shadcn mcp",
     "test": "node --test tests/*.test.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "seo:check": "node scripts/seo-check.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

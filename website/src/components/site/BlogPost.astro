@@ -118,7 +118,7 @@ if (d.faq?.length) {
 
 <Base
   lang={lang}
-  title={`${d.title} — ScreenLimit`}
+  title={d.title.length <= 50 ? `${d.title} — ScreenLimit` : d.title}
   description={d.description}
   jsonLd={jsonLd}
   ogType="article"

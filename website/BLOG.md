@@ -198,3 +198,25 @@ oldest and at least 60 days ago:
 4. Set `updated:` to today in both languages. Do not change `published` or the slug.
 5. Sections 7.2–7.4 (share images are not remade unless the title changed:
    `python3 scripts/blog-og.py --all` only then).
+
+## 10. Link every new article from older pages (daily)
+
+A new article that nothing links to is hard for Google to find and to rank. Right after
+writing it (before the checks of section 7):
+
+1. Pick 2–3 older blog articles, in the same language, where a reader of that article
+   would genuinely want the new one. Do the same in the other language.
+2. In each, add the link in the running text: turn an existing phrase into a link, or add
+   one natural sentence. At most one new link per older article per day. No "read also"
+   lists in the text, and do not change the older article's `updated` date for this.
+3. If a feature or landing page in `src/content/pages/` is about the same thing (for
+   example a sleep article and `/features/focus-mode`), add the article's path to that
+   page's `related` list in both languages, as long as the list has fewer than 6 entries.
+4. `npm test` checks that every link leads somewhere.
+
+## 11. Weekly SEO check
+
+`npm run build && npm run seo:check` checks every built page: title, meta description,
+one H1, canonical and hreflang, share image, structured data, alt text, internal links,
+and the sitemap. Errors must be fixed; warnings are advice. The weekly SEO task runs it,
+fixes what lives in `src/content/` and reports the rest to Geoff.
