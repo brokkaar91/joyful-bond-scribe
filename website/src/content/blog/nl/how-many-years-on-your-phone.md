@@ -137,7 +137,7 @@ Onderzoek geeft hier ook wat rust. Een [Oxford-studie onder ruim 300.000 tieners
 Nuttiger is het onderscheid tussen gekozen uren en uren op de automatische piloot:
 
 - **Gekozen**: je pakte je telefoon voor iets en legde hem weg toen het klaar was. Een belletje, een route, een recept, een artikel dat je wilde lezen.
-- **Automatische piloot**: je pakte hem op zonder het te besluiten, en de feed bepaalde wanneer je stopte. Het snelle checkje dat veertig minuten in bed werd.
+- **Automatische piloot**: je pakte hem op zonder het te besluiten, en [de feed bepaalde wanneer je stopte](/nl/blog/why-cant-i-stop-scrolling). Het snelle checkje dat veertig minuten in bed werd.
 
 Loop je lijst met apps in Digitaal welzijn langs en zet bij elke app of hij vooral gekozen of vooral automatisch is. Reken daarna opnieuw, alleen met de automatische uren. Dat getal is het waard om te veranderen, en meestal voelt dat ook het slechtst.
 
