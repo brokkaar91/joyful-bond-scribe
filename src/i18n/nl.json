@@ -1656,6 +1656,6 @@
  "Your school e-mail address": "Het mailadres van je school",
  "you@student.school.nl": "jij@student.school.nl",
  "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Gebruik het mailadres van je school. Gmail, Hotmail, Outlook en andere privéadressen werken niet.",
- "That code has expired. Send a new one.": "Die code is verlopen. Vraag een nieuwe aan.",
- "The student check isn’t available yet. Try again later, or pick another plan.": "De studentencheck werkt nog niet. Probeer het later nog eens, of kies een ander abonnement."
+ "The student check isn’t available yet. Try again later, or pick another plan.": "De studentencheck werkt nog niet. Probeer het later nog eens, of kies een ander abonnement.",
+ "We sent a code to {email}. School mail can take a while; the code keeps working, also if you close the app.": "We stuurden een code naar {email}. Schoolmail kan even duren; de code blijft werken, ook als je de app sluit."
 }

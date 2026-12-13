@@ -7,15 +7,31 @@ import { isPersonalEmail } from '@/lib/studentEmail';
 /**
  * The student check (Geoff, 2026-12-13): a 6-digit code sent to a school
  * address by the website (website/functions/api/student.js). Only the address
- * goes out, to send that one mail; it is not kept, here or there. What stays
- * on the phone is the moment the check passed.
+ * goes out, to send that one mail; the website does not keep it. A code never
+ * expires (some school mail arrives hours late), so while the person waits,
+ * the phone keeps the ticket and the address, also when the app is closed;
+ * both are deleted once the check passes. After that only the moment it
+ * passed stays.
  */
 
-export type StudentError = 'invalid-email' | 'not-school' | 'unavailable' | 'wrong-code' | 'expired' | 'too-many' | 'network' | 'error';
+export type StudentError = 'invalid-email' | 'not-school' | 'unavailable' | 'wrong-code' | 'too-many' | 'network' | 'error';
 export type StudentStart = { ok: true; ticket: string } | { ok: false; error: StudentError };
 export type StudentVerify = { ok: true } | { ok: false; error: StudentError };
 
 const KEY = 'student.verifiedAt';
+const PENDING = 'student.pending';
+
+export type PendingCheck = { ticket: string; email: string };
+
+/** A code that was sent and not typed in yet, however long ago. */
+export function pendingStudentCheck(): Promise<PendingCheck | null> {
+  return getSetting<PendingCheck | null>(PENDING, null);
+}
+
+/** "Other e-mail": forget the code that was sent. */
+export function clearPendingStudentCheck(): Promise<void> {
+  return setSetting(PENDING, null);
+}
 
 /** When this phone passed the student check, or null. */
 export function studentVerifiedAt(): Promise<number | null> {
@@ -40,7 +56,6 @@ function errorOf(error: string | undefined): StudentError {
   switch (error) {
     case 'invalid-email':
     case 'not-school':
-    case 'expired':
     case 'too-many':
       return error;
     case 'wrong-code':
@@ -58,7 +73,10 @@ export async function startStudentCheck(email: string, send: typeof fetch = fetc
   if (isPersonalEmail(address)) return { ok: false, error: 'not-school' };
   const body = await call({ action: 'start', email: address, lang: language() }, send);
   if (!body) return { ok: false, error: 'network' };
-  if (body.ok && typeof body.ticket === 'string') return { ok: true, ticket: body.ticket };
+  if (body.ok && typeof body.ticket === 'string') {
+    await setSetting(PENDING, { ticket: body.ticket, email: address });
+    return { ok: true, ticket: body.ticket };
+  }
   return { ok: false, error: errorOf(body.error) };
 }
 
@@ -67,6 +85,7 @@ export async function confirmStudentCode(ticket: string, code: string, send: typ
   if (!body) return { ok: false, error: 'network' };
   if (body.ok) {
     await setSetting(KEY, now);
+    await setSetting(PENDING, null);
     return { ok: true };
   }
   return { ok: false, error: errorOf(body.error) };

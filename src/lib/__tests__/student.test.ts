@@ -9,7 +9,7 @@ jest.mock('@/db/repositories', () => ({
 // eslint-disable-next-line import/first
 import { isPersonalEmail } from '@/lib/studentEmail';
 // eslint-disable-next-line import/first
-import { confirmStudentCode, startStudentCheck, studentVerifiedAt } from '@/services/student';
+import { confirmStudentCode, pendingStudentCheck, startStudentCheck, studentVerifiedAt } from '@/services/student';
 
 const reply = (status: number, body: object) =>
   jest.fn(async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
@@ -37,6 +37,8 @@ describe('startStudentCheck', () => {
     const [url, init] = (send as jest.Mock).mock.calls[0];
     expect(url).toBe('https://getscreenlimit.com/api/student');
     expect(JSON.parse(init.body)).toEqual({ action: 'start', email: 'jan@student.uva.nl', lang: 'en' });
+    // Kept on the phone until the code is typed in, however late the mail comes.
+    expect(await pendingStudentCheck()).toEqual({ ticket: 'abc.1.sig', email: 'jan@student.uva.nl' });
   });
 
   it('turns the server answers into plain errors', async () => {
@@ -53,9 +55,9 @@ describe('startStudentCheck', () => {
 describe('confirmStudentCode', () => {
   it('remembers the moment the code was right, and only then', async () => {
     expect(await confirmStudentCode('t', '000000', reply(400, { ok: false, error: 'wrong-code' }))).toEqual({ ok: false, error: 'wrong-code' });
-    expect(await confirmStudentCode('t', '123456', reply(400, { ok: false, error: 'expired' }))).toEqual({ ok: false, error: 'expired' });
     expect(await studentVerifiedAt()).toBeNull();
     expect(await confirmStudentCode('t', '123456', reply(200, { ok: true }), 1234)).toEqual({ ok: true });
     expect(await studentVerifiedAt()).toBe(1234);
+    expect(await pendingStudentCheck()).toBeNull();
   });
 });

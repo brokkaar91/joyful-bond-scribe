@@ -6,7 +6,7 @@
  *   { action: 'verify', ticket, code } → { ok: true } when the code is right
  *
  * Errors: invalid-email, not-school (Gmail, Hotmail, … or an unknown domain),
- * wrong-code, expired, not-configured, send-failed. The address is used only
+ * wrong-code, not-configured, send-failed. A code never expires. The address is used only
  * to send the code: it is not stored and not logged.
  *
  * Settings (Cloudflare → Workers & Pages → the project → Settings → Variables
@@ -33,17 +33,16 @@ function json(status, body) {
  * @param {Request} request
  * @param {Record<string, string | undefined>} env
  * @param {typeof fetch} [send]
- * @param {number} [now]
  */
-export async function handleStudent(request, env, send = fetch, now = Date.now()) {
+export async function handleStudent(request, env, send = fetch) {
   const body = await request.json().catch(() => ({}));
   const secret = env.STUDENT_SECRET || env.REFERRAL_SECRET;
 
   if (body?.action === 'verify') {
     if (!secret) return json(503, { ok: false, error: 'not-configured' });
-    const result = await checkTicket(String(body.ticket ?? ''), String(body.code ?? ''), secret, now);
+    const result = await checkTicket(String(body.ticket ?? ''), String(body.code ?? ''), secret);
     if (result === 'ok') return json(200, { ok: true });
-    return json(400, { ok: false, error: result === 'expired' ? 'expired' : 'wrong-code' });
+    return json(400, { ok: false, error: 'wrong-code' });
   }
 
   if (body?.action !== 'start') return json(400, { ok: false, error: 'bad-request' });
@@ -68,7 +67,7 @@ export async function handleStudent(request, env, send = fetch, now = Date.now()
     }),
   });
   if (!response.ok) return json(502, { ok: false, error: 'send-failed' });
-  return json(200, { ok: true, ticket: await makeTicket(email, code, secret, now) });
+  return json(200, { ok: true, ticket: await makeTicket(email, code, secret) });
 }
 
 /** @param {{ request: Request, env: Record<string, string | undefined> }} context */

@@ -3,15 +3,13 @@
  * address; we mail a 6-digit code there and hand back a signed ticket. The
  * app sends the ticket and the code back; if they match, the person is a
  * student. Nothing is stored: the ticket carries only a keyed hash of the
- * address and an expiry time, signed with the secret, so the code can't be
- * worked out from it.
+ * address, signed together with the code, so the code can't be worked out
+ * from it. A code never expires (Geoff, 2026-12-13): some school mail servers
+ * deliver hours late. Guessing is held back by the Worker's rate limit.
  */
 import { SCHOOL_DOMAINS } from './school-domains.js';
 
 const enc = new TextEncoder();
-
-/** How long a code works. */
-export const CODE_TTL_MS = 15 * 60 * 1000;
 
 const SCHOOLS = new Set(SCHOOL_DOMAINS.split('\n'));
 
@@ -86,29 +84,25 @@ export function newCode() {
 }
 
 /**
- * The ticket the app keeps while the person reads their mail.
- * @param {string} email @param {string} code @param {string} secret @param {number} now
+ * The ticket the app keeps while the person waits for their mail, however long.
+ * @param {string} email @param {string} code @param {string} secret
  */
-export async function makeTicket(email, code, secret, now) {
+export async function makeTicket(email, code, secret) {
   const who = await hmac(secret, `who:${email}`);
-  const until = now + CODE_TTL_MS;
-  const sig = await hmac(secret, `ticket:${who}:${until}:${code}`);
-  return `${who}.${until}.${sig}`;
+  const sig = await hmac(secret, `ticket:${who}:${code}`);
+  return `${who}.${sig}`;
 }
 
 /**
- * 'ok', 'wrong' or 'expired'. Compared in constant time.
- * @param {string} ticket @param {string} code @param {string} secret @param {number} now
- * @returns {Promise<'ok' | 'wrong' | 'expired'>}
+ * 'ok' or 'wrong'. Compared in constant time.
+ * @param {string} ticket @param {string} code @param {string} secret
+ * @returns {Promise<'ok' | 'wrong'>}
  */
-export async function checkTicket(ticket, code, secret, now) {
+export async function checkTicket(ticket, code, secret) {
   const parts = String(ticket ?? '').split('.');
-  if (parts.length !== 3 || !/^\d{6}$/.test(String(code ?? ''))) return 'wrong';
-  const [who, untilText, sig] = parts;
-  const until = Number(untilText);
-  if (!Number.isFinite(until)) return 'wrong';
-  if (now > until) return 'expired';
-  const expected = await hmac(secret, `ticket:${who}:${until}:${code}`);
+  if (parts.length !== 2 || !/^\d{6}$/.test(String(code ?? ''))) return 'wrong';
+  const [who, sig] = parts;
+  const expected = await hmac(secret, `ticket:${who}:${code}`);
   if (expected.length !== sig.length) return 'wrong';
   let diff = 0;
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
@@ -118,10 +112,10 @@ export async function checkTicket(ticket, code, secret, now) {
 /** The code email, in the app's language. @param {'en' | 'nl' | 'de' | 'fr'} lang @param {string} code */
 export function codeEmail(lang, code) {
   const t = {
-    en: { subject: `${code} is your ScreenLimit student code`, lead: 'Your student code for ScreenLimit:', note: 'Type it in the app. It works for 15 minutes. Didn’t ask for it? Ignore this email.' },
-    nl: { subject: `${code} is je studentencode voor ScreenLimit`, lead: 'Je studentencode voor ScreenLimit:', note: 'Typ hem in de app. Hij werkt 15 minuten. Niet aangevraagd? Dan kun je deze mail negeren.' },
-    de: { subject: `${code} ist dein Studierenden-Code für ScreenLimit`, lead: 'Dein Studierenden-Code für ScreenLimit:', note: 'Gib ihn in der App ein. Er gilt 15 Minuten. Nicht angefordert? Dann ignorier diese Mail einfach.' },
-    fr: { subject: `${code} est ton code étudiant ScreenLimit`, lead: 'Ton code étudiant pour ScreenLimit :', note: 'Saisis-le dans l’appli. Il est valable 15 minutes. Tu ne l’as pas demandé ? Ignore cet e-mail.' },
+    en: { subject: `${code} is your ScreenLimit student code`, lead: 'Your student code for ScreenLimit:', note: 'Type it in the ScreenLimit app, whenever this email arrives. Didn’t ask for it? Ignore this email.' },
+    nl: { subject: `${code} is je studentencode voor ScreenLimit`, lead: 'Je studentencode voor ScreenLimit:', note: 'Typ hem in de ScreenLimit-app, ook als deze mail later binnenkomt. Niet aangevraagd? Dan kun je deze mail negeren.' },
+    de: { subject: `${code} ist dein Studierenden-Code für ScreenLimit`, lead: 'Dein Studierenden-Code für ScreenLimit:', note: 'Gib ihn in der ScreenLimit-App ein, auch wenn diese Mail später ankommt. Nicht angefordert? Dann ignorier diese Mail einfach.' },
+    fr: { subject: `${code} est ton code étudiant ScreenLimit`, lead: 'Ton code étudiant pour ScreenLimit :', note: 'Saisis-le dans l’appli ScreenLimit, même si cet e-mail arrive plus tard. Tu ne l’as pas demandé ? Ignore cet e-mail.' },
   }[lang];
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#2E2A3D;line-height:1.5">
 <p>${t.lead}</p>

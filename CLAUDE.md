@@ -107,6 +107,8 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 - **Keep testing.** Before every push run what GitHub runs (`.github/workflows/checks.yml`): app
   typecheck, lint, tests, `scripts/check-native.py`, `npm run check:bundle`; website tests,
   `astro check`, build. After pushing, check that the GitHub run is green; if it fails, fix it.
+- **Be honest (Geoff, 2026-12-13).** When he asks for something that isn't wise or useful, say so
+  plainly, with why and a better option, even if it is negative. Then do what he decides.
 - **Speak up.** Share new ideas, say when something in the app will be unclear for customers, and say
   what could be better, unasked. Short, with a recommendation.
 - He is an entrepreneur, not a developer. Before big steps, explain in 2–3 Dutch sentences what you will do and why.

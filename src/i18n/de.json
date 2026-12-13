@@ -1656,6 +1656,6 @@
  "Your school e-mail address": "Die Mailadresse deiner Uni oder Schule",
  "you@student.school.nl": "du@stud.hochschule.de",
  "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Nimm die Mailadresse deiner Uni oder Schule. Gmail, Hotmail, Outlook und andere private Adressen funktionieren nicht.",
- "That code has expired. Send a new one.": "Der Code ist abgelaufen. Lass dir einen neuen schicken.",
- "The student check isn’t available yet. Try again later, or pick another plan.": "Der Studierenden-Check ist noch nicht verfügbar. Versuch es später noch mal oder wähl einen anderen Tarif."
+ "The student check isn’t available yet. Try again later, or pick another plan.": "Der Studierenden-Check ist noch nicht verfügbar. Versuch es später noch mal oder wähl einen anderen Tarif.",
+ "We sent a code to {email}. School mail can take a while; the code keeps working, also if you close the app.": "Wir haben einen Code an {email} geschickt. Mails an Unis und Schulen brauchen manchmal etwas länger; der Code bleibt gültig, auch wenn du die App schließt."
 }

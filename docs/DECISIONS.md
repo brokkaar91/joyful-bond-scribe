@@ -8,7 +8,9 @@ SPEC.md, **these win**. Newest first.
 ## 2026-12-13 — Student price only after a school-email code
 Geoff: the tick box ("I'm a student") was open to anyone. Now the app asks for a school
 address; the website (`/api/student`) mails a 6-digit code through Brevo and returns a signed
-ticket (a keyed hash of the address + expiry, no database). Right code → the app remembers
+ticket (a keyed hash of the address, signed with the code, no database). A code never
+expires (Geoff: some school mail arrives hours late); the phone keeps the pending ticket and
+address until the code is typed in, also when the app is closed. Right code → the app remembers
 the date and shows the student plan. Gmail, Hotmail, Outlook, Yahoo, iCloud and other personal
 providers are refused in the app and on the server. Schools: the open Hipo list (~10,000
 universities) plus Dutch and Belgian hogescholen and MBO colleges it misses, and academic

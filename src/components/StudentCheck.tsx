@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-nati
 
 import { tr } from '@/i18n';
 import { cleanCode, isCode, isEmail, resendWait } from '@/lib/account';
-import { confirmStudentCode, startStudentCheck, type StudentError } from '@/services/student';
+import { clearPendingStudentCheck, confirmStudentCode, pendingStudentCheck, startStudentCheck, type StudentError } from '@/services/student';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { GlassButton, PrimaryButton, TextButton } from './Buttons';
@@ -17,8 +17,6 @@ function errorText(error: StudentError): string {
       return tr('Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.');
     case 'wrong-code':
       return tr('That code doesn’t work. Check the latest e-mail, or send a new code.');
-    case 'expired':
-      return tr('That code has expired. Send a new one.');
     case 'too-many':
       return tr('Too many tries. Wait a minute and try again.');
     case 'unavailable':
@@ -44,6 +42,15 @@ export function StudentCheck({ onVerified }: { onVerified: () => void }) {
   const [now, setNow] = useState(Date.now());
   const [busy, setBusy] = useState<'send' | 'verify' | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // A code sent earlier still works, however late the mail came: pick up where they left off.
+  useEffect(() => {
+    void pendingStudentCheck().then((p) => {
+      if (!p) return;
+      setTicket(p.ticket);
+      setEmail(p.email);
+    });
+  }, []);
 
   useEffect(() => {
     if (sentAt === null) return;
@@ -105,7 +112,7 @@ export function StudentCheck({ onVerified }: { onVerified: () => void }) {
         </>
       ) : (
         <>
-          <Text style={[t.body, { color: c.textSecondary }]}>{tr('We sent a code to {email}. Type it here.', { email: email.trim() })}</Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>{tr('We sent a code to {email}. School mail can take a while; the code keeps working, also if you close the app.', { email: email.trim() })}</Text>
           <TextInput
             accessibilityLabel={tr('The code from the e-mail')}
             value={code}
@@ -120,7 +127,13 @@ export function StudentCheck({ onVerified }: { onVerified: () => void }) {
           />
           <PrimaryButton label={busy === 'verify' ? tr('One moment…') : tr('Confirm')} disabled={busy !== null || !isCode(code)} onPress={() => void verify()} />
           <View style={styles.row}>
-            <TextButton label={tr('Other e-mail')} onPress={() => setTicket(null)} />
+            <TextButton
+              label={tr('Other e-mail')}
+              onPress={() => {
+                setTicket(null);
+                void clearPendingStudentCheck();
+              }}
+            />
             <TextButton
               label={wait > 0 ? tr('Send again in {s} s', { s: wait }) : tr('Send again')}
               disabled={wait > 0 || busy !== null}
