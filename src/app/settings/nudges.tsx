@@ -94,7 +94,7 @@ export default function NudgeSettings() {
           <Toggle
             value={local.triggers.budget80}
             onChange={(v) => setLocal({ ...local, triggers: { ...local.triggers, budget80: v } })}
-            label={tr('Nudge at 80 per cent of the app timer')}
+            label={tr('Nudge at 80 percent of the app timer')}
           />
         </View>
       </GlassCard>

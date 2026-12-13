@@ -28,9 +28,15 @@ describe('help lines', () => {
   });
 
   it('the phone’s own country wins when we have lines for it', () => {
-    const lines = helpLinesFor('gambling', 'en', 'AT');
-    expect(ids(lines)).toEqual(['telefonseelsorge-at']);
-    expect(ids(helpLinesFor('gambling', 'en', 'US'))).toEqual(ids(helpLinesFor('gambling', 'en', null)));
+    expect(ids(helpLinesFor('gambling', 'en', 'AT'))).toEqual(['telefonseelsorge-at']);
+    expect(ids(helpLinesFor('gambling', 'en', 'US'))).toEqual(['1-800-gambler', '988-us']);
+    expect(ids(helpLinesFor('gambling', 'en', 'NL'))).toEqual(['loket-kansspel', 'cruks', 'luisterlijn']);
+    expect(ids(helpLinesFor('adult', 'en', 'AU'))[0]).toBe('lifeline-au');
+  });
+
+  it('English with an unknown country shows the US and the UK', () => {
+    const countries = new Set(helpLinesFor('gambling', 'en', 'JP').map((l) => l.country));
+    expect([...countries].sort()).toEqual(['GB', 'US']);
   });
 
   it('on the adult screen the listening lines come before the gambling ones', () => {

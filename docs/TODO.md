@@ -46,6 +46,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
+- [ ] Play Console: landen kiezen (advies: EU, CH, VK, IE, VS, CA, AU) en ronde dollarprijzen zetten (`docs/PREMIUM-SETUP.md`)
 - [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 

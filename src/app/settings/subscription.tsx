@@ -49,13 +49,13 @@ export default function Subscription() {
                 title: tr('Free trial'),
                 text: entitlement.willRenew
                   ? tr('Free until {date}. After that Premium continues and Google Play charges you.', { date: until })
-                  : tr('Cancelled. Premium stays until {date} and you won’t be charged.', { date: until }),
+                  : tr('Canceled. Premium stays until {date} and you won’t be charged.', { date: until }),
               }
             : {
                 title: 'Premium',
                 text: entitlement.willRenew
                   ? tr('Renews on {date}.', { date: until })
-                  : tr('Cancelled. Premium stays until {date}; after that you keep the free version.', { date: until }),
+                  : tr('Canceled. Premium stays until {date}; after that you keep the free version.', { date: until }),
               };
 
   async function onRestore() {

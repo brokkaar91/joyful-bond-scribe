@@ -29,7 +29,11 @@ Lifetime blijft altijd te koop. Stopt het aanbod? Zet dan in Play Console de pri
 `screenlimit_lifetime` op €119,99, en laat mij `LIFETIME_OFFER` in `src/config/billing.ts`
 op `false` zetten. Dan verdwijnen "−50%" en "straks €119,99" uit de app en van de website.
 
-Tip: laat Google de prijzen voor andere landen automatisch omrekenen.
+Tip: laat Google de prijzen voor andere landen automatisch omrekenen, en zet daarna voor de
+**Verenigde Staten** zelf ronde prijzen: **$39.99** per jaar, **$6.99** per maand, **$19.99**
+student, **$59.99** lifetime (later $119.99). Amerikaanse prijzen zijn zonder btw; Google
+rekent de sales tax er zelf bij. Doe hetzelfde voor het VK (£) als je wilt: £34.99, £5.99,
+£16.99, £49.99.
 
 ## 2. RevenueCat — account en koppeling
 

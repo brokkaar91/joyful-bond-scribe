@@ -9,7 +9,7 @@ import {
   weekdayName,
   weekdayShort,
 } from '../format';
-import { setLanguage } from '../../i18n';
+import { setLanguage, setLocaleHints } from '../../i18n';
 
 describe('formatMinutes', () => {
   it('matches the designs', () => {
@@ -62,6 +62,17 @@ describe('formatClock', () => {
     expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
     expect(formatClock(new Date(2026, 8, 21, 7, 5))).toBe('07:05');
     expect(formatClock(new Date(2026, 8, 21, 0, 0))).toBe('00:00');
+  });
+
+  it('follows a 12-hour phone in English only', () => {
+    setLocaleHints({ region: 'US', clock24: false });
+    setLanguage('en');
+    expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('11:48 PM');
+    expect(formatClock(new Date(2026, 8, 21, 0, 5))).toBe('12:05 AM');
+    setLanguage('nl');
+    expect(formatClock(new Date(2026, 8, 21, 23, 48))).toBe('23:48');
+    setLanguage('en');
+    setLocaleHints({ region: null, clock24: true });
   });
 });
 

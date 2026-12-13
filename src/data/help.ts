@@ -4,11 +4,11 @@ import type { SiteCategory } from '@/lib/siteCategories';
 /**
  * "Talk to someone" on the gambling and adult site screens (PK4/PK5). Real,
  * free, anonymous places in the Netherlands, Belgium, Germany, Austria,
- * Switzerland and France; we only point the way and never claim to treat
+ * Switzerland, France, the US, Canada, the UK, Ireland and Australia; we only point the way and never claim to treat
  * anything (CLAUDE.md rule 6). Every address was checked on 2026-12-13; check
  * them again before launch (docs/DECISIONS.md, 2026-10-04 and 2026-12-13).
  */
-export type HelpCountry = 'NL' | 'BE' | 'DE' | 'AT' | 'CH' | 'FR';
+export type HelpCountry = 'NL' | 'BE' | 'DE' | 'AT' | 'CH' | 'FR' | 'US' | 'CA' | 'GB' | 'IE' | 'AU';
 
 export type HelpLine = {
   id: string;
@@ -64,7 +64,7 @@ export const HELP_LINES: HelpLine[] = [
   {
     id: 'check-dein-spiel',
     name: 'Check dein Spiel',
-    what: () => tr('About gambling: free and anonymous, by phone, chat or an online programme'),
+    what: () => tr('About gambling: free and anonymous, by phone, chat or an online program'),
     url: 'https://www.check-dein-spiel.de',
     about: 'gambling',
     country: 'DE',
@@ -133,18 +133,98 @@ export const HELP_LINES: HelpLine[] = [
     about: 'any',
     country: 'BE',
   },
+  {
+    id: '1-800-gambler',
+    name: '1-800-GAMBLER',
+    what: () => tr('About gambling: free and confidential, by phone, text or chat, day and night'),
+    url: 'https://www.ncpgambling.org/help-treatment/',
+    about: 'gambling',
+    country: 'US',
+  },
+  {
+    id: 'gamcare',
+    name: 'GamCare',
+    what: () => tr('About gambling: free and confidential, by phone or chat, day and night'),
+    url: 'https://www.gamcare.org.uk',
+    about: 'gambling',
+    country: 'GB',
+  },
+  {
+    id: 'gamstop',
+    name: 'GAMSTOP',
+    what: () => tr('Close every licensed British gambling site and app to yourself, for 6 months or longer'),
+    url: 'https://www.gamstop.co.uk',
+    about: 'gambling',
+    country: 'GB',
+  },
+  {
+    id: 'gambling-help-online',
+    name: 'Gambling Help Online',
+    what: () => tr('About gambling: free and confidential, by phone or chat, day and night'),
+    url: 'https://www.gamblinghelponline.org.au',
+    about: 'gambling',
+    country: 'AU',
+  },
+  {
+    id: 'betstop',
+    name: 'BetStop',
+    what: () => tr('Close every licensed Australian betting site and app to yourself, for 3 months or longer'),
+    url: 'https://www.betstop.gov.au',
+    about: 'gambling',
+    country: 'AU',
+  },
+  {
+    id: '988-us',
+    name: '988 Lifeline',
+    what: () => tr('Someone who listens, day and night, by phone, text or chat'),
+    url: 'https://988lifeline.org',
+    about: 'any',
+    country: 'US',
+  },
+  {
+    id: '988-ca',
+    name: '9-8-8',
+    what: () => tr('Someone who listens, day and night, by phone, text or chat'),
+    url: 'https://988.ca',
+    about: 'any',
+    country: 'CA',
+  },
+  {
+    id: 'samaritans-gb',
+    name: 'Samaritans 116 123',
+    what: () => tr('Someone who listens, day and night, anonymous'),
+    url: 'https://www.samaritans.org',
+    about: 'any',
+    country: 'GB',
+  },
+  {
+    id: 'samaritans-ie',
+    name: 'Samaritans 116 123',
+    what: () => tr('Someone who listens, day and night, anonymous'),
+    url: 'https://www.samaritans.org',
+    about: 'any',
+    country: 'IE',
+  },
+  {
+    id: 'lifeline-au',
+    name: 'Lifeline 13 11 14',
+    what: () => tr('Someone who listens, day and night, by phone, text or chat'),
+    url: 'https://www.lifeline.org.au',
+    about: 'any',
+    country: 'AU',
+  },
 ];
 
-/** The countries each app language speaks to; English falls back to the Netherlands and Belgium. */
+/** The countries each app language speaks to, when the phone's own country has no lines. */
 const COUNTRIES: Record<Language, HelpCountry[]> = {
-  en: ['NL', 'BE'],
+  en: ['US', 'GB'],
   nl: ['NL', 'BE'],
   de: ['DE', 'AT', 'CH'],
   fr: ['FR', 'BE'],
 };
 
 /** Tele-Onthaal is for Dutch speakers in Belgium, Télé-Accueil for French speakers. */
-const LANGUAGE_ONLY: Record<string, Language[]> = { 'tele-onthaal': ['nl', 'en'], 'tele-accueil': ['fr'] };
+const LANGUAGE_ONLY: Record<string, Language[]> = { 'tele-onthaal': ['nl'], 'tele-accueil': ['fr'] };
 
 /**
  * The lines for this screen: the phone's own country when we have lines for

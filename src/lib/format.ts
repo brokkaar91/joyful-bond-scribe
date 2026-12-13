@@ -1,4 +1,4 @@
-import { decimalComma, language, tr, trCount } from '@/i18n';
+import { decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
 
 /** Human-readable durations, matching the copy in the designs. */
 
@@ -71,6 +71,10 @@ export function weekdayLetter(day: number): string {
 
 /** "23:48", always 24-hour — the app is for NL and Flanders. */
 export function formatClock(date: Date): string {
+  if (!uses24hClock()) {
+    const h12 = date.getHours() % 12 || 12;
+    return `${h12}:${String(date.getMinutes()).padStart(2, '0')} ${date.getHours() < 12 ? 'AM' : 'PM'}`;
+  }
   const h = String(date.getHours()).padStart(2, '0');
   const m = String(date.getMinutes()).padStart(2, '0');
   return `${h}:${m}`;

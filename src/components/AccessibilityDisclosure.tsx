@@ -116,7 +116,7 @@ export function RestrictedSettingsHelp() {
       >
         <Icon name="alert" size={16} color={c.link} />
         <Text style={[t.button, { flex: 1, fontSize: 14, color: c.link }]}>
-          {tr('Is ScreenLimit greyed out in the list?')}
+          {tr('Is ScreenLimit grayed out in the list?')}
         </Text>
       </Pressable>
       {open ? (

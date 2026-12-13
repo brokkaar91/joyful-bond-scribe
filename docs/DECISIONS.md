@@ -5,6 +5,17 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-13 — No separate US version; English follows the phone
+Geoff asked whether a US-English version with dollars is needed. No: Google Play shows every
+price in the buyer's own currency (the paywall uses the store's price), and the English text
+already serves everyone. What did change, so the US, Canada, the UK, Ireland and Australia
+work well from day one: help lines there (988 Lifeline, 1-800-GAMBLER, 9-8-8, Samaritans,
+GamCare, GAMSTOP, Lifeline, Gambling Help Online, BetStop; English with an unknown country
+shows the US and UK ones); the clock follows the phone (9:30 PM on a 12-hour phone, English
+only) and dates are American on an American phone; American spelling in the few places that
+were British (Battery "optimisation" stays: it is the name of the Android menu). Advice:
+launch in the EU, CH, UK, IE, US, CA and AU at once, with round dollar prices set by hand.
+
 ## 2026-12-13 — Lifetime as a launch offer, help lines abroad, whole-phone widget
 1. **Lifetime is always for sale; around launch it is a temporary offer** (Geoff):
    €59.99 instead of the regular €119.99, shown as "−50%" with "Launch offer · later

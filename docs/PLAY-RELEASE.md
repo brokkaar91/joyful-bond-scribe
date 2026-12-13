@@ -286,7 +286,10 @@ tijdens de interne test.
 ## 8. Publiceren
 
 1. **Production → Create new release**, kies het AAB dat in de gesloten test goed ging.
-2. Landen: begin met **Nederland en België**, of meteen alle landen.
+2. Landen (advies 2026-12-13): **de hele EU, Zwitserland, het VK, Ierland, de VS, Canada
+   en Australië**. De app spreekt Engels, Nederlands, Duits en Frans, heeft hulplijnen voor
+   al die landen en volgt de klok van de telefoon (9:30 PM in de VS). Google laat prijzen
+   automatisch in dollars, ponden en Zwitserse franken zien.
 3. **Review release → Start rollout**. De eerste beoordeling duurt meestal 1–7 dagen; met
    een toegankelijkheidsverklaring kan het langer zijn.
 4. Wordt het **afgewezen** om de toegankelijkheidsservice: lees de reden, pas de uitleg of

@@ -207,7 +207,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <View style={styles.between}>
             <Label text={tr('Your week')} />
             {p.week.some((d) => d.before > 0) ? (
-              <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{tr('grey = before ScreenLimit')}</Text>
+              <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{tr('gray = before ScreenLimit')}</Text>
             ) : null}
           </View>
           <WeekChart days={p.week} />

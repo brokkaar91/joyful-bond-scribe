@@ -1,6 +1,6 @@
-import { getLocales } from 'expo-localization';
+import { getCalendars, getLocales } from 'expo-localization';
 
-import { setLanguage, tr, type Language } from './index';
+import { setLanguage, setLocaleHints, tr, type Language } from './index';
 
 export type LanguageChoice = 'system' | Language;
 
@@ -30,6 +30,11 @@ export function applyLanguage(choice: LanguageChoice): Language {
     lang = choice;
   }
   setLanguage(lang);
+  try {
+    setLocaleHints({ region: phoneRegion(), clock24: getCalendars()[0]?.uses24hourClock ?? true });
+  } catch {
+    setLocaleHints({ region: null, clock24: true });
+  }
   return lang;
 }
 

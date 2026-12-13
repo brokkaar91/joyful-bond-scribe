@@ -19,6 +19,8 @@ export type Language = 'en' | 'nl' | 'de' | 'fr';
 
 const TABLES: Record<Exclude<Language, 'en'>, Record<string, string>> = { nl: nlStrings, de: deStrings, fr: frStrings };
 let current: Language = 'en';
+let region: string | null = null;
+let clock24 = true;
 
 export function setLanguage(language: Language): void {
   current = language;
@@ -26,6 +28,17 @@ export function setLanguage(language: Language): void {
 
 export function language(): Language {
   return current;
+}
+
+/** The phone's country and clock, so English follows the American or British way. */
+export function setLocaleHints(hints: { region: string | null; clock24: boolean }): void {
+  region = hints.region;
+  clock24 = hints.clock24;
+}
+
+/** True unless the phone is set to a 12-hour clock and the app speaks English. */
+export function uses24hClock(): boolean {
+  return current !== 'en' || clock24;
 }
 
 export type Vars = Record<string, string | number | null | undefined>;
@@ -43,7 +56,7 @@ export function trCount(count: number, one: string, many: string, vars?: Vars): 
 
 /** For toLocaleDateString / toLocaleTimeString. */
 export function dateLocale(): string {
-  return { en: 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' }[current];
+  return { en: region === 'US' ? 'en-US' : 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' }[current];
 }
 
 /** Dutch, German and French write 1,5 and 6,99: a comma, not a point. */
