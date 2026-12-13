@@ -993,10 +993,10 @@
       "fr": "Des widgets sur ton écran d’accueil"
      },
      "intro": {
-      "en": "Two widgets with the shield: your screen time today, and Focus with one tap.",
-      "nl": "Twee widgets met het schild: je schermtijd van vandaag, en Focus met één tik.",
-      "de": "Zwei Widgets mit dem Schild: deine Bildschirmzeit von heute und Fokus mit einem Tipp.",
-      "fr": "Deux widgets avec le bouclier : ton temps d’écran du jour, et Focus en une touche."
+      "en": "Two widgets with the shield: the screen time of your whole phone today, and Focus with one tap. You can also add the screen-time widget at the end of setup.",
+      "nl": "Twee widgets met het schild: de schermtijd van je hele telefoon vandaag, en Focus met één tik. De schermtijd-widget kun je ook meteen aan het eind van de installatie toevoegen.",
+      "de": "Zwei Widgets mit dem Schild: die Bildschirmzeit deines ganzen Handys heute und Fokus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
+      "fr": "Deux widgets avec le bouclier : le temps d’écran de tout ton téléphone aujourd’hui, et Focus en une touche. Tu peux aussi ajouter le widget temps d’écran à la fin de la configuration."
      },
      "steps": [
       {
@@ -1035,10 +1035,10 @@
         "fr": "Ton temps d’écran d’un coup d’œil"
        },
        "text": {
-        "en": "Green when you are under your usual day, amber when you are over it. “Your week” needs a wide widget; a small one shows the number.",
-        "nl": "Groen als je onder je gewone dag zit, amber als je erboven zit. “Je week” heeft een brede widget nodig; een kleine laat het getal zien.",
-        "de": "Grün, wenn du unter deinem normalen Tag bist, bernsteinfarben, wenn du darüber bist. „Deine Woche“ braucht ein breites Widget; ein kleines zeigt die Zahl.",
-        "fr": "Vert quand tu es sous ta journée habituelle, ambre quand tu es au-dessus. « Ta semaine » demande un widget large ; un petit affiche le chiffre."
+        "en": "It counts every app together, as Android measures it, not only the apps you chose. Your usual day is your average of the last 7 days. Green when you are under it, amber when you are over it. “Your week” needs a wide widget; a small one shows the number.",
+        "nl": "Hij telt alle apps samen, zoals Android het meet, dus niet alleen de apps die je koos. Je gewone dag is je gemiddelde van de afgelopen 7 dagen. Groen als je eronder zit, amber als je erboven zit. “Je week” heeft een brede widget nodig; een kleine laat het getal zien.",
+        "de": "Es zählt alle Apps zusammen, so wie Android sie misst, nicht nur die Apps, die du gewählt hast. Dein normaler Tag ist dein Durchschnitt der letzten 7 Tage. Grün, wenn du darunter bist, bernsteinfarben, wenn du darüber bist. „Deine Woche“ braucht ein breites Widget; ein kleines zeigt die Zahl.",
+        "fr": "Il compte toutes les applis ensemble, comme Android le mesure, pas seulement celles que tu as choisies. Ta journée habituelle, c’est ta moyenne des 7 derniers jours. Vert quand tu es en dessous, ambre quand tu es au-dessus. « Ta semaine » demande un widget large ; un petit affiche le chiffre."
        }
       },
       {
@@ -1830,10 +1830,10 @@
         "fr": "Parler à quelqu’un"
        },
        "text": {
-        "en": "Always on the block screen: free and anonymous help lines in the Netherlands and Belgium, by chat or phone.",
-        "nl": "Altijd op het blokkadescherm: gratis en anonieme hulplijnen in Nederland en België, via chat of telefoon.",
-        "de": "Immer auf dem Sperrbildschirm: kostenlose und anonyme Hilfe-Hotlines in den Niederlanden und Belgien, per Chat oder Telefon.",
-        "fr": "Toujours sur l’écran de blocage : des lignes d’écoute gratuites et anonymes aux Pays-Bas et en Belgique, par chat ou téléphone."
+        "en": "Always on the block screen: free and anonymous help lines for your country (the Netherlands, Belgium, Germany, Austria, Switzerland or France), by chat or phone.",
+        "nl": "Altijd op het blokkadescherm: gratis en anonieme hulplijnen in je eigen land (Nederland, België, Duitsland, Oostenrijk, Zwitserland of Frankrijk), via chat of telefoon.",
+        "de": "Immer auf dem Sperrbildschirm: kostenlose und anonyme Hilfsangebote für dein Land, in Deutschland, Österreich und der Schweiz, per Chat oder Telefon.",
+        "fr": "Toujours sur l’écran de blocage : des lignes d’écoute gratuites et anonymes pour ton pays, en France et en Belgique, par chat ou téléphone."
        }
       }
      ],

@@ -57,10 +57,10 @@ export function pageLangs(pathname: string): { lang: Lang; path: string }[] {
 }
 
 export const PRICES = {
-  en: { yearly: '€39.99', perMonth: '€3.33', monthly: '€6.99', student: '€19.99', lifetime: '€89.99' },
-  nl: { yearly: '€39,99', perMonth: '€3,33', monthly: '€6,99', student: '€19,99', lifetime: '€89,99' },
-  de: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '89,99 €' },
-  fr: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '89,99 €' },
+  en: { yearly: '€39.99', perMonth: '€3.33', monthly: '€6.99', student: '€19.99', lifetime: '€59.99', lifetimeLater: '€119.99', discount: '50%' },
+  nl: { yearly: '€39,99', perMonth: '€3,33', monthly: '€6,99', student: '€19,99', lifetime: '€59,99', lifetimeLater: '€119,99', discount: '50%' },
+  de: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '59,99 €', lifetimeLater: '119,99 €', discount: '50 %' },
+  fr: { yearly: '39,99 €', perMonth: '3,33 €', monthly: '6,99 €', student: '19,99 €', lifetime: '59,99 €', lifetimeLater: '119,99 €', discount: '50 %' },
 } as const;
 
 type Pair = readonly [string, string];
@@ -108,7 +108,7 @@ const en = {
     testMode: 'Test mode: the waitlist is not connected yet, so nothing was saved.',
   },
   hero: {
-    chips: ['Android · coming soon', 'Early birds: lifetime at launch price'] as Pair,
+    chips: ['Android · coming soon', 'Launch offer: lifetime 50% off'] as Pair,
     title: 'Take back your attention.',
     lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
@@ -283,9 +283,9 @@ const en = {
       'Websites',
       'Your full week report to share, and all your time back',
     ],
-    earlyTitle: 'Early bird: lifetime at the launch price',
+    earlyTitle: 'Launch offer: Premium for life, 50% off',
     earlyBody:
-      'Join the waitlist and get ScreenLimit Premium for life for {lifetime}, once. Offer ends [LIFETIME OFFER ENDS].',
+      'For a limited time, ScreenLimit Premium for life costs {lifetime} once instead of {later}: {discount} off. No subscription, nothing renews. Join the waitlist and you will hear first when it starts.',
   },
   science: {
     eyebrow: 'Science',
@@ -338,7 +338,7 @@ const en = {
   },
   final: {
     title: 'Take back your attention.',
-    lead: 'Join the waitlist. Early birds get lifetime at the launch price.',
+    lead: 'Join the waitlist. At launch, Premium for life is 50% off for a limited time.',
   },
   sticky: 'Free to start · Android',
   footer: {
@@ -473,7 +473,7 @@ const nl: SiteText = {
     testMode: 'Testmodus: de wachtlijst is nog niet gekoppeld, er is niets opgeslagen.',
   },
   hero: {
-    chips: ['Android · binnenkort', 'Vroege vogels: Premium voor altijd'],
+    chips: ['Android · binnenkort', 'Lanceringsaanbod: voor altijd 50% korting'],
     title: 'Minder scherm. Meer leven.',
     lead: 'ScreenLimit laat je even ademhalen voordat een app opengaat. Daarna kies jij. Zacht als het kan, streng als het moet.',
     small: 'Gratis te gebruiken · Geen account nodig · Je gegevens blijven op je telefoon',
@@ -648,9 +648,9 @@ const nl: SiteText = {
       'Websites',
       'Je hele weekrapport om te delen, en al je teruggewonnen tijd',
     ],
-    earlyTitle: 'Vroege vogels: Premium voor altijd',
+    earlyTitle: 'Lanceringsaanbod: Premium voor altijd, 50% korting',
     earlyBody:
-      'Zet je op de wachtlijst en krijg ScreenLimit Premium voor altijd voor {lifetime}, één keer betalen. Dit aanbod loopt tot [LIFETIME OFFER ENDS].',
+      'Even tijdelijk: ScreenLimit Premium voor altijd voor {lifetime} in plaats van {later}. Dat is {discount} korting, één keer betalen, geen abonnement. Zet je op de wachtlijst, dan hoor je het als eerste.',
   },
   science: {
     eyebrow: 'Wetenschap',
@@ -703,7 +703,7 @@ const nl: SiteText = {
   },
   final: {
     title: 'Minder scherm. Meer leven.',
-    lead: 'Zet je op de wachtlijst. Vroege vogels krijgen Premium voor altijd, voor één prijs.',
+    lead: 'Zet je op de wachtlijst. Bij de lancering is Premium voor altijd even 50% goedkoper.',
   },
   sticky: 'Gratis te gebruiken · Android',
   footer: {

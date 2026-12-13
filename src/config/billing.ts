@@ -35,8 +35,17 @@ export const ENTITLEMENT_ID = 'premium';
 export const OFFERING_DEFAULT = 'default';
 export const OFFERING_STUDENT = 'student';
 
-/** Lifetime is only sold around launch; switch off afterwards. */
-export const LAUNCH_LIFETIME = true;
+/**
+ * Lifetime is always for sale. Around launch it is a temporary offer: €59.99
+ * instead of the regular €119.99 (Geoff, 2026-12-13). When the offer ends, set
+ * this to false AND raise the screenlimit_lifetime price in Play Console.
+ */
+export const LIFETIME_OFFER = true;
+export const LIFETIME_REGULAR = 119.99;
+export const LIFETIME_OFFER_PRICE = 59.99;
+
+/** "50": how much lower the launch offer is than the regular lifetime price. */
+export const LIFETIME_DISCOUNT = Math.round((1 - LIFETIME_OFFER_PRICE / LIFETIME_REGULAR) * 100);
 
 /** Students declare it themselves for now; switch off if it gets abused. */
 export const STUDENT_PLAN = true;
@@ -48,7 +57,7 @@ export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';
  * paywall always prefers the localized prices Google Play returns.
  */
 /** The listed prices in euro, as numbers ("What ScreenLimit brings you" divides by them). */
-export const PLAN_AMOUNTS: Record<PlanKind, number> = { yearly: 39.99, monthly: 6.99, lifetime: 89.99, student: 19.99 };
+export const PLAN_AMOUNTS: Record<PlanKind, number> = { yearly: 39.99, monthly: 6.99, lifetime: LIFETIME_OFFER ? LIFETIME_OFFER_PRICE : LIFETIME_REGULAR, student: 19.99 };
 
 export const FALLBACK_PRICES: Record<PlanKind, { price: string; perMonth?: string }> = {
   yearly: {

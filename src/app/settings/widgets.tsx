@@ -34,15 +34,18 @@ export default function WidgetSettings() {
       subtitle={tr('Your screen time and Focus on your home screen, with the shield. You choose what it shows.')}
     >
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textPrimary }]}>{tr('Screen time')}</Text>
+        <Text style={[t.label, { color: c.textPrimary }]}>{tr('Screen-time widget')}</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          {tr('The screen time of your whole phone today: every app together, as Android measures it. Not only the apps you chose. Your usual day is your average of the last 7 days.')}
+        </Text>
         <View style={styles.pills}>
           <SelectPill label={tr('One number')} selected={style === 'number'} onPress={() => pick('number')} />
           <SelectPill label={tr('Your week')} selected={style === 'week'} onPress={() => pick('week')} />
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {style === 'number'
-            ? tr('Today’s screen time in one number, against your usual day. Fits a small widget.')
-            : tr('Today next to your week in bars. Needs a wide widget; a small one shows the number.')}
+            ? tr('Your whole phone today in one number, against your usual day. Fits a small widget.')
+            : tr('Your whole phone today next to your week in bars. Needs a wide widget; a small one shows the number.')}
         </Text>
         {Platform.OS === 'android' ? (
           <GlassButton label={tr('Put screen time on your home screen')} onPress={() => void addWidget(SCREEN_TIME_WIDGET)} />
@@ -50,7 +53,7 @@ export default function WidgetSettings() {
       </GlassCard>
 
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textPrimary }]}>{tr('Focus')}</Text>
+        <Text style={[t.label, { color: c.textPrimary }]}>{tr('Focus widget')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Start a Focus of 15, 30 or 60 minutes or 2 hours with one tap.')}</Text>
         {Platform.OS === 'android' ? (
           <GlassButton label={tr('Put Focus on your home screen')} onPress={() => void addWidget(FOCUS_WIDGET)} />

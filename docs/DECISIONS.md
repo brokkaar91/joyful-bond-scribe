@@ -5,6 +5,25 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-13 — Lifetime as a launch offer, help lines abroad, whole-phone widget
+1. **Lifetime is always for sale; around launch it is a temporary offer** (Geoff):
+   €59.99 instead of the regular €119.99, shown as "−50%" with "Launch offer · later
+   €119.99" on the paywall and the website. Competitors ask $90–$400 for lifetime
+   (one sec $99.99, Jomo $99.99, AppBlock about $89.99, Opal $299+). We show the
+   later price, not a struck-out "was" price: €119.99 was never charged, and EU price
+   rules (Omnibus) only allow a "was" price that really applied in the last 30 days.
+   When the offer ends: Play Console price to €119.99 and `LIFETIME_OFFER = false`.
+2. **Help lines for German and French speakers.** Check dein Spiel, OASIS and
+   TelefonSeelsorge (DE), TelefonSeelsorge 142 (AT), Die Dargebotene Hand 143 (CH),
+   Joueurs Info Service, the voluntary gambling ban and SOS Amitié (FR), Télé-Accueil
+   107 (French-speaking BE). The sheet shows the phone's own country when we have
+   lines for it, else the countries of the app language. All addresses checked
+   2026-12-13.
+3. **The screen-time widget says "Whole phone · today"**, in the widget, in the
+   widget list (localized Android labels) and in Settings: every app together as
+   Android measures it, against the average of the last 7 days. Setup ends with
+   "Put your screen time on your home screen?" (Android only, with usage access).
+
 ## 2026-12-13 — German and French, written for those readers; widgets; no Nacht-meter
 
 - **German and French** (Geoff: "geen vertaling maar zelfstandig geschreven"). The whole app
@@ -871,8 +890,9 @@ This replaces SPEC.md §11.
   rules), Feed filter, websites and Browser AI, the weekly report and Time
   back history, the lab, the circle. Limits live in `src/lib/premium.ts`.
 - **Prices** (Google Play, incl. VAT): €39.99/year (default, 7 days free),
-  €6.99/month, €19.99/year for students (self-declared for now), €89.99
-  lifetime around launch only (`LAUNCH_LIFETIME`).
+  €6.99/month, €19.99/year for students (self-declared for now), lifetime
+  always for sale: a temporary launch offer of €59.99 instead of the regular
+  €119.99 ("−50%", `LIFETIME_OFFER` in `src/config/billing.ts`; see 2026-12-13).
 - **The trial is the 7-day challenge.** After onboarding the paywall offers
   "Start my 7-day challenge". Local notifications on day 1 and 3, a reminder
   with price and date 2 days before the first charge, and the result on day 7.

@@ -12,8 +12,10 @@ import { SHIELD_SVG } from './FocusWidget';
 export type ScreenTimeStyle = 'number' | 'week';
 
 export type ScreenTimeView = {
-  /** "Screen time today". */
+  /** "Screen time". */
   label: string;
+  /** "Whole phone · today". */
+  scope: string;
   /** "1h 48m". */
   big: string;
   /** "▼ 34 min under your usual day", or '' when there is no usual day yet. */
@@ -40,7 +42,10 @@ function NumberLayout({ v }: { v: ScreenTimeView }) {
     <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
       <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
         <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
-        <TextWidget text={v.label} style={{ fontSize: 12, color: '#A7B0C8' }} maxLines={1} truncate="END" />
+        <FlexWidget style={{ flexDirection: 'column' }}>
+          <TextWidget text={v.label} style={{ fontSize: 12, fontWeight: '700', color: '#E2E7F5' }} maxLines={1} truncate="END" />
+          <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={1} truncate="END" />
+        </FlexWidget>
       </FlexWidget>
       <FlexWidget style={{ flexDirection: 'column' }}>
         <TextWidget text={v.big} style={{ fontSize: 32, fontWeight: '800', color: '#F3F6FF' }} />
@@ -67,7 +72,10 @@ function WeekLayout({ v }: { v: ScreenTimeView }) {
       <FlexWidget style={{ width: 118, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
         <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
           <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
-          <TextWidget text={v.label} style={{ fontSize: 12, color: '#A7B0C8' }} maxLines={1} truncate="END" />
+          <FlexWidget style={{ flexDirection: 'column' }}>
+            <TextWidget text={v.label} style={{ fontSize: 12, fontWeight: '700', color: '#E2E7F5' }} maxLines={1} truncate="END" />
+            <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={1} truncate="END" />
+          </FlexWidget>
         </FlexWidget>
         <FlexWidget style={{ flexDirection: 'column' }}>
           <TextWidget text={v.big} style={{ fontSize: 28, fontWeight: '800', color: '#F3F6FF' }} />

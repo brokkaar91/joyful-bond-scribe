@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
-import { PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { LIFETIME_DISCOUNT, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { timeBackFromTimers } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
@@ -159,7 +159,12 @@ export default function Paywall() {
   const fine = !plan
     ? ''
     : plan.kind === 'lifetime'
-      ? tr('{price} once. No subscription, nothing renews.', { price: plan.price })
+      ? plan.laterPrice
+        ? tr('{price} once instead of {later}: a temporary launch offer. No subscription, nothing renews.', {
+            price: plan.price,
+            later: plan.laterPrice,
+          })
+        : tr('{price} once. No subscription, nothing renews.', { price: plan.price })
       : trial && firstCharge
         ? tr(
             'Free until {date}, then {price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.',
@@ -284,11 +289,17 @@ export default function Paywall() {
     }[p.kind];
     const sub =
       p.kind === 'lifetime'
-        ? tr('Launch offer · pay once')
+        ? p.laterPrice
+          ? tr('Launch offer · later {price}', { price: p.laterPrice })
+          : tr('Pay once · yours for good')
         : p.perMonth
           ? tr('{price} a month', { price: p.perMonth })
           : tr('Cancel anytime');
-    const badge = p.trialDays ? trCount(p.trialDays, '{n} DAY FREE', '{n} DAYS FREE') : null;
+    const badge = p.trialDays
+      ? trCount(p.trialDays, '{n} DAY FREE', '{n} DAYS FREE')
+      : p.laterPrice
+        ? tr('−{n}%', { n: LIFETIME_DISCOUNT })
+        : null;
     return (
       <Pressable
         accessibilityRole="radio"
@@ -296,7 +307,9 @@ export default function Paywall() {
         accessibilityLabel={
           p.trialDays
             ? trCount(p.trialDays, '{name}, {price}, {n} day free', '{name}, {price}, {n} days free', { name, price: p.price })
-            : `${name}, ${p.price}`
+            : p.laterPrice
+              ? `${name}, ${p.price}, ${tr('Launch offer · later {price}', { price: p.laterPrice })}`
+              : `${name}, ${p.price}`
         }
         onPress={onPress}
         style={[

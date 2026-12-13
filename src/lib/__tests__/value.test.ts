@@ -31,10 +31,10 @@ describe('monthlyCost', () => {
   });
 
   it('spreads a lifetime purchase over the months since it was bought', () => {
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 5 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(89.99);
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 95 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(89.99 / 4);
+    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 5 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99);
+    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 95 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99 / 4);
     // An entitlement saved before the purchase date was kept: count from the start.
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', null), PLAN_AMOUNTS, NOW, NOW - 40 * DAY).perMonth).toBeCloseTo(89.99 / 2);
+    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', null), PLAN_AMOUNTS, NOW, NOW - 40 * DAY).perMonth).toBeCloseTo(59.99 / 2);
   });
 
   it('costs nothing for free and during the free trial', () => {

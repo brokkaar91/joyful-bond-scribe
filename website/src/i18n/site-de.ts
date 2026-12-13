@@ -50,7 +50,7 @@ export const de: SiteText = {
     testMode: 'Testmodus: Die Warteliste ist noch nicht verbunden, es wurde also nichts gespeichert.',
   },
   hero: {
-    chips: ['Android · bald verfügbar', 'Frühbucher: Premium für immer zum Startpreis'] as Pair,
+    chips: ['Android · bald verfügbar', 'Startangebot: Premium für immer 50 % günstiger'] as Pair,
     title: 'Weniger Bildschirm. Mehr Leben.',
     lead: 'ScreenLimit setzt eine kurze Pause zwischen den Impuls und die App, damit du entscheidest, was als Nächstes passiert. Sanft, wenn du willst. Konsequent, wenn du es brauchst.',
     small: 'Gratis starten · Kein Konto nötig · Deine Daten bleiben auf deinem Handy',
@@ -220,8 +220,8 @@ export const de: SiteText = {
       'Websites',
       'Dein kompletter Wochenbericht zum Teilen und all deine zurückgewonnene Zeit',
     ],
-    earlyTitle: 'Frühbucher: Premium für immer zum Startpreis',
-    earlyBody: 'Trag dich in die Warteliste ein und hol dir ScreenLimit Premium für immer, für einmalig {lifetime}. Das Angebot läuft bis [LIFETIME OFFER ENDS].',
+    earlyTitle: 'Startangebot: Premium für immer, 50 % günstiger',
+    earlyBody: 'Nur für kurze Zeit: ScreenLimit Premium für immer für einmalig {lifetime} statt {later}. Das sind {discount} weniger, ohne Abo. Trag dich in die Warteliste ein, dann erfährst du es als Erstes.',
   },
   science: {
     eyebrow: 'Wissenschaft',
@@ -271,7 +271,7 @@ export const de: SiteText = {
   },
   final: {
     title: 'Weniger Bildschirm. Mehr Leben.',
-    lead: 'Trag dich in die Warteliste ein. Frühbucher bekommen Premium für immer zum Startpreis.',
+    lead: 'Trag dich in die Warteliste ein. Zum Start gibt es Premium für immer für kurze Zeit 50 % günstiger.',
   },
   sticky: 'Gratis starten · Android',
   footer: {

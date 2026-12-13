@@ -67,8 +67,9 @@ const config: ExpoConfig = {
         widgets: [
           {
             name: 'Focus',
-            label: 'ScreenLimit Focus',
-            description: 'Start Focus in one tap: 15, 30 or 60 minutes, or 2 hours.',
+            label: '@string/screenlimit_widget_focus',
+            // A reference, so Android shows it in the phone's language (res/values*/strings.xml).
+            description: '@string/screenlimit_widget_focus_desc',
             minWidth: '250dp',
             minHeight: '110dp',
             targetCellWidth: 4,
@@ -79,8 +80,8 @@ const config: ExpoConfig = {
           },
           {
             name: 'ScreenTime',
-            label: 'ScreenLimit Screen time',
-            description: 'Your screen time today, with the shield. Choose its look in ScreenLimit.',
+            label: '@string/screenlimit_widget_screentime',
+            description: '@string/screenlimit_widget_screentime_desc',
             minWidth: '110dp',
             minHeight: '110dp',
             targetCellWidth: 2,

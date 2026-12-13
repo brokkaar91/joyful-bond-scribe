@@ -32,3 +32,12 @@ export function applyLanguage(choice: LanguageChoice): Language {
   setLanguage(lang);
   return lang;
 }
+
+/** The phone's country ("DE", "BE"), or null when Android does not say. */
+export function phoneRegion(): string | null {
+  try {
+    return getLocales()[0]?.regionCode ?? null;
+  } catch {
+    return null;
+  }
+}

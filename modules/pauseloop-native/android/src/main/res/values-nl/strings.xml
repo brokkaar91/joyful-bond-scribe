@@ -2,4 +2,8 @@
   <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat het op het juiste moment met je pauze kan komen. Het ziet de naam van de app die open is, en in de apps die je koos hoe ver je scrollt (de afstand, nooit wat er op het scherm staat) voor de Doomscroll limit. Alleen als je Feed filter, websites blokkeren (je eigen lijst, of gok- en pornosites) of Think first op AI-sites aanzet, kijkt het ook welk scherm van die apps open is, of welk adres in je browser, nooit de pagina. Het leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en er gaat niets van je telefoon af.</string>
   <string name="pauseloop_service_channel">Pauzedetectie</string>
   <string name="pauseloop_service_notification">Klaar om je gekozen apps te pauzeren.</string>
+  <string name="screenlimit_widget_focus">ScreenLimit Focus</string>
+  <string name="screenlimit_widget_focus_desc">Start Focus met één tik: 15, 30 of 60 minuten, of 2 uur.</string>
+  <string name="screenlimit_widget_screentime">Schermtijd · hele telefoon</string>
+  <string name="screenlimit_widget_screentime_desc">De schermtijd van je hele telefoon vandaag, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
 </resources>

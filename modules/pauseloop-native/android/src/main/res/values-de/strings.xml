@@ -2,4 +2,8 @@
   <string name="pauseloop_accessibility_description">ScreenLimit muss wissen, welche App du öffnest, damit es im richtigen Moment mit deiner Pause da ist. Es sieht den Namen der App, die vorne ist, und in den Apps, die du gewählt hast, wie weit du scrollst (die Strecke, nie was auf dem Bildschirm ist) für das Doomscroll-Limit. Nur wenn du den Feed-Filter, das Sperren von Websites (deine eigene Liste oder Glücksspiel- und Erwachsenen-Websites) oder Erst denken bei KI-Websites einschaltest, schaut es auch, welcher Bildschirm dieser Apps offen ist oder welche Adresse in deinem Browser steht, nie die Seite. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich, und nichts verlässt dein Handy.</string>
   <string name="pauseloop_service_channel">Pausen-Erkennung</string>
   <string name="pauseloop_service_notification">Bereit, deine gewählten Apps zu pausieren.</string>
+  <string name="screenlimit_widget_focus">ScreenLimit Fokus</string>
+  <string name="screenlimit_widget_focus_desc">Starte Fokus mit einem Tipp: 15, 30 oder 60 Minuten oder 2 Stunden.</string>
+  <string name="screenlimit_widget_screentime">Bildschirmzeit · ganzes Handy</string>
+  <string name="screenlimit_widget_screentime_desc">Die Bildschirmzeit deines ganzen Handys heute, neben deinem normalen Tag. Das Aussehen wählst du in ScreenLimit.</string>
 </resources>

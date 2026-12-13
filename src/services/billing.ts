@@ -11,7 +11,10 @@ import {
   BILLING_ENABLED,
   ENTITLEMENT_ID,
   FALLBACK_PRICES,
-  LAUNCH_LIFETIME,
+  LIFETIME_OFFER,
+  LIFETIME_OFFER_PRICE,
+  LIFETIME_REGULAR,
+  euro,
   OFFERING_DEFAULT,
   OFFERING_STUDENT,
   REVENUECAT_ANDROID_KEY,
@@ -31,6 +34,8 @@ export type Plan = {
   kind: PlanKind;
   price: string;
   perMonth: string | null;
+  /** Lifetime during the launch offer: the regular price it goes back to. */
+  laterPrice: string | null;
   /** Days free before the first payment, when this person is eligible. */
   trialDays: number | null;
   /** Null when the store is not reachable; the paywall then shows fallback prices. */
@@ -98,21 +103,35 @@ function kindOf(pkg: PurchasesPackage, student: boolean): PlanKind | null {
   if (student) return pkg.packageType === PACKAGE_TYPE.ANNUAL ? 'student' : null;
   if (pkg.packageType === PACKAGE_TYPE.ANNUAL) return 'yearly';
   if (pkg.packageType === PACKAGE_TYPE.MONTHLY) return 'monthly';
-  if (pkg.packageType === PACKAGE_TYPE.LIFETIME) return LAUNCH_LIFETIME ? 'lifetime' : null;
+  if (pkg.packageType === PACKAGE_TYPE.LIFETIME) return 'lifetime';
   return null;
+}
+
+/**
+ * The regular lifetime price in the buyer's own currency, shown next to the
+ * launch offer: the store price scaled up the same way, ending in .99.
+ */
+export function laterPrice(price: number, currency: string): string | null {
+  if (!(price > 0)) return null;
+  const amount = Math.max(1, Math.round((price * LIFETIME_REGULAR) / LIFETIME_OFFER_PRICE)) - 0.01;
+  if (currency === 'EUR') return euro(amount);
+  try {
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(amount);
+  } catch {
+    return null;
+  }
 }
 
 /** What is on sale for the default or the student paywall, in paywall order. */
 export function fallbackPlans(student: boolean): Plan[] {
   const kinds: PlanKind[] = student
     ? ['student']
-    : LAUNCH_LIFETIME
-      ? ['yearly', 'monthly', 'lifetime']
-      : ['yearly', 'monthly'];
+    : ['yearly', 'monthly', 'lifetime'];
   return kinds.map((kind) => ({
     kind,
     price: FALLBACK_PRICES[kind].price,
     perMonth: FALLBACK_PRICES[kind].perMonth ?? null,
+    laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? euro(LIFETIME_REGULAR) : null,
     trialDays: kind === 'yearly' || kind === 'student' ? 7 : null,
     pkg: null,
   }));
@@ -133,6 +152,7 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
           kind,
           price: pkg.product.priceString,
           perMonth: kind === 'yearly' || kind === 'student' ? pkg.product.pricePerMonthString : null,
+          laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? laterPrice(pkg.product.price, pkg.product.currencyCode) : null,
           trialDays: trialDays(pkg),
           pkg,
         };

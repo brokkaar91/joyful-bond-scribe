@@ -24,9 +24,10 @@ Ga naar je app → **Monetize → Products**.
 |---|---|---|---|
 | `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 7 dagen, nieuwe klanten |
 
-**Eenmalig product (in-app product): `screenlimit_lifetime`** — €89,99.
-Zet dit na de lanceringsperiode uit in Play Console, en laat mij dan
-`LAUNCH_LIFETIME` in `src/config/billing.ts` op `false` zetten.
+**Eenmalig product (in-app product): `screenlimit_lifetime`** — €59,99 (tijdelijk lanceringsaanbod; de gewone prijs is €119,99).
+Lifetime blijft altijd te koop. Stopt het aanbod? Zet dan in Play Console de prijs van
+`screenlimit_lifetime` op €119,99, en laat mij `LIFETIME_OFFER` in `src/config/billing.ts`
+op `false` zetten. Dan verdwijnen "−50%" en "straks €119,99" uit de app en van de website.
 
 Tip: laat Google de prijzen voor andere landen automatisch omrekenen.
 

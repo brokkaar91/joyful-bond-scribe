@@ -50,7 +50,7 @@ export const fr: SiteText = {
     testMode: 'Mode test : la liste d’attente n’est pas encore connectée, rien n’a donc été enregistré.',
   },
   hero: {
-    chips: ['Android · bientôt disponible', 'Premiers inscrits : Premium à vie au prix de lancement'] as Pair,
+    chips: ['Android · bientôt disponible', 'Offre de lancement : Premium à vie à −50 %'] as Pair,
     title: 'Moins d’écran. Plus de vie.',
     lead: 'ScreenLimit glisse une courte pause entre l’envie et l’app, pour que ce soit toi qui choisisses la suite. Doux quand tu veux, ferme quand il le faut.',
     small: 'Gratuit pour commencer · Aucun compte · Tes données restent sur ton téléphone',
@@ -220,8 +220,8 @@ export const fr: SiteText = {
       'Sites web',
       'Ton bilan de la semaine complet à partager, et tout ton temps regagné',
     ],
-    earlyTitle: 'Premiers inscrits : Premium à vie au prix de lancement',
-    earlyBody: 'Rejoins la liste d’attente et obtiens ScreenLimit Premium à vie pour {lifetime}, une seule fois. Offre valable jusqu’au [LIFETIME OFFER ENDS].',
+    earlyTitle: 'Offre de lancement : Premium à vie à −50 %',
+    earlyBody: 'Pour une durée limitée, ScreenLimit Premium à vie coûte {lifetime} une seule fois au lieu de {later} : {discount} de réduction, sans abonnement. Rejoins la liste d’attente pour être prévenu en premier.',
   },
   science: {
     eyebrow: 'Science',
@@ -271,7 +271,7 @@ export const fr: SiteText = {
   },
   final: {
     title: 'Moins d’écran. Plus de vie.',
-    lead: 'Rejoins la liste d’attente. Les premiers inscrits ont Premium à vie au prix de lancement.',
+    lead: 'Rejoins la liste d’attente. Au lancement, Premium à vie est à −50 % pendant une durée limitée.',
   },
   sticky: 'Gratuit pour commencer · Android',
   footer: {

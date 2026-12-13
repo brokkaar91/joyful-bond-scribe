@@ -3,7 +3,8 @@ import { Alert, Linking, Modal, Pressable, StyleSheet, Text, View } from 'react-
 import { router } from 'expo-router';
 
 import { helpLinesFor } from '@/data/help';
-import { dateLocale, tr } from '@/i18n';
+import { dateLocale, language, tr } from '@/i18n';
+import { phoneRegion } from '@/i18n/detect';
 import { formatClock } from '@/lib/format';
 import type { SiteCategory } from '@/lib/siteCategories';
 import { LOCK_DAYS, activeCategories, cancelOff, lockFor, offAt, requestOff, setCategory, settle } from '@/lib/siteGuard';
@@ -33,7 +34,7 @@ export function TalkSheet({ visible, onClose, category }: { visible: boolean; on
         <View style={styles.handle} />
         <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Free and anonymous. You don’t have to have it all figured out.')}</Text>
-        {helpLinesFor(category).map((line) => (
+        {helpLinesFor(category, language(), phoneRegion()).map((line) => (
           <Pressable
             key={line.id}
             accessibilityRole="link"

@@ -19,7 +19,6 @@ Laatst bijgewerkt: 13 december 2026.
 ## 1b. Duits en Frans afmaken
 - [ ] Play Console: Duits (de-DE) en Frans (fr-FR) toevoegen bij Manage translations, met teksten en beelden uit `docs/store/LISTING.md`
 - [ ] Privacybeleid en voorwaarden in het Duits en Frans (nu Engels; voor gebruikers in Duitsland en Frankrijk is een eigen taal netter)
-- [ ] Hulplijnen voor gokken in Duitsland (bijv. BZgA "Check dein Spiel", OASIS-sperre) en Frankrijk (Joueurs Info Service, ANJ) toevoegen; nu staan alleen Nederlandse en Belgische lijnen in de app
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
@@ -47,7 +46,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
-- [ ] Lifetime-aankoop ook na de lancering houden? Zo ja: welke prijs daarna?
+- [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 
 ## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")

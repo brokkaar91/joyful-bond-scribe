@@ -422,7 +422,7 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       <div class="early">
         <div class="stack-sm">
           <h3>{t.pricing.earlyTitle}</h3>
-          <p>{fill(t.pricing.earlyBody, { lifetime: price.lifetime })}</p>
+          <p>{fill(t.pricing.earlyBody, { lifetime: price.lifetime, later: price.lifetimeLater, discount: price.discount })}</p>
         </div>
         <a class="btn" href="#waitlist">{t.cta}</a>
       </div>

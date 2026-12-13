@@ -9,6 +9,8 @@ import { dayInitials } from './week';
  * out from the phone's own log. Pure, so it is tested without a phone.
  * `week` is the last seven days, oldest first, today last; `usual` is the
  * average of the complete days before today (0 when there are none yet).
+ * The total is the whole phone, every app together as Android measures it
+ * (Geoff, 2026-12-13), so the widget says so.
  */
 export function screenTimeView(week: DayUsage[], usual: number) {
   const days = week.slice(-7);
@@ -19,7 +21,9 @@ export function screenTimeView(week: DayUsage[], usual: number) {
   const weekAvg = used.length ? Math.round(used.reduce((a, d) => a + d.total, 0) / used.length) : 0;
   const letters = dayInitials(days.map((d) => d.key));
   return {
-    label: tr('Screen time today'),
+    label: tr('Screen time'),
+    /** Says plainly that this is every app together, not only the ones you chose. */
+    scope: tr('Whole phone · today'),
     big: formatDuration(today),
     delta: !known
       ? ''
