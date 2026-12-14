@@ -53,8 +53,8 @@ The app UI language is English. The owner (Geoff) communicates in Dutch — expl
 10. Write tests for the pure logic (budget, years formula, day boundaries, pause decision). Keep native code thin; logic in TypeScript where possible.
 
 ## Design system: Aurora Glass (Dawn is gone)
-**Everything uses Aurora Glass: the app, the website, store images and all content (Canva slides,
-carousels, posts, video frames). Never the old Dawn style (light lilac/peach backgrounds, violet
+**Everything uses Aurora Glass: the app, the website, store images and all content (carousels,
+slides, posts, video frames; carousels come from `website/scripts/carousel.py`, not Canva). Never the old Dawn style (light lilac/peach backgrounds, violet
 #6A4CE0, Lexend). Full brand guide with logo files and an example slide: `docs/brand/BRAND.md`.**
 - Source: docs/DECISIONS.md, 2026-09-23; tokens in `src/theme/colors.ts` and `website/src/styles/theme.css`.
 - Background #070A12 with three soft glows: sky #38BDF8 top-left, violet #A855F7 right, emerald #10B981 bottom.

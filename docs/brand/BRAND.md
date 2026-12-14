@@ -2,7 +2,7 @@
 
 **Rule (Geoff, 2026-12-14): everything made for ScreenLimit uses Aurora Glass. Never the
 old Dawn style.** That covers the app, the website, store images and every piece of
-content: Canva slides, carousels, posts, stories, thumbnails, video frames, PDFs and
+content: slides, carousels, posts, stories, thumbnails, video frames, PDFs and
 emails. Source: docs/DECISIONS.md, 2026-09-23 "Visual direction: Aurora Glass"; the
 values below are the ones in `src/theme/colors.ts` and `website/src/styles/theme.css`.
 
@@ -53,15 +53,17 @@ Never a moon, a figure 8, a phone outline or any other mark as the logo.
 - Red.
 - The old slogan or the figure 8.
 
-## Canva
+## Carousels and slides: made here, not in Canva (Geoff, 2026-12-14)
 
-There is no Canva Brand Kit yet (Canva's Brand Kit needs Canva Pro). Until then:
-1. Upload the wordmark and `https://getscreenlimit.com/brand/slide-background.png` with
-   `upload-asset-from-url`.
-2. Pass the example slide as a reference and paste the colors and fonts above into
-   the `create-design` prompt, word for word.
-3. Before delivering, look at every page's thumbnail. A light background, a violet
-   heading, a moon or any non-shield logo means it is wrong: fix it or remake it.
+We stopped using Canva. Carousels are rendered from code, so the colors, fonts and logo
+can't drift:
+
+1. Write a spec: `content/carousels/<date>-<slug>/spec.yaml` (slide types `hook`, `stat`,
+   `statement`, `list`, `cta`; words between *stars* turn emerald). The format is at the top
+   of `website/scripts/carousel.py`; `content/carousels/2026-12-14-nog-een-video/` is an example.
+2. `cd website && python3 scripts/carousel.py ../content/carousels/<date>-<slug>/spec.yaml`
+   writes `01.png` … and `overview.png` next to the spec (1080×1350, for TikTok and Instagram).
+3. Look at `overview.png` and every slide before delivering: no text cut off, nothing overlapping.
 
 ## Regenerating the brand files
 

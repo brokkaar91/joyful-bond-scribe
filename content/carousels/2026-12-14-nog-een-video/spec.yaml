@@ -1,0 +1,31 @@
+title: Nog één video
+caption_nl: "Nog één video... en ineens is het 01:00. Op schooldagen zitten tieners gemiddeld 50 minuten op hun telefoon tussen 22:00 en 06:00 (Sleep Health, UCSF, 2026). Geen gebrek aan wilskracht: een feed heeft geen einde. Wij bouwen ScreenLimit. Wachtlijst: getscreenlimit.com"
+slides:
+  - type: hook
+    title: "Nog één video."
+    sub: "...zei je om 23:40."
+    phone: "Even een korte pauze..."
+  - type: stat
+    eyebrow: Op schooldagen
+    number: "50"
+    unit: minuten
+    body: Zoveel zitten tieners gemiddeld op hun telefoon tussen 22:00 en 06:00.
+    source: "Bron: Sleep Health, UCSF (Nagata e.a.), dec. 2026 · 626 tieners"
+  - type: stat
+    eyebrow: Midden in de nacht
+    number: "20"
+    unit: minuten
+    body: "Daarvan tussen middernacht en 4 uur 's nachts. En zo'n twee derde van al dat late scrollen? *Sociale media.*"
+  - type: statement
+    title: "Dat is geen gebrek aan *wilskracht.*"
+    body: Een feed heeft geen einde. Dat is precies hoe hij gemaakt is.
+  - type: list
+    title: 3 dingen voor vanavond
+    items:
+      - Laad je telefoon buiten je slaapkamer.
+      - Gebruik een gewone wekker.
+      - Kies een eindtijd, en hou je eraan.
+  - type: cta
+    title: "Wij bouwen *ScreenLimit:* een korte pauze vóór je een app opent."
+    slogan: Minder scherm. Meer leven.
+    button: "Zet je op de wachtlijst: getscreenlimit.com"
