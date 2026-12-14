@@ -1,7 +1,7 @@
 # ScreenLimit — original product specification (v1.0, Android)
 
 > Historic spec from before the 2026-09 redesign. The figure 8, the name PauseLoop8 and the light
-> "Dawn" look are gone: the logo is the shield and the look is Aurora (`docs/BRAND.md`). Where this
+> "Dawn" look are gone: the logo is the shield and the look is Aurora (`docs/brand/BRAND.md`). Where this
 > file disagrees with `docs/DECISIONS.md`, DECISIONS wins.
 
 ScreenLimit was planned with ALL features below. It is built in phases (see "Build order"), but nothing ships to the public
@@ -13,7 +13,7 @@ Tagline: "Use your phone. Don't let it use you."  Subline: "Pause before you scr
 
 ## 0. The pause
 Every pause is a short breathing moment (8 s; 16 s or 24 s when a limit is used up) with one sourced fact, then a
-free choice. Look and logo: `docs/BRAND.md`.
+free choice. Look and logo: `docs/brand/BRAND.md`.
 
 ## 1. Onboarding (tap-only, never typing)
 | ID | Screen | Content |
