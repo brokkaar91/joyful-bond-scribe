@@ -111,7 +111,7 @@ De feed maakt dus het gevoel dat hij belooft op te lossen. Hoe meer je swipet, h
 
 Moeheid maakt het allemaal erger. 's Avonds heeft het deel van je dat normaal "genoeg" zegt minder energie, trekken je taken je niet meer weg, en is je bed een van de sterkste aanleidingen die er zijn.
 
-**Wat helpt:** kies bij verveling voor diepte in plaats van snelheid: één hele video, een hoofdstuk, iemand bellen, een rondje om het blok. En geef je avond een vaste uitgang: een tijd waarna je telefoon buiten je slaapkamer ligt te laden. Met de [schermtijd-calculator](/nl/screen-time-calculator) zie je wat die avonduurtjes over de jaren optellen.
+**Wat helpt:** kies bij verveling voor [diepte in plaats van snelheid](/nl/blog/things-to-do-instead-of-scrolling): één hele video, een hoofdstuk, iemand bellen, een rondje om het blok. En geef je avond een vaste uitgang: een tijd waarna je telefoon buiten je slaapkamer ligt te laden. Met de [schermtijd-calculator](/nl/screen-time-calculator) zie je wat die avonduurtjes over de jaren optellen.
 
 ## Alle haakjes en wat ertegen helpt
 

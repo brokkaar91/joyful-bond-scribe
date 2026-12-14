@@ -21,6 +21,7 @@ related:
   - /features/pause-before-apps
   - /screen-time-calculator
   - /blog/why-cant-i-stop-scrolling
+  - /blog/things-to-do-instead-of-scrolling
 ---
 
 Het lastige aan doomscrollen is niet het beginnen. Het is het stoppen, want een feed geeft je nooit een natuurlijk moment om je telefoon weg te leggen. ScreenLimit voegt er twee toe: één voordat de app opengaat, en één midden in een scroll die te lang duurt.

@@ -139,7 +139,7 @@ Look at your app list in Digital Wellbeing and mark which apps are mostly chosen
 
 The calculator also shows what you get back if you cut one hour a day. At 25, one hour a day until 80 is 3.4 waking years. At 20 it is 3.75 years; at 40 it is 2.5 years. Earlier is worth more, but it is never worth nothing.
 
-An hour a day is also not a heroic target. If you are at 5 hours and two of them are autopilot, you only need to win back half of the autopilot time. Some changes that make that realistic:
+An hour a day is also not a heroic target, especially once you know [what to do with it instead](/blog/things-to-do-instead-of-scrolling). If you are at 5 hours and two of them are autopilot, you only need to win back half of the autopilot time. Some changes that make that realistic:
 
 1. **Put a short pause before the two or three apps that pull you in most.** In a large field study, a few seconds of pause with an easy way out cut how often people actually opened those apps. Our [guide to stopping doomscrolling](/blog/how-to-stop-doomscrolling) covers the research and six other steps.
 2. **Switch off notifications from feeds.** Many autopilot sessions start with a buzz you did not need.

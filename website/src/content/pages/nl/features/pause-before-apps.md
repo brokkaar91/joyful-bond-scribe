@@ -18,6 +18,7 @@ related:
   - /features/doomscroll-limit
   - /stop-doomscrolling-app
   - /blog/how-to-stop-doomscrolling
+  - /blog/things-to-do-instead-of-scrolling
 ---
 
 ## Zo werkt de pauze

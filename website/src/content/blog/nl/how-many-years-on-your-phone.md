@@ -145,7 +145,7 @@ Loop je lijst met apps in Digitaal welzijn langs en zet bij elke app of hij voor
 
 De calculator laat ook zien wat je terugkrijgt als je er één uur per dag af haalt. Op je 25e is één uur per dag tot je 80e 3,4 wakkere jaren. Op je 20e is het 3,75 jaar, op je 40e 2,5 jaar. Hoe eerder, hoe meer het oplevert, maar het levert altijd iets op.
 
-Een uur per dag is ook geen heldendaad. Zit je op 5 uur en zijn er daarvan twee automatisch, dan hoef je maar de helft van die automatische tijd terug te winnen. Wat dat haalbaar maakt:
+Een uur per dag is ook geen heldendaad, zeker als je weet [wat je er in plaats daarvan mee doet](/nl/blog/things-to-do-instead-of-scrolling). Zit je op 5 uur en zijn er daarvan twee automatisch, dan hoef je maar de helft van die automatische tijd terug te winnen. Wat dat haalbaar maakt:
 
 1. **Zet een korte pauze vóór de twee of drie apps die je het meest meetrekken.** In een grote praktijkstudie zorgden een paar seconden pauze met een makkelijke uitweg ervoor dat mensen die apps minder vaak echt openden. Ons [stappenplan om te stoppen met doomscrollen](/nl/blog/how-to-stop-doomscrolling) beschrijft het onderzoek en zes andere stappen.
 2. **Zet meldingen van feeds uit.** Veel automatische sessies beginnen met een trilling die je niet nodig had.

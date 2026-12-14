@@ -42,7 +42,8 @@
         "nl": "wat te doen in plaats van scrollen"
       },
       "angle": "50 ideas sorted by how much time you have: 2, 10 or 60 minutes",
-      "status": "todo"
+      "status": "published",
+      "published": "2026-12-14"
     },
     {
       "slug": "best-app-blockers-android",
