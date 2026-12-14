@@ -1,0 +1,69 @@
+# ScreenLimit brand: Aurora Glass
+
+**Rule (Geoff, 2026-12-14): everything made for ScreenLimit uses Aurora Glass. Never the
+old Dawn style.** That covers the app, the website, store images and every piece of
+content: Canva slides, carousels, posts, stories, thumbnails, video frames, PDFs and
+emails. Source: docs/DECISIONS.md, 2026-09-23 "Visual direction: Aurora Glass"; the
+values below are the ones in `src/theme/colors.ts` and `website/src/styles/theme.css`.
+
+## Look at this first
+
+- Example slide: https://getscreenlimit.com/brand/slide-example.png
+- Website preview image: https://getscreenlimit.com/og-nl.png
+- The website itself: https://getscreenlimit.com
+
+Every new slide must look like it belongs next to these.
+
+## Colors
+
+| Role | Value |
+|------|-------|
+| Background | `#070A12` (near black), with three soft, blurred glows: sky `#38BDF8` top-left, violet `#A855F7` right, emerald `#10B981` bottom, each at roughly 40–50% opacity |
+| Glass card | white at 6% (`rgba(255,255,255,.06)`), border white at 13%, rounded 24–48 px |
+| Text | `#F3F6FF` |
+| Secondary text | `#A7B0C8` |
+| Accent (highlight words, big numbers, eyebrows) | emerald `#34D399` |
+| Links, status | sky `#7DD3FC` |
+| Primary button | gradient 135° `#34D399 → #38BDF8`, text `#04121A` |
+| Warning | amber `#F3B37A`, never red |
+| Logo only | the shield's violet gradient `#6F6BFF → #9A5CF6 → #C77DFF` |
+
+## Type
+
+- Headings and big numbers: **Bricolage Grotesque**, bold (700–800).
+- Body text: **DM Sans**, regular or medium.
+- Both are free Google Fonts and in Canva. If one is missing, use the nearest bold
+  grotesque for headings, but never Lexend (the old font).
+
+## Logo
+
+The shield with the pause bars, followed by "ScreenLimit" in white:
+- https://getscreenlimit.com/brand/screenlimit-wordmark.png (for slides, top left or top right)
+- https://getscreenlimit.com/brand/screenlimit-shield.png (the shield alone)
+- https://getscreenlimit.com/brand/screenlimit-app-icon.png (the app icon)
+
+Never a moon, a figure 8, a phone outline or any other mark as the logo.
+
+## Never
+
+- Light backgrounds: lilac, pink, cream, peach or white. Those are the old Dawn style
+  (`#F6EEF4`, `#6A4CE0`, `#FF9E80`, `#D9CCFF`, `#FFD9C7`).
+- Violet as the main text or button color. Violet appears only as one of the glows,
+  in the logo, and for Think first (not in this version).
+- Red.
+- The old slogan or the figure 8.
+
+## Canva
+
+There is no Canva Brand Kit yet (Canva's Brand Kit needs Canva Pro). Until then:
+1. Upload the wordmark and `https://getscreenlimit.com/brand/slide-background.png` with
+   `upload-asset-from-url`.
+2. Pass the example slide as a reference and paste the colors and fonts above into
+   the `create-design` prompt, word for word.
+3. Before delivering, look at every page's thumbnail. A light background, a violet
+   heading, a moon or any non-shield logo means it is wrong: fix it or remake it.
+
+## Regenerating the brand files
+
+`cd website && python3 scripts/brand-assets.py` (needs `pip install --break-system-packages
+fonttools brotli pillow pyyaml cairosvg`).

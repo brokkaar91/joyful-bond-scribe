@@ -41,7 +41,7 @@ src/
   store/          Zustand stores
   services/       Foreground watcher, notifications
   native/         Typed wrapper around the native module
-  theme/          Dawn tokens, night palette, reduced motion
+  theme/          Aurora Glass tokens (docs/brand/BRAND.md), reduced motion
 modules/pauseloop-native/   Kotlin: detection, pause launcher, config plugin
 design/           The design canvas — visual source of truth
 website/          Static Astro site, same theme

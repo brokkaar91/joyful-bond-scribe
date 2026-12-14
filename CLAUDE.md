@@ -27,7 +27,7 @@ The app UI language is English. The owner (Geoff) communicates in Dutch — expl
 - State: Zustand. Navigation: Expo Router.
 - Subscriptions: RevenueCat (Google Play Billing).
 - Backend ONLY for "Your circle": Supabase in the EU (Frankfurt), auth + Postgres with row-level security + FCM push.
-- Website: separate folder `/website`, static Astro site, same Dawn theme.
+- Website: separate folder `/website`, static Astro site, same Aurora Glass theme.
 - Target: `targetSdkVersion 36`, `minSdkVersion 28` (Android 9).
 
 ## Hard rules
@@ -55,16 +55,19 @@ The folder `design/` holds the full design canvas: `design/screens/*.jpg` (what 
 `design/source/*.dc.html` (exact colors, sizes, spacing and copy). `design/README.md` maps every screen ID in SPEC.md
 to its file. Match these designs closely when building a screen; ask before deviating.
 
-## Design system (Dawn theme)
-- Font: Lexend (300/400/500/600/700).
-- Background #F6EEF4 with soft radial gradients (peach #FFD9C7, lilac #D9CCFF, mint #C9ECE4).
-- Glass cards: rgba(255,255,255,0.72), blur 24, border rgba(255,255,255,0.9), radius 18–28.
-- Text #2E2A3D, secondary #5F5973, muted #726C88.
-- Accent violet #6A4CE0; primary gradient linear 135deg #7A5CFA → #5A3FD8; peach #FF9E80; warning amber #B25E12 (never red).
-- Orb: radial #FFFFFF → #FFE3D6 → #E4D4FF → #A993F5.
-- NEW: a dark "night" variant of the pause screen (after 22:00 or system dark mode) — bright screens in bed are a known problem.
-- The 8 (see SPEC.md §0): vertical figure 8; gradient stroke draws itself in 8 s linear; orb-dot travels the path once in 8 s; top lobe glows on IN, bottom on OUT.
-  Longer pauses = more loops (16 s, 24 s). Logo = the static 8 with a dot on top. Get this animation perfect: it is the brand.
+## Design system: Aurora Glass (Dawn is gone)
+**Everything uses Aurora Glass: the app, the website, store images and all content (Canva slides,
+carousels, posts, video frames). Never the old Dawn style (light lilac/peach backgrounds, violet
+#6A4CE0, Lexend). Full brand guide with logo files and an example slide: `docs/brand/BRAND.md`.**
+- Source: docs/DECISIONS.md, 2026-09-23; tokens in `src/theme/colors.ts` and `website/src/styles/theme.css`.
+- Background #070A12 with three soft glows: sky #38BDF8 top-left, violet #A855F7 right, emerald #10B981 bottom.
+- Glass cards: rgba(255,255,255,.06), border rgba(255,255,255,.13), blur 22.
+- Text #F3F6FF, secondary #A7B0C8, muted #8E97AE.
+- Accent emerald #34D399; links sky #7DD3FC; primary button gradient 135deg #34D399 → #38BDF8 with text #04121A;
+  warning amber #F3B37A (never red).
+- Fonts: Bricolage Grotesque (headings), DM Sans (body).
+- Logo: the shield with pause bars (`src/components/Logo.tsx`, violet gradient #6F6BFF → #C77DFF) + "ScreenLimit".
+- A dark "night" variant of the pause screen is the default anyway: the app is dark-first.
 - Tone of voice: warm, inviting, never shaming. Nudges are invitations, not reproaches.
 
 ## Web UI stack (website/ only) — full rules in docs/UI-STACK.md
@@ -76,7 +79,7 @@ When building new web UI, in this order:
 3. Animation: Motion, imported only from `motion/react` (skill: `.claude/skills/motion`). Never `framer-motion`.
    Functional, fast (150–250 ms), `<MotionConfig reducedMotion="user">`, no over-animation.
 4. Otherwise a shadcn primitive. 5. Custom components only when nothing fits.
-6. One design system: use the token classes from `website/src/styles/ui.css` (mapped to Dawn), not a component's own palette.
+6. One design system: use the token classes from `website/src/styles/ui.css` (mapped to Aurora Glass), not a component's own palette.
 7. No other external UI library without asking Geoff. Install components one at a time, never in bulk.
 Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shadcn MCP is already scoped there.
 

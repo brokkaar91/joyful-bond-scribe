@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-14 — All content in Aurora Glass, never Dawn again
+
+A content carousel came out in the old Dawn style (light lilac and peach, violet
+headings, a moon as logo), because CLAUDE.md still described Dawn. Geoff: this must
+never happen again. Aurora Glass (2026-09-23) is the only style for the app, the
+website, store images and every piece of content. CLAUDE.md now describes Aurora
+Glass; `docs/brand/BRAND.md` is the brand guide for content, with logo files and an
+example slide online at https://getscreenlimit.com/brand/ (made by
+`website/scripts/brand-assets.py`). The daily content task checks every slide
+against it before delivering.
+
+---
+
 ## 2026-12-13 — One set of feature names, in English everywhere
 Geoff: name everything along the lines of "Scroll limit, Feed limit, App limit" to avoid
 confusion. Two words, so the name says what it does: **limit** = up to an amount, **block** =
