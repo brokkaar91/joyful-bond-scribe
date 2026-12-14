@@ -10,6 +10,10 @@ this bar, it is not published.
 
 - Take the first topic with `"status": "todo"` in `blog-plan.json`. It has the
   slug, the cluster, the search phrase in both languages and the angle.
+  The order is set by real search volume (`docs/seo/zoekvolumes-2026-12.csv`),
+  so keep it. When a topic has `also`, those are more phrases people search for:
+  answer each of them in the Dutch article (a heading or an FAQ question), in
+  natural Dutch, never as a list of keywords.
 - Search the phrase yourself (EN and NL) and read the top results. The article
   must be clearly better than all of them: more accurate, more practical, more
   recent, or with something they lack (a calculator, a table, Dutch/Flemish data).
