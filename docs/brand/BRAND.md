@@ -17,6 +17,8 @@ Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
   Scroll limit & Focus".
 - **Slogan, for the feeling:** EN "Use your phone. Don't let it use you." · NL "Minder scherm. Meer
   leven." · DE "Weniger Bildschirm. Mehr Leben." · FR "Moins d’écran. Plus de vie."
+- **Copy these word for word; never rephrase them.** Not "Minder telefoon, meer leven", not
+  "Minder scrollen, meer leven", not "Take back your attention" as a slogan.
 - The last slide of every carousel and the end of every video: name, line 2, slogan, waitlist.
   Never "a short pause before you open an app" as the description of what ScreenLimit is.
 

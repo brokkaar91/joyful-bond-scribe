@@ -38,6 +38,16 @@ const OUT = path.join(__dirname, 'out');
     await fp.evaluate(() => document.fonts.ready);
     await fp.waitForTimeout(300);
     await fp.screenshot({ path: path.join(OUT, `feature-${lang}.jpg`), type: 'jpeg', quality: 95 });
+
+    // The website's share image (WhatsApp, LinkedIn, X): the same banner at 1200x630.
+    const octx = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    const op = await octx.newPage();
+    await op.goto('file://' + path.join(OUT, `feature-${lang}.html`));
+    await op.evaluate(() => document.fonts.ready);
+    await op.addStyleTag({ content: 'html,body{background:#070A12;width:1200px;height:630px;overflow:hidden} body>div{transform:scale(1.26);transform-origin:0 0}' });
+    await op.waitForTimeout(300);
+    await op.screenshot({ path: path.join(OUT, `og-${lang}.png`), type: 'png' });
+    await octx.close();
     await fctx.close();
   }
   await browser.close();

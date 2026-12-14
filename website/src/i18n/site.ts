@@ -76,7 +76,7 @@ const en = {
     title: 'ScreenLimit: Screen Time Guard · Block apps, Scroll limit & Focus',
     description:
       'ScreenLimit puts a short pause before the apps you choose and steps in when you get stuck doomscrolling. Block apps and websites. Android, coming soon.',
-    ogAlt: 'ScreenLimit: take back your attention.',
+    ogAlt: 'ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus.',
   },
   skip: 'Skip to content',
   nav: {
@@ -115,7 +115,7 @@ const en = {
   },
   hero: {
     chips: ['Android · coming soon', 'Launch offer: lifetime 50% off'] as Pair,
-    title: 'Take back your attention.',
+    title: 'Use your phone. Don’t let it use you.',
     lead: 'ScreenLimit is your Screen Time Guard: block apps, set a Scroll limit and focus. It stops you before the apps that pull you in, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
     shotPause: 'The ScreenLimit pause: the shield closes over the app and breathes with you, with your minutes and opens today.',
@@ -343,7 +343,7 @@ const en = {
     ] as Pair[],
   },
   final: {
-    title: 'Take back your attention.',
+    title: 'Use your phone. Don’t let it use you.',
     lead: 'Join the waitlist. At launch, Premium for life is 50% off for a limited time.',
   },
   sticky: 'Free to start · Android',
@@ -441,7 +441,7 @@ const nl: SiteText = {
     title: 'ScreenLimit: Screen Time Guard · Blokkeer apps, Scroll limit & Focus',
     description:
       'ScreenLimit laat je even ademhalen voordat een app opengaat en grijpt in als je blijft hangen in eindeloos scrollen. Blokkeer apps en sites. Binnenkort op Android.',
-    ogAlt: 'ScreenLimit: minder scherm, meer leven.',
+    ogAlt: 'ScreenLimit: Screen Time Guard. Blokkeer apps, Scroll limit & Focus.',
   },
   skip: 'Naar de inhoud',
   nav: {

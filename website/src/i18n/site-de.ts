@@ -12,7 +12,7 @@ export const de: SiteText = {
     title: 'ScreenLimit: Screen Time Guard · Apps sperren, Scroll limit & Focus',
     description:
       'ScreenLimit setzt eine kurze Pause vor deine Apps und stoppt Doomscrolling. Sperr Apps und Websites und sieh, wie viel Zeit du zurückgewinnst.',
-    ogAlt: 'ScreenLimit: Weniger Bildschirm. Mehr Leben.',
+    ogAlt: 'ScreenLimit: Screen Time Guard. Apps sperren, Scroll limit & Focus.',
   },
   skip: 'Zum Inhalt springen',
   nav: {
