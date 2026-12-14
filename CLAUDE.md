@@ -96,6 +96,8 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."
 - **English is American English (Geoff, 2026-12-13):** "canceled", "gray", "randomized", "program". Units and the
   clock follow the phone's country, never the language (AM/PM and feet only where people use them).
+- **Name and line (Geoff, 2026-12-14):** "ScreenLimit: Screen Time Guard" + "Block apps, Scroll limit & Focus"
+  (NL "Blokkeer apps, …", DE "Apps sperren, …", FR "Bloque tes apps, …"), as in `docs/brand/BRAND.md`.
 - **Feature names (Geoff, 2026-12-13), English in every language:** Pause (Dutch: Pauze), Daily limit,
   App limit, Scroll limit, App block, Feed block, Site block, Strict mode, Focus. "Limit" = up to an
   amount, "Block" = closed. Never the old names (App timers, Doomscroll limit, Feed filter, Websites).

@@ -11,14 +11,14 @@ De afbeeldingen staan ernaast in deze map: `feature-graphic-en.jpg`, `-nl`, `-de
 
 ## Engels (en-US)
 
-**App name** (24/30)
+**App name** (30/30)
 ```
-ScreenLimit: App Blocker
+ScreenLimit: Screen Time Guard
 ```
 
 **Short description** (78/80)
 ```
-Block apps, stop doomscrolling and cut screen time. One calm breath at a time.
+Block apps, Scroll limit & Focus. Stop doomscrolling and cut your screen time.
 ```
 
 **Full description**
@@ -57,14 +57,14 @@ ScreenLimit is for everyone aged 13 and over. It is a digital wellbeing tool, no
 
 ## Nederlands (nl-NL)
 
-**App name** (27/30)
+**App name** (30/30)
 ```
-ScreenLimit: Apps blokkeren
+ScreenLimit: Screen Time Guard
 ```
 
-**Short description** (79/80)
+**Short description** (78/80)
 ```
-Blokkeer apps, stop met doomscrollen en verlaag je schermtijd. Adem eerst even.
+Blokkeer apps, Scroll limit & Focus. Stop met doomscrollen, minder schermtijd.
 ```
 
 **Full description**
@@ -105,14 +105,14 @@ ScreenLimit is voor iedereen vanaf 13 jaar. Het is een hulpmiddel voor digitaal 
 
 Geschreven voor Duitse lezers (je-vorm, *du*), niet vertaald. Gebruik dezelfde tekst voor de-AT en de-CH.
 
-**App name** (25/30)
+**App name** (30/30)
 ```
-ScreenLimit: Apps sperren
+ScreenLimit: Screen Time Guard
 ```
 
-**Short description** (75/80)
+**Short description** (77/80)
 ```
-Apps sperren, Doomscrolling stoppen, Bildschirmzeit senken. Erst mal atmen.
+Apps sperren, Scroll limit & Focus. Weniger Doomscrolling und Bildschirmzeit.
 ```
 
 **Full description**
@@ -153,14 +153,14 @@ ScreenLimit ist für alle ab 13 Jahren. Es ist ein Werkzeug für digitales Wohlb
 
 Geschreven voor Franse lezers (*tu*), niet vertaald. Gebruik dezelfde tekst voor fr-BE en fr-CA.
 
-**App name** (29/30)
+**App name** (30/30)
 ```
-ScreenLimit : Bloqueur d’apps
+ScreenLimit: Screen Time Guard
 ```
 
-**Short description** (75/80)
+**Short description** (78/80)
 ```
-Bloque tes apps, stoppe le doomscroll et réduis ton temps d’écran. Respire.
+Bloque tes apps, Scroll limit & Focus. Stop au doomscroll et au temps d’écran.
 ```
 
 **Full description**
@@ -210,12 +210,13 @@ ScreenLimit est pour tout le monde à partir de 13 ans. C’est un outil de bien
 
 ## Waarom deze woorden (ASO)
 
-- **Titel:** “App Blocker” is in deze categorie de grootste zoekterm; concurrenten zetten
-  hem ook in hun naam. De merknaam ScreenLimit draagt zelf al “screen” en “limit”.
-  In het Nederlands zoeken mensen op “apps blokkeren”, in het Duits op “Apps sperren” en in het
-  Frans op “bloqueur d’apps”.
-- **Korte beschrijving:** daar staan de andere drie hoofdtermen in: *block apps*, *doomscrolling*,
-  *screen time* (NL: *blokkeer apps*, *doomscrollen*, *schermtijd*; DE: *Apps sperren*,
+- **Titel:** “ScreenLimit: Screen Time Guard” in alle talen (Geoff, 2026-12-14), naar het voorbeeld
+  van Opal (“Opal: Screen Time Control”): de naam plus wat het is. “Screen time” is een van de
+  grootste zoektermen; “Guard” past bij het schild. Precies 30 tekens, het maximum.
+  “App blocker” (NL “apps blokkeren”, DE “Apps sperren”, FR “bloqueur d’apps”) staat nu in de
+  korte en lange beschrijving in plaats van in de titel.
+- **Korte beschrijving:** begint met de tweede regel van het merk, “Block apps, Scroll limit & Focus”,
+  en bevat de hoofdtermen *block apps*, *doomscrolling*, *screen time* (NL: *blokkeer apps*, *doomscrollen*, *schermtijd*; DE: *Apps sperren*,
   *Doomscrolling*, *Bildschirmzeit*; FR: *bloque tes apps*, *doomscroll*, *temps d’écran*). Google weegt deze regel zwaar.
 - **Lange beschrijving:** elke hoofdterm komt een paar keer natuurlijk terug (app blocker, screen
   time, focus mode, doomscrolling, social media, digital detox, block websites, bedtime). Nooit

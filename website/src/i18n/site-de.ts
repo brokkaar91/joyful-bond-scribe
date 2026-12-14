@@ -9,7 +9,7 @@ type Pair = readonly [string, string];
 
 export const de: SiteText = {
   meta: {
-    title: 'ScreenLimit – Weniger Bildschirm. Mehr Leben.',
+    title: 'ScreenLimit: Screen Time Guard · Apps sperren, Scroll limit & Focus',
     description:
       'ScreenLimit setzt eine kurze Pause vor deine Apps und stoppt Doomscrolling. Sperr Apps und Websites und sieh, wie viel Zeit du zurückgewinnst.',
     ogAlt: 'ScreenLimit: Weniger Bildschirm. Mehr Leben.',
@@ -52,7 +52,7 @@ export const de: SiteText = {
   hero: {
     chips: ['Android · bald verfügbar', 'Startangebot: Premium für immer 50 % günstiger'] as Pair,
     title: 'Weniger Bildschirm. Mehr Leben.',
-    lead: 'ScreenLimit setzt eine kurze Pause zwischen den Impuls und die App, damit du entscheidest, was als Nächstes passiert. Sanft, wenn du willst. Konsequent, wenn du es brauchst.',
+    lead: 'ScreenLimit ist dein Screen Time Guard: Apps sperren, ein Scroll limit setzen und Focus. Es hält dich vor den Apps auf, die dich reinziehen, und dann entscheidest du. Sanft, wenn du willst. Konsequent, wenn du es brauchst.',
     small: 'Gratis starten · Kein Konto nötig · Deine Daten bleiben auf deinem Handy',
     shotPause: 'Die Pause von ScreenLimit: Das Schild schließt sich über der App und atmet mit dir, mit deinen Minuten und Öffnungen von heute.',
     shotThink: 'Erst denken: zwei Minuten selbst nachdenken, bevor die KI aufgeht.',

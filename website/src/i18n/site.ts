@@ -73,7 +73,7 @@ type Pair = readonly [string, string];
 
 const en = {
   meta: {
-    title: 'ScreenLimit — Take back your attention',
+    title: 'ScreenLimit: Screen Time Guard · Block apps, Scroll limit & Focus',
     description:
       'ScreenLimit puts a short pause before the apps you choose and steps in when you get stuck doomscrolling. Block apps and websites. Android, coming soon.',
     ogAlt: 'ScreenLimit: take back your attention.',
@@ -116,7 +116,7 @@ const en = {
   hero: {
     chips: ['Android · coming soon', 'Launch offer: lifetime 50% off'] as Pair,
     title: 'Take back your attention.',
-    lead: 'ScreenLimit puts a short pause between the impulse and the app, so you choose what happens next. Gentle when you want it, firm when you need it.',
+    lead: 'ScreenLimit is your Screen Time Guard: block apps, set a Scroll limit and focus. It stops you before the apps that pull you in, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
     shotPause: 'The ScreenLimit pause: the shield closes over the app and breathes with you, with your minutes and opens today.',
     shotThink: 'Think first: two minutes of your own thinking before the AI.',
@@ -438,7 +438,7 @@ export type SiteText = typeof en;
 
 const nl: SiteText = {
   meta: {
-    title: 'ScreenLimit — Minder scherm. Meer leven.',
+    title: 'ScreenLimit: Screen Time Guard · Blokkeer apps, Scroll limit & Focus',
     description:
       'ScreenLimit laat je even ademhalen voordat een app opengaat en grijpt in als je blijft hangen in eindeloos scrollen. Blokkeer apps en sites. Binnenkort op Android.',
     ogAlt: 'ScreenLimit: minder scherm, meer leven.',
@@ -481,7 +481,7 @@ const nl: SiteText = {
   hero: {
     chips: ['Android · binnenkort', 'Lanceringsaanbod: voor altijd 50% korting'],
     title: 'Minder scherm. Meer leven.',
-    lead: 'ScreenLimit laat je even ademhalen voordat een app opengaat. Daarna kies jij. Zacht als het kan, streng als het moet.',
+    lead: 'ScreenLimit is je Screen Time Guard: blokkeer apps, zet een Scroll limit en focus. Het houdt je tegen vóór de apps die je meetrekken, en daarna kies jij. Zacht als het kan, streng als het moet.',
     small: 'Gratis te gebruiken · Geen account nodig · Je gegevens blijven op je telefoon',
     shotPause: 'De pauze van ScreenLimit: het schild ademt met je mee, met je minuten en hoe vaak je de app vandaag opende.',
     shotThink: 'Think first: 2 minuten zelf denken vóór de AI.',

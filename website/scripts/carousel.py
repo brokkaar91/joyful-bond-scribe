@@ -28,10 +28,15 @@ Spec (YAML):
       - type: list
         title: 3 dingen voor vanavond
         items: [Laad je telefoon buiten je slaapkamer., Gebruik een gewone wekker.]
-      - type: cta
-        title: "Wij bouwen *ScreenLimit:* een korte pauze vóór je een app opent."
+      - type: cta                         # the name, what it is, the slogan, the button
+        title: "*ScreenLimit:* Screen Time Guard"
+        sub: "Blokkeer apps, Scroll limit & Focus"
         slogan: Minder scherm. Meer leven.
         button: "Zet je op de wachtlijst: getscreenlimit.com"
+
+The cta always says what the app is, the same way the Play Store does (docs/brand/BRAND.md,
+"Name and line"): "ScreenLimit: Screen Time Guard", then "Block apps, Scroll limit & Focus"
+(NL "Blokkeer apps, …", DE "Apps sperren, …", FR "Bloque tes apps, …").
 
 Words between *stars* are drawn in emerald. Every slide gets the dark background with the
 three glows, the shield wordmark top left and a slide counter top right.
@@ -179,6 +184,9 @@ def card_content(d, img, spec: dict, kind: str, y: int) -> int:
     elif kind == "cta":
         f, lines = fit(d, spec["title"], "head", 700, inner, 104, 60, 5)
         y = draw_lines(d, lines, f, x, y, align="center", box_width=inner, leading=1.08)
+        if spec.get("sub"):
+            fu, ul = fit(d, spec["sub"], "body", 600, inner, 44, 30, 2)
+            y = draw_lines(d, ul, fu, x, y + 22, color=TEXT, align="center", box_width=inner)
         if spec.get("slogan"):
             fs, sl = fit(d, spec["slogan"], "body", 600, inner, 46, 32, 1)
             y = draw_lines(d, sl, fs, x, y + 30, color=SECONDARY, align="center", box_width=inner)

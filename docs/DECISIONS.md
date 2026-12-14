@@ -5,6 +5,15 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-14 — "ScreenLimit: Screen Time Guard"
+Geoff: "a short pause before you open an app" doesn't say what the app is; do it like Opal
+("Opal: Screen Time Control", "Focus, App Blocker & Timer"). Name everywhere: **ScreenLimit:
+Screen Time Guard** (Guard fits the shield; "Control" is Opal's and ScreenZen's, and too long:
+the Play Store allows 30 characters). Line 2: **Block apps, Scroll limit & Focus** (per language).
+The slogans stay for the feeling. Play Store name and short description, feature graphics,
+website titles and hero, the carousel's last slide, the brand guide and the content tasks.
+"App blocker" moved from the store title to the descriptions.
+
 ## 2026-12-14 — All content in Aurora Glass, never Dawn again
 
 A content carousel came out in the old Dawn style (light lilac and peach, violet

@@ -6,6 +6,20 @@ content: slides, carousels, posts, stories, thumbnails, video frames, PDFs and
 emails. Source: docs/DECISIONS.md, 2026-09-23 "Visual direction: Aurora Glass"; the
 values below are the ones in `src/theme/colors.ts` and `website/src/styles/theme.css`.
 
+## Name and line (Geoff, 2026-12-14)
+
+Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
+
+- **Name:** `ScreenLimit: Screen Time Guard` (the same in every language; exactly the Play
+  Store maximum of 30 characters).
+- **Line 2, what you do with it:** EN "Block apps, Scroll limit & Focus" · NL "Blokkeer apps,
+  Scroll limit & Focus" · DE "Apps sperren, Scroll limit & Focus" · FR "Bloque tes apps,
+  Scroll limit & Focus".
+- **Slogan, for the feeling:** EN "Use your phone. Don't let it use you." · NL "Minder scherm. Meer
+  leven." · DE "Weniger Bildschirm. Mehr Leben." · FR "Moins d’écran. Plus de vie."
+- The last slide of every carousel and the end of every video: name, line 2, slogan, waitlist.
+  Never "a short pause before you open an app" as the description of what ScreenLimit is.
+
 ## Look at this first
 
 - Example slide: https://getscreenlimit.com/brand/slide-example.png

@@ -65,7 +65,7 @@ T = {
         c_focus='focus', c_sleep='sleep', c_back='back this week',
         k4n='84 m', k4='scrolled in 15 min', k5n='8 → 16 → 24 s', k5='a little longer each time', k6n='30 min', k6='focus, one tap',
         k7='sleep if you stop now', k8='No ads · No tracking · Stays on your phone',
-        fg='Block apps.<br>Beat doomscrolling.',
+        fg='Block apps,<br>Scroll limit &amp; Focus.',
     ),
     'nl': dict(
         cap1='Blokkeer de apps die je meetrekken.', cap3='Pak je schermtijd terug.',
@@ -97,7 +97,7 @@ T = {
         c_focus='focus', c_sleep='slaap', c_back='terug deze week',
         k4n='84 m', k4='gescrold in 15 min', k5n='8 → 16 → 24 s', k5='elke keer iets langer', k6n='30 min', k6='focus, één tik',
         k7='slaap als je nu stopt', k8='Geen advertenties · Geen tracking · Blijft op je telefoon',
-        fg='Blokkeer apps.<br>Stop met doomscrollen.',
+        fg='Blokkeer apps,<br>Scroll limit &amp; Focus.',
     ),
     'de': dict(
         cap1='Sperr die Apps, die dich reinziehen.', cap3='Hol dir deine Bildschirmzeit zurück.',
@@ -129,7 +129,7 @@ T = {
         c_focus='Focus', c_sleep='Schlaf', c_back='zurück diese Woche',
         k4n='84 m', k4='gescrollt in 15 Min.', k5n='8 → 16 → 24 s', k5='jedes Mal etwas länger', k6n='30 Min.', k6='Focus, ein Tipp',
         k7='Schlaf, wenn du jetzt aufhörst', k8='Keine Werbung · Kein Tracking · Bleibt auf deinem Handy',
-        fg='Apps sperren.<br>Doomscrolling stoppen.',
+        fg='Apps sperren,<br>Scroll limit &amp; Focus.',
     ),
     'fr': dict(
         cap1='Bloque les apps qui t’aspirent.', cap3='Reprends ton temps d’écran.',
@@ -161,7 +161,7 @@ T = {
         c_focus='focus', c_sleep='de sommeil', c_back='regagnées cette semaine',
         k4n='84 m', k4='scrollés en 15 min', k5n='8 → 16 → 24 s', k5='un peu plus long à chaque fois', k6n='30 min', k6='focus, une touche',
         k7='de sommeil si tu arrêtes maintenant', k8='Pas de pub · Pas de pistage · Reste sur ton téléphone',
-        fg='Bloque tes apps.<br>Stoppe le doomscroll.',
+        fg='Bloque tes apps,<br>Scroll limit &amp; Focus.',
     ),
 }
 
@@ -380,7 +380,8 @@ def feature(lang):
             '<ellipse cx="760" cy="330" rx="330" ry="150" fill="none" stroke="rgba(52,211,153,0.32)" stroke-width="2" stroke-dasharray="6 10"/></g></svg>'
             '<div style="position:absolute;left:553px;top:70px;transform:rotate(-8deg) scale(0.74);transform-origin:50%% 0">%s</div>' % phone(s_home(t), native=True)
             + '<div class="col" style="position:absolute;left:64px;top:0;bottom:0;width:430px;justify-content:center;gap:18px">'
-              '<div class="row" style="gap:14px">%s<span class="b" style="font-size:58px;line-height:62px;letter-spacing:-1px">ScreenLimit</span></div>'
+              '<div class="row" style="gap:14px">%s<div class="col"><span class="b" style="font-size:58px;line-height:62px;letter-spacing:-1px">ScreenLimit</span>'
+              '<span style="font-size:22px;line-height:28px;font-weight:700;color:#34D399;letter-spacing:0.2px">Screen Time Guard</span></div></div>'
               '<span class="b" style="font-size:34px;line-height:40px;letter-spacing:-0.4px;font-weight:700">%s</span></div>' % (logo(48), t['fg'])
             + chip(520, 150, '16 s', '', '#F3F6FF', 'rgba(196,181,253,0.5)').replace('<span class="l"></span>', '')
             + chip(965, 250, '84 m', '').replace('<span class="l"></span>', '')
