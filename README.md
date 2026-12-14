@@ -1,40 +1,21 @@
-# PauseLoop8
+# ScreenLimit
 
-> Use your phone. Don't let it use you.
-> Pause before you scroll. Think before you prompt.
+> Use your phone. Don't let it use you. (Dutch: "Minder scherm. Meer leven.")
 
-An Android awareness app about phone and AI overuse, for young adults (18–29) in
-the Netherlands and Flanders. Open an app you selected and a figure 8 draws
-itself over it in eight seconds — up to breathe in, down to breathe out — with
-one sourced fact. Then you choose: let it go, or open anyway. For AI apps the
-question is "can you do this without AI?"
+An Android app blocker against doomscrolling, in English, Dutch, German and French. Open an app you
+chose and a short breathing pause comes first, with one sourced fact. Then you choose: let it go, or
+open anyway. Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 
 Everything stays on the phone. No analytics, no ads, no trackers.
 
-## The 8
-
-The pause *is* the name. A vertical lemniscate travelled once in exactly eight
-seconds: the top loop is the in-breath, the bottom loop the out-breath, and the
-crossing in the middle is the moment of choice. Longer pauses are more loops of
-the same 8 (16 s, 24 s), never a different shape.
-
-The geometry is ported from `design/fig8.py` into `src/components/fig8.ts`, and
-`Figure8.tsx` animates it with Reanimated on **one** shared clock, so the stroke,
-the orb, the lobe glows and the In/Out pills cannot drift apart.
-
-One subtlety worth knowing before you touch it: the lemniscate's natural
-parametrisation is *not* constant-speed — sampling `t` evenly bunches points up
-near the crossing by more than 2×. `evenPoints()` resamples by arc length so the
-orb travels at a steady speed, and the stroke animates in real path length
-rather than parameter space. Both facts are pinned by tests in
-`src/lib/__tests__/fig8.test.ts`.
+Look and logo (the shield, the dark "Aurora" palette, Bricolage Grotesque and DM Sans): `docs/brand/BRAND.md`.
 
 ## Layout
 
 ```
 src/
   app/            Expo Router screens (onboarding, pause, tabs, settings)
-  components/     Design system + the 8
+  components/     Design system and the pause screens
   lib/            Pure logic — all of it unit-tested
   data/           Facts, goals, known packages, feed-filter rules, OEM guides
   db/             SQLite schema and repositories
@@ -43,8 +24,7 @@ src/
   native/         Typed wrapper around the native module
   theme/          Aurora Glass tokens (docs/brand/BRAND.md), reduced motion
 modules/pauseloop-native/   Kotlin: detection, pause launcher, config plugin
-design/           The design canvas — visual source of truth
-website/          Static Astro site, same theme
+website/          Static Astro site, same Aurora look
 scripts/          Repo checks
 ```
 

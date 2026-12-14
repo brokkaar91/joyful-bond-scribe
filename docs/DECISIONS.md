@@ -17,6 +17,11 @@ example slide online at https://getscreenlimit.com/brand/ (made by
 against it before delivering.
 
 ---
+## 2026-12-14 — The rest of the old look removed
+Same day, Geoff: remove everything that still belongs to the old palette and the figure 8.
+Deleted the `design/` archive (Dawn screens and the figure-8 canvas) and rewrote the Dawn and
+figure-8 parts of `README.md` and `SPEC.md`, so no file in the repo describes the old look any
+more. The brand guide stays `docs/brand/BRAND.md`.
 
 ## 2026-12-13 — One set of feature names, in English everywhere
 Geoff: name everything along the lines of "Scroll limit, Feed limit, App limit" to avoid

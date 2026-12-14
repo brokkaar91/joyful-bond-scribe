@@ -1,22 +1,24 @@
-# ScreenLimit (formerly PauseLoop8) — project context for Claude Code
+# ScreenLimit — project context for Claude Code
 
 > **The product is ScreenLimit and its mark is the shield logo** (`src/components/Logo.tsx`).
-> PauseLoop8 and the figure 8 are gone (docs/DECISIONS.md, 2026-09-28): wherever this file
-> says "PauseLoop8" or "the 8", read ScreenLimit and the shield. Never design with an 8.
+> Colors, type and logo for anything visual (app, site, store, social, Canva): **`docs/brand/BRAND.md`**.
+> The old name PauseLoop8, the figure 8 and the light "Dawn" palette are gone for good; never use them.
+> (`modules/pauseloop-native` and some ids keep the old name only because renaming a native module
+> is risky; users never see it.)
 
 > **Read `docs/DECISIONS.md` first.** On 2026-09-23 the product direction changed
 > (blocking is the core, new UI, AppBlock-style onboarding). Where it conflicts
 > with this file or SPEC.md, DECISIONS.md wins.
 
 ## What we are building
-PauseLoop8 is an Android-first awareness app about phone and AI overuse for young adults (18–29) in the Netherlands and Flanders.
-Tagline: "Use your phone. Don't let it use you." Subline: "Pause before you scroll. Think before you prompt."
-Dutch tagline (Geoff, 2026-12-12): "Minder scherm. Meer leven." — never a word-for-word translation of the English one.
+ScreenLimit is an Android-first app blocker against doomscrolling, for everyone from 13, with a focus on students and young
+adults in the Netherlands and Flanders (English, Dutch, German and French).
+Tagline: "Use your phone. Don't let it use you." Dutch (Geoff, 2026-12-12): "Minder scherm. Meer leven." — never a
+word-for-word translation of the English one.
 
-Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok, ChatGPT), PauseLoop8 shows an 8-second pause
-in the shape of a figure 8 — THE core idea and the reason for the name: a light travels the 8 once (top loop = breathe in 4 s,
-bottom loop = breathe out 4 s) with a sourced awareness fact, then lets the user choose: "Let it go" or "Open anyway".
-For AI apps the question is "Can you do this without AI?" ("Think first").
+Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
+(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Let it go" or "Open anyway".
+Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 
 The app UI language is English. The owner (Geoff) communicates in Dutch — explain decisions to him in Dutch, in plain language.
 
@@ -34,7 +36,7 @@ The app UI language is English. The owner (Geoff) communicates in Dutch — expl
 1. Privacy first: no analytics SDKs, no ad SDKs, no trackers. Usage data never leaves the device. The only network traffic is
    RevenueCat (purchases) and, when the user joins a circle, the minimal circle data described in SPEC.md §9.
 2. AccessibilityService detects which app is in the foreground (TYPE_WINDOW_STATE_CHANGED → package name).
-   Window content is read ONLY when the user enabled Feed filter or Browser AI, and only for those apps' packages and only the
+   Window content is read ONLY when the user enabled Feed block, Site block or Browser AI, and only for those apps' packages and only the
    views/URL needed. Never read messages, never type into other apps, never let AI/automation drive other apps autonomously
    (Google Play policy, Jan 2026). `isAccessibilityTool` must NOT be set to true (we are not an accessibility tool).
 3. Always build the fallback path: if the accessibility service is off or blocked (Android Advanced Protection Mode),
@@ -43,17 +45,12 @@ The app UI language is English. The owner (Geoff) communicates in Dutch — expl
    Use a `<queries>` block for launcher intents to list installed apps.
 5. Every pause must be escapable ("Open anyway"). The hard block (later) is opt-in and always has an emergency unlock.
 6. Awareness facts are data (JSON), each with source, year and evidence badge (Strong / Study / Early). No medical or therapeutic claims.
-7. Respect `prefers-reduced-motion` / Android "Remove animations": the 8 is shown fully drawn, the dot rests at the crossing, with a countdown.
+7. Respect `prefers-reduced-motion` / Android "Remove animations": the breathing pause is shown still, with a countdown.
 8. Accessibility of our own UI: real touch targets ≥ 48dp, contentDescription on icons, contrast ≥ 4.5:1, TalkBack-tested flows.
 9. The full scope is in SPEC.md. Build strictly in its phase order (0 → 6); finish and test a phase before starting the next.
    Every module gets a user toggle AND a build-time feature flag (`src/config/features.ts`) so a risky module can be shipped disabled.
    Do not add features that are not in SPEC.md without asking.
 10. Write tests for the pure logic (budget, years formula, day boundaries, pause decision). Keep native code thin; logic in TypeScript where possible.
-
-## Design reference
-The folder `design/` holds the full design canvas: `design/screens/*.jpg` (what each screen must look like) and
-`design/source/*.dc.html` (exact colors, sizes, spacing and copy). `design/README.md` maps every screen ID in SPEC.md
-to its file. Match these designs closely when building a screen; ask before deviating.
 
 ## Design system: Aurora Glass (Dawn is gone)
 **Everything uses Aurora Glass: the app, the website, store images and all content (Canva slides,
@@ -66,7 +63,7 @@ carousels, posts, video frames). Never the old Dawn style (light lilac/peach bac
 - Accent emerald #34D399; links sky #7DD3FC; primary button gradient 135deg #34D399 → #38BDF8 with text #04121A;
   warning amber #F3B37A (never red).
 - Fonts: Bricolage Grotesque (headings), DM Sans (body).
-- Logo: the shield with pause bars (`src/components/Logo.tsx`, violet gradient #6F6BFF → #C77DFF) + "ScreenLimit".
+- Logo: the shield with pause bars (`src/components/Logo.tsx`, violet gradient #6F6BFF → #C77DFF) + "ScreenLimit". Never an 8 or a moon.
 - A dark "night" variant of the pause screen is the default anyway: the app is dark-first.
 - Tone of voice: warm, inviting, never shaming. Nudges are invitations, not reproaches.
 
@@ -85,7 +82,7 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 
 ## Key formulas
 - Years projection: daily_hours × (80 − age) ÷ 16  (waking hours per day = 16).
-- Daily budget warning at 80 %, pause gets longer (2 loops = 16 s) when the budget is used up.
+- Daily limit warning at 80 %, the pause gets longer (16 s) when the limit is used up.
 
 ## How to work with Geoff
 - **One change, everywhere (Geoff, 2026-12-12).** Any change to copy, a feature, a price, a limit, a
@@ -95,7 +92,6 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   manual via `src/data/manual.json` + `cd website && node scripts/sync-data.mjs`), the store listing and its screenshots
   (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), `docs/PLAY-RELEASE.md`,
   `docs/TODO.md` and `docs/DECISIONS.md`. Before finishing, grep the whole repo for the old wording.
-  Historic design files in `design/` are archive and stay as they are.
 - **German and French (Geoff, 2026-12-13) are written, not translated, too:** German with *du*, French with *tu*.
   German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."
 - **English is American English (Geoff, 2026-12-13):** "canceled", "gray", "randomized", "program". Units and the

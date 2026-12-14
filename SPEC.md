@@ -1,29 +1,24 @@
-# PauseLoop8 — full product specification (v1.0, Android)
+# ScreenLimit — original product specification (v1.0, Android)
 
-PauseLoop8 launches with ALL features below. It is built in phases (see "Build order"), but nothing ships to the public
+> Historic spec from before the 2026-09 redesign. The figure 8, the name PauseLoop8 and the light
+> "Dawn" look are gone: the logo is the shield and the look is Aurora (`docs/BRAND.md`). Where this
+> file disagrees with `docs/DECISIONS.md`, DECISIONS wins.
+
+ScreenLimit was planned with ALL features below. It is built in phases (see "Build order"), but nothing ships to the public
 before phase 6 is done. Every module can be switched on/off by the user (Settings → Modules) AND has a build-time
 feature flag, so a feature that causes trouble in Google Play review can be disabled without blocking the launch.
 
 Positioning: an awareness app for phone and AI use, 18+ (young adults 18–29, NL + Flanders), English UI.
 Tagline: "Use your phone. Don't let it use you."  Subline: "Pause before you scroll. Think before you prompt."
 
-## 0. The 8 — the core idea (the pause IS the name)
-Every pause is a figure 8 that is travelled once in 8 seconds. It is the brand, the logo and the main interaction.
-- Shape: a vertical figure 8 (lemniscate of Bernoulli, stretched horizontally ×1.5). Top loop = breathe in (4 s), bottom loop = breathe out (4 s), the crossing in the middle = the moment of choice.
-- Motion: a faint track is always visible; a peach→violet gradient stroke (#FF9E80 → #7A5CFA, top to bottom) draws itself along the 8 in exactly 8 s, linear. A small glowing orb-dot (Dawn orb gradient, white ring, violet glow) travels the same path at constant speed, starting and ending at the crossing, first up-left into the top loop.
-- Breath cues: the active loop glows (top lobe peaks at 2 s, bottom lobe at 6 s); the "In 4" / "Out 4" pills switch at 4 s. Optional subtle haptic tick at 0 s and 4 s.
-- Longer pauses are more loops of the same 8: 2 loops = 16 s, 3 loops = 24 s, with a pill "Loop 1 of 2".
-- Logo mark: the same 8, static, with the dot on top of the upper loop. App icon = the mark on the Dawn gradient background.
-- Reduced motion: the full 8 drawn, dot resting at the crossing, a quiet 8 → 0 countdown. Night variant: same 8 on #15122A.
-- Implementation: react-native-svg path (generated from the parametric formula, ~240 points) + Reanimated: animate strokeDashoffset (pathLength) and move the dot along the same point list, driven by ONE shared 8-second clock. Must run at 60 fps on mid-range Android. Reference: design/source/Dawn-LP-Loop.dc.html and design/fig8.py.
-
-
----
+## 0. The pause
+Every pause is a short breathing moment (8 s; 16 s or 24 s when a limit is used up) with one sourced fact, then a
+free choice. Look and logo: `docs/BRAND.md`.
 
 ## 1. Onboarding (tap-only, never typing)
 | ID | Screen | Content |
 |---|---|---|
-| O0 | Welcome | 8-mark logo + wordmark PauseLoop8, tagline, 3 feature rows (Pause, Think first, Time back), "Get started" |
+| O0 | Welcome | shield logo + wordmark ScreenLimit, tagline, 3 feature rows (Pause, Think first, Time back), "Get started" |
 | O1 | What do you want back? | 10 multi-select tiles: Sleep, Focus, Time with people, Calm, Energy, Creativity, Exercise, Reading, Learning, My own thinking |
 | O2 | More time for | Goal chips (read, move, outside, friends, make something, learn, music, rest…); per goal pick 1–3 suggested mini versions of 1–5 min (e.g. "Read 2 pages", "Walk around the block") — these feed P4 and nudges |
 | O2b | Your own mind | The AI pillar: "Think first. Prompt second." 2 fact cards with evidence badge; segmented choice of AI strictness |
@@ -33,13 +28,13 @@ Every pause is a figure 8 that is travelled once in 8 seconds. It is the brand, 
 | O4b | If nothing changes | Age-range chip → years projection from the phone's real 7-day average: daily_hours × (80 − age) ÷ 16 years. Always paired with "what you can win back" at the budget |
 | O4c | Firmness | Gentle / Balanced / Strict (see §8) |
 | O4d | Your circle (optional) | "Want someone in your corner?" → invite later / skip |
-| O5 | Done | Summary list, lab callout ("the next 2 weeks PauseLoop8 learns what works for you"), "Try a pause now" |
+| O5 | Done | Summary list, lab callout ("the next 2 weeks ScreenLimit learns what works for you"), "Try a pause now" |
 
 ## 2. The pause flow
 | ID | Screen | Content |
 |---|---|---|
-| P1 | The Pause | Full screen over the opened app. App chip ("Instagram · 3rd time today"). The 8 (see §0): 180×272, draws itself in 8 s while the orb-dot travels it; top loop = in, bottom loop = out; In/Out pills in sync. Copy: "Take a breath." / "Follow the 8: up to breathe in, down to breathe out." One awareness fact with source + badge. "Let it go" (primary, sends HOME) / "Open anyway" (enabled when the 8 is complete). Night variant P1n (dark, design exists) after 22:00 or in system dark mode. Reduced motion: static 8 + countdown |
-| P2 | Budget used | The 8 runs twice (2 loops = 16 s, pill "2 loops · 16 s"), amber chip (never red), fact about time/years, always offers P3 |
+| P1 | The Pause | Full screen over the opened app. App chip ("Instagram · 3rd time today"). The breathing pause (see §0), runs in 8 s while the orb-dot travels it; top loop = in, bottom loop = out; In/Out pills in sync. Copy: "Take a breath." / "Follow the 8: up to breathe in, down to breathe out." One awareness fact with source + badge. "Let it go" (primary, sends HOME) / "Open anyway" (enabled when the 8 is complete). Night variant P1n (dark, design exists) after 22:00 or in system dark mode. Reduced motion: static 8 + countdown |
+| P2 | Budget used | The pause runs twice as long (16 s), amber chip (never red), fact about time/years, always offers P3 |
 | P3 | What are you looking for? | Bottom sheet, need tiles: Bored, Tired, Avoiding something, Lonely, Stressed, Just habit, Looking for something specific |
 | P4 | Alternative | Matching mini version from O2 (e.g. Tired → "Phone on the charger, 3 min breathing"), "Do it" / "Something else" / "Open anyway" |
 | P5 | Intention | "How long?" 5 / 10 / 15 min tiles, confirm by holding the button; a quiet timer notification; gentle check when time is up |
@@ -105,7 +100,7 @@ Grace window: after "Open anyway" or an intention, no new pause for that app unt
 - RevenueCat, Google Play Billing. Proposed: free = pause, Think first, budget, Today; Premium = lab, weekly report, Time back history, Deep Pause, hard block, feed filter, circle, browser AI. Monthly + yearly + optional lifetime. 7-day trial. Clear subscription disclosure screen.
 
 ## 12. Website (separate folder `/website`)
-Static site (Astro), same Dawn theme and copy, hosted in the EU. Pages: Home (as designed: hero with the animated 8, live years calculator, features, science with sources, privacy promise, FAQ, download), Privacy policy, Terms, Contact/imprint, Delete account, Science/sources. No trackers.
+Static site (Astro), same Aurora look and copy, hosted in the EU. Pages: Home (as designed: hero with the pause, live years calculator, features, science with sources, privacy promise, FAQ, download), Privacy policy, Terms, Contact/imprint, Delete account, Science/sources. No trackers.
 
 ---
 
