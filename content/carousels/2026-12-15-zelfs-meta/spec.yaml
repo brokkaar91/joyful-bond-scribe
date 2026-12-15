@@ -1,0 +1,34 @@
+title: Zelfs Meta zet een limiet
+caption_nl: "Deze week schikte Meta met Texas: tieners daar krijgen straks standaard een limiet van 2 uur per dag op Instagram en Facebook samen, en tussen middernacht en 6 uur gaan de apps op slot (berichten uitgezonderd). Je hoeft niet te wachten tot een wet het voor je regelt. Kies vandaag je eigen grens. Wij bouwen ScreenLimit: Screen Time Guard. Blokkeer apps, Scroll limit & Focus. Minder scherm. Meer leven. Zet je op de wachtlijst: getscreenlimit.com. Bronnen: KPRC Click2Houston (14 dec. 2026), RAND/JAMA Pediatrics (dec. 2026)."
+caption_en: "This week Meta settled with Texas: teens there will get a default limit of 2 hours a day across Instagram and Facebook, and the apps lock from midnight to 6 a.m. (messages excepted). You don't have to wait for a law to set a limit for you. Pick your own today. We're building ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Use your phone. Don't let it use you. Join the waitlist: getscreenlimit.com. Sources: KPRC Click2Houston (Dec 14, 2026), RAND/JAMA Pediatrics (Dec 2026)."
+slides:
+  - type: hook
+    title: "Zelfs Meta zet nu een *limiet* op scrollen."
+    sub: "In Texas. Voor tieners. Standaard."
+    phone: "Adem even in..."
+  - type: stat
+    eyebrow: Texas, deze week
+    number: "2"
+    unit: uur per dag
+    body: "Zo lang mogen tieners in Texas straks standaard op Instagram en Facebook samen. Van middernacht tot 6 uur: *dicht.*"
+    source: "Bron: KPRC Click2Houston, 14 dec. 2026 · schikking Texas en Meta"
+  - type: stat
+    eyebrow: Onderzoek in de VS
+    number: "40%"
+    unit: van de jongeren
+    body: "van 12 tot 21 jaar valt onder ‘media misuse’: veel schermtijd plús problemen in hun gedrag of in wat ze zien."
+    source: "Bron: RAND, JAMA Pediatrics, dec. 2026 · 1.000 jongeren"
+  - type: statement
+    title: "Je hoeft niet te wachten tot *een wet* het regelt."
+    body: Een grens die je zelf kiest, hou je ook makkelijker vol.
+  - type: list
+    title: Kies vandaag je eigen grens
+    items:
+      - Kies de app die je het meest opslokt.
+      - "Geef hem een tijd per dag, zeg 30 minuten."
+      - "Na middernacht: telefoon weg. Net als in Texas."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Blokkeer apps, Scroll limit & Focus"
+    slogan: Minder scherm. Meer leven.
+    button: "Zet je op de wachtlijst: getscreenlimit.com"
