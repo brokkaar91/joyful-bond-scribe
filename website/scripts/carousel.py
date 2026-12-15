@@ -82,8 +82,9 @@ def runs(text: str) -> list[tuple[str, bool]]:
     out = []
     for i, part in enumerate(re.split(r"\*", clean(text))):
         for word in part.split():
-            if out and not any(ch.isalnum() for ch in word):
+            if out and all(ch in ".,;:!?…)”’»" for ch in word):
                 # Punctuation right after a highlighted word ("*ademen*.") sticks to that word.
+                # A standalone "&" or "–" keeps its spaces ("Scroll limit & Focus").
                 out[-1] = (out[-1][0] + word, out[-1][1])
                 continue
             out.append((word, i % 2 == 1))
