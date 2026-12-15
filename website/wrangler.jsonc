@@ -3,6 +3,9 @@
   // Must match the Worker that holds getscreenlimit.com (Workers Builds on main).
   "name": "joyful-bond-scribe",
   "compatibility_date": "2026-09-25",
+  // Keep the variables set in the Cloudflare dashboard (BREVO_LIST_ID, template ids)
+  // when Workers Builds deploys; otherwise every push would wipe them.
+  "keep_vars": true,
   // Only /api/* and the app's invite links (/i/*) run code; everything else is the static Astro build.
   "main": "worker/index.js",
   "assets": {
