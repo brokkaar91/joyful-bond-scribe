@@ -120,7 +120,7 @@ Dat was een kleine groep, maar het staat niet op zichzelf. In een [studie uit 20
 
 Eerlijk is eerlijk: mensen schatten niet altijd te laag. Een [meta-analyse in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) bundelde 47 studies met 106 vergelijkingen tussen wat mensen zeiden en wat hun apparaat registreerde. Zelfrapportage kwam maar matig overeen met de metingen, in ongeveer 5% van de studies klopten de schattingen, en mensen zaten er even vaak boven als onder. De veilige conclusie: wat je gevoel ook zegt, zoek het op.
 
-Zo doe je dat op Android:
+Zo doe je dat op Android (de stappen voor Samsung en Xiaomi staan in [schermtijd bekijken op Android](/nl/blog/check-screen-time-android)):
 
 1. Open **Instellingen** en dan **Digitaal welzijn en ouderlijk toezicht**.
 2. Bekijk je schermtijd per dag, hoe vaak je ontgrendelt en de tijd per app.

@@ -114,7 +114,7 @@ That was a small group, but it is not the only study. In a [2015 study at the Un
 
 To be fair, people do not always guess low. A [meta-analysis in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) combined 47 studies with 106 comparisons between what people reported and what their devices logged. Self-reports matched the logs only moderately, estimates were accurate in about 5% of the studies, and people erred in both directions about equally. The safe conclusion: whatever your gut says, look it up.
 
-How to check on Android:
+How to check on Android (with the steps for Samsung and Xiaomi in [how to check screen time on Android](/blog/check-screen-time-android)):
 
 1. Open **Settings**, then **Digital Wellbeing & parental controls**.
 2. Look at the daily screen time, the number of unlocks and the time per app.

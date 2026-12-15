@@ -118,6 +118,6 @@ If scrolling is one way you cope with feeling low or anxious, the steps above ca
 
 ## How to know it's working
 
-Look at your screen time for one normal week before you change anything (Android: Settings, then Digital Wellbeing). Then make the changes and compare a week later. Look at three numbers: total time, how often you unlock your phone, and time in your two or three target apps. A lower number of openings is often the first sign the habit is loosening, even before total time drops.
+[Look at your screen time](/blog/check-screen-time-android) for one normal week before you change anything (Android: Settings, then Digital Wellbeing). Then make the changes and compare a week later. Look at three numbers: total time, how often you unlock your phone, and time in your two or three target apps. A lower number of openings is often the first sign the habit is loosening, even before total time drops.
 
 Expect setbacks. A busy week or a big news story will pull you back in. That is normal. The setup you built, pauses, silence and a clear exit, makes the next good week easier, which is the point. Want to see why we trust only measured numbers? Our [science page](/science) lists every source behind the facts in ScreenLimit.

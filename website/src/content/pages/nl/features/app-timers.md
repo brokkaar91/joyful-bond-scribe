@@ -18,6 +18,7 @@ related:
   - /features/strict-mode
   - /screen-time-calculator
   - /app-blocker-android
+  - /blog/check-screen-time-android
 ---
 
 ## Zo stel je een App limit in

@@ -122,6 +122,6 @@ Is scrollen voor jou een manier om met somberheid of spanning om te gaan, dan he
 
 ## Zo weet je of het werkt
 
-Kijk eerst een normale week naar je schermtijd voordat je iets verandert (Android: Instellingen, dan Digitaal welzijn). Pas daarna de stappen toe en vergelijk na een week. Let op drie getallen: je totale tijd, hoe vaak je je telefoon ontgrendelt, en de tijd in je twee of drie probleem-apps. Minder vaak openen is vaak het eerste teken dat de gewoonte losser wordt, nog voordat je totale tijd daalt.
+Kijk eerst een normale week naar [je schermtijd](/nl/blog/check-screen-time-android) voordat je iets verandert (Android: Instellingen, dan Digitaal welzijn). Pas daarna de stappen toe en vergelijk na een week. Let op drie getallen: je totale tijd, hoe vaak je je telefoon ontgrendelt, en de tijd in je twee of drie probleem-apps. Minder vaak openen is vaak het eerste teken dat de gewoonte losser wordt, nog voordat je totale tijd daalt.
 
 Reken op terugvallers. Een drukke week of groot nieuws trekt je er weer in. Dat is normaal. De inrichting die je nu bouwt, pauzes, stilte en een duidelijk stoppunt, maakt de volgende goede week makkelijker, en daar gaat het om. Benieuwd waarom we alleen gemeten cijfers vertrouwen? Op onze [wetenschapspagina](/nl/science) staat elke bron achter de feiten in ScreenLimit.

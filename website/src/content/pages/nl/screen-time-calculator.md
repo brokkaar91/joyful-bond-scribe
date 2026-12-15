@@ -19,6 +19,7 @@ related:
   - /blog/how-to-stop-doomscrolling
   - /app-blocker-android
   - /plan
+  - /blog/check-screen-time-android
 ---
 
 ## Zo werkt de berekening
