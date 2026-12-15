@@ -53,7 +53,8 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] RevenueCat: account, project, Google Play koppelen via service account
 - [ ] RevenueCat: entitlement `premium`, offerings `default` en `student`
 - [ ] Publieke sleutel (`goog_…`) in EAS zetten en een nieuwe build maken
-- [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat) en `REFERRAL_SECRET`
+- [x] Cloudflare: `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
+- [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat)
 - [ ] Jezelf als licentietester toevoegen en een aankoop testen zonder echt geld
 
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
