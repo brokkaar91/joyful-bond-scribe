@@ -33,6 +33,15 @@ Spec (YAML):
         sub: "Blokkeer apps, Scroll limit & Focus"
         slogan: Minder scherm. Meer leven.
         button: "Zet je op de wachtlijst: getscreenlimit.com"
+      - type: fact                        # one fact from src/data/facts.json, with its badge
+        eyebrow: Feit van de dag
+        text: "Twee weken zonder mobiel internet verbeterde de aandacht *evenveel als 10 jaar jonger zijn.*"
+        badge: Sterk · gerandomiseerd onderzoek
+        source: PNAS Nexus, 2025
+
+A statement can have a source line too. Add "format: story" at the top of a spec for an
+Instagram Story (1080x1920): the logo and the card then stay out of the top and bottom 250 px
+that Instagram covers with its own buttons.
 
 The cta always says what the app is, the same way the Play Store does (docs/brand/BRAND.md,
 "Name and line"): "ScreenLimit: Screen Time Guard", then "Block apps, Scroll limit & Focus"
@@ -59,6 +68,11 @@ og = brand.og
 
 W, H = 1080, 1350
 PAD = 96
+# Where the logo sits, where content may start and how much room stays free at the bottom.
+# render() switches these for "format: story".
+HEADER_Y, TOP, BOTTOM = 84, 190, 90
+FEED = (1350, 84, 190, 90)
+STORY = (1920, 270, 400, 300)
 TEXT, SECONDARY, EMERALD, ON_ACCENT = brand.TEXT, brand.SECONDARY, brand.EMERALD, brand.ON_ACCENT
 MUTED = (142, 151, 174)  # #8E97AE
 
@@ -138,15 +152,16 @@ def glass(img, box, radius=48):
 
 def base(index: int, total: int) -> Image.Image:
     img = brand.slide_background(W, H).convert("RGBA")
-    img.alpha_composite(brand.wordmark(56), (PAD, 84))
-    d = ImageDraw.Draw(img)
-    d.text((W - PAD, 112), f"{index}/{total}", font=font("body", 30, 500), fill=MUTED, anchor="rm")
+    img.alpha_composite(brand.wordmark(56), (PAD, HEADER_Y))
+    if total > 1:
+        d = ImageDraw.Draw(img)
+        d.text((W - PAD, HEADER_Y + 28), f"{index}/{total}", font=font("body", 30, 500), fill=MUTED, anchor="rm")
     return img
 
 
 def phone(img, caption: str):
     d = ImageDraw.Draw(img)
-    x0, y0, w = 330, 820, 420
+    x0, y0, w = 330, H - 530, 420
     d.rounded_rectangle((x0, y0, x0 + w, H + 80), radius=64, fill=(20, 26, 42), outline=(42, 50, 71), width=6)
     d.rounded_rectangle((x0 + w / 2 - 60, y0 + 30, x0 + w / 2 + 60, y0 + 44), radius=7, fill=(42, 50, 71))
     card = (x0 + 40, y0 + 120, x0 + w - 40, y0 + 400)
@@ -204,12 +219,35 @@ def card_content(d, img, spec: dict, kind: str, y: int) -> int:
             th = len(bl) * int(fb.size * 1.15)
             draw_lines(d, bl, fb, x + 40, by + (bh - th) / 2, color=ON_ACCENT, align="center", box_width=bw - 80, leading=1.15)
             y = by + bh
+    elif kind == "fact":
+        d.text((x, y), clean(spec.get("eyebrow", "Feit van de dag")).upper(), font=font("body", 34, 700), fill=EMERALD)
+        y += 76
+        f, lines = fit(d, spec["text"], "head", 700, inner, 92, 56, 7)
+        y = draw_lines(d, lines, f, x, y, leading=1.12)
+        if spec.get("badge"):
+            # The same evidence label the app shows under every fact, as a small emerald chip.
+            fbadge = font("body", 30, 600)
+            label = clean(spec["badge"])
+            y += 44
+            box = (x, y, x + d.textlength(label, font=fbadge) + 56, y + 64)
+            if img is not None:
+                chip = Image.new("RGBA", img.size, (0, 0, 0, 0))
+                ImageDraw.Draw(chip).rounded_rectangle(box, radius=32, fill=(52, 211, 153, 34), outline=(52, 211, 153, 150), width=2)
+                img.alpha_composite(chip)
+            d.text((x + 28, y + 32), label, font=fbadge, fill=EMERALD, anchor="lm")
+            y += 64
+        if spec.get("source"):
+            fs, sl = fit(d, spec["source"], "body", 400, inner, 30, 22, 2)
+            y = draw_lines(d, sl, fs, x, y + 30, color=MUTED, leading=1.3)
     else:  # statement
         f, lines = fit(d, spec["title"], "head", 700, inner, 130, 72, 5)
         y = draw_lines(d, lines, f, x, y, leading=1.06)
         if spec.get("body"):
             fb, bl = fit(d, spec["body"], "body", 500, inner, 44, 32, 4)
             y = draw_lines(d, bl, fb, x, y + 40, color=SECONDARY, leading=1.35)
+        if spec.get("source"):
+            fs, sl = fit(d, spec["source"], "body", 400, inner, 26, 20, 2)
+            y = draw_lines(d, sl, fs, x, y + 36, color=MUTED, leading=1.3)
     return y
 
 
@@ -220,7 +258,7 @@ def slide(spec: dict, index: int, total: int) -> Image.Image:
 
     if kind == "hook":
         f, lines = fit(d, spec["title"], "head", 800, W - 2 * PAD, 210, 110, 3)
-        y = draw_lines(d, lines, f, PAD, 230, leading=0.98)
+        y = draw_lines(d, lines, f, PAD, TOP + 40, leading=0.98)
         if spec.get("sub"):
             fs, sl = fit(d, spec["sub"], "head", 600, W - 2 * PAD, 64, 40, 2)
             draw_lines(d, sl, fs, PAD, y + 40, color=EMERALD)
@@ -232,14 +270,16 @@ def slide(spec: dict, index: int, total: int) -> Image.Image:
     pad_v = 70
     scratch = ImageDraw.Draw(Image.new("RGBA", (W, H)))
     height = card_content(scratch, None, spec, kind, 0) + 2 * pad_v
-    top = 190 + max(0, (H - 190 - 90 - height) // 2)
+    top = TOP + max(0, (H - TOP - BOTTOM - height) // 2)
     glass(img, (PAD - 16, top, W - PAD + 16, top + height))
     card_content(d, img, spec, kind, top + pad_v)
     return img.convert("RGB")
 
 
 def render(spec_path: Path, out: Path | None = None) -> list[Path]:
+    global H, HEADER_Y, TOP, BOTTOM
     spec = yaml.safe_load(spec_path.read_text())
+    H, HEADER_Y, TOP, BOTTOM = STORY if spec.get("format") == "story" else FEED
     out = out or spec_path.parent
     out.mkdir(parents=True, exist_ok=True)
     slides = spec["slides"]
@@ -249,8 +289,9 @@ def render(spec_path: Path, out: Path | None = None) -> list[Path]:
         slide(s, i, len(slides)).save(p)
         paths.append(p)
     # One overview image, handy to check the whole carousel at a glance.
-    thumbs = [Image.open(p).resize((270, 338)) for p in paths]
-    sheet = Image.new("RGB", (len(thumbs) * 280 + 10, 358), (7, 10, 18))
+    th = round(270 * H / W)
+    thumbs = [Image.open(p).resize((270, th)) for p in paths]
+    sheet = Image.new("RGB", (len(thumbs) * 280 + 10, th + 20), (7, 10, 18))
     for i, t in enumerate(thumbs):
         sheet.paste(t, (10 + i * 280, 10))
     sheet.save(out / "overview.png")

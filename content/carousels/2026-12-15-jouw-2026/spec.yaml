@@ -1,0 +1,36 @@
+title: Jouw 2026 op je telefoon
+slides:
+  - type: hook
+    title: "Iedereen deelt nu zijn *jaaroverzicht.*"
+    sub: "Dit is het overzicht dat niemand deelt."
+    phone: "Jouw 2026 op je telefoon"
+  - type: stat
+    eyebrow: Jongeren in 2026
+    number: "5,3"
+    unit: uur per dag
+    body: Zoveel zitten jongeren van 15 tot 35 gemiddeld op hun smartphone. Bij 15- tot 21-jarigen is het 5,8 uur.
+    source: "Bron: Het Grote Jongerenonderzoek 2026, Mediahuis en MediaTest"
+  - type: stat
+    eyebrow: Het hele jaar bij elkaar
+    number: "1.935"
+    unit: uur
+    body: Zoveel is 5,3 uur per dag, een jaar lang. Met 16 uur wakker per dag zijn dat 121 dagen. Bijna 4 maanden van je jaar.
+    source: "5,3 × 365 = 1.935 uur · 1.935 ÷ 16 = 121 dagen"
+  - type: statement
+    title: "Een derde is *gewoonte*, geen keuze."
+    body: Ongeveer een derde van ons gebruik van social media komt door gewoonte en te weinig zelfbeheersing. Het ligt niet aan jou. Een feed heeft geen einde, zo is hij gebouwd.
+    source: "Bron: American Economic Review, 2022 · Sterk · gerandomiseerd onderzoek"
+  - type: list
+    title: Zo maak je 2027 anders
+    items:
+      - Laad je telefoon 's nachts buiten je slaapkamer.
+      - Zet je scherm op grijstinten. In kleine studies scheelde dat 20 tot 50 minuten per dag.
+      - Zet een pauze voor de apps waar je in verdwijnt.
+  - type: statement
+    title: "Wat was *jouw* gemiddelde?"
+    body: Kijk bij Instellingen › Digitaal welzijn en zet je getal in de reacties. Stuur dit naar iemand die in 2027 ook minder wil.
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Blokkeer apps, Scroll limit & Focus"
+    slogan: Minder scherm. Meer leven.
+    button: "Zet je op de wachtlijst: link in bio"
