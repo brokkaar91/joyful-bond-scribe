@@ -1,0 +1,36 @@
+title: Your 2026 on your phone
+slides:
+  - type: hook
+    title: "Everyone's sharing their *year in review.*"
+    sub: "Here's the one nobody posts."
+    phone: "Your 2026 on your phone"
+  - type: stat
+    eyebrow: In the Netherlands, 2026
+    number: "5.3"
+    unit: hours a day
+    body: That's how long people aged 15 to 35 spend on their smartphone on average. For 15 to 21-year-olds, it's 5.8 hours.
+    source: "Source: Het Grote Jongerenonderzoek 2026, Mediahuis and MediaTest"
+  - type: stat
+    eyebrow: The whole year
+    number: "1,935"
+    unit: hours
+    body: That's 5.3 hours a day for a full year. With 16 waking hours a day, that's 121 days. Almost 4 months of your year.
+    source: "5.3 × 365 = 1,935 hours · 1,935 ÷ 16 = 121 days"
+  - type: statement
+    title: "About a third is *habit*, not choice."
+    body: Roughly a third of social media use comes from habit and self-control problems. It's not a character flaw. A feed has no bottom, and it was built that way.
+    source: "Source: American Economic Review, 2022 · Strong · randomized trial"
+  - type: list
+    title: Make 2027 different
+    items:
+      - Charge your phone outside your bedroom.
+      - Switch your screen to grayscale. In small studies, it cut 20 to 50 minutes a day.
+      - Put a pause in front of the apps you lose yourself in.
+  - type: statement
+    title: "What was *your* average?"
+    body: Check Settings › Digital Wellbeing and drop your number in the comments. Send this to someone who wants less screen time in 2027.
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Use your phone. Don't let it use you.
+    button: "Join the waitlist: link in bio"
