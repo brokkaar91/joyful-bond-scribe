@@ -81,6 +81,42 @@ can't drift:
    writes `01.png` … and `overview.png` next to the spec (1080×1350, for TikTok and Instagram).
 3. Look at `overview.png` and every slide before delivering: no text cut off, nothing overlapping.
 
+A Story (1080×1920) is a spec with `format: story` and one slide of type `fact`; render it
+with `--out <its own folder>` so it never overwrites the carousel's `01.png`.
+
+## Social media (Geoff, 2026-12-15)
+
+**Language: English, always.** Everything made or posted for social media is in American English
+("canceled", "gray", "program"): slides, Stories, captions, hashtags, alt text, video scripts,
+on-screen text and Reddit drafts. Write it as a native English writer would; never translate a
+Dutch text. Dutch numbers (for example Het Grote Jongerenonderzoek) may appear as "In the
+Netherlands, …" with their source. Messages to Geoff about the work stay in Dutch.
+
+**Fixed English copy** (word for word):
+- Last slide (`cta`): title `*ScreenLimit:* Screen Time Guard`, sub `Block apps, Scroll limit & Focus`,
+  slogan `Use your phone. Don't let it use you.`, button `Join the waitlist: link in bio`.
+- Caption line before the hashtags: `ScreenLimit: a short pause for your apps. Coming soon to Android,
+  join the waitlist via the link in bio.` After the launch: point to the Play Store.
+- Story eyebrow: `Fact of the day`. Evidence badges as in the app: `Strong · randomized trial`,
+  `Study · association`, `Early · small study`.
+- Hashtags: 5–8, always `#screentime`, plus fitting ones (#doomscrolling #digitalwellbeing
+  #digitalminimalism #focus #productivity #studytips #sleep). At most 2 emoji.
+- Before the launch is confirmed: "coming soon to Android", never a date and never a download link.
+
+**Accounts and posting:**
+- Instagram: @screenlimit_appblocker (business, category Software), profile photo
+  `website/public/brand/screenlimit-avatar.png`, bio link `https://getscreenlimit.com/?src=instagram`.
+- Buffer organization `6a68b6300f5db4b0fb415c19`; Instagram channel `6b217ea4b77058c040d4ff86`.
+  Never post to `geoffrbrokk` (`6a68b8074b2d03035f56f01b`), Geoff's old personal account.
+- Images reach Buffer by URL: copy the PNGs to `website/public/social/<date>-<slug>/`, push, wait for
+  Cloudflare, then `upload_asset` with `https://getscreenlimit.com/social/<date>-<slug>/<file>`
+  (the workspace cannot reach Buffer's upload host directly).
+- Times (Europe/Amsterdam): Story 12:30, carousel 19:00. The free plan allows 10 scheduled posts per
+  channel, so schedule a day at a time. The scheduled task "ScreenLimit dagelijks Instagram
+  (carrousel + Story)" does this every morning.
+- Every post goes live without review: check every slide image, every number against its source and
+  every word against the brand rules before scheduling. Better to skip a day than to post something wrong.
+
 ## Regenerating the brand files
 
 `cd website && python3 scripts/brand-assets.py` (needs `pip install --break-system-packages

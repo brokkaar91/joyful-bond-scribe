@@ -5,6 +5,12 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-15 — Social media in English, posted automatically
+Geoff: all social media uploads and everything made for them are in English. Instagram
+(@screenlimit_appblocker) is connected to Buffer; a scheduled task makes a carousel (19:00) and a
+Story (12:30) every day and schedules them without review. Rules, fixed English copy and channel
+ids: `docs/brand/BRAND.md` ("Social media"). The first post (Dutch, Dec 15) was a test.
+
 ## 2026-12-14 — "ScreenLimit: Screen Time Guard"
 Geoff: "a short pause before you open an app" doesn't say what the app is; do it like Opal
 ("Opal: Screen Time Control", "Focus, App Blocker & Timer"). Name everywhere: **ScreenLimit:

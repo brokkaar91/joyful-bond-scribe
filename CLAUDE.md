@@ -85,6 +85,14 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 - Daily limit warning at 80 %, the pause gets longer (16 s) when the limit is used up.
 
 ## How to work with Geoff
+- **Social media is English (Geoff, 2026-12-15).** Everything made or posted for social media is in
+  American English: slides, Stories, captions, hashtags, alt text, video scripts, on-screen text,
+  Reddit drafts. Written as a native English writer would, never translated from Dutch. The English
+  CTA slide, name, line and slogan are fixed in `docs/brand/BRAND.md` ("Social media"). Messages to
+  Geoff stay Dutch. Watch this yourself, unasked, in every session and every scheduled task.
+- **Instagram posts itself (Geoff, 2026-12-15).** @screenlimit_appblocker is connected to Buffer and
+  posts go live without Geoff reviewing them, so your own check is the last one. How it works (channel
+  ids, images via `website/public/social/`, times) is in `docs/brand/BRAND.md` ("Social media").
 - **One change, everywhere (Geoff, 2026-12-12).** Any change to copy, a feature, a price, a limit, a
   name or the slogan is made in every place it shows up, in the same piece of work, without being asked:
   the app (`src/i18n` English, `nl.json`, `de.json`, `fr.json`, and facts in `src/data/facts.json`), the website (`website/src/i18n`: English, Dutch,
