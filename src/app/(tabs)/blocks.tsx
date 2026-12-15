@@ -31,6 +31,7 @@ import {
 } from '@/lib/deepPause';
 import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, weekdayLetter } from '@/lib/format';
+import { appLimitSummary } from '@/lib/appLimitSummary';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { activeSchedules, canAddSchedule } from '@/lib/premium';
@@ -335,6 +336,20 @@ export default function Blocks() {
             >
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
               <Text style={[t.button, { color: c.textPrimary }]}>{tr('Choose apps')}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${tr('App limit')}, ${appLimitSummary(settings.appTimers)}`}
+              onPress={() => router.push('/settings/budget')}
+            >
+              <GlassCard style={styles.row}>
+                <Icon name="bars" size={22} color={c.accent} strokeWidth={2.1} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={[t.heading, { color: c.textPrimary }]}>{tr('App limit')}</Text>
+                  <Text style={[t.caption, { color: c.textSecondary }]}>{appLimitSummary(settings.appTimers)}</Text>
+                </View>
+                <Icon name="chev" size={18} color={c.textSecondary} />
+              </GlassCard>
             </Pressable>
             {FEATURES.feed ? (
               <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>

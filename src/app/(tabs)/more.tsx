@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from '@/config/contact';
 import { DETOX_TOGETHER_ENABLED, FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { FIRMNESS_META } from '@/lib/firmness';
-import { formatMinutes } from '@/lib/format';
+import { appLimitSummary } from '@/lib/appLimitSummary';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
@@ -92,7 +92,7 @@ export default function More() {
         { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
         {
           icon: 'bars' as IconName, title: tr('App limit'),
-          value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatMinutes(settings.budgetMin) }),
+          value: appLimitSummary(settings.appTimers),
           href: '/settings/budget',
         },
         ...(FEATURES.doomscroll

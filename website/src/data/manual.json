@@ -592,10 +592,10 @@
      "steps": [
       {
        "title": {
-        "en": "Open Settings → App limit",
-        "nl": "Open Instellingen → App limit",
-        "de": "Öffne Einstellungen → App limit",
-        "fr": "Ouvre Réglages → App limit"
+        "en": "Open Blocks → Apps → App limit (or Settings → App limit)",
+        "nl": "Open Blocks → Apps → App limit (of Instellingen → App limit)",
+        "de": "Öffne Blocks → Apps → App limit (oder Einstellungen → App limit)",
+        "fr": "Ouvre Blocks → Apps → App limit (ou Réglages → App limit)"
        },
        "text": {
         "en": "You see each of your apps with its timer and your usual time.",
@@ -2925,10 +2925,10 @@
         "fr": "Le temps d’une app est écoulé"
        },
        "text": {
-        "en": "Then the pause is longer, not a block. Change it in Settings → App limit.",
-        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Instellingen → App limit.",
-        "de": "Dann ist die Pause länger, aber es ist keine Sperre. Ändern kannst du das unter Einstellungen → App limit.",
-        "fr": "Alors la pause est plus longue, ce n’est pas un blocage. Modifie ça dans Réglages → App limit."
+        "en": "Then the pause is longer, not a block. Change it under Blocks → Apps → App limit.",
+        "nl": "Dan is de pauze langer, geen blokkade. Pas het aan bij Blocks → Apps → App limit.",
+        "de": "Dann ist die Pause länger, aber es ist keine Sperre. Ändern kannst du das unter Blocks → Apps → App limit.",
+        "fr": "Alors la pause est plus longue, ce n’est pas un blocage. Modifie ça dans Blocks → Apps → App limit."
        }
       }
      ],

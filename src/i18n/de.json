@@ -1657,5 +1657,7 @@
  "Use the e-mail address from your school. Gmail, Hotmail, Outlook and other personal addresses don’t work.": "Nimm die Mailadresse deiner Uni oder Schule. Gmail, Hotmail, Outlook und andere private Adressen funktionieren nicht.",
  "The student check isn’t available yet. Try again later, or pick another plan.": "Der Studierenden-Check ist noch nicht verfügbar. Versuch es später noch mal oder wähl einen anderen Tarif.",
  "We sent a code to {email}. School mail can take a while; the code keeps working, also if you close the app.": "Wir haben einen Code an {email} geschickt. Mails an Unis und Schulen brauchen manchmal etwas länger; der Code bleibt gültig, auch wenn du die App schließt.",
- "This school address already unlocked the student price. Bought it on another phone? Tap “Restore purchases”. Something not right? Mail hello@getscreenlimit.com.": "Mit dieser Schuladresse wurde der Studi-Preis schon freigeschaltet. Auf einem anderen Handy gekauft? Tipp auf „Käufe wiederherstellen“. Stimmt was nicht? Schreib an hello@getscreenlimit.com."
+ "This school address already unlocked the student price. Bought it on another phone? Tap “Restore purchases”. Something not right? Mail hello@getscreenlimit.com.": "Mit dieser Schuladresse wurde der Studi-Preis schon freigeschaltet. Auf einem anderen Handy gekauft? Tipp auf „Käufe wiederherstellen“. Stimmt was nicht? Schreib an hello@getscreenlimit.com.",
+ "{n} app · {limit} a day": "{n} App · {limit} pro Tag",
+ "{n} apps · {limit} a day": "{n} Apps · {limit} pro Tag"
 }
