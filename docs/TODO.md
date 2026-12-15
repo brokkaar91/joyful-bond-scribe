@@ -7,13 +7,14 @@ Laatst bijgewerkt: 13 december 2026.
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
 - [ ] In Play Console het contact-e-mailadres vervangen door `hello@getscreenlimit.com`
 - [ ] Wachtlijst op de website koppelen aan Brevo (stappen in `website/README.md`, "De wachtlijst koppelen aan Brevo"):
-  - [ ] Brevo: lijst `Waitlist` aanmaken, lijst-id noteren
-  - [ ] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`
-  - [ ] Brevo: twee Double opt-in-templates (EN en NL), afzender `hello@getscreenlimit.com`, template-id's noteren
+  - [x] Brevo: lijst `Waitlist` (id 3), door Claude gemaakt
+  - [x] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`, en voor uitnodigingen `REFERRED_BY`, `REF_LINK`, `REFERRALS`, `REF_CREDITED`
+  - [x] Brevo: Double opt-in-mails in EN, NL, DE en FR (id 1–4), afzender `hello@getscreenlimit.com`
   - [x] Brevo: API key maken (begint met `xkeysib-`)
   - [x] Cloudflare: `BREVO_API_KEY` (Secret)
-  - [ ] Cloudflare: `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL` (voor de wachtlijst)
-  - [ ] Optioneel: Duitse en Franse templates (`BREVO_TEMPLATE_DE`, `BREVO_TEMPLATE_FR`); tot dan krijgen zij de Engelse mail
+  - [x] `BREVO_LIST_ID` en `BREVO_TEMPLATE_*` staan in `website/wrangler.jsonc`
+  - [ ] Cloudflare: de oude kopie van `BREVO_API_KEY` bij Settings → Build → Variables verwijderen (daar staat hij als leesbare tekst; de website gebruikt de geheime versie)
+  - [x] Duitse en Franse bevestigingsmails
   - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
   - [x] Cloudflare: `STUDENT_SECRET` en `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
   - [ ] Studentencheck in de app testen met een school-mailadres

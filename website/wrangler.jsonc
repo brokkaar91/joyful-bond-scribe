@@ -23,6 +23,15 @@
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   // Student check: one school address unlocks the student price once (server/student.js).
   // The Worker makes its table on first use. Database screenlimit-students, EU.
+  // Brevo (not secret; the key itself is the secret BREVO_API_KEY). The waitlist list and
+  // the four double opt-in mails, made 2026-12-15 (README, "Wachtlijst").
+  "vars": {
+    "BREVO_LIST_ID": "3",
+    "BREVO_TEMPLATE_EN": "1",
+    "BREVO_TEMPLATE_NL": "2",
+    "BREVO_TEMPLATE_DE": "3",
+    "BREVO_TEMPLATE_FR": "4"
+  },
   "d1_databases": [
     { "binding": "STUDENT_DB", "database_name": "screenlimit-students", "database_id": "94532a4f-e885-4975-9337-24a0d205bef4" }
   ]
