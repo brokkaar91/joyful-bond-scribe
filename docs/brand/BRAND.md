@@ -99,8 +99,14 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
   join the waitlist via the link in bio.` After the launch: point to the Play Store.
 - Story eyebrow: `Fact of the day`. Evidence badges as in the app: `Strong · randomized trial`,
   `Study · association`, `Early · small study`.
-- Hashtags: 5–8, always `#screentime`, plus fitting ones (#doomscrolling #digitalwellbeing
-  #digitalminimalism #focus #productivity #studytips #sleep). At most 2 emoji.
+- Hashtags: exactly 5 (Instagram's hard limit since December 2025; more are cut or hurt reach), in
+  the caption: 1 broad (`#screentime`), 2 niche (#doomscrolling #digitalwellbeing #digitalminimalism
+  #phonehabits #nosurf), 1 for the topic of the post (#sleep #studytips #focus #productivity …) and
+  1 for the moment when there is one (#newyearsresolution, #examseason). At most 2 emoji.
+- Engagement (Claude is the social media manager, Geoff 2026-12-15): the first line of the caption
+  is the hook and holds the words people search for (Instagram search reads captions); always a
+  question people can answer in one word or number; always a reason to save or send; alt text on
+  every slide; post at the fixed times. Look at what did well last week (Buffer metrics) and do more of it.
 - Before the launch is confirmed: "coming soon to Android", never a date and never a download link.
 
 **Accounts and posting:**
