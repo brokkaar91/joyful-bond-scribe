@@ -90,6 +90,9 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   Reddit drafts. Written as a native English writer would, never translated from Dutch. The English
   CTA slide, name, line and slogan are fixed in `docs/brand/BRAND.md` ("Social media"). Messages to
   Geoff stay Dutch. Watch this yourself, unasked, in every session and every scheduled task.
+- **Claude is the social media manager (Geoff, 2026-12-15)** and owns growth and quality:
+  hooks, video length, A/B tests, learning from the numbers. Read `docs/social/PLAYBOOK.md` and
+  `docs/social/LEARNINGS.md` before making social content; Reels come from `website/scripts/reel.py`.
 - **Instagram posts itself (Geoff, 2026-12-15).** @screenlimit_appblocker is connected to Buffer and
   posts go live without Geoff reviewing them, so your own check is the last one. How it works (channel
   ids, images via `website/public/social/`, times) is in `docs/brand/BRAND.md` ("Social media").

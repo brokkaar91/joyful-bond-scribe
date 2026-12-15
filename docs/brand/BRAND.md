@@ -103,6 +103,7 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
   the caption: 1 broad (`#screentime`), 2 niche (#doomscrolling #digitalwellbeing #digitalminimalism
   #phonehabits #nosurf), 1 for the topic of the post (#sleep #studytips #focus #productivity …) and
   1 for the moment when there is one (#newyearsresolution, #examseason). At most 2 emoji.
+- Growth system (formats, hooks, video length, A/B tests, tags): `docs/social/PLAYBOOK.md`.
 - Engagement (Claude is the social media manager, Geoff 2026-12-15): the first line of the caption
   is the hook and holds the words people search for (Instagram search reads captions); always a
   question people can answer in one word or number; always a reason to save or send; alt text on

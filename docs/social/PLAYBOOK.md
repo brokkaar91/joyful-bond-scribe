@@ -1,0 +1,101 @@
+# ScreenLimit social playbook (Claude is the social media manager)
+
+Geoff, 2026-12-15: "Ik wil dat je voortaan mijn social media manager wordt die groei en kwaliteit
+waarborgt voor alles." Claude owns growth and quality of the ScreenLimit social accounts: what to
+post, hooks, video length, A/B tests, and learning from the numbers. Brand and copy rules stay in
+`docs/brand/BRAND.md` ("Social media"); this file is about what makes content spread.
+What we learned so far is in `docs/social/LEARNINGS.md`. Read both before making content.
+
+## What we optimize for
+
+1. **Waitlist signups from social** (`?src=instagram`, `?src=instagram-story`, `?src=tiktok`).
+2. Per post, in this order (Instagram's own top signals, Adam Mosseri 2025–2026):
+   - **Sends per reach** = shares ÷ reach. Strongest signal for reaching non-followers.
+   - **Watch time / completion** (Reels). Average watch time vs the Reel's length.
+   - **Saves per reach** = saves ÷ reach. Lasting value; weighs more than likes.
+   - Likes per reach, comments, follows from the post.
+   Never optimize for raw likes or views alone.
+
+Buffer gives these per post (`list_posts`/`get_post` with `includeMetrics`) and per tag
+(`get_aggregated_post_metrics` with `tags`). Metrics refresh once a day, so judge a post after
+~48–72 hours, not the same day.
+
+## Formats and rhythm (Europe/Amsterdam)
+
+| What | When | Why |
+|---|---|---|
+| Story (fact of the day, link sticker) | daily 12:30 | keeps followers warm, drives clicks |
+| Carousel 6–8 slides | daily 19:00 | saves and sends; followers |
+| Reel 15–30 s (`scripts/reel.py`) | Mon, Wed, Fri 17:00 | reach to non-followers |
+
+Quality beats frequency: skip a day rather than post something weak or wrong.
+
+## Video rules
+
+- **Length: 15–30 s** for text Reels made from slides. Longer only when every second adds
+  something (a real tip, a story). 3 s is Instagram's minimum.
+- **First frame = the hook.** No logo intro, no fade-in. The first 1–2 seconds decide.
+- **On-screen text carries everything**: most people watch muted.
+- **Loopable ending**: the last slide (CTA) flows back into the hook, which earns replays.
+- No other platform's watermark (Instagram reduces reach for those).
+- `reel.py` makes a silent video. Trending audio can only be added in the app, by Geoff.
+
+## Hooks (tag each post with its hook type in Buffer)
+
+| Tag | Formula | Example |
+|---|---|---|
+| `hook-number` | a surprising number about *you* | "You'll spend 22 years on your phone." |
+| `hook-question` | a question they can't skip | "What was your screen time today? Be honest." |
+| `hook-contrarian` | flip a belief | "Deleting the app doesn't work. Here's what does." |
+| `hook-relatable` | name a moment everyone knows | "Opened Instagram to check one thing. 40 minutes ago." |
+| `hook-howto` | a fast, concrete win | "The 10-second Android setting that cut my scrolling." |
+
+Rules: under ~10 words on the slide; the promise is paid off on slide 2 (no bait); never shame
+("you're addicted"); no medical claims.
+
+## Making content spread
+
+- **Send trigger** in every post: something people send to a friend ("Send this to the friend
+  who…", a relatable moment, a number to compare).
+- **Save trigger**: a list, a how-to, a checklist they'll want later.
+- **Comment trigger**: a question answered with one number or word.
+- Relatable > informative. Specific > general. One idea per slide.
+- Current moments (New Year, exams, school phone bans, news) get the moment tag.
+
+## Tags in Buffer (organization "My Organization")
+
+Hook: `hook-number` 6b219e0b4a64895771ecc199 · `hook-question` 6b219e0b5356aafa37200007 ·
+`hook-contrarian` 6b219e0b9f30ec2de90a1663 · `hook-relatable` 6b219e0b5356aafa37200009 ·
+`hook-howto` 6b219e0c4a64895771ecc3d5.
+Format: `fmt-carousel` 6b219e0c9f30ec2de90a1664 · `fmt-reel` 6b219e0c653045a6cdc41c9c ·
+`fmt-story` 6b219e0d9f30ec2de90a1665.
+Every post gets exactly one hook tag and one format tag (`tagIds` in `create_post`).
+
+## A/B testing (honest version)
+
+- **Hook test**: the Reel on Mon/Wed/Fri uses the *same content* as that day's carousel but a
+  **different hook type** (`reel.py --hook "…" --hook-sub "…"`). Over weeks, compare hook tags
+  with `get_aggregated_post_metrics` (sends/reach, saves/reach, watch time).
+- **Format test**: carousel vs Reel on the same topic (format tags).
+- **Rotate hook types** so each type gets at least 5 posts before any conclusion.
+- **Small numbers lie.** With a new account (tens to hundreds of views) differences are noise.
+  Decide only when a variant has ≥5 posts and the gap is big (about 1.5× or more). Write down
+  "too early" rather than a false winner.
+- **Trial Reels** (Instagram shows a Reel to non-followers first) are the real A/B tool, but
+  need 1,000 followers and the Instagram app; Buffer can't post them. At 1,000 followers Geoff
+  can use them; Claude prepares the variants.
+
+## Decision rules (weekly, Monday)
+
+- **Winner** (top post by sends + saves per reach, clearly above the rest): make a sequel or a
+  new angle on it within 7 days; reuse its hook formula.
+- **Loser**: a hook type or topic that is clearly last after ≥5 posts gets used less, not never.
+- Log every conclusion in `LEARNINGS.md` with the numbers it rests on.
+
+## What Claude cannot do (Geoff does these)
+
+- Reply to comments and DMs (no Buffer tool; the Claude browser triggered Instagram's security
+  check). Replying in the first hour helps reach.
+- Add trending audio, post Trial Reels, film himself (face-to-camera content usually grows
+  fastest; Claude writes the scripts).
+- Connect TikTok in Buffer.
