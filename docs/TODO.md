@@ -10,12 +10,14 @@ Laatst bijgewerkt: 13 december 2026.
   - [ ] Brevo: lijst `Waitlist` aanmaken, lijst-id noteren
   - [ ] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`
   - [ ] Brevo: twee Double opt-in-templates (EN en NL), afzender `hello@getscreenlimit.com`, template-id's noteren
-  - [ ] Brevo: API key maken (begint met `xkeysib-`)
-  - [ ] Cloudflare: `BREVO_API_KEY` (Secret), `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL`
+  - [x] Brevo: API key maken (begint met `xkeysib-`)
+  - [x] Cloudflare: `BREVO_API_KEY` (Secret)
+  - [ ] Cloudflare: `BREVO_LIST_ID`, `BREVO_TEMPLATE_EN`, `BREVO_TEMPLATE_NL` (voor de wachtlijst)
   - [ ] Optioneel: Duitse en Franse templates (`BREVO_TEMPLATE_DE`, `BREVO_TEMPLATE_FR`); tot dan krijgen zij de Engelse mail
   - [ ] Testen met je eigen adres: bevestigingsmail komt binnen, adres staat in de lijst
-  - [ ] Cloudflare: `STUDENT_SECRET` (Secret, lange willekeurige tekst) voor de studentencheck; daarna in de app testen met een school-mailadres
-  - [ ] Cloudflare: D1-database `screenlimit-students` (EU) aanmaken en het Database ID aan Claude geven, zodat één schooladres maar één keer werkt
+  - [x] Cloudflare: `STUDENT_SECRET` en `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
+  - [ ] Studentencheck in de app testen met een school-mailadres
+  - [x] Cloudflare: D1-database `screenlimit-students` (EU), gekoppeld als `STUDENT_DB`
 - [ ] Bedrijfsgegevens doorgeven aan Claude, zodat de lege plekken op de website (contact- en privacypagina) gevuld worden: bedrijfsnaam, adres, KVK-nummer, btw-nummer. Google kan een privacybeleid met lege plekken afkeuren.
 
 ## 1b. Duits en Frans afmaken
@@ -61,7 +63,7 @@ Laatst bijgewerkt: 13 december 2026.
 ## 5. Beslissingen die nog open staan
 - [ ] Play Console: landen kiezen (advies: EU, CH, VK, IE, VS, CA, AU) en ronde dollarprijzen zetten (`docs/PREMIUM-SETUP.md`)
 - [ ] Versie 1 kleiner maken? Claude maakt een voorstel welke functies aan blijven en welke voorlopig uit gaan (uitzetten kan met één schakelaar, de code blijft)
-- [ ] Studentencheck: D1-database `screenlimit-students` (EU) aanmaken en het Database ID aan Claude geven (staat ook bij 1. Mail en website)
+- [x] Studentencheck: D1-database `screenlimit-students` (EU) gekoppeld
 - [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 
