@@ -1,0 +1,72 @@
+title: An hour of your weekend back
+hook_type: hook-howto
+reel_hook_type: hook-question
+reel_hook: "What would you do with *one free hour?*"
+reel_hook_sub: "Researchers found out."
+slides:
+  - type: hook
+    title: "How to get *an hour* of your weekend back."
+    sub: "Researchers tested it."
+    phone: "Your weekend, back"
+  - type: stat
+    eyebrow: Switch off one app for 4 weeks
+    number: "60"
+    unit: minutes a day
+    body: That's how much time people got back when they switched off Facebook for four weeks. They spent more of it offline, with friends and family, and felt a bit happier.
+    source: "Source: American Economic Review, 2020 · Strong · randomized trial"
+  - type: stat
+    eyebrow: No mobile internet for 2 weeks
+    number: "91%"
+    unit: improved
+    body: Of 467 people who blocked mobile internet on their phone for two weeks, 91% improved in mental health, well-being or attention.
+    source: "Source: PNAS Nexus, 2025 · Strong · randomized trial"
+  - type: statement
+    title: "The time went to *people, moving and being outside.*"
+    body: Without the scroll, people spent more time with others face to face, exercising and in nature. That explained part of why they felt better.
+    source: "Source: PNAS Nexus, 2025 · Strong · randomized trial"
+  - type: list
+    title: A phone-light weekend
+    items:
+      - Take one walk without your phone.
+      - Eat one meal with every phone in another room.
+      - Meet a friend instead of texting one.
+      - Go outside before you open a feed.
+  - type: statement
+    title: "Who would you spend *that hour* with?"
+    body: "Send this to them. And tell us in the comments: what would you do with one free hour this weekend? One word."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Use your phone. Don't let it use you.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "How to get an hour of your weekend back. Researchers tested it."
+  - "60 minutes a day: that's how much time people got back when they switched off Facebook for four weeks. They spent more of it offline and felt a bit happier. Source: American Economic Review, 2020, randomized trial."
+  - "91% of 467 people who blocked mobile internet on their phone for two weeks improved in mental health, well-being or attention. Source: PNAS Nexus, 2025, randomized trial."
+  - "The time went to people, moving and being outside: more time face to face, exercising and in nature. Source: PNAS Nexus, 2025."
+  - "A phone-light weekend: take one walk without your phone, eat one meal with every phone in another room, meet a friend instead of texting one, go outside before you open a feed."
+  - "Who would you spend that hour with? Send this to them, and tell us in one word what you'd do with one free hour this weekend."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Use your phone. Don't let it use you. Join the waitlist: link in bio."
+caption: |
+  How to get an hour of your weekend back from your phone
+
+  When people switched off Facebook for four weeks, they got about 60 minutes a day back. They spent more of it offline, with friends and family, and felt a bit happier (American Economic Review, 2020, randomized trial).
+
+  In a 2025 study, 91% of 467 people improved in mental health, well-being or attention after blocking mobile internet on their phone for two weeks. The time went to people, exercise and being outside (PNAS Nexus, 2025).
+
+  What would you do with one free hour this weekend? One word in the comments 👇
+  Save this for Saturday morning and send it to the person you'd spend that hour with.
+
+  ScreenLimit: a short pause for your apps. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #digitalminimalism #phonehabits #weekend #nosurf
+reel_caption: |
+  What would you do with one free hour this weekend? Researchers found out what people actually do
+
+  Switching off Facebook for four weeks gave people about 60 minutes a day back (American Economic Review, 2020). Blocking mobile internet for two weeks helped 91% of 467 people in mental health, well-being or attention, and the time went to people, exercise and being outside (PNAS Nexus, 2025).
+
+  Tell us yours in one word 👇 Send this to the person you'd spend that hour with.
+
+  ScreenLimit: a short pause for your apps. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #digitalwellbeing #doomscrolling #weekend #phonehabits
