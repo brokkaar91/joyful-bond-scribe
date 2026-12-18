@@ -1,27 +1,27 @@
 ---
-title: "Opal alternatief voor Android: Opal en ScreenLimit vergeleken"
-h1: "Opal op Android, of een alternatief? Opal en ScreenLimit naast elkaar"
-description: "Opal is er nu ook voor Android. Een eerlijke vergelijking met ScreenLimit: wat elke app blokkeert, wat hij kost, wat op je telefoon blijft en voor wie hij past."
-lead: "Zoek je een Opal-alternatief voor Android? Eerst het goede nieuws: Opal zelf werkt inmiddels op Android. Zo verhoudt het zich tot ScreenLimit, nagekeken bij de bron, ook waar Opal de betere keus is."
+title: "Opal alternatief voor Android: ScreenLimit en Opal vergeleken"
+h1: "Op zoek naar een Opal-alternatief voor Android? Maak kennis met ScreenLimit"
+description: "ScreenLimit en Opal op Android: blokken als je het meent, een Pauze en Scroll limit als dat genoeg is, geen account, en minder dan de helft van Opals jaarprijs."
+lead: "ScreenLimit is een app blocker die eerst voor Android is gemaakt: echte blokken voor de uren die ertoe doen, limieten en een Pauze voor de rest van de dag, geen account en een lagere prijs. Zo verhoudt het zich tot Opal, nagekeken bij de bron."
 keyword: "opal alternatief android"
 kind: compare
 updated: 2026-12-18
 checked: 2026-12-18
 faq:
+  - q: "Wat is een goed alternatief voor Opal op Android?"
+    a: "ScreenLimit: Screen Time Guard is eerst voor Android gemaakt. Het blokkeert apps op schema of nu meteen, heeft een Daily limit, App limits, een Pauze en een Scroll limit, blokkeert websites en werkt zonder account. Premium kost € 39,99 per jaar, en aan de gratis versie heb je al veel."
+  - q: "Wat is goedkoper, ScreenLimit of Opal?"
+    a: "ScreenLimit. Premium kost € 6,99 per maand of € 39,99 per jaar, studenten betalen € 19,99 per jaar en lifetime kost € 59,99 als introductieaanbod. Opal Pro kost op de eigen prijspagina $19,99 per maand, $99,99 per jaar of eenmalig $399,99."
   - q: "Is Opal er voor Android?"
-    a: "Ja. Opal staat in Google Play als \"Opal Screen Time Limit & Timer\". Volgens de eigen website werkt Opal op iPhone, iPad, Android en Mac, maar nog niet op Windows."
-  - q: "Is Opal gratis?"
-    a: "Opal heeft een gratis versie met 3 Rules (een schema, een tijdslimiet of een limiet op het aantal keer openen), apps blokkeren en eenvoudige timers. Opal Pro kost op de prijspagina $19,99 per maand, $99,99 per jaar of eenmalig $399,99. Op Android zie je de prijs voor Nederland of België in Google Play."
-  - q: "Wat is goedkoper, Opal of ScreenLimit?"
-    a: "ScreenLimit Premium kost € 6,99 per maand of € 39,99 per jaar, studenten betalen € 19,99 per jaar en lifetime kost € 59,99 als introductieaanbod. Opal Pro kost op de eigen prijspagina $19,99 per maand of $99,99 per jaar. Allebei hebben ze een gratis versie waar je al veel aan hebt."
-  - q: "Hebben Opal en ScreenLimit de toegankelijkheidsrechten van Android nodig?"
-    a: "Allebei gebruiken ze die. Volgens de Google Play-pagina gebruikt Opal vanaf Android 14 de AccessibilityService om de apps op je blokkeerlijst te beheren. ScreenLimit gebruikt hem om te zien welke app je opent, en vertelt je precies wat hij leest voordat je toestemming geeft."
-  - q: "Is ScreenLimit er voor iPhone?"
-    a: "Nog niet. ScreenLimit is eerst voor Android gemaakt en komt in januari 2027. Gebruik je nu een iPhone of Mac, dan is Opal van deze twee de app die je kunt gebruiken."
+    a: "Ja. Opal staat in Google Play als \"Opal Screen Time Limit & Timer\". Volgens de eigen website werkt Opal op iPhone, iPad, Android en Mac."
+  - q: "Heb ik een account nodig voor ScreenLimit?"
+    a: "Nee. Je gebruikt ScreenLimit zonder je aan te melden, en welke apps je opent en hoe lang blijft op je telefoon. Er zijn geen advertenties, trackers of analytics."
+  - q: "Wanneer kan ik ScreenLimit gebruiken?"
+    a: "ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is, of begin vandaag met het gratis 7-dagenplan, zonder app."
 related:
   - /app-blocker-android
   - /features/strict-mode
-  - /features/pause-before-apps
+  - /features/doomscroll-limit
   - /blog/how-to-stop-doomscrolling
 sources:
   - title: "Opal for Android: App Blocker and Screen Time"
@@ -42,53 +42,48 @@ sources:
     url: "https://apps.apple.com/us/app/opal-screen-time-control/id1497465230"
 ---
 
-Dacht je dat Opal alleen voor iPhone was en zocht je daarom een alternatief? Dat klopt niet meer. Opal staat al een tijd in Google Play, als "Opal Screen Time Limit & Timer", en volgens de eigen site werkt het op iPhone, iPad, Android en Mac. De echte vraag is dus welke app past bij hoe jij je telefoon gebruikt. ScreenLimit is onze eigen app, houd dat in je achterhoofd. We hebben de website, de prijspagina en de storepagina's van Opal op 18 december 2026 bekeken en alles weggelaten wat we niet konden nagaan.
+Heb je een Android-telefoon en zoek je een alternatief voor Opal? ScreenLimit is precies voor die telefoon gemaakt. Het sluit apps als je het echt meent, geeft je limieten en een Pauze voor de rest van de dag, grijpt in tijdens een lange scroll, en doet dat allemaal zonder account, voor minder dan de helft van wat Opal per jaar kost. ScreenLimit is onze eigen app. Daarom hebben we de website, de prijspagina en de storepagina's van Opal op 18 december 2026 bekeken en noemen we alleen wat we daar konden nagaan. Opal is er inmiddels ook voor Android, dus je hebt echt iets te kiezen.
 
-## Opal en ScreenLimit in één oogopslag
+## ScreenLimit en Opal in één oogopslag
 
-| | Opal | ScreenLimit |
+| | ScreenLimit | Opal |
 | --- | --- | --- |
-| Werkt op | Android, iPhone, iPad en Mac; nog niet op Windows | Alleen Android, vanaf januari 2027 (nu wachtlijst) |
-| Gratis versie | 3 Rules (schema, tijdslimiet of limiet op openen), apps blokkeren, eenvoudige timers | [Pauze](/nl/features/pause-before-apps) voor 3 apps, App limits, 1 App block, Focus tot 30 minuten, gok- en pornosites geblokkeerd |
-| Per maand | $19,99 (3 dagen gratis) | € 6,99 |
-| Per jaar | $99,99 (1 week gratis) | € 39,99 met 7 dagen gratis; studenten € 19,99 |
-| Eenmalig | $399,99 lifetime | € 59,99 lifetime als aanbod bij de lancering (normaal € 119,99) |
-| Wat het blokkeert of pauzeert | Apps tijdens Focus Sessions, op terugkerende schema's en na een daglimiet per app | Apps op schema (App block) of nu meteen (Focus), een Pauze waarin je zelf kiest, Daily limit en App limit, Scroll limit, websites (Site block) |
-| Strengste stand | Hard Mode (Pro, volgens de prijspagina): "No way out. You can't turn Opal off." | [Strict mode](/nl/features/strict-mode) (Premium): niet halverwege te stoppen, met een uitweg na een wachttijd |
-| Account | Niet vermeld op de Android-pagina | Geen account nodig |
-| Gegevens die de telefoon verlaten | Beschrijving: "Your data never leaves your device." Volgens Google Play kan de app locatie met derden delen en persoonlijke info en app-activiteit verzamelen | Je gebruik blijft op je telefoon; geen advertenties, trackers of analytics |
-| Wat eruit springt | De Opal Score, Focus Sessions met een pomodorotimer, en één app voor telefoon en Mac | Een Pauze die je laat kiezen, plus een Scroll limit midden in een lange scroll |
+| Gemaakt voor | Eerst Android, vanaf januari 2027 (nu wachtlijst) | iPhone, iPad, Mac en Android |
+| Gratis versie | [Pauze](/nl/features/pause-before-apps) voor 3 apps, App limits, 1 App block, Focus tot 30 minuten, gok- en pornosites geblokkeerd | 3 Rules (schema, tijdslimiet of limiet op openen), apps blokkeren, eenvoudige timers |
+| Per maand | € 6,99 | $19,99 (3 dagen gratis) |
+| Per jaar | € 39,99 met 7 dagen gratis; studenten € 19,99 | $99,99 (1 week gratis) |
+| Eenmalig | € 59,99 lifetime als aanbod bij de lancering (normaal € 119,99) | $399,99 lifetime |
+| Blokken | App block op schema, Focus nu meteen, Strict mode, Site block | Focus Sessions en terugkerende schema's |
+| Limieten en pauzes | Daily limit, App limit, een Pauze die langer wordt, Scroll limit | App Limits en Open Limits |
+| Een grens midden in een lange scroll | Ja, de [Scroll limit](/nl/features/doomscroll-limit) | Niet gevonden op de pagina's van Opal |
+| Strengste stand | [Strict mode](/nl/features/strict-mode): niet halverwege te stoppen, met een eerlijke uitweg | Hard Mode (Pro, volgens de prijspagina) |
+| Account | Geen account nodig | Niet vermeld op de Android-pagina |
+| Gegevens die de telefoon verlaten | Je gebruik blijft op je telefoon; geen advertenties, trackers of analytics | Volgens Google Play kan de app locatie met derden delen en persoonlijke info en app-activiteit verzamelen |
 
 De prijzen van Opal komen van de eigen prijspagina, in Amerikaanse dollars, en de maand- en jaarprijs zijn gelijk aan die in de Amerikaanse App Store. Volgens de Android-pagina van Opal hangt de prijs af van je land en zie je hem in Google Play voordat je betaalt.
 
-## Waar Opal sterker is
+## Waarom Android-gebruikers voor ScreenLimit kiezen
 
-**Het werkt nu al, en op meer apparaten.** Opal kun je vandaag gebruiken op Android, iPhone en Mac, dus met één app dek je je telefoon en je laptop af. ScreenLimit werkt alleen op Android en komt pas in januari 2027. Wissel je tussen een Android-telefoon en een Mac, of heb je thuis een mix van iPhone en Android, dan is Opal de makkelijkere keus.
+**Blokken die standhouden, met een eerlijke uitweg.** [App block](/nl/features/focus-mode) sluit apps op vaste tijden, bijvoorbeeld elke nacht van 23:00 tot 07:00, en Focus sluit ze nu meteen. Zet je [Strict mode](/nl/features/strict-mode) aan, dan stop je een blok niet halverwege. Een regel lichter maken telt pas vanaf morgen, dus de vermoeide versie van jou om 1 uur 's nachts draait niet terug wat je op een sterke dag besloot. Toch is er altijd een eerlijke uitweg: wacht 15 minuten om een app 10 minuten te openen, of gebruik de noodopening, drie keer per week, voor een ticket of een code. Een blok waarmee je kunt leven, is een blok dat je houdt.
 
-**Het heeft zich bewezen.** In Google Play had Opal bij onze controle een 4,6 uit ruim 13.000 reviews en meer dan een miljoen downloads, en de laatste update was op 17 december 2026. In de App Store heeft Opal het label Editors' Choice van Apple en een 4,7 uit zo'n 93.000 beoordelingen. Dat is veel ervaring in de praktijk. ScreenLimit is nieuw.
+**Meer dan aan of uit.** Niet elk uur vraagt om een muur. Met een Daily limit en een App limit bepaal je hoeveel tijd een app krijgt, en bij 80% krijg je een seintje. Vóór de apps die jij kiest kan een Pauze komen: je ademt mee terwijl een schild zich vult, en daarna kies je "Laat maar" of open je de app voor een tijdje. Open je dezelfde app die dag opnieuw, dan duurt de pauze langer. In een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak. We leggen het onderzoek uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling).
 
-**Hulpmiddelen voor focus en motivatie.** Opal draait om focus: Focus Sessions met een pomodorotimer, weekoverzichten, streaks en de Opal Score, die je slaap, focus en rust samenvoegt. In de gratis Rules zit naast een tijdslimiet ook een limiet op hoe vaak je een app opent. Werk je graag in vaste blokken en vind je het fijn om een score te zien stijgen, dan is Opal daarvoor gemaakt.
+**Het vangt de lange scroll.** De [Scroll limit](/nl/features/doomscroll-limit) merkt het als je zonder pauze doorscrolt, standaard na 15 minuten overdag en na 10 minuten vanaf 23:00, en stelt één vraag: voel je je beter dan toen je begon? Op de pagina's van Opal vonden we niets vergelijkbaars.
 
-**Echt dicht is echt dicht.** Over Hard Mode van Opal Pro zegt de site: "No way out. You can't turn Opal off." Sommige mensen willen precies dat. De Android-pagina van Opal noemt Hard Mode niet bij naam, dus kijk in de app of het op jouw telefoon zit voordat je ervoor betaalt. ScreenLimit houdt bewust altijd een uitweg open. Wil je helemaal geen uitweg, dan past Opal beter bij je.
+**Ook websites, met twee categorieën gratis voor iedereen.** [Site block](/nl/features/block-websites) werkt in Chrome, Samsung Internet, Firefox, Brave en Edge. Gok- en pornosites blokkeren is gratis, met anonieme hulplijnen in Nederland en België op het blokscherm.
 
-## Waar ScreenLimit anders is
+**Privé vanaf het begin.** Geen account, geen advertenties, geen trackers, geen analytics. Welke apps je opent en hoe lang, blijft op je telefoon.
 
-**Eerst kiezen, niet alleen een muur.** Naast echte blokken kan ScreenLimit een Pauze zetten vóór de apps die jij kiest: je ademt mee terwijl een schild zich vult, en daarna kies je "Laat maar" of open je de app voor een tijdje. Ga je dezelfde dag steeds terug, dan wordt de pauze langer. In een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak; we leggen het uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling).
+**Een eerlijke prijs.** Premium kost € 39,99 per jaar, minder dan de helft van de $99,99 voor Opal Pro. Studenten betalen € 19,99 per jaar, en lifetime kost € 59,99 als introductieaanbod, tegenover $399,99 voor lifetime bij Opal. Aan de gratis versie heb je al veel, zo lang als je wilt.
 
-**Een grens aan lange scrolls.** De [Scroll limit](/nl/features/doomscroll-limit) merkt het als je lang achter elkaar scrolt, standaard na 15 minuten overdag en na 8 minuten vanaf 23:00, en vraagt of je je beter voelt dan toen je begon. Op de pagina's van Opal vonden we niets vergelijkbaars.
+## Waar Opal goed in is
 
-**Streng, maar met een eerlijke uitweg.** [Strict mode](/nl/features/strict-mode) zet je niet halverwege uit, en een regel lichter maken telt pas vanaf morgen. Toch kun je altijd 15 minuten wachten om een app 10 minuten te openen, en drie keer per week is er een noodopening. Verwijderen kan ook altijd.
-
-**Websites, met twee categorieën gratis.** [Site block](/nl/features/block-websites) werkt in Chrome, Samsung Internet, Firefox, Brave en Edge. Gok- en pornosites blokkeren is gratis voor iedereen, met anonieme hulplijnen in Nederland en België op het blokscherm.
-
-**Geen account, en goedkoper.** Je gebruikt ScreenLimit zonder je aan te melden, en welke apps je opent blijft op je telefoon. Premium kost € 39,99 per jaar, studenten betalen € 19,99, en aan de gratis versie heb je al veel.
+Opal is een degelijke app, en in twee situaties past hij beter. Ten eerste werkt Opal naast Android ook op iPhone, iPad en Mac. Wil je één app voor je telefoon en je laptop, dan kan dat met Opal nu al. ScreenLimit is er alleen voor Android. Ten tweede zet Opal sterk in op focus: Focus Sessions met een pomodorotimer, streaks, weekoverzichten en de Opal Score. Op de prijspagina staat ook Hard Mode, met de omschrijving "No way out. You can't turn Opal off." Wil je een blok zonder enige uitweg, dan is dat de keus van Opal. ScreenLimit houdt bewust altijd een eerlijke uitweg open.
 
 ## Welke past bij jou?
 
-**Kies Opal als** je nu al iets wilt gebruiken, je ook een iPhone, iPad of Mac hebt, je van focustimers, scores en streaks houdt, of als je een blok zonder uitweg wilt.
+**ScreenLimit past bij je als** je een Android-telefoon hebt, je blokken wilt voor bedtijd, studie of werk plus limieten en een Pauze voor de rest van de dag, je hulp wilt midden in een lange scroll, je liever geen account maakt, of als je minder wilt betalen.
 
-**Kies ScreenLimit als** je Android hebt, je meestal liever een vraag krijgt dan een dichte deur, je naast blokken voor bedtijd of je tentamenweek ook een pauze midden in lange scrolls wilt, of als je een app blocker zonder account en voor minder geld zoekt.
+**Opal past bij je als** je vooral een iPhone of Mac gebruikt, of als je focustimers en scores op meerdere apparaten wilt.
 
-Een eerlijke kanttekening voor allebei: op Android hangt een app blocker af van de toegankelijkheidsrechten, en sommige telefoons zetten die uit na een herstart of in een energiebesparende stand. Een recente review van Opal in Google Play beschrijft precies dat, en de support van Opal antwoordde met stappen om het op te lossen. Dat kan elke app overkomen die deze rechten gebruikt, ScreenLimit ook. Controleer het dus één keer na het installeren.
-
-Twijfel je nog? Lees hoe ScreenLimit werkt als [app blocker voor Android](/nl/app-blocker-android), of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
+ScreenLimit komt in januari 2027 naar Android. Bekijk alles wat het doet op de pagina [app blocker voor Android](/nl/app-blocker-android), zet je op de wachtlijst, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
