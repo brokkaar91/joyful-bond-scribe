@@ -2,7 +2,7 @@
 /** Contact and imprint. [BRACKETS] are placeholders; see website/README.md. */
 import LegalPage from './LegalPage.astro';
 import type { FullLang } from '../../i18n/site';
-import { EMAIL } from '../../config/contact';
+import { EMAIL, MAKER_NAME } from '../../config/contact';
 
 interface Props {
   lang: FullLang;
@@ -19,6 +19,7 @@ const c = {
     intro:
       'ScreenLimit is made in the Netherlands by a very small team. There is no ticket system and no chatbot; you get a person.',
     rows: [
+      ['Made by', MAKER_NAME],
       ['Responsible for this site', 'ScreenLimit, [COMPANY NAME]'],
       ['Address', '[ADDRESS], the Netherlands'],
       ['Chamber of Commerce (KvK)', '[KVK NUMBER]'],
@@ -39,6 +40,7 @@ const c = {
     intro:
       'ScreenLimit wordt in Nederland gemaakt door een heel klein team. Geen ticketsysteem en geen chatbot; je krijgt een mens.',
     rows: [
+      ['Gemaakt door', MAKER_NAME],
       ['Verantwoordelijk voor deze site', 'ScreenLimit, [COMPANY NAME]'],
       ['Adres', '[ADDRESS], Nederland'],
       ['KvK-nummer', '[KVK NUMBER]'],
