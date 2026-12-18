@@ -30,3 +30,7 @@ coverage/
 website/node_modules/
 website/dist/
 website/.astro/
+
+# Python bytecode from the content scripts
+__pycache__/
+*.pyc
