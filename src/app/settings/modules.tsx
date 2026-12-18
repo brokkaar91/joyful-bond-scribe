@@ -52,7 +52,7 @@ export default function YourPause() {
         ) : null}
 
         <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Strict = longer pause, hold to open')}
+          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open')}
         </Text>
       </GlassCard>
 

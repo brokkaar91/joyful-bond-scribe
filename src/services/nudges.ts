@@ -126,12 +126,25 @@ export function startIntentionCheck(packageName: string, label: string, minutes:
 }
 
 /**
+ * The Scroll limit pause came up in this app: it takes the place of the
+ * check-in that was waiting, so the user gets one moment, not two.
+ */
+export function cancelCheckIn(packageName: string, now = Date.now()): Promise<void> {
+  return inOrder(async () => {
+    if (pending?.packageName === packageName) await settle(now);
+  });
+}
+
+/**
  * "5 more min" on a nudge: one quiet check-in five minutes later, cancelled
- * like the nudge itself when the user leaves the app.
+ * like the nudge itself when the user leaves the app. With the Scroll limit on,
+ * there is one "5 more minutes" in the app (Geoff, 2026-12-18): the Scroll limit
+ * follows up by itself, so no second notification is planned.
  */
 export function snoozeNudge(packageName: string, label: string, now = Date.now()): Promise<void> {
   return inOrder(async () => {
     await settle(now);
+    if (useSettings.getState().isModuleOn('doomscroll')) return;
     const id = await scheduleIntentionCheck(label, SNOOZE_MIN);
     // Not counted again: it is the same nudge, a little later.
     if (id) pending = { packageName, label, id, fireAt: Number.POSITIVE_INFINITY };

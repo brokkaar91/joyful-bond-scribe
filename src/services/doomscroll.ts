@@ -17,6 +17,9 @@ import {
   type ScrollRun,
 } from '@/lib/doomscroll';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { earliest } from '@/lib/limits';
+import { limitEndsAtFor } from '@/services/limits';
+import { cancelCheckIn } from '@/services/nudges';
 import { usePermissions } from '@/store/permissions';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -44,6 +47,8 @@ type Stretch = {
   rowId: number | null;
   /** True while our own doomscroll pause is on screen. */
   showing: boolean;
+  /** When the app's App limit or Daily limit runs out in this stretch, if it does. */
+  limitAt: number | null;
 };
 
 let stretch: Stretch | null = null;
@@ -80,11 +85,11 @@ function measured(): boolean {
   return PauseLoopNative.hasScrollMeter() && p.accessibility && p.serviceHealthy;
 }
 
-async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSettings): Promise<void> {
-  await PauseLoopNative.scheduleDoomscrollCheck(
-    s.packageName,
-    new Date(nextSampleAt(s.run, now, settings, measured())),
-  ).catch(() => undefined);
+/** The next wake-up: a Scroll limit sample, the limit running out, or `at` if given. */
+async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSettings, at?: number): Promise<void> {
+  const next = earliest(at ?? (isOn() ? nextSampleAt(s.run, now, settings, measured()) : null), s.limitAt);
+  if (next === null) return;
+  await PauseLoopNative.scheduleDoomscrollCheck(s.packageName, new Date(next)).catch(() => undefined);
 }
 
 /** Close the database row of a run that reached the limit. */
@@ -107,8 +112,10 @@ async function end(now: number, outcome: 'stopped' | 'left'): Promise<void> {
 /** The user is in a chosen app now. Staying in it keeps the same stretch. */
 export function doomscrollStart(packageName: string, label: string, now = Date.now()): Promise<void> {
   return inOrder(async () => {
-    if (!isOn()) return;
     if (stretch?.packageName === packageName) return;
+    // Watched for the Scroll limit, or for a limit that runs out while the app is open.
+    const limitAt = await limitEndsAtFor(packageName, now);
+    if (!isOn() && limitAt === null) return;
     await end(now, 'left');
     const settings = await doomscrollSettings();
     const s: Stretch = {
@@ -118,6 +125,7 @@ export function doomscrollStart(packageName: string, label: string, now = Date.n
       pauses: 0,
       rowId: null,
       showing: false,
+      limitAt,
     };
     stretch = s;
     await scheduleNext(s, now, settings);
@@ -171,16 +179,27 @@ export function doomscrollLater(packageName: string, now = Date.now()): Promise<
  * without the meter) the doomscroll pause opens. Returns true when it did.
  * `graceUntil`: when the app's "Open for N min" window ends, if one runs.
  */
-export function doomscrollCheck(packageName: string, now = Date.now(), graceUntil = 0): Promise<boolean> {
-  return inOrder(async () => {
+export function doomscrollCheck(packageName: string, now = Date.now(), graceUntil = 0): Promise<boolean | 'limit'> {
+  return inOrder(async (): Promise<boolean | 'limit'> => {
     const s = stretch;
-    if (!isOn() || !s || s.packageName !== packageName || s.showing) return false;
+    if (!s || s.packageName !== packageName || s.showing) return false;
     const settings = await doomscrollSettings();
-    // The user chose "Open for 15 min" (or 10, or 5): that time is theirs, with
-    // no pause in it (Geoff, 2026-10-13: features must not cross each other).
-    // The limit waits for the check-in at its end, and a little longer.
+    // A limit goes before a pause (Geoff, 2026-12-18): the App limit or Daily
+    // limit ran out while the app was open, so the longer pause comes now, even
+    // inside a chosen "Open for …" time. The watcher shows it.
+    if (s.limitAt !== null && now >= s.limitAt - 30_000) {
+      s.limitAt = null;
+      return 'limit';
+    }
+    if (!isOn()) {
+      await scheduleNext(s, now, settings);
+      return false;
+    }
+    // The user chose "Open for 10 min": that time is theirs. Those choices never
+    // go past the Scroll limit, so the limit comes right at the end of it, just
+    // before the check-in would, and takes its place (one moment, not two).
     if (graceUntil - now > GRACE_SLACK_MS) {
-      await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(graceUntil + settings.repeatMin * 60_000)).catch(() => undefined);
+      await scheduleNext(s, now, settings, graceUntil - 30_000);
       return false;
     }
     const meters = measured() ? await metersNow(packageName) : null;
@@ -209,6 +228,8 @@ export function doomscrollCheck(packageName: string, now = Date.now(), graceUnti
 
     const scrolled = meters === null ? 0 : Math.max(0, meters - s.run.sinceMeters);
     await PauseLoopNative.stopDim().catch(() => undefined);
+    // The pause takes the place of the "Still in …?" check-in, if one is waiting.
+    await cancelCheckIn(packageName, now);
     await PauseLoopNative.showPause(packageName, 'doomscroll').catch(() => false);
     router.push({
       pathname: '/pause/doomscroll',

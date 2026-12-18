@@ -60,7 +60,7 @@ export const FIRMNESS_META: Record<Firmness, { label: string; description: strin
     get description() { return tr('Pause plus a question once your limit is up'); },
   },
   strict: {
-    get label() { return tr('Strict'); },
+    get label() { return tr('Firm'); },
     get description() { return tr('Longer pause, hold to open'); },
   },
 };

@@ -20,7 +20,9 @@ import { FACTS } from '@/data/facts';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { leavePause } from '@/services/foregroundWatcher';
+import { doomscrollSettings } from '@/services/doomscroll';
 import { startIntentionCheck } from '@/services/nudges';
+import { openChoices, scrollLimitNow } from '@/lib/doomscroll';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { DETOX_TOGETHER_ENABLED } from '@/config/features';
@@ -86,6 +88,22 @@ export default function BlockScreen() {
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [minutes, setMinutes] = useState(5);
+  // The "Open for …" choices never go past the Scroll limit (a limit goes before a pause).
+  const [choices, setChoices] = useState<number[]>([...MINUTES]);
+  const scrollLimitOn = useSettings((s) => s.isModuleOn('doomscroll'));
+  useEffect(() => {
+    if (demo || !scrollLimitOn) return;
+    let alive = true;
+    void doomscrollSettings().then((s) => {
+      if (!alive) return;
+      const next = openChoices(MINUTES, scrollLimitNow(new Date(), s));
+      setChoices(next);
+      setMinutes((m) => (next.includes(m) ? m : next[0]!));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [demo, scrollLimitOn]);
   const [paused, setPaused] = useState(true);
   const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
@@ -268,7 +286,7 @@ export default function BlockScreen() {
                   {tr('How long do you want?')}
                 </Text>
                 <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
-                  {MINUTES.map((m) => {
+                  {choices.map((m) => {
                     const on = m === minutes;
                     return (
                       <Pressable

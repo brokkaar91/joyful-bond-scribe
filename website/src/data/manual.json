@@ -348,16 +348,16 @@
       },
       {
        "title": {
-        "en": "Choose Gentle, Balanced or Strict",
-        "nl": "Kies Zacht, Midden of Strikt",
-        "de": "Wähl Sanft, Ausgewogen oder Streng",
-        "fr": "Choisis Douce, Équilibrée ou Stricte"
+        "en": "Choose Gentle, Balanced or Firm",
+        "nl": "Kies Zacht, Midden of Stevig",
+        "de": "Wähl Sanft, Ausgewogen oder Fest",
+        "fr": "Choisis Douce, Équilibrée ou Ferme"
        },
        "text": {
-        "en": "Gentle: a short pause, easy to skip. Balanced: a pause, plus a longer one once your time is up. Strict: a longer pause, and you hold the button to open.",
-        "nl": "Zacht: een korte pauze, makkelijk over te slaan. Midden: een pauze, en een langere zodra je tijd op is. Strikt: een langere pauze, en je houdt de knop vast om te openen.",
-        "de": "Sanft: eine kurze Pause, leicht zu überspringen. Ausgewogen: eine Pause, plus eine längere, wenn deine Zeit um ist. Streng: eine längere Pause, und zum Öffnen hältst du den Knopf gedrückt.",
-        "fr": "Douce : une pause courte, facile à passer. Équilibrée : une pause, plus une plus longue quand ton temps est écoulé. Stricte : une pause plus longue, et tu maintiens le bouton pour ouvrir."
+        "en": "Gentle: a short pause, easy to skip. Balanced: a pause, plus a longer one once your time is up. Firm: a longer pause, and you hold the button to open.",
+        "nl": "Zacht: een korte pauze, makkelijk over te slaan. Midden: een pauze, en een langere zodra je tijd op is. Stevig: een langere pauze, en je houdt de knop vast om te openen.",
+        "de": "Sanft: eine kurze Pause, leicht zu überspringen. Ausgewogen: eine Pause, plus eine längere, wenn deine Zeit um ist. Fest: eine längere Pause, und zum Öffnen hältst du den Knopf gedrückt.",
+        "fr": "Douce : une pause courte, facile à passer. Équilibrée : une pause, plus une plus longue quand ton temps est écoulé. Ferme : une pause plus longue, et tu maintiens le bouton pour ouvrir."
        }
       }
      ],
@@ -448,10 +448,10 @@
         "fr": "Ou ouvre-la quand même"
        },
        "text": {
-        "en": "Tap “Open anyway” and choose how long: 5, 10 or 15 minutes. For that time the app opens without a new pause.",
-        "nl": "Tik op “Toch openen” en kies hoe lang: 5, 10 of 15 minuten. Zo lang opent de app zonder nieuwe pauze.",
-        "de": "Tipp auf „Trotzdem öffnen“ und wähl, wie lange: 5, 10 oder 15 Minuten. So lange geht die App ohne neue Pause auf.",
-        "fr": "Touche « Ouvrir quand même » et choisis combien de temps : 5, 10 ou 15 minutes. Pendant ce temps, l’app s’ouvre sans nouvelle pause."
+        "en": "Tap “Open anyway” and choose how long: 5, 10 or 15 minutes, never longer than your Scroll limit. For that time the app opens without a new pause, unless a limit runs out.",
+        "nl": "Tik op “Toch openen” en kies hoe lang: 5, 10 of 15 minuten, nooit langer dan je Scroll limit. Zo lang opent de app zonder nieuwe pauze, tenzij een limiet opraakt.",
+        "de": "Tipp auf „Trotzdem öffnen“ und wähl, wie lange: 5, 10 oder 15 Minuten, nie länger als dein Scroll limit. So lange geht die App ohne neue Pause auf, außer ein Limit ist aufgebraucht.",
+        "fr": "Touche « Ouvrir quand même » et choisis combien de temps : 5, 10 ou 15 minutes, jamais plus que ton Scroll limit. Pendant ce temps, l’app s’ouvre sans nouvelle pause, sauf si une limite est épuisée."
        }
       },
       {
@@ -498,6 +498,73 @@
       },
       "route": "/pause/pause?demo=1&from=help"
      }
+    },
+    {
+     "id": "order",
+     "title": {
+      "en": "How your features work together",
+      "nl": "Zo werken je functies samen",
+      "de": "So arbeiten deine Funktionen zusammen",
+      "fr": "Comment tes fonctions marchent ensemble"
+     },
+     "intro": {
+      "en": "A block goes before a limit, a limit goes before a pause, and you never get two in a row.",
+      "nl": "Een blokkade gaat voor een limiet, een limiet gaat voor een pauze, en je krijgt er nooit twee vlak na elkaar.",
+      "de": "Eine Sperre geht vor einem Limit, ein Limit geht vor einer Pause, und du bekommst nie zwei direkt hintereinander.",
+      "fr": "Un blocage passe avant une limite, une limite passe avant une pause, et tu n’en as jamais deux d’affilée."
+     },
+     "steps": [
+      {
+       "title": {
+        "en": "1. Blocks",
+        "nl": "1. Blokkades",
+        "de": "1. Sperren",
+        "fr": "1. Blocages"
+       },
+       "text": {
+        "en": "During Focus, an App block or Strict mode, the app stays closed. Nothing else applies then.",
+        "nl": "Tijdens Focus, een App block of Strict mode blijft de app dicht. Dan telt verder niets.",
+        "de": "Während Focus, einem App block oder Strict mode bleibt die App zu. Dann zählt sonst nichts.",
+        "fr": "Pendant Focus, un App block ou Strict mode, l’app reste fermée. Rien d’autre ne compte alors."
+       }
+      },
+      {
+       "title": {
+        "en": "2. Limits",
+        "nl": "2. Limieten",
+        "de": "2. Limits",
+        "fr": "2. Limites"
+       },
+       "text": {
+        "en": "Is your App limit or Daily limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app and inside a time you chose. You can still open anyway.",
+        "nl": "Is je App limit of Daily limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app en binnen een tijd die je zelf koos. Toch openen kan altijd.",
+        "de": "Ist dein App limit oder Daily limit aufgebraucht, oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App und in einer Zeit, die du selbst gewählt hast. Trotzdem öffnen geht immer.",
+        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ton Scroll limit ? Alors la pause arrive tout de suite, même en pleine app et pendant un temps que tu as choisi. Tu peux toujours ouvrir quand même."
+       }
+      },
+      {
+       "title": {
+        "en": "3. The pause and your chosen time",
+        "nl": "3. De pauze en je gekozen tijd",
+        "de": "3. Die Pause und deine gewählte Zeit",
+        "fr": "3. La pause et ton temps choisi"
+       },
+       "text": {
+        "en": "The time you pick with \"Open for …\" is yours, but never longer than your Scroll limit. Still scrolling when it ends? Then you get the Scroll limit pause instead of a notification: one moment, not two.",
+        "nl": "De tijd die je kiest met \"Open voor …\" is van jou, maar nooit langer dan je Scroll limit. Scrol je nog als hij om is? Dan krijg je de Scroll limit-pauze in plaats van een melding: één moment, niet twee.",
+        "de": "Die Zeit, die du mit „Öffnen für …“ wählst, gehört dir, aber nie länger als dein Scroll limit. Scrollst du noch, wenn sie um ist? Dann bekommst du die Scroll-limit-Pause statt einer Benachrichtigung: ein Moment, nicht zwei.",
+        "fr": "Le temps que tu choisis avec « Ouvrir pour … » est à toi, mais jamais plus long que ton Scroll limit. Tu scrolles encore quand il se termine ? Tu as alors la pause du Scroll limit au lieu d’une notification : un seul moment, pas deux."
+       }
+      }
+     ],
+     "tips": [
+      {
+       "en": "Every pause can still be skipped with “Open anyway”. Only a block you switched on yourself keeps the app closed.",
+       "nl": "Elke pauze kun je nog steeds overslaan met “Toch openen”. Alleen een blokkade die je zelf aanzette, houdt de app dicht.",
+       "de": "Jede Pause kannst du weiterhin mit „Trotzdem öffnen“ überspringen. Nur eine Sperre, die du selbst eingeschaltet hast, hält die App zu.",
+       "fr": "Tu peux toujours passer chaque pause avec « Ouvrir quand même ». Seul un blocage que tu as activé toi-même garde l’app fermée."
+      }
+     ]
     },
     {
      "id": "longer",
@@ -550,10 +617,10 @@
         "fr": "Temps écoulé : encore plus long"
        },
        "text": {
-        "en": "When an app’s timer is used up for today, its pause gets longer, and on Strict you hold the button to open. It never locks.",
-        "nl": "Is de timer van een app voor vandaag op, dan wordt de pauze langer, en bij Strikt houd je de knop vast om te openen. Het gaat nooit op slot.",
-        "de": "Ist der Timer einer App für heute aufgebraucht, wird ihre Pause länger, und bei Streng hältst du zum Öffnen den Knopf gedrückt. Sie sperrt nie.",
-        "fr": "Quand le minuteur d’une app est écoulé pour aujourd’hui, sa pause s’allonge, et en Stricte tu maintiens le bouton pour ouvrir. Elle ne verrouille jamais."
+        "en": "When an app’s timer is used up for today, its pause gets longer, and on Firm you hold the button to open. It never locks.",
+        "nl": "Is de timer van een app voor vandaag op, dan wordt de pauze langer, en bij Stevig houd je de knop vast om te openen. Het gaat nooit op slot.",
+        "de": "Ist der Timer einer App für heute aufgebraucht, wird ihre Pause länger, und bei Fest hältst du zum Öffnen den Knopf gedrückt. Sie sperrt nie.",
+        "fr": "Quand le minuteur d’une app est écoulé pour aujourd’hui, sa pause s’allonge, et en Ferme tu maintiens le bouton pour ouvrir. Elle ne verrouille jamais."
        }
       }
      ],

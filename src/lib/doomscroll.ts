@@ -68,6 +68,24 @@ export function isLate(now: Date, s: DoomscrollSettings): boolean {
   return inTimeWindow(now, s.nightFrom, s.nightTo);
 }
 
+/** The Scroll limit that applies right now: the evening one in the evening. */
+export function scrollLimitNow(now: Date, s: DoomscrollSettings): number {
+  return isLate(now, s) ? s.nightAfterMin : s.afterMin;
+}
+
+/**
+ * The "Open for …" choices on the pause, never longer than the Scroll limit
+ * (Geoff, 2026-12-18: a limit goes before a pause). With a 10-minute limit
+ * that is 5 and 10; in the evening, at 8, it is 5 and 8. `capMin` null: no
+ * Scroll limit, every choice stays.
+ */
+export function openChoices(base: readonly number[], capMin: number | null): number[] {
+  if (capMin === null || capMin <= 0) return [...base];
+  const kept = base.filter((m) => m <= capMin);
+  if (!kept.includes(capMin) && capMin < Math.max(...base)) kept.push(capMin);
+  return kept.length > 0 ? kept.sort((a, b) => a - b) : [capMin];
+}
+
 /** When the first pause is due for a stretch that began at `startedAt`. */
 export function firstCheckAt(startedAt: Date, s: DoomscrollSettings): Date {
   const minutes = isLate(startedAt, s) ? s.nightAfterMin : s.afterMin;

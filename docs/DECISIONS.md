@@ -5,6 +5,21 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-18 — One priority rule: block, then limit, then pause
+
+Geoff: features must not get in each other's way, and the Scroll limit has to count. The app
+now follows one rule: **a block goes before a limit, a limit goes before a pause, and you never
+get two in a row.**
+- The "Open for …" choices never go past the Scroll limit (evening limit 8 → 5 or 8 min).
+- At the end of a chosen time, still scrolling: the Scroll limit pause comes just before the
+  "Still in …?" notification and replaces it.
+- An App limit or Daily limit that runs out while the app is open brings the longer pause right
+  away, also inside a chosen time (`src/lib/limits.ts`, `src/services/limits.ts`).
+- One "5 more minutes": with the Scroll limit on, the notification's snooze plans nothing more.
+- The pause style "Strict" is now "Firm" (NL Stevig, DE Fest, FR Ferme), so it is never mixed up
+  with Strict mode. Manual: "How your features work together".
+Replaces the rule of 2026-10-13 that a chosen time holds off the Scroll limit.
+
 ## 2026-12-15 — Social media in English, posted automatically
 Geoff: all social media uploads and everything made for them are in English. Instagram
 (@screenlimit_appblocker) is connected to Buffer; a scheduled task makes a carousel (19:00) and a

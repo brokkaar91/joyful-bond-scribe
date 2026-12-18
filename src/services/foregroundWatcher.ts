@@ -268,8 +268,17 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // The Doomscroll limit's check: the same app is still in front after the
   // limit. Not an app switch, so nothing else below applies.
   if (event.source === 'doomscroll') {
-    if (busy()) await doomscrollLater(packageName, event.timestamp);
-    else await doomscrollCheck(packageName, event.timestamp, usePause.getState().graceUntilFor(packageName)?.getTime() ?? 0);
+    if (busy()) {
+      await doomscrollLater(packageName, event.timestamp);
+      return;
+    }
+    const result = await doomscrollCheck(packageName, event.timestamp, usePause.getState().graceUntilFor(packageName)?.getTime() ?? 0);
+    // The App limit or Daily limit ran out while the app was open: the longer
+    // pause comes now, also inside a chosen time (a limit goes before a pause).
+    if (result === 'limit') {
+      const app = await getApp(packageName);
+      await beginPause(packageName, 'scroll', app?.label, { ignoreGrace: true });
+    }
     return;
   }
 
@@ -352,12 +361,12 @@ async function beginPause(
   packageName: string,
   category: 'scroll' | 'ai',
   label?: string,
-  opts: { fromBrowser?: boolean; site?: string } = {},
+  opts: { fromBrowser?: boolean; site?: string; ignoreGrace?: boolean } = {},
 ): Promise<void> {
   if (busy()) return;
   pausePending = true;
   try {
-    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false, opts.site ?? null);
+    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false, opts.site ?? null, opts.ignoreGrace ?? false);
   } finally {
     pausePending = false;
   }
@@ -369,6 +378,7 @@ async function decideAndShow(
   label: string | undefined,
   fromBrowser: boolean,
   site: string | null,
+  ignoreGrace = false,
 ): Promise<void> {
   const settings = useSettings.getState();
   const pause = usePause.getState();
@@ -432,7 +442,8 @@ async function decideAndShow(
       : budgetStatus(usedMin, budgetMin),
     openCountToday: await openCountForToday(packageName),
     // Windows survive Android closing the app: memory, or what was saved.
-    graceUntil: latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),
+    // A limit that ran out inside the app goes before the window it was opened with.
+    graceUntil: ignoreGrace ? null : latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),
     unlockedUntil: latest(pause.unlockedUntilFor(packageName), persisted.unlocked[packageName]),
     hardBlocked: hardRule !== null,
     deepPauseActive: deepCoversThis,
