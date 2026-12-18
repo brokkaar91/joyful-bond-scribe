@@ -8,7 +8,7 @@ kind: feature
 updated: 2026-12-12
 faq:
   - q: "Wanneer komt de Scroll limit?"
-    a: "Standaard na 15 minuten scrollen zonder pauze overdag, en na 8 minuten vanaf 23:00. Je kunt zelf een limiet kiezen."
+    a: "Standaard na 15 minuten scrollen zonder pauze overdag, en na 10 minuten vanaf 23:00. Je kunt zelf een limiet kiezen."
   - q: "Telt video's kijken mee?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Leest ScreenLimit wat ik voorbij zie komen?"
@@ -24,7 +24,7 @@ related:
 ## Zo werkt het
 
 1. **Je scrolt zonder pauze.** Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze.
-2. **'s Avonds laat komt hij eerder.** Vanaf 23:00 na 8 minuten. Je ziet dan ook hoe laat je wekker gaat.
+2. **'s Avonds laat komt hij eerder.** Vanaf 23:00 na 10 minuten. Je ziet dan ook hoe laat je wekker gaat.
 3. **Beantwoord één vraag:** voel je je beter dan toen je begon? Beter, hetzelfde, of slechter.
 4. **Stop, of neem nog 5 minuten.** Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.
 

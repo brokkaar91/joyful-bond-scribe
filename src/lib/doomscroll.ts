@@ -29,7 +29,7 @@ export type DoomscrollSettings = {
 
 export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
   afterMin: 15,
-  nightAfterMin: 8,
+  nightAfterMin: 10,
   nightFrom: 23,
   nightTo: 6,
   repeatMin: 5,
@@ -38,7 +38,7 @@ export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
 
 /** The choices on the settings screen (Premium can pick; free has the defaults). */
 export const AFTER_CHOICES = [10, 15, 20, 30] as const;
-export const NIGHT_AFTER_CHOICES = [5, 8, 10, 15] as const;
+export const NIGHT_AFTER_CHOICES = [5, 10] as const;
 
 /** The 8 runs once per loop: 8, 16, then 24 seconds. */
 export const MAX_LOOPS = 3;
@@ -59,7 +59,8 @@ export function effectiveSettings(saved: Partial<DoomscrollSettings> | null, ent
   return {
     ...s,
     afterMin: minutes(s.afterMin, DEFAULT_DOOMSCROLL.afterMin),
-    nightAfterMin: minutes(s.nightAfterMin, DEFAULT_DOOMSCROLL.nightAfterMin),
+    // Late in the evening it is 5 or 10 (Geoff, 2026-12-18); an older 8 or 15 becomes the default.
+    nightAfterMin: (NIGHT_AFTER_CHOICES as readonly number[]).includes(s.nightAfterMin) ? s.nightAfterMin : DEFAULT_DOOMSCROLL.nightAfterMin,
     repeatMin: minutes(s.repeatMin, DEFAULT_DOOMSCROLL.repeatMin),
   };
 }
@@ -75,15 +76,14 @@ export function scrollLimitNow(now: Date, s: DoomscrollSettings): number {
 
 /**
  * The "Open for …" choices on the pause, never longer than the Scroll limit
- * (Geoff, 2026-12-18: a limit goes before a pause). With a 10-minute limit
- * that is 5 and 10; in the evening, at 8, it is 5 and 8. `capMin` null: no
+ * (Geoff, 2026-12-18: a limit goes before a pause). With a 10-minute limit,
+ * as in the evening, that is 5 and 10; with 5, only 5. `capMin` null: no
  * Scroll limit, every choice stays.
  */
 export function openChoices(base: readonly number[], capMin: number | null): number[] {
   if (capMin === null || capMin <= 0) return [...base];
   const kept = base.filter((m) => m <= capMin);
-  if (!kept.includes(capMin) && capMin < Math.max(...base)) kept.push(capMin);
-  return kept.length > 0 ? kept.sort((a, b) => a - b) : [capMin];
+  return kept.length > 0 ? kept : [Math.min(...base)];
 }
 
 /** When the first pause is due for a stretch that began at `startedAt`. */

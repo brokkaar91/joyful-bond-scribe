@@ -19,6 +19,8 @@ get two in a row.**
 - The pause style "Strict" is now "Firm" (NL Stevig, DE Fest, FR Ferme), so it is never mixed up
   with Strict mode. Manual: "How your features work together".
 Replaces the rule of 2026-10-13 that a chosen time holds off the Scroll limit.
+- Late in the evening the Scroll limit is 10 minutes by default, with 5 or 10 to choose (the 8 is gone),
+  so the "Open for …" choices stay the standard 5 and 10.
 
 ## 2026-12-15 — Social media in English, posted automatically
 Geoff: all social media uploads and everything made for them are in English. Instagram

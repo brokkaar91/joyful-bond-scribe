@@ -95,7 +95,7 @@ export const de: SiteText = {
     points: [
       ['Jedes Mal etwas länger', '8, dann 16, dann 24 Sekunden zum Atmen vor „5 Minuten mehr“.'],
       ['Eine ehrliche Frage', 'Fühlst du dich besser als am Anfang? Deine Antworten bleiben auf deinem Handy.'],
-      ['Nachts früher', 'Nach 23:00 kommt die Pause schon nach 8 Minuten, auf dunklem Bildschirm, und zeigt, wie viel Schlaf bis zu deinem Wecker bleibt.'],
+      ['Nachts früher', 'Nach 23:00 kommt die Pause schon nach 10 Minuten, auf dunklem Bildschirm, und zeigt, wie viel Schlaf bis zu deinem Wecker bleibt.'],
       ['Ein Scroll-Meter', 'Sieh, wie weit dein Daumen gekommen ist, in Metern. Er unterscheidet auch Scrollen von Schauen: Ein langes Video oder ein Podcast bekommt nie eine Pause.'],
       ['Ein Bildschirm, der dimmt', 'Machst du weiter, wird der Bildschirm langsam dunkler und wärmer. Premium.'],
     ] as Pair[],

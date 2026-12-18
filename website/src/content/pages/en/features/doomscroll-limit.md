@@ -8,7 +8,7 @@ kind: feature
 updated: 2026-12-12
 faq:
   - q: "When does the Scroll limit come?"
-    a: "By default after 15 minutes of scrolling without a break during the day, and after 8 minutes from 23:00. You can set your own limit."
+    a: "By default after 15 minutes of scrolling without a break during the day, and after 10 minutes from 23:00. You can set your own limit."
   - q: "Does watching videos count?"
     a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
   - q: "Does ScreenLimit read what I scroll past?"
@@ -24,7 +24,7 @@ related:
 ## How it works
 
 1. **You scroll without a break.** During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there.
-2. **Late in the evening it comes sooner.** From 23:00, after 8 minutes. It also shows when your alarm goes off.
+2. **Late in the evening it comes sooner.** From 23:00, after 10 minutes. It also shows when your alarm goes off.
 3. **Answer one question:** do you feel better than when you started? Better, the same, or worse.
 4. **Stop, or take 5 more minutes.** Keep going and the next pause is longer: 8, then 16, then 24 seconds.
 

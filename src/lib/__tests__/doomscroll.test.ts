@@ -24,12 +24,12 @@ describe('firstCheckAt', () => {
   });
 
   it('pauses sooner late in the evening and at night', () => {
-    expect(firstCheckAt(at(23, 0), S)).toEqual(at(23, 8));
-    expect(firstCheckAt(new Date(2026, 8, 26, 1, 30), S)).toEqual(new Date(2026, 8, 26, 1, 38));
+    expect(firstCheckAt(at(23, 0), S)).toEqual(at(23, 10));
+    expect(firstCheckAt(new Date(2026, 8, 26, 1, 30), S)).toEqual(new Date(2026, 8, 26, 1, 40));
   });
 
   it('uses the evening limit once the evening starts mid-stretch', () => {
-    expect(firstCheckAt(at(22, 55), S)).toEqual(at(23, 8));
+    expect(firstCheckAt(at(22, 55), S)).toEqual(at(23, 10));
     expect(firstCheckAt(at(22, 40), S)).toEqual(at(22, 55));
   });
 });
@@ -51,6 +51,8 @@ describe('effectiveSettings', () => {
 
   it('lets Premium choose, and ignores nonsense', () => {
     expect(effectiveSettings({ afterMin: 30, nightAfterMin: 5 }, true)).toMatchObject({ afterMin: 30, nightAfterMin: 5, dim: true });
+    // The old 8-minute evening choice becomes the default (Geoff, 2026-12-18).
+    expect(effectiveSettings({ nightAfterMin: 8 }, true).nightAfterMin).toBe(10);
     expect(effectiveSettings({ afterMin: -3, repeatMin: 0 }, true)).toMatchObject({ afterMin: 15, repeatMin: 5 });
   });
 });

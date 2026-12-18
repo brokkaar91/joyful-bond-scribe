@@ -159,7 +159,7 @@ const en = {
     points: [
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
       ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
-      ['Sooner at night', 'After 23:00 the pause comes after 8 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
+      ['Sooner at night', 'After 23:00 the pause comes after 10 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
       ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
     ] as Pair[],
@@ -524,7 +524,7 @@ const nl: SiteText = {
     points: [
       ['Elke keer iets langer', 'Eerst 8, dan 16, dan 24 seconden ademen voordat ‘Nog 5 minuten’ kan.'],
       ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
-      ['’s Avonds eerder', 'Na 23:00 komt de pauze al na 8 minuten, op een donker scherm, en zie je hoeveel slaap je nog hebt tot je wekker gaat.'],
+      ['’s Avonds eerder', 'Na 23:00 komt de pauze al na 10 minuten, op een donker scherm, en zie je hoeveel slaap je nog hebt tot je wekker gaat.'],
       ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet ScreenLimit ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je toch door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
     ] as Pair[],

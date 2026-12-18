@@ -34,17 +34,15 @@ describe('openChoices', () => {
     expect(openChoices(base, 10)).toEqual([5, 10]);
     expect(openChoices(base, 20)).toEqual([5, 10, 15]);
   });
-  it('offers the limit itself when it falls between choices', () => {
-    expect(openChoices(base, 8)).toEqual([5, 8]);
-  });
-  it('offers only the limit when it is shorter than every choice', () => {
-    expect(openChoices(base, 3)).toEqual([3]);
+  it('offers only standard choices, never an odd one', () => {
+    expect(openChoices(base, 5)).toEqual([5]);
+    expect(openChoices(base, 12)).toEqual([5, 10]);
   });
 });
 
 describe('scrollLimitNow', () => {
   it('uses the evening limit in the evening', () => {
     expect(scrollLimitNow(new Date(2026, 11, 18, 14, 0), DEFAULT_DOOMSCROLL)).toBe(15);
-    expect(scrollLimitNow(new Date(2026, 11, 18, 23, 30), DEFAULT_DOOMSCROLL)).toBe(8);
+    expect(scrollLimitNow(new Date(2026, 11, 18, 23, 30), DEFAULT_DOOMSCROLL)).toBe(10);
   });
 });

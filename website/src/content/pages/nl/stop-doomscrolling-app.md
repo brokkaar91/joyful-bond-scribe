@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Wat is het verschil tussen de pauze en de Scroll limit?"
-    a: "De pauze komt voordat een app opengaat. De Scroll limit komt midden in een lange scroll in de app, standaard na 15 minuten overdag of na 8 minuten 's avonds laat."
+    a: "De pauze komt voordat een app opengaat. De Scroll limit komt midden in een lange scroll in de app, standaard na 15 minuten overdag of na 10 minuten 's avonds laat."
   - q: "Telt een video kijken als scrollen?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Sluit ScreenLimit me buiten mijn apps?"
@@ -34,7 +34,7 @@ Waarom dit werkt: in een gecontroleerd experiment bleek het belangrijkste deel v
 
 ## Moment twee: midden in de scroll
 
-De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: na 15 minuten overdag, en vanaf 23:00 na 8 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
+De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: na 15 minuten overdag, en vanaf 23:00 na 10 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
 
 ## Stel het in twee minuten in
 

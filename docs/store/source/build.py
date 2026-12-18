@@ -56,7 +56,7 @@ T = {
         blocks='Blocks', schedules='App block', apps='Apps', websites='Site block', glance='Today at a glance', now='now 22:07',
         onnow='22:00 – 07:00 · on now', everyday='Every day', apps3='3 apps', monfri='Mon – Fri', apps4='4 apps',
         study='Study', newblock='+ New block',
-        alarm='Your alarm goes off at 07:30', stopnow='Stop now', ofsleep='of sleep', another='Another 8 minutes',
+        alarm='Your alarm goes off at 07:30', stopnow='Stop now', ofsleep='of sleep', another='Another 10 minutes',
         sleepfact='Students who put their phone away 30 min before bed fell asleep about 12 min faster.',
         goodnight='Good night — stop scrolling', more10='5 more minutes · 10 s',
         yourweek='Your week', dates='1 – 7 Dec', compared='compared with your week before ScreenLimit',
@@ -88,7 +88,7 @@ T = {
         blocks='Blocks', schedules='App block', apps='Apps', websites='Site block', glance='Vandaag in één oogopslag', now='nu 22:07',
         onnow='22:00 – 07:00 · nu aan', everyday='Elke dag', apps3='3 apps', monfri='ma – vr', apps4='4 apps',
         study='Studeren', newblock='+ Nieuw blok',
-        alarm='Je wekker gaat om 07:30', stopnow='Stop je nu', ofsleep='slaap', another='Nog 8 minuten',
+        alarm='Je wekker gaat om 07:30', stopnow='Stop je nu', ofsleep='slaap', another='Nog 10 minuten',
         sleepfact='Studenten die hun telefoon 30 min voor het slapen weglegden, vielen ongeveer 12 min sneller in slaap.',
         goodnight='Welterusten — stop met scrollen', more10='Nog 5 minuten · 10 s',
         yourweek='Jouw week', dates='1 – 7 dec', compared='vergeleken met je week vóór ScreenLimit',
@@ -120,7 +120,7 @@ T = {
         blocks='Blocks', schedules='App block', apps='Apps', websites='Site block', glance='Heute auf einen Blick', now='jetzt 22:07',
         onnow='22:00 – 07:00 · läuft gerade', everyday='Jeden Tag', apps3='3 Apps', monfri='Mo – Fr', apps4='4 Apps',
         study='Lernen', newblock='+ Neue Sperre',
-        alarm='Dein Wecker klingelt um 07:30', stopnow='Jetzt aufhören', ofsleep='Schlaf', another='Noch 8 Minuten',
+        alarm='Dein Wecker klingelt um 07:30', stopnow='Jetzt aufhören', ofsleep='Schlaf', another='Noch 10 Minuten',
         sleepfact='Studierende, die ihr Handy 30 Min. vor dem Schlafen weglegten, schliefen etwa 12 Min. schneller ein.',
         goodnight='Gute Nacht – hör auf zu scrollen', more10='5 Minuten mehr · 10 s',
         yourweek='Deine Woche', dates='1. – 7. Dez.', compared='im Vergleich zu deiner Woche vor ScreenLimit',
@@ -152,7 +152,7 @@ T = {
         blocks='Blocks', schedules='App block', apps='Apps', websites='Site block', glance='Aujourd’hui en un coup d’œil', now='maintenant 22:07',
         onnow='22:00 – 07:00 · en cours', everyday='Tous les jours', apps3='3 apps', monfri='lun. – ven.', apps4='4 apps',
         study='Révisions', newblock='+ Nouveau blocage',
-        alarm='Ton réveil sonne à 07:30', stopnow='Arrêter maintenant', ofsleep='de sommeil', another='Encore 8 minutes',
+        alarm='Ton réveil sonne à 07:30', stopnow='Arrêter maintenant', ofsleep='de sommeil', another='Encore 10 minutes',
         sleepfact='Des étudiants qui posaient leur téléphone 30 min avant de dormir s’endormaient environ 12 min plus vite.',
         goodnight='Bonne nuit – arrête de scroller', more10='5 minutes de plus · 10 s',
         yourweek='Ta semaine', dates='1 – 7 déc.', compared='par rapport à ta semaine avant ScreenLimit',
@@ -265,7 +265,7 @@ def s_night(t):
         + '<div class="row" style="justify-content:center;gap:6px;color:#F3B37A;font-size:11px;font-weight:600">%s%s</div>' % (MOON.format(s=13, c='#F3B37A'), t['alarm'])
         + '<div style="position:relative;width:150px;height:150px;align-self:center"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="rgba(243,179,122,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle cx="75" cy="75" r="66" fill="none" stroke="#F3B37A" stroke-width="8" stroke-linecap="round" stroke-dasharray="155 415" transform="rotate(-90 75 75)"/></svg>'
           '<div class="col" style="position:absolute;inset:0;align-items:center;justify-content:center"><span style="font-size:11px;font-weight:600;color:#FCD9B8">%s</span><span class="b" style="font-size:46px;line-height:50px">10</span><span style="font-size:10px;color:#A7B0C8">%s</span></div></div>' % (t['bout2'], t['seconds'])
-        + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">%s%s</div>' % (tile(t['stopnow'], dur(t, 7, 43), t['ofsleep'], True), tile(t['another'], dur(t, 7, 35), t['ofsleep'], False))
+        + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">%s%s</div>' % (tile(t['stopnow'], dur(t, 7, 43), t['ofsleep'], True), tile(t['another'], dur(t, 7, 33), t['ofsleep'], False))
         + '<div class="row" style="padding:10px 12px;gap:8px;align-items:flex-start;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10)">%s<span style="font-size:11px;line-height:16px">%s</span></div>' % (badge(t['early'], '#FCD9B8', '#0A0913'), t['sleepfact'])
         + '<div class="btn" style="background:#F3B37A;color:#1A0F05;margin-top:2px">%s</div>' % t['goodnight']
         + '<div class="btn" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#8E97AE">%s</div>' % t['more10'],

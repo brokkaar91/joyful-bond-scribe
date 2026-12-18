@@ -1451,10 +1451,10 @@
         "fr": "Tard le soir, elle arrive plus tôt"
        },
        "text": {
-        "en": "From 23:00, after 8 minutes. It also shows when your alarm goes off.",
-        "nl": "Vanaf 23:00 al na 8 minuten. Je ziet dan ook hoe laat je wekker gaat.",
-        "de": "Ab 23:00 nach 8 Minuten. Sie zeigt dann auch, wann dein Wecker klingelt.",
-        "fr": "À partir de 23:00, après 8 minutes. Elle affiche aussi l’heure de ton réveil."
+        "en": "From 23:00, after 10 minutes. It also shows when your alarm goes off.",
+        "nl": "Vanaf 23:00 al na 10 minuten. Je ziet dan ook hoe laat je wekker gaat.",
+        "de": "Ab 23:00 nach 10 Minuten. Sie zeigt dann auch, wann dein Wecker klingelt.",
+        "fr": "À partir de 23:00, après 10 minutes. Elle affiche aussi l’heure de ton réveil."
        }
       },
       {
@@ -1541,10 +1541,10 @@
         "fr": "Fixe ta propre limite"
        },
        "text": {
-        "en": "During the day: 10, 15, 20 or 30 minutes. Late in the evening: 5, 8, 10 or 15.",
-        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5, 8, 10 of 15.",
-        "de": "Tagsüber: 10, 15, 20 oder 30 Minuten. Spät am Abend: 5, 8, 10 oder 15.",
-        "fr": "En journée : 10, 15, 20 ou 30 minutes. Tard le soir : 5, 8, 10 ou 15."
+        "en": "During the day: 10, 15, 20 or 30 minutes. Late in the evening: 5 or 10.",
+        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5 of 10.",
+        "de": "Tagsüber: 10, 15, 20 oder 30 Minuten. Spät am Abend: 5 oder 10.",
+        "fr": "En journée : 10, 15, 20 ou 30 minutes. Tard le soir : 5 ou 10."
        }
       },
       {

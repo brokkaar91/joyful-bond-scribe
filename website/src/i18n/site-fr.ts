@@ -95,7 +95,7 @@ export const fr: SiteText = {
     points: [
       ['Un peu plus long à chaque fois', '8, puis 16, puis 24 secondes pour respirer avant « 5 minutes de plus ».'],
       ['Une question honnête', 'Tu te sens mieux qu’au début ? Tes réponses restent sur ton téléphone.'],
-      ['Plus tôt la nuit', 'Après 23:00, la pause arrive au bout de 8 minutes, sur un écran sombre, et montre combien de sommeil il te reste avant ton réveil.'],
+      ['Plus tôt la nuit', 'Après 23:00, la pause arrive au bout de 10 minutes, sur un écran sombre, et montre combien de sommeil il te reste avant ton réveil.'],
       ['Un compteur de scroll', 'Vois jusqu’où ton pouce est allé, en mètres. Il fait aussi la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
       ['Un écran qui s’assombrit', 'Si tu continues, l’écran devient peu à peu plus sombre et plus chaud. Premium.'],
     ] as Pair[],
