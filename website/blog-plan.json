@@ -72,13 +72,14 @@
         "nl": "apps blokkeren"
       },
       "angle": "Honest comparison table, including free options and where ScreenLimit fits",
-      "status": "todo",
+      "status": "published",
       "also": [
         "app blokkeren",
         "app blocker",
         "app tijdelijk blokkeren",
         "apps blokkeren bepaalde tijd"
-      ]
+      ],
+      "published": "2026-12-18"
     },
     {
       "slug": "what-is-doomscrolling",

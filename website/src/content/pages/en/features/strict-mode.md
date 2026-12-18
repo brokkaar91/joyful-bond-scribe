@@ -18,6 +18,7 @@ related:
   - /features/app-timers
   - /features/block-websites
   - /app-blocker-android
+  - /blog/best-app-blockers-android
 ---
 
 ## Three ways to start it

@@ -21,6 +21,7 @@ related:
   - /stop-doomscrolling-app
   - /blog/how-to-stop-doomscrolling
   - /compare/opal
+  - /blog/best-app-blockers-android
 ---
 
 An app blocker should make the impulse visible, not make you feel guilty. That is the idea behind ScreenLimit: when you open an app you picked, you first get a short breathing pause. Then you choose. Let it go, or open the app for 5, 10 or 15 minutes. For the hours when choosing is not enough, such as bedtime or an exam week, ScreenLimit closes apps completely.

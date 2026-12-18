@@ -74,7 +74,7 @@ This is the step with the strongest evidence. In a [study published in PNAS](htt
 
 The same paper ran a controlled experiment with 500 people. The most effective part was not the waiting itself. It was being offered a clear option to stop. A delay alone helped less, and a message alone did not help at all. One honest caveat: the app's maker co-authored the study. A [follow-up of 1,039 users over about 13 weeks](https://doi.org/10.1145/3613904.3642370), led by researchers at LMU Munich and presented at the CHI conference in 2024, also found that short frictions reduced how often people tried to open their apps and made openings more intentional over time.
 
-How to do it: pick the two or three apps from step 1, not everything. Use a pause app such as one sec or ScreenLimit, the Android app we make, which adds a calm breathing pause with a "let it go" button. The key is that closing the app is as easy as opening it.
+How to do it: pick the two or three apps from step 1, not everything. Use a pause app such as one sec or ScreenLimit, the Android app we make, which adds a calm breathing pause with a "let it go" button. The key is that closing the app is as easy as opening it. To see which pause apps and blockers exist and what they cost, read our [comparison of app blockers for Android](/blog/best-app-blockers-android).
 
 ## 3. Silence the notifications that start the scroll
 
