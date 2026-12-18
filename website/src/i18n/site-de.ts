@@ -243,7 +243,7 @@ export const de: SiteText = {
       ],
       [
         'Was macht das Scroll limit?',
-        'Scrollst du 15 Minuten ohne Pause in einer deiner Apps, geht in dieser App eine Pause auf. Hör auf oder mach 5 Minuten weiter; jede nächste Pause ist etwas länger. Nach 23:00 kommt sie nach 8 Minuten. Es misst, wie weit du scrollst, nie was du siehst.',
+        'Scrollst du 15 Minuten ohne Pause in einer deiner Apps, geht in dieser App eine Pause auf. Hör auf oder mach 5 Minuten weiter; jede nächste Pause ist etwas länger. Nach 23:00 kommt sie nach 10 Minuten. Es misst, wie weit du scrollst, nie was du siehst.',
       ],
       [
         'Warum braucht es Zugriff auf die Bedienungshilfen? Liest es meine Nachrichten?',

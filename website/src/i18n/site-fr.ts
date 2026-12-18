@@ -243,7 +243,7 @@ export const fr: SiteText = {
       ],
       [
         'Que fait la Scroll limit ?',
-        'Scrolle 15 minutes sans pause dans une de tes apps, et une pause s’ouvre dans cette app. Arrête, ou continue 5 minutes ; chaque pause suivante est un peu plus longue. Après 23:00, elle arrive au bout de 8 minutes. Elle mesure la distance que tu scrolles, jamais ce que tu vois.',
+        'Scrolle 15 minutes sans pause dans une de tes apps, et une pause s’ouvre dans cette app. Arrête, ou continue 5 minutes ; chaque pause suivante est un peu plus longue. Après 23:00, elle arrive au bout de 10 minutes. Elle mesure la distance que tu scrolles, jamais ce que tu vois.',
       ],
       [
         'Pourquoi a-t-il besoin de l’accessibilité ? Il lit mes messages ?',

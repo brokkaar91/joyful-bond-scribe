@@ -32,7 +32,7 @@ related:
 
 Open Instellingen, dan Scroll limit.
 
-- **Je eigen limiet:** overdag 10, 15, 20 of 30 minuten; 's avonds laat 5, 8, 10 of 15.
+- **Je eigen limiet:** overdag 10, 15, 20 of 30 minuten; 's avonds laat 5 of 10.
 - **Scherm dimmen:** na "Nog 5 minuten" wordt je scherm langzaam donkerder en warmer. Dat verdwijnt zodra je de app verlaat.
 - **Zie je patroon:** Inzichten laat je langste scroll zien, wanneer het het vaakst gebeurt, en hoe je je daarna voelde.
 

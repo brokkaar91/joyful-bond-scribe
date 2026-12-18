@@ -313,7 +313,7 @@ const en = {
       ],
       [
         'What does the Scroll limit do?',
-        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 23:00 it comes after 8 minutes. It measures how far you scroll, never what you see.',
+        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 23:00 it comes after 10 minutes. It measures how far you scroll, never what you see.',
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
@@ -678,7 +678,7 @@ const nl: SiteText = {
       ],
       [
         'Wat doet de Scroll limit?',
-        'Scrol je 15 minuten zonder pauze in een van je apps, dan verschijnt er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 23:00 komt hij al na 8 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
+        'Scrol je 15 minuten zonder pauze in een van je apps, dan verschijnt er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 23:00 komt hij al na 10 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
       ],
       [
         'Waarom wil ScreenLimit weten welke app je opent? Leest het mijn berichten mee?',

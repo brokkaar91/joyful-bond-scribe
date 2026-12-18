@@ -32,7 +32,7 @@ related:
 
 Open Settings, then Scroll limit.
 
-- **Your own limit:** during the day 10, 15, 20 or 30 minutes; late in the evening 5, 8, 10 or 15.
+- **Your own limit:** during the day 10, 15, 20 or 30 minutes; late in the evening 5 or 10.
 - **Dim the screen:** after "5 more minutes" the screen slowly gets darker and warmer. It lifts the moment you leave the app.
 - **See your pattern:** Insights shows your longest scroll, when it happens most, and how you felt afterwards.
 
