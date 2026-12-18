@@ -1660,5 +1660,6 @@
  "{n} app · {limit} a day": "{n} app · {limit} per dag",
  "{n} apps · {limit} a day": "{n} apps · {limit} per dag",
  "Firm": "Stevig",
- "Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open": "Zacht = korte pauze, makkelijk over te slaan · Midden = pauze + vraag · Stevig = langere pauze, vasthouden om te openen"
+ "Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open": "Zacht = korte pauze, makkelijk over te slaan · Midden = pauze + vraag · Stevig = langere pauze, vasthouden om te openen",
+ "Made in the Netherlands by {name}.": "Gemaakt in Nederland door {name}."
 }

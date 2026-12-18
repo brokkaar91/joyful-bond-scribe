@@ -3,6 +3,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
+import { MAKER_NAME } from '@/config/contact';
 import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { sitePath, tr } from '@/i18n';
@@ -93,6 +94,9 @@ export default function About() {
       />
       <GlassButton label={tr('The science')} onPress={() => void Linking.openURL(page('/science'))} />
 
+      <Text style={[t.caption, styles.maker, { color: c.textSecondary }]}>
+        {tr('Made in the Netherlands by {name}.', { name: MAKER_NAME })}
+      </Text>
       <Chip label={tr('13+ · not a medical device')} tone="neutral" style={styles.centered} />
     </SettingsScreen>
   );
@@ -101,4 +105,5 @@ export default function About() {
 const styles = StyleSheet.create({
   card: { gap: space.xs },
   centered: { alignSelf: 'center' },
+  maker: { textAlign: 'center' },
 });

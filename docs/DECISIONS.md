@@ -5,6 +5,17 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-18 — The maker's name: Geoffrey Brokkaar
+
+Geoff: "Mijn naam is Geoffrey Brokkaar, zet dit in de hele app." Wherever ScreenLimit names its
+maker, it uses the full name, from one constant (`MAKER_NAME` in `src/config/contact.ts` and
+`website/src/config/contact.ts`):
+- App, Settings → About & privacy: "Made in the Netherlands by Geoffrey Brokkaar." (NL/DE/FR too).
+- Website: blog byline, "About the author" and the article's structured data (author), and a
+  "Made by" row on the contact page.
+The company details on the contact and privacy pages ([COMPANY NAME], address, KvK, VAT) stay open
+until Geoff sends them (docs/TODO.md).
+
 ## 2026-12-18 — One priority rule: block, then limit, then pause
 
 Geoff: features must not get in each other's way, and the Scroll limit has to count. The app

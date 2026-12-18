@@ -5,6 +5,9 @@
 export const CONTACT_EMAIL = 'hello@getscreenlimit.com';
 export const WEBSITE = 'https://getscreenlimit.com';
 
+/** Who makes ScreenLimit, shown in About & privacy (Geoffrey Brokkaar, 2026-12-18). The website uses the same one. */
+export const MAKER_NAME = 'Geoffrey Brokkaar';
+
 /**
  * The Google Play listing, once ScreenLimit is live (Geoff links it later).
  * Shared week reports carry the official Play badge; the text that goes along

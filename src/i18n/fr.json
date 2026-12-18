@@ -1660,5 +1660,6 @@
  "{n} app · {limit} a day": "{n} app · {limit} par jour",
  "{n} apps · {limit} a day": "{n} apps · {limit} par jour",
  "Firm": "Ferme",
- "Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open": "Douce = pause courte, facile à passer · Équilibrée = pause + question · Ferme = pause plus longue, maintenir pour ouvrir"
+ "Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open": "Douce = pause courte, facile à passer · Équilibrée = pause + question · Ferme = pause plus longue, maintenir pour ouvrir",
+ "Made in the Netherlands by {name}.": "Fait aux Pays-Bas par {name}."
 }
