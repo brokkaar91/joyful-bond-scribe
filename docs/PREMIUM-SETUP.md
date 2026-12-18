@@ -54,13 +54,10 @@ rekent de sales tax er zelf bij. Doe hetzelfde voor het VK (£) als je wilt: £3
 
 ## 3. De sleutel aan de build geven
 
-In een terminal in de projectmap:
-
-```
-npx eas env:create --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_JOUWSLEUTEL --environment preview --environment production --visibility plaintext
-```
-
-Daarna een nieuwe build maken (`npm run build:apk`).
+Klaar (2026-12-18): de publieke sleutel `goog_cRfJ…DpA` staat in `eas.json`, bij de profielen
+development, preview, preview-premium en production (`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`).
+Het is een publieke sleutel: die is gemaakt om in de app te zitten en mag op GitHub. De geheime
+sleutel (`sk_…`) komt nooit in de code. Maak een nieuwe build om hem te gebruiken.
 
 ## 4. Testen zonder echt geld
 

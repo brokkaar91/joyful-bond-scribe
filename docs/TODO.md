@@ -52,7 +52,8 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Play Console: abonnementen `screenlimit_premium` (`yearly`, `monthly`) en `screenlimit_student` (`yearly`), eenmalig product `screenlimit_lifetime`
 - [ ] RevenueCat: account, project, Google Play koppelen via service account
 - [ ] RevenueCat: entitlement `premium`, offerings `default` en `student`
-- [ ] Publieke sleutel (`goog_…`) in EAS zetten en een nieuwe build maken
+- [x] Publieke sleutel (`goog_…`) in `eas.json` gezet (2026-12-18)
+- [ ] Nieuwe build maken, zodat de sleutel in de app zit
 - [x] Cloudflare: `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
 - [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat)
 - [ ] Jezelf als licentietester toevoegen en een aankoop testen zonder echt geld

@@ -10,25 +10,35 @@
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleDebug"
+      },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
       }
     },
     "preview": {
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
       }
     },
     "preview-premium": {
       "extends": "preview",
       "env": {
-        "EXPO_PUBLIC_PREMIUM_PREVIEW": "1"
+        "EXPO_PUBLIC_PREMIUM_PREVIEW": "1",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
       }
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
       },
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
+      }
     }
   },
   "submit": {
