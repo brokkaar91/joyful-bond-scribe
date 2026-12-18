@@ -20,6 +20,7 @@ related:
   - /features/strict-mode
   - /stop-doomscrolling-app
   - /blog/how-to-stop-doomscrolling
+  - /compare/opal
 ---
 
 Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te geven. Dat is het idee achter ScreenLimit: open je een app die je hebt gekozen, dan krijg je eerst een korte ademhalingspauze. Daarna kies jij. Laat maar, of open de app voor 5, 10 of 15 minuten. Voor de uren waarin kiezen niet genoeg is, zoals bedtijd of een tentamenweek, sluit ScreenLimit apps helemaal.

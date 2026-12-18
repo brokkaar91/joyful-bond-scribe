@@ -642,8 +642,10 @@
         "nl": "opal alternatief android"
       },
       "angle": "Opal is iPhone-only: what Android users can use instead, honestly compared",
-      "status": "todo",
-      "path": "compare/opal"
+      "status": "published",
+      "path": "compare/opal",
+      "published": "2026-12-18",
+      "note": "Checked 2026-12-18: Opal is on Android (Google Play), so the page compares Opal and ScreenLimit on Android instead of treating Opal as iPhone-only."
     },
     {
       "slug": "one-sec",
