@@ -48,9 +48,12 @@ export default function Welcome() {
             accessibilityState={{ expanded: picking }}
             accessibilityLabel={`${tr('Language')}: ${languageName(language())}`}
             onPress={() => setPicking((p) => !p)}
-            style={[styles.lang, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
+            style={[styles.lang, styles.langButton, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
           >
-            <Text style={[t.button, { fontSize: 14, color: c.textSecondary }]}>{`${language().toUpperCase()} ▾`}</Text>
+            {/* A globe and the language's own name, so anyone sees this is where the language changes. */}
+            <Icon name="globe" size={16} color={c.textSecondary} />
+            <Text style={[t.button, { fontSize: 14, color: c.textPrimary }]}>{languageName(language())}</Text>
+            <Icon name="chevDown" size={14} color={c.textSecondary} />
           </Pressable>
         </View>
         {picking ? (
@@ -106,6 +109,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   langs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: space.sm },
+  langButton: { flexDirection: 'row', gap: 6 },
   lang: { minHeight: MIN_TOUCH, borderRadius: 999, borderWidth: 1, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
   text: { gap: space.md },
   spacer: { flexGrow: 1 },
