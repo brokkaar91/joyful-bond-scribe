@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,9 +20,6 @@ import { FACTS } from '@/data/facts';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { leavePause } from '@/services/foregroundWatcher';
-import { doomscrollSettings } from '@/services/doomscroll';
-import { startIntentionCheck } from '@/services/nudges';
-import { openChoices, scrollLimitNow } from '@/lib/doomscroll';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { DETOX_TOGETHER_ENABLED } from '@/config/features';
@@ -34,7 +31,6 @@ import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-const MINUTES = [5, 10, 15];
 
 /**
  * The preview from onboarding ("Try the pause"): the real screen with a
@@ -58,7 +54,7 @@ const DEMO: ActivePause = {
 /** What the preview pretends was spent in Instagram today. */
 const DEMO_MINUTES = 72;
 
-type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
+type DemoResult = { kind: 'closed' } | { kind: 'opened' };
 
 /**
  * B1 — the pause (Geoff, 2026-09-28; 2026-10-13: everything on one screen).
@@ -66,8 +62,9 @@ type DemoResult = { kind: 'closed' } | { kind: 'opened'; minutes: number };
  * inside it; they grow with every open of the app today (8 → 16 → 24 s).
  * Below it the minutes in the app today and the times opened, and a sourced
  * fact. Closing is the big button;
- * opening stays possible (CLAUDE.md rule 5) once the pause has run, for a
- * number of minutes the user picks. Nothing here shames.
+ * opening stays possible (CLAUDE.md rule 5) once the pause has run. One pause
+ * per opening: after that the Scroll limit takes over (2026-12-19). Nothing
+ * here shames.
  */
 export default function BlockScreen() {
   const { c, t } = useTheme();
@@ -87,25 +84,7 @@ export default function BlockScreen() {
   const detoxLoaded = useDetox((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
-  const [minutes, setMinutes] = useState(5);
-  // The "Open for …" choices never go past the Scroll limit (a limit goes before a pause).
-  const [choices, setChoices] = useState<number[]>([...MINUTES]);
-  const scrollLimitOn = useSettings((s) => s.isModuleOn('doomscroll'));
-  useEffect(() => {
-    if (demo || !scrollLimitOn) return;
-    let alive = true;
-    void doomscrollSettings().then((s) => {
-      if (!alive) return;
-      const next = openChoices(MINUTES, scrollLimitNow(new Date(), s));
-      setChoices(next);
-      setMinutes((m) => (next.includes(m) ? m : next[0]!));
-    });
-    return () => {
-      alive = false;
-    };
-  }, [demo, scrollLimitOn]);
   const [paused, setPaused] = useState(true);
-  const [choosing, setChoosing] = useState(false);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
   // The picture is chosen once, when today's minutes are in (or after a short
   // wait without them), so it never changes halfway through the breath.
@@ -196,17 +175,18 @@ export default function BlockScreen() {
                 nth: ordinal(priorOpens + 1),
                 seconds,
               })
-            : tr('Breathe along for {seconds} s. Then you choose: let it go, or open it anyway.', { seconds }),
+            : tr('Breathe along for {seconds} s. Then you choose: do something else, or open it anyway.', { seconds }),
       };
 
   async function open() {
     if (!active) return;
     if (demo) {
-      setDemoResult({ kind: 'opened', minutes });
+      setDemoResult({ kind: 'opened' });
       return;
     }
-    await resolve('intention', { intentionMin: minutes });
-    await startIntentionCheck(active.packageName, app, minutes);
+    // One pause per opening: after this the Scroll limit takes over while you
+    // stay in the app (Geoff, 2026-12-19), so there is no time to choose.
+    await resolve('opened');
     await leavePause('app');
   }
 
@@ -273,56 +253,20 @@ export default function BlockScreen() {
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
               {demoResult.kind === 'closed'
                 ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
-                : tr('In real life, Instagram now opens for {minutes} minutes, and ScreenLimit checks in when the time is up.', { minutes: demoResult.minutes })}
+                : tr('In real life, Instagram now opens. Keep scrolling, and the Scroll limit pauses you in the middle of it.')}
             </Text>
             <PrimaryButton label={params.from === 'help' ? tr('Back to the manual') : tr('Set it up for my apps')} onPress={() => router.back()} />
           </GlassCard>
         ) : (
           <>
-            <PrimaryButton label={tr('Let it go')} onPress={() => void closeApp()} />
-            {choosing ? (
-              <GlassCard style={styles.card}>
-                <Text accessibilityRole="header" style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>
-                  {tr('How long do you want?')}
-                </Text>
-                <View accessibilityRole="radiogroup" accessibilityLabel={tr('How long')} style={styles.mins}>
-                  {choices.map((m) => {
-                    const on = m === minutes;
-                    return (
-                      <Pressable
-                        key={m}
-                        accessibilityRole="radio"
-                        accessibilityState={{ selected: on }}
-                        accessibilityLabel={tr('{m} minutes', { m })}
-                        onPress={() => setMinutes(m)}
-                        style={[
-                          styles.min,
-                          { backgroundColor: on ? c.textPrimary : 'transparent', borderColor: on ? c.textPrimary : 'rgba(255,255,255,0.18)' },
-                        ]}
-                      >
-                        <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: on ? c.textOnAccent : c.textPrimary }]}>
-                          {tr('{m} min', { m })}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-                {active.shape.holdToOpen ? (
-                  <HoldButton
-                    label={tr('Hold {holdSeconds} s · open for {minutes} min', { holdSeconds, minutes })}
-                    seconds={holdSeconds}
-                    onConfirm={() => void open()}
-                  />
-                ) : (
-                  <GlassButton label={tr('Open for {minutes} min', { minutes })} onPress={() => void open()} />
-                )}
-                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('When the time is up, we check in.')}</Text>
-              </GlassCard>
+            <PrimaryButton label={tr('Do something else')} onPress={() => void closeApp()} />
+            {active.shape.holdToOpen && !paused ? (
+              <HoldButton label={tr('Hold {holdSeconds} s to open', { holdSeconds })} seconds={holdSeconds} onConfirm={() => void open()} />
             ) : (
               <GlassButton
                 label={paused ? tr('Open anyway (after the pause)') : tr('Open anyway')}
                 disabled={paused}
-                onPress={() => setChoosing(true)}
+                onPress={() => void open()}
               />
             )}
           </>
@@ -342,7 +286,6 @@ const styles = StyleSheet.create({
   message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
   spacer: { flexGrow: 1 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
-  mins: { flexDirection: 'row', gap: space.sm },
   min: {
     flex: 1,
     minHeight: MIN_TOUCH,

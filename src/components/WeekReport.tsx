@@ -313,7 +313,7 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
         : tr('opens a day'),
     });
   }
-  if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of pauses, I let it go') });
+  if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of pauses, I did something else') });
   if (f.within) stats.push({ big: tr('{ok} of {of}', { ok: f.within.ok, of: f.within.of }), small: tr('days within my limits') });
   if (f.years !== null) stats.push({ big: tr('+{n} yrs', { n: formatYears(f.years) }), small: tr('back by age 80'), violet: true });
 

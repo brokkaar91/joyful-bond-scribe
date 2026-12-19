@@ -206,14 +206,11 @@ describe('holdSeconds', () => {
 });
 
 describe('staysInApp', () => {
-  it('keeps the opening pause away while you stay in the app, with the Scroll limit on', () => {
-    expect(staysInApp('com.instagram.android', 'com.instagram.android', true)).toBe(true);
+  it('keeps the opening pause away while you stay in the app', () => {
+    expect(staysInApp('com.instagram.android', 'com.instagram.android')).toBe(true);
   });
   it('pauses again after leaving, or for another app', () => {
-    expect(staysInApp(null, 'com.instagram.android', true)).toBe(false);
-    expect(staysInApp('com.zhiliaoapp.musically', 'com.instagram.android', true)).toBe(false);
-  });
-  it('without the Scroll limit, the pause after your time still comes', () => {
-    expect(staysInApp('com.instagram.android', 'com.instagram.android', false)).toBe(false);
+    expect(staysInApp(null, 'com.instagram.android')).toBe(false);
+    expect(staysInApp('com.zhiliaoapp.musically', 'com.instagram.android')).toBe(false);
   });
 });

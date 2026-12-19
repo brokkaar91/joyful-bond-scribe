@@ -434,10 +434,10 @@
         "fr": "Puis tu choisis"
        },
        "text": {
-        "en": "“Let it go” closes the app and takes you back to your home screen. No lecture, no streak lost.",
-        "nl": "“Laat maar” sluit de app en brengt je terug naar je startscherm. Geen preek, geen reeks kwijt.",
-        "de": "„Lass gut sein“ schließt die App und bringt dich zurück auf den Startbildschirm. Keine Predigt, keine verlorene Serie.",
-        "fr": "« Laisse tomber » ferme l’app et te ramène sur ton écran d’accueil. Pas de sermon, pas de série perdue."
+        "en": "“Do something else” closes the app and takes you back to your home screen. No lecture, no streak lost.",
+        "nl": "“Iets anders doen” sluit de app en brengt je terug naar je startscherm. Geen preek, geen reeks kwijt.",
+        "de": "„Was anderes machen“ schließt die App und bringt dich zurück auf den Startbildschirm. Keine Predigt, keine verlorene Serie.",
+        "fr": "« Faire autre chose » ferme l’app et te ramène sur ton écran d’accueil. Pas de sermon, pas de série perdue."
        }
       },
       {
@@ -448,24 +448,24 @@
         "fr": "Ou ouvre-la quand même"
        },
        "text": {
-        "en": "Tap “Open anyway” and choose how long: 5, 10 or 15 minutes, never longer than your Scroll limit. For that time the app opens without a new pause, unless a limit runs out.",
-        "nl": "Tik op “Toch openen” en kies hoe lang: 5, 10 of 15 minuten, nooit langer dan je Scroll limit. Zo lang opent de app zonder nieuwe pauze, tenzij een limiet opraakt.",
-        "de": "Tipp auf „Trotzdem öffnen“ und wähl, wie lange: 5, 10 oder 15 Minuten, nie länger als dein Scroll limit. So lange geht die App ohne neue Pause auf, außer ein Limit ist aufgebraucht.",
-        "fr": "Touche « Ouvrir quand même » et choisis combien de temps : 5, 10 ou 15 minutes, jamais plus que ton Scroll limit. Pendant ce temps, l’app s’ouvre sans nouvelle pause, sauf si une limite est épuisée."
+        "en": "Tap “Open anyway” and the app opens. While you stay in it, there is no new pause: the Scroll limit takes over.",
+        "nl": "Tik op “Toch openen” en de app gaat open. Zolang je erin blijft, komt er geen nieuwe pauze: de Scroll limit neemt het over.",
+        "de": "Tipp auf „Trotzdem öffnen“, und die App geht auf. Solange du drin bleibst, kommt keine neue Pause: Das Scroll limit übernimmt.",
+        "fr": "Touche « Ouvrir quand même » et l’app s’ouvre. Tant que tu y restes, pas de nouvelle pause : le Scroll limit prend le relais."
        }
       },
       {
        "title": {
-        "en": "When the time is up, we check in",
-        "nl": "Als de tijd om is, komen we even kijken",
-        "de": "Wenn die Zeit um ist, fragen wir kurz nach",
-        "fr": "Quand le temps est écoulé, on prend de tes nouvelles"
+        "en": "Keep scrolling, and the Scroll limit comes",
+        "nl": "Blijf je scrollen, dan komt de Scroll limit",
+        "de": "Scrollst du weiter, kommt das Scroll limit",
+        "fr": "Tu continues à scroller ? Le Scroll limit arrive"
        },
        "text": {
-        "en": "A short check-in asks if you’re done. Keep going and the next pause comes.",
-        "nl": "Een korte check-in vraagt of je klaar bent. Ga je door, dan volgt de volgende pauze.",
-        "de": "Ein kurzer Check-in fragt, ob du fertig bist. Machst du weiter, kommt die nächste Pause.",
-        "fr": "Un petit point te demande si tu as fini. Si tu continues, la pause suivante arrive."
+        "en": "After 15 minutes of scrolling without a break, a pause opens right in the app. A limit that runs out brings the longer pause.",
+        "nl": "Na 15 minuten scrollen zonder pauze opent er meteen een pauze in de app. Raakt een limiet op, dan komt de langere pauze.",
+        "de": "Nach 15 Minuten Scrollen ohne Pause geht direkt in der App eine Pause auf. Ist ein Limit aufgebraucht, kommt die längere Pause.",
+        "fr": "Après 15 minutes de scroll sans pause, une pause s’ouvre directement dans l’app. Si une limite est épuisée, la pause plus longue arrive."
        }
       }
      ],
@@ -536,24 +536,24 @@
         "fr": "2. Limites"
        },
        "text": {
-        "en": "Is your App limit or Daily limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app and inside a time you chose. You can still open anyway.",
-        "nl": "Is je App limit of Daily limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app en binnen een tijd die je zelf koos. Toch openen kan altijd.",
-        "de": "Ist dein App limit oder Daily limit aufgebraucht, oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App und in einer Zeit, die du selbst gewählt hast. Trotzdem öffnen geht immer.",
-        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ton Scroll limit ? Alors la pause arrive tout de suite, même en pleine app et pendant un temps que tu as choisi. Tu peux toujours ouvrir quand même."
+        "en": "Is your App limit or Daily limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway.",
+        "nl": "Is je App limit of Daily limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd.",
+        "de": "Ist dein App limit oder Daily limit aufgebraucht, oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer.",
+        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ton Scroll limit ? Alors la pause arrive tout de suite, même en pleine app. Tu peux toujours ouvrir quand même."
        }
       },
       {
        "title": {
-        "en": "3. The pause and your chosen time",
-        "nl": "3. De pauze en je gekozen tijd",
-        "de": "3. Die Pause und deine gewählte Zeit",
-        "fr": "3. La pause et ton temps choisi"
+        "en": "3. One pause per opening",
+        "nl": "3. Eén pauze per keer openen",
+        "de": "3. Eine Pause pro Öffnen",
+        "fr": "3. Une pause par ouverture"
        },
        "text": {
-        "en": "The time you pick with \"Open for …\" is yours, but never longer than your Scroll limit. Still scrolling when it ends? Then you get the Scroll limit pause instead of a notification: one moment, not two.",
-        "nl": "De tijd die je kiest met \"Open voor …\" is van jou, maar nooit langer dan je Scroll limit. Scrol je nog als hij om is? Dan krijg je de Scroll limit-pauze in plaats van een melding: één moment, niet twee.",
-        "de": "Die Zeit, die du mit „Öffnen für …“ wählst, gehört dir, aber nie länger als dein Scroll limit. Scrollst du noch, wenn sie um ist? Dann bekommst du die Scroll-limit-Pause statt einer Benachrichtigung: ein Moment, nicht zwei.",
-        "fr": "Le temps que tu choisis avec « Ouvrir pour … » est à toi, mais jamais plus long que ton Scroll limit. Tu scrolles encore quand il se termine ? Tu as alors la pause du Scroll limit au lieu d’une notification : un seul moment, pas deux."
+        "en": "The pause comes once, when you open an app. Stay in it, and the Scroll limit and your limits take over. Leave the app and open it later, and the pause comes again.",
+        "nl": "De pauze komt één keer, als je een app opent. Blijf je erin, dan nemen de Scroll limit en je limieten het over. Verlaat je de app en open je hem later weer, dan komt de pauze opnieuw.",
+        "de": "Die Pause kommt einmal, wenn du eine App öffnest. Bleibst du drin, übernehmen das Scroll limit und deine Limits. Verlässt du die App und öffnest sie später wieder, kommt die Pause erneut.",
+        "fr": "La pause arrive une fois, quand tu ouvres une app. Tu y restes ? Le Scroll limit et tes limites prennent le relais. Tu quittes l’app et tu la rouvres plus tard ? La pause revient."
        }
       }
      ],
@@ -1350,16 +1350,16 @@
       },
       {
        "title": {
-        "en": "Late in the evening it comes sooner",
-        "nl": "Laat op de avond komt hij eerder",
-        "de": "Spät am Abend kommt sie früher",
-        "fr": "Tard le soir, elle arrive plus tôt"
+        "en": "Late in the evening",
+        "nl": "Laat op de avond",
+        "de": "Spät am Abend",
+        "fr": "Tard le soir"
        },
        "text": {
-        "en": "From 23:00, after 10 minutes. It also shows when your alarm goes off.",
-        "nl": "Vanaf 23:00 al na 10 minuten. Je ziet dan ook hoe laat je wekker gaat.",
-        "de": "Ab 23:00 nach 10 Minuten. Sie zeigt dann auch, wann dein Wecker klingelt.",
-        "fr": "À partir de 23:00, après 10 minutes. Elle affiche aussi l’heure de ton réveil."
+        "en": "From 23:00, after 15 minutes too, on a darker screen that shows when your alarm goes off. With Premium you can make it 5 or 10.",
+        "nl": "Vanaf 23:00 ook na 15 minuten, op een donkerder scherm dat laat zien hoe laat je wekker gaat. Met Premium maak je er 5 of 10 van.",
+        "de": "Ab 23:00 ebenfalls nach 15 Minuten, auf einem dunkleren Bildschirm, der zeigt, wann dein Wecker klingelt. Mit Premium machst du 5 oder 10 daraus.",
+        "fr": "À partir de 23:00, aussi après 15 minutes, sur un écran plus sombre qui affiche l’heure de ton réveil. Avec Premium, tu peux passer à 5 ou 10."
        }
       },
       {
@@ -1446,10 +1446,10 @@
         "fr": "Fixe ta propre limite"
        },
        "text": {
-        "en": "During the day: 10, 15, 20 or 30 minutes. Late in the evening: 5 or 10.",
-        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5 of 10.",
-        "de": "Tagsüber: 10, 15, 20 oder 30 Minuten. Spät am Abend: 5 oder 10.",
-        "fr": "En journée : 10, 15, 20 ou 30 minutes. Tard le soir : 5 ou 10."
+        "en": "During the day: 10, 15, 20 or 30 minutes. Late in the evening: 5, 10 or 15.",
+        "nl": "Overdag: 10, 15, 20 of 30 minuten. Laat op de avond: 5, 10 of 15.",
+        "de": "Tagsüber: 10, 15, 20 oder 30 Minuten. Spät am Abend: 5, 10 oder 15.",
+        "fr": "En journée : 10, 15, 20 ou 30 minutes. Tard le soir : 5, 10 ou 15."
        }
       },
       {

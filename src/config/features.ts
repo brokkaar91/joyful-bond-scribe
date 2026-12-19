@@ -81,8 +81,9 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   doomscroll: {
     get title() { return tr('Scroll limit'); },
     get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
-    // Premium as a whole (Geoff, 2026-10-13: "Ik vind dat de doomscroll premium moet zijn").
-    premium: true,
+    // Free for everyone at 15 minutes, day and evening; Premium chooses its own
+    // times and dimming (Geoff, 2026-12-19: one pause, then the Scroll limit).
+    premium: false,
   },
   ai: {
     get title() { return tr('Think first'); },

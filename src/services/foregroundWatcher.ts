@@ -286,7 +286,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   }
 
   // Moving around inside the app you are already in is not opening it again.
-  if (staysInApp(inside, packageName, useSettings.getState().isModuleOn('doomscroll'))) return;
+  if (staysInApp(inside, packageName)) return;
   if (inside !== packageName) inside = null;
 
   // Thinking first, then going to the AI app: that is the "tried it myself

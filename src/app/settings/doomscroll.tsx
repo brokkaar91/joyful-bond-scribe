@@ -73,13 +73,16 @@ export default function DoomscrollSettingsScreen() {
       }),
     },
     { icon: 'eye', text: tr('Watching a video or listening to a podcast does not count. Only scrolling does.') },
-    {
-      icon: 'moon',
-      text: tr('From {hour}:00 it comes sooner: after {minutes} minutes.', {
-        hour: current.nightFrom,
-        minutes: current.nightAfterMin,
-      }),
-    },
+    // Only when the evening limit differs (Premium); free is 15 minutes all day.
+    ...(current.nightAfterMin !== current.afterMin
+      ? [{
+          icon: 'moon' as IconName,
+          text: tr('From {hour}:00 it comes sooner: after {minutes} minutes.', {
+            hour: current.nightFrom,
+            minutes: current.nightAfterMin,
+          }),
+        }]
+      : []),
     { icon: 'lock', text: tr('Keep going and the next pause is longer: 8, then 16, then 24 seconds.') },
     { icon: 'check', text: tr('One question each time: do you feel better than when you started?') },
   ];
@@ -94,7 +97,6 @@ export default function DoomscrollSettingsScreen() {
           value={on}
           label={tr('Scroll limit')}
           onChange={(v) => {
-            if (v && !requirePremium('doomscroll')) return;
             void settings.setModule('doomscroll', v);
           }}
         />

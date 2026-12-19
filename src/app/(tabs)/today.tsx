@@ -339,7 +339,6 @@ export default function Today() {
           icon: 'wave' as IconName,
           href: '/settings/doomscroll',
           tone: 'accent' as const,
-          premium: 'doomscroll' as const,
         }]
       : []),
     ...(FEATURES.feed

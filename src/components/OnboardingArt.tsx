@@ -530,7 +530,7 @@ export function FreeVsPremium({ play }: { play: boolean }) {
     [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
     [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
     [tr('Strict mode: no way around it'), '–', yes],
-    ...(FEATURES.doomscroll ? [[tr('Scroll limit: a pause mid-scroll'), '–', yes] as [string, string, string]] : []),
+    ...(FEATURES.doomscroll ? [[tr('Scroll limit: a pause mid-scroll'), tr('{m} min', { m: 15 }), tr('Your own time')] as [string, string, string]] : []),
     ...(FEATURES.feed ? [[tr('Feed block: keep the app, lose the feed'), '–', yes] as [string, string, string]] : []),
     [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), '–', yes],
     [tr('Your full weekly report'), '–', yes],

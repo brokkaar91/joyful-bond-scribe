@@ -75,7 +75,7 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
     return tr('Block every app that pulls you in');
   },
   get doomscroll() {
-    return tr('A pause in the middle of a long scroll');
+    return tr('Choose your own Scroll limit');
   },
   get schedules() {
     return tr('As many blocks as your days need');

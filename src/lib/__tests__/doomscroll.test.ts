@@ -15,7 +15,8 @@ import {
   type DoomscrollSession,
 } from '../doomscroll';
 
-const S = DEFAULT_DOOMSCROLL;
+// The evening limit only differs when someone picks it (Premium).
+const S = { ...DEFAULT_DOOMSCROLL, nightAfterMin: 10 };
 const at = (h: number, m = 0) => new Date(2026, 8, 25, h, m);
 
 describe('firstCheckAt', () => {
@@ -46,13 +47,15 @@ describe('escalation', () => {
 
 describe('effectiveSettings', () => {
   it('gives free users the defaults, without dimming', () => {
-    expect(effectiveSettings({ afterMin: 30, dim: true }, false)).toEqual({ ...S, dim: false });
+    expect(effectiveSettings({ afterMin: 30, dim: true }, false)).toEqual({ ...DEFAULT_DOOMSCROLL, dim: false });
   });
 
   it('lets Premium choose, and ignores nonsense', () => {
     expect(effectiveSettings({ afterMin: 30, nightAfterMin: 5 }, true)).toMatchObject({ afterMin: 30, nightAfterMin: 5, dim: true });
     // The old 8-minute evening choice becomes the default (Geoff, 2026-12-18).
-    expect(effectiveSettings({ nightAfterMin: 8 }, true).nightAfterMin).toBe(10);
+    expect(effectiveSettings({ nightAfterMin: 8 }, true).nightAfterMin).toBe(15);
+    // Free: 15 minutes, day and evening, no dimming.
+    expect(effectiveSettings({ afterMin: 10, nightAfterMin: 5 }, false)).toMatchObject({ afterMin: 15, nightAfterMin: 15, dim: false });
     expect(effectiveSettings({ afterMin: -3, repeatMin: 0 }, true)).toMatchObject({ afterMin: 15, repeatMin: 5 });
   });
 });

@@ -49,10 +49,10 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   doomscroll: {
     icon: 'wave',
     title: () => tr('Scroll limit'),
-    short: () => tr('A pause mid-scroll'),
+    short: () => tr('Your own time, and dimming'),
     steps: () => [
       tr('Choose after how many minutes of scrolling the pause comes.'),
-      tr('Late in the evening it comes sooner.'),
+      tr('Late in the evening, make it come sooner if you like.'),
       tr('Keep going for 5 more minutes, or put the phone away.'),
     ],
     href: '/settings/doomscroll',
