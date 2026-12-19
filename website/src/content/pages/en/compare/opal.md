@@ -1,27 +1,27 @@
 ---
-title: "Opal alternative for Android: ScreenLimit vs Opal compared"
+title: "Opal alternative for Android: ScreenLimit vs Opal"
 h1: "Looking for an Opal alternative on Android? Meet ScreenLimit"
-description: "ScreenLimit vs Opal on Android: blocks when you mean it, a Pause and Scroll limit when that's enough, no account, and less than half Opal's yearly price."
-lead: "ScreenLimit is an app blocker built for Android first: real blocks for the hours that matter, limits and a Pause for the rest of the day, no account, and a lower price. Here is how it compares with Opal, checked at the source."
+description: "ScreenLimit vs Opal on Android: a pause that lets you choose, a Scroll limit, no account, and Premium for less than half the price of Opal Pro."
+lead: "Opal is a well-known focus app that now also runs on Android. ScreenLimit is built for Android first, with more ways to stop scrolling, no account and a much lower price. Here is how they compare."
 keyword: "opal alternative android"
 kind: compare
-updated: 2026-12-18
+updated: 2026-12-19
 checked: 2026-12-18
 faq:
-  - q: "What is a good Opal alternative for Android?"
-    a: "ScreenLimit: Screen Time Guard is built for Android first. It blocks apps on a schedule or right now, adds a Daily limit, App limits, a Pause and a Scroll limit, blocks websites, and works without an account. Premium costs €39.99 a year, and the free version is useful on its own."
-  - q: "Which is cheaper, ScreenLimit or Opal?"
-    a: "ScreenLimit. Premium costs €6.99 a month or €39.99 a year, students pay €19.99 a year, and lifetime is €59.99 as a launch offer. Opal Pro costs $19.99 a month, $99.99 a year or $399.99 once on its own pricing page."
+  - q: "What is the best Opal alternative for Android?"
+    a: "If you mainly want to scroll less on an Android phone, ScreenLimit gives you blocks, limits, a Pause with a choice and a Scroll limit, without an account and for €39.99 a year. If you also need to block apps on an iPhone or Mac, Opal covers those devices."
   - q: "Is Opal available on Android?"
     a: "Yes. Opal is on Google Play as \"Opal Screen Time Limit & Timer\". Its website says it runs on iPhone, iPad, Android and Mac."
+  - q: "Which is cheaper, Opal or ScreenLimit?"
+    a: "ScreenLimit. Premium costs €6.99 a month or €39.99 a year, students pay €19.99 a year, and lifetime is €59.99 as a launch offer. Opal Pro costs $19.99 a month, $99.99 a year or $399.99 once on its own pricing page. Both have a free version."
   - q: "Do I need an account for ScreenLimit?"
     a: "No. You can use ScreenLimit without signing up, and which apps you open and for how long stays on your phone. There are no ads, trackers or analytics."
   - q: "When can I use ScreenLimit?"
-    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready, or start the free 7-day reset plan today, no app needed."
+    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready. Until then you can start the free 7-day reset plan, no app needed."
 related:
   - /app-blocker-android
-  - /features/strict-mode
   - /features/doomscroll-limit
+  - /features/strict-mode
   - /blog/how-to-stop-doomscrolling
 sources:
   - title: "Opal for Android: App Blocker and Screen Time"
@@ -42,48 +42,49 @@ sources:
     url: "https://apps.apple.com/us/app/opal-screen-time-control/id1497465230"
 ---
 
-If you are on Android and looking for an Opal alternative, ScreenLimit is built for exactly that phone. It closes apps when you really mean it, gives you limits and a Pause for the rest of the day, catches long scrolls while they happen, and does all of it without an account, at less than half of Opal's yearly price. ScreenLimit is our app, so we checked Opal's website, pricing page and store pages on December 18, 2026, and only list what we could confirm there. Opal is on Android too, so you have a real choice.
+If you want to scroll less on an Android phone, ScreenLimit gives you more ways to do it than Opal, without an account, and Premium costs less than half of what Opal Pro charges. Opal is a good focus app, and it now runs on Android too, so it is worth a fair look. ScreenLimit is our app, so we stick to facts: we checked Opal's website, pricing page and store pages on December 18, 2026, and left out anything we could not confirm.
 
 ## ScreenLimit and Opal at a glance
 
 | | ScreenLimit | Opal |
 | --- | --- | --- |
-| Built for | Android first, from January 2027 (waitlist now) | iPhone, iPad, Mac and Android |
+| Built for | Android first; launches January 2027 (waitlist now) | iPhone, iPad, Mac and Android |
 | Free version | [Pause](/features/pause-before-apps) for 3 apps, App limits, 1 App block, Focus up to 30 minutes, gambling and adult sites blocked | 3 Rules (schedule, time limit or open limit), app blocking, basic timers |
 | Monthly | €6.99 | $19.99 (3 days free) |
-| Yearly | €39.99 with 7 days free; students €19.99 | $99.99 (1 week free) |
+| Yearly | €39.99 with 7 days free | $99.99 (1 week free) |
+| Students | €19.99 a year | 40% off, in the US |
 | One-time | €59.99 lifetime as a launch offer (regular €119.99) | $399.99 lifetime |
-| Blocks | App block on a schedule, Focus right now, Strict mode, Site block | Focus Sessions and repeating schedules |
-| Limits and pauses | Daily limit, App limit, a Pause that grows, Scroll limit | App Limits and Open Limits |
-| A limit in the middle of a long scroll | Yes, the [Scroll limit](/features/doomscroll-limit) | Not found on its pages |
-| Strictest setting | [Strict mode](/features/strict-mode): can't be stopped halfway, with a fair way out | Hard Mode (Pro, per its pricing page) |
-| Account | No account needed | Not stated on its Android page |
-| Data leaving the phone | Usage stays on the phone; no ads, trackers or analytics | Google Play's data safety section: may share location with third parties, may collect personal info and app activity |
+| Blocks apps | Yes: on a schedule (App block), right now (Focus) and with [Strict mode](/features/strict-mode) | Yes: Focus Sessions, repeating schedules, after daily limits |
+| Pause with a choice before apps | Yes, and it grows when you keep going back | Not mentioned on its Android page |
+| Pause in the middle of a long scroll | Yes, the [Scroll limit](/features/doomscroll-limit) | Not found on its pages |
+| Block websites | Yes, [Site block](/features/block-websites) in Chrome, Samsung Internet, Firefox, Brave and Edge; gambling and adult sites free | Not mentioned on its Android page |
+| Account | Not needed | Not stated on its Android page |
+| Data leaving the phone | Your usage stays on the phone; no ads, trackers or analytics | Description: "Your data never leaves your device." Google Play's data safety section says it may share location with third parties and may collect personal info and app activity |
 
-Opal's prices come from its pricing page, in US dollars, and its monthly and yearly prices match its US App Store listing. Its Android page says prices depend on your country and show in Google Play before you pay.
+Opal's prices come from its pricing page, in US dollars; the monthly and yearly prices match its US App Store listing. Opal's Android page says prices depend on your country and show in Google Play before you pay.
 
-## Why Android users choose ScreenLimit
+## Why ScreenLimit fits Android users who want to scroll less
 
-**Blocks that hold, and a way out that is fair.** [App block](/features/focus-mode) closes apps at set times, such as every night from 23:00 to 07:00, and Focus closes them right now. Switch on [Strict mode](/features/strict-mode) and a block can't be stopped halfway. Making a rule lighter only counts from tomorrow, so a tired version of you at 1 a.m. can't undo what you decided on a strong day. Still, there is always a fair way out: wait 15 minutes to open an app for 10 minutes, or use an emergency open three times a week for a ticket or a code. Blocks you can live with are blocks you keep.
+**More than a wall.** Most blockers give you one tool: a block. ScreenLimit gives you layers. A Pause before the apps you choose, where you breathe along while a shield fills and then decide: "Let it go", or open the app for a while. Go back again the same day and the pause gets longer. In a study published in PNAS, people with a pause app opened their chosen apps 57% less often after six weeks; we explain the research in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling). When choosing is not enough, App block, Focus and Strict mode close apps completely.
 
-**More than on or off.** Not every hour needs a wall. With a Daily limit and an App limit you decide how much time an app gets, and you get a heads-up at 80%. A Pause can come before the apps you pick: you breathe along while a shield fills, then choose "Let it go" or open the app for a while. Open the same app again that day and the pause gets longer. In a study published in PNAS, people with a pause app opened their chosen apps 57% less often after six weeks. We explain the research in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling).
+**It stops the long scroll, not just the start.** Many people are fine opening Instagram; the trouble is the 40 minutes after. The Scroll limit notices when you have been scrolling for a long time, by default after 15 minutes during the day and 8 minutes after 23:00, and asks one question: do you feel better than when you started? Watching a video does not count, only scrolling. We did not find anything like it on Opal's pages.
 
-**It catches the long scroll.** The [Scroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break, by default after 15 minutes during the day and 10 minutes from 23:00, and asks one question: do you feel better than when you started? We did not find anything like it on Opal's pages.
+**Limits that add up to time back.** Daily limit and App limit let you choose how many minutes you want to give your phone and each app. At 80% you get a heads-up, and when the time is up the next pause gets longer. App limits are part of the free version. Read how they work on the [App limit page](/features/app-timers).
 
-**Websites too, with two categories free for everyone.** [Site block](/features/block-websites) works in Chrome, Samsung Internet, Firefox, Brave and Edge. Blocking gambling and adult sites is free, with anonymous help lines on the block screen.
+**Strict when you mean it, with a fair way out.** Strict mode cannot be switched off halfway, and making a rule lighter only counts from tomorrow, so a tired 1 a.m. version of you can't undo it. You can still wait 15 minutes to open an app for 10 minutes, and there is an emergency open three times a week for a ticket or a code. A block that never opens tends to get switched off for good; one with a fair way out keeps working.
 
-**Private by design.** No account, no ads, no trackers, no analytics. Which apps you open and for how long stays on your phone.
+**Private by design.** No account, no ads, no trackers, no analytics. Which apps you open and for how long stays on your phone. ScreenLimit tells you exactly what it reads before you allow it, and it never reads your messages.
 
-**A fair price.** Premium costs €39.99 a year, less than half of Opal Pro's $99.99. Students pay €19.99 a year, and lifetime is €59.99 as a launch offer, against $399.99 for Opal's lifetime plan. The free version is useful on its own, for as long as you like.
+**A price that makes sense.** Premium costs €39.99 a year, less than half of Opal Pro's $99.99. Students pay €19.99 a year, and lifetime is €59.99 as a launch offer, against $399.99 for Opal's lifetime plan. The free version is useful on its own, for as long as you like.
 
-## Where Opal does well
+## Where Opal has the edge
 
-Opal is a solid app, and in two situations it fits better. First, it runs on iPhone, iPad and Mac as well as Android, so if you want one app across a phone and a laptop, Opal covers that today. ScreenLimit is Android only. Second, Opal leans into focus tools: Focus Sessions with a Pomodoro timer, streaks, weekly reports and the Opal Score. Its pricing page also lists Hard Mode, described as "No way out. You can't turn Opal off." If you want a block with no exit at all, that is Opal's choice; ScreenLimit always keeps a fair way out on purpose.
+To be fair, Opal does two things ScreenLimit does not. It is available today and runs on iPhone, iPad and Mac as well as Android, so if you need one blocker across your phone and your laptop, Opal covers that. And Opal Pro has Hard Mode, which its site describes as "No way out. You can't turn Opal off." If you truly want a block with no exit at all, that is Opal's choice; ScreenLimit deliberately always keeps a way out. Opal also leans on focus tools such as a Pomodoro timer, streaks and its Opal Score.
 
-## Which one fits you?
+## Which one suits you?
 
-**ScreenLimit fits you if** you use an Android phone, you want blocks for bedtime, study or work plus limits and a Pause for the rest of the day, you want help in the middle of a long scroll, you would rather not make an account, or you want to pay less.
+**Choose ScreenLimit if** you use Android and want to scroll less without being locked out all day: a Pause that asks before you open, a Scroll limit that steps in during long scrolls, blocks for bedtime or exams, Site block for the websites that pull you in, no account, and a fair price.
 
-**Opal fits you if** you mainly use an iPhone or a Mac, or you want focus timers and scores on several devices.
+**Choose Opal if** you also need to block apps on an iPhone, iPad or Mac, or you want a block that cannot be undone in any way.
 
-ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page, join the waitlist, or start the free [7-day reset plan](/plan) today, no app needed.
+ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page and join the waitlist, or start the free [7-day reset plan](/plan) today, no app needed.

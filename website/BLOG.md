@@ -155,8 +155,15 @@ Everything in sections 2, 4 and 5 applies, plus:
 - **A comparison table near the top:** platform (Android/iPhone), price (free part,
   monthly, yearly), what it blocks or pauses, account needed, what data leaves the phone,
   standout feature. Only facts you checked; leave a cell out rather than guess.
-- **Say where the other app wins.** At least two real strengths of the other app, and
-  who it suits better. This is what makes readers trust the page.
+- **ScreenLimit leads (Geoff, 2026-12-19).** The page is ours and must make the case for
+  ScreenLimit: the first paragraph says why ScreenLimit fits the reader, the table puts
+  ScreenLimit in the first column, with rows where ScreenLimit stands out (Pause with a choice,
+  Scroll limit, Site block, no account, student price, price), and the first and longest
+  section is "Why ScreenLimit fits …". Never praise the other app with ratings, download
+  counts or "the simpler choice", and never end on its strengths.
+- **Then say briefly where the other app wins.** One short section after ScreenLimit's,
+  with at least two real strengths of the other app (facts, no put-downs), and one line on
+  who it suits better. Honesty here is what makes readers trust the page; it is not the focus.
 - **No put-downs,** no claims about the other company's intentions, no "best" without
   saying for whom. Use the other app's name only to describe it.
 - At least 800 words, at least two `##` sections, 3–5 FAQ, at least two internal links
