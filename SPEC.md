@@ -9,7 +9,7 @@ before phase 6 is done. Every module can be switched on/off by the user (Setting
 feature flag, so a feature that causes trouble in Google Play review can be disabled without blocking the launch.
 
 Positioning: an awareness app for phone and AI use, 18+ (young adults 18–29, NL + Flanders), English UI.
-Tagline: "Use your phone. Don't let it use you."  Subline: "Pause before you scroll. Think before you prompt."
+Tagline: "Take back your life."  Subline: "Pause before you scroll. Think before you prompt."
 
 ## 0. The pause
 Every pause is a short breathing moment (8 s; 16 s or 24 s when a limit is used up) with one sourced fact, then a

@@ -78,9 +78,9 @@ export default function Welcome() {
 
         <Reveal play={play} delay={2300} style={styles.text}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
-            {tr('Use your phone.')}
+            {tr('Take back')}
             {'\n'}
-            {tr('Don’t let it use you.')}
+            {tr('your life.')}
           </Text>
           {/* The app in one sentence, the same on Today and in the store (Geoff, 2026-12-05). */}
           <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, color: c.textPrimary }]}>

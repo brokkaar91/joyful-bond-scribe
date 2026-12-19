@@ -5,6 +5,13 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-19 — English slogan: "Take back your life."
+
+Geoff chose "Take back your life." as the English slogan (replacing "Use your phone. Don't let it
+use you."), after hearing the downsides (generic, a heavier tone). Dutch, German and French keep
+their own slogans. Changed in the app (welcome, shared week image), the website, the brand and
+blog guides, the scheduled tasks and the carousel CTA.
+
 ## 2026-12-19 — Paywall for people who already have Premium
 
 Someone with an active `premium` entitlement no longer sees plans to buy. The paywall shows
