@@ -6,7 +6,10 @@ import { language } from '@/i18n';
  * Purchases go through RevenueCat on top of Google Play Billing. The products
  * live in Play Console; the ids below must match what is set up there and in
  * the RevenueCat dashboard. Nothing here is a secret: the RevenueCat Android
- * key is a public SDK key and comes from the build environment, never from git.
+ * key is a public SDK key (goog_…), made to ship inside the app. It is set on
+ * purpose in eas.json (EXPO_PUBLIC_REVENUECAT_ANDROID_KEY, every build profile),
+ * so it is in git, and that is safe. The secret key (sk_…) never goes in the
+ * app or the repo.
  */
 
 /** Build-time switch (CLAUDE.md rule 9). Off = no paywall and everything unlocked. */
@@ -19,7 +22,7 @@ export const BILLING_ENABLED = true;
  */
 export const INVITES_ENABLED = BILLING_ENABLED;
 
-/** Public RevenueCat SDK key for Android, set in EAS as an environment variable. */
+/** Public RevenueCat SDK key for Android, from eas.json (see above). */
 export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
 
 /**
