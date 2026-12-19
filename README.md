@@ -3,7 +3,7 @@
 > Use your phone. Don't let it use you. (Dutch: "Minder scherm. Meer leven.")
 
 An Android app blocker against doomscrolling, in English, Dutch, German and French. Open an app you
-chose and a short breathing pause comes first, with one sourced fact. Then you choose: let it go, or
+chose and a short breathing pause comes first, with one sourced fact. Then you choose: do something else, or
 open anyway. Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 
 Everything stays on the phone. No analytics, no ads, no trackers.

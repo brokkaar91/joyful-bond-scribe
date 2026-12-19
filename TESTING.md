@@ -93,7 +93,7 @@ Dit is de belangrijkste test. Werkt dit niet, dan werkt niets.
 | 0.1 | Doorloop de onboarding, geef alle rechten | Bij "Toestemmingen" staan alle vier op "Granted" |
 | 0.2 | Kies Instagram (of TikTok) als app | Hij staat aangevinkt in de lijst |
 | 0.3 | Ga naar het beginscherm en open Instagram | **Binnen 1 seconde** verschijnt de 8 over Instagram heen |
-| 0.4 | Druk op "Let it go" | Je gaat naar je beginscherm, Instagram is dicht |
+| 0.4 | Druk op "Do something else" | Je gaat naar je beginscherm, Instagram is dicht |
 | 0.5 | Open Instagram opnieuw | De 8 komt weer, en het chipje bovenin zegt nu "2nd time today" |
 | 0.6 | Wacht de 8 uit en druk op "Open anyway" | Instagram opent gewoon |
 | 0.7 | Ga uit Instagram en open hem binnen 10 minuten weer | **Geen** pauze — dat is de rustperiode |
@@ -127,14 +127,14 @@ Instellingen → "Keep PauseLoop8 running" voor de stappen per merk.
 | 1.5 | Let op de gloed | Bovenste lus licht op rond 2 seconden, onderste rond 6 seconden |
 | 1.6 | Kijk of het vloeiend is | 60 fps, geen schokken. Test dit op je *langzaamste* telefoon |
 | 1.7 | "Open anyway" tijdens de eerste seconden | Die knop is **grijs** tot de 8 rond is. Daarna pas klikbaar |
-| 1.8 | Druk op de terugknop van Android tijdens een pauze | Zelfde als "Let it go" — je kunt de 8 er dus niet mee wegklikken |
+| 1.8 | Druk op de terugknop van Android tijdens een pauze | Zelfde als "Do something else" — je kunt de 8 er dus niet mee wegklikken |
 
 ### Nachtvariant
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
 | 1.9 | Zet je telefoonklok op 23:00 en open Instagram | Donkere achtergrond (#15122A), tekst "It's late. Breathe." |
-| 1.10 | Kijk naar de knop | Er staat "Let it go · sleep well" |
+| 1.10 | Kijk naar de knop | Er staat "Do something else" |
 | 1.11 | Kijk naar het feitje | Het gaat over slaap |
 
 ### Minder beweging

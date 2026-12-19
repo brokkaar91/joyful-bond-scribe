@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Is ScreenLimit free?"
-    a: "Yes. The free version includes pauses before 3 apps, App limits, 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, the Scroll limit and website blocking."
+    a: "Yes. The free version includes pauses before 3 apps, the Scroll limit, App limits, 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, and website blocking."
   - q: "Does ScreenLimit need an account?"
     a: "No. You can use it without an account, and your usage stays on your phone. An account is optional."
   - q: "Can I still use an app when I really need it?"
@@ -24,7 +24,7 @@ related:
   - /blog/best-app-blockers-android
 ---
 
-An app blocker should make the impulse visible, not make you feel guilty. That is the idea behind ScreenLimit: when you open an app you picked, you first get a short breathing pause. Then you choose. Let it go, or open the app for 5, 10 or 15 minutes. For the hours when choosing is not enough, such as bedtime or an exam week, ScreenLimit closes apps completely.
+An app blocker should make the impulse visible, not make you feel guilty. That is the idea behind ScreenLimit: when you open an app you picked, you first get a short breathing pause. Then you choose. Do something else, or open it anyway; keep scrolling and the Scroll limit takes over. For the hours when choosing is not enough, such as bedtime or an exam week, ScreenLimit closes apps completely.
 
 ## Two ways to block, one app
 

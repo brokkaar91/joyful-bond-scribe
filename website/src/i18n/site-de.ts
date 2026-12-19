@@ -72,7 +72,7 @@ export const de: SiteText = {
     steps: [
       ['Wähl deine Apps', 'Instagram, TikTok, YouTube – alles, was dich reinzieht.'],
       ['Öffne sie wie immer', 'ScreenLimit ist mit einer kurzen Atempause da und zeigt dir, wie viele Minuten du heute schon dort warst und wie oft du sie geöffnet hast.'],
-      ['Du entscheidest', 'Lass es gut sein oder öffne sie für 5, 10 oder 15 Minuten. Mit jedem Öffnen an diesem Tag wird die nächste Pause etwas länger. Ohne Predigt.'],
+      ['Du entscheidest', 'Mach was anderes oder öffne sie trotzdem. Scrollst du weiter, übernimmt das Scroll limit. Mit jedem Öffnen an diesem Tag wird die nächste Pause etwas länger. Ohne Predigt.'],
     ] as Pair[],
   },
   timers: {
@@ -89,13 +89,13 @@ export const de: SiteText = {
   },
   doom: {
     chip: 'Neu: Scroll limit',
-    eyebrow: 'Neu · Scroll limit · Premium',
+    eyebrow: 'Neu · Scroll limit · Gratis',
     title: 'Hängst du im Scrollen fest? Es greift ein.',
     lead: 'Nach 15 Minuten Scrollen ohne Pause geht direkt in der App eine Pause auf. Machst du weiter, dauert die nächste etwas länger. Es sperrt nie: Weitermachen geht immer.',
     points: [
       ['Jedes Mal etwas länger', '8, dann 16, dann 24 Sekunden zum Atmen vor „5 Minuten mehr“.'],
       ['Eine ehrliche Frage', 'Fühlst du dich besser als am Anfang? Deine Antworten bleiben auf deinem Handy.'],
-      ['Nachts früher', 'Nach 23:00 kommt die Pause schon nach 10 Minuten, auf dunklem Bildschirm, und zeigt, wie viel Schlaf bis zu deinem Wecker bleibt.'],
+      ['Deine Nacht im Blick', 'Nach 23:00 wird die Pause dunkel und zeigt, wie viel Schlaf bis zu deinem Wecker bleibt. Mit Premium kann sie auch früher kommen.'],
       ['Ein Scroll-Meter', 'Sieh, wie weit dein Daumen gekommen ist, in Metern. Er unterscheidet auch Scrollen von Schauen: Ein langes Video oder ein Podcast bekommt nie eine Pause.'],
       ['Ein Bildschirm, der dimmt', 'Machst du weiter, wird der Bildschirm langsam dunkler und wärmer. Premium.'],
     ] as Pair[],
@@ -108,7 +108,7 @@ export const de: SiteText = {
     lead: 'Fang mit einer Pause an. Leg Sperren für die Stunden an, die zählen. Und wenn du es ernst meinst, schalte den Strict mode ein. Du entscheidest, wie weit es geht.',
     firmness: 'Konsequenz {n} von 4',
     rungs: [
-      ['Pause', 'Atme mit dem Schild, bevor die App aufgeht – mit jedem Öffnen an diesem Tag etwas länger. Dann lass es gut sein oder mach 5, 10 oder 15 Minuten weiter.', 'Gratis', 1],
+      ['Pause', 'Atme mit dem Schild, bevor die App aufgeht – mit jedem Öffnen an diesem Tag etwas länger. Dann mach was anderes oder öffne sie, und das Scroll limit übernimmt.', 'Gratis', 1],
       ['Focus jetzt', 'Stell ein, wie lange deine Apps Pause haben, von 5 Minuten bis 4 Stunden. Früher aufhören geht.', 'Gratis bis 30 Min.', 2],
       ['Sperren nach Zeitplan', 'Schlafenszeit, Lernen, konzentriertes Arbeiten: Starte mit einer fertigen Vorlage, wähl die Apps, die am stärksten ziehen, und dreh an den Stundenrädern. Sie starten von selbst.', '1 gratis', 3],
       ['Strict mode', 'Eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten: Der Impuls geht meistens von selbst vorbei. Ein echter Notfall? 3 Sekunden gedrückt halten, und sie geht sofort auf, 3-mal pro Woche.', 'Premium', 4],
@@ -198,7 +198,7 @@ export const de: SiteText = {
       ['Site block', 'y', 'no', 'y'],
       ['Zurückgewonnene Zeit im Vergleich zu deiner eigenen Woche davor', 'y', 'no', 'some'],
       ['Eine Pause mitten in langem Scrollen', 'y', 'no', 'some'],
-      ['Ein Limit pro App, mit der Zeit, die es dir zurückholt', 'y', 'some', 'some'],
+      ['Ein App limit pro App, mit der Zeit, die es dir zurückholt', 'y', 'some', 'some'],
       ['Kein Konto nötig', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
     note: '* Die eingebaute Pause von Android kam 2026. Funktionen anderer Apps unterscheiden sich; geprüft am [CHECK DATE]. Wir nennen nur Apps, bei denen wir die Quelle zeigen können.',
@@ -208,13 +208,13 @@ export const de: SiteText = {
     title: 'Gratis starten. Premium, wenn du mehr willst.',
     free: 'Gratis',
     freeSub: 'Für immer. Keine Karte nötig.',
-    freeItems: ['Pausen vor 3 Apps', 'Ein Limit pro App', '1 Sperre nach Zeitplan', 'Focus bis 30 Minuten'],
+    freeItems: ['Pausen vor 3 Apps', 'Scroll limit mit 15 Minuten', 'Ein App limit pro App', '1 Sperre nach Zeitplan', 'Focus bis 30 Minuten'],
     premium: 'Premium',
     trial: '7 Tage gratis',
     perYear: 'pro Jahr · {perMonth} pro Monat',
     other: 'Oder {monthly} pro Monat · Studierende {student} pro Jahr',
     premiumItems: [
-      'Scroll limit, mit deinem eigenen Limit und Dimmen',
+      'Dein eigenes Scroll limit, und Dimmen',
       'Jede App, jede Sperre',
       'Strict mode',
       'Site block',
@@ -243,7 +243,7 @@ export const de: SiteText = {
       ],
       [
         'Was macht das Scroll limit?',
-        'Scrollst du 15 Minuten ohne Pause in einer deiner Apps, geht in dieser App eine Pause auf. Hör auf oder mach 5 Minuten weiter; jede nächste Pause ist etwas länger. Nach 23:00 kommt sie nach 10 Minuten. Es misst, wie weit du scrollst, nie was du siehst.',
+        'Scrollst du 15 Minuten ohne Pause in einer deiner Apps, geht in dieser App eine Pause auf. Hör auf oder mach 5 Minuten weiter; jede nächste Pause ist etwas länger. Es ist gratis; mit Premium wählst du dein eigenes Limit. Es misst, wie weit du scrollst, nie was du siehst.',
       ],
       [
         'Warum braucht es Zugriff auf die Bedienungshilfen? Liest es meine Nachrichten?',

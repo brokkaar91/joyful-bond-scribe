@@ -136,12 +136,12 @@ const en = {
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
       ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your minutes there today and how often you opened it.'],
-      ['You choose', 'Let it go, or open it for 5, 10 or 15 minutes. Each open that day makes the next pause a little longer. No lectures.'],
+      ['You choose', 'Do something else, or open it anyway. Keep scrolling, and the Scroll limit takes over. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
   timers: {
     eyebrow: 'App limit',
-    title: 'A timer per app. See what you win.',
+    title: 'An App limit per app. See what you win.',
     lead: 'Give each app its own minutes a day, a bit under what you use now. ScreenLimit adds up what that wins you back: per week, per year, and by the time you are 80.',
     points: [
       ['Set in one step', 'Right after choosing your apps, with − and +. Your time back changes as you go.'],
@@ -153,13 +153,13 @@ const en = {
   },
   doom: {
     chip: 'New: Scroll limit',
-    eyebrow: 'New · Scroll limit · Premium',
+    eyebrow: 'New · Scroll limit · Free',
     title: 'Stuck in the scroll? It steps in.',
     lead: 'After 15 minutes of scrolling without a break, a pause opens right inside the app. Keep going and the next one lasts a little longer. It never blocks: carrying on is always possible.',
     points: [
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
       ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
-      ['Sooner at night', 'After 23:00 the pause comes after 10 minutes, on a dark screen, and shows how much sleep is left before your alarm.'],
+      ['Your night in view', 'After 23:00 the pause turns dark and shows how much sleep is left before your alarm. With Premium it can come sooner, too.'],
       ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
     ] as Pair[],
@@ -172,7 +172,7 @@ const en = {
     lead: 'Start with a pause. Add blocks for the hours that matter. When you really mean it, switch on Strict mode. You decide how far it goes.',
     firmness: 'Firmness {n} of 4',
     rungs: [
-      ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then let it go, or continue for 5, 10 or 15 minutes.', 'Free', 1],
+      ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then do something else, or open it, and the Scroll limit takes over.', 'Free', 1],
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free up to 30 min', 2],
       ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick the apps that pull you most and turn the hour wheels. They start on their own.', '1 free', 3],
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
@@ -262,7 +262,7 @@ const en = {
       ['Block websites', 'y', 'no', 'y'],
       ['Time back against your own week before', 'y', 'no', 'some'],
       ['A pause in the middle of a long scroll', 'y', 'no', 'some'],
-      ['A timer per app, with the time it wins you back', 'y', 'some', 'some'],
+      ['An App limit per app, with the time it wins you back', 'y', 'some', 'some'],
       ['No account needed', 'y', 'y', 'some'],
     ] as (readonly [string, string, string, string])[],
     note: '* Android’s built-in pause arrived in 2026. Features of other apps differ; checked on [CHECK DATE]. We only name apps where we can show the source.',
@@ -274,7 +274,8 @@ const en = {
     freeSub: 'For good. No card needed.',
     freeItems: [
       'Pauses before 3 apps',
-      'A timer per app',
+      'Scroll limit at 15 minutes',
+      'An App limit per app',
       '1 scheduled block',
       'Focus up to 30 minutes',
     ],
@@ -283,7 +284,7 @@ const en = {
     perYear: 'a year · {perMonth} a month',
     other: 'Or {monthly} a month · Students {student} a year',
     premiumItems: [
-      'Scroll limit, with your own limit and dimming',
+      'Your own Scroll limit, and dimming',
       'Every app, every block',
       'Strict mode',
       'Site block',
@@ -313,7 +314,7 @@ const en = {
       ],
       [
         'What does the Scroll limit do?',
-        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. After 23:00 it comes after 10 minutes. It measures how far you scroll, never what you see.',
+        'Scroll for 15 minutes without a break in one of your apps, and a pause opens inside that app. Stop, or carry on for 5 minutes; each next pause is a little longer. It is free; with Premium you choose your own limit. It measures how far you scroll, never what you see.',
       ],
       [
         'Why does it need Accessibility access? Does it read my messages?',
@@ -501,7 +502,7 @@ const nl: SiteText = {
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube: alles waar je in blijft hangen.'],
       ['Open ze zoals altijd', 'Eerst komt een korte ademhalingspauze, met hoeveel minuten je er vandaag al zat en hoe vaak je de app opende.'],
-      ['Jij kiest', 'Laat hem dicht, of open hem voor 5, 10 of 15 minuten. Elke keer dat je hem die dag opent, duurt de pauze iets langer. Zonder preek.'],
+      ['Jij kiest', 'Doe iets anders, of open hem toch. Blijf je scrollen, dan neemt de Scroll limit het over. Elke keer dat je hem die dag opent, duurt de pauze iets langer. Zonder preek.'],
     ],
   },
   timers: {
@@ -518,13 +519,13 @@ const nl: SiteText = {
   },
   doom: {
     chip: 'Nieuw: Scroll limit',
-    eyebrow: 'Nieuw · Scroll limit · Premium',
+    eyebrow: 'Nieuw · Scroll limit · Gratis',
     title: 'Kom je niet meer los van je feed? ScreenLimit trekt aan de rem.',
     lead: 'Scrol je 15 minuten zonder pauze, dan verschijnt er midden in de app een pauze. Ga je door, dan duurt de volgende iets langer. Hij zet nooit iets op slot: doorgaan kan altijd.',
     points: [
       ['Elke keer iets langer', 'Eerst 8, dan 16, dan 24 seconden ademen voordat ‘Nog 5 minuten’ kan.'],
       ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
-      ['’s Avonds eerder', 'Na 23:00 komt de pauze al na 10 minuten, op een donker scherm, en zie je hoeveel slaap je nog hebt tot je wekker gaat.'],
+      ['Je nacht in beeld', 'Na 23:00 wordt de pauze donker en zie je hoeveel slaap je nog hebt tot je wekker gaat. Met Premium kun je hem ook eerder laten komen.'],
       ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet ScreenLimit ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je toch door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
     ] as Pair[],
@@ -537,7 +538,7 @@ const nl: SiteText = {
     lead: 'Begin met een pauze. Zet blokken op de uren die ertoe doen. Meen je het echt, zet dan de Strict mode aan. Jij bepaalt hoe ver je gaat.',
     firmness: 'Strengheid {n} van 4',
     rungs: [
-      ['Pauze', 'Adem mee met het schild voordat de app opengaat, en elke keer die dag iets langer. Daarna laat je hem dicht, of ga je 5, 10 of 15 minuten verder.', 'Gratis', 1],
+      ['Pauze', 'Adem mee met het schild voordat de app opengaat, en elke keer die dag iets langer. Daarna doe je iets anders, of open je hem, en neemt de Scroll limit het over.', 'Gratis', 1],
       ['Focus', 'Kies hoe lang je apps rusten, van 5 minuten tot 4 uur. Eerder stoppen kan altijd.', 'Gratis tot 30 min', 2],
       ["Schema's", 'Bedtijd, Studeren, Diep werk: kies een kant-en-klaar sjabloon, vink de apps aan die je het meest afleiden en draai aan de uurwielen. Ze gaan vanzelf aan.', '1 gratis', 3],
       ['Strict mode', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: meestal is de zin dan al over. Echt een noodgeval? Houd 3 tellen ingedrukt en hij gaat meteen open, 3 keer per week.', 'Premium', 4],
@@ -627,7 +628,7 @@ const nl: SiteText = {
       ['Site block', 'y', 'no', 'y'],
       ['Tijd terug, gemeten tegen je eigen week ervoor', 'y', 'no', 'some'],
       ['Een pauze midden in lang scrollen', 'y', 'no', 'some'],
-      ['Een limiet per app, met de tijd die je terugwint', 'y', 'some', 'some'],
+      ['Een App limit per app, met de tijd die je terugwint', 'y', 'some', 'some'],
       ['Geen account nodig', 'y', 'y', 'some'],
     ],
     note: '* De ingebouwde pauze van Android kwam in 2026. Functies van andere apps verschillen; gecontroleerd op [CHECK DATE]. We noemen alleen apps waarvan we de bron kunnen laten zien.',
@@ -639,7 +640,8 @@ const nl: SiteText = {
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
       'Pauze vóór 3 apps',
-      'Een limiet per app',
+      'Scroll limit op 15 minuten',
+      'Een App limit per app',
       "1 schema",
       'Focus tot 30 minuten',
     ],
@@ -648,7 +650,7 @@ const nl: SiteText = {
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
-      'Scroll limit, met je eigen grens en een scherm dat dimt',
+      'Je eigen Scroll limit, en een scherm dat dimt',
       'Elke app, en zoveel blokken als je nodig hebt',
       'Strict mode',
       'Site block',
@@ -678,7 +680,7 @@ const nl: SiteText = {
       ],
       [
         'Wat doet de Scroll limit?',
-        'Scrol je 15 minuten zonder pauze in een van je apps, dan verschijnt er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Na 23:00 komt hij al na 10 minuten. Hij meet hoe ver je scrolt, nooit wat je ziet.',
+        'Scrol je 15 minuten zonder pauze in een van je apps, dan verschijnt er in die app een pauze. Stop, of ga nog 5 minuten door; elke volgende pauze duurt iets langer. Hij is gratis; met Premium kies je je eigen limiet. Hij meet hoe ver je scrolt, nooit wat je ziet.',
       ],
       [
         'Waarom wil ScreenLimit weten welke app je opent? Leest het mijn berichten mee?',

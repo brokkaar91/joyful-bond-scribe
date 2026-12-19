@@ -484,7 +484,7 @@
         "en": "Tap “Open anyway” and the app opens. While you stay in it, there is no new pause: the Scroll limit takes over.",
         "nl": "Tik op “Toch openen” en de app gaat open. Zolang je erin blijft, komt er geen nieuwe pauze: de Scroll limit neemt het over.",
         "de": "Tipp auf „Trotzdem öffnen“, und die App geht auf. Solange du drin bleibst, kommt keine neue Pause: Das Scroll limit übernimmt.",
-        "fr": "Touche « Ouvrir quand même » et l’app s’ouvre. Tant que tu y restes, pas de nouvelle pause : le Scroll limit prend le relais."
+        "fr": "Touche « Ouvrir quand même » et l’app s’ouvre. Tant que tu y restes, pas de nouvelle pause : la Scroll limit prend le relais."
        }
       },
       {
@@ -492,7 +492,7 @@
         "en": "Keep scrolling, and the Scroll limit comes",
         "nl": "Blijf je scrollen, dan komt de Scroll limit",
         "de": "Scrollst du weiter, kommt das Scroll limit",
-        "fr": "Tu continues à scroller ? Le Scroll limit arrive"
+        "fr": "Tu continues à scroller ? La Scroll limit arrive"
        },
        "text": {
         "en": "After 15 minutes of scrolling without a break, a pause opens right in the app. A limit that runs out brings the longer pause.",
@@ -572,7 +572,7 @@
         "en": "Is your App limit or Daily limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway.",
         "nl": "Is je App limit of Daily limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd.",
         "de": "Ist dein App limit oder Daily limit aufgebraucht, oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer.",
-        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ton Scroll limit ? Alors la pause arrive tout de suite, même en pleine app. Tu peux toujours ouvrir quand même."
+        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ta Scroll limit ? Alors la pause arrive tout de suite, même en pleine app. Tu peux toujours ouvrir quand même."
        }
       },
       {
@@ -586,7 +586,7 @@
         "en": "The pause comes once, when you open an app. Stay in it, and the Scroll limit and your limits take over. Leave the app and open it later, and the pause comes again.",
         "nl": "De pauze komt één keer, als je een app opent. Blijf je erin, dan nemen de Scroll limit en je limieten het over. Verlaat je de app en open je hem later weer, dan komt de pauze opnieuw.",
         "de": "Die Pause kommt einmal, wenn du eine App öffnest. Bleibst du drin, übernehmen das Scroll limit und deine Limits. Verlässt du die App und öffnest sie später wieder, kommt die Pause erneut.",
-        "fr": "La pause arrive une fois, quand tu ouvres une app. Tu y restes ? Le Scroll limit et tes limites prennent le relais. Tu quittes l’app et tu la rouvres plus tard ? La pause revient."
+        "fr": "La pause arrive une fois, quand tu ouvres une app. Tu y restes ? La Scroll limit et tes limites prennent le relais. Tu quittes l’app et tu la rouvres plus tard ? La pause revient."
        }
       }
      ],

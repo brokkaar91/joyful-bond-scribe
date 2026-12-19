@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Is ScreenLimit gratis?"
-    a: "Ja. De gratis versie heeft pauzes voor 3 apps, App limits, 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strict mode, de Scroll limit en websites blokkeren."
+    a: "Ja. De gratis versie heeft pauzes voor 3 apps, de Scroll limit, App limits, 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strict mode, je eigen Scroll limit met dimmen, en websites blokkeren."
   - q: "Heb ik een account nodig?"
     a: "Nee. Je gebruikt ScreenLimit zonder account, en je gebruik blijft op je telefoon. Een account is optioneel."
   - q: "Kan ik een app nog openen als ik hem echt nodig heb?"
@@ -24,7 +24,7 @@ related:
   - /blog/best-app-blockers-android
 ---
 
-Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te geven. Dat is het idee achter ScreenLimit: open je een app die je hebt gekozen, dan krijg je eerst een korte ademhalingspauze. Daarna kies jij. Laat maar, of open de app voor 5, 10 of 15 minuten. Voor de uren waarin kiezen niet genoeg is, zoals bedtijd of een tentamenweek, sluit ScreenLimit apps helemaal.
+Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te geven. Dat is het idee achter ScreenLimit: open je een app die je hebt gekozen, dan krijg je eerst een korte ademhalingspauze. Daarna kies jij. Iets anders doen, of hem toch openen; blijf je scrollen, dan neemt de Scroll limit het over. Voor de uren waarin kiezen niet genoeg is, zoals bedtijd of een tentamenweek, sluit ScreenLimit apps helemaal.
 
 ## Twee manieren van blokkeren, één app
 

@@ -17,7 +17,7 @@ Tagline: "Use your phone. Don't let it use you." Dutch (Geoff, 2026-12-12): "Min
 word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
-(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Let it go" or "Open anyway".
+(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Do something else" or "Open anyway". One pause per opening; staying in the app hands over to the Scroll limit (free at 15 min).
 Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 
 The app UI language is English. The owner (Geoff) communicates in Dutch — explain decisions to him in Dutch, in plain language.

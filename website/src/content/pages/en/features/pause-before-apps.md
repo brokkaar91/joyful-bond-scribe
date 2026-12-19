@@ -1,7 +1,7 @@
 ---
 title: "Pause before opening apps: how ScreenLimit's pause works"
 h1: "A calm pause before the apps that pull you in"
-description: "ScreenLimit shows a short breathing pause before Instagram, TikTok or any app you pick. Then you choose: let it go, or open it for a while."
+description: "ScreenLimit shows a short breathing pause before Instagram, TikTok or any app you pick. Then you choose: do something else, or open it anyway."
 lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, read one sourced fact, and then you choose. It never says no."
 keyword: "pause before opening apps"
 kind: feature
@@ -10,7 +10,7 @@ faq:
   - q: "How long is the pause?"
     a: "The first pause of the day takes 8 seconds. Open the same app again that day and it fills twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
   - q: "Can I skip the pause?"
-    a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: let it go, or open the app anyway."
+    a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: do something else, or open the app anyway."
   - q: "Which apps can I pause?"
     a: "Any app on your phone. The free version pauses 3 apps; Premium pauses every app you choose."
 related:
@@ -24,7 +24,7 @@ related:
 ## How the pause works
 
 1. **The shield fills up.** Breathe in while it fills, out while it empties. The first pause of the day takes 8 seconds and shows one short fact with its source.
-2. **Then you choose.** "Let it go" closes the app and takes you back to your home screen. No lecture, no streak lost.
+2. **Then you choose.** "Do something else" closes the app and takes you back to your home screen. No lecture, no streak lost.
 3. **Or open it anyway.** Choose 5, 10 or 15 minutes. For that time the app opens without a new pause.
 4. **When the time is up, a short check-in** asks if you are done. Keep going and the next pause comes.
 

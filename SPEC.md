@@ -33,7 +33,7 @@ free choice. Look and logo: `docs/brand/BRAND.md`.
 ## 2. The pause flow
 | ID | Screen | Content |
 |---|---|---|
-| P1 | The Pause | Full screen over the opened app. App chip ("Instagram · 3rd time today"). The breathing pause (see §0), runs in 8 s while the orb-dot travels it; top loop = in, bottom loop = out; In/Out pills in sync. Copy: "Take a breath." / "Follow the 8: up to breathe in, down to breathe out." One awareness fact with source + badge. "Let it go" (primary, sends HOME) / "Open anyway" (enabled when the 8 is complete). Night variant P1n (dark, design exists) after 22:00 or in system dark mode. Reduced motion: static 8 + countdown |
+| P1 | The Pause | Full screen over the opened app. App chip ("Instagram · 3rd time today"). The breathing pause (see §0), runs in 8 s while the orb-dot travels it; top loop = in, bottom loop = out; In/Out pills in sync. Copy: "Take a breath." / "Follow the 8: up to breathe in, down to breathe out." One awareness fact with source + badge. "Do something else" (primary, sends HOME) / "Open anyway" (enabled when the 8 is complete). Night variant P1n (dark, design exists) after 22:00 or in system dark mode. Reduced motion: static 8 + countdown |
 | P2 | Budget used | The pause runs twice as long (16 s), amber chip (never red), fact about time/years, always offers P3 |
 | P3 | What are you looking for? | Bottom sheet, need tiles: Bored, Tired, Avoiding something, Lonely, Stressed, Just habit, Looking for something specific |
 | P4 | Alternative | Matching mini version from O2 (e.g. Tired → "Phone on the charger, 3 min breathing"), "Do it" / "Something else" / "Open anyway" |
@@ -106,7 +106,7 @@ Static site (Astro), same Aurora look and copy, hosted in the EU. Pages: Home (a
 
 ## Native layer (`modules/pauseloop-native`, Kotlin)
 - ForegroundDetector: `PauseLoopAccessibilityService` (typeWindowStateChanged; window content ONLY for packages of enabled Feed filter / Browser AI modules) + fallback foreground service (`specialUse`) polling UsageStatsManager.queryEvents (~700 ms). Debounce; ignore launcher, System UI, keyboards, our own app, PiP.
-- PauseLauncher: full-screen PauseActivity (new task, excluded from recents); "Let it go" → HOME.
+- PauseLauncher: full-screen PauseActivity (new task, excluded from recents); "Do something else" → HOME.
 - UsageReader: per-package daily/weekly totals from events; local midnight, DST-safe.
 - AppList: launcher apps with icons via `<queries>` (no QUERY_ALL_PACKAGES).
 - FeedFilter + BrowserUrl readers (module-gated).
@@ -124,7 +124,7 @@ Target SDK 36 · developer verification · accessibility declaration + demo vide
 ## Build order (all before launch)
 | Phase | What | Done when |
 |---|---|---|
-| 0 Foundation | Expo dev build, native module, detection (both paths), plain pause, "Let it go" → home, HealthCheck | Pause appears reliably < 1 s on Geoff's phone + one other brand |
+| 0 Foundation | Expo dev build, native module, detection (both paths), plain pause, "Do something else" → home, HealthCheck | Pause appears reliably < 1 s on Geoff's phone + one other brand |
 | 1 Core | O0–O5 onboarding, P1–P5 pause flow incl. the animated 8 (§0) + night variant, T1–T2, budget, A1, A6, L1 + facts.json, settings basics | Full daily use possible |
 | 2 Awareness & habits | A2, A3, A5 modules + firmness, N1–N2 nudges, A7 weekly report, the lab | Two weeks of real use gives a report and lab result |
 | 3 Extras | F3 Deep Pause, H1 + P6 hard block, F1 feed filter, Browser AI | Each works behind its module toggle |

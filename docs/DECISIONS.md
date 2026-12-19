@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-19 — One pause per opening, then the Scroll limit (free)
+
+Geoff: the pause before an app comes once, with no time to choose, and the Scroll limit takes
+over. The Scroll limit is free for everyone at 15 minutes, day and evening alike; Premium chooses
+its own times (evening 5, 10 or 15) and dimming. "Let it go" is now "Do something else" (NL Iets
+anders doen, DE Was anderes machen, FR Faire autre chose).
+- The pause screen: "Do something else" or "Open anyway" (hold to open on Firm). No 5/10/15 picker
+  and no "Still in …?" check-in any more.
+- Moving inside the app you are in never brings the opening pause back; leaving and coming back
+  later does.
+- Limits that run out inside the app still bring the longer pause (2026-12-18 rule stays).
+Replaces the "Open for …" parts of 2026-12-18.
+
 ## 2026-12-18 — One priority rule: block, then limit, then pause
 
 Geoff: features must not get in each other's way, and the Scroll limit has to count. The app

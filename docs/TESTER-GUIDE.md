@@ -16,7 +16,7 @@ Twee delen:
 
 ScreenLimit helpt je minder op je telefoon te zitten. Als je een app opent die jij hebt
 gekozen (Instagram, TikTok…), komt er een korte pauze voordat je verder gaat. Jij kiest altijd
-zelf: "Let it go" of "Open anyway".
+zelf: "Do something else" of "Open anyway".
 
 Je hoeft niets te "kunnen". **Gebruik de app gewoon zoals je zelf zou doen, en schrijf op
 wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten.
@@ -32,7 +32,7 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
    - Kon je op elk moment terug of overslaan, en klopte dat?
 3. Kies bij "Your apps" de apps die jou echt trekken. Staan jouw drie meest gebruikte apps
    bovenaan?
-4. Open daarna een gekozen app. Je krijgt de pauze. Tik één keer op **Let it go** en één keer
+4. Open daarna een gekozen app. Je krijgt de pauze. Tik één keer op **Do something else** en één keer
    op **Open anyway**. Klopt het wat er dan gebeurt?
 
 ### Dag 2 tot 14: gewoon gebruiken, en één ding per dag proberen
@@ -143,7 +143,7 @@ herschreven"). Concreet en eerlijk scoort beter dan een lang verhaal.
 Loop zelf dit lijstje door op een echte telefoon, voordat testers hem krijgen (15 minuten):
 
 1. Schone installatie; onboarding tot het eind.
-2. Een gekozen app openen geeft de pauze; "Let it go" en "Open anyway" werken.
+2. Een gekozen app openen geeft de pauze; "Do something else" en "Open anyway" werken.
 3. Een blok maken, bewerken en verwijderen.
 4. De tijdwielen kunnen draaien en slaan op.
 5. Today en Insights tonen cijfers (met gebruiksgegevens aan) en geen cijfers zonder.

@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Wat is het verschil tussen de pauze en de Scroll limit?"
-    a: "De pauze komt voordat een app opengaat. De Scroll limit komt midden in een lange scroll in de app, standaard na 15 minuten overdag of na 10 minuten 's avonds laat."
+    a: "De pauze komt voordat een app opengaat. De Scroll limit komt midden in een lange scroll in de app, standaard na 15 minuten."
   - q: "Telt een video kijken als scrollen?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Sluit ScreenLimit me buiten mijn apps?"
@@ -28,13 +28,13 @@ Het lastige aan doomscrollen is niet het beginnen. Het is het stoppen, want een 
 
 ## Moment één: voordat de app opengaat
 
-Je kiest de apps die je meetrekken, bijvoorbeeld TikTok, Instagram en YouTube. Open je er een, dan vult een schild zich 8 seconden terwijl je meeademt, met één kort feit en de bron erbij. Daarna kies jij: "Laat maar" brengt je terug naar je beginscherm, "Toch openen" opent de app voor 5, 10 of 15 minuten. Open je hem dezelfde dag opnieuw, dan duurt de pauze iets langer. Morgen begint hij weer kort.
+Je kiest de apps die je meetrekken, bijvoorbeeld TikTok, Instagram en YouTube. Open je er een, dan vult een schild zich 8 seconden terwijl je meeademt, met één kort feit en de bron erbij. Daarna kies jij: "Iets anders doen" brengt je terug naar je beginscherm, "Toch openen" opent de app, en blijf je scrollen, dan neemt de Scroll limit het over. Open je hem dezelfde dag opnieuw, dan duurt de pauze iets langer. Morgen begint hij weer kort.
 
 Waarom dit werkt: in een gecontroleerd experiment bleek het belangrijkste deel van zo'n pauze een duidelijke optie om te stoppen, meer nog dan het wachten zelf. We lopen het onderzoek door in [Doomscrollen stoppen: 7 stappen die echt werken](/nl/blog/how-to-stop-doomscrolling). Meer over de pauze op [de eigen pagina](/nl/features/pause-before-apps).
 
 ## Moment twee: midden in de scroll
 
-De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: na 15 minuten overdag, en vanaf 23:00 na 10 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
+De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: standaard na 15 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
 
 ## Stel het in twee minuten in
 

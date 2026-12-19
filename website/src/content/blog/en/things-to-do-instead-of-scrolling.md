@@ -159,7 +159,7 @@ Knowing 50 ideas is not the hard part. The hard part is the two seconds when you
 
 **2. Make the alternative the easiest thing in reach.** Put the book on the nightstand and the phone on a charger in the hallway. Leave the sketchbook on the table, the running shoes by the door. Your phone wins on convenience, so give the alternative the same advantage.
 
-**3. Put a pause before the apps that pull you in.** A pause of a few seconds is enough to notice that you're about to scroll, and to remember your plan. [Pause apps](/blog/best-app-blockers-android) such as one sec do exactly that. ScreenLimit, the Android app we make, has a [Pause](/features/pause-before-apps) too: a short breathing moment before the apps you choose, with a "Let it go" button that takes you back to your home screen. Our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) explains the research behind a pause like this.
+**3. Put a pause before the apps that pull you in.** A pause of a few seconds is enough to notice that you're about to scroll, and to remember your plan. [Pause apps](/blog/best-app-blockers-android) such as one sec do exactly that. ScreenLimit, the Android app we make, has a [Pause](/features/pause-before-apps) too: a short breathing moment before the apps you choose, with a "Do something else" button that takes you back to your home screen. Our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) explains the research behind a pause like this.
 
 **4. Expect the first minutes to feel awkward.** The empty moment after you put the phone down is the uncomfortable part, and it is usually short. The more often you make the switch, the more normal the walk or the book starts to feel.
 
