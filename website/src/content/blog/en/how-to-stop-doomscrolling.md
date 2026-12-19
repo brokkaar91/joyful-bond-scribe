@@ -100,7 +100,7 @@ App timers help here, especially if they make the pause a little longer each tim
 
 ## 6. Change what the feed feeds you
 
-Doomscrolling in the original sense is about bad news, and the content matters. A [2024 study of 800 university students](https://bps.org.uk/research-digest/creeping-influence-doomscrolling) in Iran and the United States found that doomscrolling went together with higher existential anxiety and more distrust of others. The link was moderate, and studies like this cannot prove cause and effect: the review mentioned above notes that most research is cross-sectional and self-reported. Still, few people come out of a two-hour scroll through disasters feeling better.
+Doomscrolling [in the original sense](/blog/what-is-doomscrolling) is about bad news, and the content matters. A [2024 study of 800 university students](https://bps.org.uk/research-digest/creeping-influence-doomscrolling) in Iran and the United States found that doomscrolling went together with higher existential anxiety and more distrust of others. The link was moderate, and studies like this cannot prove cause and effect: the review mentioned above notes that most research is cross-sectional and self-reported. Still, few people come out of a two-hour scroll through disasters feeling better.
 
 How to do it: read the news at two fixed moments a day, from a source that ends (a newsletter, a news program, a front page). Mute or unfollow accounts that reliably leave you tense. Search less for the latest on a story that worries you; the update can wait until your next news moment.
 

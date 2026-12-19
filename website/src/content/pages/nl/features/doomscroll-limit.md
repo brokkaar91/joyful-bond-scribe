@@ -19,6 +19,7 @@ related:
   - /blog/how-to-stop-doomscrolling
   - /screen-time-calculator
   - /blog/why-cant-i-stop-scrolling
+  - /blog/what-is-doomscrolling
 ---
 
 ## Zo werkt het

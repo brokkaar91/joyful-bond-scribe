@@ -104,7 +104,7 @@ App-timers helpen hierbij. Android heeft eenvoudige timers ingebouwd onder Digit
 
 ## 6. Verander wat de feed je voert
 
-Doomscrollen ging oorspronkelijk over slecht nieuws, en de inhoud doet ertoe. Een [studie uit 2024 onder 800 studenten](https://bps.org.uk/research-digest/creeping-influence-doomscrolling) in Iran en de Verenigde Staten vond dat doomscrollen samenging met meer existentiële angst en meer wantrouwen tegenover anderen. Het verband was gemiddeld sterk, en zulk onderzoek kan geen oorzaak en gevolg bewijzen: de review hierboven merkt op dat de meeste studies momentopnames met zelfrapportage zijn. Toch komt bijna niemand opgewekter uit twee uur scrollen langs rampen.
+Doomscrollen ging [oorspronkelijk](/nl/blog/what-is-doomscrolling) over slecht nieuws, en de inhoud doet ertoe. Een [studie uit 2024 onder 800 studenten](https://bps.org.uk/research-digest/creeping-influence-doomscrolling) in Iran en de Verenigde Staten vond dat doomscrollen samenging met meer existentiële angst en meer wantrouwen tegenover anderen. Het verband was gemiddeld sterk, en zulk onderzoek kan geen oorzaak en gevolg bewijzen: de review hierboven merkt op dat de meeste studies momentopnames met zelfrapportage zijn. Toch komt bijna niemand opgewekter uit twee uur scrollen langs rampen.
 
 Zo doe je het: lees het nieuws op twee vaste momenten per dag, via een bron die ophoudt (een nieuwsbrief, het journaal, een voorpagina). Demp of ontvolg accounts waar je steevast gespannen van wordt. Zoek minder vaak naar de laatste stand van een verhaal dat je zorgen baart; de update kan wachten tot je volgende nieuwsmoment.
 

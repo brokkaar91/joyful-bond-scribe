@@ -59,7 +59,7 @@ sources:
 
 You can't stop scrolling because the feed is built so that stopping never feels like the obvious next step. It has no last page, it rewards you at unpredictable moments, and opening it has become a reflex that starts before you decide anything. Add tiredness or boredom, and your thumb keeps going long after you stopped enjoying it. That is not a character flaw. In February 2026 the European Commission said, in its [preliminary findings against TikTok](https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act), that infinite scroll, autoplay, push notifications and a highly personalized feed "fuel the urge to keep scrolling" and can shift users into "autopilot mode".
 
-Below are the five reasons research points to, explained without blame, and for each one the change that weakens it. If you want the full step-by-step plan, our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) builds on this.
+Below are the five reasons research points to, explained without blame, and for each one the change that weakens it. If you want the full step-by-step plan, our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) builds on this. And if you wonder where the word itself comes from, we explain [what doomscrolling means](/blog/what-is-doomscrolling) and how to recognize it.
 
 > You are not losing a fight with yourself. You are losing a fight with a design, and you win that one by changing the setup, not by trying harder.
 
