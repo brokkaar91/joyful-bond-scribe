@@ -7,7 +7,7 @@ import { SITE_GUARD_ENABLED } from '@/config/features';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
-import { decidePause, isPauseAbandoned } from '@/lib/pauseDecision';
+import { decidePause, isPauseAbandoned, staysInApp } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
 import { categoryOf, encodeCategoryRules, type SiteCategory } from '@/lib/siteCategories';
@@ -58,6 +58,8 @@ type Current = { packageName: string; since: number } | null;
 let current: Current = null;
 let lastHandledAt = 0;
 let lastHandledPackage = '';
+/** The chosen app the user is in without a pause in the way, until they leave it. */
+let inside: string | null = null;
 let subscriptions: { remove: () => void }[] = [];
 /** When a pause or overlay we opened came up; null while none is on screen. */
 let pauseShownAt: number | null = null;
@@ -258,6 +260,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // The screen went off: whatever was open is closed, like an app switch, but
   // a pause on screen stays where it is for when the screen comes back.
   if (packageName === SCREEN_OFF) {
+    inside = null;
     if (current) await closeCurrent(new Date(event.timestamp));
     current = null;
     await nudgeOnSwitch(null, event.timestamp);
@@ -281,6 +284,10 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     }
     return;
   }
+
+  // Moving around inside the app you are already in is not opening it again.
+  if (staysInApp(inside, packageName, useSettings.getState().isModuleOn('doomscroll'))) return;
+  if (inside !== packageName) inside = null;
 
   // Thinking first, then going to the AI app: that is the "tried it myself
   // first" the think timer is for, so it is recorded as such.
@@ -454,6 +461,7 @@ async function decideAndShow(
     // In a chosen app without a pause (a grace window, say): time there counts
     // towards a nudge.
     if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
+      inside = packageName;
       const name = await nameOf(packageName, app?.label, label);
       void startNudgeSession(packageName, name);
       void doomscrollStart(packageName, name);
@@ -474,6 +482,9 @@ async function decideAndShow(
   ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
   const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
 
+
+  // A pause or block screen comes up: the user is no longer simply in the app.
+  inside = null;
 
   if (decision.kind === 'hard-block') {
     // Bring our own UI forward first; routing alone would leave the user looking

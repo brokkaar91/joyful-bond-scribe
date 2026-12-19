@@ -74,6 +74,18 @@ export function decidePause(input: PauseInput): PauseDecision {
 }
 
 /**
+ * Still in the same app, without leaving it: no new pause (Geoff, 2026-12-19).
+ * The pause comes before opening an app; once you are in it with the Scroll
+ * limit on, moving inside it (a new Reel, a profile) must not bring the
+ * opening pause back when your chosen time runs out. The Scroll limit and a
+ * limit that runs out take over from there. Without the Scroll limit, the
+ * pause after your time is the check-in, so it still comes.
+ */
+export function staysInApp(insidePackage: string | null, packageName: string, scrollLimitOn: boolean): boolean {
+  return scrollLimitOn && insidePackage !== null && insidePackage === packageName;
+}
+
+/**
  * When the grace window ends after the user opens an app anyway, or sets an
  * intention (SPEC.md §2). An intention of 15 minutes means no pause for 15
  * minutes, not 10.

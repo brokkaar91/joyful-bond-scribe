@@ -7,6 +7,7 @@ import {
   graceUntil,
   isPauseAbandoned,
   type PauseInput,
+  staysInApp,
 } from '../pauseDecision';
 
 const NOW = new Date(2026, 8, 21, 20, 0);
@@ -201,5 +202,18 @@ describe('holdSeconds', () => {
     expect(holdSeconds(3)).toBe(MAX_HOLD_SECONDS);
     expect(holdSeconds(8)).toBe(5);
     expect(holdSeconds(0)).toBe(3);
+  });
+});
+
+describe('staysInApp', () => {
+  it('keeps the opening pause away while you stay in the app, with the Scroll limit on', () => {
+    expect(staysInApp('com.instagram.android', 'com.instagram.android', true)).toBe(true);
+  });
+  it('pauses again after leaving, or for another app', () => {
+    expect(staysInApp(null, 'com.instagram.android', true)).toBe(false);
+    expect(staysInApp('com.zhiliaoapp.musically', 'com.instagram.android', true)).toBe(false);
+  });
+  it('without the Scroll limit, the pause after your time still comes', () => {
+    expect(staysInApp('com.instagram.android', 'com.instagram.android', false)).toBe(false);
   });
 });
