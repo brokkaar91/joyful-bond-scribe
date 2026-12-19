@@ -6,6 +6,7 @@ Laatst bijgewerkt: 13 december 2026.
 ## 1. Mail en website
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
 - [ ] In Play Console het contact-e-mailadres vervangen door `hello@getscreenlimit.com`
+- [ ] Zakelijke mailbox: Google Workspace Business Starter voor `hello@getscreenlimit.com` (advies 2026-12-19), daarna MX in Cloudflare van Email Routing naar Google; Brevo blijft de wachtlijst- en codemails sturen
 - [x] Wachtlijst op de website koppelen aan Brevo (stappen in `website/README.md`, "De wachtlijst koppelen aan Brevo"):
   - [x] Brevo: lijst `Waitlist` (id 3), door Claude gemaakt
   - [x] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`, en voor uitnodigingen `REFERRED_BY`, `REF_LINK`, `REFERRALS`, `REF_CREDITED`
@@ -53,14 +54,14 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] RevenueCat: account, project, Google Play koppelen via service account
 - [ ] RevenueCat: entitlement `premium`, offerings `default` en `student`
 - [x] Publieke sleutel (`goog_…`) in `eas.json` gezet (2026-12-18)
-- [ ] Nieuwe build maken, zodat de sleutel in de app zit
+- [x] Nieuwe build maken, zodat de sleutel in de app zit (versiecode 6, 2026-12-19)
 - [x] Cloudflare: `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
 - [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat)
 - [ ] RevenueCat: product `screenlimit_lifetime` op **Non-consumable** zetten (Product catalog → Products → screenlimit_lifetime). Sinds SDK 10 wordt een eenmalig product dat op consumable staat verbruikt, en dan kan niemand het herstellen.
 - [ ] Jezelf als licentietester toevoegen en een aankoop testen zonder echt geld
 
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
-- [ ] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
+- [x] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
 - [ ] Verklaring toegankelijkheid (Accessibility API) met de video
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
