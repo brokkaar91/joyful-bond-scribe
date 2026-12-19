@@ -1,0 +1,9 @@
+title: Fact of the day email three times a day
+format: story
+alt: "Fact of the day: people who checked their email only three times a day felt less stressed than when they checked whenever they liked. Strong, randomized trial. Computers in Human Behavior, 2015, 124 people."
+slides:
+  - type: fact
+    eyebrow: Fact of the day
+    text: "People who checked their email only three times a day *felt less stressed* than when they checked whenever they liked."
+    badge: Strong · randomized trial
+    source: Computers in Human Behavior, 2015 · 124 people

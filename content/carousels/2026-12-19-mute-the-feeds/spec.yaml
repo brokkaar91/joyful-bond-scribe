@@ -1,0 +1,56 @@
+title: Mute the feeds
+hook_type: hook-contrarian
+slides:
+  - type: hook
+    title: "Don't turn off *all* your notifications."
+    sub: "Researchers tried it. This worked better."
+    phone: "Notifications, on your terms"
+  - type: statement
+    title: "Everything off made people *more anxious.*"
+    body: In a two-week trial with 237 people, those with every notification switched off worried more about missing out. They weren't more focused or productive either.
+    source: "Source: Computers in Human Behavior, 2019 · Strong · randomized trial"
+  - type: stat
+    eyebrow: What worked better
+    number: "3×"
+    unit: a day
+    body: People who got their notifications in three batches a day felt less stressed, more attentive, more productive and more in control of their phone.
+    source: "Source: Computers in Human Behavior, 2019 · Strong · randomized trial"
+  - type: statement
+    title: "Keep the people. *Mute the feeds.*"
+    body: Leave calls and messages on, so you don't miss anyone. Switch off the apps that only want you back in the feed.
+  - type: list
+    title: 30 seconds on Android
+    items:
+      - Long-press the app's icon.
+      - Tap App info.
+      - Tap Notifications.
+      - Turn off the main switch. Done.
+  - type: statement
+    title: "Which app *buzzes you* the most?"
+    body: "Name it in the comments. One word. And send this to the friend whose phone never stops buzzing."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Use your phone. Don't let it use you.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "Don't turn off all your notifications. Researchers tried it. This worked better."
+  - "Everything off made people more anxious. In a two-week trial with 237 people, those with every notification switched off worried more about missing out, and weren't more focused or productive. Source: Computers in Human Behavior, 2019, randomized trial."
+  - "3 times a day: people who got their notifications in three batches a day felt less stressed, more attentive, more productive and more in control of their phone. Source: Computers in Human Behavior, 2019, randomized trial."
+  - "Keep the people, mute the feeds. Leave calls and messages on. Switch off the apps that only want you back in the feed."
+  - "30 seconds on Android: long-press the app's icon, tap App info, tap Notifications, turn off the main switch. Done."
+  - "Which app buzzes you the most? Name it in the comments in one word, and send this to the friend whose phone never stops buzzing."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Use your phone. Don't let it use you. Join the waitlist: link in bio."
+caption: |
+  Don't turn off all your phone notifications. Researchers tried it, and something else worked better.
+
+  In a two-week trial with 237 people, those with every notification switched off felt more anxious about missing out, and weren't more focused or productive. The group that got their notifications in three batches a day felt less stressed, more attentive, more productive and more in control of their phone (Computers in Human Behavior, 2019, randomized trial).
+
+  The 30-second version on Android: keep calls and messages on, and mute the apps that only want you back in the feed. Long-press the app's icon, tap App info, tap Notifications, turn off the main switch. Menu names can differ a little per phone.
+
+  Which app buzzes you the most? One word in the comments 👇
+  Save this for later and send it to the friend whose phone never stops buzzing.
+
+  ScreenLimit: a short pause for your apps. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #phonehabits #digitalwellbeing #focus #nosurf
