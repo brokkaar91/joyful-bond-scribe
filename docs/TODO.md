@@ -6,7 +6,7 @@ Laatst bijgewerkt: 13 december 2026.
 ## 1. Mail en website
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
 - [ ] In Play Console het contact-e-mailadres vervangen door `hello@getscreenlimit.com`
-- [ ] Zakelijke mailbox: Google Workspace Business Starter voor `hello@getscreenlimit.com` (advies 2026-12-19), daarna MX in Cloudflare van Email Routing naar Google; Brevo blijft de wachtlijst- en codemails sturen
+- [ ] Zakelijke mailbox: Google Workspace Business Starter voor `hello@getscreenlimit.com` (advies 2026-12-19), stappen in `docs/MAILBOX-SETUP.md`; na de goedkeuring door Google. Brevo blijft de wachtlijst- en codemails sturen
 - [x] Wachtlijst op de website koppelen aan Brevo (stappen in `website/README.md`, "De wachtlijst koppelen aan Brevo"):
   - [x] Brevo: lijst `Waitlist` (id 3), door Claude gemaakt
   - [x] Brevo: contactvelden `PLATFORM`, `LANGUAGE`, `BETA`, `SOURCE`, en voor uitnodigingen `REFERRED_BY`, `REF_LINK`, `REFERRALS`, `REF_CREDITED`
