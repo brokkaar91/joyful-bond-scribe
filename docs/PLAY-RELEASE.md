@@ -219,7 +219,7 @@ Neem hem op met de schermopname van je telefoon, zet de telefoon op **Engels**.
    ScreenLimit aan in de Android-instellingen, en ga terug.
 4. (0:45) Kies Instagram (of een andere app) als app om te pauzeren. Rond de onboarding af.
 5. (1:00) Ga naar het beginscherm en **open Instagram**: de ScreenLimit-pauze verschijnt.
-   Tik **Close Instagram**.
+   Tik **Do something else**.
 6. (1:30) Laat in **Settings → About & privacy** zien dat berichten nooit gelezen worden.
 7. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**, open
    Instagram opnieuw: de pauze komt nog steeds (via de reservedienst, met een melding
