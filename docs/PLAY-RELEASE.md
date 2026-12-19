@@ -221,9 +221,12 @@ Neem hem op met de schermopname van je telefoon, zet de telefoon op **Engels**.
 5. (1:00) Ga naar het beginscherm en **open Instagram**: de ScreenLimit-pauze verschijnt.
    Tik **Do something else**.
 6. (1:30) Laat in **Settings → About & privacy** zien dat berichten nooit gelezen worden.
-7. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**, open
-   Instagram opnieuw: de pauze komt nog steeds (via de reservedienst, met een melding
-   "ScreenLimit is watching"). Dat laat de foreground service zien.
+7. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**. Open daarna
+   **eerst ScreenLimit één keer** (Android laat de reservedienst niet vanuit de achtergrond
+   starten), ga naar het beginscherm en open Instagram opnieuw: de pauze komt nog steeds, via
+   de reservedienst, met een melding van ScreenLimit. Trek de meldingenbalk even omlaag. Dat
+   laat de foreground service zien. Werkt het niet: geef ScreenLimit gebruikstoegang
+   (Instellingen → Apps → Speciale app-toegang → Gebruikstoegang → ScreenLimit).
 
 Geen voice-over nodig. Zet de link bij beide verklaringen.
 
