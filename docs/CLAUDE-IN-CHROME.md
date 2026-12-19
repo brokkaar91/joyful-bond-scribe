@@ -40,10 +40,11 @@ Je helpt mij (Geoff) met de betalingen voor mijn Android-app **ScreenLimit** (pa
 **C. RevenueCat inrichten (project ScreenLimit)**
 
 1. **Products**: importeer of voeg toe: `screenlimit_premium:yearly`, `screenlimit_premium:monthly`, `screenlimit_student:yearly`, `screenlimit_lifetime`.
-2. **Entitlements**: maak `premium` en koppel alle vier de producten eraan.
-3. **Offerings**:
+2. **Product type**: open `screenlimit_lifetime` en zet het type op **Non-consumable** (niet consumable), anders kan een lifetime-aankoop nooit hersteld worden.
+3. **Entitlements**: maak `premium` en koppel alle vier de producten eraan.
+4. **Offerings**:
    - `default`, zet als **Current**. Packages: *Annual* (`$rc_annual`) → `screenlimit_premium:yearly`, *Monthly* (`$rc_monthly`) → `screenlimit_premium:monthly`, *Lifetime* (`$rc_lifetime`) → `screenlimit_lifetime`.
    - `student`. Package: *Annual* (`$rc_annual`) → `screenlimit_student:yearly`.
-4. **API keys**: zoek de **publieke** Google Play-sleutel (begint met `goog_`). Die mag je mij laten zien. Maak géén geheime sleutel aan; dat doe ik zelf.
+5. **API keys**: zoek de **publieke** Google Play-sleutel (begint met `goog_`). Die mag je mij laten zien. Maak géén geheime sleutel aan; dat doe ik zelf.
 
 **Klaar?** Geef een lijstje: wat gelukt is, wat niet, en de `goog_`-sleutel. Die stuur ik naar mijn ontwikkelaar.

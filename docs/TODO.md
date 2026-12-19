@@ -56,6 +56,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Nieuwe build maken, zodat de sleutel in de app zit
 - [x] Cloudflare: `REFERRAL_SECRET` (door Claude gezet, 2026-12-15)
 - [ ] Cloudflare: `REVENUECAT_SECRET` (sleutel `sk_…`, nooit in de chat)
+- [ ] RevenueCat: product `screenlimit_lifetime` op **Non-consumable** zetten (Product catalog → Products → screenlimit_lifetime). Sinds SDK 10 wordt een eenmalig product dat op consumable staat verbruikt, en dan kan niemand het herstellen.
 - [ ] Jezelf als licentietester toevoegen en een aankoop testen zonder echt geld
 
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)

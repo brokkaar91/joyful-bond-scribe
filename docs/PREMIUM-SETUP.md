@@ -42,14 +42,17 @@ rekent de sales tax er zelf bij. Doe hetzelfde voor het VK (£) als je wilt: £3
    pakketnaam `com.getscreenlimit.app`.
 3. Koppel Google Play via een *service account* (RevenueCat legt dit stap voor
    stap uit onder "Service Account Credentials").
-4. **Entitlement:** maak er één met ID `premium` en koppel alle drie de
+4. **Lifetime is non-consumable.** In RevenueCat, open the product `screenlimit_lifetime` and set its type to
+   **Non-consumable**. Since SDK 10 (react-native-purchases 10.16.2, 2026-12-19) RevenueCat consumes a
+   one-time product that is marked consumable, and then it can never be restored.
+5. **Entitlement:** maak er één met ID `premium` en koppel alle drie de
    producten eraan.
-5. **Offerings:**
+6. **Offerings:**
    - `default` (zet deze als *current*): packages *Annual* →
      `screenlimit_premium:yearly`, *Monthly* → `screenlimit_premium:monthly`,
      *Lifetime* → `screenlimit_lifetime`.
    - `student`: package *Annual* → `screenlimit_student:yearly`.
-6. Kopieer de **publieke Android SDK-sleutel** (begint met `goog_`). Dit is
+7. Kopieer de **publieke Android SDK-sleutel** (begint met `goog_`). Dit is
    geen geheim, maar hij hoort niet in de code op GitHub.
 
 ## 3. De sleutel aan de build geven
