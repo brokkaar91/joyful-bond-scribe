@@ -4,7 +4,18 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StudentCheck } from '@/components/StudentCheck';
-import { FreeVsPremium, Icon, PrimaryButton, ScreenBackground, TextButton, TrialLine, UnlockGrid, useIntro, type IconName } from '@/components';
+import {
+  FreeVsPremium,
+  GlassButton,
+  Icon,
+  type IconName,
+  PrimaryButton,
+  ScreenBackground,
+  TextButton,
+  TrialLine,
+  UnlockGrid,
+  useIntro,
+} from '@/components';
 import { LIFETIME_DISCOUNT, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { timeBackFromTimers } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
@@ -70,6 +81,7 @@ export default function Paywall() {
   const [kind, setKind] = useState<Plan['kind']>('yearly');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [offerRestore, setOfferRestore] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -113,6 +125,7 @@ export default function Paywall() {
   async function start() {
     if (!plan) return;
     setError('');
+    setOfferRestore(false);
     if (PREMIUM_PREVIEW) {
       // Test builds: the whole week can be tried without a purchase.
       await startMyChallenge({ trialEndsAt: Date.now() + 7 * DAY_MS, yearlyPrice: yearly.price });
@@ -128,6 +141,7 @@ export default function Paywall() {
     setBusy(false);
     if (!outcome.ok) {
       if (!outcome.cancelled) setError(outcome.message);
+      setOfferRestore(outcome.restore);
       return;
     }
     await apply(outcome.entitlement);
@@ -142,6 +156,7 @@ export default function Paywall() {
 
   async function onRestore() {
     setError('');
+    setOfferRestore(false);
     setBusy(true);
     const e = await restore();
     setBusy(false);
@@ -252,6 +267,7 @@ export default function Paywall() {
             {error}
           </Text>
         ) : null}
+        {error && offerRestore ? <GlassButton label={tr('Restore purchases')} onPress={() => void onRestore()} /> : null}
 
         <TextButton label={tr('Continue with the free version')} onPress={close} />
 

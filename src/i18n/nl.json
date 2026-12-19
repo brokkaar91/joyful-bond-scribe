@@ -627,7 +627,6 @@
  "Purchases are not available in this version.": "Aankopen zijn in deze versie niet beschikbaar.",
  "The purchase went through, but Premium is not active yet. Try Restore.": "De aankoop is gelukt, maar Premium is nog niet actief. Tik op Aankopen herstellen.",
  "No connection to Google Play. Check your internet and try again.": "Geen verbinding met Google Play. Check je internet en probeer het nog eens.",
- "Google Play could not complete the purchase. Nothing was charged.": "Google Play kon de aankoop niet afronden. Er is niets afgeschreven.",
  "Quiet timers": "Stille timers",
  "Your {minutes} minutes are up.": "Je {minutes} minuten zijn om.",
  "Still in {app}? No judgement — just checking in.": "Nog in {app}? Geen oordeel, we vragen het alleen even.",
@@ -1658,5 +1657,8 @@
  "Do something else": "Iets anders doen",
  "Breathe along for {seconds} s. Then you choose: do something else, or open it anyway.": "Adem {seconds} s mee. Daarna kies jij: iets anders doen, of toch openen.",
  "of pauses, I did something else": "van de pauzes deed ik iets anders",
- "Late in the evening, make it come sooner if you like.": "Laat op de avond kun je hem eerder laten komen."
+ "Late in the evening, make it come sooner if you like.": "Laat op de avond kun je hem eerder laten komen.",
+ "Your payment is being processed. Premium will unlock automatically once Google Play confirms it.": "Je betaling wordt verwerkt. Premium gaat vanzelf aan zodra Google Play hem bevestigt.",
+ "You already own this. Tap Restore purchases to unlock it.": "Je hebt dit al gekocht. Tik op Aankopen herstellen om het weer aan te zetten.",
+ "Something went wrong with Google Play. Please try again.": "Er ging iets mis bij Google Play. Probeer het nog eens."
 }

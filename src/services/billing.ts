@@ -2,7 +2,6 @@ import { Platform } from 'react-native';
 import Purchases, {
   PACKAGE_TYPE,
   PERIOD_UNIT,
-  PURCHASES_ERROR_CODE,
   type CustomerInfo,
   type PurchasesPackage,
 } from 'react-native-purchases';
@@ -21,6 +20,7 @@ import {
   type PlanKind,
 } from '@/config/billing';
 import { tr } from '@/i18n';
+import { purchaseFailure, type PurchaseFailure } from '@/lib/billingErrors';
 import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 
 /**
@@ -42,9 +42,7 @@ export type Plan = {
   pkg: PurchasesPackage | null;
 };
 
-export type PurchaseOutcome =
-  | { ok: true; entitlement: Entitlement }
-  | { ok: false; cancelled: boolean; message: string };
+export type PurchaseOutcome = { ok: true; entitlement: Entitlement } | PurchaseFailure;
 
 let configured = false;
 
@@ -165,24 +163,18 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
 }
 
 export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
-  if (!plan.pkg) return { ok: false, cancelled: false, message: tr('Purchases are not available in this version.') };
+  if (!plan.pkg) return { ok: false, cancelled: false, pending: false, restore: false, message: tr('Purchases are not available in this version.') };
   try {
     const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
     const entitlement = toEntitlement(customerInfo);
     if (!entitlement.active) {
-      return { ok: false, cancelled: false, message: tr('The purchase went through, but Premium is not active yet. Try Restore.') };
+      return { ok: false, cancelled: false, pending: false, restore: true, message: tr('The purchase went through, but Premium is not active yet. Try Restore.') };
     }
     return { ok: true, entitlement };
   } catch (e: unknown) {
-    const err = e as { code?: string; userCancelled?: boolean | null; message?: string };
-    const cancelled = err.userCancelled === true || err.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR;
-    return {
-      ok: false,
-      cancelled,
-      message: cancelled ? '' : err.code === PURCHASES_ERROR_CODE.NETWORK_ERROR
-        ? tr('No connection to Google Play. Check your internet and try again.')
-        : tr('Google Play could not complete the purchase. Nothing was charged.'),
-    };
+    // Cancelled: quiet. Pending: Premium arrives later through the CustomerInfo
+    // listener set up in configureBilling. Already owned: offer Restore.
+    return purchaseFailure(e as { code?: string; userCancelled?: boolean | null });
   }
 }
 

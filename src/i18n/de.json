@@ -627,7 +627,6 @@
  "Purchases are not available in this version.": "Käufe sind in dieser Version nicht möglich.",
  "The purchase went through, but Premium is not active yet. Try Restore.": "Der Kauf hat geklappt, aber Premium ist noch nicht aktiv. Versuch „Wiederherstellen“.",
  "No connection to Google Play. Check your internet and try again.": "Keine Verbindung zu Google Play. Prüf dein Internet und versuch es noch mal.",
- "Google Play could not complete the purchase. Nothing was charged.": "Google Play konnte den Kauf nicht abschließen. Es wurde nichts berechnet.",
  "Quiet timers": "Stille Timer",
  "Your {minutes} minutes are up.": "Deine {minutes} Minuten sind um.",
  "Still in {app}? No judgement — just checking in.": "Noch in {app}? Kein Urteil – wir fragen nur kurz nach.",
@@ -1658,5 +1657,8 @@
  "Do something else": "Was anderes machen",
  "Breathe along for {seconds} s. Then you choose: do something else, or open it anyway.": "Atme {seconds} s mit. Dann entscheidest du: was anderes machen oder trotzdem öffnen.",
  "of pauses, I did something else": "der Pausen habe ich was anderes gemacht",
- "Late in the evening, make it come sooner if you like.": "Spät am Abend kannst du sie früher kommen lassen."
+ "Late in the evening, make it come sooner if you like.": "Spät am Abend kannst du sie früher kommen lassen.",
+ "Your payment is being processed. Premium will unlock automatically once Google Play confirms it.": "Deine Zahlung wird bearbeitet. Premium schaltet sich automatisch frei, sobald Google Play sie bestätigt.",
+ "You already own this. Tap Restore purchases to unlock it.": "Du hast das schon gekauft. Tipp auf Käufe wiederherstellen, um es freizuschalten.",
+ "Something went wrong with Google Play. Please try again.": "Bei Google Play ist etwas schiefgelaufen. Versuch es bitte noch mal."
 }
