@@ -2,6 +2,8 @@ import { Platform } from 'react-native';
 import Purchases, {
   PACKAGE_TYPE,
   PERIOD_UNIT,
+  STORE_REPLACEMENT_MODE,
+  type StoreProductChangeInfo,
   type CustomerInfo,
   type PurchasesPackage,
 } from 'react-native-purchases';
@@ -21,6 +23,7 @@ import {
 } from '@/config/billing';
 import { tr } from '@/i18n';
 import { purchaseFailure, type PurchaseFailure, type RestoreOutcome } from '@/lib/billingErrors';
+import { upgradeFrom, type OwnedPlan } from '@/lib/billingPlans';
 import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 
 /**
@@ -73,6 +76,7 @@ export function toEntitlement(info: CustomerInfo, now = Date.now()): Entitlement
     expiresAt,
     willRenew: e.willRenew,
     productId: e.productIdentifier,
+    planId: e.productPlanIdentifier ?? null,
     checkedAt: now,
     purchasedAt: e.originalPurchaseDateMillis ?? null,
   };
@@ -162,10 +166,19 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
   }
 }
 
-export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
+/**
+ * Buy a plan. `owned` is the plan the person already has: monthly to yearly
+ * replaces that subscription (Google Play product change with time proration),
+ * so there is never a second subscription next to the first.
+ */
+export async function purchase(plan: Plan, owned: OwnedPlan | null = null): Promise<PurchaseOutcome> {
   if (!plan.pkg) return { ok: false, cancelled: false, pending: false, restore: false, message: tr('Purchases are not available in this version.') };
   try {
-    const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
+    const from = upgradeFrom(owned, plan.kind);
+    const change: StoreProductChangeInfo | null = from
+      ? { oldProductIdentifier: from.oldProductIdentifier, replacementMode: STORE_REPLACEMENT_MODE.WITH_TIME_PRORATION }
+      : null;
+    const { customerInfo } = await Purchases.purchasePackage(plan.pkg, null, change);
     const entitlement = toEntitlement(customerInfo);
     if (!entitlement.active) {
       return { ok: false, cancelled: false, pending: false, restore: true, message: tr('The purchase went through, but Premium is not active yet. Try Restore.') };

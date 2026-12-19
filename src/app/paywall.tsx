@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,7 +16,8 @@ import {
   UnlockGrid,
   useIntro,
 } from '@/components';
-import { LIFETIME_DISCOUNT, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { timeBackFromTimers } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
@@ -69,6 +70,9 @@ export default function Paywall() {
   const apps = useUsage((s) => s.apps);
   const appTimers = useSettings((s) => s.appTimers);
   const play = useIntro();
+  // Already on Premium: no list of plans to buy again (Geoff, 2026-12-19).
+  const entitlement = usePremium((s) => s.entitlement);
+  const owned = PREMIUM_PREVIEW ? null : ownedPlan(entitlement);
 
   const [student, setStudent] = useState(false);
   // The student price needs the school-email check (StudentCheck); it stays done on this phone.
@@ -192,6 +196,38 @@ export default function Paywall() {
           ? tr('{price} a month. Renews automatically; cancel anytime in Google Play.', { price: plan.price })
           : tr('{price} a year. Renews automatically; cancel anytime in Google Play.', { price: plan.price });
   const needsCheck = student && !verified;
+
+  /** Monthly to yearly: Google Play replaces the subscription, so there is never a second one. */
+  async function switchToYearly() {
+    setError('');
+    const target = plans.find((p) => p.kind === 'yearly' && p.pkg);
+    if (!live || !target) {
+      setError(tr('Purchases are not available in this version yet.'));
+      return;
+    }
+    setBusy(true);
+    const outcome = await purchase(target, owned);
+    setBusy(false);
+    if (!outcome.ok) {
+      if (!outcome.cancelled) setError(outcome.message);
+      return;
+    }
+    await apply(outcome.entitlement);
+    close();
+  }
+
+  if (owned) {
+    return (
+      <OnPremium
+        owned={owned}
+        yearlyPrice={owned === 'monthly' && live ? (plans.find((p) => p.kind === 'yearly')?.price ?? null) : null}
+        busy={busy}
+        error={error}
+        onSwitch={() => void switchToYearly()}
+        onClose={close}
+      />
+    );
+  }
 
   return (
     <ScreenBackground>
@@ -340,6 +376,55 @@ export default function Paywall() {
       </Pressable>
     );
   }
+}
+
+/** The paywall for someone who already has Premium: their plan, and a way to manage it. */
+function OnPremium(props: {
+  owned: OwnedPlan;
+  yearlyPrice: string | null;
+  busy: boolean;
+  error: string;
+  onSwitch: () => void;
+  onClose: () => void;
+}) {
+  const { c, t } = useTheme();
+  const insets = useSafeAreaInsets();
+  const { owned } = props;
+  const name = {
+    monthly: tr('Monthly'),
+    yearly: tr('Yearly'),
+    student: tr('Student, yearly'),
+    lifetime: tr('Premium for life'),
+    other: tr('Premium'),
+  }[owned];
+  return (
+    <ScreenBackground>
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
+        <View style={styles.head}>
+          <Text style={[t.label, { color: c.accent }]}>{tr('Premium')}</Text>
+          <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{tr('You’re on Premium')}</Text>
+          <Text style={[t.body, { color: c.textSecondary }]}>{tr('Your plan: {plan}', { plan: name })}</Text>
+          {owned === 'lifetime' ? <Text style={[t.body, { color: c.textSecondary }]}>{tr('Paid once. Nothing renews.')}</Text> : null}
+        </View>
+        {owned === 'monthly' && props.yearlyPrice ? (
+          <View style={styles.steps}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Switch to yearly')}</Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
+              {tr('{price} a year instead of paying every month. Your monthly plan is replaced, never doubled, and Google Play credits what’s left of this month.', { price: props.yearlyPrice })}
+            </Text>
+            <PrimaryButton label={props.busy ? tr('One moment…') : tr('Switch to yearly')} disabled={props.busy} onPress={props.onSwitch} />
+          </View>
+        ) : null}
+        {props.error ? (
+          <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>{props.error}</Text>
+        ) : null}
+        {hasPlaySubscription(owned) ? (
+          <GlassButton label={tr('Manage subscription')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
+        ) : null}
+        <TextButton label={tr('Close')} onPress={props.onClose} />
+      </ScrollView>
+    </ScreenBackground>
+  );
 }
 
 const styles = StyleSheet.create({

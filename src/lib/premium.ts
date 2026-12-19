@@ -40,6 +40,8 @@ export type Entitlement = {
   expiresAt: number | null;
   willRenew: boolean;
   productId: string | null;
+  /** The Google Play base plan (monthly, yearly), when RevenueCat reports it apart. */
+  planId?: string | null;
   /** When this was last confirmed by the store. */
   checkedAt: number;
   /** When it was bought (lifetime: the one purchase). Missing in entitlements saved before 2026-10-04. */

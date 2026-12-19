@@ -5,6 +5,14 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-19 — Paywall for people who already have Premium
+
+Someone with an active `premium` entitlement no longer sees plans to buy. The paywall shows
+"You're on Premium", the current plan and "Manage subscription" (Google Play subscriptions).
+Monthly subscribers can switch to yearly: the yearly base plan replaces the monthly one in
+`screenlimit_premium` (product change with time proration), so a second subscription never
+starts. Lifetime owners see no subscriptions at all. Rules: `src/lib/billingPlans.ts`.
+
 ## 2026-12-19 — One pause per opening, then the Scroll limit (free)
 
 Geoff: the pause before an app comes once, with no time to choose, and the Scroll limit takes

@@ -1661,5 +1661,10 @@
  "Your payment is being processed. Premium will unlock automatically once Google Play confirms it.": "Ton paiement est en cours de traitement. Premium se débloquera tout seul dès que Google Play l’aura confirmé.",
  "You already own this. Tap Restore purchases to unlock it.": "Tu l’as déjà acheté. Touche Restaurer les achats pour le débloquer.",
  "Something went wrong with Google Play. Please try again.": "Un problème est survenu avec Google Play. Réessaie, s’il te plaît.",
- "Couldn’t reach Google Play. Check your connection and try again.": "Impossible de joindre Google Play. Vérifie ta connexion et réessaie."
+ "Couldn’t reach Google Play. Check your connection and try again.": "Impossible de joindre Google Play. Vérifie ta connexion et réessaie.",
+ "You’re on Premium": "Tu as Premium",
+ "Your plan: {plan}": "Ton abonnement : {plan}",
+ "Switch to yearly": "Passer à l’annuel",
+ "{price} a year instead of paying every month. Your monthly plan is replaced, never doubled, and Google Play credits what’s left of this month.": "{price} par an au lieu de payer chaque mois. Ton abonnement mensuel est remplacé, jamais doublé, et Google Play déduit ce qu’il reste de ce mois.",
+ "Manage subscription": "Gérer l’abonnement"
 }

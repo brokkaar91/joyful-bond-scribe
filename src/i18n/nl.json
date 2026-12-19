@@ -1661,5 +1661,10 @@
  "Your payment is being processed. Premium will unlock automatically once Google Play confirms it.": "Je betaling wordt verwerkt. Premium gaat vanzelf aan zodra Google Play hem bevestigt.",
  "You already own this. Tap Restore purchases to unlock it.": "Je hebt dit al gekocht. Tik op Aankopen herstellen om het weer aan te zetten.",
  "Something went wrong with Google Play. Please try again.": "Er ging iets mis bij Google Play. Probeer het nog eens.",
- "Couldn’t reach Google Play. Check your connection and try again.": "Google Play is niet bereikbaar. Check je internet en probeer het nog eens."
+ "Couldn’t reach Google Play. Check your connection and try again.": "Google Play is niet bereikbaar. Check je internet en probeer het nog eens.",
+ "You’re on Premium": "Je hebt Premium",
+ "Your plan: {plan}": "Je abonnement: {plan}",
+ "Switch to yearly": "Overstappen naar jaarlijks",
+ "{price} a year instead of paying every month. Your monthly plan is replaced, never doubled, and Google Play credits what’s left of this month.": "{price} per jaar in plaats van elke maand betalen. Je maandabonnement wordt vervangen, nooit verdubbeld, en Google Play verrekent wat er van deze maand over is.",
+ "Manage subscription": "Abonnement beheren"
 }
