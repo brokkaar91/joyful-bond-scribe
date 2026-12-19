@@ -99,10 +99,14 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
   join the waitlist via the link in bio.` After the launch: point to the Play Store.
 - Story eyebrow: `Fact of the day`. Evidence badges as in the app: `Strong · randomized trial`,
   `Study · association`, `Early · small study`.
-- Hashtags: exactly 5 (Instagram's hard limit since December 2025; more are cut or hurt reach), in
-  the caption: 1 broad (`#screentime`), 2 niche (#doomscrolling #digitalwellbeing #digitalminimalism
-  #phonehabits #nosurf), 1 for the topic of the post (#sleep #studytips #focus #productivity …) and
-  1 for the moment when there is one (#newyearsresolution, #examseason). At most 2 emoji.
+- Hashtags (updated by Geoff's request, 2026-12-19; research in `docs/social/PLAYBOOK.md`, "Hashtags"):
+  exactly 5 (Instagram's hard limit since December 2025), in the caption, all from the **mid-size range
+  (about 10K–1M posts)**, never a mega tag. Always `#screentime`; 2 core tags from #digitaldetox
+  #socialmediadetox #unplug #offline #doomscrolling; 1 topic tag from the list in the playbook
+  (e.g. #productivitytips #studyinspo #revision #jomo #switchoff #disconnecttoreconnect); 1 moment tag
+  when there is one (#newyearsresolution, #examseason), otherwise a second topic tag. Never #instagram,
+  #focus, #productivity, #mindfulness, #mentalhealth or other tags with millions of posts; not #nosurf
+  (mostly surfing photos). At most 2 emoji.
 - Growth system (formats, hooks, video length, A/B tests, tags): `docs/social/PLAYBOOK.md`.
 - Engagement (Claude is the social media manager, Geoff 2026-12-15): the first line of the caption
   is the hook and holds the words people search for (Instagram search reads captions); always a

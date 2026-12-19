@@ -62,6 +62,41 @@ Rules: under ~10 words on the slide; the promise is paid off on slide 2 (no bait
 - Relatable > informative. Specific > general. One idea per slide.
 - Current moments (New Year, exams, school phone bans, news) get the moment tag.
 
+## Hashtags (research 2026-12-19, at Geoff's request)
+
+What hashtags do now:
+- Instagram caps posts and Reels at **5 hashtags** (December 2025) and advises "fewer (up to 5) more
+  targeted hashtags, rather than many generic ones" (Social Media Today, 2025-12-18).
+- Adam Mosseri: hashtags don't improve reach by themselves; they tell Instagram what a post is
+  about and connect it to a topic (Social Media Today summaries). So the words people search for
+  matter more: **the first caption line and the on-screen text carry the search words** ("screen
+  time", "doomscrolling", "phone habits", "Instagram", "TikTok", "focus", "study").
+- Size: tags with billions or millions of posts bury a small account in seconds. Later (2026):
+  10K–200K posts is "the sweet spot", 200K–1M for topic tags, over 1M "sparingly", under 10K too niche.
+
+Post counts (best-hashtags.com, counted 2024–2025, so treat as rough sizes):
+
+| Tag | Posts | Use |
+|---|---|---|
+| #screentime | ~159K | always |
+| #digitaldetox | ~167K–233K | core |
+| #socialmediadetox | ~58K | core |
+| #unplug | ~443K | core |
+| #offline | ~661K | core (weekend, outside) |
+| #doomscrolling | unknown, clearly on-topic | core for scroll topics |
+| #digitalwellbeing | ~30K | ok, sometimes |
+| #nosurf | ~54K, but mostly surfing | don't use |
+| #digitalminimalism | ~11K | rarely (very small) |
+| #jomo / #switchoff / #disconnecttoreconnect | ~173K / ~94K / ~71K | topic: weekend, offline |
+| #productivitytips / #productivityhacks | ~299K / ~170K | topic: focus, notifications |
+| #studyinspo / #revision | ~607K / ~966K | topic: students, exams |
+| #focus / #productivity / #studytips | ~52M / ~5.5M / ~2.2M | too big, don't use |
+| #instagram | ~1.75B | never |
+
+Recipe: `#screentime` + 2 core + 1 topic + 1 moment (or a second topic). Vary the core tags so we
+learn which brings reach; Buffer shows reach per post, so after ~10 posts per tag combination
+compare them in the Monday review. Re-check sizes once a quarter.
+
 ## Tags in Buffer (organization "My Organization")
 
 Hook: `hook-number` 6b219e0b4a64895771ecc199 · `hook-question` 6b219e0b5356aafa37200007 ·
