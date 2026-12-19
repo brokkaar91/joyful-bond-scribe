@@ -15,7 +15,8 @@ Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
 - **Line 2, what you do with it:** EN "Block apps, Scroll limit & Focus" · NL "Blokkeer apps,
   Scroll limit & Focus" · DE "Apps sperren, Scroll limit & Focus" · FR "Bloque tes apps,
   Scroll limit & Focus".
-- **Slogan, for the feeling:** EN "Take back your life." (Geoff, 2026-12-19) · NL "Minder scherm. Meer
+- **Slogan, for the feeling:** EN "Less scrolling. More living." with the call "Take back your life." (Geoff, 2026-12-19; together
+  "Less scrolling. More living. Take back your life.") · NL "Minder scherm. Meer
   leven." · DE "Weniger Bildschirm. Mehr Leben." · FR "Moins d’écran. Plus de vie."
 - **Copy these word for word; never rephrase them.** Not "Minder telefoon, meer leven", not
   "Minder scrollen, meer leven", not "Take back your attention" as a slogan.
@@ -94,7 +95,7 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
 
 **Fixed English copy** (word for word):
 - Last slide (`cta`): title `*ScreenLimit:* Screen Time Guard`, sub `Block apps, Scroll limit & Focus`,
-  slogan `Take back your life.`, button `Join the waitlist: link in bio`.
+  slogan `Less scrolling. More living. Take back your life.`, button `Join the waitlist: link in bio`.
 - Caption line before the hashtags: `ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus.
   Coming soon to Android, join the waitlist via the link in bio.` After the launch: point to the Play Store.
 - Story eyebrow: `Fact of the day`. Evidence badges as in the app: `Strong · randomized trial`,

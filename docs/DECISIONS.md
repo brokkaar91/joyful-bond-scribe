@@ -5,7 +5,14 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
-## 2026-12-19 — English slogan: "Take back your life."
+## 2026-12-19 — English slogan: "Less scrolling. More living." + "Take back your life."
+
+Later the same day Geoff combined the two: the slogan is "Less scrolling. More living.", with the
+call "Take back your life." under it (together: "Less scrolling. More living. Take back your
+life."). App welcome: the slogan as heading, the call under it (English only). Website: hero is the
+slogan, the closing section is the call. Carousel CTA and video endings use both.
+
+## 2026-12-19 — English slogan: "Take back your life." (replaced the same day, see above)
 
 Geoff chose "Take back your life." as the English slogan (replacing "Use your phone. Don't let it
 use you."), after hearing the downsides (generic, a heavier tone). Dutch, German and French keep

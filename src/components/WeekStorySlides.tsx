@@ -39,8 +39,8 @@ export function ShareFooter() {
   return (
     <View style={styles.footer}>
       <View style={{ flex: 1 }}>
-        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: WHITE }]}>{tr('Take back')}</Text>
-        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: LIMIT_PURPLE }]}>{tr('your life.')}</Text>
+        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: WHITE }]}>{tr('Less scrolling.')}</Text>
+        <Text style={[t.bodyMedium, { fontSize: 13, lineHeight: 17, color: LIMIT_PURPLE }]}>{tr('More living.')}</Text>
       </View>
       {/* Clear space of a quarter of the badge height on every side (Google's badge guidelines). */}
       <View style={{ alignItems: 'center', gap: BADGE_HEIGHT / 4, paddingLeft: BADGE_HEIGHT / 4 }}>

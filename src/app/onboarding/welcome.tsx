@@ -78,10 +78,15 @@ export default function Welcome() {
 
         <Reveal play={play} delay={2300} style={styles.text}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
-            {tr('Take back')}
+            {tr('Less scrolling.')}
             {'\n'}
-            {tr('your life.')}
+            {tr('More living.')}
           </Text>
+          {/* The English call that goes with the slogan (Geoff, 2026-12-19); the other
+              languages have their own slogan and no call line. */}
+          {language() === 'en' ? (
+            <Text style={[t.heading, { fontSize: 20, color: c.accent }]}>Take back your life.</Text>
+          ) : null}
           {/* The app in one sentence, the same on Today and in the store (Geoff, 2026-12-05). */}
           <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, color: c.textPrimary }]}>
             {tr('A pause before your apps, and blocks whenever you want.')}

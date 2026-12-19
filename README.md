@@ -1,6 +1,6 @@
 # ScreenLimit
 
-> Take back your life. (Dutch: "Minder scherm. Meer leven.")
+> Less scrolling. More living. Take back your life. (Dutch: "Minder scherm. Meer leven.")
 
 An Android app blocker against doomscrolling, in English, Dutch, German and French. Open an app you
 chose and a short breathing pause comes first, with one sourced fact. Then you choose: do something else, or

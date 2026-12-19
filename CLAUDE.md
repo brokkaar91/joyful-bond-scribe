@@ -13,7 +13,8 @@
 ## What we are building
 ScreenLimit is an Android-first app blocker against doomscrolling, for everyone from 13, with a focus on students and young
 adults in the Netherlands and Flanders (English, Dutch, German and French).
-Tagline (Geoff, 2026-12-19): "Take back your life." Dutch (Geoff, 2026-12-12): "Minder scherm. Meer leven." — never a
+Slogan (Geoff, 2026-12-19): "Less scrolling. More living." with the call "Take back your life." (together:
+"Less scrolling. More living. Take back your life."). Dutch (Geoff, 2026-12-12): "Minder scherm. Meer leven." — never a
 word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
