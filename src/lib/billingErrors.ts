@@ -45,3 +45,27 @@ export function purchaseFailure(err: { code?: string | null; userCancelled?: boo
       return { ...base, message: tr('Something went wrong with Google Play. Please try again.') };
   }
 }
+
+/**
+ * The three ways "Restore purchases" can end (Geoff, 2026-12-19), plus a build
+ * without purchases. A failure to reach Google Play is never reported as
+ * "nothing found".
+ */
+export type RestoreOutcome<E> =
+  | { kind: 'restored'; entitlement: E }
+  | { kind: 'none' }
+  | { kind: 'error' }
+  | { kind: 'unavailable' };
+
+export function restoreMessage(kind: RestoreOutcome<unknown>['kind']): string {
+  switch (kind) {
+    case 'restored':
+      return tr('Premium is back.');
+    case 'none':
+      return tr('No earlier purchase was found on this Google account.');
+    case 'error':
+      return tr('Couldn’t reach Google Play. Check your connection and try again.');
+    default:
+      return tr('Purchases are not available in this version yet.');
+  }
+}

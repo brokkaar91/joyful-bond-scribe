@@ -20,7 +20,7 @@ import {
   type PlanKind,
 } from '@/config/billing';
 import { tr } from '@/i18n';
-import { purchaseFailure, type PurchaseFailure } from '@/lib/billingErrors';
+import { purchaseFailure, type PurchaseFailure, type RestoreOutcome } from '@/lib/billingErrors';
 import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 
 /**
@@ -178,12 +178,16 @@ export async function purchase(plan: Plan): Promise<PurchaseOutcome> {
   }
 }
 
-/** Bring back a purchase made before, on this phone or another one. */
-export async function restore(): Promise<Entitlement | null> {
-  if (!configured) return null;
+/**
+ * Bring back a purchase made before, on this phone or another one: restored,
+ * nothing found, or Google Play could not be reached.
+ */
+export async function restore(): Promise<RestoreOutcome<Entitlement>> {
+  if (!configured) return { kind: 'unavailable' };
   try {
-    return toEntitlement(await Purchases.restorePurchases());
+    const entitlement = toEntitlement(await Purchases.restorePurchases());
+    return entitlement.active ? { kind: 'restored', entitlement } : { kind: 'none' };
   } catch {
-    return null;
+    return { kind: 'error' };
   }
 }

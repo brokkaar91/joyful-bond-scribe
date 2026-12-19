@@ -1660,5 +1660,6 @@
  "Late in the evening, make it come sooner if you like.": "Tard le soir, tu peux la faire venir plus tôt.",
  "Your payment is being processed. Premium will unlock automatically once Google Play confirms it.": "Ton paiement est en cours de traitement. Premium se débloquera tout seul dès que Google Play l’aura confirmé.",
  "You already own this. Tap Restore purchases to unlock it.": "Tu l’as déjà acheté. Touche Restaurer les achats pour le débloquer.",
- "Something went wrong with Google Play. Please try again.": "Un problème est survenu avec Google Play. Réessaie, s’il te plaît."
+ "Something went wrong with Google Play. Please try again.": "Un problème est survenu avec Google Play. Réessaie, s’il te plaît.",
+ "Couldn’t reach Google Play. Check your connection and try again.": "Impossible de joindre Google Play. Vérifie ta connexion et réessaie."
 }

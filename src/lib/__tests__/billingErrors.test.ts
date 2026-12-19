@@ -1,4 +1,4 @@
-import { purchaseFailure } from '../billingErrors';
+import { purchaseFailure, restoreMessage } from '../billingErrors';
 
 describe('purchaseFailure', () => {
   it('stays quiet when the user cancels', () => {
@@ -23,5 +23,14 @@ describe('purchaseFailure', () => {
     const f = purchaseFailure({ code: '2' });
     expect(f.message).toBe('Something went wrong with Google Play. Please try again.');
     expect(purchaseFailure({}).message).not.toMatch(/Nothing was charged/);
+  });
+});
+
+describe('restoreMessage', () => {
+  it('keeps "nothing found" apart from "could not reach Google Play"', () => {
+    expect(restoreMessage('none')).toBe('No earlier purchase was found on this Google account.');
+    expect(restoreMessage('error')).toBe('Couldn’t reach Google Play. Check your connection and try again.');
+    expect(restoreMessage('error')).not.toMatch(/found/);
+    expect(restoreMessage('restored')).toBe('Premium is back.');
   });
 });

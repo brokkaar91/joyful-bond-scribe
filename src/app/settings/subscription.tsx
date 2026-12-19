@@ -6,6 +6,7 @@ import { GlassCard, GlassButton, PrimaryButton, SettingsScreen, TextButton } fro
 import { BILLING_ENABLED, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW } from '@/config/billing';
 import { FREE_LIMITS } from '@/lib/premium';
 import { restore } from '@/services/billing';
+import { restoreMessage } from '@/lib/billingErrors';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { FEATURES } from '@/config/features';
@@ -60,17 +61,9 @@ export default function Subscription() {
 
   async function onRestore() {
     setNote('');
-    const e = await restore();
-    if (e?.active) {
-      await apply(e);
-      setNote(tr('Premium is back.'));
-    } else {
-      setNote(
-        usePremium.getState().available
-          ? tr('No earlier purchase was found on this Google account.')
-          : tr('Purchases are not available in this version yet.'),
-      );
-    }
+    const outcome = await restore();
+    if (outcome.kind === 'restored') await apply(outcome.entitlement);
+    setNote(restoreMessage(outcome.kind));
   }
 
   const subscribed = entitlement.active && entitlement.kind !== 'lifetime' && !PREMIUM_PREVIEW;

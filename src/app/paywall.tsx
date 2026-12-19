@@ -22,6 +22,7 @@ import { formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
+import { restoreMessage } from '@/lib/billingErrors';
 import { startMyChallenge } from '@/services/challenge';
 import { studentVerifiedAt } from '@/services/student';
 import { usePremium } from '@/store/premium';
@@ -158,17 +159,13 @@ export default function Paywall() {
     setError('');
     setOfferRestore(false);
     setBusy(true);
-    const e = await restore();
+    const outcome = await restore();
     setBusy(false);
-    if (e?.active) {
-      await apply(e);
+    if (outcome.kind === 'restored') {
+      await apply(outcome.entitlement);
       close();
     } else {
-      setError(
-        available
-          ? tr('No earlier purchase was found on this Google account.')
-          : tr('Purchases are not available in this version yet.'),
-      );
+      setError(restoreMessage(outcome.kind));
     }
   }
 
