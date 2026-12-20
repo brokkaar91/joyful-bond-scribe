@@ -115,7 +115,7 @@ const en = {
   },
   hero: {
     chips: ['Android · coming soon', 'Launch offer: lifetime 50% off'] as Pair,
-    title: 'Less scrolling. More living.',
+    title: 'Take back your life.',
     lead: 'ScreenLimit is your Screen Time Guard: block apps, set a Scroll limit and focus. It stops you before the apps that pull you in, so you choose what happens next. Gentle when you want it, firm when you need it.',
     small: 'Free to start · No account needed · Your data stays on your phone',
     shotPause: 'The ScreenLimit pause: the shield closes over the app and breathes with you, with your minutes and opens today.',
@@ -344,7 +344,7 @@ const en = {
     ] as Pair[],
   },
   final: {
-    title: 'Take back your life.',
+    title: 'Less scrolling. More living.',
     lead: 'Join the waitlist. At launch, Premium for life is 50% off for a limited time.',
   },
   sticky: 'Free to start · Android',

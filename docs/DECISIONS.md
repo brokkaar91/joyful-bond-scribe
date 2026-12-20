@@ -5,7 +5,14 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
-## 2026-12-19 — English slogan: "Less scrolling. More living." + "Take back your life."
+## 2026-12-20 — Two English slogans, never together
+
+Main slogan "Take back your life.", second slogan "Less scrolling. More living." They are never
+used together (same line, heading, slide, caption block or video ending). App welcome and website
+hero: main slogan. Website closing section, blog heading and the shared week image: second slogan.
+Carousel CTA and video endings: main slogan. Dutch, German and French keep their one slogan.
+
+## 2026-12-19 — English slogan: "Less scrolling. More living." + "Take back your life." (replaced, see above)
 
 Later the same day Geoff combined the two: the slogan is "Less scrolling. More living.", with the
 call "Take back your life." under it (together: "Less scrolling. More living. Take back your

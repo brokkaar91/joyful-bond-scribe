@@ -70,7 +70,7 @@ this bar, it is not published.
 - Mention ScreenLimit at most twice, only where it genuinely helps the reader, and
   honestly (it is our app; say so). The invitation box under each article is automatic.
 - Name and slogan exactly as in `docs/brand/BRAND.md` ("Name and line"): ScreenLimit: Screen
-  Time Guard · Block apps, Scroll limit & Focus; slogan EN "Less scrolling. More living." with the call "Take back your life.", NL "Minder scherm. Meer leven." Copy them word for word, never a variant.
+  Time Guard · Block apps, Scroll limit & Focus; slogans EN "Take back your life." (main) and "Less scrolling. More living." (second, never in the same place as the main one), NL "Minder scherm. Meer leven." Copy them word for word, never a variant.
 - Only features that are in the app now, by their exact names (English in every
   language, like a brand name; only the Dutch pause is "Pauze"): Pause (before the apps
   you choose), Daily limit, App limit (minutes per app per day), Scroll limit (a pause in
