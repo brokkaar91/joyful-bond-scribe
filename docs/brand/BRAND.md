@@ -118,8 +118,11 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
 **Accounts and posting:**
 - Instagram: @screenlimit_appblocker (business, category Software), profile photo
   `website/public/brand/screenlimit-avatar.png`, bio link `https://getscreenlimit.com/?src=instagram`.
-- Buffer organization `6a68b6300f5db4b0fb415c19`; Instagram channel `6b217ea4b77058c040d4ff86`.
-  Never post to `geoffrbrokk` (`6a68b8074b2d03035f56f01b`), Geoff's old personal account.
+- Buffer (new account since 2026-12-19): organization "My organization" `6b26f168b89ed7777c804da0`;
+  Instagram channel @screenlimit_appblocker `6b26f72cb77058c0402b2c2a`; TikTok channel @getscreenlimit
+  `6b26f858b77058c0402b374e`. The old organization `6a68b6300f5db4b0fb415c19` and channel
+  `6b217ea4b77058c040d4ff86` no longer exist for the connector. Never post to `geoffrbrokk`, Geoff's
+  old personal account.
 - Images reach Buffer by URL: copy the PNGs to `website/public/social/<date>-<slug>/`, push, wait for
   Cloudflare, then `upload_asset` with `https://getscreenlimit.com/social/<date>-<slug>/<file>`
   (the workspace cannot reach Buffer's upload host directly).

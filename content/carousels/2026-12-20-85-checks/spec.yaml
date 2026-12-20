@@ -1,0 +1,66 @@
+title: 85 checks a day
+hook_type: hook-number
+slides:
+  - type: hook
+    title: "*85* checks a day. They guessed 37."
+    sub: "Real phones. Two weeks."
+    phone: "How many today?"
+  - type: stat
+    eyebrow: What the phones recorded
+    number: "85×"
+    unit: a day
+    body: "Young adults aged 18 to 33 used their phone about 85 times a day, 5 hours in total. Asked to guess, they said 37 times."
+    source: "Source: PLOS ONE, 2015 · Early · small study, 23 people"
+  - type: statement
+    title: "Most checks last *under 30 seconds.*"
+    body: "55% of all uses were shorter than half a minute. A quick look, again and again. That's why it's so easy to underestimate."
+    source: "Source: PLOS ONE, 2015 · Early · small study, 23 people"
+  - type: stat
+    eyebrow: Over one week
+    number: "593"
+    unit: checks
+    body: "About 85 a day, times 7. And 5 hours a day adds up to 35 hours a week: more than two full waking days."
+    source: "84.68 × 7 = 593 · 5.05 h × 7 = 35 h · 35 ÷ 16 = 2.2 waking days"
+  - type: list
+    title: "Your real number, in 30 seconds"
+    items:
+      - Open Settings on your Android phone.
+      - Tap Digital Wellbeing.
+      - Tap the chart.
+      - Check Times opened and Screen time.
+  - type: statement
+    title: "A pause cut app opens by *57%.*"
+    body: "280 people, 6 weeks: a pause app cut actual app openings by 57%. In ScreenLimit, a breathing pause comes once. Then you choose."
+    source: "Source: PNAS, 2023 · Study · association, 280 people"
+  - type: statement
+    title: "Your guess vs. your *real number?*"
+    body: "Guess your daily checks first, then look. Drop both in the comments. And send this to the friend who says they barely use their phone."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Less scrolling. More living. Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "85 checks a day. They guessed 37. Real phones, tracked for two weeks."
+  - "85 times a day: young adults aged 18 to 33 used their phone about 85 times a day, 5 hours in total. Asked to guess, they said 37 times. Source: PLOS ONE, 2015, small study with 23 people."
+  - "Most checks last under 30 seconds. 55% of all uses were shorter than half a minute, which makes them easy to underestimate. Source: PLOS ONE, 2015."
+  - "Over one week: 593 checks. About 85 a day, times 7. And 5 hours a day adds up to 35 hours a week, more than two full waking days."
+  - "Your real number in 30 seconds: open Settings on your Android phone, tap Digital Wellbeing, tap the chart, check Times opened and Screen time."
+  - "A pause cut app opens by 57%. 280 people, 6 weeks: a pause app cut actual app openings by 57%. In ScreenLimit, a breathing pause comes once, then you choose: Do something else, or Open anyway. Source: PNAS, 2023."
+  - "Your guess vs. your real number? Guess your daily checks first, then look. Drop both in the comments, and send this to the friend who says they barely use their phone."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Less scrolling. More living. Take back your life. Join the waitlist: link in bio."
+caption: |
+  How many times do you check your phone a day? In one study, the real number was 85. People guessed 37.
+
+  Researchers at Lancaster University tracked the phones of 23 young adults for two weeks. They used their phones about 85 times a day, 5 hours in total, and 55% of those checks lasted under 30 seconds. Their own guess was less than half (PLOS ONE, 2015, small study).
+
+  Over a week that's almost 600 checks and about 35 hours. The good news: in a 6-week study with 280 people, a pause app cut actual app openings by 57% (PNAS, 2023).
+
+  Your turn: guess your daily checks, then look. On Android: Settings, Digital Wellbeing, tap the chart, Times opened. Menu names can differ a little per phone.
+
+  Drop your guess and your real number in the comments 👇
+  Send this to the friend who says they barely use their phone.
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #socialmediadetox #productivitytips #switchoff

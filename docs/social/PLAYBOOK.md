@@ -97,13 +97,15 @@ Recipe: `#screentime` + 2 core + 1 topic + 1 moment (or a second topic). Vary th
 learn which brings reach; Buffer shows reach per post, so after ~10 posts per tag combination
 compare them in the Monday review. Re-check sizes once a quarter.
 
-## Tags in Buffer (organization "My Organization")
+## Tags in Buffer (organization "My organization" 6b26f168b89ed7777c804da0, new since 2026-12-19)
 
-Hook: `hook-number` 6b219e0b4a64895771ecc199 · `hook-question` 6b219e0b5356aafa37200007 ·
-`hook-contrarian` 6b219e0b9f30ec2de90a1663 · `hook-relatable` 6b219e0b5356aafa37200009 ·
-`hook-howto` 6b219e0c4a64895771ecc3d5.
-Format: `fmt-carousel` 6b219e0c9f30ec2de90a1664 · `fmt-reel` 6b219e0c653045a6cdc41c9c ·
-`fmt-story` 6b219e0d9f30ec2de90a1665.
+Hook: `hook-number` 6b277a13544619e160eb5288 · `hook-question` 6b277a13cdca2b4c2a66c321 ·
+`hook-contrarian` 6b277a14c7a6e541bd176efb · `hook-relatable` 6b277a14544619e160eb529b ·
+`hook-howto` 6b277a14425e7504c4882a36.
+Format: `fmt-carousel` 6b277a148853afb10b126c3a · `fmt-reel` 6b277a15425e7504c4882a37 ·
+`fmt-story` 6b277a15ba690c34a127102d.
+(The old tag ids from the previous Buffer account no longer exist. Posts made before 2026-12-20 were
+backfilled into the new account without tags, so tag reports start on 2026-12-20.)
 Every post gets exactly one hook tag and one format tag (`tagIds` in `create_post`).
 
 ## A/B testing (honest version)
