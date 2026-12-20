@@ -89,7 +89,7 @@ Think of the last time you opened Instagram or TikTok. Did you decide to, or did
 
 A habit is a shortcut. A cue (a quiet moment, a notification, lying in bed, a hard email) triggers a routine (unlock, tap the app) without asking the part of you that makes plans. That is why "I'll just use it less" rarely works: the decision comes too late, after the app is already open. It is also why the Commission's phrase "autopilot mode" fits so well.
 
-**What helps:** move the decision to before the app opens. Take the apps that pull you in off your home screen, so your thumb cannot find them on autopilot. Or add a short pause before they open, with an easy way out. In a controlled experiment we describe in [our doomscrolling guide](/blog/how-to-stop-doomscrolling), the most effective part of such a pause was not the waiting but a clear option to stop. That is how the [pause before apps](/features/pause-before-apps) in ScreenLimit works: a few seconds of breathing, then you choose to let it go or open the app.
+**What helps:** move the decision to before the app opens. Take the apps that pull you in off your home screen, so your thumb cannot find them on autopilot. Or add a short pause before they open, with an easy way out. In a controlled experiment we describe in [our doomscrolling guide](/blog/how-to-stop-doomscrolling), the most effective part of such a pause was not the waiting but a clear option to stop. That is how the [pause before apps](/features/pause-before-apps) in ScreenLimit works: a few seconds of breathing, then you choose: do something else, or open it anyway.
 
 ## 4. You drift into a kind of trance
 
@@ -123,6 +123,6 @@ You do not need all of this at once. Pick the one or two rows that describe your
 
 ## When it's more than a habit
 
-For most people, endless scrolling is a habit the design keeps feeding, and changing the setup works. But sometimes scrolling is how you cope with something heavier: stress, loneliness, low mood or anxiety. Then the feed is not the cause but the place you go to escape, and blocking it only moves the problem. "Phone addiction" is not an official diagnosis, but that does not mean your struggle is not real. If scrolling seriously affects your sleep, your work or how you feel, and cutting down does not work, talk to someone you trust, your GP or a mental health professional.
+For most people, endless scrolling is a habit the design keeps feeding, and changing the setup works. But sometimes scrolling is how you cope with something heavier: stress, loneliness, low mood or anxiety. Then the feed is not the cause but the place you go to escape, and blocking it only moves the problem. "[Phone addiction](/blog/phone-addiction-signs)" is not an official diagnosis, but that does not mean your struggle is not real. If scrolling seriously affects your sleep, your work or how you feel, and cutting down does not work, talk to someone you trust, your GP or a mental health professional.
 
 And if you lose an evening to the feed now and then, go easy on yourself. Guilt mostly makes the next scroll a way to escape that feeling. Treat it as information: which cue started it, and which of the five hooks kept you there? That is where your next small change goes.

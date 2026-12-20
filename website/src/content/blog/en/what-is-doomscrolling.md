@@ -140,13 +140,13 @@ Noticing is already the hardest part, because doomscrolling runs on autopilot. A
 
 - **Give news a time and a place.** Pick one or two trusted sources and a fixed moment, such as after breakfast, instead of a feed that drips news all day. You will still know what matters.
 - **Separate news from the feed.** Reading a news site with a beginning and an end is different from news mixed into an endless social feed, as the Vermont diary study hints.
-- **Give the scroll an ending.** Decide before you open the app when you'll stop. ScreenLimit, the Android app we make, has a [Scroll limit](/features/doomscroll-limit) (Premium) that interrupts a long scroll, and a [Pause](/features/pause-before-apps) before the apps you pick, so you can choose to let it go.
+- **Give the scroll an ending.** Decide before you open the app when you'll stop. ScreenLimit, the Android app we make, has a [Pause](/features/pause-before-apps) before the apps you pick, where you can choose to do something else, and a [Scroll limit](/features/doomscroll-limit) that interrupts a long scroll (free for everyone at 15 minutes).
 - **Keep the phone out of the bedroom.** It removes the strongest cue of all.
 
 You don't have to swing to the other extreme. According to the [Reuters Institute's 2025 Digital News Report](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary), 40% of people across its 48 markets now sometimes or often avoid the news, up from 29% in 2017. Avoiding everything leaves you uninformed; doomscrolling leaves you overwhelmed. A small, fixed news habit sits in between. For the full plan, see [how to stop doomscrolling](/blog/how-to-stop-doomscrolling), and if you're curious what all those minutes add up to, try the [screen time calculator](/screen-time-calculator).
 
 ## When it's more than a habit
 
-For most people doomscrolling is a habit that times of crisis and feed design keep feeding, and a better setup helps. But if scrolling has become the way you cope with constant anxiety, low mood or sleeplessness, the feed is a symptom of something heavier, not the cause. Doomscrolling and phone addiction are not official diagnoses, and that does not make the struggle less real. If it seriously affects how you sleep, work or feel, and cutting down doesn't help, talk to someone you trust, your doctor or a mental health professional.
+For most people doomscrolling is a habit that times of crisis and feed design keep feeding, and a better setup helps. But if scrolling has become the way you cope with constant anxiety, low mood or sleeplessness, the feed is a symptom of something heavier, not the cause. Doomscrolling and [phone addiction](/blog/phone-addiction-signs) are not official diagnoses, and that does not make the struggle less real. If it seriously affects how you sleep, work or feel, and cutting down doesn't help, talk to someone you trust, your doctor or a mental health professional.
 
 And the next time you catch yourself three updates deep at midnight, try being kind instead of harsh. You weren't weak. You were trying to feel safe in a feed that was never built to let you finish.
