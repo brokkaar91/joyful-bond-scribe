@@ -4,6 +4,17 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-20 — new Buffer account, first numbers
+
+- Buffer now runs on Geoff's new account (organization 6b26f168b89ed7777c804da0, Instagram
+  6b26f72cb77058c0402b2c2a, TikTok @getscreenlimit 6b26f858b77058c0402b374e). Hook and format tags were
+  recreated there; older posts were backfilled without tags, so tag comparisons start today.
+- Numbers so far are tiny (reach 0–7 per post, 0 shares, 0 saves): too early for any conclusion.
+  Best so far: "Your 2026" carousel (reach 7, 7 likes) and "Weekend hour" carousel (reach 5, 4 likes).
+  Reels: "One DM" 6.3 s average of 20 s, "Weekend hour" 8.7 s of 25 s. TikTok "11:47 PM" video:
+  39 views but 0.8 s average watch time of 32 s, so its first second loses people.
+- Today: hook-number carousel (not used yet in rotation), also posted to TikTok as a photo post.
+
 ## 2026-12-19 — hashtags
 
 - Geoff: the hashtags weren't popular enough. Research (PLAYBOOK.md, "Hashtags"): the old pool mixed
