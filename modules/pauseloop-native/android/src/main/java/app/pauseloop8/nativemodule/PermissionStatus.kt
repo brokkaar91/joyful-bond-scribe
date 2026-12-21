@@ -2,6 +2,7 @@ package app.pauseloop8.nativemodule
 
 import android.app.AppOpsManager
 import android.content.Context
+import android.os.Build
 import android.os.Process
 import android.provider.Settings
 import android.text.TextUtils
@@ -62,11 +63,14 @@ class PermissionStatus(private val context: Context) {
    */
   private fun hasUsageAccess(): Boolean {
     val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return false
-    val mode = appOps.unsafeCheckOpNoThrow(
-      AppOpsManager.OPSTR_GET_USAGE_STATS,
-      Process.myUid(),
-      context.packageName,
-    )
+    val op = AppOpsManager.OPSTR_GET_USAGE_STATS
+    val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      appOps.unsafeCheckOpNoThrow(op, Process.myUid(), context.packageName)
+    } else {
+      // Android 9 only has the older name for the same question.
+      @Suppress("DEPRECATION")
+      appOps.checkOpNoThrow(op, Process.myUid(), context.packageName)
+    }
     // Some phones report MODE_DEFAULT after the switch is turned on in Settings;
     // then the permission itself says whether access was given.
     if (mode == AppOpsManager.MODE_DEFAULT) {

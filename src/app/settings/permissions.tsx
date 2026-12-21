@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 
 import {
   AccessibilityFacts,
@@ -11,9 +11,11 @@ import {
   RestrictedSettingsHelp,
   SettingsScreen,
   TextButton,
+  useOnShow,
 } from '@/components';
 import { tr } from '@/i18n';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { setupNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
@@ -27,12 +29,13 @@ export default function PermissionsSettings() {
   const { c, t } = useTheme();
   const perms = usePermissions();
   const [consent, setConsent] = useState(false);
-  const [showFacts, setShowFacts] = useState(false);
+  // From "Turn back on": the explanation is open right away.
+  const params = useLocalSearchParams<{ explain?: string }>();
+  const [showFacts, setShowFacts] = useState(params.explain === '1');
 
-  useFocusEffect(
+  useOnShow(
     useCallback(() => {
-      void perms.refresh();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      void usePermissions.getState().refresh();
     }, []),
   );
 
@@ -62,7 +65,7 @@ export default function PermissionsSettings() {
             <PrimaryButton
               label={consent ? tr('Open settings') : tr('Tick the box first')}
               disabled={!consent}
-              onPress={() => void PauseLoopNative.openAccessibilitySettings()}
+              onPress={() => void openAccessibilityWithConsent()}
             />
             <RestrictedSettingsHelp />
           </View>

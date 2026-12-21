@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -14,10 +14,12 @@ import {
   SettingsHint,
   ShieldSegments,
   TextButton,
+  useOnShow,
   type IconName,
 } from '@/components';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { setupNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -31,7 +33,7 @@ type Row = { key: 'accessibility' | 'overlay' | 'notifications'; icon: IconName;
  * Play's prominent disclosure in full, with consent, before Android's page
  * (NO12b), and what that page looks like (NO12c). Every one can wait: "Not
  * now" always works, and Today shows later what is still off. We never ask
- * for battery-optimisation exemptions (CLAUDE.md rule 4).
+ * for battery-optimization exemptions (CLAUDE.md rule 4).
  */
 export default function ShieldStep() {
   const { c, t } = useTheme();
@@ -40,10 +42,9 @@ export default function ShieldStep() {
   const [sheet, setSheet] = useState(false);
   const [consent, setConsent] = useState(false);
 
-  useFocusEffect(
+  useOnShow(
     useCallback(() => {
-      void perms.refresh();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      void usePermissions.getState().refresh();
     }, []),
   );
 
@@ -77,7 +78,7 @@ export default function ShieldStep() {
 
   function openAccessibility() {
     setSheet(false);
-    void PauseLoopNative.openAccessibilitySettings();
+    void openAccessibilityWithConsent();
   }
 
   const firstOff = rows.find((r) => !r.on);
@@ -133,7 +134,7 @@ export default function ShieldStep() {
               </Text>
               <Text style={[t.body, { color: c.textSecondary }]}>{tr("For this we use Android's Accessibility Service. Here's what that means:")}</Text>
               <AccessibilityFacts compact />
-              <SettingsHint page={tr('Installed apps')} text={tr('On the next page, tap ScreenLimit, switch it on and allow. Then tap back.')} />
+              <SettingsHint page={tr('Installed apps')} text={tr('On the next page, tap ScreenLimit, switch it on and allow. ScreenLimit comes back by itself.')} />
               <RestrictedSettingsHelp />
             </ScrollView>
             {/* Always in view, right above the button: no scrolling to find it (Geoff, 2026-10-13). */}

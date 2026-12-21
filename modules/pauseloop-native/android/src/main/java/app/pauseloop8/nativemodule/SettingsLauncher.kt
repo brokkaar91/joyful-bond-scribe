@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 
 /**
@@ -17,9 +18,39 @@ import android.provider.Settings
  */
 class SettingsLauncher(private val context: Context) {
 
-  fun openAccessibility() = open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+  companion object {
+    /** Someone sent to the switch gets this long; then ScreenLimit no longer comes back by itself. */
+    private const val COME_BACK_MS = 5 * 60_000L
 
-  fun openUsageAccess() = open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+    @Volatile
+    private var sentToSwitchAt = 0L
+
+    /** True once, when the service was switched on right after our own button. */
+    fun shouldComeBack(): Boolean {
+      val soon = sentToSwitchAt > 0 && System.currentTimeMillis() - sentToSwitchAt < COME_BACK_MS
+      sentToSwitchAt = 0L
+      return soon
+    }
+  }
+
+  /**
+   * Android's list of accessibility services. Phones that understand the extra
+   * scroll to ScreenLimit in it and light it up; the others ignore it.
+   */
+  fun openAccessibility(): Boolean {
+    sentToSwitchAt = System.currentTimeMillis()
+    val row = ComponentName(context, PauseLoopAccessibilityService::class.java).flattenToString()
+    val key = ":settings:fragment_args_key"
+    val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+      .putExtra(key, row)
+      .putExtra(":settings:show_fragment_args", Bundle().apply { putString(key, row) })
+    return open(intent)
+  }
+
+  /** ScreenLimit's own page where the phone has one (Android 10 and up), otherwise the whole list. */
+  fun openUsageAccess(): Boolean =
+    open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:${context.packageName}"))) ||
+      open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
 
   fun openOverlay() = open(
     Intent(

@@ -171,7 +171,25 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     ForegroundBus.attach(this)
     ForegroundBus.reset()
     registerScreenOff()
+    StoppedNotice.clear(this)
+    if (SettingsLauncher.shouldComeBack()) comeBack()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
+  }
+
+  /**
+   * The switch was just turned on after "Open settings" in ScreenLimit: bring
+   * ScreenLimit back, instead of leaving someone three screens deep in Android's
+   * settings. Android lets a connected accessibility service open its own app.
+   */
+  private fun comeBack() {
+    try {
+      packageManager.getLaunchIntentForPackage(packageName)?.let { open ->
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        startActivity(open)
+      }
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not come back to the app: ${t.message}")
+    }
   }
 
   private fun registerScreenOff() {
@@ -346,11 +364,16 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     // Switched off (by the user, an update or the OEM): hand over to the
     // fallback right away (CLAUDE.md rule 3). Android may refuse to start a
     // foreground service from here; the app then starts it on its next launch.
-    try {
-      if (PermissionStatus(this).read().usageStats) ForegroundPollService.start(this)
+    val backup = try {
+      val status = PermissionStatus(this).read()
+      // Without "show on top" the fallback sees the app, but may not show a pause.
+      if (status.usageStats) ForegroundPollService.start(this)
+      status.usageStats && status.overlay
     } catch (t: Throwable) {
       Log.w(ForegroundBus.TAG, "Could not start poll service: ${t.message}")
+      false
     }
+    if (!backup) StoppedNotice.show(this)
     return super.onUnbind(intent)
   }
 

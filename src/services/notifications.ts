@@ -174,22 +174,6 @@ export async function cancelWeeklyReport(): Promise<void> {
   });
 }
 
-/**
- * HealthCheck: the accessibility service can be switched off by an OS update or
- * an aggressive OEM. When that happens the app must say so rather than quietly
- * stop working (SPEC.md "Native layer").
- */
-export async function notifyServiceStopped(): Promise<void> {
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: tr('ScreenLimit has stopped watching.'),
-      body: tr('Android switched the service off. Tap to turn it back on.'),
-      ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
-    },
-    trigger: null,
-  });
-}
-
 const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'reminder', 'result'];
 
 /**
@@ -212,6 +196,17 @@ export async function scheduleChallenge(challenge: Challenge, yearlyPrice: strin
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: m.at },
     });
   }
+}
+
+/**
+ * The trial was canceled in Google Play: "On Friday Premium continues at …" is
+ * no longer true, so that reminder must not come. Taken up again, it is back.
+ */
+export async function trialRenewalChanged(willRenew: boolean): Promise<void> {
+  const challenge = usePremium.getState().challenge;
+  if (!challenge?.withTrial || Date.now() >= challenge.endsAt) return;
+  if (willRenew) await scheduleChallenge(challenge, (await getSetting('challengePrice', '')) || FALLBACK_PRICES.yearly.price);
+  else await Notifications.cancelScheduledNotificationAsync('challenge-reminder').catch(() => undefined);
 }
 
 export async function cancelChallenge(): Promise<void> {

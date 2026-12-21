@@ -111,6 +111,7 @@ class ForegroundPollService : Service() {
       startAsForeground()
     } catch (t: Throwable) {
       Log.w(ForegroundBus.TAG, "Could not run as a foreground service: ${t.message}")
+      if (!PauseLoopAccessibilityService.isRunning) StoppedNotice.show(this)
       stopSelf()
       return START_NOT_STICKY
     }
@@ -119,6 +120,7 @@ class ForegroundPollService : Service() {
       scope = newScope
       job = newScope.launch { poll() }
       isRunning = true
+      StoppedNotice.clear(this)
       Log.i(ForegroundBus.TAG, "Fallback poll service started")
     }
     // The service should come back if the system kills it for memory.

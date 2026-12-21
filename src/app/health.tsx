@@ -1,11 +1,12 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, PrimaryButton, TextButton } from '@/components';
+import { Icon, PrimaryButton, TextButton, useOnShow } from '@/components';
 import { protectionStatus } from '@/lib/protection';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { turnAccessibilityOn } from '@/services/accessibility';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -23,10 +24,11 @@ export default function Health() {
   // Remember whether we opened on a problem, to celebrate the fix.
   const startedBroken = useRef(status !== 'protected');
 
-  useEffect(() => {
-    void perms.refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useOnShow(
+    useCallback(() => {
+      void usePermissions.getState().refresh();
+    }, []),
+  );
 
   const fixed = startedBroken.current && status === 'protected';
 
@@ -75,11 +77,11 @@ export default function Health() {
             {status !== 'unavailable' ? (
               <>
                 <Step n={1} text={tr('Tap Turn back on, then ScreenLimit')} />
-                <Step n={2} text={tr('Switch it on and come back here')} />
+                <Step n={2} text={tr('Switch it on; ScreenLimit comes back by itself')} />
                 <Privacy />
                 <PrimaryButton
                   label={tr('Turn back on')}
-                  onPress={() => void PauseLoopNative.openAccessibilitySettings()}
+                  onPress={() => void turnAccessibilityOn()}
                 />
                 {status === 'off' && perms.usageStats && !perms.overlay ? (
                   <TextButton
