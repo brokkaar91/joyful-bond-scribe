@@ -31,6 +31,14 @@ detection code. What changed, and the choices behind it:
 - **Words.** "Let go" is "not opened"; Focus's button is "Start Focus". Evening mode and Haptics moved
   from Settings into Your pause.
 - **Both choices always in view** on the pause and the Scroll limit pause, also on a small phone.
+- **Insights is about one week:** the seven full days in its title, the same as the week report. The
+  pauses counted today too and the Scroll limit card began again every Monday, so two screens gave
+  two percentages. Only on the very first day does it show today. (`insightsDays`)
+- **Unsaved changes are never lost:** going back from a settings screen asks "Save your changes?".
+- **Minutes are never "40m" in German or French,** where that reads as meters: "40 min".
+
+**Proposal, not decided yet:** one tab "Rules" with three steps, Pause → Limit → Block, Strict as a
+switch instead of a feature, and a shorter Today. Clickable: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW
 
 ## 2026-12-21 — Feed block and Detox Together removed for good
 

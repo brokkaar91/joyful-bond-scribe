@@ -28,6 +28,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
+- [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW (advies: A, vóór de lancering)
 - [ ] Build met versiecode 7 op je telefoon zetten en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”

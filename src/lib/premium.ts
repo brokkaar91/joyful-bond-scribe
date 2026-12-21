@@ -8,8 +8,8 @@ import { tr } from '@/i18n';
  * watcher only ask it questions.
  *
  * The free version must be good enough to recommend (docs/DECISIONS.md,
- * 2026-09-24): pauses, Think first, the daily limit, three apps and one block.
- * The Doomscroll limit is Premium (2026-10-13).
+ * 2026-09-24): pauses, App limit, three apps and one block, and the Scroll
+ * limit at 15 minutes (2026-12-19); its own time and dimming are Premium.
  * When Premium ends nothing locks anyone in: strict blocks end, extra blocks
  * rest, and the chosen apps beyond three simply stop being paused.
  */
