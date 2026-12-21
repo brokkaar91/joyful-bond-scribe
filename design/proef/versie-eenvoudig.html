@@ -1,0 +1,284 @@
+<title>ScreenLimit werkt gewoon</title>
+<meta name="claude:search" content="Klikbaar voorbeeld van een heel eenvoudige versie van de app ScreenLimit. Eén scherm met een ring die laat zien hoeveel tijd er vandaag over is, een lijst met vier apps en een knop Focus. Je kunt de eerste minuut doorlopen, een app openen en het voorbeeld op volledig scherm bekijken. Donkere, rustige pagina met groen en paars. Ook te vinden als prototype, klikmodel of optie D.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070A12;--ink:#F3F6FF;--soft:#A7B0C8;--mint:#34D399;--mintt:#6EE7B7;--sky:#38BDF8;--link:#7DD3FC;--violet:#A98BFF;--amber:#F3B37A;--vlak:#151B2B;--vlak2:#1E2639;--lijn:rgba(255,255,255,.09);--on:#04121A;--grad:linear-gradient(135deg,#34D399,#38BDF8);--kop:"Bricolage Grotesque","DM Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:var(--kop);font-weight:800;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+p,ul{margin:0}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+a{color:var(--link)}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1040px;margin:auto}
+.top{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);background:radial-gradient(70% 560px at 50% -80px,rgba(56,189,248,.26),transparent)}
+.hero{display:grid;gap:26px 64px;grid-template-areas:"t" "p" "u"}
+.t{grid-area:t}.p{grid-area:p}.u{grid-area:u}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,42px)}
+.lead{margin-top:16px;font-size:clamp(17px,1.6vw,19px);color:#CBD3E6;max-width:31em}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"t p" "u p";grid-template-rows:1fr auto;align-items:end}.t{align-self:center}}
+.probeer{display:grid;gap:10px}
+.probeer button{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;border-radius:20px;background:var(--vlak);font-weight:700}
+.probeer small{display:block;font-weight:400;font-size:14.5px;color:var(--soft);line-height:1.35}
+.probeer svg{flex:none;color:var(--mint)}
+.noot{margin-top:12px;text-align:center;font-size:13.5px;color:var(--soft)}
+
+/* telefoon */
+.phone{position:relative;width:min(100%,360px);height:744px;margin:auto;border-radius:52px;border:9px solid #1C2336;background:var(--bg);overflow:hidden;font-size:16px;line-height:1.35;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(255,255,255,.17),0 34px 80px rgba(0,0,0,.6)}
+.phone.vol{position:fixed;inset:0;z-index:20;width:auto;height:auto;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px)}
+.gloed{position:absolute;inset:0;background:radial-gradient(100% 44% at 50% -4%,rgba(56,189,248,.3),transparent);transition:opacity .6s}
+.gloed.v{background:radial-gradient(110% 60% at 50% 20%,rgba(130,100,255,.5),transparent);opacity:0}
+.focus .gloed{opacity:0}.focus .gloed.v{opacity:1}
+.home{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 20px 18px;max-width:460px;margin:auto}
+.vol .home{top:env(safe-area-inset-top,0px)}
+.balk{display:flex;align-items:center;min-height:44px}
+.balk h3{flex:1;font-size:31px}
+.ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-right:-8px;color:#CBD3E6}
+.ring{position:relative;flex:1 1 212px;min-height:186px;max-height:290px;display:grid;place-items:center;margin-top:4px}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.ring circle{fill:none;stroke-width:15;stroke-linecap:round}
+.boog{transition:stroke-dashoffset .7s cubic-bezier(.3,.7,.2,1)}
+.ring div{position:relative;text-align:center}
+.ring .num{font-size:45px;line-height:48px;display:block}
+#onder{color:var(--soft);font-size:15.5px}
+.week{align-self:center;min-height:44px;padding:0 12px;font-weight:600;color:var(--mintt);display:flex;align-items:center;gap:4px}
+.kopje{display:flex;align-items:center;min-height:44px;margin-right:-4px;color:var(--soft);font-weight:600;font-size:15px}
+.kopje span{flex:1}.kopje .ico{margin-right:-2px;color:var(--mint)}
+.groep{background:var(--vlak);border-radius:22px;overflow:hidden}
+.lijst{overflow-y:auto;scrollbar-width:none;flex:0 1 auto;max-height:232px}
+.vol .lijst{max-height:none}
+.lijst::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+.rij{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:8px 16px 8px 14px;position:relative}
+.rij+.rij::before{content:"";position:absolute;top:0;right:0;left:var(--in,16px);height:1px;background:var(--lijn)}
+.lijst .rij{--in:64px}
+.rij>div{flex:1}.rij b{font-weight:600;display:block}.rij small{font-size:13.5px;color:var(--soft);display:block;line-height:1.3}
+.rij em{flex:none;font-style:normal;color:#CBD3E6;font-size:15.5px}
+.rij>svg{flex:none}.rij .chev{color:#6B7590}
+.app{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden;background:var(--vlak2);color:var(--link)}
+.app img{width:100%;height:100%;display:block}
+.focus .lijst .app{filter:grayscale(1);opacity:.55}
+.knop{display:block;width:100%;min-height:56px;border-radius:19px;background:var(--grad);color:var(--on);font-weight:700;font-size:17.5px;text-align:center}
+.knop.rustig{background:var(--vlak2);color:var(--ink)}
+.home .knop{margin-top:14px;flex:none}
+.dim{position:absolute;inset:0;background:rgba(2,4,9,.62);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:absolute;inset:auto 0 0;max-width:460px;margin:auto;max-height:92%;overflow-y:auto;scrollbar-width:none;background:#0F1422;border-radius:32px 32px 0 0;padding:10px 20px 22px;transform:translateY(103%);visibility:hidden;transition:transform .4s cubic-bezier(.32,.72,0,1),visibility 0s .4s;box-shadow:0 -1px 0 rgba(255,255,255,.12)}
+.open .dim{opacity:1;pointer-events:auto}.open .sheet{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.greep{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 8px}
+.skop{display:flex;align-items:center;gap:13px;min-height:52px;margin-bottom:8px}
+.skop h3{font-size:26px}.skop>div{flex:1}.skop p{color:var(--soft);font-size:14.5px}
+.skop .app{width:52px;height:52px;border-radius:14px}
+.sluit{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:#CBD3E6}
+.sheet .label{color:var(--soft);font-weight:600;font-size:14.5px;margin:18px 4px 8px}
+.groot{text-align:center;padding:12px 0 2px}
+.groot .num{font-size:46px;line-height:52px;display:block}
+.groot p{color:var(--soft);font-size:15px;min-height:42px;padding:0 10px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:46px;margin:0;background:none;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:9px;border-radius:5px;background:linear-gradient(90deg,#34D399,#38BDF8) 0/var(--p,50%) 100% no-repeat,rgba(255,255,255,.14)}
+input[type=range]::-moz-range-track{height:9px;border-radius:5px;background:linear-gradient(90deg,#34D399,#38BDF8) 0/var(--p,50%) 100% no-repeat,rgba(255,255,255,.14)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11.5px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.eind{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin:-4px 2px 16px}
+.tog{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:rgba(255,255,255,.2);transition:background .2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.tog::before{content:"";position:absolute;inset:-7px -4px}
+.tog[aria-checked=true]{background:var(--mint)}.tog[aria-checked=true]::after{left:23px}
+.staven{display:flex;align-items:flex-end;gap:9px;height:118px;margin:16px 4px 0;position:relative}
+.staven i{flex:1;border-radius:8px;background:var(--grad)}
+.staven::before{content:"";position:absolute;inset:0 0 auto;border-top:2px dashed rgba(255,255,255,.35)}
+.dagen{display:flex;gap:9px;margin:7px 4px 14px;color:var(--soft);font-size:13px;text-align:center}.dagen span{flex:1}
+.veld{width:100%;height:52px;border-radius:17px;border:0;background:var(--vlak2);padding:0 17px;font-size:16.5px;margin-bottom:12px;user-select:text;-webkit-user-select:text}
+.veld::placeholder{color:#8E97AE}
+.over{position:absolute;inset:0;background:#070A12;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.over>div{height:100%;max-width:460px;margin:auto;padding:30px 22px 20px;display:flex;flex-direction:column}
+.vol .over>div{padding-top:calc(env(safe-area-inset-top,0px) + 34px)}
+.over,.dim{border-radius:43px}.vol .over,.vol .dim{border-radius:0}
+.vol-over .over{opacity:1;visibility:visible;transition:opacity .35s}
+.over h3{font-size:33px}.over .sub{color:#CBD3E6;margin-top:10px}
+.over .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:14px}
+.punten{display:flex;gap:7px;justify-content:center;margin-bottom:14px}.punten i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}.punten i.a{background:var(--mint);width:22px;border-radius:4px}
+.adem{align-self:center;width:190px;animation:adem 4s ease-in-out infinite}
+@keyframes adem{0%,100%{transform:scale(.82)}50%{transform:scale(1.06)}}
+.midden{text-align:center}
+.plusmin{display:flex;align-items:center;gap:6px}.plusmin button{width:44px;height:44px;border-radius:50%;background:var(--vlak2);display:grid;place-items:center;font-size:21px;font-weight:600}
+.toast{position:absolute;left:20px;right:20px;bottom:88px;max-width:420px;margin:auto;padding:13px 17px;border-radius:18px;background:#F3F6FF;color:#0B1020;font-weight:600;font-size:15px;text-align:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}
+.toast.aan{opacity:1;transform:none}
+.weg{position:fixed;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 4px);min-height:40px;padding:0 16px;border-radius:20px;background:rgba(10,14,25,.9);border:1px solid rgba(255,255,255,.25);font-weight:600;font-size:14px}
+.vol .home,.vol .sheet,.vol .over>div{padding-bottom:58px}
+
+/* onder de telefoon */
+.drie{display:grid;gap:14px;margin-top:34px}
+@media(min-width:760px){.drie{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.drie section{border-radius:30px;background:var(--vlak);padding:26px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.drie h3{font-size:28px}.drie p{color:#CBD3E6}
+.drie .prent{height:128px;display:grid;place-items:center}
+.oud{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+.oud li{padding:5px 12px;border-radius:13px;background:rgba(255,255,255,.08);color:#CBD3E6;font-size:14.5px;font-weight:600}
+.paar{display:grid;gap:30px 64px;margin-top:30px}
+@media(min-width:760px){.paar{grid-template-columns:1fr 1fr}}
+.paar h3{font-size:23px;margin-bottom:14px}
+.paar ul{list-style:none;padding:0;display:grid;gap:14px}
+.paar li{display:grid;grid-template-columns:26px 1fr;gap:12px;color:#CBD3E6}
+.paar b{color:var(--ink)}
+.paar svg{margin-top:2px}
+.advies{background:linear-gradient(180deg,#0E2A2B,#0B1D2B)}
+.advies p{max-width:36em;margin-top:16px;font-size:18px;color:#D7E3EA}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
+<div class="band top"><div class="in hero">
+  <div class="t">
+    <h1>Twee dingen instellen. De rest gaat vanzelf.</h1>
+    <p class="lead">Geef je apps tijd. Zet Focus aan als je rust wilt. Pauzes, seintjes en de scrollgrens hoef je nergens in te stellen, die werken gewoon.</p>
+  </div>
+  <div class="p">
+    <div class="phone" id="phone">
+      <div class="gloed"></div><div class="gloed v"></div>
+      <div class="home" id="home"></div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="dim" id="dim"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Venster"></div>
+      <div class="over" id="over"></div>
+    </div>
+    <p class="noot">Klikbaar voorbeeld, met voorbeeldcijfers</p>
+  </div>
+  <div class="u probeer" id="probeer"></div>
+</div></div>
+<button class="weg" id="weg" hidden>Voorbeeld sluiten</button>
+
+<div class="band"><div class="in">
+  <h2>Van acht namen blijft er één over: Focus</h2>
+  <div class="drie" id="drie"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+  <h2>Eerlijk vergeleken met A</h2>
+  <div class="paar">
+    <section><h3>Wat je wint</h3><ul id="plus"></ul></section>
+    <section><h3>Wat je inlevert</h3><ul id="min"></ul></section>
+  </div>
+</div></div>
+
+<div class="band advies"><div class="in">
+  <h2>Mijn advies: deze voorop, A erachter</h2>
+  <p>Iedereen ziet eerst dit ene scherm. Wie meer wil, tikt op het tandwiel en dan op “Alles zelf regelen”. Daar staat de indeling van A: pauze, limiet, blokkade. Zo blijft alles wat je hebt gebouwd bestaan, maar ziet een nieuwe klant alleen het nodige.</p>
+  <p><a href="https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW">Bekijk A, B en C nog eens</a></p>
+</div></div>
+
+<script>{
+const $=s=>document.querySelector(s),ph=$('#phone'),home=$('#home'),sheet=$('#sheet'),over=$('#over');
+const P={gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.500-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.500 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.500 1z',plus:'M12 5v14M5 12h14',chev:'m9 6 6 6-6 6',x:'M6 6l12 12M18 6 6 18',back:'m15 6-6 6 6 6',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',lock:'M6.500 11h11A2.500 2.500 0 0 1 20 13.500v5a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18.500v-5A2.500 2.500 0 0 1 6.500 11zM8 11V8a4 4 0 0 1 8 0v3',check:'m5 12 5 5L20 7',min:'M5 12h14',play:'M8 5l11 7-11 7z',tap:'M9 11V5.500a1.500 1.500 0 0 1 3 0V11m0-1a1.500 1.500 0 0 1 3 0v1.500a1.500 1.500 0 0 1 3 0V16a5 5 0 0 1-5 5h-1.500a5 5 0 0 1-4-2L5 14.500a1.500 1.500 0 0 1 2.300-1.900L9 14',big:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'};
+const ic=(n,s=22,c='currentColor',k='')=>`<svg class="${k}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const schild=(id,s)=>`<svg width="${s}" viewBox="0 0 272 326" aria-hidden="true"><defs><linearGradient id="${id}" x1="20" y1="20" x2="252" y2="306" gradientUnits="userSpaceOnUse"><stop stop-color="#6F6BFF"/><stop offset=".5" stop-color="#9A5CF6"/><stop offset="1" stop-color="#C77DFF"/></linearGradient></defs><path d="M136 20C172 42 210 54 246 56c4 0 6 2 6 6v98c0 66-44 114-116 146C64 274 20 226 20 160V62c0-4 2-6 6-6 36-2 74-14 110-36Z" fill="rgba(124,108,255,.14)" stroke="url(#${id})" stroke-width="26"/><path d="M111 132v66M161 132v66" stroke="#F1EDFF" stroke-width="30" stroke-linecap="round"/></svg>`;
+const VRIJ=999,STOPS=[0,5,10,15,20,30,40,45,60,75,90,120,VRIJ];
+const apps=[{n:'Instagram',i:'ig.png',u:39,l:60},{n:'TikTok',i:'tt.png',u:19,l:45},{n:'YouTube',i:'yt.png',u:31,l:40},{n:'Snapchat',i:'sc.png',u:7,l:15}];
+const st={focus:null,strikt:false,pauze:1,scroll:1,sein:true,nacht:{n:'Nacht',d:'Elke dag',a:22.5,b:7,on:true,s:false},studie:{n:'Studeren',d:'Ma t/m vr',a:9,b:12,on:true,s:true}};
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const t=m=>m<60?`${m}\u00a0min`:`${Math.floor(m/60)}u${m%60?`\u00a0${m%60}m`:''}`;
+const uur=h=>`${String(Math.floor(h)).padStart(2,'0')}:${h%1?'30':'00'}`;
+const rest=a=>a.l===VRIJ?null:Math.max(0,a.l-a.u);
+const som=f=>apps.filter(a=>a.l!==VRIJ&&!a.w).reduce((x,a)=>x+f(a),0);
+const plaat=a=>`<span class="app">${a.i?`<img src="${a.i}" alt="">`:ic('globe',21)}</span>`;
+const tog=(k,on,l)=>`<button class="tog" role="switch" aria-checked="${!!on}" aria-label="${l}" data-tog="${k}"></button>`;
+const mini=f=>`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${f<.26?'#F3B37A':'#34D399'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="56.500" stroke-dashoffset="${56.5*(1-Math.max(f,.04))}" transform="rotate(-90 12 12)"/></svg>`;
+
+const OM=2*Math.PI*88;
+home.innerHTML=`<div class="balk"><h3 id="titel">Vandaag</h3><button class="ico" data-open="instel" aria-label="Instellingen">${ic('gear',24)}</button></div>
+<div class="ring"><svg viewBox="0 0 208 208" aria-hidden="true"><defs><linearGradient id="g1" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#34D399"/></linearGradient><linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#C77DFF"/><stop offset="1" stop-color="#6F6BFF"/></linearGradient></defs><circle cx="104" cy="104" r="88" stroke="rgba(255,255,255,.1)"/><circle class="boog" id="boog" cx="104" cy="104" r="88" stroke="url(#g1)" stroke-dasharray="${OM}" stroke-dashoffset="${OM}" transform="rotate(-90 104 104)"/></svg><div><span class="num" id="getal"></span><span id="onder"></span></div></div>
+<button class="week" data-open="week" id="week"></button>
+<div class="kopje"><span id="kopje">Nog over per app</span><button class="ico" data-open="nieuw" aria-label="App of website toevoegen">${ic('plus',24)}</button></div>
+<div class="groep lijst" id="lijst"></div>
+<button class="knop" id="hoofd"></button>`;
+const ververs=()=>{const f=st.focus,over=som(rest),tot=som(a=>a.l);
+ ph.classList.toggle('focus',!!f);
+ $('#titel').textContent=f?'Focus':'Vandaag';
+ $('#getal').textContent=f?f:t(over);$('#onder').textContent=f?'dan gaan ze weer open':'over';
+ $('#boog').setAttribute('stroke',f?'url(#g2)':'url(#g1)');$('#boog').style.strokeDashoffset=OM*(1-(f?1:tot?Math.max(.02,over/tot):0));
+ $('#week').innerHTML=f?'Je apps zijn dicht':`9u 18m terug deze week ${ic('chev',17)}`;$('#week').disabled=!!f;$('#week').style.color=f?'#CFC4FF':'';
+ $('#kopje').textContent=f?'Dicht':'Nog over per app';
+ $('#lijst').innerHTML=apps.map((a,i)=>{const r=rest(a),dicht=f||a.l===0;return `<button class="rij" data-app="${i}">${plaat(a)}<div><b>${esc(a.n)}</b></div><em>${dicht?'Dicht':r===null?'Vrij':r?t(r):'Op'}</em>${dicht?ic('lock',21,f?'#A98BFF':'#8E97AE'):r===null?ic('chev',20,'#6B7590'):mini(r/a.l)}</button>`}).join('');
+ const h=$('#hoofd');h.textContent=f?(st.strikt?`Stopt vanzelf om ${f}`:'Focus stoppen'):'Focus';h.className='knop'+(f?' rustig':'');h.disabled=!!(f&&st.strikt);
+};
+let bezig;const zeg=s=>{const e=$('#toast');e.textContent=s;e.classList.add('aan');clearTimeout(bezig);bezig=setTimeout(()=>e.classList.remove('aan'),3400)};
+const toon=(html)=>{sheet.innerHTML=`<div class="greep"></div>${html}`;sheet.scrollTop=0;ph.classList.add('open')};
+const dicht=()=>ph.classList.remove('open');
+const X=`<button class="sluit" data-dicht aria-label="Sluiten">${ic('x',23)}</button>`;
+
+const uitleg=v=>v===0?'Gaat niet open. In nood kan het altijd.':v===VRIJ?'Geen grens. Wel even ademen bij het openen.':'per dag';
+const appVenster=i=>{const a=apps[i];
+ if(a.w){toon(`<div class="skop">${plaat(a)}<div><h3>${esc(a.n)}</h3><p>Website</p></div>${X}</div><div class="groep"><div class="rij"><div><b>Dicht in je browser</b></div>${tog('site:'+i,a.l===0,'Dicht in je browser')}</div></div>`);return}
+ const s=STOPS.indexOf(a.l),p=s/(STOPS.length-1);
+ toon(`<div class="skop">${plaat(a)}<div><h3>${a.n}</h3><p>${t(a.u)} gebruikt vandaag</p></div>${X}</div>
+<div class="groot"><span class="num" id="v">${a.l===0?'Dicht':a.l===VRIJ?'Vrij':t(a.l)}</span><p id="vu">${uitleg(a.l)}</p></div>
+<input type="range" id="schuif" data-i="${i}" min="0" max="${STOPS.length-1}" step="1" value="${s}" style="--p:${p*100}%" aria-label="Tijd per dag voor ${a.n}"><div class="eind"><span>Dicht</span><span>Vrij</span></div>
+<div class="groep"><div class="rij"><div><b>Dicht als je tijd op is</b><small>Staat dit uit, dan krijg je een extra pauze</small></div>${tog('hard:'+i,a.h,'Dicht als je tijd op is')}</div></div>`)};
+const moment=k=>{const m=st[k];return `<div class="rij"><button style="flex:1" data-moment="${k}"><b>${m.n}</b><small>${m.d}, ${uur(m.a)} – ${uur(m.b)}${m.s?' · strikt':''}</small></button>${tog('aan:'+k,m.on,m.n)}</div>`};
+const vensters={
+focus:()=>`<div class="skop"><div><h3>Focus</h3><p>Al je apps even dicht</p></div>${X}</div><div class="groep">${[['15 minuten','14:45'],['30 minuten','15:00'],['1 uur','15:30'],['Tot morgenochtend','07:00']].map(([n,e])=>`<button class="rij" data-start="${e}"><div><b>${n}</b></div><em>tot ${e}</em></button>`).join('')}</div>
+<div class="groep" style="margin-top:12px"><div class="rij"><div><b>Strikt</b><small>Niet eerder te stoppen</small></div>${tog('strikt',st.strikt,'Strikt')}</div></div>
+<p class="label">Vanzelf aan</p><div class="groep">${moment('nacht')}${moment('studie')}<button class="rij" data-zeg="Kies dagen en tijden, en klaar."><div><b style="color:var(--link)">Nieuw moment</b></div>${ic('plus',21,'#7DD3FC')}</button></div>`,
+week:()=>{const d=[118,124,126,122,129,130,125];return `<div class="skop"><div><h3>9u 18m terug</h3><p>14 t/m 20 december</p></div>${X}</div><div class="staven" aria-label="Elke dag onder je oude gemiddelde">${d.map(x=>`<i style="height:${x/222*100}%"></i>`).join('')}</div><div class="dagen">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div><p style="color:#CBD3E6;margin:0 4px 18px">De stippellijn is vroeger: 3u 42m per dag. Je zit er elke dag onder.</p><button class="knop" data-zeg="Hier deel je een plaatje van je week.">Deel je week</button>`},
+instel:()=>`<div class="skop"><div><h3>Instellingen</h3></div>${X}</div><p class="label" style="margin-top:0">Gaat vanzelf</p><div class="groep"><button class="rij" data-draai="pauze"><div><b>Pauze bij het openen</b></div><em>${['Kort','Gewoon','Lang'][st.pauze]}</em></button><button class="rij" data-draai="scroll"><div><b>Pauze na lang scrollen</b></div><em>${[10,15,20,30][st.scroll]} min</em></button><div class="rij"><div><b>Seintje vlak voor je limiet</b></div>${tog('sein',st.sein,'Seintje')}</div></div>
+<div class="groep" style="margin-top:14px"><button class="rij" data-zeg="Hier zit de indeling van A: pauze, limiet, blokkade."><div><b>Alles zelf regelen</b></div>${ic('chev',19,'#6B7590')}</button></div>
+<div class="groep" style="margin-top:14px">${['Premium','Taal en widgets','Hulp en privacy'].map(n=>`<button class="rij" data-zeg="${n}: blijft zoals het nu is."><div><b>${n}</b></div>${ic('chev',19,'#6B7590')}</button>`).join('')}</div>`,
+nieuw:()=>`<div class="skop"><div><h3>App of website</h3></div>${X}</div><input class="veld" id="zoek" placeholder="Typ bijvoorbeeld nu.nl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="App of website"><div class="groep" id="gevonden"></div>`};
+const zoek=()=>{const v=$('#zoek').value.trim().toLowerCase(),l=v?[v.includes('.')?v:v+'.nl']:['reddit.com','9gag.com','nu.nl'];$('#gevonden').innerHTML=l.map(n=>`<button class="rij" data-voeg="${esc(n)}"><span class="app">${ic('globe',21)}</span><div><b>${esc(n)}</b><small>Website</small></div>${ic('plus',21,'#34D399')}</button>`).join('')};
+const open=k=>{toon(vensters[k]());if(k==='nieuw')zoek()};
+const momentVenster=k=>{const m=st[k];toon(`<div class="skop"><button class="sluit" style="margin:0 0 0 -10px" data-open="focus" aria-label="Terug">${ic('back',24)}</button><div><h3>${m.n}</h3><p>${m.d}</p></div>${X}</div><div class="groot"><span class="num" style="font-size:38px">${uur(m.a)} – ${uur(m.b)}</span></div><div class="groep" style="margin-top:14px">${[['a','Dicht vanaf'],['b','Weer open om']].map(([x,n])=>`<div class="rij"><div><b>${n}</b></div><span class="plusmin"><button data-tijd="${k}.${x}.-0.5" aria-label="${n} eerder">−</button><span class="num" style="font-size:19px;width:54px;text-align:center">${uur(m[x])}</span><button data-tijd="${k}.${x}.0.5" aria-label="${n} later">+</button></span></div>`).join('')}<div class="rij"><div><b>Strikt</b><small>Niet eerder te stoppen</small></div>${tog('str:'+k,m.s,'Strikt')}</div></div>`)};
+
+/* de eerste minuut */
+let stap=0,start=[1,1,1,1],doel=160;
+const gebruik=[72,58,60,32],nu=222;
+const minuut=()=>{const S=[
+()=>`<h3>Welke apps slokken je tijd op?</h3><p class="sub">Je grootste vier staan al aan.</p><div class="mid"><div class="groep">${apps.slice(0,4).map((a,i)=>`<div class="rij">${plaat(a)}<div><b>${a.n}</b><small>${t(gebruik[i])} per dag</small></div>${tog('kies:'+i,start[i],a.n)}</div>`).join('')}</div></div>`,
+()=>`<h3>Hoeveel tijd gun je ze samen?</h3><p class="sub">Nu is het ${t(nu)} per dag.</p><div class="mid"><div class="groot"><span class="num" id="dv" style="font-size:54px;line-height:60px">${t(doel)}</span><p id="du">Zo krijg je ${t(nu-doel)} per dag terug.</p></div><input type="range" id="doel" min="30" max="210" step="10" value="${doel}" style="--p:${(doel-30)/180*100}%" aria-label="Tijd per dag samen"></div>`,
+()=>`<h3>Wanneer wil je rust?</h3><p class="sub">Dan gaan je apps vanzelf dicht.</p><div class="mid"><div class="groot"><span class="num" style="font-size:42px">${uur(st.nacht.a)} – ${uur(st.nacht.b)}</span></div><div class="groep" style="margin-top:16px">${[['a','Dicht vanaf'],['b','Weer open om']].map(([x,n])=>`<div class="rij"><div><b>${n}</b></div><span class="plusmin"><button data-nacht="${x}.-0.5" aria-label="${n} eerder">−</button><button data-nacht="${x}.0.5" aria-label="${n} later">+</button></span></div>`).join('')}</div></div>`];
+ over.innerHTML=`<div>${S[stap]()}<div class="punten">${[0,1,2].map(i=>`<i class="${i===stap?'a':''}"></i>`).join('')}</div><button class="knop" data-verder>${stap<2?'Verder':'Klaar'}</button></div>`;
+ ph.classList.add('vol-over')};
+/* een app openen */
+let wacht;const pauze=()=>{const a=apps[0],r=rest(a);
+ over.innerHTML=`<div class="midden"><div class="mid" style="gap:26px"><span class="adem">${schild('ga',190)}</span><div><h3 id="ak">Adem even in</h3><p class="sub" id="at">Instagram gaat zo open.</p></div></div><div id="ab" style="visibility:hidden;display:grid;gap:6px"><button class="knop" data-keus="nee">Iets anders doen</button><button data-keus="ja" style="min-height:52px;text-align:center;font-weight:600">Toch openen</button></div></div>`;
+ ph.classList.add('vol-over');clearTimeout(wacht);
+ wacht=setTimeout(()=>{if(!$('#ak'))return;$('#ak').textContent=st.focus?'Focus staat aan':r===null?'Wil je dit nu?':r?`Nog ${t(r)} vandaag`:'Je tijd is op';$('#at').textContent=st.focus?`Instagram gaat om ${st.focus} weer open.`:'Wil je hem nu gebruiken?';$('#ab').style.visibility='visible';if(st.focus&&st.strikt)$('[data-keus=ja]').hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?0:4000)};
+const weg=()=>{ph.classList.remove('vol-over');clearTimeout(wacht)};
+
+ph.addEventListener('input',e=>{const x=e.target;
+ if(x.id==='schuif'){const a=apps[x.dataset.i];a.l=STOPS[x.value];x.style.setProperty('--p',x.value/(STOPS.length-1)*100+'%');$('#v').textContent=a.l===0?'Dicht':a.l===VRIJ?'Vrij':t(a.l);$('#vu').textContent=uitleg(a.l);ververs()}
+ if(x.id==='doel'){doel=+x.value;x.style.setProperty('--p',(doel-30)/180*100+'%');$('#dv').textContent=t(doel);$('#du').textContent=`Zo krijg je ${t(nu-doel)} per dag terug.`}
+ if(x.id==='zoek')zoek()});
+ph.addEventListener('click',e=>{if(e.target.id==='dim')return dicht();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.open)open(d.open);
+ else if(d.app)appVenster(+d.app);
+ else if('dicht' in d)dicht();
+ else if(b.id==='hoofd'){if(st.focus){st.focus=null;ververs();zeg('Je apps zijn weer open.')}else open('focus')}
+ else if(d.start){st.focus=d.start;dicht();ververs()}
+ else if(d.moment)momentVenster(d.moment);
+ else if(d.tijd){const [k,x,y]=[d.tijd.split('.')[0],d.tijd.split('.')[1],d.tijd.includes('-')?-.5:.5];st[k][x]=(st[k][x]+y+24)%24;momentVenster(k)}
+ else if(d.nacht){const x=d.nacht[0];st.nacht[x]=(st.nacht[x]+(d.nacht.includes('-')?-.5:.5)+24)%24;minuut()}
+ else if(d.draai){st[d.draai]=(st[d.draai]+1)%(d.draai==='pauze'?3:4);open('instel')}
+ else if(d.voeg){if(!apps.some(a=>a.n===d.voeg))apps.push({n:d.voeg,w:1,u:0,l:0});dicht();ververs();$('#lijst').scrollTop=9999;zeg(`${d.voeg} is nu dicht in je browser.`)}
+ else if(d.zeg){dicht();zeg(d.zeg)}
+ else if(d.tog){const [k,x]=d.tog.split(':');const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);
+  if(k==='strikt'||k==='sein')st[k]=v;else if(k==='aan')st[x].on=v;else if(k==='str')st[x].s=v;else if(k==='hard')apps[x].h=v;else if(k==='site')apps[x].l=v?0:VRIJ;else if(k==='kies')start[x]=v?1:0;ververs()}
+ else if('verder' in d){if(stap<2){stap++;minuut()}else{const s=doel/160;[60,45,40,15].forEach((l,i)=>{apps[i].l=start[i]?Math.max(5,Math.round(l*s/5)*5):VRIJ});for(const a of apps.slice(0,4))if(a.l!==VRIJ&&!STOPS.includes(a.l))a.l=STOPS.reduce((p,c)=>Math.abs(c-a.l)<Math.abs(p-a.l)?c:p);st.nacht.on=true;weg();ververs();$('#lijst').scrollTop=0;zeg('Klaar. De rest gaat vanzelf.')}}
+ else if(d.keus){weg();zeg(d.keus==='ja'?'Instagram opent. Na lang scrollen komt er vanzelf een pauze.':'Instagram blijft dicht.')}
+});
+$('#probeer').innerHTML=[['minuut','play','De eerste minuut','Drie vragen en je bent klaar'],['pauze','tap','Open Instagram','Zie wat er vanzelf gebeurt'],['vol','big','Op volledig scherm','Zo voelt hij op je eigen telefoon']].map(([k,i,n,u])=>`<button data-p="${k}">${ic(i,24)}<span>${n}<small>${u}</small></span></button>`).join('');
+const groot=aan=>{ph.classList.toggle('vol',aan);$('#weg').hidden=!aan;document.documentElement.style.overflow=aan?'hidden':''};
+$('#probeer').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;dicht();if(b.dataset.p==='minuut'){stap=0;minuut()}else if(b.dataset.p==='pauze')pauze();else return groot(true);ph.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('#weg').addEventListener('click',()=>groot(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ph.classList.contains('open'))dicht();else if(ph.classList.contains('vol-over'))weg();else groot(false)}});
+
+$('#drie').innerHTML=[
+[`<svg width="128" height="128" viewBox="0 0 208 208"><circle cx="104" cy="104" r="84" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="24"/><circle cx="104" cy="104" r="84" fill="none" stroke="#34D399" stroke-width="24" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="190" transform="rotate(-90 104 104)"/></svg>`,'Tijd','Elke app of website krijgt één schuif, van helemaal dicht tot vrij.',['App limit','Daily limit','Site block']],
+[`<svg width="128" height="128" viewBox="0 0 208 208"><circle cx="104" cy="104" r="96" fill="#2A2358"/><path d="M147 125A56 56 0 1 1 83 55a46 46 0 0 0 64 70z" fill="#A98BFF"/></svg>`,'Focus','Alles even dicht: nu, of elke dag op vaste tijden.',['Focus','App block','Strict mode']],
+[schild('gd',104),'Vanzelf','Ademen bij het openen, een pauze na lang scrollen en een seintje als je tijd bijna op is.',['Pause','Scroll limit']]
+].map(([p,h,u,o])=>`<section><div class="prent">${p}</div><h3>${h}</h3><p>${u}</p><ul class="oud" aria-label="Hier zit nu in">${o.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+const punt=(i,c)=>([b,u])=>`<li>${ic(i,24,c)}<span><b>${b}</b> ${u}</span></li>`;
+$('#plus').innerHTML=[['In drie vragen klaar.','Welke apps, hoeveel tijd, wanneer rust.'],['Niets te leren.','Een nieuwe klant ziet geen lijst met functies, maar hoeveel tijd er vandaag nog over is.'],['Premium komt op het goede moment.','Bij een vierde app, een website of Strikt, niet als lijst vooraf.']].map(punt('check','#34D399')).join('');
+$('#min').innerHTML=[['Zelf alles instellen','zit een laag dieper. Wie graag aan knoppen draait, moet dus één keer extra tikken.'],['Het is meer werk dan A.','Ook het startscherm, het instellen, de handleiding, de website en je winkelplaatjes gaan om.'],['Android blijft Android.','Bij de start vraagt je telefoon nog steeds om een paar toestemmingen. Die stap kan ik niet weghalen.']].map(punt('min','#F3B37A')).join('');
+ververs();
+}</script>

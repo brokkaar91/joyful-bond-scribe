@@ -1,5 +1,9 @@
 # ScreenLimit — project context for Claude Code
 
+> **This is the trial branch `proef/a-en-d`, not the real app.** Read `docs/PROEF.md` right after this file; it wins
+> on this branch. Never push or merge to `main`, never build the `production` profile, leave the website and the
+> store files alone. (Remove this note when the winner moves to `main`.)
+
 > **The product is ScreenLimit and its mark is the shield logo** (`src/components/Logo.tsx`).
 > Colors, type and logo for anything visual (app, site, store, social, Canva): **`docs/brand/BRAND.md`**.
 > The old name PauseLoop8, the figure 8 and the light "Dawn" palette are gone for good; never use them.
