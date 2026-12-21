@@ -28,6 +28,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
+- [ ] Versiecode 7 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/JcpkpR13GeH7dWEPAZ1QCBfjK8ftyT6oAi0dE7MCSFU.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen"
 - [ ] Build met versiecode 7 op je telefoon zetten en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”

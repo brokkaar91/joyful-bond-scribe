@@ -215,6 +215,41 @@ De **eerste** keer upload je het AAB **met de hand**: **Testing → Internal tes
 new release**, sleep het bestand erin. Laat Google het ondertekenen ("Play App Signing" —
 aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
+### Release-opmerkingen (plakken bij "Nieuwe release maken")
+
+Versiecode 7 (2026-12-21). Plak alleen de talen die je in Play Console hebt toegevoegd.
+
+```
+<en-US>
+- Blocks now start on the minute, even while you are in the app.
+- Your time back keeps counting, week after week.
+- You get a notification if Android switches ScreenLimit off.
+- Blocks can start at half past, and banking apps never get a pause.
+- Many small fixes, especially on smaller phones.
+</en-US>
+<nl-NL>
+- Blokken beginnen nu op de minuut, ook als je al in de app zit.
+- Je tijd terug telt door, week na week.
+- Je krijgt een melding als Android ScreenLimit uitzet.
+- Blokken kunnen op halve uren beginnen, en bank-apps krijgen nooit een pauze.
+- Veel kleine verbeteringen, vooral op kleinere telefoons.
+</nl-NL>
+<de-DE>
+- Blocks beginnen jetzt auf die Minute, auch wenn du schon in der App bist.
+- Deine Zeit zurück zählt weiter, Woche für Woche.
+- Du bekommst eine Mitteilung, wenn Android ScreenLimit ausschaltet.
+- Blocks können zur halben Stunde beginnen, und Banking-Apps bekommen nie eine Pause.
+- Viele kleine Verbesserungen, vor allem auf kleineren Handys.
+</de-DE>
+<fr-FR>
+- Les blocages commencent à la minute près, même si tu es déjà dans l’app.
+- Ton temps regagné continue de compter, semaine après semaine.
+- Tu reçois une notification si Android désactive ScreenLimit.
+- Un blocage peut commencer à la demie, et les apps bancaires n’ont jamais de pause.
+- Beaucoup de petites améliorations, surtout sur les petits téléphones.
+</fr-FR>
+```
+
 ### Interne test (direct, tot 100 mensen)
 Voor jezelf en een paar vrienden: geen beoordeling nodig, binnen een uur beschikbaar.
 Voeg e-mailadressen toe onder **Testers**, deel de opt-in-link.

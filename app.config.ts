@@ -55,7 +55,13 @@ const config: ExpoConfig = {
       'android.permission.RECEIVE_BOOT_COMPLETED',
       'android.permission.VIBRATE',
     ],
-    blockedPermissions: ['android.permission.QUERY_ALL_PACKAGES'],
+    // expo-file-system asks for storage. We only write to our own cache (export,
+    // shared week image), which needs no permission, so Play never lists "Storage".
+    blockedPermissions: [
+      'android.permission.QUERY_ALL_PACKAGES',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+    ],
   },
   plugins: [
     'expo-router',
