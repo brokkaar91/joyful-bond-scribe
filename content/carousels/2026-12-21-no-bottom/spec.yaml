@@ -1,0 +1,82 @@
+title: No bottom
+hook_type: hook-question
+reel_hook_type: hook-contrarian
+reel_hook: "It's not your willpower. *The feed has no bottom.*"
+reel_hook_sub: "Here's who built it that way."
+slides:
+  - type: hook
+    title: "Why does your feed *never end?*"
+    sub: "It was built that way."
+    phone: "Still scrolling?"
+  - type: statement
+    title: "Because someone *designed* it not to."
+    body: "Aza Raskin says he came up with infinite scroll in 2006: new posts load before you ever reach the bottom. He meant it to help people."
+    source: "Source: NPR, The Indicator, April 2026"
+  - type: statement
+    title: "No bottom means *no cue to stop.*"
+    body: "Raskin compares it to a wine glass that gets topped up while you're not looking. You never notice the bottom, so you drink more."
+    source: "Source: NPR, The Indicator, April 2026"
+  - type: statement
+    title: "Pull to refresh works like a *slot machine lever.*"
+    body: "Pull down. Sometimes there's something new, sometimes not. Psychologist Adam Alter calls it an intermittent action linked to a variable reward."
+    source: "Source: Adam Alter, author of Irresistible, quoted in Shortlist, 2017"
+  - type: statement
+    title: "Now its inventor *wants it gone.*"
+    body: "“Incentives eat intentions,” Raskin says. He testified in a New Mexico trial against Meta and suggests one fix: make people click to load the next page."
+    source: "Source: NPR, The Indicator, April 2026"
+  - type: list
+    title: "Give your feed a bottom"
+    items:
+      - Decide your stop time before you open the app.
+      - Move the app off your home screen.
+      - Log out after each use, so opening takes a step.
+      - Keep the phone out of reach when you're done.
+  - type: statement
+    title: "Your last “quick look”: *how many minutes?*"
+    body: "Drop your honest number in the comments. And send this to the friend who’s always “just checking one thing.”"
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "Why does your feed never end? It was built that way."
+  - "Because someone designed it not to. Aza Raskin says he came up with infinite scroll in 2006: new posts load before you ever reach the bottom. He meant it to help people. Source: NPR, The Indicator, April 2026."
+  - "No bottom means no cue to stop. Raskin compares it to a wine glass that gets topped up while you're not looking. You never notice the bottom, so you drink more. Source: NPR, April 2026."
+  - "Pull to refresh works like a slot machine lever. Pull down: sometimes there's something new, sometimes not. Psychologist Adam Alter calls it an intermittent action linked to a variable reward."
+  - "Now its inventor wants it gone. Raskin says incentives eat intentions. He testified in a New Mexico trial against Meta and suggests making people click to load the next page. Source: NPR, April 2026."
+  - "Give your feed a bottom: decide your stop time before you open the app, move the app off your home screen, log out after each use, and keep the phone out of reach when you're done."
+  - "Your last quick look: how many minutes? Drop your honest number in the comments, and send this to the friend who's always just checking one thing."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  Why does your feed never end? Infinite scroll and pull to refresh were built to keep you going.
+
+  Aza Raskin says he came up with infinite scroll in 2006, to make the web easier. New posts load before you hit the bottom, so there's no natural moment to stop. He compares it to a wine glass that gets refilled while you're not looking. Now he says "incentives eat intentions," and he testified in a New Mexico trial against Meta (NPR, The Indicator, April 2026).
+
+  Pull to refresh adds the slot machine part: sometimes there's something new, sometimes not. Psychologist Adam Alter calls it "an intermittent action linked to a variable reward."
+
+  None of that is a willpower problem. You can still give your feed a bottom: pick your stop time before you open the app, move it off your home screen, log out after each use.
+
+  How many minutes did your last "quick look" really take? Drop your number below 👇
+  Send this to the friend who's always "just checking one thing."
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #unplug #productivityhacks #socialmediadetox
+tiktok_caption: |
+  Why does your feed never end? It was built that way. Infinite scroll's inventor now says "incentives eat intentions" (NPR, 2026). How many minutes did your last "quick look" take? ScreenLimit: Screen Time Guard. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #digitaldetox #productivitytips #switchoff
+reel_caption: |
+  It's not your willpower. The feed has no bottom, and that's by design.
+
+  Aza Raskin says he came up with infinite scroll in 2006 to make the web easier. New posts load before you reach the end, so there's no moment to stop. Now he says "incentives eat intentions" and suggests making people click to load the next page (NPR, The Indicator, April 2026). Pull to refresh adds a slot machine feel: sometimes something new, sometimes not.
+
+  Give your feed a bottom: decide your stop time before you open the app.
+
+  How many minutes did your last "quick look" take? One number in the comments 👇
+  Save this for the next time you're "just checking one thing."
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #digitaldetox #socialmediadetox #productivitytips

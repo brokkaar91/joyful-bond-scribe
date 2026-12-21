@@ -4,6 +4,21 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-21 — weekly review (Monday): too early
+
+- Instagram, last 28 days (Buffer, refreshed 2026-12-21 04:47 UTC): 8 posts, reach 18, views 29,
+  12 likes, 0 comments, 0 shares, 0 saves, 0 follows. Sends/reach and saves/reach are 0 for every post.
+  Reels average 7.5 s watched (of 20–25 s).
+- Tags: only the 2026-12-20 posts carry tags (both hook-number), so no hook or format comparison is
+  possible yet. Verdict: too early; no winner, no loser, playbook unchanged.
+- Best by reach: "Your 2026" carousel (reach 7), "Weekend hour" carousel (reach 5). The "85 checks"
+  carousel showed reach 0 nine hours after posting (probably lag; judge on Wednesday).
+- TikTok: Geoff's own videos got 252 and 283 views but about 1.9 s average watch time, so the first
+  second still loses people. The 2026-12-20 TikTok photo post failed: Buffer reports a TikTok issue
+  with photo posts. Until that clears, TikTok gets videos only.
+- This week: rotate to the untested hook types. Today carousel = hook-question, Reel = hook-contrarian
+  (same content, "No bottom": infinite scroll and pull to refresh).
+
 ## 2026-12-20 — new Buffer account, first numbers
 
 - Buffer now runs on Geoff's new account (organization 6b26f168b89ed7777c804da0, Instagram
