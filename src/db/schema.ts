@@ -169,6 +169,22 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
     version: 5,
     statements: [`DROP INDEX IF EXISTS idx_feed_skips_day`, `DROP TABLE IF EXISTS feed_skips`],
   },
+  {
+    // Android throws its usage log away after about a week. A day that is over
+    // is kept here, so "time back since the start" keeps counting after that.
+    // The weekly averages are worked out from these days now, so the old stored
+    // ones (overlapping weeks, or zeros once the log was gone) go.
+    version: 6,
+    statements: [
+      `CREATE TABLE IF NOT EXISTS day_usage (
+         day_key TEXT PRIMARY KEY NOT NULL,
+         total INTEGER NOT NULL,
+         per_package TEXT NOT NULL,
+         opens TEXT NOT NULL
+       )`,
+      `DELETE FROM settings WHERE key = 'weekAverages'`,
+    ],
+  },
 ];
 
 /**
@@ -195,4 +211,5 @@ export const ALL_TABLES = [
   'nudges_sent',
   'emergency_unlocks',
   'doomscroll_sessions',
+  'day_usage',
 ] as const;

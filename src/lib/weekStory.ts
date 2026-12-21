@@ -1,5 +1,5 @@
 import type { LabArm, LabArmId } from './lab';
-import { SAME_VISIT_GAP_MS, type Interval } from './usage';
+import { SAME_VISIT_GAP_MS, averageDaily, fullDaysSince, type DayUsage, type Interval } from './usage';
 import { yearsLost } from './years';
 
 /**
@@ -15,11 +15,23 @@ export type StoryScreenId = 'number' | 'days' | 'hour' | 'reach' | 'autopilot' |
 export type SpentOn = 'sport' | 'sleep' | 'friends' | 'study' | 'reading' | 'outside' | 'other';
 export const SPENT_ON: SpentOn[] = ['sport', 'sleep', 'friends', 'study', 'reading', 'outside', 'other'];
 
+export type StoryDay = {
+  key: string;
+  /** Minutes in the chosen apps. */
+  total: number;
+  /** Minutes in the apps with a limit, when not all of them have one. */
+  limited?: number;
+  /** The phone logged use that day. False means no data (phone off, log gone), which is not the same as 0 minutes. */
+  measured?: boolean;
+  /** A full day with ScreenLimit: only those can win time back or keep to a limit. */
+  counts?: boolean;
+};
+
 export type StoryInput = {
   /** The seven complete days, oldest first: minutes in the chosen apps. */
-  days: { key: string; total: number }[];
+  days: StoryDay[];
   /** The seven days before those. */
-  previousDays: { key: string; total: number }[];
+  previousDays: StoryDay[];
   /** Visits to the chosen apps during the seven days (local times). */
   intervals: Interval[];
   /** The daily limit (app timers together), 0 when none is set. */
@@ -82,6 +94,8 @@ export type WeekStory = {
   opens: { now: number; previous: number | null };
   /** Won back this week minus won back the week before; null when either is unknown. */
   wonBackChange: number | null;
+  /** Both weeks were measured about as completely, so minutes may be put side by side. */
+  comparable: boolean;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -90,6 +104,8 @@ const HOUR_MS = 60 * 60 * 1000;
 export const QUICK_VISIT_MS = 60_000;
 /** Lab arms need this many pauses before they say anything. */
 const MIN_ARM_TRIES = 3;
+/** With fewer measured days than this, a week says too little to compare with. */
+const MIN_WEEK_DAYS = 4;
 
 function mean(xs: number[]): number {
   return xs.length === 0 ? 0 : xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -180,18 +196,47 @@ export function appSplit(apps: AppWeek[], max = 4): WeekStory['apps'] {
   ];
 }
 
+/**
+ * The daily average of each earlier week, counted back in blocks of seven from
+ * this one, oldest first. A week with days before ScreenLimit is "before", not
+ * a ScreenLimit week, and one with hardly any data says nothing.
+ */
+export function weekHistory(earlier: DayUsage[], chosen: ReadonlySet<string>, startedAt: number): { week: string; avg: number }[] {
+  const out: { week: string; avg: number }[] = [];
+  for (let end = earlier.length; end >= 7; end -= 7) {
+    const block = earlier.slice(end - 7, end);
+    if (fullDaysSince(block, startedAt).length < 7) break;
+    const { minutes, days } = averageDaily(block, chosen);
+    if (days >= MIN_WEEK_DAYS) out.unshift({ week: block[0]!.key, avg: minutes });
+  }
+  return out;
+}
+
 export function buildWeekStory(input: StoryInput): WeekStory {
   const keys = input.days.map((d) => d.key);
   const totals = input.days.map((d) => d.total);
-  const avg = Math.round(mean(totals));
-  const previousAvg = Math.round(mean(input.previousDays.map((d) => d.total)));
+  const isMeasured = (d: StoryDay) => d.measured ?? d.total > 0;
+  const isOurs = (d: StoryDay) => isMeasured(d) && (d.counts ?? true);
+  // Averages over the days there is data for: a day the phone was off, or that
+  // Android had already forgotten, is not a day of 0 minutes.
+  const known = input.days.filter(isMeasured);
+  const knownBefore = input.previousDays.filter(isMeasured);
+  const avg = Math.round(mean(known.map((d) => d.total)));
+  const previousAvg = knownBefore.length >= MIN_WEEK_DAYS ? Math.round(mean(knownBefore.map((d) => d.total))) : 0;
   const before = Math.round(input.beforeDaily);
-  const wonBack = before > avg ? (before - avg) * 7 : 0;
+  // The same rule as everywhere in the app (timeBack in usage.ts): per full day
+  // since the start, never below zero for a day above "before".
+  const wonOn = (d: StoryDay) => Math.max(0, before - d.total);
+  const ours = input.days.filter(isOurs);
+  const oursBefore = input.previousDays.filter(isOurs);
+  const wonBack = before > 0 ? Math.round(ours.reduce((sum, d) => sum + wonOn(d), 0)) : 0;
 
   const days = input.days.map((d, i) => ({ key: d.key, total: d.total, previous: input.previousDays[i]?.total ?? 0 }));
-  const best = totals.indexOf(Math.min(...totals));
+  const lowest = Math.min(...known.map((d) => d.total));
+  const best = known.length > 0 ? input.days.findIndex((d) => isMeasured(d) && d.total === lowest) : 0;
   const hardest = totals.indexOf(Math.max(...totals));
-  const onTrack = input.limitMin > 0 ? totals.filter((t) => t <= input.limitMin).length : null;
+  const timerDays = input.days.map((d) => (input.limitMin > 0 && isOurs(d) ? (d.limited ?? d.total) <= input.limitMin : null));
+  const onTrack = input.limitMin > 0 ? timerDays.filter((d) => d === true).length : null;
 
   const heat = heatmap(input.intervals, keys);
   const peak = peakHour(heat, keys);
@@ -222,16 +267,18 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   }
 
   const age = input.age;
+  // "Kept up" is about the days with ScreenLimit, not the ones before it.
+  const oursAvg = mean(ours.map((d) => d.total));
   const years =
-    before > avg && age > 0 && age < 80
+    ours.length > 0 && before > oursAvg && age > 0 && age < 80
       ? (() => {
           const b = yearsLost(before / 60, age);
-          const n = yearsLost(avg / 60, age);
+          const n = yearsLost(oursAvg / 60, age);
           return { before: b, now: n, back: b - n };
         })()
       : null;
 
-  const measured = totals.filter((t) => t > 0).length;
+  const measured = known.length;
   const total = totals.reduce((a, b) => a + b, 0);
   const screens: StoryScreenId[] = [];
   if (before > 0 || previousAvg > 0) screens.push('number');
@@ -276,11 +323,16 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     screens,
     apps: appSplit(input.apps ?? []),
     hours: Array.from({ length: 24 }, (_, h) => Math.round(heat.reduce((a, row) => a + (row[h] ?? 0), 0))),
-    timerDays: totals.map((t) => (input.limitMin > 0 && t > 0 ? t <= input.limitMin : null)),
+    timerDays,
     opens: {
       now: input.opensPerDay?.now ?? Math.round(mean(perDay)),
       previous: input.opensPerDay?.previous ?? null,
     },
-    wonBackChange: before > 0 && previousAvg > 0 ? (previousAvg - avg) * 7 : null,
+    // Per day times seven, so a week with a day less is not called a worse one.
+    wonBackChange:
+      before > 0 && ours.length >= MIN_WEEK_DAYS && oursBefore.length >= MIN_WEEK_DAYS
+        ? Math.round((mean(ours.map(wonOn)) - mean(oursBefore.map(wonOn))) * 7)
+        : null,
+    comparable: knownBefore.length >= MIN_WEEK_DAYS && Math.abs(knownBefore.length - known.length) <= 1,
   };
 }

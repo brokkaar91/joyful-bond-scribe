@@ -34,6 +34,8 @@ export function buildTodaySummary(params: {
   today: DayUsage;
   /** The apps the user chose: every number here is about these. */
   chosen: ReadonlySet<string>;
+  /** The ones of those with a limit, which the goal is about. Defaults to all of them. */
+  limited?: ReadonlySet<string>;
   budgetMin: number;
   /** Minutes a day in the chosen apps in the week before ScreenLimit, 0 if unknown. */
   beforeDaily: number;
@@ -53,7 +55,7 @@ export function buildTodaySummary(params: {
     letGo: params.pauses.letGo,
     wonBack: wonBackLine(params.wonBackWeek),
     // The goal is about the chosen apps, whatever the block above shows.
-    goal: goalLine(inApps, params.budgetMin, params.beforeDaily),
+    goal: goalLine(sumPackages(params.today, params.limited ?? params.chosen), params.budgetMin, params.beforeDaily),
   };
 }
 

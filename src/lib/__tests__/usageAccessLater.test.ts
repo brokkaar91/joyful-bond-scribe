@@ -12,6 +12,9 @@ jest.mock('@/native/PauseLoopNative', () => ({
   PauseLoopNative: { getUsageEvents: (...args: unknown[]) => mockGetUsageEvents(...args) },
 }));
 
+// Nothing kept yet: every day comes from Android here (see keptDays.test.ts).
+jest.mock('@/services/dayStore', () => ({ storedDays: async () => [], storeDays: async () => undefined }));
+
 const MIN = 60_000;
 const NOW = new Date(2026, 9, 12, 20, 5);
 const YESTERDAY_10 = new Date(2026, 9, 11, 10, 0).getTime();

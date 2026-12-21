@@ -1,6 +1,6 @@
 import { SAME_VISIT_MS } from '@/config/constants';
 
-import { dayKey, splitByDay } from './day';
+import { addDays, dayKey, splitByDay, startOfDay } from './day';
 
 /**
  * Screen time, computed from Android's own usage events.
@@ -185,6 +185,15 @@ export function dailyUsage(
     // the sum of many individually rounded apps.
     return { key: d.key, perPackage, total: Math.round(totalMs / 60_000), opens: opensByDay.get(d.key) ?? {} };
   });
+}
+
+/**
+ * The days that count for ScreenLimit: from the first full day after `since`
+ * (the day of setting up is partial). Only these can win time back.
+ */
+export function fullDaysSince<T extends { key: string }>(days: T[], since: number): T[] {
+  const firstFull = dayKey(addDays(startOfDay(new Date(since)), 1));
+  return days.filter((d) => d.key >= firstFull);
 }
 
 /**

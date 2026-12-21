@@ -1,13 +1,11 @@
-import { daysUnder, resistRate, savedByDay, thinkFirstRate, tipFor } from '../insights';
+import { daysUnder, resistRate, thinkFirstRate, tipFor } from '../insights';
 
-describe('savedByDay and daysUnder', () => {
-  it('counts minutes under the before-average, never below zero', () => {
-    expect(savedByDay([100, 140, 130], 130)).toEqual([30, 0, 0]);
+describe('daysUnder', () => {
+  it('counts the days below the before-average', () => {
     expect(daysUnder([100, 140, 130], 130)).toBe(1);
   });
 
   it('claims nothing without a before', () => {
-    expect(savedByDay([10, 20], 0)).toEqual([0, 0]);
     expect(daysUnder([10, 20], 0)).toBe(0);
   });
 });

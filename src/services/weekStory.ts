@@ -1,9 +1,9 @@
 import { getDb } from '@/db';
-import { getBudget, getSetting, listApps, loadLabArms, setSetting } from '@/db/repositories';
+import { getBudget, getSetting, listApps, loadLabArms } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
-import { timeBackFromTimers } from '@/lib/appTimers';
-import { foregroundIntervals, sumPackages, type DayUsage } from '@/lib/usage';
-import { buildWeekStory, keyStart, type SpentOn, type StoryInput, type WeekStory } from '@/lib/weekStory';
+import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
+import { foregroundIntervals, fullDaysSince, sumPackages, type DayUsage } from '@/lib/usage';
+import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, type StoryInput, type WeekStory } from '@/lib/weekStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
@@ -15,11 +15,19 @@ import { useSettings } from '@/store/settings';
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const WEEK_AVERAGES = 'weekAverages';
+/** This week, the one before, and up to eleven earlier ones for the trend. */
+const WEEKS = 13;
 const spentKey = (firstDay: string) => `spentOn:${firstDay}`;
 
-function chosenTotals(days: DayUsage[], chosen: ReadonlySet<string>) {
-  return days.map((d) => ({ key: d.key, total: sumPackages(d, chosen) }));
+function storyDays(days: DayUsage[], chosen: ReadonlySet<string>, limited: ReadonlySet<string>, startedAt: number): StoryDay[] {
+  const ours = new Set(fullDaysSince(days, startedAt).map((d) => d.key));
+  return days.map((d) => ({
+    key: d.key,
+    total: sumPackages(d, chosen),
+    limited: sumPackages(d, limited),
+    measured: d.total > 0,
+    counts: ours.has(d.key),
+  }));
 }
 
 /** Opens a day of the chosen apps from Android's own counts; null when it gave none for these days. */
@@ -34,30 +42,13 @@ function minutesOf(days: DayUsage[], pkg: string): number {
   return Math.round(days.reduce((acc, d) => acc + (d.perPackage[pkg] ?? 0), 0));
 }
 
-/** Daily averages per earlier week since the start: kept on the phone, filled from Android's log while it still has them. */
-async function weekHistory(days28: DayUsage[], chosen: ReadonlySet<string>, startedAt: number): Promise<{ week: string; avg: number }[]> {
-  const stored = await getSetting<Record<string, number>>(WEEK_AVERAGES, {});
-  const firstFull = keyStart(dayKey(new Date(startedAt))) + DAY_MS;
-  for (let w = 0; w < 4; w++) {
-    const block = days28.slice(w * 7, w * 7 + 7);
-    const first = block[0];
-    // A week with days before ScreenLimit is "before", not a ScreenLimit week.
-    if (!first || keyStart(first.key) < firstFull) continue;
-    const totals = chosenTotals(block, chosen).map((d) => d.total);
-    stored[first.key] = Math.round(totals.reduce((a, b) => a + b, 0) / 7);
-  }
-  await setSetting(WEEK_AVERAGES, stored);
-  return Object.entries(stored)
-    .map(([week, avg]) => ({ week, avg }))
-    .sort((a, b) => a.week.localeCompare(b.week));
-}
-
 export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const settings = useSettings.getState();
-  const [days28, apps] = await Promise.all([systemUsage.completeDays(28, now), listApps()]);
+  const [all, apps] = await Promise.all([systemUsage.completeDays(WEEKS * 7, now), listApps()]);
   const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
-  const thisWeek = days28.slice(21);
-  const previous = days28.slice(14, 21);
+  const limited = limitedApps(chosen, settings.appTimers);
+  const thisWeek = all.slice(-7);
+  const previous = all.slice(-14, -7);
   const first = thisWeek[0]?.key ?? dayKey(now);
   const end = keyStart(thisWeek[thisWeek.length - 1]?.key ?? first) + DAY_MS;
 
@@ -86,12 +77,12 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const before = settings.baseline
     ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
     : 0;
-  const history = (await weekHistory(days28, chosen, settings.startedAt)).filter((w) => w.week < first);
+  const history = weekHistory(all.slice(0, -7), chosen, settings.startedAt);
   const goal = settings.baseline ? timeBackFromTimers(settings.appTimers, settings.baseline.perAppDailyMinutes, settings.age).weekly : 0;
 
   const input: StoryInput = {
-    days: chosenTotals(thisWeek, chosen),
-    previousDays: chosenTotals(previous, chosen),
+    days: storyDays(thisWeek, chosen, limited, settings.startedAt),
+    previousDays: storyDays(previous, chosen, limited, settings.startedAt),
     intervals,
     limitMin: await getBudget(),
     beforeDaily: before,

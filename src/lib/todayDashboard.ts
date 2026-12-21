@@ -78,7 +78,9 @@ export function whereItWent(params: {
     trend: trendDays.map((d) => Math.round(d.perPackage[pkg] ?? 0)),
   }));
 
-  const usualAll = [...minutes.keys()].reduce((acc, pkg) => acc + (usualPerApp[pkg] ?? 0), 0) * n;
+  // Every chosen app, also one that was not opened at all: that is a win, too.
+  const compared = chosen.size > 0 ? [...chosen] : [...minutes.keys()];
+  const usualAll = compared.reduce((acc, pkg) => acc + (usualPerApp[pkg] ?? 0), 0) * n;
   return { total: Math.round(total), deltaPct: pct(total, usualAll), rows, appCount: minutes.size };
 }
 

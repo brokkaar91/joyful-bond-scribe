@@ -18,6 +18,7 @@ import {
 import {
   CHALLENGE_DAYS,
   TRIAL_REMINDER_MS,
+  challengeDaysToRead,
   challengeResult,
   isChallengeOver,
   shownDay,
@@ -64,7 +65,7 @@ export default function ChallengeScreen() {
     useCallback(() => {
       if (!challenge) return;
       const over = isChallengeOver(challenge, new Date());
-      void systemUsage.completeDays(CHALLENGE_DAYS + 1).then((days) => {
+      void systemUsage.completeDays(challengeDaysToRead(challenge, new Date())).then((days) => {
         const r = challengeResult(challenge, days);
         setResult(r);
         // After a week that went well, Google's own review card, rarely.
@@ -138,7 +139,9 @@ export default function ChallengeScreen() {
           </Text>
         ) : (
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-            {challenge.baselineDaily > 0
+            {over
+              ? tr('Your phone has no screen time for these days, so there is nothing to compare.')
+              : challenge.baselineDaily > 0
               ? tr('Your first full day counts from tomorrow. Your “before”: {baselineDaily} a day.', { baselineDaily: formatDuration(challenge.baselineDaily) })
               : tr('There is no week before ScreenLimit to compare with yet, so this week sets your starting point.')}
           </Text>
@@ -159,10 +162,12 @@ export default function ChallengeScreen() {
         <GlassCard style={styles.card}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your free week')}</Text>
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-            {tr('Premium is free until {endsAt}. We remind you on {reminder}. Don’t want to continue? Cancel in Google Play before then and you pay nothing.', {
-              endsAt: formatDay(challenge.endsAt),
-              reminder: formatDay(challenge.endsAt - TRIAL_REMINDER_MS),
-            })}
+            {entitlement.willRenew
+              ? tr('Premium is free until {endsAt}. We remind you on {reminder}. Don’t want to continue? Cancel in Google Play before then and you pay nothing.', {
+                  endsAt: formatDay(challenge.endsAt),
+                  reminder: formatDay(challenge.endsAt - TRIAL_REMINDER_MS),
+                })
+              : tr('You canceled, so you pay nothing. Premium stays on until {endsAt}.', { endsAt: formatDay(challenge.endsAt) })}
           </Text>
           <TextButton label={tr('Manage in Settings')} onPress={() => router.push('/settings/subscription')} />
         </GlassCard>

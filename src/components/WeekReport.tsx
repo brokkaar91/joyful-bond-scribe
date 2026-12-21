@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 
 import { appName } from '@/lib/appName';
+import { formatHour } from '@/lib/format';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { dayInitials, formatWeekRange } from '@/lib/week';
 import { keyStart, type WeekStory } from '@/lib/weekStory';
@@ -24,10 +25,6 @@ const MAX_WEEKS = 6;
 
 function signed(min: number): string {
   return `${min > 0 ? '+' : '−'}${formatDuration(Math.abs(min))}`;
-}
-
-function hourLabel(h: number): string {
-  return `${String(h).padStart(2, '0')}:00`;
 }
 
 /** The facts both the screen and the share image draw from, decided once. */
@@ -112,7 +109,7 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   const f = facts(story);
   const apps = teaser ? story.apps.filter((a) => !a.other).slice(0, 1) : story.apps;
   const totalApps = story.apps.reduce((a, x) => a + x.minutes, 0);
-  const compareApps = story.previousAvg > 0;
+  const compareApps = story.comparable;
   const initials = dayInitials(story.days.map((d) => d.key));
   const nameOf = (a: WeekStory['apps'][number]) => (a.other ? tr('Other apps') : appName(a.pkg, labels[a.pkg], a.label));
 
@@ -148,10 +145,10 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   const letGo = f.letGo;
   if (letGo !== null) {
     small.push((wide) => (
-      <Tile key="pauses" wide={wide} label={tr('{pct}% of pauses let go', { pct: letGo })}>
+      <Tile key="pauses" wide={wide} label={tr('{pct}% of pauses: app not opened', { pct: letGo })}>
         <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Pauses')}</Text>
         <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>
-          {letGo}% <Text style={{ fontSize: 13, color: c.textSecondary }}>{tr('let go')}</Text>
+          {letGo}% <Text style={{ fontSize: 13, color: c.textSecondary }}>{tr('not opened')}</Text>
         </Text>
         <View style={[styles.track, { backgroundColor: 'rgba(255,255,255,0.12)' }]}>
           <View style={[styles.trackFill, { width: `${letGo}%`, backgroundColor: c.accent }]} />
@@ -168,7 +165,7 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   if (peak !== null) {
     const top = Math.max(...story.hours, 1);
     small.push((wide) => (
-      <Tile key="day" wide={wide} label={tr('Hardest hour: {hour}', { hour: hourLabel(peak) })}>
+      <Tile key="day" wide={wide} label={tr('Hardest hour: {hour}', { hour: formatHour(peak) })}>
         <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Your day')}</Text>
         <View style={styles.hours}>
           {story.hours.map((m, h) => (
@@ -176,7 +173,7 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
           ))}
         </View>
         <Text style={[styles.note, { color: c.textSecondary }]}>
-          {tr('Hardest hour')} <Text style={{ color: c.amber, fontWeight: '700' }}>{hourLabel(peak)}</Text>
+          {tr('Hardest hour')} <Text style={{ color: c.amber, fontWeight: '700' }}>{formatHour(peak)}</Text>
         </Text>
       </Tile>
     ));

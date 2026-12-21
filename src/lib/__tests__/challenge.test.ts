@@ -1,4 +1,5 @@
 import {
+  challengeDaysToRead,
   CHALLENGE_DAYS,
   CHALLENGE_UNLOCKS,
   TRIAL_REMINDER_MS,
@@ -127,14 +128,28 @@ describe('challengeMoments', () => {
   });
 });
 
+describe('challengeDaysToRead', () => {
+  it('reads far enough back to see the whole week, also long after it', () => {
+    expect(challengeDaysToRead(base(), START)).toBe(CHALLENGE_DAYS + 1);
+    expect(challengeDaysToRead(base(), new Date(START.getTime() + 20 * DAY))).toBe(20);
+    expect(challengeDaysToRead(base(), new Date(START.getTime() + 200 * DAY))).toBe(60);
+  });
+});
+
 describe('diamondState (PD3)', () => {
   it('invites to try on the free version', () => {
     expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
   });
 
   it('speaks for Premium during the trial, with the day of the challenge', () => {
-    expect(diamondState(true, base(), START)).toEqual({ kind: 'trial', day: 1 });
-    expect(diamondState(true, base(), new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'trial', day: 4 });
+    const trial = base(START.getTime() + 7 * DAY);
+    expect(diamondState(true, trial, START)).toEqual({ kind: 'trial', day: 1 });
+    expect(diamondState(true, trial, new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'trial', day: 4 });
+  });
+
+  it('does not call it a free trial for someone who bought Premium, or on the free version', () => {
+    expect(diamondState(true, base(), START)).toEqual({ kind: 'premium' });
+    expect(diamondState(false, base(), START)).toEqual({ kind: 'try' });
   });
 
   it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {

@@ -58,6 +58,14 @@ export function isChallengeOver(c: Challenge, now: Date): boolean {
   return challengeDay(c, now) >= CHALLENGE_DAYS || now.getTime() >= c.endsAt;
 }
 
+/**
+ * How many complete days have to be read to see the whole challenge week. Read
+ * too few, and the result shrank a little every day after the week was over.
+ */
+export function challengeDaysToRead(c: Challenge, now: Date): number {
+  return Math.min(60, Math.max(CHALLENGE_DAYS + 1, calendarDaysBetween(new Date(c.startedAt), now)));
+}
+
 export type ChallengeResult = {
   /** Complete days counted so far (the start day itself is partial and left out). */
   daysMeasured: number;
@@ -148,20 +156,17 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
 }
 
 /**
- * What the Premium diamond on Today says (Geoff, 2026-09-29: design PD3):
- * "7 days free" to someone on the free version, the challenge day while the
- * challenge runs, and nothing extra once Premium is theirs.
- */
-/**
  * The Premium diamond on Today always speaks for Premium (Geoff, 2026-10-12):
- * on the free version it invites to try, during the 7-day challenge (the free
- * trial) it shows what Premium gives and which day of the trial it is, and once
- * paid it opens the subscription. The challenge has its own card on Today.
+ * on the free version it invites to try, during the free trial it shows what
+ * Premium gives and which day of the trial it is, and once paid it opens the
+ * subscription. A challenge without a trial (started on the free version, or
+ * by someone who bought Premium) is not a free trial, so it does not say so.
+ * The challenge has its own card on Today.
  */
 export type DiamondState = { kind: 'try' } | { kind: 'trial'; day: number } | { kind: 'premium' };
 
 export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
-  if (challenge && !isChallengeOver(challenge, now)) return { kind: 'trial', day: shownDay(challenge, now) };
+  if (entitled && challenge?.withTrial && !isChallengeOver(challenge, now)) return { kind: 'trial', day: shownDay(challenge, now) };
   return entitled ? { kind: 'premium' } : { kind: 'try' };
 }
 

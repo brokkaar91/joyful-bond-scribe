@@ -1,7 +1,8 @@
-import { dayKey, endOfDay, lastCompleteDays, lastDays } from '@/lib/day';
+import { calendarDaysBetween, dayKey, lastCompleteDays, lastDays } from '@/lib/day';
 import { lastNightWindow, lateNight, type LateNight } from '@/lib/lastNight';
-import { dailyUsage, foregroundIntervals, type DayUsage } from '@/lib/usage';
+import { dailyUsage, foregroundIntervals, fullDaysSince, type DayUsage } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { storeDays, storedDays } from '@/services/dayStore';
 
 /**
  * The one place screen time comes from: Android's own usage log.
@@ -29,20 +30,26 @@ const LOOKBACK_MS = 6 * 60 * 60 * 1000;
 const completeCache = new Map<string, DayUsage>();
 let cacheDay = '';
 
-async function read(days: DayWindow[], now: Date): Promise<DayUsage[]> {
+/** The days, and where Android's log begins: a day that starts before that is cut off. */
+async function readLog(days: DayWindow[], now: Date): Promise<{ days: DayUsage[]; logStart: number }> {
   const first = days[0];
   const last = days[days.length - 1];
-  if (!first || !last) return [];
+  if (!first || !last) return { days: [], logStart: Infinity };
   const from = first.start.getTime() - LOOKBACK_MS;
   const to = Math.min(last.end.getTime(), now.getTime());
   const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
   const intervals = foregroundIntervals(events, from, to, ignored);
-  return dailyUsage(intervals, days);
+  return { days: dailyUsage(intervals, days), logStart: events.reduce((min, e) => Math.min(min, e.t), Infinity) };
+}
+
+async function read(days: DayWindow[], now: Date): Promise<DayUsage[]> {
+  return (await readLog(days, now)).days;
 }
 
 /**
- * The last `n` complete days, oldest first. Cached per day: only days not seen
- * before are asked of Android.
+ * The last `n` complete days, oldest first. Cached per day: a day not seen
+ * before comes from the days we kept ourselves, and only then from Android,
+ * which forgets them after about a week.
  */
 export async function completeDays(n: number, now = new Date()): Promise<DayUsage[]> {
   const today = dayKey(now);
@@ -51,16 +58,27 @@ export async function completeDays(n: number, now = new Date()): Promise<DayUsag
     cacheDay = today;
   }
   const days = lastCompleteDays(n, now);
-  const missing = days.filter((d) => !completeCache.has(d.key));
+  let missing = days.filter((d) => !completeCache.has(d.key));
+  if (missing.length > 0) {
+    const kept = await storedDays(missing[0]!.key, missing[missing.length - 1]!.key).catch(() => []);
+    for (const day of kept) completeCache.set(day.key, day);
+    missing = days.filter((d) => !completeCache.has(d.key));
+  }
   if (missing.length > 0) {
     // One query covering the whole missing range, from its first to last day.
-    const firstMissing = missing[0]!;
-    const lastMissing = missing[missing.length - 1]!;
-    const range = days.filter((d) => d.key >= firstMissing.key && d.key <= lastMissing.key);
-    for (const day of await read(range, now)) {
-      if (day.total > 0) completeCache.set(day.key, day);
-      else completeCache.delete(day.key);
+    const firstMissing = missing[0]!.key;
+    const lastMissing = missing[missing.length - 1]!.key;
+    const range = days.filter((d) => d.key >= firstMissing && d.key <= lastMissing);
+    const { days: fresh, logStart } = await readLog(range, now);
+    const whole: DayUsage[] = [];
+    for (const day of fresh) {
+      if (day.total <= 0 || completeCache.has(day.key)) continue;
+      completeCache.set(day.key, day);
+      // The oldest day in the log can be cut off halfway; that one is not kept.
+      const start = range.find((d) => d.key === day.key)!.start.getTime();
+      if (logStart < start) whole.push(day);
     }
+    await storeDays(whole).catch(() => undefined);
   }
   return days.map((d) => completeCache.get(d.key) ?? { key: d.key, perPackage: {}, total: 0 });
 }
@@ -91,13 +109,8 @@ export async function week(now = new Date()): Promise<DayUsage[]> {
  * left out.
  */
 export async function daysSince(since: number, maxDays: number, now = new Date()): Promise<DayUsage[]> {
-  // Calendar arithmetic: the install day can be 23 or 25 hours long.
-  const firstFull = endOfDay(new Date(since)).getTime();
-  const days = await completeDays(maxDays, now);
-  return days.filter((d) => {
-    const [y, m, dd] = d.key.split('-').map(Number);
-    return new Date(y!, m! - 1, dd!).getTime() >= firstFull;
-  });
+  const days = Math.min(maxDays, Math.max(0, calendarDaysBetween(new Date(since), now)));
+  return fullDaysSince(await completeDays(days, now), since);
 }
 
 /**

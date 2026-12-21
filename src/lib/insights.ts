@@ -1,5 +1,6 @@
 import { tr } from '@/i18n';
 
+import { formatHour } from './format';
 import type { TimeBand } from './week';
 
 /**
@@ -7,12 +8,6 @@ import type { TimeBand } from './week';
  * log for minutes, and ScreenLimit's own pause records for urges. Pure, so
  * every figure the screen shows is unit-tested.
  */
-
-/** Minutes won back each day against the "before" daily average; never negative. */
-export function savedByDay(dayMinutes: number[], beforeDaily: number): number[] {
-  if (beforeDaily <= 0) return dayMinutes.map(() => 0);
-  return dayMinutes.map((m) => Math.max(0, Math.round(beforeDaily - m)));
-}
 
 /** How many of the days stayed under the "before" average. */
 export function daysUnder(dayMinutes: number[], beforeDaily: number): number {
@@ -49,7 +44,7 @@ export function tipFor(band: TimeBand | null): { text: string; action: string } 
       };
     case 'evening':
       return {
-        text: tr('Evenings pull hardest. A soft block from 18:00 on weekdays might help.'),
+        text: tr('Evenings pull hardest. An App block from {time} on weekdays might help.', { time: formatHour(18) }),
         action: tr('Add an evening block'),
       };
     case 'midday':

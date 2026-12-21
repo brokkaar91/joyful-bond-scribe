@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { FEATURES } from '@/config/features';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -14,15 +14,17 @@ import {
   TAB_BAR_HEIGHT,
   UsageAccessNotice,
   useNeedsUsageAccess,
+  useOnShow,
   HelpButton,
 } from '@/components';
 import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
-import { lastDays, startOfWeek } from '@/lib/day';
+import { lastDays } from '@/lib/day';
 import { formatDelta, formatDuration } from '@/lib/format';
-import { daysUnder, resistRate, savedByDay, thinkFirstRate, tipFor } from '@/lib/insights';
-import { averageDaily, sumPackages } from '@/lib/usage';
+import { daysUnder, resistRate, thinkFirstRate, tipFor } from '@/lib/insights';
+import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import { bandLabel, BANDS, buildHeatmap, busiestBand, dayInitials, formatWeekRange } from '@/lib/week';
+import { keyStart } from '@/lib/weekStory';
 import { formatYears, yearsWonBack } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
@@ -32,7 +34,6 @@ import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
 type Row = { ts: number; package: string; outcome: string | null; alternative: string | null };
-type Day = { key: string; initial: string; minutes: number };
 
 /** Sequential sky ramp for the heatmap: more tries, brighter. */
 const RAMP = ['rgba(255,255,255,0.05)', '#075985', '#0284C7', '#38BDF8', '#BAE6FD'];
@@ -52,36 +53,23 @@ export default function Week() {
   const settings = useSettings();
 
   const [rows, setRows] = useState<Row[]>([]);
-  const [days, setDays] = useState<Day[]>([]);
-  const [previousAvg, setPreviousAvg] = useState(0);
+  /** The last fourteen full days from Android's log, oldest first. */
+  const [fourteen, setFourteen] = useState<DayUsage[]>([]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      void usage.refresh();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
-  );
-
-  useEffect(() => {
-    void (async () => {
+  // Read again every time the screen comes into view: a tab stays mounted, and
+  // the numbers from this morning are not the ones of tonight.
+  useOnShow(
+    useCallback(() => {
       const first = lastDays(7)[0];
       if (!first) return;
-      setRows(
-        await getDb().getAllAsync<Row>(
-          'SELECT ts, package, outcome, alternative FROM pauses WHERE day_key >= ?',
-          [first.key],
-        ),
-      );
-
-      // Like with like: two full weeks of complete days from Android's log.
-      const fourteen = await systemUsage.completeDays(14);
-      const chosen = new Set(useUsage.getState().apps.filter((a) => a.selected).map((a) => a.package));
-      const recent = fourteen.slice(7);
-      const initials = dayInitials(recent.map((d) => d.key));
-      setDays(recent.map((d, i) => ({ key: d.key, initial: initials[i] ?? '', minutes: sumPackages(d, chosen) })));
-      setPreviousAvg(averageDaily(fourteen.slice(0, 7), chosen).minutes);
-    })();
-  }, []);
+      void useUsage.getState().refresh();
+      void systemUsage.completeDays(14).then(setFourteen).catch(() => undefined);
+      void getDb()
+        .getAllAsync<Row>('SELECT ts, package, outcome, alternative FROM pauses WHERE day_key >= ?', [first.key])
+        .then(setRows)
+        .catch(() => undefined);
+    }, []),
+  );
 
   if (needsUsage) {
     return (
@@ -95,17 +83,20 @@ export default function Week() {
   }
 
   // "Before" = the chosen apps' daily average in the 7 days before install.
-  const chosen = usage.apps.filter((a) => a.selected).map((a) => a.package);
+  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
   const before = settings.baseline
-    ? chosen.reduce((sum, p) => sum + (settings.baseline?.perAppDailyMinutes[p] ?? 0), 0)
+    ? [...chosen].reduce((sum, p) => sum + (settings.baseline?.perAppDailyMinutes[p] ?? 0), 0)
     : 0;
-  const minutes = days.map((d) => d.minutes);
-  const saved = savedByDay(minutes, before);
-  const savedTotal = saved.reduce((a, b) => a + b, 0);
-  const weekTotal = minutes.reduce((a, b) => a + b, 0);
-  const currentAvg = days.length ? Math.round(weekTotal / days.length) : 0;
-  const under = daysUnder(minutes, before);
-  const years = savedTotal > 0 ? yearsWonBack(savedTotal / 7 / 60, settings.age) : 0;
+  const recent = fourteen.slice(-7);
+  // Only full days with ScreenLimit can win time back; the ones before it are the comparison.
+  const ours = new Set(fullDaysSince(recent, settings.startedAt).filter((d) => d.total > 0).map((d) => d.key));
+  const initialOf = dayInitials(recent.map((d) => d.key));
+  const days = recent.map((d, i) => ({ key: d.key, initial: initialOf[i] ?? '', minutes: sumPackages(d, chosen), ours: ours.has(d.key) }));
+  const back = timeBack(before, recent.filter((d) => ours.has(d.key)), chosen);
+  const now = averageDaily(recent, chosen);
+  const earlier = averageDaily(fourteen.slice(0, 7), chosen);
+  const under = daysUnder(days.filter((d) => d.ours).map((d) => d.minutes), before);
+  const years = back.totalMinutes > 0 ? yearsWonBack(back.perDayMinutes / 60, settings.age) : 0;
 
   const resist = resistRate(rows);
   const think = thinkFirstRate(rows, (p) => categoryFor(p) === 'ai');
@@ -114,7 +105,7 @@ export default function Week() {
   const tip = tipFor(busiest?.band ?? null);
   const initials = dayInitials(heat.days);
 
-  const max = Math.max(1, before, ...minutes);
+  const max = Math.max(1, before, ...days.map((d) => d.minutes));
   const hasBefore = before > 0;
 
   return (
@@ -128,7 +119,7 @@ export default function Week() {
         <View style={styles.titleRow}>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>
-              {formatWeekRange(startOfWeek(new Date()))}
+              {recent[0] ? formatWeekRange(new Date(keyStart(recent[0].key))) : ' '}
             </Text>
             <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
               {tr('Your week')}
@@ -140,19 +131,21 @@ export default function Week() {
         <GlassCard style={styles.hero}>
           <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>
           <Text style={[t.display, { fontSize: 44, lineHeight: 48, color: hasBefore ? c.accent : c.textPrimary }]}>
-            {formatDuration(hasBefore ? savedTotal : weekTotal)}
+            {formatDuration(hasBefore ? back.totalMinutes : days.reduce((sum, d) => sum + d.minutes, 0))}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-            {hasBefore
-              ? trCount(days.length, 'Against your {before} a day before ScreenLimit, over the last full day.', 'Against your {before} a day before ScreenLimit, over the last {n} full days.', { before: formatDuration(before) })
-              : trCount(days.length, 'Over the last full day, measured on this phone.', 'Over the last {n} full days, measured on this phone.')}
+            {hasBefore && back.days === 0
+              ? tr('Time back shows up here after your first full day.')
+              : hasBefore
+              ? trCount(back.days, 'Against your {before} a day before ScreenLimit, over the last full day.', 'Against your {before} a day before ScreenLimit, over the last {n} full days.', { before: formatDuration(before) })
+              : trCount(now.days, 'Over the last full day, measured on this phone.', 'Over the last {n} full days, measured on this phone.')}
           </Text>
           <View style={styles.pills}>
-            {previousAvg > 0 ? (
+            {earlier.days >= 4 && earlier.minutes > 0 ? (
               <View style={[styles.pill, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
                 <Icon name="wave" size={14} color={c.link} />
                 <Text style={[t.caption, { fontWeight: '700', color: c.textPrimary }]}>
-                  {tr('{currentAvg} a day vs the week before', { currentAvg: formatDelta(currentAvg, previousAvg) })}
+                  {tr('{currentAvg} a day vs the week before', { currentAvg: formatDelta(now.minutes, earlier.minutes) })}
                 </Text>
               </View>
             ) : null}
@@ -166,7 +159,7 @@ export default function Week() {
           </View>
         </GlassCard>
 
-        {hasBefore && savedTotal > 0 ? (
+        {hasBefore && back.totalMinutes > 0 ? (
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push('/value')}
@@ -184,7 +177,11 @@ export default function Week() {
         {days.length > 0 ? (
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>
-              {hasBefore ? (under === days.length ? tr('Every day under your “before”') : trCount(days.length, '{under} of {n} day under your “before”', '{under} of {n} days under your “before”', { under })) : tr('Day by day')}
+              {!hasBefore || back.days === 0
+                ? tr('Day by day')
+                : under === back.days
+                  ? tr('Every day under your “before”')
+                  : trCount(back.days, '{under} of {n} day under your “before”', '{under} of {n} days under your “before”', { under })}
             </Text>
             <View
               accessible
@@ -203,7 +200,8 @@ export default function Week() {
                       styles.barFill,
                       {
                         height: Math.max(4, (d.minutes / max) * CHART_H),
-                        backgroundColor: !hasBefore || d.minutes < before ? c.accent : c.amber,
+                        // Days before ScreenLimit are only there to compare with.
+                        backgroundColor: hasBefore && !d.ours ? c.glassBorder : !hasBefore || d.minutes < before ? c.accent : c.amber,
                       },
                     ]}
                   />
@@ -223,7 +221,7 @@ export default function Week() {
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Urges resisted')}</Text>
             <Text style={[t.numeric, { color: c.textPrimary }]}>{resist.total === 0 ? '—' : tr('{pct}%', { pct: resist.pct })}</Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              {resist.total === 0 ? tr('No block screens yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
+              {resist.total === 0 ? tr('No pauses yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
           {FEATURES.ai ? (
@@ -239,7 +237,7 @@ export default function Week() {
 
         <GlassCard style={styles.card}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('When the pull is strongest')}</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Times you tried to open a blocked app.')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Every time you opened one of your apps this week.')}</Text>
           <View style={styles.heatRow}>
             <View style={styles.bandLabel} />
             {initials.map((d, i) => (

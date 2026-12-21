@@ -1,11 +1,12 @@
 import { dateLocale, tr } from '@/i18n';
 
 import { dayKey, lastDays, startOfWeek } from './day';
+import { formatHour } from './format';
 
 /**
  * The 7×4 heatmap on A2: which part of the day someone reaches for the phone.
  * Four bands keep it readable on a 390pt frame, and they match the design's
- * Morning / Midday / Evening / After 11pm rows.
+ * Morning / Midday / Evening / After 23:00 rows.
  */
 export type TimeBand = 'morning' | 'midday' | 'evening' | 'late';
 
@@ -14,7 +15,7 @@ export function bandLabel(band: TimeBand): string {
     morning: tr('Morning'),
     midday: tr('Midday'),
     evening: tr('Evening'),
-    late: tr('After 11pm'),
+    late: tr('After {time}', { time: formatHour(23) }),
   }[band];
 }
 

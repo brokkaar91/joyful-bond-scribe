@@ -50,6 +50,12 @@ describe('whereItWent', () => {
     expect(r.deltaPct).toBeNull();
   });
 
+  it('counts an app you did not open at all as less than usual', () => {
+    // TikTok not opened once: 14 minutes against a usual 35, not against Instagram's 20 alone.
+    const r = whereItWent({ days: [day('2026-09-29', { [IG]: 14 })], trendDays: week, chosen, usualPerApp: usual });
+    expect(r.deltaPct).toBe(-60);
+  });
+
   it('keeps to the limit', () => {
     const r = whereItWent({ days: [today], trendDays: [today], chosen: new Set(), usualPerApp: {}, limit: 2 });
     expect(r.rows).toHaveLength(2);

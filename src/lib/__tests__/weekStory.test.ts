@@ -1,4 +1,5 @@
-import { appSplit, buildWeekStory, heatmap, keyStart, pauseRanking, peakHour, visits, type StoryInput } from '../weekStory';
+import { appSplit, buildWeekStory, heatmap, keyStart, pauseRanking, peakHour, visits, weekHistory, type StoryInput } from '../weekStory';
+import type { DayUsage } from '../usage';
 
 const KEYS = ['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04'];
 const at = (key: string, h: number, m = 0) => keyStart(key) + (h * 60 + m) * 60_000;
@@ -151,5 +152,75 @@ describe('week report (WR2A)', () => {
     expect(s.hours).toHaveLength(24);
     expect(s.hours.at(22)).toBe(60);
     expect(s.hours.reduce((a, b) => a + b, 0)).toBe(60);
+  });
+});
+
+describe('honest numbers (audit 2026-12-21)', () => {
+  const totals = (list: number[]) => KEYS.map((key, i) => ({ key, total: list[i]! }));
+
+  it('a day without data is not a day of 0 minutes', () => {
+    // The phone was off for two days, or Android had already forgotten them.
+    const s = buildWeekStory(input({ days: totals([0, 0, 60, 60, 60, 60, 60]).map((d, i) => ({ ...d, measured: i > 1 })) }));
+    expect(s.avg).toBe(60);
+    expect(s.wonBack).toBe(5 * (165 - 60));
+    expect(s.best).toBe(2);
+    expect(s.timerDays.slice(0, 2)).toEqual([null, null]);
+  });
+
+  it('a whole day without one of your apps does count, as the best day', () => {
+    const s = buildWeekStory(input({ days: totals([60, 60, 0, 60, 60, 60, 60]).map((d) => ({ ...d, measured: true })) }));
+    expect(s.best).toBe(2);
+    expect(s.wonBack).toBe(6 * (165 - 60) + 165);
+  });
+
+  it('only full days with ScreenLimit win time back', () => {
+    // Started on Thursday: the days before it are the comparison, not a win.
+    const s = buildWeekStory(input({ days: totals([20, 20, 20, 100, 100, 100, 100]).map((d, i) => ({ ...d, counts: i > 2 })) }));
+    expect(s.wonBack).toBe(4 * (165 - 100));
+    expect(s.years!.now).toBeCloseTo(buildWeekStory(input({ days: totals([100, 100, 100, 100, 100, 100, 100]) })).years!.now, 5);
+    expect(s.timerDays.slice(0, 3)).toEqual([null, null, null]);
+    // A week before ScreenLimit cannot have won back anything to compare with.
+    expect(buildWeekStory(input({ previousDays: input().previousDays.map((d) => ({ ...d, counts: false })) })).wonBackChange).toBeNull();
+  });
+
+  it('a day above "before" is a zero, not a debt', () => {
+    const s = buildWeekStory(input({ days: totals([300, 65, 165, 165, 165, 165, 165]) }));
+    expect(s.wonBack).toBe(100);
+  });
+
+  it('does not put a half-remembered week next to a whole one', () => {
+    const half = input().previousDays.map((d, i) => ({ ...d, measured: i > 4 }));
+    const s = buildWeekStory(input({ previousDays: half }));
+    expect(s.previousAvg).toBe(0);
+    expect(s.comparable).toBe(false);
+    expect(buildWeekStory(input()).comparable).toBe(true);
+  });
+
+  it('judges the limit on the apps that have one', () => {
+    // 90 minutes of chat without a limit do not break a 60-minute limit on Instagram.
+    const s = buildWeekStory(input({ limitMin: 60, days: KEYS.map((key) => ({ key, total: 140, limited: 50, measured: true })) }));
+    expect(s.timerDays.every((d) => d === true)).toBe(true);
+  });
+});
+
+describe('weekHistory', () => {
+  const chosen = new Set(['a']);
+  const day = (daysAgo: number, min: number): DayUsage => {
+    const d = new Date(2026, 9, 5 - daysAgo);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return { key, perPackage: { a: min }, total: min > 0 ? min + 30 : 0 };
+  };
+  const long = new Date(2025, 0, 1).getTime();
+
+  it('gives one average per week, oldest first, without overlap', () => {
+    const days = [...Array.from({ length: 7 }, (_, i) => day(21 - i, 100)), ...Array.from({ length: 7 }, (_, i) => day(14 - i, 60))];
+    expect(weekHistory(days, chosen, long).map((w) => w.avg)).toEqual([100, 60]);
+  });
+
+  it('leaves out weeks from before ScreenLimit, and weeks with hardly any data', () => {
+    const days = [...Array.from({ length: 7 }, (_, i) => day(21 - i, 100)), ...Array.from({ length: 7 }, (_, i) => day(14 - i, 60))];
+    expect(weekHistory(days, chosen, new Date(2026, 9, 5 - 17).getTime()).map((w) => w.avg)).toEqual([60]);
+    const thin = Array.from({ length: 7 }, (_, i) => day(7 - i, i < 3 ? 50 : 0));
+    expect(weekHistory(thin, chosen, long)).toEqual([]);
   });
 });
