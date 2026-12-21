@@ -28,7 +28,6 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
-- [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW (advies: A, vóór de lancering)
 - [ ] Build met versiecode 7 op je telefoon zetten en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
@@ -68,6 +67,8 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
+- [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW (advies: A, vóór de lancering)
+- [ ] Lanceerdatum: de planning noemt 5 januari. Met een persoonlijk Google-account kan dat niet: 14 dagen testen met 12 testers, dan keurt Google de aanvraag (meestal binnen 7 dagen). Vandaag starten betekent op zijn vroegst rond 12 januari live
 - [ ] Play Console: landen kiezen (advies: EU, CH, VK, IE, VS, CA, AU) en ronde dollarprijzen zetten (`docs/PREMIUM-SETUP.md`)
 - [ ] Versie 1 kleiner maken? Claude maakt een voorstel welke functies aan blijven en welke voorlopig uit gaan (uitzetten kan met één schakelaar, de code blijft)
 - [x] Studentencheck: D1-database `screenlimit-students` (EU) gekoppeld
