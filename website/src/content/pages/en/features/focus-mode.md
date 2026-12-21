@@ -24,9 +24,9 @@ related:
 
 For studying, work or just a quiet hour.
 
-1. **Open Today** and find the card "Shield up. Distractions out."
+1. **Open Today** and find the Focus card, the one with the shield.
 2. **Slide how long.** Free up to 30 minutes, with Premium up to 4 hours.
-3. **Tap "Shield up".** Your apps stay closed until the time is up. Calls and chats still work.
+3. **Tap "Start Focus".** Your apps stay closed until the time is up. Calls and chats still work.
 
 Done early? Tap "End early". Want to be sure you can't? Make it a [strict](/features/strict-mode) session.
 
@@ -36,9 +36,9 @@ A block switches on by itself, for example every night from 23:00 to 07:00.
 
 1. **Open the Blocks tab.**
 2. **Start from a template** (Bedtime, Deep work, Study, Slow morning, Dinner time, Offline Sunday, Back to school) or tap "New block".
-3. **Turn the hour wheels and pick the days.** A block through the night works too.
+3. **Turn the time wheels and pick the days.** In half hours, and a block through the night works too.
 4. **Choose the apps.** The apps that pull you most are listed first; templates already pick them for you.
-5. **Tap "Save block".** In those hours your apps get a block screen.
+5. **Tap "Save block".** In those hours your apps get a block screen, also if you are in one when it begins.
 
 "Today at a glance" in Blocks shows what is blocked today.
 

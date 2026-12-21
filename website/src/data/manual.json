@@ -299,10 +299,10 @@
        "fr": "Gratuit : 3 apps avec une pause. Avec Premium, toutes les apps. Les apps marquées « En pause » attendent Premium."
       },
       {
-       "en": "Messages, calls, maps and banking are never paused, whatever you pick.",
-       "nl": "Berichten, bellen, kaarten en bankieren worden nooit gepauzeerd, wat je ook kiest.",
-       "de": "Nachrichten, Anrufe, Karten und Banking werden nie pausiert, egal was du wählst.",
-       "fr": "Les messages, les appels, les cartes et la banque ne sont jamais mis en pause, quoi que tu choisisses."
+       "en": "Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on.",
+       "nl": "Bellen, sms, kaarten, bank- en inlogapps worden nooit gepauzeerd. Chatapps alleen als je ze zelf aanzet.",
+       "de": "Anrufe, SMS, Karten, Banking- und Login-Apps werden nie pausiert. Chat-Apps nur, wenn du sie einschaltest.",
+       "fr": "Les appels, les SMS, les cartes, les apps bancaires et de connexion ne sont jamais mis en pause. Les messageries seulement si tu les actives."
       }
      ],
      "try": {
@@ -475,16 +475,16 @@
        "fr": "Le bouclier se referme sur l’app comme des portes, puis respire avec toi. En dessous : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
       },
       {
-       "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off under Settings → Evening mode.",
-       "nl": "Na 23:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Avondmodus.",
-       "de": "Nach 23:00 wird die Pause dunkler, damit sie dein Zimmer nicht erhellt. Ausschalten kannst du das unter Einstellungen → Abendmodus.",
-       "fr": "Après 23:00, la pause devient plus sombre, pour ne pas éclairer ta chambre. Désactive ça dans Réglages → Mode soir."
+       "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off in Settings → Your pause.",
+       "nl": "Na 23:00 wordt de pauze donkerder, zodat hij je kamer niet verlicht. Zet dit uit bij Instellingen → Je pauze.",
+       "de": "Nach 23:00 Uhr wird die Pause dunkler, damit sie dein Zimmer nicht erhellt. Ausschalten kannst du das unter Einstellungen → Deine Pause.",
+       "fr": "Après 23 h, la pause devient plus sombre pour ne pas éclairer ta chambre. Tu peux la désactiver dans Réglages → Ta pause."
       },
       {
-       "en": "Haptics gives a small tick at each breath. Settings → Haptics.",
-       "nl": "Trillingen geeft een klein tikje bij elke ademhaling. Instellingen → Trillingen.",
-       "de": "Vibration gibt bei jedem Atemzug ein kleines Ticken. Einstellungen → Vibration.",
-       "fr": "Les vibrations donnent une petite secousse à chaque respiration. Réglages → Vibrations."
+       "en": "Haptics gives a small tick at each breath. Switch it on or off in Settings → Your pause.",
+       "nl": "Met Trillingen voel je bij elke ademhaling een zacht tikje. Aan of uit bij Instellingen → Je pauze.",
+       "de": "Mit Vibration spürst du bei jedem Atemzug ein sanftes Ticken. An oder aus unter Einstellungen → Deine Pause.",
+       "fr": "Les vibrations donnent un petit tic à chaque respiration. À activer ou désactiver dans Réglages → Ta pause."
       }
      ],
      "try": {
@@ -520,10 +520,10 @@
         "fr": "1. Blocages"
        },
        "text": {
-        "en": "During Focus, an App block or Strict mode, the app stays closed. Nothing else applies then.",
-        "nl": "Tijdens Focus, een App block of Strict mode blijft de app dicht. Dan telt verder niets.",
-        "de": "Während Focus, einem App block oder Strict mode bleibt die App zu. Dann zählt sonst nichts.",
-        "fr": "Pendant Focus, un App block ou Strict mode, l’app reste fermée. Rien d’autre ne compte alors."
+        "en": "During Focus or an App block your apps are closed, also when the block begins while you’re in one. “Open anyway” lets you in for 10 minutes. A strict block has no “Open anyway”.",
+        "nl": "Tijdens Focus of een App block zijn je apps dicht, ook als het blok begint terwijl je erin zit. Met ‘Toch openen’ kun je er 10 minuten in. Een strikt blok heeft geen ‘Toch openen’.",
+        "de": "Während Focus oder eines App blocks sind deine Apps zu, auch wenn der Block beginnt, während du gerade in einer bist. Mit „Trotzdem öffnen“ kommst du für 10 Minuten rein. Ein strenger Block hat kein „Trotzdem öffnen“.",
+        "fr": "Pendant Focus ou un App block, tes apps sont fermées, même si le blocage commence quand tu es dedans. « Ouvrir quand même » te laisse entrer 10 minutes. Un blocage strict n’a pas ce bouton."
        }
       },
       {
@@ -534,10 +534,10 @@
         "fr": "2. Limites"
        },
        "text": {
-        "en": "Is your App limit or Daily limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway.",
-        "nl": "Is je App limit of Daily limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd.",
-        "de": "Ist dein App limit oder Daily limit aufgebraucht, oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer.",
-        "fr": "Ton App limit ou ton Daily limit est épuisé, ou tu scrolles plus longtemps que ta Scroll limit ? Alors la pause arrive tout de suite, même en pleine app. Tu peux toujours ouvrir quand même."
+        "en": "Is your App limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway.",
+        "nl": "Is je App limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd.",
+        "de": "Ist dein App limit aufgebraucht oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer.",
+        "fr": "Ta App limit est épuisée, ou tu as dépassé ta Scroll limit ? La pause arrive tout de suite, même au milieu d’une app. Tu peux toujours ouvrir quand même."
        }
       },
       {
@@ -548,19 +548,19 @@
         "fr": "3. Une pause par ouverture"
        },
        "text": {
-        "en": "The pause comes once, when you open an app. Stay in it, and the Scroll limit and your limits take over. Leave the app and open it later, and the pause comes again.",
-        "nl": "De pauze komt één keer, als je een app opent. Blijf je erin, dan nemen de Scroll limit en je limieten het over. Verlaat je de app en open je hem later weer, dan komt de pauze opnieuw.",
-        "de": "Die Pause kommt einmal, wenn du eine App öffnest. Bleibst du drin, übernehmen das Scroll limit und deine Limits. Verlässt du die App und öffnest sie später wieder, kommt die Pause erneut.",
-        "fr": "La pause arrive une fois, quand tu ouvres une app. Tu y restes ? La Scroll limit et tes limites prennent le relais. Tu quittes l’app et tu la rouvres plus tard ? La pause revient."
+        "en": "The pause comes once, when you open an app. Stay in it, and your limits take over. Back within a minute counts as the same visit; after that the pause comes again.",
+        "nl": "De pauze komt één keer, als je een app opent. Blijf je erin, dan nemen je limieten het over. Ben je binnen een minuut terug, dan telt dat als hetzelfde bezoek; daarna komt de pauze opnieuw.",
+        "de": "Die Pause kommt einmal, wenn du eine App öffnest. Bleibst du drin, übernehmen deine Limits. Bist du innerhalb einer Minute zurück, zählt das als derselbe Besuch; danach kommt die Pause wieder.",
+        "fr": "La pause vient une fois, quand tu ouvres une app. Si tu y restes, tes limites prennent le relais. De retour en moins d’une minute, c’est la même visite ; après, la pause revient."
        }
       }
      ],
      "tips": [
       {
-       "en": "Every pause can still be skipped with “Open anyway”. Only a block you switched on yourself keeps the app closed.",
-       "nl": "Elke pauze kun je nog steeds overslaan met “Toch openen”. Alleen een blokkade die je zelf aanzette, houdt de app dicht.",
-       "de": "Jede Pause kannst du weiterhin mit „Trotzdem öffnen“ überspringen. Nur eine Sperre, die du selbst eingeschaltet hast, hält die App zu.",
-       "fr": "Tu peux toujours passer chaque pause avec « Ouvrir quand même ». Seul un blocage que tu as activé toi-même garde l’app fermée."
+       "en": "Every pause can be skipped with “Open anyway”. Only a strict block, which you switch on yourself, keeps the app closed.",
+       "nl": "Elke pauze kun je overslaan met ‘Toch openen’. Alleen een strikt blok, dat je zelf aanzet, houdt de app dicht.",
+       "de": "Jede Pause kannst du mit „Trotzdem öffnen“ überspringen. Nur ein strenger Block, den du selbst einschaltest, hält die App zu.",
+       "fr": "Tu peux passer chaque pause avec « Ouvrir quand même ». Seul un blocage strict, que tu actives toi-même, garde l’app fermée."
       }
      ]
     },
@@ -615,10 +615,10 @@
         "fr": "Temps écoulé : encore plus long"
        },
        "text": {
-        "en": "When an app’s timer is used up for today, its pause gets longer, and on Firm you hold the button to open. It never locks.",
-        "nl": "Is de timer van een app voor vandaag op, dan wordt de pauze langer, en bij Stevig houd je de knop vast om te openen. Het gaat nooit op slot.",
-        "de": "Ist der Timer einer App für heute aufgebraucht, wird ihre Pause länger, und bei Fest hältst du zum Öffnen den Knopf gedrückt. Sie sperrt nie.",
-        "fr": "Quand le minuteur d’une app est écoulé pour aujourd’hui, sa pause s’allonge, et en Ferme tu maintiens le bouton pour ouvrir. Elle ne verrouille jamais."
+        "en": "When an app’s limit is used up for today, its pause gets longer, and you hold the button to open. It never locks.",
+        "nl": "Is de limiet van een app op voor vandaag, dan wordt de pauze langer en houd je de knop ingedrukt om te openen. Hij gaat nooit op slot.",
+        "de": "Ist das Limit einer App für heute aufgebraucht, wird ihre Pause länger, und du hältst den Knopf zum Öffnen gedrückt. Gesperrt wird sie nie.",
+        "fr": "Quand la limite d’une app est épuisée pour aujourd’hui, sa pause s’allonge et tu maintiens le bouton pour ouvrir. Elle ne se verrouille jamais."
        }
       }
      ],
@@ -663,10 +663,10 @@
         "fr": "Ouvre Blocks → Apps → App limit (ou Réglages → App limit)"
        },
        "text": {
-        "en": "You see each of your apps with its timer and your usual time.",
-        "nl": "Je ziet elk van je apps met de timer en je gebruikelijke tijd.",
-        "de": "Du siehst jede deiner Apps mit ihrem Timer und deiner üblichen Zeit.",
-        "fr": "Tu vois chacune de tes apps avec son minuteur et ton temps habituel."
+        "en": "You see each of your apps with its limit and your usual time.",
+        "nl": "Je ziet elke app met zijn limiet en hoeveel je hem gewoonlijk gebruikt.",
+        "de": "Du siehst jede deiner Apps mit ihrem Limit und deiner üblichen Zeit.",
+        "fr": "Tu vois chacune de tes apps avec sa limite et ton temps habituel."
        }
       },
       {
@@ -677,10 +677,10 @@
         "fr": "Modifier les minutes"
        },
        "text": {
-        "en": "Tap − or +. At the top you see how much time a week your timers win back.",
-        "nl": "Tik op − of +. Bovenaan zie je hoeveel tijd per week je timers terugwinnen.",
-        "de": "Tipp auf − oder +. Oben siehst du, wie viel Zeit pro Woche deine Timer zurückholen.",
-        "fr": "Touche − ou +. En haut, tu vois combien de temps par semaine tes minuteurs te font regagner."
+        "en": "Tap − or +. No limit for an app? Tap ✕ and it only gets the pause. At the top you see how much time a week your limits win back.",
+        "nl": "Tik op − of +. Geen limiet voor een app? Tik op ✕, dan krijgt hij alleen de pauze. Bovenaan zie je hoeveel tijd per week je limieten je teruggeven.",
+        "de": "Tipp auf − oder +. Kein Limit für eine App? Tipp auf ✕, dann bekommt sie nur die Pause. Oben siehst du, wie viel Zeit deine Limits dir pro Woche zurückgeben.",
+        "fr": "Touche − ou +. Pas de limite pour une app ? Touche ✕ : elle garde seulement la pause. En haut, tu vois combien de temps tes limites te rendent par semaine."
        }
       },
       {
@@ -855,16 +855,16 @@
       },
       {
        "title": {
-        "en": "Turn the hour wheels, choose the days",
-        "nl": "Draai de uurwielen, kies de dagen",
-        "de": "Dreh die Stundenräder, wähl die Tage",
-        "fr": "Tourne les roues des heures, choisis les jours"
+        "en": "Turn the time wheels, choose the days",
+        "nl": "Draai aan de tijden en kies de dagen",
+        "de": "Dreh an den Zeiten und wähl die Tage",
+        "fr": "Tourne les heures, choisis les jours"
        },
        "text": {
-        "en": "A block through the night works too, like 23:00 to 07:00.",
-        "nl": "Een blok door de nacht heen kan ook, zoals 23:00 tot 07:00.",
-        "de": "Eine Sperre über Nacht geht auch, etwa 23:00 bis 07:00.",
-        "fr": "Un blocage pendant la nuit marche aussi, comme de 23:00 à 07:00."
+        "en": "In half hours, like 8:30 to 16:00. A block through the night works too, like 22:30 to 07:00.",
+        "nl": "Per half uur, zoals 8:30 tot 16:00. Een blok de nacht door kan ook, zoals 22:30 tot 07:00.",
+        "de": "In halben Stunden, etwa 8:30 bis 16:00. Auch über Nacht geht das, etwa 22:30 bis 07:00.",
+        "fr": "Par demi-heure, par exemple de 8:30 à 16:00. La nuit aussi, par exemple de 22:30 à 07:00."
        }
       },
       {
@@ -889,10 +889,10 @@
         "fr": "Touche « Enregistrer le blocage »"
        },
        "text": {
-        "en": "In those hours your apps get a block screen. Calls and messages keep working.",
-        "nl": "Tijdens die uren krijgen je apps een blokkadescherm. Bellen en berichten blijven werken.",
-        "de": "In diesen Stunden bekommen deine Apps einen Sperrbildschirm. Anrufe und Nachrichten funktionieren weiter.",
-        "fr": "Pendant ces heures, tes apps ont un écran de blocage. Les appels et les messages continuent de fonctionner."
+        "en": "In those hours your apps get a block screen, also if you’re in one when the block begins. Calls and messages keep working.",
+        "nl": "In die uren krijgen je apps een blokscherm, ook als je er net in zit wanneer het blok begint. Bellen en berichten blijven werken.",
+        "de": "In diesen Stunden bekommen deine Apps einen Sperrbildschirm, auch wenn du gerade in einer bist, wenn der Block beginnt. Anrufe und Nachrichten funktionieren weiter.",
+        "fr": "Pendant ces heures, tes apps ont un écran de blocage, même si tu es dedans quand le blocage commence. Les appels et les messages passent toujours."
        }
       }
      ],
@@ -949,10 +949,10 @@
         "fr": "Ouvre Aujourd’hui"
        },
        "text": {
-        "en": "Find the card “Shield up. Distractions out.”",
-        "nl": "Zoek de kaart “Schild omhoog. Afleiding eruit.”",
-        "de": "Such die Karte „Schild hoch. Ablenkung raus.“",
-        "fr": "Trouve la carte « Bouclier levé. Distractions dehors. »"
+        "en": "Find the card “Focus”, with the shield.",
+        "nl": "Zoek de kaart ‘Focus’, met het schild.",
+        "de": "Such die Karte „Focus“ mit dem Schild.",
+        "fr": "Trouve la carte « Focus », avec le bouclier."
        }
       },
       {
@@ -971,10 +971,10 @@
       },
       {
        "title": {
-        "en": "Tap “Shield up”",
-        "nl": "Tik op “Schild omhoog”",
-        "de": "Tipp auf „Schild hoch“",
-        "fr": "Touche « Bouclier levé »"
+        "en": "Tap “Start Focus”",
+        "nl": "Tik op ‘Start Focus’",
+        "de": "Tipp auf „Focus starten“",
+        "fr": "Touche « Démarrer Focus »"
        },
        "text": {
         "en": "Your apps stay closed until the time is up. Calls and chats still work.",
@@ -1143,10 +1143,10 @@
         "fr": "Le lancer maintenant"
        },
        "text": {
-        "en": "Tap “Start Strict mode”. It ends on its own when the time is up.",
-        "nl": "Tik op “Start Strict mode”. Het stopt vanzelf als de tijd om is.",
-        "de": "Tipp auf „Strict mode starten“. Er endet von selbst, wenn die Zeit um ist.",
-        "fr": "Touche « Lancer le Strict mode ». Il s’arrête tout seul quand le temps est écoulé."
+        "en": "Tap “Start Strict mode” and confirm: you can’t stop it halfway. It ends on its own when the time is up.",
+        "nl": "Tik op ‘Start Strict mode’ en bevestig: je kunt het niet halverwege stoppen. Het eindigt vanzelf als de tijd om is.",
+        "de": "Tipp auf „Strict mode starten“ und bestätige: Mittendrin stoppen geht nicht. Er endet von allein, wenn die Zeit um ist.",
+        "fr": "Touche « Lancer le Strict mode » et confirme : tu ne peux pas l’arrêter en route. Il se termine tout seul quand le temps est écoulé."
        }
       },
       {
@@ -2557,10 +2557,10 @@
         "fr": "Tout voir"
        },
        "text": {
-        "en": "Settings → Export my data shows what is stored.",
-        "nl": "Instellingen → Mijn gegevens exporteren laat zien wat er is opgeslagen.",
-        "de": "Einstellungen → Meine Daten exportieren zeigt, was gespeichert ist.",
-        "fr": "Réglages → Exporter mes données montre ce qui est stocké."
+        "en": "Settings → Export my data makes one file with everything ScreenLimit keeps. You choose where it goes.",
+        "nl": "Instellingen → Mijn gegevens exporteren maakt één bestand met alles wat ScreenLimit bewaart. Jij kiest waar het heen gaat.",
+        "de": "Einstellungen → Meine Daten exportieren macht eine Datei mit allem, was ScreenLimit speichert. Du wählst, wohin sie geht.",
+        "fr": "Réglages → Exporter mes données crée un seul fichier avec tout ce que ScreenLimit garde. Tu choisis où il va."
        }
       },
       {
@@ -2748,10 +2748,10 @@
         "fr": "Tu viens de l’ouvrir quand même ?"
        },
        "text": {
-        "en": "After “Open anyway” the app opens without a pause for the minutes you chose.",
-        "nl": "Na “Toch openen” opent de app zonder pauze voor de minuten die je koos.",
-        "de": "Nach „Trotzdem öffnen“ geht die App für die gewählten Minuten ohne Pause auf.",
-        "fr": "Après « Ouvrir quand même », l’app s’ouvre sans pause pendant les minutes choisies."
+        "en": "After “Open anyway” there is no new pause while you stay in the app, or when you’re back within a minute. During a block it is 10 minutes.",
+        "nl": "Na ‘Toch openen’ komt er geen nieuwe pauze zolang je in de app blijft, of als je binnen een minuut terug bent. Tijdens een blok is dat 10 minuten.",
+        "de": "Nach „Trotzdem öffnen“ kommt keine neue Pause, solange du in der App bleibst oder innerhalb einer Minute zurück bist. Während eines Blocks sind es 10 Minuten.",
+        "fr": "Après « Ouvrir quand même », pas de nouvelle pause tant que tu restes dans l’app, ou si tu reviens en moins d’une minute. Pendant un blocage, c’est 10 minutes."
        }
       }
      ],
@@ -2872,10 +2872,10 @@
         "fr": "ScreenLimit continue de marcher, un peu plus lentement"
        },
        "text": {
-        "en": "With usage access on, blocks still come, just a moment later.",
-        "nl": "Met toegang tot gebruik komen blokkades nog steeds, alleen iets later.",
-        "de": "Mit eingeschaltetem Nutzungszugriff kommen Sperren trotzdem, nur einen Moment später.",
-        "fr": "Avec l’accès à l’utilisation activé, les blocages arrivent quand même, juste un instant plus tard."
+        "en": "With usage access and “Show on top of other apps” on, blocks still come, just a moment later. If Android stops that too, you get a notification.",
+        "nl": "Staan ‘Toegang tot gebruiksgegevens’ en ‘Bovenop andere apps’ aan, dan komen blokken nog steeds, alleen iets later. Zet Android dat ook uit, dan krijg je een melding.",
+        "de": "Sind Nutzungszugriff und „Über anderen Apps anzeigen“ an, kommen Blocks weiterhin, nur einen Moment später. Stoppt Android auch das, bekommst du eine Mitteilung.",
+        "fr": "Avec « Accès à l’utilisation » et « Afficher par-dessus les autres apps », les blocages arrivent toujours, juste un peu plus tard. Si Android arrête ça aussi, tu reçois une notification."
        }
       },
       {
@@ -2886,10 +2886,10 @@
         "fr": "Le réactiver"
        },
        "text": {
-        "en": "Settings → Permissions → “Notice which app you open” → Switch on. Tick ScreenLimit in Android’s list.",
-        "nl": "Instellingen → Toestemmingen → “Zien welke app je opent” → Aanzetten. Vink ScreenLimit aan in de lijst van Android.",
-        "de": "Einstellungen → Berechtigungen → „Merken, welche App du öffnest“ → Einschalten. Hak ScreenLimit in der Android-Liste an.",
-        "fr": "Réglages → Autorisations → « Remarquer quelle app tu ouvres » → Activer. Coche ScreenLimit dans la liste d’Android."
+        "en": "Tap the label at the top of Today, then “Turn back on”. Switch ScreenLimit on in Android’s list, and it brings you back by itself.",
+        "nl": "Tik op het label bovenaan Vandaag en dan op ‘Weer aanzetten’. Zet ScreenLimit aan in de lijst van Android; daarna kom je vanzelf terug.",
+        "de": "Tipp oben auf „Heute“ auf das Label und dann auf „Wieder einschalten“. Schalt ScreenLimit in der Android-Liste ein; danach kommst du von allein zurück.",
+        "fr": "Touche l’étiquette en haut de Aujourd’hui, puis « Réactiver ». Active ScreenLimit dans la liste d’Android ; tu reviens ensuite tout seul."
        }
       },
       {

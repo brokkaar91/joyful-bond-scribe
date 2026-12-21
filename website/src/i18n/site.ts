@@ -164,7 +164,7 @@ const en = {
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Premium.'],
     ] as Pair[],
     shotPause: 'The Scroll limit by day: how far your thumb scrolled, with a sourced fact.',
-    shotToday: 'Today in ScreenLimit: time back this week, and how often you let go.',
+    shotToday: 'Today in ScreenLimit: time back this week, and how often you did not open an app.',
   },
   ladder: {
     eyebrow: 'Block your way',
@@ -497,7 +497,7 @@ const nl: SiteText = {
       ['Een scherm dat dimt', 'Ga je toch door, dan wordt het scherm langzaam donkerder en warmer. Premium.'],
     ] as Pair[],
     shotPause: 'De Scroll limit overdag: hoe ver je duim scrolde, met een feitje mét bron.',
-    shotToday: 'Vandaag in ScreenLimit: je teruggewonnen tijd deze week, en hoe vaak je losliet.',
+    shotToday: 'Vandaag in ScreenLimit: je teruggewonnen tijd deze week, en hoe vaak je een app toch niet opende.',
   },
   ladder: {
     eyebrow: 'Blokkeer op jouw manier',

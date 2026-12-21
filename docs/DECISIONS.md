@@ -5,6 +5,33 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-21 — Audit: one visit, honest numbers, no silent gaps
+
+Geoff: "Ik wil dat je de hele app afgaat op fouten. Doe allerlei dode-hoek-testen. En fix dit."
+A make-believe phone (`src/lib/__tests__/phone.test.ts`) now plays whole evenings against the real
+detection code. What changed, and the choices behind it:
+
+- **One visit.** Opening an app is decided once. Back in it within a minute is the same visit (no new
+  pause, the Scroll limit keeps counting); later it is a new opening. Moving around in the app, our
+  own screens and system dialogs never start a new one. (`SAME_VISIT_MS`)
+- **Blocks begin while you are in the app.** At 23:00 sharp, not only at the next opening.
+- **"Open anyway" inside Focus, an App block or Site block lasts 10 minutes,** then the block is back;
+  the button says so ("Open anyway · 10 min"). A plain pause has no timer.
+- **Half hours** in App block (22:30), and every time follows the phone's own clock (AM/PM or 24 h).
+- **"No limit" for one app** (✕ in App limit). Its minutes no longer use up the limits of the others.
+- **A strict rule cannot be loosened by saving twice.** A change is compared with the stored rule.
+- **Days are kept on the phone.** Android forgets its usage log after about a week, so "time back
+  since the start", the month and the value screen stopped growing. Finished days now go in the
+  `day_usage` table (migration 6), included in "Export my data" and "Delete everything".
+- **Time back counts full days with ScreenLimit only,** days without data are not days of 0 minutes,
+  and half a day is never compared with a whole one.
+- **Detection switched off is said out loud:** a notification from Android itself, a card on Today, and
+  after "Open settings" ScreenLimit comes back by itself. Android 9 reads its permissions again.
+- **Never paused:** banks, payment, DigiD/itsme and authenticator apps, next to calls, texts and maps.
+- **Words.** "Let go" is "not opened"; Focus's button is "Start Focus". Evening mode and Haptics moved
+  from Settings into Your pause.
+- **Both choices always in view** on the pause and the Scroll limit pause, also on a small phone.
+
 ## 2026-12-21 — Feed block and Detox Together removed for good
 
 Geoff: "Haal ze er allebei helemaal uit de code." Both were already off in v1, but traces still

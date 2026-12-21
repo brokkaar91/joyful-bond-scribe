@@ -28,7 +28,8 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
-- [ ] Nieuwe build, dan op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
+- [ ] Build met versiecode 7 op je telefoon zetten en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet
+- [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
 - [ ] Gratis account: op 60 tikken opent het betaalscherm
 - [ ] Instellingen → Widgets op je beginscherm: schermtijd-widget plaatsen, kijken of het getal klopt met Android's Digitaal welzijn, en wisselen tussen “Eén getal” en “Je week”

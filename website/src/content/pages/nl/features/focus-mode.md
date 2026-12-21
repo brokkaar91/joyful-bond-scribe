@@ -24,9 +24,9 @@ related:
 
 Voor studeren, werk of gewoon een rustig uur.
 
-1. **Open Vandaag** en zoek de kaart "Schild omhoog. Afleiding eruit."
+1. **Open Vandaag** en zoek de kaart Focus, met het schild.
 2. **Schuif hoe lang.** Gratis tot 30 minuten, met Premium tot 4 uur.
-3. **Tik op "Schild omhoog".** Je apps blijven dicht tot de tijd om is. Bellen en chatten blijven werken.
+3. **Tik op "Start Focus".** Je apps blijven dicht tot de tijd om is. Bellen en chatten blijven werken.
 
 Eerder klaar? Tik op "Eerder stoppen". Wil je zeker weten dat dat niet kan? Maak er een [strikte](/nl/features/strict-mode) sessie van.
 
@@ -34,13 +34,13 @@ Eerder klaar? Tik op "Eerder stoppen". Wil je zeker weten dat dat niet kan? Maak
 
 Een blok gaat vanzelf aan, bijvoorbeeld elke nacht van 23:00 tot 07:00.
 
-1. **Open het tabblad Blokken.**
+1. **Open het tabblad Blocks.**
 2. **Begin met een sjabloon** (Bedtijd, Diep werk, Studeren, Rustige ochtend, Etenstijd, Offline zondag, Terug naar school) of tik op "Nieuw blok".
-3. **Draai aan de uurwielen en kies de dagen.** Een blok door de nacht kan ook.
+3. **Draai aan de tijden en kies de dagen.** Per half uur, en een blok door de nacht kan ook.
 4. **Kies de apps.** De apps die je het meest meetrekken staan bovenaan; sjablonen kiezen ze al voor je.
-5. **Tik op "Blok opslaan".** Op die uren krijgen je apps een blokscherm.
+5. **Tik op "Blok opslaan".** Op die uren krijgen je apps een blokscherm, ook als je er net in zit.
 
-"Vandaag in één oogopslag" bij Blokken laat zien wat er vandaag geblokkeerd is.
+"Vandaag in één oogopslag" bij Blocks laat zien wat er vandaag geblokkeerd is.
 
 ## Waarom afstand helpt bij focus
 
