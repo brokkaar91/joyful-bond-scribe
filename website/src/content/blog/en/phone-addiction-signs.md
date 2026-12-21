@@ -148,6 +148,6 @@ You don't need a diagnosis to change your phone habits, and most of the steps ab
 - you mostly reach for your phone to escape anxiety, low mood, loneliness or stress;
 - it's about gaming or gambling on your phone, which can need specific help.
 
-In those cases the phone is often not the real problem but the place you go to get away from one, and blocking an app only moves it. Cognitive behavioral therapy is one approach professionals use. If you are a parent worried about a teenager, start with a calm conversation about what has changed, not with a ban, and involve your GP if it doesn't improve.
+In those cases the phone is often not the real problem but the place you go to get away from one, and blocking an app only moves it. Cognitive behavioral therapy is one approach professionals use. If you are a parent worried about a teenager, start with a calm conversation about what has changed, not with a ban, and involve your GP if it doesn't improve. The official [screen time guidelines by age](/blog/screen-time-guidelines-children) can help you agree on limits together.
 
 And if you answered yes to a few of the nine questions, go easy on yourself. These apps are designed to be hard to put down: a feed with no end, something new every time you look. Noticing it is not a failure. It's the first part of taking your time back.

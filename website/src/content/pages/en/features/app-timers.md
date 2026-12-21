@@ -19,6 +19,7 @@ related:
   - /screen-time-calculator
   - /app-blocker-android
   - /blog/check-screen-time-android
+  - /blog/screen-time-guidelines-children
 ---
 
 ## How to set an App limit

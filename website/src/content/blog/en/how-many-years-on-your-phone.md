@@ -126,7 +126,7 @@ Then put that number in the calculator. For many people, this step adds years.
 
 The number can feel like a verdict. It is not. Your phone is also your map, your bank, your music, your way to call your grandmother and the book you read on the train. Counting those hours as wasted would be wrong.
 
-Research backs up some calm here. An [Oxford study of more than 300,000 teenagers and parents](https://www.ox.ac.uk/node/1434409) in the UK and the US found that screen use was linked to at most 0.4% of the differences in teenagers' wellbeing, a link the researchers compared to that of regularly eating potatoes. Sleep and eating breakfast mattered much more. That study looked at adolescents and at total screen time, not at what people did on their screens, and it does not mean feeds are harmless. It does mean the raw number of hours tells you little on its own.
+Research backs up some calm here. An [Oxford study of more than 300,000 teenagers and parents](https://www.ox.ac.uk/node/1434409) in the UK and the US found that screen use was linked to at most 0.4% of the differences in teenagers' wellbeing, a link the researchers compared to that of regularly eating potatoes. Sleep and eating breakfast mattered much more. That study looked at adolescents and at total screen time, not at what people did on their screens, and it does not mean feeds are harmless. It does mean the raw number of hours tells you little on its own. That is also why the newest [screen time guidelines for children](/blog/screen-time-guidelines-children) put more weight on what kids watch than on the minutes.
 
 A more useful split is between chosen hours and autopilot hours:
 

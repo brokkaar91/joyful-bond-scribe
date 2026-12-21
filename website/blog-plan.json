@@ -117,11 +117,12 @@
         "nl": "schermtijd per leeftijd"
       },
       "angle": "Official guidance summarised with sources",
-      "status": "todo",
+      "status": "published",
       "also": [
         "schermtijd kinderen",
         "gezonde schermtijd"
-      ]
+      ],
+      "published": "2026-12-21"
     },
     {
       "slug": "social-media-addiction",

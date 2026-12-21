@@ -140,6 +140,6 @@ Je hebt geen diagnose nodig om je telefoongewoontes te veranderen, en de meeste 
 - je je telefoon vooral pakt om onrust, somberheid, eenzaamheid of stress niet te voelen;
 - het om gamen of gokken op je telefoon gaat, want daarvoor bestaat gerichte hulp.
 
-Dan is de telefoon vaak niet het echte probleem, maar de plek waar je naartoe vlucht, en verschuift een app blokkeren alleen het probleem. Ben je ouder en maak je je zorgen om je kind? Begin met een rustig gesprek over wat er veranderd is, niet met een verbod, en schakel de huisarts in als het niet beter wordt.
+Dan is de telefoon vaak niet het echte probleem, maar de plek waar je naartoe vlucht, en verschuift een app blokkeren alleen het probleem. Ben je ouder en maak je je zorgen om je kind? Begin met een rustig gesprek over wat er veranderd is, niet met een verbod, en schakel de huisarts in als het niet beter wordt. Het officiële advies voor [schermtijd per leeftijd](/nl/blog/screen-time-guidelines-children) helpt om samen afspraken te maken.
 
 En zei je bij een paar van de negen vragen ja, wees dan mild voor jezelf. Deze apps zijn zo ontworpen dat je ze moeilijk wegklikt: geen einde aan de feed, steeds iets nieuws. Dat je het doorhebt, is geen falen. Het is de eerste stap om je tijd terug te pakken.
