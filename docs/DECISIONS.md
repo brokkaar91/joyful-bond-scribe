@@ -41,6 +41,10 @@ detection code. What changed, and the choices behind it:
 
 **Proposal, not decided yet:** one tab "Rules" with three steps, Pause → Limit → Block, Strict as a
 switch instead of a feature, and a shorter Today. Clickable: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW
+Geoff then asked for one with the simplicity of Apple, "het werkt gewoon goed" (option D): one screen
+with the time left today, one slider per app or website (closed … free), Focus now or at set times,
+and pause, Scroll limit and nudges without any setup. Clickable: https://claude.ai/artifact/K7zA4gCnp3t726hESedzyS
+Advice: D in front, A behind the gear as "Set everything yourself".
 
 ## 2026-12-21 — Feed block and Detox Together removed for good
 

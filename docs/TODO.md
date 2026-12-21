@@ -68,7 +68,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
-- [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW (advies: A, vóór de lancering)
+- [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW en D, “het werkt gewoon”: https://claude.ai/artifact/K7zA4gCnp3t726hESedzyS (advies: D voorop, met A erachter onder “Alles zelf regelen”; vóór de lancering)
 - [ ] Lanceerdatum: de planning noemt 5 januari. Met een persoonlijk Google-account kan dat niet: 14 dagen testen met 12 testers, dan keurt Google de aanvraag (meestal binnen 7 dagen). Vandaag starten betekent op zijn vroegst rond 12 januari live
 - [ ] Play Console: landen kiezen (advies: EU, CH, VK, IE, VS, CA, AU) en ronde dollarprijzen zetten (`docs/PREMIUM-SETUP.md`)
 - [ ] Versie 1 kleiner maken? Claude maakt een voorstel welke functies aan blijven en welke voorlopig uit gaan (uitzetten kan met één schakelaar, de code blijft)
