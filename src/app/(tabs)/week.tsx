@@ -19,7 +19,7 @@ import {
 } from '@/components';
 import { categoryFor } from '@/data/apps';
 import { getDb } from '@/db';
-import { lastDays } from '@/lib/day';
+import { insightsDays, lastCompleteDays } from '@/lib/day';
 import { formatDelta, formatDuration } from '@/lib/format';
 import { daysUnder, resistRate, thinkFirstRate, tipFor } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
@@ -60,7 +60,7 @@ export default function Week() {
   // the numbers from this morning are not the ones of tonight.
   useOnShow(
     useCallback(() => {
-      const first = lastDays(7)[0];
+      const first = lastCompleteDays(7)[0];
       if (!first) return;
       void useUsage.getState().refresh();
       void systemUsage.completeDays(14).then(setFourteen).catch(() => undefined);
@@ -98,9 +98,31 @@ export default function Week() {
   const under = daysUnder(days.filter((d) => d.ours).map((d) => d.minutes), before);
   const years = back.totalMinutes > 0 ? yearsWonBack(back.perDayMinutes / 60, settings.age) : 0;
 
-  const resist = resistRate(rows);
-  const think = thinkFirstRate(rows, (p) => categoryFor(p) === 'ai');
-  const heat = buildHeatmap(rows);
+  // Everything here is about the chosen apps: without any, one clear next step.
+  if (usage.apps.length > 0 && chosen.size === 0) {
+    return (
+      <ScreenBackground>
+        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+          <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
+          <GlassCard style={styles.card}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No apps chosen yet')}</Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+              {tr('Choose the apps that pull you in, and your week shows up here.')}
+            </Text>
+            <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
+          </GlassCard>
+        </ScrollView>
+      </ScreenBackground>
+    );
+  }
+
+  // One week for the whole screen: the days in its title.
+  const shown = insightsDays(ours.size > 0);
+  const lastShown = shown[shown.length - 1]!;
+  const inWeek = rows.filter((r) => r.ts < lastShown.end.getTime());
+  const resist = resistRate(inWeek);
+  const think = thinkFirstRate(inWeek, (p) => categoryFor(p) === 'ai');
+  const heat = buildHeatmap(inWeek, 7, lastShown.start);
   const busiest = busiestBand(heat.cells);
   const tip = tipFor(busiest?.band ?? null);
   const initials = dayInitials(heat.days);
@@ -134,7 +156,7 @@ export default function Week() {
             {formatDuration(hasBefore ? back.totalMinutes : days.reduce((sum, d) => sum + d.minutes, 0))}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-            {hasBefore && back.days === 0
+            {(hasBefore ? back.days : now.days) === 0
               ? tr('Time back shows up here after your first full day.')
               : hasBefore
               ? trCount(back.days, 'Against your {before} a day before ScreenLimit, over the last full day.', 'Against your {before} a day before ScreenLimit, over the last {n} full days.', { before: formatDuration(before) })
@@ -271,7 +293,7 @@ export default function Week() {
           ) : null}
         </GlassCard>
 
-        <DoomscrollCard />
+        <DoomscrollCard from={shown[0]!.key} to={lastShown.key} />
 
         {tip ? (
           <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
@@ -309,7 +331,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, gap: space.base },
   hero: { gap: space.sm, borderRadius: 28 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, borderWidth: 1 },
+  pill: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, borderWidth: 1 },
   card: { gap: space.md, borderRadius: 24 },
   chart: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   barCol: { flex: 1, height: '100%', justifyContent: 'flex-end' },

@@ -85,6 +85,28 @@ export function lastCompleteDays(n: number, now = new Date()): { key: string; st
 }
 
 /**
+ * The seven days the Insights screen is about: the full days in its title, up
+ * to and including yesterday, the same ones as in the week report. On the first
+ * day with ScreenLimit there is no full day yet; then the seven days end today,
+ * so a first pause shows up at once.
+ */
+export function insightsDays(hasFullDay: boolean, now = new Date()): { key: string; start: Date; end: Date }[] {
+  return hasFullDay ? lastCompleteDays(7, now) : lastDays(7, now);
+}
+
+/** Every day key from `from` up to and including `to`. */
+export function keysBetween(from: string, to: string): string[] {
+  const [y, m, d] = from.split('-').map(Number);
+  const keys: string[] = [];
+  for (let i = 0; i < 400; i++) {
+    const key = dayKey(new Date(y!, m! - 1, d! + i));
+    if (key > to) break;
+    keys.push(key);
+  }
+  return keys;
+}
+
+/**
  * Split a usage event that crosses midnight into per-day slices, so a session
  * from 23:40 to 00:20 counts 20 minutes against each day.
  */

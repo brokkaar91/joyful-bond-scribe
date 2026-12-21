@@ -9,6 +9,8 @@ import {
   startOfDay,
   startOfWeek,
   calendarDaysBetween,
+  insightsDays,
+  keysBetween,
 } from '../day';
 
 describe('day boundaries', () => {
@@ -69,6 +71,25 @@ describe('day boundaries', () => {
     expect(days).toHaveLength(7);
     expect(days[0]!.key).toBe('2026-09-15');
     expect(days[6]!.key).toBe('2026-09-21');
+  });
+
+  it('insightsDays is the week in the title: seven full days, not today', () => {
+    // A Monday morning: a calendar week would be empty here.
+    const monday = new Date(2026, 11, 21, 9);
+    const days = insightsDays(true, monday);
+    expect(days.map((d) => d.key)).toEqual([
+      '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20',
+    ]);
+  });
+
+  it('insightsDays includes today while there is no full day yet', () => {
+    expect(insightsDays(false, new Date(2026, 11, 21, 9)).at(-1)!.key).toBe('2026-12-21');
+  });
+
+  it('keysBetween lists every day, also over a month and a clock change', () => {
+    expect(keysBetween('2026-10-24', '2026-10-26')).toEqual(['2026-10-24', '2026-10-25', '2026-10-26']);
+    expect(keysBetween('2026-11-29', '2026-12-02')).toEqual(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02']);
+    expect(keysBetween('2026-12-02', '2026-12-01')).toEqual([]);
   });
 });
 

@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 
 import { appName } from '@/lib/appName';
-import { formatHour } from '@/lib/format';
+import { formatHour, numberSize } from '@/lib/format';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { dayInitials, formatWeekRange } from '@/lib/week';
 import { keyStart, type WeekStory } from '@/lib/weekStory';
@@ -208,7 +208,9 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
         <View style={styles.spread}>
           <View style={{ gap: 1, flexShrink: 1 }}>
             <Text style={[styles.tileLabel, { color: c.accent }]}>{f.won ? tr('Won back') : tr('A day in your apps')}</Text>
-            <Text style={[t.numeric, styles.hero, { color: c.accent }]}>{formatDuration(f.won ? story.wonBack : story.avg)}</Text>
+            <Text numberOfLines={1} style={[t.numeric, styles.hero, { fontSize: numberSize(formatDuration(f.won ? story.wonBack : story.avg), 36), color: c.accent }]}>
+              {formatDuration(f.won ? story.wonBack : story.avg)}
+            </Text>
             {f.won && story.wonBackChange !== null && story.wonBackChange !== 0 ? (
               <Text style={[styles.note, { color: story.wonBackChange > 0 ? c.accent : c.amber }]}>
                 {tr('{change} vs last week', { change: signed(story.wonBackChange) })}
@@ -319,7 +321,9 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
       <View style={[styles.cardTile, { backgroundColor: 'rgba(52,211,153,0.12)', borderColor: 'rgba(52,211,153,0.4)' }]}>
         <Text style={[styles.tileLabel, { color: '#A7F3D0' }]}>{f.won ? tr('I won back') : tr('A day in my apps')}</Text>
         <View style={styles.spread}>
-          <Text style={[t.numeric, { fontSize: 40, lineHeight: 44, color: '#34D399' }]}>{formatDuration(f.won ? story.wonBack : story.avg)}</Text>
+          <Text numberOfLines={1} style={[t.numeric, { fontSize: numberSize(formatDuration(f.won ? story.wonBack : story.avg), 40), lineHeight: 44, color: '#34D399' }]}>
+            {formatDuration(f.won ? story.wonBack : story.avg)}
+          </Text>
           {f.won && story.wonBackChange !== null && story.wonBackChange > 0 ? (
             <Text style={[styles.note, { color: '#A7F3D0' }]}>{tr('{change} vs last week', { change: signed(story.wonBackChange) })}</Text>
           ) : null}
