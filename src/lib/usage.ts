@@ -1,3 +1,5 @@
+import { SAME_VISIT_MS } from '@/config/constants';
+
 import { dayKey, splitByDay } from './day';
 
 /**
@@ -124,7 +126,7 @@ export function foregroundIntervals(
  * same visit: an activity handing over to another, our own pause in front of
  * it (our package is ignored, so it leaves a gap), or the screen off briefly.
  */
-export const SAME_VISIT_GAP_MS = 60_000;
+export const SAME_VISIT_GAP_MS = SAME_VISIT_MS;
 
 /**
  * When each app was opened: the start of every visit, where a visit is one or

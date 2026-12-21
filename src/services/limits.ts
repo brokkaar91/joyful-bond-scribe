@@ -1,25 +1,39 @@
-import { getBudget, listApps } from '@/db/repositories';
+import { getBudget, getStrictBudget, listApps } from '@/db/repositories';
 import { limitEndsAt } from '@/lib/limits';
+import { firstStop, nextBlockAt, type Stop } from '@/lib/nextStop';
 import { sumPackages } from '@/lib/usage';
+import { runningBlocks, strictRules } from '@/services/blocks';
 import * as systemUsage from '@/services/usage';
+import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 
 /**
- * When this app's limit runs out in the session that starts now: its own App
- * limit, else the Daily limit for all chosen apps. Null when there is none, or
- * when it was already used up on opening (Geoff, 2026-12-18: a limit goes before
- * a pause, also in the middle of an app).
+ * What comes first for an app that is open now: a block that begins (or whose
+ * ten minutes are up), or its App limit or the Daily limit running out. Null
+ * when nothing is coming. A limit already used up on opening is not a stop:
+ * that opening had the longer pause (Geoff, 2026-12-18).
  */
-export async function limitEndsAtFor(packageName: string, now = Date.now()): Promise<number | null> {
+export async function nextStopFor(packageName: string, now = Date.now()): Promise<Stop | null> {
   try {
     const settings = useSettings.getState();
+    const [today, apps, budgetMin, strictBudgetMin, { schedules }, rules] = await Promise.all([
+      systemUsage.today(),
+      listApps(),
+      getBudget(),
+      getStrictBudget(),
+      runningBlocks(),
+      strictRules(),
+    ]);
+    const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+    const usedMin = sumPackages(today, chosen);
+    const windowUntil = usePause.getState().blockWindowUntil(packageName, now);
+    const blockAt = nextBlockAt({ packageName, now: new Date(now), schedules, rules, windowUntil, usedMin, strictBudgetMin });
+    // Inside a block's ten minutes the block itself is the next stop; a limit
+    // in between would only be a second interruption right before it.
+    if (windowUntil !== null || !chosen.has(packageName) || !settings.isModuleOn('budget')) return firstStop(blockAt, null);
     const timer = settings.appTimers[packageName] ?? 0;
-    const today = await systemUsage.today();
-    if (timer > 0) return limitEndsAt(now, today.perPackage[packageName] ?? 0, timer);
-    if (!settings.isModuleOn('budget')) return null;
-    const [budgetMin, apps] = await Promise.all([getBudget(), listApps()]);
-    const used = sumPackages(today, new Set(apps.filter((a) => a.selected).map((a) => a.package)));
-    return limitEndsAt(now, used, budgetMin);
+    const limitAt = timer > 0 ? limitEndsAt(now, today.perPackage[packageName] ?? 0, timer) : limitEndsAt(now, usedMin, budgetMin);
+    return firstStop(blockAt, limitAt);
   } catch {
     return null;
   }

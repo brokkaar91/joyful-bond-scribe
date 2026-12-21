@@ -102,13 +102,13 @@ describe('schedules', () => {
     });
     const out = activePackages(session, [studyMornings, sleep], NOW);
     expect([...out.packages].sort()).toEqual(['com.instagram.android', 'com.youtube']);
-    // Nothing unbreakable is running at 10:00 on a Monday.
-    expect(out.unbreakable).toBe(false);
+    // Nothing strict is running at 10:00 on a Monday.
+    expect(out.strict.size).toBe(0);
   });
 
-  it('is unbreakable as soon as one active source is', () => {
+  it('knows which apps are in a strict block', () => {
     const out = activePackages(null, [sleep], new Date(2026, 8, 21, 23, 30));
-    expect(out.unbreakable).toBe(true);
+    expect([...out.strict]).toEqual([...sleep.packages]);
   });
 
   it('covers nothing when nothing is running', () => {
@@ -209,11 +209,12 @@ describe('activePackages with overlapping sessions', () => {
   it('counts every running session, so a strict block inside a longer Focus is enforced', () => {
     const r = activePackages([focus, strict], [], now);
     expect([...r.packages].sort()).toEqual(['insta', 'tiktok']);
-    expect(r.unbreakable).toBe(true);
+    // Only for the app in the strict block: the Focus stays one you can open.
+    expect([...r.strict]).toEqual(['tiktok']);
   });
 
   it('still accepts a single session', () => {
-    expect(activePackages(focus, [], now).unbreakable).toBe(false);
+    expect(activePackages(focus, [], now).strict.size).toBe(0);
   });
 });
 

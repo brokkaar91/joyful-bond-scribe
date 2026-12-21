@@ -14,13 +14,12 @@ import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
-import { startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
 import { fillEmptyChallenge } from '@/services/challenge';
 import { trackInvite } from '@/services/invites';
 import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
-import { doomscrollOnSwitch } from '@/services/doomscroll';
-import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
+import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
@@ -122,9 +121,8 @@ export default function RootLayout() {
     const appState = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return;
       // Our own app is never reported as an app switch; being here ends any
-      // time in another app, and with it its nudge.
-      void nudgeOnSwitch(null);
-      void doomscrollOnSwitch(null);
+      // visit to another app, and with it its nudge and scroll stretch.
+      void ownAppOpened();
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);

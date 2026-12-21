@@ -1,7 +1,7 @@
 import { tr } from '@/i18n';
 
-import { inTimeWindow } from './day';
-import { weekdayShort } from './format';
+import { atHour, inTimeWindow } from './day';
+import { formatClock, weekdayShort } from './format';
 
 /** SPEC.md §6 F3. Calls and messages always keep working. */
 export type DeepPauseSession = {
@@ -19,6 +19,7 @@ export type DeepPauseSchedule = {
   label: string;
   /** 0 = Sunday, as Date#getDay(). */
   days: number[];
+  /** Hours from midnight, in halves: 22.5 is 22:30. */
   fromHour: number;
   toHour: number;
   packages: string[];
@@ -68,30 +69,29 @@ export function isScheduleLocked(schedule: DeepPauseSchedule, now: Date): boolea
   return schedule.unbreakable && isScheduleActive(schedule, now);
 }
 
-/** Which apps are covered right now, from the running session and schedules. */
+/**
+ * Which apps are covered right now, from the running sessions and schedules,
+ * and which of those by a strict one. Kept apart per app: a strict block for
+ * TikTok must not make a Focus that also covers Instagram strict for Instagram.
+ */
 export function activePackages(
   sessions: DeepPauseSession | DeepPauseSession[] | null,
   schedules: DeepPauseSchedule[],
   now: Date,
-): { packages: Set<string>; unbreakable: boolean } {
+): { packages: Set<string>; strict: Set<string> } {
   const packages = new Set<string>();
-  let unbreakable = false;
-
+  const strict = new Set<string>();
   // Sessions can overlap (a strict block started during a Focus); every one
   // that is running counts, not just the one that ends last.
   const list = Array.isArray(sessions) ? sessions : sessions ? [sessions] : [];
-  for (const session of list) {
-    if (!isSessionActive(session, now)) continue;
-    session.packages.forEach((p) => packages.add(p));
-    unbreakable = unbreakable || session.unbreakable;
-  }
-  for (const s of schedules) {
-    if (isScheduleActive(s, now)) {
-      s.packages.forEach((p) => packages.add(p));
-      unbreakable = unbreakable || s.unbreakable;
+  const running = [...list.filter((s) => isSessionActive(s, now)), ...schedules.filter((s) => isScheduleActive(s, now))];
+  for (const block of running) {
+    for (const p of block.packages) {
+      packages.add(p);
+      if (block.unbreakable) strict.add(p);
     }
   }
-  return { packages, unbreakable };
+  return { packages, strict };
 }
 
 export function remainingMs(session: DeepPauseSession, now: Date): number {
@@ -113,43 +113,31 @@ export function nextWindow(schedule: DeepPauseSchedule, now: Date): ScheduleWind
   for (let offset = -1; offset <= 7; offset++) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
     if (!schedule.days.includes(day.getDay())) continue;
-    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), schedule.fromHour, 0, 0, 0);
-    const end = new Date(
-      day.getFullYear(),
-      day.getMonth(),
-      day.getDate() + (wraps ? 1 : 0),
-      schedule.toHour,
-      0,
-      0,
-      0,
-    );
+    const start = atHour(day, schedule.fromHour);
+    const end = atHour(day, schedule.toHour, wraps ? 1 : 0);
     if (end.getTime() <= now.getTime()) continue;
     return { start, end, active: start.getTime() <= now.getTime() };
   }
   return null;
 }
 
-function clock(d: Date): string {
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-}
-
 /** "On now · until 07:00", "Starts in 1 h 10 min", "Tomorrow 09:00 – 17:00". */
 export function describeWindow(win: ScheduleWindow | null, now: Date): string {
   if (!win) return tr('Off');
-  if (win.active) return tr('On now · until {time}', { time: clock(win.end) });
+  if (win.active) return tr('On now · until {time}', { time: formatClock(win.end) });
   const minutes = Math.round((win.start.getTime() - now.getTime()) / 60_000);
   if (minutes < 180) {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
     const inText =
       h === 0 ? tr('{m} min', { m }) : m === 0 ? tr('{n} h', { n: h }) : tr('{h} h {m} min', { h, m });
-    return tr('Starts in {wait} · {time}', { wait: inText, time: clock(win.start) });
+    return tr('Starts in {wait} · {time}', { wait: inText, time: formatClock(win.start) });
   }
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startDay = new Date(win.start.getFullYear(), win.start.getMonth(), win.start.getDate());
   const days = Math.round((startDay.getTime() - today.getTime()) / 86_400_000);
   const when = days === 0 ? tr('Today') : days === 1 ? tr('Tomorrow') : weekdayShort(win.start.getDay());
-  return `${when} ${clock(win.start)} – ${clock(win.end)}`;
+  return `${when} ${formatClock(win.start)} – ${formatClock(win.end)}`;
 }
 
 /**
@@ -283,7 +271,7 @@ export function scheduleProblem(s: Pick<DeepPauseSchedule, 'label' | 'days' | 'f
   return null;
 }
 
-/** Length of a window in hours, counting a night window across midnight. */
+/** Length of a window in hours (8.5 is eight and a half), counting a night window across midnight. */
 export function windowHours(fromHour: number, toHour: number): number {
   return (toHour - fromHour + 24) % 24 || 24;
 }

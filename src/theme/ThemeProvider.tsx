@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo, useColorScheme, type TextStyle } from 'react-native';
 
-import { NIGHT_MODE_START_HOUR } from '@/config/constants';
 import { aurora, night, type Palette } from './colors';
+import { isNightHour } from './night';
 import { typography } from './typography';
 
 type Theme = {
@@ -16,11 +16,6 @@ type Theme = {
 };
 
 const ThemeContext = createContext<Theme | null>(null);
-
-export function isNightHour(date: Date, startHour = NIGHT_MODE_START_HOUR): boolean {
-  const h = date.getHours();
-  return h >= startHour || h < 6;
-}
 
 export function ThemeProvider({
   children,

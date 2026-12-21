@@ -18,12 +18,11 @@ import type { NeedKey } from '@/data/goals';
 import { pickFact, themeForContext } from '@/lib/facts';
 import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
+import { SAME_VISIT_MS } from '@/config/constants';
 import { graceUntil } from '@/lib/pauseDecision';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { useSettings } from './settings';
-import { doomscrollStart } from '@/services/doomscroll';
-import { startNudgeSession } from '@/services/nudges';
 
 /** The pause currently on screen. One at a time, by construction. */
 export type ActivePause = {
@@ -46,7 +45,10 @@ export type ActivePause = {
 
 export type PauseState = {
   active: ActivePause | null;
-  /** Per package: when the grace window ends. Kept in memory, not on disk. */
+  /**
+   * When each window ends, per key (`graceKey`): the visit you are in, ten
+   * minutes inside a running block, a blocked site you opened anyway.
+   */
   grace: Record<string, number>;
   /** Per package: when an early open of a strict block (after its wait) runs out. */
   unlocked: Record<string, number>;
@@ -68,10 +70,14 @@ export type PauseState = {
     extra?: { need?: NeedKey; alternative?: string; intentionMin?: number },
   ) => Promise<void>;
 
-  graceUntilFor: (packageName: string) => Date | null;
+  graceUntilFor: (key: string) => Date | null;
   grantUnlock: (packageName: string, until: Date) => Promise<void>;
-  /** A grace window without a pause of its own: the Doomscroll limit's "5 more minutes". */
+  /** A window without a pause of its own: the Scroll limit's "5 more minutes". */
   grantGrace: (packageName: string, until: Date) => Promise<void>;
+  /** The user left this app: back within a minute is still the same visit, later is a new opening. */
+  leftApp: (packageName: string, at: number) => Promise<void>;
+  /** Until when this app may stay open inside a running block: ten minutes after "Open anyway", or an early open. */
+  blockWindowUntil: (packageName: string, now?: number) => number | null;
   /**
    * Ends the grace windows of these apps: a Focus started now covers them at
    * once, even if "Open anyway" let them in a few minutes ago.
@@ -79,6 +85,8 @@ export type PauseState = {
   endGrace: (packageNames: string[]) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
   clear: () => void;
+  /** "Delete everything": the windows in memory go with the ones on disk. */
+  forget: () => void;
 };
 
 /** Grace and unlock windows, per key: when they end (epoch ms). */
@@ -104,22 +112,44 @@ function merged(a: Record<string, number>, b: Record<string, number>): Record<st
 }
 
 /**
- * Save on top of what is already saved: after Android restarts the app,
- * memory starts empty, and a save from memory alone would erase windows
- * given before — today's used unlock included.
+ * After Android restarts the app, memory starts empty. What is on disk is read
+ * in once, before the first change, so a save can never erase a window given
+ * before (today's used unlock included); from then on memory is what counts.
  */
-async function savePauseWindows(windows: PauseWindows): Promise<void> {
-  const now = Date.now();
-  const saved = await loadPauseWindows();
-  await setSetting('pauseWindows', {
-    grace: unexpired(merged(saved.grace, windows.grace), now),
-    unlocked: unexpired(merged(saved.unlocked, windows.unlocked), now),
-  });
+let windowsRead: Promise<void> | null = null;
+export function readPauseWindows(): Promise<void> {
+  windowsRead ??= loadPauseWindows()
+    .then((saved) => {
+      const s = usePause.getState();
+      usePause.setState({ grace: merged(saved.grace, s.grace), unlocked: merged(saved.unlocked, s.unlocked) });
+    })
+    .catch(() => {
+      windowsRead = null;
+    });
+  return windowsRead;
 }
 
-/** The key a grace window is kept under: the app, or the site in a browser. */
-export function graceKey(packageName: string, site: string | null | undefined): string {
-  return site ? `site:${site}` : packageName;
+async function savePauseWindows(): Promise<void> {
+  const now = Date.now();
+  const s = usePause.getState();
+  await setSetting('pauseWindows', { grace: unexpired(s.grace, now), unlocked: unexpired(s.unlocked, now) });
+}
+
+/**
+ * The key a window is kept under: the app, the app inside a running block, or
+ * the site in a browser. Inside a block it is a window of its own, so having
+ * opened the app just before 23:00 does not keep it open after 23:00.
+ */
+export function graceKey(packageName: string, site?: string | null, inBlock = false): string {
+  if (site) return `site:${site}`;
+  return inBlock ? `block:${packageName}` : packageName;
+}
+
+/** Told to the native side too, which decides while ScreenLimit is not running. */
+function tellNative(packageName: string): void {
+  const s = usePause.getState();
+  const until = Math.max(s.grace[packageName] ?? 0, s.grace[graceKey(packageName, null, true)] ?? 0, s.unlocked[packageName] ?? 0);
+  void PauseLoopNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
 }
 
 export const usePause = create<PauseState>((set, get) => ({
@@ -193,22 +223,18 @@ export const usePause = create<PauseState>((set, get) => ({
       ...(extra?.intentionMin ? { intentionMin: extra.intentionMin } : {}),
     });
 
-    // Opening starts a grace window, so the user is not paused again at once.
+    // Opening starts a window, so the user is not paused again at once. What
+    // happens next (the Scroll limit, a block that comes back) is up to the
+    // foreground watcher, which knows when they are really in the app.
     if (outcome === 'opened' || outcome === 'intention') {
       const until = graceUntil(new Date(), extra?.intentionMin);
-      // A website's grace is its own: opening reddit.com for 5 minutes does not
-      // open every other blocked site in that browser.
-      set({ grace: { ...get().grace, [graceKey(active.packageName, active.site)]: until.getTime() } });
-      await savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
-    }
-    // "Open anyway" into a scroll app: time there now counts towards a nudge.
-    // An intention has its own check-in when its minutes are up.
-    if (outcome === 'opened' && active.category === 'scroll' && !active.site) {
-      void startNudgeSession(active.packageName, active.appLabel);
-    }
-    // Either way, a long unbroken stretch from here meets the Doomscroll limit.
-    if ((outcome === 'opened' || outcome === 'intention') && active.category === 'scroll' && !active.site) {
-      void doomscrollStart(active.packageName, active.appLabel);
+      // A website's window is its own: opening reddit.com does not open every
+      // other blocked site in that browser.
+      const key = graceKey(active.packageName, active.site, active.block !== null);
+      await readPauseWindows();
+      set({ grace: { ...get().grace, [key]: until.getTime() } });
+      if (!active.site) tellNative(active.packageName);
+      await savePauseWindows();
     }
 
     // Teach the lab. "Opened" is only judged once we know how long they stayed,
@@ -224,37 +250,45 @@ export const usePause = create<PauseState>((set, get) => ({
     set({ active: null });
   },
 
-  graceUntilFor(packageName) {
-    const until = get().grace[packageName];
+  graceUntilFor(key) {
+    const until = get().grace[key];
     return until ? new Date(until) : null;
   },
 
-  grantUnlock(packageName, until) {
+  async grantUnlock(packageName, until) {
+    await readPauseWindows();
     set({ unlocked: { ...get().unlocked, [packageName]: until.getTime() } });
-    // Told to the native side too, which decides while ScreenLimit is not running.
-    void PauseLoopNative.setQuietUntil(packageName, until).catch(() => undefined);
-    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+    tellNative(packageName);
+    await savePauseWindows();
   },
 
   async endGrace(packageNames) {
-    const ending = new Set(packageNames);
-    const keep = (map: Record<string, number>) => Object.fromEntries(Object.entries(map).filter(([k]) => !ending.has(k)));
-    set({ grace: keep(get().grace) });
-    for (const p of ending) void PauseLoopNative.setQuietUntil(p, new Date(0)).catch(() => undefined);
-    // Not savePauseWindows: that keeps the longest of what is saved and what is in memory.
-    const now = Date.now();
-    const saved = await loadPauseWindows();
-    await setSetting('pauseWindows', {
-      grace: unexpired(keep(merged(saved.grace, get().grace)), now),
-      unlocked: unexpired(merged(saved.unlocked, get().unlocked), now),
-    });
+    await readPauseWindows();
+    const ending = new Set(packageNames.flatMap((p) => [graceKey(p), graceKey(p, null, true)]));
+    set({ grace: Object.fromEntries(Object.entries(get().grace).filter(([k]) => !ending.has(k))) });
+    for (const p of packageNames) tellNative(p);
+    await savePauseWindows();
   },
 
-  grantGrace(packageName, until) {
-    const current = get().grace[packageName] ?? 0;
-    set({ grace: { ...get().grace, [packageName]: Math.max(current, until.getTime()) } });
-    void PauseLoopNative.setQuietUntil(packageName, new Date(Math.max(current, until.getTime()))).catch(() => undefined);
-    return savePauseWindows({ grace: get().grace, unlocked: get().unlocked });
+  async grantGrace(packageName, until) {
+    await readPauseWindows();
+    set({ grace: { ...get().grace, [packageName]: Math.max(get().grace[packageName] ?? 0, until.getTime()) } });
+    tellNative(packageName);
+    await savePauseWindows();
+  },
+
+  async leftApp(packageName, at) {
+    await readPauseWindows();
+    // Not the longest of the two: leaving ends the visit, however long it was
+    // still allowed to last. The window inside a block is a different one.
+    set({ grace: { ...get().grace, [packageName]: at + SAME_VISIT_MS } });
+    tellNative(packageName);
+    await savePauseWindows();
+  },
+
+  blockWindowUntil(packageName, now = Date.now()) {
+    const until = Math.max(get().grace[graceKey(packageName, null, true)] ?? 0, get().unlocked[packageName] ?? 0);
+    return until > now ? until : null;
   },
 
   unlockedUntilFor(packageName) {
@@ -264,5 +298,9 @@ export const usePause = create<PauseState>((set, get) => ({
 
   clear() {
     set({ active: null });
+  },
+
+  forget() {
+    set({ active: null, grace: {}, unlocked: {} });
   },
 }));

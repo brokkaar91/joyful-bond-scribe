@@ -7,6 +7,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { clearUsageCache } from '@/services/usage';
 import { useAccount } from '@/store/account';
 import { useOnboarding } from '@/store/onboarding';
+import { usePause } from '@/store/pause';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -22,6 +23,7 @@ export async function deleteEverything(): Promise<void> {
 
   await doomscrollReset();
   await deleteAllData();
+  usePause.getState().forget();
   // Signed out on this phone; deleting the account itself is in Settings → Account.
   await useAccount.getState().signOut().catch(() => undefined);
   clearUsageCache();

@@ -2,9 +2,11 @@ package app.pauseloop8.nativemodule
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
@@ -48,6 +50,9 @@ class PauseLoopAccessibilityService : AccessibilityService() {
      */
     private const val INSPECT_INTERVAL_MS = 500L
 
+    /** After unlocking, the app in front gets this long to report itself. */
+    private const val UNLOCK_LOOK_MS = 1_200L
+
     /** Window classes that are never "the user opened an app". */
     private val NON_WINDOW_CLASSES = listOf(
       "Toast",
@@ -65,13 +70,24 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   /**
    * The screen going off ends time in an app just like switching away does, so
    * a nudge about "20 minutes in Instagram" never reaches a phone in a pocket.
+   * After unlocking, the app that is in front again is reported again.
    */
   private val screenOffReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
-      if (intent?.action != Intent.ACTION_SCREEN_OFF) return
-      stopDim()
-      ScrollMeter.flush(this@PauseLoopAccessibilityService)
-      ForegroundBus.publishScreenOff()
+      when (intent?.action) {
+        Intent.ACTION_SCREEN_OFF -> {
+          stopDim()
+          ScrollMeter.flush(this@PauseLoopAccessibilityService)
+          ForegroundBus.publishScreenOff()
+        }
+        Intent.ACTION_USER_PRESENT -> handler.postDelayed({
+          try {
+            ForegroundBus.publishAfterUnlock(UsageReader(this@PauseLoopAccessibilityService).currentForegroundPackage())
+          } catch (t: Throwable) {
+            Log.w(ForegroundBus.TAG, "Could not look after unlocking: ${t.message}")
+          }
+        }, UNLOCK_LOOK_MS)
+      }
     }
   }
 
@@ -161,7 +177,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   private fun registerScreenOff() {
     if (screenOffRegistered) return
     try {
-      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_USER_PRESENT) }
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         registerReceiver(screenOffReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
       } else {
@@ -200,6 +216,9 @@ class PauseLoopAccessibilityService : AccessibilityService() {
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
         // A picture-in-picture window or a toast is not the user opening an app.
         if (!isRealWindow(e)) return
+        // The home screen also reports its folders and menus, sometimes just
+        // after another app opened from it. Only the screen itself counts.
+        if (ForegroundBus.homePackages.contains(packageName) && !isActivityWindow(packageName, e.className?.toString())) return
         // Another app (or ScreenLimit itself) in front: the dimming was for the
         // app the user kept scrolling in, so it goes.
         // ScreenLimit's own screens are handled from JavaScript.
@@ -296,6 +315,21 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   private fun isRealWindow(event: AccessibilityEvent): Boolean {
     val className = event.className?.toString() ?: return true
     return NON_WINDOW_CLASSES.none { className.contains(it, ignoreCase = true) }
+  }
+
+  /** Per class name of the home screen app: whether it is a screen of its own (an activity). */
+  private val activityClasses = HashMap<String, Boolean>()
+
+  private fun isActivityWindow(packageName: String, className: String?): Boolean {
+    if (className.isNullOrEmpty()) return false
+    return activityClasses.getOrPut("$packageName/$className") {
+      try {
+        packageManager.getActivityInfo(ComponentName(packageName, className), 0)
+        true
+      } catch (_: PackageManager.NameNotFoundException) {
+        false
+      }
+    }
   }
 
   override fun onInterrupt() {

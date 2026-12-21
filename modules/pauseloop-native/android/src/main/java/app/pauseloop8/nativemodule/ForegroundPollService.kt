@@ -1,5 +1,6 @@
 package app.pauseloop8.nativemodule
 
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -11,6 +12,7 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,15 +60,27 @@ class ForegroundPollService : Service() {
   private var job: Job? = null
   private lateinit var reader: UsageReader
 
+  /** The app last reported, so one that stays open is reported once. */
+  @Volatile
+  private var lastSeen: String? = null
+
   /** As in the accessibility service: the screen going off ends time in an app. */
   private val screenOffReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
       if (intent?.action != Intent.ACTION_SCREEN_OFF) return
-      // Not a reason to report the app again once the screen is back: the
-      // usage log still names it while the screen is off.
       if (PauseLoopAccessibilityService.isRunning) return
+      // The app that is in front once the phone is unlocked is opened again.
+      lastSeen = null
       ForegroundBus.publishScreenOff()
     }
+  }
+
+  /** Nobody is using an app with the screen off or on the lock screen (and then there is nothing to look up). */
+  private fun inUse(): Boolean {
+    val power = getSystemService(Context.POWER_SERVICE) as? PowerManager
+    if (power?.isInteractive == false) return false
+    val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+    return keyguard?.isKeyguardLocked != true
   }
   private var screenOffRegistered = false
 
@@ -112,14 +126,13 @@ class ForegroundPollService : Service() {
   }
 
   private suspend fun poll() {
-    var lastSeen: String? = null
     while (scope?.isActive == true) {
       try {
         // While the fast path is alive there is nothing for us to do, but we
         // stay running (quietly): if that service is switched off, Android may
         // refuse to start us again from the background, and detection would
         // stop until the app is opened (CLAUDE.md rule 3).
-        if (!PauseLoopAccessibilityService.isRunning) {
+        if (!PauseLoopAccessibilityService.isRunning && inUse()) {
           val current = reader.currentForegroundPackage()
           if (current != null && current != lastSeen) {
             lastSeen = current

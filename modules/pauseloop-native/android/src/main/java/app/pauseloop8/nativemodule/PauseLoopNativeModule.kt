@@ -32,7 +32,7 @@ class PauseLoopNativeModule : Module() {
     OnCreate {
       ForegroundBus.attach(context)
       // Never react to ourselves, the launcher, system UI or a keyboard.
-      ForegroundBus.ignoredPackages = buildIgnoredPackages()
+      rememberIgnoredPackages()
     }
 
     // The JavaScript runtime is going away while the detectors keep running:
@@ -78,6 +78,8 @@ class PauseLoopNativeModule : Module() {
      */
     AsyncFunction("start") {
       ForegroundBus.reset()
+      // A keyboard or home screen app installed since then counts too.
+      rememberIgnoredPackages()
       if (!PauseLoopAccessibilityService.isRunning && permissions.read().usageStats) {
         ForegroundPollService.start(context)
       }
@@ -285,16 +287,42 @@ class PauseLoopNativeModule : Module() {
    * Packages that are never "the user opened an app": ourselves, the home
    * screen, the system UI and the keyboard.
    */
-  private fun buildIgnoredPackages(): Set<String> {
-    val ignored = mutableSetOf(context.packageName, "com.android.systemui", "android")
+  private fun rememberIgnoredPackages() {
+    try {
+      val homes = homePackages()
+      ForegroundBus.homePackages = homes
+      // The home screen never counts as screen time either.
+      ForegroundBus.ignoredPackages = buildIgnoredPackages() + homes
+    } catch (t: Throwable) {
+      android.util.Log.w(ForegroundBus.TAG, "Could not look up the home screen: ${t.message}")
+    }
+  }
 
+  /** Every home screen app on the phone (the <queries> block lists the HOME intent for this). */
+  private fun homePackages(): Set<String> {
     val home = android.content.Intent(android.content.Intent.ACTION_MAIN)
       .addCategory(android.content.Intent.CATEGORY_HOME)
-    context.packageManager
-      .resolveActivity(home, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
-      ?.activityInfo
-      ?.packageName
-      ?.let { ignored.add(it) }
+    val manager = context.packageManager
+    val all = manager.queryIntentActivities(home, 0).mapNotNull { it.activityInfo?.packageName }
+    val default = manager.resolveActivity(home, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+    // Settings answers the HOME intent too, with a stand-in for when there is no
+    // home screen; "android" is the chooser between two of them.
+    return (all + listOfNotNull(default)).filterNot { it == "com.android.settings" || it == "android" || it == context.packageName }.toSet()
+  }
+
+  /**
+   * Android's own dialogs over an app: a permission question, the share sheet,
+   * signing in with Google. Answering one is not leaving the app.
+   */
+  private val systemDialogs = setOf(
+    "com.android.permissioncontroller",
+    "com.google.android.permissioncontroller",
+    "com.android.intentresolver",
+    "com.google.android.gms",
+  )
+
+  private fun buildIgnoredPackages(): Set<String> {
+    val ignored = (setOf(context.packageName, "com.android.systemui", "android") + systemDialogs).toMutableSet()
 
     val inputManager =
       context.getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager

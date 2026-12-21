@@ -101,9 +101,15 @@ export function splitByDay(start: Date, end: Date): { key: string; ms: number }[
   return out;
 }
 
+/** The moment the local clock shows `hour` on the day `date` falls in: 22.5 is 22:30. */
+export function atHour(date: Date, hour: number, dayOffset = 0): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + dayOffset, 0, Math.round(hour * 60), 0, 0);
+}
+
 /**
  * Whether `now` falls inside a wall-clock window such as quiet hours
- * 23:00–07:00. Windows that wrap past midnight are supported.
+ * 23:00–07:00. Windows that wrap past midnight are supported, and half hours
+ * (22.5 is 22:30).
  */
 export function inTimeWindow(now: Date, startHour: number, endHour: number): boolean {
   const minutes = now.getHours() * 60 + now.getMinutes();

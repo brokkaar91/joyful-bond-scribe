@@ -18,14 +18,17 @@ const {
  * Admin, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS.
  */
 
-const LAUNCHER_QUERY = {
+/** The apps in the launcher, and which app is the home screen itself. */
+const MAIN_QUERIES = ['android.intent.category.LAUNCHER', 'android.intent.category.HOME'];
+
+const mainQuery = (category) => ({
   intent: [
     {
       action: [{ $: { 'android:name': 'android.intent.action.MAIN' } }],
-      category: [{ $: { 'android:name': 'android.intent.category.LAUNCHER' } }],
+      category: [{ $: { 'android:name': category } }],
     },
   ],
-};
+});
 
 /** targetSdk 36 / minSdk 28, per CLAUDE.md "Tech stack". */
 function withSdkVersions(config) {
@@ -44,18 +47,21 @@ function withSdkVersions(config) {
 
 /**
  * The `<queries>` block. This is how the app lists the user's launcher apps
- * without QUERY_ALL_PACKAGES.
+ * without QUERY_ALL_PACKAGES, and knows the home screen when it comes back.
  */
 function withLauncherQueries(config) {
   return withAndroidManifest(config, (cfg) => {
     const manifest = cfg.modResults.manifest;
     if (!Array.isArray(manifest.queries)) manifest.queries = [];
-    const alreadyThere = manifest.queries.some((q) =>
-      (q.intent ?? []).some((i) =>
-        (i.action ?? []).some((a) => a.$?.['android:name'] === 'android.intent.action.MAIN'),
-      ),
-    );
-    if (!alreadyThere) manifest.queries.push(LAUNCHER_QUERY);
+    const has = (category) =>
+      manifest.queries.some((q) =>
+        (q.intent ?? []).some(
+          (i) =>
+            (i.action ?? []).some((a) => a.$?.['android:name'] === 'android.intent.action.MAIN') &&
+            (i.category ?? []).some((c) => c.$?.['android:name'] === category),
+        ),
+      );
+    for (const category of MAIN_QUERIES) if (!has(category)) manifest.queries.push(mainQuery(category));
     return cfg;
   });
 }

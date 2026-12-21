@@ -1,3 +1,4 @@
+import { AppState } from 'react-native';
 import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
@@ -6,21 +7,19 @@ import { SITE_GUARD_ENABLED } from '@/config/features';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
 import { decidePause, isPauseAbandoned, staysInApp } from '@/lib/pauseDecision';
-import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
+import { activeApps } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
 import { categoryOf, encodeCategoryRules, type SiteCategory } from '@/lib/siteCategories';
 import { activeCategories } from '@/lib/siteGuard';
 import { buildWakeRules, encodeWakeRule } from '@/lib/wakeRules';
 import {
-  activeDeepPauseSessions,
   getApp,
   getBudget,
   getStrictBudget,
   getSetting,
   listApps,
-  listDeepPauseSchedules,
-  listHardBlockRules,
   loadLabArms,
+  openCountToday,
   saveLabArms,
   updatePauseOutcome,
 } from '@/db/repositories';
@@ -28,16 +27,25 @@ import { budgetStatus } from '@/lib/budget';
 import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
-import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { doomscrollCheck, doomscrollLater, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
-import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
-import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
+import { HOME_SCREEN, PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
+import { runningBlocks, strictRules } from '@/services/blocks';
+import {
+  doomscrollCheck,
+  doomscrollChoice,
+  doomscrollEnd,
+  doomscrollLater,
+  doomscrollOnSwitch,
+  doomscrollStart,
+  type Due,
+} from '@/services/doomscroll';
+import { cancelCheckIn, nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
+import { graceKey, readPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { currentSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
-import { isNightHour } from '@/theme/ThemeProvider';
+import { isNightHour } from '@/theme/night';
 
 /**
  * The bridge between the native detector and the pause flow.
@@ -45,18 +53,50 @@ import { isNightHour } from '@/theme/ThemeProvider';
  * The native side only says "this package came to the foreground". Every
  * decision — whether to pause, how long, whether the budget or a hard block
  * applies — is made here in TypeScript (CLAUDE.md rule 10).
+ *
+ * One visit, from start to end (the audit of 2026-12-21):
+ *
+ *   an app opens → decide once: a pause, a strict block, or nothing
+ *   nothing, or "Open anyway" → the user is `inside` (enterApp)
+ *   inside → no new pause, whatever they tap there; only what is due next can
+ *            come up: a block that begins, a limit that runs out, the Scroll limit
+ *   another app, the home screen, the screen off, ScreenLimit itself → they left
+ *            (leaveApp); back within a minute is the same visit, later is a new one
+ *
+ * Every app switch goes through one queue, in the order it happened, so two
+ * quick ones can never decide against each other.
  */
 
 /** Ignore a repeat of the same package within this window. */
 const DEBOUNCE_MS = 1200;
 
-type Current = { packageName: string; since: number } | null;
+/** The home screen this soon after our pause came up still belongs to opening the app. */
+const HOME_SETTLE_MS = 700;
+
+/** An app switch that takes longer than this to handle must not hold up the ones after it. */
+const HANDLE_TIMEOUT_MS = 10_000;
+
+/** Leaving an app refreshes the numbers (and the widget) at most this often. */
+const REFRESH_EVERY_MS = 60_000;
+
+type Current = { packageName: string; since: number; watched: boolean } | null;
 
 let current: Current = null;
 let lastHandledAt = 0;
 let lastHandledPackage = '';
-/** The chosen app the user is in without a pause in the way, until they leave it. */
-let inside: string | null = null;
+let lastRefreshAt = 0;
+
+/** An app the user is in without a pause in the way. */
+type Inside = { packageName: string; label: string; /** Chosen: nudges and the Scroll limit count there. */ chosen: boolean };
+let inside: Inside | null = null;
+
+/** The app or site the pause or block screen on top now is about. */
+type Over = Inside & { kind: 'pause' | 'block' | 'scroll' | 'site'; /** For a site: the browser they were in, if that is a visit too. */ resume: Inside | null };
+let over: Over | null = null;
+
+/** What is in front right now, as last reported; known at once, before its turn in the queue. */
+let front: string | null = null;
+
 let subscriptions: { remove: () => void }[] = [];
 /** When a pause or overlay we opened came up; null while none is on screen. */
 let pauseShownAt: number | null = null;
@@ -84,7 +124,7 @@ async function showSiteBlock(packageName: string, category: SiteCategory): Promi
   pausePending = true;
   try {
     if (!(await PauseLoopNative.showPause(packageName, 'site-blocked')) && PauseLoopNative.available) return;
-    pauseShownAt = Date.now();
+    shown({ packageName, label: '', chosen: false, kind: 'site', resume: inside });
     router.push({ pathname: '/pause/site-blocked', params: { package: packageName, category } });
   } finally {
     pausePending = false;
@@ -95,15 +135,45 @@ function busy(): boolean {
   return pausePending || pauseShownAt !== null;
 }
 
+/** A pause or block screen of ours is up now, over this app. */
+function shown(what: Over): void {
+  pauseShownAt = Date.now();
+  over = what;
+  // It is on screen, so the user is no longer simply in the app.
+  inside = null;
+}
+
+/** Every app switch waits its turn: see the top of this file. */
+let events: Promise<void> = Promise.resolve();
+function onEvent(event: ForegroundEvent): Promise<void> {
+  if (event.source !== 'doomscroll') front = event.packageName;
+  events = events.then(async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<void>((done) => {
+      timer = setTimeout(done, HANDLE_TIMEOUT_MS);
+    });
+    try {
+      await Promise.race([handleForeground(event), late]);
+    } catch (e: unknown) {
+      console.warn('An app switch could not be handled', e);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+  return events;
+}
+
 export async function startForegroundWatcher(): Promise<void> {
   // Only drop our own subscriptions. Stopping the native side here would take
   // the fallback detector (and its notification) down and up on every restart.
   removeSubscriptions();
 
+  // What Android closing the app must not erase: the windows given before.
+  await readPauseWindows();
   await syncNativeWatchLists();
   await PauseLoopNative.start();
 
-  const foreground = PauseLoopNative.onForeground((e) => void handleForeground(e));
+  const foreground = PauseLoopNative.onForeground((e) => void onEvent(e));
   if (foreground) subscriptions.push(foreground);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
@@ -143,7 +213,7 @@ export async function startForegroundWatcher(): Promise<void> {
   if (site && (site[1] === 'gambling' || site[1] === 'adult') && site[2]) {
     await showSiteBlock(site[2], site[1]);
   } else if (pending) {
-    await handleForeground({
+    await onEvent({
       packageName: pending,
       source: 'accessibility',
       timestamp: Date.now(),
@@ -182,13 +252,6 @@ function pausedAndOn(apps: { package: string; category: string; selected: boolea
   );
 }
 
-/** The blocks and focus sessions that run, given Premium. */
-async function runningBlocks() {
-  const [schedules, sessions] = await Promise.all([listDeepPauseSchedules(), activeDeepPauseSessions()]);
-  const premium = isPremium();
-  return { schedules: activeSchedules(schedules, premium), sessions: activeSessions(sessions, premium) };
-}
-
 /**
  * AI sites in the browser get Think first only while Think first itself is on:
  * switching Think first off (Settings → Your apps) means no question anywhere,
@@ -211,11 +274,10 @@ export async function syncNativeWatchLists(): Promise<void> {
   // The chosen apps, plus any app a block (schedule or focus session) covers —
   // but only while blocks are switched on.
   const watched = pausedApps(apps);
-  const blocksOn = settings.isModuleOn('deep');
-  const { schedules, sessions } = blocksOn ? await runningBlocks() : { schedules: [], sessions: [] };
+  const { schedules, sessions } = await runningBlocks();
   for (const sch of schedules) if (sch.enabled) sch.packages.forEach((p) => watched.add(p));
   for (const session of sessions) session.packages.forEach((p) => watched.add(p));
-  const rules = settings.isModuleOn('hard') ? await listHardBlockRules() : [];
+  const rules = await strictRules();
   rulePackages(rules).forEach((p) => watched.add(p));
   await PauseLoopNative.setWatchedPackages([...watched]);
   // While ScreenLimit is not running, the native side may bring it forward only
@@ -240,48 +302,44 @@ export async function syncNativeWatchLists(): Promise<void> {
 }
 
 async function handleForeground(event: ForegroundEvent): Promise<void> {
-  const { packageName } = event;
+  const { packageName, timestamp } = event;
 
-  // The screen went off: whatever was open is closed, like an app switch, but
-  // a pause on screen stays where it is for when the screen comes back.
-  if (packageName === SCREEN_OFF) {
-    inside = null;
-    if (current) await closeCurrent(new Date(event.timestamp));
-    current = null;
-    await nudgeOnSwitch(null, event.timestamp);
-    await doomscrollOnSwitch(null, event.timestamp);
+  // The native timer: the same app is still in front, and something is due.
+  // Not an app switch, so nothing else below applies.
+  if (event.source === 'doomscroll') {
+    await handleDue(packageName, timestamp);
     return;
   }
 
-  // The Doomscroll limit's check: the same app is still in front after the
-  // limit. Not an app switch, so nothing else below applies.
-  if (event.source === 'doomscroll') {
-    if (busy()) {
-      await doomscrollLater(packageName, event.timestamp);
-      return;
-    }
-    const result = await doomscrollCheck(packageName, event.timestamp, usePause.getState().graceUntilFor(packageName)?.getTime() ?? 0);
-    // The App limit or Daily limit ran out while the app was open: the longer
-    // pause comes now, also inside a chosen time (a limit goes before a pause).
-    if (result === 'limit') {
-      const app = await getApp(packageName);
-      await beginPause(packageName, 'scroll', app?.label, { ignoreGrace: true });
-    }
+  // The screen went off: whatever was open is left, but a pause on screen stays
+  // where it is for when the screen comes back.
+  if (packageName === SCREEN_OFF) {
+    await leaveApp(timestamp, null);
+    return;
+  }
+
+  // The home screen: the app is left, and so is a pause that was not answered.
+  if (packageName === HOME_SCREEN) {
+    if (pauseShownAt !== null && timestamp - pauseShownAt > HOME_SETTLE_MS) await abandonPause(null, timestamp);
+    await leaveApp(timestamp, null);
     return;
   }
 
   // Moving around inside the app you are already in is not opening it again.
-  if (staysInApp(inside, packageName)) return;
-  if (inside !== packageName) inside = null;
+  if (staysInApp(inside?.packageName ?? null, packageName)) return;
+
+  // The app underneath can still open a window of its own while our pause is
+  // plainly in front (a slow start): that is not the user going back to it.
+  if (pauseShownAt !== null && over?.packageName === packageName && AppState.currentState === 'active') return;
 
   // Thinking first, then going to the AI app: that is the "tried it myself
   // first" the think timer is for, so it is recorded as such.
-  const thinking = pauseShownAt !== null && event.timestamp < thinkingUntil;
+  const thinking = pauseShownAt !== null && timestamp < thinkingUntil;
   const active = usePause.getState().active;
   if (thinking && active && packageName === active.packageName) {
     // Keep the usage books straight, as for any other app switch.
-    if (current && current.packageName !== packageName) await closeCurrent(new Date(event.timestamp));
-    current = { packageName, since: event.timestamp };
+    if (current && current.packageName !== packageName) await closeCurrent(timestamp);
+    current = { packageName, since: timestamp, watched: event.watched };
     await usePause.getState().resolve('opened', { alternative: 'thought-first' });
     pauseScreenClosed();
     closePauseRoutes();
@@ -290,16 +348,14 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
 
   // Our own app is never reported, so an app switch while our pause is up means
   // the user left it without choosing. Forget that pause, or no app would ever
-  // be paused again.
-  if (!thinking && isPauseAbandoned(pauseShownAt, event.timestamp)) abandonPause();
-
-  // Close the books on whatever was open before.
-  if (current && current.packageName !== packageName) {
-    await closeCurrent(new Date(event.timestamp));
+  // be paused again. Another watched app in front settles it at once: a link
+  // that opens the browser and then YouTube is a pause for YouTube.
+  const elsewhere = event.watched && over !== null && over.packageName !== packageName;
+  if (!thinking && pauseShownAt !== null && (elsewhere || isPauseAbandoned(pauseShownAt, timestamp))) {
+    if (await abandonPause(packageName, timestamp)) return;
   }
-  // Leaving an app ends its nudge and its doomscroll stretch, too.
-  void nudgeOnSwitch(packageName, event.timestamp);
-  void doomscrollOnSwitch(packageName, event.timestamp);
+
+  await leaveApp(timestamp, packageName);
 
   if (isNeverPaused(packageName)) {
     current = null;
@@ -309,28 +365,112 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // An app the user did not select is still recorded as the current app — that
   // is how the previous app's session gets closed — but it is never paused.
   if (!event.watched) {
-    current = { packageName, since: event.timestamp };
+    current = { packageName, since: timestamp, watched: false };
     return;
   }
 
   // Our own pause coming to the front is not a new app to react to.
   if (busy()) return;
 
-  const now = event.timestamp;
-  if (packageName === lastHandledPackage && now - lastHandledAt < DEBOUNCE_MS) return;
+  if (packageName === lastHandledPackage && timestamp - lastHandledAt < DEBOUNCE_MS) return;
   lastHandledPackage = packageName;
-  lastHandledAt = now;
+  lastHandledAt = timestamp;
 
-  current = { packageName, since: now };
+  current = { packageName, since: timestamp, watched: true };
 
+  // An app that is only in a block (a game, a shop) gets the same screens as a
+  // chosen one; whether anything is due for it now is decided below.
   const app = await getApp(packageName);
-  const known = app?.category ?? categoryFor(packageName);
-  // An app that is neither a scroll nor an AI app is still blocked when the
-  // user put it in a block; it then gets the regular block screen.
-  const category = known === 'other' ? ((await blockCovers(packageName)) ? 'scroll' : null) : known;
-  if (!category) return;
-
+  const category = (app?.category ?? categoryFor(packageName)) === 'ai' ? 'ai' : 'scroll';
   await beginPause(packageName, category, app?.label);
+}
+
+/**
+ * The user is in this app now, without a pause in the way: opened in the same
+ * visit, or with "Open anyway". From here time counts towards a nudge and the
+ * Scroll limit (a chosen app), and a block or limit that comes is waited for.
+ */
+function enterApp(app: Inside): void {
+  inside = app;
+  if (app.chosen) void startNudgeSession(app.packageName, app.label);
+  void doomscrollStart(app.packageName, app.label, app.chosen);
+}
+
+/** The app that was open is not in front any more; `to` is what is, or null (home, screen off, ScreenLimit). */
+async function leaveApp(at: number, to: string | null): Promise<void> {
+  const was = inside;
+  inside = null;
+  // Opening the last app again after being somewhere else is a real opening,
+  // not the same report twice.
+  if (to !== lastHandledPackage) lastHandledPackage = '';
+  // Back within a minute is the same visit; after that, a new opening.
+  if (was) await usePause.getState().leftApp(was.packageName, at);
+  if (current && current.packageName !== to) await closeCurrent(at);
+  // Leaving an app ends its nudge and its scroll stretch, too.
+  await nudgeOnSwitch(to, at);
+  await doomscrollOnSwitch(to, at);
+}
+
+/**
+ * ScreenLimit itself came to the front. Our own app is never reported as an app
+ * switch, so the root layout says so; a pause of ours coming up is not it.
+ */
+export function ownAppOpened(now = Date.now()): Promise<void> {
+  if (busy()) return Promise.resolve();
+  front = null;
+  events = events
+    .then(async () => {
+      if (!busy()) await leaveApp(now, null);
+    })
+    .catch(() => undefined);
+  return events;
+}
+
+/** Something is due in the app that is open: the next stop, or the Scroll limit. */
+async function handleDue(packageName: string, at: number): Promise<void> {
+  if (busy()) {
+    await doomscrollLater(packageName, at);
+    return;
+  }
+  const app = inside;
+  if (app?.packageName !== packageName) return;
+  const due = await doomscrollCheck(packageName, at);
+  if (!due) return;
+  if (due.why === 'scroll') {
+    await showScrollPause(app, due, at);
+    return;
+  }
+  // A block began (or its ten minutes are up), or a limit ran out. Nothing to
+  // show after all, a changed setting say: the visit just goes on.
+  await beginPause(packageName, 'scroll', app.label, { because: due.why });
+  if (inside?.packageName === packageName) void doomscrollStart(packageName, app.label, app.chosen);
+}
+
+/** The Scroll limit pause, over the app the user is still scrolling in. */
+async function showScrollPause(app: Inside, due: Extract<Due, { why: 'scroll' }>, at: number): Promise<void> {
+  pausePending = true;
+  try {
+    // It takes the place of a check-in that was waiting: one moment, not two.
+    await cancelCheckIn(app.packageName, at);
+    if (!(await PauseLoopNative.showPause(app.packageName, 'doomscroll')) && PauseLoopNative.available) {
+      await doomscrollChoice('more', null, at);
+      return;
+    }
+    shown({ ...app, kind: 'scroll', resume: null });
+    router.push({
+      pathname: '/pause/doomscroll',
+      params: {
+        package: app.packageName,
+        label: due.label,
+        minutes: String(due.minutes),
+        loops: String(due.loops),
+        meters: String(due.meters),
+        late: due.late ? '1' : '0',
+      },
+    });
+  } finally {
+    pausePending = false;
+  }
 }
 
 /**
@@ -346,17 +486,19 @@ async function nameOf(packageName: string, ...names: (string | undefined)[]): Pr
   return appName(packageName, ...names, useAppIcons.getState().labels[packageName]);
 }
 
+type PauseOptions = {
+  fromBrowser?: boolean;
+  site?: string;
+  /** Asked again while the app is open: a limit ran out, or a block began. */
+  because?: 'limit' | 'block';
+};
+
 /** Work out what this app deserves right now, and show it. */
-async function beginPause(
-  packageName: string,
-  category: 'scroll' | 'ai',
-  label?: string,
-  opts: { fromBrowser?: boolean; site?: string; ignoreGrace?: boolean } = {},
-): Promise<void> {
+async function beginPause(packageName: string, category: 'scroll' | 'ai', label?: string, opts: PauseOptions = {}): Promise<void> {
   if (busy()) return;
   pausePending = true;
   try {
-    await decideAndShow(packageName, category, label, opts.fromBrowser ?? false, opts.site ?? null, opts.ignoreGrace ?? false);
+    await decideAndShow(packageName, category, label, opts);
   } finally {
     pausePending = false;
   }
@@ -366,21 +508,20 @@ async function decideAndShow(
   packageName: string,
   category: 'scroll' | 'ai',
   label: string | undefined,
-  fromBrowser: boolean,
-  site: string | null,
-  ignoreGrace = false,
+  { fromBrowser = false, site = null, because }: Omit<PauseOptions, 'site'> & { site?: string | null },
 ): Promise<void> {
   const settings = useSettings.getState();
   const pause = usePause.getState();
+  // Windows survive Android closing the app: read back once, then kept in memory.
+  await readPauseWindows();
 
-  const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }, persisted] = await Promise.all([
+  const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
     getStrictBudget(),
-    listHardBlockRules(),
+    strictRules(),
     runningBlocks(),
-    loadPauseWindows(),
   ]);
   const app = apps.find((a) => a.package === packageName);
   // The budget counts Android's own screen time for the chosen apps today.
@@ -390,23 +531,21 @@ async function decideAndShow(
   );
 
   const now = new Date();
-  // Blocks (Focus, schedules, strict) only count while that module is on.
-  const blocksOn = settings.isModuleOn('deep');
-  const deep = blocksOn ? activePackages(sessions, schedules, now) : { packages: new Set<string>(), unbreakable: false };
+  // Blocks (Focus, schedules, strict) are about apps; a website has its own list.
+  const deep = activePackages(sessions, schedules, now);
   const inBlock = !site && deep.packages.has(packageName);
-  // Blocks and hard-block rules are about apps; a website has its own list.
-  const deepCoversThis = !site && deep.packages.has(packageName) && deep.unbreakable;
+  const chosen = pausedApps(apps).has(packageName);
 
-  const hardRule = !site && settings.isModuleOn('hard')
-    ? activeRule(rules, {
+  const hardRule = site
+    ? null
+    : activeRule(rules, {
         now,
         packageName,
         budgetUsedMin: usedMin,
         // Raising the limit today loosens a strict rule only from tomorrow.
         budgetMin: strictBudgetMin,
         deepPauseActive: deep.packages.has(packageName),
-      })
-    : null;
+      });
 
   const decision = decidePause({
     packageName,
@@ -414,7 +553,7 @@ async function decideAndShow(
     // A browser on an AI site is paused because Browser AI is on, and an app
     // in a running block or a strict rule is blocked because the user put it
     // there, whether or not either is one of the chosen apps.
-    selected: fromBrowser || pausedApps(apps).has(packageName) || deep.packages.has(packageName) || hardRule !== null,
+    selected: fromBrowser || chosen || inBlock || hardRule !== null,
     modules: {
       // A blocked website follows the Websites switch, and an app inside a
       // running block follows Blocks, whatever Scroll control says.
@@ -430,27 +569,32 @@ async function decideAndShow(
     budget: (settings.appTimers[packageName] ?? 0) > 0
       ? budgetStatus(todayUsage.perPackage[packageName] ?? 0, settings.appTimers[packageName]!)
       : budgetStatus(usedMin, budgetMin),
-    openCountToday: await openCountForToday(packageName),
-    // Windows survive Android closing the app: memory, or what was saved.
-    // A limit that ran out inside the app goes before the window it was opened with.
-    graceUntil: ignoreGrace ? null : latest(pause.graceUntilFor(graceKey(packageName, site)), persisted.grace[graceKey(packageName, site)]),
-    unlockedUntil: latest(pause.unlockedUntilFor(packageName), persisted.unlocked[packageName]),
+    openCountToday: await openCountToday(packageName),
+    // Inside a block the ten minutes of that block count, not the visit the app
+    // was opened in before it began; a limit that ran out goes before both.
+    graceUntil: because === 'limit' ? null : pause.graceUntilFor(graceKey(packageName, site, inBlock)),
+    unlockedUntil: site ? null : pause.unlockedUntilFor(packageName),
     hardBlocked: hardRule !== null,
-    deepPauseActive: deepCoversThis,
+    deepPauseActive: !site && deep.strict.has(packageName),
     now,
   });
 
-  if (decision.kind === 'none') {
-    // In a chosen app without a pause (a grace window, say): time there counts
-    // towards a nudge.
-    if (!site && !fromBrowser && category === 'scroll' && pausedApps(apps).has(packageName)) {
-      inside = packageName;
-      const name = await nameOf(packageName, app?.label, label);
-      void startNudgeSession(packageName, name);
-      void doomscrollStart(packageName, name);
+  // Asked while the app is open: only what it was asked for may interrupt.
+  const nothingDue =
+    decision.kind === 'none' ||
+    (because === 'limit' && decision.kind === 'pause' && !decision.overBudget && !inBlock) ||
+    (because === 'block' && decision.kind !== 'hard-block' && !inBlock);
+  if (nothingDue) {
+    // In the app without a pause: the same visit, or nothing is due for it now.
+    if (!because && !site && !fromBrowser) {
+      enterApp({ packageName, label: await nameOf(packageName, app?.label, label), chosen: chosen && category === 'scroll' });
     }
     return;
   }
+
+  // Deciding took a moment. Someone who opened the app by mistake and is
+  // already somewhere else does not need a pause for it.
+  if (front !== null && front !== packageName) return;
 
   // Name the block this open falls in, for the block screen's first line. A
   // strict one (session or schedule) is the one that decides, so it names the
@@ -465,9 +609,13 @@ async function decideAndShow(
   ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
   const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
 
-
-  // A pause or block screen comes up: the user is no longer simply in the app.
-  inside = null;
+  const about = {
+    packageName,
+    label: await nameOf(packageName, label, app?.label),
+    chosen: chosen && category === 'scroll',
+    // A site opens inside the browser: that visit goes on after the choice.
+    resume: site ? inside : null,
+  };
 
   if (decision.kind === 'hard-block') {
     // Bring our own UI forward first; routing alone would leave the user looking
@@ -475,12 +623,15 @@ async function decideAndShow(
     if (!(await PauseLoopNative.showPause(packageName, 'hard-block')) && PauseLoopNative.available) {
       return;
     }
-    pauseShownAt = Date.now();
+    shown({ ...about, kind: 'block' });
+    // A pause of ours is a break: what comes after it starts from zero.
+    void nudgeOnSwitch(null);
+    void doomscrollEnd();
     router.push({
       pathname: '/pause/hard-block',
       params: {
         package: packageName,
-        label: await nameOf(packageName, label, app?.label),
+        label: about.label,
         source: decision.source,
         rule: hardRule?.id ?? '',
         // When a strict block (focus session or schedule) ends, so the screen
@@ -497,7 +648,7 @@ async function decideAndShow(
     block,
     site,
     packageName,
-    appLabel: await nameOf(packageName, label, app?.label),
+    appLabel: about.label,
     category,
     shape: decision.shape,
     overBudget: decision.kind === 'pause' ? decision.overBudget : false,
@@ -509,9 +660,14 @@ async function decideAndShow(
   if (!brought && PauseLoopNative.available) {
     // We cannot show anything, so do not leave a half-finished pause recorded.
     await pause.resolve('opened');
+    if (!site) enterApp({ packageName, label: about.label, chosen: about.chosen });
     return;
   }
-  pauseShownAt = Date.now();
+  shown({ ...about, kind: site ? 'site' : 'pause' });
+  if (!site) {
+    void nudgeOnSwitch(null);
+    void doomscrollEnd();
+  }
   router.push(decision.kind === 'think-first' ? '/pause/think-first' : '/pause/pause');
 }
 
@@ -529,31 +685,6 @@ export {
   strictEmergencies,
 } from './strictCooldown';
 
-function latest(a: Date | null, b: number | undefined): Date | null {
-  const bt = b ?? 0;
-  if (!a) return bt ? new Date(bt) : null;
-  return a.getTime() >= bt ? a : new Date(bt);
-}
-
-/** True when a running focus session or schedule covers this app now. */
-/**
- * Whether a block or a strict rule covers this app, so an app outside the
- * scroll and AI lists (a game, a shop) still gets the block screen when the
- * user put it in one.
- */
-async function blockCovers(packageName: string): Promise<boolean> {
-  const settings = useSettings.getState();
-  if (settings.isModuleOn('hard') && rulePackages(await listHardBlockRules()).has(packageName)) return true;
-  if (!settings.isModuleOn('deep')) return false;
-  const { sessions, schedules } = await runningBlocks();
-  return activePackages(sessions, schedules, new Date()).packages.has(packageName);
-}
-
-async function openCountForToday(packageName: string): Promise<number> {
-  const { openCountToday } = await import('@/db/repositories');
-  return openCountToday(packageName);
-}
-
 /**
  * The previous app lost the foreground. For a pause the user chose to open,
  * tell the lab whether they were out again within 2 minutes.
@@ -562,12 +693,12 @@ async function openCountForToday(packageName: string): Promise<number> {
  * truth (src/services/usage.ts). Recording it from these events used to miss
  * everything while the app's JavaScript was not running.
  */
-async function closeCurrent(at: Date): Promise<void> {
+async function closeCurrent(at: number): Promise<void> {
   if (!current) return;
-  const { packageName, since } = current;
+  const { packageName, since, watched } = current;
   current = null;
 
-  const duration = at.getTime() - since;
+  const duration = at - since;
 
   const active = usePause.getState().active;
   if (active && active.packageName === packageName && active.arm) {
@@ -577,19 +708,25 @@ async function closeCurrent(at: Date): Promise<void> {
     await saveLabArms(next);
   }
 
-  await useUsage.getState().refresh();
+  // The numbers for the widget, and for when ScreenLimit is opened next. Reading
+  // Android's log on every app switch of the whole phone would cost battery
+  // for nothing: only after a watched app, and not every few seconds.
+  if (!watched || at - lastRefreshAt < REFRESH_EVERY_MS) return;
+  lastRefreshAt = at;
+  void useUsage.getState().refresh().catch(() => undefined);
 }
 
-/** The pause screens call this when they close, so detection resumes. */
-export function pauseScreenClosed(): void {
+/** A pause screen is gone, so detection resumes. */
+function pauseScreenClosed(): void {
   pauseShownAt = null;
+  over = null;
   thinkingUntil = 0;
   lastHandledAt = Date.now();
 }
 
 /**
- * Close whatever pause screen is up and hand the phone back: 'home' for "Let it
- * go", 'app' for every way of opening the app anyway.
+ * Close whatever pause screen is up and hand the phone back: 'home' for "Do
+ * something else", 'app' for every way of opening the app anyway.
  *
  * `router.dismissAll()` is not enough here: the pause screens are a stack of
  * their own, and from a later step (need → alternative, the think timer) it
@@ -597,7 +734,14 @@ export function pauseScreenClosed(): void {
  * for the next time the user opens ScreenLimit.
  */
 export async function leavePause(to: 'home' | 'app'): Promise<void> {
+  const was = over;
   pauseScreenClosed();
+  if (to === 'app' && was) {
+    // The user is in the app from this moment on, before Android says so: its
+    // own event right after this must not be taken for a new opening.
+    if (was.kind !== 'site') enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen });
+    else if (was.resume) enterApp(was.resume);
+  }
   if (to === 'home') await PauseLoopNative.goHome();
   else await PauseLoopNative.closePause();
   closePauseRoutes();
@@ -622,9 +766,24 @@ function closePauseRoutes(): void {
   }
 }
 
-/** The user walked away from a pause without choosing. Nothing is recorded. */
-function abandonPause(): void {
+/**
+ * The user walked away from a pause without choosing, to the home screen
+ * (`to` null) or another app. Nothing is recorded. Straight back into the app
+ * past a Scroll limit pause (through recents) counts as "5 more minutes": true
+ * then, and the visit goes on.
+ */
+async function abandonPause(to: string | null, at: number): Promise<boolean> {
+  const was = over;
   pauseShownAt = null;
+  over = null;
   usePause.getState().clear();
   closePauseRoutes();
+  if (was?.kind !== 'scroll') return false;
+  if (to === was.packageName) {
+    await doomscrollChoice('more', null, at);
+    enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen });
+    return true;
+  }
+  await doomscrollEnd(at);
+  return false;
 }

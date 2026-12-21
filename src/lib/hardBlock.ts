@@ -1,5 +1,5 @@
 import { budgetOverrun } from './budget';
-import { addDays, inTimeWindow, startOfDay } from './day';
+import { addDays, atHour, inTimeWindow, startOfDay } from './day';
 
 /**
  * The hard block (SPEC.md §7). Opt-in, off by default, and always escapable:
@@ -101,8 +101,8 @@ function versionLiftsAt(version: HardBlockRuleVersion, now: Date): Date | null {
       return startOfDay(addDays(now, 1));
     case 'after-23': {
       const to = version.toHour ?? 7;
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), to, 0, 0, 0);
-      return today.getTime() > now.getTime() ? today : addDays(today, 1);
+      const today = atHour(now, to);
+      return today.getTime() > now.getTime() ? today : atHour(now, to, 1);
     }
     case 'deep-pause':
     case 'always':
@@ -137,11 +137,11 @@ const FIRMNESS_RANK: Record<HardBlockFirmness, number> = {
   'ask-circle': 2,
 };
 
-/** The hours 0–23 a night window covers. */
+/** The half hours (0–47) a night window covers. */
 function windowSet(fromHour: number, toHour: number): Set<number> {
-  const out = new Set<number>();
-  for (let h = fromHour, n = 0; n < ((toHour - fromHour + 24) % 24 || 24); h = (h + 1) % 24, n++) out.add(h);
-  return out;
+  const from = Math.round(fromHour * 2);
+  const length = (Math.round(toHour * 2) - from + 48) % 48 || 48;
+  return new Set(Array.from({ length }, (_, i) => (from + i) % 48));
 }
 
 /**

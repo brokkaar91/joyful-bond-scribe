@@ -13,6 +13,30 @@ import android.util.Log
  */
 class ScheduleReceiver : BroadcastReceiver() {
 
+  companion object {
+    /** Only for someone who is really still there: screen on, same app in front. */
+    fun checkStillInFront(context: Context, target: String) {
+      ForegroundBus.attach(context)
+      val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+      if (power?.isInteractive == false) return
+      val usage = UsageReader(context)
+      val front = ForegroundBus.lastForeground ?: usage.currentForegroundPackage()
+      if (front != target) return
+      // Android's own log has the last word where it can be read: a switch the
+      // detector missed (a home screen that does not report itself) must not
+      // put a pause over something else. Then report that switch instead.
+      val since = System.currentTimeMillis() - ForegroundBus.lastForegroundAt + 2_000L
+      val really = usage.currentForegroundPackage(since.coerceIn(10_000L, MAX_LOOK_BACK_MS))
+      if (really != null && really != target && ForegroundBus.countsAsSwitch(really)) {
+        ForegroundBus.publishForeground(really, "usage-stats")
+        return
+      }
+      ForegroundBus.publishDoomscroll(target)
+    }
+
+    private const val MAX_LOOK_BACK_MS = 60 * 60_000L
+  }
+
   override fun onReceive(context: Context?, intent: Intent?) {
     // A receiver that throws crashes the app; an alarm is never worth that.
     try {
@@ -30,12 +54,8 @@ class ScheduleReceiver : BroadcastReceiver() {
     if (action == Scheduler.ACTION_DOOMSCROLL_CHECK) {
       if (context == null) return
       val target = intent.getStringExtra(Scheduler.EXTRA_PACKAGE) ?: return
-      ForegroundBus.attach(context)
-      // Only for someone who is really still there: screen on, same app in front.
-      val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-      if (power?.isInteractive == false) return
-      val front = ForegroundBus.lastForeground ?: UsageReader(context).currentForegroundPackage()
-      if (front == target) ForegroundBus.publishDoomscroll(target)
+      Scheduler(context).dropDoomscrollTimer()
+      checkStillInFront(context, target)
       return
     }
 

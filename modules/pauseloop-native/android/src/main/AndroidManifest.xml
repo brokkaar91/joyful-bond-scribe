@@ -23,11 +23,16 @@
   <!-- Deliberately NOT declared, per CLAUDE.md rule 4:
        QUERY_ALL_PACKAGES, BIND_DEVICE_ADMIN, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. -->
 
-  <!-- Listing the user's launcher apps without QUERY_ALL_PACKAGES. -->
+  <!-- Listing the user's launcher apps without QUERY_ALL_PACKAGES, and knowing
+       which app is the home screen: going back there is leaving an app. -->
   <queries>
     <intent>
       <action android:name="android.intent.action.MAIN" />
       <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.HOME" />
     </intent>
   </queries>
 

@@ -1,5 +1,4 @@
-import { router } from 'expo-router';
-
+import { SAME_VISIT_MS } from '@/config/constants';
 import { getSetting, insertDoomscroll, updateDoomscroll } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
 import {
@@ -10,6 +9,7 @@ import {
   isLate,
   loopsFor,
   nextSampleAt,
+  resumeRun,
   sampleRun,
   startRun,
   type DoomscrollSettings,
@@ -18,40 +18,52 @@ import {
 } from '@/lib/doomscroll';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { earliest } from '@/lib/limits';
-import { limitEndsAtFor } from '@/services/limits';
-import { cancelCheckIn } from '@/services/nudges';
+import type { Stop } from '@/lib/nextStop';
+import { nextStopFor } from '@/services/limits';
 import { usePermissions } from '@/store/permissions';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
 /**
- * The Doomscroll limit at run time (the rules are in src/lib/doomscroll.ts).
+ * The Scroll limit at run time (the rules are in src/lib/doomscroll.ts), and
+ * with it everything that can still happen while an app is open: a block that
+ * begins, the ten minutes inside a block that end, a limit that runs out.
  *
- * A stretch starts when the user is in a chosen app without a pause in the way
- * (opened in a grace window, or with "Open anyway"). An alarm on the native
- * side checks back while the same app is in front with the screen on. With the
- * scroll meter it samples every few minutes, so only real scrolling counts (a
- * podcast or a long video on YouTube does not); without it, at the limit. Once
- * the limit is reached, the doomscroll pause opens over the app. Leaving the
- * app, opening ScreenLimit or switching the screen off ends the stretch.
+ * A stretch starts when the user is in an app without a pause in the way. A
+ * timer on the native side checks back while the same app is in front with the
+ * screen on. With the scroll meter it samples every few minutes, so only real
+ * scrolling counts (a podcast or a long video does not); without it, at the
+ * limit. This only says what is due; the foreground watcher shows it. Leaving
+ * the app, opening ScreenLimit or switching the screen off ends the stretch,
+ * unless the user is back within a minute (SAME_VISIT_MS): a short hop is not
+ * a break, or hopping out every 14 minutes would keep the limit away for good.
  */
 
 type Stretch = {
   packageName: string;
   label: string;
+  /** A chosen app, where the Scroll limit counts. Other apps are only watched for a block that begins. */
+  chosen: boolean;
   /** Unbroken scrolling so far: when it began, the last sample, "5 more minutes". */
   run: ScrollRun;
-  /** Doomscroll pauses shown so far in this run of scrolling. */
+  /** Scroll limit pauses shown so far in this run of scrolling. */
   pauses: number;
   /** The database row, made at the first pause: shorter stretches are not doomscrolling. */
   rowId: number | null;
-  /** True while our own doomscroll pause is on screen. */
+  /** True while our own Scroll limit pause is on screen. */
   showing: boolean;
-  /** When the app's App limit or Daily limit runs out in this stretch, if it does. */
-  limitAt: number | null;
+  /** The next thing that has to happen in this app whatever the thumb does. */
+  stop: Stop | null;
 };
 
 let stretch: Stretch | null = null;
+/** The stretch the user just left, for coming back to it within a minute. */
+let left: { stretch: Stretch; at: number } | null = null;
+
+/** What is due in the app that is open: the Scroll limit pause, or a limit or block to decide on. */
+export type Due =
+  | { why: 'limit' | 'block' }
+  | { why: 'scroll'; label: string; minutes: number; loops: number; meters: number; late: boolean };
 
 let queue: Promise<void> = Promise.resolve();
 function inOrder<T>(task: () => Promise<T>): Promise<T> {
@@ -85,11 +97,12 @@ function measured(): boolean {
   return PauseLoopNative.hasScrollMeter() && p.accessibility && p.serviceHealthy;
 }
 
-/** The next wake-up: a Scroll limit sample, the limit running out, or `at` if given. */
-async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSettings, at?: number): Promise<void> {
-  const next = earliest(at ?? (isOn() ? nextSampleAt(s.run, now, settings, measured()) : null), s.limitAt);
+/** The next wake-up: a Scroll limit sample, or the next stop, whichever comes first. */
+async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSettings): Promise<void> {
+  const sample = s.chosen && isOn() ? nextSampleAt(s.run, now, settings, measured()) : null;
+  const next = earliest(sample, s.stop?.at);
   if (next === null) return;
-  await PauseLoopNative.scheduleDoomscrollCheck(s.packageName, new Date(next)).catch(() => undefined);
+  await PauseLoopNative.scheduleDoomscrollCheck(s.packageName, new Date(Math.max(next, now + 1000))).catch(() => undefined);
 }
 
 /** Close the database row of a run that reached the limit. */
@@ -109,98 +122,90 @@ async function end(now: number, outcome: 'stopped' | 'left'): Promise<void> {
   await closeRow(s, now, outcome);
 }
 
-/** The user is in a chosen app now. Staying in it keeps the same stretch. */
-export function doomscrollStart(packageName: string, label: string, now = Date.now()): Promise<void> {
+/**
+ * The user is in this app now, without a pause in the way. Still the same
+ * stretch when they never left it, or were back within a minute; what comes
+ * next (a block, a limit) is looked up again either way.
+ */
+export function doomscrollStart(packageName: string, label: string, chosen = true, now = Date.now()): Promise<void> {
   return inOrder(async () => {
-    if (stretch?.packageName === packageName) return;
-    // Watched for the Scroll limit, or for a limit that runs out while the app is open.
-    const limitAt = await limitEndsAtFor(packageName, now);
-    if (!isOn() && limitAt === null) return;
+    const stop = await nextStopFor(packageName, now);
+    if (stretch?.packageName === packageName) {
+      stretch.stop = stop;
+      stretch.chosen = chosen;
+      await scheduleNext(stretch, now, await doomscrollSettings());
+      return;
+    }
     await end(now, 'left');
+    const back = left && left.stretch.packageName === packageName && now - left.at < SAME_VISIT_MS ? left.stretch : null;
+    left = null;
+    if (!(chosen && isOn()) && stop === null) return;
     const settings = await doomscrollSettings();
-    const s: Stretch = {
-      packageName,
-      label,
-      run: startRun(now, await metersNow(packageName)),
-      pauses: 0,
-      rowId: null,
-      showing: false,
-      limitAt,
-    };
+    const meters = await metersNow(packageName);
+    const s: Stretch = back
+      ? { ...back, label, chosen, stop, showing: false, run: resumeRun(back.run, now, meters) }
+      : { packageName, label, chosen, run: startRun(now, meters), pauses: 0, rowId: null, showing: false, stop };
     stretch = s;
     await scheduleNext(s, now, settings);
   });
 }
 
 /**
- * Any app switch, or `null` for the screen going off and ScreenLimit itself
- * coming to the front (which is also where the doomscroll pause shows).
+ * Any app switch, or `null` for the home screen, the screen going off and
+ * ScreenLimit itself coming to the front. Our own Scroll limit pause is
+ * ScreenLimit in front too, and does not end the stretch it is about.
  */
 export function doomscrollOnSwitch(packageName: string | null, now = Date.now()): Promise<void> {
   return inOrder(async () => {
     const s = stretch;
-    if (!s) return;
-    if (s.showing) {
-      // Our own pause is up: that is ScreenLimit in front, not a switch.
-      if (packageName === null) return;
-      // Back in the app without choosing: the same as "5 more minutes".
-      if (packageName === s.packageName) {
-        s.showing = false;
-        s.run = continueRun(s.run, now, await metersNow(s.packageName));
-        await scheduleNext(s, now, await doomscrollSettings());
-        return;
-      }
-    }
-    if (packageName !== s.packageName) await end(now, 'left');
+    if (!s || packageName === s.packageName || (s.showing && packageName === null)) return;
+    // The row is closed now, but kept: coming back within a minute goes on in it.
+    const rowId = s.rowId;
+    await end(now, 'left');
+    left = { stretch: { ...s, rowId }, at: now };
+  });
+}
+
+/** A pause of ours came up in this app, or the Scroll limit pause was left without a choice: the stretch is over for good. */
+export function doomscrollEnd(now = Date.now()): Promise<void> {
+  return inOrder(async () => {
+    await end(now, 'left');
+    left = null;
   });
 }
 
 /**
- * "5 more minutes" also opens a grace window, ending when the next check is
- * due; a window ending within this much is not a reason to wait.
- */
-const GRACE_SLACK_MS = 60_000;
-
-/**
  * The check came due while another pause of ours was up (a block screen, say):
- * try again a minute later, instead of letting the stretch go unwatched.
+ * try again a minute later, instead of letting the app go unwatched.
  */
 export function doomscrollLater(packageName: string, now = Date.now()): Promise<void> {
   return inOrder(async () => {
     const s = stretch;
-    if (!isOn() || !s || s.packageName !== packageName || s.showing) return;
+    if (!s || s.packageName !== packageName || s.showing) return;
     await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(now + 60_000)).catch(() => undefined);
   });
 }
 
 /**
- * The native check came due with the app still in front. With the scroll
- * meter, a sample: still scrolling, and long enough? Then (or at the limit,
- * without the meter) the doomscroll pause opens. Returns true when it did.
- * `graceUntil`: when the app's "Open for N min" window ends, if one runs.
+ * The native check came due with the app still in front. First the next stop: a
+ * block that begins or a limit that runs out goes before the Scroll limit
+ * (Geoff, 2026-12-18). Then a sample of the scrolling: long enough, and still
+ * going? Null when nothing is due; the next check is then planned already.
  */
-export function doomscrollCheck(packageName: string, now = Date.now(), graceUntil = 0): Promise<boolean | 'limit'> {
-  return inOrder(async (): Promise<boolean | 'limit'> => {
+export function doomscrollCheck(packageName: string, now = Date.now()): Promise<Due | null> {
+  return inOrder(async (): Promise<Due | null> => {
     const s = stretch;
-    if (!s || s.packageName !== packageName || s.showing) return false;
+    if (!s || s.packageName !== packageName || s.showing) return null;
     const settings = await doomscrollSettings();
-    // A limit goes before a pause (Geoff, 2026-12-18): the App limit or Daily
-    // limit ran out while the app was open, so the longer pause comes now, even
-    // inside a chosen "Open for …" time. The watcher shows it.
-    if (s.limitAt !== null && now >= s.limitAt - 30_000) {
-      s.limitAt = null;
-      return 'limit';
+    // Minutes are counted whole, so a limit may be called half a minute early.
+    if (s.stop && now >= s.stop.at - (s.stop.why === 'limit' ? 30_000 : 0)) {
+      const why = s.stop.why;
+      s.stop = null;
+      return { why };
     }
-    if (!isOn()) {
+    if (!s.chosen || !isOn()) {
       await scheduleNext(s, now, settings);
-      return false;
-    }
-    // The user chose "Open for 10 min": that time is theirs. Those choices never
-    // go past the Scroll limit, so the limit comes right at the end of it, just
-    // before the check-in would, and takes its place (one moment, not two).
-    if (graceUntil - now > GRACE_SLACK_MS) {
-      await scheduleNext(s, now, settings, graceUntil - 30_000);
-      return false;
+      return null;
     }
     const meters = measured() ? await metersNow(packageName) : null;
     const sample = sampleRun(s.run, now, meters, settings);
@@ -214,7 +219,7 @@ export function doomscrollCheck(packageName: string, now = Date.now(), graceUnti
         s.pauses = 0;
       }
       await scheduleNext(s, now, settings);
-      return false;
+      return null;
     }
 
     const since = s.run.since ?? now;
@@ -225,24 +230,15 @@ export function doomscrollCheck(packageName: string, now = Date.now(), graceUnti
       s.rowId = await insertDoomscroll({ package: packageName, startedAt: since }).catch(() => null);
     }
     if (s.rowId !== null) await updateDoomscroll(s.rowId, { pauses: s.pauses }).catch(() => undefined);
-
-    const scrolled = meters === null ? 0 : Math.max(0, meters - s.run.sinceMeters);
     await PauseLoopNative.stopDim().catch(() => undefined);
-    // The pause takes the place of the "Still in …?" check-in, if one is waiting.
-    await cancelCheckIn(packageName, now);
-    await PauseLoopNative.showPause(packageName, 'doomscroll').catch(() => false);
-    router.push({
-      pathname: '/pause/doomscroll',
-      params: {
-        package: packageName,
-        label: s.label,
-        minutes: String(Math.max(1, Math.round((now - since) / 60_000))),
-        loops: String(loops),
-        meters: String(Math.round(scrolled)),
-        late: isLate(new Date(now), settings) ? '1' : '0',
-      },
-    });
-    return true;
+    return {
+      why: 'scroll',
+      label: s.label,
+      minutes: Math.max(1, Math.round((now - since) / 60_000)),
+      loops,
+      meters: Math.round(meters === null ? 0 : Math.max(0, meters - s.run.sinceMeters)),
+      late: isLate(new Date(now), settings),
+    };
   });
 }
 
@@ -280,6 +276,7 @@ export function doomscrollChoice(choice: 'stop' | 'more', mood: Mood | null, now
 export function doomscrollReset(): Promise<void> {
   return inOrder(async () => {
     stretch = null;
+    left = null;
     await PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined);
     await PauseLoopNative.stopDim().catch(() => undefined);
   });

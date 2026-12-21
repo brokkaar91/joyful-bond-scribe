@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 
 import { ThemeProvider } from '@/theme';
 import { useSettings } from '@/store/settings';
-import { isNightHour } from '@/theme/ThemeProvider';
+import { isNightHour } from '@/theme/night';
 
 /**
  * The pause screens are the only place the night palette applies: a bright

@@ -136,6 +136,14 @@ export function continueRun(run: ScrollRun, now: number, meters: number): Scroll
   return { ...run, since: run.since ?? now, moreAt: now, sampleAt: now, sampleMeters: meters };
 }
 
+/**
+ * Back in the app after a short hop: the same run, sampled again from here, so
+ * the seconds away count neither as scrolling nor as rest.
+ */
+export function resumeRun(run: ScrollRun, now: number, meters: number): ScrollRun {
+  return { ...run, sampleAt: now, sampleMeters: meters };
+}
+
 /** When the pause is due for this run, or null while not scrolling. */
 export function dueAt(run: ScrollRun, s: DoomscrollSettings): number | null {
   if (run.since === null) return null;

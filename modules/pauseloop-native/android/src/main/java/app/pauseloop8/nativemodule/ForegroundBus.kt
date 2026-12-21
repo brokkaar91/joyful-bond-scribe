@@ -18,6 +18,9 @@ object ForegroundBus {
   /** Not an app: the package name JavaScript gets when the screen goes off. */
   const val SCREEN_OFF = "screen.off"
 
+  /** Not an app: the package name JavaScript gets when the home screen comes up. */
+  const val HOME_SCREEN = "home.screen"
+
   /** Ignore a repeat of the same package inside this window. */
   private const val DEBOUNCE_MS = 700L
 
@@ -193,9 +196,16 @@ object ForegroundBus {
       .apply()
   }
 
-  /** Never reported: our own UI, the launcher, system UI, keyboards. */
+  /** Never reported as an app: our own UI, system UI, permission dialogs, keyboards (and the home screen, below). */
   @Volatile
   var ignoredPackages: Set<String> = emptySet()
+
+  /**
+   * The phone's home screens. Never an app the user opened, but coming back to
+   * one is leaving the app that was open, so it is reported as HOME_SCREEN.
+   */
+  @Volatile
+  var homePackages: Set<String> = emptySet()
 
   /**
    * Called by everything that can run without the app's JavaScript: the
@@ -323,6 +333,10 @@ object ForegroundBus {
    */
   fun publishForeground(packageName: String, source: String, now: Long = System.currentTimeMillis()): Boolean {
     if (packageName.isEmpty()) return false
+    if (homePackages.contains(packageName)) {
+      publishHome(now)
+      return false
+    }
     if (ignoredPackages.contains(packageName)) return false
 
     // Both detectors can see the same switch; only the first one counts.
@@ -352,6 +366,14 @@ object ForegroundBus {
   val lastForeground: String?
     get() = lastPackage
 
+  /** When that was reported. */
+  val lastForegroundAt: Long
+    get() = lastAt
+
+  /** Whether `packageName` in front means the app before it was left: not our own pause, a keyboard or a system dialog. */
+  fun countsAsSwitch(packageName: String): Boolean =
+    homePackages.contains(packageName) || !ignoredPackages.contains(packageName)
+
   /**
    * The Doomscroll limit's check came due and `packageName` is still in front:
    * tell JavaScript, which decides whether a doomscroll pause is due. Without
@@ -376,6 +398,32 @@ object ForegroundBus {
     deliver("screen off", { target(Foreground(SCREEN_OFF, "screen", now, false)) }) {
       if (listener === target) listener = null
     }
+  }
+
+  /**
+   * The home screen (or recents, which is part of it) came to the front: the app
+   * that was open is left. Without this, an app stayed "open" for JavaScript
+   * until another one was: no new pause after coming back to it, and a limit
+   * that ran out could come up over the home screen (the audit of 2026-12-21).
+   */
+  private fun publishHome(now: Long) {
+    if (lastPackage == HOME_SCREEN) return
+    lastPackage = HOME_SCREEN
+    lastAt = now
+    val target = listener ?: return
+    deliver("home", { target(Foreground(HOME_SCREEN, "home", now, false)) }) {
+      if (listener === target) listener = null
+    }
+  }
+
+  /**
+   * The phone was unlocked. The app that was left in front usually reports
+   * itself again; where Android stays silent, `current` (from the usage log)
+   * does it, so an app that is open again counts as opened.
+   */
+  fun publishAfterUnlock(current: String?) {
+    if (lastPackage != SCREEN_OFF || current == null) return
+    publishForeground(current, "usage-stats")
   }
 
   fun publishBrowserUrl(packageName: String, host: String) {

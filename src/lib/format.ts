@@ -69,7 +69,7 @@ export function weekdayLetter(day: number): string {
   return tr('S M T W T F S').split(' ')[day] ?? '';
 }
 
-/** "23:48", always 24-hour — the app is for NL and Flanders. */
+/** "23:48", or "11:48 PM" where the phone's country and clock use that, whatever the language. */
 export function formatClock(date: Date): string {
   if (!uses24hClock()) {
     const h12 = date.getHours() % 12 || 12;
@@ -78,6 +78,16 @@ export function formatClock(date: Date): string {
   const h = String(date.getHours()).padStart(2, '0');
   const m = String(date.getMinutes()).padStart(2, '0');
   return `${h}:${m}`;
+}
+
+/** An hour from midnight as a time of day: 22.5 → "22:30" or "10:30 PM"; 24 is midnight. */
+export function formatHour(hour: number): string {
+  return formatClock(new Date(2026, 0, 5, 0, Math.round(hour * 60)));
+}
+
+/** "22:30 – 07:00". */
+export function formatHours(from: number, to: number): string {
+  return `${formatHour(from)} – ${formatHour(to)}`;
 }
 
 /** Percentage change, signed, as the reports show it ("−20%", "+8%"). */

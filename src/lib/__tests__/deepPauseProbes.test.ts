@@ -116,6 +116,6 @@ describe('activePackages', () => {
     };
     const out = activePackages([old], [], now);
     expect(out.packages.size).toBe(0);
-    expect(out.unbreakable).toBe(false);
+    expect(out.strict.size).toBe(0);
   });
 });

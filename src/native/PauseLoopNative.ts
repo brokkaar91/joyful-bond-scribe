@@ -13,14 +13,18 @@ import type { UsageEvent, UsageEventKind } from '@/lib/usage';
 /** Not an app: what the native side reports when the screen goes off. */
 export const SCREEN_OFF = 'screen.off';
 
+/** Not an app either: what the native side reports when the home screen (or recents) comes to the front. */
+export const HOME_SCREEN = 'home.screen';
+
 export type ForegroundEvent = {
   packageName: string;
   /**
    * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
    * 'screen' is the screen going off (packageName SCREEN_OFF);
-   * 'doomscroll' is the Doomscroll limit's check finding the app still in front.
+   * 'home' is the home screen coming up (packageName HOME_SCREEN);
+   * 'doomscroll' is the Scroll limit's timer finding the app still in front.
    */
-  source: 'accessibility' | 'usage-stats' | 'screen' | 'doomscroll';
+  source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'doomscroll';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just
