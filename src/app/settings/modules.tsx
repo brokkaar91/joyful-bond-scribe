@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { GlassCard, Segmented, SettingsScreen, Toggle } from '@/components';
 import { FEATURES, MODULE_META } from '@/config/features';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { formatHour } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -23,6 +24,16 @@ export default function YourPause() {
     value: f,
     label: FIRMNESS_META[f].label,
   }));
+
+  // Everything about how the pause looks and feels, in one place (they used to
+  // be loose switches in Settings).
+  const switches = [
+    ...(FEATURES.facts
+      ? [{ title: MODULE_META.facts.title, text: MODULE_META.facts.description, value: settings.modules.facts, onChange: (v: boolean) => void settings.setModule('facts', v) }]
+      : []),
+    { title: tr('Evening mode'), text: tr('A darker pause after {time}', { time: formatHour(23) }), value: settings.nightModeEnabled, onChange: (v: boolean) => void settings.setNightMode(v) },
+    { title: tr('Haptics'), text: tr('A small tick at each breath'), value: settings.hapticsEnabled, onChange: (v: boolean) => void settings.setHaptics(v) },
+  ];
 
   return (
     <SettingsScreen help="modules"
@@ -52,25 +63,21 @@ export default function YourPause() {
         ) : null}
 
         <Text style={[t.caption, { color: c.textMuted }]}>
-          {tr('Gentle = short pause, easy to skip · Balanced = pause + question · Firm = longer pause, hold to open')}
+          {FIRMNESS_META[settings.firmness.scroll].description}
         </Text>
       </GlassCard>
 
-      {FEATURES.facts ? (
-        <GlassCard padded={false}>
-          <View style={styles.row}>
+      <GlassCard padded={false}>
+        {switches.map((s, i) => (
+          <View key={s.title} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
             <View style={styles.rowText}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{MODULE_META.facts.title}</Text>
-              <Text style={[t.caption, { color: c.textMuted }]}>{MODULE_META.facts.description}</Text>
+              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{s.title}</Text>
+              <Text style={[t.caption, { color: c.textMuted }]}>{s.text}</Text>
             </View>
-            <Toggle
-              value={settings.modules.facts}
-              onChange={(v) => void settings.setModule('facts', v)}
-              label={MODULE_META.facts.title}
-            />
+            <Toggle value={s.value} onChange={s.onChange} label={s.title} />
           </View>
-        </GlassCard>
-      ) : null}
+        ))}
+      </GlassCard>
     </SettingsScreen>
   );
 }

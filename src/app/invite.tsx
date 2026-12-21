@@ -149,7 +149,7 @@ function RewardCard({ friends, reward, state, count }: { friends: number; reward
       <View style={styles.rewardIcon}>
         <Icon name={l.icon} size={20} color={l.text} strokeWidth={2.2} />
       </View>
-      <Text style={[t.display, { fontSize: 19, lineHeight: 22, textAlign: 'center', color: c.textPrimary }]}>{rewardName(reward)}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[t.display, { fontSize: 18, lineHeight: 22, textAlign: 'center', color: c.textPrimary }]}>{rewardName(reward)}</Text>
       <Text style={[t.caption, { fontSize: 11, textAlign: 'center', color: c.textSecondary }]}>{tr('at {n} friends', { n: friends })}</Text>
       <Text style={[t.caption, { fontSize: 11, fontWeight: '800', textAlign: 'center', color: l.text }]}>{badge}</Text>
     </View>
@@ -158,7 +158,7 @@ function RewardCard({ friends, reward, state, count }: { friends: number; reward
 
 const styles = StyleSheet.create({
   cards: { flexDirection: 'row', gap: space.sm, paddingVertical: space.sm },
-  reward: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6, borderRadius: 18, borderWidth: 1.5, paddingVertical: space.md, paddingHorizontal: space.sm },
+  reward: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6, borderRadius: 18, borderWidth: 1.5, paddingVertical: space.md, paddingHorizontal: 4 },
   rewardNext: { transform: [{ scale: 1.05 }] },
   rewardIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.08)', alignItems: 'center', justifyContent: 'center' },
   dotsWrap: { alignItems: 'center', gap: space.sm },

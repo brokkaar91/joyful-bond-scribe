@@ -169,7 +169,7 @@ export default function DoomscrollPause() {
         contentContainerStyle={[
           styles.content,
           // DS1 (Geoff, 2026-12-07): the breath is the centre of the screen.
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          { paddingTop: insets.top + space.lg, paddingBottom: space.md },
         ]}
       >
         <View style={styles.top}>
@@ -214,7 +214,7 @@ export default function DoomscrollPause() {
             </View>
           ) : null}
 
-          {fact ? <FactCard fact={fact} compact /> : null}
+          {fact ? <FactCard fact={fact} compact small /> : null}
 
           {late ? null : (
             <View style={styles.question}>
@@ -246,16 +246,17 @@ export default function DoomscrollPause() {
             </View>
           )}
 
-          <View style={styles.spacer} />
-
+        </Reveal>
+      </ScrollView>
+      {/* Both choices stay in view on a small phone, too. */}
+      <Reveal play={play} delay={INTRO_MS + 300} style={[styles.actions, { paddingBottom: insets.bottom + space.base }]}>
           <PrimaryButton label={late ? tr('Good night — stop scrolling') : tr('Stop scrolling')} onPress={() => void stop()} />
           <GlassButton
             label={left > 0 ? tr('5 more minutes · {seconds} s', { seconds: left }) : tr('5 more minutes')}
             disabled={left > 0 || busy}
             onPress={() => void more()}
           />
-        </Reveal>
-      </ScrollView>
+      </Reveal>
       <IntroStage play={play} hold={INTRO_MS - 250}>
         <FeedBrake play={play} night={late} />
       </IntroStage>
@@ -365,6 +366,6 @@ const styles = StyleSheet.create({
   question: { gap: space.sm },
   moods: { flexDirection: 'row', gap: space.sm },
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  spacer: { flexGrow: 1, minHeight: space.md },
+  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
   rest: { flexGrow: 1, gap: space.base },
 });

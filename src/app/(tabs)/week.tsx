@@ -144,14 +144,14 @@ export default function Week() {
             {earlier.days >= 4 && earlier.minutes > 0 ? (
               <View style={[styles.pill, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
                 <Icon name="wave" size={14} color={c.link} />
-                <Text style={[t.caption, { fontWeight: '700', color: c.textPrimary }]}>
+                <Text style={[t.caption, { flexShrink: 1, fontWeight: '700', color: c.textPrimary }]}>
                   {tr('{currentAvg} a day vs the week before', { currentAvg: formatDelta(now.minutes, earlier.minutes) })}
                 </Text>
               </View>
             ) : null}
             {years > 0 ? (
               <View style={[styles.pill, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                <Text style={[t.caption, { fontWeight: '700', color: c.accent }]}>
+                <Text style={[t.caption, { flexShrink: 1, fontWeight: '700', color: c.accent }]}>
                   {tr('≈ {years} years back by 80 at this pace', { years: formatYears(years) })}
                 </Text>
               </View>
@@ -186,7 +186,8 @@ export default function Week() {
             <View
               accessible
               accessibilityLabel={days.map((d) => `${d.initial}: ${formatDuration(d.minutes)}`).join(', ')}
-              style={[styles.chart, { height: CHART_H }]}
+              // Room for "Before" above its line, or it runs through the title.
+              style={[styles.chart, { height: CHART_H, marginTop: hasBefore ? 16 : 0 }]}
             >
               {hasBefore ? (
                 <View style={[styles.beforeLine, { bottom: (before / max) * CHART_H, borderColor: c.textSecondary }]}>
@@ -263,7 +264,7 @@ export default function Week() {
           ))}
           {busiest ? (
             <Text style={[t.body, { fontSize: 15, color: c.textPrimary }]}>
-              {trCount(busiest.count, 'Strongest {band}: {n} try this week.', 'Strongest {band}: {n} tries this week.', {
+              {trCount(busiest.count, 'Most often: {band}, {n} time this week.', 'Most often: {band}, {n} times this week.', {
                 band: bandLabel(busiest.band).toLowerCase(),
               })}
             </Text>

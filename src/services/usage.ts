@@ -97,6 +97,15 @@ export async function today(now = new Date()): Promise<DayUsage> {
   return day ?? { key: dayKey(now), perPackage: {}, total: 0 };
 }
 
+/** Yesterday up to the same time of day as now, for "3 fewer than yesterday by now". */
+export async function yesterdayByNow(now = new Date()): Promise<DayUsage | null> {
+  const [day] = lastCompleteDays(1, now);
+  if (!day) return null;
+  const until = new Date(day.start.getFullYear(), day.start.getMonth(), day.start.getDate(), now.getHours(), now.getMinutes());
+  const [usage] = await read([{ ...day, end: until }], now);
+  return usage ?? null;
+}
+
 /** The last seven days including today, oldest first — the week view. */
 export async function week(now = new Date()): Promise<DayUsage[]> {
   const [past, current] = await Promise.all([completeDays(6, now), today(now)]);

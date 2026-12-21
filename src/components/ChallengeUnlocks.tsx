@@ -171,7 +171,7 @@ export function UnlockGrid({ day, onPick }: { day: number; onPick?: (unlock: Cha
               <Text numberOfLines={2} style={[t.bodyMedium, { fontSize: 13, lineHeight: 16, color: c.textPrimary }]}>
                 {info.title()}
               </Text>
-              <Text numberOfLines={1} style={[t.caption, { fontSize: 11, color: c.textSecondary }]}>
+              <Text numberOfLines={2} style={[t.caption, { fontSize: 11, lineHeight: 14, color: c.textSecondary }]}>
                 {info.short()}
               </Text>
             </Pressable>

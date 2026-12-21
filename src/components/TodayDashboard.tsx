@@ -30,7 +30,6 @@ export type TodayDashboardProps = {
   minutesToday: number;
   wonBackWeek: number | null;
   wonBackSeries: number[];
-  wonBackLine: string | null;
   /** The time back a week the app timers aim for (GM1), when set. */
   wonBackGoal?: number | null;
   opens: number;
@@ -71,7 +70,6 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                 {tr('Goal: {goal} a week', { goal: formatDuration(p.wonBackGoal) })}
               </Text>
             ) : null}
-            {p.wonBackLine ? <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{p.wonBackLine}</Text> : null}
           </>
         ) : (
           <>
@@ -172,21 +170,21 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         {p.opensYesterday !== null ? (
           <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: p.opens <= p.opensYesterday ? '#6EE7B7' : c.textSecondary }]}>
             {p.opens <= p.opensYesterday
-              ? tr('▼ {n} fewer than yesterday', { n: p.opensYesterday - p.opens })
-              : tr('{n} more than yesterday', { n: p.opens - p.opensYesterday })}
+              ? tr('▼ {n} fewer than yesterday by now', { n: p.opensYesterday - p.opens })
+              : tr('{n} more than yesterday by now', { n: p.opens - p.opensYesterday })}
           </Text>
         ) : null}
       </Tile>
 
       <Tile>
-        <Label text={tr('Not opened')} />
+        <Label text={tr('Pauses')} />
         <View style={styles.ringRow}>
           <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={MINT} id="letgo">
             <View />
           </ProgressRing>
           <Text style={[t.numeric, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{`${p.letGo}/${p.pausesTotal}`}</Text>
         </View>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('after a pause today')}</Text>
+        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('app not opened')}</Text>
       </Tile>
 
       {FEATURES.ai ? (

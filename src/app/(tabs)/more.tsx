@@ -10,9 +10,9 @@ import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { FIRMNESS_META } from '@/lib/firmness';
-import { formatHour } from '@/lib/format';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { pauseStyleName } from '@/lib/pauseScene';
+import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
@@ -45,7 +45,7 @@ export default function More() {
       : premium.kind === 'lifetime'
         ? tr('Premium for life')
         : premium.active
-          ? 'Premium'
+          ? { yearly: tr('Yearly plan'), monthly: tr('Monthly plan'), student: tr('Student plan'), lifetime: tr('Premium for life') }[planKindOf(premium.productId) ?? 'yearly']
           : tr('Everything included');
 
   const sections: {
@@ -82,14 +82,6 @@ export default function More() {
             }]
           : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        {
-          icon: 'moon' as IconName, title: tr('Evening mode'),
-          value: tr('A darker pause after {time}', { time: formatHour(23) }),
-          toggle: {
-            value: settings.nightModeEnabled,
-            onChange: (v) => void settings.setNightMode(v),
-          },
-        },
         ...(PAUSE_SCENES_ENABLED && PAUSE_STYLE_PICKER_ENABLED
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
@@ -108,11 +100,6 @@ export default function More() {
           icon: 'check' as IconName, title: tr('Your age'),
           value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
           href: '/settings/age',
-        },
-        {
-          icon: 'wave' as IconName, title: tr('Haptics'),
-          value: tr('A small tick at each breath'),
-          toggle: { value: settings.hapticsEnabled, onChange: (v) => void settings.setHaptics(v) },
         },
       ],
     },

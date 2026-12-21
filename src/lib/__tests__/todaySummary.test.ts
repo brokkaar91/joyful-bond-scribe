@@ -1,4 +1,4 @@
-import { buildTodaySummary, wonBackLine } from '../todaySummary';
+import { buildTodaySummary } from '../todaySummary';
 
 const day = (perPackage: Record<string, number>, opens: Record<string, number> = {}) => ({
   key: 'd',
@@ -14,7 +14,6 @@ const summary = (used: number, over: Partial<Parameters<typeof buildTodaySummary
     chosen,
     budgetMin: 120,
     beforeDaily: 150,
-    wonBackWeek: null,
     pauses: { total: 5, letGo: 2 },
     ...over,
   });
@@ -30,7 +29,7 @@ describe('buildTodaySummary', () => {
   it('says the goal is less than before, and where today stands', () => {
     expect(summary(94).goal).toEqual({
       text: 'Your goal: under 2 hours a day, 30m less than your usual 2h 30m.',
-      today: '26m to go today.',
+      today: '26 min left of your 2h today.',
       over: false,
     });
     expect(summary(135).goal).toMatchObject({ today: 'Past it today. Tomorrow is new.', over: true });
@@ -47,28 +46,15 @@ describe('the block never sits empty', () => {
       chosen,
       budgetMin: 120,
       beforeDaily: 0,
-      wonBackWeek: null,
       pauses: { total: 0, letGo: 0 },
     });
     expect(s.scope).toBe('phone');
     expect(s.minutes).toBe(203);
     // The goal stays about the chosen apps.
-    expect(s.goal!.today).toBe('1h 57m to go today.');
+    expect(s.goal!.today).toBe('1h 57m left of your 2h today.');
   });
 
   it('stays on the chosen apps once they have time', () => {
     expect(summary(94).scope).toBe('apps');
-  });
-});
-
-describe('wonBackLine', () => {
-  it('tells the week in one plain sentence', () => {
-    expect(wonBackLine(439)).toBe('This week you won back 7h 19m.');
-    expect(wonBackLine(15)).toBe('This week you won back 15m.');
-  });
-
-  it('stays quiet until there is something to say', () => {
-    expect(wonBackLine(null)).toBeNull();
-    expect(wonBackLine(5)).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { formatDuration, ordinal } from '@/lib/format';
+import { formatDuration } from '@/lib/format';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -43,7 +43,7 @@ export default function TodayCard({ appLabel, minutes, opens }: { appLabel: stri
         <View style={[styles.num, styles.numRight, { borderLeftColor: c.glassBorder }]}>
           <Text style={[t.display, styles.bigText, { color: LILAC }]}>{`${shownOpens}×`}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {opens > 1 ? tr('opened today, this is the {nth}', { nth: ordinal(opens) }) : tr('the first time today')}
+            {opens > 1 ? tr('opened today') : tr('the first time today')}
           </Text>
         </View>
       </View>

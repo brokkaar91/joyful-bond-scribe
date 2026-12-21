@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import Animated, {
   Easing,
@@ -18,6 +18,7 @@ import {
   GlassCard,
   Icon,
   InviteTodayCard,
+  Logo,
   LogoLockup,
   PrimaryButton,
   ProgressRing,
@@ -117,6 +118,8 @@ function ShieldWithApps({ apps }: { apps: { pkg: string; label: string }[] }) {
 export default function Today() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  // On a narrow phone the name next to the shield pushed Settings off the screen.
+  const narrow = useWindowDimensions().width < 400;
   const usage = useUsage();
   const installedLabels = useAppIcons((s) => s.labels);
   const settings = useSettings();
@@ -145,6 +148,8 @@ export default function Today() {
   const guard = useSiteGuard((s) => s.guard);
   const [pausesToday, setPausesToday] = useState<Awaited<ReturnType<typeof pausesByPackageToday>>>({ perPackage: {}, thoughtFirst: 0 });
   const [meters, setMeters] = useState<Record<string, number> | null>(null);
+  /** Yesterday up to this time of day: half a day is not compared with a whole one. */
+  const [yesterday, setYesterday] = useState<DayUsage | null>(null);
 
   const load = useCallback(async () => {
     const [list, sch, rules, sites, byPackage, days] = await Promise.all([
@@ -158,6 +163,7 @@ export default function Today() {
     setSiteCount(sites.length);
     setPausesToday(byPackage);
     setWeekDays(days);
+    setYesterday(await systemUsage.yesterdayByNow().catch(() => null));
     setMeters(PauseLoopNative.hasScrollMeter() ? await PauseLoopNative.getScrolledMeters(dayKey(new Date())) : null);
     setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
     setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
@@ -294,7 +300,6 @@ export default function Today() {
     limited: limitedApps(chosen, settings.appTimers),
     budgetMin: budget,
     beforeDaily,
-    wonBackWeek,
     // Not opening counts both "Do something else" and a picked alternative.
     pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
   });
@@ -310,8 +315,7 @@ export default function Today() {
     // only for the part of the day that has passed.
     usualDays: shownDays.slice(0, -1).filter((d) => d.total > 0).length + dayFraction(now),
   });
-  const yesterday = weekDays.length >= 2 ? weekDays[weekDays.length - 2]! : null;
-  const opensYesterday = yesterday ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
+  const opensYesterday = yesterday && yesterday.total > 0 ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
   const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
   // Only full days with ScreenLimit, like the number next to it.
   const completeWeek = fullDaysSince(weekDays.slice(0, -1), settings.startedAt).filter((d) => d.total > 0);
@@ -411,6 +415,7 @@ export default function Today() {
         </View>
       ) : (
         <View style={styles.shieldHead}>
+          <Text style={[t.label, { color: c.accent }]}>{tr('Focus')}</Text>
           <Text accessibilityRole="header" style={[t.title, styles.shieldTitle, { color: c.textPrimary }]}>
             {tr('Shield up.')}
             {'\n'}
@@ -479,7 +484,7 @@ export default function Today() {
           ) : (
             <>
               <PrimaryButton
-                label={tr('Shield up for {length}', { length: focusLabel(focusMin) })}
+                label={tr('Start Focus · {length}', { length: focusLabel(focusMin) })}
                 onPress={() => void startFocus()}
               />
               <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addFocusWidget()} />
@@ -503,7 +508,6 @@ export default function Today() {
       minutesToday={Math.round(sumPackages(usage.today, chosen))}
       wonBackWeek={wonBackWeek}
       wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
-      wonBackLine={summary.wonBack}
       wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
       opens={summary.opens}
       opensYesterday={opensYesterday}
@@ -518,7 +522,7 @@ export default function Today() {
   return (
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
-        <LogoLockup height={26} fontSize={16} />
+        {narrow ? <Logo height={28} /> : <LogoLockup height={26} fontSize={16} />}
         <View style={styles.headerRight}>
           <StatusPill status={protection} />
           <PremiumDiamond />
@@ -725,7 +729,7 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
       ]}
     >
       {ok ? <BreathingDot color={c.accent} /> : <View style={[styles.dot, { backgroundColor: c.amber }]} />}
-      <Text style={[t.caption, { fontWeight: '700', color: ok ? c.textPrimary : c.amber }]}>{label}</Text>
+      <Text numberOfLines={1} style={[t.caption, { fontWeight: '700', color: ok ? c.textPrimary : c.amber }]}>{label}</Text>
     </Pressable>
   );
 }

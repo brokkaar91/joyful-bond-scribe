@@ -21,6 +21,8 @@ const badgeLabel = (badge: Fact['badge']): string =>
 export default function FactCard({ fact, compact = false, small = false }: { fact: Fact; compact?: boolean; small?: boolean }) {
   const { c, t } = useTheme();
   const [before, after] = splitOnHighlight(fact.text, fact.highlight);
+  // On the pause the badge is one word ("Strong"), so it fits next to the source.
+  const badge = small ? badgeLabel(fact.badge).split(' · ')[0]! : badgeLabel(fact.badge);
 
   return (
     <View style={[styles.card, small && styles.small, { backgroundColor: c.glassSoft, borderColor: c.glassBorder }]}>
@@ -38,7 +40,7 @@ export default function FactCard({ fact, compact = false, small = false }: { fac
         <Text style={[t.caption, { color: c.textMuted }]}>
           {fact.source}, {fact.year}
         </Text>
-        <Chip label={badgeLabel(fact.badge)} tone="tint" />
+        <Chip label={badge} tone="tint" />
       </View>
     </View>
   );

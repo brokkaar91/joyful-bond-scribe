@@ -185,15 +185,12 @@ export default function BlockScreen() {
     <ScreenBackground>
       {scene ? <PauseBackdrop scene={scene} /> : null}
       <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.base },
-        ]}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: space.md }]}
       >
         <View style={styles.top}>
           <AppIcon packageName={active.packageName} label={app} size={40} site={active.site !== null} />
           <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {block ? tr('{label} · until {until}', { label: block.label, until }) : app}
+            {app}
           </Text>
           <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : 'ScreenLimit'}</Text>
         </View>
@@ -231,8 +228,11 @@ export default function BlockScreen() {
 
         {active.fact ? <FactCard fact={active.fact} compact small /> : null}
 
-        <View style={styles.spacer} />
+      </ScrollView>
 
+      {/* Outside the scrolling part: on a small phone "Open anyway" fell below the
+          edge, and both choices have to be there at once (CLAUDE.md rule 5). */}
+      <View style={[styles.actions, { paddingBottom: insets.bottom + space.base }]}>
         {demoResult ? (
           <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
@@ -267,7 +267,7 @@ export default function BlockScreen() {
             )}
           </>
         )}
-      </ScrollView>
+      </View>
     </ScreenBackground>
   );
 }
@@ -279,6 +279,6 @@ const styles = StyleSheet.create({
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
-  spacer: { flexGrow: 1 },
+  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
   card: { gap: 10, borderRadius: 24, padding: space.base },
 });

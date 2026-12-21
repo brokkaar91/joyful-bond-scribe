@@ -70,31 +70,28 @@ export default function AppTimers({
           const saved = back.perApp[app.packageName] ?? 0;
           return (
             <View key={app.packageName} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' }]}>
+              <View style={styles.top}>
+              <AppIcon packageName={app.packageName} label={app.label} size={36} />
+              <View style={styles.mid}>
+                <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{app.label}</Text>
+                <Text style={[t.caption, { color: c.textMuted }]}>
+                  {u > 0 ? tr('usually {min} min', { min: u }) : tr('not measured yet')}
+                  {timer > 0 && saved > 0 ? <Text style={{ color: MINT_TEXT, fontWeight: '700' }}>{` · ${tr('+{min} min back', { min: saved })}`}</Text> : null}
+                </Text>
+              </View>
               {onRemove || timer > 0 ? (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={tr('No limit for {app}: take it off', { app: app.label })}
                   onPress={() => (onRemove ? onRemove(app.packageName) : onChange({ ...timers, [app.packageName]: 0 }))}
-                  hitSlop={10}
+                  hitSlop={6}
                   style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}
                 >
                   <Icon name="close" size={16} color={c.textMuted} />
                 </Pressable>
               ) : null}
-              <AppIcon packageName={app.packageName} label={app.label} size={36} />
-              <View style={styles.mid}>
-                <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{app.label}</Text>
-                {u > 0 ? (
-                  <>
-                    <Text style={[t.caption, { color: c.textMuted }]}>{tr('usually {min} min', { min: u })}</Text>
-                    {saved > 0 ? (
-                      <Text style={[t.caption, { color: MINT_TEXT, fontWeight: '700' }]}>{tr('+{min} min back', { min: saved })}</Text>
-                    ) : null}
-                  </>
-                ) : (
-                  <Text style={[t.caption, { color: c.textMuted }]}>{tr('not measured yet')}</Text>
-                )}
               </View>
+              <View style={styles.steps}>
               {timer > 0 ? (
                 <>
                   <Step label={tr('Less time for {app}', { app: app.label })} sign="−" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, -1) })} />
@@ -112,6 +109,7 @@ export default function AppTimers({
                   <Step label={tr('Set a limit for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: suggestedTimer(u) })} />
                 </>
               )}
+              </View>
             </View>
           );
         })}
@@ -156,16 +154,19 @@ function Step({ sign, label, onPress }: { sign: '−' | '+'; label: string; onPr
 
 const styles = StyleSheet.create({
   wrap: { gap: space.md },
-  remove: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginLeft: -6, marginRight: -4 },
+  remove: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginRight: -8 },
   hero: { gap: space.sm, borderRadius: 22 },
   heroRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   heroNumber: { fontSize: 44, lineHeight: 48 },
   stats: { flexDirection: 'row', gap: space.sm },
   stat: { flex: 1, gap: 2, borderRadius: 14, padding: 10 },
   list: { borderRadius: 22, paddingHorizontal: space.base, paddingVertical: 4 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, minHeight: MIN_TOUCH },
+  // The name on its own line: next to the buttons it was cut off on a narrow phone.
+  row: { gap: 6, paddingVertical: 12, minHeight: MIN_TOUCH },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  steps: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 48 },
   mid: { flex: 1, minWidth: 0 },
-  step: { width: 44, height: 44, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  value: { minWidth: 56, textAlign: 'center', fontSize: 17 },
+  step: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  value: { minWidth: 76, textAlign: 'center', fontSize: 18 },
   together: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, paddingVertical: 12, borderTopWidth: 1, borderStyle: 'dashed' },
 });

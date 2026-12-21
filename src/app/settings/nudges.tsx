@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, TextButton, Toggle } from '@/components';
+import { GlassCard, NotificationsNotice, Segmented, SelectPill, SettingsScreen, TextButton, Toggle } from '@/components';
 import { composeNudge } from '@/lib/nudges';
 import { formatHours } from '@/lib/format';
 import { useSettings } from '@/store/settings';
@@ -72,16 +72,11 @@ export default function NudgeSettings() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('How often at most')}</Text>
-        <View style={styles.pills}>
-          {PER_DAY.map((n) => (
-            <SelectPill
-              key={n}
-              label={tr('{n} a day', { n })}
-              selected={local.maxPerDay === n}
-              onPress={() => setLocal({ ...local, maxPerDay: n })}
-            />
-          ))}
-        </View>
+        <Segmented
+          options={PER_DAY.map((n) => ({ value: String(n), label: tr('{n} a day', { n }) }))}
+          value={String(local.maxPerDay)}
+          onChange={(v) => setLocal({ ...local, maxPerDay: Number(v) })}
+        />
       </GlassCard>
 
 

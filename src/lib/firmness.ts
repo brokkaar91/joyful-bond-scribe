@@ -57,7 +57,7 @@ export const FIRMNESS_META: Record<Firmness, { label: string; description: strin
   },
   balanced: {
     get label() { return tr('Balanced'); },
-    get description() { return tr('Pause plus a question once your limit is up'); },
+    get description() { return tr('Gets longer each time, and longer still once your limit is up'); },
   },
   strict: {
     get label() { return tr('Firm'); },

@@ -376,7 +376,7 @@ export default function HardBlockScreen() {
           </>
         ) : (
           <>
-            <PrimaryButton label={tr('Back to what I was doing')} onPress={() => void goHome()} />
+            <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
             <GlassButton
               label={tr('Still need it? Wait {minutes} minutes', { minutes: nextWait })}
               disabled={!loaded || (!pkg && !demo)}

@@ -58,7 +58,11 @@ export default function TimersStep() {
     <OnboardingStep
       step={STEP.timers}
       title={tr('Give each app its own limit. See what you win.')}
-      subtitle={tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')}
+      subtitle={
+        sorted.length === 0
+          ? tr('No apps chosen, so there is nothing to limit yet. You can do this any time in Settings.')
+          : tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')
+      }
       ctaLabel={
         sorted.length === 0
           ? tr('Continue')
@@ -69,13 +73,11 @@ export default function TimersStep() {
             : tr('Set these limits')
       }
       onContinue={() => void save()}
-      footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your App limits any time in Settings.')}
+      footnote={sorted.length === 0 ? undefined : tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your App limits any time in Settings.')}
     >
-      {sorted.length === 0 ? (
-        <Text style={[t.body, { color: c.textSecondary }]}>{tr('No apps chosen, so there is nothing to limit yet. You can do this any time in Settings.')}</Text>
-      ) : (
+      {sorted.length > 0 ? (
         <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />
-      )}
+      ) : null}
       {phoneYears > 0 && back.yearsBy80 > 0 ? (
         <GlassCard style={{ gap: 12, borderColor: 'rgba(110,231,183,0.4)' }}>
           <Text style={[t.label, { color: c.accent }]}>{tr('Back to you')}</Text>

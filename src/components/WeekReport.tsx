@@ -148,15 +148,15 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
       <Tile key="pauses" wide={wide} label={tr('{pct}% of pauses: app not opened', { pct: letGo })}>
         <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Pauses')}</Text>
         <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>
-          {letGo}% <Text style={{ fontSize: 13, color: c.textSecondary }}>{tr('not opened')}</Text>
+          {letGo}%
         </Text>
         <View style={[styles.track, { backgroundColor: 'rgba(255,255,255,0.12)' }]}>
           <View style={[styles.trackFill, { width: `${letGo}%`, backgroundColor: c.accent }]} />
         </View>
         <Text style={[styles.note, { color: c.textSecondary }]}>
           {story.wins.scrollsStopped > 0
-            ? tr('{letGo} of {pauses} · {n} long scrolls stopped', { letGo: story.wins.letGo, pauses: story.wins.pauses, n: story.wins.scrollsStopped })
-            : tr('{letGo} of {pauses}', { letGo: story.wins.letGo, pauses: story.wins.pauses })}
+            ? tr('{letGo} of {pauses} not opened · {n} long scrolls stopped', { letGo: story.wins.letGo, pauses: story.wins.pauses, n: story.wins.scrollsStopped })
+            : tr('{letGo} of {pauses} not opened', { letGo: story.wins.letGo, pauses: story.wins.pauses })}
         </Text>
       </Tile>
     ));
@@ -269,11 +269,10 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
                   style={styles.legendItem}
                 >
                   <View style={[styles.swatch, { backgroundColor: a.other ? OTHER_COLOR : APP_COLORS[i] }]} />
-                  <Text numberOfLines={1} style={[styles.legendText, { color: c.textPrimary }]}>
-                    {nameOf(a)} <Text style={{ color: c.textSecondary }}>{formatDuration(a.minutes)}</Text>
-                  </Text>
-                  {compareApps && delta !== 0 ? (
-                    <Text style={[styles.legendText, { fontWeight: '700', color: delta < 0 ? c.accent : c.amber }]}>{signed(delta)}</Text>
+                  <Text numberOfLines={1} style={[styles.legendText, { flex: 1, color: c.textPrimary }]}>{nameOf(a)}</Text>
+                  <Text style={[styles.legendText, { color: c.textSecondary }]}>{formatDuration(a.minutes)}</Text>
+                  {compareApps ? (
+                    <Text style={[styles.legendText, styles.legendDelta, { color: delta <= 0 ? c.accent : c.amber }]}>{delta === 0 ? '=' : signed(delta)}</Text>
                   ) : null}
                 </View>
               );
@@ -384,9 +383,11 @@ const styles = StyleSheet.create({
   badge: { fontSize: 11, fontWeight: '700', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 99, overflow: 'hidden' },
   beforeLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 1.5, borderStyle: 'dashed' },
   stack: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', gap: 2 },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, columnGap: 12 },
-  legendItem: { flexBasis: '46%', flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  legendText: { fontSize: 12, lineHeight: 16, flexShrink: 1 },
+  // One app per line: two next to each other cut the names off on a narrow phone.
+  legend: { gap: 6 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  legendText: { fontSize: 13, lineHeight: 18 },
+  legendDelta: { minWidth: 58, textAlign: 'right', fontWeight: '700' },
   swatch: { width: 8, height: 8, borderRadius: 4 },
   track: { height: 6, borderRadius: 3, overflow: 'hidden' },
   trackFill: { height: 6, borderRadius: 3 },
