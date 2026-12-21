@@ -22,6 +22,15 @@ export function yearsWonBack(hoursSavedPerDay: number, age: number): number {
   return yearsLost(hoursSavedPerDay, age);
 }
 
+/** Over fewer full days a pace says nothing about years: one quiet Sunday is no life. */
+export const MIN_PACE_DAYS = 4;
+
+/** Years back at this pace, or null while there are too few full days to say so. */
+export function yearsAtPace(minutesBackPerDay: number, age: number, fullDays: number): number | null {
+  if (fullDays < MIN_PACE_DAYS || minutesBackPerDay <= 0) return null;
+  return yearsWonBack(minutesBackPerDay / 60, age);
+}
+
 /** One decimal, the way the design shows it ("2.0 years"). */
 export function formatYears(years: number): string {
   return formatDecimal(years);

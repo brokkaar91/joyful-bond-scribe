@@ -1069,7 +1069,7 @@
  "More": "Plus",
  "Not paid for itself yet": "Pas encore rentabilisé",
  "Reading your days…": "Lecture de tes journées…",
- "See what ScreenLimit brings you, in five ways": "Vois ce que ScreenLimit t’apporte, de cinq façons",
+ "What ScreenLimit brings you, in time and money": "Ce que ScreenLimit t’apporte, en temps et en argent",
  "Share my month": "Partager mon mois",
  "Student plan": "Formule étudiante",
  "Test version: priced as the yearly plan. Hours are measured on this phone and compared with your week before ScreenLimit.": "Version de test : calculé comme la formule annuelle. Les heures sont mesurées sur ce téléphone et comparées à ta semaine avant ScreenLimit.",
@@ -1469,5 +1469,6 @@
  "Choose the apps that pull you in, and your week shows up here.": "Choisis les apps qui t’aspirent, et ta semaine s’affiche ici.",
  "Save your changes?": "Enregistrer tes modifications ?",
  "Don’t save": "Ne pas enregistrer",
- "Today on your phone": "Aujourd’hui sur ton téléphone"
+ "Today on your phone": "Aujourd’hui sur ton téléphone",
+ "After {n} full days we can say what that means for the years ahead.": "Après {n} jours complets, on pourra dire ce que ça représente sur les années à venir."
 }

@@ -25,7 +25,7 @@ import { daysUnder, resistRate, thinkFirstRate, tipFor } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import { bandLabel, BANDS, buildHeatmap, busiestBand, dayInitials, formatWeekRange } from '@/lib/week';
 import { keyStart } from '@/lib/weekStory';
-import { formatYears, yearsWonBack } from '@/lib/years';
+import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -96,7 +96,7 @@ export default function Week() {
   const now = averageDaily(recent, chosen);
   const earlier = averageDaily(fourteen.slice(0, 7), chosen);
   const under = daysUnder(days.filter((d) => d.ours).map((d) => d.minutes), before);
-  const years = back.totalMinutes > 0 ? yearsWonBack(back.perDayMinutes / 60, settings.age) : 0;
+  const years = yearsAtPace(back.perDayMinutes, settings.age, back.days);
 
   // Everything here is about the chosen apps: without any, one clear next step.
   if (usage.apps.length > 0 && chosen.size === 0) {
@@ -153,7 +153,7 @@ export default function Week() {
         <GlassCard style={styles.hero}>
           <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>
           <Text style={[t.display, { fontSize: 44, lineHeight: 48, color: hasBefore ? c.accent : c.textPrimary }]}>
-            {formatDuration(hasBefore ? back.totalMinutes : days.reduce((sum, d) => sum + d.minutes, 0))}
+            {hasBefore && back.days === 0 ? '—' : formatDuration(hasBefore ? back.totalMinutes : days.reduce((sum, d) => sum + d.minutes, 0))}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
             {(hasBefore ? back.days : now.days) === 0
@@ -171,7 +171,7 @@ export default function Week() {
                 </Text>
               </View>
             ) : null}
-            {years > 0 ? (
+            {years !== null ? (
               <View style={[styles.pill, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
                 <Text style={[t.caption, { flexShrink: 1, fontWeight: '700', color: c.accent }]}>
                   {tr('≈ {years} years back by 80 at this pace', { years: formatYears(years) })}
@@ -190,7 +190,7 @@ export default function Week() {
             <Icon name="star" size={22} color={c.accent} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Worth it?')}</Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('See what ScreenLimit brings you, in five ways')}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('What ScreenLimit brings you, in time and money')}</Text>
             </View>
             <Icon name="chev" size={16} color={c.textMuted} />
           </Pressable>

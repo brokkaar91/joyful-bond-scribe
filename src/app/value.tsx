@@ -15,7 +15,7 @@ import { PLAN_AMOUNTS, PREMIUM_PREVIEW, euro } from '@/config/billing';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr, trCount } from '@/i18n';
 import { phoneRegion } from '@/i18n/detect';
-import { formatDuration } from '@/lib/format';
+import { formatDecimal, formatDuration } from '@/lib/format';
 import { sumPackages } from '@/lib/usage';
 import {
   DEFAULT_HOUR_VALUE,
@@ -24,7 +24,7 @@ import {
   valueSummary,
   type Cost,
 } from '@/lib/value';
-import { formatYears, yearsWonBack } from '@/lib/years';
+import { formatYears, MIN_PACE_DAYS, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -133,7 +133,7 @@ export default function ValueScreen() {
 
   const v = valueSummary(perDay, cost, hourValue);
   const back = formatDuration(Math.round(v.minutesBack));
-  const years = yearsWonBack(v.minutesBack / v.days / 60, settings.age);
+  const years = yearsAtPace(v.minutesBack / v.days, settings.age, v.days);
   const free = v.cost === 0;
   const period = trCount(v.days, 'Your first day', 'Your last {n} days');
 
@@ -193,7 +193,7 @@ export default function ValueScreen() {
         </View>
         <View style={styles.multiple}>
           <Text style={[t.display, { fontSize: 52, lineHeight: 58, color: MINT }]}>
-            {v.multiple === null ? tr('Free') : v.multiple >= 10 ? `${Math.round(v.multiple)}×` : `${v.multiple.toFixed(1)}×`}
+            {v.multiple === null ? tr('Free') : v.multiple >= 10 ? `${Math.round(v.multiple)}×` : `${formatDecimal(v.multiple)}×`}
           </Text>
           <Text style={[t.body, { textAlign: 'center', color: c.textSecondary }]}>
             {v.multiple === null
@@ -259,7 +259,7 @@ function WayCard({
 }: {
   way: Way;
   v: ReturnType<typeof valueSummary>;
-  years: number;
+  years: number | null;
   free: boolean;
 }) {
   const { c, t } = useTheme();
@@ -276,6 +276,14 @@ function WayCard({
         </>
       );
     case 'life':
+      if (years === null) {
+        return (
+          <>
+            {big(tr('{time} a day', { time: formatDuration(Math.round(v.minutesBack / v.days)) }))}
+            {say(tr('After {n} full days we can say what that means for the years ahead.', { n: MIN_PACE_DAYS }))}
+          </>
+        );
+      }
       return (
         <>
           {big(tr('{years} years by 80', { years: formatYears(years) }))}

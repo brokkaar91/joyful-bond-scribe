@@ -16,6 +16,7 @@ import Animated, {
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { tr } from '@/i18n';
+import { formatDecimal } from '@/lib/format';
 import { FREE_LIMITS } from '@/lib/premium';
 import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
@@ -197,7 +198,7 @@ export function YearsGrid({ total, amber, mint = 0, delay = 400 }: { total: numb
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       style={[styles.grid, size === 0 ? { minHeight: 300 } : null]}
       accessible
-      accessibilityLabel={tr('{years} of your {total} years until 80 on your phone, at this pace.', { years: amber.toFixed(1), total: count })}
+      accessibilityLabel={tr('{years} of your {total} years until 80 on your phone, at this pace.', { years: formatDecimal(amber), total: count })}
     >
       {size > 0
         ? Array.from({ length: count }, (_, i) => {

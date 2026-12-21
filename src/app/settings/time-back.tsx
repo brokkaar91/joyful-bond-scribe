@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GlassCard, Segmented, SettingsScreen, UsageAccessNotice, useNeedsUsageAccess } from '@/components';
 import { formatDuration } from '@/lib/format';
 import { averageDaily, timeBack } from '@/lib/usage';
-import { formatYears, yearsWonBack } from '@/lib/years';
+import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -56,7 +56,7 @@ export default function TimeBack() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [period, settings.startedAt, baselineDaily, apps]);
 
-  const years = result ? yearsWonBack(result.perDay / 60, settings.age) : 0;
+  const years = result ? yearsAtPace(result.perDay, settings.age, result.days) : null;
 
   if (needsUsage) {
     return (
@@ -112,7 +112,7 @@ export default function TimeBack() {
             </Text>
           </GlassCard>
 
-          {result.perDay > 0 ? (
+          {years !== null ? (
             <GlassCard style={styles.card}>
               <Text style={[t.label, { color: c.textMuted }]}>{tr('At this pace')}</Text>
               <Text style={[t.display, { color: c.textPrimary }]}>{tr('{years} years', { years: formatYears(years) })}</Text>

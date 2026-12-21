@@ -34,6 +34,8 @@ detection code. What changed, and the choices behind it:
 - **Insights is about one week:** the seven full days in its title, the same as the week report. The
   pauses counted today too and the Scroll limit card began again every Monday, so two screens gave
   two percentages. Only on the very first day does it show today. (`insightsDays`)
+- **Years only after four full days.** "4.7 years back by 80" from two days was a guess; until then the
+  time a day is shown. (`yearsAtPace`)
 - **Unsaved changes are never lost:** going back from a settings screen asks "Save your changes?".
 - **Minutes are never "40m" in German or French,** where that reads as meters: "40 min".
 

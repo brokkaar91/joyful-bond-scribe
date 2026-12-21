@@ -1,6 +1,6 @@
 import type { LabArm, LabArmId } from './lab';
 import { SAME_VISIT_GAP_MS, averageDaily, fullDaysSince, type DayUsage, type Interval } from './usage';
-import { yearsLost } from './years';
+import { MIN_PACE_DAYS, yearsLost } from './years';
 
 /**
  * The week report (Geoff, 2026-12-07: WR2A, one screen instead of the ten of
@@ -270,7 +270,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   // "Kept up" is about the days with ScreenLimit, not the ones before it.
   const oursAvg = mean(ours.map((d) => d.total));
   const years =
-    ours.length > 0 && before > oursAvg && age > 0 && age < 80
+    ours.length >= MIN_PACE_DAYS && before > oursAvg && age > 0 && age < 80
       ? (() => {
           const b = yearsLost(before / 60, age);
           const n = yearsLost(oursAvg / 60, age);

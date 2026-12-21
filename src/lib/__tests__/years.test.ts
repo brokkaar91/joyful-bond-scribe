@@ -1,4 +1,4 @@
-import { AGE_RANGES, formatYears, wakingDaysPerYear, yearsLost, yearsWonBack } from '../years';
+import { AGE_RANGES, formatYears, wakingDaysPerYear, yearsAtPace, yearsLost, yearsWonBack } from '../years';
 
 describe('years projection', () => {
   it('follows daily_hours × (80 − age) ÷ 16', () => {
@@ -34,6 +34,19 @@ describe('years projection', () => {
   it('covers the O4b age chips', () => {
     expect(AGE_RANGES.map((a) => a.label)).toEqual(['13–17', '18–21', '22–25', '26–29', '30+']);
     AGE_RANGES.forEach((r) => expect(yearsLost(4, r.age)).toBeGreaterThan(0));
+  });
+});
+
+describe('yearsAtPace', () => {
+  it('says nothing about years after two or three days', () => {
+    expect(yearsAtPace(60, 24, 2)).toBeNull();
+    expect(yearsAtPace(60, 24, 3)).toBeNull();
+    expect(yearsAtPace(60, 24, 4)).toBeCloseTo(3.5, 5);
+  });
+
+  it('says nothing when no time came back', () => {
+    expect(yearsAtPace(0, 24, 7)).toBeNull();
+    expect(yearsAtPace(-10, 24, 7)).toBeNull();
   });
 });
 
