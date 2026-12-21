@@ -31,6 +31,13 @@
         "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
       }
     },
+    "proef": {
+      "extends": "preview",
+      "env": {
+        "EXPO_PUBLIC_PROEF": "1",
+        "EXPO_PUBLIC_PREMIUM_PREVIEW": "1"
+      }
+    },
     "production": {
       "android": {
         "buildType": "app-bundle"

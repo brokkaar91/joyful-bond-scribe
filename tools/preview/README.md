@@ -20,6 +20,9 @@ Query: `lang=nl|en|de|fr` · `premium=0|1` · `onboarded=0` (first start) · `de
 `usage=0` (no usage access) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
 all) · `challenge=N` · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
+The trial app (docs/PROEF.md) needs `EXPO_PUBLIC_PROEF=1 EXPO_PUBLIC_PREMIUM_PREVIEW=1` in front of `build.py`. Extra in
+the query: `version=simple|rules` (without it: the first screen) · `free=1` (as a free customer).
+
 - New native functions or packages need a stand-in in `shims/` (and in `metro.config.js`).
 - New stored settings can be filled in `shims/seed.js`.
 - `python3 tools/preview/sheet.py out.png a.png b.png:0:900` puts pictures side by side (needs Pillow, in a venv).

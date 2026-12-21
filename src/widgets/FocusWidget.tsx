@@ -1,6 +1,8 @@
 import React from 'react';
 import { FlexWidget, SvgWidget, TextWidget } from 'react-native-android-widget';
 
+import { appLink } from '@/config/trial';
+
 /**
  * The Focus widget on the home screen (Geoff, 2026-12-13: W5 "Focus kiezen").
  * The logo, and one tap to start a Focus of 15, 30 or 60 minutes or 2 hours.
@@ -50,7 +52,7 @@ export function FocusWidget({ text, running }: { text: FocusWidgetText; running:
       {running ? (
         <FlexWidget
           clickAction="OPEN_URI"
-          clickActionData={{ uri: 'screenlimit://focus?stop=1' }}
+          clickActionData={{ uri: appLink('focus?stop=1') }}
           style={{
             marginTop: 10,
             flex: 1,
@@ -69,7 +71,7 @@ export function FocusWidget({ text, running }: { text: FocusWidgetText; running:
             <FlexWidget
               key={m}
               clickAction="OPEN_URI"
-              clickActionData={{ uri: `screenlimit://focus?minutes=${m}` }}
+              clickActionData={{ uri: appLink(`focus?minutes=${m}`) }}
               style={{
                 flex: 1,
                 height: 'match_parent',

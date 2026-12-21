@@ -8,6 +8,8 @@ const rnd = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.545
 export async function seed(h) {
   const set = (k, v) => h.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [k, JSON.stringify(v)]);
   await set('language', cfg.lang);
+  if (cfg.version) await set('trial.version', cfg.version);
+  if (cfg.free) await set('trial.asFree', true);
   if (!cfg.onboarded) return;
   const now = Date.now();
   const started = now - cfg.days * DAY;

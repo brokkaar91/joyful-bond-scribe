@@ -28,6 +28,8 @@ import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
 import { updateFocusWidget } from '@/widgets/focusWidgetState';
 import { ThemeProvider } from '@/theme';
+import { PROEF } from '@/config/trial';
+import { firstRunRoute, useTrial } from '@/store/trial';
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
@@ -62,7 +64,7 @@ export default function RootLayout() {
     const timer = setTimeout(() => {
       if (router.canDismiss()) router.dismissAll();
       // Before onboarding is done the only place to change it is Welcome.
-      router.replace(useSettings.getState().onboardingDone ? '/(tabs)/more' : '/onboarding/welcome');
+      router.replace(useSettings.getState().onboardingDone ? '/(tabs)/more' : firstRunRoute());
     }, 0);
     return () => clearTimeout(timer);
   }, [language, ready]);
@@ -71,6 +73,7 @@ export default function RootLayout() {
     let cancelled = false;
     (async () => {
       await openDb();
+      if (PROEF) await useTrial.getState().load();
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);

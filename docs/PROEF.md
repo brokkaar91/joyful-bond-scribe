@@ -159,3 +159,11 @@ look for and not find, and which one would you give to a friend?
 ## Log
 
 - 2026-12-21: branch made from `main` (7790c67) with the models, this brief and the preview tool.
+- 2026-12-21, step 1: test app, first screen, switch and card "Proef". Everything hangs on `src/config/trial.ts` and
+  `src/store/trial.ts`; new screens live in `src/proef/` and `src/app/proef/`. The existing routes stay and show the
+  chosen version, so every link in the app keeps working. Decided along the way:
+  - Putting the real app to rest = "Gedwongen stoppen", not only its accessibility switch: without that switch it falls
+    back on usage access and would keep pausing. The note opens the right Android page.
+  - The trial follows the phone's language (the real app starts in English). Newsletter, invites and RevenueCat are off.
+  - On the paywall the button opens everything ("Alles open") and nothing is bought.
+  - Regels uses the existing onboarding.

@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { create } from 'zustand';
 
 import { BILLING_ENABLED, PREMIUM_PREVIEW } from '@/config/billing';
+import { PROEF } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { startChallenge, type Challenge } from '@/lib/challenge';
 import { FREE_ENTITLEMENT, entitlementValid, type Entitlement, type PremiumFeature } from '@/lib/premium';
+import { useTrial } from '@/store/trial';
 import { billingAvailable, configureBilling, fetchEntitlement } from '@/services/billing';
 
 /**
@@ -32,6 +34,8 @@ type PremiumState = {
 };
 
 function isEntitled(e: Entitlement, now = Date.now()): boolean {
+  // The trial app can also be tried as a free customer (docs/PROEF.md).
+  if (PROEF && useTrial.getState().asFree) return false;
   return !BILLING_ENABLED || PREMIUM_PREVIEW || entitlementValid(e, now);
 }
 
@@ -88,6 +92,12 @@ export const usePremium = create<PremiumState>((set, get) => ({
     await setSetting('challenge', challenge);
   },
 }));
+
+/** The trial app: everything open, or as a free customer. Nothing is bought either way. */
+export async function tryAsFree(asFree: boolean): Promise<void> {
+  await useTrial.getState().setAsFree(asFree);
+  usePremium.setState({ entitled: isEntitled(usePremium.getState().entitlement) });
+}
 
 let lastExpiryRefresh = 0;
 

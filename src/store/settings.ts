@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { FEATURES, MODULE_DEFAULTS, MODULES_WITHOUT_SWITCH, PAUSE_STYLE_PICKER_ENABLED, type ModuleKey } from '@/config/features';
+import { FIRST_LANGUAGE } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
@@ -86,7 +87,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   hapticsEnabled: true,
   pauseStyle: DEFAULT_PAUSE_STYLE,
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
-  language: 'en',
+  language: FIRST_LANGUAGE,
   startedAt: Date.now(),
   baseline: null,
 
@@ -104,7 +105,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
-        getSetting<LanguageChoice>('language', 'en'),
+        getSetting<LanguageChoice>('language', FIRST_LANGUAGE),
         getSetting<AppTimers>('appTimers', {}),
         getSetting<PauseStyle>('pauseStyle', DEFAULT_PAUSE_STYLE),
       ]);

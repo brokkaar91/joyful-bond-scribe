@@ -26,7 +26,8 @@ import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/servi
 import { restoreMessage } from '@/lib/billingErrors';
 import { startMyChallenge } from '@/services/challenge';
 import { studentVerifiedAt } from '@/services/student';
-import { usePremium } from '@/store/premium';
+import { PROEF } from '@/config/trial';
+import { tryAsFree, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -130,6 +131,12 @@ export default function Paywall() {
     if (!plan) return;
     setError('');
     setOfferRestore(false);
+    if (PROEF) {
+      // The trial app sells nothing: the button simply opens everything.
+      await tryAsFree(false);
+      close();
+      return;
+    }
     if (PREMIUM_PREVIEW) {
       // Test builds: the whole week can be tried without a purchase.
       await startMyChallenge({ trialEndsAt: Date.now() + 7 * DAY_MS, yearlyPrice: yearly.price });

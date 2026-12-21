@@ -95,7 +95,8 @@ function withAccessibilityStrings(config) {
       [
         {
           $: { name: 'pauseloop_accessibility_label', translatable: 'false' },
-          _: 'ScreenLimit',
+          // "ScreenLimit", or "ScreenLimit Test" for the trial app (app.config.ts).
+          _: cfg.name,
         },
       ],
       cfg.modResults,

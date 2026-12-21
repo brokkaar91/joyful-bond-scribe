@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 
+import { isScreenLimit } from '@/config/trial';
 import { isNeverPaused } from '@/data/apps';
 import type { PickerApp } from '@/lib/appGroups';
 
@@ -51,9 +52,6 @@ export const useAppIcons = create<IconsState>((set, get) => ({
   },
 }));
 
-/** ScreenLimit itself never appears in its own lists. */
-const SELF = 'com.getscreenlimit.app';
-
 /**
  * Every app on the phone that can be picked (launcher apps, minus the dialer,
  * messages and maps that are never paused, and ScreenLimit itself), joined
@@ -70,7 +68,7 @@ export function usePhoneApps(known: { package: string; label: string }[] = []): 
     for (const a of known) out.set(a.package, a.label);
     for (const [pkg, label] of Object.entries(labels)) if (!out.has(pkg)) out.set(pkg, label);
     return [...out]
-      .filter(([pkg]) => !isNeverPaused(pkg) && pkg !== SELF)
+      .filter(([pkg]) => !isNeverPaused(pkg) && !isScreenLimit(pkg))
       .map(([packageName, label]) => ({ packageName, label }));
   }, [known, labels]);
 }

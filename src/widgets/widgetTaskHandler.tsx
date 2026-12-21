@@ -2,6 +2,7 @@ import type { WidgetTaskHandlerProps } from 'react-native-android-widget';
 
 import { openDb } from '@/db';
 import { getSetting } from '@/db/repositories';
+import { FIRST_LANGUAGE } from '@/config/trial';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 
 import { averageDaily } from '@/lib/usage';
@@ -21,7 +22,7 @@ export async function widgetTaskHandler({ widgetInfo, widgetAction, renderWidget
   try {
     // Without the app open, nobody else has opened the database yet.
     await openDb();
-    applyLanguage(await getSetting<LanguageChoice>('language', 'en'));
+    applyLanguage(await getSetting<LanguageChoice>('language', FIRST_LANGUAGE));
   } catch {
     applyLanguage('system');
   }

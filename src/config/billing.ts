@@ -1,3 +1,4 @@
+import { PROEF } from '@/config/trial';
 import { language } from '@/i18n';
 
 /**
@@ -20,10 +21,10 @@ export const BILLING_ENABLED = true;
  * and on the website REFERRAL_SECRET and REVENUECAT_SECRET; without those the
  * server answers "off" and the app shows no invite screen.
  */
-export const INVITES_ENABLED = BILLING_ENABLED;
+export const INVITES_ENABLED = BILLING_ENABLED && !PROEF;
 
-/** Public RevenueCat SDK key for Android, from eas.json (see above). */
-export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
+/** Public RevenueCat SDK key for Android, from eas.json (see above). The trial app never talks to it. */
+export const REVENUECAT_ANDROID_KEY = PROEF ? '' : process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
 
 /**
  * Test builds only: unlock Premium without a purchase, so every screen can be

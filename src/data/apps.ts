@@ -1,4 +1,5 @@
 import { FEATURES } from '@/config/features';
+import { isScreenLimit } from '@/config/trial';
 import type { AppCategory } from '@/lib/pauseDecision';
 
 /**
@@ -208,6 +209,7 @@ export function knownLabel(packageName: string): string | undefined {
 
 export function isNeverPaused(packageName: string): boolean {
   return (
+    isScreenLimit(packageName) ||
     (NEVER_PAUSED_PACKAGES as readonly string[]).includes(packageName) ||
     (MONEY_AND_LOGIN_PACKAGES as readonly string[]).includes(packageName)
   );

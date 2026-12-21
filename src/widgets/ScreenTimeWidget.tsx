@@ -1,6 +1,8 @@
 import React from 'react';
 import { FlexWidget, SvgWidget, TextWidget } from 'react-native-android-widget';
 
+import { appLink } from '@/config/trial';
+
 import { SHIELD_SVG } from './FocusWidget';
 
 /**
@@ -117,7 +119,7 @@ export function ScreenTimeWidget({ view, style, widthDp }: { view: ScreenTimeVie
   return (
     <FlexWidget
       clickAction="OPEN_URI"
-      clickActionData={{ uri: 'screenlimit://today' }}
+      clickActionData={{ uri: appLink('today') }}
       style={{
         height: 'match_parent',
         width: 'match_parent',

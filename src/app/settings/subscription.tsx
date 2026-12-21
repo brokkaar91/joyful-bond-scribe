@@ -28,7 +28,7 @@ export default function Subscription() {
   const until = formatDay(entitlement.expiresAt ?? 0);
   const status = !BILLING_ENABLED
     ? { title: tr('Everything is included'), text: tr('This version has no paid parts.') }
-    : PREMIUM_PREVIEW
+    : PREMIUM_PREVIEW && entitled
       ? { title: tr('Test version'), text: tr('Premium is unlocked for testing. Nothing is charged.') }
       : !entitlement.active || !entitled
         ? {

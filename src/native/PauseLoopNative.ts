@@ -79,6 +79,8 @@ type NativeModuleShape = {
   openUsageAccessSettings(): Promise<void>;
   openOverlaySettings(): Promise<void>;
   openNotificationSettings(): Promise<void>;
+  // Optional: a build from before the trial has none.
+  openAppInfo?(packageName: string): Promise<boolean>;
   openOemAutostartSettings(): Promise<boolean>;
   getInstalledApps(): Promise<InstalledApp[]>;
   getUsageEvents(startMs: number, endMs: number): Promise<RawUsageEvents>;
@@ -156,6 +158,10 @@ export const PauseLoopNative = {
   },
   async openNotificationSettings(): Promise<void> {
     await native?.openNotificationSettings();
+  },
+  /** An app's own page in Android's settings. */
+  async openAppInfo(packageName: string): Promise<void> {
+    await native?.openAppInfo?.(packageName);
   },
   /** False when we have no deep link for this OEM; the UI then shows steps. */
   async openOemAutostartSettings(): Promise<boolean> {

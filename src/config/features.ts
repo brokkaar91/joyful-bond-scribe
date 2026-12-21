@@ -1,3 +1,4 @@
+import { PROEF } from '@/config/trial';
 import { tr } from '@/i18n';
 
 /**
@@ -162,7 +163,7 @@ export const MODULE_ORDER: ModuleKey[] = [
  * weekly report (docs/DECISIONS.md, 2026-09-25). False removes it and with it
  * the app's only request to our own website.
  */
-export const NEWSLETTER_ENABLED = true;
+export const NEWSLETTER_ENABLED = !PROEF;
 
 /**
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).

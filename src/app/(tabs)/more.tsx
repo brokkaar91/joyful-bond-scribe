@@ -9,15 +9,18 @@ import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
+import { PROEF } from '@/config/trial';
 import { FIRMNESS_META } from '@/lib/firmness';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
+import TrialCard from '@/proef/TrialCard';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { firstRunRoute } from '@/store/trial';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -140,7 +143,7 @@ export default function More() {
           onPress: () => {
             void (async () => {
               await deleteEverything();
-              router.replace('/onboarding/welcome');
+              router.replace(firstRunRoute());
             })();
           },
         },
@@ -167,6 +170,8 @@ export default function More() {
           </Pressable>
           <Text style={[t.title, { color: c.textPrimary }]}>{tr('Settings')}</Text>
         </View>
+
+        {PROEF ? <TrialCard /> : null}
 
         {/* IS1 (Geoff, 2026-12-05): the plan on top, with account and invites as small buttons. */}
         <GlassCard style={[styles.plan, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>

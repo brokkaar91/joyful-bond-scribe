@@ -8,6 +8,7 @@ import { FREE_LIMITS } from '@/lib/premium';
 import { focusPackages, runningFocus, startFocus } from '@/services/focus';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { firstRunRoute } from '@/store/trial';
 import { space, useTheme } from '@/theme';
 
 /**
@@ -23,7 +24,7 @@ export default function FocusLink() {
   useEffect(() => {
     const today = () => router.replace('/(tabs)/today');
     void (async () => {
-      if (!useSettings.getState().onboardingDone) return router.replace('/onboarding/welcome');
+      if (!useSettings.getState().onboardingDone) return router.replace(firstRunRoute());
       const m = Number(minutes);
       if (stop || !Number.isFinite(m) || m <= 0) return today();
       if (m > FREE_LIMITS.focusMinutes && !isPremium()) {

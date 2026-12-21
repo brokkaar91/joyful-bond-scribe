@@ -58,6 +58,8 @@ import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
 import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
 import { dayKey } from '@/lib/day';
+import SimpleHome from '@/proef/simple/Home';
+import { useVersion } from '@/store/trial';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
 import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
@@ -116,6 +118,11 @@ function ShieldWithApps({ apps }: { apps: { pkg: string; label: string }[] }) {
 }
 
 export default function Today() {
+  // The trial app (docs/PROEF.md) shows the chosen version here.
+  return useVersion() === 'simple' ? <SimpleHome /> : <TodayScreen />;
+}
+
+function TodayScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   // On a narrow phone the name next to the shield pushed Settings off the screen.

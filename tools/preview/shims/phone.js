@@ -13,6 +13,9 @@ export const cfg = {
   apps: Number(get('apps', '4')),
   empty: get('empty', '0') === '1',
   challenge: get('challenge', '0'),
+  // The trial app (docs/PROEF.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
+  version: get('version', ''),
+  free: get('free', '0') === '1',
 };
 
 export const APPS = [
@@ -71,6 +74,7 @@ export const phone = {
   async start() {}, async stop() {},
   async getPermissionStatus() { return perms(); },
   async openAccessibilitySettings() {}, async openUsageAccessSettings() {}, async openOverlaySettings() {}, async openNotificationSettings() {},
+  async openAppInfo() { return true; },
   async openOemAutostartSettings() { return true; },
   async getInstalledApps() { return APPS.map(([packageName, label, category]) => ({ packageName, label, category, iconBase64: null })); },
   async getUsageEvents(a, b) { return { names, ...events(a, b), ignored: ['com.google.android.apps.nexuslauncher'] }; },

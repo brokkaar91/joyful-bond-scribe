@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
 
+import { isScreenLimit } from '@/config/trial';
 import { AI_PACKAGES, isNeverPaused } from '@/data/apps';
 import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import type { LateNight } from '@/lib/lastNight';
@@ -9,9 +10,7 @@ import * as systemUsage from '@/services/usage';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 
-const OWN_PACKAGE = 'com.getscreenlimit.app';
-
-const pulls = (pkg: string) => !isNeverPaused(pkg) && pkg !== OWN_PACKAGE && PULL_GROUPS.includes(groupFor(pkg));
+const pulls = (pkg: string) => !isNeverPaused(pkg) && !isScreenLimit(pkg) && PULL_GROUPS.includes(groupFor(pkg));
 
 export type MeasuredApp = { pkg: string; minutes: number; opensYesterday: number };
 
