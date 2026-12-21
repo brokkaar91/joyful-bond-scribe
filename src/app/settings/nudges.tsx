@@ -41,6 +41,7 @@ export default function NudgeSettings() {
       subtitle={tr("A reminder when you've been scrolling a while. Never more than you set here.")}
       saveLabel={tr('Save')}
       onSave={() => void save()}
+      unsaved={JSON.stringify(local) !== JSON.stringify(settings.nudges) || lateOk !== settings.reaches.includes('sleep')}
     >
       <NotificationsNotice />
       {scrollLimit ? (

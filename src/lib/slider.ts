@@ -54,7 +54,7 @@ export function durationLabel(min: number): string {
   const m = Math.max(0, Math.round(min));
   const h = Math.floor(m / 60);
   const r = m % 60;
-  if (h === 0) return `${r}m`;
+  if (h === 0) return tr('{m}m', { m: r });
   return r === 0 ? tr('{h}h', { h }) : tr('{h}h {m}m', { h, m: r });
 }
 

@@ -520,6 +520,7 @@
  "{n} loop · {seconds} s": "{n} tour · {seconds} s",
  "{n} loops · {seconds} s": "{n} tours · {seconds} s",
  "{h}h {m}m": "{h} h {m} min",
+ "{m}m": "{m} min",
  "{h}h": "{h} h",
  "Sunday Monday Tuesday Wednesday Thursday Friday Saturday": "dimanche lundi mardi mercredi jeudi vendredi samedi",
  "Sun Mon Tue Wed Thu Fri Sat": "dim. lun. mar. mer. jeu. ven. sam.",
@@ -1464,5 +1465,9 @@
  "{letGo} of {pauses} not opened · {n} long scrolls stopped": "{letGo} sur {pauses} non ouvertes · {n} longs scrolls arrêtés",
  "{letGo} of {pauses} not opened": "{letGo} sur {pauses} non ouvertes",
  "{left} left of your {goal} today.": "Encore {left} sur tes {goal} aujourd’hui.",
- "Gets longer each time, and longer still once your limit is up": "S’allonge à chaque fois, et encore plus quand ta limite est épuisée"
+ "Gets longer each time, and longer still once your limit is up": "S’allonge à chaque fois, et encore plus quand ta limite est épuisée",
+ "Choose the apps that pull you in, and your week shows up here.": "Choisis les apps qui t’aspirent, et ta semaine s’affiche ici.",
+ "Save your changes?": "Enregistrer tes modifications ?",
+ "Don’t save": "Ne pas enregistrer",
+ "Today on your phone": "Aujourd’hui sur ton téléphone"
 }

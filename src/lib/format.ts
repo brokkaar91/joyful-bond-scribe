@@ -27,7 +27,15 @@ export function formatDuration(min: number): string {
   const m = Math.max(0, Math.round(min));
   const h = Math.floor(m / 60);
   const r = m % 60;
-  return h === 0 ? `${r}m` : tr('{h}h {m}m', { h, m: r });
+  return h === 0 ? tr('{m}m', { m: r }) : tr('{h}h {m}m', { h, m: r });
+}
+
+/**
+ * The font size of a big number. "1h 48m" gets the full size; a longer one
+ * ("9 h 18 min" in German) steps down, so it stays on one line on a small phone.
+ */
+export function numberSize(text: string, base: number, fits = 7): number {
+  return Math.round(base * Math.max(0.6, Math.min(1, fits / Math.max(1, text.length))));
 }
 
 /** Budget labels on the O4 chips: 30 → "30 min", 60 → "1 hour", 120 → "2 hours". */

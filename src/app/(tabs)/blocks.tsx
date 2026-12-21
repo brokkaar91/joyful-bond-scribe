@@ -210,7 +210,7 @@ export default function Blocks() {
                     </Pressable>
                     <Toggle value={s.enabled} onChange={() => void toggle(s)} label={s.label} />
                   </View>
-                  <View style={styles.row}>
+                  <View style={styles.daysAndApps}>
                     <View style={styles.dayRow} accessible accessibilityLabel={trCount(s.days.length, '{n} day a week', '{n} days a week')}>
                       {WEEK.map((d, i) => {
                         const on = s.days.includes(d.day);
@@ -223,7 +223,7 @@ export default function Blocks() {
                         );
                       })}
                     </View>
-                    <Text style={[t.caption, { marginLeft: 'auto', color: c.textSecondary }]}>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>
                       {s.unbreakable
                         ? trCount(s.packages.length, '{n} app · strict', '{n} apps · strict')
                         : trCount(s.packages.length, '{n} app', '{n} apps')}
@@ -273,9 +273,11 @@ export default function Blocks() {
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>{tpl.label}</Text>
-                      <Text style={[t.caption, { fontSize: 14, color: c.link }]}>
-                        {`${daysLabel(tpl.days)}, ${formatHours(tpl.fromHour, tpl.toHour)}`}
-                      </Text>
+                      {/* Two texts, so the hours stay together when they do not fit next to the days. */}
+                      <View style={styles.templateWhen}>
+                        <Text style={[t.caption, { fontSize: 14, color: c.link }]}>{daysLabel(tpl.days)}</Text>
+                        <Text style={[t.caption, { fontSize: 14, color: c.link }]}>{formatHours(tpl.fromHour, tpl.toHour)}</Text>
+                      </View>
                       <Text style={[t.caption, { color: c.textSecondary }]}>{tpl.description}</Text>
                     </View>
                     <View style={[styles.templatePlus, { borderColor: c.glassBorder }]}>
@@ -535,6 +537,7 @@ const styles = StyleSheet.create({
   hours: { flexDirection: 'row' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   iconTile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  daysAndApps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md, rowGap: space.sm },
   dayRow: { flexDirection: 'row', gap: 6 },
   dayDot: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   newBlock: {
@@ -566,6 +569,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
+  templateWhen: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 8 },
   templateIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   templatePlus: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   appCard: { borderRadius: 20, paddingVertical: space.md },

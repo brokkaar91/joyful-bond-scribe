@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
 import { FEATURES } from '@/config/features';
-import { formatDecimal, formatDuration, weekdayLetter } from '@/lib/format';
+import { formatDecimal, formatDuration, numberSize, weekdayLetter } from '@/lib/format';
 import { metersLabel } from '@/lib/doomscroll';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -28,6 +28,8 @@ export type TodayDashboardProps = {
   insight: string | null;
   onSeeAll: () => void;
   minutesToday: number;
+  /** Those minutes are the whole phone's: the chosen apps have nothing yet. */
+  wholePhone?: boolean;
   wonBackWeek: number | null;
   wonBackSeries: number[];
   /** The time back a week the app timers aim for (GM1), when set. */
@@ -62,7 +64,9 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <>
             <Label text={tr('Time back this week')} />
             <View style={styles.heroRow}>
-              <Text style={[t.numeric, styles.heroNumber, { color: '#6EE7B7' }]}>{formatDuration(p.wonBackWeek)}</Text>
+              <Text numberOfLines={1} style={[t.numeric, styles.heroNumber, { fontSize: numberSize(formatDuration(p.wonBackWeek), 38), color: '#6EE7B7' }]}>
+                {formatDuration(p.wonBackWeek)}
+              </Text>
               {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={MINT} width={120} height={44} fill /> : null}
             </View>
             {p.wonBackGoal ? (
@@ -73,8 +77,10 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           </>
         ) : (
           <>
-            <Label text={tr('Today in your apps')} />
-            <Text style={[t.numeric, styles.heroNumber, { color: c.textPrimary }]}>{formatDuration(p.minutesToday)}</Text>
+            <Label text={p.wholePhone ? tr('Today on your phone') : tr('Today in your apps')} />
+            <Text numberOfLines={1} style={[t.numeric, styles.heroNumber, { color: c.textPrimary }]}>
+              {formatDuration(p.minutesToday)}
+            </Text>
             <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>
               {tr('Time back shows up here after your first full day.')}
             </Text>

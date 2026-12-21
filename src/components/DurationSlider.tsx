@@ -19,6 +19,9 @@ const TRACK_H = 4;
 const THUMB_W = 14;
 const THUMB_H = 30;
 
+/** Wide enough for "1 h 30", so a number never breaks in two. */
+const TICK_WIDTH = 56;
+
 function tick() {
   if (!useSettings.getState().hapticsEnabled) return;
   void Haptics.selectionAsync().catch(() => undefined);
@@ -163,10 +166,16 @@ export function DurationSlider({
             return (
               <Text
                 key={v}
+                numberOfLines={1}
                 style={[
                   t.caption,
                   styles.tick,
-                  { left: `${p * 100}%`, color: c.textMuted, transform: [{ translateX: p === 0 ? 0 : p === 1 ? -28 : -14 }] },
+                  {
+                    left: `${p * 100}%`,
+                    color: c.textMuted,
+                    textAlign: p === 0 ? 'left' : p === 1 ? 'right' : 'center',
+                    transform: [{ translateX: p === 0 ? 0 : p === 1 ? -TICK_WIDTH : -TICK_WIDTH / 2 }],
+                  },
                 ]}
               >
                 {format(v)}
@@ -241,5 +250,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ticks: { height: 16, marginHorizontal: MIN_TOUCH + space.md },
-  tick: { position: 'absolute', fontSize: 11 },
+  // A fixed width, or "4 h" near the end of the bar breaks in two.
+  tick: { position: 'absolute', width: TICK_WIDTH, fontSize: 11 },
 });

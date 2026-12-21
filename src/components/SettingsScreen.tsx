@@ -1,6 +1,6 @@
-import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import React, { useCallback } from 'react';
+import { Alert, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -22,6 +22,8 @@ export default function SettingsScreen({
   children,
   saveLabel,
   onSave,
+  unsaved = false,
+  saveAndLeave = onSave,
   headerRight,
   help,
 }: {
@@ -31,6 +33,10 @@ export default function SettingsScreen({
   children: React.ReactNode;
   saveLabel?: string;
   onSave?: () => void;
+  /** Something was changed and not saved yet: going back asks first. */
+  unsaved?: boolean;
+  /** What "Save" does in that question, when the save button itself stays on the screen. */
+  saveAndLeave?: () => void;
   /** Shown to the right of the title, e.g. a module's master switch. */
   headerRight?: React.ReactNode;
   /** A (?) at the top right that explains this screen from the manual. */
@@ -38,6 +44,27 @@ export default function SettingsScreen({
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const leave = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'));
+
+  function askToSave() {
+    Alert.alert(tr('Save your changes?'), undefined, [
+      { text: tr('Don’t save'), style: 'destructive', onPress: leave },
+      { text: tr('Save'), onPress: saveAndLeave },
+    ], { cancelable: true });
+  }
+
+  // Android's own back gesture goes the same way as the arrow.
+  useFocusEffect(
+    useCallback(() => {
+      if (!unsaved) return;
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        askToSave();
+        return true;
+      });
+      return () => sub.remove();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [unsaved, saveAndLeave]),
+  );
 
   return (
     <ScreenBackground>
@@ -52,7 +79,7 @@ export default function SettingsScreen({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Back to {screen}', { screen: backLabel })}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'))}
+            onPress={unsaved ? askToSave : leave}
             style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
           >
             <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />

@@ -60,7 +60,7 @@ import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
 import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
-import { fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
+import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
 import { activeCategories, settle } from '@/lib/siteGuard';
 import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -505,7 +505,8 @@ export default function Today() {
       pauses={pausesToday.perPackage}
       insight={biggestWin(where.rows, labelOf)}
       onSeeAll={() => router.push('/week')}
-      minutesToday={Math.round(sumPackages(usage.today, chosen))}
+      minutesToday={Math.round(summary.minutes)}
+      wholePhone={summary.scope === 'phone'}
       wonBackWeek={wonBackWeek}
       wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
       wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
@@ -556,10 +557,6 @@ export default function Today() {
             <HelpButton spot="today" />
           </View>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
-          {/* The app in one sentence, as in the onboarding, during the first week only. */}
-          {firstWeek ? (
-            <Text style={[t.caption, { color: c.textMuted }]}>{tr('A pause before your apps, and blocks whenever you want.')}</Text>
-          ) : null}
           {needsUsage ? (
             <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
               <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
@@ -570,6 +567,10 @@ export default function Today() {
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, fontWeight: '600', color: summary.goal.over ? c.amber : c.textPrimary }]}>
               {summary.goal.today}
             </Text>
+          ) : null}
+          {/* The app in one sentence, as in the onboarding, during the first week only. */}
+          {firstWeek ? (
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('A pause before your apps, and blocks whenever you want.')}</Text>
           ) : null}
         </View>
 

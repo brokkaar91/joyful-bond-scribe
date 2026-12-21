@@ -59,6 +59,7 @@ export default function TimerSettings() {
       subtitle={tr('Minutes a day per app, and the time back they add up to. Tap ✕ for an app you don’t want a limit on.')}
       saveLabel={tr('Save')}
       onSave={() => void save()}
+      unsaved={Object.keys(edits).length > 0}
     >
       {needsUsage ? <UsageAccessNotice what={tr('your usual time per app')} /> : null}
       {sorted.length > 0 ? (

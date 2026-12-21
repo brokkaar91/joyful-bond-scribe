@@ -8,6 +8,7 @@ import {
   weekdayLetter,
   weekdayName,
   weekdayShort,
+  numberSize,
 } from '../format';
 import { setLanguage, setLocaleHints } from '../../i18n';
 
@@ -29,6 +30,28 @@ describe('formatDuration', () => {
     expect(formatDuration(233)).toBe('3h 53m');
     expect(formatDuration(40)).toBe('40m');
     expect(formatDuration(120)).toBe('2h 0m');
+  });
+
+  it('never writes minutes as "m" in German and French, where that means meters', () => {
+    setLanguage('de');
+    expect(formatDuration(40)).toBe('40 min');
+    setLanguage('fr');
+    expect(formatDuration(40)).toBe('40 min');
+    setLanguage('nl');
+    expect(formatDuration(40)).toBe('40m');
+    setLanguage('en');
+  });
+});
+
+describe('numberSize', () => {
+  it('keeps the full size for a normal time and steps down for a long one', () => {
+    expect(numberSize('1h 48m', 38)).toBe(38);
+    expect(numberSize('9 h 18 min', 38)).toBeLessThan(30);
+  });
+
+  it('never gets smaller than 60%', () => {
+    expect(numberSize('x'.repeat(80), 40)).toBe(24);
+    expect(numberSize('', 40)).toBe(40);
   });
 });
 

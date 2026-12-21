@@ -97,7 +97,11 @@ export default function BlockEditor() {
   const ranked = useRankedApps(phoneApps);
 
   const problem = scheduleProblem(draft);
-  const set = (patch: Partial<DeepPauseSchedule>) => setDraft((d) => ({ ...d, ...patch }));
+  const [touched, setTouched] = useState(false);
+  const set = (patch: Partial<DeepPauseSchedule>) => {
+    setTouched(true);
+    setDraft((d) => ({ ...d, ...patch }));
+  };
 
   async function save() {
     if (problem) return;
@@ -125,6 +129,9 @@ export default function BlockEditor() {
   }
 
   const hours = windowHours(draft.fromHour, draft.toHour);
+  // The wheels take their place from the first value they get. Shown before the
+  // block was read, they stood at 9:00 to 17:00 for a block from 22:30 to 7:00.
+  const ready = !params.id || saved !== null;
 
   return (
     <SettingsScreen help="blockEditor"
@@ -133,6 +140,8 @@ export default function BlockEditor() {
       subtitle={tr('Your chosen apps are blocked during this window. Calls and messages keep working.')}
       saveLabel={problem ?? tr('Save block')}
       onSave={() => void save()}
+      // A new block that is still complete nonsense (no name yet) is just left.
+      unsaved={!problem && (saved ? JSON.stringify(draft) !== JSON.stringify(saved) : touched)}
     >
       <GlassCard style={styles.card}>
         <Text nativeID="block-name" style={[t.label, { color: c.textSecondary }]}>{tr('Name')}</Text>
@@ -149,7 +158,11 @@ export default function BlockEditor() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
-        <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
+        {ready ? (
+          <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
+        ) : (
+          <View style={styles.wheelsPlace} />
+        )}
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
@@ -166,7 +179,7 @@ export default function BlockEditor() {
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={weekdayName(d)}
-                hitSlop={4}
+                hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}
                 onPress={() =>
                   set({ days: on ? draft.days.filter((x) => x !== d) : [...draft.days, d] })
                 }
@@ -230,7 +243,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  days: { flexDirection: 'row', justifyContent: 'space-between' },
-  day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  // The seven share the width, so they never touch on a narrow phone.
+  days: { flexDirection: 'row', justifyContent: 'space-between', gap: 5 },
+  day: { flex: 1, maxWidth: 44, aspectRatio: 1, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  wheelsPlace: { height: 226 },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },
 });

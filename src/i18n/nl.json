@@ -520,6 +520,7 @@
  "{n} loop · {seconds} s": "{n} rondje · {seconds} s",
  "{n} loops · {seconds} s": "{n} rondjes · {seconds} s",
  "{h}h {m}m": "{h}u {m}m",
+ "{m}m": "{m}m",
  "{h}h": "{h}u",
  "Sunday Monday Tuesday Wednesday Thursday Friday Saturday": "zondag maandag dinsdag woensdag donderdag vrijdag zaterdag",
  "Sun Mon Tue Wed Thu Fri Sat": "zo ma di wo do vr za",
@@ -1464,5 +1465,9 @@
  "{letGo} of {pauses} not opened · {n} long scrolls stopped": "{letGo} van {pauses} niet geopend · {n} lange scrollsessies gestopt",
  "{letGo} of {pauses} not opened": "{letGo} van {pauses} niet geopend",
  "{left} left of your {goal} today.": "Vandaag nog {left} over van je {goal}.",
- "Gets longer each time, and longer still once your limit is up": "Wordt elke keer langer, en nog langer als je limiet op is"
+ "Gets longer each time, and longer still once your limit is up": "Wordt elke keer langer, en nog langer als je limiet op is",
+ "Choose the apps that pull you in, and your week shows up here.": "Kies de apps die je meetrekken, dan verschijnt je week hier.",
+ "Save your changes?": "Je wijzigingen opslaan?",
+ "Don’t save": "Niet opslaan",
+ "Today on your phone": "Vandaag op je telefoon"
 }

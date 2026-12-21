@@ -97,6 +97,8 @@ export default function StrictMode() {
   /** Something was loosened today; the stricter version holds until midnight. */
   const [pending, setPending] = useState(false);
   const [saved, setSaved] = useState(false);
+  /** The rule as it is stored, to know whether something still has to be saved. */
+  const [stored, setStored] = useState<HardBlockRule | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -105,6 +107,7 @@ export default function StrictMode() {
         const found = rules.find((r) => r.id === RULE_ID);
         if (!found) return;
         setRule(found);
+        setStored(found);
         // A loosening saved earlier today still waits for midnight.
         setPending(!!found.previous?.length && found.effectiveFrom > Date.now());
       });
@@ -116,6 +119,9 @@ export default function StrictMode() {
   const until = new Date(now.getTime() + minutes * 60_000);
   const running = session !== null && isSessionActive(session, now);
   const lengthLabel = durationLabel(minutes);
+  const same = (a: HardBlockRule, b: HardBlockRule) =>
+    a.enabled === b.enabled && a.trigger === b.trigger && [...a.packages].sort().join() === [...b.packages].sort().join();
+  const changed = stored ? !same(rule, stored) : rule.enabled;
 
   // There is no way to stop it halfway, so it asks once more.
   function askStrict() {
@@ -153,19 +159,22 @@ export default function StrictMode() {
     setSession(next);
   }
 
-  async function saveRules() {
-    if (rule.enabled && !requirePremium('strict')) return;
+  /** False when it was not saved: the paywall came up instead. */
+  async function saveRules(): Promise<boolean> {
+    if (rule.enabled && !requirePremium('strict')) return false;
     // Compared with the rule as it is stored, not with what is on screen: that
     // is how a loosened rule keeps holding until midnight.
-    const stored = (await listHardBlockRules()).find((r) => r.id === RULE_ID) ?? { ...rule, enabled: false, effectiveFrom: 0, previous: [] };
-    const next = scheduleRuleChange(stored, { ...rule, firmness: 'until-rule-ends' }, new Date());
+    const before = (await listHardBlockRules()).find((r) => r.id === RULE_ID) ?? { ...rule, enabled: false, effectiveFrom: 0, previous: [] };
+    const next = scheduleRuleChange(before, { ...rule, firmness: 'until-rule-ends' }, new Date());
     await saveHardBlockRule(next);
     if (rule.enabled && !settings.isModuleOn('hard')) await settings.setModule('hard', true);
     // Detection must watch the apps the rule covers.
     await syncNativeWatchLists();
     setRule(next);
+    setStored(next);
     setPending(next.effectiveFrom > Date.now());
     setSaved(true);
+    return true;
   }
 
   /** Switched on for the first time: start with the apps already chosen. */
@@ -181,6 +190,8 @@ export default function StrictMode() {
       subtitle={tr('For when you really mean it. Once it’s on, you can’t switch it off halfway.')}
       saveLabel={saved ? tr('Rules saved') : tr('Save rules')}
       onSave={() => void saveRules()}
+      unsaved={changed}
+      saveAndLeave={() => void saveRules().then((ok) => (ok ? router.back() : undefined))}
     >
       {running ? (
         <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
