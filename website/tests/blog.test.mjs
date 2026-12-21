@@ -79,7 +79,7 @@ for (const [lang, posts] of [['en', en], ['nl', nl]]) {
       for (const href of internal) assert.ok(pageExists(href, lang), `internal link goes nowhere: ${href}`);
 
       // Features that are not in this version of the app, and unfinished text.
-      for (const banned of [/think first/i, /detox together/i, /feed ?filter/i, /Doomscroll[ -]limi(t|et)\b/, /\[(todo|tk|check|placeholder)[^\]]*\]/i, /lorem ipsum/i]) {
+      for (const banned of [/think first/i, /detox together/i, /feed ?(filter|block)/i, /Doomscroll[ -]limi(t|et)\b/, /\[(todo|tk|check|placeholder)[^\]]*\]/i, /lorem ipsum/i]) {
         assert.doesNotMatch(body + JSON.stringify(data), banned, `contains ${banned}`);
       }
       if (lang === 'nl') {

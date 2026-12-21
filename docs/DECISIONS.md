@@ -5,6 +5,16 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-21 — Feed block and Detox Together removed for good
+
+Geoff: "Haal ze er allebei helemaal uit de code." Both were already off in v1, but traces still
+showed up. Removed everywhere: the app screens, services, store and settings, the native feed
+detection (FeedFilterReader, the onFeedView event), the feed_skips table (dropped by database
+migration 5), the manual articles, the Premium lists, 206 translations per language, the
+website's Detox API, invite pages, D1 migration and nightly cron, the home and privacy sections
+and their screenshots, and the docs. The accessibility service now reads window content only
+for a browser's address bar (Site block). Older entries below that describe them are history.
+
 ## 2026-12-20 — Two English slogans, never together
 
 Main slogan "Take back your life.", second slogan "Less scrolling. More living." They are never

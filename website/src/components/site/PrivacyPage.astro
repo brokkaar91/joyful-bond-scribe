@@ -6,7 +6,6 @@ import { EMAIL } from '../../config/contact';
  */
 import LegalPage from './LegalPage.astro';
 import { localPath, type Lang } from '../../i18n/site';
-import { shipped } from '../../config/shipped';
 
 interface Props {
   lang: Lang;
@@ -74,23 +73,15 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>
-        {shipped('feed')
-          ? 'Two optional features look at slightly more, and only while you have them switched on:'
-          : 'One optional feature looks at slightly more, and only while you have it switched on:'}
+        One optional feature looks at slightly more, and only while you have it switched on:
       </p>
       <ul>
-        {shipped('feed') && (
-        <li>
-          <strong>Feed block</strong> checks whether an endless feed (Reels, Shorts, For You) is on screen, only in the
-          apps you picked.
-        </li>
-        )}
         <li>
           <strong>Site block</strong> reads the address in your browser's address
           bar, in the listed browsers only. Not the page, not your tabs, not your searches.
         </li>
       </ul>
-      <p>{shipped('feed') ? 'With both off' : 'With it off'}, the only thing read is the name of the app in front.</p>
+      <p>With it off, the only thing read is the name of the app in front.</p>
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -189,28 +180,6 @@ const { lang } = Astro.props;
         invites; you can always choose not to open the invite screen or share a link.
       </p>
 
-{shipped('detox') && (
-        <>
-      <h2>Detox Together (optional)</h2>
-      <p>
-        Detox Together is a group of 2 to 6 friends who each cut down on their own goal. Only when you start or join
-        a group does the app send our server, which runs on Cloudflare with its database in the EU: the group's
-        name, the name you choose, the sentence about why you're in if you write one, the days your detox rounds
-        start, and for each finished day only one word: "kept" (you stayed under your goal) or "bent" (you didn't).
-        Waves, the wager text and the badges you earn are stored too. Your id there is made from the anonymous app
-        user id with a one-way key, so it can't be traced back to it. You confirm you are 16 or over; we don't store
-        your age.
-      </p>
-      <p>
-        Your group sees your name, your day dots, points, streaks, badges, waves and your "why". Your minutes, your
-        apps, your times, your goal and your messages are never sent: the app works out "kept" or "bent" on your
-        phone. The morning note is made on your phone too. Someone who opens your invite link sees the group's name
-        and the first member's name. Leave the group and everything about you in it is deleted at once; a member
-        not seen for 30 days is deleted, and so is a group with nobody left. The legal basis is the agreement with
-        you: you ask to take part, and you can stop whenever you like.
-      </p>
-        </>
-      )}
 
       <h2>Your circle (optional, not yet available)</h2>
       <p>
@@ -300,23 +269,15 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>
-        {shipped('feed')
-          ? 'Twee optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:'
-          : 'Eén optionele functie kijkt iets verder, en alleen zolang jij hem aan hebt staan:'}
+        Eén optionele functie kijkt iets verder, en alleen zolang jij hem aan hebt staan:
       </p>
       <ul>
-        {shipped('feed') && (
-        <li>
-          <strong>Feed block</strong> kijkt of er een eindeloze feed (Reels, Shorts, Voor jou) in beeld is, alleen in
-          de apps die je koos.
-        </li>
-        )}
         <li>
           <strong>Site block</strong> leest het adres in de adresbalk van je
           browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
         </li>
       </ul>
-      <p>{shipped('feed') ? 'Staan ze allebei uit' : 'Staat hij uit'}, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
+      <p>Staat hij uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>
@@ -415,28 +376,6 @@ const { lang } = Astro.props;
         belonen; je kunt altijd kiezen het uitnodigscherm niet te openen of geen link te delen.
       </p>
 
-{shipped('detox') && (
-        <>
-      <h2>Detox Together (optioneel)</h2>
-      <p>
-        Detox Together is een groep van 2 tot 6 vrienden die ieder op een eigen doel minderen. Pas als je een groep
-        start of je aansluit, stuurt de app naar onze server, die draait bij Cloudflare met de database in de EU: de
-        naam van de groep, de naam die je kiest, de zin over waarom je meedoet als je die schrijft, de startdagen van
-        je detoxrondes, en per afgelopen dag maar één woord: "volgehouden" (je bleef onder je doel) of "gebogen"
-        (niet). Zwaaien, de tekst van de weddenschap en je badges worden ook bewaard. Je id daar is met een
-        eenrichtingssleutel gemaakt van het anonieme app-gebruikers-id, zodat het niet terug te leiden is. Je
-        bevestigt dat je 16 of ouder bent; je leeftijd bewaren we niet.
-      </p>
-      <p>
-        Je groep ziet je naam, je dagstippen, punten, reeksen, badges, zwaaien en je "waarom". Je minuten, je apps, je
-        tijden, je doel en je berichten worden nooit verstuurd: de app rekent "volgehouden" of "gebogen" uit op je
-        telefoon. Ook het ochtendbericht wordt op je telefoon gemaakt. Wie je uitnodigingslink opent, ziet de naam van
-        de groep en de naam van het eerste lid. Vertrek je uit de groep, dan wordt alles over jou daarin meteen gewist;
-        een lid dat 30 dagen niet gezien is wordt gewist, net als een groep zonder leden. De grondslag is de
-        overeenkomst met jou: je vraagt zelf om mee te doen, en je kunt stoppen wanneer je wilt.
-      </p>
-        </>
-      )}
 
       <h2>Jouw kring (optioneel, nog niet beschikbaar)</h2>
       <p>

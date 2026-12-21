@@ -37,8 +37,8 @@ The app UI language is English. The owner (Geoff) communicates in Dutch — expl
 1. Privacy first: no analytics SDKs, no ad SDKs, no trackers. Usage data never leaves the device. The only network traffic is
    RevenueCat (purchases) and, when the user joins a circle, the minimal circle data described in SPEC.md §9.
 2. AccessibilityService detects which app is in the foreground (TYPE_WINDOW_STATE_CHANGED → package name).
-   Window content is read ONLY when the user enabled Feed block, Site block or Browser AI, and only for those apps' packages and only the
-   views/URL needed. Never read messages, never type into other apps, never let AI/automation drive other apps autonomously
+   Window content is read ONLY when the user enabled Site block or Browser AI, and only the browser's address bar.
+   Never read messages, never type into other apps, never let AI/automation drive other apps autonomously
    (Google Play policy, Jan 2026). `isAccessibilityTool` must NOT be set to true (we are not an accessibility tool).
 3. Always build the fallback path: if the accessibility service is off or blocked (Android Advanced Protection Mode),
    detection falls back to UsageStatsManager polling from a foreground service. The app must work — slower — without accessibility.
@@ -111,8 +111,9 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 - **Name and line (Geoff, 2026-12-14):** "ScreenLimit: Screen Time Guard" + "Block apps, Scroll limit & Focus"
   (NL "Blokkeer apps, …", DE "Apps sperren, …", FR "Bloque tes apps, …"), as in `docs/brand/BRAND.md`.
 - **Feature names (Geoff, 2026-12-13), English in every language:** Pause (Dutch: Pauze), Daily limit,
-  App limit, Scroll limit, App block, Feed block, Site block, Strict mode, Focus. "Limit" = up to an
+  App limit, Scroll limit, App block, Site block, Strict mode, Focus. "Limit" = up to an
   amount, "Block" = closed. Never the old names (App timers, Doomscroll limit, Feed filter, Websites).
+  Feed block (Feed filter) and Detox Together are removed from the code for good (Geoff, 2026-12-21).
 - **Dutch is written, not translated.** Dutch copy reads like it was thought up in Dutch: plain spoken
   Dutch, warm, never a word-for-word copy of the English sentence.
 - **Do it yourself (Geoff, 2026-12-13).** Whatever he asks that can be done from here, do it right

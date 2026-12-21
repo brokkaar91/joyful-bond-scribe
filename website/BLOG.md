@@ -85,7 +85,7 @@ this bar, it is not published.
   €19.99/year (with a code sent to a school email address); lifetime €59.99 as a launch
   offer (regular €119.99). Android only, launching January 2027 (until then: waitlist).
 - English is American English: behavior, realize, program, canceled, gray.
-- Never mention Think first, Detox Together or hiding Reels/Shorts: not in this version.
+- Never mention Think first, Detox Together or hiding Reels/Shorts: Think first is off, the other two are removed from the app.
   The tests fail if you do.
 - Comparisons with other apps (one sec, Opal, StayFree, Digital Wellbeing) are fair:
   check their current features and prices on their own sites, and say where they win.

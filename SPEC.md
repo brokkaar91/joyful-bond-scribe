@@ -66,7 +66,7 @@ Grace window: after "Open anyway" or an intention, no new pause for that app unt
 - N2 Nudge settings: frequency (1–3/day), which triggers, quiet hours, tone preview.
 
 ## 6. Extra features
-- F1 Feed filter (default OFF): per app block Reels (Instagram), Shorts (YouTube), Explore/For You; messages, search and profiles stay usable. Implemented by detecting those views via accessibility on those packages only and navigating the user back/closing with a friendly overlay. Remote-updatable rules are NOT possible without a server → ship rules in the app, update via app updates.
+- ~~F1 Feed filter~~ REMOVED (Geoff, 2026-12-21; docs/DECISIONS.md). Was: per app block Reels (Instagram), Shorts (YouTube), Explore/For You; messages, search and profiles stay usable. Implemented by detecting those views via accessibility on those packages only and navigating the user back/closing with a friendly overlay. Remote-updatable rules are NOT possible without a server → ship rules in the app, update via app updates.
 - F2 Pause together (part of circle, §9): shared sessions with invited people (dinner, study, date night): everyone's chosen apps pause during the session.
 - F3 Deep Pause: start now (25/50/90 min) or schedule (e.g. study Mon–Fri 9–12, sleep 23–7). Chosen apps get the pause (or a hard block if "unbreakable" is on). Calls and messages always allowed.
 
@@ -109,7 +109,7 @@ Static site (Astro), same Aurora look and copy, hosted in the EU. Pages: Home (a
 - PauseLauncher: full-screen PauseActivity (new task, excluded from recents); "Do something else" → HOME.
 - UsageReader: per-package daily/weekly totals from events; local midnight, DST-safe.
 - AppList: launcher apps with icons via `<queries>` (no QUERY_ALL_PACKAGES).
-- FeedFilter + BrowserUrl readers (module-gated).
+- BrowserUrl reader (module-gated). (The FeedFilter reader was removed 2026-12-21.)
 - Scheduler: Deep Pause, hard-block rules, weekly report (WorkManager/AlarmManager exact where allowed).
 - PermissionStatus + HealthCheck (service disabled after updates/OEM kills → prompt + notification). OEM guidance screen (Samsung, Xiaomi, Oppo/OnePlus, Huawei) with deep links.
 

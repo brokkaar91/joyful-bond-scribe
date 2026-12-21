@@ -17,7 +17,7 @@ src/
   app/            Expo Router screens (onboarding, pause, tabs, settings)
   components/     Design system and the pause screens
   lib/            Pure logic — all of it unit-tested
-  data/           Facts, goals, known packages, feed-filter rules, OEM guides
+  data/           Facts, goals, known packages, OEM guides
   db/             SQLite schema and repositories
   store/          Zustand stores
   services/       Foreground watcher, notifications
@@ -91,7 +91,7 @@ shape the most code:
   purchases and — if the user opts in — the minimal circle data in SPEC.md §9.
 - **The accessibility boundary.** The service reads the foreground package name.
   It reads window *content* only for packages in a runtime allow-list, which is
-  empty unless the user switched on Feed filter or Browser AI.
+  empty unless the user blocks a website or switched on Browser AI.
   `isAccessibilityTool` is not set: we are not an accessibility tool.
 - **Always a fallback.** If accessibility is off or blocked, detection falls back
   to UsageStats polling. The app must work without it.

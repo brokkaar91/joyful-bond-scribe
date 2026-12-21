@@ -8,4 +8,4 @@ import manual from '../data/manual.json';
  */
 const off = new Set<string>(manual.off);
 
-export const shipped = (module: 'ai' | 'feed' | 'websites' | 'siteGuard' | 'invites' | 'detox'): boolean => !off.has(module);
+export const shipped = (module: 'ai' | 'websites' | 'siteGuard' | 'invites'): boolean => !off.has(module);

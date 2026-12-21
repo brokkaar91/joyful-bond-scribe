@@ -153,35 +153,6 @@ of apps. Werk dan het formulier bij:
 - Supabase verwerkt in onze opdracht (verwerker), dus "Shared" blijft **No**. Sluit de
   verwerkersovereenkomst (DPA) van Supabase af, zie `docs/ACCOUNTS-SETUP.md`.
 
-#### Als Detox Together aangaat (`DETOX_TOGETHER_ENABLED`)
-Zolang de schakelaar uit staat verandert er niets aan het formulier hierboven. Zet je hem
-aan (en staat de D1-database van de website, zie `website/README.md`), werk dan vóór je de
-build uploadt het formulier bij. Wie in een groep zit stuurt dan naar onze server (Cloudflare,
-database in de EU): een zelfgekozen naam, de naam van de groep, optioneel een zin "waarom ik
-meedoe", de tekst van de weddenschap, zwaaien, badges, de startdagen van de rondes, en per
-afgelopen dag alleen "kept" of "bent". Nooit minuten, apps, tijden of het doel zelf.
-
-Vink extra aan:
-
-| Type | Collected | Shared | Waarvoor | Verplicht? |
-|---|---|---|---|---|
-| Personal info → **Name** (de zelfgekozen naam in de groep) | Yes | No | App functionality | **Optional** |
-| App activity → **App interactions** (dagstip kept/bent, zwaaien, badges) | Yes | No | App functionality | **Optional** |
-| App activity → **Other user-generated content** (naam groep, "waarom", weddenschap) | Yes | No | App functionality | **Optional** |
-
-- "Shared" blijft **No**: de vrienden in de groep zien het omdat de gebruiker daar zelf om
-  vraagt, en Google telt zo'n door de gebruiker gestarte overdracht niet als delen.
-  Cloudflare verwerkt in onze opdracht (verwerker), net als Brevo.
-- "Device or other IDs" stond al aangevinkt; zet bij "Waarvoor" ook nu alleen App functionality.
-- De zin "Alles anders (… app-activiteit …): niet aanvinken" hierboven geldt dan niet meer
-  voor app-activiteit; wel nog voor locatie, contacten, berichten en webgeschiedenis.
-- **Deletion**: blijft **Yes**. In de app: onderaan je groep → "Leave quietly" wist alles
-  meteen. Leden die 30 dagen weg zijn en lege groepen wist de server zelf (cron, dagelijks).
-- **Target audience**: Detox Together is 16+; de app vraagt de leeftijd bij aansluiten en
-  bewaart die niet. De doelgroep van de app zelf blijft 13+.
-- De privacypagina (`/privacy`), Instellingen → About & privacy en de handleiding tonen de
-  Detox-tekst vanzelf zodra de schakelaar aan staat (via de "off"-lijst van de handleiding).
-
 ### Foreground service (Android 14+)
 ScreenLimit heeft een reservedienst die draait als de toegankelijkheidsservice uit staat.
 Onder **App content → Foreground service permissions**: kies **Special use** en schrijf:
@@ -317,8 +288,7 @@ De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
    - Het duurt vaak een paar weken. Zonder deze toestemming kun je de app wel testen op
      je eigen iPhone, maar niet in de App Store zetten.
 3. Technisch werkt iOS anders dan Android: geen toegankelijkheidsservice, maar Apple's
-   eigen afschermscherm. De pauze en blokken zijn mogelijk; Feed block
-   (Reels verbergen) niet. Dat vraagt nieuwe native code in Swift.
+   eigen afschermscherm. De pauze en blokken zijn mogelijk. Dat vraagt nieuwe native code in Swift.
 
 ---
 

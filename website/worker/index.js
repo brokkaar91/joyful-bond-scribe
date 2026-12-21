@@ -1,20 +1,7 @@
-import {
-  handleDetoxCreate,
-  handleDetoxDay,
-  handleDetoxJoin,
-  handleDetoxLeague,
-  handleDetoxLeave,
-  handleDetoxPreview,
-  handleDetoxRound,
-  handleDetoxWager,
-  handleDetoxWave,
-  purgeDetox,
-} from '../functions/api/detox.js';
 import { handleInviteJoin, handleInviteStatus } from '../functions/api/invite.js';
 import { handleReferral } from '../functions/api/referral.js';
 import { handleStudent } from '../functions/api/student.js';
 import { handleWaitlist } from '../functions/api/waitlist.js';
-import { isLeagueCode } from '../server/detox.js';
 import { isCode, playLink } from '../server/invites.js';
 
 /**
@@ -33,16 +20,6 @@ const ROUTES = {
   '/api/student': handleStudent,
   '/api/invite/status': handleInviteStatus,
   '/api/invite/join': handleInviteJoin,
-  // Detox Together (server/detox.js). Without the DETOX_DB binding they answer "off".
-  '/api/detox/preview': handleDetoxPreview,
-  '/api/detox/create': handleDetoxCreate,
-  '/api/detox/join': handleDetoxJoin,
-  '/api/detox/league': handleDetoxLeague,
-  '/api/detox/day': handleDetoxDay,
-  '/api/detox/wave': handleDetoxWave,
-  '/api/detox/wager': handleDetoxWager,
-  '/api/detox/round': handleDetoxRound,
-  '/api/detox/leave': handleDetoxLeave,
 };
 
 /** Our own addresses; a form on any other site may not post here. */
@@ -87,18 +64,6 @@ export async function route(request, env) {
     if (!isCode(invite[1])) return env.ASSETS.fetch(new Request(new URL('/', url), request));
     return new Response(null, { status: 302, headers: { location: playLink(invite[1]), 'cache-control': 'no-store' } });
   }
-  // A Detox Together invite: the /d/ page, which reads the code from the
-  // address. Dutch for /nl/d/<code>, and for a browser that prefers Dutch.
-  const league = /^(\/nl)?\/d\/([^/]+)\/?$/.exec(url.pathname);
-  if (league) {
-    if (!isLeagueCode(league[2])) return env.ASSETS.fetch(new Request(new URL('/', url), request));
-    const dutch = league[1] === '/nl' || /^nl\b/i.test(request.headers.get('accept-language') ?? '');
-    const res = await env.ASSETS.fetch(new Request(new URL(dutch ? '/nl/d/' : '/d/', url), { headers: request.headers }));
-    const headers = new Headers(res.headers);
-    headers.set('cache-control', 'no-store');
-    headers.set('x-robots-tag', 'noindex');
-    return new Response(res.body, { status: res.status, headers });
-  }
   const handler = ROUTES[url.pathname];
   if (!handler) return page(request, url, env);
   if (request.method !== 'POST') return plain(405, 'Method Not Allowed', { allow: 'POST' });
@@ -131,13 +96,4 @@ export async function route(request, env) {
   return new Response(response.body, { status: response.status, headers });
 }
 
-/**
- * The daily clean-up (cron trigger in wrangler.jsonc): Detox Together members
- * not seen for 30 days, and leagues with nobody left.
- * @param {unknown} _event @param {Record<string, any>} env @param {{ waitUntil: (p: Promise<unknown>) => void }} ctx
- */
-export function scheduled(_event, env, ctx) {
-  ctx.waitUntil(purgeDetox(env).catch(() => undefined));
-}
-
-export default { fetch: route, scheduled };
+export default { fetch: route };

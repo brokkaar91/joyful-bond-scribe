@@ -14,10 +14,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/i/*", "/nl/*"]
   },
-  // Daily clean-up for Detox Together (worker/index.js scheduled). Harmless
-  // without the DETOX_DB binding: it then does nothing. The binding itself is
-  // added once the D1 database exists (website/README.md, "Detox Together").
-  "triggers": { "crons": ["23 3 * * *"] },
   // At most 5 posts a minute per visitor per form (worker/index.js, LIMITER), so nobody can
   // flood the waitlist or have confirmation mails sent to strangers.
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],

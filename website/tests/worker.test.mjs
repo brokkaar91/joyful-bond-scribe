@@ -88,21 +88,3 @@ test('a Dutch address that does not exist gets the Dutch not-found page', async 
   assert.equal(await en.text(), 'not found');
 });
 
-test('a Detox Together invite serves the /d/ page, Dutch for a Dutch browser', async () => {
-  const asked = [];
-  const env = { ASSETS: { fetch: async (req) => (asked.push(new URL(req.url).pathname), new Response('page')) } };
-  const en = await route(new Request('https://getscreenlimit.com/d/ABCDEFGH'), env);
-  assert.equal(await en.text(), 'page');
-  assert.equal(en.headers.get('x-robots-tag'), 'noindex');
-  await route(new Request('https://getscreenlimit.com/d/ABCDEFGH', { headers: { 'accept-language': 'nl-BE,nl;q=0.9,en;q=0.8' } }), env);
-  await route(new Request('https://getscreenlimit.com/nl/d/ABCDEFGH/'), env);
-  assert.deepEqual(asked, ['/d/', '/nl/d/', '/nl/d/']);
-});
-
-test('a Detox Together link without a real code goes to the homepage', async () => {
-  const asked = [];
-  const env = { ASSETS: { fetch: async (req) => (asked.push(new URL(req.url).pathname), new Response('home')) } };
-  await route(new Request('https://getscreenlimit.com/d/<script>'), env);
-  await route(new Request('https://getscreenlimit.com/d/abcdefgh'), env);
-  assert.deepEqual(asked, ['/', '/']);
-});

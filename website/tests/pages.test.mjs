@@ -84,7 +84,7 @@ for (const [lang, pages] of [['en', en], ['nl', nl]]) {
         assert.ok((data.sources ?? []).length >= 2, 'compare: at least two sources (the other app\'s own pages)');
         assert.match(body, /^\|.+\|$/m, 'compare: needs a comparison table');
       }
-      for (const banned of [/think first/i, /detox together/i, /feed ?filter/i, /Doomscroll[ -]limi(t|et)\b/, /\[(todo|tk|check|placeholder)[^\]]*\]/i, /lorem ipsum/i]) {
+      for (const banned of [/think first/i, /detox together/i, /feed ?(filter|block)/i, /Doomscroll[ -]limi(t|et)\b/, /\[(todo|tk|check|placeholder)[^\]]*\]/i, /lorem ipsum/i]) {
         assert.doesNotMatch(body + JSON.stringify(data), banned, `contains ${banned}`);
       }
       if (lang === 'nl') {
