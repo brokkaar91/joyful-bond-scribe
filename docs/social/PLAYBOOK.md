@@ -129,6 +129,18 @@ Every post gets exactly one hook tag and one format tag (`tagIds` in `create_pos
 - **Loser**: a hook type or topic that is clearly last after ≥5 posts gets used less, not never.
 - Log every conclusion in `LEARNINGS.md` with the numbers it rests on.
 
+## Inspiration from the other daily tasks (Geoff, 2026-12-21)
+
+Other scheduled tasks write into this repo every morning, and the daily social task reads them
+before it picks a topic:
+- `content/videos/<date>-ideas/drafts-geoff.md` ("ScreenLimit dagelijks contentpakket", starts at the
+  same time): a news scan of the last 48 hours, two face-to-camera video ideas and Reddit drafts.
+- The newest blog articles (`website/src/content/blog/en/`) and comparison pages
+  (`website/src/content/pages/en/compare/`) from the blog and comparison tasks.
+Use them as leads: a news item as hook or angle, a blog article's facts as a carousel, a sequel to a
+video idea. They are not sources: open every fact at its own source before it goes in a post. Don't
+duplicate their video ideas or Reddit drafts; make different ones or build on them.
+
 ## What Claude cannot do (Geoff does these)
 
 - Reply to comments and DMs (no Buffer tool; the Claude browser triggered Instagram's security
