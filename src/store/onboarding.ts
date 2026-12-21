@@ -92,8 +92,11 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
       set({ measured, measuring: false });
       return measured;
     } catch {
-      set({ measuring: false });
-      return null;
+      // Nothing could be read. Known as "nothing", so the steps that need it are
+      // skipped instead of staying blank; usage access given later measures again.
+      const nothing: Measured = { daily: 0, days: 0, perApp: {}, top: [], lastNight: null, aiYesterday: null, withAccess: usePermissions.getState().usageStats };
+      set({ measured: nothing, measuring: false });
+      return nothing;
     }
   },
 }));

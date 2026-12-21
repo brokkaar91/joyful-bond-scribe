@@ -24,7 +24,7 @@ import {
   metersLabel,
   type DoomscrollSettings,
 } from '@/lib/doomscroll';
-import { formatDecimal } from '@/lib/format';
+import { formatDecimal, formatHour } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -32,10 +32,9 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * Settings → Doomscroll limit, a Premium module since 2026-10-13: the pause
- * after 15 minutes (8 late in the evening), longer each time, with the
- * check-in and the scroll meter, your own limits and the screen that slowly
- * dims. Without Premium it stays off, and switching it on opens the paywall.
+ * Scroll limit: the pause after 15 minutes of scrolling, free (2026-12-19),
+ * longer each time, with the check-in and the scroll meter. Your own minutes
+ * and the screen that slowly dims are Premium.
  */
 export default function DoomscrollSettingsScreen() {
   const { c, t } = useTheme();
@@ -77,8 +76,8 @@ export default function DoomscrollSettingsScreen() {
     ...(current.nightAfterMin !== current.afterMin
       ? [{
           icon: 'moon' as IconName,
-          text: tr('From {hour}:00 it comes sooner: after {minutes} minutes.', {
-            hour: current.nightFrom,
+          text: tr('From {time} on, after {minutes} minutes.', {
+            time: formatHour(current.nightFrom),
             minutes: current.nightAfterMin,
           }),
         }]

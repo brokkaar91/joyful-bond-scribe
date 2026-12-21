@@ -13,8 +13,8 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * Settings → App timers (GM1): the same timers as in onboarding, for every
- * chosen app. Together they are the daily budget.
+ * App limit (GM1): the same limits as in onboarding, for every chosen app.
+ * Together they are the day's total.
  */
 export default function TimerSettings() {
   const needsUsage = useNeedsUsageAccess();
@@ -56,7 +56,7 @@ export default function TimerSettings() {
     <SettingsScreen help="timers"
       backLabel={tr('Settings')}
       title={tr('App limit')}
-      subtitle={tr('Minutes a day per app, and the time back they add up to.')}
+      subtitle={tr('Minutes a day per app, and the time back they add up to. Tap ✕ for an app you don’t want a limit on.')}
       saveLabel={tr('Save')}
       onSave={() => void save()}
     >

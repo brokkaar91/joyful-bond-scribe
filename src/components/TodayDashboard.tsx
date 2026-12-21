@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
+import { FEATURES } from '@/config/features';
 import { formatDecimal, formatDuration, weekdayLetter } from '@/lib/format';
 import { metersLabel } from '@/lib/doomscroll';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
@@ -22,7 +23,7 @@ export type TodayDashboardProps = {
   onPeriod: (p: Period) => void;
   where: WhereItWent;
   label: (pkg: string) => string;
-  /** Today's answered pauses per app (dots: green = let go). */
+  /** Today's answered pauses per app (dots: green = not opened). */
   pauses: Record<string, { pauses: number; letGo: number }>;
   insight: string | null;
   onSeeAll: () => void;
@@ -137,7 +138,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                           <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? MINT : 'rgba(255,255,255,0.25)' }]} />
                         ))}
                         <Text style={[t.caption, { fontSize: 11, color: c.textMuted, marginLeft: 4 }]}>
-                          {tr('{n}× · {m} let go', { n: counts.pauses, m: counts.letGo })}
+                          {tr('{n}× · {m} not opened', { n: counts.pauses, m: counts.letGo })}
                         </Text>
                       </View>
                     ) : null}
@@ -178,29 +179,32 @@ export default function TodayDashboard(p: TodayDashboardProps) {
       </Tile>
 
       <Tile>
-        <Label text={tr('Let go')} />
+        <Label text={tr('Not opened')} />
         <View style={styles.ringRow}>
           <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={MINT} id="letgo">
             <View />
           </ProgressRing>
           <Text style={[t.numeric, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{`${p.letGo}/${p.pausesTotal}`}</Text>
         </View>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('pauses today')}</Text>
+        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('after a pause today')}</Text>
       </Tile>
 
-      <Tile>
-        <Label text={tr('Thought first')} />
-        <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.thoughtFirst}×`}</Text>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('before AI')}</Text>
-      </Tile>
+      {FEATURES.ai ? (
+        <Tile>
+          <Label text={tr('Thought first')} />
+          <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.thoughtFirst}×`}</Text>
+          <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('before AI')}</Text>
+        </Tile>
+      ) : null}
 
-      <Tile>
-        <Label text={tr('Scroll meter')} />
-        <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{p.meters !== null ? metersLabel(p.meters, formatDecimal) : '—'}</Text>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>
-          {p.meters === null ? tr('not measured on this phone') : tr('your thumb today')}
-        </Text>
-      </Tile>
+      {/* Only where the phone can measure it: a dash says nothing. */}
+      {p.meters !== null ? (
+        <Tile>
+          <Label text={tr('Scroll meter')} />
+          <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{metersLabel(p.meters, formatDecimal)}</Text>
+          <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('your thumb today')}</Text>
+        </Tile>
+      ) : null}
 
       {p.week.length > 0 ? (
         <Tile wide>

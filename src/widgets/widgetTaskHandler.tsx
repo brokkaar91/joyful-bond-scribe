@@ -1,5 +1,6 @@
 import type { WidgetTaskHandlerProps } from 'react-native-android-widget';
 
+import { openDb } from '@/db';
 import { getSetting } from '@/db/repositories';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 
@@ -18,6 +19,8 @@ export async function widgetTaskHandler({ widgetInfo, widgetAction, renderWidget
   if (widgetInfo.widgetName !== FOCUS_WIDGET && widgetInfo.widgetName !== SCREEN_TIME_WIDGET) return;
   if (widgetAction !== 'WIDGET_ADDED' && widgetAction !== 'WIDGET_UPDATE' && widgetAction !== 'WIDGET_RESIZED') return;
   try {
+    // Without the app open, nobody else has opened the database yet.
+    await openDb();
     applyLanguage(await getSetting<LanguageChoice>('language', 'en'));
   } catch {
     applyLanguage('system');

@@ -33,6 +33,7 @@ export { default as HelpButton, HelpSheet } from './HelpButton';
 export { ChapterBar, ChapterPager } from './ManualNav';
 export { AccountSignIn, accountErrorText } from './AccountSignIn';
 export { default as ScreenError } from './ScreenError';
+export { default as useOnShow } from './useOnShow';
 export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
 export { PauseBackdrop, PauseSceneView } from './PauseScenes';
 export { DoorsShield, FeedBrake, KeyToFriend, LiftAway, PlusOne, SparkToBulb, UnlockShield } from './BlockIntros';

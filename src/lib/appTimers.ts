@@ -15,7 +15,30 @@ export const TIMER_WITHOUT_DATA_MIN = 30;
 /** The suggestion: about 30 % under the usual, to the nearest 5 minutes. */
 const SUGGESTED_SHARE = 0.7;
 
+/** Minutes a day per chosen app. 0 means: no limit for this one. */
 export type AppTimers = Record<string, number>;
+
+/**
+ * The apps the total adds up: the ones with a limit. Time in an app without
+ * one ("no limit on WhatsApp") must not use up the minutes of the others.
+ * Without any limits per app (one daily total, from before they existed) every
+ * chosen app counts.
+ */
+export function limitedApps(chosen: Iterable<string>, timers: AppTimers): Set<string> {
+  const all = [...chosen];
+  return new Set(Object.keys(timers).length > 0 ? all.filter((pkg) => (timers[pkg] ?? 0) > 0) : all);
+}
+
+/**
+ * What an app is held to today: its own minutes, the one total for all apps
+ * (old installs without limits per app), or nothing at all.
+ */
+export function limitFor(pkg: string, timers: AppTimers, totalMin: number): { scope: 'app' | 'all'; min: number } | null {
+  const own = timers[pkg] ?? 0;
+  if (own > 0) return { scope: 'app', min: own };
+  if (Object.keys(timers).length > 0 || totalMin <= 0) return null;
+  return { scope: 'all', min: totalMin };
+}
 
 export function suggestedTimer(usualMin: number): number {
   if (usualMin <= 0) return TIMER_WITHOUT_DATA_MIN;
@@ -62,6 +85,8 @@ export function timeBackFromTimers(timers: AppTimers, usual: Record<string, numb
   let usualDaily = 0;
   let measured = false;
   for (const [pkg, timer] of Object.entries(timers)) {
+    // No limit: nothing promised for this app, and it is not part of the total.
+    if (timer <= 0) continue;
     const u = Math.round(usual[pkg] ?? 0);
     if (u > 0) measured = true;
     usualDaily += u;

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
+import { formatHour } from '@/lib/format';
 import { wheelIndex } from '@/lib/slider';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -18,16 +19,16 @@ import { tr } from '@/i18n';
 /**
  * A block's hours as two wheels, "From" and "Until", like an alarm clock
  * (Geoff, 2026-10-13: design TS2, instead of the two-thumb slider that got
- * confusing through the night). Whole hours, as blocks are stored.
+ * confusing through the night). In half hours: school starts at 8:30.
  */
 
 const ITEM_H = 40;
 const VISIBLE = 5;
-const HOURS = Array.from({ length: 24 }, (_, h) => h);
+/** Half hours from midnight: 45 is 22:30. */
+const SLOTS = Array.from({ length: 48 }, (_, i) => i);
+const slotOf = (hour: number) => Math.round(hour * 2) % 48;
 const VIOLET = '#C9B4FF';
 const MINT = '#6EE7B7';
-
-const clock = (h: number) => `${String(h).padStart(2, '0')}:00`;
 
 function tick() {
   if (!useSettings.getState().hapticsEnabled) return;
@@ -45,13 +46,13 @@ export default function TimeWheels({
 }) {
   return (
     <View style={styles.pair}>
-      <HourWheel label={tr('From')} value={from} tint={VIOLET} onChange={(h) => onChange(h, to)} />
-      <HourWheel label={tr('Until')} value={to} tint={MINT} onChange={(h) => onChange(from, h)} />
+      <TimeWheel label={tr('From')} value={slotOf(from)} tint={VIOLET} onChange={(slot) => onChange(slot / 2, to)} />
+      <TimeWheel label={tr('Until')} value={slotOf(to)} tint={MINT} onChange={(slot) => onChange(from, slot / 2)} />
     </View>
   );
 }
 
-function HourWheel({ label, value, tint, onChange }: { label: string; value: number; tint: string; onChange: (hour: number) => void }) {
+function TimeWheel({ label, value, tint, onChange }: { label: string; value: number; tint: string; onChange: (slot: number) => void }) {
   const { c, t } = useTheme();
   const scroll = useRef<ScrollView>(null);
   const [shown, setShown] = useState(value);
@@ -67,7 +68,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
   }, [value]);
 
   function onScroll(e: NativeSyntheticEvent<NativeScrollEvent>) {
-    const i = wheelIndex(e.nativeEvent.contentOffset.y, ITEM_H, HOURS.length);
+    const i = wheelIndex(e.nativeEvent.contentOffset.y, ITEM_H, SLOTS.length);
     if (i === shownRef.current) return;
     shownRef.current = i;
     setShown(i);
@@ -76,7 +77,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
 
   function settle(e: NativeSyntheticEvent<NativeScrollEvent>) {
     dragging.current = false;
-    const i = wheelIndex(e.nativeEvent.contentOffset.y, ITEM_H, HOURS.length);
+    const i = wheelIndex(e.nativeEvent.contentOffset.y, ITEM_H, SLOTS.length);
     shownRef.current = i;
     setShown(i);
     if (i !== value) onChange(i);
@@ -90,7 +91,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
     if (h !== value) onChange(h);
   }
 
-  const step = (delta: number) => pick((value + delta + 24) % 24);
+  const step = (delta: number) => pick((value + delta + SLOTS.length) % SLOTS.length);
 
   return (
     <View style={styles.column}>
@@ -99,7 +100,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
         accessible
         accessibilityRole="adjustable"
         accessibilityLabel={label}
-        accessibilityValue={{ text: clock(value) }}
+        accessibilityValue={{ text: formatHour(value / 2) }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => step(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
         style={[styles.wheel, { backgroundColor: 'rgba(0,0,0,0.25)' }]}
@@ -126,7 +127,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
           }}
           importantForAccessibility="no-hide-descendants"
         >
-          {HOURS.map((h) => {
+          {SLOTS.map((h) => {
             const on = h === shown;
             const near = Math.abs(h - shown) === 1;
             return (
@@ -138,7 +139,7 @@ function HourWheel({ label, value, tint, onChange }: { label: string; value: num
                     { color: on ? c.textPrimary : c.textMuted, opacity: on ? 1 : near ? 0.85 : 0.45 },
                   ]}
                 >
-                  {clock(h)}
+                  {formatHour(h / 2)}
                 </Text>
               </Pressable>
             );
@@ -165,6 +166,7 @@ const styles = StyleSheet.create({
   },
   items: { paddingVertical: ITEM_H * Math.floor(VISIBLE / 2) },
   item: { height: ITEM_H, alignItems: 'center', justifyContent: 'center' },
-  on: { fontSize: 26, lineHeight: 32 },
-  off: { fontSize: 18, lineHeight: 24 },
+  // Room for "10:30 PM" on a narrow phone.
+  on: { fontSize: 24, lineHeight: 32 },
+  off: { fontSize: 17, lineHeight: 24 },
 });

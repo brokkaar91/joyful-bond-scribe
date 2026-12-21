@@ -23,8 +23,8 @@ import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
-import { tr, trCount } from '@/i18n';
-import { weekdayLetter, weekdayName } from '@/lib/format';
+import { tr } from '@/i18n';
+import { formatMinutes, weekdayLetter, weekdayName } from '@/lib/format';
 
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
 const DAYS = [1, 2, 3, 4, 5, 6, 0];
@@ -154,8 +154,8 @@ export default function BlockEditor() {
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
             : draft.fromHour > draft.toHour
-              ? trCount(hours, '{n} hour, through the night', '{n} hours, through the night')
-              : trCount(hours, '{n} hour', '{n} hours')}
+              ? tr('{length}, through the night', { length: formatMinutes(hours * 60) })
+              : formatMinutes(hours * 60)}
         </Text>
         <View accessibilityRole="none" style={styles.days}>
           {DAYS.map((d) => {

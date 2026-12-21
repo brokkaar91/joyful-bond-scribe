@@ -5,7 +5,7 @@ import { tr } from '@/i18n';
  *
  * Several Android skins kill background services aggressively, which silently
  * stops the pause from appearing. We cannot fix that from inside the app, and we
- * will NOT ask for a battery-optimisation exemption (CLAUDE.md rule 4), so we
+ * will NOT ask for a battery-optimization exemption (CLAUDE.md rule 4), so we
  * explain the steps instead and deep-link where the manufacturer allows it.
  */
 export type OemGuide = {
@@ -43,9 +43,9 @@ export const OEM_GUIDES: OemGuide[] = [
     name: 'OPPO / OnePlus / realme',
     get steps() {
       return [
-        tr('Settings → Battery → Battery optimisation → ScreenLimit → Don’t optimise'),
+        tr('Settings → Battery → Battery optimization → ScreenLimit → Don’t optimize'),
         tr('Settings → Apps → ScreenLimit → Allow auto-launch'),
-        tr('Settings → Battery → More → Sleep standby optimisation: off'),
+        tr('Settings → Battery → More → Sleep standby optimization: off'),
       ];
     },
   },

@@ -826,6 +826,21 @@ describe('a limit that runs out while the app is open', () => {
     expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
   });
 
+  it('never holds an app without a limit to the minutes of the others', async () => {
+    // "No limit" on WhatsApp: three hours in it neither lengthen its own pause
+    // nor use up Instagram's half hour.
+    mockDb.apps.push({ package: CHAT, label: 'WhatsApp', category: 'scroll', selected: true });
+    mockState.appTimers = { [IG]: 30, [CHAT]: 0 };
+    mockDb.budget = 30;
+    mockPhone.usedMs = { [CHAT]: 180 * 60_000 };
+    await start(clock(16));
+    await user.opens(CHAT);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: false });
+    await user.doesSomethingElse();
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: false });
+  });
+
   it('starts the day fresh at midnight', async () => {
     mockState.appTimers = { [IG]: 30 };
     mockDb.budget = 30;

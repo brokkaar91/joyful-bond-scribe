@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 
 import { OnboardingStep, RankedAppList } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
-import { upsertApp } from '@/db/repositories';
+import { listApps, upsertApp } from '@/db/repositories';
 import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import { preselect, type RankedApp } from '@/lib/appRanking';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
@@ -45,9 +45,11 @@ export default function Apps() {
     void (async () => {
       // The 7 COMPLETE days before today, from Android's own usage log. A
       // half-finished today would drag every average down.
-      const [installed, days] = await Promise.all([
-        PauseLoopNative.getInstalledApps(),
-        systemUsage.completeDays(7),
+      // Whatever cannot be read comes back empty: this step must always open.
+      const [installed, days, stored] = await Promise.all([
+        PauseLoopNative.getInstalledApps().catch(() => []),
+        systemUsage.completeDays(7).catch(() => []),
+        listApps().catch(() => []),
       ]);
       const perApp = perPackageDaily(days);
       const phone = averageDaily(days);
@@ -81,7 +83,9 @@ export default function Apps() {
               .map(([packageName, label]) => ({ packageName, label, iconBase64: null, dailyMinutes: 0, known: true, pulls: true }));
 
       setCandidates(list);
-      setSelected(preselect(list));
+      // Back on this step: what was chosen before, not our suggestion again.
+      const before = stored.filter((a) => a.selected && a.category === 'scroll').map((a) => a.package);
+      setSelected(stored.length > 0 ? new Set(before) : preselect(list));
       setLoading(false);
     })();
   }, []);
@@ -99,7 +103,9 @@ export default function Apps() {
     // Only what the user chose, plus the known scrollers they left off: every
     // other app on the phone stays under "More apps on your phone" in Settings
     // rather than filling the list with the calculator and the camera.
-    for (const a of candidates.filter((c) => selected.has(c.packageName) || c.known)) {
+    // An app chosen earlier and switched off now is stored as off, too.
+    const stored = new Set((await listApps()).map((a) => a.package));
+    for (const a of candidates.filter((c) => selected.has(c.packageName) || c.known || stored.has(c.packageName))) {
       await upsertApp({
         package: a.packageName,
         label: a.label,

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -15,6 +15,7 @@ import {
   Toggle,
   type IconName,
   useNeedsAccessibility,
+  useOnShow,
   HelpButton,
 } from '@/components';
 import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
@@ -29,11 +30,11 @@ import {
   TEMPLATE_ORDER,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
-import { formatClock, weekdayLetter } from '@/lib/format';
+import { formatClock, formatHour, formatHours, formatMinutes, weekdayLetter } from '@/lib/format';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { activeSchedules, canAddSchedule } from '@/lib/premium';
+import { activeApps, activeSchedules, canAddSchedule } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -70,7 +71,7 @@ export default function Blocks() {
   const entitled = usePremium((s) => s.entitled);
   const [now, setNow] = useState(new Date());
 
-  useFocusEffect(
+  useOnShow(
     useCallback(() => {
       void listDeepPauseSchedules().then((s) => {
         setSchedules(s);
@@ -93,12 +94,21 @@ export default function Blocks() {
   const nowPct = ((now.getHours() * 60 + now.getMinutes()) / (24 * 60)) * 100;
 
   const chosen = usage.apps.filter((a) => a.selected);
-  const inSchedule = new Set(schedules.filter((s) => s.enabled).flatMap((s) => s.packages));
+  // What really runs: free, that is the first block and the three most-used apps.
+  const inSchedule = new Set(activeSchedules(schedules, entitled).filter((s) => s.enabled).flatMap((s) => s.packages));
+  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
 
+  /** One line per app: everything that happens when you open it, strongest last. */
   function modeFor(pkg: string, category: string): { text: string; color: string } {
     if (category === 'ai' && settings.isModuleOn('ai')) return { text: tr('Think first'), color: '#D8B4FE' };
-    if (inSchedule.has(pkg)) return { text: tr('Blocked in your schedules'), color: c.link };
-    return { text: tr('A moment before it opens'), color: c.textSecondary };
+    const limit = settings.appTimers[pkg] ?? 0;
+    const parts = [
+      ...(paused.has(pkg) ? [tr('Pause')] : []),
+      ...(paused.has(pkg) && limit > 0 ? [tr('{limit} a day', { limit: formatMinutes(limit) })] : []),
+      ...(inSchedule.has(pkg) ? [tr('in an App block')] : []),
+    ];
+    if (parts.length === 0) return { text: tr('Resting · needs Premium'), color: c.textMuted };
+    return { text: parts.join(' · '), color: paused.has(pkg) ? c.textSecondary : c.link };
   }
 
   return (
@@ -144,8 +154,8 @@ export default function Blocks() {
                           .map((s) =>
                             tr('{label}, {from} to {to}', {
                               label: schedules.find((x) => x.id === s.id)?.label,
-                              from: hh(s.from),
-                              to: hh(s.to),
+                              from: formatHour(s.from),
+                              to: formatHour(s.to),
                             }),
                           )
                           .join('; '),
@@ -165,8 +175,8 @@ export default function Blocks() {
                 <View style={[styles.now, { left: `${nowPct}%`, backgroundColor: c.textPrimary }]} />
               </View>
               <View style={styles.hours} importantForAccessibility="no-hide-descendants">
-                {['00', '06', '12', '18'].map((h) => (
-                  <Text key={h} style={[t.caption, { flex: 1, fontSize: 11, color: c.textSecondary }]}>{h}</Text>
+                {[0, 6, 12, 18].map((h) => (
+                  <Text key={h} style={[t.caption, { flex: 1, fontSize: 11, color: c.textSecondary }]}>{formatHour(h)}</Text>
                 ))}
               </View>
             </GlassCard>
@@ -191,10 +201,10 @@ export default function Blocks() {
                         <Text style={[t.heading, { color: c.textPrimary }]}>{s.label}</Text>
                         <Text style={[t.caption, { color: c.textSecondary }]}>
                           {resting
-                            ? tr('{fromHour} – {toHour} · resting, needs Premium', { fromHour: hh(s.fromHour), toHour: hh(s.toHour) })
+                            ? tr('{hours} · resting, needs Premium', { hours: formatHours(s.fromHour, s.toHour) })
                             : s.enabled
-                              ? scheduleStatus(`${hh(s.fromHour)} – ${hh(s.toHour)}`, win, now)
-                              : tr('{fromHour} – {toHour} · Off', { fromHour: hh(s.fromHour), toHour: hh(s.toHour) })}
+                              ? scheduleStatus(formatHours(s.fromHour, s.toHour), win, now)
+                              : tr('{hours} · Off', { hours: formatHours(s.fromHour, s.toHour) })}
                         </Text>
                       </View>
                     </Pressable>
@@ -264,7 +274,7 @@ export default function Blocks() {
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>{tpl.label}</Text>
                       <Text style={[t.caption, { fontSize: 14, color: c.link }]}>
-                        {`${daysLabel(tpl.days)}, ${String(tpl.fromHour).padStart(2, '0')}:00 – ${String(tpl.toHour).padStart(2, '0')}:00`}
+                        {`${daysLabel(tpl.days)}, ${formatHours(tpl.fromHour, tpl.toHour)}`}
                       </Text>
                       <Text style={[t.caption, { color: c.textSecondary }]}>{tpl.description}</Text>
                     </View>
@@ -294,13 +304,13 @@ export default function Blocks() {
                   <Pressable
                     key={a.package}
                     accessibilityRole="button"
-                    accessibilityLabel={tr('{label}: {text}', { label: a.label, text: mode.text })}
+                    accessibilityLabel={tr('{label}: {text}', { label: appName(a.package, a.label), text: mode.text })}
                     onPress={() => router.push('/settings/apps')}
                   >
                     <GlassCard style={[styles.row, styles.appCard]}>
                       <AppIcon packageName={a.package} label={appName(a.package, a.label)} size={40} />
                       <View style={{ flex: 1, gap: 2 }}>
-                        <Text style={[t.heading, { color: c.textPrimary }]}>{a.label}</Text>
+                        <Text style={[t.heading, { color: c.textPrimary }]}>{appName(a.package, a.label)}</Text>
                         <Text style={[t.caption, { fontWeight: '600', color: mode.color }]}>{mode.text}</Text>
                       </View>
                       <Icon name="chev" size={18} color={c.textSecondary} />
@@ -351,7 +361,7 @@ function WebsitesPanel() {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  useFocusEffect(
+  useOnShow(
     useCallback(() => {
       void getSetting<string[]>('blockedSites', []).then(setSites);
     }, []),
@@ -506,13 +516,10 @@ function WebsitesPanel() {
   );
 }
 
-function hh(h: number): string {
-  return `${String(h % 24).padStart(2, '0')}:00`;
-}
-
 function iconFor(s: DeepPauseSchedule): IconName {
   if (s.fromHour >= 20 || (s.fromHour > s.toHour && s.toHour <= 9)) return 'moon';
-  if (/study|school|learn|studie|leren/i.test(s.label)) return 'book';
+  // The names people give it, in the app's four languages.
+  if (/study|school|learn|homework|studie|leren|huiswerk|lern|schule|uni|hausaufgabe|étud|ecole|école|cours|devoirs|révis/i.test(s.label)) return 'book';
   return 'cal';
 }
 

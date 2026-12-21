@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -28,6 +28,7 @@ import {
   TodayDashboard,
   Toggle,
   useNeedsUsageAccess,
+  useOnShow,
   type IconName,
   HelpButton,
   TextButton,
@@ -54,11 +55,12 @@ import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
-import { timeBackFromTimers } from '@/lib/appTimers';
+import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
 import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
-import { sumPackages, timeBack, type DayUsage } from '@/lib/usage';
+import { fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
+import { activeCategories, settle } from '@/lib/siteGuard';
 import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -66,6 +68,7 @@ import { usePermissions } from '@/store/permissions';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
+import { useSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
@@ -137,6 +140,9 @@ export default function Today() {
   const [period, setPeriod] = useState<Period>('day');
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
   const [monthDays, setMonthDays] = useState<DayUsage[]>([]);
+  /** Goes up with every reload, so what is read only on request is read again too. */
+  const [loads, setLoads] = useState(0);
+  const guard = useSiteGuard((s) => s.guard);
   const [pausesToday, setPausesToday] = useState<Awaited<ReturnType<typeof pausesByPackageToday>>>({ perPackage: {}, thoughtFirst: 0 });
   const [meters, setMeters] = useState<Record<string, number> | null>(null);
 
@@ -158,18 +164,21 @@ export default function Today() {
     setSchedules(sch);
     setStrictOn(rules.some((r) => r.enabled));
     setNow(new Date());
+    setLoads((n) => n + 1);
+    if (!useSiteGuard.getState().loaded) await useSiteGuard.getState().load();
   }, []);
 
-  useFocusEffect(
+  useOnShow(
     useCallback(() => {
-      void usage.refresh();
+      void useUsage.getState().refresh();
       void load();
-      // A week in: Google Play's review card, once, after Today has settled.
-      const review = setTimeout(() => void maybeRequestReviewAfterWeek(settings.startedAt || null), 2500);
-      return () => clearTimeout(review);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
+    }, [load]),
   );
+  // A week in: Google Play's review card, once, after Today has settled.
+  useEffect(() => {
+    const review = setTimeout(() => void maybeRequestReviewAfterWeek(settings.startedAt || null), 2500);
+    return () => clearTimeout(review);
+  }, [settings.startedAt]);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 30_000);
@@ -197,13 +206,13 @@ export default function Today() {
       const result = timeBack(beforeDaily, days, chosen);
       setWonBackWeek(result.days > 0 ? result.totalMinutes : null);
     });
-  }, [beforeDaily, chosen, settings.startedAt]);
+  }, [beforeDaily, chosen, settings.startedAt, loads]);
 
   // The month is read only when the user asks for it.
   useEffect(() => {
-    if (period !== 'month' || monthDays.length > 0) return;
+    if (period !== 'month') return;
     void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, current]) => setMonthDays([...past, current]));
-  }, [period, monthDays.length]);
+  }, [period, loads]);
 
   // The apps that are really paused: every chosen one with Premium, three
   // (plus AI apps) without.
@@ -281,26 +290,31 @@ export default function Today() {
   const summary = buildTodaySummary({
     today: usage.today,
     chosen,
+    // The goal is about the apps with a limit; time in one without does not count against it.
+    limited: limitedApps(chosen, settings.appTimers),
     budgetMin: budget,
     beforeDaily,
     wonBackWeek,
-    // Letting go counts both "Let it go" and closing for something else.
+    // Not opening counts both "Do something else" and a picked alternative.
     pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
   });
 
   const labelOf = (pkg: string) => appName(pkg, usage.apps.find((a) => a.package === pkg)?.label, installedLabels[pkg]);
+  const shownDays = period === 'week' && weekDays.length > 0 ? weekDays : period === 'month' && monthDays.length > 0 ? monthDays : [usage.today];
   const where = whereItWent({
-    days: period === 'day' ? [usage.today] : period === 'week' ? (weekDays.length > 0 ? weekDays : [usage.today]) : monthDays.length > 0 ? monthDays : [usage.today],
+    days: shownDays,
     trendDays: weekDays.length > 0 ? [...weekDays.slice(0, -1), usage.today] : [usage.today],
     chosen,
     usualPerApp: settings.baseline?.perAppDailyMinutes ?? {},
-    // Today counts only for the part of the day that has passed.
-    usualDays: (period === 'day' ? 0 : period === 'week' ? 6 : 29) + dayFraction(now),
+    // The days there is data for (a new phone has no month yet); today counts
+    // only for the part of the day that has passed.
+    usualDays: shownDays.slice(0, -1).filter((d) => d.total > 0).length + dayFraction(now),
   });
   const yesterday = weekDays.length >= 2 ? weekDays[weekDays.length - 2]! : null;
   const opensYesterday = yesterday ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
   const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
-  const completeWeek = weekDays.slice(0, -1);
+  // Only full days with ScreenLimit, like the number next to it.
+  const completeWeek = fullDaysSince(weekDays.slice(0, -1), settings.startedAt).filter((d) => d.total > 0);
 
   const stats = [
     { label: tr('Apps blocked'), value: trCount(selected.length, '{n} app', '{n} apps'), color: c.textPrimary },
@@ -352,11 +366,15 @@ export default function Today() {
     {
       title: tr('Site block'),
       detail: siteCount > 0 ? trCount(siteCount, '{n} site blocked', '{n} sites blocked') : tr('Block sites in your browser'),
-      on: (siteCount > 0 && settings.isModuleOn('websites')) || settings.isModuleOn('browserAi'),
+      // Gambling and adult sites are free, so the tile opens for everyone; the
+      // paywall comes with a site of your own.
+      on:
+        (siteCount > 0 && settings.isModuleOn('websites')) ||
+        settings.isModuleOn('browserAi') ||
+        activeCategories(settle(guard, now.getTime())).length > 0,
       icon: 'globe',
       href: '/blocks?tab=websites',
       tone: 'glass',
-      premium: 'websites',
     },
     {
       title: tr('Strict mode'),
@@ -550,6 +568,19 @@ export default function Today() {
             </Text>
           ) : null}
         </View>
+
+        {protection === 'off' && perms.checked ? (
+          <GlassCard style={{ gap: space.md, borderRadius: 24, borderColor: 'rgba(243,179,122,0.45)' }}>
+            <View style={styles.row}>
+              <Icon name="alert" size={22} color={c.amber} />
+              <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Your blocks are paused')}</Text>
+            </View>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
+              {tr('ScreenLimit can’t see which app opens, so your apps open without a pause.')}
+            </Text>
+            <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/health')} />
+          </GlassCard>
+        ) : null}
 
         {!running && !needsUsage ? dashboard : null}
 

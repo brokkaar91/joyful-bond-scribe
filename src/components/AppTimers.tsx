@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { stepTimer, timeBackFromTimers, timersTotal, type AppTimers as Timers } from '@/lib/appTimers';
+import { stepTimer, suggestedTimer, timeBackFromTimers, timersTotal, type AppTimers as Timers } from '@/lib/appTimers';
 import { formatDecimal, formatDuration, formatMinutes } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -33,7 +33,7 @@ export default function AppTimers({
   timers: Timers;
   age: number;
   onChange: (timers: Timers) => void;
-  /** Take an app off the list (onboarding: "I don't want a limit on WhatsApp"). */
+  /** Take an app off the list (onboarding). Without it, ✕ only takes the limit off and the app stays. */
   onRemove?: (packageName: string) => void;
 }) {
   const { c, t } = useTheme();
@@ -70,11 +70,11 @@ export default function AppTimers({
           const saved = back.perApp[app.packageName] ?? 0;
           return (
             <View key={app.packageName} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' }]}>
-              {onRemove ? (
+              {onRemove || timer > 0 ? (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={tr('No limit for {app}: take it off', { app: app.label })}
-                  onPress={() => onRemove(app.packageName)}
+                  onPress={() => (onRemove ? onRemove(app.packageName) : onChange({ ...timers, [app.packageName]: 0 }))}
                   hitSlop={10}
                   style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}
                 >
@@ -95,14 +95,23 @@ export default function AppTimers({
                   <Text style={[t.caption, { color: c.textMuted }]}>{tr('not measured yet')}</Text>
                 )}
               </View>
-              <Step label={tr('Less time for {app}', { app: app.label })} sign="−" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, -1) })} />
-              <Text
-                accessibilityLabel={tr('{app}: {min} minutes a day', { app: app.label, min: timer })}
-                style={[t.numeric, styles.value, { color: c.textPrimary }]}
-              >
-                {tr('{m} min', { m: timer })}
-              </Text>
-              <Step label={tr('More time for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, 1) })} />
+              {timer > 0 ? (
+                <>
+                  <Step label={tr('Less time for {app}', { app: app.label })} sign="−" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, -1) })} />
+                  <Text
+                    accessibilityLabel={tr('{app}: {min} minutes a day', { app: app.label, min: timer })}
+                    style={[t.numeric, styles.value, { color: c.textPrimary }]}
+                  >
+                    {tr('{m} min', { m: timer })}
+                  </Text>
+                  <Step label={tr('More time for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, 1) })} />
+                </>
+              ) : (
+                <>
+                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No limit')}</Text>
+                  <Step label={tr('Set a limit for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: suggestedTimer(u) })} />
+                </>
+              )}
             </View>
           );
         })}

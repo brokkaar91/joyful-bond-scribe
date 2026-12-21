@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import {
@@ -20,9 +20,8 @@ import {
   listHardBlockRules,
   saveHardBlockRule,
 } from '@/db/repositories';
-import { dayKey } from '@/lib/day';
 import { isSessionActive, startSession, type DeepPauseSession } from '@/lib/deepPause';
-import { formatClock } from '@/lib/format';
+import { formatClock, formatHour } from '@/lib/format';
 import { STRICT_STOPS, durationLabel } from '@/lib/slider';
 import {
   COOLDOWN_STEPS_MIN,
@@ -50,8 +49,8 @@ const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[
   },
   {
     value: 'after-23',
-    get label() { return tr('After 23:00'); },
-    get description() { return tr('Until 07:00'); },
+    get label() { return tr('After {time}', { time: formatHour(23) }); },
+    get description() { return tr('Until {time}', { time: formatHour(7) }); },
   },
   {
     value: 'always',
@@ -95,7 +94,8 @@ export default function StrictMode() {
     enabled: false,
     effectiveFrom: Date.now(),
   });
-  const [pending, setPending] = useState<Date | null>(null);
+  /** Something was loosened today; the stricter version holds until midnight. */
+  const [pending, setPending] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useFocusEffect(
@@ -106,7 +106,7 @@ export default function StrictMode() {
         if (!found) return;
         setRule(found);
         // A loosening saved earlier today still waits for midnight.
-        setPending(found.previous?.length && found.effectiveFrom > Date.now() ? new Date(found.effectiveFrom) : null);
+        setPending(!!found.previous?.length && found.effectiveFrom > Date.now());
       });
     }, []),
   );
@@ -117,8 +117,25 @@ export default function StrictMode() {
   const running = session !== null && isSessionActive(session, now);
   const lengthLabel = durationLabel(minutes);
 
-  async function startStrict() {
+  // There is no way to stop it halfway, so it asks once more.
+  function askStrict() {
     if (!requirePremium('strict')) return;
+    Alert.alert(
+      tr('Start Strict mode?'),
+      trCount(
+        chosen.length,
+        '{n} app stays closed until {time}. You can’t stop it halfway.',
+        '{n} apps stay closed until {time}. You can’t stop it halfway.',
+        { time: formatClock(new Date(Date.now() + minutes * 60_000)) },
+      ),
+      [
+        { text: tr('Not now'), style: 'cancel' },
+        { text: tr('Start'), onPress: () => void startStrict() },
+      ],
+    );
+  }
+
+  async function startStrict() {
     const next = startSession({
       label: tr('Strict mode'),
       minutes,
@@ -138,13 +155,23 @@ export default function StrictMode() {
 
   async function saveRules() {
     if (rule.enabled && !requirePremium('strict')) return;
-    const next = scheduleRuleChange(rule, { ...rule, firmness: 'until-rule-ends' }, new Date());
+    // Compared with the rule as it is stored, not with what is on screen: that
+    // is how a loosened rule keeps holding until midnight.
+    const stored = (await listHardBlockRules()).find((r) => r.id === RULE_ID) ?? { ...rule, enabled: false, effectiveFrom: 0, previous: [] };
+    const next = scheduleRuleChange(stored, { ...rule, firmness: 'until-rule-ends' }, new Date());
     await saveHardBlockRule(next);
     if (rule.enabled && !settings.isModuleOn('hard')) await settings.setModule('hard', true);
     // Detection must watch the apps the rule covers.
     await syncNativeWatchLists();
-    setPending(next.effectiveFrom > Date.now() ? new Date(next.effectiveFrom) : null);
+    setRule(next);
+    setPending(next.effectiveFrom > Date.now());
     setSaved(true);
+  }
+
+  /** Switched on for the first time: start with the apps already chosen. */
+  function toggleRule(enabled: boolean) {
+    setRule({ ...rule, enabled, packages: enabled && rule.packages.length === 0 ? chosen.map((a) => a.package) : rule.packages });
+    setSaved(false);
   }
 
   return (
@@ -187,7 +214,7 @@ export default function StrictMode() {
             }}
           />
           <TextButton
-            label={tillMorning ? tr('Till morning · 07:00 ✓') : tr('Till morning · 07:00')}
+            label={`${tr('Till morning · {time}', { time: formatHour(7) })}${tillMorning ? ' ✓' : ''}`}
             onPress={() => setTillMorning(true)}
             style={{ alignSelf: 'center' }}
           />
@@ -201,7 +228,7 @@ export default function StrictMode() {
             <PrimaryButton
               icon="lock"
               label={tr('Start Strict mode · {length}', { length: lengthLabel })}
-              onPress={() => void startStrict()}
+              onPress={askStrict}
             />
           )}
         </GlassCard>
@@ -225,7 +252,7 @@ export default function StrictMode() {
               <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Strict on its own')}</Text>
               <Text style={[t.caption, { color: c.textSecondary }]}>{tr('A firm block that starts by itself.')}</Text>
             </View>
-            <Toggle value={rule.enabled} onChange={(v) => { setRule({ ...rule, enabled: v }); setSaved(false); }} label={tr('Automatic strict rule')} />
+            <Toggle value={rule.enabled} onChange={toggleRule} label={tr('Automatic strict rule')} />
           </View>
           {TRIGGERS.map((trigger) => (
             <Tile
@@ -239,12 +266,15 @@ export default function StrictMode() {
           {rule.trigger === 'over-budget-1h' && usage.budgetMin <= 0 ? (
             <View style={{ gap: space.xs }}>
               <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>
-                {tr('You have no Daily limit yet, so this rule cannot start.')}
+                {tr('You have no App limit yet, so this rule cannot start.')}
               </Text>
-              <TextButton label={tr('Set a Daily limit')} onPress={() => router.push('/settings/budget')} />
+              <TextButton label={tr('Set an App limit')} onPress={() => router.push('/settings/budget')} />
             </View>
           ) : null}
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
+          {rule.enabled && rule.packages.length === 0 ? (
+            <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>{tr('Pick at least one app, or this rule has nothing to close.')}</Text>
+          ) : null}
           <RankedAppList
             apps={ranked}
             selected={new Set(rule.packages)}
@@ -259,7 +289,7 @@ export default function StrictMode() {
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}
           </Text>
-          {pending ? <Chip label={tr('Your change starts on {pending}', { pending: dayKey(pending) })} tone="warning" /> : null}
+          {pending ? <Chip label={tr('Your change starts tomorrow')} tone="warning" /> : null}
         </GlassCard>
       </View>
     </SettingsScreen>

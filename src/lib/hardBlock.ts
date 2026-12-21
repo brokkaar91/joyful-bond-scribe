@@ -237,9 +237,6 @@ export function cooldownPhase(cooldown: Cooldown | null | undefined, now: number
   return { kind: 'none' };
 }
 
-/** Messages, calls, maps and banking are never blocked. */
-export const NEVER_BLOCKED_CATEGORIES = ['phone', 'messaging', 'maps', 'banking'] as const;
-
 /**
  * The emergency open (Geoff, 2026-10-03): for a real need that cannot wait
  * 15 minutes — a ticket, a code, a route someone sent. It opens the app

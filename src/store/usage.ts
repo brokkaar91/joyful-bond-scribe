@@ -10,9 +10,11 @@ import {
   type PauseStats,
 } from '@/db/repositories';
 import { categoryFor } from '@/data/apps';
+import { limitedApps } from '@/lib/appTimers';
 import { budgetStatus, type BudgetState } from '@/lib/budget';
 import { averageDaily, sumPackages, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
+import { useSettings } from '@/store/settings';
 import { updateScreenTimeWidget } from '@/widgets/screenTimeState';
 
 /**
@@ -24,7 +26,7 @@ export type UsageState = {
   apps: AppRow[];
   /** Today so far: minutes per package, and the whole-phone total. */
   today: DayUsage;
-  /** Minutes today in the apps the user chose — what the budget counts. */
+  /** Minutes today in the chosen apps with a limit — what the daily total counts. */
   selectedMinutesToday: number;
   budgetMin: number;
   budget: BudgetState;
@@ -71,7 +73,7 @@ export const useUsage = create<UsageState>((set, get) => ({
       ]);
       const selected = new Set(apps.filter((a) => a.selected).map((a) => a.package));
       const today = week[week.length - 1] ?? EMPTY_DAY;
-      const selectedMinutesToday = sumPackages(today, selected);
+      const selectedMinutesToday = sumPackages(today, limitedApps(selected, useSettings.getState().appTimers));
 
       set({
         apps,

@@ -194,7 +194,7 @@ export default function WeekReportScreen() {
             </View>
             <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('There is more in your week')}</Text>
             <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary, textAlign: 'center' }]}>
-              {tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses you let go and how your weeks are changing.')}
+              {tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses after which you did something else, and how your weeks are changing.')}
             </Text>
             <PrimaryButton
               label={tr('See your full week with Premium')}

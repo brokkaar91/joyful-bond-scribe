@@ -16,8 +16,8 @@ import { useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * O3 — App timers (Geoff, 2026-09-29: design GM1). Every app chosen on the
- * previous step gets a timer a bit under its usual; above them, the time back
+ * O3 — App limit (Geoff, 2026-09-29: design GM1). Every app chosen on the
+ * previous step gets a limit a bit under its usual; above them, the time back
  * a week they add up to, so Today's "time back" means something from day one.
  */
 export default function TimersStep() {
@@ -60,17 +60,22 @@ export default function TimersStep() {
       title={tr('Give each app its own limit. See what you win.')}
       subtitle={tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')}
       ctaLabel={
-        back.yearsBy80 >= 0.1 && phoneYears > 0
+        sorted.length === 0
+          ? tr('Continue')
+          : back.yearsBy80 >= 0.1 && phoneYears > 0
           ? tr('Win back {years} years', { years: formatYears(back.yearsBy80) })
           : weekly > 0
             ? tr('Win back {time} a week', { time: formatDuration(weekly) })
             : tr('Set these limits')
       }
       onContinue={() => void save()}
-      ctaDisabled={sorted.length === 0}
       footnote={tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your App limits any time in Settings.')}
     >
-      <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />
+      {sorted.length === 0 ? (
+        <Text style={[t.body, { color: c.textSecondary }]}>{tr('No apps chosen, so there is nothing to limit yet. You can do this any time in Settings.')}</Text>
+      ) : (
+        <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />
+      )}
       {phoneYears > 0 && back.yearsBy80 > 0 ? (
         <GlassCard style={{ gap: 12, borderColor: 'rgba(110,231,183,0.4)' }}>
           <Text style={[t.label, { color: c.accent }]}>{tr('Back to you')}</Text>

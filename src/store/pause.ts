@@ -180,9 +180,12 @@ export const usePause = create<PauseState>((set, get) => ({
       if (fact) await markFactSeen(fact.id);
     }
 
-    const count = await openCountToday(packageName);
+    // A blocked site is counted as itself ("site:reddit.com"), not as every
+    // pause in the browser it was opened in.
+    const what = graceKey(packageName, site);
+    const count = await openCountToday(what);
     const id = await insertPause({
-      package: packageName,
+      package: what,
       ts: Date.now(),
       arm,
       firmness,

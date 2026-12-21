@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 
 import { DoorsShield, GlassButton, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
-import { formatBudgetLabel } from '@/lib/format';
+import { formatBudgetLabel, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
 import { accountsAvailable } from '@/config/accounts';
 import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
@@ -50,9 +50,10 @@ export default function Done() {
   async function finish() {
     await settings.setFirmness('scroll', firmness);
     await settings.completeOnboarding();
-    await registerNudgeActions();
-    await scheduleWeeklyReport();
-    await syncNativeWatchLists();
+    // Without notifications these can fail; setup still finishes.
+    await registerNudgeActions().catch(() => undefined);
+    await scheduleWeeklyReport().catch(() => undefined);
+    await syncNativeWatchLists().catch(() => undefined);
     // Before the paywall: an optional account (Google or an e-mail code), when
     // this build has one. Then the 7-day challenge; "Continue with the free
     // version" is always on that screen.
@@ -64,12 +65,12 @@ export default function Done() {
   const rows: { icon: IconName; label: string; value: string }[] = [
     { icon: 'lock', label: tr('Pause'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
     ...(eveningFrom !== null
-      ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: `${eveningFrom}:00` }) }]
+      ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: formatHour(eveningFrom) }) }]
       : []),
     ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }] : []),
     {
       icon: 'bars',
-      label: tr('Daily limit'),
+      label: tr('App limit'),
       value: settings.budgetMin === 0 ? tr('Measuring your first week') : formatBudgetLabel(settings.budgetMin),
     },
   ];

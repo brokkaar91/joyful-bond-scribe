@@ -120,6 +120,59 @@ export const AI_HOSTS = [
 ] as const;
 
 /**
+ * Banks, payment apps and the apps you sign in with: never paused either, a
+ * payment at the till cannot wait for a breath. Android has no category for
+ * them, so this is a list of names, checked against Google Play on 2026-12-21.
+ */
+export const MONEY_AND_LOGIN_PACKAGES = [
+  // Netherlands and Belgium
+  'com.ing.mobile',
+  'com.ing.banking',
+  'com.abnamro.nl.mobile.payments',
+  'com.abnamro.nl.tikkie',
+  'nl.rabomobiel',
+  'com.bunq.android',
+  'nl.devolksbank.asn.bankieren',
+  'com.triodos.bankingnl',
+  'bvm.bvmapp',
+  'com.kbc.mobile.android.phone.kbc',
+  'be.belfius.directmobile.android',
+  'com.bnpp.easybanking',
+  'be.argenta.bankieren',
+  'nl.rijksoverheid.digid.pub',
+  'be.bmid.itsme',
+  // Germany and France
+  'com.starfinanz.smob.android.sfinanzstatus',
+  'de.commerzbanking.mobil',
+  'com.db.pwcc.dbmobile',
+  'de.ingdiba.bankingapp',
+  'com.dkbcodefactory.banking',
+  'de.number26.android',
+  'fr.creditagricole.androidapp',
+  'net.bnpparibas.mescomptes',
+  'com.caisseepargne.android.mobilebanking',
+  'mobi.societegenerale.mobile.lappli',
+  'com.boursorama.android.clients',
+  'com.fortuneo.android',
+  // United States
+  'com.chase.sig.android',
+  'com.infonow.bofa',
+  'com.wf.wellsfargomobile',
+  'com.citi.citimobile',
+  'com.konylabs.capitalone',
+  'com.usbank.mobilebanking',
+  'com.venmo',
+  'com.squareup.cash',
+  // Everywhere
+  'com.revolut.revolut',
+  'com.transferwise.android',
+  'com.paypal.android.p2pmobile',
+  'com.google.android.apps.walletnfcrel',
+  'com.google.android.apps.authenticator2',
+  'com.azure.authenticator',
+] as const;
+
+/**
  * Never paused and never blocked, whatever the user selects: the phone has to
  * stay a phone (SPEC.md §7, design copy on H1).
  */
@@ -154,5 +207,8 @@ export function knownLabel(packageName: string): string | undefined {
 }
 
 export function isNeverPaused(packageName: string): boolean {
-  return (NEVER_PAUSED_PACKAGES as readonly string[]).includes(packageName);
+  return (
+    (NEVER_PAUSED_PACKAGES as readonly string[]).includes(packageName) ||
+    (MONEY_AND_LOGIN_PACKAGES as readonly string[]).includes(packageName)
+  );
 }

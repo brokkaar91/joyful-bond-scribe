@@ -86,9 +86,9 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     steps: () => [
       tr('Slide past {n} minutes, up to 4 hours.', { n: FREE_LIMITS.focusMinutes }),
       tr('Your chosen apps stay closed while you focus.'),
-      tr('Make it unbreakable for the hours that really matter.'),
+      tr('Done sooner? You can always end it early.'),
     ],
-    href: '/settings/deep-pause',
+    href: '/today',
   },
 };
 

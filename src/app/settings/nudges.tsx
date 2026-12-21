@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, Toggle } from '@/components';
+import { GlassCard, NotificationsNotice, SelectPill, SettingsScreen, TextButton, Toggle } from '@/components';
 import { composeNudge } from '@/lib/nudges';
+import { formatHours } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -19,6 +20,8 @@ export default function NudgeSettings() {
   const [reaches, setReaches] = useState(settings.reaches);
   // Sleep as something to win back is what lets one nudge into quiet hours.
   const lateOk = reaches.includes('sleep');
+  // With the Scroll limit on, a long session gets its pause in the app itself.
+  const scrollLimit = settings.isModuleOn('doomscroll');
 
   const preview = composeNudge({
     appLabel: 'Instagram',
@@ -40,6 +43,15 @@ export default function NudgeSettings() {
       onSave={() => void save()}
     >
       <NotificationsNotice />
+      {scrollLimit ? (
+        <GlassCard style={styles.card}>
+          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Long scrolls: your Scroll limit')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>
+            {tr('It pauses you in the app itself, so you don’t get a notification for that as well.')}
+          </Text>
+          <TextButton label={tr('Open Scroll limit')} onPress={() => router.push('/settings/doomscroll')} />
+        </GlassCard>
+      ) : (
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('First nudge after')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
@@ -56,6 +68,7 @@ export default function NudgeSettings() {
           ))}
         </View>
       </GlassCard>
+      )}
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('How often at most')}</Text>
@@ -73,6 +86,7 @@ export default function NudgeSettings() {
 
 
       <GlassCard style={styles.card}>
+        {scrollLimit ? null : (
         <View style={styles.row}>
           <View style={styles.rowText}>
             <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('When a session runs long')}</Text>
@@ -86,6 +100,7 @@ export default function NudgeSettings() {
             label={tr('Nudge on long sessions')}
           />
         </View>
+        )}
         <View style={styles.row}>
           <View style={styles.rowText}>
             <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('At 80% of your App limit')}</Text>
@@ -102,7 +117,7 @@ export default function NudgeSettings() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('Quiet hours')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {String(local.quietFrom).padStart(2, '0')}:00 – {String(local.quietTo).padStart(2, '0')}:00
+          {formatHours(local.quietFrom, local.quietTo)}
         </Text>
         <View style={styles.row}>
           <View style={styles.rowText}>

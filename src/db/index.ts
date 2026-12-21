@@ -5,10 +5,22 @@ import { ALL_TABLES, MIGRATIONS, SCHEMA_VERSION } from './schema';
 const DB_NAME = 'pauseloop8.db';
 
 let db: SQLite.SQLiteDatabase | null = null;
+let opening: Promise<SQLite.SQLiteDatabase> | null = null;
 
-/** Open the database and bring it up to the current schema version. */
-export async function openDb(): Promise<SQLite.SQLiteDatabase> {
-  if (db) return db;
+/**
+ * Open the database and bring it up to the current schema version. The app and
+ * a widget on the home screen can ask at the same moment; both wait for the
+ * same opening, or a migration would run twice at once.
+ */
+export function openDb(): Promise<SQLite.SQLiteDatabase> {
+  if (db) return Promise.resolve(db);
+  opening ??= open().finally(() => {
+    opening = null;
+  });
+  return opening;
+}
+
+async function open(): Promise<SQLite.SQLiteDatabase> {
   const handle = await SQLite.openDatabaseAsync(DB_NAME);
   await handle.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   await migrate(handle);

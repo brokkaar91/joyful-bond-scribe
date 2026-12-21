@@ -4,12 +4,13 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
-import { exportAllData } from '@/db';
+import { shareMyData } from '@/services/exportData';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { FIRMNESS_META } from '@/lib/firmness';
+import { formatHour } from '@/lib/format';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
@@ -83,7 +84,7 @@ export default function More() {
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
-          value: tr('A darker pause after 23:00'),
+          value: tr('A darker pause after {time}', { time: formatHour(23) }),
           toggle: {
             value: settings.nightModeEnabled,
             onChange: (v) => void settings.setNightMode(v),
@@ -128,24 +129,16 @@ export default function More() {
             }]
           : []),
         ...(FEATURES.circle ? [{ icon: 'msg' as IconName, title: tr('Your circle'), value: tr('Optional, needs an account'), href: '/settings/circle' }] : []),
-        { icon: 'book' as IconName, title: tr('Export my data'), value: tr('Everything, as JSON'), onPress: onExport },
+        { icon: 'book' as IconName, title: tr('Export my data'), value: tr('Everything ScreenLimit keeps, in one file'), onPress: onExport },
         { icon: 'close' as IconName, title: tr('Delete everything'), danger: true, onPress: onDelete },
       ],
     },
   ];
 
   function onExport() {
-    void (async () => {
-      const data = await exportAllData();
-      const rows = Object.values(data).reduce((a, v) => a + v.length, 0);
-      Alert.alert(
-        tr('Your data'),
-        tr('{rows} rows across {tables} tables. Your screen time has never left this phone.', {
-          rows,
-          tables: Object.keys(data).length,
-        }),
-      );
-    })();
+    void shareMyData().then((ok) => {
+      if (!ok) Alert.alert(tr('Export my data'), tr('The file could not be made just now. Try again in a moment.'));
+    });
   }
 
   function onDelete() {

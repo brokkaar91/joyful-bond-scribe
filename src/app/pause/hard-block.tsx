@@ -197,13 +197,19 @@ export default function HardBlockScreen() {
     params.source === 'deep-pause'
       ? tr('{block} · strict', { block: params.blockLabel || tr('A strict block') })
       : tr('A rule you set yourself');
-  const remaining = opensAt ? Math.max(0, Math.round((opensAt.getTime() - now) / 60_000)) : null;
+  // The block ended while this screen was still up (a phone left on the table).
+  const over = !demo && opensAt !== null && now >= opensAt.getTime();
+  const remaining = opensAt && !over ? Math.max(1, Math.ceil((opensAt.getTime() - now) / 60_000)) : null;
 
   let title: string;
   let sub: string;
   let shield: React.ReactNode;
   let progress = 1;
-  if (phase.kind === 'waiting') {
+  if (over) {
+    title = tr('{label} is open again.', { label });
+    sub = tr('The block is over. You made it.');
+    shield = <Icon name="check" size={46} color="#6EE7B7" strokeWidth={2.6} />;
+  } else if (phase.kind === 'waiting') {
     title = tr('You’re waiting a moment.');
     sub = tr('At {time}, {label} may open for {open} minutes. You decide, not the urge.', {
       time: formatClock(new Date(cooldown!.readyAt)),
@@ -255,8 +261,8 @@ export default function HardBlockScreen() {
         <Reveal play={play} delay={2750} kind="pop" style={styles.shield}>
           <StrictShield
             progress={progress}
-            size={phase.kind === 'waiting' ? 150 : 110}
-            tone={phase.kind === 'waiting' ? 'amber' : phase.kind === 'ready' ? 'mint' : 'violet'}
+            size={phase.kind === 'waiting' && !over ? 150 : 110}
+            tone={over || phase.kind === 'ready' ? 'mint' : phase.kind === 'waiting' ? 'amber' : 'violet'}
           >
             {shield}
           </StrictShield>
@@ -278,18 +284,18 @@ export default function HardBlockScreen() {
           </GlassCard>
         ) : null}
 
-        {phase.kind === 'waiting' ? (
+        {phase.kind === 'waiting' && !over ? (
           <>
             <Note icon="msg" text={tr('You can put this screen away and do something else. We’ll send a notification when it’s time.')} />
             <Note icon="wave" text={tr('No longer needed? Tap “Keep it closed”. An urge usually passes on its own.')} />
           </>
         ) : null}
 
-        {phase.kind === 'ready' ? (
+        {phase.kind === 'ready' && !over ? (
           <Note icon="alert" text={tr('If you open it, the next wait today is {minutes} minutes.', { minutes: cooldownMinutes(earlyOpens + 1) })} />
         ) : null}
 
-        {asking ? (
+        {asking && !over ? (
           <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
             <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, color: c.textPrimary }]}>
               {tr('Open {label} earlier?', { label })}
@@ -317,7 +323,7 @@ export default function HardBlockScreen() {
           </GlassCard>
         ) : null}
 
-        {emergency ? (
+        {emergency && !over ? (
           <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
             <View style={styles.note}>
               <Icon name="alert" size={22} color={c.amber} />
@@ -353,7 +359,12 @@ export default function HardBlockScreen() {
 
         <View style={styles.spacer} />
 
-        {asking || emergency ? null : phase.kind === 'waiting' ? (
+        {over ? (
+          <>
+            <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
+            <GlassButton label={tr('Open {label}', { label })} onPress={() => void leavePause('app')} />
+          </>
+        ) : asking || emergency ? null : phase.kind === 'waiting' ? (
           <>
             <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
             <GlassButton label={tr('Put it away')} onPress={() => void goHome()} />
@@ -373,7 +384,7 @@ export default function HardBlockScreen() {
             />
           </>
         )}
-        {!asking && !emergency && phase.kind !== 'ready' ? (
+        {!over && !asking && !emergency && phase.kind !== 'ready' ? (
           <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
         ) : null}
         </Reveal>

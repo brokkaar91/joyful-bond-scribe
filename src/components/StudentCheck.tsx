@@ -133,6 +133,9 @@ export function StudentCheck({ onVerified }: { onVerified: () => void }) {
               label={tr('Other e-mail')}
               onPress={() => {
                 setTicket(null);
+                setCode('');
+                setError(null);
+                setSentAt(null);
                 void clearPendingStudentCheck();
               }}
             />

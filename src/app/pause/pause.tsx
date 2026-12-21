@@ -15,6 +15,7 @@ import {
   ScreenBackground,
   TodayCard,
 } from '@/components';
+import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { FACTS } from '@/data/facts';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
@@ -23,9 +24,8 @@ import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
-import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
-
 
 /**
  * The preview from onboarding ("Try the pause"): the real screen with a
@@ -85,9 +85,10 @@ export default function BlockScreen() {
   const scene = picked && active && picked.id === active.id ? picked.scene : null;
   const [waited, setWaited] = useState(demo);
 
-  // Time already spent in this app today, from the phone's own log.
+  // Time already spent in this app today, from the phone's own log. Not for a
+  // website: the log only knows the browser, not the minutes on that site.
   useEffect(() => {
-    if (demo || !active) return;
+    if (demo || !active || active.site !== null) return;
     void systemUsage.today().then((day) => setMinutesToday(day.perPackage[active.packageName] ?? 0));
   }, [active, demo]);
 
@@ -175,6 +176,10 @@ export default function BlockScreen() {
   }
 
   const holdSeconds = holdSecondsFor(active.shape.loops);
+  // Inside a block, or on a blocked site, opening lasts ten minutes and then
+  // the block is back; say so on the button. A plain pause has no timer.
+  const forTen = block !== null || active.site !== null;
+  const openLabel = forTen ? tr('Open anyway · {minutes} min', { minutes: GRACE_WINDOW_MIN }) : tr('Open anyway');
 
   return (
     <ScreenBackground>
@@ -244,10 +249,18 @@ export default function BlockScreen() {
           <>
             <PrimaryButton label={tr('Do something else')} onPress={() => void closeApp()} />
             {active.shape.holdToOpen && !paused ? (
-              <HoldButton label={tr('Hold {holdSeconds} s to open', { holdSeconds })} seconds={holdSeconds} onConfirm={() => void open()} />
+              <HoldButton
+                label={
+                  forTen
+                    ? tr('Hold {holdSeconds} s · {minutes} min open', { holdSeconds, minutes: GRACE_WINDOW_MIN })
+                    : tr('Hold {holdSeconds} s to open', { holdSeconds })
+                }
+                seconds={holdSeconds}
+                onConfirm={() => void open()}
+              />
             ) : (
               <GlassButton
-                label={paused ? tr('Open anyway (after the pause)') : tr('Open anyway')}
+                label={paused ? tr('Open anyway (after the pause)') : openLabel}
                 disabled={paused}
                 onPress={() => void open()}
               />
@@ -266,15 +279,6 @@ const styles = StyleSheet.create({
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
-  message: { fontSize: 15, lineHeight: 21, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: space.base },
   spacer: { flexGrow: 1 },
   card: { gap: 10, borderRadius: 24, padding: space.base },
-  min: {
-    flex: 1,
-    minHeight: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1.5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 });

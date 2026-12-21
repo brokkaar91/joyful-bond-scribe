@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 
 import { nudgeSentToday, nudgesToday, recordNudge } from '@/db/repositories';
 import { tr } from '@/i18n';
+import { limitedApps, limitFor } from '@/lib/appTimers';
 import { formatDuration } from '@/lib/format';
 import { composeNudge, planSessionNudge, shouldBudgetNudge } from '@/lib/nudges';
 import { sumPackages } from '@/lib/usage';
@@ -57,15 +58,16 @@ export function startNudgeSession(packageName: string, label: string, now = Date
 
     // The budget nudge, once a day, on opening.
     const usage = useUsage.getState();
-    if (settings.isModuleOn('budget') && usage.budgetMin > 0) {
-      // An app with its own timer (GM1) is measured against that timer, once a
-      // day per app; otherwise the chosen apps together against the budget.
-      const timer = settings.appTimers[packageName] ?? 0;
+    const limit = limitFor(packageName, settings.appTimers, usage.budgetMin);
+    if (settings.isModuleOn('budget') && limit) {
+      // Against the app's own minutes, once a day per app; on an old install
+      // with one total, the chosen apps together.
+      const own = limit.scope === 'app';
       const today = await systemUsage.today(at);
-      const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
-      const usedMin = timer > 0 ? (today.perPackage[packageName] ?? 0) : sumPackages(today, chosen);
-      const limitMin = timer > 0 ? timer : usage.budgetMin;
-      const key = timer > 0 ? `budget80:${packageName}` : 'budget80';
+      const chosen = limitedApps(usage.apps.filter((a) => a.selected).map((a) => a.package), settings.appTimers);
+      const usedMin = own ? (today.perPackage[packageName] ?? 0) : sumPackages(today, chosen);
+      const limitMin = limit.min;
+      const key = own ? `budget80:${packageName}` : 'budget80';
       const sent = await nudgesToday(at);
       const send = shouldBudgetNudge({
         now: at,
@@ -78,7 +80,7 @@ export function startNudgeSession(packageName: string, label: string, now = Date
       });
       if (send) {
         const title =
-          timer > 0
+          own
             ? tr('{used} of your {budget} on {app} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin), app: label })
             : tr('{used} of your {budget} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin) });
         const id = await scheduleNudge({

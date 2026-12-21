@@ -23,6 +23,7 @@ import {
   saveLabArms,
   updatePauseOutcome,
 } from '@/db/repositories';
+import { limitedApps, limitFor } from '@/lib/appTimers';
 import { budgetStatus } from '@/lib/budget';
 import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
@@ -524,11 +525,12 @@ async function decideAndShow(
     runningBlocks(),
   ]);
   const app = apps.find((a) => a.package === packageName);
-  // The budget counts Android's own screen time for the chosen apps today.
+  // The total counts Android's own screen time today, for the apps with a limit.
   const usedMin = sumPackages(
     todayUsage,
-    new Set(apps.filter((a) => a.selected).map((a) => a.package)),
+    limitedApps(apps.filter((a) => a.selected).map((a) => a.package), settings.appTimers),
   );
+  const limit = limitFor(packageName, settings.appTimers, budgetMin);
 
   const now = new Date();
   // Blocks (Focus, schedules, strict) are about apps; a website has its own list.
@@ -564,12 +566,9 @@ async function decideAndShow(
       deep: settings.isModuleOn('deep'),
     },
     firmness: settings.firmness,
-    // An app with its own timer (GM1) runs out on its own minutes; any other
-    // chosen app on the day's budget for all of them.
-    budget: (settings.appTimers[packageName] ?? 0) > 0
-      ? budgetStatus(todayUsage.perPackage[packageName] ?? 0, settings.appTimers[packageName]!)
-      : budgetStatus(usedMin, budgetMin),
-    openCountToday: await openCountToday(packageName),
+    // An app runs out on its own minutes; "no limit" never runs out.
+    budget: limit ? budgetStatus(limit.scope === 'app' ? (todayUsage.perPackage[packageName] ?? 0) : usedMin, limit.min) : 'under',
+    openCountToday: await openCountToday(graceKey(packageName, site)),
     // Inside a block the ten minutes of that block count, not the visit the app
     // was opened in before it began; a limit that ran out goes before both.
     graceUntil: because === 'limit' ? null : pause.graceUntilFor(graceKey(packageName, site, inBlock)),

@@ -141,7 +141,7 @@ export default function AppsSettings() {
       />
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('Messages, calls, maps and banking are never paused, whatever you pick here.')}
+        {tr('Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on here.')}
       </Text>
     </SettingsScreen>
   );

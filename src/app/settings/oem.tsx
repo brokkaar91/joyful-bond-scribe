@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { GlassButton, GlassCard, SettingsScreen } from '@/components';
 import { guideFor, OEM_GUIDES, type OemGuide } from '@/data/oem';
@@ -42,7 +42,8 @@ export default function Oem() {
             onPress={() => {
               void (async () => {
                 const opened = await PauseLoopNative.openOemAutostartSettings();
-                if (!opened) await PauseLoopNative.openNotificationSettings();
+                // ScreenLimit's own page in Android's settings: Battery is on it.
+                if (!opened) await Linking.openSettings();
               })();
             }}
           />
@@ -70,7 +71,7 @@ export default function Oem() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('ScreenLimit will never ask to be exempt from battery optimisation, and never uses Device Admin. Your phone stays yours.')}
+        {tr('ScreenLimit will never ask to be exempt from battery optimization, and never uses Device Admin. Your phone stays yours.')}
       </Text>
     </SettingsScreen>
   );

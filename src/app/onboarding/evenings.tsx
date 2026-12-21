@@ -6,7 +6,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSeq
 import { Icon, OnboardingStep, Reveal, StrictShield, useIntro, useMotionOn } from '@/components';
 import { saveDeepPauseSchedule } from '@/db/repositories';
 import { appName } from '@/lib/appName';
-import { formatClock, formatDuration } from '@/lib/format';
+import { formatClock, formatDuration, formatHour } from '@/lib/format';
 import { AFTER_EVENINGS, EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useAppIcons } from '@/store/icons';
@@ -63,9 +63,10 @@ export default function EveningsStep() {
     next();
   }
 
+  const nothingToClose = !apps.some((a) => a.selected && a.category === 'scroll');
   useEffect(() => {
-    if (measured && !late) router.replace(AFTER_EVENINGS);
-  }, [measured, late]);
+    if (measured && (!late || nothingToClose)) router.replace(AFTER_EVENINGS);
+  }, [measured, late, nothingToClose]);
 
   useEffect(() => {
     void PauseLoopNative.getNextAlarm().then(setAlarm).catch(() => setAlarm(null));
@@ -77,14 +78,14 @@ export default function EveningsStep() {
     return d.getTime();
   }, []);
 
-  if (!late) return null;
+  if (!late || nothingToClose) return null;
   const app = appName(late.pkg, labels[late.pkg]);
   const sleepLast = alarm ? minutesUntilAlarm(late.end, alarm) : null;
   const sleepTonight = alarm ? minutesUntilAlarm(tonight, alarm) : null;
   const most = Math.max(sleepLast ?? 0, sleepTonight ?? 0, 1);
 
   return (
-    <OnboardingStep step={STEP.evenings} title={tr('Tonight can end differently')} ctaLabel={tr('Close my apps at {time}', { time: `${CLOSE_HOUR}:00` })} onContinue={() => void closeTonight()} skipLabel={tr('Not now')} onSkip={next}>
+    <OnboardingStep step={STEP.evenings} title={tr('Tonight can end differently')} ctaLabel={tr('Close my apps at {time}', { time: formatHour(CLOSE_HOUR) })} onContinue={() => void closeTonight()} skipLabel={tr('Not now')} onSkip={next}>
       <View style={[styles.card, { backgroundColor: '#0B0D1A', borderColor: c.glassBorder }]}>
         <View style={styles.head}>
           <Text style={[t.label, { color: c.textMuted }]}>{tr('Last night')}</Text>
@@ -101,7 +102,7 @@ export default function EveningsStep() {
         <View style={[styles.card, { backgroundColor: '#0E1430', borderColor: 'rgba(110,231,183,0.3)' }]}>
           <View style={styles.head}>
             <Text style={[t.label, { color: c.accent }]}>{tr('Tonight')}</Text>
-            <Text style={[t.display, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{`${CLOSE_HOUR}:00`}</Text>
+            <Text style={[t.display, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{formatHour(CLOSE_HOUR)}</Text>
           </View>
           <View style={styles.art}>
             <Reveal play={play} delay={2300} kind="pop">
@@ -110,7 +111,7 @@ export default function EveningsStep() {
               </StrictShield>
             </Reveal>
           </View>
-          <Text style={[t.body, { fontSize: 14, color: c.textSecondary }]}>{tr('{app} closes at {time}. Calls and messages still come through.', { app, time: `${CLOSE_HOUR}:00` })}</Text>
+          <Text style={[t.body, { fontSize: 14, color: c.textSecondary }]}>{tr('{app} closes at {time}. Calls and messages still come through.', { app, time: formatHour(CLOSE_HOUR) })}</Text>
           {sleepTonight !== null ? (
             <SleepBar label={tr('Up to, before your alarm')} minutes={sleepTonight} share={sleepTonight / most} color={c.accent} play={play} delay={2600} />
           ) : null}

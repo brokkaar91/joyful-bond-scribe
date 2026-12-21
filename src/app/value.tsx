@@ -14,6 +14,7 @@ import {
 import { PLAN_AMOUNTS, PREMIUM_PREVIEW, euro } from '@/config/billing';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr, trCount } from '@/i18n';
+import { phoneRegion } from '@/i18n/detect';
 import { formatDuration } from '@/lib/format';
 import { sumPackages } from '@/lib/usage';
 import {
@@ -35,16 +36,21 @@ type Way = 'life' | 'money';
 const MINT = '#6EE7B7';
 const AMBER = '#F3B37A';
 
-/** "€0.11", "€3.33", and whole euros from €100 ("€468"), the way people say them. */
+/** Dollars on a phone from the US, where the plans have the same numbers in dollars; euros elsewhere. */
+function currency(): '$' | '€' {
+  return phoneRegion() === 'US' ? '$' : '€';
+}
+
+/** "€0.11", "€3.33", and whole amounts from 100 ("€468"), the way people say them. */
 function money(n: number): string {
-  if (n === 0) return '€0';
-  if (n >= 100) return `€${Math.round(n)}`;
-  return euro(n);
+  if (n === 0) return `${currency()}0`;
+  if (n >= 100) return `${currency()}${Math.round(n)}`;
+  return currency() === '$' ? `$${n.toFixed(2)}` : euro(n);
 }
 
 /** "15", "17.5" → "€15", "€17,50". */
 function hourValueLabel(v: number): string {
-  return Number.isInteger(v) ? `€${v}` : euro(v);
+  return Number.isInteger(v) ? `${currency()}${v}` : money(v);
 }
 
 function planName(cost: Cost): string {
@@ -229,7 +235,7 @@ export default function ValueScreen() {
       <Text style={[t.caption, { textAlign: 'center', color: c.textMuted }]}>
         {testPrice
           ? tr('Test version: priced as the yearly plan. Hours are measured on this phone and compared with your week before ScreenLimit.')
-          : tr('Hours are measured on this phone and compared with your week before ScreenLimit. The price is your plan’s; the euro value of an hour is the one you chose.')}
+          : tr('Hours are measured on this phone and compared with your week before ScreenLimit. The price is your plan’s; the value of an hour is the one you chose.')}
       </Text>
     </SettingsScreen>
   );
@@ -263,7 +269,7 @@ function WayCard({
     case 'money':
       return (
         <>
-          {big(free ? '€0' : tr('{price} an hour', { price: money(v.perHour ?? 0) }))}
+          {big(free ? money(0) : tr('{price} an hour', { price: money(v.perHour ?? 0) }))}
           {say(free
             ? tr('Everything that came back cost you nothing.')
             : tr('You paid {cost} for these days: that is what every hour that came back cost you.', { cost: money(v.cost) }))}

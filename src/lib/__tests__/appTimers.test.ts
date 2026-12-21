@@ -1,4 +1,6 @@
 import {
+  limitFor,
+  limitedApps,
   stepTimer,
   suggestedTimer,
   timeBackFromTimers,
@@ -82,5 +84,36 @@ describe('syncTimers', () => {
     expect(after).toEqual({ [IG]: 25, [YT]: 15 });
     expect(sameTimers(after, before)).toBe(false);
     expect(sameTimers(syncTimers([IG, TT], usual, before), before)).toBe(true);
+  });
+});
+
+describe('no limit for one app', () => {
+  const timers = { ig: 30, wa: 0 };
+
+  it('leaves that app out of the total', () => {
+    expect([...limitedApps(['ig', 'wa'], timers)]).toEqual(['ig']);
+    expect(timersTotal(timers)).toBe(30);
+  });
+
+  it('holds each app to its own minutes, and an app without a limit to nothing', () => {
+    expect(limitFor('ig', timers, 30)).toEqual({ scope: 'app', min: 30 });
+    expect(limitFor('wa', timers, 30)).toBeNull();
+  });
+
+  it('still works for one total from before limits per app existed', () => {
+    expect([...limitedApps(['ig', 'wa'], {})]).toEqual(['ig', 'wa']);
+    expect(limitFor('ig', {}, 60)).toEqual({ scope: 'all', min: 60 });
+    expect(limitFor('ig', {}, 0)).toBeNull();
+  });
+
+  it('promises no time back for it', () => {
+    const back = timeBackFromTimers(timers, { ig: 60, wa: 45 }, 22);
+    expect(back.daily).toBe(30);
+    expect(back.usualDaily).toBe(60);
+    expect(back.perApp).toEqual({ ig: 30 });
+  });
+
+  it('stays without a limit when other apps are chosen or dropped', () => {
+    expect(timersFor(['ig', 'wa', 'tt'], { tt: 50 }, timers)).toEqual({ ig: 30, wa: 0, tt: 35 });
   });
 });

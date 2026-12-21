@@ -1,4 +1,5 @@
 import { getBudget, getStrictBudget, listApps } from '@/db/repositories';
+import { limitedApps, limitFor } from '@/lib/appTimers';
 import { limitEndsAt } from '@/lib/limits';
 import { firstStop, nextBlockAt, type Stop } from '@/lib/nextStop';
 import { sumPackages } from '@/lib/usage';
@@ -25,15 +26,15 @@ export async function nextStopFor(packageName: string, now = Date.now()): Promis
       strictRules(),
     ]);
     const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
-    const usedMin = sumPackages(today, chosen);
+    const usedMin = sumPackages(today, limitedApps(chosen, settings.appTimers));
     const windowUntil = usePause.getState().blockWindowUntil(packageName, now);
     const blockAt = nextBlockAt({ packageName, now: new Date(now), schedules, rules, windowUntil, usedMin, strictBudgetMin });
     // Inside a block's ten minutes the block itself is the next stop; a limit
     // in between would only be a second interruption right before it.
     if (windowUntil !== null || !chosen.has(packageName) || !settings.isModuleOn('budget')) return firstStop(blockAt, null);
-    const timer = settings.appTimers[packageName] ?? 0;
-    const limitAt = timer > 0 ? limitEndsAt(now, today.perPackage[packageName] ?? 0, timer) : limitEndsAt(now, usedMin, budgetMin);
-    return firstStop(blockAt, limitAt);
+    const limit = limitFor(packageName, settings.appTimers, budgetMin);
+    const used = limit?.scope === 'app' ? (today.perPackage[packageName] ?? 0) : usedMin;
+    return firstStop(blockAt, limit ? limitEndsAt(now, used, limit.min) : null);
   } catch {
     return null;
   }
