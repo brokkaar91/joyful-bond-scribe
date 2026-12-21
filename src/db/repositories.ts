@@ -359,34 +359,6 @@ export async function nudgeSentToday(trigger: string, now = new Date()): Promise
   return (r?.n ?? 0) > 0;
 }
 
-/* ----------------------------------------------------------- feed skips */
-
-/** The Feed filter kept a feed away (FF2). Returns the row, to undo it. */
-export async function recordFeedSkip(packageName: string, view: string, now = new Date()): Promise<number> {
-  const r = await getDb().runAsync('INSERT INTO feed_skips (day_key, at, package, view) VALUES (?, ?, ?, ?)', [
-    dayKey(now),
-    now.getTime(),
-    packageName,
-    view,
-  ]);
-  return Number(r.lastInsertRowId);
-}
-
-/** "Show it for 10 minutes": that one was not a skip after all. */
-export async function undoFeedSkip(id: number): Promise<void> {
-  await getDb().runAsync('DELETE FROM feed_skips WHERE id = ?', [id]);
-}
-
-/** Skips per day for one app, over the 7 days up to and including `now`. */
-export async function feedSkipsLastWeek(packageName: string, now = new Date()): Promise<Record<string, number>> {
-  const from = dayKey(addDays(startOfDay(now), -6));
-  const rows = await getDb().getAllAsync<{ day_key: string; n: number }>(
-    'SELECT day_key, COUNT(*) AS n FROM feed_skips WHERE package = ? AND day_key >= ? GROUP BY day_key',
-    [packageName, from],
-  );
-  return Object.fromEntries(rows.map((r) => [r.day_key, r.n]));
-}
-
 /* ------------------------------------------------------------ doomscroll */
 
 export type DoomscrollRow = DoomscrollSession & { id: number; package: string; dayKey: string };

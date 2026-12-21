@@ -35,17 +35,6 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
     ],
     href: '/settings/hard-block',
   },
-  feed: {
-    icon: 'filter',
-    title: () => tr('Feed block'),
-    short: () => tr('Reels gone'),
-    steps: () => [
-      tr('Pick the feeds to hide: Reels, Shorts, Explore.'),
-      tr('Messages and the rest of the app keep working.'),
-      tr('Open a feed anyway and it closes again after 10 minutes.'),
-    ],
-    href: '/settings/feed-filter',
-  },
   doomscroll: {
     icon: 'wave',
     title: () => tr('Scroll limit'),

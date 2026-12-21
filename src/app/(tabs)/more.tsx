@@ -7,7 +7,7 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { exportAllData } from '@/db';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { DETOX_TOGETHER_ENABLED, FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
+import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { FIRMNESS_META } from '@/lib/firmness';
 import { appLimitSummary } from '@/lib/appLimitSummary';
@@ -15,7 +15,6 @@ import { pauseStyleName } from '@/lib/pauseScene';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
-import { useDetox } from '@/store/detox';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -29,11 +28,9 @@ export default function More() {
   const insets = useSafeAreaInsets();
   const settings = useSettings();
   const usage = useUsage();
-  const detox = useDetox();
   const account = useAccount();
   useEffect(() => {
     if (accountsAvailable() && !account.loaded) void account.load();
-    if (DETOX_TOGETHER_ENABLED && !detox.loaded) void detox.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -62,25 +59,6 @@ export default function More() {
       onPress?: () => void;
     }[];
   }[] = [
-    ...(DETOX_TOGETHER_ENABLED
-      ? [{
-          label: tr('Together'),
-          rows: [
-            {
-              icon: 'walk' as IconName, title: tr('Detox Together'),
-              value: detox.league ? detox.league.name : tr('Seven days less phone, with friends'),
-              href: detox.league ? '/detox' : '/detox/start',
-            },
-            ...(detox.league
-              ? [{
-                  icon: 'msg' as IconName, title: tr('Morning note'),
-                  value: tr('Yesterday in your group, before noon'),
-                  toggle: { value: detox.morningOn, onChange: (v: boolean) => void detox.setMorning(v) },
-                }]
-              : []),
-          ],
-        }]
-      : []),
     {
       label: tr('Your apps & blocks'),
       rows: [
@@ -103,7 +81,6 @@ export default function More() {
             }]
           : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        ...(FEATURES.feed ? [{ icon: 'filter' as IconName, title: tr('Feed block'), value: tr('Keep the app, lose the feed'), href: '/settings/feed-filter' }] : []),
         {
           icon: 'moon' as IconName, title: tr('Evening mode'),
           value: tr('A darker pause after 23:00'),

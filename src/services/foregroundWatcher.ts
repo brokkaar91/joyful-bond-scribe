@@ -2,11 +2,9 @@ import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
 import { appName, looksLikePackageName } from '@/lib/appName';
-import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { SITE_GUARD_ENABLED } from '@/config/features';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
-import { feedEndedAfterGrace, filteredPackages, shouldBlockFeed, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { decidePause, isPauseAbandoned, staysInApp } from '@/lib/pauseDecision';
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
@@ -32,7 +30,6 @@ import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { doomscrollCheck, doomscrollLater, doomscrollOnSwitch, doomscrollStart } from '@/services/doomscroll';
-import { detoxMorningTick } from '@/services/detoxMorning';
 import { nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { graceKey, loadPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
@@ -75,12 +72,8 @@ let pausePending = false;
 let thinkingUntil = 0;
 /** Browser AI: when each browser was last handled, since its URL repeats. */
 const lastBrowserAt: Record<string, number> = {};
-/** Feed filter: the surfaces switched on, and per app the overlay state. */
-let feedEnabled: FeedFilterEnabled = {};
 /** Website blocking: the sites on the user's list. */
 let blockedSites: string[] = [];
-const feedShownAt: Record<string, number> = {};
-const feedGraceUntil: Record<string, number> = {};
 
 /** The site categories that are switched on (gambling, adult), kept for the address-bar events. */
 let guardCategories: SiteCategory[] = [];
@@ -112,9 +105,6 @@ export async function startForegroundWatcher(): Promise<void> {
 
   const foreground = PauseLoopNative.onForeground((e) => void handleForeground(e));
   if (foreground) subscriptions.push(foreground);
-
-  const feed = PauseLoopNative.onFeedView((e) => void handleFeedView(e.packageName, e.view));
-  if (feed) subscriptions.push(feed);
 
   const browser = PauseLoopNative.onBrowserUrl((e) => {
     // Gambling and adult sites come first: they are blocked, not paused.
@@ -212,7 +202,7 @@ function browserAiOn(): boolean {
 /**
  * Tell the native side which packages to react to, and — separately — the far
  * smaller list whose window content it may read. Content reading happens only
- * while Feed filter, Browser AI or website blocking is on (CLAUDE.md rule 2).
+ * while Browser AI or website blocking is on (CLAUDE.md rule 2).
  */
 export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();
@@ -233,13 +223,8 @@ export async function syncNativeWatchLists(): Promise<void> {
   const wake = buildWakeRules({ pausedOn: pausedAndOn(apps), schedules, sessions, rules, now: new Date() });
   await PauseLoopNative.setWakeRules(wake.map(encodeWakeRule));
 
-  // Only the apps with a surface switched on in Settings → Feed filter have
-  // their screen read; every other app is never looked into.
-  feedEnabled = await getSetting<FeedFilterEnabled>('feedFilter', {});
+  // Only the browsers' address bar is ever read; no other app is looked into.
   const contentPackages: string[] = [];
-  if (settings.isModuleOn('feed')) {
-    contentPackages.push(...filteredPackages(feedEnabled));
-  }
   // The browsers' address bar is read only for AI sites (Browser AI) or while
   // website blocking is on and there are sites on the list.
   blockedSites = settings.isModuleOn('websites') ? await getSetting<string[]>('blockedSites', []) : [];
@@ -315,8 +300,6 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // Leaving an app ends its nudge and its doomscroll stretch, too.
   void nudgeOnSwitch(packageName, event.timestamp);
   void doomscrollOnSwitch(packageName, event.timestamp);
-  // The first app switch of the morning brings the Detox Together note.
-  void detoxMorningTick(new Date(event.timestamp));
 
   if (isNeverPaused(packageName)) {
     current = null;
@@ -532,52 +515,9 @@ async function decideAndShow(
   router.push(decision.kind === 'think-first' ? '/pause/think-first' : '/pause/pause');
 }
 
-/**
- * F1 — an endless surface the user switched off came on screen. Show the
- * friendly overlay once per visit, over the app, and only for the surfaces the
- * user chose in Settings → Feed filter.
- */
-async function handleFeedView(packageName: string, view: string): Promise<void> {
-  if (!useSettings.getState().isModuleOn('feed')) return;
-  const now = Date.now();
-  // A feed on screen while our overlay is up means the user left the overlay.
-  if (isPauseAbandoned(pauseShownAt, now)) abandonPause();
-  if (
-    !shouldBlockFeed({
-      enabled: feedEnabled,
-      packageName,
-      view,
-      graceUntil: feedGraceUntil[packageName] ?? null,
-      lastShownAt: feedShownAt[packageName] ?? null,
-      busy: busy(),
-      now,
-    })
-  ) {
-    return;
-  }
-  feedShownAt[packageName] = now;
-  // The first feed after a "show it for 10 minutes" window: the end (FF3).
-  const ended = feedEndedAfterGrace(feedGraceUntil[packageName] ?? null, now);
-  delete feedGraceUntil[packageName];
-  pausePending = true;
-  try {
-    const brought = await PauseLoopNative.showPause(packageName, 'feed-blocked');
-    if (!brought && PauseLoopNative.available) return;
-    pauseShownAt = Date.now();
-    router.push({ pathname: '/pause/feed-blocked', params: { package: packageName, view, ended: ended ? '1' : '' } });
-  } finally {
-    pausePending = false;
-  }
-}
-
 /** The think timer started: leaving to think elsewhere is fine for a while. */
 export function thinkingStarted(seconds: number): void {
   thinkingUntil = Date.now() + (seconds + 60) * 1000;
-}
-
-/** "Let me carry on" on the Feed filter overlay: no overlay for a while. */
-export function allowFeedFor(packageName: string): void {
-  feedGraceUntil[packageName] = Date.now() + GRACE_WINDOW_MIN * 60_000;
 }
 
 export {

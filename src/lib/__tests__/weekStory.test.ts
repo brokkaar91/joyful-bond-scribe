@@ -12,7 +12,6 @@ function input(over: Partial<StoryInput> = {}): StoryInput {
     limitMin: 105,
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
-    feedSkips: 23,
     scrollsStopped: 6,
     ai: { thoughtFirst: 7, solvedAlone: 4 },
     labArms: [],
@@ -105,7 +104,7 @@ describe('screens', () => {
 
   it('leaves out what it cannot show, and always ends on "spent"', () => {
     const thin = buildWeekStory(
-      input({ days: KEYS.map((key) => ({ key, total: 0 })), previousDays: KEYS.map((key) => ({ key, total: 0 })), beforeDaily: 0, history: [], pauses: { total: 0, letGo: 0 }, feedSkips: 0, scrollsStopped: 0, ai: { thoughtFirst: 0, solvedAlone: 0 } }),
+      input({ days: KEYS.map((key) => ({ key, total: 0 })), previousDays: KEYS.map((key) => ({ key, total: 0 })), beforeDaily: 0, history: [], pauses: { total: 0, letGo: 0 }, scrollsStopped: 0, ai: { thoughtFirst: 0, solvedAlone: 0 } }),
     );
     expect(thin.screens).toEqual(['spent']);
     const full = buildWeekStory(input());

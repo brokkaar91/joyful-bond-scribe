@@ -5,14 +5,14 @@
   isAccessibilityTool is NOT set: ScreenLimit is not an accessibility tool and
   must not claim to be one (CLAUDE.md rule 2).
 
-  flagRetrieveInteractiveWindows and canRetrieveWindowContent are needed for the
-  Feed filter and Browser AI modules ONLY. The service keeps a runtime allow-list
-  of packages whose content it may inspect; that list is empty unless the user
-  switched one of those modules on, and window content is ignored for every
-  other package. We never request flagRequestFilterKeyEvents, never type, and
+  flagRetrieveInteractiveWindows and canRetrieveWindowContent are needed ONLY to
+  read the address bar of a browser, for Site block (and Browser AI). The
+  service keeps a runtime allow-list of packages whose content it may inspect;
+  that list is empty unless the user blocks a website, and window content is
+  ignored for every other package. We never request flagRequestFilterKeyEvents, never type, and
   never perform actions inside other apps.
 
-  typeViewScrolled feeds the Doomscroll limit's scroll meter: how far a list in
+  typeViewScrolled feeds the Scroll limit's scroll meter: how far a list in
   a chosen app moved (pixels, or items in a paging feed). No content is read
   for it, and every other package's scroll events are dropped at once.
 -->

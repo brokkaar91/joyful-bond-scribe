@@ -27,7 +27,7 @@ class PauseLoopNativeModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("PauseLoopNative")
 
-    Events("onForeground", "onFeedView", "onBrowserUrl", "onPermissionChange")
+    Events("onForeground", "onBrowserUrl", "onPermissionChange")
 
     OnCreate {
       ForegroundBus.attach(context)
@@ -56,20 +56,6 @@ class PauseLoopNativeModule : Module() {
       }
     }
     OnStopObserving("onForeground") { ForegroundBus.setListener(null) }
-
-    OnStartObserving("onFeedView") {
-      ForegroundBus.setFeedListener { event ->
-        sendEvent(
-          "onFeedView",
-          mapOf(
-            "packageName" to event.packageName,
-            "view" to event.view,
-            "timestamp" to event.timestamp,
-          ),
-        )
-      }
-    }
-    OnStopObserving("onFeedView") { ForegroundBus.setFeedListener(null) }
 
     OnStartObserving("onBrowserUrl") {
       ForegroundBus.setUrlListener { event ->
@@ -227,7 +213,7 @@ class PauseLoopNativeModule : Module() {
 
     /**
      * The ONLY packages whose window content may be inspected, and only while
-     * Feed filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the
+     * Site block or Browser AI is on (CLAUDE.md rule 2). An empty list means the
      * service reads nothing but the foreground package name.
      */
     AsyncFunction("setContentReadingPackages") { packages: List<String> ->

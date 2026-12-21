@@ -19,7 +19,6 @@ export type ModuleKey =
   | 'nudges'
   | 'facts'
   | 'lab'
-  | 'feed'
   | 'deep'
   | 'hard'
   | 'browserAi'
@@ -39,7 +38,6 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   // Off for v1 (Geoff, 2026-12-05: fewer features, a clearer app). The code
   // stays, so they can come back later.
   lab: false,
-  feed: false,
   deep: true,
   hard: true,
   // Think first on AI sites in the browser: part of Think first, so off with it.
@@ -59,7 +57,6 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   nudges: true,
   facts: true,
   lab: true,
-  feed: false,
   deep: true,
   hard: false,
   browserAi: false,
@@ -110,11 +107,6 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
     get description() { return tr('Learns which pause works for you'); },
     premium: true,
   },
-  feed: {
-    get title() { return tr('Feed block'); },
-    get description() { return tr('Hide Reels, Shorts and Explore'); },
-    premium: true,
-  },
   deep: {
     get title() { return tr('Focus'); },
     get description() { return tr('Scheduled or unbreakable focus sessions'); },
@@ -158,7 +150,6 @@ export const MODULE_ORDER: ModuleKey[] = [
   'nudges',
   'facts',
   'lab',
-  'feed',
   'deep',
   'hard',
   'browserAi',
@@ -199,11 +190,3 @@ export const PAUSE_STYLE_PICKER_ENABLED = false;
  */
 export const PATH_ENABLED = false;
 
-/**
- * Detox Together: a group of 2–6 friends who each cut down towards their own
- * goal (docs/DECISIONS.md, 2026-10-12). Off again (Geoff, 2026-10-12: "take it
- * out of the app"); the code stays. Off = nothing of it in the app: no screen,
- * no card, no request to any server. The group only ever sees day dots,
- * points, streaks and badges, never minutes or apps.
- */
-export const DETOX_TOGETHER_ENABLED = false;

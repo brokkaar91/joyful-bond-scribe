@@ -160,26 +160,20 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
     statements: [`ALTER TABLE hard_block_rules ADD COLUMN previous TEXT`],
   },
   {
-    // Feed filter (FF2): every time the overlay kept an endless feed away.
-    // A skip the user undid ("show it for 10 minutes") is deleted again.
+    // Version 4 held a table for a feature that was removed (2026-12-21);
+    // version 5 drops it on phones that still have it.
     version: 4,
-    statements: [
-      `CREATE TABLE IF NOT EXISTS feed_skips (
-         id INTEGER PRIMARY KEY AUTOINCREMENT,
-         day_key TEXT NOT NULL,
-         at INTEGER NOT NULL,
-         package TEXT NOT NULL,
-         view TEXT NOT NULL
-       )`,
-      `CREATE INDEX IF NOT EXISTS idx_feed_skips_day ON feed_skips (day_key, package)`,
-    ],
+    statements: [],
+  },
+  {
+    version: 5,
+    statements: [`DROP INDEX IF EXISTS idx_feed_skips_day`, `DROP TABLE IF EXISTS feed_skips`],
   },
 ];
 
 /**
  * The version the database is brought up to: always the last migration, so a
- * new migration can never be skipped by forgetting to raise a number (the
- * feed_skips table was, on 2026-09-29, before this was derived).
+ * new migration can never be skipped by forgetting to raise a number.
  */
 export const SCHEMA_VERSION = Math.max(...MIGRATIONS.map((m) => m.version));
 
@@ -201,5 +195,4 @@ export const ALL_TABLES = [
   'nudges_sent',
   'emergency_unlocks',
   'doomscroll_sessions',
-  'feed_skips',
 ] as const;

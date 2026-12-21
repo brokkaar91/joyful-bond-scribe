@@ -21,7 +21,7 @@ import android.view.accessibility.AccessibilityEvent
  * TYPE_WINDOW_STATE_CHANGED tells us which package came to the front, which is
  * all PauseLoop8 needs for the pause. Window CONTENT is only looked at for the
  * handful of packages in ForegroundBus.contentReadingPackages, which is empty
- * unless the user switched on Feed filter or Browser AI (CLAUDE.md rule 2).
+ * unless the user blocks a website or switched on Browser AI (CLAUDE.md rule 2).
  *
  * What this service never does: read text the user types, read messages, tap,
  * scroll or type in another app, or send anything anywhere.
@@ -262,9 +262,9 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   /**
    * Look at the open screen of an app the user asked us to watch closely.
    *
-   * Two things are read and nothing else: whether an endless feed surface is on
-   * screen (Feed filter) and the host in a browser's URL bar (Browser AI). The
-   * node tree is walked to a bounded depth and every node is recycled.
+   * One thing is read and nothing else: the host in a browser's URL bar (Site
+   * block, Browser AI). The node tree is walked to a bounded depth and every
+   * node is recycled.
    */
   private fun inspectContent(packageName: String) {
     val root = rootInActiveWindow ?: return
@@ -273,10 +273,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         BrowserUrlReader.readHost(root, packageName)?.let { host ->
           ForegroundBus.publishBrowserUrl(packageName, host)
         }
-        return
-      }
-      FeedFilterReader.detect(root, packageName)?.let { view ->
-        ForegroundBus.publishFeedView(packageName, view)
       }
     } catch (t: Throwable) {
       // A node tree can disappear mid-walk; that is normal, not an error worth

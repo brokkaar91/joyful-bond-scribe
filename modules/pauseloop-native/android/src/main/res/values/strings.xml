@@ -1,6 +1,6 @@
 <resources>
   <string name="pauseloop_accessibility_label">ScreenLimit</string>
-  <string name="pauseloop_accessibility_description">ScreenLimit needs to know which app you open, so it can step in with your pause at the right moment. It sees the name of the app in front, and in the apps you chose, how far you scroll (the distance, never what is on screen) for the Scroll limit. Only if you switch on Feed block, website blocking (your own list, or gambling and adult sites) or Think first on AI sites does it also check which screen of those apps is open, or the address in your browser, never the page. It never reads your messages or what you type, never taps or types for you, and nothing leaves your phone.</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit needs to know which app you open, so it can step in with your pause at the right moment. It sees the name of the app in front, and in the apps you chose, how far you scroll (the distance, never what is on screen) for the Scroll limit. Only if you block websites (your own list, or gambling and adult sites) does it also read the address in your browser, never the page. It never reads your messages or what you type, never taps or types for you, and nothing leaves your phone.</string>
   <string name="pauseloop_service_channel">Pause detection</string>
   <string name="pauseloop_service_notification">Ready to pause your chosen apps.</string>
   <string name="screenlimit_widget_focus">ScreenLimit Focus</string>

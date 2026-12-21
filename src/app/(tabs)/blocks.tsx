@@ -29,7 +29,6 @@ import {
   TEMPLATE_ORDER,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
-import type { FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, weekdayLetter } from '@/lib/format';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
@@ -51,15 +50,6 @@ const WEEK = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day }));
 /** Colours for the day bar, one per schedule in turn. */
 const SEGMENT_COLORS = ['rgba(52,211,153,0.55)', 'rgba(125,211,252,0.5)', 'rgba(168,85,247,0.5)'];
 
-const surfaceName = (key: string): string =>
-  ({
-    reels: 'Reels',
-    shorts: 'Shorts',
-    explore: tr('Explore'),
-    'for-you': tr('For You'),
-    'home-feed': tr('the feed'),
-  })[key] ?? key;
-
 /**
  * Blocks (v2): schedules, apps and websites in one place, where they used to
  * be spread over three settings screens.
@@ -78,18 +68,14 @@ export default function Blocks() {
   }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
   const entitled = usePremium((s) => s.entitled);
-  const [feed, setFeed] = useState<FeedFilterEnabled>({});
   const [now, setNow] = useState(new Date());
 
   useFocusEffect(
     useCallback(() => {
-      void Promise.all([listDeepPauseSchedules(), getSetting<FeedFilterEnabled>('feedFilter', {})]).then(
-        ([s, f]) => {
-          setSchedules(s);
-          setFeed(f);
-          setNow(new Date());
-        },
-      );
+      void listDeepPauseSchedules().then((s) => {
+        setSchedules(s);
+        setNow(new Date());
+      });
       // The editor may have changed which apps a block covers.
       void syncNativeWatchLists();
     }, []),
@@ -111,12 +97,6 @@ export default function Blocks() {
 
   function modeFor(pkg: string, category: string): { text: string; color: string } {
     if (category === 'ai' && settings.isModuleOn('ai')) return { text: tr('Think first'), color: '#D8B4FE' };
-    const hidden = Object.entries(feed)
-      .filter(([k, on]) => on && k.startsWith(`${pkg}:`))
-      .map(([k]) => surfaceName(k.slice(pkg.length + 1)));
-    if (hidden.length > 0 && settings.isModuleOn('feed')) {
-      return { text: tr('Feed block · {surfaces} hidden', { surfaces: hidden.join(', ') }), color: c.accent };
-    }
     if (inSchedule.has(pkg)) return { text: tr('Blocked in your schedules'), color: c.link };
     return { text: tr('A moment before it opens'), color: c.textSecondary };
   }
@@ -351,18 +331,6 @@ export default function Blocks() {
                 <Icon name="chev" size={18} color={c.textSecondary} />
               </GlassCard>
             </Pressable>
-            {FEATURES.feed ? (
-              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/feed-filter')}>
-                <GlassCard style={[styles.row, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-                  <Icon name="filter" size={22} color={c.accent} strokeWidth={2.1} />
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Feed block')}</Text>
-                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Keep the app, lose the endless feed')}</Text>
-                  </View>
-                  <Icon name="chev" size={18} color={c.textSecondary} />
-                </GlassCard>
-              </Pressable>
-            ) : null}
           </>
         ) : null}
 

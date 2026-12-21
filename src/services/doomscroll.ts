@@ -162,7 +162,7 @@ export function doomscrollOnSwitch(packageName: string | null, now = Date.now())
 const GRACE_SLACK_MS = 60_000;
 
 /**
- * The check came due while another pause of ours was up (the Feed filter, say):
+ * The check came due while another pause of ours was up (a block screen, say):
  * try again a minute later, instead of letting the stretch go unwatched.
  */
 export function doomscrollLater(packageName: string, now = Date.now()): Promise<void> {

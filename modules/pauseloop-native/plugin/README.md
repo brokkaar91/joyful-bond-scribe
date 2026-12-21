@@ -13,8 +13,8 @@ budget means — is decided in TypeScript (`src/lib`, `src/services`).
 | `ForegroundPollService` | The fallback (rule 3): polls `UsageStatsManager.queryEvents` every ~700 ms, only while the fast path is down. `specialUse` foreground service. |
 | `UsageReader` | Per-package totals from events, attributed to real local days. |
 | `AppList` | Launcher apps with icons, via `<queries>` — never `QUERY_ALL_PACKAGES`. |
-| `PauseActivity` | Brings the RN pause UI over the other app; "Let it go" → HOME. |
-| `FeedFilterReader` / `BrowserUrlReader` | Module-gated. Only run for packages in the content allow-list. |
+| `PauseActivity` | Brings the RN pause UI over the other app; "Do something else" → HOME. |
+| `BrowserUrlReader` | Module-gated. Only run for packages in the content allow-list. |
 | `Scheduler` / `ScheduleReceiver` | Deep Pause and hard-block windows. |
 | `PermissionStatus` | What we may do, and whether the service is actually running (HealthCheck). |
 | `SettingsLauncher` | Deep links into the settings screens, incl. OEM autostart. |
@@ -23,15 +23,13 @@ budget means — is decided in TypeScript (`src/lib`, `src/services`).
 ## The privacy boundary
 
 `ForegroundBus.contentReadingPackages` is the whole of it. It is **empty** unless
-the user switched on Feed filter or Browser AI, and the accessibility service
+the user blocks a website (or switched on Browser AI), and the accessibility service
 returns immediately for any package that is not in it. So:
 
 - Normally the service reads **one thing**: the package name of the window in
   front.
-- With Feed filter on, it also checks whether a known endless surface (Reels,
-  Shorts, For You) is on screen — for the chosen apps only.
-- With Browser AI on, it also reads the **host** in the URL bar — for the listed
-  browsers only.
+- With Site block (or Browser AI) on, it also reads the **host** in the URL
+  bar — for the listed browsers only.
 
 It never reads messages or typed text, never taps, types or scrolls in another
 app, and never sends anything anywhere. `isAccessibilityTool` is not set.

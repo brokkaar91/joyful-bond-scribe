@@ -40,11 +40,9 @@ object ForegroundBus {
     /** True when the user selected this app; false for any other app switch. */
     val watched: Boolean,
   )
-  data class FeedView(val packageName: String, val view: String, val timestamp: Long)
   data class BrowserUrl(val packageName: String, val host: String, val timestamp: Long)
 
   private var listener: ((Foreground) -> Unit)? = null
-  private var feedListener: ((FeedView) -> Unit)? = null
   private var urlListener: ((BrowserUrl) -> Unit)? = null
 
   private var lastPackage: String? = null
@@ -68,7 +66,7 @@ object ForegroundBus {
 
   /**
    * The ONLY packages whose window content may be inspected, and only while the
-   * Feed filter or Browser AI module is on (CLAUDE.md rule 2). Empty by default.
+   * Browser AI or website blocking is on (CLAUDE.md rule 2). Empty by default.
    */
   @Volatile
   var contentReadingPackages: Set<String> = emptySet()
@@ -280,10 +278,6 @@ object ForegroundBus {
     listener = block
   }
 
-  fun setFeedListener(block: ((FeedView) -> Unit)?) {
-    feedListener = block
-  }
-
   fun setUrlListener(block: ((BrowserUrl) -> Unit)?) {
     urlListener = block
   }
@@ -291,7 +285,6 @@ object ForegroundBus {
   /** Drop every listener: the module that set them is gone. */
   fun clearListeners() {
     listener = null
-    feedListener = null
     urlListener = null
   }
 
@@ -382,14 +375,6 @@ object ForegroundBus {
     val target = listener ?: return
     deliver("screen off", { target(Foreground(SCREEN_OFF, "screen", now, false)) }) {
       if (listener === target) listener = null
-    }
-  }
-
-  fun publishFeedView(packageName: String, view: String) {
-    if (!mayReadContent(packageName)) return
-    val target = feedListener ?: return
-    deliver("feed view", { target(FeedView(packageName, view, System.currentTimeMillis())) }) {
-      if (feedListener === target) feedListener = null
     }
   }
 

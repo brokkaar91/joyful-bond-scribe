@@ -24,7 +24,7 @@ export type Palette = {
   violetTint: string;
   violetBorder: string;
   violetText: string;
-  /** Feed filter card. */
+  /** Emerald tint for highlighted cards. */
   accentTint: string;
   accentBorder: string;
   /** Warnings and emergencies are amber, never red. */

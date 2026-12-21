@@ -30,13 +30,6 @@ export type ForegroundEvent = {
   watched: boolean;
 };
 
-export type FeedViewEvent = {
-  packageName: string;
-  /** Which endless surface was recognised, for the Feed filter module. */
-  view: 'reels' | 'shorts' | 'explore' | 'for-you' | 'home-feed';
-  timestamp: number;
-};
-
 export type BrowserUrlEvent = {
   packageName: string;
   /** The URL bar text only — never page content (CLAUDE.md rule 2). */
@@ -228,8 +221,8 @@ export const PauseLoopNative = {
     await native?.setWatchedPackages(packages);
   },
   /**
-   * The ONLY packages whose window content may be read, and only while Feed
-   * filter or Browser AI is on (CLAUDE.md rule 2). An empty list means the
+   * The ONLY packages whose window content may be read, and only while Site
+   * block or Browser AI is on (CLAUDE.md rule 2). An empty list means the
    * service reads nothing but the foreground package name.
    */
   async setContentReadingPackages(packages: string[]): Promise<void> {
@@ -278,9 +271,6 @@ export const PauseLoopNative = {
 
   onForeground(listener: (e: ForegroundEvent) => void): EventSubscription | null {
     return native?.addListener('onForeground', (p) => listener(p as ForegroundEvent)) ?? null;
-  },
-  onFeedView(listener: (e: FeedViewEvent) => void): EventSubscription | null {
-    return native?.addListener('onFeedView', (p) => listener(p as FeedViewEvent)) ?? null;
   },
   onBrowserUrl(listener: (e: BrowserUrlEvent) => void): EventSubscription | null {
     return native?.addListener('onBrowserUrl', (p) => listener(p as BrowserUrlEvent)) ?? null;

@@ -14,8 +14,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppIcon,
   ChallengeTodayCard,
-  DetoxStartCard,
-  LeagueTodayCard,
   DurationSlider,
   GlassCard,
   Icon,
@@ -50,7 +48,6 @@ import {
   type DeepPauseSchedule,
   type DeepPauseSession,
 } from '@/lib/deepPause';
-import { filteredPackages, type FeedFilterEnabled } from '@/lib/feedFilter';
 import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { isChallengeOver } from '@/lib/challenge';
 import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
@@ -76,8 +73,7 @@ import { endFocus as endFocusNow, startFocus as startFocusNow } from '@/services
 import { addFocusWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
-import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
-import { useDetox } from '@/store/detox';
+import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
 
@@ -127,13 +123,11 @@ export default function Today() {
   const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : FREE_LIMITS.focusMinutes));
   const entitled = usePremium((s) => s.entitled);
   const challenge = usePremium((s) => s.challenge);
-  const detox = useDetox();
   /** The session the ring shows: a strict one first, as that is what decides. */
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   /** A breakable Focus running at the same time, which can still be ended. */
   const [focusSession, setFocusSession] = useState<DeepPauseSession | null>(null);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
-  const [feedOn, setFeedOn] = useState(0);
   const [strictOn, setStrictOn] = useState(false);
   const [siteCount, setSiteCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
@@ -147,10 +141,9 @@ export default function Today() {
   const [meters, setMeters] = useState<Record<string, number> | null>(null);
 
   const load = useCallback(async () => {
-    const [list, sch, feed, rules, sites, byPackage, days] = await Promise.all([
+    const [list, sch, rules, sites, byPackage, days] = await Promise.all([
       activeDeepPauseSessions(),
       listDeepPauseSchedules(),
-      getSetting<FeedFilterEnabled>('feedFilter', {}),
       listHardBlockRules(),
       getSetting<string[]>('blockedSites', []),
       pausesByPackageToday(),
@@ -163,11 +156,6 @@ export default function Today() {
     setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
     setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
     setSchedules(sch);
-    // Surfaces switched on, counted only for apps the filter can actually read.
-    const readable = new Set(filteredPackages(feed));
-    setFeedOn(
-      Object.entries(feed).filter(([k, on]) => on && readable.has(k.slice(0, k.lastIndexOf(':')))).length,
-    );
     setStrictOn(rules.some((r) => r.enabled));
     setNow(new Date());
   }, []);
@@ -176,7 +164,6 @@ export default function Today() {
     useCallback(() => {
       void usage.refresh();
       void load();
-      if (DETOX_TOGETHER_ENABLED) void detox.refresh();
       // A week in: Google Play's review card, once, after Today has settled.
       const review = setTimeout(() => void maybeRequestReviewAfterWeek(settings.startedAt || null), 2500);
       return () => clearTimeout(review);
@@ -339,20 +326,6 @@ export default function Today() {
           icon: 'wave' as IconName,
           href: '/settings/doomscroll',
           tone: 'accent' as const,
-        }]
-      : []),
-    ...(FEATURES.feed
-      ? [{
-          title: tr('Feed block'),
-          detail:
-            feedOn > 0 && settings.isModuleOn('feed')
-              ? trCount(feedOn, '{n} feed hidden', '{n} feeds hidden')
-              : tr('Keep the app, lose the feed'),
-          on: feedOn > 0 && settings.isModuleOn('feed'),
-          icon: 'filter' as IconName,
-          href: '/settings/feed-filter',
-          tone: 'accent' as const,
-          premium: 'feed' as const,
         }]
       : []),
     ...(FEATURES.ai
@@ -586,14 +559,6 @@ export default function Today() {
           <ChallengeTodayCard challenge={challenge} now={now} />
         ) : null}
         <InviteTodayCard />
-
-        {DETOX_TOGETHER_ENABLED && detox.loaded ? (
-          detox.league ? (
-            <LeagueTodayCard league={detox.league} />
-          ) : !detox.startHidden && !detox.mine ? (
-            <DetoxStartCard onHide={() => void detox.hideStart()} />
-          ) : null
-        ) : null}
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>

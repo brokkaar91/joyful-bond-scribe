@@ -64,7 +64,6 @@ export type PremiumFeature =
   | 'schedules'
   | 'focus'
   | 'strict'
-  | 'feed'
   | 'websites'
   | 'browserAi'
   | 'lab'
@@ -87,9 +86,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   },
   get strict() {
     return tr('Blocks you can’t stop halfway');
-  },
-  get feed() {
-    return tr('Keep the app, lose the feed');
   },
   get websites() {
     return tr('Block websites too');
@@ -115,7 +111,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
   doomscroll: 'doomscroll',
   strict: 'hard',
-  feed: 'feed',
   websites: 'websites',
   browserAi: 'browserAi',
   lab: 'lab',

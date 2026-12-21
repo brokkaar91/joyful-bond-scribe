@@ -13,7 +13,7 @@ import Icon, { type IconName } from './Icon';
  * every time before we send someone to switch the service on.
  *
  * This wording is a Play requirement AND a promise. Window content is only read
- * when the user switches on Feed filter, Browser AI or blocks a website, and
+ * when the user switches on Browser AI or blocks a website, and
  * then only for those apps' packages (CLAUDE.md rule 2).
  */
 const ROWS = [
@@ -26,14 +26,9 @@ const ROWS = [
     icon: 'filter' as IconName,
     get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
     get body() {
-      if (!FEATURES.feed) {
-        return FEATURES.browserAi
-          ? tr('Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
-          : tr('Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
-      }
       return FEATURES.browserAi
-        ? tr('Feed block: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
-        : tr('Feed block: whether Reels, Shorts or a feed is on screen in the apps you pick. Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+        ? tr('Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
+        : tr('Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
     },
   },
   {

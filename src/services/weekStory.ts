@@ -78,7 +78,6 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
       WHERE a.category = 'ai' AND p.day_key >= ? AND p.day_key < ? AND p.outcome IS NOT NULL AND p.outcome != 'blocked'`,
     range,
   );
-  const feed = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM feed_skips WHERE day_key >= ? AND day_key < ?', range);
   const scrolls = await db.getFirstAsync<{ n: number }>(
     "SELECT COUNT(*) AS n FROM doomscroll_sessions WHERE outcome = 'stopped' AND day_key >= ? AND day_key < ?",
     range,
@@ -97,7 +96,6 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     limitMin: await getBudget(),
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
-    feedSkips: feed?.n ?? 0,
     scrollsStopped: scrolls?.n ?? 0,
     ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },
     // No "which pause worked" slide while the lab is off.
@@ -135,7 +133,6 @@ export function exampleWeekStory(): WeekStory {
     limitMin: 105,
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
-    feedSkips: 23,
     scrollsStopped: 6,
     ai: { thoughtFirst: 7, solvedAlone: 4 },
     labArms: [

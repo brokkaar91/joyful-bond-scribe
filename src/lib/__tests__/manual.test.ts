@@ -16,7 +16,7 @@ import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, EMERGENCY_OPEN_MIN, EMERGENCY_PER_W
 import { FREE_LIMITS } from '../premium';
 import { INVITE_ACTIVE_DAYS } from '../invites';
 import { AFTER_CHOICES, DEFAULT_DOOMSCROLL, NIGHT_AFTER_CHOICES } from '../doomscroll';
-import { DETOX_TOGETHER_ENABLED, FEATURES, SITE_GUARD_ENABLED } from '../../config/features';
+import { FEATURES, SITE_GUARD_ENABLED } from '../../config/features';
 import { INVITES_ENABLED } from '../../config/billing';
 
 const SRC = path.join(__dirname, '..', '..');
@@ -71,7 +71,7 @@ function sourceFiles(dir: string): string[] {
 
 describe('the manual', () => {
   it('leaves out exactly the modules this build ships without', () => {
-    const on: Record<string, boolean> = { ...FEATURES, siteGuard: SITE_GUARD_ENABLED, invites: INVITES_ENABLED, detox: DETOX_TOGETHER_ENABLED };
+    const on: Record<string, boolean> = { ...FEATURES, siteGuard: SITE_GUARD_ENABLED, invites: INVITES_ENABLED };
     const mod = (item: object) => ('module' in item ? (item.module as string) : undefined);
     const tagged = new Set(
       raw.chapters

@@ -8,7 +8,7 @@ import { tr } from '@/i18n';
 import GooglePlayBadge from './GooglePlayBadge';
 import Logo, { LIMIT_PURPLE } from './Logo';
 
-/** The top and bottom of every shared image (the week report, Detox Together). */
+/** The top and bottom of every shared image (the week report). */
 
 const WHITE = '#F3F6FF';
 const SOFT = 'rgba(243,246,255,0.72)';

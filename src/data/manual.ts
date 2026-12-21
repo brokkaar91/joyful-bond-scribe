@@ -78,14 +78,12 @@ export type HelpSpot =
   | 'nudges'
   | 'strict'
   | 'blockEditor'
-  | 'feed'
   | 'doomscroll'
   | 'siteKey'
   | 'oem'
   | 'premium'
   | 'challenge'
-  | 'invite'
-  | 'detox';
+  | 'invite';
 
 function article(chapterId: string, a: StoredArticle, lang: Language): ManualArticle {
   return {

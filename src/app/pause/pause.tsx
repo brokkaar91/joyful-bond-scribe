@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +9,6 @@ import {
   GlassButton,
   GlassCard,
   HoldButton,
-  keepingItUpLine,
   PauseBackdrop,
   PauseSceneView,
   PrimaryButton,
@@ -22,10 +21,6 @@ import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { leavePause } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
-import { DETOX_TOGETHER_ENABLED } from '@/config/features';
-import { dayKey } from '@/lib/day';
-import { keepingItUp } from '@/lib/detox';
-import { useDetox } from '@/store/detox';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -80,8 +75,6 @@ export default function BlockScreen() {
   const resolve = usePause((s) => s.resolve);
   const appTimers = useSettings((s) => s.appTimers);
   const pauseStyle = useSettings((s) => s.pauseStyle);
-  const league = useDetox((s) => s.league);
-  const detoxLoaded = useDetox((s) => s.loaded);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [paused, setPaused] = useState(true);
@@ -91,15 +84,6 @@ export default function BlockScreen() {
   const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
   const scene = picked && active && picked.id === active.id ? picked.scene : null;
   const [waited, setWaited] = useState(demo);
-
-  // Detox Together: friends who kept their goal yesterday, from the league as last seen (no network here).
-  useEffect(() => {
-    if (DETOX_TOGETHER_ENABLED && !detoxLoaded) void useDetox.getState().load();
-  }, [detoxLoaded]);
-  const together = useMemo(
-    () => (DETOX_TOGETHER_ENABLED && !demo && league ? keepingItUpLine(keepingItUp(league.members, league.you, dayKey(new Date()))) : null),
-    [league, demo],
-  );
 
   // Time already spent in this app today, from the phone's own log.
   useEffect(() => {
@@ -230,7 +214,6 @@ export default function BlockScreen() {
           ) : (
             <View style={styles.scenePlace} />
           )}
-          {together ? <Text style={[t.caption, styles.message, { color: c.textSecondary }]}>🤝 {together}</Text> : null}
         </View>
 
         {spent > 0 ? (

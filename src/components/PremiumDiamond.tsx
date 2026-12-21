@@ -21,7 +21,6 @@ const POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('Every app, and as many blocks as you need') },
   { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
   { icon: 'wave', text: () => tr('Scroll limit: your own time, and a darker screen') },
-  ...(FEATURES.feed ? [{ icon: 'filter' as IconName, text: () => tr('Feed block: keep the app, lose the feed') }] : []),
   { icon: 'globe', text: () => (FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser')) },
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
 ];

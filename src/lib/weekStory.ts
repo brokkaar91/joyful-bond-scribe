@@ -27,7 +27,6 @@ export type StoryInput = {
   /** Minutes a day in the chosen apps before ScreenLimit, 0 when unknown. */
   beforeDaily: number;
   pauses: { total: number; letGo: number };
-  feedSkips: number;
   scrollsStopped: number;
   ai: { thoughtFirst: number; solvedAlone: number };
   labArms: LabArm[];
@@ -64,7 +63,7 @@ export type WeekStory = {
   peak: { hour: number; scope: 'weekdays' | 'weekend' | 'all' } | null;
   reach: { perDay: number[]; average: number; gapMin: number | null; longest: Visit | null };
   autopilot: { quick: number; share: number };
-  wins: { letGo: number; pauses: number; feedSkips: number; thoughtFirst: number; solvedAlone: number; scrollsStopped: number };
+  wins: { letGo: number; pauses: number; thoughtFirst: number; solvedAlone: number; scrollsStopped: number };
   pause: { id: LabArmId; rate: number; n: number }[];
   weeks: { week: string; avg: number }[];
   bestWeek: boolean;
@@ -240,7 +239,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   if (peak && total >= 60) screens.push('hour');
   if (vs.length >= 7) screens.push('reach');
   if (vs.length >= 10 && quick > 0) screens.push('autopilot');
-  if (input.pauses.total > 0 || input.feedSkips > 0 || input.ai.thoughtFirst > 0 || input.scrollsStopped > 0) screens.push('wins');
+  if (input.pauses.total > 0 || input.ai.thoughtFirst > 0 || input.scrollsStopped > 0) screens.push('wins');
   if (pause.length >= 2) screens.push('pause');
   if (input.history.length > 0) screens.push('best');
   if (years && years.back >= 0.1) screens.push('years');
@@ -263,7 +262,6 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     wins: {
       letGo: input.pauses.letGo,
       pauses: input.pauses.total,
-      feedSkips: input.feedSkips,
       thoughtFirst: input.ai.thoughtFirst,
       solvedAlone: input.ai.solvedAlone,
       scrollsStopped: input.scrollsStopped,

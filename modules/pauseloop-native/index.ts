@@ -6,7 +6,6 @@
 export { PauseLoopNative, isNativeAvailable } from '../../src/native/PauseLoopNative';
 export type {
   BrowserUrlEvent,
-  FeedViewEvent,
   ForegroundEvent,
   InstalledApp,
   PermissionStatus,

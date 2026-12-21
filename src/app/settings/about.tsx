@@ -3,7 +3,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
-import { DETOX_TOGETHER_ENABLED, FEATURES } from '@/config/features';
+import { FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
 import { sitePath, tr } from '@/i18n';
 
@@ -27,13 +27,9 @@ export default function About() {
     },
     {
       title: tr('We never read your messages'),
-      body: !FEATURES.feed
-        ? FEATURES.browserAi
-          ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Browser AI or block a website, and then only at the address in your browser.')
-          : tr('The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.')
-        : FEATURES.browserAi
-        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed block, Browser AI or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.')
-        : tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Feed block or block a website, and then only at the parts those features need: which screen is open, or the address in your browser.'),
+      body: FEATURES.browserAi
+        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Browser AI or block a website, and then only at the address in your browser.')
+        : tr('The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.'),
     },
     {
       title: tr('We never type or tap for you'),
@@ -78,11 +74,6 @@ export default function About() {
           </Text>
         ) : null}
         <Text style={[t.body, { color: c.textPrimary }]}>{tr('Your screen time and your apps never go through a server.')}</Text>
-        {DETOX_TOGETHER_ENABLED ? (
-          <Text style={[t.body, { color: c.textPrimary }]}>
-            {tr('Detox Together, only if you join a group: the name you choose and, for each day, only “kept” or “bent”. Never minutes or apps. Leave and it is deleted at once.')}
-          </Text>
-        ) : null}
       </GlassCard>
 
       <GlassButton label={tr('Privacy policy')} onPress={() => void Linking.openURL(page('/privacy'))} />

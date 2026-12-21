@@ -20,7 +20,6 @@ import { fillEmptyChallenge } from '@/services/challenge';
 import { trackInvite } from '@/services/invites';
 import { openNotificationTargets, registerNudgeActions } from '@/services/notifications';
 import { doomscrollOnSwitch } from '@/services/doomscroll';
-import { detoxMorningTick } from '@/services/detoxMorning';
 import { listenForNudgeActions, nudgeOnSwitch } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -130,7 +129,6 @@ export default function RootLayout() {
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
       void trackInvite().catch(() => undefined);
-      void detoxMorningTick();
       // A Focus may have ended while the app was away.
       void runningFocus()
         .then((f) => updateFocusWidget(f?.endsAt ?? null))
@@ -139,7 +137,6 @@ export default function RootLayout() {
     void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
     // An invited friend counts after 3 days of use; each start is a day seen.
     void trackInvite().catch(() => undefined);
-    void detoxMorningTick();
 
     return () => {
       stopForegroundWatcher();

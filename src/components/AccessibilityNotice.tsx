@@ -15,8 +15,7 @@ export function useNeedsAccessibility(): boolean {
 }
 
 /**
- * Feed filter, website blocking and AI sites can only see which screen or
- * address is open through the Accessibility Service; usage access cannot.
+ * Website blocking and AI sites can only see which address is open through the Accessibility Service; usage access cannot.
  * Without it they would do nothing without saying so.
  */
 export default function AccessibilityNotice({ feature }: { feature: string }) {
