@@ -220,3 +220,4 @@ look for and not find, and which one would you give to a friend?
     itself (`isSystemDark`, new in Kotlin). Dutch labels of Samsung's menu are from memory, not checked on a phone.
 - 2026-12-22: build with one permission screen: commit 6be0104, EAS build 1ed75a24, https://expo.dev/artifacts/eas/cZpkf4knBTPgxDBQeFErqTtHPoXDhkZaJbDPCBRC3h0.apk
 - 2026-12-22 (Geoff): the example plays only at the Accessibility Service; usage access and the slower way have one line of text.
+- 2026-12-22: build with the example only at accessibility: commit 398bbe3, EAS build 0f0b2219, https://expo.dev/artifacts/eas/1glPwUg3u8yA_QjFeWfW2ujZkcUFK9cK3euWrXjba8k.apk
