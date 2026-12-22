@@ -32,47 +32,94 @@ Checked in Apple's documentation on 2026-12-22. The pages are easiest to read as
 
 | Topic | Fact | Page |
 |---|---|---|
-| Choosing apps | Only through Apple's own picker. We get opaque tokens: no names, no icons, no app ids. They are void once the permission is withdrawn | `familycontrols/familyactivitypicker`, `familycontrols/familyactivityselection` |
+| Choosing apps | Through Apple's own picker. We get opaque tokens: no names, no icons, no app ids (**exception: the EU, next section**). They are void once the permission is withdrawn. The shield extension does get the name and bundle id of the app it covers | `familycontrols/familyactivitypicker`, `familycontrols/familyactivityselection` |
 | Screen over an app | A shield with a fixed layout: background, icon, title, subtitle, one or two buttons. No view or animation of our own | `managedsettingsui/shieldconfiguration` |
 | Its buttons | Close the app, defer, or nothing. **From iOS 26.5 also `openParentalControlsApp`: it opens ScreenLimit.** From iOS 26.4 the second button can offer up to three choices, such as "15 more minutes" | `managedsettings/shieldactionresponse`, `managedsettingsui/shieldconfiguration/secondarybuttonsubmenuitems` |
 | Limits | An event fires once a chosen app has been in front for a set time; our extension can then shield it. A schedule lasts at least 15 minutes, 20 at most at a time | `deviceactivity/deviceactivityevent`, `deviceactivity/deviceactivitycenter/monitoringerror` |
-| Screen-time numbers | Only inside a report extension that draws them itself. It has no network and nothing may leave it, so the app itself never knows the minutes | `deviceactivity/deviceactivityreport` |
+| Screen-time numbers | Outside the EU only inside a report extension that draws them itself. It has no network and nothing may leave it, so there the app never knows the minutes. **In the EU the app can read them, next section** | `deviceactivity/deviceactivityreport` |
 | Permission | One question, confirmed with Face ID or Touch ID. It can be withdrawn in Settings at any time | `familycontrols/authorizationcenter` |
 | Handing the app out | The holder of the Apple account must ask Apple for Family Controls, for the app **and for each extension**. Needed for TestFlight and the App Store. During development it comes with the paid Developer Program | `familycontrols/requesting-the-family-controls-entitlement`, `xcode/configuring-family-controls` |
-| Builds | Since 2026-04-28 uploads must be made with Xcode 26 or later. We are on Expo SDK 53: choose an Xcode 26 `image` in `eas.json`, or upgrade to SDK 54 or later | [Apple](https://developer.apple.com/news/upcoming-requirements/), [Expo](https://expo.dev/blog/app-store-connect-minimum-sdk-26) |
+| Builds | Since 2026-04-28 uploads must be made with Xcode 26 or later. We are on Expo SDK 53: see "Settled" below: 26.5 buttons need the 26.5 SDK, so in practice Xcode 26.6 | [Apple](https://developer.apple.com/news/upcoming-requirements/), [Expo](https://expo.dev/blog/app-store-connect-minimum-sdk-26) |
 
-**Not checked yet; check before you build on it:**
-- After ScreenLimit opened from the shield, how does someone get back to the app they wanted?
-- How does Geoff test on a real iPhone before Apple approves, and without a Mac? The
-  [react-native-device-activity](https://github.com/kingstinct/react-native-device-activity) README says you are
-  stuck with local Xcode builds until all ids are approved.
-- An EAS build for the simulator should not need an Apple account, so it can prove that the Swift code compiles.
-- That library (0.6.1, February 2026, Expo 52 and up) is a head start, but may not know the buttons of iOS 26.4 and
-  26.5. The other route is our own Swift module with extensions through `@bacons/apple-targets`.
-- Which iPhones we support. The full pause needs iOS 26.5; decide what older versions get, with a source on how
-  many people still use them.
+### In the EU an app may see more (iOS 26.4 and later)
+
+Found in step 1; it changes the plan. Pages: `familycontrols/familyactivitydata`,
+`familycontrols/authorizationstatus/approvedwithdataaccess`, `deviceactivity/deviceactivitydata/activitydata(filteredby:using:)`,
+`bundleresources/entitlements/com.apple.developer.family-controls.app-and-website-usage`.
+
+- With the status `approvedWithDataAccess` the app reads the installed apps (bundle id and token), visited web domains,
+  category names, and the real activity data: minutes, pickups and notifications per app.
+- Only for customers whose iPhone is in the EU **and** whose Apple Account has an EU country. Developing and testing works anywhere.
+  So NL, BE, DE and FR yes; UK, Switzerland and the US no.
+- It needs a second entitlement, "Family Controls App and Website Usage", and the user's explicit yes.
+- **One app at a time on a phone.** If the user gives it to another app, our status falls back to `notDetermined`: detect that and say it kindly.
+- Everything must also work when someone says no: Apple's picker, tokens, no numbers.
+- Our privacy rule does not change: the data stays on the phone.
+- Not found in the documentation: whether Apple must approve this second entitlement separately, and how the question to
+  the user looks. Geoff can see the first in the Capability Requests tab.
+
+### Settled in step 1 (2026-12-22)
+
+- **Back to the app after the pause.** Apple documents no way to return to a shielded app from a token. In the EU we
+  know the bundle id, so "Toch openen" can open well-known apps by their own link (`instagram://`); apps without a known
+  link, and everyone without data access: lift the shield and say "Je kunt nu terug naar Instagram". Whether iOS shows its
+  small "back" link at the top left after `openParentalControlsApp` is not documented: real iPhone.
+- **A pause per opening does not exist here.** Nothing tells us an app was opened; the shield is simply there until we lift it, and
+  after "Toch openen" we choose when it returns. Plan: after a set number of minutes of use (an event), and at the latest
+  when a 15-minute schedule ends. Closing and reopening within that time gives no new pause. How exact events
+  are is a real-iPhone question.
+- **Testing without a Mac.** The simulator build needs no Apple account
+  ([Expo](https://docs.expo.dev/build-reference/simulators/)); it proves that the Swift compiles, not that blocking works. For a real iPhone,
+  EAS internal distribution uses ad hoc profiles, and those need Apple's approval for the app and every extension
+  (`xcode/configuring-family-controls`). Before approval only *development* profiles work. EAS's build code
+  (`@expo/build-tools`, `resolveDistributionType`) does recognize a development profile, so hand-made development
+  profiles through `credentials.json` may work without a Mac. **Read in the code, not tried**; the
+  react-native-device-activity README says it cannot be done. Safest plan: ask for approval early.
+- **Asking for approval.** Per identifier: Identifiers → the App ID → tab Capability Requests → Request. Only the Account Holder can.
+  Apple gives no waiting time. Identifiers: `com.getscreenlimit.app` and, each with that in front, `.ActivityMonitor`,
+  `.ShieldAction`, `.ShieldConfiguration`, `.ActivityReport`.
+- **Library or own code: our own Swift module** with extensions through `@bacons/apple-targets` (Expo 53 and up; knows the
+  shield and monitor extensions). react-native-device-activity is still at 0.6.1 (2026-02-19), from before iOS 26.4, and its README
+  mentions neither the new buttons nor EU data access. Use it as an example, not as a dependency.
+- **Xcode and Expo.** `openParentalControlsApp` needs the iOS 26.5 SDK. Expo's images: SDK 53 gets Xcode 16.4 by
+  default, SDK 57 gets Xcode 26.6. An Expo upgrade also touches Android, so it belongs on `main`, planned with the other
+  conversation, not here. Until then: try the image `macos-tahoe-26.5-xcode-26.6` with SDK 53; not proven. The Xcode 27 images need the
+  UIKit scene life cycle, which Expo offers from SDK 57.
+- **Which iPhones: iOS 26.5 and up (proposal, Geoff decides).** One version with the full pause and, in the EU, the numbers.
+  Apple's last figures (June 7, 2026): 79 % of iPhones on iOS 26, 14 % on iOS 18
+  ([Apple](https://developer.apple.com/support/app-store/)). That counts all of iOS 26, not 26.5, and there is no newer figure since
+  iOS 27 came out in September. Older versions would need a second, poorer pause.
+- **Site block.** The shield covers Safari and browsers that report their web use to Screen Time (`STWebpageController`). The
+  separate web filter takes at most 50 sites and switches off private browsing in Safari. Which other browsers take part: real iPhone.
+- **Under 18.** With a child account in Family Sharing a parent has to approve, not the user. Apple's pages do not say what
+  someone of 13 to 17 without that sees: test it.
+- **The App Store shows the seller.** An individual account shows Geoff's own legal name; an organization needs a legal entity and a
+  D-U-N-S number. EU trader rules also put an address, phone number and email address on the store page.
+
+**Only a real iPhone can show:** whether `openParentalControlsApp` works well (no field reports found), the back link,
+how exact events are, which browsers follow, the EU question, and memory limits of the extensions.
 
 ## What that means per feature
 
-A first sketch, yours to correct.
+Corrected in step 1. "EU data" = the extra permission above; the other column is for everyone without it.
 
-| Feature | On the iPhone |
-|---|---|
-| Pause | The shield invites; its button opens ScreenLimit for the 8 seconds with a fact; "Toch openen" lifts the shield for that app. Before iOS 26.5: the shield with its own two buttons |
-| Scroll limit | Scroll distance cannot be measured. 15 minutes in the app since the last pause, through an event |
-| App limit, Daily limit | An event at the limit, then the shield |
-| App block, Focus | A shield with a schedule; anything under 15 minutes needs another way |
-| Strict mode | Only our own rules inside the app |
-| Site block | Web domains; check which browsers follow it |
-| Screen time, years, week | Our own report extension, drawn in Aurora Glass. The first-time story cannot use measured minutes: ask for the daily average (Settings → Screen Time) or let the extension draw it |
-| Lists of chosen apps | Names and icons only through Apple's own label for a token, so a small native view |
-| Widgets | WidgetKit, and Focus as a control |
-| "ScreenLimit is off" | The permission status. No battery settings, no brands: simpler than on Android |
-| Payments | RevenueCat with its own `appl_` key, products in App Store Connect |
+| Feature | On the iPhone | Without EU data |
+|---|---|---|
+| Pause | The shield names the app and invites; its button opens ScreenLimit for the 8 seconds with a fact; "Toch openen" lifts the shield and opens the app. Returns after a set time of use, not at every opening | The same, but the user goes back to the app themselves |
+| Scroll limit | Scroll distance cannot be measured. 15 minutes of use since the last pause, through an event | Same |
+| App limit, Daily limit | An event at the limit, then the shield with the longer pause (16 s) | Same |
+| App block, Focus | A shield with a schedule. Under 15 minutes: start a 15-minute schedule in the past so it ends on time (to prove in step 3) | Same |
+| Strict mode | Only our own rules inside the app. Withdrawing the permission in Settings always works | Same |
+| Site block | Web domains, Safari first | Same |
+| Screen time, years, week | Real minutes and pickups per app, in our own screens | Ask for the daily average; numbers only through a report extension, and that can wait |
+| Lists of chosen apps | Names from Apple's data; icons through Apple's own label for a token (a small native view) | Names and icons only through that label |
+| Widgets | WidgetKit, and Focus as a control | Focus only, no minutes |
+| "ScreenLimit is off" | The permission status, including "another app now has the data". No battery settings, no brands | The permission status |
+| Payments | RevenueCat with its own `appl_` key, products in App Store Connect | Same |
 
 ## Order of work
 
-1. **Facts and pictures (small, first).** Settle the open points and correct the tables. Then make one page for Geoff
+1. **Facts and pictures (done 2026-12-22, waiting for Geoff's go).** Settle the open points and correct the tables. Then make one page for Geoff
    (an Artifact, in Dutch, Aurora Glass): what stays the same, what will be different, what an iPhone cannot do, and
    how the pause will look on an iPhone. Below it his own list, with where to click and what to paste: the Apple
    Developer account, the permission form for the app and each extension, and an iPhone to test on. Ask him, once and
@@ -87,3 +134,5 @@ A first sketch, yours to correct.
 ## Log
 
 - 2026-12-22: branch and brief made. The preview tool (`tools/preview`) comes from the branch `proef/a-en-d`.
+- 2026-12-22: step 1. Open points settled in Apple's and Expo's documentation; EU data access (iOS 26.4) found; page for
+  Geoff made. Nothing built, nothing tried on a device.
