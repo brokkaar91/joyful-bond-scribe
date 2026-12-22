@@ -1,0 +1,62 @@
+title: Six minutes
+hook_type: hook-relatable
+slides:
+  - type: hook
+    title: "Sat down to study. *Six minutes later:* your phone."
+    sub: "A study watched it happen."
+    phone: "Just checking one thing"
+  - type: stat
+    eyebrow: Watched minute by minute
+    number: "<6"
+    unit: minutes
+    body: "Researchers watched 263 middle school, high school and college students study at home for 15 minutes. On average, they lasted less than six minutes before switching."
+    source: "Source: Computers in Human Behavior, 2013 · Study · association, 263 students"
+  - type: statement
+    title: "The switch was usually *a screen.*"
+    body: "Most switches came from tech: social media, texting, or just the urge to jump between tasks."
+    source: "Source: Computers in Human Behavior, 2013 · Study · association"
+  - type: statement
+    title: "Facebook while studying went with *lower grades.*"
+    body: "Students who went on Facebook had lower GPAs than those who stayed off it. That's a link, not proof that one caused the other."
+    source: "Source: Computers in Human Behavior, 2013 · Study · association"
+  - type: statement
+    title: "Students with a plan *stayed on task.*"
+    body: "Those who used more study strategies were more likely to keep working. Focus is something you can set up, not only something you have."
+    source: "Source: Computers in Human Behavior, 2013 · Study · association"
+  - type: list
+    title: "Try a *tech break* tonight"
+    items:
+      - Phone face down, sound off.
+      - Study for 15 minutes.
+      - Check your phone for 1 minute.
+      - Repeat, and slowly stretch the focus time.
+  - type: statement
+    title: "How long do *you* last before checking?"
+    body: "Guess your minutes. One number in the comments. And send this to your study buddy before exams."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "Sat down to study. Six minutes later: your phone. A study watched it happen."
+  - "Less than 6 minutes: researchers watched 263 middle school, high school and college students study at home for 15 minutes. On average, they lasted less than six minutes before switching. Source: Computers in Human Behavior, 2013, observational study."
+  - "The switch was usually a screen. Most switches came from tech: social media, texting, or just the urge to jump between tasks. Source: Computers in Human Behavior, 2013."
+  - "Facebook while studying went with lower grades. Students who went on Facebook had lower GPAs than those who stayed off it. That's a link, not proof that one caused the other. Source: Computers in Human Behavior, 2013."
+  - "Students with a plan stayed on task. Those who used more study strategies were more likely to keep working. Focus is something you can set up, not only something you have. Source: Computers in Human Behavior, 2013."
+  - "Try a tech break tonight: phone face down, sound off. Study for 15 minutes. Check your phone for 1 minute. Repeat, and slowly stretch the focus time."
+  - "How long do you last before checking? Guess your minutes, one number in the comments, and send this to your study buddy before exams."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  Sat down to study, picked up your phone six minutes later? A study watched exactly that happen.
+
+  Researchers observed 263 middle school, high school and college students studying at home for 15 minutes, noting what they did every minute. On average, they stayed on task for less than six minutes before switching, most often to social media or texting. Students who went on Facebook had lower GPAs, though that's a link, not proof of cause (Computers in Human Behavior, 2013).
+
+  The hopeful part: students who used study strategies were more likely to stay on task. One strategy the lead author, psychologist Larry Rosen, suggests is a "tech break": focus for 15 minutes, check your phone for one, then put it face down again and slowly stretch the focus time (Education Week, 2013).
+
+  How many minutes do you last before checking? One number in the comments 👇
+  Save this for your next study session, and send it to your study buddy before exams.
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #digitaldetox #socialmediadetox #studyinspo #examseason
