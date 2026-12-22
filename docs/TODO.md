@@ -68,6 +68,9 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
+- [ ] Kiezen: minder technisch, zes plekken met opties om aan te tikken (2026-12-22): https://claude.ai/artifact/3XfYySkExAS1fDXbVbdaBg (advies: 1A + 1B, 2A, 3A, 4B, 5A, 6A). Bouwen in de test-app, daarna pas in de echte app. Het betaalscherm blijft in de start: volgens het RevenueCat-rapport van 2025 begint ruim 8 op de 10 proefweken op de dag van installeren.
+- [ ] Technische woorden vervangen (tabel onderaan datzelfde bord), in vier talen, samen met de keuze hierboven.
+- [ ] Oud Focus-scherm `src/app/settings/deep-pause.tsx` weghalen: er leidt geen knop meer naartoe. Wacht op Geoffs ja.
 - [ ] Kiezen uit de ideeënlijst (tien ideeën met plaatjes, 2026-12-22): https://claude.ai/artifact/LMT3UnYw5rRLvFDNeVpwZz (advies: eerst “Alleen dit filmpje” + “Nog één filmpje”, dan de QR-code voor Focus, dan “de nacht volgt je wekker”; hooguit drie tegelijk)
 - [ ] Kiezen: hoe delen we de app in? Klikbaar voorstel met A, B en C: https://claude.ai/artifact/Vwyc7MPnKEBksv2NEiAbcW en D, “het werkt gewoon”: https://claude.ai/artifact/K7zA4gCnp3t726hESedzyS (advies: D voorop, met A erachter onder “Alles zelf regelen”; vóór de lancering)
 - [ ] Lanceerdatum: de planning noemt 5 januari. Met een persoonlijk Google-account kan dat niet: 14 dagen testen met 12 testers, dan keurt Google de aanvraag (meestal binnen 7 dagen). Vandaag starten betekent op zijn vroegst rond 12 januari live
