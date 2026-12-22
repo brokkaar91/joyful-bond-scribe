@@ -34,12 +34,16 @@ import {
   pendingVersions,
   type Cooldown,
 } from '@/lib/hardBlock';
+import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { appName } from '@/lib/appName';
+import type { ClosedWhy } from '@/lib/closed';
 import { formatClock, formatDuration } from '@/lib/format';
 import {
   cancelStrictCooldown,
+  leaveClosedApp,
   leavePause,
   openAfterCooldown,
+  openClosedApp,
   openInEmergency,
   startStrictCooldown,
   strictCooldownState,
@@ -47,6 +51,27 @@ import {
 } from '@/services/foregroundWatcher';
 import { space, useTheme } from '@/theme';
 import { dateLocale, tr } from '@/i18n';
+
+/** How long "Open anyway" waits on a closed app: one breath, like the shortest pause. */
+const CLOSED_WAIT_MS = 8000;
+
+/** Why the app is closed and when it opens again (docs/PROEF.md §2). */
+function closedLines(why: ClosedWhy, label: string, until: Date | null, block: string): { title: string; sub: string } {
+  const time = until ? formatClock(until) : '';
+  const reach = tr('Calls and messages still work.');
+  switch (why) {
+    case 'focus':
+      return { title: tr('{label} is closed until {time}', { label, time }), sub: tr('Focus is on. Calls and messages still work.') };
+    case 'moment':
+      return { title: tr('{block}. Open again at {time}', { block, time }), sub: reach };
+    case 'closed':
+      return { title: tr('You closed {label}', { label }), sub: tr('You can change that in ScreenLimit whenever you like.') };
+    case 'time-up':
+      return { title: tr('Your time for today is up'), sub: tr('{label} opens again tomorrow. Calls and messages still work.', { label }) };
+    case 'not-today':
+      return { title: tr('Not today anymore. Open again at {time}', { time }), sub: tr('You chose that yourself today. Calls and messages still work.') };
+  }
+}
 
 /** "mm:ss" for the time left in a wait. */
 function mmss(ms: number): string {
@@ -80,8 +105,11 @@ export default function HardBlockScreen() {
     rule?: string;
     until?: string;
     blockLabel?: string;
+    /** Closed by the user, and it can be opened anyway (the trial, src/lib/closed.ts). */
+    why?: ClosedWhy;
     demo?: string;
   }>();
+  const why = params.why || null;
   const demo = params.demo;
   const pkg = params.package ?? '';
   const label = pkg ? appName(pkg, params.label) : params.label ?? tr('That app');
@@ -96,7 +124,7 @@ export default function HardBlockScreen() {
   const [emergencies, setEmergencies] = useState<number[]>([]);
   // SP4: the doors close once per block; coming back to it (after a
   // notification, say) shows it settled. Only on a closed block, never on a wait.
-  const firstTime = useIntro(`${pkg}|${params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
+  const firstTime = useIntro(`${pkg}|${params.why ?? params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
   const play = firstTime && pkg !== '' && (!demo || demo === 'closed');
   const [opensAt, setOpensAt] = useState<Date | null>(
     params.until ? new Date(Number(params.until)) : demo ? new Date(Date.now() + 134 * 60_000) : null,
@@ -105,13 +133,13 @@ export default function HardBlockScreen() {
   // The wait comes from what is stored, never from the link that opened this
   // screen: a hand-made link must not open anything.
   const reload = useCallback(async () => {
-    if (demo || !pkg) return;
+    if (demo || !pkg || why) return;
     const [state, used] = await Promise.all([strictCooldownState(pkg), strictEmergencies()]);
     setCooldown(state.cooldown);
     setEarlyOpens(state.earlyOpensToday);
     setEmergencies(used);
     setLoaded(true);
-  }, [demo, pkg]);
+  }, [demo, pkg, why]);
 
   useEffect(() => {
     void reload();
@@ -141,8 +169,21 @@ export default function HardBlockScreen() {
       router.back();
       return;
     }
-    await leavePause('home');
-  }, [demo]);
+    if (why) await leaveClosedApp(pkg);
+    else await leavePause('home');
+  }, [demo, why, pkg]);
+
+  // Closed, but not strict: "Open anyway" after a breath, as on the pause.
+  const [shownAt] = useState(() => Date.now());
+  const breathLeft = Math.max(0, Math.ceil((shownAt + CLOSED_WAIT_MS + (play ? 2750 : 0) - now) / 1000));
+
+  async function openAnyway() {
+    if (demo) {
+      router.back();
+      return;
+    }
+    await openClosedApp(pkg);
+  }
 
   // Back means "okay, I'm done" — it never opens the blocked app.
   useEffect(() => {
@@ -193,7 +234,7 @@ export default function HardBlockScreen() {
   const emergencyLeft = emergenciesLeft(emergencies, now);
   const emergencyBack = nextEmergencyAt(emergencies, now);
 
-  const source =
+  const source = why ? 'ScreenLimit' :
     params.source === 'deep-pause'
       ? tr('{block} · strict', { block: params.blockLabel || tr('A strict block') })
       : tr('A rule you set yourself');
@@ -227,6 +268,9 @@ export default function HardBlockScreen() {
     title = tr('You waited {minutes} minutes.', { minutes: waited });
     sub = tr('Still need it? Then {label} opens for {open} minutes, and closes again after.', { label, open: EARLY_OPEN_MIN });
     shield = <Icon name="check" size={46} color="#6EE7B7" strokeWidth={2.6} />;
+  } else if (why) {
+    ({ title, sub } = closedLines(why, label, opensAt, params.blockLabel ?? ''));
+    shield = <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />;
   } else {
     title = opensAt
       ? tr('{label} is closed until {time}.', { label, time: formatClock(opensAt) })
@@ -277,7 +321,7 @@ export default function HardBlockScreen() {
 
         <Reveal play={play} delay={3150} style={styles.rest}>
 
-        {phase.kind === 'none' && remaining !== null ? (
+        {phase.kind === 'none' && remaining !== null && !why ? (
           <GlassCard style={styles.card}>
             <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens again in')}</Text>
             <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
@@ -374,6 +418,19 @@ export default function HardBlockScreen() {
             <PrimaryButton label={tr('Don’t need it anymore')} onPress={() => void keepClosed()} />
             <GlassButton label={tr('Open {label} · {open} min', { label, open: EARLY_OPEN_MIN })} onPress={() => void open()} />
           </>
+        ) : why ? (
+          <>
+            <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
+            <GlassButton
+              label={
+                breathLeft > 0
+                  ? tr('Open anyway · in {seconds} s', { seconds: breathLeft })
+                  : tr('Open anyway · {minutes} min', { minutes: GRACE_WINDOW_MIN })
+              }
+              disabled={breathLeft > 0 || (!pkg && !demo)}
+              onPress={() => void openAnyway()}
+            />
+          </>
         ) : (
           <>
             <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
@@ -384,7 +441,7 @@ export default function HardBlockScreen() {
             />
           </>
         )}
-        {!over && !asking && !emergency && phase.kind !== 'ready' ? (
+        {!why && !over && !asking && !emergency && phase.kind !== 'ready' ? (
           <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
         ) : null}
         </Reveal>

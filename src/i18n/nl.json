@@ -1489,5 +1489,17 @@
  "Everything open": "Alles open",
  "As free customer": "Als gratis klant",
  "Play the first minute again": "Eerste minuut opnieuw",
- "This version is being built.": "Deze versie wordt nog gebouwd."
+ "This version is being built.": "Deze versie wordt nog gebouwd.",
+ "Not today anymore": "Vandaag niet meer",
+ "Open anyway · in {seconds} s": "Toch openen · over {seconds} s",
+ "Calls and messages still work.": "Bellen en berichten werken gewoon.",
+ "{label} is closed until {time}": "{label} is dicht tot {time}",
+ "Focus is on. Calls and messages still work.": "Focus staat aan. Bellen en berichten werken gewoon.",
+ "{block}. Open again at {time}": "{block}. Weer open om {time}",
+ "You closed {label}": "Jij hebt {label} dichtgezet",
+ "You can change that in ScreenLimit whenever you like.": "In ScreenLimit zet je dat weer om wanneer je wilt.",
+ "Your time for today is up": "Je tijd voor vandaag is op",
+ "{label} opens again tomorrow. Calls and messages still work.": "Morgen gaat {label} weer open. Bellen en berichten werken gewoon.",
+ "Not today anymore. Open again at {time}": "Vandaag niet meer. Weer open om {time}",
+ "You chose that yourself today. Calls and messages still work.": "Dat koos je vandaag zelf. Bellen en berichten werken gewoon."
 }

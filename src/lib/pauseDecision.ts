@@ -1,5 +1,6 @@
 import { GRACE_WINDOW_MIN } from '@/config/constants';
 import type { BudgetState } from './budget';
+import type { Closed } from './closed';
 import { pauseShape, type Firmness, type PauseShape } from './firmness';
 
 export type AppCategory = 'scroll' | 'ai' | 'other';
@@ -22,6 +23,8 @@ export type PauseInput = {
   hardBlocked?: boolean;
   /** A Deep Pause session is running and covers this app (SPEC.md §6 F3). */
   deepPauseActive?: boolean;
+  /** Closed by the user, with "Open anyway" as the way out (src/lib/closed.ts; the trial). */
+  closed?: Closed | null;
   /** When an early open of a strict block (after its wait) runs out, if one is running. */
   unlockedUntil?: Date | null;
   now: Date;
@@ -31,7 +34,9 @@ export type PauseDecision =
   | { kind: 'none'; reason: 'not-selected' | 'module-off' | 'grace' | 'other-app' }
   | { kind: 'pause'; shape: PauseShape; overBudget: boolean }
   | { kind: 'think-first'; shape: PauseShape }
-  | { kind: 'hard-block'; source: 'rule' | 'deep-pause' };
+  | { kind: 'hard-block'; source: 'rule' | 'deep-pause' }
+  /** The same block screen, but it can be opened anyway for ten minutes. */
+  | ({ kind: 'closed' } & Closed);
 
 /**
  * What ScreenLimit should do when `packageName` comes to the foreground.
@@ -60,6 +65,9 @@ export function decidePause(input: PauseInput): PauseDecision {
   if (input.graceUntil && input.graceUntil.getTime() > now.getTime()) {
     return { kind: 'none', reason: 'grace' };
   }
+
+  // Closed goes before a pause, whatever kind of pause is switched on.
+  if (input.closed) return { kind: 'closed', ...input.closed };
 
   const moduleOn = category === 'ai' ? modules.ai : modules.scroll;
   if (!moduleOn) return { kind: 'none', reason: 'module-off' };

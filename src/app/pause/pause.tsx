@@ -19,7 +19,9 @@ import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { FACTS } from '@/data/facts';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
-import { leavePause } from '@/services/foregroundWatcher';
+import { leavePause, notTodayAnymore } from '@/services/foregroundWatcher';
+import { PROEF } from '@/config/trial';
+import NotTodayButton from '@/proef/NotTodayButton';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { usePause, type ActivePause } from '@/store/pause';
@@ -175,6 +177,16 @@ export default function BlockScreen() {
     await leavePause('app');
   }
 
+  async function notToday() {
+    if (!active) return;
+    if (demo) {
+      setDemoResult({ kind: 'closed' });
+      return;
+    }
+    await resolve('let-go');
+    await notTodayAnymore(active.packageName);
+  }
+
   const holdSeconds = holdSecondsFor(active.shape.loops);
   // Inside a block, or on a blocked site, opening lasts ten minutes and then
   // the block is back; say so on the button. A plain pause has no timer.
@@ -265,6 +277,7 @@ export default function BlockScreen() {
                 onPress={() => void open()}
               />
             )}
+            {PROEF && active.site === null ? <NotTodayButton onPress={() => void notToday()} /> : null}
           </>
         )}
       </View>
@@ -279,6 +292,6 @@ const styles = StyleSheet.create({
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
-  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
+  actions: { gap: PROEF ? space.sm : space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
   card: { gap: 10, borderRadius: 24, padding: space.base },
 });

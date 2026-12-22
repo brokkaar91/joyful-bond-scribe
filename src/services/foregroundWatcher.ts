@@ -4,9 +4,11 @@ import { router } from 'expo-router';
 import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
 import { appName, looksLikePackageName } from '@/lib/appName';
 import { SITE_GUARD_ENABLED } from '@/config/features';
+import { PROEF } from '@/config/trial';
+import { closedNow } from '@/lib/closed';
 import { activeRule, rulePackages } from '@/lib/hardBlock';
 import { activePackages, isScheduleActive, isSessionActive, nextWindow } from '@/lib/deepPause';
-import { decidePause, isPauseAbandoned, staysInApp } from '@/lib/pauseDecision';
+import { decidePause, graceUntil, isPauseAbandoned, staysInApp } from '@/lib/pauseDecision';
 import { activeApps } from '@/lib/premium';
 import { matchSite } from '@/lib/sites';
 import { categoryOf, encodeCategoryRules, type SiteCategory } from '@/lib/siteCategories';
@@ -17,6 +19,7 @@ import {
   getBudget,
   getStrictBudget,
   getSetting,
+  insertPause,
   listApps,
   loadLabArms,
   openCountToday,
@@ -40,6 +43,7 @@ import {
   type Due,
 } from '@/services/doomscroll';
 import { cancelCheckIn, nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
+import { useClosed } from '@/store/closed';
 import { graceKey, readPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
@@ -283,7 +287,12 @@ export async function syncNativeWatchLists(): Promise<void> {
   await PauseLoopNative.setWatchedPackages([...watched]);
   // While ScreenLimit is not running, the native side may bring it forward only
   // for an app something is switched on for right now (src/lib/wakeRules.ts).
-  const wake = buildWakeRules({ pausedOn: pausedAndOn(apps), schedules, sessions, rules, now: new Date() });
+  const pausedOn = pausedAndOn(apps);
+  if (PROEF) {
+    await useClosed.getState().load();
+    for (const p of useClosed.getState().closed) if (watched.has(p)) pausedOn.add(p);
+  }
+  const wake = buildWakeRules({ pausedOn, schedules, sessions, rules, now: new Date() });
   await PauseLoopNative.setWakeRules(wake.map(encodeWakeRule));
 
   // Only the browsers' address bar is ever read; no other app is looked into.
@@ -515,6 +524,7 @@ async function decideAndShow(
   const pause = usePause.getState();
   // Windows survive Android closing the app: read back once, then kept in memory.
   await readPauseWindows();
+  if (PROEF) await useClosed.getState().load();
 
   const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }] = await Promise.all([
     systemUsage.today(),
@@ -549,6 +559,37 @@ async function decideAndShow(
         deepPauseActive: deep.packages.has(packageName),
       });
 
+  // An app runs out on its own minutes; "no limit" never runs out.
+  const budget = limit ? budgetStatus(limit.scope === 'app' ? (todayUsage.perPackage[packageName] ?? 0) : usedMin, limit.min) : 'under';
+
+  // Name the block this open falls in, for the block screen's first line. A
+  // strict one (session or schedule) is the one that decides, so it names the
+  // block; among equals, the one that ends last.
+  const candidates = [
+    ...sessions
+      .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
+      .map((x) => ({ kind: 'focus' as const, label: x.label, until: x.endsAt, strict: x.unbreakable })),
+    ...schedules
+      .filter((x) => x.packages.includes(packageName) && isScheduleActive(x, now))
+      .map((x) => ({ kind: 'moment' as const, label: x.label, until: nextWindow(x, now)?.end.getTime() ?? 0, strict: x.unbreakable })),
+  ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
+  const running = inBlock ? candidates[0] ?? null : null;
+  const block = running ? { label: running.label, until: running.until } : null;
+
+  // The trial (docs/PROEF.md §2): closed apps get the block screen instead of a
+  // pause, with the same ten minutes as inside a block.
+  const closed =
+    PROEF && !site && !fromBrowser && (chosen || inBlock)
+      ? closedNow({
+          packageName,
+          now,
+          apps: useClosed.getState(),
+          timeUp: settings.isModuleOn('budget') && limit?.scope === 'app' && budget === 'over',
+          entitled: isPremium(),
+          block: running,
+        })
+      : null;
+
   const decision = decidePause({
     packageName,
     category,
@@ -566,12 +607,12 @@ async function decideAndShow(
       deep: settings.isModuleOn('deep'),
     },
     firmness: settings.firmness,
-    // An app runs out on its own minutes; "no limit" never runs out.
-    budget: limit ? budgetStatus(limit.scope === 'app' ? (todayUsage.perPackage[packageName] ?? 0) : usedMin, limit.min) : 'under',
+    budget,
     openCountToday: await openCountToday(graceKey(packageName, site)),
     // Inside a block the ten minutes of that block count, not the visit the app
     // was opened in before it began; a limit that ran out goes before both.
-    graceUntil: because === 'limit' ? null : pause.graceUntilFor(graceKey(packageName, site, inBlock)),
+    graceUntil: because === 'limit' ? null : pause.graceUntilFor(graceKey(packageName, site, inBlock || closed !== null)),
+    closed,
     unlockedUntil: site ? null : pause.unlockedUntilFor(packageName),
     hardBlocked: hardRule !== null,
     deepPauseActive: !site && deep.strict.has(packageName),
@@ -582,7 +623,7 @@ async function decideAndShow(
   const nothingDue =
     decision.kind === 'none' ||
     (because === 'limit' && decision.kind === 'pause' && !decision.overBudget && !inBlock) ||
-    (because === 'block' && decision.kind !== 'hard-block' && !inBlock);
+    (because === 'block' && decision.kind !== 'hard-block' && decision.kind !== 'closed' && !inBlock);
   if (nothingDue) {
     // In the app without a pause: the same visit, or nothing is due for it now.
     if (!because && !site && !fromBrowser) {
@@ -595,19 +636,6 @@ async function decideAndShow(
   // already somewhere else does not need a pause for it.
   if (front !== null && front !== packageName) return;
 
-  // Name the block this open falls in, for the block screen's first line. A
-  // strict one (session or schedule) is the one that decides, so it names the
-  // block; among equals, the one that ends last.
-  const candidates = [
-    ...sessions
-      .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
-      .map((x) => ({ label: x.label, until: x.endsAt, strict: x.unbreakable })),
-    ...schedules
-      .filter((x) => x.packages.includes(packageName) && isScheduleActive(x, now))
-      .map((x) => ({ label: x.label, until: nextWindow(x, now)?.end.getTime() ?? 0, strict: x.unbreakable })),
-  ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
-  const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
-
   const about = {
     packageName,
     label: await nameOf(packageName, label, app?.label),
@@ -616,7 +644,7 @@ async function decideAndShow(
     resume: site ? inside : null,
   };
 
-  if (decision.kind === 'hard-block') {
+  if (decision.kind === 'hard-block' || decision.kind === 'closed') {
     // Bring our own UI forward first; routing alone would leave the user looking
     // at the app they just opened.
     if (!(await PauseLoopNative.showPause(packageName, 'hard-block')) && PauseLoopNative.available) {
@@ -631,12 +659,16 @@ async function decideAndShow(
       params: {
         package: packageName,
         label: about.label,
-        source: decision.source,
-        rule: hardRule?.id ?? '',
-        // When a strict block (focus session or schedule) ends, so the screen
-        // can say when the app opens again.
-        until: decision.source === 'deep-pause' && block ? String(block.until) : '',
-        blockLabel: decision.source === 'deep-pause' && block ? block.label : '',
+        ...(decision.kind === 'closed'
+          ? { why: decision.why, until: decision.until ? String(decision.until) : '', blockLabel: decision.label ?? '' }
+          : {
+              source: decision.source,
+              rule: hardRule?.id ?? '',
+              // When a strict block (focus session or schedule) ends, so the screen
+              // can say when the app opens again.
+              until: decision.source === 'deep-pause' && block ? String(block.until) : '',
+              blockLabel: decision.source === 'deep-pause' && block ? block.label : '',
+            }),
       },
     });
     return;
@@ -744,6 +776,45 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   if (to === 'home') await PauseLoopNative.goHome();
   else await PauseLoopNative.closePause();
   closePauseRoutes();
+}
+
+/** "Open anyway" on the block screen of a closed app: ten minutes, and then it is closed again (the trial). */
+export async function openClosedApp(packageName: string): Promise<void> {
+  await insertPause(closedRow(packageName, 'opened'));
+  await usePause.getState().grantBlockWindow(packageName, graceUntil(new Date()));
+  await leavePause('app');
+}
+
+/** "Do something else" on that same screen. */
+export async function leaveClosedApp(packageName: string): Promise<void> {
+  await insertPause(closedRow(packageName, 'let-go'));
+  await leavePause('home');
+}
+
+/** Counted like a pause in the numbers, as inside a block before the trial. */
+function closedRow(packageName: string, outcome: 'opened' | 'let-go') {
+  return {
+    package: packageName,
+    ts: Date.now(),
+    arm: null,
+    firmness: useSettings.getState().firmness.scroll,
+    loops: 1,
+    outcome,
+    need: null,
+    alternative: null,
+    intentionMin: null,
+    openDurationMs: null,
+  };
+}
+
+/**
+ * "Not today anymore" on a pause (the trial, docs/PROEF.md §5): the app is closed
+ * until 06:00, and any time it was still allowed to be open ends now.
+ */
+export async function notTodayAnymore(packageName: string): Promise<void> {
+  await useClosed.getState().notTodayAnymore(packageName);
+  await usePause.getState().endGrace([packageName]);
+  await leavePause('home');
 }
 
 /** Close the pause screens and go somewhere in ScreenLimit itself (Websites, say). */

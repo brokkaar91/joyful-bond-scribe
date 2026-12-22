@@ -24,7 +24,9 @@ import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
 import { sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice } from '@/services/doomscroll';
-import { leavePause } from '@/services/foregroundWatcher';
+import { leavePause, notTodayAnymore } from '@/services/foregroundWatcher';
+import { PROEF } from '@/config/trial';
+import NotTodayButton from '@/proef/NotTodayButton';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -123,6 +125,17 @@ export default function DoomscrollPause() {
     setBusy(true);
     await doomscrollChoice('stop', mood);
     await leavePause('home');
+  }
+
+  async function notToday() {
+    if (busy) return;
+    if (demo || !pkg) {
+      router.back();
+      return;
+    }
+    setBusy(true);
+    await doomscrollChoice('stop', mood);
+    await notTodayAnymore(pkg);
   }
 
   async function more() {
@@ -256,6 +269,7 @@ export default function DoomscrollPause() {
             disabled={left > 0 || busy}
             onPress={() => void more()}
           />
+          {PROEF ? <NotTodayButton onPress={() => void notToday()} /> : null}
       </Reveal>
       <IntroStage play={play} hold={INTRO_MS - 250}>
         <FeedBrake play={play} night={late} />
@@ -366,6 +380,6 @@ const styles = StyleSheet.create({
   question: { gap: space.sm },
   moods: { flexDirection: 'row', gap: space.sm },
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
+  actions: { gap: PROEF ? space.sm : space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
   rest: { flexGrow: 1, gap: space.base },
 });

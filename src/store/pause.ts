@@ -74,6 +74,8 @@ export type PauseState = {
   grantUnlock: (packageName: string, until: Date) => Promise<void>;
   /** A window without a pause of its own: the Scroll limit's "5 more minutes". */
   grantGrace: (packageName: string, until: Date) => Promise<void>;
+  /** Ten minutes in an app that is closed now, as "Open anyway" inside a block gives. */
+  grantBlockWindow: (packageName: string, until: Date) => Promise<void>;
   /** The user left this app: back within a minute is still the same visit, later is a new opening. */
   leftApp: (packageName: string, at: number) => Promise<void>;
   /** Until when this app may stay open inside a running block: ten minutes after "Open anyway", or an early open. */
@@ -276,6 +278,13 @@ export const usePause = create<PauseState>((set, get) => ({
   async grantGrace(packageName, until) {
     await readPauseWindows();
     set({ grace: { ...get().grace, [packageName]: Math.max(get().grace[packageName] ?? 0, until.getTime()) } });
+    tellNative(packageName);
+    await savePauseWindows();
+  },
+
+  async grantBlockWindow(packageName, until) {
+    await readPauseWindows();
+    set({ grace: { ...get().grace, [graceKey(packageName, null, true)]: until.getTime() } });
     tellNative(packageName);
     await savePauseWindows();
   },

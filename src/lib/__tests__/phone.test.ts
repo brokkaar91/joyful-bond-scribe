@@ -35,6 +35,8 @@ const mockState = {
   modules: {} as Record<string, boolean>,
   appTimers: {} as Record<string, number>,
   accessibility: true,
+  /** The trial app (docs/PROEF.md). */
+  proef: false,
 };
 
 /** The phone itself: what is in front, how long, and what Android would tell us. */
@@ -56,6 +58,13 @@ const mockPhone = {
   watched: new Set<string>(),
   quiet: {} as Record<string, number>,
 };
+
+jest.mock('../../config/trial', () => ({
+  ...jest.requireActual('../../config/trial'),
+  get PROEF() {
+    return mockState.proef;
+  },
+}));
 
 jest.mock('react-native', () => ({
   Platform: { OS: 'android' },
@@ -281,6 +290,16 @@ const user = {
     await watcher.leavePause('home');
     await settle();
   },
+  /** "Open anyway" on the block screen of a closed app (the trial). */
+  async opensClosed(pkg: string) {
+    await watcher.openClosedApp(pkg);
+    await settle();
+  },
+  async notToday(pkg: string) {
+    await pause.usePause.getState().resolve('let-go');
+    await watcher.notTodayAnymore(pkg);
+    await settle();
+  },
   async takesFiveMore() {
     await scroll.doomscrollChoice('more', null);
     await watcher.leavePause('app');
@@ -366,7 +385,7 @@ beforeEach(() => {
     pauses: [],
     scrolls: [],
   });
-  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, accessibility: true });
+  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, accessibility: true, proef: false });
   Object.assign(mockPhone, {
     under: 'home.screen',
     ours: false,
@@ -915,5 +934,146 @@ describe('while ScreenLimit is not running', () => {
     const left = Date.now();
     await user.goesHome();
     expect(mockPhone.quiet[IG]).toBe(left + 60_000);
+  });
+});
+
+describe('the trial: closed apps', () => {
+  const why = () => (onScreen()?.route === 'hard-block' ? onScreen()!.params.why : onScreen()?.route ?? null);
+  const until = () => Number(onScreen()!.params.until);
+  beforeEach(() => {
+    mockState.proef = true;
+  });
+
+  it('a closed app gives the block screen, ten minutes with "Open anyway", and closes again mid-app', async () => {
+    mockDb.settings.closedApps = { closed: [IG], whenUp: [], notToday: {} };
+    await start(clock(14));
+    await user.opens(IG);
+    expect(why()).toBe('closed');
+    await user.opensClosed(IG);
+    expect(onScreen()).toBeNull();
+    await user.waits(9);
+    expect(onScreen()).toBeNull();
+    await user.waits(1.2);
+    expect(why()).toBe('closed');
+    await user.goesHome();
+    await user.opens(TT); // the others are as they were
+    expect(why()).toBe('pause');
+  });
+
+  it('closes an app mid-visit when its time is up, and opens it again after midnight', async () => {
+    mockDb.settings.closedApps = { closed: [], whenUp: [IG], notToday: {} };
+    mockState.appTimers = { [IG]: 30, [TT]: 30 };
+    mockPhone.usedMs = { [IG]: 22 * 60_000, [TT]: 40 * 60_000 };
+    await start(clock(21));
+    await user.opens(TT); // time up, but not closed: the longer pause
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
+    await user.doesSomethingElse();
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+    await user.opensAnyway();
+    await user.waits(8.2);
+    expect(why()).toBe('time-up');
+    await user.goesHome();
+    await user.waits(3);
+    await user.opens(IG);
+    expect(why()).toBe('time-up');
+    await user.goesHome();
+    jest.setSystemTime(clock(0, 5, 15));
+    mockPhone.usedMs = {};
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+  });
+
+  it('needs Premium for that: a free customer gets the longer pause', async () => {
+    mockState.premium = false;
+    mockDb.settings.closedApps = { closed: [], whenUp: [IG], notToday: {} };
+    mockState.appTimers = { [IG]: 30 };
+    mockPhone.usedMs = { [IG]: 31 * 60_000 };
+    await start(clock(21));
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
+  });
+
+  it('"Not today anymore" holds until six, also after a restart, and ends the visit', async () => {
+    await start(clock(23, 30));
+    await user.opens(IG);
+    await user.notToday(IG);
+    expect(onScreen()).toBeNull();
+    await user.opens(IG); // straight back: no minute of grace
+    expect(why()).toBe('not-today');
+    expect(until()).toBe(clock(6, 0, 15));
+    await user.goesHome();
+    jest.setSystemTime(clock(5, 50, 15));
+    await screenLimitStarts();
+    await user.opens(IG);
+    expect(why()).toBe('not-today');
+    await user.goesHome();
+    jest.setSystemTime(clock(6, 1, 15));
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+  });
+
+  it('works from the Scroll limit pause, too', async () => {
+    await start(clock(14));
+    await user.opens(TT);
+    await user.opensAnyway();
+    await user.waits(15.5);
+    expect(onScreen()?.route).toBe('doomscroll');
+    await scroll.doomscrollChoice('stop', null);
+    await watcher.notTodayAnymore(TT);
+    await settle();
+    await user.opens(TT);
+    expect(why()).toBe('not-today');
+  });
+
+  it('a Focus and a moment close the app with their own line; a strict one goes first', async () => {
+    mockDb.schedules = [evening([IG, TT], { label: 'Night' })];
+    await start(clock(22, 50));
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+    await user.opensAnyway();
+    await user.waits(10.2); // 23:00 comes while they are in it
+    expect(why()).toBe('moment');
+    expect(onScreen()!.params.blockLabel).toBe('Night');
+    expect(until()).toBe(clock(7, 0, 15));
+    await user.opensClosed(IG);
+    await user.waits(3);
+    await user.goesHome();
+    await user.waits(0.2);
+    await user.opens(IG);
+    expect(onScreen()).toBeNull(); // still inside the ten minutes
+    await user.goesHome();
+    mockDb.settings.closedApps = { closed: [TT], whenUp: [], notToday: {} };
+    mockDb.schedules = [evening([IG, TT], { label: 'Night', unbreakable: true })];
+    await screenLimitStarts();
+    await user.opens(TT);
+    expect(onScreen()?.route).toBe('hard-block');
+    expect(onScreen()!.params).toMatchObject({ source: 'deep-pause', blockLabel: 'Night' });
+    expect(onScreen()!.params.why).toBeUndefined();
+  });
+
+  it('a raised limit opens the app again, and never two screens in a row', async () => {
+    mockDb.settings.closedApps = { closed: [], whenUp: [IG], notToday: {} };
+    mockState.appTimers = { [IG]: 30 };
+    mockPhone.usedMs = { [IG]: 30 * 60_000 };
+    await start(clock(16));
+    await user.opens(IG);
+    expect(why()).toBe('time-up');
+    await user.opensClosed(IG);
+    expect(count()).toBe(1);
+    await user.goesHome();
+    mockState.appTimers = { [IG]: 60 };
+    await user.waits(15);
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+  });
+
+  it('leaves the real app as it was: a block there is still a pause', async () => {
+    mockState.proef = false;
+    mockDb.settings.closedApps = { closed: [IG], whenUp: [], notToday: {} };
+    mockDb.schedules = [evening([IG])];
+    await start(clock(23, 30));
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
   });
 });
