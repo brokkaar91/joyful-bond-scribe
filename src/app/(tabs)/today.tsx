@@ -578,7 +578,7 @@ export default function Today() {
           <GlassCard style={{ gap: space.md, borderRadius: 24, borderColor: 'rgba(243,179,122,0.45)' }}>
             <View style={styles.row}>
               <Icon name="alert" size={22} color={c.amber} />
-              <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Your blocks are paused')}</Text>
+              <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('ScreenLimit is off')}</Text>
             </View>
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
               {tr('ScreenLimit can’t see which app opens, so your apps open without a pause.')}
@@ -716,7 +716,7 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
   const { c, t } = useTheme();
   if (status === 'unavailable') return null;
   const ok = status === 'protected';
-  const label = ok ? tr('Protected') : status === 'backup' ? tr('Backup') : tr('Paused');
+  const label = ok ? tr('Protected') : status === 'backup' ? tr('Slower') : tr('Switched off');
   return (
     <Pressable
       accessibilityRole="button"

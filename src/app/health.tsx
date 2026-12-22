@@ -65,7 +65,7 @@ export default function Health() {
           <>
             <Badge icon="alert" tone="warn" />
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {status === 'backup' ? tr('Running on the backup') : tr('Your blocks are paused')}
+              {status === 'backup' ? tr('ScreenLimit is a bit slower now') : tr('ScreenLimit is off')}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {status === 'backup'

@@ -193,9 +193,13 @@ export default function HardBlockScreen() {
   const emergencyLeft = emergenciesLeft(emergencies, now);
   const emergencyBack = nextEmergencyAt(emergencies, now);
 
+  // Strict mode started by hand has no name of its own: "Strict mode · strict" says it twice.
+  const named = params.blockLabel && params.blockLabel !== tr('Strict mode') ? params.blockLabel : null;
   const source =
     params.source === 'deep-pause'
-      ? tr('{block} · strict', { block: params.blockLabel || tr('A strict block') })
+      ? named
+        ? tr('{block} · strict', { block: named })
+        : tr('Strict mode')
       : tr('A rule you set yourself');
   // The block ended while this screen was still up (a phone left on the table).
   const over = !demo && opensAt !== null && now >= opensAt.getTime();
@@ -233,7 +237,9 @@ export default function HardBlockScreen() {
       : tr('{label} is closed for now.', { label });
     sub =
       params.source === 'deep-pause'
-        ? tr('You set {block} to strict yourself. Calls and messages still work.', { block: params.blockLabel || tr('this block') })
+        ? named
+          ? tr('You set {block} to strict yourself. Calls and messages still work.', { block: named })
+          : tr('You switched Strict mode on yourself. Calls and messages still work.')
         : loosenedToday
           ? tr('You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.')
           : tr('A rule you set yourself. Calls and messages still work.');

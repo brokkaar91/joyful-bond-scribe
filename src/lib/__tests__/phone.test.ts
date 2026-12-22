@@ -224,7 +224,9 @@ jest.mock('../../store/settings', () => ({
 const realImmediate = setImmediate;
 /** Let everything that is waiting on a promise run. */
 async function settle(): Promise<void> {
-  for (let i = 0; i < 12; i++) await new Promise<void>((r) => realImmediate(r));
+  // Plenty of rounds: on a busy computer (GitHub, or several checks at once) twelve were
+  // sometimes too few, and a pause that did come was missed.
+  for (let i = 0; i < 40; i++) await new Promise<void>((r) => realImmediate(r));
 }
 
 type Watcher = typeof import('../../services/foregroundWatcher');
@@ -353,6 +355,13 @@ async function start(at: number): Promise<void> {
   jest.setSystemTime(at);
   await screenLimitStarts();
 }
+
+// Compiling the real code the first time can take seconds; do that before the clock runs.
+beforeAll(() => {
+  jest.requireActual('../../services/foregroundWatcher');
+  jest.requireActual('../../services/strictCooldown');
+  jest.requireActual('../../data/apps');
+}, 60_000);
 
 beforeEach(() => {
   jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick', 'queueMicrotask', 'performance'] });

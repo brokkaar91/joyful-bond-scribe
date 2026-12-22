@@ -5,6 +5,12 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-22 — "Paused" only means the pause
+
+"Op pauze" stood for two opposite things: an app that rests, and ScreenLimit being broken. When Android has
+switched it off, the app now says "ScreenLimit staat uit" (pill "Staat uit"), and on the backup "ScreenLimit
+werkt nu iets trager" (pill "Trager"). Strict mode started by hand no longer calls itself "Strict mode · strikt".
+
 ## 2026-12-21 — Audit: one visit, honest numbers, no silent gaps
 
 Geoff: "Ik wil dat je de hele app afgaat op fouten. Doe allerlei dode-hoek-testen. En fix dit."

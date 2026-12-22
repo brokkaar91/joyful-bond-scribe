@@ -44,7 +44,7 @@ maak dan een screenshot en stuur hem naar Claude.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 4.1 | Zet in Android bij Toegankelijkheid ScreenLimit uit | Een melding "Je pauzes staan uit" (niet als de reserve het overneemt), en op Vandaag een kaart of het label **Reserve** |
+| 4.1 | Zet in Android bij Toegankelijkheid ScreenLimit uit | Een melding "Je pauzes staan uit" (niet als de reserve het overneemt), en op Vandaag een kaart of het label **Trager** |
 | 4.2 | Tik op de kaart of het label → **Weer aanzetten** en zet de schakelaar aan | Je komt vanzelf terug in ScreenLimit |
 
 ## 5. Je cijfers
