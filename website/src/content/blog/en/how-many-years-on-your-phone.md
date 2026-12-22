@@ -33,7 +33,7 @@ sources:
   - title: "Beyond self-report: tools to compare estimated and real-world smartphone use"
     publisher: "PLOS ONE (Andrews, Ellis, Shaw, Piwek)"
     year: 2015
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/4625000/"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4625000/"
   - title: "A systematic review and meta-analysis of discrepancies between logged and self-reported digital media use"
     publisher: "Nature Human Behaviour (Parry et al.)"
     year: 2021
@@ -110,7 +110,7 @@ This is the part most articles skip, and it changes everything about your result
 
 In a study by the University of Amsterdam, [Dutch iPhone users were asked to estimate their screen time and to share what Screen Time had actually logged](https://dare.uva.nl/id/4c2812d7-12d1-4b9d-a849-aa1da4328eb3). Among the 47 adults who shared their data in 2019, the logged average was about 4 hours 17 minutes a day. Their own estimates averaged about 2 hours 26 minutes. Seven in ten underestimated, by about two hours on average. They also picked up their phone about 70 times a day.
 
-That was a small group, but it is not the only study. In a [2015 study at the University of Lincoln](https://pmc.ncbi.nlm.nih.gov/articles/4625000/), 23 young adults whose phones were tracked for two weeks used their smartphone about 85 times a day, more than twice the 37 times they had estimated. They spent about 5 hours a day on it.
+That was a small group, but it is not the only study. In a [2015 study at the University of Lincoln](https://pmc.ncbi.nlm.nih.gov/articles/PMC4625000/), 23 young adults whose phones were tracked for two weeks used their smartphone about 85 times a day, more than twice the 37 times they had estimated. They spent about 5 hours a day on it.
 
 To be fair, people do not always guess low. A [meta-analysis in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) combined 47 studies with 106 comparisons between what people reported and what their devices logged. Self-reports matched the logs only moderately, estimates were accurate in about 5% of the studies, and people erred in both directions about equally. The safe conclusion: whatever your gut says, look it up.
 

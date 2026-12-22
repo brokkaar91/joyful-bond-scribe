@@ -45,7 +45,7 @@ sources:
   - title: "Beyond self-report: tools to compare estimated and real-world smartphone use"
     publisher: "PLOS ONE (Andrews, Ellis, Shaw, Piwek)"
     year: 2015
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/4625000/"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4625000/"
   - title: "A systematic review and meta-analysis of discrepancies between logged and self-reported digital media use"
     publisher: "Nature Human Behaviour (Parry e.a.)"
     year: 2021
@@ -116,7 +116,7 @@ Dit deel slaan de meeste artikelen over, en juist dit verandert je uitkomst het 
 
 Onderzoekers van de Universiteit van Amsterdam vroegen [Nederlandse iPhone-gebruikers om hun schermtijd te schatten en ook te delen wat Schermtijd echt had gemeten](https://dare.uva.nl/id/4c2812d7-12d1-4b9d-a849-aa1da4328eb3). Bij de 47 volwassenen die hun gegevens in 2019 deelden, was het gemeten gemiddelde ongeveer 4 uur en 17 minuten per dag. Hun eigen schatting kwam gemiddeld uit op zo'n 2 uur en 26 minuten. Zeven op de tien schatten te laag, gemiddeld met ongeveer twee uur. Ze pakten hun telefoon zo'n 70 keer per dag op.
 
-Dat was een kleine groep, maar het staat niet op zichzelf. In een [studie uit 2015 aan de University of Lincoln](https://pmc.ncbi.nlm.nih.gov/articles/4625000/) werden de telefoons van 23 jongvolwassenen twee weken gevolgd. Ze gebruikten hun smartphone zo'n 85 keer per dag, meer dan twee keer zo vaak als de 37 keer die ze zelf schatten, en zaten er ongeveer 5 uur per dag op.
+Dat was een kleine groep, maar het staat niet op zichzelf. In een [studie uit 2015 aan de University of Lincoln](https://pmc.ncbi.nlm.nih.gov/articles/PMC4625000/) werden de telefoons van 23 jongvolwassenen twee weken gevolgd. Ze gebruikten hun smartphone zo'n 85 keer per dag, meer dan twee keer zo vaak als de 37 keer die ze zelf schatten, en zaten er ongeveer 5 uur per dag op.
 
 Eerlijk is eerlijk: mensen schatten niet altijd te laag. Een [meta-analyse in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) bundelde 47 studies met 106 vergelijkingen tussen wat mensen zeiden en wat hun apparaat registreerde. Zelfrapportage kwam maar matig overeen met de metingen, in ongeveer 5% van de studies klopten de schattingen, en mensen zaten er even vaak boven als onder. De veilige conclusie: wat je gevoel ook zegt, zoek het op.
 
