@@ -18,7 +18,7 @@ the screens first. Do not redesign screens here: whichever layout wins has to ru
 2. **Android stays exactly the same.** Differences go behind `Platform.OS` or in `.ios.ts(x)` files. Before every
    push: typecheck, lint, tests, `python3 scripts/check-native.py`, `npm run check:bundle`.
 3. **Hands off:** `website/`, `docs/store/`, `docs/PLAY-RELEASE.md`, the scheduled tasks, Play Console, Brevo,
-   Buffer, Cloudflare, and the other branch (`proef`). Never `eas build --profile production`.
+   Buffer, Cloudflare, and the other branch (`proef/a-en-d`). Never `eas build --profile production`.
 4. The hard rules in `CLAUDE.md` stay: privacy, every pause escapable, no trackers, warm tone, reduced motion.
    Nothing may block uninstalling, so never use Apple's `denyAppRemoval`.
 5. Nothing that costs money, no forms or agreements in Geoff's name. No keys or certificates in the chat or the repo
@@ -86,4 +86,4 @@ A first sketch, yours to correct.
 
 ## Log
 
-- 2026-12-22: branch and brief made. The preview tool (`tools/preview`) comes from the branch `proef`.
+- 2026-12-22: branch and brief made. The preview tool (`tools/preview`) comes from the branch `proef/a-en-d`.
