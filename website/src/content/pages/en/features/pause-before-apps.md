@@ -12,7 +12,7 @@ faq:
   - q: "Can I skip the pause?"
     a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: do something else, or open the app anyway."
   - q: "Which apps can I pause?"
-    a: "Any app on your phone. The free version pauses 3 apps; Premium pauses every app you choose."
+    a: "Any app on your phone. The free version pauses one app, and you pick which; Premium pauses every app you choose."
 related:
   - /features/app-timers
   - /features/doomscroll-limit
@@ -47,4 +47,4 @@ The pause screen always says why it is longer, for example "3rd time today".
 
 ## Free or Premium
 
-Pauses before 3 apps are free, for good. Premium pauses every app you choose. Want a pause in the middle of a long scroll as well? That is the [Scroll limit](/features/doomscroll-limit). Want apps closed completely at certain hours? See [Focus and blocks](/features/focus-mode).
+A pause before one app is free, for good. Premium pauses every app you choose. Want a pause in the middle of a long scroll as well? That is the [Scroll limit](/features/doomscroll-limit). Want apps closed completely at certain hours? See [Focus and blocks](/features/focus-mode).

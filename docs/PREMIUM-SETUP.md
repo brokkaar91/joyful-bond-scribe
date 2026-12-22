@@ -15,14 +15,30 @@ Ga naar je app → **Monetize → Products**.
 
 | Basisplan (ID) | Prijs NL/BE | Verlengt | Aanbieding |
 |---|---|---|---|
-| `yearly` | €39,99 per jaar | automatisch | Gratis proefperiode **7 dagen**, alleen voor nieuwe klanten |
+| `yearly` | €39,99 per jaar | automatisch | Gratis proefperiode **30 dagen** (`trial-30d`), alleen voor nieuwe klanten |
 | `monthly` | €6,99 per maand | automatisch | geen |
 
 **Abonnement 2: `screenlimit_student`**
 
 | Basisplan (ID) | Prijs | Verlengt | Aanbieding |
 |---|---|---|---|
-| `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 7 dagen, nieuwe klanten |
+| `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 30 dagen (`trial-30d`), nieuwe klanten |
+
+**Proefperiode van 7 naar 30 dagen zetten** (sinds 22 december 2026; één keer, ongeveer 5 minuten)
+
+De lengte van een lopende aanbieding kun je niet veranderen. Je maakt dus een nieuwe en zet de oude uit.
+Doe dit voor `screenlimit_premium` én voor `screenlimit_student`:
+
+1. Play Console → jouw app → **Monetize with Play** → **Products** → **Subscriptions**.
+2. Klik op het pijltje achter het abonnement. Bij **Base plans and offers** klik je op **Add offer**,
+   kies je het basisplan `yearly`, en klik je weer op **Add offer**.
+3. Offer ID: `trial-30d`. Bij **Eligibility criteria**: **New customer acquisition** → **Never had this subscription**.
+4. Bij **Phases**: **Add phase** → **Free trial** → **30** → **Days**. Klik op **Save** en daarna op **Activate**.
+5. Ga terug, klik op het pijltje achter de oude aanbieding `trial-7d` en klik rechtsboven op **Deactivate**.
+   Wie al in een proefweek zit, houdt die.
+
+In RevenueCat hoef je niets te doen: de app pakt vanzelf de langste gratis proef. De app laat altijd zien wat
+Google Play echt aanbiedt. Zie je op het betaalscherm nog "7 dagen gratis", dan staat de nieuwe nog niet aan.
 
 **Eenmalig product (in-app product): `screenlimit_lifetime`** — €59,99 (tijdelijk lanceringsaanbod; de gewone prijs is €119,99).
 Lifetime blijft altijd te koop. Stopt het aanbod? Zet dan in Play Console de prijs van

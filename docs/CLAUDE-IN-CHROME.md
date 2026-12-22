@@ -20,12 +20,12 @@ Je helpt mij (Geoff) met de betalingen voor mijn Android-app **ScreenLimit** (pa
 1. **Abonnementen → Abonnement maken**
    - Product-ID `screenlimit_premium`, naam "ScreenLimit Premium".
    - Basisplan `yearly`: automatisch verlengen, elk jaar, prijs **€39,99** (Nederland als basis; laat Google de andere landen omrekenen). Daarna voor de **Verenigde Staten** handmatig **$39.99**. Activeer het basisplan.
-   - Aanbieding op `yearly`: ID `trial-7d`, geschiktheid **alleen nieuwe klanten**, fase **gratis proefperiode 7 dagen**. Activeer de aanbieding.
+   - Aanbieding op `yearly`: ID `trial-30d`, geschiktheid **alleen nieuwe klanten** (nooit dit abonnement gehad), fase **gratis proefperiode 30 dagen**. Activeer de aanbieding. Staat er nog een oude `trial-7d`? Deactiveer die daarna.
    - Basisplan `monthly`: automatisch verlengen, elke maand, **€6,99**, VS **$6.99**. Geen aanbieding. Activeer.
 2. **Abonnement maken**
    - Product-ID `screenlimit_student`, naam "ScreenLimit Premium (student)".
    - Basisplan `yearly`: automatisch verlengen, elk jaar, **€19,99**, VS **$19.99**. Activeer.
-   - Aanbieding: ID `trial-7d`, alleen nieuwe klanten, gratis proefperiode 7 dagen. Activeer.
+   - Aanbieding: ID `trial-30d`, alleen nieuwe klanten, gratis proefperiode 30 dagen. Activeer. Deactiveer daarna een oude `trial-7d`.
 3. **In-app-producten (eenmalig) → Product maken**
    - Product-ID `screenlimit_lifetime`, naam "ScreenLimit Lifetime", prijs **€59,99**, VS **$59.99**. Activeer.
 4. **Instellingen → Licentietests**: zet mijn Gmail-adres erbij (vraag mij welk adres), licentiereactie "RESPOND_NORMALLY".

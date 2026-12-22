@@ -217,36 +217,37 @@ aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
 ### Release-opmerkingen (plakken bij "Nieuwe release maken")
 
-Versiecode 7 (2026-12-21). Plak alleen de talen die je in Play Console hebt toegevoegd.
+Versiecode 8 (2026-12-22). Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
+proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" meteen.
 
 ```
 <en-US>
-- Blocks now start on the minute, even while you are in the app.
-- Your time back keeps counting, week after week.
-- You get a notification if Android switches ScreenLimit off.
-- Blocks can start at half past, and banking apps never get a pause.
-- Many small fixes, especially on smaller phones.
+- One app is free for good, and you pick which one.
+- The first month of the yearly plan is free.
+- Clearer words when Android switches ScreenLimit off.
+- ScreenLimit no longer needs storage access.
+- Small fixes in every language.
 </en-US>
 <nl-NL>
-- Blokken beginnen nu op de minuut, ook als je al in de app zit.
-- Je tijd terug telt door, week na week.
-- Je krijgt een melding als Android ScreenLimit uitzet.
-- Blokken kunnen op halve uren beginnen, en bank-apps krijgen nooit een pauze.
-- Veel kleine verbeteringen, vooral op kleinere telefoons.
+- Eén app is voor altijd gratis, en jij kiest welke.
+- De eerste maand van het jaarabonnement is gratis.
+- Duidelijker als Android ScreenLimit uitzet.
+- ScreenLimit heeft geen toegang tot opslag meer nodig.
+- Kleine verbeteringen in elke taal.
 </nl-NL>
 <de-DE>
-- Blocks beginnen jetzt auf die Minute, auch wenn du schon in der App bist.
-- Deine Zeit zurück zählt weiter, Woche für Woche.
-- Du bekommst eine Mitteilung, wenn Android ScreenLimit ausschaltet.
-- Blocks können zur halben Stunde beginnen, und Banking-Apps bekommen nie eine Pause.
-- Viele kleine Verbesserungen, vor allem auf kleineren Handys.
+- Eine App ist für immer gratis, und du wählst, welche.
+- Der erste Monat im Jahresabo ist gratis.
+- Klarere Worte, wenn Android ScreenLimit ausschaltet.
+- ScreenLimit braucht keinen Speicherzugriff mehr.
+- Kleine Verbesserungen in jeder Sprache.
 </de-DE>
 <fr-FR>
-- Les blocages commencent à la minute près, même si tu es déjà dans l’app.
-- Ton temps regagné continue de compter, semaine après semaine.
-- Tu reçois une notification si Android désactive ScreenLimit.
-- Un blocage peut commencer à la demie, et les apps bancaires n’ont jamais de pause.
-- Beaucoup de petites améliorations, surtout sur les petits téléphones.
+- Une app est gratuite pour toujours, celle que tu choisis.
+- Le premier mois de l’abonnement annuel est gratuit.
+- Des mots plus clairs quand Android désactive ScreenLimit.
+- ScreenLimit n’a plus besoin d’accéder au stockage.
+- Petites améliorations dans toutes les langues.
 </fr-FR>
 ```
 
@@ -272,7 +273,7 @@ productie mag aanvragen.
    2. Open daarna deze link op je Android-telefoon en tik op "Tester worden": [OPT-IN-LINK]
    3. Installeer ScreenLimit via de Play Store-link op die pagina.
    Blijf minstens 14 dagen aangemeld en gebruik de app gewoon. Zie je iets raars?
-   Stuur me een screenshot. Premium kun je 7 dagen gratis proberen.
+   Stuur me een screenshot. Eén app is gratis; Premium voor al je apps kun je een maand gratis proberen.
    ```
 5. Na 14 dagen: **Dashboard → Apply for production**. Google stelt een paar vragen over
    de test (hoe je testers vond, wat je verbeterde). Antwoord eerlijk en concreet.

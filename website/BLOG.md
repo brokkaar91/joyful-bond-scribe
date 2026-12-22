@@ -81,7 +81,8 @@ this bar, it is not published.
   /features/app-timers and search keywords like "app timer android" stay as they are,
   because that is what people type. No account; usage stays on the phone; no ads or
   trackers.
-- Prices: free version; Premium €6.99/month or €39.99/year with 7 days free; students
+- Prices: free for one app of your choice (pause, App limit, Scroll limit at 15 minutes, 1 block, Focus up to
+  30 minutes); Premium for every app, €6.99/month or €39.99/year with the first month free; students
   €19.99/year (with a code sent to a school email address); lifetime €59.99 as a launch
   offer (regular €119.99). Android only, launching January 2027 (until then: waitlist).
 - English is American English: behavior, realize, program, canceled, gray.

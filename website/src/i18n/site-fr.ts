@@ -147,7 +147,7 @@ export const fr: SiteText = {
   challenge: {
     eyebrow: 'Défi de 7 jours',
     title: 'Sept jours. Du nouveau chaque jour.',
-    lead: 'Premium commence par 7 jours gratuits, et le défi démarre avec. Tout est activé dès le premier jour ; chaque jour met une partie en avant, avec trois petites étapes pour comprendre comment elle marche. Le jour 7, tu vois ce que tu as regagné.',
+    lead: 'Le premier mois de l’abonnement annuel est gratuit, et il commence par un défi de 7 jours. Tout est activé dès le premier jour ; chaque jour met une partie en avant, avec trois petites étapes pour comprendre comment elle marche. Le jour 7, tu vois ce que tu as regagné.',
     day: 'Jour {n}',
     days: [
       ['Strict mode', 'Des blocages qui tiennent'],
@@ -202,9 +202,9 @@ export const fr: SiteText = {
     title: 'Gratuit pour commencer. Premium quand tu veux plus.',
     free: 'Gratuit',
     freeSub: 'Pour toujours. Pas de carte nécessaire.',
-    freeItems: ['Des pauses avant 3 apps', 'La Scroll limit à 15 minutes', 'Une App limit par app', '1 blocage programmé', 'Focus jusqu’à 30 minutes'],
+    freeItems: ['Une pause avant une app, celle que tu choisis', 'La Scroll limit à 15 minutes', 'Sa propre App limit', '1 blocage programmé', 'Focus jusqu’à 30 minutes'],
     premium: 'Premium',
-    trial: '7 jours gratuits',
+    trial: 'Premier mois gratuit',
     perYear: 'par an · {perMonth} par mois',
     other: 'Ou {monthly} par mois · Étudiant·es {student} par an',
     premiumItems: [
@@ -249,7 +249,7 @@ export const fr: SiteText = {
       ],
       [
         'Qu’est-ce qui est gratuit, et combien coûte Premium ?',
-        'Les pauses, les App limits, 3 apps et 1 blocage sont gratuits pour toujours. Premium coûte {yearly} par an avec 7 jours gratuits, ou {monthly} par mois.',
+        'Une app est gratuite pour toujours, avec sa pause, son App limit, la Scroll limit et 1 blocage. Premium, c’est pour toutes tes apps : {yearly} par an avec le premier mois gratuit, ou {monthly} par mois.',
       ],
       ['Y a-t-il une version iPhone ?', 'Android d’abord. Choisis iPhone sur la liste d’attente et on te prévient quand elle sera prête.'],
       [

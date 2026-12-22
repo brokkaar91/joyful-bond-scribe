@@ -10,7 +10,7 @@ faq:
   - q: "Wat gebeurt er als mijn tijd op is?"
     a: "Die app krijgt een langere pauze als je hem opnieuw opent. Hij gaat nooit op slot: je kunt nog steeds kiezen. Wil je wel een echt slot? Gebruik de regel 'Een uur over mijn limiet' in Strict mode."
   - q: "Zijn App limits gratis?"
-    a: "Ja. App limits horen bij de gratis versie."
+    a: "Ja, voor één app die jij kiest. Met Premium krijgt elke app een eigen limiet."
   - q: "Hoe wordt mijn schermtijd gemeten?"
     a: "Door Android zelf, nooit geschat. ScreenLimit vergelijkt hem met je gebruikelijke tijd van voordat je begon."
 related:
@@ -49,4 +49,4 @@ Je App limits tellen op tot één getal: de tijd per week die je terugwint ten o
 
 ## Gratis of Premium
 
-App limits zijn gratis. Ze werken het best samen met een pauze vóór dezelfde apps: gratis voor 3 apps, Premium voor meer.
+Eén app is gratis, met App limit en pauze: die twee werken het best samen. Met Premium krijgt elke app ze allebei.

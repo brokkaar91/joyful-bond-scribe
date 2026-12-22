@@ -5,6 +5,28 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-22 — Free is one app, and the first month of the yearly plan is free
+
+Geoff asked whether to drop the free version and give the first month free with a subscription. Numbers from
+RevenueCat's 2026 report: 10.7% of downloads buy in apps without a free version against 2.1% with one; trials of
+17 to 32 days turn into a payment for 42.5%, 5 to 9 days for 37.4%. That report only holds apps that already earn.
+For a new app without reviews he chose the middle way ("Ja bouw de middenweg"):
+
+- **Free is one app instead of three** (`FREE_LIMITS.scrollApps`): its pause, App limit and the Scroll limit at 15
+  minutes, plus one scheduled block (any apps) and Focus up to 30 minutes. People pick the app themselves
+  (Settings → Your apps, `freeApp`); until then it is the one they used most. The other chosen apps rest and come
+  back by themselves with Premium. Today says once which app is free, because silence would look like a broken app.
+- **The free trial is the first month of the yearly plan** (yearly and student), 30 days in Play Console
+  (`docs/PREMIUM-SETUP.md`). The app shows whatever length Google Play really offers.
+- **The 7-day challenge is only the first week now**, apart from the trial. The reminder two days before the first
+  payment follows the store and not the challenge (`src/lib/trial.ts`), so starting a new challenge can never lose
+  it. It never comes at night, and it names the price that was really bought (students saw the full price).
+- Whoever had Premium before is not promised a free month again on Today.
+- In German and French a resting app was called "paused", the opposite of what it is: now "Ruht" and "Au repos".
+
+Later, at about 1,000 downloads and a 4.5 score, new customers can get the version without a free tier as a test;
+whoever has the free version keeps it.
+
 ## 2026-12-22 — "Paused" only means the pause
 
 "Op pauze" stood for two opposite things: an app that rests, and ScreenLimit being broken. When Android has

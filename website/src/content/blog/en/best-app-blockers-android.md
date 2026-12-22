@@ -96,7 +96,7 @@ One honest note first: one of the apps below is ours. It is in the table like th
 | AppBlock | Block | Free plan with limits | Monthly, yearly or lifetime | Detailed schedules and a strict mode |
 | Opal | Block and limit | 3 rules, free forever | Pro, monthly, yearly or lifetime | People who also use Opal on iPhone or Mac |
 | Freedom | Block | Free plan | $8.99/month, or $3.33/month billed yearly | Blocking the same things on phone and laptop |
-| ScreenLimit (ours) | Pause, limit and block | Pauses before 3 apps, 1 scheduled block | €6.99/month or €39.99/year | A pause first, real blocks when you mean it |
+| ScreenLimit (ours) | Pause, limit and block | A pause before 1 app, 1 scheduled block | €6.99/month or €39.99/year | A pause first, real blocks when you mean it |
 
 Where an app's site gives no price, the price depends on your country and shows in Google Play before you pay.
 

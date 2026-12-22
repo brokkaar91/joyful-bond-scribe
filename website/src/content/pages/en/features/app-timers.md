@@ -10,7 +10,7 @@ faq:
   - q: "What happens when my time is up?"
     a: "That app gets a longer pause the next time you open it. It never locks: you can still choose to open it. Want a real lock? Use Strict mode's rule 'An hour over my limit'."
   - q: "Are App limits free?"
-    a: "Yes. App limits are part of the free version."
+    a: "Yes, for one app of your choice. With Premium, every app gets its own limit."
   - q: "How is my screen time measured?"
     a: "By Android itself, never estimated. ScreenLimit compares it with your usual time before you started."
 related:
@@ -49,4 +49,4 @@ Your App limits add up to a number: the time a week you win back compared with y
 
 ## Free or Premium
 
-App limits are free. They work best together with a pause before the same apps, which is free for 3 apps and part of Premium for more.
+One app is free, with its App limit and its pause: the two work best together. With Premium, every app gets both.

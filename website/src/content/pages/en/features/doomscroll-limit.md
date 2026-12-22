@@ -8,7 +8,7 @@ kind: feature
 updated: 2026-12-12
 faq:
   - q: "When does the Scroll limit come?"
-    a: "By default after 15 minutes of scrolling without a break, free for everyone. With Premium you set your own limit, also a shorter one for late in the evening."
+    a: "By default after 15 minutes of scrolling without a break, free for one app. With Premium you set your own limit, also a shorter one for late in the evening."
   - q: "Does watching videos count?"
     a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
   - q: "Does ScreenLimit read what I scroll past?"
@@ -53,4 +53,4 @@ To notice a long scroll, ScreenLimit counts how far you scroll in the apps you c
 
 ## Free or Premium
 
-The Scroll limit is part of Premium, with your own limit, the scroll meter and dimming. It is on during the free 7-day challenge. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.
+The Scroll limit is free for one app, after 15 minutes of scrolling. With Premium it works in every app you choose, at your own time, and the screen can dim. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.

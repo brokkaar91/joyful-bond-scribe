@@ -14,7 +14,7 @@ faq:
   - q: "Sluit ScreenLimit me buiten mijn apps?"
     a: "Alleen als je daar zelf om vraagt. De pauze en de Scroll limit laten je altijd verder. Alleen Strict mode, die je zelf aanzet, houdt apps dicht."
   - q: "Heb ik Premium nodig?"
-    a: "De pauze vóór 3 apps is gratis. De Scroll limit hoort bij Premium en staat aan tijdens de gratis 7-dagen challenge, zodat je hem kunt proberen."
+    a: "Niet om te beginnen. Eén app is gratis zo lang je wilt, met pauze en de Scroll limit na 15 minuten. Premium doet hetzelfde voor elke app en laat je je eigen tijd kiezen. De eerste maand van het jaarabonnement is gratis."
 related:
   - /blog/how-to-stop-doomscrolling
   - /features/doomscroll-limit

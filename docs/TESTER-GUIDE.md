@@ -43,12 +43,12 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
 | 3 | Kijk bij **Today** naar je cijfers | Kloppen ze met wat je zelf denkt? Zijn ze duidelijk? |
 | 4 | Maak bij **Blocks** een eigen blok (bijvoorbeeld 23:00 tot 07:00) | Is het duidelijk hoe? Werkt het draaien aan de tijden? |
 | 5 | Zorg dat het blok actief is en open dan een geblokkeerde app | Gebeurt er wat je verwacht? Kom je er ook weer uit? |
-| 6 | Zet een timer op één app (**Settings → App timers**, bijvoorbeeld 30 minuten per dag) | Krijg je een seintje als de tijd op is? |
+| 6 | Zet een limiet op één app (**Settings → App limit**, bijvoorbeeld 30 minuten per dag) | Krijg je een seintje als de tijd bijna op is, en een langere pauze als hij op is? |
 | 7 | Bekijk **Insights** en je weekverhaal | Klopt het? Zou je het delen? |
-| 8 | Zet een app uit of voeg er een toe (**Settings → Apps**) | Was dat makkelijk? |
+| 8 | Zet een app uit of voeg er een toe (**Settings → Your apps**). In de gratis versie is dat één app: kies een andere | Was dat makkelijk? Begreep je welke app gratis is? |
 | 9 | Zet **Settings → Language** op Nederlands en weer terug | Staan er zinnen in het Engels of fout vertaald? |
 | 10 | Draai je telefoon in donkere stand of na 23:00 | Is de pauze dan prettig voor je ogen? |
-| 11 | Start de **7-day challenge** (de gratis proefweek van Premium, je betaalt niets) | Snap je wat je krijgt? Hoeveel kost het volgens jou? |
+| 11 | Bekijk Premium (het diamantje op **Today**) | Snap je wat je gratis krijgt en wat Premium toevoegt? Hoeveel kost het volgens jou, en vanaf wanneer? |
 | 12 | Probeer de app uit te zetten of te verwijderen en weer te installeren | Wat gebeurt er met je gegevens? |
 | 13 | Kijk naar je batterij en of de telefoon trager is | Merk je iets? |
 | 14 | Beantwoord de 5 vragen hieronder | |
@@ -148,5 +148,5 @@ Loop zelf dit lijstje door op een echte telefoon, voordat testers hem krijgen (1
 4. De tijdwielen kunnen draaien en slaan op.
 5. Today en Insights tonen cijfers (met gebruiksgegevens aan) en geen cijfers zonder.
 6. Taal wisselen naar Nederlands en terug.
-7. Premium-scherm opent; de 7-day challenge start (met een testaccount).
+7. Premium-scherm opent met "1 month free"; de gratis maand en de 7-day challenge starten (met een testaccount).
 8. App volledig sluiten en na een minuut weer openen: de pauze werkt nog steeds.

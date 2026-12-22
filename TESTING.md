@@ -59,9 +59,18 @@ maak dan een screenshot en stuur hem naar Claude.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 6.1 | Open het betaalscherm | Jaarlijks, Maandelijks en Voor altijd, met de prijzen van Google |
+| 6.1 | Open het betaalscherm | Jaarlijks met "1 MAAND GRATIS", Maandelijks en Voor altijd, met de prijzen van Google. Staat er nog "7 DAGEN GRATIS", dan staat de nieuwe aanbieding in Play Console nog niet aan |
 | 6.2 | Doe de studentencheck met een school-mailadres | Er komt een code, en daarna zie je de studentenprijs |
 | 6.3 | Koop maandelijks en open het betaalscherm weer | "Je hebt Premium", met de knop om naar jaarlijks te gaan |
+
+## 7. Gratis versie (één app)
+
+| # | Wat je doet | Wat je moet zien |
+|---|---|---|
+| 7.1 | Kies bij het begin drie apps en tik op het betaalscherm op "Doorgaan met de gratis versie" | Op Vandaag staat welke app je gratis app is, en dat de andere rusten |
+| 7.2 | Open je gratis app, en daarna een andere gekozen app | Alleen de gratis app krijgt een pauze |
+| 7.3 | Instellingen → Je apps → tik op een app met "Rust" | De vraag of je die app liever pauzeert, of allemaal met Premium. Kies "Liever …" en die app krijgt voortaan de pauze |
+| 7.4 | Tik op Vandaag op "Prima zo" | Het kaartje verdwijnt en komt niet terug |
 
 ## Meld dit altijd meteen
 

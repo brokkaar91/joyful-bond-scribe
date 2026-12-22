@@ -14,7 +14,7 @@ faq:
   - q: "Will ScreenLimit lock me out of my apps?"
     a: "Not unless you ask it to. The pause and the Scroll limit always let you continue. Only Strict mode, which you switch on yourself, keeps apps closed."
   - q: "Do I need Premium?"
-    a: "The pause before 3 apps is free. The Scroll limit is part of Premium, and it is switched on during the free 7-day challenge so you can try it."
+    a: "Not to start. One app is free for as long as you like, with its pause and the Scroll limit after 15 minutes. Premium does the same for every app and lets you choose your own time. The first month of the yearly plan is free."
 related:
   - /blog/how-to-stop-doomscrolling
   - /features/doomscroll-limit

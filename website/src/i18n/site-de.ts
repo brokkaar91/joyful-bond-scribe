@@ -147,7 +147,7 @@ export const de: SiteText = {
   challenge: {
     eyebrow: '7-Tage-Challenge',
     title: 'Sieben Tage. Jeden Tag etwas Neues.',
-    lead: 'Premium startet mit 7 Tagen gratis, und die Challenge startet gleich mit. Alles ist vom ersten Tag an an; jeden Tag stellen wir einen Teil nach vorne, mit drei kurzen Schritten, wie er funktioniert. An Tag 7 siehst du, was du zurückgewonnen hast.',
+    lead: 'Der erste Monat im Jahresabo ist gratis und beginnt mit einer 7-Tage-Challenge. Alles ist vom ersten Tag an an; jeden Tag stellen wir einen Teil nach vorne, mit drei kurzen Schritten, wie er funktioniert. An Tag 7 siehst du, was du zurückgewonnen hast.',
     day: 'Tag {n}',
     days: [
       ['Strict mode', 'Sperren, die halten'],
@@ -202,9 +202,9 @@ export const de: SiteText = {
     title: 'Gratis starten. Premium, wenn du mehr willst.',
     free: 'Gratis',
     freeSub: 'Für immer. Keine Karte nötig.',
-    freeItems: ['Pausen vor 3 Apps', 'Scroll limit mit 15 Minuten', 'Ein App limit pro App', '1 Sperre nach Zeitplan', 'Focus bis 30 Minuten'],
+    freeItems: ['Eine Pause vor einer App, du wählst, welche', 'Scroll limit mit 15 Minuten', 'Ein eigenes App limit', '1 Sperre nach Zeitplan', 'Focus bis 30 Minuten'],
     premium: 'Premium',
-    trial: '7 Tage gratis',
+    trial: 'Erster Monat gratis',
     perYear: 'pro Jahr · {perMonth} pro Monat',
     other: 'Oder {monthly} pro Monat · Studierende {student} pro Jahr',
     premiumItems: [
@@ -249,7 +249,7 @@ export const de: SiteText = {
       ],
       [
         'Was ist gratis und was kostet Premium?',
-        'Pausen, App limits, 3 Apps und 1 Sperre sind für immer gratis. Premium kostet {yearly} pro Jahr mit 7 Tagen gratis, oder {monthly} pro Monat.',
+        'Eine App ist für immer gratis, mit Pause, App limit, Scroll limit und 1 Sperre. Premium gilt für alle deine Apps: {yearly} pro Jahr mit dem ersten Monat gratis, oder {monthly} pro Monat.',
       ],
       ['Gibt es eine iPhone-Version?', 'Android kommt zuerst. Wähl iPhone auf der Warteliste, dann sagen wir dir Bescheid, wenn es so weit ist.'],
       [

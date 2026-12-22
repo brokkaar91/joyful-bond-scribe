@@ -1225,7 +1225,7 @@
  "Switch on the apps that pull you in. ScreenLimit measures from today.": "Active les apps qui t’aspirent. ScreenLimit mesure à partir d’aujourd’hui.",
  "Your last day. The biggest ones are switched on; switch any of them.": "Ta dernière journée. Les plus grosses sont activées ; change ce que tu veux.",
  "Your last {n} days. The biggest ones are switched on; switch any of them.": "Tes {n} derniers jours. Les plus grosses sont activées ; change ce que tu veux.",
- "{n} on": "{n} activées",
+ "{n} on": "Avec pause : {n}",
  "Hide the apps you hardly use": "Masquer les apps que tu utilises à peine",
  "Show {n} apps you hardly use": "Afficher {n} apps que tu utilises à peine",
  "Chat, e-mail and calls are never switched on for you.": "Les messageries, l’e-mail et les appels ne sont jamais activés pour toi.",

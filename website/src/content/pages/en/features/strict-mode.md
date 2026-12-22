@@ -12,7 +12,7 @@ faq:
   - q: "What if I really need an app during a strict block?"
     a: "Tap 'Still need it? Wait 15 minutes'. After the wait the app opens for 10 minutes. For a real emergency, such as a ticket or a code, 'Emergency open' works right away, three times a week."
   - q: "Is Strict mode free?"
-    a: "Strict mode is part of Premium. It is on during the free 7-day challenge."
+    a: "Strict mode is part of Premium. The first month of the yearly plan is free, so you can try it."
 related:
   - /features/focus-mode
   - /features/app-timers
@@ -53,4 +53,4 @@ In your pause settings you can also choose "Strict". That only makes the [pause]
 
 ## Free or Premium
 
-Strict mode is part of Premium, and switched on during the free 7-day challenge so you can try it.
+Strict mode is part of Premium. The first month of the yearly plan is free, so you can try it first.

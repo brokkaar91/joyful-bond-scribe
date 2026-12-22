@@ -211,7 +211,7 @@ const en = {
   challenge: {
     eyebrow: '7-day challenge',
     title: 'Seven days. Something new every day.',
-    lead: 'Premium starts with 7 days free, and the challenge starts with it. Everything is on from day one; each day puts one part forward, with three short steps on how it works. On day 7 you see what you won back.',
+    lead: 'The first month of the yearly plan is free, and it starts with a 7-day challenge. Everything is on from day one; each day puts one part forward, with three short steps on how it works. On day 7 you see what you won back.',
     day: 'Day {n}',
     days: [
       ['Strict mode', 'Blocks that hold'],
@@ -267,14 +267,14 @@ const en = {
     free: 'Free',
     freeSub: 'For good. No card needed.',
     freeItems: [
-      'Pauses before 3 apps',
+      'A pause before one app, you pick which',
       'Scroll limit at 15 minutes',
-      'An App limit per app',
+      'Its own App limit',
       '1 scheduled block',
       'Focus up to 30 minutes',
     ],
     premium: 'Premium',
-    trial: '7 days free',
+    trial: 'First month free',
     perYear: 'a year · {perMonth} a month',
     other: 'Or {monthly} a month · Students {student} a year',
     premiumItems: [
@@ -320,7 +320,7 @@ const en = {
       ],
       [
         'What’s free, and what does Premium cost?',
-        'Pauses, App limits, 3 apps and 1 block are free for good. Premium is {yearly} a year with 7 days free, or {monthly} a month.',
+        'One app is free for good, with its pause, its App limit, the Scroll limit and 1 block. Premium does it for all your apps: {yearly} a year with the first month free, or {monthly} a month.',
       ],
       [
         'Is there an iPhone version?',
@@ -544,7 +544,7 @@ const nl: SiteText = {
   challenge: {
     eyebrow: '7-dagenchallenge',
     title: 'Zeven dagen. Elke dag iets nieuws.',
-    lead: 'Premium begint met 7 dagen gratis, en de challenge start meteen. Alles staat vanaf dag één aan; elke dag zet één functie in de schijnwerpers, met drie korte stappen hoe hij werkt. Op dag 7 zie je wat je terugkreeg.',
+    lead: 'De eerste maand van het jaarabonnement is gratis, en begint met een challenge van 7 dagen. Alles staat vanaf dag één aan; elke dag zet één functie in de schijnwerpers, met drie korte stappen hoe hij werkt. Op dag 7 zie je wat je terugkreeg.',
     day: 'Dag {n}',
     days: [
       ['Strict mode', 'Houdt stand'],
@@ -600,14 +600,14 @@ const nl: SiteText = {
     free: 'Gratis',
     freeSub: 'Voor altijd. Geen betaalkaart nodig.',
     freeItems: [
-      'Pauze vóór 3 apps',
+      'Een pauze vóór één app, jij kiest welke',
       'Scroll limit op 15 minuten',
-      'Een App limit per app',
-      "1 schema",
+      'Een eigen App limit',
+      '1 blok op vaste tijden',
       'Focus tot 30 minuten',
     ],
     premium: 'Premium',
-    trial: '7 dagen gratis',
+    trial: 'Eerste maand gratis',
     perYear: 'per jaar · {perMonth} per maand',
     other: 'Of {monthly} per maand · Studenten {student} per jaar',
     premiumItems: [
@@ -653,7 +653,7 @@ const nl: SiteText = {
       ],
       [
         'Wat is gratis, en wat kost Premium?',
-        'Pauzes, App limits, 3 apps en 1 schema zijn voor altijd gratis. Premium kost {yearly} per jaar, met de eerste 7 dagen gratis, of {monthly} per maand.',
+        'Eén app is voor altijd gratis, met pauze, App limit, Scroll limit en 1 blok op vaste tijden. Premium is voor al je apps: {yearly} per jaar met de eerste maand gratis, of {monthly} per maand.',
       ],
       [
         'Komt er een iPhone-versie?',

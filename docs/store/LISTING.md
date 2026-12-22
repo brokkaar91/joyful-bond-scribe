@@ -46,8 +46,8 @@ PRIVATE BY DESIGN
 • No ads, no trackers, no analytics.
 
 FREE AND PREMIUM
-Free for as long as you like: pauses before 3 apps, the Scroll limit at 15 minutes, your Daily limit, 1 scheduled block, Focus up to 30 minutes, and closing gambling and adult sites.
-Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, Site block, your full weekly report and all your time back since day one. Try the yearly plan free for 7 days, or pay monthly. Students pay less.
+Free for as long as you like: one app of your choice, with a pause before it opens, the Scroll limit at 15 minutes and its own limit. Plus 1 scheduled block, Focus up to 30 minutes, and closing gambling and adult sites.
+Premium does it for every app and adds unlimited blocks, Strict mode, your own Scroll limit with dimming, Site block, your full weekly report and all your time back since day one. The first month of the yearly plan is free, or pay monthly. Students pay less.
 
 HOW SCREENLIMIT USES ACCESSIBILITY
 ScreenLimit uses Android’s Accessibility Service to notice which app you open, so a pause can appear at that moment. For the Scroll limit it also counts how far you scroll in the apps you chose: distance only, never what is on screen. If you switch on Site block, it also reads the address in your browser. It never reads your messages or what you type, never taps or types for you, and sends nothing anywhere. You are asked for permission first, and you can switch it off at any time.
@@ -92,8 +92,8 @@ PRIVACY ZIT IN HET ONTWERP
 • Geen advertenties, geen trackers, geen analytics.
 
 GRATIS EN PREMIUM
-Gratis, zolang je wilt: pauzes vóór 3 apps, de Scroll limit op 15 minuten, je Daily limit, 1 vast blok, Focus tot 30 minuten en gok- en 18+-sites afsluiten.
-Premium voegt toe: elke app, onbeperkt blokken, Strict mode, je eigen Scroll limit met dimmen, Site block, je volledige weekrapport en al je teruggewonnen tijd sinds dag één. Probeer het jaarabonnement 7 dagen gratis, of betaal per maand. Studenten betalen minder.
+Gratis, zolang je wilt: één app die jij kiest, met een pauze voordat hij opengaat, de Scroll limit op 15 minuten en een eigen limiet. Plus 1 vast blok, Focus tot 30 minuten en gok- en 18+-sites afsluiten.
+Premium doet dat voor elke app en voegt toe: onbeperkt blokken, Strict mode, je eigen Scroll limit met dimmen, Site block, je volledige weekrapport en al je teruggewonnen tijd sinds dag één. De eerste maand van het jaarabonnement is gratis, of betaal per maand. Studenten betalen minder.
 
 ZO GEBRUIKT SCREENLIMIT TOEGANKELIJKHEID
 ScreenLimit gebruikt de toegankelijkheidsservice van Android om te zien welke app je opent, zodat er op dat moment een pauze kan verschijnen. Voor de Scroll limit telt hij ook hoe ver je scrolt in de apps die je koos: alleen de afstand, nooit wat er op het scherm staat. Zet je Site block aan, dan kijkt hij ook welk adres er in je browser staat. Hij leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en stuurt niets ergens naartoe. Je geeft eerst zelf toestemming, en je kunt het altijd uitzetten.
@@ -140,8 +140,8 @@ DATENSCHUTZ VON ANFANG AN
 • Keine Werbung, keine Tracker, keine Analyse-Tools.
 
 GRATIS UND PREMIUM
-Gratis, so lange du willst: Pausen vor 3 Apps, das Scroll limit mit 15 Minuten, dein Daily limit, 1 feste Sperre, Focus bis 30 Minuten und das Sperren von Glücksspiel- und Erwachsenen-Websites.
-Premium bringt jede App, unbegrenzte Sperren, den Strict mode, dein eigenes Scroll limit mit Dimmen, Site block, deinen kompletten Wochenbericht und all deine zurückgewonnene Zeit seit dem ersten Tag. Teste das Jahresabo 7 Tage gratis oder zahl monatlich. Studierende zahlen weniger.
+Gratis, so lange du willst: eine App deiner Wahl, mit einer Pause, bevor sie sich öffnet, dem Scroll limit nach 15 Minuten und einem eigenen Limit. Dazu 1 feste Sperre, Focus bis 30 Minuten und das Sperren von Glücksspiel- und Erwachsenen-Websites.
+Premium macht das für jede App und bringt unbegrenzte Sperren, den Strict mode, dein eigenes Scroll limit mit Dimmen, Site block, deinen kompletten Wochenbericht und all deine zurückgewonnene Zeit seit dem ersten Tag. Der erste Monat im Jahresabo ist gratis, oder zahl monatlich. Studierende zahlen weniger.
 
 SO NUTZT SCREENLIMIT DIE BEDIENUNGSHILFEN
 ScreenLimit nutzt den Bedienungshilfen-Dienst von Android, um zu merken, welche App du öffnest, damit genau dann eine Pause erscheinen kann. Für das Scroll limit zählt es außerdem, wie weit du in den gewählten Apps scrollst: nur die Strecke, nie was auf dem Bildschirm ist. Schaltest du den Site block ein, liest es auch die Adresse in deinem Browser. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich und schickt nichts irgendwohin. Du wirst vorher um Erlaubnis gefragt und kannst es jederzeit ausschalten.
@@ -188,8 +188,8 @@ LA CONFIDENTIALITÉ DÈS LA CONCEPTION
 • Pas de pub, pas de traceurs, pas d’outils d’analyse.
 
 GRATUIT ET PREMIUM
-Gratuit aussi longtemps que tu veux : des pauses avant 3 apps, la Scroll limit à 15 minutes, ta Daily limit, 1 blocage programmé, Focus jusqu’à 30 minutes et le blocage des jeux d’argent et des sites pour adultes.
-Premium ajoute toutes les apps, des blocages illimités, le Strict mode, ta propre Scroll limit avec assombrissement, le Site block, ton bilan de la semaine complet et tout ton temps regagné depuis le premier jour. Essaie la formule annuelle gratuitement pendant 7 jours, ou paie au mois. Les étudiant·es paient moins.
+Gratuit aussi longtemps que tu veux : une app de ton choix, avec une pause avant qu’elle s’ouvre, la Scroll limit à 15 minutes et sa propre limite. Plus 1 blocage programmé, Focus jusqu’à 30 minutes et le blocage des jeux d’argent et des sites pour adultes.
+Premium le fait pour toutes les apps et ajoute des blocages illimités, le Strict mode, ta propre Scroll limit avec assombrissement, le Site block, ton bilan de la semaine complet et tout ton temps regagné depuis le premier jour. Le premier mois de la formule annuelle est gratuit, ou paie au mois. Les étudiant·es paient moins.
 
 COMMENT SCREENLIMIT UTILISE L’ACCESSIBILITÉ
 ScreenLimit utilise le service d’accessibilité d’Android pour remarquer quelle app tu ouvres, afin qu’une pause puisse apparaître à ce moment-là. Pour la Scroll limit, il compte aussi la distance que tu scrolles dans les apps choisies : la distance seulement, jamais ce qui est à l’écran. Si tu actives le Site block, il lit aussi l’adresse dans ton navigateur. Il ne lit jamais tes messages ni ce que tu tapes, ne tape ni ne touche jamais rien à ta place, et n’envoie rien nulle part. On te demande d’abord ton autorisation, et tu peux le couper à tout moment.

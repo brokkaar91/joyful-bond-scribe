@@ -997,6 +997,8 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
   }
 
   .compare__table {
+    /* Holds the hidden texts for screen readers inside the scroll area; without it they widened the whole page. */
+    position: relative;
     width: 100%;
     max-width: 960px;
     overflow-x: auto;

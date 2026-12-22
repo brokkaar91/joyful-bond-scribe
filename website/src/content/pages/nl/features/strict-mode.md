@@ -12,7 +12,7 @@ faq:
   - q: "Wat als ik een app echt nodig heb tijdens een strikt blok?"
     a: "Tik op 'Toch nodig? Wacht 15 minuten'. Na het wachten gaat de app 10 minuten open. Voor een echte noodsituatie, zoals een ticket of een code, werkt 'Noodopening' meteen, drie keer per week."
   - q: "Is Strict mode gratis?"
-    a: "Strict mode hoort bij Premium. Hij staat aan tijdens de gratis 7-dagenchallenge."
+    a: "Strict mode hoort bij Premium. De eerste maand van het jaarabonnement is gratis, dus je kunt hem proberen."
 related:
   - /features/focus-mode
   - /features/app-timers
@@ -53,4 +53,4 @@ Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/feature
 
 ## Gratis of Premium
 
-Strict mode hoort bij Premium, en staat aan tijdens de gratis 7-dagenchallenge zodat je hem kunt proberen.
+Strict mode hoort bij Premium. De eerste maand van het jaarabonnement is gratis, dus je kunt hem eerst proberen.

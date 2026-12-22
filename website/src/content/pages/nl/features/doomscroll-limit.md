@@ -8,7 +8,7 @@ kind: feature
 updated: 2026-12-12
 faq:
   - q: "Wanneer komt de Scroll limit?"
-    a: "Standaard na 15 minuten scrollen zonder pauze, gratis voor iedereen. Met Premium kies je je eigen limiet, ook een kortere voor laat op de avond."
+    a: "Standaard na 15 minuten scrollen zonder pauze, gratis voor één app. Met Premium kies je je eigen limiet, ook een kortere voor laat op de avond."
   - q: "Telt video's kijken mee?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Leest ScreenLimit wat ik voorbij zie komen?"
@@ -53,4 +53,4 @@ Om een lange scroll op te merken telt ScreenLimit hoe ver je scrolt in de apps d
 
 ## Gratis of Premium
 
-De Scroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Hij staat aan tijdens de gratis 7-dagenchallenge. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.
+De Scroll limit is gratis voor één app, na 15 minuten scrollen. Met Premium werkt hij in elke app die je kiest, op je eigen tijd, en kan het scherm dimmen. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.

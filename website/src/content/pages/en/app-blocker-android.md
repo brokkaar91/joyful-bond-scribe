@@ -8,7 +8,7 @@ kind: landing
 updated: 2026-12-12
 faq:
   - q: "Is ScreenLimit free?"
-    a: "Yes. The free version includes pauses before 3 apps, the Scroll limit, App limits, 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, and website blocking."
+    a: "Yes. The free version covers one app with its pause, Scroll limit and App limit, plus 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, and website blocking."
   - q: "Does ScreenLimit need an account?"
     a: "No. You can use it without an account, and your usage stays on your phone. An account is optional."
   - q: "Can I still use an app when I really need it?"
@@ -36,12 +36,12 @@ An app blocker should make the impulse visible, not make you feel guilty. That i
 
 | Feature | What it does | Free or Premium |
 | --- | --- | --- |
-| [Pause before apps](/features/pause-before-apps) | A breathing pause, then you choose | Free for 3 apps, Premium for every app |
-| [App limit](/features/app-timers) | Minutes per app per day; a longer pause when time is up | Free |
+| [Pause before apps](/features/pause-before-apps) | A breathing pause, then you choose | Free for 1 app, Premium for every app |
+| [App limit](/features/app-timers) | Minutes per app per day; a longer pause when time is up | Free for 1 app, Premium for every app |
 | [Focus](/features/focus-mode) | Close apps right now | Free up to 30 minutes, Premium up to 4 hours |
 | Scheduled blocks | Close apps at set times | Free: 1 block, Premium: unlimited |
 | [Strict mode](/features/strict-mode) | A block you can't stop halfway | Premium |
-| [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Premium |
+| [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Free for 1 app after 15 minutes, Premium for every app and your own time |
 | [Site block](/features/block-websites) | Block sites in your browser | Premium; gambling and adult sites free |
 
 ## How it compares to Android's own tools
@@ -54,4 +54,4 @@ ScreenLimit has no account requirement, no ads, no trackers and no analytics. Wh
 
 ## Price
 
-The free version is useful on its own, for as long as you like. Premium costs €6.99 a month or €39.99 a year, with 7 days free on the yearly plan, and students pay €19.99 a year. ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready, or start the free [7-day reset plan](/plan) today, no app needed.
+The free version is useful on its own, for as long as you like. Premium costs €6.99 a month or €39.99 a year, with the first month free on the yearly plan, and students pay €19.99 a year. ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready, or start the free [7-day reset plan](/plan) today, no app needed.
