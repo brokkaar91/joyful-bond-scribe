@@ -182,7 +182,7 @@ do {
 
 // A block: until its end, with ten minutes for who opens it anyway.
 do {
-  let block = PlannedBlock(id: "s1", label: "Bedtime", strict: false, apps: ["a", "game"], when: window(every, 23 * 60, 7 * 60))
+  let block = PlannedBlock(id: "s1", strict: false, apps: ["a", "game"], when: window(every, 23 * 60, 7 * 60))
   var plan = Plan(apps: [app("a"), app("game", pause: nil, scroll: false)], blocks: [block])
   var e = engine(plan)
   equal(e.cover(for: "game", at: at(22, 59)), nil, "before the block")
@@ -204,7 +204,7 @@ do {
 
 // Days: a window through midnight belongs to the day it starts on (2 = Tuesday).
 do {
-  let e = engine(Plan(blocks: [PlannedBlock(id: "s", label: "", strict: false, apps: ["a"], when: window([2], 23 * 60, 7 * 60))]))
+  let e = engine(Plan(blocks: [PlannedBlock(id: "s", strict: false, apps: ["a"], when: window([2], 23 * 60, 7 * 60))]))
   check(e.cover(for: "a", at: at(23, 30)) != nil, "Tuesday evening")
   check(e.cover(for: "a", at: at(3, day: 23)) != nil, "the night after it")
   check(e.cover(for: "a", at: at(23, 30, day: 23)) == nil, "not on Wednesday")
@@ -213,8 +213,8 @@ do {
 
 // Strict: no way out on the shield; only a wait or an emergency in ScreenLimit opens it.
 do {
-  let strict = PlannedBlock(id: "f", label: "Focus", strict: true, apps: ["a"], when: When(kind: .between, from: at(9), until: at(10)))
-  let loose = PlannedBlock(id: "s", label: "Work", strict: false, apps: ["a"], when: window(every, 8 * 60, 17 * 60))
+  let strict = PlannedBlock(id: "f", strict: true, apps: ["a"], when: When(kind: .between, from: at(9), until: at(10)))
+  let loose = PlannedBlock(id: "s", strict: false, apps: ["a"], when: window(every, 8 * 60, 17 * 60))
   var plan = Plan(apps: [app("a")], blocks: [loose, strict])
   var e = engine(plan)
   equal(e.cover(for: "a", at: at(9, 30)), .strict(strict, until: at(10)), "strict goes before the block")
@@ -233,18 +233,18 @@ do {
 
 // A strict rule made lighter today holds until midnight; one without an end has none.
 do {
-  let kept = PlannedBlock(id: "r", label: "", strict: true, rule: true, apps: ["a"], when: When(kind: .always), before: at(0, day: 23))
+  let kept = PlannedBlock(id: "r", strict: true, apps: ["a"], when: When(kind: .always), before: at(0, day: 23))
   let e = engine(Plan(blocks: [kept]))
   equal(e.cover(for: "a", at: at(20)), .strict(kept, until: at(0, day: 23)), "until midnight")
   equal(e.cover(for: "a", at: at(0, day: 23)), nil, "and then it is gone")
   equal(e.nextChange(after: at(20)), at(0, day: 23), "it wakes up for it")
-  let always = PlannedBlock(id: "r", label: "", strict: true, rule: true, apps: ["a"], when: When(kind: .always))
+  let always = PlannedBlock(id: "r", strict: true, apps: ["a"], when: When(kind: .always))
   equal(engine(Plan(blocks: [always])).cover(for: "a", at: at(20)), .strict(always, until: nil), "always has no end")
 }
 
 // Limits: once a day, the longer pause at once, a warning once, a strict rule an hour later.
 do {
-  let over = PlannedBlock(id: "r", label: "", strict: true, rule: true, apps: ["a"], when: When(kind: .limit, limit: "over"))
+  let over = PlannedBlock(id: "r", strict: true, apps: ["a"], when: When(kind: .limit, limit: "over"))
   let plan = Plan(
     apps: [app("a"), app("b")], blocks: [over],
     limits: [
@@ -280,6 +280,24 @@ do {
   check(early.reached("used:a", at: at(15)) == nil, "a limit before its warning is asked again")
 }
 
+// A notification keeps to the user's own rules: quiet hours, a few a day, half an hour apart.
+do {
+  func warn(_ id: String) -> PlannedLimit { PlannedLimit(id: id, kind: .warn, apps: ["a"], minutes: 5, title: id, body: "") }
+  var e = engine(Plan(
+    apps: [app("a")], limits: ["night", "one", "soon", "two", "three"].map(warn),
+    quiet: QuietRules(from: 23, to: 8, maxPerDay: 2, gapMin: 30)))
+  let night = e.reached("night", at: at(7, 59))
+  check(night != nil && night?.title == nil, "in quiet hours the limit counts, without a sound")
+  check(e.reached("night", at: at(9)) == nil, "and is not made up for later")
+  equal(e.reached("one", at: at(12))?.title, "one", "by day it goes out")
+  equal(e.reached("soon", at: at(12, 29))?.title, nil, "not a second one within half an hour")
+  equal(e.reached("two", at: at(12, 30))?.title, "two", "after half an hour it may")
+  equal(e.reached("three", at: at(15))?.title, nil, "two a day is enough")
+  equal(e.log.filter { $0.what == "warned" }.map(\.id), ["one", "two"], "ScreenLimit hears which went out")
+  e.tidy(at: at(12, day: 23))
+  equal(e.reached("three", at: at(12, day: 23))?.title, "three", "tomorrow there is room again")
+}
+
 // The way out on the shield, for when ScreenLimit does not come up.
 do {
   var e = engine(Plan(apps: [app("a")], scroll: scroll10))
@@ -296,8 +314,8 @@ do {
 
 // The buttons on the shield.
 do {
-  let strict = PlannedBlock(id: "f", label: "Focus", strict: true, apps: ["b"], when: When(kind: .always))
-  let block = PlannedBlock(id: "s", label: "Work", strict: false, apps: ["c"], when: When(kind: .always))
+  let strict = PlannedBlock(id: "f", strict: true, apps: ["b"], when: When(kind: .always))
+  let block = PlannedBlock(id: "s", strict: false, apps: ["c"], when: When(kind: .always))
   let plan = Plan(apps: [app("a"), app("b"), app("c")], blocks: [strict, block], scroll: scroll10)
   equal(engine(plan).covered(at: at(12)), ["b", "c", "a"], "strict first, then blocks, then pauses")
   var e = engine(plan)
@@ -330,7 +348,7 @@ do {
 
 // A shield for a token we do not know: never a dead end, never out of a strict block.
 do {
-  let strict = PlannedBlock(id: "f", label: "Focus", strict: true, apps: ["b"], when: When(kind: .always))
+  let strict = PlannedBlock(id: "f", strict: true, apps: ["b"], when: When(kind: .always))
   var e = engine(Plan(apps: [app("a"), app("b")], blocks: [strict]))
   equal(e.tapped(first: true, "ghost", at: at(12)), .openScreenLimit, "ScreenLimit first")
   equal(e.tapped(first: true, "ghost", at: at(12, 0, 9)), .stay, "then everything opens")
@@ -354,7 +372,7 @@ do {
 
 // The clock goes back an hour on 25 October 2026, and forward on 28 March: windows follow the clock.
 do {
-  let block = PlannedBlock(id: "s", label: "", strict: false, apps: ["a"], when: window(every, 60, 7 * 60))
+  let block = PlannedBlock(id: "s", strict: false, apps: ["a"], when: window(every, 60, 7 * 60))
   let e = engine(Plan(blocks: [block]))
   equal(e.cover(for: "a", at: at(1, 30, day: 25, month: 10)), .block(block, until: at(7, day: 25, month: 10)), "the long night")
   equal(e.nextChange(after: at(23, day: 24, month: 10)), at(1, day: 25, month: 10), "begins at one")
@@ -362,7 +380,7 @@ do {
 
 // What TypeScript writes can be read, with everything empty left out.
 do {
-  let json = #"{"apps":[{"id":"ios.1","pause":"scroll","scroll":true},{"id":"ios.2"}],"blocks":[{"id":"s","label":"Bedtime","apps":["ios.2"],"when":{"kind":"window","days":[1,2],"fromMin":1380,"toMin":420}}],"scroll":{"afterMin":10,"nightAfterMin":10,"nightFrom":23,"nightTo":6,"repeatMin":5}}"#
+  let json = #"{"apps":[{"id":"ios.1","pause":"scroll","scroll":true},{"id":"ios.2"}],"blocks":[{"id":"s","text":"Bedtime runs until {time}.","apps":["ios.2"],"when":{"kind":"window","days":[1,2],"fromMin":1380,"toMin":420}}],"scroll":{"afterMin":10,"nightAfterMin":10,"nightFrom":23,"nightTo":6,"repeatMin":5}}"#
   let plan = try JSONDecoder().decode(Plan.self, from: Data(json.utf8))
   equal(plan.apps.count, 2, "apps")
   equal(plan.apps[1].pause, nil, "no pause")
@@ -376,8 +394,8 @@ do {
 
 // What iOS is asked for.
 do {
-  let block = PlannedBlock(id: "s", label: "", strict: false, apps: ["b"], when: window(every, 23 * 60, 7 * 60))
-  let short = PlannedBlock(id: "t", label: "", strict: false, apps: ["b"], when: window([1], 600, 610))
+  let block = PlannedBlock(id: "s", strict: false, apps: ["b"], when: window(every, 23 * 60, 7 * 60))
+  let short = PlannedBlock(id: "t", strict: false, apps: ["b"], when: window([1], 600, 610))
   let limits = [
     PlannedLimit(id: "warn:a", kind: .warn, apps: ["a"], minutes: 24),
     PlannedLimit(id: "used:a", kind: .used, apps: ["a"], minutes: 30, after: "warn:a"),
@@ -415,7 +433,7 @@ do {
 do {
   var e = engine(Plan(
     apps: (0..<9).map { app("\($0)", pause: $0 < 8 ? .scroll : nil) },
-    blocks: (0..<15).map { PlannedBlock(id: "\($0)", label: "", strict: false, apps: ["8"], when: window(every, $0 * 30, $0 * 30 + 60)) },
+    blocks: (0..<15).map { PlannedBlock(id: "\($0)", strict: false, apps: ["8"], when: window(every, $0 * 30, $0 * 30 + 60)) },
     limits: [PlannedLimit(id: "used", kind: .used, apps: ["1"], minutes: 30)], scroll: scroll10))
   for i in 0..<8 { e.open("\(i)", at: at(12, 0, i)) }
   e.keepWatch(at: at(12, 1))
@@ -428,13 +446,16 @@ do {
     let c = calendar.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: ms / 1000))
     return String(format: "%02d:%02d", c.hour!, c.minute!)
   }
-  let strict = PlannedBlock(id: "f", label: "Focus", strict: true, apps: ["b"], when: When(kind: .between, from: at(11), until: at(13)))
-  let block = PlannedBlock(id: "s", label: "Bedtime", strict: false, apps: ["c"], when: window(every, 9 * 60, 15 * 60 + 30))
-  let forever = PlannedBlock(id: "r", label: "", strict: true, rule: true, apps: ["d"], when: When(kind: .always))
+  let strict = PlannedBlock(id: "f", strict: true, apps: ["b"], when: When(kind: .between, from: at(11), until: at(13)))
+  let block = PlannedBlock(
+    id: "s", strict: false, text: "Bedtime runs until {time}. Messages and calls still reach you.", apps: ["c"],
+    when: window(every, 9 * 60, 15 * 60 + 30))
+  let forever = PlannedBlock(id: "r", strict: true, apps: ["d"], when: When(kind: .always))
   var e = engine(Plan(apps: [app("a"), app("b"), app("c"), app("d"), app("e", pause: .ai)], blocks: [strict, block, forever], scroll: scroll10))
   func words(_ id: String, _ name: String? = "Instagram", _ now: Double = at(12)) -> ShieldText { e.shield(for: id, name: name, at: now, clock: clock) }
   equal(words("a").title, "A pause before Instagram", "the app by its name")
   equal(words("a", nil).title, "A pause before this app", "or without one")
+  equal([words("c", nil).title, words("c", "bol").title], ["This app is paused", "bol is paused"], "a sentence starts with a capital, a name keeps its own")
   equal([words("a").first, words("a").second], ["Take the pause", "Do something else"], "two choices, no minutes")
   equal(words("b").title, "Instagram is closed until 13:00.", "a strict block and its end")
   equal([words("b").first, words("b").second], ["Do something else", "Still need it?"], "strict: leaving comes first")
@@ -444,13 +465,13 @@ do {
   equal(words("ghost").first, "Take the pause", "an app we do not know gets the pause")
   e.open("a", at: at(12))
   _ = use(&e, "a", minutes: 10, from: at(12))
-  equal(words("a", "Instagram", at(12, 10)).title, "10 minutes without a break", "the Scroll limit")
+  equal(words("a", "Instagram", at(12, 10)).title, "10 minutes without a break in Instagram", "the Scroll limit")
   equal([words("a", nil, at(12, 10)).first, words("a", nil, at(12, 10)).second], ["Stop scrolling", "5 more minutes"], "does count in minutes")
 }
 
 // Opened during a block that ends while the app is in use: the visit goes on, no pause out of nowhere.
 do {
-  let sleep = PlannedBlock(id: "s", label: "Bedtime", strict: false, apps: ["a"], when: window(every, 23 * 60, 7 * 60))
+  let sleep = PlannedBlock(id: "s", strict: false, apps: ["a"], when: window(every, 23 * 60, 7 * 60))
   var e = engine(Plan(apps: [app("a", scroll: false)], blocks: [sleep]))
   let start = at(6, 55)
   e.plan.apps[0].openUntil = start + 10 * min1
@@ -465,7 +486,7 @@ do {
 
 // The same, but the block is still there after ten minutes: then it comes back.
 do {
-  let work = PlannedBlock(id: "w", label: "Deep work", strict: false, apps: ["a"], when: window(every, 9 * 60, 17 * 60))
+  let work = PlannedBlock(id: "w", strict: false, apps: ["a"], when: window(every, 9 * 60, 17 * 60))
   var e = engine(Plan(apps: [app("a", scroll: false)], blocks: [work]))
   e.plan.apps[0].openUntil = at(10, 10)
   e.open("a", at: at(10))

@@ -18,6 +18,8 @@ struct Plan: Codable, Equatable {
   var sites: [String] = []
   var adultSites = false
   var visit = VisitRules()
+  /// Nil: every notification may go out.
+  var quiet: QuietRules?
   var words = Words()
 }
 
@@ -36,10 +38,9 @@ struct PlannedApp: Codable, Equatable {
 
 struct PlannedBlock: Codable, Equatable {
   var id: String
-  var label: String
   var strict: Bool
-  /// A strict rule the user made ("After 23:00"), rather than a block with a name.
-  var rule = false
+  /// The line under the title: which block this is, with {time} for its end.
+  var text = ""
   var apps: [String]
   var when: When
   /// Only holds before this moment: a strict rule that was made lighter today.
@@ -79,6 +80,14 @@ struct PlannedLimit: Codable, Equatable {
   var after: String?
   var title: String?
   var body: String?
+
+  /// The same limit without its notification.
+  var silent: PlannedLimit {
+    var copy = self
+    copy.title = nil
+    copy.body = nil
+    return copy
+  }
 }
 
 struct ScrollPlan: Codable, Equatable {
@@ -100,6 +109,15 @@ struct VisitRules: Codable, Equatable {
   var blindMin = 15
 }
 
+/// The user's own rules for notifications (src/lib/nudges.ts).
+struct QuietRules: Codable, Equatable {
+  /// Hours; the same twice is no quiet hours.
+  var from: Int
+  var to: Int
+  var maxPerDay: Int
+  var gapMin: Int
+}
+
 struct Words: Codable, Equatable {
   var thisApp = "this app"
   var pauseTitle = "A pause before {app}"
@@ -111,16 +129,13 @@ struct Words: Codable, Equatable {
   var thinkButton = "Think first"
   var closeButton = "Do something else"
   var blockTitle = "{app} is paused"
-  var blockText = "{block} runs until {time}. Messages and calls still reach you."
-  var blockTextNoEnd = "{block} is on now. Messages and calls still reach you."
   var strictTitle = "{app} is closed until {time}."
   var strictTitleNoEnd = "{app} is closed for now."
-  var strictText = "You set this yourself. Calls and messages still work."
   var strictButton = "Still need it?"
-  var scrollTitle = "{minutes} minutes without a break"
-  var scrollText = "How about something else?"
+  var scrollTitle = "{minutes} minutes without a break in {app}"
+  var scrollText = "The longer you keep going, the longer this pause gets."
   var scrollStop = "Stop scrolling"
-  var scrollMore = "{minutes} more minutes"
+  var scrollMore = "5 more minutes"
 }
 
 // TypeScript leaves out what is empty, so every field with a default may be missing.
@@ -134,6 +149,7 @@ extension Plan {
     sites = try c.decodeIfPresent([String].self, forKey: .sites) ?? []
     adultSites = try c.decodeIfPresent(Bool.self, forKey: .adultSites) ?? false
     visit = try c.decodeIfPresent(VisitRules.self, forKey: .visit) ?? VisitRules()
+    quiet = try c.decodeIfPresent(QuietRules.self, forKey: .quiet)
     words = try c.decodeIfPresent(Words.self, forKey: .words) ?? Words()
   }
 }
@@ -153,9 +169,8 @@ extension PlannedBlock {
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     id = try c.decode(String.self, forKey: .id)
-    label = try c.decodeIfPresent(String.self, forKey: .label) ?? ""
     strict = try c.decodeIfPresent(Bool.self, forKey: .strict) ?? false
-    rule = try c.decodeIfPresent(Bool.self, forKey: .rule) ?? false
+    text = try c.decodeIfPresent(String.self, forKey: .text) ?? ""
     apps = try c.decodeIfPresent([String].self, forKey: .apps) ?? []
     when = try c.decode(When.self, forKey: .when)
     before = try c.decodeIfPresent(Double.self, forKey: .before)

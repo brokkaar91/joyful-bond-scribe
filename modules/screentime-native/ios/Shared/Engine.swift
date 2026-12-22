@@ -20,6 +20,8 @@ struct EngineState: Codable, Equatable {
   var lifted: [String: Double] = [:]
   /// Limit id → when it was reached; only today's count.
   var reached: [String: Double] = [:]
+  /// When a notification went out, today.
+  var warnedAt: [Double] = []
   /// The apps without a pause that the Scroll limit has to notice (see `Engine.noticed`).
   var watch: Watch?
   /// iOS called a limit too early: set those alarms again from then, and how often we did.
@@ -383,12 +385,26 @@ struct Engine {
       for app in limit.apps { state.visits[app] = nil }
       note(now, id, "limit", limit.minutes)
     }
+    guard limit.title != nil else { return limit }
+    guard !isQuiet(now) else { return limit.silent }
+    note(now, id, "warned", limit.minutes)
+    state.warnedAt.append(now)
     return limit
+  }
+
+  /// Quiet hours, or enough notifications for now: the user's own rules.
+  private func isQuiet(_ now: Double) -> Bool {
+    guard let rules = plan.quiet else { return false }
+    let hour = calendar.component(.hour, from: date(now))
+    let night = rules.from <= rules.to ? hour >= rules.from && hour < rules.to : hour >= rules.from || hour < rules.to
+    let today = state.warnedAt.filter { day($0) == day(now) }
+    return night || today.count >= rules.maxPerDay || (state.warnedAt.last.map { now - $0 < Double(rules.gapMin) * Engine.minute } ?? false)
   }
 
   /// Clears away what is over. Called at the start of every call from iOS.
   mutating func tidy(at now: Double) {
     state.reached = state.reached.filter { day($0.value) == day(now) }
+    state.warnedAt = state.warnedAt.filter { day($0) == day(now) }
     if let again = state.askAgainAt, now >= again {
       state.askAgainAt = nil
       state.askedAgain += 1
