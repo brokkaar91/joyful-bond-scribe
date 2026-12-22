@@ -26,7 +26,7 @@ export default function Page({
   /** Which of the three questions this is. */
   dot?: 0 | 1 | 2;
   title: string;
-  text?: string;
+  text?: string | undefined;
   button: string;
   disabled?: boolean;
   onNext: () => void;

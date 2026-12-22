@@ -6,7 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Icon, useOnShow } from '@/components';
 import { APP_NAME } from '@/config/trial';
 import { tr } from '@/i18n';
-import { switchSteps, type SwitchKind, type TapStep } from '@/lib/switchSteps';
+import { switchSteps, type TapStep } from '@/lib/switchSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { space, useTheme } from '@/theme';
 
@@ -29,13 +29,13 @@ const BIG_TITLE = 90;
 const SCROLL = 130;
 
 /**
- * What to do on Android's own pages, played in a small phone, over and over.
+ * How to switch the Accessibility Service on in Android's own pages, played in a small phone, over and over.
  * It looks like the settings of the phone it runs on, not like ScreenLimit
  * (Geoff, 2026-12-22): Samsung's or plain Android's, in dark or light, so
  * people recognize the page when it opens. With "Remove animations" on it is a
  * still list with numbers (CLAUDE.md rule 7).
  */
-export default function SwitchPicture({ kind }: { kind: SwitchKind }) {
+export default function SwitchPicture() {
   const { reducedMotion } = useTheme();
   const [phone, setPhone] = useState<{ maker: string; dark: boolean } | null>(null);
   useOnShow(
@@ -46,25 +46,24 @@ export default function SwitchPicture({ kind }: { kind: SwitchKind }) {
     }, []),
   );
   if (!phone) return <View style={{ height: HEIGHT + 40 }} />;
-  const steps = switchSteps(kind, phone.maker);
+  const steps = switchSteps(phone.maker);
   const skin = skinFor(phone.maker, phone.dark);
   return (
     <View accessible accessibilityLabel={tr('In Android’s settings, tap: {steps}', { steps: steps.map((s) => s.text).join(', ') })}>
-      {reducedMotion ? <Still steps={steps} skin={skin} /> : <Movie key={`${phone.maker}${phone.dark}`} kind={kind} steps={steps} skin={skin} />}
+      {reducedMotion ? <Still steps={steps} skin={skin} /> : <Movie key={`${phone.maker}${phone.dark}`} steps={steps} skin={skin} />}
     </View>
   );
 }
 
 /** Where the finger goes on the small screen. */
-function target(step: TapStep, kind: SwitchKind, steps: TapStep[]): { x: number; y: number } {
-  if (step.type === 'row') return { x: 150, y: BAR + BIG_TITLE - SCROLL + ROW * 5 + 20 + ROW / 2 };
+function target(step: TapStep): { x: number; y: number } {
+  if (step.type === 'row') return { x: 150, y: BAR + BIG_TITLE - SCROLL + ROW * 5 + 20 + ROW / 2 - 6 };
   if (step.type === 'app') return { x: 150, y: BAR + 34 };
   if (step.type === 'button') return { x: WIDTH / 2, y: HEIGHT - 78 };
-  // Usage access and "on top" have ScreenLimit's name above the switch, except in Samsung's list.
-  return { x: WIDTH - 44, y: kind === 'accessibility' || (kind === 'overlay' && steps.length === 1) ? BAR + 34 : BAR + 77 };
+  return { x: WIDTH - 44, y: BAR + 34 };
 }
 
-function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin: Skin }) {
+function Movie({ steps, skin }: { steps: TapStep[]; skin: Skin }) {
   const { c, t } = useTheme();
   /** steps.length is the last scene: done. */
   const [scene, setScene] = useState(0);
@@ -88,13 +87,12 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
         y.value = 230;
         setTapped(false);
         setScene(0);
-      }, steps.length === 1 ? END_MS / 2 : END_MS);
+      }, END_MS);
       return () => clearTimeout(again);
     }
-    // One tap is over in a blink: give it a moment first.
-    const wait = step.type === 'row' ? SCROLL_MS : steps.length === 1 ? 900 : 0;
+    const wait = step.type === 'row' ? SCROLL_MS : 0;
     if (step.type === 'row') scroll.value = withDelay(300, withTiming(1, { duration: 550, easing: Easing.inOut(Easing.quad) }));
-    const to = target(step, kind, steps);
+    const to = target(step);
     const move = { duration: 380, easing: Easing.inOut(Easing.quad) };
     x.value = withDelay(180 + wait, withTiming(to.x, move));
     y.value = withDelay(180 + wait, withTiming(to.y, move));
@@ -120,7 +118,7 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
   const finger = useAnimatedStyle(() => ({ transform: [{ translateX: x.value - 13 }, { translateY: y.value }, { scale: 1 - press.value * 0.18 }] }));
   const ring = useAnimatedStyle(() => ({ opacity: press.value * 0.45, transform: [{ translateX: x.value - 25 }, { translateY: y.value - 25 }, { scale: 0.5 + press.value * 0.5 }] }));
 
-  const pageTitle = kind === 'usage' ? tr('Usage data access') : kind === 'overlay' ? tr('Appear on top') : tr('Accessibility');
+  const pageTitle = tr('Accessibility');
   const caption = !step
     ? tr('Done!')
     : step.type === 'switch'
@@ -131,7 +129,6 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
   const hot = tapped ? { backgroundColor: skin.pressed } : null;
   const group = { backgroundColor: skin.group, borderRadius: skin.radius };
   const on = step?.type === 'button' || tapped;
-  const inList = kind === 'overlay' && steps.length === 1;
 
   const scenes = () => {
     if (!step) return null;
@@ -159,7 +156,7 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
         </>
       );
     }
-    if (step.type === 'app' || inList) {
+    if (step.type === 'app') {
       return (
         <>
           <View style={{ height: BAR + 8 }} />
@@ -168,48 +165,33 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
               <AppMark />
               <View style={{ flex: 1 }}>
                 <T skin={skin} numberOfLines={1}>{APP_NAME}</T>
-                {inList ? null : <T skin={skin} soft>{tr('Off')}</T>}
+                <T skin={skin} soft>{tr('Off')}</T>
               </View>
-              {inList ? <Toggle on={tapped} skin={skin} /> : null}
             </View>
             {[0.5, 0.36, 0.44].map((w) => (
               <View key={w} style={[styles.app, { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: skin.line }]}>
                 <View style={[styles.mark, { backgroundColor: skin.blank }]} />
                 <View style={[styles.blank, { width: `${w * 100}%`, backgroundColor: skin.blank }]} />
-                {inList ? <View style={{ flex: 1, alignItems: 'flex-end' }}><Toggle on={false} skin={skin} /></View> : null}
               </View>
             ))}
           </View>
-          <Bar skin={skin} title={kind === 'accessibility' && steps[0]!.type === 'row' ? steps[0]!.text : pageTitle} />
+          <Bar skin={skin} title={steps[0]!.type === 'row' ? steps[0]!.text : pageTitle} />
         </>
       );
     }
     return (
       <>
         <View style={{ height: BAR + 8 }} />
-        {kind === 'accessibility' ? (
-          <View style={[styles.main, { backgroundColor: on ? skin.mainOn : skin.mainOff }]}>
-            <T skin={skin} style={{ flex: 1, fontWeight: '700' }}>{on ? tr('On') : tr('Off')}</T>
-            <Toggle on={on} skin={skin} />
-          </View>
-        ) : (
-          <>
-            <View style={[styles.app, { height: 44, marginHorizontal: 10 }]}>
-              <AppMark />
-              <T skin={skin} style={{ flex: 1 }}>{APP_NAME}</T>
-            </View>
-            <View style={[styles.group, styles.app, group, { height: 50, marginTop: 0 }, hot]}>
-              <T skin={skin} numberOfLines={2} style={{ flex: 1 }}>{steps.find((s) => s.type === 'switch')?.text}</T>
-              <Toggle on={on} skin={skin} />
-            </View>
-          </>
-        )}
+        <View style={[styles.main, { backgroundColor: on ? skin.mainOn : skin.mainOff }]}>
+          <T skin={skin} style={{ flex: 1, fontWeight: '700' }}>{on ? tr('On') : tr('Off')}</T>
+          <Toggle on={on} skin={skin} />
+        </View>
         <View style={{ gap: 9, paddingHorizontal: 24, paddingTop: 14 }}>
           {['92%', '80%', '58%'].map((w) => (
             <View key={w} style={[styles.blank, { width: w as `${number}%`, backgroundColor: skin.blank }]} />
           ))}
         </View>
-        <Bar skin={skin} title={kind === 'accessibility' ? APP_NAME : pageTitle} />
+        <Bar skin={skin} title={APP_NAME} />
         {step.type === 'button' ? (
           <View style={styles.scrim}>
             <View style={[styles.dialog, { backgroundColor: skin.dialog }]}>
@@ -251,7 +233,7 @@ function Movie({ kind, steps, skin }: { kind: SwitchKind; steps: TapStep[]; skin
         ) : null}
       </View>
       <Text style={[t.heading, { minHeight: 44, fontSize: 16, lineHeight: 22, textAlign: 'center', color: step ? c.textPrimary : c.accent }]}>
-        {step && steps.length > 1 ? `${scene + 1}. ${caption}` : caption}
+        {step ? `${scene + 1}. ${caption}` : caption}
       </Text>
     </View>
   );
