@@ -10,6 +10,7 @@ web-build/
 
 # Build output from "npm run check:bundle" and "expo export"
 .bundle-check/
+.bundle-check-ios/
 dist/
 
 *.orig.*
@@ -34,3 +35,6 @@ website/.astro/
 # Python bytecode from the content scripts
 __pycache__/
 *.pyc
+
+# Pictures and logs of the iPhone test build
+sim-output/

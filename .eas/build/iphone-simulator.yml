@@ -1,0 +1,16 @@
+# The iPhone test build (profile `iphone-simulator` in eas.json): the normal
+# build, and then the app is really started in an iPhone simulator and
+# photographed. No Apple account needed, and Android never uses this file.
+build:
+  name: iPhone simulator
+  steps:
+    - eas/build
+    - eas/start_ios_simulator
+    - run:
+        name: Start the app in the simulator
+        command: bash scripts/ios-simulator.sh
+    - eas/upload_artifact:
+        name: Screenshots and logs
+        inputs:
+          type: build-artifact
+          path: sim-output

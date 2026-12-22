@@ -6,7 +6,7 @@ import type { ExpoConfig } from 'expo/config';
  * foreground service, overlay permission, <queries>) are added by the config
  * plugin in modules/pauseloop-native/plugin.
  */
-const config: ExpoConfig = {
+const android: ExpoConfig = {
   name: 'ScreenLimit',
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
@@ -118,4 +118,39 @@ const config: ExpoConfig = {
   },
 };
 
-export default config;
+/**
+ * The iPhone version (branch `iphone`, docs/IPHONE.md): the same app, plus
+ * Apple's side. The Screen Time part (permission, shields, extensions) is in
+ * modules/screentime-native and targets/.
+ */
+const IOS_BUNDLE_ID = 'com.getscreenlimit.app';
+/** Shared by the app and its extensions; they run as separate programs and leave each other notes here. */
+const APP_GROUP = `group.${IOS_BUNDLE_ID}`;
+
+const withIphone: ExpoConfig = {
+  ...android,
+  platforms: ['android', 'ios'],
+  ios: {
+    bundleIdentifier: IOS_BUNDLE_ID,
+    // iPhone only; on an iPad it runs in the iPhone window.
+    supportsTablet: false,
+    // Only the encryption that is part of iOS itself (https), so no export form.
+    config: { usesNonExemptEncryption: false },
+    infoPlist: {
+      CFBundleDevelopmentRegion: 'en',
+      CFBundleLocalizations: ['en', 'nl', 'de', 'fr'],
+      CFBundleAllowMixedLocalizations: true,
+    },
+    entitlements: {
+      'com.apple.developer.family-controls': true,
+      'com.apple.security.application-groups': [APP_GROUP],
+    },
+  },
+  // First in the list on purpose: Expo runs the last one first, and this one
+  // takes away what expo-notifications adds (see withoutPush).
+  plugins: ['./modules/screentime-native/plugin/withScreenTimeNative', ...(android.plugins ?? [])],
+};
+
+// An Android build on EAS gets exactly the config it had before the iPhone
+// version existed, down to the last line (docs/IPHONE.md, limit 2).
+export default process.env.EAS_BUILD_PLATFORM === 'android' ? android : withIphone;

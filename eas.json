@@ -31,6 +31,18 @@
         "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_cRfJUgubhRfXIrlWfyAKMPhlDpA"
       }
     },
+    "iphone-simulator": {
+      "distribution": "internal",
+      "config": "iphone-simulator.yml",
+      "ios": {
+        "simulator": true,
+        "image": "macos-tahoe-26.5-xcode-26.6",
+        "buildConfiguration": "Release"
+      },
+      "env": {
+        "EXPO_PUBLIC_PREMIUM_PREVIEW": "1"
+      }
+    },
     "production": {
       "android": {
         "buildType": "app-bundle"
