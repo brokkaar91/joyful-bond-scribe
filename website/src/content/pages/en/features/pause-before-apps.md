@@ -19,6 +19,7 @@ related:
   - /stop-doomscrolling-app
   - /blog/how-to-stop-doomscrolling
   - /blog/things-to-do-instead-of-scrolling
+  - /blog/social-media-addiction
 ---
 
 ## How the pause works

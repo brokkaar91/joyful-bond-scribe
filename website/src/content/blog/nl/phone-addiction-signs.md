@@ -73,7 +73,7 @@ Gameverslaving staat wel in de ICD-11. De [omschrijving van de WHO](https://www.
 
 Sommige onderzoekers vinden verslaving voor telefoons sowieso het verkeerde woord. Tayana Panova en Xavier Carbonell [concludeerden in 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174603) na een overzicht van het onderzoek dat er onvoldoende bewijs is om van smartphoneverslaving te spreken. Zij stellen "problematisch gebruik" voor. Hun vergelijking blijft hangen: wie veel nagelbijt, noemen we ook niet verslaafd aan nagelbijten.
 
-Voor jou maakt dat verschil uit. "Verslaafd" voelt als iets wat mis is met jóu. "Een gewoonte die uit de hand is gelopen" is iets wat je kunt veranderen.
+Voor jou maakt dat verschil uit. "Verslaafd" voelt als iets wat mis is met jóu. "Een gewoonte die uit de hand is gelopen" is iets wat je kunt veranderen. Zit het vooral in je sociale media, lees dan wat onderzoek zegt over [social media verslaving](/nl/blog/social-media-addiction) en hoe je afkickt zonder te stoppen.
 
 ## Normale gewoonte of serieus signaal?
 

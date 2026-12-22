@@ -77,7 +77,7 @@ The closest thing that does exist is gaming disorder, which the WHO added to the
 
 Some researchers think "addiction" is the wrong word for phones altogether. In a 2018 review in the Journal of Behavioral Addictions, Tayana Panova and Xavier Carbonell [concluded](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174603) that they "did not find sufficient support from the addiction perspective to confirm the existence of smartphone addiction at this time". They proposed calling it "problematic use" instead, and warned against treating every excessive habit as an illness: we don't call frequent nail-biting a "nail-biting addiction", they wrote.
 
-That debate matters for you in a practical way. The label "addict" can make you feel broken, while "a habit that has gotten out of hand" points to something you can change. Many researchers now use the term problematic smartphone use, and so will we.
+That debate matters for you in a practical way. The label "addict" can make you feel broken, while "a habit that has gotten out of hand" points to something you can change. Many researchers now use the term problematic smartphone use, and so will we. If it's social media in particular that has a hold on you, we look at what the research says about [social media addiction](/blog/social-media-addiction) and how to cut back without quitting.
 
 ## The signs that matter, and the ones that don't
 

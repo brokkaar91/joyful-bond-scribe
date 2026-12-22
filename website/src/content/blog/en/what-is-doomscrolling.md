@@ -147,6 +147,6 @@ You don't have to swing to the other extreme. According to the [Reuters Institut
 
 ## When it's more than a habit
 
-For most people doomscrolling is a habit that times of crisis and feed design keep feeding, and a better setup helps. But if scrolling has become the way you cope with constant anxiety, low mood or sleeplessness, the feed is a symptom of something heavier, not the cause. Doomscrolling and [phone addiction](/blog/phone-addiction-signs) are not official diagnoses, and that does not make the struggle less real. If it seriously affects how you sleep, work or feel, and cutting down doesn't help, talk to someone you trust, your doctor or a mental health professional.
+For most people doomscrolling is a habit that times of crisis and feed design keep feeding, and a better setup helps. But if scrolling has become the way you cope with constant anxiety, low mood or sleeplessness, the feed is a symptom of something heavier, not the cause. Doomscrolling, [phone addiction](/blog/phone-addiction-signs) and [social media addiction](/blog/social-media-addiction) are not official diagnoses, and that does not make the struggle less real. If it seriously affects how you sleep, work or feel, and cutting down doesn't help, talk to someone you trust, your doctor or a mental health professional.
 
 And the next time you catch yourself three updates deep at midnight, try being kind instead of harsh. You weren't weak. You were trying to feel safe in a feed that was never built to let you finish.
