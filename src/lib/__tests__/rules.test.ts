@@ -1,5 +1,5 @@
 import type { DeepPauseSchedule } from '../deepPause';
-import { appSummary, nextLine, stepMinutes, whenUpChoice } from '../rules';
+import { appSummary, dayLeft, nextLine, stepMinutes, whenUpChoice } from '../rules';
 import type { AppNow } from '../simple';
 
 const ALL = [0, 1, 2, 3, 4, 5, 6];
@@ -28,6 +28,13 @@ describe('version Regels', () => {
     expect(whenUpChoice(rows, [])).toBe('pause');
     expect(whenUpChoice(rows, ['x', 'y', 'other'])).toBe('closed');
     expect(whenUpChoice(rows, ['y'])).toBe('mixed');
+  });
+
+  it('keeps your minutes during a Focus, not after "not today anymore"', () => {
+    const closed = (why: string) => ({ why, until: 0 }) as unknown as AppNow['closed'];
+    expect(dayLeft([app({ leftMin: 20 }), app({ grant: 30, leftMin: 30, closed: closed('focus') })])).toEqual({ left: 50, total: 90 });
+    expect(dayLeft([app({ leftMin: 20, closed: closed('not-today') })])).toEqual({ left: 0, total: 60 });
+    expect(dayLeft([app({ resting: true }), app({ grant: 'free', leftMin: null }), app({ grant: 'closed', leftMin: null })])).toEqual({ left: 0, total: 0 });
   });
 
   it('sums up an app', () => {

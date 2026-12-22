@@ -5,12 +5,12 @@ import { router } from 'expo-router';
 import { Icon, useOnShow } from '@/components';
 import { getSetting, saveDeepPauseSchedule, setDeepPauseScheduleEnabled } from '@/db/repositories';
 import { tr, trCount } from '@/i18n';
-import { timersTotal } from '@/lib/appTimers';
 import { daysLabel, type DeepPauseSchedule } from '@/lib/deepPause';
 import { effectiveSettings, type DoomscrollSettings } from '@/lib/doomscroll';
 import { FIRMNESS_META } from '@/lib/firmness';
 import { formatMinutes } from '@/lib/format';
 import { activeSchedules } from '@/lib/premium';
+import { dayLeft } from '@/lib/rules';
 import type { AppNow } from '@/lib/simple';
 import { durationLabel } from '@/lib/slider';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -42,9 +42,7 @@ export default function Steps({ now, app, onNew }: { now: Now; app?: AppNow; onN
     }, []),
   );
 
-  const chosen = now.chosen.map((a) => a.package);
-  const counted = Object.fromEntries(Object.entries(settings.appTimers).filter(([p]) => chosen.includes(p)));
-  const total = timersTotal(counted);
+  const { total } = dayLeft(now.rows);
   const running = new Set(activeSchedules(now.schedules, now.entitled).map((s) => s.id));
 
   async function toggle(s: DeepPauseSchedule, on: boolean) {

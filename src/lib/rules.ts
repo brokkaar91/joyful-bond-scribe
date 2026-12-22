@@ -17,6 +17,21 @@ export function stepMinutes(minutes: number, d: 1 | -1): number {
   return d > 0 ? Math.max(minutes, Math.min(MOST, next)) : Math.max(0, next);
 }
 
+/**
+ * Minutes left and minutes given today, of the apps that count. A Focus or a
+ * block only closes the door for a while; the minutes are still there.
+ */
+export function dayLeft(rows: AppNow[]): { left: number; total: number } {
+  let left = 0;
+  let total = 0;
+  for (const r of rows) {
+    if (r.resting || typeof r.grant !== 'number') continue;
+    total += r.grant;
+    if (r.closed?.why !== 'not-today' && r.closed?.why !== 'closed') left += r.leftMin ?? 0;
+  }
+  return { left, total };
+}
+
 /** What the choice under "Is your time up?" shows. */
 export function whenUpChoice(limited: { packageName: string; grant: Grant }[], closing: string[]): 'pause' | 'closed' | 'mixed' {
   const n = limited.filter((r) => closing.includes(r.packageName)).length;

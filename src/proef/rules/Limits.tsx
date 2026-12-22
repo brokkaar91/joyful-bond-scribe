@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { AppIcon, GlassButton, SettingsScreen, UsageAccessNotice, useNeedsUsageAccess } from '@/components';
 import { tr } from '@/i18n';
 import { formatMinutes } from '@/lib/format';
-import { stepMinutes, whenUpChoice } from '@/lib/rules';
+import { dayLeft, stepMinutes, whenUpChoice } from '@/lib/rules';
 import type { Grant } from '@/lib/simple';
 import { durationLabel } from '@/lib/slider';
 import { requirePremium } from '@/store/premium';
@@ -20,8 +20,8 @@ export default function Limits() {
   const { c, t } = useTheme();
   const now = useNow();
   const needsUsage = useNeedsUsageAccess();
-  const limited = now.rows.filter((r) => typeof r.grant === 'number');
-  const total = limited.reduce((sum, r) => sum + (r.grant as number), 0);
+  const limited = now.rows.filter((r) => !r.resting && typeof r.grant === 'number');
+  const { total } = dayLeft(now.rows);
   const choice = whenUpChoice(limited, now.entitled ? now.whenUp : []);
 
   function whenUp(on: boolean) {
@@ -52,6 +52,7 @@ export default function Limits() {
                 title={r.label}
                 name={r.label}
                 grant={r.grant}
+                resting={r.resting}
                 leading={<AppIcon packageName={r.packageName} label={r.label} size={32} />}
                 onChange={(m) => void setGrant(r.packageName, m === 0 ? 'free' : m)}
               />
@@ -74,10 +75,10 @@ export default function Limits() {
 }
 
 /** One app's minutes with − and +, five at a time; under five is no limit. */
-export function MinutesRow({ title, name, grant, leading, onChange }: { title: string; name: string; grant: Grant; leading?: React.ReactNode; onChange: (minutes: number) => void }) {
+export function MinutesRow({ title, name, grant, resting = false, leading, onChange }: { title: string; name: string; grant: Grant; resting?: boolean; leading?: React.ReactNode; onChange: (minutes: number) => void }) {
   const { c, t } = useTheme();
   const minutes = typeof grant === 'number' ? grant : 0;
-  const text = grant === 'closed' ? tr('Always closed') : minutes === 0 ? tr('No limit') : tr('{time} a day', { time: formatMinutes(minutes) });
+  const text = resting ? tr('Rests. Free covers 3 apps') : grant === 'closed' ? tr('Always closed') : minutes === 0 ? tr('No limit') : tr('{time} a day', { time: formatMinutes(minutes) });
   const button = (d: 1 | -1) => {
     const next = stepMinutes(minutes, d);
     const off = next === minutes;
@@ -102,7 +103,7 @@ export function MinutesRow({ title, name, grant, leading, onChange }: { title: s
         <Text numberOfLines={1} style={[t.heading, { lineHeight: 20, color: c.textPrimary }]}>{title}</Text>
         <Text style={[t.body, { fontSize: 14, lineHeight: 18, color: c.textSecondary }]}>{text}</Text>
       </View>
-      {grant === 'closed' ? null : (
+      {grant === 'closed' || resting ? null : (
         <>
           {button(-1)}
           {button(1)}
