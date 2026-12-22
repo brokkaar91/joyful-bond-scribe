@@ -1,0 +1,72 @@
+import type { ExpoConfig } from 'expo/config';
+
+/**
+ * ScreenLimit — Expo config.
+ * The Android manifest entries the native module needs (accessibility service,
+ * foreground service, overlay permission, <queries>) are added by the config
+ * plugin in modules/pauseloop-native/plugin.
+ */
+const config: ExpoConfig = {
+  name: 'ScreenLimit',
+  // The slug ties this app to its EAS project; it is never shown to anyone.
+  slug: 'pauseloop8',
+  scheme: 'screenlimit',
+  version: '1.0.0',
+  orientation: 'portrait',
+  platforms: ['android', 'web'],
+  web: { bundler: 'metro', output: 'single' },
+  // The app is dark (Aurora) everywhere, so the system UI matches it.
+  userInterfaceStyle: 'dark',
+  backgroundColor: '#070A12',
+  icon: './assets/icon.png',
+  splash: {
+    image: './assets/splash.png',
+    resizeMode: 'contain',
+    backgroundColor: '#070A12',
+  },
+  android: {
+    // Permanent once published on Google Play: it can never change afterwards.
+    package: 'com.getscreenlimit.app',
+    // Usage data never leaves the phone (CLAUDE.md rule 1), so Android's
+    // automatic backup to Google Drive is off too.
+    allowBackup: false,
+    // EAS keeps the real versionCode (eas.json: appVersionSource "remote") and
+    // raises it on every production build; this is only the starting value.
+    versionCode: 1,
+    // Android 16 (targetSdk 36) always draws edge-to-edge; opting out is no
+    // longer possible, so we declare it rather than be surprised by it.
+    edgeToEdgeEnabled: true,
+    // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
+    // which is where Expo expects gradle-level values to come from.
+    // The shield with a pause (assets/brand). Android 13+ themed icons use the
+    // monochrome layer.
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundImage: './assets/adaptive-background.png',
+      monochromeImage: './assets/monochrome-icon.png',
+      backgroundColor: '#1A1648',
+    },
+    // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
+    permissions: [
+      'android.permission.PACKAGE_USAGE_STATS',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.FOREGROUND_SERVICE',
+      'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+      'android.permission.VIBRATE',
+    ],
+    blockedPermissions: ['android.permission.QUERY_ALL_PACKAGES'],
+  },
+  plugins: ['expo-router'],
+  experiments: { typedRoutes: true },
+  // EAS cannot write into a dynamic (.ts) config, so the ids it hands out on
+  // `eas init` are filled in here by hand. Neither is a secret: both appear in
+  // the public expo.dev project URL.
+  owner: 'brokkaar91',
+  extra: {
+    eas: { projectId: 'fa377303-4521-4cfb-b312-c796a2a3480f' },
+  },
+};
+
+export default config;
