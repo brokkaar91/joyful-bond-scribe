@@ -1,0 +1,7 @@
+{
+  "name": "screentime-native",
+  "version": "0.1.0",
+  "description": "Pausing and blocking apps on the iPhone, with Apple's Screen Time API (iOS only).",
+  "main": "index.ts",
+  "private": true
+}

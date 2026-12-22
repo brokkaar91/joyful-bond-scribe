@@ -16,15 +16,29 @@ ls "$APP/PlugIns" 2>/dev/null | sed 's/^/extension: /' | tee -a "$OUT/result.txt
 xcrun simctl list devices booted | tee -a "$OUT/result.txt"
 
 xcrun simctl install booted "$APP" && say 'install: ok' || say 'install: FAILED'
-shot() { xcrun simctl io booted screenshot "$OUT/$1.png" >/dev/null 2>&1 || say "no picture $1"; }
-running() { xcrun simctl spawn booted launchctl list 2>/dev/null | grep -q "UIKitApplication:$ID"; }
+shot() { xcrun simctl io booted screenshot --type=jpeg "$OUT/$1.jpg" >/dev/null 2>&1 || say "no picture $1"; }
+# Not `launchctl | grep -q`: with pipefail that fails exactly when the app is found.
+running() { [[ "$(xcrun simctl spawn booted launchctl list 2>/dev/null)" == *"UIKitApplication:$ID"* ]]; }
 
 xcrun simctl launch booted "$ID" && say 'launch: ok' || say 'launch: FAILED'
 sleep 12; shot 01-start
 sleep 8; shot 02-start-later
 running && say 'still running after 20 s: yes' || say 'still running after 20 s: NO'
 
-xcrun simctl spawn booted log show --last 3m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
+# A walk past the screens, through the app's own links: screenlimit:///settings/apps
+for path in onboarding/access onboarding/apps onboarding/shield onboarding/done today blocks week more \
+  settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block settings/deep-pause \
+  settings/modules settings/nudges settings/about paywall help 'pause/pause?demo=1'; do
+  xcrun simctl openurl booted "screenlimit:///$path" || say "link failed: $path"
+  sleep 4; shot "10-$(echo "$path" | tr '/?=' '---')"
+done
+running && say 'still running after the walk: yes' || say 'still running after the walk: NO'
+
+# The same app on a Dutch phone.
+xcrun simctl terminate booted "$ID"
+xcrun simctl launch booted "$ID" -AppleLanguages '(nl)' -AppleLocale nl_NL && sleep 8 && shot 20-nl
+
+xcrun simctl spawn booted log show --last 6m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
 grep -iE 'error|fault|exception|fatal' "$OUT/app.log" | grep -viE 'CFNetwork|boringssl|nw_|com.apple' | head -40 > "$OUT/errors.txt"
 say "lines with an error: $(wc -l < "$OUT/errors.txt")"
 head -15 "$OUT/errors.txt"

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -14,6 +15,21 @@ import Icon, { type IconName } from './Icon';
 import { tr } from '@/i18n';
 
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
+
+function Gradient() {
+  const { c } = useTheme();
+  return (
+    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+      <Defs>
+        <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor={c.gradientFrom} />
+          <Stop offset="1" stopColor={c.gradientTo} />
+        </LinearGradient>
+      </Defs>
+      <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
+    </Svg>
+  );
+}
 
 /** Primary button: the 135° emerald → sky gradient, dark label. */
 export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
@@ -31,15 +47,14 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
       ]}
       {...rest}
     >
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-        <Defs>
-          <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={c.gradientFrom} />
-            <Stop offset="1" stopColor={c.gradientTo} />
-          </LinearGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
-      </Svg>
+      {Platform.OS === 'ios' ? (
+        // The iPhone measures 100% inside the button's padding; this layer has none.
+        <View style={StyleSheet.absoluteFill}>
+          <Gradient />
+        </View>
+      ) : (
+        <Gradient />
+      )}
       {/* Wrapped so the icon always paints above the gradient, on every platform. */}
       {icon ? (
         <View style={styles.icon}>

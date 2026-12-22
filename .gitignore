@@ -38,3 +38,8 @@ __pycache__/
 
 # Pictures and logs of the iPhone test build
 sim-output/
+
+# iPhone extensions: written by prebuild (modules/screentime-native/plugin)
+modules/screentime-native/targets/*/Shared/
+modules/screentime-native/targets/*/Info.plist
+modules/screentime-native/targets/*/generated.entitlements
