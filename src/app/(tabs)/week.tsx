@@ -28,6 +28,7 @@ import { keyStart } from '@/lib/weekStory';
 import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
+import BackToToday from '@/proef/BackToToday';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
@@ -75,6 +76,7 @@ export default function Week() {
     return (
       <ScreenBackground>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+          <BackToToday />
           <Text style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <UsageAccessNotice what={tr('your week')} />
         </ScrollView>
@@ -103,6 +105,7 @@ export default function Week() {
     return (
       <ScreenBackground>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+          <BackToToday />
           <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No apps chosen yet')}</Text>
@@ -138,6 +141,7 @@ export default function Week() {
           { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
+        <BackToToday />
         <View style={styles.titleRow}>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>

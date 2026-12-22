@@ -9,7 +9,7 @@ import { firstRunRoute, useTrial } from '@/store/trial';
 import { space, useTheme } from '@/theme';
 
 /** The card "Trial" on top of Settings, in both versions: everything to try the trial app with. */
-export default function TrialCard({ onLeave }: { onLeave?: () => void }) {
+export default function TrialCard({ onLeave, onSuggestion }: { onLeave?: () => void; onSuggestion?: () => void }) {
   const { c, t } = useTheme();
   const version = useTrial((s) => s.version) ?? 'simple';
   const asFree = useTrial((s) => s.asFree);
@@ -44,6 +44,7 @@ export default function TrialCard({ onLeave }: { onLeave?: () => void }) {
       />
       <View style={styles.buttons}>
         <GlassButton label={tr('Play the first minute again')} onPress={() => go('start')} />
+        {onSuggestion ? <GlassButton label={tr('Show a suggestion')} onPress={onSuggestion} /> : null}
       </View>
     </GlassCard>
   );

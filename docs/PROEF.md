@@ -167,3 +167,17 @@ look for and not find, and which one would you give to a friend?
   - The trial follows the phone's language (the real app starts in English). Newsletter, invites and RevenueCat are off.
   - On the paywall the button opens everything ("Alles open") and nothing is bought.
   - Regels uses the existing onboarding.
+- 2026-12-21, step 2: the engine (`src/lib/closed.ts`, `src/store/closed.ts`). Decided along the way:
+  - In the trial a Focus or moment that is not strict shows the block screen too, not the breathing pause.
+  - "Toch openen" wakes up after one breath (8 s) and gives 10 minutes. With more reasons at once, the one that lasts
+    longest is shown. Choices on this screen count as pauses in Insights. A strict block always goes first.
+  - A closed app has 0 minutes and does not count in the total. "Vandaag niet meer" is not on websites.
+- 2026-12-22, step 3: Eenvoudig (`src/lib/simple.ts` for the sums, `src/proef/`, `src/app/proef/start.tsx`). Decided:
+  - Sheets are part of the screen, not a Modal, so the paywall opens over them and they are still there afterwards.
+  - A new app starts with 30% less than its usual, on a stop of the slider, and joins every moment that covers all apps.
+    Apps leave all moments when they leave ScreenLimit, unless a strict moment runs.
+  - Blocked websites are rows in the same list ("Dicht"). As a free customer the fourth app rests ("Doet niet mee").
+  - A moment is named after its hours (Nacht, Ochtend, Middag, Avond) and has days to choose; the model had no days.
+  - The pause and scroll rows in Settings go one step further with each tap. In the evening the scroll pause never
+    waits longer than 15 minutes (as in the real app).
+  - First minute: a browser is never switched on by itself; no paywall at the end; "Niet nu" at the rest question.

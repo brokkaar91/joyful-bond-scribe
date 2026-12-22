@@ -1,11 +1,13 @@
 // node tools/preview/shot.js <outdir> <width> <query> <route> [route…]
 // Opens each route of the browser build on a phone-sized screen, saves the whole
 // screen as one picture, and reports errors, cut-off texts, texts outside the
-// screen and buttons that are too small to tap.
+// screen and buttons that are too small to tap. `/today@@Focus@@Nacht` opens a route and
+// then taps those buttons, one after the other.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const [, , out, widthArg, query, ...routes] = process.argv;
 const width = Number(widthArg);
+const HEIGHT = Number(process.env.HEIGHT ?? 780);
 const DIST = (process.env.PREVIEW_DIR ?? '/tmp/screenlimit-preview') + '/dist';
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
@@ -27,16 +29,22 @@ const server = http.createServer((req, res) => {
   const queue = [...routes];
   const report = [];
   async function worker() {
-    const ctx = await b.newContext({ viewport: { width, height: 780 }, locale, timezoneId: 'Europe/Amsterdam', deviceScaleFactor: Number(process.env.DPR ?? 1), reducedMotion: 'reduce' });
+    const ctx = await b.newContext({ viewport: { width, height: HEIGHT }, locale, timezoneId: 'Europe/Amsterdam', deviceScaleFactor: Number(process.env.DPR ?? 1), reducedMotion: 'reduce' });
     for (let route = queue.shift(); route; route = queue.shift()) {
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push('PAGE ' + e.message.split('\n')[0]));
       page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE ' + m.text().split('\n')[0].slice(0, 200)); });
       await page.clock.setFixedTime(new Date(at));
+      const [path0, ...clicks] = route.split('@@');
       const sep = route.includes('?') ? '&' : '?';
-      await page.goto(`http://localhost:${port}${route}${sep}${query}`);
+      await page.goto(`http://localhost:${port}${path0}${sep}${query}`);
       await page.waitForTimeout(Number(process.env.WAIT ?? 1800));
+      for (const label of clicks) {
+        const target = page.getByRole('button', { name: label }).or(page.getByRole('switch', { name: label })).or(page.getByRole('checkbox', { name: label })).last();
+        await target.click({ timeout: 3000 }).catch((e) => errors.push('CLICK ' + label + ': ' + e.message.split('\n')[0]));
+        await page.waitForTimeout(500);
+      }
       const h = await page.evaluate(() => {
         let max = 0;
         for (const el of document.querySelectorAll('div')) {
@@ -45,7 +53,7 @@ const server = http.createServer((req, res) => {
         }
         return max;
       });
-      if (h > 0) { await page.setViewportSize({ width, height: Math.min(780 + h, 6000) }); await page.waitForTimeout(350); }
+      if (h > 0 && !process.env.NOGROW) { await page.setViewportSize({ width, height: Math.min(HEIGHT + h, 6000) }); await page.waitForTimeout(350); }
       const found = await page.evaluate((w) => {
         const cut = [], outside = [], small = [];
         const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };

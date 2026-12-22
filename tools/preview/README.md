@@ -13,7 +13,7 @@ WAIT=1600 node tools/preview/shot.js /tmp/shots/nl 360 "lang=nl&premium=1" /toda
 
 `shot.js <folder> <width> "<query>" <route…>` saves the whole screen as one picture and prints per
 route: `ok`, or errors, `CUT` (cut-off text), `OUT` (text outside the screen), `NEARLY EMPTY`.
-Routes start with a slash. `DPR=2` gives sharp pictures for Geoff, `SMALL=1` also lists buttons under
+Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after opening. `DPR=2` gives sharp pictures for Geoff, `HEIGHT=640` a small phone (780 otherwise), `NOGROW=1` only what is on screen, `SMALL=1` also lists buttons under
 48 dp. Run a few of these next to each other in one command; four at a time is fine.
 
 Query: `lang=nl|en|de|fr` · `premium=0|1` · `onboarded=0` (first start) · `detect=0` (accessibility off) ·

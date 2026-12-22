@@ -38,7 +38,7 @@ export function startSession(params: {
     id: `dp-${params.now.getTime()}`,
     label: params.label,
     startedAt: params.now.getTime(),
-    endsAt: params.now.getTime() + params.minutes * 60_000,
+    endsAt: params.now.getTime() + Math.round(params.minutes * 60_000),
     packages: params.packages,
     unbreakable: params.unbreakable,
   };

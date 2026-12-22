@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
@@ -20,7 +20,7 @@ import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
-import { firstRunRoute } from '@/store/trial';
+import { firstRunRoute, useVersion } from '@/store/trial';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -28,6 +28,11 @@ import { languageName } from '@/i18n/detect';
 
 /** A4 — Settings ("More" in the tab bar). */
 export default function More() {
+  // The trial's version Eenvoudig has its settings in a sheet on its one screen (docs/PROEF.md §3).
+  return useVersion() === 'simple' ? <Redirect href="/today?sheet=settings" /> : <SettingsList />;
+}
+
+function SettingsList() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const settings = useSettings();

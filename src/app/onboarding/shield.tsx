@@ -35,7 +35,12 @@ type Row = { key: 'accessibility' | 'overlay' | 'notifications'; icon: IconName;
  * now" always works, and Today shows later what is still off. We never ask
  * for battery-optimization exemptions (CLAUDE.md rule 4).
  */
-export default function ShieldStep() {
+export default function Shield() {
+  return <ShieldStep step={STEP.shield} next={() => router.push('/onboarding/done')} />;
+}
+
+/** The same step for the trial's first minute (docs/PROEF.md §3), with its own place in the row. */
+export function ShieldStep({ step, totalSteps, next }: { step: number; totalSteps?: number; next: () => void }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const perms = usePermissions();
@@ -60,7 +65,6 @@ export default function ShieldStep() {
     { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: check-ins and your weekly report. Never more than you set.'), on: perms.notifications },
   ];
   const allOn = rows.every((r) => r.on);
-  const next = () => router.push('/onboarding/done');
 
   async function ask(key: Row['key']) {
     if (key === 'accessibility') {
@@ -85,7 +89,8 @@ export default function ShieldStep() {
 
   return (
     <OnboardingStep
-      step={STEP.shield}
+      step={step}
+      {...(totalSteps ? { totalSteps } : {})}
       title={tr('Switch your shield on')}
       subtitle={tr('Three switches, and ScreenLimit can step in at the right moment. Each opens Android’s own setting.')}
       ctaLabel={allOn ? tr('Continue') : tr('Switch on')}
