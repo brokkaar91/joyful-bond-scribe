@@ -58,14 +58,18 @@ public class ScreenTimeNativeModule: Module {
       busy { ScreenTime.run { engine, now in engine.more(id, at: now) } }
     }
 
-    AsyncFunction("closeApp") { (id: String) in
-      busy { ScreenTime.run { engine, now in engine.close(id, at: now) } }
+    AsyncFunction("stopScrolling") { (id: String) in
+      busy { ScreenTime.run { engine, now in engine.stop(id, at: now) } }
     }
 
     /// Which shield just opened ScreenLimit, if one did. Only answers once.
     AsyncFunction("takeAsked") { () -> [String: Any]? in
       busy { ScreenTime.run { engine, now in engine.takeAsked(at: now) } }
-        .map { ["id": $0.id, "cover": $0.cover, "at": $0.at] }
+        .map { asked in
+          var line: [String: Any] = ["id": asked.id, "cover": asked.cover, "at": asked.at]
+          if let minutes = asked.minutes { line["minutes"] = minutes }
+          return line
+        }
     }
 
     /// What happened on the shields since the last time, for the history on this phone.

@@ -42,6 +42,8 @@ struct Asked: Codable, Equatable {
   var id: String
   var cover: String
   var at: Double
+  /// For the Scroll limit: the minutes without a break.
+  var minutes: Int?
 }
 
 /// One visit to one app, from "Open anyway" until the user has left it.
@@ -75,7 +77,7 @@ enum Cover: Equatable {
 
   var name: String {
     switch self {
-    case .pause(let kind, _): return kind == .ai ? "think" : "pause"
+    case .pause(let kind, let overLimit): return kind == .ai ? "think" : overLimit ? "limit" : "pause"
     case .block: return "block"
     case .strict: return "strict"
     case .scroll: return "scroll"
@@ -134,12 +136,21 @@ struct Engine {
       return opened || isLifted(id, now) ? nil : .block(block, until: ends(block, now))
     }
 
-    guard let app, (state.lifted[Engine.everything] ?? 0) <= now else { return nil }
+    // Opened during a block that has ended since: that visit simply goes on.
+    guard let app, !opened, (state.lifted[Engine.everything] ?? 0) <= now else { return nil }
     if let visit = state.visits[id] {
       return visit.scrollDue ? .scroll(minutes: visit.scrollMin + visit.legMin) : nil
     }
     guard let kind = app.pause else { return nil }
     return .pause(kind, overLimit: plan.limits.contains { $0.kind == .used && $0.apps.contains(id) && wasReached($0.id, now) })
+  }
+
+  /// A block lies over it now: not one that was opened for ten minutes.
+  private func isBlocked(_ id: String, _ now: Double) -> Bool {
+    switch cover(for: id, at: now) {
+    case .block, .strict: return true
+    default: return false
+    }
   }
 
   private func isLifted(_ id: String, _ now: Double) -> Bool {
@@ -195,7 +206,6 @@ struct Engine {
   mutating func open(_ id: String, at now: Double) {
     guard plan.apps.contains(where: { $0.id == id }) else { return }
     begin(id, at: now, used: 0)
-    note(now, id, "opened")
   }
 
   private mutating func begin(_ id: String, at now: Double, used: Int) {
@@ -213,26 +223,33 @@ struct Engine {
 
   /// "5 more minutes" on the Scroll limit.
   mutating func more(_ id: String, at now: Double) {
-    guard var visit = state.visits[id], let scroll = plan.scroll else { return }
+    // Thought about it for so long that the visit was over: it opens all the same.
+    if state.visits[id] == nil { open(id, at: now) }
+    guard var visit = state.visits[id] else { return }
     newLeg(&visit, at: now)
-    visit.scrollAt = visit.scrollMin + max(1, scroll.repeatMin)
+    visit.scrollAt = plan.scroll.map { visit.scrollMin + max(1, $0.repeatMin) }
     visit.scrollDue = false
     visit.seenAt = now
     state.visits[id] = visit
     note(now, id, "scroll-more")
   }
 
-  /// "Stop scrolling", or "Do something else": the app is left, so the pause is back.
-  mutating func close(_ id: String, at now: Double) {
-    if let visit = state.visits.removeValue(forKey: id) {
-      note(now, id, "scroll-stop", visit.scrollMin + visit.legMin)
-    } else {
-      note(now, id, "closed")
-    }
+  /// "Stop scrolling": the app is left, so the pause is back.
+  mutating func stop(_ id: String, at now: Double) {
+    let visit = state.visits.removeValue(forKey: id)
+    note(now, id, "scroll-stop", visit.map { $0.scrollMin + $0.legMin })
+  }
+
+  /// "Do something else".
+  private mutating func close(_ id: String, _ now: Double) -> Answer {
+    state.visits[id] = nil
+    note(now, id, "closed")
+    return .close
   }
 
   /// The way out on the shield itself, for when ScreenLimit does not come up.
-  /// Never out of a strict block. Returns whether the app is open now.
+  /// Never out of a strict block. Returns whether the app is open now. Only this
+  /// way of opening is noted: ScreenLimit writes down its own.
   @discardableResult
   mutating func lift(_ id: String, at now: Double) -> Bool {
     switch cover(for: id, at: now) {
@@ -246,15 +263,16 @@ struct Engine {
       return true
     case .pause:
       open(id, at: now)
+      note(now, id, "opened")
       return true
     case nil: return true
     }
   }
 
-  /// What a button on the shield does. The first button of a pause or a block
-  /// opens ScreenLimit, where the real pause is. When it is tapped again within
-  /// a minute and ScreenLimit never came up, the shield opens the app itself:
-  /// no pause may ever be a dead end (CLAUDE.md rule 5).
+  /// What a button on the shield does. The way on goes through ScreenLimit,
+  /// where the breathing is. When it is tapped again within a minute and
+  /// ScreenLimit never came up, the shield opens the app itself: no pause may
+  /// ever be a dead end (CLAUDE.md rule 5).
   mutating func tapped(first: Bool, _ id: String, at now: Double) -> Answer {
     let waited = state.asked.map { $0.id == id && now - $0.at < Engine.minute && now >= $0.at } ?? false
     // A shield we have no plan for: a token iOS changed. ScreenLimit repairs that when it opens.
@@ -268,27 +286,26 @@ struct Engine {
       return ask(id, "unknown", now)
     }
     guard let cover = cover(for: id, at: now) else { return .stay }
+    var minutes: Int?
     switch cover {
-    case .scroll:
-      if first { close(id, at: now); return .close }
-      more(id, at: now)
-      return .stay
     case .strict:
-      if first { close(id, at: now); return .close }
-      return ask(id, cover.name, now)
+      return first ? .close : ask(id, cover.name, now)
+    case .scroll(let used):
+      if first { stop(id, at: now); return .close }
+      minutes = used
     case .pause, .block:
-      if !first { close(id, at: now); return .close }
-      if waited {
-        state.asked = nil
-        lift(id, at: now)
-        return .stay
-      }
-      return ask(id, cover.name, now)
+      if !first { return close(id, now) }
     }
+    if waited {
+      state.asked = nil
+      lift(id, at: now)
+      return .stay
+    }
+    return ask(id, cover.name, now, minutes)
   }
 
-  private mutating func ask(_ id: String, _ cover: String, _ now: Double) -> Answer {
-    state.asked = Asked(id: id, cover: cover, at: now)
+  private mutating func ask(_ id: String, _ cover: String, _ now: Double, _ minutes: Int? = nil) -> Answer {
+    state.asked = Asked(id: id, cover: cover, at: now, minutes: minutes)
     return .openScreenLimit
   }
 
@@ -381,11 +398,10 @@ struct Engine {
     let known = Dictionary(plan.apps.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
     for (id, var visit) in state.visits {
       guard let app = known[id], app.pause != nil || app.scroll else { state.visits[id] = nil; continue }
-      let blocked = plan.blocks.contains { $0.apps.contains(id) && isActive($0, at: now) }
       let blind = now - visit.seenAt >= Double(plan.visit.blindMin) * Engine.minute
       let quiet = now >= lookAt(visit)
       // The clock set back counts as over, too.
-      if blocked || blind || (quiet && !visit.broken) || now < visit.startedAt - Engine.minute {
+      if isBlocked(id, now) || blind || (quiet && !visit.broken) || now < visit.startedAt - Engine.minute {
         state.visits[id] = nil
       } else if quiet {
         newLeg(&visit, at: now)

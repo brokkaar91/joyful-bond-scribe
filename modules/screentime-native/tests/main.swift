@@ -87,9 +87,9 @@ do {
   equal(e.legLength(e.state.visits["a"]!), 5, "a leg of five")
   t = use(&e, "a", minutes: 5, from: t)
   equal(e.cover(for: "a", at: t), .scroll(minutes: 15), "and then again, at fifteen in all")
-  e.close("a", at: t)
+  e.stop("a", at: t)
   equal(e.cover(for: "a", at: t), .pause(.scroll, overLimit: false), "stopped: the next opening gets a pause")
-  equal(e.log.map(\.what), ["opened", "scroll", "scroll-more", "scroll", "scroll-stop"], "the history of it")
+  equal(e.log.map(\.what), ["scroll", "scroll-more", "scroll", "scroll-stop"], "the history of it")
   equal(e.log.last?.minutes, 15, "with the minutes")
 }
 
@@ -171,7 +171,7 @@ do {
   equal(e.state.watch, nil, "no need to watch an app that is in use")
   let t = use(&e, "a", minutes: 9, from: at(12, 6, 2))
   equal(e.cover(for: "a", at: t), .scroll(minutes: 10), "ten minutes without a pause first")
-  e.close("a", at: t)
+  e.stop("a", at: t)
   e.keepWatch(at: t)
   equal(e.state.watch, Watch(since: t, apps: ["a"]), "watched again afterwards")
   equal(e.cover(for: "a", at: t), nil, "and no pause, because that is off")
@@ -288,6 +288,10 @@ do {
   _ = use(&e, "a", minutes: 10, from: at(12))
   equal(e.lift("a", at: at(12, 10)), true, "so can the Scroll limit")
   equal(e.log.last?.what, "scroll-more", "as five more minutes")
+  e.tidy(at: at(12, 20))
+  check(e.state.visits["a"] == nil, "thinking it over for so long that the visit ended")
+  e.more("a", at: at(12, 20))
+  equal(e.cover(for: "a", at: at(12, 20)), nil, "five more minutes still opens it")
 }
 
 // The buttons on the shield.
@@ -314,7 +318,11 @@ do {
   equal(e.tapped(first: true, "c", at: at(12, 0, 5)), .stay, "a block, the same way out")
   equal(e.cover(for: "c", at: at(12, 9)), nil, "for ten minutes")
   _ = use(&e, "a", minutes: 10, from: at(12, 0, 40))
-  equal(e.tapped(first: false, "a", at: at(12, 11)), .stay, "5 more minutes")
+  equal(e.tapped(first: false, "a", at: at(12, 11)), .openScreenLimit, "5 more minutes: a breath in ScreenLimit first")
+  equal(e.takeAsked(at: at(12, 11)), Asked(id: "a", cover: "scroll", at: at(12, 11), minutes: 10), "that knows how long it was")
+  equal(e.cover(for: "a", at: at(12, 11)), .scroll(minutes: 10), "closed until then")
+  e.more("a", at: at(12, 11))
+  equal(e.cover(for: "a", at: at(12, 11)), nil, "and then open")
   _ = use(&e, "a", minutes: 5, from: at(12, 11))
   equal(e.tapped(first: true, "a", at: at(12, 16)), .close, "Stop scrolling")
   equal(e.takeAsked(at: at(12, 30)), nil, "a question from long ago is not answered")
@@ -438,6 +446,46 @@ do {
   _ = use(&e, "a", minutes: 10, from: at(12))
   equal(words("a", "Instagram", at(12, 10)).title, "10 minutes without a break", "the Scroll limit")
   equal([words("a", nil, at(12, 10)).first, words("a", nil, at(12, 10)).second], ["Stop scrolling", "5 more minutes"], "does count in minutes")
+}
+
+// Opened during a block that ends while the app is in use: the visit goes on, no pause out of nowhere.
+do {
+  let sleep = PlannedBlock(id: "s", label: "Bedtime", strict: false, apps: ["a"], when: window(every, 23 * 60, 7 * 60))
+  var e = engine(Plan(apps: [app("a", scroll: false)], blocks: [sleep]))
+  let start = at(6, 55)
+  e.plan.apps[0].openUntil = start + 10 * min1
+  e.open("a", at: start)
+  e.tidy(at: start)
+  check(e.state.visits["a"] != nil, "inside the block's ten minutes the visit counts, too")
+  let t = use(&e, "a", minutes: 12, from: start)
+  equal(e.cover(for: "a", at: t), nil, "07:07, still in the app: open, although the ten minutes are over")
+  e.tidy(at: t + 3 * min1)
+  equal(e.cover(for: "a", at: t + 3 * min1), .pause(.scroll, overLimit: false), "left: the next opening gets a pause")
+}
+
+// The same, but the block is still there after ten minutes: then it comes back.
+do {
+  let work = PlannedBlock(id: "w", label: "Deep work", strict: false, apps: ["a"], when: window(every, 9 * 60, 17 * 60))
+  var e = engine(Plan(apps: [app("a", scroll: false)], blocks: [work]))
+  e.plan.apps[0].openUntil = at(10, 10)
+  e.open("a", at: at(10))
+  let t = use(&e, "a", minutes: 10, from: at(10))
+  equal(e.cover(for: "a", at: t), .block(work, until: at(17)), "ten minutes in a block, and it is back")
+  check(e.state.visits["a"] == nil, "and the visit is over")
+}
+
+// ScreenLimit hears that the limit was used up, and writes down its own openings itself.
+do {
+  var e = engine(Plan(apps: [app("a")], limits: [PlannedLimit(id: "l", kind: .used, apps: ["a"], minutes: 30)]))
+  _ = e.reached("l", at: at(12))
+  equal(e.tapped(first: true, "a", at: at(12, 1)), .openScreenLimit, "the longer pause is in ScreenLimit")
+  equal(e.takeAsked(at: at(12, 1))?.cover, "limit", "that knows why it is longer")
+  let before = e.log.count
+  e.open("a", at: at(12, 2))
+  equal(e.log.count, before, "opened from ScreenLimit: not noted twice")
+  e.stop("a", at: at(12, 3))
+  e.lift("a", at: at(12, 4))
+  equal(e.log.last?.what, "opened", "opened on the shield itself: noted here")
 }
 
 print(failures == 0 ? "Engine: all \(checks) checks passed." : "\(failures) of \(checks) checks failed.")
