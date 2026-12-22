@@ -1678,5 +1678,9 @@
  "Android opens its own settings now.": "Zo meteen opent Android zijn eigen instellingen.",
  "In Android’s settings, tap: {steps}": "Tik in de instellingen van Android op: {steps}",
  "Then ScreenLimit comes back by itself.": "Daarna komt ScreenLimit vanzelf terug.",
- "Then ScreenLimit comes back. If not, just tap back.": "Daarna komt ScreenLimit terug. Zo niet, tik dan op terug."
+ "Then ScreenLimit comes back. If not, just tap back.": "Daarna komt ScreenLimit terug. Zo niet, tik dan op terug.",
+ "Done!": "Klaar!",
+ "Turn the switch on": "Zet de schakelaar aan",
+ "Tap “{name}”": "Tik op “{name}”",
+ "Accessibility": "Toegankelijkheid"
 }

@@ -204,7 +204,8 @@ look for and not find, and which one would you give to a friend?
   - The first minute asks for two switches instead of four, in both versions: usage access and the Accessibility Service.
     "Display over other apps" is asked only without that service: Android lets an app with a connected accessibility
     service open its own screen. **To be proven on Geoff's phone**; if it fails there, overlay comes back as a third.
-  - Before each switch a drawn Android page with a finger (`SwitchPicture`, steps in `src/lib/switchSteps.ts`; Samsung and
+  - Before each switch a small phone that plays the taps, about 7 seconds, over and over (Geoff, 2026-12-22; a still list
+    with numbers when "Remove animations" is on; `SwitchPicture`, steps in `src/lib/switchSteps.ts`; Samsung and
     Xiaomi have one page more). Google's explanation and the tick stay, on a page of their own, before it.
   - ScreenLimit comes back by itself after usage access and overlay too (`SettingsLauncher.comeBackWhen`). Android may
     refuse that; the picture says to tap back then. Back without the switch on: "Hij staat nog niet aan", with help.
