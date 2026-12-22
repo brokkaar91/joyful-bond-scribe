@@ -14,6 +14,7 @@ import {
   useOnShow,
 } from '@/components';
 import { tr } from '@/i18n';
+import { PROEF } from '@/config/trial';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { setupNotifications } from '@/services/notifications';
@@ -84,7 +85,8 @@ export default function PermissionsSettings() {
         )}
       </Item>
 
-      <Item
+      {/* With the first switch on, Android already lets the pause come up (docs/PROEF.md). */}
+      {PROEF && accessibilityOn && !perms.overlay ? null : <Item
         title={tr('Show on top of other apps')}
         body={tr('Puts the pause screen on top at once, instead of a moment later.')}
         on={perms.overlay}
@@ -92,7 +94,7 @@ export default function PermissionsSettings() {
         {perms.overlay ? null : (
           <PrimaryButton label={tr('Allow showing on top')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
         )}
-      </Item>
+      </Item>}
 
       <Item
         title={tr('Notifications')}

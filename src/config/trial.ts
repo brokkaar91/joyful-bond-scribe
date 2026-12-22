@@ -11,6 +11,9 @@ export const TRIAL_PACKAGE = 'com.getscreenlimit.app.proef';
 /** This app's own package name, as in app.config.ts. */
 export const OWN_PACKAGE = PROEF ? TRIAL_PACKAGE : REAL_PACKAGE;
 
+/** The name in Android's own lists, so people know what to look for. */
+export const APP_NAME = PROEF ? 'ScreenLimit Test' : 'ScreenLimit';
+
 /** ScreenLimit itself: never in a list of apps, never paused. In the trial that goes for both apps. */
 export function isScreenLimit(packageName: string): boolean {
   return packageName === OWN_PACKAGE || (PROEF && packageName === REAL_PACKAGE);

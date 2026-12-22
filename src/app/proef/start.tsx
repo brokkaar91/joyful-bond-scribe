@@ -1,10 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, Icon, LogoLockup, PrimaryButton, SettingsHint } from '@/components';
-import { ShieldStep } from '@/app/onboarding/shield';
+import { AppIcon, Icon, LogoLockup, PrimaryButton } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { listDeepPauseSchedules, saveDeepPauseSchedule, upsertApp } from '@/db/repositories';
 import { language, tr } from '@/i18n';
@@ -20,7 +19,10 @@ import { durationLabel, nearestIndex } from '@/lib/slider';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { setTimeTogether } from '@/proef/actions';
 import { momentLabel } from '@/proef/simple/FocusSheet';
+import SwitchOn from '@/proef/permissions/SwitchOn';
+import SwitchPicture from '@/proef/permissions/SwitchPicture';
 import Glow from '@/proef/ui/Glow';
+import Page, { Private } from '@/proef/ui/Page';
 import { Group, Quiet, Row, SwitchRow, TimeRow } from '@/proef/ui/Rows';
 import StopSlider from '@/proef/ui/StopSlider';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -33,12 +35,10 @@ import { requirePremium, usePremium } from '@/store/premium';
 import { useRankedApps } from '@/store/rankedApps';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 
 type Step = 'welcome' | 'access' | 'apps' | 'time' | 'rest' | 'shield';
 const ORDER: Step[] = ['welcome', 'access', 'apps', 'time', 'rest', 'shield'];
-/** The three questions, with a dot each. */
-const QUESTIONS: Step[] = ['apps', 'time', 'rest'];
 const SHOWN_APPS = 6;
 
 /**
@@ -51,6 +51,8 @@ export default function Start() {
   const measured = useMeasured();
   const usage = useUsage();
   const [step, setStep] = useState<Step>('welcome');
+  /** Back inside the last step, which has pages of its own. */
+  const inner = useRef<(() => boolean) | null>(null);
 
   const phoneApps = usePhoneApps();
   const ranked = useRankedApps(phoneApps);
@@ -91,6 +93,7 @@ export default function Start() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (step === 'welcome') return false;
+      if (step === 'shield' && inner.current?.()) return true;
       go(-1);
       return true;
     });
@@ -165,7 +168,7 @@ export default function Start() {
           onQuiet={() => go(1)}
           onBack={() => go(-1)}
         >
-          <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />
+          <SwitchPicture kind="usage" />
           <Private text={tr('It stays on this phone. No ads, no trackers.')} />
         </Page>
       );
@@ -176,7 +179,7 @@ export default function Start() {
     case 'time':
       return (
         <Page
-          step="time"
+          dot={1}
           title={tr('How much time do they get together?')}
           {...(now > 0 ? { text: tr('Now it is {time} a day.', { time: durationLabel(now) }) } : {})}
           button={tr('Continue')}
@@ -200,7 +203,7 @@ export default function Start() {
     case 'rest':
       return (
         <Page
-          step="rest"
+          dot={2}
           title={tr('When do you want some rest?')}
           text={tr('Then your apps close by themselves.')}
           button={tr('Continue')}
@@ -217,7 +220,7 @@ export default function Start() {
         </Page>
       );
     case 'shield':
-      return <ShieldStep step={ORDER.length - 1} totalSteps={ORDER.length - 1} next={() => void finish()} />;
+      return <SwitchOn back={inner} onBack={() => go(-1)} next={() => void finish()} />;
   }
 }
 
@@ -253,7 +256,7 @@ function AppsPage({ list, chosen, suggested, onToggle, onNext, onBack }: { list:
   const shown = all ? [...top, ...rest] : top.length > 0 ? top : rest.slice(0, SHOWN_APPS);
   return (
     <Page
-      step="apps"
+      dot={0}
       title={tr('Which apps take your time?')}
       text={suggested && chosen.size > 0 ? tr('Your {n} biggest are already on.', { n: chosen.size }) : tr('Switch on what you want less of.')}
       button={tr('Continue')}
@@ -277,56 +280,6 @@ function AppsPage({ list, chosen, suggested, onToggle, onNext, onBack }: { list:
   );
 }
 
-function Page({
-  step,
-  title,
-  text,
-  button,
-  onNext,
-  quiet,
-  onQuiet,
-  onBack,
-  children,
-}: {
-  step?: Step;
-  title: string;
-  text?: string;
-  button: string;
-  onNext: () => void;
-  quiet?: string;
-  onQuiet?: () => void;
-  onBack: () => void;
-  children: React.ReactNode;
-}) {
-  const { c, t } = useTheme();
-  const insets = useSafeAreaInsets();
-  return (
-    <Glow>
-      <View style={[styles.bar, { paddingTop: insets.top + space.xs }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel={tr('Back')} onPress={onBack} style={styles.back}>
-          <Icon name="back" size={24} color={c.textPrimary} />
-        </Pressable>
-      </View>
-      <ScrollView contentContainerStyle={[styles.page, { paddingTop: space.xs, paddingBottom: space.base }]}>
-        <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{title}</Text>
-        {text ? <Text style={[t.body, { color: c.textSecondary }]}>{text}</Text> : null}
-        <View style={styles.middle}>{children}</View>
-      </ScrollView>
-      <View style={{ paddingHorizontal: space.lg, paddingBottom: insets.bottom + space.sm, gap: space.xs }}>
-        {step ? (
-          <View style={styles.dots} importantForAccessibility="no-hide-descendants">
-            {QUESTIONS.map((q) => (
-              <View key={q} style={[styles.dot, q === step && { width: 22, backgroundColor: c.accent }]} />
-            ))}
-          </View>
-        ) : null}
-        <PrimaryButton label={button} onPress={onNext} />
-        {quiet && onQuiet ? <Quiet label={quiet} onPress={onQuiet} /> : <View style={{ height: space.sm }} />}
-      </View>
-    </Glow>
-  );
-}
-
 function Big({ value, text }: { value: string; text?: string }) {
   const { c, t } = useTheme();
   return (
@@ -337,24 +290,8 @@ function Big({ value, text }: { value: string; text?: string }) {
   );
 }
 
-function Private({ text }: { text: string }) {
-  const { c, t } = useTheme();
-  return (
-    <View style={styles.private}>
-      <Icon name="lock" size={16} color={c.textSecondary} />
-      <Text style={[t.caption, { flexShrink: 1, fontSize: 14, color: c.textSecondary }]}>{text}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   page: { flexGrow: 1, paddingHorizontal: space.lg, gap: space.sm },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.base, minHeight: 300 },
-  middle: { flexGrow: 1, justifyContent: 'center', gap: space.lg, paddingVertical: space.base },
-  bar: { paddingHorizontal: space.sm },
-  back: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 7, paddingVertical: space.md },
-  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.25)' },
   languages: { alignItems: 'center' },
-  private: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

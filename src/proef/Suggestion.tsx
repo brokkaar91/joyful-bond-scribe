@@ -131,7 +131,6 @@ export function useSuggestion(now: Now, say: (text: string) => void) {
 const nameIn = (now: Now, s: Suggestion) => now.chosen.find((a) => a.package === s.packageName)?.label ?? '';
 
 export function SuggestionCard({ now, shown, onAnswer }: { now: Now; shown: Shown; onAnswer: (yes: boolean) => void }) {
-  const { c, t } = useTheme();
   const { what } = shown;
   const app = nameIn(now, what);
   const fact =
@@ -145,17 +144,28 @@ export function SuggestionCard({ now, shown, onAnswer }: { now: Now; shown: Show
       ? tr('Shall I take {n} minutes off?', { n: what.from - what.to })
       : tr('Shall I close your apps at {time}?', { time: formatHour(NIGHT.fromHour) });
   return (
+    <AskCard
+      example={shown.example}
+      text={`${fact} ${offer}`}
+      yes={what.kind === 'night' ? tr('Yes, every day') : tr('Yes, do that')}
+      onAnswer={onAnswer}
+    />
+  );
+}
+
+/** One question on the home screen, with No and Yes. */
+export function AskCard({ text, yes, example = false, onAnswer }: { text: string; yes: string; example?: boolean; onAnswer: (yes: boolean) => void }) {
+  const { c, t } = useTheme();
+  return (
     <View style={[styles.card, { borderColor: c.accentBorder }]}>
-      {shown.example ? <Text style={[t.caption, { color: c.textMuted }]}>{tr('Example')}</Text> : null}
-      <Text style={[t.heading, { color: c.textPrimary }]}>
-        {fact} {offer}
-      </Text>
+      {example ? <Text style={[t.caption, { color: c.textMuted }]}>{tr('Example')}</Text> : null}
+      <Text style={[t.heading, { color: c.textPrimary }]}>{text}</Text>
       <View style={styles.buttons}>
         <View style={{ flex: 1 }}>
           <GlassButton label={tr('No')} onPress={() => onAnswer(false)} />
         </View>
         <View style={{ flex: 2 }}>
-          <PrimaryButton label={what.kind === 'night' ? tr('Yes, every day') : tr('Yes, do that')} onPress={() => onAnswer(true)} />
+          <PrimaryButton label={yes} onPress={() => onAnswer(true)} />
         </View>
       </View>
     </View>

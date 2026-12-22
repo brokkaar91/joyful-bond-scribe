@@ -98,9 +98,9 @@ export function ConsentCheck({ checked, onChange }: { checked: boolean; onChange
  * store ("Controlled by Restricted Setting"). Test builds hit this; this says
  * how to allow it, and opens the page where it is done.
  */
-export function RestrictedSettingsHelp() {
+export function RestrictedSettingsHelp({ startOpen = false }: { startOpen?: boolean }) {
   const { c, t } = useTheme();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   return (
     <View style={styles.help}>
       <Pressable

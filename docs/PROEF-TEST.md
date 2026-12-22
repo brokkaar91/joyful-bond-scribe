@@ -3,6 +3,14 @@
 **Eerst:** zet je echte ScreenLimit stil (Instellingen → Apps → ScreenLimit → Gedwongen stoppen) en open hem niet
 tijdens de proef. Anders grijpen ze allebei in.
 
+**De toestemmingen** (Instellingen → kaart Proef → Eerste minuut opnieuw; zet ze eerst uit bij Android)
+
+- Je hoeft maar twee schakelaars om te zetten: gebruiksgegevens en toegankelijkheid. Het plaatje wijst aan waar je tikt.
+- Na elke schakelaar komt ScreenLimit vanzelf terug. Gebeurt dat niet, noteer dan bij welke.
+- **Belangrijkste:** laat "Bovenop andere apps" uit en open een gekozen app. De pauze hoort toch te komen.
+- Kies ook eens "Niet nu". Je krijgt dan de lichte manier, waarbij de pauze iets later komt.
+- Na een dag vraagt de app of je een seintje wilt vlak voor je tijd op is. Na "Ja, graag" komt het kleine venstertje van Android.
+
 **Versie Eenvoudig**
 1. Kies Eenvoudig en loop de eerste minuut door. Je komt uit op één scherm met een ring.
 2. Open een gekozen app. Je krijgt eerst een ademhaling, daarna kun je kiezen.

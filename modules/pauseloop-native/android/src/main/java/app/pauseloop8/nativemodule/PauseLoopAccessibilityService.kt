@@ -181,16 +181,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
    * ScreenLimit back, instead of leaving someone three screens deep in Android's
    * settings. Android lets a connected accessibility service open its own app.
    */
-  private fun comeBack() {
-    try {
-      packageManager.getLaunchIntentForPackage(packageName)?.let { open ->
-        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-        startActivity(open)
-      }
-    } catch (t: Throwable) {
-      Log.w(ForegroundBus.TAG, "Could not come back to the app: ${t.message}")
-    }
-  }
+  private fun comeBack() = SettingsLauncher.bringBack(this)
 
   private fun registerScreenOff() {
     if (screenOffRegistered) return

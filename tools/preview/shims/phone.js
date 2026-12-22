@@ -69,11 +69,14 @@ function events(from, to) {
   return out;
 }
 
-const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: cfg.detect, notifications: cfg.detect, serviceHealthy: cfg.detect });
+const given = {};
+// With grant=1 every switch goes on when the app sends you to it; without it you come back empty-handed.
+const came = (key) => { if (get('grant', '0') === '1') { given[key] = true; if (key === 'accessibility') given.serviceHealthy = true; if (key === 'usageStats') cfg.usage = true; } setTimeout(() => { document.dispatchEvent(new Event('visibilitychange')); }, 50); };
+const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: cfg.detect, notifications: cfg.detect && get('notif', '1') === '1', serviceHealthy: cfg.detect, ...given });
 export const phone = {
   async start() {}, async stop() {},
   async getPermissionStatus() { return perms(); },
-  async openAccessibilitySettings() {}, async openUsageAccessSettings() {}, async openOverlaySettings() {}, async openNotificationSettings() {},
+  async openAccessibilitySettings() { came('accessibility'); }, async openUsageAccessSettings() { came('usageStats'); }, async openOverlaySettings() { came('overlay'); }, async openNotificationSettings() {},
   async openAppInfo() { return true; },
   async openOemAutostartSettings() { return true; },
   async getInstalledApps() { return APPS.map(([packageName, label, category]) => ({ packageName, label, category, iconBase64: null })); },

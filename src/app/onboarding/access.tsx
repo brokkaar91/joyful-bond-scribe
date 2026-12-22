@@ -3,8 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import { BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, SettingsHint } from '@/components';
+import { PROEF } from '@/config/trial';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import SwitchPicture from '@/proef/permissions/SwitchPicture';
 import { useOnboarding } from '@/store/onboarding';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
@@ -76,7 +78,7 @@ export default function Access() {
           {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
-      <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />
+      {PROEF ? <SwitchPicture kind="usage" /> : <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />}
     </OnboardingStep>
   );
 }

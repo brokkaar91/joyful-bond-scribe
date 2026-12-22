@@ -13,11 +13,11 @@ WAIT=1600 node tools/preview/shot.js /tmp/shots/nl 360 "lang=nl&premium=1" /toda
 
 `shot.js <folder> <width> "<query>" <route…>` saves the whole screen as one picture and prints per
 route: `ok`, or errors, `CUT` (cut-off text), `OUT` (text outside the screen), `NEARLY EMPTY`.
-Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after opening. `DPR=2` gives sharp pictures for Geoff, `HEIGHT=640` a small phone (780 otherwise), `NOGROW=1` only what is on screen, `SMALL=1` also lists buttons under
+Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after opening. `DPR=2` gives sharp pictures for Geoff, `HEIGHT=640` a small phone (780 otherwise), `NOGROW=1` only what is on screen, `MOTION=1` with animations, `SMALL=1` also lists buttons under
 48 dp. Run a few of these next to each other in one command; four at a time is fine.
 
 Query: `lang=nl|en|de|fr` · `premium=0|1` · `onboarded=0` (first start) · `detect=0` (accessibility off) ·
-`usage=0` (no usage access) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
+`usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
 all) · `challenge=N` · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
 The trial app (docs/PROEF.md) needs `EXPO_PUBLIC_PROEF=1 EXPO_PUBLIC_PREMIUM_PREVIEW=1` in front of `build.py`. Extra in

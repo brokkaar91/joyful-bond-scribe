@@ -19,6 +19,7 @@ import { usePermissions } from '@/store/permissions';
 import { requirePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
+import { HeadsUpCard, useHeadsUp } from '../permissions/HeadsUp';
 import { SuggestionCard, useSuggestion } from '../Suggestion';
 import { LILAC } from '../ui/colors';
 import Toast from '../ui/Toast';
@@ -39,6 +40,7 @@ export default function RulesToday({ greeting, pill }: { greeting: string; pill:
   const [toast, setToast] = useState<{ text: string } | null>(null);
   const say = useCallback((text: string) => setToast({ text }), []);
   const suggestion = useSuggestion(now, say);
+  const headsUp = useHeadsUp(now, say);
 
   const { example } = suggestion;
   const { ready } = now;
@@ -193,7 +195,7 @@ export default function RulesToday({ greeting, pill }: { greeting: string; pill:
                 <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/health')} />
               </GlassCard>
             ) : null}
-            {suggestion.shown && !locked ? <SuggestionCard now={now} shown={suggestion.shown} onAnswer={(yes) => void suggestion.answer(yes)} /> : null}
+            {suggestion.shown && !locked ? <SuggestionCard now={now} shown={suggestion.shown} onAnswer={(yes) => void suggestion.answer(yes)} /> : headsUp.shown && !locked && status !== 'off' ? <HeadsUpCard onAnswer={(yes) => void headsUp.answer(yes)} /> : null}
             {needsUsage ? null : (
               <Pressable accessibilityRole="button" onPress={() => router.navigate('/week')}>
                 <GlassCard style={[styles.card, styles.back]}>

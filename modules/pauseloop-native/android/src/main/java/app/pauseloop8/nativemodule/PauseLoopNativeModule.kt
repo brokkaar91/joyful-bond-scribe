@@ -113,8 +113,8 @@ class PauseLoopNativeModule : Module() {
     }
 
     AsyncFunction("openAccessibilitySettings") { settings.openAccessibility() }
-    AsyncFunction("openUsageAccessSettings") { settings.openUsageAccess() }
-    AsyncFunction("openOverlaySettings") { settings.openOverlay() }
+    AsyncFunction("openUsageAccessSettings") { settings.openUsageAccess(appContext.currentActivity) }
+    AsyncFunction("openOverlaySettings") { settings.openOverlay(appContext.currentActivity) }
     AsyncFunction("openNotificationSettings") { settings.openNotifications() }
     AsyncFunction("openAppInfo") { packageName: String -> settings.openAppInfo(packageName) }
     AsyncFunction("openOemAutostartSettings") { settings.openOemAutostart() }

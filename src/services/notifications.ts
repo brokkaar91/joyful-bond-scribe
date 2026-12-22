@@ -38,6 +38,11 @@ async function ensureChannels(): Promise<void> {
   }
 }
 
+/** Whether Android still shows its own small question; after two times no it does not, and only its settings page is left. */
+export async function canAskNotifications(): Promise<boolean> {
+  return (await Notifications.getPermissionsAsync()).canAskAgain;
+}
+
 export async function setupNotifications(): Promise<boolean> {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({

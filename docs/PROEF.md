@@ -200,3 +200,13 @@ look for and not find, and which one would you give to a friend?
   - "Nieuw blok" also has the ready-made blocks of the real app. Seintjes moved to "Je telefoon" in Settings.
 - 2026-12-22, step 6 (first part): every screen of both versions looked at in Dutch and English, also on a small phone, as a free customer, without permissions and without apps. Fixed: "Je tijd is op" during a Focus, a resting app in the total, the tab bar over "Nieuw blok". Checklist for Geoff: `docs/PROEF-TEST.md`.
 - 2026-12-22, step 6: full test app built from commit 0164590 (EAS build 5f8684ba, profile `proef`): https://expo.dev/artifacts/eas/3Mv-lZgrL-Os-27l8GYAM-d1g5wUMGIZqBl9Xx-IOi8.apk . Not yet tried on a real phone.
+- 2026-12-22, permissions made easier (Geoff chose options 1 and 2, with the light way behind "Niet nu"). `src/proef/permissions/`:
+  - The first minute asks for two switches instead of four, in both versions: usage access and the Accessibility Service.
+    "Display over other apps" is asked only without that service: Android lets an app with a connected accessibility
+    service open its own screen. **To be proven on Geoff's phone**; if it fails there, overlay comes back as a third.
+  - Before each switch a drawn Android page with a finger (`SwitchPicture`, steps in `src/lib/switchSteps.ts`; Samsung and
+    Xiaomi have one page more). Google's explanation and the tick stay, on a page of their own, before it.
+  - ScreenLimit comes back by itself after usage access and overlay too (`SettingsLauncher.comeBackWhen`). Android may
+    refuse that; the picture says to tap back then. Back without the switch on: "Hij staat nog niet aan", with help.
+  - Notifications are asked once on the home screen after the first full day, as a heads-up before the limit (`HeadsUp`).
+    "Ja" brings up Android's own small question; a no there is final, nobody is sent on to the settings page.

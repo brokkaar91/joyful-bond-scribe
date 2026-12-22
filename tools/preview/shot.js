@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
   const queue = [...routes];
   const report = [];
   async function worker() {
-    const ctx = await b.newContext({ viewport: { width, height: HEIGHT }, locale, timezoneId: 'Europe/Amsterdam', deviceScaleFactor: Number(process.env.DPR ?? 1), reducedMotion: 'reduce' });
+    const ctx = await b.newContext({ viewport: { width, height: HEIGHT }, locale, timezoneId: 'Europe/Amsterdam', deviceScaleFactor: Number(process.env.DPR ?? 1), reducedMotion: process.env.MOTION ? 'no-preference' : 'reduce' });
     for (let route = queue.shift(); route; route = queue.shift()) {
       const page = await ctx.newPage();
       const errors = [];

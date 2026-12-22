@@ -22,6 +22,7 @@ import Ring, { MiniRing } from '../ui/Ring';
 import { Group, Quiet, Row } from '../ui/Rows';
 import Sheet from '../ui/Sheet';
 import Toast from '../ui/Toast';
+import { HeadsUpCard, useHeadsUp } from '../permissions/HeadsUp';
 import { SuggestionCard, useSuggestion } from '../Suggestion';
 import { useNow } from '../useNow';
 import AddSheet from './AddSheet';
@@ -53,6 +54,7 @@ export default function SimpleHome() {
   const say = useCallback((text: string) => setToast({ text }), []);
   const close = useCallback(() => setOpen(null), []);
   const suggestion = useSuggestion(now, say);
+  const headsUp = useHeadsUp(now, say);
 
   // Back from another screen ("Settings"), or fresh from the first minute.
   useEffect(() => {
@@ -147,7 +149,7 @@ export default function SimpleHome() {
           {now.ready ? (
             <>
               <View style={styles.middle}>{theRing()}</View>
-              {idea ? <SuggestionCard now={now} shown={idea} onAnswer={(yes) => void suggestion.answer(yes)} /> : sentence()}
+              {idea ? <SuggestionCard now={now} shown={idea} onAnswer={(yes) => void suggestion.answer(yes)} /> : headsUp.shown && !locked && !off ? <HeadsUpCard onAnswer={(yes) => void headsUp.answer(yes)} /> : sentence()}
               {rows.length === 0 ? (
                 <Text style={[t.body, styles.empty, { color: c.textSecondary }]}>{tr('Which app takes your time? Choose it, and ScreenLimit does the rest.')}</Text>
               ) : null}

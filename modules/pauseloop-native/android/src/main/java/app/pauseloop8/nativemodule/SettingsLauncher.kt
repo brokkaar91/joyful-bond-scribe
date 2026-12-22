@@ -1,5 +1,7 @@
 package app.pauseloop8.nativemodule
 
+import android.app.Activity
+import android.app.AppOpsManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -7,7 +9,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
+import android.util.Log
 
 /**
  * Deep links into the Android settings screens the user needs.
@@ -31,6 +36,18 @@ class SettingsLauncher(private val context: Context) {
       sentToSwitchAt = 0L
       return soon
     }
+
+    /** ScreenLimit to the front, instead of leaving someone deep in Android's settings. */
+    fun bringBack(context: Context) {
+      try {
+        context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { open ->
+          open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+          context.startActivity(open)
+        }
+      } catch (t: Throwable) {
+        Log.w(ForegroundBus.TAG, "Could not come back to the app: ${t.message}")
+      }
+    }
   }
 
   /**
@@ -48,16 +65,63 @@ class SettingsLauncher(private val context: Context) {
   }
 
   /** ScreenLimit's own page where the phone has one (Android 10 and up), otherwise the whole list. */
-  fun openUsageAccess(): Boolean =
-    open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:${context.packageName}"))) ||
-      open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+  fun openUsageAccess(from: Activity?): Boolean {
+    comeBackWhen(AppOpsManager.OPSTR_GET_USAGE_STATS) { PermissionStatus(context).read().usageStats }
+    return open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:${context.packageName}")), from) ||
+      open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), from)
+  }
 
-  fun openOverlay() = open(
-    Intent(
-      Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-      Uri.parse("package:${context.packageName}"),
-    ),
-  )
+  fun openOverlay(from: Activity?): Boolean {
+    comeBackWhen(AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW) { Settings.canDrawOverlays(context) }
+    return open(
+      Intent(
+        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+        Uri.parse("package:${context.packageName}"),
+      ),
+      from,
+    )
+  }
+
+  private val main = Handler(Looper.getMainLooper())
+  private var switchListener: AppOpsManager.OnOpChangedListener? = null
+
+  /**
+   * Come back once, when the switch behind [op] goes on within five minutes.
+   * Android may refuse or be late; then the user taps back, which the screen
+   * says as well. Nothing depends on it.
+   */
+  private fun comeBackWhen(op: String, granted: () -> Boolean) {
+    val ops = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return
+    val since = System.currentTimeMillis()
+    main.post {
+      stopWaiting(ops)
+      if (granted()) return@post
+      val listener = AppOpsManager.OnOpChangedListener { _, changed ->
+        if (changed == context.packageName) main.post { switched(ops, since, granted) }
+      }
+      switchListener = listener
+      try {
+        ops.startWatchingMode(op, context.packageName, listener)
+      } catch (t: Throwable) {
+        switchListener = null
+        Log.w(ForegroundBus.TAG, "Could not wait for the switch: ${t.message}")
+      }
+    }
+  }
+
+  private fun switched(ops: AppOpsManager, since: Long, granted: () -> Boolean) {
+    if (switchListener == null) return
+    val late = System.currentTimeMillis() - since > COME_BACK_MS
+    if (!late && !granted()) return
+    stopWaiting(ops)
+    if (!late) bringBack(context)
+  }
+
+  private fun stopWaiting(ops: AppOpsManager) {
+    val listener = switchListener ?: return
+    switchListener = null
+    ops.stopWatchingMode(listener)
+  }
 
   /** Another app's page in Android's settings (App info), for the trial app: putting the real one to rest. */
   fun openAppInfo(packageName: String): Boolean =
@@ -116,10 +180,14 @@ class SettingsLauncher(private val context: Context) {
 
   fun manufacturer(): String = Build.MANUFACTURER
 
-  private fun open(intent: Intent): Boolean {
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  /**
+   * `from`: open the page on top of this screen, in ScreenLimit's own task, so
+   * that back leads straight to ScreenLimit and Android lets it come back.
+   */
+  private fun open(intent: Intent, from: Activity? = null): Boolean {
+    if (from == null) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     return try {
-      context.startActivity(intent)
+      (from ?: context).startActivity(intent)
       true
     } catch (_: ActivityNotFoundException) {
       false

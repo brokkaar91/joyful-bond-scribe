@@ -1661,5 +1661,22 @@
  "{time} in your apps today": "Vandaag {time} in je apps",
  "Your time for today is up. Tomorrow you start again.": "Je tijd voor vandaag is op. Morgen begin je opnieuw.",
  "{left} left of your {total}": "Nog {left} over van je {total}",
- "No block planned. Make one in Rules": "Geen blok gepland. Maak er een bij Regels"
+ "No block planned. Make one in Rules": "Geen blok gepland. Maak er een bij Regels",
+ "Downloaded apps": "Gedownloade apps",
+ "Allow": "Toestaan",
+ "Done. You get a heads-up just before your time is up.": "Gelukt. Je krijgt een seintje vlak voor je tijd op is.",
+ "Shall I give you a heads-up just before your time is up?": "Zal ik je een seintje geven vlak voor je tijd op is?",
+ "Yes, please": "Ja, graag",
+ "Your shield is on": "Je schild staat aan",
+ "That was all. ScreenLimit now steps in the moment you open an app.": "Dat was alles. ScreenLimit is er nu bij zodra je een app opent.",
+ "That was all. The pause may come a moment later.": "Dat was alles. De pauze kan iets later komen.",
+ "It works without it too": "Het kan ook zonder",
+ "The pause then comes a moment later, and Site block doesn’t work. You only need this:": "De pauze komt dan iets later en Site block werkt niet. Je hebt alleen dit nodig:",
+ "Not on yet": "Hij staat nog niet aan",
+ "This is what you tap": "Hier tik je zo op",
+ "Almost there. Try it once more.": "Je bent er bijna. Probeer het nog een keer.",
+ "Android opens its own settings now.": "Zo meteen opent Android zijn eigen instellingen.",
+ "In Android’s settings, tap: {steps}": "Tik in de instellingen van Android op: {steps}",
+ "Then ScreenLimit comes back by itself.": "Daarna komt ScreenLimit vanzelf terug.",
+ "Then ScreenLimit comes back. If not, just tap back.": "Daarna komt ScreenLimit terug. Zo niet, tik dan op terug."
 }
