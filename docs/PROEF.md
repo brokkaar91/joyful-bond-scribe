@@ -211,3 +211,4 @@ look for and not find, and which one would you give to a friend?
     refuse that; the picture says to tap back then. Back without the switch on: "Hij staat nog niet aan", with help.
   - Notifications are asked once on the home screen after the first full day, as a heads-up before the limit (`HeadsUp`).
     "Ja" brings up Android's own small question; a no there is final, nobody is sent on to the settings page.
+- 2026-12-22: build with the two switches and the small phone: commit a2da03d, EAS build 1cce7821, https://expo.dev/artifacts/eas/GXpaLLluBiO3Vzk4pBq6rsA2htYNd-uZ1zCBwnQF4nY.apk
