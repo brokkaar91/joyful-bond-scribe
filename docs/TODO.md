@@ -68,6 +68,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
+- [ ] Advertenties in de gratis versie? (Geoffs vraag, 2026-12-22) Advies: niet doen. Schatting per 1.000 downloads in het eerste jaar: advertenties €40 tot €150, Premium €280 tot €590. Google verbiedt advertenties op het pauzescherm, en “geen advertenties, geen trackers” staat in de app, op de site en in de Play Store. Beter: een tweede kans op de proefweek na het eerste weekbericht.
 - [ ] Kiezen: minder technisch, zes plekken met opties om aan te tikken (2026-12-22): https://claude.ai/artifact/3XfYySkExAS1fDXbVbdaBg (advies: 1A + 1B, 2A, 3A, 4B, 5A, 6A). Bouwen in de test-app, daarna pas in de echte app. Het betaalscherm blijft in de start: volgens het RevenueCat-rapport van 2025 begint ruim 8 op de 10 proefweken op de dag van installeren.
 - [ ] Technische woorden vervangen (tabel onderaan datzelfde bord), in vier talen, samen met de keuze hierboven.
 - [ ] Oud Focus-scherm `src/app/settings/deep-pause.tsx` weghalen: er leidt geen knop meer naartoe. Wacht op Geoffs ja.
@@ -81,6 +82,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 
 ## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")
+- [ ] iPhone-versie: eigen gesprek https://claude.ai/code/session_01PsatrXRLyJ5Ucvv2QdcYm3, branch `iphone`, bouwopdracht `docs/IPHONE.md` op die branch (2026-12-22). Eerst alleen het uitzoekwerk en de tekeningen. Geoff regelt: Apple Developer-account (€ 99 per jaar), Apple's toestemming voor Family Controls (voor de app en voor elk los onderdeel), en een iPhone om op te testen.
 - [ ] Store listing experiment: korte beschrijving, daarna screenshots (elk minstens 7 dagen)
 - [ ] Reviews beantwoorden in Play Console
 - [ ] Na een maand de zoektermen bekijken en de tekst bijstellen

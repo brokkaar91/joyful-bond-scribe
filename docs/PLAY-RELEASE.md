@@ -309,12 +309,14 @@ tijdens de interne test.
 
 ## 9. Later: iPhone (Apple)
 
-De iPhone-versie is een apart project; Android gaat voor. Wat er nodig is:
+De iPhone-versie is een apart project; Android gaat voor. Het loopt in een eigen gesprek op de branch `iphone`
+(sinds 2026-12-22), met de bouwopdracht in `docs/IPHONE.md` op die branch. Wat er nodig is:
 
 1. **Apple Developer Program**: € 99 per jaar, [developer.apple.com](https://developer.apple.com).
    Als organisatie ook hier een D-U-N-S-nummer (hetzelfde als bij Google).
 2. **Family Controls-toestemming aanvragen.** Apple laat alleen apps met toestemming de
-   Screen Time-functies gebruiken (apps blokkeren, afschermen). Aanvragen via
+   Screen Time-functies gebruiken (apps blokkeren, afschermen). Je vraagt het aan voor de app
+   én voor elk los onderdeel ervan (Apple noemt dat extensies). Aanvragen via
    `developer.apple.com/contact/request/family-controls-distribution`:
    - App-naam, bundle-id (bijvoorbeeld `com.getscreenlimit.app`), en uitleg:
      ```
