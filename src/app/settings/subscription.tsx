@@ -34,14 +34,8 @@ export default function Subscription() {
         ? {
             title: tr('Free'),
             text: FEATURES.ai
-              ? tr('Pauses, Think first, the Daily limit, {apps} apps and {blocks} block. Free for good.', {
-                  apps: FREE_LIMITS.scrollApps,
-                  blocks: FREE_LIMITS.schedules,
-                })
-              : tr('Pauses, the Daily limit, {apps} apps and {blocks} block. Free for good.', {
-                  apps: FREE_LIMITS.scrollApps,
-                  blocks: FREE_LIMITS.schedules,
-                }),
+              ? tr('One app with its pause and limits, Think first and {blocks} block. Free for good.', { blocks: FREE_LIMITS.schedules })
+              : tr('One app with its pause and limits, and {blocks} block. Free for good.', { blocks: FREE_LIMITS.schedules }),
           }
         : entitlement.kind === 'lifetime'
           ? { title: tr('Premium for life'), text: tr('Paid once. Nothing renews.') }
@@ -88,7 +82,7 @@ export default function Subscription() {
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and ScreenLimit keeps pausing your {apps} most-used apps. Your settings stay, so Premium picks up where you left off.', { apps: FREE_LIMITS.scrollApps })}
+        {tr('When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and one app of your choice keeps its pause. Your settings stay, so Premium picks up where you left off.')}
       </Text>
     </SettingsScreen>
   );

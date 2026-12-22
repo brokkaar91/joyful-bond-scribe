@@ -4,7 +4,9 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { diamondState } from '@/lib/challenge';
+import { TRIAL_DAYS } from '@/config/billing';
+import { formatDay } from '@/lib/format';
+import { diamondState, trialButton } from '@/lib/trial';
 import { usePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { FEATURES } from '@/config/features';
@@ -43,25 +45,28 @@ function Diamond({ size, colors }: { size: number; colors: readonly [string, str
 }
 
 /**
- * The Premium diamond on Today (Geoff, 2026-09-29: design PD3). Free: "7 days
- * free", and a short sheet on the way to the paywall. During the challenge:
- * its day, to the challenge. With Premium: gold, to the subscription.
+ * The Premium diamond on Today (Geoff, 2026-09-29: design PD3). Free: "1 month
+ * free", and a short sheet on the way to the paywall. During the free month:
+ * until when it is free. With Premium: gold, to the subscription.
  */
 export default function PremiumDiamond() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const entitled = usePremium((s) => s.entitled);
-  const challenge = usePremium((s) => s.challenge);
+  const entitlement = usePremium((s) => s.entitlement);
+  const hadPremium = usePremium((s) => s.hadPremium);
   const [open, setOpen] = useState(false);
-  const state = diamondState(entitled, challenge, new Date());
+  const state = diamondState(entitled, entitlement, hadPremium);
 
   const trial = state.kind === 'trial';
-  const tag = state.kind === 'try' ? tr('7 days free') : trial ? 'Premium' : null;
-  const label =
-    state.kind === 'try'
-      ? tr('Try Premium, 7 days free')
+  const free = state.kind === 'try' && state.free;
+  const tag = free ? tr('1 month free') : state.kind === 'premium' ? null : 'Premium';
+  const label = free
+    ? tr('Try Premium, the first month free')
+    : state.kind === 'try'
+      ? tr('See Premium')
       : trial
-        ? tr('Premium, free trial day {day} of 7', { day: state.day })
+        ? tr('Premium, free until {date}', { date: formatDay(state.until) })
         : tr('Your Premium subscription');
 
   // Free and during the trial: what Premium gives. Paid: the subscription.
@@ -104,11 +109,13 @@ export default function PremiumDiamond() {
               <Text accessibilityRole="header" style={[t.display, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>
                 {tr('ScreenLimit Premium')}
               </Text>
-              <View style={styles.freeTag}>
-                <Text style={[t.caption, { fontWeight: '800', color: '#E9D5FF' }]}>
-                  {trial ? tr('Free trial · day {day} of 7', { day: state.day }) : tr('7 days free')}
-                </Text>
-              </View>
+              {trial || free ? (
+                <View style={styles.freeTag}>
+                  <Text style={[t.caption, { fontWeight: '800', color: '#E9D5FF' }]}>
+                    {trial ? tr('Free until {date}', { date: formatDay(state.until) }) : tr('First month of the yearly plan free')}
+                  </Text>
+                </View>
+              ) : null}
             </View>
           </View>
           {POINTS.map((p) => (
@@ -119,11 +126,11 @@ export default function PremiumDiamond() {
           ))}
           {trial ? (
             <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
-              {tr('All of this is yours during your free trial. Keep it after day 7, or go back to the free version: you choose.')}
+              {tr('All of this is yours until {date}. After that you keep it, or go back to the free version: you choose.', { date: formatDay(state.until) })}
             </Text>
           ) : null}
           <PrimaryButton
-            label={trial ? tr('Keep Premium') : tr('Start 7 days free')}
+            label={trial ? tr('Keep Premium') : free ? trialButton(TRIAL_DAYS) : tr('See Premium')}
             onPress={() => {
               setOpen(false);
               if (trial) router.push('/settings/subscription');

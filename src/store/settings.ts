@@ -36,6 +36,8 @@ export type SettingsState = {
   budgetMin: number;
   /** Minutes a day per chosen app (GM1); they add up to budgetMin. */
   appTimers: AppTimers;
+  /** The one app that is paused on the free version: null = the most used, '' = none, on purpose. */
+  freeApp: string | null;
   /** What they said they want back (O1), by key. */
   reaches: string[];
   /** Age range midpoint from O4b, used by the years projection. */
@@ -64,6 +66,7 @@ export type SettingsState = {
   setHaptics: (on: boolean) => Promise<void>;
   setPauseStyle: (style: PauseStyle) => Promise<void>;
   setLanguage: (choice: LanguageChoice) => Promise<void>;
+  setFreeApp: (packageName: string) => Promise<void>;
   completeOnboarding: () => Promise<void>;
   /**
    * True when the build flag and the user's toggle allow this module, and
@@ -79,6 +82,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   firmness: { scroll: 'balanced', ai: 'balanced' },
   budgetMin: 0,
   appTimers: {},
+  freeApp: null,
   reaches: [],
   age: 24,
   nudges: { ...DEFAULT_NUDGE_SETTINGS },
@@ -91,7 +95,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language, appTimers, pauseStyle] =
+    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language, appTimers, pauseStyle, freeApp] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -107,6 +111,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting<LanguageChoice>('language', 'en'),
         getSetting<AppTimers>('appTimers', {}),
         getSetting<PauseStyle>('pauseStyle', DEFAULT_PAUSE_STYLE),
+        getSetting<string | null>('freeApp', null),
       ]);
     // Before anything renders, so every screen starts in the right language.
     applyLanguage(language);
@@ -120,6 +125,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
       firmness,
       budgetMin,
       appTimers,
+      freeApp,
       reaches,
       age,
       nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
@@ -144,6 +150,11 @@ export const useSettings = create<SettingsState>((set, get) => ({
     const modules = { ...get().modules, [key]: value };
     set({ modules });
     await setSetting('modules', modules);
+  },
+
+  async setFreeApp(packageName) {
+    set({ freeApp: packageName });
+    await setSetting('freeApp', packageName);
   },
 
   async setFirmness(which, value) {

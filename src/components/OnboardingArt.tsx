@@ -15,9 +15,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { tr } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 import { formatDecimal } from '@/lib/format';
 import { FREE_LIMITS } from '@/lib/premium';
+import { TRIAL_REMINDER_MS } from '@/lib/trial';
 import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
@@ -478,7 +479,8 @@ function Segment({ on, from, length }: { on: boolean; from: number; length: numb
 
 // ------------------------------------------------------------------ NO14 · the trial, drawn as a line
 
-export function TrialLine({ play }: { play: boolean }) {
+/** Today, the reminder and the last day of the free trial, as long as Google Play says it is. */
+export function TrialLine({ play, days }: { play: boolean; days: number }) {
   const { c, t } = useTheme();
   const motion = useMotionOn();
   const on = play && motion;
@@ -491,13 +493,14 @@ export function TrialLine({ play }: { play: boolean }) {
   }, [on, p, bell]);
   const line = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
   const ring = useAnimatedStyle(() => ({ transform: [{ rotate: `${18 * bell.value}deg` }] }));
+  const remind = Math.max(1, days - Math.round(TRIAL_REMINDER_MS / (24 * 60 * 60 * 1000)));
   const points = [
     { day: tr('Today'), text: tr('Everything on'), color: MINT },
-    { day: tr('Day 5'), text: tr('We remind you'), color: AMBER },
-    { day: tr('Day 7'), text: tr('Your report. You decide.'), color: '#A78BFA' },
+    { day: tr('Day {n}', { n: remind }), text: tr('We remind you'), color: AMBER },
+    { day: tr('Day {n}', { n: days }), text: tr('You decide'), color: '#A78BFA' },
   ];
   return (
-    <View style={[styles.trial, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessible accessibilityLabel={tr('Today everything is on. On day 5 we remind you. On day 7 you see your report and decide.')}>
+    <View style={[styles.trial, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessible accessibilityLabel={tr('Today everything is on. On day {remind} we remind you. On day {last} you decide.', { remind, last: days })}>
       <View style={styles.trialTrack}>
         <Animated.View style={[styles.trialLine, { transformOrigin: 'left' }, line]} />
       </View>
@@ -527,7 +530,7 @@ export function FreeVsPremium({ play }: { play: boolean }) {
   const { c, t } = useTheme();
   const yes = '✓';
   const rows: [string, string, string][] = [
-    [tr('A pause before your apps'), tr('{n} apps', { n: FREE_LIMITS.scrollApps }), tr('All apps')],
+    [tr('A pause before your apps'), trCount(FREE_LIMITS.scrollApps, '{n} app', '{n} apps'), tr('All apps')],
     [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
     [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
     [tr('Strict mode: no way around it'), '–', yes],

@@ -65,7 +65,7 @@ export default function DeepPauseSettings() {
   }
 
   async function start() {
-    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {})];
+    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {}, useSettings.getState().freeApp)];
     const next = startSession({
       label: tr('{minutes}-minute session', { minutes }),
       minutes,

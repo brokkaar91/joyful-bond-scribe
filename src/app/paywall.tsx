@@ -19,8 +19,10 @@ import {
 import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { timeBackFromTimers } from '@/lib/appTimers';
-import { formatDuration } from '@/lib/format';
+import { setSetting } from '@/db/repositories';
+import { formatDay, formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
+import { trialBadge, trialButton, trialLabel } from '@/lib/trial';
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
@@ -31,7 +33,7 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { FEATURES } from '@/config/features';
-import { dateLocale, tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -43,13 +45,9 @@ const INCLUDED: { icon: IconName; text: string }[] = [
   { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
 ];
 
-function formatDay(date: Date): string {
-  return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
-}
-
 /**
  * The paywall (docs/DECISIONS.md, 2026-09-24). After onboarding it offers the
- * 7-day challenge, which is the free trial; from a locked feature it names
+ * first month of the yearly plan for free; from a locked feature it names
  * that feature. It never hides the way out: "Continue with the free version"
  * is always on screen, and the price and first charge date sit right under
  * the button that starts it.
@@ -105,9 +103,10 @@ export default function Paywall() {
   }, [student, available]);
 
   const plan = plans.find((p) => p.kind === kind) ?? plans[0];
-  const yearly = plans.find((p) => p.kind === 'yearly') ?? fallbackPlans(false)[0]!;
   const trial = plan?.trialDays ?? null;
-  const firstCharge = trial ? new Date(Date.now() + trial * DAY_MS) : null;
+  const firstCharge = trial ? Date.now() + trial * DAY_MS : null;
+  // What the page is about, also while someone looks at a plan without a trial.
+  const offer = plans.find((p) => p.trialDays)?.trialDays ?? null;
 
   // The user's own numbers, only when they were measured (never estimated).
   const mine = useMemo(() => {
@@ -132,7 +131,7 @@ export default function Paywall() {
     setOfferRestore(false);
     if (PREMIUM_PREVIEW) {
       // Test builds: the whole week can be tried without a purchase.
-      await startMyChallenge({ trialEndsAt: Date.now() + 7 * DAY_MS, yearlyPrice: yearly.price });
+      await startMyChallenge();
       router.replace('/challenge');
       return;
     }
@@ -141,6 +140,9 @@ export default function Paywall() {
       return;
     }
     setBusy(true);
+    // For the reminder before the first payment. Kept first: the store may
+    // report the new trial before this call returns.
+    if (trial) await setSetting('trialPrice', plan.price);
     const outcome = await purchase(plan);
     setBusy(false);
     if (!outcome.ok) {
@@ -153,7 +155,7 @@ export default function Paywall() {
     const running = usePremium.getState().challenge;
     const runningNow = running && Date.now() < running.endsAt;
     if (e.kind === 'trial' || !runningNow) {
-      await startMyChallenge({ trialEndsAt: e.kind === 'trial' ? e.expiresAt : null, yearlyPrice: yearly.price });
+      await startMyChallenge();
     }
     router.replace('/challenge');
   }
@@ -173,7 +175,7 @@ export default function Paywall() {
   }
 
   const ctaLabel = trial
-    ? tr('Start my 7-day challenge')
+    ? trialButton(trial)
     : plan?.kind === 'lifetime'
       ? tr('Get Premium for life')
       : tr('Continue with Premium');
@@ -246,29 +248,29 @@ export default function Paywall() {
         </View>
 
         <View style={styles.head}>
-          <Text style={[t.label, { color: c.accent }]}>{featureLine ? tr('Premium') : tr('Your 7-day challenge')}</Text>
+          <Text style={[t.label, { color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
             {featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {story
-              ? tr('Free gives you the pause. Premium makes it hold, even at 23:30 on a weak evening.')
+              ? tr('Free pauses one app. Premium pauses them all, and holds late in the evening too.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
-              : tr('Seven days with everything unlocked. At the end you see what you won back, and you decide.')}
+              : tr('Everything unlocked. After a week you see what you won back; at the end you decide.')}
           </Text>
         </View>
 
         {story ? (
           <View style={styles.steps}>
             <FreeVsPremium play={play} />
-            {trial ? <TrialLine play={play} /> : null}
+            {trial ? <TrialLine play={play} days={trial} /> : null}
           </View>
         ) : trial ? (
           <View style={styles.steps}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Something new every day')}</Text>
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-              {tr('Everything is on from the start. Each day we put one feature forward with a short how-to, and day 7 brings your report.')}
+              {tr('Everything is on from the start. In the first week we put one feature forward each day, with a short how-to. Day 7 brings your first report.')}
             </Text>
             <UnlockGrid day={1} />
           </View>
@@ -336,7 +338,7 @@ export default function Paywall() {
           ? tr('{price} a month', { price: p.perMonth })
           : tr('Cancel anytime');
     const badge = p.trialDays
-      ? trCount(p.trialDays, '{n} DAY FREE', '{n} DAYS FREE')
+      ? trialBadge(p.trialDays)
       : p.laterPrice
         ? tr('−{n}%', { n: LIFETIME_DISCOUNT })
         : null;
@@ -346,7 +348,7 @@ export default function Paywall() {
         accessibilityState={{ selected }}
         accessibilityLabel={
           p.trialDays
-            ? trCount(p.trialDays, '{name}, {price}, {n} day free', '{name}, {price}, {n} days free', { name, price: p.price })
+            ? `${name}, ${p.price}, ${trialBadge(p.trialDays)}`
             : p.laterPrice
               ? `${name}, ${p.price}, ${tr('Launch offer · later {price}', { price: p.laterPrice })}`
               : `${name}, ${p.price}`

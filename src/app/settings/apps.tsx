@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Chip, RankedAppList, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
 import { toRanked, type PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
+import { appName } from '@/lib/appName';
 import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
-import { FREE_LIMITS, activeApps, appsLeft } from '@/lib/premium';
+import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { syncAppTimers } from '@/services/appTimers';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
@@ -29,8 +30,9 @@ export default function AppsSettings() {
   const usage = useUsage();
   const entitled = usePremium((s) => s.entitled);
   const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
-  const paused = activeApps(usage.apps, entitled, before ?? {});
-  const left = appsLeft(usage.apps, entitled);
+  const freeApp = useSettings((s) => s.freeApp);
+  const setFreeApp = useSettings((s) => s.setFreeApp);
+  const paused = activeApps(usage.apps, entitled, before ?? {}, freeApp);
   const thinkFirstOn = useSettings((s) => s.isModuleOn('ai'));
   const setModule = useSettings((s) => s.setModule);
 
@@ -77,10 +79,29 @@ export default function AppsSettings() {
   }
 
   function toggle(app: PickerApp) {
-    const on = !selected.has(app.packageName);
-    // Free: three apps with a pause; Think first for AI apps is never limited.
-    if (on && categoryFor(app.packageName) !== 'ai' && left === 0 && !requirePremium('apps')) return;
-    void setApp(app, on);
+    const pkg = app.packageName;
+    // Think first for AI apps is never limited.
+    if (entitled || categoryFor(pkg) === 'ai') return void setApp(app, !selected.has(pkg));
+
+    // Free: one app with a pause, and always the one you pick.
+    if (paused.has(pkg)) {
+      void setFreeApp(NO_FREE_APP).then(() => setApp(app, false));
+      return;
+    }
+    const pick = () => void setFreeApp(pkg).then(() => setApp(app, true));
+    const current = usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
+    if (!current) return pick();
+    const name = appName(pkg, app.label);
+    Alert.alert(
+      tr('One app is free'),
+      tr('Now that is {current}. Pause {app} instead, or pause them all with Premium?', { current: appName(current.package, current.label), app: name }),
+      [
+        { text: tr('Cancel'), style: 'cancel' },
+        { text: tr('All of them'), onPress: () => requirePremium('apps') },
+        { text: tr('{app} instead', { app: name }), onPress: pick },
+      ],
+      { cancelable: true },
+    );
   }
 
   return (
@@ -115,20 +136,13 @@ export default function AppsSettings() {
 
       {!entitled ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {left > 0
-            ? tr('Free: {max} apps, {left} left. With Premium, every app. Apps marked “Resting” wait for Premium.', {
-                max: FREE_LIMITS.scrollApps,
-                left,
-              })
-            : tr('Free: {max} apps. With Premium, every app. Apps marked “Resting” wait for Premium.', {
-                max: FREE_LIMITS.scrollApps,
-              })}
+          {tr('One app is free, for as long as you like. With Premium you pause them all; apps marked “Resting” wait for that.')}
         </Text>
       ) : null}
 
       <RankedAppList
         apps={ranked}
-        selected={selected}
+        selected={entitled ? selected : paused}
         measured={!needsUsage}
         note={false}
         onToggle={(pkg) => {
@@ -136,7 +150,11 @@ export default function AppsSettings() {
           if (app) toggle(app);
         }}
         trailing={(app) =>
-          selected.has(app.packageName) && !paused.has(app.packageName) ? <Chip label={tr('Resting')} tone="warning" /> : null
+          selected.has(app.packageName) && !paused.has(app.packageName) ? (
+            <View>
+              <Chip label={tr('Resting')} tone="warning" />
+            </View>
+          ) : null
         }
       />
 

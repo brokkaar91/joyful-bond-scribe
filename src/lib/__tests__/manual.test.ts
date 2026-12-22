@@ -195,7 +195,7 @@ describe('searching the manual', () => {
 describe('the manual matches the app', () => {
   const en = JSON.stringify(raw);
   it('states the free limits the app enforces', () => {
-    expect(en).toContain(`Free: ${FREE_LIMITS.scrollApps} apps`);
+    expect(en).toContain(`Free: ${FREE_LIMITS.scrollApps} app `);
     expect(en).toContain(`Free: ${FREE_LIMITS.schedules} block.`);
     expect(en).toContain(`Free up to ${FREE_LIMITS.focusMinutes} minutes`);
   });

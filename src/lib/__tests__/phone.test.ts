@@ -11,7 +11,6 @@ import type { HardBlockRule } from '../hardBlock';
 const IG = 'com.instagram.android';
 const TT = 'com.zhiliaoapp.musically';
 const YT = 'com.google.android.youtube';
-const SNAP = 'com.snapchat.android';
 const GAME = 'com.king.candycrushsaga';
 const CHAT = 'com.whatsapp';
 const CHROME = 'com.android.chrome';
@@ -34,6 +33,7 @@ const mockState = {
   premium: true,
   modules: {} as Record<string, boolean>,
   appTimers: {} as Record<string, number>,
+  freeApp: null as string | null,
   accessibility: true,
 };
 
@@ -212,6 +212,7 @@ jest.mock('../../store/settings', () => ({
       firmness: { scroll: 'balanced', ai: 'balanced' },
       appTimers: mockState.appTimers,
       baseline: null,
+      freeApp: mockState.freeApp,
       nightModeEnabled: true,
       startedAt: 0,
       nudges: { firstAfterMin: 20, maxPerDay: 3, quietFrom: 23, quietTo: 8, sleepIsGoal: false, triggers: { session: true, budget80: true } },
@@ -375,7 +376,7 @@ beforeEach(() => {
     pauses: [],
     scrolls: [],
   });
-  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, accessibility: true });
+  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, freeApp: null, accessibility: true });
   Object.assign(mockPhone, {
     under: 'home.screen',
     ours: false,
@@ -516,20 +517,36 @@ describe('one pause per opening', () => {
     expect(count()).toBe(1);
   });
 
-  it('pauses three apps on the free version and leaves the fourth alone', async () => {
+  it('pauses one app on the free version, the one picked, and leaves the others alone', async () => {
     mockState.premium = false;
-    mockDb.apps.push(app(SNAP, 'Snapchat'));
+    mockState.freeApp = TT;
     await start(clock(14));
-    // Without a week of usage: the first three by name.
-    await user.opens(SNAP);
-    const first = count();
-    await user.goesHome();
     await user.opens(IG);
-    await user.doesSomethingElse();
-    await user.opens(TT);
-    await user.doesSomethingElse();
+    await user.goesHome();
     await user.opens(YT);
-    expect(count() - first + first).toBe(3);
+    await user.goesHome();
+    expect(count()).toBe(0);
+    await user.opens(TT);
+    expect(count()).toBe(1);
+  });
+
+  it('pauses every chosen app again as soon as Premium is there', async () => {
+    mockState.premium = true;
+    mockState.freeApp = TT;
+    await start(clock(14));
+    for (const pkg of [IG, TT, YT]) {
+      await user.opens(pkg);
+      await user.doesSomethingElse();
+    }
+    expect(count()).toBe(3);
+  });
+
+  it('pauses nothing for free once the free app was switched off on purpose', async () => {
+    mockState.premium = false;
+    mockState.freeApp = '';
+    await start(clock(14));
+    await user.opens(IG);
+    expect(count()).toBe(0);
   });
 });
 
@@ -703,6 +720,7 @@ describe('a block that begins while the app is open', () => {
 
   it('does nothing for the free version beyond its one block', async () => {
     mockState.premium = false;
+    mockState.freeApp = IG;
     mockDb.schedules = [evening([TT], { id: 'a', fromHour: 1, toHour: 2 }), evening([IG], { id: 'b' })];
     await start(clock(22, 55));
     await user.opens(IG);

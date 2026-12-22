@@ -16,6 +16,7 @@ import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
+import { formatDay } from '@/lib/format';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -41,7 +42,7 @@ export default function More() {
   const planValue = !entitled
     ? tr('Free · see what Premium adds')
     : premium.kind === 'trial'
-      ? tr('Free trial · 7-day challenge')
+      ? tr('Free until {date}', { date: formatDay(premium.expiresAt ?? Date.now()) })
       : premium.kind === 'lifetime'
         ? tr('Premium for life')
         : premium.active

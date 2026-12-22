@@ -23,6 +23,7 @@ export { default as AppTimers } from './AppTimers';
 export { default as PremiumDiamond } from './PremiumDiamond';
 export { DurationSlider } from './DurationSlider';
 export { default as TimeWheels } from './TimeWheels';
+export { default as FreeAppCard } from './FreeAppCard';
 export { default as InviteTodayCard } from './InviteTodayCard';
 export { ChallengeTodayCard, UnlockGrid, UnlockSheet, UNLOCKS } from './ChallengeUnlocks';
 export { default as RankedAppList } from './RankedAppList';

@@ -2,11 +2,12 @@ import type { DeepPauseSchedule, DeepPauseSession } from '../deepPause';
 import {
   FREE_ENTITLEMENT,
   FREE_LIMITS,
+  NO_FREE_APP,
   RENEWING_GRACE_MS,
   activeApps,
   activeSchedules,
+  restingApps,
   activeSessions,
-  appsLeft,
   canAddSchedule,
   canFocusFor,
   entitlementValid,
@@ -87,19 +88,35 @@ describe('activeApps', () => {
     expect([...activeApps(apps, true)].sort()).toEqual(['a', 'b', 'c', 'chatgpt', 'd', 'gemini']);
   });
 
-  it('keeps the three most-used apps free, and every AI app', () => {
+  it('keeps the most-used app free, and every AI app', () => {
+    expect(FREE_LIMITS.scrollApps).toBe(1); // the texts say "one app"
     const active = activeApps(apps, false, { a: 5, b: 50, c: 20, d: 40 });
-    expect([...active].sort()).toEqual(['b', 'c', 'chatgpt', 'd', 'gemini']);
+    expect([...active].sort()).toEqual(['b', 'chatgpt', 'gemini']);
   });
 
-  it('picks the same three every time when nothing was measured', () => {
-    expect([...activeApps(apps, false)].sort()).toEqual(['a', 'b', 'c', 'chatgpt', 'gemini']);
+  it('picks the same one every time when nothing was measured', () => {
+    expect([...activeApps(apps, false)].sort()).toEqual(['a', 'chatgpt', 'gemini']);
   });
 
-  it('counts only non-AI apps against the free limit', () => {
-    expect(appsLeft([app('a'), app('chatgpt', 'ai')], false)).toBe(FREE_LIMITS.scrollApps - 1);
-    expect(appsLeft(apps, false)).toBe(0);
-    expect(appsLeft(apps, true)).toBe(Infinity);
+  it('pauses the app someone picked instead, as long as it is chosen', () => {
+    const before = { a: 5, b: 50, c: 20, d: 40 };
+    expect(activeApps(apps, false, before, 'c').has('c')).toBe(true);
+    expect(activeApps(apps, false, before, 'c').has('b')).toBe(false);
+    // e is not chosen any more: back to the most used.
+    expect(activeApps(apps, false, before, 'e').has('b')).toBe(true);
+    // With Premium the pick changes nothing.
+    expect(activeApps(apps, true, before, 'c').size).toBe(6);
+  });
+
+  it('puts no resting app in the place of a free app switched off on purpose', () => {
+    expect([...activeApps(apps, false, { b: 50 }, NO_FREE_APP)].sort()).toEqual(['chatgpt', 'gemini']);
+  });
+
+  it('names the chosen apps that rest until Premium', () => {
+    const active = activeApps(apps, false, { b: 50 });
+    expect(restingApps(apps, active).map((a) => a.package)).toEqual(['a', 'c', 'd']);
+    expect(restingApps(apps, active, { d: 40, c: 20 }).map((a) => a.package)).toEqual(['d', 'c', 'a']);
+    expect(restingApps(apps, activeApps(apps, true))).toEqual([]);
   });
 });
 

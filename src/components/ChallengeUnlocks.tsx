@@ -60,9 +60,9 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   apps: {
     icon: 'shield',
     title: () => tr('Every app'),
-    short: () => tr('No limit of 3'),
+    short: () => tr('As many as you want'),
     steps: () => [
-      tr('Free pauses 3 apps. Now add every app you want.'),
+      tr('Free pauses one app. Now add every app you want.'),
       tr('Each app gets its own limit.'),
       tr('Together they add up to your time back each week.'),
     ],

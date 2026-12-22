@@ -146,7 +146,7 @@ export default function Apps() {
 
       {!entitled && selected.size > FREE_LIMITS.scrollApps ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('The free version pauses your {apps} most-used apps. The 7-day challenge, next, lets you try all of them.', { apps: FREE_LIMITS.scrollApps })}
+          {tr('One app is free, for as long as you like. Premium pauses them all, and its first month is free.')}
         </Text>
       ) : null}
     </OnboardingStep>

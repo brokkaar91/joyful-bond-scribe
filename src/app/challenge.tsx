@@ -17,7 +17,6 @@ import {
 } from '@/components';
 import {
   CHALLENGE_DAYS,
-  TRIAL_REMINDER_MS,
   challengeDaysToRead,
   challengeResult,
   isChallengeOver,
@@ -26,18 +25,14 @@ import {
   type ChallengeUnlock,
 } from '@/lib/challenge';
 import { challengeShareText } from '@/lib/feedback';
-import { formatDuration } from '@/lib/format';
+import { formatDay, formatDuration } from '@/lib/format';
 import { maybeRequestReview } from '@/services/review';
 import * as systemUsage from '@/services/usage';
 import { fillEmptyChallenge, startMyChallenge } from '@/services/challenge';
 import { usePremium } from '@/store/premium';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
-import { dateLocale, tr, trCount } from '@/i18n';
-
-function formatDay(ms: number): string {
-  return new Date(ms).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
-}
+import { tr, trCount } from '@/i18n';
 
 /**
  * The 7-day challenge: where the week stands, and on day 7 the result. The
@@ -80,7 +75,7 @@ export default function ChallengeScreen() {
       <SettingsScreen help="challenge" backLabel={tr('Back')} title={tr('7-day challenge')} subtitle={tr('Seven days of winning time back, measured against your week before ScreenLimit.')}>
         {needsUsageAccess ? <UsageAccessNotice what={tr('your challenge')} /> : null}
         {hasApps ? (
-          <PrimaryButton label={tr('Start a 7-day challenge')} disabled={needsUsageAccess} onPress={() => void startMyChallenge({})} />
+          <PrimaryButton label={tr('Start a 7-day challenge')} disabled={needsUsageAccess} onPress={() => void startMyChallenge()} />
         ) : (
           <>
             <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
@@ -97,7 +92,7 @@ export default function ChallengeScreen() {
   const day = shownDay(challenge, now);
   const over = isChallengeOver(challenge, now);
   const back = result?.minutesBack ?? 0;
-  const trialRunning = challenge.withTrial && !over && entitlement.kind === 'trial';
+  const trialEnd = entitlement.active && entitlement.kind === 'trial' ? entitlement.expiresAt : null;
 
   return (
     <SettingsScreen help="challenge"
@@ -158,16 +153,13 @@ export default function ChallengeScreen() {
       ) : null}
       {!over ? <NotificationsNotice /> : null}
 
-      {trialRunning ? (
+      {trialEnd !== null ? (
         <GlassCard style={styles.card}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your free week')}</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Free until {date}', { date: formatDay(trialEnd) })}</Text>
           <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>
             {entitlement.willRenew
-              ? tr('Premium is free until {endsAt}. We remind you on {reminder}. Don’t want to continue? Cancel in Google Play before then and you pay nothing.', {
-                  endsAt: formatDay(challenge.endsAt),
-                  reminder: formatDay(challenge.endsAt - TRIAL_REMINDER_MS),
-                })
-              : tr('You canceled, so you pay nothing. Premium stays on until {endsAt}.', { endsAt: formatDay(challenge.endsAt) })}
+              ? tr('We remind you two days before. Don’t want to continue? Cancel in Google Play before then and you pay nothing.')
+              : tr('You canceled, so you pay nothing. Premium stays on until {endsAt}.', { endsAt: formatDay(trialEnd) })}
           </Text>
           <TextButton label={tr('Manage in Settings')} onPress={() => router.push('/settings/subscription')} />
         </GlassCard>
@@ -188,7 +180,7 @@ export default function ChallengeScreen() {
               onPress={() => router.push({ pathname: '/paywall', params: { source: 'challenge' } })}
             />
           ) : null}
-          <TextButton label={tr('Start another 7-day challenge')} onPress={() => void startMyChallenge({})} />
+          <TextButton label={tr('Start another 7-day challenge')} onPress={() => void startMyChallenge()} />
         </View>
       ) : null}
       {over ? <NewsletterCard source="app-challenge" /> : null}

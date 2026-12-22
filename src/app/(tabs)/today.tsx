@@ -17,6 +17,7 @@ import {
   DurationSlider,
   GlassCard,
   Icon,
+  FreeAppCard,
   InviteTodayCard,
   Logo,
   LogoLockup,
@@ -52,7 +53,7 @@ import {
 } from '@/lib/deepPause';
 import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { isChallengeOver } from '@/lib/challenge';
-import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
+import { FREE_LIMITS, activeApps, activeSchedules, restingApps, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
@@ -220,10 +221,12 @@ export default function Today() {
     void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, current]) => setMonthDays([...past, current]));
   }, [period, loads]);
 
-  // The apps that are really paused: every chosen one with Premium, three
+  // The apps that are really paused: every chosen one with Premium, one
   // (plus AI apps) without.
-  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
+  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
   const selected = usage.apps.filter((a) => paused.has(a.package));
+  const resting = restingApps(usage.apps, paused, settings.baseline?.perAppDailyMinutes);
+  const freeApp = selected.find((a) => a.category !== 'ai');
   const aiCount = selected.filter((a) => a.category === 'ai').length;
   const running = isSessionActive(session, now) && session !== null;
   const protection = protectionStatus(perms);
@@ -586,6 +589,8 @@ export default function Today() {
             <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/health')} />
           </GlassCard>
         ) : null}
+
+        {!entitled && settings.freeApp === null && freeApp && resting.length > 0 ? <FreeAppCard active={freeApp} resting={resting} /> : null}
 
         {!running && !needsUsage ? dashboard : null}
 

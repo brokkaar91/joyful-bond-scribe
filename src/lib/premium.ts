@@ -7,16 +7,16 @@ import { tr } from '@/i18n';
  * not (or no longer) active. Everything here is pure; the store and the
  * watcher only ask it questions.
  *
- * The free version must be good enough to recommend (docs/DECISIONS.md,
- * 2026-09-24): pauses, App limit, three apps and one block, and the Scroll
- * limit at 15 minutes (2026-12-19); its own time and dimming are Premium.
- * When Premium ends nothing locks anyone in: strict blocks end, extra blocks
- * rest, and the chosen apps beyond three simply stop being paused.
+ * Free is everything ScreenLimit does for one app, for good (Geoff,
+ * 2026-12-22; it was three): the pause, its limits, the Scroll limit at 15
+ * minutes, one block and a short Focus. The second app is Premium, with the
+ * first month free. When Premium ends nothing locks anyone in: strict blocks
+ * end, extra blocks rest, and one app keeps its pause.
  */
 
 export const FREE_LIMITS = {
-  /** Apps with a block screen. AI apps with Think first do not count. */
-  scrollApps: 3,
+  /** Apps with a pause. AI apps with Think first do not count. Texts say "one app": change them with it. */
+  scrollApps: 1,
   /** Blocks with set times (Bedtime, Deep work…). */
   schedules: 1,
   /** Longest Focus-now session. */
@@ -135,34 +135,40 @@ export function entitlementValid(e: Entitlement, now: number): boolean {
 
 type AppLike = { package: string; category: string; selected: boolean };
 
+/** The free app was switched off on purpose: none of the resting apps takes its place. */
+export const NO_FREE_APP = '';
+
 /**
  * The chosen apps that are actually paused. With Premium, all of them. Free,
- * every chosen AI app (Think first stays free) plus three other apps: the ones
- * used most before ScreenLimit, so the limit keeps the apps that matter most.
+ * every chosen AI app (Think first stays free) plus one other app: the one the
+ * person picked (`freeApp`), or else the one used most before ScreenLimit.
  */
 export function activeApps(
   apps: AppLike[],
   entitled: boolean,
   usageBefore: Record<string, number> = {},
+  freeApp: string | null = null,
 ): Set<string> {
   const chosen = apps.filter((a) => a.selected);
   if (entitled) return new Set(chosen.map((a) => a.package));
   const ai = chosen.filter((a) => a.category === 'ai');
   const other = chosen
-    .filter((a) => a.category !== 'ai')
+    .filter((a) => a.category !== 'ai' && freeApp !== NO_FREE_APP)
     .sort(
       (a, b) =>
-        (usageBefore[b.package] ?? 0) - (usageBefore[a.package] ?? 0) || a.package.localeCompare(b.package),
+        Number(b.package === freeApp) - Number(a.package === freeApp) ||
+        (usageBefore[b.package] ?? 0) - (usageBefore[a.package] ?? 0) ||
+        a.package.localeCompare(b.package),
     )
     .slice(0, FREE_LIMITS.scrollApps);
   return new Set([...ai, ...other].map((a) => a.package));
 }
 
-/** How many more non-AI apps can be chosen for free; Infinity with Premium. */
-export function appsLeft(apps: AppLike[], entitled: boolean): number {
-  if (entitled) return Infinity;
-  const used = apps.filter((a) => a.selected && a.category !== 'ai').length;
-  return Math.max(0, FREE_LIMITS.scrollApps - used);
+/** The chosen apps that wait for Premium, most used first: no pause now, and back by themselves with it. */
+export function restingApps<T extends AppLike>(apps: T[], active: ReadonlySet<string>, usageBefore: Record<string, number> = {}): T[] {
+  return apps
+    .filter((a) => a.selected && !active.has(a.package))
+    .sort((a, b) => (usageBefore[b.package] ?? 0) - (usageBefore[a.package] ?? 0));
 }
 
 /**

@@ -1,6 +1,11 @@
-import { decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
+import { dateLocale, decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
 
 /** Human-readable durations, matching the copy in the designs. */
+
+/** A date without the year: "January 21", "21 januari". */
+export function formatDay(ms: number): string {
+  return new Date(ms).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
+}
 
 /** 1.5 → "1.5", or "1,5" in Dutch, German and French. */
 export function formatDecimal(value: number, digits = 1): string {

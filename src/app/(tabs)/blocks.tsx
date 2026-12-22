@@ -96,7 +96,7 @@ export default function Blocks() {
   const chosen = usage.apps.filter((a) => a.selected);
   // What really runs: free, that is the first block and the three most-used apps.
   const inSchedule = new Set(activeSchedules(schedules, entitled).filter((s) => s.enabled).flatMap((s) => s.packages));
-  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
+  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
 
   /** One line per app: everything that happens when you open it, strongest last. */
   function modeFor(pkg: string, category: string): { text: string; color: string } {
