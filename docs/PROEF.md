@@ -199,3 +199,4 @@ look for and not find, and which one would you give to a friend?
   - The switches of the blocks on an app's page are about that app in the block, not about the whole block.
   - "Nieuw blok" also has the ready-made blocks of the real app. Seintjes moved to "Je telefoon" in Settings.
 - 2026-12-22, step 6 (first part): every screen of both versions looked at in Dutch and English, also on a small phone, as a free customer, without permissions and without apps. Fixed: "Je tijd is op" during a Focus, a resting app in the total, the tab bar over "Nieuw blok". Checklist for Geoff: `docs/PROEF-TEST.md`.
+- 2026-12-22, step 6: full test app built from commit 0164590 (EAS build 5f8684ba, profile `proef`): https://expo.dev/artifacts/eas/3Mv-lZgrL-Os-27l8GYAM-d1g5wUMGIZqBl9Xx-IOi8.apk . Not yet tried on a real phone.
