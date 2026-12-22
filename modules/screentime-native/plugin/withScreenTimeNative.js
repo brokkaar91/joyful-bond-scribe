@@ -1,3 +1,4 @@
+/* global __dirname */
 // Config plugin for the iPhone side of ScreenLimit. It only touches the iOS
 // project; the Android project is written by modules/pauseloop-native/plugin.
 const fs = require('fs');

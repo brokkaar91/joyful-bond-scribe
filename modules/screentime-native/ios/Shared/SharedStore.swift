@@ -11,7 +11,7 @@ struct SharedStore {
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
   }
 
-  /// Without the App Group (a simulator build has none) the app keeps to itself.
+  /// Without the App Group (a build signed without it) the app keeps to itself.
   static let shared: SharedStore = {
     let files = FileManager.default
     #if canImport(Darwin)
