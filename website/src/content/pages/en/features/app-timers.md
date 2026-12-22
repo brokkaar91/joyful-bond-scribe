@@ -5,7 +5,7 @@ description: "Give each app the minutes a day you want to spend on it. ScreenLim
 lead: "An App limit is how many minutes a day you want to give an app. ScreenLimit shows how much time your limits win back each week, warns you before the time is up, and makes the next pause longer when it is."
 keyword: "app timer android"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "What happens when my time is up?"
     a: "That app gets a longer pause the next time you open it. It never locks: you can still choose to open it. Want a real lock? Use Strict mode's rule 'An hour over my limit'."
@@ -32,7 +32,7 @@ At 80% of an app's time you get a heads-up, so the end never comes as a surprise
 
 ## When the time is up: a longer pause, not a lock
 
-Most timers either lock you out, which you end up switching off, or show a message you tap away. ScreenLimit does something in between: when an app's time is used up for today, its [pause](/features/pause-before-apps) gets longer. If your pause is set to Strict, you also hold the button to open. You can still choose; it just takes a moment more, and that moment is often enough.
+Most timers either lock you out, which you end up switching off, or show a message you tap away. ScreenLimit does something in between: when an app's time is used up for today, its [pause](/features/pause-before-apps) gets longer. If your pause is set to Firm, you also hold the button to open. You can still choose; it just takes a moment more, and that moment is often enough.
 
 Do you want a real lock? Strict mode has an automatic rule, "An hour over my limit", that closes the app completely once you go an hour past your limit. See [Strict mode](/features/strict-mode).
 

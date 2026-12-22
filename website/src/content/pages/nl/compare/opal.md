@@ -5,7 +5,7 @@ description: "ScreenLimit en Opal vergeleken op Android: een pauze waarin je zel
 lead: "Opal is een bekende focus-app die nu ook op Android werkt. ScreenLimit is eerst voor Android gemaakt, met meer manieren om minder te scrollen, zonder account en voor een veel lagere prijs. Zo verhouden ze zich."
 keyword: "opal alternatief android"
 kind: compare
-updated: 2026-12-19
+updated: 2026-12-22
 checked: 2026-12-18
 faq:
   - q: "Wat is het beste Opal-alternatief voor Android?"

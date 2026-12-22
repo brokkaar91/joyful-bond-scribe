@@ -5,7 +5,7 @@ description: "ScreenLimit helps you stop doomscrolling on Android: a pause befor
 lead: "Doomscrolling is not a willpower problem. Feeds are built without an end. ScreenLimit gives you the end they leave out: a pause before you start, and a check-in when you have been scrolling too long."
 keyword: "stop doomscrolling app"
 kind: landing
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "What is the difference between the pause and the Scroll limit?"
     a: "The pause comes before an app opens. The Scroll limit comes in the middle of a long scroll inside the app, after 15 minutes by default."
@@ -42,9 +42,9 @@ Some evenings you already know how it will end. A scheduled block from 23:00 clo
 
 ## Set it up in two minutes
 
-1. Pick the two or three apps where you lose the most time. Not everything: the apps you need for work or messages stay free.
-2. Choose how firm the pause is: Gentle (short and easy to skip), Balanced (longer once your time is up) or Strict (longer, and you hold the button to open).
-3. Give each app an App limit if you like. At 80% you get a heads-up; when the time is up, that app gets a longer pause, never a lock.
+1. Pick the app that takes the most of your time. That one is free for good; with Premium you add as many as you like. Apps you need for work or messages open as always.
+2. Choose how firm the pause is: Gentle (short and easy to skip), Balanced (longer once your time is up) or Firm (longer, and you hold the button to open).
+3. Give that app an App limit if you like. At 80% you get a heads-up; when the time is up, it gets a longer pause, never a lock.
 4. Add one block for the moment you lose most often, for example bedtime.
 
 That is all. From then on the app works in the background and only shows up at the moments that count.

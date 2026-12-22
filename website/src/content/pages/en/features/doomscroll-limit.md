@@ -5,7 +5,7 @@ description: "ScreenLimit notices when you have been scrolling too long and asks
 lead: "A pause in the middle of a long scroll. It never blocks: '5 more minutes' is always there. But it makes you notice, which is often all it takes."
 keyword: "doomscroll limit"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "When does the Scroll limit come?"
     a: "By default after 15 minutes of scrolling without a break, free for one app. With Premium you set your own limit, also a shorter one for late in the evening."

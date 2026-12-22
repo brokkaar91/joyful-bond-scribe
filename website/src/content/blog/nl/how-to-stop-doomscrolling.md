@@ -2,6 +2,7 @@
 title: "Doomscrollen stoppen: 7 stappen die echt werken (met bronnen)"
 description: "Doomscrollen is geen kwestie van wilskracht. Zeven stappen, elk onderbouwd met onderzoek, om uit de scroll te komen, beter te slapen en je avond terug te winnen."
 published: 2026-12-12
+updated: 2026-12-22
 cluster: doomscrolling
 keyword: doomscrollen stoppen
 takeaways:
@@ -78,7 +79,7 @@ Dit is de stap met het sterkste bewijs. In een [studie in het tijdschrift PNAS](
 
 Hetzelfde artikel beschrijft ook een gecontroleerd experiment met 500 mensen. Het meest effectief bleek niet het wachten zelf, maar het aanbieden van een duidelijke optie om te stoppen. Alleen een vertraging hielp minder, en alleen een boodschap hielp helemaal niet. Eerlijk is eerlijk: de maker van de app schreef mee aan de studie. Maar een [vervolgonderzoek onder 1.039 gebruikers gedurende zo'n 13 weken](https://doi.org/10.1145/3613904.3642370), onder leiding van onderzoekers van de LMU in München en gepresenteerd op het CHI-congres in 2024, vond ook dat korte drempels het aantal openpogingen verminderden en het openen bewuster maakten.
 
-Zo doe je het: kies de twee of drie apps uit stap 1, niet alles. Gebruik een pauze-app zoals one sec of ScreenLimit, de Android-app die wij maken, met een rustige ademhalingspauze en een knop "Iets anders doen". Waar het om draait: de app sluiten moet net zo makkelijk zijn als hem openen. Welke pauze-apps en blockers er zijn en wat ze kosten, lees je in onze [vergelijking van app blockers voor Android](/nl/blog/best-app-blockers-android).
+Zo doe je het: begin met de app uit stap 1 die je het meest meetrekt, en voeg er later één of twee toe. Niet alles tegelijk. Gebruik een pauze-app zoals one sec of ScreenLimit, de Android-app die wij maken. Allebei zijn ze gratis voor één app. ScreenLimit geeft je een rustige ademhalingspauze met een knop "Iets anders doen". Waar het om draait: de app sluiten moet net zo makkelijk zijn als hem openen. Welke pauze-apps en blockers er zijn en wat ze kosten, lees je in onze [vergelijking van app blockers voor Android](/nl/blog/best-app-blockers-android).
 
 ## 3. Zet de meldingen uit die de scroll starten
 

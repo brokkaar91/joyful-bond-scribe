@@ -5,7 +5,7 @@ description: "ScreenLimit shows a short breathing pause before Instagram, TikTok
 lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, read one sourced fact, and then you choose. It never says no."
 keyword: "pause before opening apps"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "How long is the pause?"
     a: "The first pause of the day takes 8 seconds. Open the same app again that day and it fills twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
@@ -41,7 +41,7 @@ The more often you open the same app on one day, the longer its pause: one round
 
 - **Gentle:** a short pause, easy to skip.
 - **Balanced:** a pause, plus a longer one once your [App limit](/features/app-timers) is used up.
-- **Strict:** a longer pause, and you hold the button to open.
+- **Firm:** a longer pause, and you hold the button to open.
 
 The pause screen always says why it is longer, for example "3rd time today".
 

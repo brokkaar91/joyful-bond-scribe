@@ -5,7 +5,7 @@ description: "ScreenLimit blokkeert en pauzeert afleidende apps op Android: eers
 lead: "De meeste app blockers zeuren of sluiten je buiten. ScreenLimit zet een korte, rustige pauze tussen jou en de apps die je meetrekken, en geeft je echte blokken voor de uren die ertoe doen."
 keyword: "apps blokkeren android"
 kind: landing
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Is ScreenLimit gratis?"
     a: "Ja. De gratis versie is voor één app, met pauze, Scroll limit en App limit, plus 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strict mode, je eigen Scroll limit met dimmen, en websites blokkeren."

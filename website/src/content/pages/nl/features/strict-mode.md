@@ -5,7 +5,7 @@ description: "Voor als je het echt meent: Strict mode houdt je gekozen apps dich
 lead: "Voor de uren dat je het echt meent. Een strikt blok kun je niet halverwege uitzetten: de apps blijven dicht in plaats van je een keuze te geven. Er is altijd een eerlijke uitweg, na een wachttijd."
 keyword: "strikte modus app blokkeren"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Kan ik ScreenLimit verwijderen tijdens Strict mode?"
     a: "Ja. Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou."

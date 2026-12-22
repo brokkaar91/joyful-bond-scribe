@@ -2,6 +2,7 @@
 title: "Best app blockers for Android: an honest comparison"
 description: "Free and paid app blockers for Android, compared side by side: what each one blocks, what it costs and who it suits. Plus how to block apps for set hours for free."
 published: 2026-12-18
+updated: 2026-12-22
 cluster: apps
 keyword: best app blocker android
 takeaways:

@@ -5,7 +5,7 @@ description: "ScreenLimit blocks and pauses distracting apps on Android: a calm 
 lead: "Most app blockers either nag or lock. ScreenLimit puts a short, calm pause between you and the apps that pull you in, and gives you real blocks for the hours that matter."
 keyword: "app blocker android"
 kind: landing
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Is ScreenLimit free?"
     a: "Yes. The free version covers one app with its pause, Scroll limit and App limit, plus 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, and website blocking."

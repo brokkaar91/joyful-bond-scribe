@@ -5,7 +5,7 @@ description: "Geef elke app de minuten per dag die je eraan wilt besteden. Scree
 lead: "Een App limit is hoeveel minuten per dag je een app wilt geven. ScreenLimit laat zien hoeveel tijd per week je limieten je teruggeven, waarschuwt voordat je tijd op is, en maakt de volgende pauze langer als het zover is."
 keyword: "app timer android"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Wat gebeurt er als mijn tijd op is?"
     a: "Die app krijgt een langere pauze als je hem opnieuw opent. Hij gaat nooit op slot: je kunt nog steeds kiezen. Wil je wel een echt slot? Gebruik de regel 'Een uur over mijn limiet' in Strict mode."
@@ -32,7 +32,7 @@ Bij 80% van de tijd van een app krijg je een seintje, zodat het einde nooit als 
 
 ## Is de tijd op: een langere pauze, geen slot
 
-De meeste timers sluiten je buiten, waarna je ze uitzet, of laten een melding zien die je wegtikt. ScreenLimit doet iets ertussenin: is de tijd van een app voor vandaag op, dan wordt de [pauze](/nl/features/pause-before-apps) langer. Staat je pauze op Strikt, dan houd je ook de knop ingedrukt om te openen. Je kunt nog steeds kiezen; het kost alleen een moment meer, en dat moment is vaak genoeg.
+De meeste timers sluiten je buiten, waarna je ze uitzet, of laten een melding zien die je wegtikt. ScreenLimit doet iets ertussenin: is de tijd van een app voor vandaag op, dan wordt de [pauze](/nl/features/pause-before-apps) langer. Staat je pauze op Stevig, dan houd je ook de knop ingedrukt om te openen. Je kunt nog steeds kiezen; het kost alleen een moment meer, en dat moment is vaak genoeg.
 
 Wil je wel een echt slot? Strict mode heeft een automatische regel, "Een uur over mijn limiet", die de app helemaal sluit zodra je een uur over je limiet gaat. Zie [Strict mode](/nl/features/strict-mode).
 

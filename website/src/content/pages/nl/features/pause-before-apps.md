@@ -5,7 +5,7 @@ description: "ScreenLimit laat een korte ademhalingspauze zien vóór Instagram,
 lead: "Open je een app die je hebt gekozen, dan laat ScreenLimit eerst een korte pauze zien. Je ademt mee terwijl een schild zich vult, leest één feit met bron, en daarna kies jij. Hij zegt nooit nee."
 keyword: "pauze voor apps"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Hoe lang duurt de pauze?"
     a: "De eerste pauze van de dag duurt 8 seconden. Open je dezelfde app die dag opnieuw, dan vult het schild zich twee keer (16 seconden), daarna drie keer (24 seconden). Morgen begint hij weer kort."
@@ -37,11 +37,11 @@ Meestal besluit je niet om Instagram te openen. Je duim doet het. Een pauze van 
 
 ## De pauze wordt langer als je steeds teruggaat
 
-Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze: één ronde, dan twee, dan drie. Hoe ver hij groeit hangt af van hoe streng je hem instelt, onder Instellingen → Je pauze:
+Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze: één ronde, dan twee, dan drie. Hoe ver hij groeit hangt af van hoe stevig je hem instelt, onder Instellingen → Je pauze:
 
 - **Zacht:** een korte pauze, makkelijk over te slaan.
 - **Midden:** een pauze, plus een langere zodra je [App limit](/nl/features/app-timers) op is.
-- **Strikt:** een langere pauze, en je houdt de knop ingedrukt om te openen.
+- **Stevig:** een langere pauze, en je houdt de knop ingedrukt om te openen.
 
 Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld "3e keer vandaag".
 

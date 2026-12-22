@@ -5,7 +5,7 @@ description: "For when you really mean it: Strict mode keeps your chosen apps cl
 lead: "For the hours you really mean it. A strict block can't be switched off halfway: the apps stay closed instead of offering a choice. There is always a fair way out, after a wait."
 keyword: "strict mode app blocker"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Can I uninstall ScreenLimit during Strict mode?"
     a: "Yes. Uninstalling is never blocked. Your phone stays yours."

@@ -2,6 +2,7 @@
 title: "Apps blokkeren op Android: de beste app blockers eerlijk vergeleken"
 description: "Apps blokkeren op Android kan gratis, met Focusmodus. Of met een app blocker. We vergelijken ze eerlijk: wat ze blokkeren, wat ze kosten en voor wie ze werken."
 published: 2026-12-18
+updated: 2026-12-22
 cluster: apps
 keyword: apps blokkeren
 takeaways:
