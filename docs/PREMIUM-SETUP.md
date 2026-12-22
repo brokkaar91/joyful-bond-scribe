@@ -27,15 +27,19 @@ Ga naar je app → **Monetize → Products**.
 **Proefperiode van 7 naar 30 dagen zetten** (sinds 22 december 2026; één keer, ongeveer 5 minuten)
 
 De lengte van een lopende aanbieding kun je niet veranderen. Je maakt dus een nieuwe en zet de oude uit.
-Doe dit voor `screenlimit_premium` én voor `screenlimit_student`:
+Zo doe je het:
 
-1. Play Console → jouw app → **Monetize with Play** → **Products** → **Subscriptions**.
-2. Klik op het pijltje achter het abonnement. Bij **Base plans and offers** klik je op **Add offer**,
-   kies je het basisplan `yearly`, en klik je weer op **Add offer**.
-3. Offer ID: `trial-30d`. Bij **Eligibility criteria**: **New customer acquisition** → **Never had this subscription**.
-4. Bij **Phases**: **Add phase** → **Free trial** → **30** → **Days**. Klik op **Save** en daarna op **Activate**.
-5. Ga terug, klik op het pijltje achter de oude aanbieding `trial-7d` en klik rechtsboven op **Deactivate**.
+1. Play Console → jouw app → **Inkomsten genereren met Play** → **Producten** → **Abonnementen**
+   (Engels: Monetize with Play → Products → Subscriptions).
+2. Klik op de pijl achter `screenlimit_premium`. Klik bij **Basisabonnementen en aanbiedingen** op
+   **Aanbieding toevoegen**, kies het basisabonnement `yearly` en klik weer op **Aanbieding toevoegen**.
+3. Aanbiedings-ID: `trial-30d`. Deelnamecriteria: **Acquisitie van nieuwe klanten** →
+   **Hebben nog nooit dit abonnement gehad**.
+4. Bij **Fasen**: **Fase toevoegen** → **Kosteloze proefperiode** → **30 dagen**. Klik op **Opslaan** en
+   daarna op **Activeren**.
+5. Ga terug, klik op de pijl achter de oude aanbieding `trial-7d` en klik rechtsboven op **Deactiveren**.
    Wie al in een proefweek zit, houdt die.
+6. Doe hetzelfde bij `screenlimit_student`.
 
 In RevenueCat hoef je niets te doen: de app pakt vanzelf de langste gratis proef. De app laat altijd zien wat
 Google Play echt aanbiedt. Zie je op het betaalscherm nog "7 dagen gratis", dan staat de nieuwe nog niet aan.
