@@ -7,6 +7,8 @@ import { listHardBlockRules } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import { timersFor, timersTotal, type AppTimers } from '@/lib/appTimers';
 import { ruleInForce } from '@/lib/hardBlock';
+import { PROEF } from '@/config/trial';
+import Limits from '@/proef/rules/Limits';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -17,6 +19,11 @@ import { tr } from '@/i18n';
  * Together they are the day's total.
  */
 export default function TimerSettings() {
+  // The trial app (docs/PROEF.md §4) sets the minutes and what happens when they are up on one screen.
+  return PROEF ? <Limits /> : <TimersScreen />;
+}
+
+function TimersScreen() {
   const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();

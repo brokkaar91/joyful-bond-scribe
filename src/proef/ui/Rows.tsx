@@ -6,11 +6,12 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { GROUP, RAISED } from './colors';
 
-/** A card with rows, a thin line between them. */
-export function Group({ children }: { children: React.ReactNode }) {
+/** A card with rows, a thin line between them. `glass` is the look of the screens of version Regels. */
+export function Group({ children, glass = false }: { children: React.ReactNode; glass?: boolean }) {
+  const { c } = useTheme();
   const rows = React.Children.toArray(children);
   return (
-    <View style={styles.group}>
+    <View style={[styles.group, glass && { backgroundColor: c.glass, borderWidth: 1, borderColor: c.glassBorder }]}>
       {rows.map((row, i) => (
         <View key={i}>
           {i > 0 ? <View style={styles.line} /> : null}

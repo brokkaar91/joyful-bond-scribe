@@ -36,7 +36,9 @@ import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { activeApps, activeSchedules, canAddSchedule } from '@/lib/premium';
 import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import Rules from '@/proef/rules/Rules';
 import { useSettings } from '@/store/settings';
+import { useVersion } from '@/store/trial';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
@@ -56,6 +58,23 @@ const SEGMENT_COLORS = ['rgba(52,211,153,0.55)', 'rgba(125,211,252,0.5)', 'rgba(
  * be spread over three settings screens.
  */
 export default function Blocks() {
+  // The trial app (docs/PROEF.md §4): one tab with three steps, for both versions.
+  const version = useVersion();
+  const { tab } = useLocalSearchParams<{ tab?: string }>();
+  if (version && tab === 'websites') return <SitesRoute />;
+  return version ? <Rules /> : <BlocksScreen />;
+}
+
+/** "Go to Site block" from another screen: the tab first, the websites on top of it. */
+function SitesRoute() {
+  useEffect(() => {
+    router.setParams({ tab: undefined });
+    router.push('/proef/sites' as never);
+  }, []);
+  return <Rules />;
+}
+
+function BlocksScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const usage = useUsage();
@@ -356,7 +375,7 @@ export default function Blocks() {
  * Websites: the user's own block list, plus the AI-sites switch. Only the
  * address in the browser is read, and only while there is something here.
  */
-function WebsitesPanel() {
+export function WebsitesPanel() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const [sites, setSites] = useState<string[]>([]);

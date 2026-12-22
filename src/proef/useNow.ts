@@ -109,6 +109,8 @@ export function useNow() {
     /** Minutes a day in these apps before ScreenLimit. */
     before,
     back,
+    /** Full days since ScreenLimit, at most seven, oldest first. */
+    days: days ?? [],
     entitled,
     schedules,
     sites,

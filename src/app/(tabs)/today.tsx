@@ -58,6 +58,7 @@ import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
 import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
 import { dayKey } from '@/lib/day';
+import RulesToday from '@/proef/rules/Today';
 import SimpleHome from '@/proef/simple/Home';
 import { useVersion } from '@/store/trial';
 import { buildTodaySummary } from '@/lib/todaySummary';
@@ -119,7 +120,10 @@ function ShieldWithApps({ apps }: { apps: { pkg: string; label: string }[] }) {
 
 export default function Today() {
   // The trial app (docs/PROEF.md) shows the chosen version here.
-  return useVersion() === 'simple' ? <SimpleHome /> : <TodayScreen />;
+  const version = useVersion();
+  if (version === 'simple') return <SimpleHome />;
+  if (version === 'rules') return <RulesToday greeting={greetingFor(new Date())} pill={(status) => <StatusPill status={status} />} />;
+  return <TodayScreen />;
 }
 
 function TodayScreen() {

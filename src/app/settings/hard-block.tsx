@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 
 import {
   RankedAppList,
@@ -29,6 +29,7 @@ import {
   EMERGENCY_OPEN_MIN,
   EMERGENCY_PER_WEEK,
   scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
+import { PROEF } from '@/config/trial';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
@@ -75,6 +76,11 @@ function minutesUntilMorning(now: Date): number {
  * Admin and never stop anyone uninstalling (CLAUDE.md rules 4 and 5).
  */
 export default function StrictMode() {
+  // The trial app (docs/PROEF.md §4) has no Strict mode screen: strict is a switch on Focus and on a block.
+  return PROEF ? <Redirect href="/blocks" /> : <StrictScreen />;
+}
+
+function StrictScreen() {
   const { c, t } = useTheme();
   const usage = useUsage();
   const settings = useSettings();

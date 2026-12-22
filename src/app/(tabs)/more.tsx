@@ -15,6 +15,8 @@ import { appLimitSummary } from '@/lib/appLimitSummary';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
+import FocusTileRow from '@/proef/FocusTileRow';
+import { Group } from '@/proef/ui/Rows';
 import TrialCard from '@/proef/TrialCard';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
@@ -56,6 +58,8 @@ function SettingsList() {
           ? { yearly: tr('Yearly plan'), monthly: tr('Monthly plan'), student: tr('Student plan'), lifetime: tr('Premium for life') }[planKindOf(premium.productId) ?? 'yearly']
           : tr('Everything included');
 
+  const rules = useVersion() === 'rules';
+  const nudges = { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' };
   const sections: {
     label: string;
     rows: {
@@ -68,7 +72,8 @@ function SettingsList() {
       onPress?: () => void;
     }[];
   }[] = [
-    {
+    // In the trial's version Regels these all live on the tab Rules (docs/PROEF.md §4).
+    ...(rules ? [] : [{
       label: tr('Your apps & blocks'),
       rows: [
         {
@@ -93,13 +98,14 @@ function SettingsList() {
         ...(PAUSE_SCENES_ENABLED && PAUSE_STYLE_PICKER_ENABLED
           ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
           : []),
-        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
+        nudges,
         ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
       ],
-    },
+    }]),
     {
       label: tr('Your phone'),
       rows: [
+        ...(rules ? [nudges] : []),
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
@@ -176,7 +182,8 @@ function SettingsList() {
           <Text style={[t.title, { color: c.textPrimary }]}>{tr('Settings')}</Text>
         </View>
 
-        {PROEF ? <TrialCard /> : null}
+        {PROEF ? <TrialCard onSuggestion={() => router.navigate({ pathname: '/today', params: { suggest: '1' } })} /> : null}
+        {rules ? <Group glass><FocusTileRow /></Group> : null}
 
         {/* IS1 (Geoff, 2026-12-05): the plan on top, with account and invites as small buttons. */}
         <GlassCard style={[styles.plan, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>

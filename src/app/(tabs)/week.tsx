@@ -29,6 +29,8 @@ import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import BackToToday from '@/proef/BackToToday';
+import TodayCounts from '@/proef/rules/TodayCounts';
+import { useVersion } from '@/store/trial';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
@@ -52,6 +54,7 @@ export default function Week() {
   const insets = useSafeAreaInsets();
   const usage = useUsage();
   const settings = useSettings();
+  const version = useVersion();
 
   const [rows, setRows] = useState<Row[]>([]);
   /** The last fourteen full days from Android's log, oldest first. */
@@ -153,6 +156,8 @@ export default function Week() {
           </View>
           <HelpButton spot="insights" />
         </View>
+
+        {version === 'rules' ? <TodayCounts /> : null}
 
         <GlassCard style={styles.hero}>
           <Text style={[t.label, { color: c.textSecondary }]}>{hasBefore ? tr('Time back this week') : tr('In your chosen apps')}</Text>

@@ -22,6 +22,7 @@ export default function Sheet({
   onClose,
   onBack,
   tall = false,
+  bottom = 0,
   children,
 }: {
   title: string;
@@ -32,6 +33,8 @@ export default function Sheet({
   onBack?: () => void;
   /** Nearly the whole screen, so a keyboard only covers the end of a list. */
   tall?: boolean;
+  /** Room for the tab bar, which lies over the sheet. */
+  bottom?: number;
   children: React.ReactNode;
 }) {
   const { c, t, reducedMotion } = useTheme();
@@ -112,7 +115,7 @@ export default function Sheet({
           keyboardShouldPersistTaps="handled"
           bounces={false}
           style={{ flexGrow: tall ? 1 : 0 }}
-          contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: insets.bottom + space.lg }}
+          contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg, paddingTop: space.xs, paddingBottom: insets.bottom + bottom + space.lg }}
         >
           {children}
         </ScrollView>

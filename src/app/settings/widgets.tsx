@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { GlassButton, GlassCard, SelectPill, SettingsScreen } from '@/components';
+import { PROEF } from '@/config/trial';
+import FocusTileRow from '@/proef/FocusTileRow';
+import { Group } from '@/proef/ui/Rows';
 import { tr } from '@/i18n';
 import { space, useTheme } from '@/theme';
 import type { ScreenTimeStyle } from '@/widgets/ScreenTimeWidget';
@@ -59,6 +62,8 @@ export default function WidgetSettings() {
           <GlassButton label={tr('Put Focus on your home screen')} onPress={() => void addWidget(FOCUS_WIDGET)} />
         ) : null}
       </GlassCard>
+
+      {PROEF ? <Group glass><FocusTileRow /></Group> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
         {tr('Measured on this phone from Android’s screen-time log. The widget updates about every half hour, and as soon as you open ScreenLimit.')}

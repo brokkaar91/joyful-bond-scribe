@@ -189,3 +189,12 @@ look for and not find, and which one would you give to a friend?
     only when the smaller limit would have fitted those days too. If last night was not a late one, it says how many
     nights it was. The button on the card Proef shows an example of each kind in turn, marked "Voorbeeld"; "Ja" there
     really does it.
+- 2026-12-22, step 5: Regels (`src/proef/rules/`, sums in `src/lib/rules.ts`). Decided:
+  - `/blocks` is the tab Regels in both versions; Eenvoudig opens it with "Alles zelf regelen" and gets a way back.
+    `/settings/budget` is the new App limit page. `/settings/hard-block` goes to Regels: strict is a switch on Focus and
+    on a block. Site block has its own page (`/proef/sites`), an app too (`/proef/app`).
+  - Changes on App limit and on an app's page hold at once, without "Opslaan". App limits go in steps of five minutes.
+  - "Dicht voor vandaag" is Premium, as strict is in the real app. "Altijd dicht" on an app's page is the other
+    version's "Dicht", so both versions always agree.
+  - The switches of the blocks on an app's page are about that app in the block, not about the whole block.
+  - "Nieuw blok" also has the ready-made blocks of the real app. Seintjes moved to "Je telefoon" in Settings.

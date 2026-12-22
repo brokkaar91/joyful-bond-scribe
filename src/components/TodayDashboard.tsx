@@ -279,7 +279,7 @@ function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period
   );
 }
 
-function Sparkline({ values, color, width, height, fill = false }: { values: number[]; color: string; width: number; height: number; fill?: boolean }) {
+export function Sparkline({ values, color, width, height, fill = false }: { values: number[]; color: string; width: number; height: number; fill?: boolean }) {
   const max = Math.max(...values, 1);
   const step = width / Math.max(1, values.length - 1);
   const pts = values.map((v, i) => [i * step, height - (v / max) * (height - 4) - 2] as const);

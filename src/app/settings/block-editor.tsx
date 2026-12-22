@@ -14,6 +14,7 @@ import {
   windowHours,
   type DeepPauseSchedule,
 } from '@/lib/deepPause';
+import { PROEF } from '@/config/trial';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { groupFor } from '@/lib/appGroups';
 import { useAppIcons, usePhoneApps } from '@/store/icons';
@@ -36,7 +37,7 @@ const DAYS = [1, 2, 3, 4, 5, 6, 0];
  */
 export default function BlockEditor() {
   const { c, t } = useTheme();
-  const params = useLocalSearchParams<{ id?: string; template?: string }>();
+  const params = useLocalSearchParams<{ id?: string; template?: string; allDay?: string }>();
   const usage = useUsage();
   // Any app on the phone can go in a block, not only the chosen ones.
   const phoneApps = usePhoneApps(usage.apps);
@@ -52,10 +53,10 @@ export default function BlockEditor() {
   const [saved, setSaved] = useState<DeepPauseSchedule | null>(null);
   const [draft, setDraft] = useState<DeepPauseSchedule>({
     id: params.id ?? `block-${Date.now()}`,
-    label: template?.label ?? '',
-    days: template?.days ?? [1, 2, 3, 4, 5],
-    fromHour: template?.fromHour ?? 9,
-    toHour: template?.toHour ?? 17,
+    label: template?.label ?? (params.allDay ? tr('All day') : ''),
+    days: template?.days ?? (params.allDay ? DAYS : [1, 2, 3, 4, 5]),
+    fromHour: template?.fromHour ?? (params.allDay ? 0 : 9),
+    toHour: template?.toHour ?? (params.allDay ? 24 : 17),
     packages: chosen.map((a) => a.package),
     unbreakable: false,
     enabled: true,
@@ -128,6 +129,8 @@ export default function BlockEditor() {
     ]);
   }
 
+  /** Only the trial app makes these (docs/PROEF.md §4). */
+  const allDay = PROEF && draft.fromHour === 0 && draft.toHour === 24;
   const hours = windowHours(draft.fromHour, draft.toHour);
   // The wheels take their place from the first value they get. Shown before the
   // block was read, they stood at 9:00 to 17:00 for a block from 22:30 to 7:00.
@@ -135,7 +138,7 @@ export default function BlockEditor() {
 
   return (
     <SettingsScreen help="blockEditor"
-      backLabel={tr('Blocks')}
+      backLabel={PROEF ? tr('Rules') : tr('Blocks')}
       title={existing ? tr('Edit block') : tr('New block')}
       subtitle={tr('Your chosen apps are blocked during this window. Calls and messages keep working.')}
       saveLabel={problem ?? tr('Save block')}
@@ -158,18 +161,24 @@ export default function BlockEditor() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textSecondary }]}>{tr('When')}</Text>
-        {ready ? (
+        {PROEF ? (
+          <View style={styles.row}>
+            <Text style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{tr('All day')}</Text>
+            <Toggle value={allDay} label={tr('All day')} onChange={(on) => set(on ? { fromHour: 0, toHour: 24 } : { fromHour: 22.5, toHour: 7 })} />
+          </View>
+        ) : null}
+        {allDay ? null : ready ? (
           <TimeWheels from={draft.fromHour} to={draft.toHour} onChange={(fromHour, toHour) => set({ fromHour, toHour })} />
         ) : (
           <View style={styles.wheelsPlace} />
         )}
-        <Text style={[t.caption, { color: c.textSecondary }]}>
+        {allDay ? null : <Text style={[t.caption, { color: c.textSecondary }]}>
           {draft.fromHour === draft.toHour
             ? tr('Pick an end time')
             : draft.fromHour > draft.toHour
               ? tr('{length}, through the night', { length: formatMinutes(hours * 60) })
               : formatMinutes(hours * 60)}
-        </Text>
+        </Text>}
         <View accessibilityRole="none" style={styles.days}>
           {DAYS.map((d) => {
             const on = draft.days.includes(d);
