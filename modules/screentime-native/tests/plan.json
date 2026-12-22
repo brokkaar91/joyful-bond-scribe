@@ -1,0 +1,202 @@
+{
+ "apps": [
+  {
+   "id": "com.instagram.android",
+   "pause": "scroll",
+   "scroll": true
+  },
+  {
+   "id": "com.google.android.youtube",
+   "pause": "scroll",
+   "scroll": true,
+   "openUntil": 1797937500000
+  },
+  {
+   "id": "com.reddit.frontpage",
+   "pause": "scroll",
+   "scroll": true
+  },
+  {
+   "id": "ios.0a1b2c3d4e5f"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "session:f",
+   "strict": true,
+   "text": "You set Focus to strict yourself. Calls and messages still work.",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "when": {
+    "kind": "between",
+    "from": 1797935400000,
+    "until": 1797940800000
+   }
+  },
+  {
+   "id": "schedule:w",
+   "text": "Work runs until {time}. Messages and calls still reach you.",
+   "apps": [
+    "com.google.android.youtube",
+    "ios.0a1b2c3d4e5f"
+   ],
+   "when": {
+    "kind": "window",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fromMin": 540,
+    "toMin": 1020
+   }
+  },
+  {
+   "id": "rule:r1",
+   "strict": true,
+   "text": "A rule you set yourself. Calls and messages still work.",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "when": {
+    "kind": "limit",
+    "limit": "over"
+   }
+  },
+  {
+   "id": "rule:r2:0",
+   "strict": true,
+   "text": "You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.",
+   "before": 1797980400000,
+   "apps": [
+    "com.reddit.frontpage"
+   ],
+   "when": {
+    "kind": "always"
+   }
+  }
+ ],
+ "limits": [
+  {
+   "id": "warn:com.instagram.android",
+   "kind": "warn",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "minutes": 24,
+   "title": "24m of your 30m on Instagram today.",
+   "body": "Still what you came for? Fine if it is."
+  },
+  {
+   "id": "used:com.instagram.android",
+   "kind": "used",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "minutes": 30,
+   "after": "warn:com.instagram.android"
+  },
+  {
+   "id": "mark",
+   "kind": "mark",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "minutes": 30
+  },
+  {
+   "id": "over",
+   "kind": "over",
+   "apps": [
+    "com.instagram.android"
+   ],
+   "minutes": 90,
+   "after": "mark"
+  }
+ ],
+ "scroll": {
+  "afterMin": 10,
+  "nightAfterMin": 10,
+  "nightFrom": 23,
+  "nightTo": 6,
+  "repeatMin": 5
+ },
+ "sites": [
+  "reddit.com",
+  "hollandcasino.nl",
+  "toto.nl",
+  "jacks.nl",
+  "unibet.nl",
+  "bet365.nl",
+  "betcity.nl",
+  "leovegas.nl",
+  "kansino.nl",
+  "711.nl",
+  "circus.nl",
+  "vbet.nl",
+  "tonybet.nl",
+  "betmgm.nl",
+  "betnation.nl",
+  "zebet.nl",
+  "bingoal.nl",
+  "starcasino.nl",
+  "livescorebet.nl",
+  "mrgreen.nl",
+  "comeon.nl",
+  "goldenpalace.nl",
+  "casino777.nl",
+  "fairplaycasino.nl",
+  "lotto.nl",
+  "staatsloterij.nl",
+  "nederlandseloterij.nl",
+  "eurojackpot.nl",
+  "napoleongames.be",
+  "ladbrokes.be",
+  "bwin.be",
+  "circus.be",
+  "unibet.be",
+  "betfirst.be",
+  "goldenpalace.be",
+  "casino777.be",
+  "starcasino.be",
+  "bingoal.be",
+  "pmu.be",
+  "betway.be",
+  "nationale-loterij.be",
+  "loterie-nationale.be",
+  "unibet.com",
+  "bet365.com",
+  "leovegas.com",
+  "bwin.com",
+  "pokerstars.com",
+  "pokerstars.eu",
+  "888casino.com",
+  "888poker.com"
+ ],
+ "adultSites": true,
+ "quiet": {
+  "from": 23,
+  "to": 8,
+  "maxPerDay": 3,
+  "gapMin": 30
+ },
+ "words": {
+  "thisApp": "this app",
+  "pauseTitle": "A pause before {app}",
+  "pauseText": "Breathe along for a moment. Then you choose.",
+  "pauseLimitText": "Your limit for today is used up, so this pause is longer. Then you choose.",
+  "pauseButton": "Take the pause",
+  "closeButton": "Do something else",
+  "blockTitle": "{app} is paused",
+  "strictTitle": "{app} is closed until {time}.",
+  "strictTitleNoEnd": "{app} is closed for now.",
+  "strictButton": "Still need it?",
+  "scrollTitle": "{minutes} minutes without a break in {app}",
+  "scrollText": "The longer you keep going, the longer this pause gets.",
+  "scrollStop": "Stop scrolling",
+  "scrollMore": "5 more minutes"
+ }
+}

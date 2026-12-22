@@ -1,3 +1,4 @@
+import { FREE_SCROLL_MIN } from '@/config/scroll';
 import { usesImperial } from '@/i18n';
 
 import { inTimeWindow } from './day';
@@ -28,16 +29,13 @@ export type DoomscrollSettings = {
 };
 
 export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
-  afterMin: 15,
-  nightAfterMin: 15,
+  afterMin: FREE_SCROLL_MIN,
+  nightAfterMin: FREE_SCROLL_MIN,
   nightFrom: 23,
   nightTo: 6,
   repeatMin: 5,
   dim: true,
 };
-
-/** The Scroll limit without Premium, day and evening. */
-export const FREE_SCROLL_MIN = 15;
 
 /** The choices on the settings screen (Premium can pick; free has the defaults). */
 export const AFTER_CHOICES = [10, 15, 20, 30] as const;
@@ -56,14 +54,14 @@ export type Mood = 'better' | 'same' | 'worse';
  * choices. Nonsense values fall back to the defaults.
  */
 export function effectiveSettings(saved: Partial<DoomscrollSettings> | null, entitled: boolean): DoomscrollSettings {
-  // Free: 15 minutes, day and evening alike, no dimming (Geoff, 2026-12-19).
+  // Free: the same minutes day and evening (15, on iPhone 10), no dimming (Geoff, 2026-12-19).
   if (!entitled) return { ...DEFAULT_DOOMSCROLL, afterMin: FREE_SCROLL_MIN, nightAfterMin: FREE_SCROLL_MIN, dim: false };
   const s = { ...DEFAULT_DOOMSCROLL, ...(saved ?? {}) };
   const minutes = (v: number, d: number) => (Number.isFinite(v) && v >= 1 && v <= 240 ? v : d);
   return {
     ...s,
     afterMin: minutes(s.afterMin, DEFAULT_DOOMSCROLL.afterMin),
-    // The same 15 minutes in the evening, or sooner with Premium (5 or 10); an older 8 becomes 15 (Geoff, 2026-12-19).
+    // The same minutes in the evening, or sooner with Premium (5 or 10); an older 8 becomes the default (Geoff, 2026-12-19).
     nightAfterMin: (NIGHT_AFTER_CHOICES as readonly number[]).includes(s.nightAfterMin) ? s.nightAfterMin : DEFAULT_DOOMSCROLL.nightAfterMin,
     repeatMin: minutes(s.repeatMin, DEFAULT_DOOMSCROLL.repeatMin),
   };

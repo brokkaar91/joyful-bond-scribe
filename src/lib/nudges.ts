@@ -40,7 +40,7 @@ export type NudgeContext = {
 export type NudgeDecision = { send: false; reason: string } | { send: true; trigger: NudgeTrigger };
 
 /** At least this long between two nudges, whatever the triggers say. */
-const MIN_GAP_MIN = 30;
+export const NUDGE_GAP_MIN = 30;
 
 export function shouldNudge(ctx: NudgeContext): NudgeDecision {
   const { settings: s, now } = ctx;
@@ -52,7 +52,7 @@ export function shouldNudge(ctx: NudgeContext): NudgeDecision {
     return { send: false, reason: 'quiet-hours' };
   }
 
-  if (ctx.lastSentAt && now.getTime() - ctx.lastSentAt.getTime() < MIN_GAP_MIN * 60_000) {
+  if (ctx.lastSentAt && now.getTime() - ctx.lastSentAt.getTime() < NUDGE_GAP_MIN * 60_000) {
     return { send: false, reason: 'too-soon' };
   }
 

@@ -34,9 +34,7 @@ extension Engine {
       return ShieldText(
         title: fill(w.scrollTitle, minutes: minutes), text: fill(w.scrollText),
         first: w.scrollStop, second: w.scrollMore)
-    case .pause(.ai, _):
-      return ShieldText(title: fill(w.thinkTitle), text: fill(w.thinkText), first: w.thinkButton, second: w.closeButton)
-    case .pause(.scroll, let overLimit):
+    case .pause(_, let overLimit):
       return ShieldText(
         title: fill(w.pauseTitle), text: fill(overLimit ? w.pauseLimitText : w.pauseText),
         first: w.pauseButton, second: w.closeButton)

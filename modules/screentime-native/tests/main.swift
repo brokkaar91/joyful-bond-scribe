@@ -392,6 +392,28 @@ do {
   equal(engine(plan).alarms(at: at(12)).map(\.name), ["alarm", "alarm.end", "today", "day.1380.420"], "with the alarms it needs")
 }
 
+// The plan src/lib/iphonePlan.ts makes (its test keeps this file up to date), read and carried out.
+do {
+  let plan = try JSONDecoder().decode(Plan.self, from: Data(contentsOf: URL(fileURLWithPath: "plan.json")))
+  let e = engine(plan)
+  func name(_ id: String, _ now: Double) -> String? { e.cover(for: id, at: now)?.name }
+  equal(name("com.instagram.android", at(12)), "strict", "a strict Focus until one o'clock")
+  equal(name("com.instagram.android", at(13)), "pause", "after it, the pause")
+  equal(name("com.google.android.youtube", at(12)), nil, "open for ten minutes, inside Work")
+  equal(name("com.google.android.youtube", at(12, 5)), "block", "then Work is back")
+  equal(name("com.google.android.youtube", at(18)), "pause", "and after work the pause")
+  equal(name("ios.0a1b2c3d4e5f", at(12)), "block", "an app only in a block")
+  equal(name("ios.0a1b2c3d4e5f", at(18)), nil, "is left alone outside it")
+  equal(name("com.reddit.frontpage", at(23, 59)), "strict", "a rule switched off today holds until midnight")
+  equal(name("com.reddit.frontpage", at(0, day: 23)), "pause", "and not after")
+  let shield = e.shield(for: "ios.0a1b2c3d4e5f", name: nil, at: at(12)) { _ in "17:00" }
+  equal(shield.title, "This app is paused", "its words")
+  equal(shield.text, "Work runs until 17:00. Messages and calls still reach you.", "and its end")
+  equal(plan.limits.map(\.id), ["warn:com.instagram.android", "used:com.instagram.android", "mark", "over"], "the limits")
+  equal(plan.scroll?.afterMin, 10, "the Scroll limit")
+  equal(plan.sites.count, 50, "no more sites than iOS takes")
+}
+
 // What iOS is asked for.
 do {
   let block = PlannedBlock(id: "s", strict: false, apps: ["b"], when: window(every, 23 * 60, 7 * 60))
@@ -461,7 +483,7 @@ do {
   equal([words("b").first, words("b").second], ["Do something else", "Still need it?"], "strict: leaving comes first")
   equal(words("c").text, "Bedtime runs until 15:30. Messages and calls still reach you.", "a block by its name")
   equal(words("d").title, "Instagram is closed for now.", "no end to name")
-  equal(words("e", "ChatGPT").text, "Give your own head a try before ChatGPT does it for you.", "an AI app")
+  equal(words("e", "ChatGPT").title, "A pause before ChatGPT", "an AI app says the same here; the question comes in ScreenLimit")
   equal(words("ghost").first, "Take the pause", "an app we do not know gets the pause")
   e.open("a", at: at(12))
   _ = use(&e, "a", minutes: 10, from: at(12))
