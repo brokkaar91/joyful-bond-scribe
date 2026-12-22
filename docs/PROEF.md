@@ -218,3 +218,4 @@ look for and not find, and which one would you give to a friend?
     second: ticking swaps the explanation for the example, on the same screen.
   - The example has the colors of Android's settings (`skins.ts`): Samsung's or plain Android's, dark or light like the phone
     itself (`isSystemDark`, new in Kotlin). Dutch labels of Samsung's menu are from memory, not checked on a phone.
+- 2026-12-22: build with one permission screen: commit 6be0104, EAS build 1ed75a24, https://expo.dev/artifacts/eas/cZpkf4knBTPgxDBQeFErqTtHPoXDhkZaJbDPCBRC3h0.apk
