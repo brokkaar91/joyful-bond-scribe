@@ -103,6 +103,7 @@ type NativeModuleShape = {
   startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
   stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
+  isSystemDark?(): Promise<boolean>;
   // Optional: a build from before it has none.
   getNextAlarm?(): Promise<number | null>;
   requestPinWidget?(name: string): Promise<boolean>;
@@ -272,6 +273,10 @@ export const PauseLoopNative = {
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';
+  },
+  /** Whether the phone itself is in dark mode; ScreenLimit always is. */
+  async isSystemDark(): Promise<boolean> {
+    return (await native?.isSystemDark?.()) ?? true;
   },
   /** Asks Android to put a widget on the home screen; false when it can't (then: long-press the home screen). */
   async requestPinWidget(name: string): Promise<boolean> {

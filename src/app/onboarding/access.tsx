@@ -6,7 +6,7 @@ import { BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, SettingsHint
 import { PROEF } from '@/config/trial';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import SwitchPicture from '@/proef/permissions/SwitchPicture';
+import Permissions from '@/proef/permissions/Permissions';
 import { useOnboarding } from '@/store/onboarding';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
@@ -19,6 +19,16 @@ import { tr } from '@/i18n';
  * never makes any up. The only place in the onboarding that asks for it.
  */
 export default function Access() {
+  // The trial app asks for everything here, on one screen (docs/PROEF.md).
+  return PROEF ? <Permissions onBack={() => (router.canGoBack() ? router.back() : undefined)} next={() => void afterPermissions()} /> : <AccessStep />;
+}
+
+async function afterPermissions() {
+  await useOnboarding.getState().measure().catch(() => undefined);
+  router.push(usePermissions.getState().usageStats ? '/onboarding/reveal' : '/onboarding/moves');
+}
+
+function AccessStep() {
   const { c, t } = useTheme();
   const perms = usePermissions();
   const measure = useOnboarding((s) => s.measure);
@@ -71,14 +81,14 @@ export default function Access() {
       skipLabel={tr('Not now')}
       onSkip={() => setDeclined(true)}
     >
-      {PROEF ? <SwitchPicture kind="usage" /> : <HiddenWeek />}
+      <HiddenWeek />
       <GlassCard style={[styles.card, styles.row]}>
         <Icon name="shield" size={20} color={c.accent} />
         <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
           {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
-      {PROEF ? null : <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />}
+      <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />
     </OnboardingStep>
   );
 }

@@ -8,8 +8,9 @@ describe('what to tap in Android', () => {
     expect(texts('Google')).toEqual(['app', 'switch', 'button']);
     expect(texts('unknown')).toEqual(['app', 'switch', 'button']);
   });
-  it('is two taps for the other switches', () => {
-    expect(switchSteps('usage', 'samsung')).toHaveLength(2);
+  it('is one or two taps for the other switches', () => {
+    expect(switchSteps('usage', 'samsung')).toHaveLength(1);
+    expect(switchSteps('overlay', 'samsung')).toHaveLength(1);
     expect(switchSteps('overlay', 'google')).toHaveLength(2);
   });
 });

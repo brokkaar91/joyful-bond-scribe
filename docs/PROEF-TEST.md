@@ -5,7 +5,7 @@ tijdens de proef. Anders grijpen ze allebei in.
 
 **De toestemmingen** (Instellingen → kaart Proef → Eerste minuut opnieuw; zet ze eerst uit bij Android)
 
-- Je hoeft maar twee schakelaars om te zetten: gebruiksgegevens en toegankelijkheid. Een klein telefoontje speelt voor waar je tikt.
+- Je hoeft maar twee schakelaars om te zetten: gebruiksgegevens en toegankelijkheid. Ze staan samen op één scherm, met een voorbeeld dat op je eigen instellingen lijkt. Klopt een woord of kleur niet, maak dan een schermafbeelding.
 - Na elke schakelaar komt ScreenLimit vanzelf terug. Gebeurt dat niet, noteer dan bij welke.
 - **Belangrijkste:** laat "Bovenop andere apps" uit en open een gekozen app. De pauze hoort toch te komen.
 - Kies ook eens "Niet nu". Je krijgt dan de lichte manier, waarbij de pauze iets later komt.

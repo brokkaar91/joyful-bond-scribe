@@ -1,5 +1,6 @@
 import { accountsAvailable } from '@/config/accounts';
 import { FEATURES } from '@/config/features';
+import { PROEF } from '@/config/trial';
 
 /**
  * The onboarding's steps, in order (docs/DECISIONS.md, 2026-10-06: the new
@@ -29,7 +30,11 @@ export function onboardingOrder(withAi: boolean, withAccount = false): Onboardin
   return ALL.filter((k) => (k !== 'ai' || withAi) && (k !== 'account' || withAccount));
 }
 
-const ORDER = onboardingOrder(FEATURES.ai, accountsAvailable());
+// The trial app asks for all permissions on one screen before the first step (docs/PROEF.md).
+const ORDER = onboardingOrder(FEATURES.ai, accountsAvailable()).filter((k) => !PROEF || (k !== 'access' && k !== 'shield'));
+
+/** After the last question: switching the shield on, or in the trial app straight to the end. */
+export const AFTER_QUESTIONS = PROEF ? ('/onboarding/done' as const) : ('/onboarding/shield' as const);
 
 export const ONBOARDING_STEPS = ORDER.length;
 
@@ -39,7 +44,7 @@ export const STEP = Object.fromEntries(
 ) as Record<OnboardingStepKey, number>;
 
 /** Where the evening step goes next: the AI step, or straight to switching the shield on. */
-export const AFTER_EVENINGS = FEATURES.ai ? ('/onboarding/ai' as const) : ('/onboarding/shield' as const);
+export const AFTER_EVENINGS = FEATURES.ai ? ('/onboarding/ai' as const) : AFTER_QUESTIONS;
 
 /** The evening block the "two evenings" step sets up (23:00–07:00). */
 export const EVENING_BLOCK_ID = 'evening';

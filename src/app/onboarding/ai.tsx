@@ -8,7 +8,7 @@ import { factById } from '@/data/facts';
 import { upsertApp } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import type { Firmness } from '@/lib/firmness';
-import { STEP } from '@/lib/onboardingSteps';
+import { AFTER_QUESTIONS, STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
@@ -59,7 +59,7 @@ export default function AiStep() {
         for (const [pkg, label] of Object.entries(AI_PACKAGES)) {
           await upsertApp({ package: pkg, label, category: 'ai', selected: false });
         }
-        router.replace('/onboarding/shield');
+        router.replace(AFTER_QUESTIONS);
       })
       .catch(() => undefined);
   }, []);
@@ -72,7 +72,7 @@ export default function AiStep() {
     for (const [pkg, label] of Object.entries(AI_PACKAGES)) {
       await upsertApp({ package: pkg, label, category: 'ai', selected: apps.includes(pkg) });
     }
-    router.push('/onboarding/shield');
+    router.push(AFTER_QUESTIONS);
   }
 
   function toggle(pkg: string) {

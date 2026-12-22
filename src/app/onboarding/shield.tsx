@@ -18,11 +18,9 @@ import {
   type IconName,
 } from '@/components';
 import { STEP } from '@/lib/onboardingSteps';
-import { PROEF } from '@/config/trial';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { setupNotifications } from '@/services/notifications';
-import SwitchOn from '@/proef/permissions/SwitchOn';
 import { usePermissions } from '@/store/permissions';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -38,8 +36,6 @@ type Row = { key: 'accessibility' | 'overlay' | 'notifications'; icon: IconName;
  * for battery-optimization exemptions (CLAUDE.md rule 4).
  */
 export default function Shield() {
-  // The trial app asks for one switch, with a picture of what to tap (docs/PROEF.md).
-  if (PROEF) return <SwitchOn onBack={() => (router.canGoBack() ? router.back() : undefined)} next={() => router.push('/onboarding/done')} />;
   return <ShieldStep step={STEP.shield} next={() => router.push('/onboarding/done')} />;
 }
 

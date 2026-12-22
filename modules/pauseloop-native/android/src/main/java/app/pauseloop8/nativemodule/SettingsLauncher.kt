@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -179,6 +181,10 @@ class SettingsLauncher(private val context: Context) {
   }
 
   fun manufacturer(): String = Build.MANUFACTURER
+
+  /** The phone's own dark mode, not this app's (which is always dark): how its settings will look. */
+  fun systemDark(): Boolean =
+    Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
   /**
    * `from`: open the page on top of this screen, in ScreenLimit's own task, so

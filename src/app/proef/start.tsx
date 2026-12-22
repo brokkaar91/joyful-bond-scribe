@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,11 +16,9 @@ import { EVENING_BLOCK_ID } from '@/lib/onboardingSteps';
 import { FREE_LIMITS } from '@/lib/premium';
 import { stepHour, togetherStops } from '@/lib/simple';
 import { durationLabel, nearestIndex } from '@/lib/slider';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { setTimeTogether } from '@/proef/actions';
 import { momentLabel } from '@/proef/simple/FocusSheet';
-import SwitchOn from '@/proef/permissions/SwitchOn';
-import SwitchPicture from '@/proef/permissions/SwitchPicture';
+import Permissions from '@/proef/permissions/Permissions';
 import Glow from '@/proef/ui/Glow';
 import Page, { Private } from '@/proef/ui/Page';
 import { Group, Quiet, Row, SwitchRow, TimeRow } from '@/proef/ui/Rows';
@@ -37,8 +35,8 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
-type Step = 'welcome' | 'access' | 'apps' | 'time' | 'rest' | 'shield';
-const ORDER: Step[] = ['welcome', 'access', 'apps', 'time', 'rest', 'shield'];
+type Step = 'welcome' | 'access' | 'apps' | 'time' | 'rest';
+const ORDER: Step[] = ['welcome', 'access', 'apps', 'time', 'rest'];
 const SHOWN_APPS = 6;
 
 /**
@@ -46,13 +44,10 @@ const SHOWN_APPS = 6;
  * and the permissions they need. No age, no years, no account, no paywall.
  */
 export default function Start() {
-  const perms = usePermissions();
   const entitled = usePremium((s) => s.entitled);
   const measured = useMeasured();
   const usage = useUsage();
   const [step, setStep] = useState<Step>('welcome');
-  /** Back inside the last step, which has pages of its own. */
-  const inner = useRef<(() => boolean) | null>(null);
 
   const phoneApps = usePhoneApps();
   const ranked = useRankedApps(phoneApps);
@@ -83,28 +78,20 @@ export default function Start() {
   const go = (d: 1 | -1) =>
     setStep((s) => {
       let i = ORDER.indexOf(s) + d;
-      // Usage access that is already there is not asked again.
-      if (ORDER[i] === 'access' && usePermissions.getState().usageStats) i += d;
-      // Without apps there is no time to give and nothing to rest from.
-      if (chosen.size === 0 && (ORDER[i] === 'time' || ORDER[i] === 'rest')) i = ORDER.indexOf(d > 0 ? 'shield' : 'apps');
+      // What is already on is not asked again.
+      const on = usePermissions.getState();
+      if (ORDER[i] === 'access' && on.usageStats && on.accessibility) i += d;
       return ORDER[Math.max(0, i)]!;
     });
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (step === 'welcome') return false;
-      if (step === 'shield' && inner.current?.()) return true;
       go(-1);
       return true;
     });
     return () => sub.remove();
   });
-
-  // Back from Android's page with access on: straight to the apps.
-  useEffect(() => {
-    if (step !== 'access' || !perms.usageStats) return;
-    void useOnboarding.getState().measure().then(() => setStep('apps'));
-  }, [step, perms.usageStats]);
 
   async function saveApps() {
     const known = new Set(usage.apps.map((a) => a.package));
@@ -113,13 +100,15 @@ export default function Start() {
     }
     await usage.refresh();
     setPicked(new Set(chosen));
-    go(1);
+    // Without apps there is no time to give and nothing to rest from.
+    if (chosen.size === 0) await finish();
+    else go(1);
   }
 
   async function saveRest(on: boolean) {
     const old = (await listDeepPauseSchedules()).find((s) => s.id === EVENING_BLOCK_ID);
     // A strict one that runs now stays as it is.
-    if (old && refuseLockedSchedule(old)) return go(1);
+    if (old && refuseLockedSchedule(old)) return finish();
     if (on || old) {
       await saveDeepPauseSchedule({
         id: EVENING_BLOCK_ID,
@@ -132,7 +121,7 @@ export default function Start() {
         enabled: on,
       });
     }
-    go(1);
+    await finish();
   }
 
   async function finish() {
@@ -158,20 +147,7 @@ export default function Start() {
     case 'welcome':
       return <Welcome onNext={() => go(1)} />;
     case 'access':
-      return (
-        <Page
-          title={tr('Which apps take your time?')}
-          text={tr('Your phone already keeps track. Let ScreenLimit look, and you see your biggest apps at once.')}
-          button={tr('Allow usage access')}
-          onNext={() => void PauseLoopNative.openUsageAccessSettings()}
-          quiet={tr('Continue without')}
-          onQuiet={() => go(1)}
-          onBack={() => go(-1)}
-        >
-          <SwitchPicture kind="usage" />
-          <Private text={tr('It stays on this phone. No ads, no trackers.')} />
-        </Page>
-      );
+      return <Permissions onBack={() => go(-1)} next={() => void useOnboarding.getState().measure().catch(() => undefined).then(() => go(1))} />;
     case 'apps':
       return (
         <AppsPage list={list} chosen={chosen} suggested={picked === null && before.length === 0} onToggle={toggle} onNext={() => void saveApps()} onBack={() => go(-1)} />
@@ -219,8 +195,6 @@ export default function Start() {
           </Group>
         </Page>
       );
-    case 'shield':
-      return <SwitchOn back={inner} onBack={() => go(-1)} next={() => void finish()} />;
   }
 }
 
