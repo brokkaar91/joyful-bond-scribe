@@ -86,5 +86,6 @@ export const phone = {
   async getOemName() { return 'samsung'; },
   async getNextAlarm() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(7, 0, 0, 0); return d.getTime(); },
   async requestPinWidget() { return true; },
+  async setFocusTile() {}, async takeFocusTile() { return null; }, async requestFocusTile() { return get('tile', 'added'); }, onFocusTile() { return null; },
   addListener() { return { remove() {} }; },
 };

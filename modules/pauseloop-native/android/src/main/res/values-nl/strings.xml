@@ -9,4 +9,5 @@
   <string name="screenlimit_widget_focus_desc">Start Focus met één tik: 15, 30 of 60 minuten, of 2 uur.</string>
   <string name="screenlimit_widget_screentime">Schermtijd · hele telefoon</string>
   <string name="screenlimit_widget_screentime_desc">De schermtijd van je hele telefoon vandaag, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
+  <string name="screenlimit_focus_tile">Focus</string>
 </resources>

@@ -9,4 +9,5 @@
   <string name="screenlimit_widget_focus_desc">Lance Focus en un geste : 15, 30 ou 60 minutes, ou 2 heures.</string>
   <string name="screenlimit_widget_screentime">Temps d’écran · tout le téléphone</string>
   <string name="screenlimit_widget_screentime_desc">Le temps d’écran de tout ton téléphone aujourd’hui, comparé à ta journée habituelle. Choisis son style dans ScreenLimit.</string>
+  <string name="screenlimit_focus_tile">Focus</string>
 </resources>

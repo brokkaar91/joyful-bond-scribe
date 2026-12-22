@@ -17,6 +17,7 @@ import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { firstRunRoute } from '@/store/trial';
 
+import FocusTileRow from '../FocusTileRow';
 import TrialCard from '../TrialCard';
 import { Group, GroupLabel, Row, SwitchRow } from '../ui/Rows';
 import Sheet from '../ui/Sheet';
@@ -91,6 +92,9 @@ export default function SettingsSheet({ onClose, onSuggestion }: { onClose: () =
           onPress={tap(() => void changeScroll())}
         />
         <SwitchRow title={tr('Heads-up just before your limit')} value={settings.nudges.triggers.budget80} onChange={(on) => void headsUp(on)} />
+      </Group>
+      <Group>
+        <FocusTileRow />
       </Group>
       <Group>
         <Row title={tr('Set everything yourself')} chevron onPress={() => router.navigate('/blocks')} />

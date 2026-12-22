@@ -10,4 +10,5 @@
   <string name="screenlimit_widget_focus_desc">Start Focus in one tap: 15, 30 or 60 minutes, or 2 hours.</string>
   <string name="screenlimit_widget_screentime">Screen time · whole phone</string>
   <string name="screenlimit_widget_screentime_desc">Your whole phone’s screen time today, against your usual day. Choose its look in ScreenLimit.</string>
+  <string name="screenlimit_focus_tile">Focus</string>
 </resources>

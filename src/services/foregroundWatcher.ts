@@ -42,6 +42,7 @@ import {
   doomscrollStart,
   type Due,
 } from '@/services/doomscroll';
+import { showFocusOnTile, takeFocusTile } from '@/services/focusTile';
 import { cancelCheckIn, nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
 import { useClosed } from '@/store/closed';
 import { graceKey, readPauseWindows, usePause } from '@/store/pause';
@@ -209,6 +210,13 @@ export async function startForegroundWatcher(): Promise<void> {
   });
   if (browser) subscriptions.push(browser);
 
+  if (PROEF) {
+    const tile = PauseLoopNative.onFocusTile(() => void onFocusTile());
+    if (tile) subscriptions.push(tile);
+    // Tapped while nothing was listening: known before the app below is decided on.
+    await takeFocusTile().catch(() => false);
+  }
+
   // A watched app was opened while this JavaScript was not running (after a
   // reboot, or once Android had closed the app). The native side brought the
   // app up for it and left the package here for us to decide on.
@@ -228,6 +236,22 @@ export async function startForegroundWatcher(): Promise<void> {
     // back out of the way to the app the user opened.
     if (!busy()) await PauseLoopNative.closePause();
   }
+}
+
+/** The Focus tile was tapped. A Focus closes the app that is open right now, too. */
+export function onFocusTile(): Promise<void> {
+  events = events.then(async () => {
+    try {
+      if (!(await takeFocusTile())) return;
+      const app = inside;
+      if (!app || busy()) return;
+      await beginPause(app.packageName, 'scroll', app.label, { because: 'block' });
+      if (inside?.packageName === app.packageName) void doomscrollStart(app.packageName, app.label, app.chosen);
+    } catch (e: unknown) {
+      console.warn('The Focus tile could not be handled', e);
+    }
+  });
+  return events;
 }
 
 function removeSubscriptions(): void {
@@ -292,6 +316,7 @@ export async function syncNativeWatchLists(): Promise<void> {
     await useClosed.getState().load();
     for (const p of useClosed.getState().closed) if (watched.has(p)) pausedOn.add(p);
   }
+  if (PROEF) await showFocusOnTile([...pausedApps(apps)]).catch(() => undefined);
   const wake = buildWakeRules({ pausedOn, schedules, sessions, rules, now: new Date() });
   await PauseLoopNative.setWakeRules(wake.map(encodeWakeRule));
 

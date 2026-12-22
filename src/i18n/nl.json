@@ -1591,5 +1591,20 @@
  "Switch on what you want less of.": "Zet aan waar je minder van wilt.",
  "Always open": "Vrij",
  "Rests. Free covers 3 apps": "Doet niet mee, gratis is voor 3 apps",
- "Your apps don’t close right now": "Je apps gaan nu niet dicht"
+ "Your apps don’t close right now": "Je apps gaan nu niet dicht",
+ "Choose an app first.": "Kies eerst een app.",
+ "Done. Every day at {time}.": "Geregeld. Elke dag om {time}.",
+ "Done. {app} now gets {time} a day.": "Geregeld. {app} krijgt nu {time} per dag.",
+ "You stay well under your time on {app}.": "Je blijft ruim onder je tijd op {app}.",
+ "You were on {app} after 23:00 on {n} nights this week.": "Deze week zat je {n} avonden na 23:00 nog op {app}.",
+ "Shall I close your apps at {time}?": "Zal ik je apps om {time} dichtdoen?",
+ "Example": "Voorbeeld",
+ "No": "Nee",
+ "Yes, every day": "Ja, elke dag",
+ "Yes, do that": "Ja, doe maar",
+ "Put Focus next to your wifi button": "Zet Focus in je snelmenu",
+ "Swipe down twice from the top, tap the pencil and drag Focus up.": "Veeg twee keer van boven naar beneden, tik op het potlood en sleep Focus omhoog.",
+ "It’s there. Swipe down from the top to see it.": "Hij staat erin. Veeg van boven naar beneden om hem te zien.",
+ "One tap closes your apps, without opening ScreenLimit.": "Eén tik en je apps gaan dicht, zonder ScreenLimit te openen.",
+ "Shall I take {n} minutes off?": "Zal ik er {n} minuten van af halen?"
 }

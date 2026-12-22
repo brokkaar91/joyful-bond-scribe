@@ -106,6 +106,10 @@ type NativeModuleShape = {
   // Optional: a build from before it has none.
   getNextAlarm?(): Promise<number | null>;
   requestPinWidget?(name: string): Promise<boolean>;
+  // The Focus tile (the trial). Optional, as above.
+  setFocusTile?(ready: boolean, endsAtMs: number, strict: boolean, minutes: number, packages: string[], untilText: string): Promise<void>;
+  takeFocusTile?(): Promise<string | null>;
+  requestFocusTile?(): Promise<'added' | 'no' | 'unsupported'>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
 
@@ -277,6 +281,22 @@ export const PauseLoopNative = {
   async getNextAlarm(): Promise<Date | null> {
     const ms = await native?.getNextAlarm?.().catch(() => null);
     return typeof ms === 'number' && ms > 0 ? new Date(ms) : null;
+  },
+
+  /** What the Focus tile in the quick settings shows, and what a tap starts. */
+  async setFocusTile(s: { ready: boolean; endsAt: number | null; strict: boolean; minutes: number; packages: string[]; untilText: string }): Promise<void> {
+    await native?.setFocusTile?.(s.ready, s.endsAt ?? 0, s.strict, s.minutes, s.packages, s.untilText);
+  },
+  /** The tap on the tile nobody handled yet: "start|<ends at, ms>", "stop" or null. */
+  async takeFocusTile(): Promise<string | null> {
+    return (await native?.takeFocusTile?.()) ?? null;
+  },
+  /** Android's own question to add the tile (13+); 'unsupported' where it can't ask. */
+  async requestFocusTile(): Promise<'added' | 'no' | 'unsupported'> {
+    return (await native?.requestFocusTile?.().catch(() => 'unsupported' as const)) ?? 'unsupported';
+  },
+  onFocusTile(listener: () => void): EventSubscription | null {
+    return native?.addListener('onFocusTile', () => listener()) ?? null;
   },
 
   onForeground(listener: (e: ForegroundEvent) => void): EventSubscription | null {

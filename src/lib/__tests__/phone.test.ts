@@ -57,6 +57,10 @@ const mockPhone = {
   urlListener: null as null | ((e: object) => void),
   watched: new Set<string>(),
   quiet: {} as Record<string, number>,
+  /** The Focus tile: a tap JavaScript has not taken yet, what it shows, and who listens. */
+  tap: null as string | null,
+  tile: null as null | { ready: boolean; endsAt: number | null; strict: boolean; minutes: number; packages: string[] },
+  tileListener: null as null | (() => void),
 };
 
 jest.mock('../../config/trial', () => ({
@@ -113,6 +117,20 @@ jest.mock('../../native/PauseLoopNative', () => ({
       return { remove: () => (mockPhone.urlListener = null) };
     },
     consumePendingPause: async () => null,
+    onFocusTile: (l: () => void) => {
+      mockPhone.tileListener = l;
+      return { remove: () => (mockPhone.tileListener = null) };
+    },
+    takeFocusTile: async () => {
+      const tap = mockPhone.tap;
+      mockPhone.tap = null;
+      return tap;
+    },
+    setFocusTile: async (s: NonNullable<typeof mockPhone.tile>) => {
+      if (mockPhone.tap === null) mockPhone.tile = s;
+    },
+    scheduleDeepPause: async () => undefined,
+    cancelDeepPause: async () => undefined,
     setWatchedPackages: async (p: string[]) => {
       mockPhone.watched = new Set(p);
     },
@@ -164,6 +182,12 @@ jest.mock('../../db/repositories', () => ({
   },
   listDeepPauseSchedules: async () => mockDb.schedules,
   activeDeepPauseSessions: async () => mockDb.sessions.filter((s) => s.startedAt <= Date.now() && s.endsAt > Date.now()),
+  insertDeepPauseSession: async (s: DeepPauseSession) => {
+    mockDb.sessions.push(s);
+  },
+  deleteDeepPauseSession: async (id: string) => {
+    mockDb.sessions = mockDb.sessions.filter((s) => s.id !== id);
+  },
   listHardBlockRules: async () => mockDb.rules,
   openCountToday: async (p: string) => mockDb.pauses.filter((x) => x.package === p && x.outcome !== null).length,
   insertPause: async (p: { package: string }) => {
@@ -210,7 +234,8 @@ jest.mock('../../store/usage', () => ({
 jest.mock('../../store/permissions', () => ({
   usePermissions: { getState: () => ({ accessibility: mockState.accessibility, serviceHealthy: mockState.accessibility }) },
 }));
-jest.mock('../../store/premium', () => ({ isPremium: () => mockState.premium }));
+jest.mock('../../store/premium', () => ({ isPremium: () => mockState.premium, usePremium: { getState: () => ({ entitled: mockState.premium }) } }));
+jest.mock('../../widgets/focusWidgetState', () => ({ updateFocusWidget: async () => undefined }));
 jest.mock('../../store/siteGuard', () => ({
   currentSiteGuard: async () => ({ gambling: false, adult: false, lock: null, offRequestedAt: null, key: null, pendingKey: null, misses: [] }),
 }));
@@ -398,6 +423,9 @@ beforeEach(() => {
     open: [],
     listener: null,
     urlListener: null,
+    tap: null,
+    tile: null,
+    tileListener: null,
     watched: new Set(),
     quiet: {},
   });
@@ -1066,6 +1094,42 @@ describe('the trial: closed apps', () => {
     await user.waits(15);
     await user.opens(IG);
     expect(why()).toBe('pause');
+  });
+
+  /** As FocusTile.toggle does on the phone: keep the tap, then tell whoever listens. */
+  async function taps(what: string) {
+    mockPhone.tap = what;
+    mockPhone.tileListener?.();
+    await settle();
+  }
+
+  it('the Focus tile closes the app that is open, and a second tap opens it again', async () => {
+    await start(clock(16));
+    expect(mockPhone.tile).toMatchObject({ ready: true, endsAt: null, minutes: 30, packages: expect.arrayContaining([IG, TT]) });
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(1);
+    await taps(`start|${clock(16, 31)}`);
+    expect(why()).toBe('focus');
+    expect(mockPhone.tile).toMatchObject({ endsAt: clock(16, 31), strict: false });
+    await user.goesHome();
+    await taps('stop');
+    expect(mockPhone.tile).toMatchObject({ endsAt: null });
+    await user.waits(2); // longer than a quick hop
+    await user.opens(IG);
+    expect(why()).toBe('pause');
+  });
+
+  it('a tap on the Focus tile while ScreenLimit was closed holds as soon as it runs', async () => {
+    mockPhone.tap = `start|${clock(16, 20)}`;
+    await start(clock(16));
+    await user.opens(IG);
+    expect(why()).toBe('focus');
+    // One that is found too late does nothing any more.
+    mockDb.sessions = [];
+    mockPhone.tap = `start|${clock(15)}`;
+    await screenLimitStarts();
+    expect(mockDb.sessions).toHaveLength(0);
   });
 
   it('leaves the real app as it was: a block there is still a pause', async () => {

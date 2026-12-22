@@ -181,3 +181,11 @@ look for and not find, and which one would you give to a friend?
   - The pause and scroll rows in Settings go one step further with each tap. In the evening the scroll pause never
     waits longer than 15 minutes (as in the real app).
   - First minute: a browser is never switched on by itself; no paywall at the end; "Niet nu" at the rest question.
+- 2026-12-22, step 4: the ideas. Decided:
+  - Tile (`FocusTileService.kt`, `src/services/focusTile.ts`): no headless task needed. A tap is kept on disk by the
+    native side, holds at once for its own detectors, and JavaScript puts it in the books when it runs. Before the first
+    launch (or without apps) a tap opens the app. A strict Focus ignores the tap. "Tot morgenochtend" is not remembered.
+  - Suggestion (`src/lib/suggest.ts`, `src/proef/Suggestion.tsx`): stays the day it came, then goes by itself. "Easier"
+    only when the smaller limit would have fitted those days too. If last night was not a late one, it says how many
+    nights it was. The button on the card Proef shows an example of each kind in turn, marked "Voorbeeld"; "Ja" there
+    really does it.

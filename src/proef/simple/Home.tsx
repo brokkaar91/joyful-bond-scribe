@@ -22,6 +22,7 @@ import Ring, { MiniRing } from '../ui/Ring';
 import { Group, Quiet, Row } from '../ui/Rows';
 import Sheet from '../ui/Sheet';
 import Toast from '../ui/Toast';
+import { SuggestionCard, useSuggestion } from '../Suggestion';
 import { useNow } from '../useNow';
 import AddSheet from './AddSheet';
 import AppSheet from './AppSheet';
@@ -51,6 +52,7 @@ export default function SimpleHome() {
   const [toast, setToast] = useState<{ text: string } | null>(null);
   const say = useCallback((text: string) => setToast({ text }), []);
   const close = useCallback(() => setOpen(null), []);
+  const suggestion = useSuggestion(now, say);
 
   // Back from another screen ("Settings"), or fresh from the first minute.
   useEffect(() => {
@@ -61,11 +63,12 @@ export default function SimpleHome() {
 
   const { ring, rows } = now;
   const locked = ring.kind === 'locked' ? ring : null;
+  const idea = locked ? null : suggestion.shown;
   const off = perms.checked && protectionStatus(perms) === 'off';
   const lines = rows.length + now.sites.length;
   // What the ring gets is what the other parts leave: four apps fit on a phone of 360 × 740.
   const rest = insets.top + insets.bottom + 52 + 44 + 44 + Math.min(4, Math.max(1, lines)) * 59 + 56 + 44;
-  const size = Math.max(150, Math.min(232, height - rest));
+  const size = Math.max(idea ? 120 : 150, Math.min(232, height - rest - (idea ? 130 : 0)));
 
   const until = locked?.until ? formatClock(new Date(locked.until)) : null;
 
@@ -122,6 +125,11 @@ export default function SimpleHome() {
     return <GlassButton label={until ? tr('Stops by itself at {time}', { time: until }) : tr('Your moments')} onPress={() => setOpen({ kind: 'focus' })} />;
   }
 
+  function showExample() {
+    close();
+    suggestion.example();
+  }
+
   const app = open?.kind === 'app' ? rows.find((r) => r.packageName === open.id) : undefined;
 
   return (
@@ -139,7 +147,7 @@ export default function SimpleHome() {
           {now.ready ? (
             <>
               <View style={styles.middle}>{theRing()}</View>
-              {sentence()}
+              {idea ? <SuggestionCard now={now} shown={idea} onAnswer={(yes) => void suggestion.answer(yes)} /> : sentence()}
               {rows.length === 0 ? (
                 <Text style={[t.body, styles.empty, { color: c.textSecondary }]}>{tr('Which app takes your time? Choose it, and ScreenLimit does the rest.')}</Text>
               ) : null}
@@ -207,7 +215,7 @@ export default function SimpleHome() {
       ) : null}
       {open?.kind === 'add' ? <AddSheet now={now} onClose={close} onAdded={(id) => setOpen({ kind: 'app', id })} say={say} /> : null}
       {open?.kind === 'week' ? <WeekSheet now={now} onClose={close} /> : null}
-      {open?.kind === 'settings' ? <SettingsSheet onClose={close} /> : null}
+      {open?.kind === 'settings' ? <SettingsSheet onClose={close} onSuggestion={showExample} /> : null}
       <Toast say={toast} bottom={insets.bottom + 88} onGone={() => setToast(null)} />
     </Glow>
   );

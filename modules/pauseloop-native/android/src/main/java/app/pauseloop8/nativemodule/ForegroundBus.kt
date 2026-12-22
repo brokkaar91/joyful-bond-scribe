@@ -47,6 +47,7 @@ object ForegroundBus {
 
   private var listener: ((Foreground) -> Unit)? = null
   private var urlListener: ((BrowserUrl) -> Unit)? = null
+  private var tileListener: (() -> Unit)? = null
 
   private var lastPackage: String? = null
   private var lastAt = 0L
@@ -243,6 +244,8 @@ object ForegroundBus {
 
   /** Whether something is switched on for this app right now (no rules yet: every watched app). */
   private fun mayWake(packageName: String, now: Long): Boolean {
+    // A Focus from the quick settings tile that JavaScript has not heard of yet.
+    if (appContext?.let { FocusTile.covers(it, packageName, now) } == true) return true
     val rules = wakeRules ?: return watchedPackages.contains(packageName)
     return rules.any { it.pkg == packageName && it.activeAt(now) }
   }
@@ -288,6 +291,29 @@ object ForegroundBus {
     listener = block
   }
 
+  fun setTileListener(block: (() -> Unit)?) {
+    tileListener = block
+  }
+
+  /** The Focus tile was tapped. Without JavaScript the tap waits on disk (FocusTile.take). */
+  fun publishTile(): Boolean {
+    val target = tileListener ?: return false
+    return deliver("focus tile", { target() }) {
+      if (tileListener === target) tileListener = null
+    }
+  }
+
+  /**
+   * A Focus started from the tile: earlier "Open anyway" windows end, and the
+   * app that is open right now closes at once, with or without JavaScript.
+   */
+  fun tileStarted(context: Context, packages: Set<String>, now: Long) {
+    for (pkg in packages) if ((quietUntil[pkg] ?: 0L) > now) setQuietUntil(context, pkg, 0L, now)
+    if (publishTile()) return
+    val front = lastPackage ?: return
+    if (packages.contains(front)) showWithoutListener(front, now)
+  }
+
   fun setUrlListener(block: ((BrowserUrl) -> Unit)?) {
     urlListener = block
   }
@@ -296,6 +322,7 @@ object ForegroundBus {
   fun clearListeners() {
     listener = null
     urlListener = null
+    tileListener = null
   }
 
   /**

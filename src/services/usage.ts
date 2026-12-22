@@ -1,6 +1,6 @@
 import { calendarDaysBetween, dayKey, lastCompleteDays, lastDays } from '@/lib/day';
 import { lastNightWindow, lateNight, type LateNight } from '@/lib/lastNight';
-import { dailyUsage, foregroundIntervals, fullDaysSince, type DayUsage } from '@/lib/usage';
+import { dailyUsage, foregroundIntervals, fullDaysSince, type DayUsage, type Interval } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { storeDays, storedDays } from '@/services/dayStore';
 
@@ -133,6 +133,12 @@ export async function lastNightUse(isPull: (pkg: string) => boolean, now = new D
   const to = Math.min(night.end, now.getTime());
   const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
   return lateNight(foregroundIntervals(events, from, to, ignored), isPull, now);
+}
+
+/** Which app was in front when, between two moments, as far back as Android's log goes. */
+export async function intervalsBetween(from: number, to: number): Promise<Interval[]> {
+  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from - LOOKBACK_MS), new Date(to));
+  return foregroundIntervals(events, from - LOOKBACK_MS, to, ignored);
 }
 
 /** For tests, "Delete everything" and the moment usage access is given: forget what was cached. */

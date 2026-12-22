@@ -7,6 +7,7 @@ import { isSessionActive, type DeepPauseSchedule, type DeepPauseSession } from '
 import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
 import { homeNow, runningBlocks } from '@/lib/simple';
 import { sumPackages, timeBack, type DayUsage } from '@/lib/usage';
+import { takeFocusTile } from '@/services/focusTile';
 import * as systemUsage from '@/services/usage';
 import { useClosed } from '@/store/closed';
 import { usePermissions } from '@/store/permissions';
@@ -41,6 +42,8 @@ export function useNow() {
   const [days, setDays] = useState<DayUsage[] | null>(null);
 
   const reload = useCallback(async () => {
+    // A tap on the Focus tile, made while ScreenLimit was closed.
+    await takeFocusTile().catch(() => false);
     const [a, b, s] = await Promise.all([
       activeDeepPauseSessions().catch(() => []),
       listDeepPauseSchedules().catch(() => []),

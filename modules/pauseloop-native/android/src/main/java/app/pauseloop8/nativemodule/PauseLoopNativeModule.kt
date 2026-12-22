@@ -1,6 +1,10 @@
 package app.pauseloop8.nativemodule
 
+import android.app.StatusBarManager
 import android.content.Context
+import android.graphics.drawable.Icon
+import android.os.Build
+import expo.modules.kotlin.Promise
 import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -27,7 +31,7 @@ class PauseLoopNativeModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("PauseLoopNative")
 
-    Events("onForeground", "onBrowserUrl", "onPermissionChange")
+    Events("onForeground", "onBrowserUrl", "onPermissionChange", "onFocusTile")
 
     OnCreate {
       ForegroundBus.attach(context)
@@ -71,6 +75,10 @@ class PauseLoopNativeModule : Module() {
     }
 
     OnStopObserving("onBrowserUrl") { ForegroundBus.setUrlListener(null) }
+
+    // The Focus tile was tapped; JavaScript asks for the tap with takeFocusTile.
+    OnStartObserving("onFocusTile") { ForegroundBus.setTileListener { sendEvent("onFocusTile", emptyMap<String, Any>()) } }
+    OnStopObserving("onFocusTile") { ForegroundBus.setTileListener(null) }
 
     /**
      * Start detecting. The fallback poll service only runs when the fast path is
@@ -132,6 +140,17 @@ class PauseLoopNativeModule : Module() {
       val provider = android.content.ComponentName(context.packageName, "${context.packageName}.widget.$name")
       manager.requestPinAppWidget(provider, null, null)
     }
+
+    /** What the Focus tile shows, and what a tap on it starts (FocusTileService.kt). */
+    AsyncFunction("setFocusTile") { ready: Boolean, endsAtMs: Double, strict: Boolean, minutes: Int, packages: List<String>, untilText: String ->
+      FocusTile.update(context, FocusTile.State(ready, endsAtMs.toLong(), strict, minutes, packages.toSet(), untilText))
+    }
+
+    AsyncFunction("takeFocusTile") { FocusTile.take(context) }
+
+    // Android's own question "add this tile?". "added", "no", or "unsupported"
+    // (before Android 13, or a phone that cannot ask): then the app explains it.
+    AsyncFunction("requestFocusTile") { promise: Promise -> askForFocusTile(promise) }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("getInstalledApps") {
       apps.launcherApps().map {
@@ -267,6 +286,30 @@ class PauseLoopNativeModule : Module() {
       } catch (t: Throwable) {
         android.util.Log.w(ForegroundBus.TAG, "Health check on resume failed: ${t.message}")
       }
+    }
+  }
+
+  private fun askForFocusTile(promise: Promise) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+      promise.resolve("unsupported")
+      return
+    }
+    try {
+      val bar = context.getSystemService(StatusBarManager::class.java)
+      val label = context.getString(R.string.screenlimit_focus_tile)
+      val icon = Icon.createWithResource(context, R.drawable.screenlimit_focus_tile)
+      // Android 13 and up only: checked with Build.VERSION_CODES.TIRAMISU above.
+      bar.requestAddTileService(FocusTile.component(context), label, icon, context.mainExecutor) { result ->
+        val answer = when (result) {
+          StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "added"
+          StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "added"
+          StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> "no"
+          else -> "unsupported"
+        }
+        promise.resolve(answer)
+      }
+    } catch (t: Throwable) {
+      promise.resolve("unsupported")
     }
   }
 

@@ -9,6 +9,7 @@ import { formatClock, formatHours, formatHour, weekdayLetter, weekdayName } from
 import { canAddSchedule, canFocusFor } from '@/lib/premium';
 import { momentName, morningAfter, stepHour } from '@/lib/simple';
 import { startFocus } from '@/services/focus';
+import { rememberFocusLength } from '@/services/focusTile';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { requirePremium } from '@/store/premium';
@@ -44,6 +45,7 @@ export default function FocusSheet({ now, onClose, onMoment, say }: { now: Now; 
   async function start(minutes: number) {
     if (!canFocusFor(minutes, now.entitled) && !requirePremium('focus')) return;
     onClose();
+    await rememberFocusLength(minutes);
     await startFocus(minutes, undefined, strict);
     await now.reload();
   }

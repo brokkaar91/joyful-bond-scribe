@@ -1,0 +1,17 @@
+<!-- The shield with a pause, in one color: Android tints it itself. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="24dp"
+  android:height="24dp"
+  android:viewportWidth="24"
+  android:viewportHeight="24">
+  <path
+    android:pathData="M12,2.8 L19.6,5.4 L19.6,11.4 C19.6,16.2 16.4,19.8 12,21.4 C7.6,19.8 4.4,16.2 4.4,11.4 L4.4,5.4 Z"
+    android:strokeWidth="2"
+    android:strokeLineJoin="round"
+    android:strokeColor="#FFFFFFFF" />
+  <path
+    android:pathData="M10,9 L10,14.4 M14,9 L14,14.4"
+    android:strokeWidth="2.2"
+    android:strokeLineCap="round"
+    android:strokeColor="#FFFFFFFF" />
+</vector>
