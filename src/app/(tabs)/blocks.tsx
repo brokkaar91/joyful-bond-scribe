@@ -528,7 +528,7 @@ function WebsitesPanel() {
 function iconFor(s: DeepPauseSchedule): IconName {
   if (s.fromHour >= 20 || (s.fromHour > s.toHour && s.toHour <= 9)) return 'moon';
   // The names people give it, in the app's four languages.
-  if (/study|school|learn|homework|studie|leren|huiswerk|lern|schule|uni|hausaufgabe|étud|ecole|école|cours|devoirs|révis/i.test(s.label)) return 'book';
+  if (/study|school|learn|homework|stud(?:ie|er|ium)|leren|huiswerk|lern|schule|uni|hausaufgabe|étud|ecole|école|cours|devoirs|révis/i.test(s.label)) return 'book';
   return 'cal';
 }
 

@@ -103,9 +103,12 @@ export default function DoomscrollPause() {
     void PauseLoopNative.getNextAlarm().then(setAlarm);
   }, [late, demo]);
 
+  // One line of explanation at a time: on the first pause what "5 more minutes"
+  // does to the screen, from the second on why the pause takes longer.
+  const first = loops === 1;
   useEffect(() => {
-    void willDim().then(setDims, () => undefined);
-  }, []);
+    if (first) void willDim().then(setDims, () => undefined);
+  }, [first]);
 
   useEffect(() => {
     if (ready) return;
@@ -204,7 +207,7 @@ export default function DoomscrollPause() {
 
         <Reveal play={play} delay={INTRO_MS + 100} style={styles.ringWrap}>
           <BreathRing total={breathe} left={left} color={tint} night={late} />
-          {late ? null : (
+          {late || first ? null : (
             <Text style={[t.body, styles.center, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
               {left > 0 ? tr('The longer you keep going, the longer this pause gets.') : tr('Your call now.')}
             </Text>

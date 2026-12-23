@@ -43,6 +43,15 @@ export function numberSize(text: string, base: number, fits = 7): number {
   return Math.round(base * Math.max(0.6, Math.min(1, fits / Math.max(1, text.length))));
 }
 
+/**
+ * The font size at which a number stays on one line in `room` pixels, for the
+ * narrow tiles: a small phone, or Android's "large display", has little of it.
+ * In our heading font a character is a bit over half as wide as it is tall.
+ */
+export function sizeToFit(text: string, base: number, room: number): number {
+  return Math.max(11, Math.min(base, Math.floor(room / (Math.max(1, text.length) * 0.56))));
+}
+
 /** Budget labels on the O4 chips: 30 → "30 min", 60 → "1 hour", 120 → "2 hours". */
 export function formatBudgetLabel(min: number): string {
   if (min < 60) return tr('{m} min', { m: min });

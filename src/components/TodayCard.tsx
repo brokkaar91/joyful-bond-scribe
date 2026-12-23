@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { formatDuration } from '@/lib/format';
+import { formatDuration, sizeToFit } from '@/lib/format';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -23,6 +23,9 @@ export default function TodayCard({ appLabel, minutes, opens }: { appLabel: stri
   const motion = useMotionOn();
   const shownMinutes = useCountUp(minutes, motion);
   const shownOpens = useCountUp(opens, motion);
+  // Sized for where the count ends, so it stays on one line ("1 h 12 min" in German) and never jumps.
+  const { width } = useWindowDimensions();
+  const size = { fontSize: sizeToFit(formatDuration(minutes), 38, (width - 80) / 2 - 16) };
 
   return (
     <GlassCard style={styles.card}>
@@ -33,7 +36,7 @@ export default function TodayCard({ appLabel, minutes, opens }: { appLabel: stri
       >
         <View style={styles.num}>
           <View style={styles.big}>
-            <Text style={[t.display, styles.bigText, { color: PEACH }]}>
+            <Text numberOfLines={1} style={[t.display, styles.bigText, size, { color: PEACH }]}>
               {shownMinutes < 60 ? String(shownMinutes) : formatDuration(shownMinutes)}
             </Text>
             {shownMinutes < 60 ? <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('min')}</Text> : null}
@@ -41,7 +44,7 @@ export default function TodayCard({ appLabel, minutes, opens }: { appLabel: stri
           <Text style={[t.caption, { color: c.textSecondary }]}>{tr('on {app} today', { app: appLabel })}</Text>
         </View>
         <View style={[styles.num, styles.numRight, { borderLeftColor: c.glassBorder }]}>
-          <Text style={[t.display, styles.bigText, { color: LILAC }]}>{`${shownOpens}×`}</Text>
+          <Text numberOfLines={1} style={[t.display, styles.bigText, size, { color: LILAC }]}>{`${shownOpens}×`}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
             {opens > 1 ? tr('opened today') : tr('the first time today')}
           </Text>
@@ -76,5 +79,5 @@ const styles = StyleSheet.create({
   num: { flex: 1 },
   numRight: { borderLeftWidth: 1, paddingLeft: space.base },
   big: { flexDirection: 'row', alignItems: 'baseline', gap: 5 },
-  bigText: { fontSize: 38, lineHeight: 44 },
+  bigText: { lineHeight: 44 },
 });

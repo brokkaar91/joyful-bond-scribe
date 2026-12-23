@@ -217,7 +217,7 @@ aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
 ### Release-opmerkingen (plakken bij "Nieuwe release maken")
 
-Versiecode 10 (2026-12-23); 7, 8 en 9 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
+Versiecode 11 (2026-12-23); 7 tot en met 10 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
 proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" meteen.
 
 ```
@@ -225,28 +225,28 @@ proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" m
 - More for free: as many blocks as you like, Focus up to 4 hours and your own Scroll limit, for one app of your choice.
 - Premium is every app, plus Strict mode, Site block and your full week. The first month of the yearly plan is free.
 - Choose another free app and your blocks go along.
-- Clearer words when Android switches ScreenLimit off.
+- Clearer words when Android switches ScreenLimit off, and tidier screens on small phones.
 - ScreenLimit no longer needs storage access.
 </en-US>
 <nl-NL>
 - Meer gratis: zoveel blokken als je wilt, Focus tot 4 uur en je eigen Scroll limit, voor één app die jij kiest.
 - Premium is voor al je apps, met Strict mode, Site block en je hele week erbij. De eerste maand van het jaarabonnement is gratis.
 - Kies je een andere gratis app, dan gaan je blokken mee.
-- Duidelijker als Android ScreenLimit uitzet.
+- Duidelijker als Android ScreenLimit uitzet, en nettere schermen op kleine telefoons.
 - ScreenLimit heeft geen toegang tot opslag meer nodig.
 </nl-NL>
 <de-DE>
 - Mehr gratis: so viele Sperren, wie du willst, Focus bis 4 Stunden und dein eigenes Scroll limit, für eine App deiner Wahl.
 - Premium gilt für alle deine Apps, dazu Strict mode, Site block und deine ganze Woche. Der erste Monat im Jahresabo ist gratis.
 - Wählst du eine andere Gratis-App, kommen deine Sperren mit.
-- Klarere Worte, wenn Android ScreenLimit ausschaltet.
+- Klarere Worte, wenn Android ScreenLimit ausschaltet, und aufgeräumtere Bildschirme.
 - ScreenLimit braucht keinen Speicherzugriff mehr.
 </de-DE>
 <fr-FR>
 - Plus de gratuit : autant de blocages que tu veux, Focus jusqu’à 4 heures et ta propre Scroll limit, pour une app de ton choix.
 - Premium, c’est toutes tes apps, plus le Strict mode, le Site block et ta semaine complète. Le premier mois de l’abonnement annuel est gratuit.
 - Tu choisis une autre app gratuite ? Tes blocages suivent.
-- Des mots plus clairs quand Android désactive ScreenLimit.
+- Des mots plus clairs quand Android désactive ScreenLimit, et des écrans plus nets.
 - ScreenLimit n’a plus besoin d’accéder au stockage.
 </fr-FR>
 ```

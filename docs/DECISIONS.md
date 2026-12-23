@@ -24,8 +24,14 @@ eight locks in the app, most of them halves (30 minutes of Focus, one block, a f
   closing by surprise once Premium begins.
 - The paywall and the diamond show the same four lines (`src/components/premiumPoints.ts`), with the timeline of the free
   month under them. The "something new every day" grid left the paywall: half of it is free now.
-- Dimming after "5 more minutes" is free now too, and on by default as it was for Premium. The Scroll limit pause says so
-  under that button (`willDim`), only when the screen really will dim: nobody should think their phone is broken.
+- Dimming after "5 more minutes" is free now too, and on by default as it was for Premium. The first Scroll limit pause
+  says so under that button (`willDim`), only when the screen really will dim: nobody should think their phone is broken.
+  From the second pause on, the line about longer pauses takes its place. One explanation at a time.
+- A number and its unit stay on one line in every language (`keepUnits` in `src/i18n`), and numbers in narrow tiles are sized
+  to the room there is (`sizeToFit`). German and French write "1 h 12 min", which broke the pause and cut the picture
+  people share.
+- The phone pictures on the website are made from the app itself, in four languages, with `tools/preview/site-shots.js`.
+  They still showed Feed filter, the old slogan and "No limit of 3".
 - What is free is written down once, in `docs/brand/BRAND.md` ("Free and Premium"); the scheduled tasks read it there.
 
 Replaces the free limits of 2026-12-22 (below) and the fixed 15 minutes of 2026-12-19.

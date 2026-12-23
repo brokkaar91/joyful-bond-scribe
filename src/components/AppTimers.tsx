@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { stepTimer, suggestedTimer, timeBackFromTimers, timersTotal, type AppTimers as Timers } from '@/lib/appTimers';
-import { formatDecimal, formatDuration, formatMinutes } from '@/lib/format';
+import { formatDecimal, formatDuration, formatMinutes, sizeToFit } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -51,7 +51,7 @@ export default function AppTimers({
               <Text style={[t.body, { color: c.textSecondary }]}>{tr('a week back')}</Text>
             </View>
             <View style={styles.stats}>
-              <Stat label={tr('A day')} value={formatMinutes(back.daily)} sub={tr('back')} />
+              <Stat label={tr('A day')} value={back.daily < 100 ? tr('{m} min', { m: Math.round(back.daily) }) : formatMinutes(back.daily)} sub={tr('back')} />
               <Stat label={tr('A year')} value={tr('{h} h', { h: back.yearlyHours })} sub={tr('≈ {days} days', { days: formatDecimal(back.yearlyHours / 24) })} />
               <Stat label={tr('By age 80')} value={tr('{years} yr', { years: formatDecimal(back.yearsBy80) })} sub={tr('of waking life')} strong />
             </View>
@@ -128,10 +128,12 @@ export default function AppTimers({
 
 function Stat({ label, value, sub, strong = false }: { label: string; value: string; sub: string; strong?: boolean }) {
   const { c, t } = useTheme();
+  const { width } = useWindowDimensions();
+  const room = (width - 94) / 3 - 22; // three tiles next to each other in the card
   return (
     <View style={[styles.stat, { backgroundColor: strong ? 'rgba(52,211,153,0.16)' : 'rgba(255,255,255,0.06)' }]}>
       <Text style={[t.label, { fontSize: 10, color: c.textMuted }]}>{label}</Text>
-      <Text style={[t.numeric, { fontSize: 20, lineHeight: 24, color: strong ? MINT_TEXT : c.textPrimary }]}>{value}</Text>
+      <Text style={[t.numeric, { fontSize: sizeToFit(value, 20, room), lineHeight: 24, color: strong ? MINT_TEXT : c.textPrimary }]}>{value}</Text>
       <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{sub}</Text>
     </View>
   );

@@ -106,7 +106,8 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   the app (`src/i18n` English, `nl.json`, `de.json`, `fr.json`, and facts in `src/data/facts.json`), the website (`website/src/i18n`: English, Dutch,
   and German/French in `site-de.ts`/`site-fr.ts` for the pages they have; and the
   manual via `src/data/manual.json` + `cd website && node scripts/sync-data.mjs`), the store listing and its screenshots
-  (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), `docs/PLAY-RELEASE.md`,
+  (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), the phone pictures on the website
+  (`tools/preview/site-shots.js`, made from the app itself in four languages; look at every one), `docs/PLAY-RELEASE.md`,
   `docs/TODO.md` and `docs/DECISIONS.md`. Before finishing, grep the whole repo for the old wording.
 - **German and French (Geoff, 2026-12-13) are written, not translated, too:** German with *du*, French with *tu*.
   German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."
