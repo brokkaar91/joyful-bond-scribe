@@ -57,13 +57,13 @@ export const PHONE_TEXTS: Record<string, string> = {
   'Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on here.':
     'Leave out your bank, maps and anything you can’t do without. ScreenLimit skips the ones it recognizes.',
   'In Chrome, Samsung Internet, Firefox, Brave and Edge. Only the web address is read, never the page.':
-    'Your iPhone does the blocking. ScreenLimit never sees which sites you visit.',
+    'Your iPhone does the blocking. ScreenLimit never looks at which sites you visit.',
   'Always · every browser listed below':
     'Always',
   'To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave and Edge — never the page — and only while something is on this list. It never leaves your phone.':
-    'Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never sees which sites you visit.',
+    'Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never looks at which sites you visit.',
   'The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.':
-    'Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t look inside an app, and never sees which sites you visit.',
+    'Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t see inside an app, and never looks at which sites you visit.',
   'No Device Admin, nothing that blocks uninstalling. You can switch off our permissions any time.':
     'Nothing that blocks uninstalling. You can switch off our permissions any time.',
   'Free until {date}, then {price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.':

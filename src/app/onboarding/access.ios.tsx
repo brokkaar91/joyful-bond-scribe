@@ -87,11 +87,12 @@ export default function Access() {
       <GlassCard style={styles.card}>
         <Line icon="shield" text={tr('It stays on this phone. No ads, no trackers.')} />
         <Line icon="eye" text={tr('Your iPhone asks for it in its own words, and checks that it’s you. The pause and your blocks need it too.')} />
+        <Line icon="globe" text={tr('Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.')} />
       </GlassCard>
     </OnboardingStep>
   );
 
-  function Line({ icon, text }: { icon: 'shield' | 'eye'; text: string }) {
+  function Line({ icon, text }: { icon: 'shield' | 'eye' | 'globe'; text: string }) {
     return (
       <View style={styles.row}>
         <Icon name={icon} size={20} color={c.accent} />

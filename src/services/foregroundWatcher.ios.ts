@@ -276,10 +276,14 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   if (was.kind !== 'scroll') await ScreenTime.openApp(was.packageName);
   const link = appLink(was.packageName);
   const opened = link !== null && (await Linking.openURL(link).then(() => true, () => false));
-  closePauseRoutes();
-  if (opened) return;
+  if (opened) {
+    closePauseRoutes();
+    return;
+  }
   over = { kind: 'back', packageName: was.packageName };
-  router.push({ pathname: '/pause/go-back', params: { package: was.packageName } });
+  // One screen for the other, in a single move: closing the pause and opening
+  // this one at the same time leaves an iPhone on an empty screen.
+  router.replace({ pathname: '/pause/go-back', params: { package: was.packageName } });
 }
 
 /** Close the pause screens and go somewhere in ScreenLimit itself (Websites, say). */
@@ -291,7 +295,10 @@ export function leavePauseTo(path: '/blocks?tab=websites'): void {
 
 function closePauseRoutes(): void {
   try {
-    router.dismissTo(useSettings.getState().onboardingDone ? '/(tabs)/today' : '/');
+    if (useSettings.getState().onboardingDone) router.dismissTo('/(tabs)/today');
+    // Still setting up, and tried an app in between: on with the step they were at.
+    else if (router.canGoBack()) router.back();
+    else router.replace('/');
   } catch {
     // Navigation not mounted yet: there is no pause screen to close either.
   }

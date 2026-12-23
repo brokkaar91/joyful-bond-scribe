@@ -40,13 +40,22 @@ atmost() {
 }
 # The app's own notes for the extensions: the plan, the alarms iOS took, what it refused.
 notes() { cp -R "$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime" "$OUT/notes-$1" 2>/dev/null || say "no notes $1"; }
-# walk <name> <flow> <language> <region>, with a video of it.
+# walk <name> <flow> [<language> <region> <yes or no to Apple's question>]
 walk() {
-  xcrun simctl io booted recordVideo --codec=h264 --force "$OUT/$1.mp4" >/dev/null 2>&1 & local video=$!
-  atmost 420 maestro test --test-output-dir "$OUT/maestro-$1" -e WALK="$1" -e WALK_LANGUAGES="($3)" -e WALK_LOCALE="$3_$4" \
-    "scripts/ios-walk/$2.yaml" > "$OUT/maestro-$1.log" 2>&1 && say "walk $1: to the end" || say "walk $1: stopped early, see maestro-$1.log"
-  kill -INT "$video" 2>/dev/null; (sleep 20; kill -9 "$video") >/dev/null 2>&1 & wait "$video" 2>/dev/null
+  local log=$OUT/maestro-$1.log
+  atmost 480 maestro test --test-output-dir "$OUT/maestro-$1" -e WALK="$1" -e WALK_LANGUAGE="${3:-}" -e WALK_REGION="${4:-}" -e WALK_ANSWER="${5:-}" \
+    "scripts/ios-walk/$2.yaml" > "$log" 2>&1 && say "walk $1: to the end" || say "walk $1: STOPPED EARLY, see maestro-$1.log"
+  say "walk $1: $(grep -c WARNED "$log") steps were not there"
   running && say "still running after walk $1: yes" || say "still running after walk $1: NO"
+}
+# film <name> <command...>: the same with a video next to it, a good deal smaller than it comes.
+film() {
+  local name=$1; shift
+  xcrun simctl io booted recordVideo --codec=h264 --force "$OUT/$name-full.mp4" >/dev/null 2>&1 & local video=$!
+  "$@"
+  kill -INT "$video" 2>/dev/null; (sleep 20; kill -9 "$video") >/dev/null 2>&1 & wait "$video" 2>/dev/null
+  avconvert --preset Preset640x480 --source "$OUT/$name-full.mp4" --output "$OUT/$name.mp4" --replace >/dev/null 2>&1 \
+    && rm "$OUT/$name-full.mp4" || say "video $name kept at full size"
 }
 
 fresh
@@ -58,12 +67,12 @@ running && say 'still running after 12 s: yes' || say 'still running after 12 s:
 /usr/libexec/PlistBuddy -c "Add :com.apple.CoreSimulator.CoreSimulatorBridge-->screenlimit string $ID" \
   ~/Library/Developer/CoreSimulator/Devices/"$UDID"/data/Library/Preferences/com.apple.launchservices.schemeapproval.plist
 
-# The whole setup, tapped through: once in English, once on a Dutch phone, where
-# Apple may also share the minutes.
-walk setup-en setup en US
+# The whole setup, tapped through: an American who says no to Apple's question, and
+# someone from the Netherlands who says yes. What the second one set up stays.
+walk setup-en setup en US no
 notes setup-en
 fresh
-walk setup-nl setup nl NL
+film setup-nl walk setup-nl setup nl NL yes
 notes setup-nl
 
 # A chosen app and a tapped shield, written down by hand: a simulator has neither.
@@ -74,28 +83,36 @@ sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pa
   "insert or replace into apps (package, label, category, selected) values ('com.instagram.android', 'Instagram', 'scroll', 1)" || say 'app not written down'
 write() { python3 scripts/ios-walk/shield.py "$FILES" "$1" || say "not written down: $1"; }
 write app
-xcrun simctl launch booted "$ID" -AppleLanguages '(nl)' -AppleLocale nl_NL; sleep 10; shot 02-with-an-app
+xcrun simctl launch booted "$ID"; sleep 10; shot 02-with-an-app
 notes with-an-app
 xcrun simctl terminate booted "$ID"
 write tapped
-walk pause pause nl NL
+film pause walk pause pause
 notes after-the-pause
+# Again, with ScreenLimit still running behind another app and the paywall open in it.
+xcrun simctl openurl booted 'screenlimit:///paywall'; sleep 4
+xcrun simctl launch booted com.apple.Preferences >/dev/null; sleep 3
+write tapped
+film pause-again walk pause-again pause-again
 
 # Past the other screens, through the app's own links: screenlimit:///settings/apps
+# Full-screen pages last: iOS makes a card of what opens on top of one.
 for path in today blocks week more settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block \
-  settings/deep-pause settings/modules settings/nudges settings/about settings/site-key settings/subscription paywall \
-  help help/start/permissions onboarding/access onboarding/apps onboarding/timers 'pause/pause?demo=1'; do
+  settings/deep-pause settings/modules settings/nudges settings/about settings/site-key settings/subscription \
+  settings/block-editor settings/library settings/pause-style help help/start/permissions onboarding/access health paywall \
+  'pause/pause?demo=1' 'pause/doomscroll?demo=1&label=Instagram&minutes=10&loops=1'; do
   xcrun simctl openurl booted "screenlimit:///$path" || say "link failed: $path"
-  sleep 4; shot "10-$(echo "$path" | tr '/?=' '---')"
+  sleep 4; shot "10-$(echo "$path" | tr '/?=&' '----' | cut -c1-40)"
 done
 running && say 'still running after the links: yes' || say 'still running after the links: NO'
 
-# Maestro's pictures next to the others, a good deal smaller.
+# Maestro's pictures next to the others, a good deal smaller; not the ones it makes of a missing step.
+find "$OUT" -name 'screenshot-*.png' -delete
 find "$OUT" -name '*.png' | while read -r png; do
   sips -s format jpeg -s formatOptions 80 "$png" --out "$OUT/$(basename "$png" .png).jpg" >/dev/null 2>&1 && rm "$png"
 done
-xcrun simctl spawn booted log show --last 25m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
-xcrun simctl spawn booted log show --last 25m --style compact \
+xcrun simctl spawn booted log show --last 30m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
+xcrun simctl spawn booted log show --last 30m --style compact \
   --predicate 'subsystem IN {"com.apple.DeviceActivity", "com.apple.FamilyControls", "com.apple.ManagedSettings"}' > "$OUT/screen-time.log" 2>/dev/null
 grep -iE 'error|fault|exception|fatal' "$OUT/app.log" | grep -viE 'CFNetwork|boringssl|nw_|com.apple' | head -40 > "$OUT/errors.txt"
 say "lines with an error: $(wc -l < "$OUT/errors.txt")"

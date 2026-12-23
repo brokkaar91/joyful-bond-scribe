@@ -1,11 +1,9 @@
 # The pause the way a shield opens it: scripts/ios-simulator.sh wrote down that
-# its button was tapped. Breathe, then "Open anyway".
+# its button was tapped. Breathe, then "Open anyway". The app itself is not on a
+# simulator, so this ends on "You can go back now."
 appId: com.getscreenlimit.app
 ---
-- launchApp:
-    arguments:
-      AppleLanguages: '${WALK_LANGUAGES}'
-      AppleLocale: '${WALK_LOCALE}'
+- launchApp
 - waitForAnimationToEnd: { timeout: 2500 }
 - takeScreenshot: 'pause-1-breathe'
 - extendedWaitUntil:
@@ -15,3 +13,9 @@ appId: com.getscreenlimit.app
 - tapOn: 'Open anyway|Toch openen'
 - waitForAnimationToEnd: { timeout: 4000 }
 - takeScreenshot: 'pause-3-opened'
+- assertVisible: 'You can go back now\.|Je kunt nu terug\.'
+# Out of ScreenLimit and in again: that screen is gone.
+- pressKey: home
+- launchApp: { stopApp: false }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 'pause-4-back-later'

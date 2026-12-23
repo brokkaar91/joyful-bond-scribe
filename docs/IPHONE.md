@@ -184,8 +184,11 @@ npx eas build --platform ios --profile iphone-simulator --no-wait           # fr
 
 - `tests/plan.json` is the plan both sides agree on. After a deliberate change: delete it, run the Jest test (it writes it
   again), then the Swift tests.
-- The simulator build also starts the app, walks past the screens and keeps pictures and logs (`scripts/ios-simulator.sh`). It
-  proves that the Swift compiles and the app runs. It has no Instagram to cover, so it does not show that blocking works.
+- The simulator build then uses the app like a person would (`scripts/ios-simulator.sh`, taps with Maestro in
+  `scripts/ios-walk/`): the whole setup in English and in Dutch, Apple's question and Apple's app list, a pause, and the
+  other screens by link. Pictures, videos, the app's notes for the extensions (`notes-…`) and iOS's own Screen Time log are
+  the build's artifacts. A simulator has no shields and no Instagram: the chosen app and the tap on its shield are written
+  down by hand (`shield.py`). So it proves that the app runs and takes over from a shield, not that blocking works.
 - **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
 - A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small
   difference: `IPHONE` from `@/config/phone`.

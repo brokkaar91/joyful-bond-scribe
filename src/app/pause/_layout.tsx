@@ -1,6 +1,7 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 
+import { DARK_BEHIND } from '@/config/phone';
 import { ThemeProvider } from '@/theme';
 import { useSettings } from '@/store/settings';
 import { isNightHour } from '@/theme/night';
@@ -21,6 +22,7 @@ export default function PauseLayout() {
           animation: 'fade',
           gestureEnabled: false,
           presentation: 'fullScreenModal',
+          ...DARK_BEHIND,
         }}
       />
     </ThemeProvider>

@@ -1,80 +1,122 @@
 # The whole setup in the iPhone simulator, tapped through like a user would
 # (scripts/ios-simulator.sh runs it with Maestro). Every text is a pattern with
-# both languages. Almost everything is optional: the walk has to show what
-# happens, not stop at the first surprise.
+# both languages. A step that may be absent is optional; how many of those were
+# not there is in result.txt.
+#
+#   WALK           a name for the pictures
+#   WALK_LANGUAGE  en or nl
+#   WALK_REGION    where the phone is from: in the EU the minutes are asked too
+#   WALK_ANSWER    yes or no, to Apple's question
 appId: com.getscreenlimit.app
 ---
 - launchApp:
     arguments:
-      AppleLanguages: '${WALK_LANGUAGES}'
-      AppleLocale: '${WALK_LOCALE}'
+      AppleLanguages: '(${WALK_LANGUAGE})'
+      AppleLocale: '${WALK_LANGUAGE}_${WALK_REGION}'
     permissions:
       all: unset
 - extendedWaitUntil:
-    visible: 'See what my phone takes|Laat zien wat mijn telefoon me kost'
+    visible: 'See what my phone takes'
     timeout: 60000
+
+# The app starts in English; the other languages are one tap away, right here.
+- runFlow:
+    when:
+      true: '${WALK_LANGUAGE == "nl"}'
+    commands:
+      - tapOn: 'Language: .*'
+      - waitForAnimationToEnd: { timeout: 1500 }
+      - takeScreenshot: '${WALK}-00-languages'
+      - tapOn: 'Nederlands'
+      - extendedWaitUntil:
+          visible: 'Laat zien wat mijn telefoon me kost'
+          timeout: 20000
+- waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: '${WALK}-01-welcome'
 - tapOn: 'See what my phone takes|Laat zien wat mijn telefoon me kost'
-- waitForAnimationToEnd: { timeout: 2500 }
+- extendedWaitUntil:
+    visible: 'Allow Screen Time|Schermtijd toestaan'
+    timeout: 20000
+- waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: '${WALK}-02-access'
 
-# Apple's own question, in one or more screens.
-- tapOn: { text: 'Allow Screen Time|Schermtijd toestaan', optional: true }
-- waitForAnimationToEnd: { timeout: 4000 }
+# Apple's own question: an alert, then a sheet.
+- tapOn: 'Allow Screen Time|Schermtijd toestaan'
+- extendedWaitUntil:
+    visible: 'Continue|Ga door'
+    timeout: 20000
 - takeScreenshot: '${WALK}-03-apple-asks'
-- tapOn: { text: 'Continue|Ga door|Doorgaan|Allow|Sta toe', optional: true }
+- tapOn: 'Continue|Ga door'
 - waitForAnimationToEnd: { timeout: 4000 }
-- takeScreenshot: '${WALK}-04-apple-then'
+- takeScreenshot: '${WALK}-04-apple-sheet'
+- runFlow:
+    when:
+      true: '${WALK_ANSWER == "yes"}'
+    commands:
+      - tapOn: { text: 'Allow with .*|Sta toe met .*', optional: true }
+      - waitForAnimationToEnd: { timeout: 5000 }
+      - takeScreenshot: '${WALK}-05-after-yes'
+# After a yes only there when the simulator could not confirm it.
+- tapOn: { text: 'Don.t Allow|Sta niet toe', optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: '${WALK}-06-after-apple'
+
+# With a no: "you can do this later". With a yes and minutes: the week and the years.
 - tapOn: { text: 'Continue without|Verder zonder|What does that add up to\?|Wat is dat bij elkaar\?', optional: true }
 - tapOn: { text: 'Show me how|Laat zien hoe', optional: true }
+- extendedWaitUntil:
+    visible: 'Set it up for me|Zet het voor me klaar'
+    timeout: 15000
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: '${WALK}-07-moves'
+- tapOn: 'Set it up for me|Zet het voor me klaar'
 - waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-05-moves'
-- tapOn: { text: 'Set it up for me|Zet het voor me klaar', optional: true }
-- waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-06-apps'
+- takeScreenshot: '${WALK}-08-apps'
 
 # Apple's list. It draws itself, so its rows are tapped by place.
 - tapOn: { text: 'Choose apps|Kies apps', optional: true }
-- waitForAnimationToEnd: { timeout: 5000 }
-- takeScreenshot: '${WALK}-07-list'
-- tapOn: { point: '9%,32%', optional: true }
-- tapOn: { point: '9%,40%', optional: true }
-- tapOn: { point: '9%,48%', optional: true }
-- waitForAnimationToEnd: { timeout: 2000 }
-- takeScreenshot: '${WALK}-08-list-ticked'
-- tapOn: { text: 'Done|Klaar', optional: true }
-- waitForAnimationToEnd: { timeout: 3000 }
-- takeScreenshot: '${WALK}-09-chosen'
+- waitForAnimationToEnd: { timeout: 6000 }
+- takeScreenshot: '${WALK}-09-list'
+- runFlow:
+    when:
+      true: '${WALK_ANSWER == "yes"}'
+    commands:
+      - tapOn: { point: '9%,32%' }
+      - tapOn: { point: '9%,40%' }
+      - tapOn: { point: '9%,48%' }
+      - waitForAnimationToEnd: { timeout: 2000 }
+      - takeScreenshot: '${WALK}-10-list-ticked'
+      - tapOn: { text: 'Done|Klaar', optional: true }
+      - waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: '${WALK}-11-chosen'
 - tapOn: { text: 'Continue|Doorgaan|Not now|Niet nu', optional: true }
 - waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-10-timers'
+- takeScreenshot: '${WALK}-12-timers'
 - tapOn: { text: 'Set these limits|Stel deze limieten in|Win back .*|Win .* terug|Continue|Doorgaan', optional: true }
 - waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-11-after-timers'
-- tapOn: { text: 'Not now|Niet nu', optional: true }
+- takeScreenshot: '${WALK}-13-after-timers'
+# The two evenings, which only come with minutes.
+- tapOn: { text: 'Close my apps at .*|Sluit mijn apps om .*', optional: true }
 
 # The shield step: the notifications are asked here.
 - tapOn: { text: 'Switch on|Aanzetten', optional: true }
 - waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-12-notifications'
+- takeScreenshot: '${WALK}-14-notifications'
 - tapOn: { text: 'Allow|Sta toe', optional: true }
 - waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-13-shield'
+- takeScreenshot: '${WALK}-15-shield'
 - tapOn: { text: 'Continue|Doorgaan|Not now|Niet nu', optional: true }
 - waitForAnimationToEnd: { timeout: 4000 }
-- takeScreenshot: '${WALK}-14-done'
+- takeScreenshot: '${WALK}-16-done'
 - tapOn: { text: 'Continue|Doorgaan', optional: true }
-- tapOn: { text: 'Later', optional: true }
 - waitForAnimationToEnd: { timeout: 3000 }
-- takeScreenshot: '${WALK}-15-paywall'
+- takeScreenshot: '${WALK}-17-paywall'
+- scroll
+- scroll
+- waitForAnimationToEnd: { timeout: 2000 }
 - tapOn: { text: 'Continue with the free version|Doorgaan met de gratis versie', optional: true }
 - waitForAnimationToEnd: { timeout: 4000 }
-- takeScreenshot: '${WALK}-16-today'
+- takeScreenshot: '${WALK}-18-today'
 - scroll
-- takeScreenshot: '${WALK}-17-today-lower'
-
-# iOS asks once whether links may open the app. After this yes it stays quiet.
-- openLink: 'screenlimit:///blocks'
-- tapOn: { text: 'Open', optional: true }
-- waitForAnimationToEnd: { timeout: 2500 }
-- takeScreenshot: '${WALK}-18-blocks'
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: '${WALK}-19-today-lower'

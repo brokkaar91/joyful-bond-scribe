@@ -1440,9 +1440,9 @@
  "Your iPhone counts the time an app is open, so watching a video counts too.": "Je iPhone telt de tijd dat een app open is, dus een video kijken telt ook mee.",
  "A heads-up when most of a limit is used. Never more than you set here.": "Een seintje als het grootste deel van een limiet op is. Nooit vaker dan je hier instelt.",
  "Leave out your bank, maps and anything you can’t do without. ScreenLimit skips the ones it recognizes.": "Laat je bank, kaarten en andere apps die je niet kunt missen weg. De apps die ScreenLimit herkent, slaat het zelf over.",
- "Your iPhone does the blocking. ScreenLimit never sees which sites you visit.": "Je iPhone blokkeert ze zelf. ScreenLimit ziet nooit welke sites je bezoekt.",
- "Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never sees which sites you visit.": "Je iPhone doet dit zelf: in plaats van de site zie je een pagina van Apple, zonder ‘Toch openen’. Het kan met maximaal 50 sites. ScreenLimit ziet nooit welke sites je bezoekt.",
- "Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t look inside an app, and never sees which sites you visit.": "Je iPhone zet zelf de pauze vóór je apps. ScreenLimit kan niet in een app kijken, en ziet nooit welke sites je bezoekt.",
+ "Your iPhone does the blocking. ScreenLimit never looks at which sites you visit.": "Je iPhone blokkeert ze zelf. ScreenLimit kijkt nooit welke sites je bezoekt.",
+ "Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never looks at which sites you visit.": "Je iPhone doet dit zelf: in plaats van de site zie je een pagina van Apple, zonder ‘Toch openen’. Het kan met maximaal 50 sites. ScreenLimit kijkt nooit welke sites je bezoekt.",
+ "Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t see inside an app, and never looks at which sites you visit.": "Je iPhone zet zelf de pauze vóór je apps. ScreenLimit kan niet in een app kijken, en kijkt ook nooit welke sites je bezoekt.",
  "Nothing that blocks uninstalling. You can switch off our permissions any time.": "Niets dat verwijderen tegenhoudt. Je kunt onze toestemmingen altijd uitzetten.",
  "Free until {date}, then {price} a year. We remind you two days before. Cancel in the App Store at least a day before and you pay nothing.": "Gratis tot {date}, daarna {price} per jaar. We herinneren je twee dagen van tevoren. Zeg minstens een dag van tevoren op in de App Store en je betaalt niets.",
  "On {day} Premium continues at {price} a year. Don’t want that? Cancel in the App Store at least a day before and you pay nothing.": "Op {day} gaat Premium verder voor {price} per jaar. Wil je dat niet? Zeg minstens een dag van tevoren op in de App Store en je betaalt niets.",
@@ -1488,5 +1488,6 @@
  "Everything is open, and free until {date}. Allow notifications, and we remind you two days before.": "Alles staat open, gratis tot {date}. Zet meldingen aan, dan krijg je twee dagen van tevoren een seintje.",
  "Allow them, and we remind you two days before the first payment.": "Zet ze aan, dan krijg je twee dagen vóór de eerste betaling een seintje.",
  "Your nudges and your weekly report.": "Je seintjes en je weekrapport.",
- "Notifications: when a limit is almost up, and when your week is ready.": "Meldingen: als een limiet bijna op is, en als je week klaarstaat."
+ "Notifications: when a limit is almost up, and when your week is ready.": "Meldingen: als een limiet bijna op is, en als je week klaarstaat.",
+ "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "In de vraag van Apple staan ook websites. ScreenLimit kijkt nooit welke jij bezoekt."
 }

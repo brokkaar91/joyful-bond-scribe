@@ -1,0 +1,10 @@
+# The same while ScreenLimit still runs, with the paywall open: the pause has to
+# cover the whole screen. Then "Do something else".
+appId: com.getscreenlimit.app
+---
+- launchApp: { stopApp: false }
+- waitForAnimationToEnd: { timeout: 2500 }
+- takeScreenshot: 'pause-5-over-the-paywall'
+- tapOn: 'Do something else|Iets anders doen'
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 'pause-6-something-else'

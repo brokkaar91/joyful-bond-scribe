@@ -79,6 +79,18 @@
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "diagnostics": {
+            "exclude": [
+              "**/*.ios.ts"
+            ]
+          }
+        }
+      ]
     }
   },
   "expo": {

@@ -13,6 +13,7 @@ import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
 import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { IPHONE } from '@/config/phone';
 import { openDb } from '@/db';
 import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
@@ -177,8 +178,12 @@ export default function RootLayout() {
               }}
             />
             {/* The pause is a full-screen takeover with no way to swipe it away
-              by accident; every route below still has an explicit escape. */}
-            <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
+              by accident; every route below still has an explicit escape.
+              On top of a page like the paywall an iPhone would make it a card. */}
+            <Stack.Screen
+              name="pause"
+              options={{ gestureEnabled: false, animation: 'fade', ...(IPHONE ? { presentation: 'fullScreenModal' as const } : {}) }}
+            />
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="invite" />
             <Stack.Screen name="week-story" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />

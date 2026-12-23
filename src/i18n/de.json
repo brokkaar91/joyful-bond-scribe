@@ -1440,9 +1440,9 @@
  "Your iPhone counts the time an app is open, so watching a video counts too.": "Dein iPhone zählt die Zeit, in der eine App offen ist. Ein Video schauen zählt also auch.",
  "A heads-up when most of a limit is used. Never more than you set here.": "Ein Hinweis, wenn der größte Teil eines Limits aufgebraucht ist. Nie öfter, als du hier einstellst.",
  "Leave out your bank, maps and anything you can’t do without. ScreenLimit skips the ones it recognizes.": "Lass deine Bank, Karten und alles weg, worauf du nicht verzichten kannst. Die Apps, die ScreenLimit erkennt, lässt es von selbst aus.",
- "Your iPhone does the blocking. ScreenLimit never sees which sites you visit.": "Dein iPhone sperrt sie selbst. ScreenLimit sieht nie, welche Websites du besuchst.",
- "Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never sees which sites you visit.": "Das macht dein iPhone selbst: Statt der Website siehst du eine Seite von Apple, ohne „Trotzdem öffnen“. Möglich sind bis zu 50 Websites. ScreenLimit sieht nie, welche Websites du besuchst.",
- "Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t look inside an app, and never sees which sites you visit.": "Dein iPhone setzt die Pause selbst vor deine Apps. ScreenLimit kann nicht in eine App schauen und sieht nie, welche Websites du besuchst.",
+ "Your iPhone does the blocking. ScreenLimit never looks at which sites you visit.": "Dein iPhone sperrt sie selbst. ScreenLimit fragt nie ab, welche Websites du besuchst.",
+ "Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never looks at which sites you visit.": "Das macht dein iPhone selbst: Statt der Website siehst du eine Seite von Apple, ohne „Trotzdem öffnen“. Möglich sind bis zu 50 Websites. ScreenLimit fragt nie ab, welche Websites du besuchst.",
+ "Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t see inside an app, and never looks at which sites you visit.": "Dein iPhone setzt die Pause selbst vor deine Apps. ScreenLimit kann nicht in eine App schauen und fragt nie ab, welche Websites du besuchst.",
  "Nothing that blocks uninstalling. You can switch off our permissions any time.": "Nichts, was das Deinstallieren verhindert. Du kannst unsere Berechtigungen jederzeit ausschalten.",
  "Free until {date}, then {price} a year. We remind you two days before. Cancel in the App Store at least a day before and you pay nothing.": "Gratis bis {date}, danach {price} pro Jahr. Wir erinnern dich zwei Tage vorher. Kündige mindestens einen Tag vorher im App Store und du zahlst nichts.",
  "On {day} Premium continues at {price} a year. Don’t want that? Cancel in the App Store at least a day before and you pay nothing.": "Am {day} läuft Premium für {price} pro Jahr weiter. Willst du das nicht? Kündige mindestens einen Tag vorher im App Store und du zahlst nichts.",
@@ -1488,5 +1488,6 @@
  "Everything is open, and free until {date}. Allow notifications, and we remind you two days before.": "Alles ist offen und gratis bis {date}. Erlaub Benachrichtigungen, dann erinnern wir dich zwei Tage vorher.",
  "Allow them, and we remind you two days before the first payment.": "Erlaub sie, dann erinnern wir dich zwei Tage vor der ersten Zahlung.",
  "Your nudges and your weekly report.": "Deine Stupser und dein Wochenbericht.",
- "Notifications: when a limit is almost up, and when your week is ready.": "Benachrichtigungen: wenn ein Limit fast aufgebraucht ist und wenn deine Woche fertig ist."
+ "Notifications: when a limit is almost up, and when your week is ready.": "Benachrichtigungen: wenn ein Limit fast aufgebraucht ist und wenn deine Woche fertig ist.",
+ "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "In Apples Frage geht es auch um Websites. ScreenLimit fragt nie ab, welche du besuchst."
 }
