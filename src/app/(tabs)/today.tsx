@@ -76,6 +76,7 @@ import { endFocus as endFocusNow, startFocus as startFocusNow } from '@/services
 import { addFocusWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
+import { PREMIUM_PREVIEW } from '@/config/billing';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
@@ -138,7 +139,10 @@ export default function Today() {
   /** Minutes won back over this week's complete days since install; null before the first. */
   const [wonBackWeek, setWonBackWeek] = useState<number | null>(null);
   // K1a: where the time went, per period, and the week behind the tiles.
-  const [period, setPeriod] = useState<Period>('day');
+  const [picked, setPeriod] = useState<Period>('day');
+  // Free shows today; the week and the month per app are part of the full week (Geoff, 2026-12-23).
+  const fullWeek = entitled || PREMIUM_PREVIEW;
+  const period: Period = fullWeek ? picked : 'day';
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
   const [monthDays, setMonthDays] = useState<DayUsage[]>([]);
   /** Goes up with every reload, so what is read only on request is read again too. */
@@ -495,7 +499,7 @@ export default function Today() {
     <TodayDashboard
       afterTimeBack={focusCard}
       period={period}
-      onPeriod={setPeriod}
+      onPeriod={fullWeek ? setPeriod : undefined}
       where={where}
       label={labelOf}
       pauses={pausesToday.perPackage}

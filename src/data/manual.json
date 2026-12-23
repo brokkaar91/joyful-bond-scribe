@@ -64,16 +64,16 @@
       },
       {
        "title": {
-        "en": "Your apps and timers",
-        "nl": "Je apps en timers",
-        "de": "Deine Apps und Timer",
-        "fr": "Tes apps et tes minuteurs"
+        "en": "Your apps and their limits",
+        "nl": "Je apps en hun limieten",
+        "de": "Deine Apps und ihre Limits",
+        "fr": "Tes apps et leurs limites"
        },
        "text": {
-        "en": "Your apps stand in one list, most used first, and the three biggest are already switched on. Each gets a timer a little under what you use now; as you set them, you see the years they win back.",
-        "nl": "Je apps staan in één lijst, meest gebruikt bovenaan, en de drie grootste staan al aan. Elk krijgt een timer net onder wat je nu gebruikt; terwijl je ze zet, zie je de jaren die ze terugwinnen.",
-        "de": "Deine Apps stehen in einer Liste, die meistgenutzten zuerst, und die drei größten sind schon eingeschaltet. Jede bekommt einen Timer etwas unter deiner jetzigen Nutzung; beim Einstellen siehst du, wie viele Jahre sie zurückholen.",
-        "fr": "Tes apps sont dans une seule liste, les plus utilisées en premier, et les trois plus grosses sont déjà activées. Chacune reçoit un minuteur un peu sous ton utilisation actuelle ; en les réglant, tu vois les années qu’ils te font regagner."
+        "en": "Your apps stand in one list, most used first, and the three biggest are already switched on. Each gets a limit a little under what you use now; as you set them, you see the years they win back.",
+        "nl": "Je apps staan in één lijst, meest gebruikt bovenaan, en de drie grootste staan al aan. Elk krijgt een limiet net onder wat je nu gebruikt. Terwijl je ze instelt, zie je hoeveel jaren je ermee terugwint.",
+        "de": "Deine Apps stehen in einer Liste, die meistgenutzten zuerst, und die drei größten sind schon eingeschaltet. Jede bekommt ein Limit etwas unter deiner jetzigen Nutzung; beim Einstellen siehst du, wie viele Jahre sie zurückholen.",
+        "fr": "Tes apps sont dans une seule liste, les plus utilisées en premier, et les trois plus grosses sont déjà activées. Chacune reçoit une limite un peu sous ton utilisation actuelle ; en les réglant, tu vois les années qu’elles te font regagner."
        }
       },
       {
@@ -205,10 +205,10 @@
         "fr": "Notifications"
        },
        "text": {
-        "en": "For your check-ins, nudges, the weekly report and the 7-day challenge. Never more than you set.",
-        "nl": "Voor je check-ins, seintjes, het weekrapport en de 7-dagenchallenge. Nooit meer dan je zelf instelt.",
-        "de": "Für deine Check-ins, Stupser, den Wochenbericht und die 7-Tage-Challenge. Nie mehr, als du einstellst.",
-        "fr": "Pour tes points d’étape, rappels, le bilan hebdo et le défi de 7 jours. Jamais plus que ce que tu règles."
+        "en": "For your check-ins, nudges and the weekly report. Never more than you set.",
+        "nl": "Voor je check-ins, seintjes en het weekrapport. Nooit meer dan je zelf instelt.",
+        "de": "Für deine Check-ins, Stupser und den Wochenbericht. Nie mehr, als du einstellst.",
+        "fr": "Pour tes points d’étape, tes rappels et le bilan hebdo. Jamais plus que ce que tu règles."
        }
       },
       {
@@ -682,10 +682,10 @@
       "fr": "App limit"
      },
      "intro": {
-      "en": "A timer is how many minutes a day you want to give an app. Together they add up to time back.",
-      "nl": "Een timer is hoeveel minuten per dag je een app wilt geven. Samen tellen ze op tot tijd terug.",
-      "de": "Ein Timer ist, wie viele Minuten pro Tag du einer App geben willst. Zusammen ergeben sie deine zurückgewonnene Zeit.",
-      "fr": "Un minuteur, c’est le nombre de minutes par jour que tu veux donner à une app. Ensemble, ils font ton temps regagné."
+      "en": "Your App limit is how many minutes a day you want to give an app. Together, your limits add up to time back.",
+      "nl": "Je App limit is hoeveel minuten per dag je een app wilt geven. Samen tellen je limieten op tot tijd terug.",
+      "de": "Dein App limit sagt, wie viele Minuten am Tag du einer App geben willst. Zusammen ergeben deine Limits deine zurückgewonnene Zeit.",
+      "fr": "Ton App limit, c’est le nombre de minutes par jour que tu veux donner à une app. Ensemble, tes limites font ton temps regagné."
      },
      "steps": [
       {
@@ -2398,10 +2398,10 @@
     "fr": "Premium et ami·es"
    },
    "sub": {
-    "en": "Free, Premium, the challenge, invites",
-    "nl": "Gratis, Premium, de challenge, uitnodigen",
-    "de": "Gratis, Premium, die Challenge, Einladungen",
-    "fr": "Gratuit, Premium, le défi, les invitations"
+    "en": "Free, Premium, invites",
+    "nl": "Gratis, Premium, uitnodigen",
+    "de": "Gratis, Premium, Einladungen",
+    "fr": "Gratuit, Premium, les invitations"
    },
    "articles": [
     {
@@ -2518,82 +2518,6 @@
        "fr": "Voir ta formule"
       },
       "route": "/settings/subscription"
-     }
-    },
-    {
-     "id": "challenge",
-     "title": {
-      "en": "The 7-day challenge",
-      "nl": "De 7-dagenchallenge",
-      "de": "Die 7-Tage-Challenge",
-      "fr": "Le défi de 7 jours"
-     },
-     "intro": {
-      "en": "A week of winning time back, measured against your week before ScreenLimit. It starts together with your free month, and you can start it again any time, for free.",
-      "nl": "Een week tijd terugwinnen, vergeleken met je week van vóór ScreenLimit. Hij begint samen met je gratis maand, en je kunt hem altijd opnieuw starten, gratis.",
-      "de": "Eine Woche Zeit zurückgewinnen, verglichen mit deiner Woche vor ScreenLimit. Sie beginnt zusammen mit deinem Gratismonat, und du kannst sie jederzeit neu starten, gratis.",
-      "fr": "Une semaine pour regagner du temps, comparée à ta semaine d’avant ScreenLimit. Elle commence avec ton mois gratuit, et tu peux la relancer quand tu veux, gratuitement."
-     },
-     "steps": [
-      {
-       "title": {
-        "en": "Start it",
-        "nl": "Start hem",
-        "de": "Starten",
-        "fr": "Le lancer"
-       },
-       "text": {
-        "en": "It begins by itself with your free month. Or: Settings → Premium → “Start a 7-day challenge”.",
-        "nl": "Hij begint vanzelf met je gratis maand. Of: Instellingen → Premium → “Start een 7-dagenchallenge”.",
-        "de": "Sie beginnt von selbst mit deinem Gratismonat. Oder: Einstellungen → Premium → „7-Tage-Challenge starten“.",
-        "fr": "Il commence tout seul avec ton mois gratuit. Ou : Réglages → Premium → « Lancer un défi de 7 jours »."
-       }
-      },
-      {
-       "title": {
-        "en": "One feature a day",
-        "nl": "Elke dag één functie",
-        "de": "Eine Funktion pro Tag",
-        "fr": "Une fonction par jour"
-       },
-       "text": {
-        "en": "Each day puts one feature forward with a short how-to.",
-        "nl": "Elke dag zet één functie in de schijnwerpers, met een korte uitleg.",
-        "de": "Jeder Tag stellt eine Funktion vor, mit einer kurzen Anleitung.",
-        "fr": "Chaque jour met une fonction en avant, avec un petit mode d’emploi."
-       }
-      },
-      {
-       "title": {
-        "en": "Day 7: your result",
-        "nl": "Dag 7: je resultaat",
-        "de": "Tag 7: dein Ergebnis",
-        "fr": "Jour 7 : ton résultat"
-       },
-       "text": {
-        "en": "What you won back, against your week before ScreenLimit.",
-        "nl": "Wat je terugwon, vergeleken met je week voor ScreenLimit.",
-        "de": "Was du zurückgewonnen hast, im Vergleich zu deiner Woche vor ScreenLimit.",
-        "fr": "Ce que tu as regagné, par rapport à ta semaine avant ScreenLimit."
-       }
-      }
-     ],
-     "tips": [
-      {
-       "en": "A day over your “before” is just a day, not a debt.",
-       "nl": "Een dag boven je “voor” is gewoon een dag, geen schuld.",
-       "de": "Ein Tag über deinem „Vorher“ ist einfach ein Tag, keine Schuld.",
-       "fr": "Un jour au-dessus de ton « avant », c’est juste un jour, pas une dette."
-      }
-     ],
-     "try": {
-      "label": {
-       "en": "Open the challenge",
-       "nl": "Open de challenge",
-       "de": "Die Challenge öffnen",
-       "fr": "Ouvrir le défi"
-      },
-      "route": "/challenge"
      }
     },
     {
@@ -3220,7 +3144,6 @@
   "siteKey": "websites/key",
   "oem": "help/battery",
   "premium": "premium/plans",
-  "challenge": "premium/challenge",
   "invite": "premium/invite"
  }
 }
