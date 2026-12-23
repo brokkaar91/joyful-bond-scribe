@@ -26,9 +26,9 @@ sleep 8; shot 02-start-later
 running && say 'still running after 20 s: yes' || say 'still running after 20 s: NO'
 
 # A walk past the screens, through the app's own links: screenlimit:///settings/apps
-for path in onboarding/access onboarding/apps onboarding/shield onboarding/done today blocks week more \
+for path in onboarding/access onboarding/apps onboarding/timers onboarding/shield onboarding/done today blocks week more \
   settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block settings/deep-pause \
-  settings/modules settings/nudges settings/about paywall help 'pause/pause?demo=1'; do
+  settings/modules settings/nudges settings/about settings/site-key paywall help help/start/permissions 'pause/pause?demo=1'; do
   xcrun simctl openurl booted "screenlimit:///$path" || say "link failed: $path"
   sleep 4; shot "10-$(echo "$path" | tr '/?=' '---')"
 done
