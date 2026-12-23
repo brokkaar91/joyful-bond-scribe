@@ -6,6 +6,8 @@ for (const [k, v] of q) window.sessionStorage.setItem('p_' + k, v);
 export const cfg = {
   lang: get('lang', 'nl'),
   premium: get('premium', '1') === '1',
+  // In the free month (with premium=1).
+  trial: get('trial', '0') === '1',
   onboarded: get('onboarded', '1') === '1',
   detect: get('detect', '1') === '1',
   usage: get('usage', '1') === '1',

@@ -35,18 +35,25 @@ export function trialLabel(days: number): string {
 
 /**
  * Right after buying, back where someone was: what is open now, and during a
- * trial until when that is free. One plain message, no tour.
+ * trial until when that is free. One plain message, no tour. `ask` is true when
+ * the reminder before the first payment could not arrive, because notifications
+ * are off: then the message asks for them, so nobody is surprised by a charge.
  */
-export function welcomeToPremium(e: Entitlement, now: number): { title: string; body: string } {
+export function welcomeToPremium(e: Entitlement, now: number, canNotify: boolean): { title: string; body: string; ask: boolean } {
   if (e.kind === 'trial' && e.expiresAt !== null) {
+    const date = formatDay(e.expiresAt);
     return {
       title: isMonth(Math.round((e.expiresAt - now) / DAY_MS)) ? tr('Your free month has started') : tr('Your free trial has started'),
-      body: tr('Everything is open, and free until {date}. We remind you two days before.', { date: formatDay(e.expiresAt) }),
+      body: canNotify
+        ? tr('Everything is open, and free until {date}. We remind you two days before.', { date })
+        : tr('Everything is open, and free until {date}. Allow notifications, and we remind you two days before.', { date }),
+      ask: !canNotify,
     };
   }
   return {
     title: tr('Premium is on'),
     body: tr('Every app, Strict mode, your own sites and your full week are open now. Thank you for supporting ScreenLimit.'),
+    ask: false,
   };
 }
 

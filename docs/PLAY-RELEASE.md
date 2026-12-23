@@ -218,7 +218,7 @@ aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
 ### Release-opmerkingen (plakken bij "Nieuwe release maken")
 
-Versiecode 14 (2026-12-23); 7 tot en met 13 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
+Versiecode 15 (2026-12-23); 7 tot en met 14 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
 proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" meteen.
 
 ```

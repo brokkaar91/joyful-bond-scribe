@@ -44,8 +44,9 @@ const styles = StyleSheet.create({
 /**
  * Nudges, the weekly report and the trial's reminder all come
  * as notifications. With notifications off they would silently never arrive.
+ * `text` names the one that matters on this screen.
  */
-export function NotificationsNotice() {
+export function NotificationsNotice({ text }: { text?: string }) {
   const { c, t } = useTheme();
   const off = usePermissions((s) => s.nativeAvailable && s.checked && !s.notifications);
   if (!off) return null;
@@ -56,7 +57,7 @@ export function NotificationsNotice() {
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Notifications are off')}</Text>
       </View>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-        {tr('Until you allow them, nudges, your weekly report and reminders cannot reach you.')}
+        {text ?? tr('Until you allow them, nudges, your weekly report and reminders cannot reach you.')}
       </Text>
       <PrimaryButton label={tr('Allow notifications')} onPress={() => router.push('/settings/permissions')} />
     </GlassCard>

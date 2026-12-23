@@ -28,7 +28,7 @@ export async function seed(h) {
   await set('budgetMin', total);
   await h.runAsync('INSERT INTO budgets (day_key, budget_min) VALUES (?, ?)', [key(new Date(started)), total]);
   if (cfg.premium) {
-    await set('entitlement', { active: true, kind: 'subscription', productId: 'screenlimit_premium:yearly', expiresAt: now + 200 * DAY, willRenew: true, purchasedAt: started, managementUrl: null });
+    await set('entitlement', { active: true, kind: cfg.trial ? 'trial' : 'subscription', productId: 'screenlimit_premium:yearly', expiresAt: now + (cfg.trial ? 29 : 200) * DAY, willRenew: true, purchasedAt: started, managementUrl: null });
     await set('blockedSites', ['reddit.com', '9gag.com']);
     await set('modules', { doomscroll: true, websites: true, hard: true, deep: true, scroll: true, budget: true, nudges: true, facts: true });
   }

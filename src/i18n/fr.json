@@ -1409,5 +1409,7 @@
  "Everything is open, and free until {date}. We remind you two days before.": "Tout est ouvert, gratuit jusqu’au {date}. On te prévient deux jours avant.",
  "Premium is on": "Premium est activé",
  "Every app, Strict mode, your own sites and your full week are open now. Thank you for supporting ScreenLimit.": "Toutes tes apps, le Strict mode, tes propres sites et ta semaine complète sont ouverts. Merci de soutenir ScreenLimit.",
- "Your nudges, your weekly report, and a heads-up if Android switches ScreenLimit off.": "Tes petits rappels, ton bilan hebdo, et une alerte si Android désactive ScreenLimit."
+ "Your nudges, your weekly report, and a heads-up if Android switches ScreenLimit off.": "Tes petits rappels, ton bilan hebdo, et une alerte si Android désactive ScreenLimit.",
+ "Everything is open, and free until {date}. Allow notifications, and we remind you two days before.": "Tout est ouvert, gratuit jusqu’au {date}. Autorise les notifications, et on te prévient deux jours avant.",
+ "Allow them, and we remind you two days before the first payment.": "Autorise-les, et on te prévient deux jours avant le premier paiement."
 }

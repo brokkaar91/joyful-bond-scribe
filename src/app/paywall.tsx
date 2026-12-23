@@ -25,6 +25,7 @@ import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/tri
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
+import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
 import { studentVerifiedAt } from '@/services/student';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -139,10 +140,20 @@ export default function Paywall() {
       return;
     }
     await apply(outcome.entitlement);
-    // Back to where Premium was wanted, with one plain confirmation.
-    const m = welcomeToPremium(outcome.entitlement, Date.now());
+    // Back to where Premium was wanted, with one plain confirmation. We promise a
+    // reminder before the first payment, so without notifications we ask for them here.
+    const m = welcomeToPremium(outcome.entitlement, Date.now(), await notificationsAllowed());
     close();
-    Alert.alert(m.title, m.body);
+    Alert.alert(
+      m.title,
+      m.body,
+      m.ask
+        ? [
+            { text: tr('Not now'), style: 'cancel' },
+            { text: tr('Allow notifications'), onPress: () => void allowTrialReminder(outcome.entitlement).catch(() => undefined) },
+          ]
+        : undefined,
+    );
   }
 
   async function onRestore() {

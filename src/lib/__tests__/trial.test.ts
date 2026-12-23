@@ -29,15 +29,23 @@ describe('how long the trial is', () => {
 
 describe('welcomeToPremium', () => {
   it('says until when the free month lasts, and that a reminder comes', () => {
-    const m = welcomeToPremium(trial, START.getTime());
+    const m = welcomeToPremium(trial, START.getTime(), true);
     expect(m.title).toBe('Your free month has started');
     expect(m.body).toContain('free until 21 January');
     expect(m.body).toContain('two days before');
+    expect(m.ask).toBe(false);
+  });
+
+  it('asks for notifications when that reminder could not arrive, and only then', () => {
+    const m = welcomeToPremium(trial, START.getTime(), false);
+    expect(m.body).toContain('Allow notifications');
+    expect(m.ask).toBe(true);
+    expect(welcomeToPremium({ ...trial, kind: 'subscription' }, START.getTime(), false).ask).toBe(false);
   });
 
   it('does not call a shorter trial a month, and names no date once it is paid', () => {
-    expect(welcomeToPremium({ ...trial, expiresAt: START.getTime() + 7 * DAY }, START.getTime()).title).toBe('Your free trial has started');
-    const paid = welcomeToPremium({ ...trial, kind: 'lifetime', expiresAt: null }, START.getTime());
+    expect(welcomeToPremium({ ...trial, expiresAt: START.getTime() + 7 * DAY }, START.getTime(), true).title).toBe('Your free trial has started');
+    const paid = welcomeToPremium({ ...trial, kind: 'lifetime', expiresAt: null }, START.getTime(), true);
     expect(paid.title).toBe('Premium is on');
     expect(paid.body).not.toContain('until');
   });

@@ -23,6 +23,9 @@ the app calmer: some people found it a bit messy.
 - **Notifications are named for what they are.** The check-ins were the challenge's, and setup promised an evening reminder
   that never existed. Now: a limit almost up, your week ready, and Android switching ScreenLimit off. Sunday's message no
   longer says "ready to share", because sharing is Premium.
+- **The reminder before the first payment can really arrive.** Without notifications it never would, while the paywall
+  promises it: so a trial that starts without them asks for them (`welcomeToPremium`, `allowTrialReminder`), and the plan
+  screen says so during the trial. Unexpected costs are the first complaint about apps like ours.
 - **Not touched:** the free 7-day reset plan by email on the website (/plan). It is for people without the app.
 
 Replaces C3 of 2026-10-03 and the challenge parts of 2026-09-24.

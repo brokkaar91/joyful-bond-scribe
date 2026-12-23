@@ -9,6 +9,8 @@ import { trialReminder } from '@/lib/trial';
 import { planKindOf } from '@/lib/value';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 
 /**
@@ -174,6 +176,22 @@ export async function cancelWeeklyReport(): Promise<void> {
   await Notifications.cancelScheduledNotificationAsync('weekly-report').catch(() => {
     // Nothing scheduled yet — that is the normal case on a first run.
   });
+}
+
+/** Whether a notification from us would be shown at all. */
+export async function notificationsAllowed(): Promise<boolean> {
+  try {
+    return (await Notifications.getPermissionsAsync()).granted;
+  } catch {
+    return false;
+  }
+}
+
+/** Android's own question, or its settings page when it no longer asks; then the reminder is set. */
+export async function allowTrialReminder(e: Entitlement): Promise<void> {
+  if (!(await setupNotifications())) await PauseLoopNative.openNotificationSettings();
+  await usePermissions.getState().refresh();
+  await syncTrialReminder(e);
 }
 
 const TRIAL_ID = 'trial-reminder';

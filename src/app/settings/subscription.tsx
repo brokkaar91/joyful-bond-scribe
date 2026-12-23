@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Linking, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassCard, GlassButton, PrimaryButton, SettingsScreen, TextButton } from '@/components';
+import { GlassCard, GlassButton, NotificationsNotice, PrimaryButton, SettingsScreen, TextButton } from '@/components';
 import { BILLING_ENABLED, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW } from '@/config/billing';
 import { restore } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
@@ -67,6 +67,9 @@ export default function Subscription() {
         <Text style={[t.title, { color: c.textPrimary }]}>{status.title}</Text>
         <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>{status.text}</Text>
       </GlassCard>
+      {entitled && entitlement.kind === 'trial' && entitlement.willRenew ? (
+        <NotificationsNotice text={tr('Allow them, and we remind you two days before the first payment.')} />
+      ) : null}
 
       {!entitled ? (
         <PrimaryButton label={tr('See Premium')} onPress={() => router.push({ pathname: '/paywall', params: { source: 'settings' } })} />
