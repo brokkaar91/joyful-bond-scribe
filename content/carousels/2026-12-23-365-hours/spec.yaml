@@ -1,0 +1,81 @@
+title: 365 hours back
+hook_type: hook-howto
+reel_hook_type: hook-number
+reel_hook: "One hour a day = *52 books* a year."
+reel_hook_sub: "Or a lot more sleep."
+reel_spec: reel-spec.yaml
+slides:
+  - type: hook
+    title: "How to get *365 hours* back in 2027."
+    sub: "Start with one hour a day."
+    phone: "One hour less?"
+  - type: stat
+    eyebrow: The math
+    number: "365"
+    unit: hours a year
+    body: "Scroll one hour less a day, and 2027 gives you 365 hours back. That's more than 9 work weeks of 40 hours."
+    source: "1 h × 365 = 365 h · 365 ÷ 40 = 9.1 work weeks"
+  - type: stat
+    eyebrow: Spend it on books
+    number: "52"
+    unit: books
+    body: "Adults read about 238 words a minute. In 365 hours that's 5.2 million words: about 52 books of 100,000 words."
+    source: "Source: Journal of Memory and Language, 2019 · review of 190 studies, 18,573 people"
+  - type: statement
+    title: "Or go from the couch to *30 minutes of running.*"
+    body: "The NHS Couch to 5K plan takes 9 weeks, 3 runs a week. By the end you run 30 minutes without stopping. 27 runs fit easily in 365 hours."
+    source: "Source: NHS, Couch to 5K running plan"
+  - type: stat
+    eyebrow: What 3 weeks did
+    number: "−2.5"
+    unit: hours a day
+    body: "111 students in Austria. Half kept their phone to 2 hours a day for 3 weeks. Their screen time fell from about 4 h 45 min to 2 h 10 min a day. Well-being scores rose 14%."
+    source: "Source: BMC Medicine, 2025 · Strong · randomized trial, 111 students"
+  - type: list
+    title: "Set up your hour in 2 minutes"
+    items:
+      - "Settings › Digital Wellbeing: find the app with the most time."
+      - "Tap the hourglass next to it and set a limit below your usual."
+      - Move that app off your home screen.
+      - Charge your phone outside the bedroom.
+  - type: statement
+    title: "What will you do with *your 365 hours?*"
+    body: "Books, a 5K, sleep, friends? Drop one word in the comments. Save this for January 1, and send it to your resolution buddy."
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "How to get 365 hours back in 2027. Start with one hour a day."
+  - "The math: scroll one hour less a day, and 2027 gives you 365 hours back. That's more than 9 work weeks of 40 hours."
+  - "Spend it on books: adults read about 238 words a minute. In 365 hours that's 5.2 million words, about 52 books of 100,000 words. Source: Journal of Memory and Language, 2019, a review of 190 studies with 18,573 people."
+  - "Or go from the couch to 30 minutes of running. The NHS Couch to 5K plan takes 9 weeks, 3 runs a week. By the end you run 30 minutes without stopping. 27 runs fit easily in 365 hours."
+  - "What 3 weeks did: 111 students in Austria. Half kept their phone to 2 hours a day for 3 weeks. Their screen time fell from about 4 hours 45 minutes to 2 hours 10 minutes a day, and their well-being scores rose 14%. Source: BMC Medicine, 2025, randomized trial."
+  - "Set up your hour in 2 minutes: in Settings, open Digital Wellbeing and find the app with the most time. Tap the hourglass next to it and set a limit below your usual. Move that app off your home screen. Charge your phone outside the bedroom."
+  - "What will you do with your 365 hours? Books, a 5K, sleep, friends? Drop one word in the comments. Save this for January 1, and send it to your resolution buddy."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  How to get 365 hours back from your phone in 2027: scroll one hour less a day.
+
+  One hour a day is 365 hours a year, more than 9 work weeks. At an average reading speed of 238 words a minute, that's about 52 books (Journal of Memory and Language, 2019). Or the NHS Couch to 5K plan: 9 weeks, 3 runs a week, and you end up running 30 minutes straight.
+
+  It's doable. In a randomized trial with 111 students in Austria, the group that kept their phone to 2 hours a day for 3 weeks cut about 2.5 hours a day, and their well-being scores went up 14% (BMC Medicine, 2025). After the study, screen time crept back, so set it up once instead of relying on willpower: find your biggest app in Digital Wellbeing, tap the hourglass, set a limit.
+
+  What will you do with your 365 hours? One word in the comments.
+  Save this for January 1, and send it to the friend making resolutions with you.
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #digitaldetox #unplug #productivitytips #newyearsresolution
+reel_caption: |
+  One hour a day less on your phone = about 52 books a year.
+
+  365 hours, more than 9 work weeks. At 238 words a minute, that's 5.2 million words (Journal of Memory and Language, 2019). In a randomized trial, students who kept their phone to 2 hours a day for 3 weeks cut about 2.5 hours a day (BMC Medicine, 2025).
+
+  Books, a 5K or sleep: what's yours? One word below.
+  Send this to the friend who says they have no time to read.
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #socialmediadetox #jomo #newyearsresolution
