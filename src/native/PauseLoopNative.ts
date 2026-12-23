@@ -3,6 +3,9 @@ import { Platform } from 'react-native';
 import type { EventSubscription } from 'expo-modules-core';
 
 import type { UsageEvent, UsageEventKind } from '@/lib/usage';
+import type { InstalledApp, PermissionStatus } from './types';
+
+export type { InstalledApp, PermissionStatus };
 
 /**
  * TypeScript face of modules/pauseloop-native. Keep the native side thin: it
@@ -39,24 +42,6 @@ export type BrowserUrlEvent = {
   /** The URL bar text only — never page content (CLAUDE.md rule 2). */
   host: string;
   timestamp: number;
-};
-
-export type PermissionStatus = {
-  accessibility: boolean;
-  usageStats: boolean;
-  overlay: boolean;
-  notifications: boolean;
-  /** True when the accessibility service was killed by the OEM or an update. */
-  serviceHealthy: boolean;
-};
-
-export type InstalledApp = {
-  packageName: string;
-  label: string;
-  /** PNG, base64. Only launcher apps, listed via <queries>. */
-  iconBase64: string | null;
-  /** Android's ApplicationInfo.category (0 game, 1 audio, 2 video, 3 image, 4 social, 5 news, 6 maps, 7 productivity), -1 none. */
-  category?: number;
 };
 
 /** The compact form the native side sends; decoded by getUsageEvents. */

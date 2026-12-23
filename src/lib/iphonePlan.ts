@@ -84,8 +84,7 @@ export type PlanInput = {
   sites: readonly string[];
   guard: readonly SiteCategory[];
   nudges: NudgeSettings;
-  /** The app's name, or null when the iPhone keeps it to itself. */
-  nameOf: (pkg: string) => string | null;
+  nameOf: (pkg: string) => string;
 };
 
 /** The most websites an iPhone blocks at once. */
@@ -206,7 +205,7 @@ function plannedLimits(input: PlanInput, pausedOn: ReadonlySet<string>, over: bo
     if (total) add('', counted, total.min, pausedOn.size > 0, null);
     for (const pkg of input.paused) {
       const own = isNeverPaused(pkg) ? 0 : (input.timers[pkg] ?? 0);
-      if (own > 0) add(`:${pkg}`, [pkg], own, pausedOn.has(pkg), input.nameOf(pkg) ?? tr('this app'));
+      if (own > 0) add(`:${pkg}`, [pkg], own, pausedOn.has(pkg), input.nameOf(pkg));
     }
   }
   if (over) {

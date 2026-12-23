@@ -1,4 +1,5 @@
 import { knownLabel } from '@/data/apps';
+import { tr } from '@/i18n';
 
 /**
  * The name we show for an app: never its system name ("com.whatsapp"). An app
@@ -25,6 +26,11 @@ export function readableAppName(packageName: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
+/** An app on an iPhone that keeps its name to itself (modules/screentime-native): iOS only draws it. */
+export function isUnnamed(packageName: string): boolean {
+  return /^ios\.[0-9a-f]{12}$/.test(packageName);
+}
+
 /**
  * The first real name among `names` (stored label, Android's label …), then
  * ScreenLimit's own list of known apps, then a readable guess.
@@ -33,5 +39,6 @@ export function appName(packageName: string, ...names: (string | null | undefine
   for (const name of names) {
     if (name && name.trim() && name !== packageName && !looksLikePackageName(name)) return name;
   }
+  if (isUnnamed(packageName)) return tr('this app');
   return knownLabel(packageName) ?? readableAppName(packageName);
 }

@@ -4,6 +4,7 @@ import { join } from 'path';
 import * as apps from '@/data/apps';
 import { IPHONE_APPS, appLink, idForIphone } from '@/data/iphoneApps';
 
+import { appName } from '../appName';
 import { DEFAULT_DOOMSCROLL } from '../doomscroll';
 import { MAX_SITES, buildPlan, type PlanInput } from '../iphonePlan';
 import { DEFAULT_NUDGE_SETTINGS } from '../nudges';
@@ -36,7 +37,7 @@ function input(over: Partial<PlanInput> = {}): PlanInput {
     sites: [],
     guard: [],
     nudges: DEFAULT_NUDGE_SETTINGS,
-    nameOf: (p) => ({ [INSTA]: 'Instagram', [YOUTUBE]: 'YouTube', [REDDIT]: 'Reddit' })[p] ?? null,
+    nameOf: (p) => ({ [INSTA]: 'Instagram', [YOUTUBE]: 'YouTube', [REDDIT]: 'Reddit' })[p] ?? appName(p),
     ...over,
   };
 }
@@ -190,7 +191,7 @@ describe('what happened on the shields', () => {
   it('becomes the history Android keeps', () => {
     expect(shieldHistory({ at: NOON, id: INSTA, what: 'closed' })).toEqual({ kind: 'pause', package: INSTA, at: NOON, outcome: 'let-go' });
     expect(shieldHistory({ at: NOON, id: INSTA, what: 'opened' })).toMatchObject({ outcome: 'opened' });
-    expect(shieldHistory({ at: NOON, id: INSTA, what: 'scroll', minutes: 10 })).toEqual({ kind: 'scroll', package: INSTA, at: NOON, startedAt: NOON - 10 * MIN });
+    expect(shieldHistory({ at: NOON, id: INSTA, what: 'scroll', minutes: 10 })).toEqual({ kind: 'scroll', package: INSTA, at: NOON, minutes: 10 });
     expect(shieldHistory({ at: NOON, id: INSTA, what: 'scroll-stop' })).toEqual({ kind: 'scroll-stop', package: INSTA, at: NOON });
     expect(shieldHistory({ at: NOON, id: `warn:${INSTA}`, what: 'warned' })).toEqual({ kind: 'nudge', key: `budget80:${INSTA}`, at: NOON });
     expect(shieldHistory({ at: NOON, id: 'warn', what: 'warned' })).toMatchObject({ key: 'budget80' });
