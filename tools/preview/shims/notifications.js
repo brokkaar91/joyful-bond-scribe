@@ -1,0 +1,17 @@
+export const AndroidImportance = { DEFAULT: 3, LOW: 2, MIN: 1 };
+export const SchedulableTriggerInputTypes = { TIME_INTERVAL: 'timeInterval', DATE: 'date', WEEKLY: 'weekly' };
+export const DEFAULT_ACTION_IDENTIFIER = 'default';
+const sub = { remove() {} };
+export const setNotificationHandler = () => {};
+export const setNotificationChannelAsync = async () => null;
+export const getPermissionsAsync = async () => ({ granted: true });
+export const requestPermissionsAsync = async () => ({ granted: true });
+export const scheduleNotificationAsync = async () => 'id';
+export const cancelScheduledNotificationAsync = async () => {};
+export const setNotificationCategoryAsync = async () => null;
+export const getAllScheduledNotificationsAsync = async () => [];
+export const getLastNotificationResponseAsync = async () => null;
+export const addNotificationResponseReceivedListener = () => sub;
+export const dismissNotificationAsync = async () => {};
+export const cancelAllScheduledNotificationsAsync = async () => {};
+export const dismissAllNotificationsAsync = async () => {};
