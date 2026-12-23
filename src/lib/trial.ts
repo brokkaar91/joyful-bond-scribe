@@ -1,12 +1,12 @@
 import { tr, trCount } from '@/i18n';
 
-import { weekdayName } from './format';
+import { formatDay, weekdayName } from './format';
 import type { Entitlement } from './premium';
 
 /**
  * The free trial: the first month of the yearly plan (Geoff, 2026-12-22). How
  * long it really is comes from Google Play, so every text that names a length
- * asks here. It stands apart from the 7-day challenge, which is the first week.
+ * asks here.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -31,6 +31,23 @@ export function trialButton(days: number): string {
 /** Above the paywall. */
 export function trialLabel(days: number): string {
   return isMonth(days) ? tr('Your free month') : tr('Your free trial');
+}
+
+/**
+ * Right after buying, back where someone was: what is open now, and during a
+ * trial until when that is free. One plain message, no tour.
+ */
+export function welcomeToPremium(e: Entitlement, now: number): { title: string; body: string } {
+  if (e.kind === 'trial' && e.expiresAt !== null) {
+    return {
+      title: isMonth(Math.round((e.expiresAt - now) / DAY_MS)) ? tr('Your free month has started') : tr('Your free trial has started'),
+      body: tr('Everything is open, and free until {date}. We remind you two days before.', { date: formatDay(e.expiresAt) }),
+    };
+  }
+  return {
+    title: tr('Premium is on'),
+    body: tr('Every app, Strict mode, your own sites and your full week are open now. Thank you for supporting ScreenLimit.'),
+  };
 }
 
 /** Never at night: a reminder due after nine in the evening or before nine in the morning comes at eight the evening before. */

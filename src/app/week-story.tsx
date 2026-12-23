@@ -8,6 +8,7 @@ import { captureRef } from 'react-native-view-shot';
 import {
   Icon,
   MoreInYourWeek,
+  NewsletterCard,
   PrimaryButton,
   ScreenBackground,
   TextButton,
@@ -193,7 +194,7 @@ export default function WeekReportScreen() {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xl }]}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xl }]}>
         <WeekReportTiles story={story} labels={labels} teaser={teaser} />
         {teaser ? (
           <MoreInYourWeek
@@ -203,6 +204,7 @@ export default function WeekReportScreen() {
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log. The image you share shows totals only, never which apps.')}
         </Text>
+        {demo ? null : <NewsletterCard source="app-report" />}
       </ScrollView>
 
       {/* The image being shared, in view at a fixed 9:16 (scaled down to fit; the image is not). */}

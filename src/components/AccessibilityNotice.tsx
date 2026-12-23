@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Nudges, check-ins, the weekly report and the challenge's reminder all come
+ * Nudges, check-ins, the weekly report and the trial's reminder all come
  * as notifications. With notifications off they would silently never arrive.
  */
 export function NotificationsNotice() {

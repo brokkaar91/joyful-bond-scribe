@@ -147,7 +147,7 @@ const en = {
       ['Set in one step', 'Right after choosing your apps, with − and +. Your time back changes as you go.'],
       ['A heads-up at 80%', 'Open an app with most of its time used, and you hear it once that day.'],
       ['Then a longer pause, never a lock', '“Instagram’s 30 minutes are up for today.” You can still carry on.'],
-      ['Your goal on Today', 'Time back this week, next to the goal your timers set.'],
+      ['Your goal on Today', 'Time back this week, next to the goal your limits set.'],
     ] as Pair[],
     shot: 'App limit in ScreenLimit: a limit per app, and the time back a week they add up to.',
   },
@@ -193,7 +193,7 @@ const en = {
   numbers: {
     eyebrow: 'Honest numbers',
     title: 'See the time you really win back.',
-    lead: 'Measured by Android itself, never guessed. Per app, for today, the week or the month, compared with your usual before ScreenLimit. Start with a 7-day challenge and see where you land.',
+    lead: 'Measured by Android itself, never guessed. You see your time back this week, each day next to your usual before ScreenLimit, and where today went per app. Your first numbers are there after one full day.',
     shot: 'Insights in ScreenLimit: your time back this week, and every day next to your usual before ScreenLimit.',
   },
   week: {
@@ -207,22 +207,6 @@ const en = {
     ] as Pair[],
     shot: 'Your week in ScreenLimit: time won back, four weeks in one line, where your time went and your hardest hour.',
     shotCard: 'A shared week from ScreenLimit: 8h 17m won back, four weeks in one line, and four numbers.',
-  },
-  challenge: {
-    eyebrow: '7-day challenge',
-    title: 'Seven days. Something new every day.',
-    lead: 'The first month of the yearly plan is free, and it starts with a 7-day challenge. Everything is on from day one; each day puts one part forward, with three short steps on how it works. On day 7 you see what you won back.',
-    day: 'Day {n}',
-    days: [
-      ['Strict mode', 'Blocks that hold'],
-      ['Scroll limit', 'A pause mid-scroll'],
-      ['Site block', 'Blocked too'],
-      ['Every app', 'As many as you want'],
-      ['Blocks on a schedule', 'Bedtime, work, study'],
-      ['Focus', 'Up to 4 hours'],
-      ['Your report', 'What you won back'],
-    ] as Pair[],
-    shot: 'The 7-day challenge in ScreenLimit: day 4 of 7, a feature for every day, and the time won back so far.',
   },
   friends: {
     eyebrow: 'Invite friends',
@@ -327,7 +311,7 @@ const en = {
       ],
       [
         'How do App limits work?',
-        'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your timers set your goal: the time you win back each week.',
+        'Each chosen app gets its own minutes a day, suggested a bit under what you use now; change them any time in Settings. At 80% you get one heads-up, and once the time is up that app gets a longer pause. It never locks you out. Together, your limits set your goal: the time you win back each week.',
       ],
       [
         'Do my friends have to pay?',
@@ -479,7 +463,7 @@ const nl: SiteText = {
       ['In één keer ingesteld', 'Direct nadat je je apps kiest, met − en +. Je teruggewonnen tijd rekent meteen mee.'],
       ['Een seintje bij 80%', 'Is de tijd van een app bijna op, dan hoor je dat één keer per dag.'],
       ['Daarna een langere pauze, nooit op slot', '‘De 30 minuten van Instagram zitten erop voor vandaag.’ Toch doorgaan kan altijd.'],
-      ['Je doel op Vandaag', 'Je teruggewonnen tijd deze week, naast het doel dat je timers samen vormen.'],
+      ['Je doel op Vandaag', 'Je teruggewonnen tijd deze week, naast het doel dat je limieten samen vormen.'],
     ] as Pair[],
     shot: 'App limit in ScreenLimit: een limiet per app, en hoeveel tijd je daarmee per week terugkrijgt.',
   },
@@ -525,7 +509,7 @@ const nl: SiteText = {
   numbers: {
     eyebrow: 'Eerlijke cijfers',
     title: 'Zie hoeveel tijd je echt terugkrijgt.',
-    lead: 'Gemeten door Android zelf, nooit geschat. Per app, per dag, week of maand, vergeleken met je gewone gebruik van vóór ScreenLimit. Begin met de 7-dagenchallenge en kijk waar je uitkomt.',
+    lead: 'Gemeten door Android zelf, nooit geschat. Je ziet hoeveel tijd je deze week terugkreeg, elke dag naast je gewone gebruik van vóór ScreenLimit, en per app waar je tijd vandaag heen ging. Na je eerste hele dag zie je de eerste cijfers.',
     shot: 'Inzichten in ScreenLimit: je teruggewonnen tijd deze week, en elke dag naast je gewone gebruik van vóór ScreenLimit.',
   },
   week: {
@@ -539,22 +523,6 @@ const nl: SiteText = {
     ] as Pair[],
     shot: 'Jouw week in ScreenLimit: wat je terugwon, vier weken in één lijn, waar je tijd heen ging en je lastigste uur.',
     shotCard: 'Een gedeelde week uit ScreenLimit: 8u 17m teruggewonnen, vier weken in één lijn, en vier cijfers.',
-  },
-  challenge: {
-    eyebrow: '7-dagenchallenge',
-    title: 'Zeven dagen. Elke dag iets nieuws.',
-    lead: 'De eerste maand van het jaarabonnement is gratis, en begint met een challenge van 7 dagen. Alles staat vanaf dag één aan; elke dag zet één functie in de schijnwerpers, met drie korte stappen hoe hij werkt. Op dag 7 zie je wat je terugkreeg.',
-    day: 'Dag {n}',
-    days: [
-      ['Strict mode', 'Houdt stand'],
-      ['Scroll limit', 'Een pauze midden in het scrollen'],
-      ['Site block', 'Ook dicht'],
-      ['Elke app', 'Zoveel als je wilt'],
-      ['Vaste blokken', 'Bed, werk, studie'],
-      ['Focus', 'Tot 4 uur'],
-      ['Je rapport', 'Wat je deze week terugwon'],
-    ] as Pair[],
-    shot: 'De 7-dagenchallenge in ScreenLimit: dag 4 van 7, voor elke dag een functie, en de tijd die je tot nu toe terugwon.',
   },
   friends: {
     eyebrow: 'Vrienden uitnodigen',
@@ -659,7 +627,7 @@ const nl: SiteText = {
       ],
       [
         'Hoe werken App limits?',
-        'Elke app die je kiest, krijgt zijn eigen minuten per dag. We stellen iets minder voor dan je nu gebruikt, en je past het altijd aan in Instellingen. Bij 80% krijg je één seintje. Is de tijd op, dan krijgt die app een langere pauze, maar hij gaat nooit op slot. Samen vormen je timers je doel: de tijd die je elke week terugkrijgt.',
+        'Elke app die je kiest, krijgt zijn eigen minuten per dag. We stellen iets minder voor dan je nu gebruikt, en je past het altijd aan in Instellingen. Bij 80% krijg je één seintje. Is de tijd op, dan krijgt die app een langere pauze, maar hij gaat nooit op slot. Samen vormen je limieten je doel: de tijd die je elke week terugkrijgt.',
       ],
       [
         'Moeten mijn vrienden betalen?',

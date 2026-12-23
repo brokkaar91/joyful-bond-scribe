@@ -62,14 +62,10 @@ export const PHONE_TEXTS: Record<string, string> = {
     'Always',
   'To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave and Edge — never the page — and only while something is on this list. It never leaves your phone.':
     'Your iPhone does this itself: instead of the site you see a page from Apple, without “Open anyway”. It takes up to 50 sites. ScreenLimit never sees which sites you visit.',
-  'They’re blocked in Chrome, Samsung Internet, Firefox, Brave and Edge.':
-    'Your iPhone blocks them for you.',
   'The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.':
     'Your iPhone itself puts the pause in front of your apps. ScreenLimit can’t look inside an app, and never sees which sites you visit.',
   'No Device Admin, nothing that blocks uninstalling. You can switch off our permissions any time.':
     'Nothing that blocks uninstalling. You can switch off our permissions any time.',
-  'We remind you two days before. Don’t want to continue? Cancel in Google Play before then and you pay nothing.':
-    'We remind you two days before. Don’t want to continue? Cancel in the App Store at least a day before and you pay nothing.',
   'Free until {date}, then {price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.':
     'Free until {date}, then {price} a year. We remind you two days before. Cancel in the App Store at least a day before and you pay nothing.',
   'On {day} Premium continues at {price} a year. Don’t want that? Cancel in Google Play before then and you pay nothing.':

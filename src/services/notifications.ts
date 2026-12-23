@@ -3,7 +3,6 @@ import { Platform } from 'react-native';
 
 import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
-import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
 import { EARLY_OPEN_MIN } from '@/lib/hardBlock';
 import type { Entitlement } from '@/lib/premium';
 import { trialReminder } from '@/lib/trial';
@@ -177,25 +176,7 @@ export async function cancelWeeklyReport(): Promise<void> {
   });
 }
 
-const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'result'];
 const TRIAL_ID = 'trial-reminder';
-
-/** The 7-day challenge: a check-in on day 1 and 3, and the result on day 7. All local. */
-export async function scheduleChallenge(challenge: Challenge): Promise<void> {
-  await cancelChallenge();
-  for (const m of challengeMoments(challenge, new Date())) {
-    await Notifications.scheduleNotificationAsync({
-      identifier: `challenge-${m.id}`,
-      content: {
-        title: m.title,
-        body: m.body,
-        data: { url: '/challenge' },
-        ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
-      },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: m.at },
-    });
-  }
-}
 
 /**
  * The reminder two days before a free trial turns into a payment. It follows
@@ -220,12 +201,16 @@ export async function syncTrialReminder(e: Entitlement): Promise<void> {
   });
 }
 
-export async function cancelChallenge(): Promise<void> {
-  for (const id of CHALLENGE_IDS) {
-    await Notifications.cancelScheduledNotificationAsync(`challenge-${id}`).catch(() => {
-      // Not scheduled: nothing to cancel.
-    });
+/**
+ * The 7-day challenge left the app on 2026-12-23. A phone that still had one
+ * drops its check-ins once; a tap on one already shown opens Insights below.
+ */
+export async function dropChallenge(): Promise<void> {
+  if ((await getSetting<unknown>('challenge', null)) === null) return;
+  for (const id of ['day1', 'day3', 'result']) {
+    await Notifications.cancelScheduledNotificationAsync(`challenge-${id}`).catch(() => undefined);
   }
+  await setSetting('challenge', null);
 }
 
 /**
@@ -239,10 +224,6 @@ export async function rescheduleForLanguage(): Promise<void> {
     await ensureChannels();
     await registerNudgeActions();
     if (ids.has('weekly-report')) await scheduleWeeklyReport();
-    const challenge = usePremium.getState().challenge;
-    if (challenge && CHALLENGE_IDS.some((id) => ids.has(`challenge-${id}`))) {
-      await scheduleChallenge(challenge);
-    }
     if (ids.has(TRIAL_ID)) await syncTrialReminder(usePremium.getState().entitlement);
   } catch {
     // Without notifications there is nothing to rewrite.
@@ -261,7 +242,7 @@ export function openNotificationTargets(open: (url: string) => void): () => void
     if ((await getSetting<string>('lastNotificationOpened', '')) === id) return;
     await setSetting('lastNotificationOpened', id);
     const url = response.notification.request.content.data?.url;
-    if (typeof url === 'string' && url.startsWith('/')) open(url);
+    if (typeof url === 'string' && url.startsWith('/')) open(url === '/challenge' ? '/week' : url);
   };
   // The tap that started the app, then every tap while it runs. Where the
   // native side is missing (a web preview) there is nothing to open.

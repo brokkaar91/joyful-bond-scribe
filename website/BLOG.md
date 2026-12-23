@@ -75,8 +75,9 @@ this bar, it is not published.
   language, like a brand name; only the Dutch pause is "Pauze"): Pause (before the apps
   you choose), Daily limit, App limit (minutes per app per day), Scroll limit (a pause in
   the middle of a long scroll), App block (blocks on a schedule), Site block (Premium;
-  gambling and adult sites free), Strict mode (Premium), Focus, the weekly overview (the
-  full one is Premium) and the 7-day challenge. Never the old names (App timers, Doomscroll limit,
+  gambling and adult sites free), Strict mode (Premium), Focus and the weekly overview (the
+  full one is Premium). There is no 7-day challenge anymore; the free 7-day reset plan on
+  /plan is something else and stays. Never the old names (App timers, Doomscroll limit,
   Feed filter, Websites); the tests fail on "Doomscroll limit". URLs such as
   /features/app-timers and search keywords like "app timer android" stay as they are,
   because that is what people type. No account; usage stays on the phone; no ads or

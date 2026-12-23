@@ -96,7 +96,7 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Notifications')}
-        body={tr('Your check-ins, nudges, the weekly report and the 7-day challenge.')}
+        body={tr('Your check-ins, nudges and the weekly report.')}
         on={perms.notifications}
       >
         {perms.notifications ? null : (

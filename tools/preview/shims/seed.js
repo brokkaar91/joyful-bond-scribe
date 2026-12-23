@@ -36,10 +36,6 @@ export async function seed(h) {
     await set('blockedSites', ['reddit.com', '9gag.com']);
     await set('modules', { doomscroll: true, websites: true, hard: true, deep: true, scroll: true, budget: true, nudges: true, facts: true });
   }
-  if (cfg.challenge !== '0') {
-    const s = now - (Number(cfg.challenge) - 1) * DAY;
-    await set('challenge', { startedAt: s, endsAt: s + 7 * DAY, withTrial: false, packages: chosen.map((a) => a[0]), baselineDaily: chosen.reduce((x, a) => x + usual[a[0]], 0), resultSeen: false });
-  }
   if (cfg.empty) return;
   // Days that are over, as the app keeps them itself.
   for (let ago = cfg.days; ago > 10; ago--) {

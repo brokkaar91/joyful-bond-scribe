@@ -5,6 +5,25 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-23 — The 7-day challenge is gone
+
+Geoff: "Dan moet ook de 7day trail dingen eruit dat hij je meeneemt de eerste 7 dagen." The trial is a month now, and
+three of the six days put forward something that is free, so a program for the first week no longer fits. It also makes
+the app calmer: some people found it a bit messy.
+
+- **Gone:** the challenge screen, its card on Today, the check-ins on day 1, 3 and 7, the button under Premium, the manual
+  article, and the homepage section with its pictures. 72 texts left the app.
+- **After buying** people are back where they were, with one message: until when it is free, and that a reminder comes
+  (`welcomeToPremium`). The reminder two days before the trial ends stays.
+- **The review card of Google Play** still comes once, after a week of use, on Today. The second moment, after a good
+  challenge week, is gone.
+- **The email card "One short tip a week?"** moved under the weekly report. It only showed on the challenge's last day.
+- A phone that still had a challenge drops its waiting check-ins once (`dropChallenge`); a tap on one already shown opens
+  Insights.
+- **Not touched:** the free 7-day reset plan by email on the website (/plan). It is for people without the app.
+
+Replaces C3 of 2026-10-03 and the challenge parts of 2026-09-24.
+
 ## 2026-12-23 — One app free with nothing cut short; four things are Premium
 
 Geoff: "Moeten mensen niet zelf kunnen bepalen wanneer Scroll limit ingrijpt?", then "Wat vind je van het idee dat de
@@ -19,6 +38,7 @@ eight locks in the app, most of them halves (30 minutes of Focus, one block, a f
 - **The week's analysis is Premium, its result is free** (Geoff: "Weekanalyse is premium"). Insights showed free and
   Premium the same screen. Now free sees the time back and each day next to "before"; when the pull is strongest, urges
   resisted, long scrolls, the tip and the report sit behind one card (`MoreInYourWeek`, also under the weekly report).
+  On Today, "Where your time went" shows free users today; the week and the month per app come with Premium.
   Free shares nothing.
 - **A function is whole in free or whole in Premium, never half.** Test every new lock against this.
 - **A block or a Focus closes the free app only** (`activeSchedules`). Before this, one free block could close every app on

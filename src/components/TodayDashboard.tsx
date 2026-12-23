@@ -21,7 +21,8 @@ const MINT = '#34D399';
 
 export type TodayDashboardProps = {
   period: Period;
-  onPeriod: (p: Period) => void;
+  /** Left out on the free version: the week and the month per app are Premium, like the analysis in Insights. */
+  onPeriod?: (p: Period) => void;
   where: WhereItWent;
   label: (pkg: string) => string;
   /** Today's answered pauses per app (dots: green = not opened). */
@@ -95,7 +96,11 @@ export default function TodayDashboard(p: TodayDashboardProps) {
       <Tile wide>
         <View style={styles.between}>
           <Label text={tr('Where your time went')} />
-          <PeriodToggle value={p.period} onChange={p.onPeriod} />
+          {p.onPeriod ? (
+            <PeriodToggle value={p.period} onChange={p.onPeriod} />
+          ) : (
+            <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: c.textSecondary }]}>{tr('Today')}</Text>
+          )}
         </View>
         <View style={styles.totalRow}>
           <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{formatDuration(p.where.total)}</Text>
@@ -136,11 +141,13 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                       {r.deltaPct !== null ? <DeltaChip pct={r.deltaPct} /> : null}
                     </View>
                     {p.period === 'day' && counts && counts.pauses > 0 ? (
-                      <View style={styles.dots}>
-                        {Array.from({ length: Math.min(8, counts.pauses) }, (_, k) => (
-                          <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? MINT : 'rgba(255,255,255,0.25)' }]} />
-                        ))}
-                        <Text style={[t.caption, { fontSize: 11, color: c.textMuted, marginLeft: 4 }]}>
+                      <View style={styles.dotsRow}>
+                        <View style={styles.dots}>
+                          {Array.from({ length: Math.min(8, counts.pauses) }, (_, k) => (
+                            <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? MINT : 'rgba(255,255,255,0.25)' }]} />
+                          ))}
+                        </View>
+                        <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>
                           {tr('{n}× · {m} not opened', { n: counts.pauses, m: counts.letGo })}
                         </Text>
                       </View>
@@ -345,6 +352,8 @@ const styles = StyleSheet.create({
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   appRight: { alignItems: 'flex-end', gap: 2 },
   chip: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8 },
+  // On a small phone the count goes under the dots, instead of breaking in two.
+  dotsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
   dots: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   insight: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 14 },

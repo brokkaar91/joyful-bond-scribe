@@ -83,7 +83,7 @@ export const de: SiteText = {
       ['In einem Schritt eingestellt', 'Direkt nachdem du deine Apps gewählt hast, mit − und +. Deine zurückgewonnene Zeit ändert sich gleich mit.'],
       ['Ein Hinweis bei 80 %', 'Öffnest du eine App, deren Zeit fast aufgebraucht ist, hörst du es einmal an diesem Tag.'],
       ['Dann eine längere Pause, nie eine Sperre', '„Die 30 Minuten für Instagram sind für heute um.“ Weitermachen geht trotzdem.'],
-      ['Dein Ziel unter „Heute“', 'Zurückgewonnene Zeit diese Woche, neben dem Ziel, das deine Timer setzen.'],
+      ['Dein Ziel unter „Heute“', 'Zurückgewonnene Zeit diese Woche, neben dem Ziel, das deine Limits setzen.'],
     ] as Pair[],
     shot: 'App limits in ScreenLimit: ein Limit pro App, und wie viel Zeit pro Woche sie zusammen zurückholen.',
   },
@@ -129,7 +129,7 @@ export const de: SiteText = {
   numbers: {
     eyebrow: 'Ehrliche Zahlen',
     title: 'Sieh, wie viel Zeit du wirklich zurückgewinnst.',
-    lead: 'Gemessen von Android selbst, nie geschätzt. Pro App, für heute, die Woche oder den Monat, verglichen mit deinem Normalwert vor ScreenLimit. Starte mit einer 7-Tage-Challenge und sieh, wo du landest.',
+    lead: 'Gemessen von Android selbst, nie geschätzt. Du siehst, wie viel Zeit du diese Woche zurückgewonnen hast, jeden Tag neben deinem Normalwert vor ScreenLimit, und pro App, wohin deine Zeit heute ging. Nach deinem ersten vollen Tag siehst du die ersten Zahlen.',
     shot: 'Einblicke in ScreenLimit: deine zurückgewonnene Zeit diese Woche und jeder Tag neben deinem Vorher.',
   },
   week: {
@@ -143,22 +143,6 @@ export const de: SiteText = {
     ] as Pair[],
     shot: 'Deine Woche in ScreenLimit: was du zurückgewonnen hast, vier Wochen in einer Linie, wohin deine Zeit ging und deine härteste Stunde.',
     shotCard: 'Eine geteilte Woche aus ScreenLimit: 8 h 17 min zurückgewonnen, vier Wochen in einer Linie, und vier Zahlen.',
-  },
-  challenge: {
-    eyebrow: '7-Tage-Challenge',
-    title: 'Sieben Tage. Jeden Tag etwas Neues.',
-    lead: 'Der erste Monat im Jahresabo ist gratis und beginnt mit einer 7-Tage-Challenge. Alles ist vom ersten Tag an an; jeden Tag stellen wir einen Teil nach vorne, mit drei kurzen Schritten, wie er funktioniert. An Tag 7 siehst du, was du zurückgewonnen hast.',
-    day: 'Tag {n}',
-    days: [
-      ['Strict mode', 'Sperren, die halten'],
-      ['Scroll limit', 'Eine Pause mitten im Scrollen'],
-      ['Site block', 'Auch gesperrt'],
-      ['Jede App', 'So viele du willst'],
-      ['Sperren nach Zeitplan', 'Schlafenszeit, Arbeit, Lernen'],
-      ['Focus', 'Bis zu 4 Stunden'],
-      ['Dein Bericht', 'Was du zurückgewonnen hast'],
-    ] as Pair[],
-    shot: 'Die 7-Tage-Challenge in ScreenLimit: Tag 4 von 7, eine Funktion für jeden Tag und die bisher zurückgewonnene Zeit.',
   },
   friends: {
     eyebrow: 'Freunde einladen',
@@ -253,7 +237,7 @@ export const de: SiteText = {
       ['Gibt es eine iPhone-Version?', 'Android kommt zuerst. Wähl iPhone auf der Warteliste, dann sagen wir dir Bescheid, wenn es so weit ist.'],
       [
         'Wie funktionieren App limits?',
-        'Jede gewählte App bekommt ihre eigenen Minuten pro Tag, vorgeschlagen etwas unter deiner jetzigen Nutzung; ändern kannst du sie jederzeit in den Einstellungen. Bei 80 % bekommst du einen Hinweis, und ist die Zeit um, bekommt diese App eine längere Pause. Sie sperrt dich nie aus. Zusammen ergeben deine Timer dein Ziel: die Zeit, die du jede Woche zurückgewinnst.',
+        'Jede gewählte App bekommt ihre eigenen Minuten pro Tag, vorgeschlagen etwas unter deiner jetzigen Nutzung; ändern kannst du sie jederzeit in den Einstellungen. Bei 80 % bekommst du einen Hinweis, und ist die Zeit um, bekommt diese App eine längere Pause. Sie sperrt dich nie aus. Zusammen ergeben deine Limits dein Ziel: die Zeit, die du jede Woche zurückgewinnst.',
       ],
       [
         'Müssen meine Freunde zahlen?',

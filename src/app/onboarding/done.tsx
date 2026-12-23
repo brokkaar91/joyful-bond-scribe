@@ -55,8 +55,8 @@ export default function Done() {
     await scheduleWeeklyReport().catch(() => undefined);
     await syncNativeWatchLists().catch(() => undefined);
     // Before the paywall: an optional account (Google or an e-mail code), when
-    // this build has one. Then the 7-day challenge; "Continue with the free
-    // version" is always on that screen.
+    // this build has one. Then Premium; "Continue with the free version" is
+    // always on that screen.
     if (accountsAvailable()) router.replace('/onboarding/account');
     else router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }

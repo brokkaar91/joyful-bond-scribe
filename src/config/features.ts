@@ -157,8 +157,8 @@ export const MODULE_ORDER: ModuleKey[] = [
 ];
 
 /**
- * The optional "tips by email" card at the end of the challenge and in the
- * weekly report (docs/DECISIONS.md, 2026-09-25). False removes it and with it
+ * The optional "tips by email" card under the weekly report
+ * (docs/DECISIONS.md, 2026-09-25). False removes it and with it
  * the app's only request to our own website.
  */
 export const NEWSLETTER_ENABLED = true;

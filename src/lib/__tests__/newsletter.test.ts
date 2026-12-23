@@ -37,15 +37,15 @@ describe('subscribeNewsletter', () => {
 
   it('refuses a bad address without sending anything', async () => {
     const send = reply(200, { ok: true });
-    expect(await subscribeNewsletter('nope', 'app-challenge', send)).toBe('invalid');
+    expect(await subscribeNewsletter('nope', 'app-report', send)).toBe('invalid');
     expect(send).not.toHaveBeenCalled();
   });
 
   it('reports a failure, offline or from the server', async () => {
-    expect(await subscribeNewsletter('a@b.nl', 'app-challenge', reply(502, { ok: false, error: 'brevo' }))).toBe('error');
+    expect(await subscribeNewsletter('a@b.nl', 'app-report', reply(502, { ok: false, error: 'brevo' }))).toBe('error');
     const offline = jest.fn(async () => {
       throw new Error('offline');
     }) as unknown as typeof fetch;
-    expect(await subscribeNewsletter('a@b.nl', 'app-challenge', offline)).toBe('error');
+    expect(await subscribeNewsletter('a@b.nl', 'app-report', offline)).toBe('error');
   });
 });

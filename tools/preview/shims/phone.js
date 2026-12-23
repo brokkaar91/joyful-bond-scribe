@@ -12,7 +12,6 @@ export const cfg = {
   days: Number(get('days', '40')),
   apps: Number(get('apps', '4')),
   empty: get('empty', '0') === '1',
-  challenge: get('challenge', '0'),
   // The trial app (docs/PROEF.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
   version: get('version', ''),
   free: get('free', '0') === '1',
