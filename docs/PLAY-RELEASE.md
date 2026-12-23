@@ -79,9 +79,10 @@ Te vinden onder **Policy and programs → App content**. Vul ze allemaal in.
 `https://getscreenlimit.com/privacy`
 
 ### App access
-Kies **All or some functionality is restricted** en voeg deze uitleg toe (Engels):
+Kies **All or some functionality is restricted** en voeg deze uitleg toe (Engels, onder de 500 tekens).
+Bijgewerkt op 2026-12-23: had je de oude al ingevuld, vervang hem dan.
 ```
-No login is needed. On first launch the app walks through a short setup. To see a pause: pick Instagram (or any installed app) on the "What pulls you in?" step, allow the Accessibility Service when asked (the app explains what it does on the screen before), then open that app — the ScreenLimit pause appears. Premium features (Strict mode, the Scroll limit, Site block) are behind a subscription with a 7-day free trial on the yearly plan; the free version works without any purchase.
+No login needed. After a short setup: pick one app (for example Instagram), allow the Accessibility Service when asked (the app explains it first), continue with the free version, then open that app: the ScreenLimit pause appears. Free works for one app, with its pause, limits, blocks and Focus; the Today tab shows which one. More apps, Strict mode, Site block and the full week need a subscription; the first month of the yearly plan is free.
 ```
 
 ### Ads

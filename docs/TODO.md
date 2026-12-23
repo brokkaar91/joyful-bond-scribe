@@ -64,6 +64,7 @@ Laatst bijgewerkt: 13 december 2026.
 
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
 - [x] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
+- [ ] Play Console → App-content → **Inloggegevens**: de uitleg voor de beoordelaar vervangen (tekst in `docs/PLAY-RELEASE.md`, hoofdstuk 4, "App access"). De oude noemde de Scroll limit nog Premium en een proefweek van 7 dagen.
 - [ ] Verklaring toegankelijkheid (Accessibility API) met de video
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
