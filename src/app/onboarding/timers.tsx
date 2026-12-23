@@ -2,8 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppTimers as AppTimersEditor, GlassCard, OnboardingStep, YearsGrid } from '@/components';
+import { AppTimers as AppTimersEditor, GlassCard, OnboardingStep, YearsGrid, useNeedsUsageAccess } from '@/components';
 import { PROJECTION_END_AGE } from '@/config/constants';
+import { IPHONE } from '@/config/phone';
 import { timeBackFromTimers, timersFor, timersTotal, type AppTimers } from '@/lib/appTimers';
 import { appName } from '@/lib/appName';
 import { formatDuration } from '@/lib/format';
@@ -25,6 +26,8 @@ export default function TimersStep() {
   const settings = useSettings();
   const usage = useUsage();
   const measured = useMeasured();
+  // An iPhone that keeps the minutes to itself gives nothing to compare a limit with.
+  const unknown = useNeedsUsageAccess() && IPHONE;
 
   const apps = useMemo(
     () =>
@@ -57,11 +60,13 @@ export default function TimersStep() {
   return (
     <OnboardingStep
       step={STEP.timers}
-      title={tr('Give each app its own limit. See what you win.')}
+      title={unknown ? tr('Give each app its own limit') : tr('Give each app its own limit. See what you win.')}
       subtitle={
         sorted.length === 0
           ? tr('No apps chosen, so there is nothing to limit yet. You can do this any time in Settings.')
-          : tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')
+          : unknown
+            ? tr('How many minutes a day would you like? Tap − or + to change it, or ✕ for an app you don’t want a limit on.')
+            : tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')
       }
       ctaLabel={
         sorted.length === 0

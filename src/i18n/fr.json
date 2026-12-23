@@ -1483,5 +1483,8 @@
  "Your iPhone keeps your minutes to itself. Your pause, limits and blocks work without them.": "Ton iPhone garde tes minutes pour lui. Ta pause, tes limites et tes blocages marchent quand même.",
  "Which apps pull you in?": "Quelles apps t’aspirent ?",
  "Your iPhone shows its own list. Tick the apps that get a pause; you can change it any time.": "Ton iPhone affiche sa propre liste. Coche les apps qui ont droit à une pause ; tu peux changer ça à tout moment.",
- "Change your choice": "Modifier ton choix"
+ "Change your choice": "Modifier ton choix",
+ "Give each app its own limit": "Donne à chaque app sa propre limite",
+ "How many minutes a day would you like? Tap − or + to change it, or ✕ for an app you don’t want a limit on.": "Combien de minutes par jour veux-tu ? Touche − ou + pour changer, ou ✕ pour une app sans limite.",
+ "No earlier purchase was found on this Apple account.": "Aucun achat précédent trouvé sur ce compte Apple."
 }

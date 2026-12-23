@@ -1,6 +1,5 @@
 import raw from '../../data/manual.json';
 import { manualArticles, manualChapters, manualFor } from '../../data/manual';
-import { PHONE_MANUAL as ANDROID } from '../../data/manualPhone';
 import { PHONE_MANUAL as IPHONE } from '../../data/manualPhone.ios';
 import { DEFAULT_SCROLL_MIN } from '../../config/scroll.ios';
 import { MAX_SITES } from '../iphonePlan';
@@ -32,8 +31,13 @@ const article = (key: string) => iphone.chapters.flatMap((c) => c.articles.map((
 
 describe('the manual on an iPhone', () => {
   it('leaves the Android manual exactly as it was', () => {
-    expect(ANDROID).toEqual({ hide: [], texts: {} });
-    expect(manualChapters('en').map((c) => c.id)).toEqual(manualFor(ANDROID).chapters.map((c) => c.id));
+    const plain = manualFor({ hide: [], texts: {} }).chapters;
+    for (const l of LANGS) {
+      const shown = manualChapters(l).flatMap((c) => [c.title, c.sub, ...c.articles.flatMap((a) => [a.title, a.intro, ...a.steps.flatMap((s) => [s.title, s.text]), ...a.tips])]);
+      const written = plain.flatMap((c) => [c.title, c.sub, ...c.articles.flatMap((a) => [a.title, a.intro, ...a.steps.flatMap((s) => [s.title, s.text]), ...a.tips])]);
+      expect(shown).toEqual(written.map((text) => (text as Said)[l]));
+      expect(shown.join()).not.toContain('iPhone');
+    }
     expect(manualArticles('en').map((a) => a.key)).toContain('help/battery');
   });
 

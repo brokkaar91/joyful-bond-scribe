@@ -1,4 +1,4 @@
-import { APP_IDS } from './iphone';
+import { APP_IDS, sharesMinutes } from './iphone';
 import { APPS as PHONE_APPS, cfg } from './phone';
 
 // On the made-up iPhone an app can go by another id (shims/iphone.js).
@@ -22,7 +22,7 @@ export async function seed(h) {
   await set('onboardingDone', true);
   await set('startedAt', started);
   await set('age', 22);
-  await set('baseline', { capturedAt: started, phoneDailyMinutes: 318, perAppDailyMinutes: usual, daysMeasured: 7 });
+  await set('baseline', sharesMinutes ? { capturedAt: started, phoneDailyMinutes: 318, perAppDailyMinutes: usual, daysMeasured: 7 } : { capturedAt: started, phoneDailyMinutes: 0, perAppDailyMinutes: {}, daysMeasured: 0 });
   for (const [i, a] of APPS.entries()) {
     if (i < 8) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', i < cfg.apps ? 1 : 0]);
   }
@@ -38,7 +38,7 @@ export async function seed(h) {
   }
   if (cfg.empty) return;
   // Days that are over, as the app keeps them itself.
-  for (let ago = cfg.days; ago > 10; ago--) {
+  for (let ago = sharesMinutes ? cfg.days : 0; ago > 10; ago--) {
     const d = new Date(now - ago * DAY);
     const per = Object.fromEntries(APPS.map((a, i) => [a[0], Math.round([62, 48, 40, 14, 38, 16, 9, 12, 22, 6, 5, 20][i] * (0.75 + rnd(ago, i) * 0.5 + ago / 90))]));
     await h.runAsync('INSERT INTO day_usage (day_key, total, per_package, opens) VALUES (?, ?, ?, ?)', [key(d), Object.values(per).reduce((x, y) => x + y, 0), JSON.stringify(per), JSON.stringify(Object.fromEntries(APPS.map((a, i) => [a[0], 6 + (i % 5)])))]);

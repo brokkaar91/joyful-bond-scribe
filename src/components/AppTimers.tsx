@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
+import { IPHONE } from '@/config/phone';
 import { stepTimer, suggestedTimer, timeBackFromTimers, timersTotal, type AppTimers as Timers } from '@/lib/appTimers';
 import { formatDecimal, formatDuration, formatMinutes, sizeToFit } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -10,6 +11,7 @@ import AppIcon from './AppIcon';
 import AppName from './AppName';
 import Icon from './Icon';
 import GlassCard from './GlassCard';
+import { useNeedsUsageAccess } from './UsageAccessNotice';
 
 const MINT_TEXT = '#6EE7B7';
 
@@ -40,9 +42,12 @@ export default function AppTimers({
   const { c, t } = useTheme();
   const back = timeBackFromTimers(timers, usual, age);
   const total = timersTotal(timers);
+  // An iPhone that keeps the minutes to itself never measures anything here.
+  const unknown = useNeedsUsageAccess() && IPHONE;
 
   return (
     <View style={styles.wrap}>
+      {unknown ? null : (
       <GlassCard style={[styles.hero, { borderColor: 'rgba(110,231,183,0.3)', backgroundColor: 'rgba(52,211,153,0.12)' }]}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('Your time back')}</Text>
         {back.measured ? (
@@ -63,6 +68,7 @@ export default function AppTimers({
           </Text>
         )}
       </GlassCard>
+      )}
 
       <GlassCard style={styles.list} padded={false}>
         {apps.map((app, i) => {
@@ -75,10 +81,12 @@ export default function AppTimers({
               <AppIcon packageName={app.packageName} label={app.label} size={36} />
               <View style={styles.mid}>
                 <AppName packageName={app.packageName} label={app.label} numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]} />
+                {unknown ? null : (
                 <Text style={[t.caption, { color: c.textMuted }]}>
                   {u > 0 ? tr('usually {min} min', { min: u }) : tr('not measured yet')}
                   {timer > 0 && saved > 0 ? <Text style={{ color: MINT_TEXT, fontWeight: '700' }}>{` · ${tr('+{min} min back', { min: saved })}`}</Text> : null}
                 </Text>
+                )}
               </View>
               {onRemove || timer > 0 ? (
                 <Pressable

@@ -15,6 +15,8 @@ let listeners = [];
 
 /** The chosen apps as they are in the database (seed.js). */
 export const APP_IDS = APPS.map((a, i) => (data || status !== 'approved' ? a[0] : hidden(i)));
+/** Whether the days before today are known: always on Android, on an iPhone only when it shares them. */
+export const sharesMinutes = !window.__iphone || status !== 'approved';
 const lines = (list) => list.map((_, i) => (data ? { id: BUNDLES[i], name: APPS[i][1] } : { id: hidden(i) }));
 
 let asked = get('asked', '');

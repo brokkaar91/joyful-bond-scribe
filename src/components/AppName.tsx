@@ -21,7 +21,7 @@ export default function AppName({
   if (drawn && isUnnamed(packageName)) {
     const { fontSize = 16, color, flex } = StyleSheet.flatten(style) ?? {};
     return (
-      <View style={{ flex, alignSelf: 'stretch' }}>
+      <View style={{ flex, alignSelf: 'stretch', justifyContent: 'center' }}>
         <AppLabel packageName={packageName} part="name" size={fontSize} color={typeof color === 'string' ? color : undefined} />
       </View>
     );

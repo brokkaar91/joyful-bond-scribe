@@ -4,7 +4,6 @@ import Purchases from 'react-native-purchases';
 
 import { INVITES_ENABLED } from '@/config/billing';
 import { WEBSITE } from '@/config/contact';
-import { IPHONE } from '@/config/phone';
 import { getSetting, setSetting } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
 import { codeFromReferrer, isAnonymousAppUser, readyToCount, withActiveDay } from '@/lib/invites';
@@ -29,7 +28,7 @@ const COUNTED = 'inviteCounted';
 const TRIED_ON = 'inviteTriedOn';
 
 async function appUser(): Promise<string | null> {
-  if (!INVITES_ENABLED || IPHONE || !billingAvailable()) return null;
+  if (!INVITES_ENABLED || !billingAvailable()) return null;
   try {
     const id = await Purchases.getAppUserID();
     return isAnonymousAppUser(id) ? id : null;

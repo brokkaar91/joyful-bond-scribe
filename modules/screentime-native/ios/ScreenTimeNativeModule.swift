@@ -14,6 +14,7 @@ public class ScreenTimeNativeModule: Module {
     Events("onPermission")
 
     OnCreate {
+      stayOutOfBackups([self.appContext?.config.documentDirectory?.appendingPathComponent("SQLite"), SharedStore.shared.folder])
       AuthorizationCenter.shared.$authorizationStatus.removeDuplicates().dropFirst().sink { [weak self] status in
         self?.sendEvent("onPermission", ["status": statusName(status)])
       }.store(in: &watching)
@@ -132,6 +133,16 @@ private func busy<T>(_ work: () throws -> T) rethrows -> T {
   }
   defer { done.signal() }
   return try work()
+}
+
+/// "It stays on this phone": so not in the iCloud backup either, as on Android.
+private func stayOutOfBackups(_ folders: [URL?]) {
+  for case var folder? in folders {
+    try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try? folder.setResourceValues(values)
+  }
 }
 
 private func statusName(_ status: AuthorizationStatus) -> String {

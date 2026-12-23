@@ -94,6 +94,8 @@ export const PHONE_TEXTS: Record<string, string> = {
     'Free until {date}. After that Premium continues and Apple charges you.',
   'Your e-mail address and your e-mail choice are deleted at once. ScreenLimit keeps working on this phone, and your Premium stays with Google Play.':
     'Your e-mail address and your e-mail choice are deleted at once. ScreenLimit keeps working on this phone, and your Premium stays with your Apple account.',
+  'No earlier purchase was found on this Google account.':
+    'No earlier purchase was found on this Apple account.',
   'Leave this site':
     'Go to Today',
 };

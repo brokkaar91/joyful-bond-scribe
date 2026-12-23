@@ -126,6 +126,12 @@ const android: ExpoConfig = {
 const IOS_BUNDLE_ID = 'com.getscreenlimit.app';
 /** Shared by the app and its extensions; they run as separate programs and leave each other notes here. */
 const APP_GROUP = `group.${IOS_BUNDLE_ID}`;
+/**
+ * Lets the user share their minutes and the names of their apps with us, which
+ * Apple only allows in the EU. It stands apart from Screen Time itself: should
+ * Apple hold it back, set this to false. Everything but the numbers still works.
+ */
+const MINUTES_FROM_APPLE = true;
 
 const withIphone: ExpoConfig = {
   ...android,
@@ -143,6 +149,7 @@ const withIphone: ExpoConfig = {
     },
     entitlements: {
       'com.apple.developer.family-controls': true,
+      ...(MINUTES_FROM_APPLE ? { 'com.apple.developer.family-controls.app-and-website-usage': true } : {}),
       'com.apple.security.application-groups': [APP_GROUP],
     },
   },

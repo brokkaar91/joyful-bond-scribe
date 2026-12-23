@@ -562,7 +562,8 @@ export default function Today() {
             <HelpButton spot="today" />
           </View>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
-          {needsUsage && !minutesKept ? (
+          {/* An iPhone has one switch for both, and the card about it is right below. */}
+          {needsUsage && !IPHONE ? (
             <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
               <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
             </Pressable>
@@ -598,7 +599,8 @@ export default function Today() {
 
         {!running && !needsUsage ? null : focusCard}
 
-        <InviteTodayCard />
+        {/* Premium as a reward has to fit Apple's rules first (docs/IPHONE.md). */}
+        {IPHONE ? null : <InviteTodayCard />}
 
         <View style={styles.section}>
           <View style={styles.sectionHead}>

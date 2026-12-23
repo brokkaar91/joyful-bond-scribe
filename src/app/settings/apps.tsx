@@ -58,13 +58,15 @@ export default function AppsSettings() {
   // other app on the phone, in one grouped list.
   const all = useMemo<PickerApp[]>(() => {
     const known = new Set(usage.apps.map((a) => a.package));
+    // A name iOS draws needs an app that is still on this iPhone.
+    const there = new Set(installed.map((a) => a.packageName));
     return [
-      ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
+      ...usage.apps.filter((a) => !inAppleList || a.selected || there.has(a.package)).map((a) => ({ packageName: a.package, label: a.label })),
       ...installed
         .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
         .map((a) => ({ packageName: a.packageName, label: a.label })),
     ];
-  }, [usage.apps, installed]);
+  }, [usage.apps, installed, inAppleList]);
   const selected = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
   const categories = useAppIcons((s) => s.categories);
   const ranked = useMemo(() => toRanked(all, needsUsage ? {} : average, categories), [all, needsUsage, average, categories]);

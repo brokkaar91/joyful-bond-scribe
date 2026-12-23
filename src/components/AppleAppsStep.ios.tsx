@@ -48,7 +48,7 @@ export default function AppleAppsStep() {
             {chosen.map((a, i) => (
               <View key={a.package} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
                 <AppIcon packageName={a.package} label={appName(a.package, a.label)} size={40} />
-                <AppName packageName={a.package} label={appName(a.package, a.label)} numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]} />
+                <AppName packageName={a.package} label={appName(a.package, a.label)} numberOfLines={1} style={[t.heading, { flex: 1, fontSize: 16, color: c.textPrimary }]} />
               </View>
             ))}
           </GlassCard>
