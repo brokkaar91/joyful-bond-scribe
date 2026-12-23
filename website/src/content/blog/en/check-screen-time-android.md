@@ -116,7 +116,7 @@ Daily checking tends to turn into guilt. A short weekly look works better.
 1. **Pick a fixed moment.** Sunday evening, for example. Open Digital Wellbeing (or the weekly report on Samsung).
 2. **Find your surprise.** Which app has more time or more opens than you would have guessed? That one is your focus for the week, not the whole list.
 3. **Find your hour.** Ask yourself when you use it most: in bed, on the train, while working? A limit works best where the habit lives.
-4. **Change one thing.** A timer for that app, notifications off, or the app off your home screen. One change you keep beats five you drop.
+4. **Change one thing.** A timer for that app, notifications off, or the app off your home screen. One change you keep beats five you drop. Our guide to [reducing screen time on Android](/blog/reduce-screen-time-android) shows which of these worked best in studies.
 5. **Compare next week.** Did the surprise app go down? Did another one go up? Moving time from one feed to another is common, and good to know.
 
 ## How to set a screen time limit on Android

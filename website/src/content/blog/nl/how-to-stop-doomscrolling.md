@@ -101,7 +101,7 @@ Een feed zegt nooit dat je moet stoppen, dus beslis je dat vooraf. Kies één st
 2. **Een hoeveelheid**: "tot ik heb gezien wat mijn vrienden vandaag posten".
 3. **Een plek**: na half elf blijft de telefoon in de keuken.
 
-App-timers helpen hierbij. Android heeft eenvoudige timers ingebouwd onder Digitaal welzijn. De echte truc is je stoppunt zo concreet maken dat je merkt wanneer je eroverheen gaat.
+App-timers helpen hierbij. Android heeft eenvoudige timers ingebouwd onder Digitaal welzijn; [zo stel je ze in en houd je ze vol](/nl/blog/reduce-screen-time-android). De echte truc is je stoppunt zo concreet maken dat je merkt wanneer je eroverheen gaat.
 
 ## 6. Verander wat de feed je voert
 

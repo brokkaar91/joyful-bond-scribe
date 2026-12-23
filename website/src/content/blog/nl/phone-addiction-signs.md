@@ -108,7 +108,7 @@ In het oorspronkelijke onderzoek lag de grens voor een "socialemediastoornis" bi
 
 Zo kun je je antwoorden lezen (dit is ons advies, geen uitslag): een of twee keer ja is heel gewoon, en een betere inrichting helpt meestal. Meerdere keren ja, vooral bij vraag 4, 5 en 8, betekent dat het tijd is voor echte veranderingen. Vijf of meer, en duidelijk last in je slaap, werk, studie of relaties? Dan is een gesprek met een professional verstandig.
 
-Bij welke vragen je ja zei, vertelt ook waar je begint. Minderen lukt niet (4): pak je inrichting aan. Dingen schieten erbij in (5): het is een tijdsprobleem. Vluchten (8): je telefoon dekt waarschijnlijk iets anders af.
+Bij welke vragen je ja zei, vertelt ook waar je begint. Minderen lukt niet (4): [pak je inrichting aan](/nl/blog/reduce-screen-time-android). Dingen schieten erbij in (5): het is een tijdsprobleem. Vluchten (8): je telefoon dekt waarschijnlijk iets anders af.
 
 ## Hoe vaak komt het voor in Nederland?
 

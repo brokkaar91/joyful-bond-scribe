@@ -18,6 +18,7 @@ related:
   - /features/pause-before-apps
   - /blog/how-to-stop-doomscrolling
   - /app-blocker-android
+  - /blog/reduce-screen-time-android
 ---
 
 ## Focus: shield up, right now

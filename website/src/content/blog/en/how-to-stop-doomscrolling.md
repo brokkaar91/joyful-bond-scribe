@@ -97,7 +97,7 @@ A feed will never tell you to stop, so decide in advance. Pick one exit that fit
 2. **An amount**: "until I have seen what my friends posted today".
 3. **A place**: the phone stays in the kitchen after 22:30.
 
-App timers help here, especially if they make the pause a little longer each time you go back in. Android has basic timers built in under Digital Wellbeing. The real trick is to make the exit concrete enough that you would notice breaking it.
+App timers help here, especially if they make the pause a little longer each time you go back in. Android has basic timers built in under Digital Wellbeing, and our [step-by-step guide to reducing screen time on Android](/blog/reduce-screen-time-android) shows how to set them up so they last. The real trick is to make the exit concrete enough that you would notice breaking it.
 
 ## 6. Change what the feed feeds you
 

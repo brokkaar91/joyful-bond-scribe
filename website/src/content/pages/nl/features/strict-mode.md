@@ -19,6 +19,7 @@ related:
   - /features/block-websites
   - /app-blocker-android
   - /blog/best-app-blockers-android
+  - /blog/reduce-screen-time-android
 ---
 
 ## Drie manieren om te starten
