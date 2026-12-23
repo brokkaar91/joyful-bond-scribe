@@ -161,7 +161,7 @@ export function SettingsHint({ page, text }: { page: string; text: string }) {
           <View key={i} style={[styles.hintRow, name ? { backgroundColor: 'rgba(138,180,248,0.12)' } : null]}>
             <View style={[styles.hintIcon, { backgroundColor: name ? '#8B5CF6' : '#3C4043' }]} />
             <View style={{ flex: 1 }}>
-              {name ? <Text style={[t.caption, { color: '#E8EAED', fontSize: 13 }]}>{name}</Text> : <View style={styles.hintLine} />}
+              {name ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[t.caption, { color: '#E8EAED', fontSize: 12 }]}>{name}</Text> : <View style={styles.hintLine} />}
             </View>
             {name ? (
               <Animated.View style={[styles.toggle, track]}>
