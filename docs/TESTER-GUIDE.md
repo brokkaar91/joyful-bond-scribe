@@ -27,8 +27,8 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
    ScreenLimit via de Play Store-link.
 2. Open de app en loop de instelling door. Let hierbij op:
    - Begrijp je bij elke stap wat er gebeurt en waarom?
-   - De app vraagt om **drie toestemmingen** (gebruiksgegevens, "Toegankelijkheid" en
-     "Weergave over andere apps"). Is duidelijk waarom, en voelde het veilig?
+   - De app vraagt om **vier toestemmingen** (gebruiksgegevens, "Toegankelijkheid",
+     "Weergave over andere apps" en meldingen). Is duidelijk waarom, en voelde het veilig?
    - Kon je op elk moment terug of overslaan, en klopte dat?
 3. Kies bij "Your apps" de apps die jou echt trekken. Staan jouw drie meest gebruikte apps
    bovenaan?
@@ -44,7 +44,7 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
 | 4 | Maak bij **Blocks** een eigen blok (bijvoorbeeld 23:00 tot 07:00) | Is het duidelijk hoe? Werkt het draaien aan de tijden? |
 | 5 | Zorg dat het blok actief is en open dan een geblokkeerde app | Gebeurt er wat je verwacht? Kom je er ook weer uit? |
 | 6 | Zet een limiet op één app (**Settings → App limit**, bijvoorbeeld 30 minuten per dag) | Krijg je een seintje als de tijd bijna op is, en een langere pauze als hij op is? |
-| 7 | Bekijk **Insights** en je weekverhaal | Klopt het? Zou je het delen? |
+| 7 | Bekijk **Insights**: je eerste hele week staat erin | Kloppen de cijfers? Snap je wat je gratis ziet en wat bij Premium hoort? |
 | 8 | Zet een app uit of voeg er een toe (**Settings → Your apps**). In de gratis versie is dat één app: kies een andere | Was dat makkelijk? Begreep je welke app gratis is? |
 | 9 | Zet **Settings → Language** op Nederlands en weer terug | Staan er zinnen in het Engels of fout vertaald? |
 | 10 | Draai je telefoon in donkere stand of na 23:00 | Is de pauze dan prettig voor je ogen? |
