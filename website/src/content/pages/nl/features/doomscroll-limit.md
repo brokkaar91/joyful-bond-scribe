@@ -5,10 +5,10 @@ description: "ScreenLimit merkt wanneer je te lang scrolt en stelt één vraag: 
 lead: "Een pauze midden in een lange scroll. Hij blokkeert nooit: 'Nog 5 minuten' kan altijd. Maar je merkt het, en vaak is dat genoeg."
 keyword: "doomscroll limiet"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: "Wanneer komt de Scroll limit?"
-    a: "Standaard na 15 minuten scrollen zonder pauze, gratis voor iedereen. Met Premium kies je je eigen limiet, ook een kortere voor laat op de avond."
+    a: "Standaard na 15 minuten scrollen zonder pauze. Je kunt je eigen limiet kiezen, ook een kortere voor laat op de avond."
   - q: "Telt video's kijken mee?"
     a: "Nee. Een video kijken of een podcast luisteren telt niet mee. Alleen scrollen telt."
   - q: "Leest ScreenLimit wat ik voorbij zie komen?"
@@ -33,8 +33,8 @@ related:
 
 Open Instellingen, dan Scroll limit.
 
-- **Je eigen limiet (Premium):** overdag 10, 15, 20 of 30 minuten; 's avonds laat 5, 10 of 15.
-- **Scherm dimmen (Premium):** na "Nog 5 minuten" wordt je scherm langzaam donkerder en warmer. Dat verdwijnt zodra je de app verlaat.
+- **Je eigen limiet:** overdag 10, 15, 20 of 30 minuten; 's avonds laat 5, 10 of 15.
+- **Scherm dimmen:** na "Nog 5 minuten" wordt je scherm langzaam donkerder en warmer. Dat verdwijnt zodra je de app verlaat.
 - **Zie je patroon:** Inzichten laat je langste scroll zien, wanneer het het vaakst gebeurt, en hoe je je daarna voelde.
 
 ## Waarom vragen hoe je je voelt?
@@ -53,4 +53,4 @@ Om een lange scroll op te merken telt ScreenLimit hoe ver je scrolt in de apps d
 
 ## Gratis of Premium
 
-De Scroll limit hoort bij Premium, met je eigen limiet, de scrollmeter en dimmen. Hij staat aan tijdens de gratis 7-dagenchallenge. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.
+De Scroll limit is gratis voor één app, op je eigen tijd en met dimmen. Met Premium werkt hij in elke app die je kiest. Combineer hem met de [pauze vóór apps](/nl/features/pause-before-apps) voor beide kanten van de scroll: voordat hij begint, en als hij moet stoppen.

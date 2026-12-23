@@ -9,19 +9,20 @@ import {
   weekdayName,
   weekdayShort,
   numberSize,
+  sizeToFit,
 } from '../format';
 import { setLanguage, setLocaleHints } from '../../i18n';
 
 describe('formatMinutes', () => {
   it('matches the designs', () => {
-    expect(formatMinutes(48)).toBe('48 min');
+    expect(formatMinutes(48)).toBe('48\u00a0min');
     expect(formatMinutes(65)).toBe('1h 5m');
     expect(formatMinutes(120)).toBe('2h');
-    expect(formatMinutes(0)).toBe('0 min');
+    expect(formatMinutes(0)).toBe('0\u00a0min');
   });
 
   it('never shows negative time', () => {
-    expect(formatMinutes(-30)).toBe('0 min');
+    expect(formatMinutes(-30)).toBe('0\u00a0min');
   });
 });
 
@@ -34,9 +35,9 @@ describe('formatDuration', () => {
 
   it('never writes minutes as "m" in German and French, where that means meters', () => {
     setLanguage('de');
-    expect(formatDuration(40)).toBe('40 min');
+    expect(formatDuration(40)).toBe('40\u00a0min');
     setLanguage('fr');
-    expect(formatDuration(40)).toBe('40 min');
+    expect(formatDuration(40)).toBe('40\u00a0min');
     setLanguage('nl');
     expect(formatDuration(40)).toBe('40m');
     setLanguage('en');
@@ -55,9 +56,21 @@ describe('numberSize', () => {
   });
 });
 
+describe('sizeToFit', () => {
+  it('keeps the full size where there is room, and shrinks to what there is', () => {
+    expect(sizeToFit('1h 12m', 38, 139)).toBe(38);
+    expect(sizeToFit('1 h 12 min', 38, 139)).toBe(24);
+    expect(sizeToFit('1 h 12 min', 38, 104)).toBe(18);
+  });
+
+  it('never gets too small to read', () => {
+    expect(sizeToFit('x'.repeat(80), 38, 50)).toBe(11);
+  });
+});
+
 describe('formatBudgetLabel', () => {
   it('writes hours out and keeps the singular right', () => {
-    expect(formatBudgetLabel(30)).toBe('30 min');
+    expect(formatBudgetLabel(30)).toBe('30\u00a0min');
     expect(formatBudgetLabel(60)).toBe('1 hour');
     expect(formatBudgetLabel(120)).toBe('2 hours');
   });

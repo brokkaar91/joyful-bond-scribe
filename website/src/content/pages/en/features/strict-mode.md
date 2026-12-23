@@ -5,20 +5,21 @@ description: "For when you really mean it: Strict mode keeps your chosen apps cl
 lead: "For the hours you really mean it. A strict block can't be switched off halfway: the apps stay closed instead of offering a choice. There is always a fair way out, after a wait."
 keyword: "strict mode app blocker"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: "Can I uninstall ScreenLimit during Strict mode?"
     a: "Yes. Uninstalling is never blocked. Your phone stays yours."
   - q: "What if I really need an app during a strict block?"
     a: "Tap 'Still need it? Wait 15 minutes'. After the wait the app opens for 10 minutes. For a real emergency, such as a ticket or a code, 'Emergency open' works right away, three times a week."
   - q: "Is Strict mode free?"
-    a: "Strict mode is part of Premium. It is on during the free 7-day challenge."
+    a: "Strict mode is part of Premium. The first month of the yearly plan is free, so you can try it."
 related:
   - /features/focus-mode
   - /features/app-timers
   - /features/block-websites
   - /app-blocker-android
   - /blog/best-app-blockers-android
+  - /blog/reduce-screen-time-android
 ---
 
 ## Three ways to start it
@@ -49,8 +50,8 @@ In your pause settings you can also choose "Strict". That only makes the [pause]
 
 - **Use it for a few hours that matter,** not all day. A strict block for bedtime or an exam morning works better than a permanent wall you end up resenting.
 - **Rules beat willpower at night.** The rule "after 23:00" starts by itself, so you never have to decide in the evening.
-- **When Premium ends,** nothing locks you in: a strict block ends, extra blocks rest, and your settings stay.
+- **When Premium ends,** nothing locks you in: a strict block ends, one app keeps its pause, limits and blocks, and your settings stay.
 
 ## Free or Premium
 
-Strict mode is part of Premium, and switched on during the free 7-day challenge so you can try it.
+Strict mode is part of Premium. The first month of the yearly plan is free, so you can try it first.

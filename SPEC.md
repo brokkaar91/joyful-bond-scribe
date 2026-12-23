@@ -97,7 +97,7 @@ Grace window: after "Open anyway" or an intention, no new pause for that app unt
 
 ## 11. Subscription (decide pricing before phase 6)
 > Decided and built on 2026-09-24: see docs/DECISIONS.md "Premium, free version and the 7-day challenge".
-- RevenueCat, Google Play Billing. Proposed: free = pause, Think first, budget, Today; Premium = lab, weekly report, Time back history, Deep Pause, hard block, feed filter, circle, browser AI. Monthly + yearly + optional lifetime. 7-day trial. Clear subscription disclosure screen.
+- RevenueCat, Google Play Billing. Proposed: free = pause, Think first, budget, Today; Premium = lab, weekly report, Time back history, Deep Pause, hard block, feed filter, circle, browser AI. Monthly + yearly + optional lifetime. First month of the yearly plan free (2026-12-22). What is free now: one app with nothing cut short; Premium is every app, Strict mode, Site block and the full week (2026-12-23, docs/DECISIONS.md). Clear subscription disclosure screen.
 
 ## 12. Website (separate folder `/website`)
 Static site (Astro), same Aurora look and copy, hosted in the EU. Pages: Home (as designed: hero with the pause, live years calculator, features, science with sources, privacy promise, FAQ, download), Privacy policy, Terms, Contact/imprint, Delete account, Science/sources. No trackers.

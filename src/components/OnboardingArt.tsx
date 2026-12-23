@@ -15,9 +15,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { tr } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 import { formatDecimal } from '@/lib/format';
-import { FREE_LIMITS } from '@/lib/premium';
+import { FREE_APPS } from '@/lib/premium';
+import { TRIAL_REMINDER_MS } from '@/lib/trial';
 import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
@@ -160,7 +161,7 @@ export function SettingsHint({ page, text }: { page: string; text: string }) {
           <View key={i} style={[styles.hintRow, name ? { backgroundColor: 'rgba(138,180,248,0.12)' } : null]}>
             <View style={[styles.hintIcon, { backgroundColor: name ? '#8B5CF6' : '#3C4043' }]} />
             <View style={{ flex: 1 }}>
-              {name ? <Text style={[t.caption, { color: '#E8EAED', fontSize: 13 }]}>{name}</Text> : <View style={styles.hintLine} />}
+              {name ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[t.caption, { color: '#E8EAED', fontSize: 12 }]}>{name}</Text> : <View style={styles.hintLine} />}
             </View>
             {name ? (
               <Animated.View style={[styles.toggle, track]}>
@@ -478,7 +479,8 @@ function Segment({ on, from, length }: { on: boolean; from: number; length: numb
 
 // ------------------------------------------------------------------ NO14 · the trial, drawn as a line
 
-export function TrialLine({ play }: { play: boolean }) {
+/** Today, the reminder and the last day of the free trial, as long as Google Play says it is. */
+export function TrialLine({ play, days }: { play: boolean; days: number }) {
   const { c, t } = useTheme();
   const motion = useMotionOn();
   const on = play && motion;
@@ -491,13 +493,14 @@ export function TrialLine({ play }: { play: boolean }) {
   }, [on, p, bell]);
   const line = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
   const ring = useAnimatedStyle(() => ({ transform: [{ rotate: `${18 * bell.value}deg` }] }));
+  const remind = Math.max(1, days - Math.round(TRIAL_REMINDER_MS / (24 * 60 * 60 * 1000)));
   const points = [
     { day: tr('Today'), text: tr('Everything on'), color: MINT },
-    { day: tr('Day 5'), text: tr('We remind you'), color: AMBER },
-    { day: tr('Day 7'), text: tr('Your report. You decide.'), color: '#A78BFA' },
+    { day: tr('Day {n}', { n: remind }), text: tr('We remind you'), color: AMBER },
+    { day: tr('Day {n}', { n: days }), text: tr('You decide'), color: '#A78BFA' },
   ];
   return (
-    <View style={[styles.trial, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessible accessibilityLabel={tr('Today everything is on. On day 5 we remind you. On day 7 you see your report and decide.')}>
+    <View style={[styles.trial, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessible accessibilityLabel={tr('Today everything is on. On day {remind} we remind you. On day {last} you decide.', { remind, last: days })}>
       <View style={styles.trialTrack}>
         <Animated.View style={[styles.trialLine, { transformOrigin: 'left' }, line]} />
       </View>
@@ -526,14 +529,14 @@ export function TrialLine({ play }: { play: boolean }) {
 export function FreeVsPremium({ play }: { play: boolean }) {
   const { c, t } = useTheme();
   const yes = '✓';
+  const no = '–';
+  const said = (v: string) => (v === no ? tr('no') : v === yes ? tr('yes') : v);
   const rows: [string, string, string][] = [
-    [tr('A pause before your apps'), tr('{n} apps', { n: FREE_LIMITS.scrollApps }), tr('All apps')],
-    [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
-    [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
-    [tr('Strict mode: no way around it'), '–', yes],
-    ...(FEATURES.doomscroll ? [[tr('Scroll limit: a pause mid-scroll'), tr('{m} min', { m: 15 }), tr('Your own time')] as [string, string, string]] : []),
-    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), '–', yes],
-    [tr('Your full weekly report'), '–', yes],
+    [tr('Your apps'), trCount(FREE_APPS, '{n} app', '{n} apps'), tr('All apps')],
+    [tr('Pause, limits, blocks and Focus'), yes, yes],
+    [tr('Strict mode: no way around it'), no, yes],
+    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), no, yes],
+    [tr('Your full weekly report'), no, yes],
   ];
   return (
     <View style={[styles.table, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
@@ -544,9 +547,9 @@ export function FreeVsPremium({ play }: { play: boolean }) {
       </View>
       {rows.map(([name, free, premium], i) => (
         <Reveal key={name} play={play} delay={300 + i * 160} style={[styles.tableRow, styles.tableLine, { borderTopColor: c.hairline }]}>
-          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: free === '–' ? tr('no') : free, premium })} style={styles.tableAccess}>
+          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: said(free), premium: said(premium) })} style={styles.tableAccess}>
             <Text style={[t.caption, { flex: 1.7, fontSize: 13, color: c.textPrimary }]}>{name}</Text>
-            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: c.textMuted }]}>{free}</Text>
+            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: free === yes ? c.accent : c.textMuted }]}>{free}</Text>
             <Text style={[t.caption, styles.tableCell, { fontSize: 13, fontWeight: '700', color: premium === yes ? c.accent : c.textPrimary }]}>{premium}</Text>
           </View>
         </Reveal>

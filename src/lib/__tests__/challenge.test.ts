@@ -2,11 +2,9 @@ import {
   challengeDaysToRead,
   CHALLENGE_DAYS,
   CHALLENGE_UNLOCKS,
-  TRIAL_REMINDER_MS,
   challengeDay,
   challengeMoments,
   challengeResult,
-  diamondState,
   isChallengeOver,
   shownDay,
   startChallenge,
@@ -17,13 +15,7 @@ import {
 const START = new Date(2026, 8, 23, 21, 30);
 const DAY = 24 * 60 * 60 * 1000;
 
-const base = (trialEndsAt: number | null = null) =>
-  startChallenge({
-    now: START,
-    packages: ['insta', 'tiktok', 'insta'],
-    baselineDaily: 100,
-    trialEndsAt,
-  });
+const base = () => startChallenge({ now: START, packages: ['insta', 'tiktok', 'insta'], baselineDaily: 100 });
 
 const day = (key: string, insta: number, tiktok = 0, other = 0) => ({
   key,
@@ -32,12 +24,8 @@ const day = (key: string, insta: number, tiktok = 0, other = 0) => ({
 });
 
 describe('startChallenge', () => {
-  it('runs a week, or exactly as long as the store trial', () => {
+  it('runs a week, however long the free trial next to it is', () => {
     expect(base().endsAt - START.getTime()).toBe(CHALLENGE_DAYS * DAY);
-    expect(base().withTrial).toBe(false);
-    const trial = base(START.getTime() + 7 * DAY + 5_000);
-    expect(trial.endsAt).toBe(START.getTime() + 7 * DAY + 5_000);
-    expect(trial.withTrial).toBe(true);
   });
 
   it('counts each app once', () => {
@@ -62,7 +50,7 @@ describe('challengeDay', () => {
     expect(new Date(march.endsAt).getHours()).toBe(21);
   });
 
-  it('is over on day 7 or when the trial ends', () => {
+  it('is over on day 7', () => {
     const c = base();
     expect(isChallengeOver(c, new Date(2026, 8, 29, 23))).toBe(false);
     expect(isChallengeOver(c, new Date(2026, 8, 30, 8))).toBe(true);
@@ -103,28 +91,14 @@ describe('challengeResult', () => {
 });
 
 describe('challengeMoments', () => {
-  it('reminds two days before a trial ends, with the price and the day', () => {
-    const c = base(START.getTime() + 7 * DAY);
-    const moments = challengeMoments(c, START, '€39.99');
-    expect(moments.map((m) => m.id)).toEqual(['day1', 'day3', 'reminder', 'result']);
-    const reminder = moments.find((m) => m.id === 'reminder')!;
-    expect(reminder.at.getTime()).toBe(c.endsAt - TRIAL_REMINDER_MS);
-    expect(reminder.body).toContain('€39.99 a year');
-    expect(reminder.body).toContain('Wednesday');
-    expect(reminder.body).toContain('Cancel in Google Play');
+  it('checks in on day 1 and 3 and shows the result on day 7, never anything about paying', () => {
+    const moments = challengeMoments(base(), START);
+    expect(moments.map((m) => m.id)).toEqual(['day1', 'day3', 'result']);
+    expect(moments.map((m) => m.title + m.body).join()).not.toMatch(/€|Google Play|trial/);
   });
 
-  it('gives the result before a late-evening trial turns into a payment', () => {
-    const c = base(START.getTime() + 7 * DAY);
-    const result = challengeMoments(c, START, '€39.99').find((m) => m.id === 'result')!;
-    expect(result.at.getTime()).toBeLessThan(c.endsAt);
-  });
-
-  it('has no payment reminder without a trial, and skips moments in the past', () => {
-    const c = base();
-    expect(challengeMoments(c, START, '€39.99').some((m) => m.id === 'reminder')).toBe(false);
-    const later = challengeMoments(c, new Date(2026, 8, 27), '€39.99');
-    expect(later.map((m) => m.id)).toEqual(['result']);
+  it('skips moments in the past', () => {
+    expect(challengeMoments(base(), new Date(2026, 8, 27)).map((m) => m.id)).toEqual(['result']);
   });
 });
 
@@ -133,29 +107,6 @@ describe('challengeDaysToRead', () => {
     expect(challengeDaysToRead(base(), START)).toBe(CHALLENGE_DAYS + 1);
     expect(challengeDaysToRead(base(), new Date(START.getTime() + 20 * DAY))).toBe(20);
     expect(challengeDaysToRead(base(), new Date(START.getTime() + 200 * DAY))).toBe(60);
-  });
-});
-
-describe('diamondState (PD3)', () => {
-  it('invites to try on the free version', () => {
-    expect(diamondState(false, null, START)).toEqual({ kind: 'try' });
-  });
-
-  it('speaks for Premium during the trial, with the day of the challenge', () => {
-    const trial = base(START.getTime() + 7 * DAY);
-    expect(diamondState(true, trial, START)).toEqual({ kind: 'trial', day: 1 });
-    expect(diamondState(true, trial, new Date(START.getTime() + 3 * DAY))).toEqual({ kind: 'trial', day: 4 });
-  });
-
-  it('does not call it a free trial for someone who bought Premium, or on the free version', () => {
-    expect(diamondState(true, base(), START)).toEqual({ kind: 'premium' });
-    expect(diamondState(false, base(), START)).toEqual({ kind: 'try' });
-  });
-
-  it('is plain Premium once paid, and back to "try" when a challenge ended without buying', () => {
-    const after = new Date(START.getTime() + (CHALLENGE_DAYS + 1) * DAY);
-    expect(diamondState(true, base(), after)).toEqual({ kind: 'premium' });
-    expect(diamondState(false, base(), after)).toEqual({ kind: 'try' });
   });
 });
 

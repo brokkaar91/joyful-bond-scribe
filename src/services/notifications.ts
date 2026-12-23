@@ -5,6 +5,9 @@ import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import { challengeMoments, type Challenge, type ChallengeMomentId } from '@/lib/challenge';
 import { EARLY_OPEN_MIN } from '@/lib/hardBlock';
+import type { Entitlement } from '@/lib/premium';
+import { trialReminder } from '@/lib/trial';
+import { planKindOf } from '@/lib/value';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { usePremium } from '@/store/premium';
@@ -174,17 +177,13 @@ export async function cancelWeeklyReport(): Promise<void> {
   });
 }
 
-const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'reminder', 'result'];
+const CHALLENGE_IDS: ChallengeMomentId[] = ['day1', 'day3', 'result'];
+const TRIAL_ID = 'trial-reminder';
 
-/**
- * The 7-day challenge: a check-in on day 1 and 3, the reminder two days before
- * a free trial turns into a payment, and the result on day 7. All local.
- */
-export async function scheduleChallenge(challenge: Challenge, yearlyPrice: string): Promise<void> {
+/** The 7-day challenge: a check-in on day 1 and 3, and the result on day 7. All local. */
+export async function scheduleChallenge(challenge: Challenge): Promise<void> {
   await cancelChallenge();
-  // Kept so the texts can be written again in another language.
-  await setSetting('challengePrice', yearlyPrice);
-  for (const m of challengeMoments(challenge, new Date(), yearlyPrice)) {
+  for (const m of challengeMoments(challenge, new Date())) {
     await Notifications.scheduleNotificationAsync({
       identifier: `challenge-${m.id}`,
       content: {
@@ -199,14 +198,26 @@ export async function scheduleChallenge(challenge: Challenge, yearlyPrice: strin
 }
 
 /**
- * The trial was canceled in Google Play: "On Friday Premium continues at …" is
- * no longer true, so that reminder must not come. Taken up again, it is back.
+ * The reminder two days before a free trial turns into a payment. It follows
+ * what the store says and nothing else: canceled in Google Play and it is
+ * gone, taken up again and it is back, on a new phone it is set there too.
  */
-export async function trialRenewalChanged(willRenew: boolean): Promise<void> {
-  const challenge = usePremium.getState().challenge;
-  if (!challenge?.withTrial || Date.now() >= challenge.endsAt) return;
-  if (willRenew) await scheduleChallenge(challenge, (await getSetting('challengePrice', '')) || FALLBACK_PRICES.yearly.price);
-  else await Notifications.cancelScheduledNotificationAsync('challenge-reminder').catch(() => undefined);
+export async function syncTrialReminder(e: Entitlement): Promise<void> {
+  await Notifications.cancelScheduledNotificationAsync(TRIAL_ID).catch(() => undefined);
+  // The price in the buyer's own currency, kept when they started the trial.
+  const plan = planKindOf(e.productId) === 'student' ? 'student' : 'yearly';
+  const r = trialReminder(e, (await getSetting('trialPrice', '')) || FALLBACK_PRICES[plan].price, Date.now());
+  if (!r) return;
+  await Notifications.scheduleNotificationAsync({
+    identifier: TRIAL_ID,
+    content: {
+      title: r.title,
+      body: r.body,
+      data: { url: '/settings/subscription' },
+      ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
+    },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(r.at) },
+  });
 }
 
 export async function cancelChallenge(): Promise<void> {
@@ -230,8 +241,9 @@ export async function rescheduleForLanguage(): Promise<void> {
     if (ids.has('weekly-report')) await scheduleWeeklyReport();
     const challenge = usePremium.getState().challenge;
     if (challenge && CHALLENGE_IDS.some((id) => ids.has(`challenge-${id}`))) {
-      await scheduleChallenge(challenge, (await getSetting('challengePrice', '')) || FALLBACK_PRICES.yearly.price);
+      await scheduleChallenge(challenge);
     }
+    if (ids.has(TRIAL_ID)) await syncTrialReminder(usePremium.getState().entitlement);
   } catch {
     // Without notifications there is nothing to rewrite.
   }

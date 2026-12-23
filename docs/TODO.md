@@ -28,11 +28,12 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
-- [ ] Versiecode 7 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/JcpkpR13GeH7dWEPAZ1QCBfjK8ftyT6oAi0dE7MCSFU.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen"
-- [ ] Build met versiecode 7 op je telefoon zetten en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet
+- [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 12 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/bjgi6t9Vq_tE3gCXzX6dIldHgAA1iLaFw83Wct-UjBs.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 tot en met 11 kun je overslaan.
+- [ ] Winkelvermelding vervangen in Play Console: de volledige beschrijving (`docs/store/LISTING.md`), de 8 screenshots per taal (`docs/store/screenshots/`) en de functieafbeelding (`docs/store/feature-graphic-*.jpg`). De beelden tonen nu de echte app.
+- [ ] Versiecode 12 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, en vooral hoofdstuk 7 (de gratis versie met één app)
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
-- [ ] Gratis account: op 60 tikken opent het betaalscherm
+- [ ] Gratis account: op 60 tikken start Focus ook, en alleen je gratis app gaat dicht
 - [ ] Instellingen → Widgets op je beginscherm: schermtijd-widget plaatsen, kijken of het getal klopt met Android's Digitaal welzijn, en wisselen tussen “Eén getal” en “Je week”
 
 ## 2. Google Play: testen
@@ -64,11 +65,17 @@ Laatst bijgewerkt: 13 december 2026.
 
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
 - [x] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
+- [ ] Play Console → App-content → **Inloggegevens**: de uitleg voor de beoordelaar vervangen (tekst in `docs/PLAY-RELEASE.md`, hoofdstuk 4, "App access"). De oude noemde de Scroll limit nog Premium en een proefweek van 7 dagen.
 - [ ] Verklaring toegankelijkheid (Accessibility API) met de video
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
-- [ ] Gratis versie houden of niet? (Geoffs vraag, 2026-12-22: geen gratis versie, eerste maand gratis bij een abonnement) Advies: middenweg, een kleine gratis versie met 1 app én de eerste maand gratis bij het jaarabonnement. Vóór de lancering beslissen: later iets gratis weghalen maakt klanten boos. Cijfers: RevenueCat 2026, 10,7% kopers zonder gratis versie tegen 2,1% met; proef van 17 tot 32 dagen 42,5% wordt klant, 5 tot 9 dagen 37,4%.
+- [x] Gratis versie houden of niet? Middenweg gekozen en gebouwd (2026-12-22): 1 app gratis, eerste maand gratis bij het jaarabonnement.
+- [x] Wat is gratis en wat is Premium? (2026-12-23) Eén app helemaal gratis, zonder halve functies: pauze, App limit, Scroll limit op je eigen tijd, blokken en Focus. Premium: al je apps, Strict mode, elke website en de weekanalyse.
+- [ ] Idee, voor na de lancering: standen (School, Werk, Weekend), met één tik andere apps en limieten. Past bij Premium, want je hebt er pas iets aan met meer apps.
+- [ ] Idee: laat na een week zien hoeveel tijd er in de rustende apps ging (“TikTok: 3u 10m zonder pauze”). Eigen cijfers zijn de eerlijkste reden voor Premium.
+- [ ] **Play Console: proefperiode van 7 naar 30 dagen** (Geoff, 5 minuten): nieuwe aanbieding `trial-30d` maken en `trial-7d` uitzetten, voor `screenlimit_premium` en `screenlimit_student`. Stappen in `docs/PREMIUM-SETUP.md`.
+- [ ] Bij ongeveer 1.000 downloads en een score van 4,5: voor nieuwe klanten de versie zonder gratis deel testen, en in RevenueCat vergelijken.
 - [ ] Meten in de app? (Geoffs vraag, 2026-12-22) Advies: nu een verslagknop voor de testers (zij zien alles voor het versturen), na de lancering anoniem tellen na een ja, accounts samen met de iPhone-versie, geen trackers.
 - [ ] Advertenties in de gratis versie? (Geoffs vraag, 2026-12-22) Advies: niet doen. Schatting per 1.000 downloads in het eerste jaar: advertenties €40 tot €150, Premium €250 tot €590 (reken voor Android met de onderkant: het RevenueCat-rapport van 2026 noemt 0,9% kopers op Google Play). Google verbiedt advertenties op het pauzescherm, en “geen advertenties, geen trackers” staat in de app, op de site en in de Play Store. Beter: een tweede kans op de proefweek na het eerste weekbericht.
 - [ ] Kiezen: minder technisch, zes plekken met opties om aan te tikken (2026-12-22): https://claude.ai/artifact/3XfYySkExAS1fDXbVbdaBg (advies: 1A + 1B, 2A, 3A, 4B, 5A, 6A). Bouwen in de test-app, daarna pas in de echte app. Het betaalscherm blijft in de start: volgens het RevenueCat-rapport van 2025 begint ruim 8 op de 10 proefweken op de dag van installeren.

@@ -66,8 +66,8 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
 };
 
 /**
- * `premium` marks a module that needs Premium as a whole. Deep Pause is free up
- * to one block and a 30-minute focus (src/lib/premium.ts FREE_LIMITS).
+ * `premium` marks a module that needs Premium as a whole. The others are free,
+ * whole, for one app (src/lib/premium.ts).
  */
 export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
   scroll: {
@@ -78,8 +78,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   doomscroll: {
     get title() { return tr('Scroll limit'); },
     get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
-    // Free for everyone at 15 minutes, day and evening; Premium chooses its own
-    // times and dimming (Geoff, 2026-12-19: one pause, then the Scroll limit).
+    // Free with your own times and dimming (Geoff, 2026-12-23), for the free app.
     premium: false,
   },
   ai: {

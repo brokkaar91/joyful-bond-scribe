@@ -20,7 +20,13 @@ Query: `lang=nl|en|de|fr` · `premium=0|1` · `onboarded=0` (first start) · `de
 `usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
 all) · `challenge=N` · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
-It pretends to be an Android phone. For the iPhone screens, teach `build.py` and `shims/phone.js` a second phone.
+**The phone pictures on the website** come from here too. Do this whenever a screen, a name or a slogan changes
+(CLAUDE.md, "One change, everywhere"), so the homepage never shows an old app:
+
+```bash
+node tools/preview/site-shots.js en,nl & node tools/preview/site-shots.js de,fr & wait   # all screens, four languages
+node tools/preview/site-shots.js en,nl,de,fr sharecard,today                              # only these
+```
 
 - New native functions or packages need a stand-in in `shims/` (and in `metro.config.js`).
 - New stored settings can be filled in `shims/seed.js`.

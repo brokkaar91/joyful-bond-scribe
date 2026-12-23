@@ -5,10 +5,10 @@ description: "ScreenLimit blokkeert en pauzeert afleidende apps op Android: eers
 lead: "De meeste app blockers zeuren of sluiten je buiten. ScreenLimit zet een korte, rustige pauze tussen jou en de apps die je meetrekken, en geeft je echte blokken voor de uren die ertoe doen."
 keyword: "apps blokkeren android"
 kind: landing
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: "Is ScreenLimit gratis?"
-    a: "Ja. De gratis versie heeft pauzes voor 3 apps, de Scroll limit, App limits, 1 blok op schema, Focus tot 30 minuten en het blokkeren van gok- en pornosites. Premium voegt alle apps toe, onbeperkt blokken, Strict mode, je eigen Scroll limit met dimmen, en websites blokkeren."
+    a: "Ja. De gratis versie is voor één app die jij kiest, met pauze, Scroll limit, App limit, blokken op schema en Focus, zonder halve functies. Gok- en pornosites blokkeren is ook gratis. Premium doet het voor al je apps, met Strict mode, websites blokkeren en je hele weekrapport erbij."
   - q: "Heb ik een account nodig?"
     a: "Nee. Je gebruikt ScreenLimit zonder account, en je gebruik blijft op je telefoon. Een account is optioneel."
   - q: "Kan ik een app nog openen als ik hem echt nodig heb?"
@@ -36,12 +36,12 @@ Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te 
 
 | Functie | Wat het doet | Gratis of Premium |
 | --- | --- | --- |
-| [Pauze vóór apps](/nl/features/pause-before-apps) | Een ademhalingspauze, daarna kies jij | Gratis voor 3 apps, Premium voor alle apps |
-| [App limit](/nl/features/app-timers) | Minuten per app per dag; langere pauze als je tijd op is | Gratis |
-| [Focus](/nl/features/focus-mode) | Apps nu meteen dicht | Gratis tot 30 minuten, Premium tot 4 uur |
-| Blokken op schema | Apps dicht op vaste tijden | Gratis: 1 blok, Premium: onbeperkt |
+| [Pauze vóór apps](/nl/features/pause-before-apps) | Een ademhalingspauze, daarna kies jij | Gratis voor 1 app, Premium voor alle apps |
+| [App limit](/nl/features/app-timers) | Minuten per app per dag; langere pauze als je tijd op is | Gratis voor 1 app, Premium voor alle apps |
+| [Focus](/nl/features/focus-mode) | Apps nu meteen dicht | Gratis voor 1 app, Premium voor alle apps |
+| Blokken op schema | Apps dicht op vaste tijden | Gratis voor 1 app, Premium voor alle apps |
 | [Strict mode](/nl/features/strict-mode) | Een blok dat je niet halverwege stopt | Premium |
-| [Scroll limit](/nl/features/doomscroll-limit) | Een pauze midden in een lange scroll | Premium |
+| [Scroll limit](/nl/features/doomscroll-limit) | Een pauze midden in een lange scroll | Gratis voor 1 app, Premium voor alle apps |
 | [Site block](/nl/features/block-websites) | Sites blokkeren in je browser | Premium; gok- en pornosites gratis |
 
 ## Wat het toevoegt aan Digitaal welzijn
@@ -54,4 +54,4 @@ Geen verplicht account, geen advertenties, geen trackers en geen analytics. Welk
 
 ## Prijs
 
-De gratis versie is op zichzelf al bruikbaar, zo lang als je wilt. Premium kost € 6,99 per maand of € 39,99 per jaar, met 7 dagen gratis bij het jaarabonnement; studenten betalen € 19,99 per jaar. ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
+De gratis versie is op zichzelf al bruikbaar, zo lang als je wilt. Premium kost € 6,99 per maand of € 39,99 per jaar, met de eerste maand gratis bij het jaarabonnement; studenten betalen € 19,99 per jaar. ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.

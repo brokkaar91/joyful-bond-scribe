@@ -321,11 +321,11 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
       <View style={[styles.cardTile, { backgroundColor: 'rgba(52,211,153,0.12)', borderColor: 'rgba(52,211,153,0.4)' }]}>
         <Text style={[styles.tileLabel, { color: '#A7F3D0' }]}>{f.won ? tr('I won back') : tr('A day in my apps')}</Text>
         <View style={styles.spread}>
-          <Text numberOfLines={1} style={[t.numeric, { fontSize: numberSize(formatDuration(f.won ? story.wonBack : story.avg), 40), lineHeight: 44, color: '#34D399' }]}>
+          <Text numberOfLines={1} style={[t.numeric, { fontSize: numberSize(formatDuration(f.won ? story.wonBack : story.avg), 40), lineHeight: 44, color: '#34D399' }, styles.whole]}>
             {formatDuration(f.won ? story.wonBack : story.avg)}
           </Text>
           {f.won && story.wonBackChange !== null && story.wonBackChange > 0 ? (
-            <Text style={[styles.note, { color: '#A7F3D0' }]}>{tr('{change} vs last week', { change: signed(story.wonBackChange) })}</Text>
+            <Text style={[styles.note, styles.beside, { color: '#A7F3D0' }]}>{tr('{change} vs last week', { change: signed(story.wonBackChange) })}</Text>
           ) : null}
         </View>
       </View>
@@ -380,6 +380,9 @@ const styles = StyleSheet.create({
   wide: { width: '100%' },
   half: { flexBasis: '47%', flexGrow: 1 },
   spread: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  // The number people share is never cut short; the words next to it wrap instead.
+  whole: { flexShrink: 0 },
+  beside: { flexShrink: 1, textAlign: 'right' },
   tileLabel: { fontSize: 12, lineHeight: 16, fontWeight: '600' },
   note: { fontSize: 12, lineHeight: 16 },
   hero: { fontSize: 36, lineHeight: 40 },

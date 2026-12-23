@@ -8,7 +8,7 @@ import { FREE_ENTITLEMENT, entitlementValid, type Entitlement, type PremiumFeatu
 import { billingAvailable, configureBilling, fetchEntitlement } from '@/services/billing';
 
 /**
- * Premium and the 7-day challenge. The last entitlement the store confirmed is
+ * Premium, and the 7-day challenge. The last entitlement the store confirmed is
  * kept on the phone, so Premium keeps working offline until a few days after
  * its expiry (src/lib/premium.ts). When nothing can be bought in this build —
  * billing switched off — everything is unlocked.
@@ -19,6 +19,8 @@ type PremiumState = {
   entitlement: Entitlement;
   /** The one flag the rest of the app asks. */
   entitled: boolean;
+  /** Premium was active on this phone at some time: the free month is for new customers, so do not promise it again. */
+  hadPremium: boolean;
   /** Purchases can be made in this build. */
   available: boolean;
   challenge: Challenge | null;
@@ -26,7 +28,7 @@ type PremiumState = {
   load: () => Promise<void>;
   refresh: () => Promise<void>;
   apply: (e: Entitlement) => Promise<void>;
-  beginChallenge: (params: { packages: string[]; baselineDaily: number; trialEndsAt?: number | null }) => Promise<Challenge>;
+  beginChallenge: (params: { packages: string[]; baselineDaily: number }) => Promise<Challenge>;
   markResultSeen: () => Promise<void>;
   adoptChallengeApps: (params: { packages: string[]; baselineDaily: number }) => Promise<void>;
 };
@@ -39,15 +41,17 @@ export const usePremium = create<PremiumState>((set, get) => ({
   loaded: false,
   entitlement: FREE_ENTITLEMENT,
   entitled: isEntitled(FREE_ENTITLEMENT),
+  hadPremium: false,
   available: billingAvailable(),
   challenge: null,
 
   async load() {
-    const [cached, challenge] = await Promise.all([
+    const [cached, challenge, hadPremium] = await Promise.all([
       getSetting<Entitlement>('entitlement', FREE_ENTITLEMENT),
       getSetting<Challenge | null>('challenge', null),
+      getSetting('hadPremium', false),
     ]);
-    set({ loaded: true, entitlement: cached, entitled: isEntitled(cached), challenge });
+    set({ loaded: true, entitlement: cached, entitled: isEntitled(cached), hadPremium: hadPremium || cached.active, challenge });
     configureBilling((e) => void get().apply(e));
     // The store's answer replaces the cache; offline, the cache stands.
     void get().refresh();
@@ -61,8 +65,9 @@ export const usePremium = create<PremiumState>((set, get) => ({
   },
 
   async apply(e) {
-    set({ entitlement: e, entitled: isEntitled(e) });
-    await setSetting('entitlement', e);
+    const hadPremium = get().hadPremium || e.active;
+    set({ entitlement: e, entitled: isEntitled(e), hadPremium });
+    await Promise.all([setSetting('entitlement', e), setSetting('hadPremium', hadPremium)]);
   },
 
   async beginChallenge(params) {

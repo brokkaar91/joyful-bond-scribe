@@ -2,28 +2,23 @@ import {
   activeDeepPauseSessions,
   deleteDeepPauseSession,
   insertDeepPauseSession,
-  listApps,
 } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { startSession, type DeepPauseSession } from '@/lib/deepPause';
-import { activeApps } from '@/lib/premium';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { pausedPackages } from '@/services/blocks';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
-import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { updateFocusWidget } from '@/widgets/focusWidgetState';
 
 /**
  * Focus, shared by Today and the home-screen widget (Geoff, 2026-12-13: W5,
  * "Focus kiezen"). A Focus closes the apps that are really paused: every
- * chosen one with Premium, three (plus AI apps) without.
+ * chosen one with Premium, one (plus AI apps) without.
  */
 export async function focusPackages(): Promise<string[]> {
-  const apps = await listApps();
-  const settings = useSettings.getState();
-  const paused = activeApps(apps, usePremium.getState().entitled, settings.baseline?.perAppDailyMinutes ?? {});
-  return apps.filter((a) => paused.has(a.package)).map((a) => a.package);
+  return [...(await pausedPackages())];
 }
 
 /** Starts a Focus now for `minutes`, and shows it on the widget. */

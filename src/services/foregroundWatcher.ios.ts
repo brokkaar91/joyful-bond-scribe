@@ -22,16 +22,14 @@ import { isLate, loopsFor } from '@/lib/doomscroll';
 import { pauseShape } from '@/lib/firmness';
 import { activeRule } from '@/lib/hardBlock';
 import { buildPlan } from '@/lib/iphonePlan';
-import { activeApps } from '@/lib/premium';
 import { shieldHistory, type ShieldLine } from '@/lib/shieldLog';
 import { activeCategories } from '@/lib/siteGuard';
 import { SITE_GUARD_ENABLED } from '@/config/features';
 import { ScreenTime, type Asked } from '@/native/ScreenTimeNative';
-import { runningBlocks, strictRules } from '@/services/blocks';
+import { pausedPackages, runningBlocks, strictRules } from '@/services/blocks';
 import { doomscrollSettings, openStretch, setOpenStretch } from '@/services/doomscroll';
 import { useAppIcons } from '@/store/icons';
 import { readPauseWindows, usePause } from '@/store/pause';
-import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { currentSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
@@ -107,8 +105,9 @@ export function syncNativeWatchLists(): Promise<void> {
 async function writePlan(): Promise<void> {
   const settings = useSettings.getState();
   await readPauseWindows();
-  const [apps, { schedules, sessions }, rules, budgetMin, strictBudgetMin, scroll, sites, guard] = await Promise.all([
+  const [apps, paused, { schedules, sessions }, rules, budgetMin, strictBudgetMin, scroll, sites, guard] = await Promise.all([
     listApps(),
+    pausedPackages(),
     runningBlocks(),
     strictRules(),
     getBudget(),
@@ -122,7 +121,7 @@ async function writePlan(): Promise<void> {
   const plan = buildPlan({
     now: new Date(),
     apps: apps.filter((a) => a.selected),
-    paused: activeApps(apps, isPremium(), settings.baseline?.perAppDailyMinutes ?? {}),
+    paused,
     on: {
       scroll: settings.isModuleOn('scroll'),
       ai: settings.isModuleOn('ai'),

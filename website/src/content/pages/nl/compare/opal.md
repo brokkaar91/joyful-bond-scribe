@@ -5,7 +5,7 @@ description: "ScreenLimit en Opal vergeleken op Android: een pauze waarin je zel
 lead: "Opal is een bekende focus-app die nu ook op Android werkt. ScreenLimit is eerst voor Android gemaakt, met meer manieren om minder te scrollen, zonder account en voor een veel lagere prijs. Zo verhouden ze zich."
 keyword: "opal alternatief android"
 kind: compare
-updated: 2026-12-19
+updated: 2026-12-23
 checked: 2026-12-18
 faq:
   - q: "Wat is het beste Opal-alternatief voor Android?"
@@ -49,9 +49,9 @@ Wil je minder scrollen op een Android-telefoon, dan geeft ScreenLimit je meer ma
 | | ScreenLimit | Opal |
 | --- | --- | --- |
 | Gemaakt voor | Eerst Android; komt in januari 2027 (nu wachtlijst) | iPhone, iPad, Mac en Android |
-| Gratis versie | [Pauze](/nl/features/pause-before-apps) voor 3 apps, App limits, 1 App block, Focus tot 30 minuten, gok- en pornosites geblokkeerd | 3 Rules (schema, tijdslimiet of limiet op openen), apps blokkeren, eenvoudige timers |
+| Gratis versie | [Pauze](/nl/features/pause-before-apps), App limit, Scroll limit, App blocks en Focus voor 1 app, zonder maximum; gok- en pornosites geblokkeerd | 3 Rules (schema, tijdslimiet of limiet op openen), apps blokkeren, eenvoudige timers |
 | Per maand | € 6,99 | $19,99 (3 dagen gratis) |
-| Per jaar | € 39,99 met 7 dagen gratis | $99,99 (1 week gratis) |
+| Per jaar | € 39,99 met de eerste maand gratis | $99,99 (1 week gratis) |
 | Studenten | € 19,99 per jaar | 40% korting, in de VS |
 | Eenmalig | € 59,99 lifetime als aanbod bij de lancering (normaal € 119,99) | $399,99 lifetime |
 | Apps blokkeren | Ja: op schema (App block), nu meteen (Focus) en met [Strict mode](/nl/features/strict-mode) | Ja: Focus Sessions, terugkerende schema's, na een daglimiet |

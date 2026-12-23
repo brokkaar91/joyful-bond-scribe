@@ -12,7 +12,6 @@ import {
   type Challenge,
   type ChallengeUnlock,
 } from '@/lib/challenge';
-import { FREE_LIMITS } from '@/lib/premium';
 import { space, useTheme } from '@/theme';
 import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
@@ -60,9 +59,9 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   apps: {
     icon: 'shield',
     title: () => tr('Every app'),
-    short: () => tr('No limit of 3'),
+    short: () => tr('As many as you want'),
     steps: () => [
-      tr('Free pauses 3 apps. Now add every app you want.'),
+      tr('Free pauses one app. Now add every app you want.'),
       tr('Each app gets its own limit.'),
       tr('Together they add up to your time back each week.'),
     ],
@@ -81,10 +80,10 @@ export const UNLOCKS: Record<ChallengeUnlock, Info> = {
   },
   focus: {
     icon: 'wave',
-    title: () => tr('Longer focus'),
+    title: () => tr('Focus'),
     short: () => tr('Up to 4 hours'),
     steps: () => [
-      tr('Slide past {n} minutes, up to 4 hours.', { n: FREE_LIMITS.focusMinutes }),
+      tr('Slide how long you want, up to 4 hours.'),
       tr('Your chosen apps stay closed while you focus.'),
       tr('Done sooner? You can always end it early.'),
     ],

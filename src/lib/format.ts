@@ -1,6 +1,11 @@
-import { decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
+import { dateLocale, decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
 
 /** Human-readable durations, matching the copy in the designs. */
+
+/** A date without the year: "January 21", "21 januari". */
+export function formatDay(ms: number): string {
+  return new Date(ms).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
+}
 
 /** 1.5 → "1.5", or "1,5" in Dutch, German and French. */
 export function formatDecimal(value: number, digits = 1): string {
@@ -36,6 +41,15 @@ export function formatDuration(min: number): string {
  */
 export function numberSize(text: string, base: number, fits = 7): number {
   return Math.round(base * Math.max(0.6, Math.min(1, fits / Math.max(1, text.length))));
+}
+
+/**
+ * The font size at which a number stays on one line in `room` pixels, for the
+ * narrow tiles: a small phone, or Android's "large display", has little of it.
+ * In our heading font a character is a bit over half as wide as it is tall.
+ */
+export function sizeToFit(text: string, base: number, room: number): number {
+  return Math.max(11, Math.min(base, Math.floor(room / (Math.max(1, text.length) * 0.56))));
 }
 
 /** Budget labels on the O4 chips: 30 → "30 min", 60 → "1 hour", 120 → "2 hours". */

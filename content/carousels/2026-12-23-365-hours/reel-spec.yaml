@@ -1,0 +1,44 @@
+# Reel copy of spec.yaml without the Couch to 5K slide (keeps the Reel near 25 s)
+title: 365 hours back reel
+hook_type: hook-howto
+reel_hook_type: hook-number
+reel_hook: One hour a day = *52 books* a year.
+reel_hook_sub: Or a 5K. Or just sleep.
+slides:
+- type: hook
+  title: How to get *365 hours* back in 2027.
+  sub: Start with one hour a day.
+  phone: One hour less?
+- type: stat
+  eyebrow: The math
+  number: '365'
+  unit: hours a year
+  body: Scroll one hour less a day, and 2027 gives you 365 hours back. That's more than 9 work weeks of 40 hours.
+  source: 1 h × 365 = 365 h · 365 ÷ 40 = 9.1 work weeks
+- type: stat
+  eyebrow: Spend it on books
+  number: '52'
+  unit: books
+  body: 'Adults read about 238 words a minute. In 365 hours that''s 5.2 million words: about 52 books of 100,000 words.'
+  source: 'Source: Journal of Memory and Language, 2019 · review of 190 studies, 18,573 people'
+- type: stat
+  eyebrow: What 3 weeks did
+  number: −2.5
+  unit: hours a day
+  body: 111 students in Austria. Half were asked to stay under 2 hours a day for 3 weeks. Their screen time fell from about 4 h 45 min to 2 h 10 min a day. Well-being scores rose 14%.
+  source: 'Source: BMC Medicine, 2025 · Strong · randomized trial, 111 students'
+- type: list
+  title: Set up your hour in 2 minutes
+  items:
+  - 'Settings › Digital Wellbeing: find the app with the most time.'
+  - Tap the hourglass next to it and set a limit below your usual.
+  - Move that app off your home screen.
+  - Charge your phone outside the bedroom.
+- type: statement
+  title: What will you do with *your 365 hours?*
+  body: Books, a 5K, sleep, friends? Drop one word in the comments. Save this for January 1, and send it to your resolution buddy.
+- type: cta
+  title: '*ScreenLimit:* Screen Time Guard'
+  sub: Block apps, Scroll limit & Focus
+  slogan: Take back your life.
+  button: 'Join the waitlist: link in bio'

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
+import { AppIcon, Chip, GlassButton, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -16,14 +16,17 @@ import {
 } from '@/lib/deepPause';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { groupFor } from '@/lib/appGroups';
+import { appName } from '@/lib/appName';
+import { activeApps } from '@/lib/premium';
 import { useAppIcons, usePhoneApps } from '@/store/icons';
 import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
-import { requirePremium } from '@/store/premium';
+import { requirePremium, usePremium } from '@/store/premium';
+import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
-import { tr } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 import { formatMinutes, weekdayLetter, weekdayName } from '@/lib/format';
 
 /** Monday first, as people in NL and Flanders read a week; values are Date#getDay(). */
@@ -32,7 +35,8 @@ const DAYS = [1, 2, 3, 4, 5, 6, 0];
 /**
  * Create or edit a block (v2): when it runs, on which days, and which apps it
  * covers. Stored as a Deep Pause schedule, which the pause decision already
- * reads. Loosening rules for strict blocks still lives in Hard block.
+ * reads. Loosening rules for strict blocks still lives in Hard block. Free, it
+ * closes the one free app; other apps in it wait for Premium.
  */
 export default function BlockEditor() {
   const { c, t } = useTheme();
@@ -41,6 +45,11 @@ export default function BlockEditor() {
   // Any app on the phone can go in a block, not only the chosen ones.
   const phoneApps = usePhoneApps(usage.apps);
   const chosen = usage.apps.filter((a) => a.selected);
+  const entitled = usePremium((s) => s.entitled);
+  const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
+  const freePick = useSettings((s) => s.freeApp);
+  const paused = activeApps(usage.apps, entitled, before ?? {}, freePick);
+  const freeApp = entitled ? undefined : usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
 
   const template =
     params.template && params.template in SCHEDULE_TEMPLATES
@@ -81,22 +90,25 @@ export default function BlockEditor() {
   }, [chosenKey, existing]);
 
   // A template blocks whole groups (social media, video, games…) on top of
-  // the chosen apps, once the phone's app list has loaded.
+  // the chosen apps, once the phone's app list has loaded. Not on the free
+  // version: apps nobody saw or picked would start closing with Premium.
   const categories = useAppIcons((st) => st.categories);
   const groupsApplied = useRef(false);
   useEffect(() => {
-    if (!template || existing || groupsApplied.current || phoneApps.length === 0) return;
+    if (!template || existing || !entitled || groupsApplied.current || phoneApps.length === 0) return;
     groupsApplied.current = true;
     const inGroups = phoneApps
       .filter((app) => (template.groups as string[]).includes(groupFor(app.packageName, categories[app.packageName])))
       .map((app) => app.packageName);
     setDraft((d) => ({ ...d, packages: [...new Set([...d.packages, ...inGroups])] }));
-  }, [template, existing, phoneApps, categories]);
+  }, [template, existing, entitled, phoneApps, categories]);
 
   // The apps by relevance, as in setup (Geoff, 2026-10-13).
   const ranked = useRankedApps(phoneApps);
 
-  const problem = scheduleProblem(draft);
+  // Free, the block closes the free app, whatever else is in it.
+  const packages = entitled ? draft.packages : freeApp ? [...new Set([...draft.packages, freeApp.package])] : [];
+  const problem = scheduleProblem({ ...draft, packages });
   const [touched, setTouched] = useState(false);
   const set = (patch: Partial<DeepPauseSchedule>) => {
     setTouched(true);
@@ -107,7 +119,7 @@ export default function BlockEditor() {
     if (problem) return;
     // A running strict block keeps its stored shape until it ends.
     if (saved && refuseLockedSchedule(saved)) return;
-    await saveDeepPauseSchedule({ ...draft, label: draft.label.trim() });
+    await saveDeepPauseSchedule({ ...draft, packages, label: draft.label.trim() });
     await syncNativeWatchLists();
     router.back();
   }
@@ -137,7 +149,11 @@ export default function BlockEditor() {
     <SettingsScreen help="blockEditor"
       backLabel={tr('Blocks')}
       title={existing ? tr('Edit block') : tr('New block')}
-      subtitle={tr('Your chosen apps are blocked during this window. Calls and messages keep working.')}
+      subtitle={
+        freeApp
+          ? tr('{app} is closed during this window. Calls and messages keep working.', { app: appName(freeApp.package, freeApp.label) })
+          : tr('Your chosen apps are blocked during this window. Calls and messages keep working.')
+      }
       saveLabel={problem ?? tr('Save block')}
       onSave={() => void save()}
       // A new block that is still complete nonsense (no name yet) is just left.
@@ -198,7 +214,23 @@ export default function BlockEditor() {
       </GlassCard>
 
       <Text style={[t.label, { color: c.textSecondary }]}>{tr('Apps')}</Text>
-      {phoneApps.length === 0 ? (
+      {freeApp ? (
+        <GlassCard style={styles.card}>
+          <View style={styles.row}>
+            <AppIcon packageName={freeApp.package} label={appName(freeApp.package, freeApp.label)} size={44} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{appName(freeApp.package, freeApp.label)}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>
+                {packages.length > 1
+                  ? trCount(packages.length - 1, 'Your free app. {n} other app in this block waits for Premium.', 'Your free app. {n} other apps in this block wait for Premium.')
+                  : tr('Your free app. With Premium a block closes every app you want.')}
+              </Text>
+            </View>
+          </View>
+          <GlassButton label={tr('Close more apps')} onPress={() => requirePremium('apps')} />
+          <TextButton label={tr('Choose another app')} onPress={() => router.push('/settings/apps')} />
+        </GlassCard>
+      ) : phoneApps.length === 0 || !entitled ? (
         <TextButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
       ) : (
         <RankedAppList
@@ -214,7 +246,10 @@ export default function BlockEditor() {
 
       <GlassCard style={[styles.card, styles.row]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
+          <View style={[styles.row, { gap: space.sm }]}>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Strict')}</Text>
+            {!entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
+          </View>
           <Text style={[t.caption, { color: c.textSecondary }]}>
             {tr('A firm block instead of a choice. Opening early stays possible, after a {minutes}-minute wait.', { minutes: COOLDOWN_STEPS_MIN[0] })}
           </Text>

@@ -4,7 +4,6 @@ import { activeDeepPauseSessions, listDeepPauseSchedules, listHardBlockRules } f
 import { isScheduleLocked, isSessionActive, nextWindow, type DeepPauseSchedule } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
 import { ruleInForce } from '@/lib/hardBlock';
-import { activeSchedules, activeSessions } from '@/lib/premium';
 import { isPremium } from '@/store/premium';
 import { tr } from '@/i18n';
 
@@ -33,11 +32,9 @@ export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date
  */
 export async function refuseStrictModuleOff(key: string, now = new Date()): Promise<boolean> {
   if (key === 'deep') {
-    const premium = isPremium();
-    const [allSessions, allSchedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
-    // Only what the watcher enforces counts: without Premium strict blocks end.
-    const sessions = activeSessions(allSessions, premium);
-    const schedules = activeSchedules(allSchedules, premium);
+    // Without Premium strict blocks end (src/lib/premium.ts), so none can be cut short.
+    if (!isPremium()) return false;
+    const [sessions, schedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
     const running =
       sessions.some((s) => s.unbreakable && isSessionActive(s, now)) ||
       schedules.some((s) => isScheduleLocked(s, now));

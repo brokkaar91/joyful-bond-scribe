@@ -13,7 +13,7 @@ import {
 } from '@/components';
 import { PLAN_AMOUNTS, PREMIUM_PREVIEW, euro } from '@/config/billing';
 import { getSetting, setSetting } from '@/db/repositories';
-import { tr, trCount } from '@/i18n';
+import { language, tr, trCount } from '@/i18n';
 import { phoneRegion } from '@/i18n/detect';
 import { formatDecimal, formatDuration } from '@/lib/format';
 import { sumPackages } from '@/lib/usage';
@@ -41,16 +41,22 @@ function currency(): '$' | '€' {
   return phoneRegion() === 'US' ? '$' : '€';
 }
 
+/** A whole amount: "€468", "$468", and "468 €" in German and French, like the prices from Google. */
+function whole(n: number): string {
+  if (currency() === '$') return `$${n}`;
+  return language() === 'de' || language() === 'fr' ? `${n}\u00a0€` : `€${n}`;
+}
+
 /** "€0.11", "€3.33", and whole amounts from 100 ("€468"), the way people say them. */
 function money(n: number): string {
-  if (n === 0) return `${currency()}0`;
-  if (n >= 100) return `${currency()}${Math.round(n)}`;
+  if (n === 0) return whole(0);
+  if (n >= 100) return whole(Math.round(n));
   return currency() === '$' ? `$${n.toFixed(2)}` : euro(n);
 }
 
 /** "15", "17.5" → "€15", "€17,50". */
 function hourValueLabel(v: number): string {
-  return Number.isInteger(v) ? `${currency()}${v}` : money(v);
+  return Number.isInteger(v) ? whole(v) : money(v);
 }
 
 function planName(cost: Cost): string {

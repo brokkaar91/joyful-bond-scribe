@@ -140,7 +140,7 @@ describe('nextWindow and describeWindow', () => {
 
   it('counts down to a window starting within three hours', () => {
     const now = new Date(2026, 8, 23, 20, 50);
-    expect(describeWindow(nextWindow(bedtime, now), now)).toBe('Starts in 1 h 10 min · 22:00');
+    expect(describeWindow(nextWindow(bedtime, now), now)).toBe('Starts in 1\u00a0h 10\u00a0min · 22:00');
   });
 
   it('names tomorrow and later weekdays', () => {

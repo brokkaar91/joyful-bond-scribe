@@ -1,4 +1,3 @@
-import { FALLBACK_PRICES } from '@/config/billing';
 import type { Challenge } from '@/lib/challenge';
 import { activeApps } from '@/lib/premium';
 import { scheduleChallenge } from '@/services/notifications';
@@ -12,21 +11,13 @@ import { useUsage } from '@/store/usage';
  */
 function currentApps(): { packages: string[]; baselineDaily: number } {
   const before = useSettings.getState().baseline?.perAppDailyMinutes ?? {};
-  const packages = [...activeApps(useUsage.getState().apps, isPremium(), before)];
+  const packages = [...activeApps(useUsage.getState().apps, isPremium(), before, useSettings.getState().freeApp)];
   return { packages, baselineDaily: packages.reduce((sum, p) => sum + (before[p] ?? 0), 0) };
 }
 
-export async function startMyChallenge(params: {
-  trialEndsAt?: number | null;
-  yearlyPrice?: string;
-}): Promise<Challenge> {
-  const { packages, baselineDaily } = currentApps();
-  const challenge = await usePremium.getState().beginChallenge({
-    packages,
-    baselineDaily,
-    trialEndsAt: params.trialEndsAt ?? null,
-  });
-  await scheduleChallenge(challenge, params.yearlyPrice ?? FALLBACK_PRICES.yearly.price).catch(() => {
+export async function startMyChallenge(): Promise<Challenge> {
+  const challenge = await usePremium.getState().beginChallenge(currentApps());
+  await scheduleChallenge(challenge).catch(() => {
     // Notifications may be off; the challenge still runs and shows in the app.
   });
   return challenge;

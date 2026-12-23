@@ -28,9 +28,9 @@ import {
 import { formatDuration } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useUsage } from '@/store/usage';
-import { FREE_LIMITS, activeApps } from '@/lib/premium';
+import { activeApps } from '@/lib/premium';
 import { FOCUS_STOPS } from '@/lib/slider';
-import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { requirePremium, usePremium } from '@/store/premium';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -43,7 +43,7 @@ export default function DeepPauseSettings() {
   const usage = useUsage();
   const baseline = useSettings((s) => s.baseline);
   const entitled = usePremium((s) => s.entitled);
-  const [minutes, setMinutes] = useState(() => (isPremium() ? 50 : FREE_LIMITS.focusMinutes));
+  const [minutes, setMinutes] = useState(50);
   const [unbreakable, setUnbreakable] = useState(false);
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
@@ -65,7 +65,7 @@ export default function DeepPauseSettings() {
   }
 
   async function start() {
-    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {})];
+    const packages = [...activeApps(usage.apps, entitled, baseline?.perAppDailyMinutes ?? {}, useSettings.getState().freeApp)];
     const next = startSession({
       label: tr('{minutes}-minute session', { minutes }),
       minutes,
@@ -136,7 +136,6 @@ export default function DeepPauseSettings() {
             stops={FOCUS_STOPS}
             ticks={[30, 60, 120, 240]}
             size={36}
-            {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
             onChange={setMinutes}
           />
           <View style={styles.row}>

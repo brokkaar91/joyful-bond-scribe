@@ -5,14 +5,14 @@ description: "ScreenLimit laat een korte ademhalingspauze zien vóór Instagram,
 lead: "Open je een app die je hebt gekozen, dan laat ScreenLimit eerst een korte pauze zien. Je ademt mee terwijl een schild zich vult, leest één feit met bron, en daarna kies jij. Hij zegt nooit nee."
 keyword: "pauze voor apps"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-22
 faq:
   - q: "Hoe lang duurt de pauze?"
     a: "De eerste pauze van de dag duurt 8 seconden. Open je dezelfde app die dag opnieuw, dan vult het schild zich twee keer (16 seconden), daarna drie keer (24 seconden). Morgen begint hij weer kort."
   - q: "Kan ik de pauze overslaan?"
     a: "Je kiest zelf hoe streng hij is. Op Zacht is hij kort en makkelijk over te slaan. Je eindigt altijd met een keuze: Iets anders doen, of Toch openen."
   - q: "Welke apps kan ik pauzeren?"
-    a: "Elke app op je telefoon. De gratis versie pauzeert 3 apps; Premium pauzeert alle apps die je kiest."
+    a: "Elke app op je telefoon. De gratis versie pauzeert één app, en jij kiest welke; Premium pauzeert alle apps die je kiest."
 related:
   - /features/app-timers
   - /features/doomscroll-limit
@@ -37,14 +37,14 @@ Meestal besluit je niet om Instagram te openen. Je duim doet het. Een pauze van 
 
 ## De pauze wordt langer als je steeds teruggaat
 
-Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze: één ronde, dan twee, dan drie. Hoe ver hij groeit hangt af van hoe streng je hem instelt, onder Instellingen → Je pauze:
+Hoe vaker je dezelfde app op één dag opent, hoe langer de pauze: één ronde, dan twee, dan drie. Hoe ver hij groeit hangt af van hoe stevig je hem instelt, onder Instellingen → Je pauze:
 
 - **Zacht:** een korte pauze, makkelijk over te slaan.
 - **Midden:** een pauze, plus een langere zodra je [App limit](/nl/features/app-timers) op is.
-- **Strikt:** een langere pauze, en je houdt de knop ingedrukt om te openen.
+- **Stevig:** een langere pauze, en je houdt de knop ingedrukt om te openen.
 
 Het pauzescherm zegt altijd waarom hij langer is, bijvoorbeeld "3e keer vandaag".
 
 ## Gratis of Premium
 
-Pauzes vóór 3 apps zijn gratis, voor altijd. Premium pauzeert alle apps die je kiest. Wil je ook een pauze midden in een lange scroll? Dat is de [Scroll limit](/nl/features/doomscroll-limit). Wil je apps op bepaalde uren helemaal dicht? Zie [Focus en blokken](/nl/features/focus-mode).
+Een pauze vóór één app is gratis, voor altijd. Premium pauzeert alle apps die je kiest. Wil je ook een pauze midden in een lange scroll? Dat is de [Scroll limit](/nl/features/doomscroll-limit). Wil je apps op bepaalde uren helemaal dicht? Zie [Focus en blokken](/nl/features/focus-mode).

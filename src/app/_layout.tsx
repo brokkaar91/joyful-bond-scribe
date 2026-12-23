@@ -18,7 +18,7 @@ import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNative
 import { ensureBaseline } from '@/services/baseline';
 import { fillEmptyChallenge } from '@/services/challenge';
 import { trackInvite } from '@/services/invites';
-import { openNotificationTargets, registerNudgeActions, trialRenewalChanged } from '@/services/notifications';
+import { openNotificationTargets, registerNudgeActions, syncTrialReminder } from '@/services/notifications';
 import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -113,8 +113,10 @@ export default function RootLayout() {
     // When Premium starts or ends, what is paused changes with it: refresh the
     // screens that read modules, and tell the native side.
     const stopPremium = usePremium.subscribe((next, prev) => {
-      if (next.entitlement.kind === 'trial' && prev.entitlement.kind === 'trial' && next.entitlement.willRenew !== prev.entitlement.willRenew) {
-        void trialRenewalChanged(next.entitlement.willRenew).catch(() => undefined);
+      // A free trial began, was canceled, or became a paid year: its reminder follows.
+      const [a, b] = [next.entitlement, prev.entitlement];
+      if (a.kind !== b.kind || a.willRenew !== b.willRenew || a.expiresAt !== b.expiresAt) {
+        void syncTrialReminder(a).catch(() => undefined);
       }
       if (next.entitled === prev.entitled) return;
       useSettings.setState({ modules: { ...useSettings.getState().modules } });

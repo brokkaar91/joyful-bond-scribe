@@ -15,14 +15,34 @@ Ga naar je app → **Monetize → Products**.
 
 | Basisplan (ID) | Prijs NL/BE | Verlengt | Aanbieding |
 |---|---|---|---|
-| `yearly` | €39,99 per jaar | automatisch | Gratis proefperiode **7 dagen**, alleen voor nieuwe klanten |
+| `yearly` | €39,99 per jaar | automatisch | Gratis proefperiode **30 dagen** (`trial-30d`), alleen voor nieuwe klanten |
 | `monthly` | €6,99 per maand | automatisch | geen |
 
 **Abonnement 2: `screenlimit_student`**
 
 | Basisplan (ID) | Prijs | Verlengt | Aanbieding |
 |---|---|---|---|
-| `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 7 dagen, nieuwe klanten |
+| `yearly` | €19,99 per jaar | automatisch | Gratis proefperiode 30 dagen (`trial-30d`), nieuwe klanten |
+
+**Proefperiode van 7 naar 30 dagen zetten** (sinds 22 december 2026; één keer, ongeveer 5 minuten)
+
+De lengte van een lopende aanbieding kun je niet veranderen. Je maakt dus een nieuwe en zet de oude uit.
+Zo doe je het:
+
+1. Play Console → jouw app → **Inkomsten genereren met Play** → **Producten** → **Abonnementen**
+   (Engels: Monetize with Play → Products → Subscriptions).
+2. Klik op de pijl achter `screenlimit_premium`. Klik bij **Basisabonnementen en aanbiedingen** op
+   **Aanbieding toevoegen**, kies het basisabonnement `yearly` en klik weer op **Aanbieding toevoegen**.
+3. Aanbiedings-ID: `trial-30d`. Deelnamecriteria: **Acquisitie van nieuwe klanten** →
+   **Hebben nog nooit dit abonnement gehad**.
+4. Bij **Fasen**: **Fase toevoegen** → **Kosteloze proefperiode** → **30 dagen**. Klik op **Opslaan** en
+   daarna op **Activeren**.
+5. Ga terug, klik op de pijl achter de oude aanbieding `trial-7d` en klik rechtsboven op **Deactiveren**.
+   Wie al in een proefweek zit, houdt die.
+6. Doe hetzelfde bij `screenlimit_student`.
+
+In RevenueCat hoef je niets te doen: de app pakt vanzelf de langste gratis proef. De app laat altijd zien wat
+Google Play echt aanbiedt. Zie je op het betaalscherm nog "7 dagen gratis", dan staat de nieuwe nog niet aan.
 
 **Eenmalig product (in-app product): `screenlimit_lifetime`** — €59,99 (tijdelijk lanceringsaanbod; de gewone prijs is €119,99).
 Lifetime blijft altijd te koop. Stopt het aanbod? Zet dan in Play Console de prijs van

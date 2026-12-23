@@ -4,7 +4,6 @@ import { router, useFocusEffect } from 'expo-router';
 
 import {
   AccessibilityNotice,
-  Chip,
   GlassCard,
   Icon,
   SelectPill,
@@ -26,7 +25,6 @@ import {
 } from '@/lib/doomscroll';
 import { formatDecimal, formatHour } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -39,7 +37,6 @@ import { tr } from '@/i18n';
 export default function DoomscrollSettingsScreen() {
   const { c, t } = useTheme();
   const settings = useSettings();
-  const entitled = usePremium((s) => s.entitled);
   const needsAccessibility = useNeedsAccessibility();
   const on = settings.isModuleOn('doomscroll');
 
@@ -55,10 +52,9 @@ export default function DoomscrollSettingsScreen() {
     }, []),
   );
 
-  const current = effectiveSettings(saved, entitled);
+  const current = effectiveSettings(saved);
 
   async function change(patch: Partial<DoomscrollSettings>) {
-    if (!requirePremium('doomscroll')) return;
     const next = { ...DEFAULT_DOOMSCROLL, ...(saved ?? {}), ...patch };
     setSaved(next);
     await setSetting('doomscroll', next);
@@ -72,7 +68,7 @@ export default function DoomscrollSettingsScreen() {
       }),
     },
     { icon: 'eye', text: tr('Watching a video or listening to a podcast does not count. Only scrolling does.') },
-    // Only when the evening limit differs (Premium); free is 15 minutes all day.
+    // Only when the evening limit differs from the one during the day.
     ...(current.nightAfterMin !== current.afterMin
       ? [{
           icon: 'moon' as IconName,
@@ -123,10 +119,7 @@ export default function DoomscrollSettingsScreen() {
       {on && needsAccessibility ? <AccessibilityNotice feature={tr('The scroll meter and dimming')} /> : null}
 
       <GlassCard style={styles.card}>
-        <View style={styles.head}>
-          <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Your own limit')}</Text>
-          {!entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
-        </View>
+        <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your own limit')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>{tr('During the day')}</Text>
         <View style={styles.pills}>
           {AFTER_CHOICES.map((m) => (
@@ -153,10 +146,7 @@ export default function DoomscrollSettingsScreen() {
 
       <GlassCard style={[styles.card, styles.between]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <View style={styles.head}>
-            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Dim the screen')}</Text>
-            {!entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
-          </View>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Dim the screen')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
             {tr('After “5 more minutes” the screen slowly gets darker and warmer. It lifts the moment you leave the app.')}
           </Text>
@@ -172,7 +162,6 @@ export default function DoomscrollSettingsScreen() {
 const styles = StyleSheet.create({
   card: { gap: space.sm, borderRadius: 22 },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   between: { flexDirection: 'row', alignItems: 'center', gap: space.md },
 });

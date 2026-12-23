@@ -22,8 +22,12 @@ never together (not in the same line, heading, slide, caption block or video end
 word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
-(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Do something else" or "Open anyway". One pause per opening; staying in the app hands over to the Scroll limit (free at 15 min).
+(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Do something else" or "Open anyway". One pause per opening; staying in the app hands over to the Scroll limit (starts at 15 min).
 Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
+**Free and Premium (Geoff, 2026-12-23):** free is one app of the user's choice, for good, with nothing cut short: pause,
+App limit, Scroll limit at your own time, unlimited App blocks and Focus. Premium is every app, plus Strict mode, Site block
+and the full week (its analysis and the report). A function is whole in free or whole in Premium, never half. The first month of the yearly plan is
+free (€39.99 a year). The full wording and what never to say: `docs/brand/BRAND.md`, "Free and Premium".
 
 The app UI language is English. The owner (Geoff) communicates in Dutch — explain decisions to him in Dutch, in plain language.
 
@@ -106,7 +110,8 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
   the app (`src/i18n` English, `nl.json`, `de.json`, `fr.json`, and facts in `src/data/facts.json`), the website (`website/src/i18n`: English, Dutch,
   and German/French in `site-de.ts`/`site-fr.ts` for the pages they have; and the
   manual via `src/data/manual.json` + `cd website && node scripts/sync-data.mjs`), the store listing and its screenshots
-  (`docs/store/LISTING.md`, `docs/store/source`, re-export the images), `docs/PLAY-RELEASE.md`,
+  (`docs/store/LISTING.md`, `docs/store/source`), the phone pictures on the website and in the store (both made from the
+  app itself with `tools/preview/site-shots.js`, in four languages; look at every one), `docs/PLAY-RELEASE.md`,
   `docs/TODO.md` and `docs/DECISIONS.md`. Before finishing, grep the whole repo for the old wording.
 - **German and French (Geoff, 2026-12-13) are written, not translated, too:** German with *du*, French with *tu*.
   German slogan "Weniger Bildschirm. Mehr Leben.", French "Moins d’écran. Plus de vie."

@@ -13,7 +13,7 @@ import {
   type HelpSpot,
 } from '../../data/manual';
 import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, EMERGENCY_OPEN_MIN, EMERGENCY_PER_WEEK } from '../hardBlock';
-import { FREE_LIMITS } from '../premium';
+import { FREE_APPS } from '../premium';
 import { INVITE_ACTIVE_DAYS } from '../invites';
 import { AFTER_CHOICES, DEFAULT_DOOMSCROLL, NIGHT_AFTER_CHOICES } from '../doomscroll';
 import { FEATURES, SITE_GUARD_ENABLED } from '../../config/features';
@@ -194,10 +194,10 @@ describe('searching the manual', () => {
 
 describe('the manual matches the app', () => {
   const en = JSON.stringify(raw);
-  it('states the free limits the app enforces', () => {
-    expect(en).toContain(`Free: ${FREE_LIMITS.scrollApps} apps`);
-    expect(en).toContain(`Free: ${FREE_LIMITS.schedules} block.`);
-    expect(en).toContain(`Free up to ${FREE_LIMITS.focusMinutes} minutes`);
+  it('says what is free: one app, with nothing cut short', () => {
+    expect(en).toContain(`Free: ${FREE_APPS} app of your choice, with its pause, App limit, Scroll limit, blocks and Focus.`);
+    // Halves that existed before 2026-12-23.
+    expect(en).not.toMatch(/Free: 1 block|Free up to \d+ minutes|Premium: (your own|choose your)/);
   });
 
   it('states the strict-mode waits and emergency opens', () => {

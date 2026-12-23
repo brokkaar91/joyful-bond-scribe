@@ -5,6 +5,65 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-23 — One app free with nothing cut short; four things are Premium
+
+Geoff: "Moeten mensen niet zelf kunnen bepalen wanneer Scroll limit ingrijpt?", then "Wat vind je van het idee dat de
+hele app gratis zou zijn voor 1 app? En premium gewoon voor meerdere apps?" and "Weekanalyse is premium". There were
+eight locks in the app, most of them halves (30 minutes of Focus, one block, a fixed 15 minutes). Now:
+
+- **Free: one app of your choice, whole.** Its pause, App limit, Scroll limit with your own times and dimming, as many
+  App blocks as you like and Focus up to 4 hours. Gambling and adult sites stay free for everyone.
+- **Premium: every app, Strict mode, Site block for your own sites, and the full weekly report** with sharing and all time
+  back. Strict mode stays Premium because whoever really wants to stop themselves pays for it soonest (one sec and AppBlock
+  charge for it too).
+- **The week's analysis is Premium, its result is free** (Geoff: "Weekanalyse is premium"). Insights showed free and
+  Premium the same screen. Now free sees the time back and each day next to "before"; when the pull is strongest, urges
+  resisted, long scrolls, the tip and the report sit behind one card (`MoreInYourWeek`, also under the weekly report).
+  Free shares nothing.
+- **A function is whole in free or whole in Premium, never half.** Test every new lock against this.
+- **A block or a Focus closes the free app only** (`activeSchedules`). Before this, one free block could close every app on
+  the phone, which made "one app" untrue. Other apps in a block stay in it and wait for Premium; a block without the free
+  app rests. Choosing another free app takes the blocks along (`followFreeApp`).
+- A template adds its groups of apps only with Premium: on the free version nobody would see them, and they would start
+  closing by surprise once Premium begins.
+- The paywall and the diamond show the same four lines (`src/components/premiumPoints.ts`), with the timeline of the free
+  month under them. The "something new every day" grid left the paywall: half of it is free now.
+- Dimming after "5 more minutes" is free now too, and on by default as it was for Premium. The first Scroll limit pause
+  says so under that button (`willDim`), only when the screen really will dim: nobody should think their phone is broken.
+  From the second pause on, the line about longer pauses takes its place. One explanation at a time.
+- A number and its unit stay on one line in every language (`keepUnits` in `src/i18n`), and numbers in narrow tiles are sized
+  to the room there is (`sizeToFit`). German and French write "1 h 12 min", which broke the pause and cut the picture
+  people share.
+- The phone pictures on the website and in the Play Store are made from the app itself, in four languages, with
+  `tools/preview/site-shots.js`. The site still showed Feed filter, the old slogan and "No limit of 3"; the store showed
+  drawings of an older Today and Week, with "Let go". The store composition and headlines (Geoff's choice, "Drieluik 5")
+  are unchanged, and it shows first letters instead of other companies' logos.
+- What is free is written down once, in `docs/brand/BRAND.md` ("Free and Premium"); the scheduled tasks read it there.
+
+Replaces the free limits of 2026-12-22 (below) and the fixed 15 minutes of 2026-12-19.
+
+## 2026-12-22 — Free is one app, and the first month of the yearly plan is free
+
+Geoff asked whether to drop the free version and give the first month free with a subscription. Numbers from
+RevenueCat's 2026 report: 10.7% of downloads buy in apps without a free version against 2.1% with one; trials of
+17 to 32 days turn into a payment for 42.5%, 5 to 9 days for 37.4%. That report only holds apps that already earn.
+For a new app without reviews he chose the middle way ("Ja bouw de middenweg"):
+
+- **Free is one app instead of three** (`FREE_LIMITS.scrollApps`): its pause, App limit and the Scroll limit at 15
+  minutes, plus one scheduled block (any apps) and Focus up to 30 minutes. People pick the app themselves
+  (Settings → Your apps, `freeApp`); until then it is the one they used most. The other chosen apps rest and come
+  back by themselves with Premium. Today says once which app is free, because silence would look like a broken app.
+- **The free trial is the first month of the yearly plan** (yearly and student), 30 days in Play Console
+  (`docs/PREMIUM-SETUP.md`). The app shows whatever length Google Play really offers.
+- **The 7-day challenge is only the first week now**, apart from the trial. The reminder two days before the first
+  payment follows the store and not the challenge (`src/lib/trial.ts`), so starting a new challenge can never lose
+  it. It never comes at night, and it names the price that was really bought (students saw the full price).
+- Whoever had Premium before is not promised a free month again on Today.
+- In German and French a resting app was called "paused", the opposite of what it is: now "Ruht" and "Au repos".
+
+Later, at about 1,000 downloads and a 4.5 score, new customers can get the version without a free tier as a test;
+whoever has the free version keeps it.
+
 ## 2026-12-22 — "Paused" only means the pause
 
 "Op pauze" stood for two opposite things: an app that rests, and ScreenLimit being broken. When Android has

@@ -112,7 +112,7 @@ In the original study, the researchers used five or more yes answers as the line
 
 Our suggestion for reading your answers: one or two yes answers are very common, and a better setup usually helps. Several yes answers, especially to questions 4, 5 and 8, mean it is worth making real changes now. Five or more, together with real harm to your sleep, work, school or relationships, is a good reason to talk to a professional.
 
-Which questions you said yes to also tells you where to start. Failing to cut down (4) is a setup problem. Things pushed aside (5) is a time problem. Escaping feelings (8) is a sign the phone is covering something else.
+Which questions you said yes to also tells you where to start. Failing to cut down (4) is a [setup problem](/blog/reduce-screen-time-android). Things pushed aside (5) is a time problem. Escaping feelings (8) is a sign the phone is covering something else.
 
 ## How common is problem phone use?
 

@@ -68,7 +68,7 @@ export type PlanInput = {
   now: Date;
   /** The chosen apps. */
   apps: readonly { package: string; category: string }[];
-  /** Those that are really paused: three for free, all with Premium (activeApps). */
+  /** Those that are really paused: one for free, all with Premium (activeApps). */
   paused: ReadonlySet<string>;
   on: { scroll: boolean; ai: boolean; budget: boolean; doomscroll: boolean; nudges: boolean };
   scroll: DoomscrollSettings;

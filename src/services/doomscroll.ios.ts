@@ -1,7 +1,6 @@
 import { getSetting, setSetting, updateDoomscroll } from '@/db/repositories';
 import { effectiveSettings, type DoomscrollSettings, type Mood } from '@/lib/doomscroll';
 import { ScreenTime } from '@/native/ScreenTimeNative';
-import { isPremium } from '@/store/premium';
 
 /**
  * The Scroll limit on an iPhone. iOS counts the minutes and brings the shield
@@ -10,8 +9,11 @@ import { isPremium } from '@/store/premium';
  */
 
 export async function doomscrollSettings(): Promise<DoomscrollSettings> {
-  return effectiveSettings(await getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null), isPremium());
+  return effectiveSettings(await getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null));
 }
+
+/** iOS lets no app dim the screen over another one. */
+export const willDim = async () => false;
 
 /** The stretch the last Scroll limit was about: its row in the history. */
 export type OpenStretch = { package: string; rowId: number; pauses: number; minutes: number };

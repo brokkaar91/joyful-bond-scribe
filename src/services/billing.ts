@@ -20,6 +20,7 @@ import {
   OFFERING_STUDENT,
   REVENUECAT_ANDROID_KEY,
   type PlanKind,
+  TRIAL_DAYS,
 } from '@/config/billing';
 import { tr } from '@/i18n';
 import { purchaseFailure, type PurchaseFailure, type RestoreOutcome } from '@/lib/billingErrors';
@@ -134,7 +135,7 @@ export function fallbackPlans(student: boolean): Plan[] {
     price: FALLBACK_PRICES[kind].price,
     perMonth: FALLBACK_PRICES[kind].perMonth ?? null,
     laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? euro(LIFETIME_REGULAR) : null,
-    trialDays: kind === 'yearly' || kind === 'student' ? 7 : null,
+    trialDays: kind === 'yearly' || kind === 'student' ? TRIAL_DAYS : null,
     pkg: null,
   }));
 }

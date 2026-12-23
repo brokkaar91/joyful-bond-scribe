@@ -5,19 +5,20 @@ description: "Sluit je afleidende apps nu meteen met Focus, of op vaste tijden m
 lead: "Focus sluit je gekozen apps nu meteen, zo lang als jij wilt. Blokken doen hetzelfde op vaste tijden, elke dag of op de dagen die je kiest. Bellen en berichten blijven werken."
 keyword: "focusmodus android"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: "Hoe lang kan een Focus-sessie duren?"
-    a: "Gratis tot 30 minuten, met Premium tot 4 uur."
+    a: "Tot 4 uur, en eerder stoppen kan altijd. In de gratis versie sluit hij de ene app die jij koos, met Premium al je apps."
   - q: "Kan ik Focus eerder stoppen?"
     a: "Ja, tik op 'Eerder stoppen' op het scherm Vandaag. Alleen een strikt blok gaat door tot het einde."
   - q: "Hoeveel blokken op schema kan ik maken?"
-    a: "Eén in de gratis versie, zoveel als je nodig hebt met Premium."
+    a: "Zoveel als je wilt. In de gratis versie sluiten ze je ene gratis app, met Premium elke app die je erin zet."
 related:
   - /features/strict-mode
   - /features/pause-before-apps
   - /blog/how-to-stop-doomscrolling
   - /app-blocker-android
+  - /blog/reduce-screen-time-android
 ---
 
 ## Focus: schild omhoog, nu meteen
@@ -25,7 +26,7 @@ related:
 Voor studeren, werk of gewoon een rustig uur.
 
 1. **Open Vandaag** en zoek de kaart Focus, met het schild.
-2. **Schuif hoe lang.** Gratis tot 30 minuten, met Premium tot 4 uur.
+2. **Schuif hoe lang.** Van 5 minuten tot 4 uur.
 3. **Tik op "Start Focus".** Je apps blijven dicht tot de tijd om is. Bellen en chatten blijven werken.
 
 Eerder klaar? Tik op "Eerder stoppen". Wil je zeker weten dat dat niet kan? Maak er een [strikte](/nl/features/strict-mode) sessie van.
@@ -55,4 +56,4 @@ Alleen al je telefoon binnen handbereik kan aandacht kosten: in een [studie uit 
 
 ## Gratis of Premium
 
-Focus tot 30 minuten en 1 blok op schema zijn gratis. Premium geeft Focus tot 4 uur en zoveel blokken als je nodig hebt.
+Focus en blokken op schema zijn gratis voor één app die jij kiest, zonder maximum aan tijd of aantal. Met Premium sluiten ze al je apps tegelijk, en krijg je [Strict mode](/nl/features/strict-mode) voor de uren die het nodig hebben.

@@ -4,6 +4,17 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-23 — Instagram "potential spam" on two carousels
+
+- The 19:00 carousels of 2026-12-21 ("No bottom") and 2026-12-22 ("Six minutes") failed in Buffer with
+  "Instagram flagged this post as potential spam". Both still appeared on Instagram 8–9 minutes later
+  (Buffer lists them as "via network"), with the same caption. Stories, the Reel and the 2026-12-20
+  carousel went through normally. Reach of those two carousels so far: 1 and 0.
+- Cause unknown. Watch whether it repeats; if it does three days running, test a carousel without the
+  waitlist line or with fewer slides, one change at a time.
+- Today: hook-howto carousel ("365 hours back"), Reel hook-number ("One hour a day = 52 books a year"),
+  Reel shortened to 25.5 s (last Reels: ~3 s average watch time, so shorter is worth trying).
+
 ## 2026-12-21 — weekly review (Monday): too early
 
 - Instagram, last 28 days (Buffer, refreshed 2026-12-21 04:47 UTC): 8 posts, reach 18, views 29,

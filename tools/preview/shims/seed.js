@@ -50,7 +50,7 @@ export async function seed(h) {
       await h.runAsync('INSERT INTO pauses (package, ts, day_key, arm, firmness, loops, outcome) VALUES (?, ?, ?, NULL, ?, 1, ?)', [APPS[i % cfg.apps || 0][0], d.getTime(), key(d), 'balanced', rnd(ago * 3, i) > 0.42 ? 'let-go' : 'opened']);
     }
   }
-  for (const [i, s] of [['Bedtijd', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, 0], ['Studeren', [1, 2, 3, 4, 5], 9, 12, 1]].entries()) {
+  for (const [i, s] of [[{ nl: 'Bedtijd', de: 'Schlafenszeit', fr: 'Coucher' }[cfg.lang] ?? 'Bedtime', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, 0], [{ nl: 'Studeren', de: 'Lernen', fr: 'Révisions' }[cfg.lang] ?? 'Study', [1, 2, 3, 4, 5], 9, 12, 1]].entries()) {
     await h.runAsync('INSERT INTO deep_pause_schedules (id, label, days, from_hour, to_hour, packages, unbreakable, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, 1)', ['s' + i, s[0], JSON.stringify(s[1]), s[2], s[3], JSON.stringify(chosen.map((a) => a[0])), s[4]]);
   }
   for (let ago = 5; ago >= 0; ago--) {

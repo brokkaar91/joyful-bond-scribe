@@ -237,11 +237,12 @@ export function stopForegroundWatcher(): void {
 }
 
 /**
- * The chosen apps that are really paused: all of them with Premium, three
+ * The chosen apps that are really paused: all of them with Premium, one
  * (plus every AI app) without (src/lib/premium.ts).
  */
 function pausedApps(apps: { package: string; category: string; selected: boolean }[]): Set<string> {
-  return activeApps(apps, isPremium(), useSettings.getState().baseline?.perAppDailyMinutes ?? {});
+  const { baseline, freeApp } = useSettings.getState();
+  return activeApps(apps, isPremium(), baseline?.perAppDailyMinutes ?? {}, freeApp);
 }
 
 /** The chosen apps whose kind of pause (Scroll control, Think first) is switched on. */

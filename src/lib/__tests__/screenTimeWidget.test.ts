@@ -11,8 +11,8 @@ describe('the screen-time widget', () => {
   it('shows today against the usual day', () => {
     const v = screenTimeView(WEEK, 142);
     expect(v.big).toBe('1h 48m');
-    expect(v.delta).toBe('▼ 34 min under your usual day');
-    expect(v.deltaShort).toBe('▼ 34 min');
+    expect(v.delta).toBe('▼ 34\u00a0min under your usual day');
+    expect(v.deltaShort).toBe('▼ 34\u00a0min');
     expect(v.scope).toBe('Whole phone · today');
     expect(v.under).toBe(true);
     expect(v.fill).toBeCloseTo(108 / 142);
@@ -22,8 +22,8 @@ describe('the screen-time widget', () => {
 
   it('says so when today is over the usual day, and caps the bar', () => {
     const v = screenTimeView([...WEEK.slice(0, 6), day('2026-12-13', 171)], 142);
-    expect(v.delta).toBe('▲ 29 min over your usual day');
-    expect(v.deltaShort).toBe('▲ 29 min');
+    expect(v.delta).toBe('▲ 29\u00a0min over your usual day');
+    expect(v.deltaShort).toBe('▲ 29\u00a0min');
     expect(v.under).toBe(false);
     expect(v.fill).toBe(1);
   });

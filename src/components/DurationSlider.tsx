@@ -5,7 +5,6 @@ import * as Haptics from 'expo-haptics';
 import {
   durationLabel,
   indexAt,
-  lastAllowed,
   nearestIndex,
   positionOf,
 } from '@/lib/slider';
@@ -51,16 +50,12 @@ function useTrack() {
 /**
  * U2 (Geoff, 2026-10-03): the chosen length big, a slim track to slide over,
  * and − and + for one step at a time. Replaces the 1 h / 2 h / 4 h buttons.
- * Stops above `maxAllowed` are drawn striped and can't be chosen; trying
- * calls `onLocked` once, when the finger lets go.
  */
 export function DurationSlider({
   value,
   stops,
   onChange,
   label,
-  maxAllowed,
-  onLocked,
   ticks,
   valueLabel,
   size = 44,
@@ -73,8 +68,6 @@ export function DurationSlider({
   stops: readonly number[];
   onChange: (minutes: number) => void;
   label: string;
-  maxAllowed?: number;
-  onLocked?: () => void;
   /** Stop values labeled under the track. */
   ticks?: readonly number[];
   size?: number;
@@ -86,19 +79,14 @@ export function DurationSlider({
   const { c, t } = useTheme();
   const track = useTrack();
   const index = nearestIndex(stops, value);
-  const last = lastAllowed(stops, maxAllowed);
   const count = stops.length;
-  const lockAt = last < count - 1 ? positionOf(last, count) : null;
 
   // The gesture handlers are made once; they read the latest props from here.
-  const latest = useRef({ index, last, stops, onChange, onLocked });
-  latest.current = { index, last, stops, onChange, onLocked };
-  const triedLocked = useRef(false);
+  const latest = useRef({ index, stops, onChange });
+  latest.current = { index, stops, onChange };
 
-  function select(i: number) {
-    const { last: max, stops: s, index: now, onChange: change } = latest.current;
-    if (i > max) triedLocked.current = true;
-    const next = Math.min(i, max);
+  function select(next: number) {
+    const { stops: s, index: now, onChange: change } = latest.current;
     if (next === now) return;
     tick();
     latest.current.index = next;
@@ -110,24 +98,14 @@ export function DurationSlider({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (e) => {
-        triedLocked.current = false;
-        select(indexAt(track.start(e), latest.current.stops.length));
-      },
+      onPanResponderGrant: (e) => select(indexAt(track.start(e), latest.current.stops.length)),
       onPanResponderMove: (e) => select(indexAt(track.at(e), latest.current.stops.length)),
-      onPanResponderRelease: () => {
-        if (triedLocked.current) latest.current.onLocked?.();
-      },
     }),
   ).current;
 
   function step(delta: number) {
     const i = index + delta;
-    if (i < 0) return;
-    if (i > last) {
-      if (i < count) onLocked?.();
-      return;
-    }
+    if (i < 0 || i >= count) return;
     tick();
     onChange(stops[i]!);
   }
@@ -153,7 +131,6 @@ export function DurationSlider({
           {...pan.panHandlers}
         >
           <View pointerEvents="none" style={[styles.rail, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
-          {lockAt !== null ? <Stripes left={lockAt} /> : null}
           <View pointerEvents="none" style={[styles.rail, { width: `${pos * 100}%`, backgroundColor: c.accent }]} />
           <View pointerEvents="none" style={[styles.thumb, { left: `${pos * 100}%`, backgroundColor: c.textPrimary }]} />
         </View>
@@ -211,16 +188,6 @@ function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'
   );
 }
 
-function Stripes({ left }: { left: number }) {
-  return (
-    <View pointerEvents="none" style={[styles.stripes, { left: `${left * 100}%` }]}>
-      {Array.from({ length: 24 }, (_, i) => (
-        <View key={i} style={styles.stripe} />
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
   big: { textAlign: 'center' },
@@ -239,8 +206,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  stripes: { position: 'absolute', right: 0, height: 8, flexDirection: 'row', overflow: 'hidden', gap: 4, borderRadius: 4 },
-  stripe: { width: 3, height: 8, backgroundColor: 'rgba(255,255,255,0.18)', transform: [{ skewX: '-30deg' }] },
   step: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,

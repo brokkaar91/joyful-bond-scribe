@@ -116,7 +116,7 @@ Elke dag kijken wordt al snel een schuldgevoel. Eén vast moment per week werkt 
 1. **Kies een vast moment**, bijvoorbeeld zondagavond, en open Digitaal welzijn (of het weekoverzicht op je Samsung).
 2. **Zoek je verrassing.** Welke app heeft meer tijd of meer keer geopend dan je dacht? Die app is je focus voor deze week, niet de hele lijst.
 3. **Zoek je moment.** Wanneer gebruik je die app het meest: in bed, in de trein, tijdens het werk? Een limiet werkt het best op de plek waar de gewoonte zit.
-4. **Verander één ding.** Een timer voor die app, meldingen uit of de app van je startscherm af.
+4. **Verander één ding.** Een timer voor die app, meldingen uit of de app van je startscherm af. Welke van die aanpassingen in onderzoek het best werkten, lees je in [schermtijd verminderen op Android](/nl/blog/reduce-screen-time-android).
 5. **Vergelijk volgende week.** Ging de verrassingsapp omlaag, en ging er misschien een andere omhoog? Tijd verschuift vaak gewoon naar een andere feed.
 
 Dat je het lastig vindt om alleen te minderen, is trouwens heel gewoon. De UvA sprak in [focusgroepen met 78 jongeren van 12 tot 16](https://www.uva.nl/nieuws/2026/hoe-denken-jongeren-zelf-over-hun-smartphone--en-socialemediagebruik) op twee Nederlandse middelbare scholen. Ze willen vaak zelf minder schermtijd, vooral voor slaap, sport en hobby's, maar vinden het moeilijk in hun eentje. Ze zien meer in samen aanpakken, zoals afspraken met vrienden en duidelijke regels op school, dan in het in hun eentje proberen.

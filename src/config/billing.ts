@@ -1,7 +1,7 @@
 import { language } from '@/i18n';
 
 /**
- * Premium and the 7-day challenge (docs/DECISIONS.md, 2026-09-24).
+ * Premium (docs/DECISIONS.md, 2026-09-24).
  *
  * Purchases go through RevenueCat on top of Google Play Billing. The products
  * live in Play Console; the ids below must match what is set up there and in
@@ -52,6 +52,13 @@ export const LIFETIME_DISCOUNT = Math.round((1 - LIFETIME_OFFER_PRICE / LIFETIME
 
 /** The student plan, behind a code sent to a school address (services/student.ts). */
 export const STUDENT_PLAN = true;
+
+/**
+ * The first month of a yearly plan is free (Geoff, 2026-12-22; it was a week).
+ * Used where Google Play has not answered yet, and on Today's diamond. It must
+ * match the free trial of the yearly offers in Play Console (docs/PREMIUM-SETUP.md).
+ */
+export const TRIAL_DAYS = 30;
 
 export type PlanKind = 'yearly' | 'monthly' | 'lifetime' | 'student';
 

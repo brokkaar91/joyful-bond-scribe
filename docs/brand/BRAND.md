@@ -26,6 +26,25 @@ Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
 - The last slide of every carousel and the end of every video: name, line 2, slogan, waitlist.
   Never "a short pause before you open an app" as the description of what ScreenLimit is.
 
+## Free and Premium (Geoff, 2026-12-23)
+
+The one place for what is free and what it costs. Posts, articles, pitches and scheduled tasks read it
+here; when a prompt or an older text says something else, this wins.
+
+- **Free: one app of your choice, for good, with nothing cut short.** Its pause, App limit and Scroll limit
+  (it starts at 15 minutes; your own time and dimming are free), as many App blocks as you like and Focus up
+  to 4 hours. A block or a Focus closes that one app. Free sees the result of the week: time back and each day.
+  Blocking gambling and adult sites is free for everyone.
+- **Premium: every app,** plus Strict mode, Site block for any website, the full week (the analysis in Insights,
+  and the weekly report with sharing) and all your time back since day one.
+- **Prices:** €39.99 a year with the first month free, €6.99 a month, students €19.99 a year, lifetime €59.99
+  as a launch offer (normally €119.99). In the US $39.99, $6.99, $19.99 and $59.99 (later $119.99).
+- **In one line:** EN "One app free. Premium for all of them." · NL "Eén app gratis. Premium voor al je apps." ·
+  DE "Eine App gratis. Premium für alle." · FR "Une app gratuite. Premium pour toutes."
+- **Never say** "everything is free" (Strict mode, websites and the full week are Premium), "3 apps free",
+  "7 days free", "1 free block", "Focus up to 30 minutes" or "the Scroll limit is Premium". The 7-day
+  challenge is the first week, not the trial.
+
 ## Look at this first
 
 - Example slide: https://getscreenlimit.com/brand/slide-example.png

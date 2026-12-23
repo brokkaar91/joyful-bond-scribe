@@ -95,6 +95,14 @@ describe('tr', () => {
     expect(tr('No such text {x}', { x: 1 })).toBe('No such text 1');
   });
 
+  it('keeps a number and its short unit on one line, and leaves words alone', () => {
+    setLanguage('de');
+    expect(tr('{h}h {m}m', { h: 1, m: 12 })).toBe('1\u00a0h 12\u00a0min');
+    setLanguage('en');
+    expect(tr('5 more minutes · {seconds} s', { seconds: 7 })).toBe('5 more minutes · 7\u00a0s');
+    expect(tr('{n} weeks better in a row', { n: 3 })).toBe('3 weeks better in a row');
+  });
+
   it('picks singular or plural', () => {
     expect(trCount(1, '{n} app', '{n} apps')).toBe('1 app');
     expect(trCount(3, '{n} app', '{n} apps')).toBe('3 apps');

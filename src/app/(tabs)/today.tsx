@@ -17,6 +17,7 @@ import {
   DurationSlider,
   GlassCard,
   Icon,
+  FreeAppCard,
   InviteTodayCard,
   Logo,
   LogoLockup,
@@ -52,7 +53,7 @@ import {
 } from '@/lib/deepPause';
 import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { isChallengeOver } from '@/lib/challenge';
-import { FREE_LIMITS, activeApps, activeSchedules, type PremiumFeature } from '@/lib/premium';
+import { activeApps, activeSchedules, restingApps, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
@@ -66,7 +67,7 @@ import * as systemUsage from '@/services/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
-import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { useSiteGuard } from '@/store/siteGuard';
@@ -126,7 +127,7 @@ export default function Today() {
   const perms = usePermissions();
 
   const [now, setNow] = useState(new Date());
-  const [focusMin, setFocusMin] = useState(() => (isPremium() ? 60 : FREE_LIMITS.focusMinutes));
+  const [focusMin, setFocusMin] = useState(60);
   const entitled = usePremium((s) => s.entitled);
   const challenge = usePremium((s) => s.challenge);
   /** The session the ring shows: a strict one first, as that is what decides. */
@@ -220,10 +221,12 @@ export default function Today() {
     void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, current]) => setMonthDays([...past, current]));
   }, [period, loads]);
 
-  // The apps that are really paused: every chosen one with Premium, three
+  // The apps that are really paused: every chosen one with Premium, one
   // (plus AI apps) without.
-  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {});
+  const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
   const selected = usage.apps.filter((a) => paused.has(a.package));
+  const resting = restingApps(usage.apps, paused, settings.baseline?.perAppDailyMinutes);
+  const freeApp = selected.find((a) => a.category !== 'ai');
   const aiCount = selected.filter((a) => a.category === 'ai').length;
   const running = isSessionActive(session, now) && session !== null;
   const protection = protectionStatus(perms);
@@ -263,8 +266,8 @@ export default function Today() {
         .slice(0, 3),
     [schedules, now],
   );
-  // Free, only the first block runs; the others rest until Premium.
-  const runningIds = new Set(activeSchedules(schedules, entitled).map((x) => x.id));
+  // Free, a block runs when the free app is in it; the others rest until Premium.
+  const runningIds = new Set(activeSchedules(schedules, entitled, paused).map((x) => x.id));
 
   const budget = usage.budgetMin;
 
@@ -468,16 +471,12 @@ export default function Today() {
             stops={FOCUS_STOPS}
             ticks={[30, 60, 120, 240]}
             size={36}
-            {...(entitled ? {} : { maxAllowed: FREE_LIMITS.focusMinutes, onLocked: () => requirePremium('focus') })}
             onChange={setFocusMin}
           />
-          {!entitled ? (
-            <View style={styles.freeNote}>
-              <Icon name="lock" size={13} color={c.textSecondary} />
-              <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-                {tr('Free: up to {n} minutes. Longer with Premium.', { n: FREE_LIMITS.focusMinutes })}
-              </Text>
-            </View>
+          {freeApp && resting.length > 0 ? (
+            <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>
+              {trCount(resting.length, 'Your other app stays open. With Premium, Focus closes them all.', 'Your other {n} apps stay open. With Premium, Focus closes them all.')}
+            </Text>
           ) : null}
           {selected.length === 0 ? (
             <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
@@ -586,6 +585,8 @@ export default function Today() {
             <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/health')} />
           </GlassCard>
         ) : null}
+
+        {!entitled && settings.freeApp === null && freeApp && resting.length > 0 ? <FreeAppCard active={freeApp} resting={resting} /> : null}
 
         {!running && !needsUsage ? dashboard : null}
 
@@ -804,7 +805,6 @@ const styles = StyleSheet.create({
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   stats: { flex: 1, gap: 14 },
   focus: { gap: space.md },
-  freeNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   row: { flexDirection: 'row', gap: space.sm },
   ghostBtn: {
     minHeight: 52,

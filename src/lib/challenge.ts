@@ -1,27 +1,21 @@
 import { tr } from '@/i18n';
 
 import { addDays, calendarDaysBetween, dayKey, startOfDay } from './day';
-import { weekdayName } from './format';
 import type { DayUsage } from './usage';
 
 /**
  * The 7-day challenge: a week of winning time back, measured against the week
- * before ScreenLimit. When it starts from the paywall it runs alongside the
- * free trial, and the honest reminder two days before the first payment is
- * part of it (docs/DECISIONS.md, 2026-09-24). It can also be started again
- * later, for free, without any purchase.
+ * before ScreenLimit. It starts together with the free month, and can be
+ * started again any time, for free. The trial and its reminder are apart from
+ * it (src/lib/trial.ts), so a new challenge can never lose that reminder.
  */
 
 export const CHALLENGE_DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
-/** The reminder comes this long before the trial turns into a payment. */
-export const TRIAL_REMINDER_MS = 2 * DAY_MS;
 
 export type Challenge = {
   startedAt: number;
-  /** When the week, and a free trial with it, ends. */
+  /** When the week ends. */
   endsAt: number;
-  withTrial: boolean;
   /** The apps it counts: the ones being paused when it started. */
   packages: string[];
   /** Minutes a day in those apps in the week before ScreenLimit. */
@@ -34,14 +28,11 @@ export function startChallenge(params: {
   now: Date;
   packages: string[];
   baselineDaily: number;
-  /** The trial's real end from the store, when there is a trial. */
-  trialEndsAt?: number | null;
 }): Challenge {
   const start = params.now.getTime();
   return {
     startedAt: start,
-    endsAt: params.trialEndsAt ?? addDays(params.now, CHALLENGE_DAYS).getTime(),
-    withTrial: params.trialEndsAt != null,
+    endsAt: addDays(params.now, CHALLENGE_DAYS).getTime(),
     packages: [...new Set(params.packages)],
     baselineDaily: Math.max(0, Math.round(params.baselineDaily)),
     resultSeen: false,
@@ -105,7 +96,7 @@ export function challengeResult(c: Challenge, days: DayUsage[]): ChallengeResult
   };
 }
 
-export type ChallengeMomentId = 'day1' | 'day3' | 'reminder' | 'result';
+export type ChallengeMomentId = 'day1' | 'day3' | 'result';
 
 export type ChallengeMoment = { id: ChallengeMomentId; at: Date; title: string; body: string };
 
@@ -113,14 +104,9 @@ function at(day: Date, hour: number): Date {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0, 0);
 }
 
-/**
- * The notifications of the week, all local. The reminder before a trial ends
- * says the price and the date plainly: nobody should be surprised by a charge.
- * Moments already in the past are left out.
- */
-export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): ChallengeMoment[] {
+/** The notifications of the week, all local. Moments already in the past are left out. */
+export function challengeMoments(c: Challenge, now: Date): ChallengeMoment[] {
   const start = startOfDay(new Date(c.startedAt));
-  const end = new Date(c.endsAt);
   const moments: ChallengeMoment[] = [
     {
       id: 'day1',
@@ -135,17 +121,6 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
       body: tr('Three days in. See how this week compares with the week before.'),
     },
   ];
-  if (c.withTrial) {
-    moments.push({
-      id: 'reminder',
-      at: new Date(c.endsAt - TRIAL_REMINDER_MS),
-      title: tr('Your free week ends in 2 days'),
-      body: tr(
-        'On {day} Premium continues at {price} a year. Don’t want that? Cancel in Google Play before then and you pay nothing.',
-        { day: weekdayName(end.getDay()), price: yearlyPrice },
-      ),
-    });
-  }
   moments.push({
     id: 'result',
     at: at(addDays(start, CHALLENGE_DAYS), 10),
@@ -153,21 +128,6 @@ export function challengeMoments(c: Challenge, now: Date, yearlyPrice: string): 
     body: tr('See how much time you won back this week.'),
   });
   return moments.filter((m) => m.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
-}
-
-/**
- * The Premium diamond on Today always speaks for Premium (Geoff, 2026-10-12):
- * on the free version it invites to try, during the free trial it shows what
- * Premium gives and which day of the trial it is, and once paid it opens the
- * subscription. A challenge without a trial (started on the free version, or
- * by someone who bought Premium) is not a free trial, so it does not say so.
- * The challenge has its own card on Today.
- */
-export type DiamondState = { kind: 'try' } | { kind: 'trial'; day: number } | { kind: 'premium' };
-
-export function diamondState(entitled: boolean, challenge: Challenge | null, now: Date): DiamondState {
-  if (entitled && challenge?.withTrial && !isChallengeOver(challenge, now)) return { kind: 'trial', day: shownDay(challenge, now) };
-  return entitled ? { kind: 'premium' } : { kind: 'try' };
 }
 
 /**

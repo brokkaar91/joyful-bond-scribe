@@ -16,7 +16,7 @@ Gebouwd met Astro, statisch, gehost op **Cloudflare Pages**. De wachtlijst loopt
 | Homepage-opbouw (secties) | `src/components/site/Home.astro` |
 | Privacy, voorwaarden, contact, verwijderen | `src/components/site/*Page.astro` |
 | Wetenschapspagina | `src/components/site/SciencePage.astro`, data uit de app (`src/data/facts.json`) |
-| App-screenshots (EN + NL) | `src/assets/screens/{en,nl}/` |
+| App-screenshots (4 talen) | `src/assets/screens/{en,nl,de,fr}/` |
 | Wachtlijst-server | `functions/api/waitlist.js` (via `worker/index.js`) |
 | Uitnodigingen tellen | `functions/api/referral.js`, `server/referral.js` |
 | Gratis 7-dagenplan (teksten) | `src/i18n/plan.ts` |
@@ -198,7 +198,6 @@ gemarkeerd; op de homepage staan ze als gewone tekst:
 | `[ADDRESS]` | privacy, contact | vestigingsadres (mag een zakelijk adres zijn) |
 | `[KVK NUMBER]` | privacy, contact | KvK-nummer |
 | `[VAT NUMBER]` | contact | btw-id |
-| `[CHECK DATE]` | homepage, vergelijkingstabel | datum waarop je de vergelijking controleerde |
 
 Zoek ze allemaal met: `grep -rnI "\[[A-Z][A-Z ]*[A-Z]\]" src`
 
@@ -207,10 +206,18 @@ verschijnt "Feedback sturen" in de instellingen.
 
 ## Screenshots vernieuwen
 
-De telefoonbeelden zijn echte schermen van de app (Engels en Nederlands). Verandert de app,
-maak dan nieuwe schermafbeeldingen van 780 × 1688 pixels en vervang de bestanden in
-`src/assets/screens/en/` en `src/assets/screens/nl/` (zelfde namen). Astro verkleint en
-comprimeert ze bij het bouwen.
+De telefoonbeelden zijn echte schermen van de app, in alle vier de talen
+(`src/assets/screens/{en,nl,de,fr}/`). Verandert er iets aan de app, een naam of een slogan, maak ze
+dan opnieuw. Dat gaat vanzelf, vanuit de hoofdmap:
+
+```bash
+export NODE_PATH=$(npm root -g)
+python3 tools/preview/build.py
+node tools/preview/site-shots.js en,nl & node tools/preview/site-shots.js de,fr & wait
+```
+
+Bekijk ze daarna even, en kijk of de omschrijvingen (`shot…` in `src/i18n/site*.ts`) nog kloppen.
+Astro verkleint en comprimeert ze bij het bouwen.
 
 ## Regels voor nieuwe onderdelen
 

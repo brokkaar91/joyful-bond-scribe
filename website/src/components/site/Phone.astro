@@ -1,8 +1,8 @@
 ---
 /**
  * A real screen of the app in a phone frame. The screenshots are taken from the
- * app itself in both languages (src/assets/screens/{en,nl}/), so the site never
- * shows a screen the app does not have.
+ * app itself in all four languages (src/assets/screens/{en,nl,de,fr}/), so the site
+ * never shows a screen the app does not have. New ones: website/README.md.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -17,6 +17,7 @@ interface Props {
     | 'strict'
     | 'challenge'
     | 'today'
+    | 'insights'
     | 'timers'
     | 'doomscroll'
     | 'storyhour'

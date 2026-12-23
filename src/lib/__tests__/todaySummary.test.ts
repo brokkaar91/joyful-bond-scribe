@@ -29,7 +29,7 @@ describe('buildTodaySummary', () => {
   it('says the goal is less than before, and where today stands', () => {
     expect(summary(94).goal).toEqual({
       text: 'Your goal: under 2 hours a day, 30m less than your usual 2h 30m.',
-      today: '26 min left of your 2h today.',
+      today: '26\u00a0min left of your 2h today.',
       over: false,
     });
     expect(summary(135).goal).toMatchObject({ today: 'Past it today. Tomorrow is new.', over: true });
