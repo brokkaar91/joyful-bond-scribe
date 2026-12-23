@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AccessibilityNotice,
   AppIcon,
+  AppName,
   GlassCard,
   Icon,
   ScreenBackground,
@@ -319,7 +320,7 @@ export default function Blocks() {
                     <GlassCard style={[styles.row, styles.appCard]}>
                       <AppIcon packageName={a.package} label={appName(a.package, a.label)} size={40} />
                       <View style={{ flex: 1, gap: 2 }}>
-                        <Text style={[t.heading, { color: c.textPrimary }]}>{appName(a.package, a.label)}</Text>
+                        <AppName packageName={a.package} label={appName(a.package, a.label)} style={[t.heading, { color: c.textPrimary }]} />
                         <Text style={[t.caption, { fontWeight: '600', color: mode.color }]}>{mode.text}</Text>
                       </View>
                       <Icon name="chev" size={18} color={c.textSecondary} />

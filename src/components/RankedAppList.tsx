@@ -7,6 +7,7 @@ import { formatMinutes } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
+import AppName from './AppName';
 import GlassCard from './GlassCard';
 import Icon from './Icon';
 import { Toggle } from './Primitives';
@@ -151,7 +152,7 @@ function Row({
       {rank !== null ? <Text style={[t.caption, styles.rank, { color: c.textMuted }]}>{rank}</Text> : null}
       <AppIcon packageName={app.packageName} label={app.label} size={40} />
       <View style={{ flex: 1, gap: 5 }}>
-        <Text numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]}>{app.label}</Text>
+        <AppName packageName={app.packageName} label={app.label} numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]} />
         {measured ? (
         <View style={styles.usage}>
           {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: c.violet, opacity: on ? 1 : 0.6 }]} /> : null}

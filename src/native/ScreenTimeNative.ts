@@ -109,6 +109,8 @@ export const ScreenTime = {
   state: () => native.getState(),
 
   apps,
+  /** The iPhone's own id for an app, once `apps` has answered. */
+  nativeId: (id: string): string => iphoneIds.get(id) ?? id,
   /** Every app on this iPhone with its name; only with 'data'. */
   async installedApps(): Promise<PhoneApp[]> {
     const found = ours(await native.getInstalledApps());

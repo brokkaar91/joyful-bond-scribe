@@ -69,6 +69,18 @@ function events(from, to) {
   return out;
 }
 
+/** Per app the milliseconds in use between two moments, for shims/iphone.js. */
+export function minutesOf(from, to) {
+  const e = events(0, Date.now());
+  const ms = APPS.map(() => 0);
+  let open = null;
+  for (let n = 0; n < e.t.length; n++) {
+    if (e.k[n] === 1) open = e.t[n];
+    else if (open !== null) { ms[e.p[n]] += Math.max(0, Math.min(e.t[n], to) - Math.max(open, from)); open = null; }
+  }
+  return ms;
+}
+
 const given = {};
 // With grant=1 every switch goes on when the app sends you to it; without it you come back empty-handed.
 const came = (key) => { if (get('grant', '0') === '1') { given[key] = true; if (key === 'accessibility') given.serviceHealthy = true; if (key === 'usageStats') cfg.usage = true; } setTimeout(() => { document.dispatchEvent(new Event('visibilitychange')); }, 50); };

@@ -6,6 +6,7 @@ export { default as TabBar, TAB_BAR_HEIGHT } from './TabBar';
 export { default as Icon, type IconName } from './Icon';
 export { default as Logo, LogoLockup } from './Logo';
 export { default as AppIcon } from './AppIcon';
+export { default as AppName } from './AppName';
 export { default as ListRow } from './ListRow';
 export { default as UsageAccessNotice, useNeedsUsageAccess } from './UsageAccessNotice';
 export { default as AppChip } from './AppChip';

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, Chip, GlassButton, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
+import { AppIcon, AppName, Chip, GlassButton, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -219,7 +219,7 @@ export default function BlockEditor() {
           <View style={styles.row}>
             <AppIcon packageName={freeApp.package} label={appName(freeApp.package, freeApp.label)} size={44} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>{appName(freeApp.package, freeApp.label)}</Text>
+              <AppName packageName={freeApp.package} label={appName(freeApp.package, freeApp.label)} style={[t.heading, { color: c.textPrimary }]} />
               <Text style={[t.caption, { color: c.textSecondary }]}>
                 {packages.length > 1
                   ? trCount(packages.length - 1, 'Your free app. {n} other app in this block waits for Premium.', 'Your free app. {n} other apps in this block wait for Premium.')

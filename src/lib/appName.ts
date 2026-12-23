@@ -1,5 +1,5 @@
 import { knownLabel } from '@/data/apps';
-import { tr } from '@/i18n';
+import { isThisApp, thisApp } from '@/i18n';
 
 /**
  * The name we show for an app: never its system name ("com.whatsapp"). An app
@@ -37,8 +37,8 @@ export function isUnnamed(packageName: string): boolean {
  */
 export function appName(packageName: string, ...names: (string | null | undefined)[]): string {
   for (const name of names) {
-    if (name && name.trim() && name !== packageName && !looksLikePackageName(name)) return name;
+    if (name && name.trim() && name !== packageName && !looksLikePackageName(name) && !isThisApp(name)) return name;
   }
-  if (isUnnamed(packageName)) return tr('this app');
+  if (isUnnamed(packageName)) return thisApp();
   return knownLabel(packageName) ?? readableAppName(packageName);
 }

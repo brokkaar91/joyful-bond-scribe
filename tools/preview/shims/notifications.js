@@ -4,7 +4,7 @@ export const DEFAULT_ACTION_IDENTIFIER = 'default';
 const sub = { remove() {} };
 export const setNotificationHandler = () => {};
 export const setNotificationChannelAsync = async () => null;
-export const getPermissionsAsync = async () => ({ granted: true });
+export const getPermissionsAsync = async () => ({ granted: new URLSearchParams(window.location.search).get('notif') !== '0' });
 export const requestPermissionsAsync = async () => ({ granted: true });
 export const scheduleNotificationAsync = async () => 'id';
 export const cancelScheduledNotificationAsync = async () => {};

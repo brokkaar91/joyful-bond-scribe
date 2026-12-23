@@ -3,12 +3,15 @@
 so every screen can be looked at without a phone. See README.md in this folder.
 
 First run: copies node_modules and adds three web packages (about a minute). After that: ten seconds.
+PHONE=iphone builds the iPhone app instead, with shims/iphone.js as its phone.
 """
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(os.path.dirname(HERE))
 W = os.environ.get('PREVIEW_DIR', '/tmp/screenlimit-preview')
+IPHONE = os.environ.get('PHONE') == 'iphone'
+DIST = 'dist-iphone' if IPHONE else 'dist'
 WEB = ['react-dom@19.0.0', 'react-native-web@0.20.0', 'sql.js@1.13.0']
 
 if not os.path.isdir(R + '/node_modules'):
@@ -38,9 +41,28 @@ def sub(p, a, b):
     open(p, 'w').write(s.replace(a, b, 1))
 
 
+# On an iPhone a file with ".ios" in its name takes the place of the one without.
+for root, _, files in os.walk(W + '/src'):
+    for f in files:
+        if '.ios.' in f:
+            q = os.path.join(root, f)
+            if IPHONE:
+                os.replace(q, q.replace('.ios.', '.'))
+            else:
+                os.remove(q)
+
 # The phone parts: our own native module and a database that starts filled.
-sub(W + '/src/native/PauseLoopNative.ts', "  if (Platform.OS !== 'android') return null;",
-    "  if (typeof window !== 'undefined') return (require('../../shims/phone') as { phone: NativeModuleShape }).phone;")
+if IPHONE:
+    sub(W + '/src/native/ScreenTimeNative.ts', "requireNativeModule<NativeShape>('ScreenTimeNative')",
+        "(require('../../shims/iphone') as { phone: NativeShape }).phone")
+    s = open(W + '/src/components/AppLabel.tsx').read()
+    i = s.index('const Drawn = requireNativeView'); j = s.index(';\n', s.index(">('ScreenTimeNative')", i))
+    open(W + '/src/components/AppLabel.tsx', 'w').write(s[:i] + "const Drawn = (require('../../shims/iphone') as { Drawn: React.ComponentType<Record<string, unknown>> }).Drawn" + s[j:])
+    s = open(W + '/index.js').read()
+    open(W + '/index.js', 'w').write('window.__iphone = true;\n' + s)
+else:
+    sub(W + '/src/native/PauseLoopNative.ts', "  if (Platform.OS !== 'android') return null;",
+        "  if (typeof window !== 'undefined') return (require('../../shims/phone') as { phone: NativeModuleShape }).phone;")
 sub(W + '/src/db/index.ts', '  await migrate(handle);\n',
     "  await migrate(handle);\n  await (require('../../shims/seed') as { seed: (h: unknown) => Promise<void> }).seed(handle);\n")
 # The browser build copies getters by value; a phone does not.
@@ -57,11 +79,13 @@ for root, _, files in os.walk(W + '/src'):
     for f in files:
         if f.endswith(('.ts', '.tsx')):
             q = os.path.join(root, f); t = open(q).read()
-            u = t.replace("Platform.OS === 'android'", 'true').replace("Platform.OS !== 'android'", 'false').replace("Platform.OS === 'web'", 'false')
+            android, ios = ('false', 'true') if IPHONE else ('true', 'false')
+            u = t.replace("Platform.OS === 'android'", android).replace("Platform.OS !== 'android'", ios).replace("Platform.OS === 'web'", 'false')
+            u = u.replace("Platform.OS === 'ios'", ios).replace("Platform.OS !== 'ios'", android)
             if u != t:
                 open(q, 'w').write(u)
 
 env = dict(os.environ, CI='1', EXPO_NO_TELEMETRY='1')
-r = subprocess.run(['npx', 'expo', 'export', '--platform', 'web', '--output-dir', 'dist'], cwd=W, env=env, capture_output=True, text=True)
-print((r.stdout + r.stderr)[-1500:] if r.returncode else f'built in {W}/dist')
+r = subprocess.run(['npx', 'expo', 'export', '--platform', 'web', '--output-dir', DIST], cwd=W, env=env, capture_output=True, text=True)
+print((r.stdout + r.stderr)[-1500:] if r.returncode else f'built in {W}/{DIST}')
 sys.exit(r.returncode)

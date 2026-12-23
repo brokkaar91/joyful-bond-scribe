@@ -1,4 +1,8 @@
 {
+  // The iPhone app: a file with ".ios" in its name replaces the one without it.
   "extends": "./tsconfig.json",
-  "compilerOptions": { "moduleSuffixes": [".ios", ""] }
+  "compilerOptions": { "moduleSuffixes": [".ios", ""] },
+  "files": ["src/services/foregroundWatcher.ios.ts"],
+  "include": ["src/app/**/*.tsx", "expo-env.d.ts", ".expo/types/**/*.ts"],
+  "exclude": ["node_modules"]
 }

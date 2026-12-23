@@ -56,6 +56,7 @@ export const PauseLoopNative = {
   async setQuietUntil(_packageName: string, _until: Date): Promise<void> {},
   async scheduleDeepPause(_id: string, _start: Date, _end: Date): Promise<void> {},
   async cancelDeepPause(_id: string): Promise<void> {},
+  hasScrollMeter: () => false,
   async getScrolledMeters(_day: string): Promise<Record<string, number>> {
     return {};
   },

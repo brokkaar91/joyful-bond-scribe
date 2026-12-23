@@ -8,7 +8,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const [, , out, widthArg, query, ...routes] = process.argv;
 const width = Number(widthArg);
 const HEIGHT = Number(process.env.HEIGHT ?? 780);
-const DIST = (process.env.PREVIEW_DIR ?? '/tmp/screenlimit-preview') + '/dist';
+const DIST = (process.env.PREVIEW_DIR ?? '/tmp/screenlimit-preview') + (process.env.PHONE === 'iphone' ? '/dist-iphone' : '/dist');
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);

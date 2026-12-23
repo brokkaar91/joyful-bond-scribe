@@ -7,6 +7,7 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import AppIcon from './AppIcon';
+import AppName from './AppName';
 import Icon from './Icon';
 import GlassCard from './GlassCard';
 
@@ -73,7 +74,7 @@ export default function AppTimers({
               <View style={styles.top}>
               <AppIcon packageName={app.packageName} label={app.label} size={36} />
               <View style={styles.mid}>
-                <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{app.label}</Text>
+                <AppName packageName={app.packageName} label={app.label} numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]} />
                 <Text style={[t.caption, { color: c.textMuted }]}>
                   {u > 0 ? tr('usually {min} min', { min: u }) : tr('not measured yet')}
                   {timer > 0 && saved > 0 ? <Text style={{ color: MINT_TEXT, fontWeight: '700' }}>{` · ${tr('+{min} min back', { min: saved })}`}</Text> : null}

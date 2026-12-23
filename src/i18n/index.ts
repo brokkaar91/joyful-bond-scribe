@@ -62,7 +62,27 @@ export type Vars = Record<string, string | number | null | undefined>;
 export function tr(en: string, vars?: Vars): string {
   const text = current === 'en' ? en : (TABLES[current][en] ?? en);
   if (!vars) return text;
-  return keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole)));
+  const filled = keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole)));
+  return Object.values(vars).includes(thisApp()) ? withoutName(filled) : filled;
+}
+
+/** What an app is called when the phone does not tell us its name (an iPhone may not). */
+export function thisApp(): string {
+  return current === 'en' ? 'this app' : (TABLES[current]['this app'] ?? 'this app');
+}
+
+/** True for "this app" in any language: it may have been stored before the language changed. */
+export function isThisApp(name: string): boolean {
+  return name === 'this app' || Object.values(TABLES).some((t) => t['this app'] === name);
+}
+
+/** The sentences are written for a name. With "this app" in its place they need a capital or another ending. */
+function withoutName(text: string): string {
+  let s = text;
+  if (current === 'de') s = s.replace(/\b(vor|in|auf|mit|von|bei) diese App/gi, '$1 dieser App');
+  if (current === 'fr') s = s.replace(/(cette app est fermé)(?!e)/gi, '$1e');
+  const app = thisApp();
+  return s.replace(new RegExp(`(^|[.!?] )${app}`, 'g'), (_, before: string) => before + app.charAt(0).toUpperCase() + app.slice(1));
 }
 
 /** "16 s" and "12 min" never break over two lines: a hard space between a number and its short unit. */

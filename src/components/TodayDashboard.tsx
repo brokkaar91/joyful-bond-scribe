@@ -10,6 +10,7 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import AppIcon from './AppIcon';
+import AppName from './AppName';
 import GlassCard from './GlassCard';
 import Icon from './Icon';
 import { ProgressRing } from './Primitives';
@@ -131,9 +132,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                   <AppIcon packageName={r.packageName} label={name} size={36} />
                   <View style={styles.appMid}>
                     <View style={styles.nameRow}>
-                      <Text numberOfLines={1} style={[t.heading, { flexShrink: 1, fontSize: 15, color: c.textPrimary }]}>
-                        {name}
-                      </Text>
+                      <AppName packageName={r.packageName} label={name} numberOfLines={1} style={[t.heading, { flexShrink: 1, fontSize: 15, color: c.textPrimary }]} />
                       {r.deltaPct !== null ? <DeltaChip pct={r.deltaPct} /> : null}
                     </View>
                     {p.period === 'day' && counts && counts.pauses > 0 ? (

@@ -1,4 +1,8 @@
-import { APPS, cfg } from './phone';
+import { APP_IDS } from './iphone';
+import { APPS as PHONE_APPS, cfg } from './phone';
+
+// On the made-up iPhone an app can go by another id (shims/iphone.js).
+const APPS = PHONE_APPS.map((a, i) => (window.__iphone ? [APP_IDS[i], APP_IDS[i] === a[0] ? a[1] : { nl: 'deze app', de: 'diese App', fr: 'cette app' }[cfg.lang] ?? 'this app', a[2]] : a));
 
 const DAY = 86400000;
 const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

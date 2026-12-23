@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
+  AppName,
   FactCard,
   FeedBrake,
   GlassButton,
@@ -182,9 +183,7 @@ export default function DoomscrollPause() {
       >
         <View style={styles.top}>
           {pkg ? <AppIcon packageName={pkg} label={app} size={32} /> : null}
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {app}
-          </Text>
+          <AppName packageName={pkg} label={app} numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]} />
           <Text style={[t.caption, { color: c.textMuted }]}>
             {demo ? tr('ScreenLimit · preview') : late ? formatClock(new Date()) : tr('Scroll limit')}
           </Text>

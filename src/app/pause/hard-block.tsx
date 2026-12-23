@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
+  AppName,
   DoorsShield,
   GlassButton,
   GlassCard,
@@ -256,9 +257,7 @@ export default function HardBlockScreen() {
       >
         <View style={styles.top}>
           {pkg ? <AppIcon packageName={pkg} label={label} size={32} /> : null}
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {label}
-          </Text>
+          <AppName packageName={pkg} label={label} numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]} />
           <Text numberOfLines={1} style={[t.caption, { color: c.textMuted, flexShrink: 1 }]}>
             {demo ? tr('ScreenLimit · preview') : source}
           </Text>

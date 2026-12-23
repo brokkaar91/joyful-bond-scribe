@@ -6,13 +6,15 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { BRAND_ICONS } from '@/data/brandIcons';
 import { useAppIcons } from '@/store/icons';
 import { useTheme } from '@/theme';
+import AppLabel, { useDrawnByPhone } from './AppLabel';
 import Icon from './Icon';
 
 /**
  * An app's own icon from the phone; for well-known apps the phone has no icon
  * for (not installed, or still loading), the built-in one; otherwise its
- * first letter. A website gets a globe. Decorative: the row or
- * button around it carries the name for screen readers.
+ * first letter. A website gets a globe. An iPhone draws the icon of any other
+ * app itself (AppLabel). Decorative: the row or button around it carries the
+ * name for screen readers.
  */
 export default function AppIcon({
   packageName,
@@ -28,6 +30,7 @@ export default function AppIcon({
   const { c, t } = useTheme();
   const icon = useAppIcons((s) => s.icons[packageName]);
   const load = useAppIcons((s) => s.load);
+  const drawn = useDrawnByPhone(packageName);
 
   useEffect(() => {
     void load();
@@ -74,6 +77,7 @@ export default function AppIcon({
       </View>
     );
   }
+  if (drawn && !site) return <AppLabel packageName={packageName} part="icon" size={size} />;
   return (
     <View
       importantForAccessibility="no-hide-descendants"

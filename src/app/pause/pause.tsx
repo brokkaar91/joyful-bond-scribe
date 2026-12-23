@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
+  AppName,
   FactCard,
   GlassButton,
   GlassCard,
@@ -189,9 +190,7 @@ export default function BlockScreen() {
       >
         <View style={styles.top}>
           <AppIcon packageName={active.packageName} label={app} size={40} site={active.site !== null} />
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {app}
-          </Text>
+          <AppName packageName={active.packageName} label={app} numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]} />
           <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : 'ScreenLimit'}</Text>
         </View>
 
