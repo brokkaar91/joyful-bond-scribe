@@ -5,7 +5,7 @@ description: "Voor als je het echt meent: Strict mode houdt je gekozen apps dich
 lead: "Voor de uren dat je het echt meent. Een strikt blok kun je niet halverwege uitzetten: de apps blijven dicht in plaats van je een keuze te geven. Er is altijd een eerlijke uitweg, na een wachttijd."
 keyword: "strikte modus app blokkeren"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "Kan ik ScreenLimit verwijderen tijdens Strict mode?"
     a: "Ja. Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou."
@@ -50,7 +50,7 @@ Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/feature
 
 - **Gebruik hem voor een paar uur die ertoe doen,** niet de hele dag. Een strikt blok voor bedtijd of een tentamenochtend werkt beter dan een permanente muur waar je een hekel aan krijgt.
 - **'s Avonds winnen regels van wilskracht.** De regel "Na 23:00" start vanzelf, zodat je 's avonds niets hoeft te beslissen.
-- **Stopt Premium,** dan zit je nergens aan vast: een strikt blok stopt, extra blokken rusten, en je instellingen blijven bewaard.
+- **Stopt Premium,** dan zit je nergens aan vast: een strikt blok stopt, één app houdt zijn pauze, limieten en blokken, en je instellingen blijven bewaard.
 
 ## Gratis of Premium
 

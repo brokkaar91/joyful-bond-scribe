@@ -32,7 +32,7 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Versiecode 8 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, en vooral hoofdstuk 7 (de gratis versie met één app)
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
-- [ ] Gratis account: op 60 tikken opent het betaalscherm
+- [ ] Gratis account: op 60 tikken start Focus ook, en alleen je gratis app gaat dicht
 - [ ] Instellingen → Widgets op je beginscherm: schermtijd-widget plaatsen, kijken of het getal klopt met Android's Digitaal welzijn, en wisselen tussen “Eén getal” en “Je week”
 
 ## 2. Google Play: testen
@@ -69,6 +69,9 @@ Laatst bijgewerkt: 13 december 2026.
 
 ## 5. Beslissingen die nog open staan
 - [x] Gratis versie houden of niet? Middenweg gekozen en gebouwd (2026-12-22): 1 app gratis, eerste maand gratis bij het jaarabonnement.
+- [x] Wat is gratis en wat is Premium? (2026-12-23) Eén app helemaal gratis, zonder halve functies: pauze, App limit, Scroll limit op je eigen tijd, blokken en Focus. Premium: al je apps, Strict mode, elke website en de weekanalyse.
+- [ ] Idee, voor na de lancering: standen (School, Werk, Weekend), met één tik andere apps en limieten. Past bij Premium, want je hebt er pas iets aan met meer apps.
+- [ ] Idee: laat na een week zien hoeveel tijd er in de rustende apps ging (“TikTok: 3u 10m zonder pauze”). Eigen cijfers zijn de eerlijkste reden voor Premium.
 - [ ] **Play Console: proefperiode van 7 naar 30 dagen** (Geoff, 5 minuten): nieuwe aanbieding `trial-30d` maken en `trial-7d` uitzetten, voor `screenlimit_premium` en `screenlimit_student`. Stappen in `docs/PREMIUM-SETUP.md`.
 - [ ] Bij ongeveer 1.000 downloads en een score van 4,5: voor nieuwe klanten de versie zonder gratis deel testen, en in RevenueCat vergelijken.
 - [ ] Meten in de app? (Geoffs vraag, 2026-12-22) Advies: nu een verslagknop voor de testers (zij zien alles voor het versturen), na de lancering anoniem tellen na een ja, accounts samen met de iPhone-versie, geen trackers.

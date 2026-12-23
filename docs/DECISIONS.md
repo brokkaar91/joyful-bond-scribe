@@ -5,6 +5,29 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-23 — One app free with nothing cut short; four things are Premium
+
+Geoff: "Moeten mensen niet zelf kunnen bepalen wanneer Scroll limit ingrijpt?", then "Wat vind je van het idee dat de
+hele app gratis zou zijn voor 1 app? En premium gewoon voor meerdere apps?" and "Weekanalyse is premium". There were
+eight locks in the app, most of them halves (30 minutes of Focus, one block, a fixed 15 minutes). Now:
+
+- **Free: one app of your choice, whole.** Its pause, App limit, Scroll limit with your own times and dimming, as many
+  App blocks as you like and Focus up to 4 hours. Gambling and adult sites stay free for everyone.
+- **Premium: every app, Strict mode, Site block for your own sites, and the full weekly report** with sharing and all time
+  back. Strict mode stays Premium because whoever really wants to stop themselves pays for it soonest (one sec and AppBlock
+  charge for it too). Free still sees the top of the week, but shares nothing.
+- **A function is whole in free or whole in Premium, never half.** Test every new lock against this.
+- **A block or a Focus closes the free app only** (`activeSchedules`). Before this, one free block could close every app on
+  the phone, which made "one app" untrue. Other apps in a block stay in it and wait for Premium; a block without the free
+  app rests. Choosing another free app takes the blocks along (`followFreeApp`).
+- A template adds its groups of apps only with Premium: on the free version nobody would see them, and they would start
+  closing by surprise once Premium begins.
+- The paywall and the diamond show the same four lines (`src/components/premiumPoints.ts`), with the timeline of the free
+  month under them. The "something new every day" grid left the paywall: half of it is free now.
+- What is free is written down once, in `docs/brand/BRAND.md` ("Free and Premium"); the scheduled tasks read it there.
+
+Replaces the free limits of 2026-12-22 (below) and the fixed 15 minutes of 2026-12-19.
+
 ## 2026-12-22 — Free is one app, and the first month of the yearly plan is free
 
 Geoff asked whether to drop the free version and give the first month free with a subscription. Numbers from

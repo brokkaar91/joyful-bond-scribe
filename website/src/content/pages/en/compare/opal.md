@@ -5,7 +5,7 @@ description: "ScreenLimit vs Opal on Android: a pause that lets you choose, a Sc
 lead: "Opal is a well-known focus app that now also runs on Android. ScreenLimit is built for Android first, with more ways to stop scrolling, no account and a much lower price. Here is how they compare."
 keyword: "opal alternative android"
 kind: compare
-updated: 2026-12-22
+updated: 2026-12-23
 checked: 2026-12-18
 faq:
   - q: "What is the best Opal alternative for Android?"
@@ -49,7 +49,7 @@ If you want to scroll less on an Android phone, ScreenLimit gives you more ways 
 | | ScreenLimit | Opal |
 | --- | --- | --- |
 | Built for | Android first; launches January 2027 (waitlist now) | iPhone, iPad, Mac and Android |
-| Free version | [Pause](/features/pause-before-apps) for 1 app with its App limit and Scroll limit, 1 App block, Focus up to 30 minutes, gambling and adult sites blocked | 3 Rules (schedule, time limit or open limit), app blocking, basic timers |
+| Free version | [Pause](/features/pause-before-apps), App limit, Scroll limit, App blocks and Focus for 1 app, with no caps; gambling and adult sites blocked | 3 Rules (schedule, time limit or open limit), app blocking, basic timers |
 | Monthly | €6.99 | $19.99 (3 days free) |
 | Yearly | €39.99 with the first month free | $99.99 (1 week free) |
 | Students | €19.99 a year | 40% off, in the US |

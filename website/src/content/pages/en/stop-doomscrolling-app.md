@@ -5,7 +5,7 @@ description: "ScreenLimit helps you stop doomscrolling on Android: a pause befor
 lead: "Doomscrolling is not a willpower problem. Feeds are built without an end. ScreenLimit gives you the end they leave out: a pause before you start, and a check-in when you have been scrolling too long."
 keyword: "stop doomscrolling app"
 kind: landing
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "What is the difference between the pause and the Scroll limit?"
     a: "The pause comes before an app opens. The Scroll limit comes in the middle of a long scroll inside the app, after 15 minutes by default."
@@ -14,7 +14,7 @@ faq:
   - q: "Will ScreenLimit lock me out of my apps?"
     a: "Not unless you ask it to. The pause and the Scroll limit always let you continue. Only Strict mode, which you switch on yourself, keeps apps closed."
   - q: "Do I need Premium?"
-    a: "Not to start. One app is free for as long as you like, with its pause and the Scroll limit after 15 minutes. Premium does the same for every app and lets you choose your own time. The first month of the yearly plan is free."
+    a: "Not to start. One app is free for as long as you like, with its pause, limits, blocks and Focus. Premium does the same for every app, and adds Strict mode, website blocking and your full week report. The first month of the yearly plan is free."
 related:
   - /blog/how-to-stop-doomscrolling
   - /features/doomscroll-limit

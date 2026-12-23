@@ -48,7 +48,7 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
 | 8 | Zet een app uit of voeg er een toe (**Settings → Your apps**). In de gratis versie is dat één app: kies een andere | Was dat makkelijk? Begreep je welke app gratis is? |
 | 9 | Zet **Settings → Language** op Nederlands en weer terug | Staan er zinnen in het Engels of fout vertaald? |
 | 10 | Draai je telefoon in donkere stand of na 23:00 | Is de pauze dan prettig voor je ogen? |
-| 11 | Bekijk Premium (het diamantje op **Today**) | Snap je wat je gratis krijgt en wat Premium toevoegt? Hoeveel kost het volgens jou, en vanaf wanneer? |
+| 11 | Bekijk Premium (het diamantje op **Today**) | Snap je dat gratis voor één app is, en Premium voor al je apps? Hoeveel kost het volgens jou, en vanaf wanneer? |
 | 12 | Probeer de app uit te zetten of te verwijderen en weer te installeren | Wat gebeurt er met je gegevens? |
 | 13 | Kijk naar je batterij en of de telefoon trager is | Merk je iets? |
 | 14 | Beantwoord de 5 vragen hieronder | |

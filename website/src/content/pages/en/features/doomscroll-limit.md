@@ -5,10 +5,10 @@ description: "ScreenLimit notices when you have been scrolling too long and asks
 lead: "A pause in the middle of a long scroll. It never blocks: '5 more minutes' is always there. But it makes you notice, which is often all it takes."
 keyword: "doomscroll limit"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "When does the Scroll limit come?"
-    a: "By default after 15 minutes of scrolling without a break, free for one app. With Premium you set your own limit, also a shorter one for late in the evening."
+    a: "By default after 15 minutes of scrolling without a break. You can set your own limit, also a shorter one for late in the evening."
   - q: "Does watching videos count?"
     a: "No. Watching a video or listening to a podcast does not count. Only scrolling does."
   - q: "Does ScreenLimit read what I scroll past?"
@@ -33,8 +33,8 @@ related:
 
 Open Settings, then Scroll limit.
 
-- **Your own limit (Premium):** during the day 10, 15, 20 or 30 minutes; late in the evening 5, 10 or 15.
-- **Dim the screen (Premium):** after "5 more minutes" the screen slowly gets darker and warmer. It lifts the moment you leave the app.
+- **Your own limit:** during the day 10, 15, 20 or 30 minutes; late in the evening 5, 10 or 15.
+- **Dim the screen:** after "5 more minutes" the screen slowly gets darker and warmer. It lifts the moment you leave the app.
 - **See your pattern:** Insights shows your longest scroll, when it happens most, and how you felt afterwards.
 
 ## Why ask how you feel?
@@ -53,4 +53,4 @@ To notice a long scroll, ScreenLimit counts how far you scroll in the apps you c
 
 ## Free or Premium
 
-The Scroll limit is free for one app, after 15 minutes of scrolling. With Premium it works in every app you choose, at your own time, and the screen can dim. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.
+The Scroll limit is free for one app, at your own time and with dimming. With Premium it works in every app you choose. Combine it with the [pause before apps](/features/pause-before-apps) for both ends of the scroll: before it starts, and when it should stop.

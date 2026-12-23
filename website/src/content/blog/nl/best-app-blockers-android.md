@@ -2,7 +2,7 @@
 title: "Apps blokkeren op Android: de beste app blockers eerlijk vergeleken"
 description: "Apps blokkeren op Android kan gratis, met Focusmodus. Of met een app blocker. We vergelijken ze eerlijk: wat ze blokkeren, wat ze kosten en voor wie ze werken."
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 cluster: apps
 keyword: apps blokkeren
 takeaways:
@@ -97,7 +97,7 @@ Eerlijk vooraf: één van de apps in dit overzicht is van ons. Hij staat gewoon 
 | AppBlock | Blok | Gratis versie met grenzen | Per maand, per jaar of eenmalig | Uitgebreide schema's en een strenge modus |
 | Opal | Blok en limiet | 3 regels, altijd gratis | Pro, per maand, jaar of eenmalig | Wie Opal ook op iPhone of Mac gebruikt |
 | Freedom | Blok | Gratis versie | $ 8,99 per maand, of $ 3,33 per maand bij een jaar | Hetzelfde blok op telefoon én laptop |
-| ScreenLimit (van ons) | Pauze, limiet en blok | Pauze vóór 1 app, 1 blok op schema | € 6,99 per maand of € 39,99 per jaar | Eerst een pauze, echte blokken als je het meent |
+| ScreenLimit (van ons) | Pauze, limiet en blok | Pauze, limieten, blokken en Focus voor 1 app | € 6,99 per maand of € 39,99 per jaar | Eerst een pauze, echte blokken als je het meent |
 
 Noemt een app op zijn site geen bedrag, dan hangt de prijs af van je land en zie je hem in Google Play voordat je betaalt. Freedom noemt zijn prijzen in dollars.
 

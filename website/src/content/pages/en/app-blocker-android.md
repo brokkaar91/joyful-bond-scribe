@@ -5,10 +5,10 @@ description: "ScreenLimit blocks and pauses distracting apps on Android: a calm 
 lead: "Most app blockers either nag or lock. ScreenLimit puts a short, calm pause between you and the apps that pull you in, and gives you real blocks for the hours that matter."
 keyword: "app blocker android"
 kind: landing
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "Is ScreenLimit free?"
-    a: "Yes. The free version covers one app with its pause, Scroll limit and App limit, plus 1 scheduled block, Focus up to 30 minutes and blocking gambling and adult sites. Premium adds every app, unlimited blocks, Strict mode, your own Scroll limit with dimming, and website blocking."
+    a: "Yes. The free version covers one app of your choice with its pause, Scroll limit, App limit, scheduled blocks and Focus, none of them cut short. Blocking gambling and adult sites is free too. Premium does it for every app, and adds Strict mode, website blocking and your full week report."
   - q: "Does ScreenLimit need an account?"
     a: "No. You can use it without an account, and your usage stays on your phone. An account is optional."
   - q: "Can I still use an app when I really need it?"
@@ -38,10 +38,10 @@ An app blocker should make the impulse visible, not make you feel guilty. That i
 | --- | --- | --- |
 | [Pause before apps](/features/pause-before-apps) | A breathing pause, then you choose | Free for 1 app, Premium for every app |
 | [App limit](/features/app-timers) | Minutes per app per day; a longer pause when time is up | Free for 1 app, Premium for every app |
-| [Focus](/features/focus-mode) | Close apps right now | Free up to 30 minutes, Premium up to 4 hours |
-| Scheduled blocks | Close apps at set times | Free: 1 block, Premium: unlimited |
+| [Focus](/features/focus-mode) | Close apps right now | Free for 1 app, Premium for every app |
+| Scheduled blocks | Close apps at set times | Free for 1 app, Premium for every app |
 | [Strict mode](/features/strict-mode) | A block you can't stop halfway | Premium |
-| [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Free for 1 app after 15 minutes, Premium for every app and your own time |
+| [Scroll limit](/features/doomscroll-limit) | A pause in the middle of a long scroll | Free for 1 app, Premium for every app |
 | [Site block](/features/block-websites) | Block sites in your browser | Premium; gambling and adult sites free |
 
 ## How it compares to Android's own tools

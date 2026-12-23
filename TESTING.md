@@ -71,6 +71,11 @@ maak dan een screenshot en stuur hem naar Claude.
 | 7.2 | Open je gratis app, en daarna een andere gekozen app | Alleen de gratis app krijgt een pauze |
 | 7.3 | Instellingen → Je apps → tik op een app met "Rust" | De vraag of je die app liever pauzeert, of allemaal met Premium. Kies "Liever …" en die app krijgt voortaan de pauze |
 | 7.4 | Tik op Vandaag op "Prima zo" | Het kaartje verdwijnt en komt niet terug |
+| 7.5 | Blocks → Nieuw blok | Je gratis app staat er al in, met daaronder hoeveel apps er op Premium wachten. Sla op, en maak er nog een: er is geen maximum |
+| 7.6 | Kies een andere gratis app (7.3) en kijk weer bij Blocks | Bij je blokken staat nu de nieuwe app |
+| 7.7 | Vandaag → Focus, schuif naar 1 uur en start | Focus start zonder betaalscherm en sluit alleen je gratis app |
+| 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten |
+| 7.9 | Tik op Strict mode, op een eigen website bij Site block, en op je weekrapport | Alleen hier zie je Premium |
 
 ## Meld dit altijd meteen
 

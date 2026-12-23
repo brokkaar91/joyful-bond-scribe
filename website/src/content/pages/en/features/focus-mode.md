@@ -5,14 +5,14 @@ description: "Close your distracting apps right now with Focus, or at set times 
 lead: "Focus closes your chosen apps right now, for as long as you pick. Blocks do the same at set times, every day or on the days you choose. Calls and messages keep working."
 keyword: "focus mode android"
 kind: feature
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: "How long can a Focus session last?"
-    a: "Free up to 30 minutes, with Premium up to 4 hours."
+    a: "Up to 4 hours, and you can stop early. In the free version it closes the one app you picked; with Premium, all your apps."
   - q: "Can I stop a Focus session early?"
     a: "Yes, tap 'End early' on the Today screen. Only a strict block keeps going until the end."
   - q: "How many scheduled blocks can I make?"
-    a: "One in the free version, as many as you need with Premium."
+    a: "As many as you like. In the free version they close your one free app; with Premium, every app you put in them."
 related:
   - /features/strict-mode
   - /features/pause-before-apps
@@ -26,7 +26,7 @@ related:
 For studying, work or just a quiet hour.
 
 1. **Open Today** and find the Focus card, the one with the shield.
-2. **Slide how long.** Free up to 30 minutes, with Premium up to 4 hours.
+2. **Slide how long.** From 5 minutes to 4 hours.
 3. **Tap "Start Focus".** Your apps stay closed until the time is up. Calls and chats still work.
 
 Done early? Tap "End early". Want to be sure you can't? Make it a [strict](/features/strict-mode) session.
@@ -56,4 +56,4 @@ Just having your phone within reach can cost attention: in a [2017 study](https:
 
 ## Free or Premium
 
-Focus up to 30 minutes and 1 scheduled block are free. Premium gives Focus up to 4 hours and as many blocks as you need.
+Focus and scheduled blocks are free for one app of your choice, with no cap on how long or how many. With Premium they close all your apps at once, and you get [Strict mode](/features/strict-mode) for the hours that need it.

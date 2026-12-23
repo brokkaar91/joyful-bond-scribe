@@ -5,7 +5,7 @@ description: "ScreenLimit helpt je stoppen met doomscrollen op Android: een pauz
 lead: "Doomscrollen is geen kwestie van wilskracht. Een feed is gebouwd zonder einde. ScreenLimit geeft je het einde dat ze weglaten: een pauze voordat je begint, en een check als je te lang blijft hangen."
 keyword: "doomscrollen stoppen app"
 kind: landing
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "Wat is het verschil tussen de pauze en de Scroll limit?"
     a: "De pauze komt voordat een app opengaat. De Scroll limit komt midden in een lange scroll in de app, standaard na 15 minuten."
@@ -14,7 +14,7 @@ faq:
   - q: "Sluit ScreenLimit me buiten mijn apps?"
     a: "Alleen als je daar zelf om vraagt. De pauze en de Scroll limit laten je altijd verder. Alleen Strict mode, die je zelf aanzet, houdt apps dicht."
   - q: "Heb ik Premium nodig?"
-    a: "Niet om te beginnen. Eén app is gratis zo lang je wilt, met pauze en de Scroll limit na 15 minuten. Premium doet hetzelfde voor elke app en laat je je eigen tijd kiezen. De eerste maand van het jaarabonnement is gratis."
+    a: "Niet om te beginnen. Eén app is gratis zo lang je wilt, met pauze, limieten, blokken en Focus. Premium doet hetzelfde voor al je apps, met Strict mode, websites blokkeren en je hele weekrapport erbij. De eerste maand van het jaarabonnement is gratis."
 related:
   - /blog/how-to-stop-doomscrolling
   - /features/doomscroll-limit

@@ -74,16 +74,17 @@ this bar, it is not published.
 - Only features that are in the app now, by their exact names (English in every
   language, like a brand name; only the Dutch pause is "Pauze"): Pause (before the apps
   you choose), Daily limit, App limit (minutes per app per day), Scroll limit (a pause in
-  the middle of a long scroll; Premium), App block (blocks on a schedule), Site block
-  (Premium; gambling and adult sites free), Strict mode (Premium), Focus, the weekly
-  overview and the 7-day challenge. Never the old names (App timers, Doomscroll limit,
+  the middle of a long scroll), App block (blocks on a schedule), Site block (Premium;
+  gambling and adult sites free), Strict mode (Premium), Focus, the weekly overview (the
+  full one is Premium) and the 7-day challenge. Never the old names (App timers, Doomscroll limit,
   Feed filter, Websites); the tests fail on "Doomscroll limit". URLs such as
   /features/app-timers and search keywords like "app timer android" stay as they are,
   because that is what people type. No account; usage stays on the phone; no ads or
   trackers.
-- Prices: free for one app of your choice (pause, App limit, Scroll limit at 15 minutes, 1 block, Focus up to
-  30 minutes); Premium for every app, €6.99/month or €39.99/year with the first month free; students
-  €19.99/year (with a code sent to a school email address); lifetime €59.99 as a launch
+- What is free and what it costs: `docs/brand/BRAND.md`, "Free and Premium", always. In short: one app of
+  your choice is free with nothing cut short (pause, App limit, Scroll limit, blocks and Focus); Premium is every
+  app, plus Strict mode, Site block and the full week, €6.99/month or €39.99/year with the first month free;
+  students €19.99/year (with a code sent to a school email address); lifetime €59.99 as a launch
   offer (regular €119.99). Android only, launching January 2027 (until then: waitlist).
 - English is American English: behavior, realize, program, canceled, gray.
 - Never mention Think first, Detox Together or hiding Reels/Shorts: Think first is off, the other two are removed from the app.

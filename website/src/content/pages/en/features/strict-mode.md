@@ -5,7 +5,7 @@ description: "For when you really mean it: Strict mode keeps your chosen apps cl
 lead: "For the hours you really mean it. A strict block can't be switched off halfway: the apps stay closed instead of offering a choice. There is always a fair way out, after a wait."
 keyword: "strict mode app blocker"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-23
 faq:
   - q: "Can I uninstall ScreenLimit during Strict mode?"
     a: "Yes. Uninstalling is never blocked. Your phone stays yours."
@@ -50,7 +50,7 @@ In your pause settings you can also choose "Strict". That only makes the [pause]
 
 - **Use it for a few hours that matter,** not all day. A strict block for bedtime or an exam morning works better than a permanent wall you end up resenting.
 - **Rules beat willpower at night.** The rule "after 23:00" starts by itself, so you never have to decide in the evening.
-- **When Premium ends,** nothing locks you in: a strict block ends, extra blocks rest, and your settings stay.
+- **When Premium ends,** nothing locks you in: a strict block ends, one app keeps its pause, limits and blocks, and your settings stay.
 
 ## Free or Premium
 
