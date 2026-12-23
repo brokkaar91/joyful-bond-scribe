@@ -16,6 +16,9 @@ export const PHONE_MANUAL: PhoneManual = {
     'premium/invite',
   ],
   texts: {
+    // Without inviting (see above) the chapter is about Premium alone.
+    'Premium and friends': { en: 'Free and Premium', nl: 'Gratis en Premium', de: 'Gratis und Premium', fr: 'Gratuit et Premium' },
+    'Free, Premium, invites': { en: 'What you get with each', nl: 'Wat je bij elk krijgt', de: 'Was jeweils dabei ist', fr: 'Ce que comprend chaque formule' },
     /* ------------------------------------------------ start/setup */
     'Allow usage access and ScreenLimit reads Android’s own log, on your phone: your daily average, the apps that pull hardest, how often you opened them, and how late you were on last night. Not now? It goes on without numbers and measures from today.': {
       en: 'Say yes to Screen Time. In the EU your iPhone then shares your own numbers with ScreenLimit, on your phone: your daily average and the apps that pull hardest. No numbers? It simply goes on without them.',

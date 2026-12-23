@@ -7,9 +7,20 @@ Geoff wants an iPhone version of the app. It stays one code base: screens, texts
 stores, database, facts and the RevenueCat code are React Native and shared. What sees, pauses and closes apps is
 Android code today. That part has to be written again in Swift, on Apple's Screen Time API.
 
-**Where things stand.** Android goes first: it is in the closed test, not in the store yet. The layout of the app
-is still open (`docs/TODO.md`, section 5: options A and D, and a board with six places). So build the part *under*
-the screens first. Do not redesign screens here: whichever layout wins has to run on both phones.
+**Where things stand (2026-12-23).** Geoff said "Bouw de apple versie" on 2026-12-22. Steps 2 and 3 are written: the
+shared app runs on iOS, and the Apple side (permission, picker, shields, pause, limits, blocks, sites, minutes) is Swift
+of our own. **Nothing has run on a real iPhone yet**, and only there can the blocking itself be seen. Step 4 waits for
+Geoff's Apple account. Android still goes first: it is in the closed test, not in the store.
+
+The layout of the app is still open (`docs/TODO.md`, section 5). Do not redesign screens here: whichever layout wins
+has to run on both phones.
+
+**What Geoff decided for the iPhone:**
+- As close to Android as possible (2026-12-22).
+- **The pause has no time.** It is opening or closing, nothing else, and comes back at every opening as far as iOS lets
+  us. Never write or build "open for … minutes" around the pause. Time belongs to the Scroll limit (2026-12-22).
+- **Scroll limit: 10 minutes on the iPhone** (`src/config/scroll.ios.ts`). Android keeps 15.
+- iOS 26.5 and later: proposed twice, not answered. The app is built for it.
 
 ## Limits
 
@@ -64,10 +75,8 @@ Found in step 1; it changes the plan. Pages: `familycontrols/familyactivitydata`
   know the bundle id, so "Toch openen" can open well-known apps by their own link (`instagram://`); apps without a known
   link, and everyone without data access: lift the shield and say "Je kunt nu terug naar Instagram". Whether iOS shows its
   small "back" link at the top left after `openParentalControlsApp` is not documented: real iPhone.
-- **A pause per opening does not exist here.** Nothing tells us an app was opened; the shield is simply there until we lift it, and
-  after "Toch openen" we choose when it returns. Plan: after a set number of minutes of use (an event), and at the latest
-  when a 15-minute schedule ends. Closing and reopening within that time gives no new pause. How exact events
-  are is a real-iPhone question.
+- **A pause per opening.** Nothing tells us an app was opened or left; the shield simply lies there until we lift it, and
+  we choose when it returns. See "How it works" for what we do about that: it is back about two to three minutes after the user left.
 - **Testing without a Mac.** The simulator build needs no Apple account
   ([Expo](https://docs.expo.dev/build-reference/simulators/)); it proves that the Swift compiles, not that blocking works. For a real iPhone,
   EAS internal distribution uses ad hoc profiles, and those need Apple's approval for the app and every extension
@@ -77,15 +86,15 @@ Found in step 1; it changes the plan. Pages: `familycontrols/familyactivitydata`
   react-native-device-activity README says it cannot be done. Safest plan: ask for approval early.
 - **Asking for approval.** Per identifier: Identifiers → the App ID → tab Capability Requests → Request. Only the Account Holder can.
   Apple gives no waiting time. Identifiers: `com.getscreenlimit.app` and, each with that in front, `.ActivityMonitor`,
-  `.ShieldAction`, `.ShieldConfiguration`, `.ActivityReport`.
+  `.ShieldAction`, `.ShieldConfiguration`. (No report extension: in the EU our own screens show the minutes.)
 - **Library or own code: our own Swift module** with extensions through `@bacons/apple-targets` (Expo 53 and up; knows the
   shield and monitor extensions). react-native-device-activity is still at 0.6.1 (2026-02-19), from before iOS 26.4, and its README
   mentions neither the new buttons nor EU data access. Use it as an example, not as a dependency.
 - **Xcode and Expo.** `openParentalControlsApp` needs the iOS 26.5 SDK. Expo's images: SDK 53 gets Xcode 16.4 by
   default, SDK 57 gets Xcode 26.6. An Expo upgrade also touches Android, so it belongs on `main`, planned with the other
-  conversation, not here. Until then: try the image `macos-tahoe-26.5-xcode-26.6` with SDK 53; not proven. The Xcode 27 images need the
+  conversation, not here. Until then the image `macos-tahoe-26.5-xcode-26.6` with SDK 53: that works, with the two repairs in `withScreenTimeNative.js`. The Xcode 27 images need the
   UIKit scene life cycle, which Expo offers from SDK 57.
-- **Which iPhones: iOS 26.5 and up (proposal, Geoff decides).** One version with the full pause and, in the EU, the numbers.
+- **Which iPhones: iOS 26.5 and up (proposal).** One version with the full pause and, in the EU, the numbers.
   Apple's last figures (June 7, 2026): 79 % of iPhones on iOS 26, 14 % on iOS 18
   ([Apple](https://developer.apple.com/support/app-store/)). That counts all of iOS 26, not 26.5, and there is no newer figure since
   iOS 27 came out in September. Older versions would need a second, poorer pause.
@@ -96,43 +105,113 @@ Found in step 1; it changes the plan. Pages: `familycontrols/familyactivitydata`
 - **The App Store shows the seller.** An individual account shows Geoff's own legal name; an organization needs a legal entity and a
   D-U-N-S number. EU trader rules also put an address, phone number and email address on the store page.
 
-**Only a real iPhone can show:** whether `openParentalControlsApp` works well (no field reports found), the back link,
-how exact events are, which browsers follow, the EU question, and memory limits of the extensions.
+## How it works
 
-## What that means per feature
+**One plan, one engine.** TypeScript decides, Swift carries out. `src/lib/iphonePlan.ts` turns the settings (apps, limits,
+blocks, Focus, sites, quiet hours, texts in the user's language) into one JSON plan. The app writes it to the shared
+folder (App Group) whenever something changes. Our three extensions read it there, because iOS runs them while the app is
+closed. What lies over an app is decided in one place, `ios/Shared/Engine.swift`: no Apple frameworks in it, tested on
+any computer, and in the same order as `src/lib/pauseDecision.ts` on Android.
 
-Corrected in step 1. "EU data" = the extra permission above; the other column is for everyone without it.
+| Piece (`modules/screentime-native`) | What it does |
+|---|---|
+| `ios/Shared/` | Plan, engine, texts on the shield, alarms, the shared folder. Used by the app and all extensions |
+| `ios/ScreenTimeNativeModule.swift` | What JavaScript calls: ask permission, picker, set the plan, what happened, minutes |
+| `targets/ActivityMonitor` | iOS wakes it at an alarm: minutes of use, a limit, the start or end of a block |
+| `targets/ShieldAction` | A button on the shield was tapped |
+| `targets/ShieldConfiguration` | What the shield says |
+| `plugin/withScreenTimeNative.js` | Repairs for Xcode 26 with Expo SDK 53, no push entitlement |
+| `src/native/*.ios.ts`, `src/services/*.ios.ts` | The same functions the screens already use on Android |
 
-| Feature | On the iPhone | Without EU data |
+**The pause.** The shield asks: "Take the pause" or "Do something else". The first opens ScreenLimit
+(`openParentalControlsApp`) with the breathing and the fact, then "Open anyway" lifts the shield and opens the app by its own
+link, or says "You can go back now" (`src/app/pause/go-back.tsx`). A visit then runs until the user has left. iOS only
+reports minutes of use, so we set an alarm for every minute: silence for a while, or the phone used elsewhere for 3
+minutes, means the app was left, and the shield is back. When iOS gives no usable sign at all it returns after 15 minutes.
+Tap "Take the pause" twice within a minute without ScreenLimit coming up, and the shield opens the app itself: a pause is
+never a dead end (rule 5 in `CLAUDE.md`). A strict block has no such way out; its wait is in ScreenLimit.
+
+**iOS is not a reliable witness.** Developers report that on iOS 26 it sometimes says at once that ten minutes were
+used, or says nothing. So the engine never believes what cannot be true, asks again later, and writes it down ("early").
+
+**Twenty alarms at most**, for everything together: five are for visits. At most 50 apps under a shield and 50 websites.
+
+### Per feature
+
+"Minutes" means the extra permission in the EU. Everyone else, and everyone who says no, has the last column.
+
+| Feature | On the iPhone | Without the minutes |
 |---|---|---|
-| Pause | The shield names the app and invites; its button opens ScreenLimit for the 8 seconds with a fact; "Toch openen" lifts the shield and opens the app. Returns after a set time of use, not at every opening | The same, but the user goes back to the app themselves |
-| Scroll limit | Scroll distance cannot be measured. 15 minutes of use since the last pause, through an event | Same |
-| App limit, Daily limit | An event at the limit, then the shield with the longer pause (16 s) | Same |
-| App block, Focus | A shield with a schedule. Under 15 minutes: start a 15-minute schedule in the past so it ends on time (to prove in step 3) | Same |
-| Strict mode | Only our own rules inside the app. Withdrawing the permission in Settings always works | Same |
-| Site block | Web domains, Safari first | Same |
-| Screen time, years, week | Real minutes and pickups per app, in our own screens | Ask for the daily average; numbers only through a report extension, and that can wait |
-| Lists of chosen apps | Names from Apple's data; icons through Apple's own label for a token (a small native view) | Names and icons only through that label |
-| Widgets | WidgetKit, and Focus as a control | Focus only, no minutes |
-| "ScreenLimit is off" | The permission status, including "another app now has the data". No battery settings, no brands | The permission status |
-| Payments | RevenueCat with its own `appl_` key, products in App Store Connect | Same |
+| Pause | Shield → ScreenLimit → open or not. Longer when a limit is used up, as on Android | An app without a name reads "this app"; the user goes back to it themselves |
+| Scroll limit | Counts minutes in the app, not scrolling: a long video counts too. 10 minutes, then "Stop scrolling" or "5 more minutes" | Same |
+| App limit, Daily limit | A heads-up at 80 %; at the limit the longer pause, at once | Same |
+| App block, Focus, evening | Shield for as long as the block runs, also through the night | Same |
+| Strict mode | No way out on the shield, the wait is in ScreenLimit. Taking away Screen Time in Settings always works | Same |
+| Site block | iOS does it: Apple's own page, **without "Open anyway"**, and at most 50 sites | Same |
+| Today, Insights, years, weekly report | Real minutes per app. No "times opened": Apple does not give that | No minutes, so no week and no years; pauses and blocks do count |
+| Choosing apps | Our own list, most used first | Apple's own list; we show the names through Apple's label |
+| Banks, phone, signing in | Never paused, recognized by name | Cannot be recognized: a text asks to leave them out |
+
+**Not in this version, and why:** home-screen widgets (own WidgetKit work, later); inviting friends for Premium (Apple's rules
+for rewards first); Google sign-in (Apple then also wants "Sign in with Apple"; the e-mail code works); dimming the screen
+and "times opened" (iOS does not let an app do that or know that). The manual says it right for the iPhone: `src/data/manualPhone.ios.ts`.
+
+**Launch advice: EU first.** Outside the EU (UK, US, Switzerland) an iPhone never shares its minutes, so Today and Insights
+stay without numbers and the weekly report in Premium cannot be delivered. So: start with the EU storefronts, and decide about
+the rest once we know what is left of Premium there.
+
+### Only a real iPhone can show
+
+1. Whether `openParentalControlsApp` really opens ScreenLimit. The whole pause rests on it, and no field report was found.
+2. How soon after leaving the pause is back, and how often iOS calls an alarm too early or not at all.
+3. The way back to the app: its own link (iOS may ask once "Open in Instagram?"), and whether iOS shows its small back link.
+4. How Apple's question for the minutes looks, and whether that entitlement needs its own approval. If Apple holds it back:
+   `MINUTES_FROM_APPLE = false` in `app.config.ts`, the rest keeps working.
+5. Which browsers follow a site block, and whether it switches off private browsing in Safari.
+6. What someone of 13 to 17 sees. With a child account a parent has to approve.
+7. Whether the extensions stay within their memory (about 6 MB for the monitor).
+8. How large Apple's label draws icon and name in our lists.
+
+### Building and testing
+
+```bash
+npm run typecheck && npm run typecheck:ios && npm run lint && npm test     # both phones
+SWIFTC=<path to swiftc> bash modules/screentime-native/tests/run.sh         # the engine, also on Linux (Swift 6.1)
+npm run check:bundle && npm run check:bundle:ios
+PHONE=iphone python3 tools/preview/build.py                                 # every screen in a browser
+npx eas build --platform ios --profile iphone-simulator --no-wait           # free, no Apple account; 15 iOS builds a month
+```
+
+- `tests/plan.json` is the plan both sides agree on. After a deliberate change: delete it, run the Jest test (it writes it
+  again), then the Swift tests.
+- The simulator build also starts the app, walks past the screens and keeps pictures and logs (`scripts/ios-simulator.sh`). It
+  proves that the Swift compiles and the app runs. It has no Instagram to cover, so it does not show that blocking works.
+- **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
+- A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small
+  difference: `IPHONE` from `@/config/phone`.
+- To prove Android has not changed: build the preview of `main` and of this branch and compare the pictures byte for byte
+  (2026-12-23: 51 screens, all equal; the Android config too).
 
 ## Order of work
 
-1. **Facts and pictures (done 2026-12-22, waiting for Geoff's go).** Settle the open points and correct the tables. Then make one page for Geoff
-   (an Artifact, in Dutch, Aurora Glass): what stays the same, what will be different, what an iPhone cannot do, and
-   how the pause will look on an iPhone. Below it his own list, with where to click and what to paste: the Apple
-   Developer account, the permission form for the app and each extension, and an iPhone to test on. Ask him, once and
-   together, what only he knows: which iPhone and iOS he can test on, whether he has a Mac, account as a person or
-   as a company. Then stop and ask whether to go on.
-2. **The app runs on iOS without closing apps.** `ios` in `app.config.ts`, `npx expo export --platform ios` works,
-   screens about Android settings get an iPhone text or stay hidden, nothing breaks without the native module.
-3. **Swift:** permission, picker, shield, pause, limits, blocks, report. Prove each part with a cloud build for the
-   simulator, and write down what only a real iPhone can show.
-4. **With Geoff's Apple account:** his iPhone, TestFlight, payments, App Store texts and pictures.
+1. **Facts and pictures:** done 2026-12-22.
+2. **The app runs on iOS without closing apps:** done 2026-12-23.
+3. **Swift:** written 2026-12-23, tested as far as a computer can.
+4. **With Geoff's Apple account (next).** In this order: the account ($99 a year); the App IDs with Family Controls and the
+   App Group; ask Apple's approval for the app and the three extensions; a development build on Geoff's iPhone and the
+   eight points above; TestFlight; products and a RevenueCat key for Apple (`EXPO_PUBLIC_REVENUECAT_IOS_KEY`); App Store
+   texts and pictures, and the website.
+
+**Still to answer (Geoff):** which iPhone and iOS he can test on; whether he has or can borrow a Mac; the Apple account
+in his own name or a company's.
+
+**Idea, not built, ask first:** a Shortcuts automation "when Instagram is closed → ScreenLimit: pause again". iOS does tell
+Shortcuts when an app closes, so the pause would be there at every opening, exactly. The user has to set it up once per phone.
 
 ## Log
 
 - 2026-12-22: branch and brief made. The preview tool (`tools/preview`) comes from the branch `proef/a-en-d`.
 - 2026-12-22: step 1. Open points settled in Apple's and Expo's documentation; EU data access (iOS 26.4) found; page for
   Geoff made. Nothing built, nothing tried on a device.
+- 2026-12-22 and 23: Geoff's go. The shared app on iOS, the Swift side, texts and manual for the iPhone in four languages.
+  `main` merged in several times. Simulator builds: see "Building and testing".

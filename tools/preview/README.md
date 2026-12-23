@@ -20,6 +20,12 @@ Query: `lang=nl|en|de|fr` · `premium=0|1` · `trial=1` (with premium=1: in the 
 `usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
 all) · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
+**The iPhone version** (branch `iphone`): `PHONE=iphone python3 tools/preview/build.py`, and `PHONE=iphone` before `shot.js` too. Its
+phone is `shims/iphone.js`. Extra in the query: `data=0` (Screen Time allowed, but no minutes and no names) · `detect=0` (not asked
+yet) · `denied=1` (the user said no) · `asked=pause|limit|scroll|block|strict` with `app=N` and the route `/today` (what opens after a tap
+on the shield of the Nth app). The shield itself is drawn by iOS and is not in here. Over Today the green button and the background glow
+are missing in these pictures: a browser mixes up the colors of two screens, a phone does not.
+
 **The phone pictures on the website** come from here too. Do this whenever a screen, a name or a slogan changes
 (CLAUDE.md, "One change, everywhere"), so the homepage never shows an old app:
 
