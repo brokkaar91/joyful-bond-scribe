@@ -28,8 +28,9 @@ Laatst bijgewerkt: 13 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
-- [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 8 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/d8_osZBovSe2tylH4h8xerCgoxwgaCuY3ELsDdengsU.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 kun je overslaan.
-- [ ] Versiecode 8 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, en vooral hoofdstuk 7 (de gratis versie met één app)
+- [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 12 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/bjgi6t9Vq_tE3gCXzX6dIldHgAA1iLaFw83Wct-UjBs.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 tot en met 11 kun je overslaan.
+- [ ] Winkelvermelding vervangen in Play Console: de volledige beschrijving (`docs/store/LISTING.md`), de 8 screenshots per taal (`docs/store/screenshots/`) en de functieafbeelding (`docs/store/feature-graphic-*.jpg`). De beelden tonen nu de echte app.
+- [ ] Versiecode 12 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, en vooral hoofdstuk 7 (de gratis versie met één app)
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
 - [ ] Gratis account: op 60 tikken start Focus ook, en alleen je gratis app gaat dicht
