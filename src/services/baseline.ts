@@ -6,7 +6,7 @@ import { useUsage } from '@/store/usage';
 
 /**
  * The "before" week is measured during setup. When usage access was not given
- * then, there was nothing to measure, and "time back", the challenge and the
+ * then, there was nothing to measure, and "time back" and the
  * free apps order all had no baseline. As soon as access is given, this
  * measures it after all: the 7 full days before ScreenLimit was set up, as far
  * as Android still has them.

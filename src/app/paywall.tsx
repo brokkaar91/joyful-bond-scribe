@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -21,11 +21,10 @@ import { timeBackFromTimers } from '@/lib/appTimers';
 import { setSetting } from '@/db/repositories';
 import { formatDay, formatDuration } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
-import { trialBadge, trialButton, trialLabel } from '@/lib/trial';
+import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
-import { startMyChallenge } from '@/services/challenge';
 import { studentVerifiedAt } from '@/services/student';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -120,9 +119,8 @@ export default function Paywall() {
     setError('');
     setOfferRestore(false);
     if (PREMIUM_PREVIEW) {
-      // Test builds: the whole week can be tried without a purchase.
-      await startMyChallenge();
-      router.replace('/challenge');
+      // Test builds: everything is open already.
+      close();
       return;
     }
     if (!live) {
@@ -141,13 +139,10 @@ export default function Paywall() {
       return;
     }
     await apply(outcome.entitlement);
-    const e = outcome.entitlement;
-    const running = usePremium.getState().challenge;
-    const runningNow = running && Date.now() < running.endsAt;
-    if (e.kind === 'trial' || !runningNow) {
-      await startMyChallenge();
-    }
-    router.replace('/challenge');
+    // Back to where Premium was wanted, with one plain confirmation.
+    const m = welcomeToPremium(outcome.entitlement, Date.now());
+    close();
+    Alert.alert(m.title, m.body);
   }
 
   async function onRestore() {

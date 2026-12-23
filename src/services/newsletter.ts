@@ -26,7 +26,7 @@ export function dismissNewsletter(): Promise<void> {
 
 export async function subscribeNewsletter(
   email: string,
-  source: 'app-challenge' | 'app-report',
+  source: 'app-report',
   send: typeof fetch = fetch,
 ): Promise<SubscribeResult> {
   const address = email.trim().toLowerCase();

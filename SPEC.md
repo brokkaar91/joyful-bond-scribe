@@ -96,7 +96,7 @@ Grace window: after "Open anyway" or an intention, no new pause for that app unt
 - A3 and A7 show "what works for you" in plain words. All on device.
 
 ## 11. Subscription (decide pricing before phase 6)
-> Decided and built on 2026-09-24: see docs/DECISIONS.md "Premium, free version and the 7-day challenge".
+> Decided and built on 2026-09-24: see docs/DECISIONS.md "Premium, free version and the 7-day challenge" (the challenge left the app on 2026-12-23).
 - RevenueCat, Google Play Billing. Proposed: free = pause, Think first, budget, Today; Premium = lab, weekly report, Time back history, Deep Pause, hard block, feed filter, circle, browser AI. Monthly + yearly + optional lifetime. First month of the yearly plan free (2026-12-22). What is free now: one app with nothing cut short; Premium is every app, Strict mode, Site block and the full week (2026-12-23, docs/DECISIONS.md). Clear subscription disclosure screen.
 
 ## 12. Website (separate folder `/website`)

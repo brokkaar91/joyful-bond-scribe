@@ -32,7 +32,6 @@ export async function deleteEverything(): Promise<void> {
   });
 
   const premium = usePremium.getState();
-  usePremium.setState({ challenge: null });
   useOnboarding.setState({ measured: null, measuring: false });
   await premium.apply(premium.entitlement);
 

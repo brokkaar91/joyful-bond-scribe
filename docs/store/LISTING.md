@@ -231,7 +231,7 @@ ScreenLimit est pour tout le monde à partir de 13 ans. C’est un outil de bien
 1. **Store listing experiments** (Play Console → Grow users → Store listing experiments): test
    eerst de korte beschrijving (deze tegen een variant), daarna de screenshots. Laat elke test
    minstens 7 dagen lopen, 50/50.
-2. **Beoordelingen:** de app vraagt al om een beoordeling een week na de start, of na een geslaagde
-   challenge-week (`src/services/review.ts`). Beantwoord elke review in Play Console; dat telt mee.
+2. **Beoordelingen:** de app vraagt al om een beoordeling, een week na de start (`src/services/review.ts`).
+   Beantwoord elke review in Play Console; dat telt mee.
 3. **Kijk in Play Console → Statistics → Store performance** welke zoektermen mensen naar je pagina
    brengen, en schuif die woorden na een maand hoger in de beschrijving.

@@ -18,7 +18,7 @@ Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after openi
 
 Query: `lang=nl|en|de|fr` · `premium=0|1` · `onboarded=0` (first start) · `detect=0` (accessibility off) ·
 `usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
-all) · `challenge=N` · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
+all) · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
 **The phone pictures on the website** come from here too. Do this whenever a screen, a name or a slogan changes
 (CLAUDE.md, "One change, everywhere"), so the homepage never shows an old app:

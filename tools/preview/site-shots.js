@@ -30,7 +30,6 @@ const SHOTS = {
   blocks: { at: EVE, url: `/blocks?${base}`, wait: 2500 },
   timers: { at: DAY, url: `/onboarding/timers?${base}`, wait: 3000 },
   storyhour: { at: EVE, url: `/week-story?demo=1&${base}`, wait: 3500 },
-  challenge: { at: EVE, url: `/challenge?challenge=4&${base}`, wait: 2500 },
   invite: { at: EVE, url: `/invite?demo=1&${base}`, wait: 2500 },
   // Only for the Play Store; the site shows the pause by day.
   night: { at: NIGHT, url: `/pause/doomscroll?demo=1&${TT}&minutes=15&loops=2&meters=84&late=1&alarm=07:30&${base}`, wait: 8500, label: '23:22', store: true },

@@ -54,6 +54,7 @@ maak dan een screenshot en stuur hem naar Claude.
 | 5.1 | Vergelijk "schermtijd vandaag" op de widget met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
 | 5.2 | Kijk na een paar dagen bij Inzichten | Alleen de dagen sinds je begon tellen mee als tijd terug; de dagen ervoor zijn grijs |
 | 5.3 | Instellingen → Mijn gegevens exporteren | Android vraagt waar het bestand heen moet |
+| 5.4 | Open je weekrapport en scrol naar onderen | Een kaartje "Eén korte tip per week?" om je met je mailadres aan te melden. Zeg je nee, dan komt het niet terug |
 
 ## 6. Kopen (als licentietester, zonder echt geld)
 
@@ -62,6 +63,7 @@ maak dan een screenshot en stuur hem naar Claude.
 | 6.1 | Open het betaalscherm | Jaarlijks met "1 MAAND GRATIS", Maandelijks en Voor altijd, met de prijzen van Google. Staat er nog "7 DAGEN GRATIS", dan staat de nieuwe aanbieding in Play Console nog niet aan |
 | 6.2 | Doe de studentencheck met een school-mailadres | Er komt een code, en daarna zie je de studentenprijs |
 | 6.3 | Koop maandelijks en open het betaalscherm weer | "Je hebt Premium", met de knop om naar jaarlijks te gaan |
+| 6.4 | Start (met een ander testaccount) het jaarabonnement met de gratis maand | De melding "Je gratis maand is begonnen", met tot welke datum hij gratis is. Daarna ben je terug waar je was. Er begint geen programma van zeven dagen meer |
 
 ## 7. Gratis versie (één app)
 
@@ -76,8 +78,9 @@ maak dan een screenshot en stuur hem naar Claude.
 | 7.7 | Vandaag → Focus, schuif naar 1 uur en start | Focus start zonder betaalscherm en sluit alleen je gratis app |
 | 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten. Onder "Nog 5 minuten" staat dat je scherm dan langzaam donkerder wordt |
 | 7.9 | Tik op "Nog 5 minuten" en blijf in de app | Het scherm wordt langzaam donkerder en warmer, en is weer normaal zodra je de app verlaat. Uitzetten kan bij Instellingen → Scroll limit → Scherm dimmen |
-| 7.10 | Open Inzichten | Je ziet je tijd terug en elke dag naast je oude gebruik. Daaronder staat één kaart: "Er zit meer in je week" |
-| 7.11 | Tik op die kaart, op Strict mode, en op een eigen website bij Site block | Alleen hier zie je Premium |
+| 7.10 | Kijk op Vandaag bij "Waar je tijd heen ging" | Er staat "Vandaag", zonder keuze voor week of maand. Met Premium staan die er wel |
+| 7.11 | Open Inzichten | Je ziet je tijd terug en elke dag naast je oude gebruik. Daaronder staat één kaart: "Er zit meer in je week" |
+| 7.12 | Tik op die kaart, op Strict mode, en op een eigen website bij Site block | Alleen hier zie je Premium |
 
 ## Meld dit altijd meteen
 

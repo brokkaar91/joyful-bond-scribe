@@ -82,7 +82,6 @@ export type HelpSpot =
   | 'siteKey'
   | 'oem'
   | 'premium'
-  | 'challenge'
   | 'invite';
 
 function article(chapterId: string, a: StoredArticle, lang: Language): ManualArticle {

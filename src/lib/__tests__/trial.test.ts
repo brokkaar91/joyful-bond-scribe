@@ -1,5 +1,5 @@
 import { FREE_ENTITLEMENT, type Entitlement } from '../premium';
-import { TRIAL_REMINDER_MS, diamondState, isMonth, trialBadge, trialButton, trialReminder } from '../trial';
+import { TRIAL_REMINDER_MS, diamondState, isMonth, trialBadge, trialButton, trialReminder, welcomeToPremium } from '../trial';
 
 const DAY = 24 * 60 * 60 * 1000;
 // Tuesday 22 December 2026, 14:00.
@@ -24,6 +24,22 @@ describe('how long the trial is', () => {
     expect(trialBadge(7)).toBe('7 DAYS FREE');
     expect(trialButton(30)).toBe('Start my free month');
     expect(trialButton(7)).toBe('Start my free trial');
+  });
+});
+
+describe('welcomeToPremium', () => {
+  it('says until when the free month lasts, and that a reminder comes', () => {
+    const m = welcomeToPremium(trial, START.getTime());
+    expect(m.title).toBe('Your free month has started');
+    expect(m.body).toContain('free until 21 January');
+    expect(m.body).toContain('two days before');
+  });
+
+  it('does not call a shorter trial a month, and names no date once it is paid', () => {
+    expect(welcomeToPremium({ ...trial, expiresAt: START.getTime() + 7 * DAY }, START.getTime()).title).toBe('Your free trial has started');
+    const paid = welcomeToPremium({ ...trial, kind: 'lifetime', expiresAt: null }, START.getTime());
+    expect(paid.title).toBe('Premium is on');
+    expect(paid.body).not.toContain('until');
   });
 });
 

@@ -16,9 +16,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { openDb } from '@/db';
 import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
-import { fillEmptyChallenge } from '@/services/challenge';
 import { trackInvite } from '@/services/invites';
-import { openNotificationTargets, registerNudgeActions, syncTrialReminder } from '@/services/notifications';
+import { dropChallenge, openNotificationTargets, registerNudgeActions, syncTrialReminder } from '@/services/notifications';
 import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -130,14 +129,15 @@ export default function RootLayout() {
       void ownAppOpened();
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
-      void usePermissions.getState().refresh().then(ensureBaseline).then(fillEmptyChallenge).catch(() => undefined);
+      void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
       void trackInvite().catch(() => undefined);
       // A Focus may have ended while the app was away.
       void runningFocus()
         .then((f) => updateFocusWidget(f?.endsAt ?? null))
         .catch(() => undefined);
     });
-    void ensureBaseline().then(fillEmptyChallenge).catch(() => undefined);
+    void ensureBaseline().catch(() => undefined);
+    void dropChallenge().catch(() => undefined);
     // An invited friend counts after 3 days of use; each start is a day seen.
     void trackInvite().catch(() => undefined);
 
@@ -180,7 +180,6 @@ export default function RootLayout() {
               by accident; every route below still has an explicit escape. */}
             <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-            <Stack.Screen name="challenge" />
             <Stack.Screen name="invite" />
             <Stack.Screen name="week-story" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
           </Stack>

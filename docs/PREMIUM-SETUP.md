@@ -89,10 +89,10 @@ sleutel (`sk_…`) komt nooit in de code. Maak een nieuwe build om hem te gebrui
   testlink.
 - Zet jezelf onder **Setup → License testing** als tester. Je betaalt dan
   niets, en Google laat proefperiodes en verlengingen in minuten verlopen in
-  plaats van dagen, zodat je de hele challenge snel kunt doorlopen.
-- Alleen de schermen en de challenge bekijken, zonder Play Store:
-  `npm run build:apk:premium`. In die testversie is Premium ontgrendeld en
-  start de challenge zonder aankoop. **Nooit** voor de Play Store gebruiken.
+  plaats van dagen, zodat je snel ziet wat er aan het eind van de gratis maand gebeurt.
+- Alleen de schermen bekijken, zonder Play Store:
+  `npm run build:apk:premium`. In die testversie is Premium ontgrendeld,
+  zonder aankoop. **Nooit** voor de Play Store gebruiken.
 
 ## 5. Voor de lancering
 

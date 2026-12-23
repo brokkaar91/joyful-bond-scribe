@@ -15,11 +15,11 @@ import { PrimaryButton, TextButton } from './Buttons';
 import GlassCard from './GlassCard';
 
 /**
- * An invitation, never a wall: one email field, shown at a good moment (the
- * challenge result, the weekly report), gone for good after "Not now" or a
+ * An invitation, never a wall: one email field, shown at a good moment (under
+ * the weekly report), gone for good after "Not now" or a
  * sign-up. Only the address is sent, never any screen time.
  */
-export default function NewsletterCard({ source }: { source: 'app-challenge' | 'app-report' }) {
+export default function NewsletterCard({ source }: { source: 'app-report' }) {
   const { c, t } = useTheme();
   const [state, setState] = useState<NewsletterState | null>(null);
   const [email, setEmail] = useState('');

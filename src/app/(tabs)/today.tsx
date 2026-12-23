@@ -13,7 +13,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  ChallengeTodayCard,
   DurationSlider,
   GlassCard,
   Icon,
@@ -52,7 +51,6 @@ import {
   type DeepPauseSession,
 } from '@/lib/deepPause';
 import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
-import { isChallengeOver } from '@/lib/challenge';
 import { activeApps, activeSchedules, restingApps, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
@@ -129,7 +127,6 @@ export default function Today() {
   const [now, setNow] = useState(new Date());
   const [focusMin, setFocusMin] = useState(60);
   const entitled = usePremium((s) => s.entitled);
-  const challenge = usePremium((s) => s.challenge);
   /** The session the ring shows: a strict one first, as that is what decides. */
   const [session, setSession] = useState<DeepPauseSession | null>(null);
   /** A breakable Focus running at the same time, which can still be ended. */
@@ -592,9 +589,6 @@ export default function Today() {
 
         {!running && !needsUsage ? null : focusCard}
 
-        {challenge && (!isChallengeOver(challenge, now) || !challenge.resultSeen) ? (
-          <ChallengeTodayCard challenge={challenge} now={now} />
-        ) : null}
         <InviteTodayCard />
 
         <View style={styles.section}>

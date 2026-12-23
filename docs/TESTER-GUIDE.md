@@ -148,5 +148,5 @@ Loop zelf dit lijstje door op een echte telefoon, voordat testers hem krijgen (1
 4. De tijdwielen kunnen draaien en slaan op.
 5. Today en Insights tonen cijfers (met gebruiksgegevens aan) en geen cijfers zonder.
 6. Taal wisselen naar Nederlands en terug.
-7. Premium-scherm opent met "1 month free"; de gratis maand en de 7-day challenge starten (met een testaccount).
+7. Premium-scherm opent met "1 month free"; de gratis maand start (met een testaccount), en je komt terug waar je was, met een korte bevestiging.
 8. App volledig sluiten en na een minuut weer openen: de pauze werkt nog steeds.
