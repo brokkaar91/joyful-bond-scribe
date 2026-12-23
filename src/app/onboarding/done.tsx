@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 
 import { DoorsShield, GlassButton, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
-import { formatBudgetLabel, formatHour } from '@/lib/format';
+import { formatDuration, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
 import { accountsAvailable } from '@/config/accounts';
 import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
@@ -71,7 +71,7 @@ export default function Done() {
     {
       icon: 'bars',
       label: tr('App limit'),
-      value: settings.budgetMin === 0 ? tr('Measuring your first week') : formatBudgetLabel(settings.budgetMin),
+      value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatDuration(settings.budgetMin) }),
     },
   ];
 
@@ -155,7 +155,7 @@ export default function Done() {
       ) : null}
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {tr('You can change all of this later. Every block can be opened anyway — except Strict, which you switch on yourself, and even that opens after a short wait.')}
+        {tr('You can change all of this later. Every block can be opened anyway, except in Strict mode. You switch that on yourself, and even then your app opens after a short wait.')}
       </Text>
       </Reveal>
     </OnboardingStep>

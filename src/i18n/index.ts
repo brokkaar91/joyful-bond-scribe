@@ -62,12 +62,17 @@ export type Vars = Record<string, string | number | null | undefined>;
 export function tr(en: string, vars?: Vars): string {
   const text = current === 'en' ? en : (TABLES[current][en] ?? en);
   if (!vars) return text;
-  return keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole)));
+  return keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? keepDuration(String(vars[key] ?? '')) : whole)));
 }
 
 /** "16 s" and "12 min" never break over two lines: a hard space between a number and its short unit. */
 export function keepUnits(text: string): string {
   return text.replace(/(\d) (?=(?:s|min|Min\.|h|u|m|km|ft|mi|%|Std\.)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
+}
+
+/** A whole duration inside a sentence, "3u 23m" or "3 h 23 min", never breaks in two either. */
+function keepDuration(value: string): string {
+  return value.replace(/(\d\s?(?:u|h|Std\.)) (?=\d)/g, '$1\u00a0');
 }
 
 /** "1 app" / "3 apps": picks the singular or plural English key, then translates. */
