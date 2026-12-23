@@ -66,8 +66,15 @@ Found in step 1; it changes the plan. Pages: `familycontrols/familyactivitydata`
 - **One app at a time on a phone.** If the user gives it to another app, our status falls back to `notDetermined`: detect that and say it kindly.
 - Everything must also work when someone says no: Apple's picker, tokens, no numbers.
 - Our privacy rule does not change: the data stays on the phone.
-- Not found in the documentation: whether Apple must approve this second entitlement separately, and how the question to
-  the user looks. Geoff can see the first in the Capability Requests tab.
+- **How the question looks** (simulator, iOS 26.5, 2026-12-23). First an alert: "“ScreenLimit” Would Like to Access App &
+  Website Usage. This allows ScreenLimit to track app and website usage and set time limits." [Don’t Allow] [Continue]. Then a
+  white sheet with App Usage, Website Usage ("which websites are visited, when, and for how long") and Limited Access ("Only
+  one app or service can access this data at a time."), and [Allow with Passcode] [Don’t Allow]. The same for an American
+  and a Dutch region, so what someone outside the EU really sees is still open.
+- **Websites:** that question covers them, but the Swift code never asks iOS which ones were visited. So our texts say
+  ScreenLimit "never looks at" them, not "never sees" them. Keep both true.
+- Not found in the documentation: whether Apple must approve this second entitlement separately. Geoff can see it in the
+  Capability Requests tab.
 
 ### Settled in step 1 (2026-12-22)
 
@@ -165,8 +172,8 @@ the rest once we know what is left of Premium there.
 1. Whether `openParentalControlsApp` really opens ScreenLimit. The whole pause rests on it, and no field report was found.
 2. How soon after leaving the pause is back, and how often iOS calls an alarm too early or not at all.
 3. The way back to the app: its own link (iOS may ask once "Open in Instagram?"), and whether iOS shows its small back link.
-4. How Apple's question for the minutes looks, and whether that entitlement needs its own approval. If Apple holds it back:
-   `MINUTES_FROM_APPLE = false` in `app.config.ts`, the rest keeps working.
+4. Whether the entitlement for the minutes needs its own approval, and what Apple asks outside the EU. If Apple holds it
+   back: `MINUTES_FROM_APPLE = false` in `app.config.ts`, the rest keeps working.
 5. Which browsers follow a site block, and whether it switches off private browsing in Safari.
 6. What someone of 13 to 17 sees. With a child account a parent has to approve.
 7. Whether the extensions stay within their memory (about 6 MB for the monitor).
