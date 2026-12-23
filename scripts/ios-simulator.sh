@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Runs on the build machine right after the iPhone simulator build: installs the
-# app, starts it, takes pictures and keeps the logs. It never fails the build;
-# what went wrong is in sim-output/result.txt, next to the pictures.
+# app, taps through it like a user, takes pictures and keeps the logs. It never
+# fails the build; what went wrong is in sim-output/result.txt, next to the pictures.
+#
+# A simulator has no shields: Apple's screen over another app, and measuring
+# use, only exist on a real iPhone. Everything around them runs here.
 set -uo pipefail
-OUT=sim-output
+cd "$(dirname "$0")/.."
+OUT=$PWD/sim-output
 ID=com.getscreenlimit.app
+GROUP=group.com.getscreenlimit.app
+export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true MAESTRO_DRIVER_STARTUP_TIMEOUT=240000
 mkdir -p "$OUT"
 say() { echo "$*" | tee -a "$OUT/result.txt"; }
 
@@ -14,31 +20,83 @@ say "app: ${APP:-not found}"
 ls "$APP/PlugIns" 2>/dev/null | sed 's/^/extension: /' | tee -a "$OUT/result.txt"
 /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist" | sed 's/^/minimum iOS: /' | tee -a "$OUT/result.txt"
 xcrun simctl list devices booted | tee -a "$OUT/result.txt"
+UDID=$(xcrun simctl list devices booted | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | head -1)
 
-xcrun simctl install booted "$APP" && say 'install: ok' || say 'install: FAILED'
 shot() { xcrun simctl io booted screenshot --type=jpeg "$OUT/$1.jpg" >/dev/null 2>&1 || say "no picture $1"; }
 # Not `launchctl | grep -q`: with pipefail that fails exactly when the app is found.
 running() { [[ "$(xcrun simctl spawn booted launchctl list 2>/dev/null)" == *"UIKitApplication:$ID"* ]]; }
+fresh() {
+  xcrun simctl uninstall booted "$ID" >/dev/null 2>&1
+  xcrun simctl install booted "$APP" && say 'install: ok' || say 'install: FAILED'
+}
+# macOS has no `timeout`.
+atmost() {
+  local limit=$1; shift
+  "$@" & local job=$!
+  (sleep "$limit"; kill "$job") >/dev/null 2>&1 & local guard=$!
+  wait "$job"; local code=$?
+  kill "$guard" >/dev/null 2>&1
+  return $code
+}
+# The app's own notes for the extensions: the plan, the alarms iOS took, what it refused.
+notes() { cp -R "$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime" "$OUT/notes-$1" 2>/dev/null || say "no notes $1"; }
+# walk <name> <flow> <language> <region>, with a video of it.
+walk() {
+  xcrun simctl io booted recordVideo --codec=h264 --force "$OUT/$1.mp4" >/dev/null 2>&1 & local video=$!
+  atmost 420 maestro test --test-output-dir "$OUT/maestro-$1" -e WALK="$1" -e WALK_LANGUAGES="($3)" -e WALK_LOCALE="$3_$4" \
+    "scripts/ios-walk/$2.yaml" > "$OUT/maestro-$1.log" 2>&1 && say "walk $1: to the end" || say "walk $1: stopped early, see maestro-$1.log"
+  kill -INT "$video" 2>/dev/null; (sleep 20; kill -9 "$video") >/dev/null 2>&1 & wait "$video" 2>/dev/null
+  running && say "still running after walk $1: yes" || say "still running after walk $1: NO"
+}
 
+fresh
 xcrun simctl launch booted "$ID" && say 'launch: ok' || say 'launch: FAILED'
 sleep 12; shot 01-start
-sleep 8; shot 02-start-later
-running && say 'still running after 20 s: yes' || say 'still running after 20 s: NO'
+running && say 'still running after 12 s: yes' || say 'still running after 12 s: NO'
 
-# A walk past the screens, through the app's own links: screenlimit:///settings/apps
-for path in onboarding/access onboarding/apps onboarding/timers onboarding/shield onboarding/done today blocks week more \
-  settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block settings/deep-pause \
-  settings/modules settings/nudges settings/about settings/site-key paywall help help/start/permissions 'pause/pause?demo=1'; do
+# Links may open the app without iOS asking first; Expo's own tools do it this way.
+/usr/libexec/PlistBuddy -c "Add :com.apple.CoreSimulator.CoreSimulatorBridge-->screenlimit string $ID" \
+  ~/Library/Developer/CoreSimulator/Devices/"$UDID"/data/Library/Preferences/com.apple.launchservices.schemeapproval.plist
+
+# The whole setup, tapped through: once in English, once on a Dutch phone, where
+# Apple may also share the minutes.
+walk setup-en setup en US
+notes setup-en
+fresh
+walk setup-nl setup nl NL
+notes setup-nl
+
+# A chosen app and a tapped shield, written down by hand: a simulator has neither.
+# From here on the app does it all itself, as on a real iPhone.
+xcrun simctl terminate booted "$ID"
+FILES=$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime
+sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pauseloop8.db" \
+  "insert or replace into apps (package, label, category, selected) values ('com.instagram.android', 'Instagram', 'scroll', 1)" || say 'app not written down'
+write() { python3 scripts/ios-walk/shield.py "$FILES" "$1" || say "not written down: $1"; }
+write app
+xcrun simctl launch booted "$ID" -AppleLanguages '(nl)' -AppleLocale nl_NL; sleep 10; shot 02-with-an-app
+notes with-an-app
+xcrun simctl terminate booted "$ID"
+write tapped
+walk pause pause nl NL
+notes after-the-pause
+
+# Past the other screens, through the app's own links: screenlimit:///settings/apps
+for path in today blocks week more settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block \
+  settings/deep-pause settings/modules settings/nudges settings/about settings/site-key settings/subscription paywall \
+  help help/start/permissions onboarding/access onboarding/apps onboarding/timers 'pause/pause?demo=1'; do
   xcrun simctl openurl booted "screenlimit:///$path" || say "link failed: $path"
   sleep 4; shot "10-$(echo "$path" | tr '/?=' '---')"
 done
-running && say 'still running after the walk: yes' || say 'still running after the walk: NO'
+running && say 'still running after the links: yes' || say 'still running after the links: NO'
 
-# The same app on a Dutch phone.
-xcrun simctl terminate booted "$ID"
-xcrun simctl launch booted "$ID" -AppleLanguages '(nl)' -AppleLocale nl_NL && sleep 8 && shot 20-nl
-
-xcrun simctl spawn booted log show --last 6m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
+# Maestro's pictures next to the others, a good deal smaller.
+find "$OUT" -name '*.png' | while read -r png; do
+  sips -s format jpeg -s formatOptions 80 "$png" --out "$OUT/$(basename "$png" .png).jpg" >/dev/null 2>&1 && rm "$png"
+done
+xcrun simctl spawn booted log show --last 25m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
+xcrun simctl spawn booted log show --last 25m --style compact \
+  --predicate 'subsystem IN {"com.apple.DeviceActivity", "com.apple.FamilyControls", "com.apple.ManagedSettings"}' > "$OUT/screen-time.log" 2>/dev/null
 grep -iE 'error|fault|exception|fatal' "$OUT/app.log" | grep -viE 'CFNetwork|boringssl|nw_|com.apple' | head -40 > "$OUT/errors.txt"
 say "lines with an error: $(wc -l < "$OUT/errors.txt")"
 head -15 "$OUT/errors.txt"

@@ -1,0 +1,17 @@
+# The pause the way a shield opens it: scripts/ios-simulator.sh wrote down that
+# its button was tapped. Breathe, then "Open anyway".
+appId: com.getscreenlimit.app
+---
+- launchApp:
+    arguments:
+      AppleLanguages: '${WALK_LANGUAGES}'
+      AppleLocale: '${WALK_LOCALE}'
+- waitForAnimationToEnd: { timeout: 2500 }
+- takeScreenshot: 'pause-1-breathe'
+- extendedWaitUntil:
+    visible: 'Open anyway|Toch openen'
+    timeout: 30000
+- takeScreenshot: 'pause-2-choose'
+- tapOn: 'Open anyway|Toch openen'
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: 'pause-3-opened'
