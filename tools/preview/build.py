@@ -49,6 +49,9 @@ s = open(W + '/src/data/facts.ts').read()
 i = s.index('Object.defineProperties({\n'); j = s.index('  };\n});', i)
 s = s[:j] + '  } as Fact, Object.getOwnPropertyDescriptors(rest));\n});' + s[j + len('  };\n});'):]
 open(W + '/src/data/facts.ts', 'w').write(s)
+# letters=1: first letters instead of other companies' logos, for the Play Store pictures.
+sub(W + '/src/components/AppIcon.tsx', 'const brand = site ? undefined',
+    "const brand = site || new URLSearchParams(window.location.search).get('letters') === '1' ? undefined")
 sub(W + '/src/i18n/detect.ts', 'getCalendars()[0]?.uses24hourClock ?? true', "navigator.language !== 'en-US'")
 for root, _, files in os.walk(W + '/src'):
     for f in files:

@@ -30,8 +30,10 @@ eight locks in the app, most of them halves (30 minutes of Focus, one block, a f
 - A number and its unit stay on one line in every language (`keepUnits` in `src/i18n`), and numbers in narrow tiles are sized
   to the room there is (`sizeToFit`). German and French write "1 h 12 min", which broke the pause and cut the picture
   people share.
-- The phone pictures on the website are made from the app itself, in four languages, with `tools/preview/site-shots.js`.
-  They still showed Feed filter, the old slogan and "No limit of 3".
+- The phone pictures on the website and in the Play Store are made from the app itself, in four languages, with
+  `tools/preview/site-shots.js`. The site still showed Feed filter, the old slogan and "No limit of 3"; the store showed
+  drawings of an older Today and Week, with "Let go". The store composition and headlines (Geoff's choice, "Drieluik 5")
+  are unchanged, and it shows first letters instead of other companies' logos.
 - What is free is written down once, in `docs/brand/BRAND.md` ("Free and Premium"); the scheduled tasks read it there.
 
 Replaces the free limits of 2026-12-22 (below) and the fixed 15 minutes of 2026-12-19.
