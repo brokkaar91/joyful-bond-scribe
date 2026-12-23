@@ -23,7 +23,7 @@ import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
 import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
 import { sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { doomscrollChoice } from '@/services/doomscroll';
+import { doomscrollChoice, willDim } from '@/services/doomscroll';
 import { leavePause } from '@/services/foregroundWatcher';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
@@ -94,6 +94,7 @@ export default function DoomscrollPause() {
   const [left, setLeft] = useState(breathe);
   const [mood, setMood] = useState<Mood | null>(null);
   const [busy, setBusy] = useState(false);
+  const [dims, setDims] = useState(false);
   const [alarm, setAlarm] = useState<Date | null>(demo ? nextAt(params.alarm) : null);
 
   // The phone's own next alarm, for "stop now: 7h 09m of sleep".
@@ -101,6 +102,10 @@ export default function DoomscrollPause() {
     if (!late || demo) return;
     void PauseLoopNative.getNextAlarm().then(setAlarm);
   }, [late, demo]);
+
+  useEffect(() => {
+    void willDim().then(setDims, () => undefined);
+  }, []);
 
   useEffect(() => {
     if (ready) return;
@@ -256,6 +261,12 @@ export default function DoomscrollPause() {
             disabled={left > 0 || busy}
             onPress={() => void more()}
           />
+          {/* Said before it happens: a screen that goes dark by itself looks broken. */}
+          {dims && (
+            <Text style={[t.caption, styles.dims, { color: c.textSecondary }]}>
+              {tr('Your screen then slowly gets darker, until you leave the app.')}
+            </Text>
+          )}
       </Reveal>
       <IntroStage play={play} hold={INTRO_MS - 250}>
         <FeedBrake play={play} night={late} />
@@ -366,6 +377,7 @@ const styles = StyleSheet.create({
   question: { gap: space.sm },
   moods: { flexDirection: 'row', gap: space.sm },
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  dims: { textAlign: 'center' },
   actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
   rest: { flexGrow: 1, gap: space.base },
 });

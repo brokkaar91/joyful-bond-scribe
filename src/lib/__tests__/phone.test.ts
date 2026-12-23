@@ -137,6 +137,7 @@ jest.mock('../../native/PauseLoopNative', () => ({
     },
     startDim: async () => true,
     stopDim: async () => undefined,
+    getPermissionStatus: async () => ({ accessibility: mockState.accessibility }),
   },
 }));
 
@@ -634,6 +635,16 @@ describe('the Scroll limit takes over', () => {
     await user.opensAnyway();
     await user.waits(15.2);
     expect(onScreen()?.route).toBe('doomscroll');
+  });
+
+  it('says beforehand that the screen gets darker, and only when it will', async () => {
+    await start(clock(14));
+    expect(await scroll.willDim()).toBe(true);
+    mockDb.settings.doomscroll = { dim: false };
+    expect(await scroll.willDim()).toBe(false);
+    mockDb.settings.doomscroll = { dim: true };
+    mockState.accessibility = false; // the slower fallback cannot dim
+    expect(await scroll.willDim()).toBe(false);
   });
 
   it('never comes up over the home screen or another app', async () => {

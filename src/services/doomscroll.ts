@@ -78,6 +78,16 @@ export async function doomscrollSettings(): Promise<DoomscrollSettings> {
   return effectiveSettings(await getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null));
 }
 
+/**
+ * Whether "5 more minutes" will slowly dim the screen, so the pause can say it
+ * beforehand: nobody should wonder what is wrong with their phone. Only the
+ * accessibility service can dim.
+ */
+export async function willDim(): Promise<boolean> {
+  const [settings, phone] = await Promise.all([doomscrollSettings(), PauseLoopNative.getPermissionStatus()]);
+  return settings.dim && phone.accessibility;
+}
+
 function isOn(): boolean {
   return useSettings.getState().isModuleOn('doomscroll');
 }
@@ -243,7 +253,8 @@ export function doomscrollCheck(packageName: string, now = Date.now()): Promise<
 
 /**
  * The choice on the doomscroll pause. "Stop" ends the stretch; "5 more
- * minutes" schedules the next, longer pause and, with Premium, starts dimming.
+ * minutes" schedules the next, longer pause and, unless it is switched off,
+ * starts dimming the screen (willDim tells the pause to say so first).
  */
 export function doomscrollChoice(choice: 'stop' | 'more', mood: Mood | null, now = Date.now()): Promise<void> {
   return inOrder(async () => {

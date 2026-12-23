@@ -74,8 +74,9 @@ maak dan een screenshot en stuur hem naar Claude.
 | 7.5 | Blocks → Nieuw blok | Je gratis app staat er al in, met daaronder hoeveel apps er op Premium wachten. Sla op, en maak er nog een: er is geen maximum |
 | 7.6 | Kies een andere gratis app (7.3) en kijk weer bij Blocks | Bij je blokken staat nu de nieuwe app |
 | 7.7 | Vandaag → Focus, schuif naar 1 uur en start | Focus start zonder betaalscherm en sluit alleen je gratis app |
-| 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten |
-| 7.9 | Tik op Strict mode, op een eigen website bij Site block, en op je weekrapport | Alleen hier zie je Premium |
+| 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten. Onder "Nog 5 minuten" staat dat je scherm dan langzaam donkerder wordt |
+| 7.9 | Tik op "Nog 5 minuten" en blijf in de app | Het scherm wordt langzaam donkerder en warmer, en is weer normaal zodra je de app verlaat. Uitzetten kan bij Instellingen → Scroll limit → Scherm dimmen |
+| 7.10 | Tik op Strict mode, op een eigen website bij Site block, en op je weekrapport | Alleen hier zie je Premium |
 
 ## Meld dit altijd meteen
 
