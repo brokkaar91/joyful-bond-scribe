@@ -68,7 +68,7 @@ export async function scheduleIntentionCheck(appLabel: string, minutes: number):
     return await Notifications.scheduleNotificationAsync({
       content: {
         title: tr('Your {minutes} minutes are up.', { minutes }),
-        body: tr('Still in {app}? No judgement — just checking in.', { app: appLabel }),
+        body: tr('Still in {app}? No judgment, just checking in.', { app: appLabel }),
         ...(Platform.OS === 'android' ? { channelId: CHANNEL_QUIET } : {}),
       },
       trigger: {
@@ -156,7 +156,7 @@ export async function scheduleWeeklyReport(): Promise<void> {
     identifier: 'weekly-report',
     content: {
       title: tr('Your week is ready.'),
-      body: tr('Your week on one screen, ready to share.'),
+      body: tr('See how your week went, day by day.'),
       data: { url: '/week' },
       ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
     },

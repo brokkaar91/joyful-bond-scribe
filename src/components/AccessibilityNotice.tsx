@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Nudges, check-ins, the weekly report and the trial's reminder all come
+ * Nudges, the weekly report and the trial's reminder all come
  * as notifications. With notifications off they would silently never arrive.
  */
 export function NotificationsNotice() {
@@ -56,7 +56,7 @@ export function NotificationsNotice() {
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Notifications are off')}</Text>
       </View>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-        {tr('Until you allow them, nudges, check-ins and reminders cannot reach you.')}
+        {tr('Until you allow them, nudges, your weekly report and reminders cannot reach you.')}
       </Text>
       <PrimaryButton label={tr('Allow notifications')} onPress={() => router.push('/settings/permissions')} />
     </GlassCard>

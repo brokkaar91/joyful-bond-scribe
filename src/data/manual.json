@@ -205,10 +205,10 @@
         "fr": "Notifications"
        },
        "text": {
-        "en": "For your check-ins, nudges and the weekly report. Never more than you set.",
-        "nl": "Voor je check-ins, seintjes en het weekrapport. Nooit meer dan je zelf instelt.",
-        "de": "Für deine Check-ins, Stupser und den Wochenbericht. Nie mehr, als du einstellst.",
-        "fr": "Pour tes points d’étape, tes rappels et le bilan hebdo. Jamais plus que ce que tu règles."
+        "en": "For your nudges and your weekly report, and to tell you if Android switches ScreenLimit off.",
+        "nl": "Voor je seintjes en je weekrapport, en om het je te laten weten als Android ScreenLimit uitzet.",
+        "de": "Für deine Stupser und deinen Wochenbericht, und um dir Bescheid zu geben, wenn Android ScreenLimit ausschaltet.",
+        "fr": "Pour tes petits rappels et ton bilan hebdo, et pour te prévenir si Android désactive ScreenLimit."
        }
       },
       {

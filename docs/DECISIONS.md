@@ -20,6 +20,9 @@ the app calmer: some people found it a bit messy.
 - **The email card "One short tip a week?"** moved under the weekly report. It only showed on the challenge's last day.
 - A phone that still had a challenge drops its waiting check-ins once (`dropChallenge`); a tap on one already shown opens
   Insights.
+- **Notifications are named for what they are.** The check-ins were the challenge's, and setup promised an evening reminder
+  that never existed. Now: a limit almost up, your week ready, and Android switching ScreenLimit off. Sunday's message no
+  longer says "ready to share", because sharing is Premium.
 - **Not touched:** the free 7-day reset plan by email on the website (/plan). It is for people without the app.
 
 Replaces C3 of 2026-10-03 and the challenge parts of 2026-09-24.

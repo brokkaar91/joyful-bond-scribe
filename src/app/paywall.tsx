@@ -239,7 +239,7 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {story
-              ? tr('Free pauses one app. Premium pauses them all, and holds late in the evening too.')
+              ? tr('Free works for one app. Premium works for all of them, and adds a block you can’t stop halfway.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
               : tr('Everything is open right away, for every app that pulls you in. And you see what you win back.')}
