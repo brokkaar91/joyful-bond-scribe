@@ -135,7 +135,7 @@ export const de: SiteText = {
   week: {
     eyebrow: 'Deine Woche · Premium',
     title: 'Deine ganze Woche auf einem Bildschirm.',
-    lead: 'Jede Woche ein Bericht über deine eigenen sieben Tage: was du zurückgewonnen hast, dein Trend über die Wochen, wohin die Zeit ging, wann du zum Handy greifst und wie oft du es gut sein lassen hast. Nur, was dein Handy gemessen hat: Eine Kachel ohne genug Daten fällt weg, statt geschätzt zu werden.',
+    lead: 'Jede Woche ein Bericht über deine eigenen sieben Tage: was du zurückgewonnen hast, dein Trend über die Wochen, wohin die Zeit ging, wann du zum Handy greifst und wie oft du was anderes gemacht hast. Nur, was dein Handy gemessen hat: Eine Kachel ohne genug Daten fällt weg, statt geschätzt zu werden.',
     points: [
       ['Alles auf einen Blick', 'Kleine Diagramme pro Kachel, kein Durchwischen von Bildschirmen.'],
       ['Teil deine Woche mit einem Tipp', 'Ein Bild im Story-Format, für deine Instagram-Story oder einen Gruppenchat.'],

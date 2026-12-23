@@ -199,7 +199,7 @@ const en = {
   week: {
     eyebrow: 'Your week · Premium',
     title: 'Your whole week, on one screen.',
-    lead: 'Every week, one report about your own seven days: what you won back, your trend over the weeks, where the time went, when you reach for your phone and how often you let it go. Only what your phone measured: a tile without enough data is left out, never guessed.',
+    lead: 'Every week, one report about your own seven days: what you won back, your trend over the weeks, where the time went, when you reach for your phone and how often you did something else instead. Only what your phone measured: a tile without enough data is left out, never guessed.',
     points: [
       ['Everything at a glance', 'Small charts per tile, no scrolling through screens.'],
       ['Share your week in one tap', 'One image in story size, for your Instagram story or a group chat.'],
@@ -531,7 +531,7 @@ const nl: SiteText = {
   week: {
     eyebrow: 'Jouw week · Premium',
     title: 'Je hele week, op één scherm.',
-    lead: 'Elke week één overzicht van je eigen zeven dagen: wat je terugkreeg, hoe je weken verlopen, waar je tijd heen ging, wanneer je naar je telefoon grijpt en hoe vaak je losliet. Alleen wat je telefoon echt mat: zonder genoeg gegevens valt een tegel weg, er wordt nooit gegokt.',
+    lead: 'Elke week één overzicht van je eigen zeven dagen: wat je terugkreeg, hoe je weken verlopen, waar je tijd heen ging, wanneer je naar je telefoon grijpt en hoe vaak je iets anders deed. Alleen wat je telefoon echt mat: zonder genoeg gegevens valt een tegel weg, er wordt nooit gegokt.',
     points: [
       ['Alles in één oogopslag', 'Kleine grafiekjes per tegel, zonder door schermen te tikken.'],
       ['Deel je week met één tik', 'Eén plaatje in story-formaat, voor je Instagram-story of de groepsapp.'],

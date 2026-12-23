@@ -135,7 +135,7 @@ export const fr: SiteText = {
   week: {
     eyebrow: 'Ta semaine · Premium',
     title: 'Toute ta semaine, sur un seul écran.',
-    lead: 'Chaque semaine, un bilan de tes sept jours : ce que tu as regagné, ta tendance au fil des semaines, où est passé ton temps, quand tu attrapes ton téléphone et combien de fois tu as laissé tomber. Seulement ce que ton téléphone a mesuré : une tuile sans assez de données est retirée, jamais devinée.',
+    lead: 'Chaque semaine, un bilan de tes sept jours : ce que tu as regagné, ta tendance au fil des semaines, où est passé ton temps, quand tu attrapes ton téléphone et combien de fois tu as fait autre chose. Seulement ce que ton téléphone a mesuré : une tuile sans assez de données est retirée, jamais devinée.',
     points: [
       ['Tout en un coup d’œil', 'De petits graphiques par tuile, sans faire défiler des écrans.'],
       ['Partage ta semaine en une touche', 'Une image au format story, pour ta story Instagram ou un groupe.'],
