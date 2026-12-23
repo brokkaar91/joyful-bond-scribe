@@ -277,29 +277,6 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
     </div>
   </section>
 
-  <!-- The 7-day challenge: one feature forward each day -->
-  <section class="wrap" id="challenge" aria-labelledby="challenge-title">
-    <div class="think timers">
-      <div class="stack think__text">
-        <span class="eyebrow">{t.challenge.eyebrow}</span>
-        <h2 id="challenge-title">{t.challenge.title}</h2>
-        <p class="lead think__lead">{t.challenge.lead}</p>
-        <ol class="days">
-          {
-            t.challenge.days.map(([title, text], i) => (
-              <li class:list={['day', { 'day--last': i === t.challenge.days.length - 1 }]}>
-                <span class="day__n">{fill(t.challenge.day, { n: i + 1 })}</span>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <Phone lang={lang} name="challenge" alt={t.challenge.shot} width={280} tilt={3} />
-    </div>
-  </section>
-
   <!-- Invite friends: 3, 5 and 10 friends -->
   <section class="wrap section" id="friends" aria-labelledby="friends-title">
     <div class="think">
@@ -827,54 +804,6 @@ const cell = (v: string) => (v === 'y' ? t.compare.yes : v === 'y*' ? `${t.compa
       radial-gradient(120% 80% at 0% 0%, rgba(168, 85, 247, 0.18), transparent 60%),
       radial-gradient(90% 70% at 100% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
       var(--glass);
-  }
-
-  /* The 7-day challenge */
-  .days {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
-    width: 100%;
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .day {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass);
-  }
-
-  .day--last {
-    border-color: rgba(168, 85, 247, 0.5);
-    background: rgba(168, 85, 247, 0.14);
-  }
-
-  .day__n {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .day--last .day__n {
-    color: var(--violet-text);
-  }
-
-  .day strong {
-    color: var(--text);
-    line-height: 1.25;
-  }
-
-  .day > span:last-child {
-    font-size: 14px;
-    color: var(--text-secondary);
   }
 
   /* Invite friends */

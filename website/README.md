@@ -104,7 +104,7 @@ Zet achter elke link die je deelt `?src=` met een naam van het kanaal. Brevo bew
 | Gratis plan in een post | `https://getscreenlimit.com/nl/plan/?src=instagram` |
 
 Gedeeld vanuit de app komt binnen als `…/share`. Aanmeldingen vanuit de app zelf als
-`app-challenge` of `app-report`. In Brevo: **Contacts → filter op SOURCE**.
+`app-report` (de kaart onder het weekrapport). In Brevo: **Contacts → filter op SOURCE**.
 
 ## Uitnodigingslinks (3 vrienden = een maand Premium)
 

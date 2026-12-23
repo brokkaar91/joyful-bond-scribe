@@ -102,7 +102,10 @@ const chapterUrl = (id: string) => `${help}/${id}`;
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘'`]/g, '');
 
 const title = chapter ? `${chapter.title[lang]} — ${copy.title}` : `${copy.title} — ScreenLimit`;
-/** The chapter line plus as many whole article titles as fit in 160 characters (longer gets cut off by Google). */
+/**
+ * The chapter line plus as many whole article titles as fit in 160 characters (longer gets cut off by Google).
+ * A chapter with few articles says what the first one is about instead, in whole sentences.
+ */
 const chapterDescription = (c: NonNullable<typeof chapter>) => {
   let text = `${c.sub[lang]}.`;
   for (const [i, a] of c.articles.entries()) {
@@ -110,7 +113,13 @@ const chapterDescription = (c: NonNullable<typeof chapter>) => {
     if (next.length > 160) break;
     text = next;
   }
-  return text;
+  if (text.length >= 110) return text;
+  let told = `${c.sub[lang]}.`;
+  for (const sentence of (c.articles[0]?.intro[lang] ?? '').split(/(?<=[.!?])\s+/)) {
+    if (`${told} ${sentence}`.length > 160) break;
+    told = `${told} ${sentence}`;
+  }
+  return told.length > text.length ? told : text;
 };
 const description = chapter ? chapterDescription(chapter) : copy.description;
 
