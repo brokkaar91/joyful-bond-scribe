@@ -48,7 +48,7 @@ export default function PermissionsSettings() {
         ) : null}
       </Item>
 
-      <Item title={tr('Notifications')} body={tr('Your check-ins, nudges and the weekly report.')} on={perms.notifications}>
+      <Item title={tr('Notifications')} body={tr('Your nudges and your weekly report.')} on={perms.notifications}>
         {perms.notifications ? null : <PrimaryButton label={tr('Allow notifications')} onPress={() => void askNotifications()} />}
       </Item>
     </SettingsScreen>

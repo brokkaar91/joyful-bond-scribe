@@ -27,6 +27,7 @@ import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/tri
 import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
+import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
 import { studentVerifiedAt } from '@/services/student';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -141,10 +142,20 @@ export default function Paywall() {
       return;
     }
     await apply(outcome.entitlement);
-    // Back to where Premium was wanted, with one plain confirmation.
-    const m = welcomeToPremium(outcome.entitlement, Date.now());
+    // Back to where Premium was wanted, with one plain confirmation. We promise a
+    // reminder before the first payment, so without notifications we ask for them here.
+    const m = welcomeToPremium(outcome.entitlement, Date.now(), await notificationsAllowed());
     close();
-    Alert.alert(m.title, m.body);
+    Alert.alert(
+      m.title,
+      m.body,
+      m.ask
+        ? [
+            { text: tr('Not now'), style: 'cancel' },
+            { text: tr('Allow notifications'), onPress: () => void allowTrialReminder(outcome.entitlement).catch(() => undefined) },
+          ]
+        : undefined,
+    );
   }
 
   async function onRestore() {
@@ -241,10 +252,10 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {story
-              ? tr('Free pauses one app. Premium pauses them all, and holds late in the evening too.')
+              ? tr('Free works for one app. Premium works for all of them, and adds a block you can’t stop halfway.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
-              : tr('Everything unlocked. After a week you see what you won back; at the end you decide.')}
+              : tr('Everything is open right away, for every app that pulls you in. And you see what you win back.')}
           </Text>
         </View>
 

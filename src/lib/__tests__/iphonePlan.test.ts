@@ -91,7 +91,7 @@ describe('the plan for an iPhone', () => {
     const plan = buildPlan(input({ paused: new Set([INSTA]), budgetMin: 60 }));
     expect(plan.apps).toEqual([{ id: INSTA, pause: 'scroll', scroll: true }, { id: YOUTUBE }, { id: REDDIT }]);
     expect(plan.limits).toEqual([
-      { id: 'warn', kind: 'warn', apps: [INSTA, YOUTUBE, REDDIT], minutes: 48, title: '48m of your 1h 0m today.', body: 'Still what you came for? Fine if it is.' },
+      { id: 'warn', kind: 'warn', apps: [INSTA, YOUTUBE, REDDIT], minutes: 48, title: '48m of your 1h\u00a00m today.', body: 'Still what you came for? Fine if it is.' },
       { id: 'used', kind: 'used', apps: [INSTA, YOUTUBE, REDDIT], minutes: 60, after: 'warn' },
     ]);
   });

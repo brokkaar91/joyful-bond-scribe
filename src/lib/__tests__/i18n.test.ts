@@ -121,6 +121,8 @@ describe('tr', () => {
     expect(tr('{h}h {m}m', { h: 1, m: 12 })).toBe('1\u00a0h 12\u00a0min');
     setLanguage('en');
     expect(tr('5 more minutes · {seconds} s', { seconds: 7 })).toBe('5 more minutes · 7\u00a0s');
+    // A whole duration inside a sentence stays together; on its own a narrow tile may still break it.
+    expect(tr('{limit} a day instead of {usual}', { limit: '2 h 25 min', usual: '3h 23m' })).toMatch(/2\u00a0h\u00a025\u00a0min .* 3h\u00a023m/);
     expect(tr('{n} weeks better in a row', { n: 3 })).toBe('3 weeks better in a row');
   });
 

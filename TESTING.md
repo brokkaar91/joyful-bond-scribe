@@ -64,6 +64,7 @@ maak dan een screenshot en stuur hem naar Claude.
 | 6.2 | Doe de studentencheck met een school-mailadres | Er komt een code, en daarna zie je de studentenprijs |
 | 6.3 | Koop maandelijks en open het betaalscherm weer | "Je hebt Premium", met de knop om naar jaarlijks te gaan |
 | 6.4 | Start (met een ander testaccount) het jaarabonnement met de gratis maand | De melding "Je gratis maand is begonnen", met tot welke datum hij gratis is. Daarna ben je terug waar je was. Er begint geen programma van zeven dagen meer |
+| 6.5 | Zet meldingen voor ScreenLimit uit (Instellingen van je telefoon → Apps → ScreenLimit → Meldingen) en open Instellingen → Premium | Tijdens de gratis maand staat er "Meldingen staan uit", met een knop. Start je de gratis maand terwijl ze uit staan, dan vraagt de app er meteen om |
 
 ## 7. Gratis versie (één app)
 

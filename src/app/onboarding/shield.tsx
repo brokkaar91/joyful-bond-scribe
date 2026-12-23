@@ -57,7 +57,7 @@ export default function ShieldStep() {
       on: perms.accessibility,
     },
     { key: 'overlay', icon: 'shield', title: tr('Show the pause over it'), body: tr('Display over other apps, so the pause is there at once.'), on: perms.overlay },
-    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: check-ins and your weekly report. Never more than you set.'), on: perms.notifications },
+    { key: 'notifications', icon: 'msg', title: tr('A heads-up in time'), body: tr('Notifications: when a limit is almost up, when your week is ready, and if Android switches ScreenLimit off.'), on: perms.notifications },
   ];
   const allOn = rows.every((r) => r.on);
   const next = () => router.push('/onboarding/done');

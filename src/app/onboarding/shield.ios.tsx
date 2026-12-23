@@ -34,7 +34,7 @@ export default function ShieldStep() {
       body: tr('Access to Screen Time, so your iPhone can cover the apps you chose.'),
       on: perms.accessibility,
     },
-    { key: 'notifications', icon: 'msg', title: tr('Your evening reminder'), body: tr('Notifications: check-ins and your weekly report. Never more than you set.'), on: perms.notifications },
+    { key: 'notifications', icon: 'msg', title: tr('A heads-up in time'), body: tr('Notifications: when a limit is almost up, and when your week is ready.'), on: perms.notifications },
   ];
   const firstOff = rows.find((r) => !r.on);
   const next = () => router.push('/onboarding/done');

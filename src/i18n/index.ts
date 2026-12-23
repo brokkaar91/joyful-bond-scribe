@@ -64,7 +64,7 @@ export function tr(key: string, vars?: Vars): string {
   const en = PHONE_TEXTS[key] ?? key;
   const text = current === 'en' ? en : (TABLES[current][en] ?? en);
   if (!vars) return text;
-  const filled = keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole)));
+  const filled = keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? keepDuration(String(vars[key] ?? '')) : whole)));
   return Object.values(vars).includes(thisApp()) ? withoutName(filled) : filled;
 }
 
@@ -90,6 +90,11 @@ function withoutName(text: string): string {
 /** "16 s" and "12 min" never break over two lines: a hard space between a number and its short unit. */
 export function keepUnits(text: string): string {
   return text.replace(/(\d) (?=(?:s|min|Min\.|h|u|m|km|ft|mi|%|Std\.)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
+}
+
+/** A whole duration inside a sentence, "3u 23m" or "3 h 23 min", never breaks in two either. */
+function keepDuration(value: string): string {
+  return value.replace(/(\d\s?(?:u|h|Std\.)) (?=\d)/g, '$1\u00a0');
 }
 
 /** "1 app" / "3 apps": picks the singular or plural English key, then translates. */

@@ -56,6 +56,12 @@ export const PHONE_MANUAL: PhoneManual = {
       de: 'Dein iPhone setzt die Pause, deine Limits und deine Sperren selbst vor deine Apps. Für ScreenLimit macht es das erst nach deinem Ja. Das ist die wichtigste.',
       fr: 'Ton iPhone met lui-même la pause, tes limites et tes blocages devant tes apps. Pour ScreenLimit, il ne le fait qu’après ton oui. C’est la plus importante.',
     },
+    'For your nudges and your weekly report, and to tell you if Android switches ScreenLimit off.': {
+      en: 'For your nudges and your weekly report.',
+      nl: 'Voor je seintjes en je weekrapport.',
+      de: 'Für deine Stupser und deinen Wochenbericht.',
+      fr: 'Pour tes petits rappels et ton bilan hebdo.',
+    },
     'Usage access': { en: 'Your minutes', nl: 'Je minuten', de: 'Deine Minuten', fr: 'Tes minutes' },
     'Shows your real screen time, and is the backup: if the first one is ever switched off, blocks keep working, only a little slower.': {
       en: 'Part of the same question: your real screen time. Apple only shares it with apps in the EU, when you say yes to that too, and with one app at a time. Everything else works without it.',

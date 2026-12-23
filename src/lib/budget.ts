@@ -4,7 +4,7 @@ export type BudgetState = 'under' | 'warning' | 'over';
 
 /**
  * Where the user stands against today's budget for their chosen apps.
- * `budgetMin === 0` means "measure a week first" (O4): there is no budget yet,
+ * `budgetMin === 0` means no App limit is set: there is no budget,
  * so nothing can be over it.
  */
 export function budgetStatus(usedMin: number, budgetMin: number): BudgetState {

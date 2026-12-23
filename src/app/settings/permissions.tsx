@@ -96,7 +96,7 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Notifications')}
-        body={tr('Your check-ins, nudges and the weekly report.')}
+        body={tr('Your nudges, your weekly report, and a heads-up if Android switches ScreenLimit off.')}
         on={perms.notifications}
       >
         {perms.notifications ? null : (

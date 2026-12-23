@@ -88,7 +88,7 @@ export default function TimersStep() {
           <Text style={[t.label, { color: c.accent }]}>{tr('Back to you')}</Text>
           <Text style={[t.display, { fontSize: 30, lineHeight: 34, color: c.accent }]}>{tr('+{years} years', { years: formatYears(back.yearsBy80) })}</Text>
           <YearsGrid total={Math.max(1, PROJECTION_END_AGE - settings.age)} amber={phoneYears} mint={back.yearsBy80} delay={0} />
-          <Text style={[t.caption, { color: c.textMuted }]}>{tr('A goal, not a promise. From day 7 you see what really came back.')}</Text>
+          <Text style={[t.caption, { color: c.textMuted }]}>{tr('A goal, not a promise. After your first full day you see what really came back.')}</Text>
         </GlassCard>
       ) : null}
     </OnboardingStep>

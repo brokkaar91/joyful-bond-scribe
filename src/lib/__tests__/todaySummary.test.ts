@@ -28,7 +28,7 @@ describe('buildTodaySummary', () => {
 
   it('says the goal is less than before, and where today stands', () => {
     expect(summary(94).goal).toEqual({
-      text: 'Your goal: under 2 hours a day, 30m less than your usual 2h 30m.',
+      text: 'Your goal: under 2 hours a day, 30m less than your usual 2h\u00a030m.',
       today: '26\u00a0min left of your 2h today.',
       over: false,
     });
@@ -51,7 +51,7 @@ describe('the block never sits empty', () => {
     expect(s.scope).toBe('phone');
     expect(s.minutes).toBe(203);
     // The goal stays about the chosen apps.
-    expect(s.goal!.today).toBe('1h 57m left of your 2h today.');
+    expect(s.goal!.today).toBe('1h\u00a057m left of your 2h today.');
   });
 
   it('stays on the chosen apps once they have time', () => {
