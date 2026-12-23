@@ -21,12 +21,14 @@ async function statusOf(permission: ScreenTimePermission): Promise<PermissionSta
   return { accessibility: allowed, serviceHealthy: allowed, overlay: allowed, usageStats: permission === 'data', notifications: granted };
 }
 
-/** Apple's own question. Turned down before, the switch is in Settings. */
-async function askForScreenTime(): Promise<void> {
-  const before = ScreenTime.permission();
+/** Apple's own question. An answer within a second means that it did not come up: then the switch is in Settings. */
+async function ask(enough: readonly ScreenTimePermission[]): Promise<void> {
+  const asked = Date.now();
   const { status } = await ScreenTime.askPermission();
-  if (before === 'denied' && status === 'denied') await Linking.openSettings();
+  if (Date.now() - asked < 1000 && !enough.includes(status)) await Linking.openSettings();
 }
+const askToStepIn = () => ask(['approved', 'data']);
+const askForMinutes = () => ask(['data']);
 
 export const PauseLoopNative = {
   available: isNativeAvailable,
@@ -35,9 +37,9 @@ export const PauseLoopNative = {
   onPermissionChange(listener: (s: PermissionStatus) => void): { remove: () => void } {
     return ScreenTime.onPermission((permission) => void statusOf(permission).then(listener));
   },
-  openAccessibilitySettings: askForScreenTime,
-  openUsageAccessSettings: askForScreenTime,
-  openOverlaySettings: askForScreenTime,
+  openAccessibilitySettings: askToStepIn,
+  openUsageAccessSettings: askForMinutes,
+  openOverlaySettings: askToStepIn,
   openNotificationSettings: () => Linking.openSettings(),
 
   /** Every app with its name in the EU; elsewhere the ones chosen in Apple's list. */

@@ -20,7 +20,7 @@ import {
   HelpButton,
 } from '@/components';
 import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
-import { appName } from '@/lib/appName';
+import { appName, nameList } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
   daySegments,
@@ -111,7 +111,7 @@ export default function Blocks() {
     }
     const closes = running.find((x) => x.id === s.id)?.packages ?? [];
     if (closes.length === 0) return trCount(s.packages.length, '{n} app', '{n} apps');
-    const app = closes.map(nameOf).join(', ');
+    const app = nameList(closes.map((pkg) => ({ package: pkg, label: nameOf(pkg) })));
     const rest = s.packages.length - closes.length;
     return rest === 0 ? app : trCount(rest, '{app} · {n} app rests', '{app} · {n} apps rest', { app });
   }

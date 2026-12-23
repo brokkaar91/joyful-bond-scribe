@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
 
-import { GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, guardDate } from '@/components';
+import { GlassButton, GlassCard, Icon, PrimaryButton, SettingsScreen, TextButton, guardDate } from '@/components';
 import { WEBSITE } from '@/config/contact';
+import { IPHONE } from '@/config/phone';
 import { language, tr } from '@/i18n';
 import { acceptLockCode, isLocked, keyLink, newSalt, parseLockCode, settle } from '@/lib/siteGuard';
 import { useSiteGuard } from '@/store/siteGuard';
@@ -83,7 +85,11 @@ export default function SiteKeyScreen() {
             </Text>
           </View>
           {locked ? (
-            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('While the lock is on, the key stays with them.')}</Text>
+            <>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('While the lock is on, the key stays with them.')}</Text>
+              {/* Android asks on its own block screen; on an iPhone that page is Apple's. */}
+              {IPHONE ? <GlassButton label={tr('Ask {name} for the key', { name: guard.key.friend })} onPress={() => router.push('/pause/site-key')} /> : null}
+            </>
           ) : (
             <TextButton label={tr('Choose someone else')} onPress={chooseSomeoneElse} />
           )}

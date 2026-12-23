@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { DoorsShield, GlassButton, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
+import { nameList } from '@/lib/appName';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatBudgetLabel, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
@@ -63,11 +64,11 @@ export default function Done() {
 
   const first = scrollApps[0];
   const rows: { icon: IconName; label: string; value: string }[] = [
-    { icon: 'lock', label: tr('Pause'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
+    { icon: 'lock', label: tr('Pause'), value: nameList(scrollApps) || tr('No apps yet') },
     ...(eveningFrom !== null
       ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: formatHour(eveningFrom) }) }]
       : []),
-    ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }] : []),
+    ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: nameList(aiApps) || tr('No AI apps') }] : []),
     {
       icon: 'bars',
       label: tr('App limit'),

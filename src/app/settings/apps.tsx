@@ -2,12 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { Chip, RankedAppList, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
+import { Chip, GlassButton, RankedAppList, GlassCard, Icon, SettingsScreen, Toggle, useNeedsUsageAccess } from '@/components';
 import { toRanked, type PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
 import { appName } from '@/lib/appName';
 import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
+import { pickApps, usePicksInAppleList } from '@/services/appPicker';
 import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { syncAppTimers } from '@/services/appTimers';
@@ -27,6 +28,7 @@ const SELF = 'com.getscreenlimit.app';
 /** Settings → Apps: which apps get a pause, and which get Think first. */
 export default function AppsSettings() {
   const needsUsage = useNeedsUsageAccess();
+  const inAppleList = usePicksInAppleList();
   const { c, t } = useTheme();
   const usage = useUsage();
   const entitled = usePremium((s) => s.entitled);
@@ -144,8 +146,11 @@ export default function AppsSettings() {
         </Text>
       ) : null}
 
+      {inAppleList ? <GlassButton label={tr('Choose apps')} onPress={() => void pickApps()} /> : null}
+
       <RankedAppList
         apps={ranked}
+        folds={!inAppleList}
         selected={entitled ? selected : paused}
         measured={!needsUsage}
         note={false}

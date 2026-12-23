@@ -22,3 +22,14 @@ export function usageByDay(hours: readonly HourOfUse[], days: readonly { key: st
     return { key, perPackage, total: Math.round(total / 60_000) };
   });
 }
+
+const EU = 'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK'.split(' ');
+
+/**
+ * Apple shares minutes with apps only for people in the EU. The phone's region
+ * is a guess at that, so it only chooses what we promise beforehand; what the
+ * phone really shares is in its answer.
+ */
+export function mayShareMinutes(region: string | null): boolean {
+  return region === null || EU.includes(region.toUpperCase());
+}

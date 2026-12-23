@@ -15,7 +15,9 @@ import {
   TrialLine,
   useIntro,
 } from '@/components';
-import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { WEBSITE } from '@/config/contact';
+import { IPHONE } from '@/config/phone';
+import { APPLE_SUBSCRIPTIONS_URL, LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { timeBackFromTimers } from '@/lib/appTimers';
 import { setSetting } from '@/db/repositories';
@@ -30,7 +32,7 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { sitePath, tr } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -289,6 +291,14 @@ export default function Paywall() {
           <Text accessibilityRole="button" onPress={() => void onRestore()} style={[t.caption, styles.link, { color: c.link }]}>
             {tr('Restore purchases')}
           </Text>
+          {/* Apple wants both of these where something is sold. */}
+          {IPHONE
+            ? (['/terms', '/privacy'] as const).map((path) => (
+                <Text key={path} accessibilityRole="link" onPress={() => void Linking.openURL(`${WEBSITE}${sitePath(path)}`)} style={[t.caption, styles.link, { color: c.link }]}>
+                  {path === '/terms' ? tr('Terms') : tr('Privacy policy')}
+                </Text>
+              ))
+            : null}
         </View>
         <Text style={[t.caption, styles.center, { fontSize: 12, color: c.textMuted }]}>
           {tr('Payments go through Google Play. Your usage data never leaves your phone.')}
@@ -395,7 +405,7 @@ function OnPremium(props: {
           <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>{props.error}</Text>
         ) : null}
         {hasPlaySubscription(owned) ? (
-          <GlassButton label={tr('Manage subscription')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
+          <GlassButton label={tr('Manage subscription')} onPress={() => void Linking.openURL(IPHONE ? APPLE_SUBSCRIPTIONS_URL : PLAY_SUBSCRIPTIONS_URL)} />
         ) : null}
         <TextButton label={tr('Close')} onPress={props.onClose} />
       </ScrollView>

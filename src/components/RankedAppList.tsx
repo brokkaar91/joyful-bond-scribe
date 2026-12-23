@@ -24,6 +24,7 @@ export default function RankedAppList({
   measured = true,
   trailing,
   note = true,
+  folds = true,
 }: {
   apps: RankedApp[];
   selected: ReadonlySet<string>;
@@ -34,13 +35,15 @@ export default function RankedAppList({
   trailing?: (app: RankedApp) => React.ReactNode;
   /** The line about chat and e-mail under the list. */
   note?: boolean;
+  /** False when every app here was picked by hand: then none is folded away. */
+  folds?: boolean;
 }) {
   const { c, t } = useTheme();
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
 
-  const { top, rest } = useMemo(() => splitTop(apps, selected), [apps, selected]);
+  const { top, rest } = useMemo(() => (folds ? splitTop(apps, selected) : { top: apps, rest: [] }), [apps, selected, folds]);
   const most = Math.max(1, ...apps.map((a) => a.dailyMinutes));
   const total = selectedMinutes(apps, selected);
   const q = query.trim().toLowerCase();

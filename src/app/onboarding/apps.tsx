@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Text } from 'react-native';
 import { router } from 'expo-router';
 
-import { OnboardingStep, RankedAppList } from '@/components';
+import { AppleAppsStep, OnboardingStep, RankedAppList } from '@/components';
 import { categoryFor, isNeverPaused, SCROLL_PACKAGES } from '@/data/apps';
 import { listApps, upsertApp } from '@/db/repositories';
 import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import { preselect, type RankedApp } from '@/lib/appRanking';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
+import { usePicksInAppleList } from '@/services/appPicker';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -22,6 +23,10 @@ type Candidate = InstalledApp & RankedApp;
 
 const OWN_PACKAGE = 'com.getscreenlimit.app';
 
+export default function Apps() {
+  return usePicksInAppleList() ? <AppleAppsStep /> : <AppsByTime />;
+}
+
 /**
  * O2 — Apps (Geoff, 2026-10-13: design AK4). One list by time, from the
  * launcher-intent <queries> block with real icons and the phone's own 7-day
@@ -29,7 +34,7 @@ const OWN_PACKAGE = 'com.getscreenlimit.app';
  * rest folded away (src/lib/appRanking.ts). AI apps are not here. Each chosen
  * app gets a timer on the next step (GM1).
  */
-export default function Apps() {
+function AppsByTime() {
   const { c, t } = useTheme();
   const entitled = usePremium((st) => st.entitled);
   const existingBaseline = useSettings((s) => s.baseline);

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { WEBSITE } from '@/config/contact';
+import { IPHONE } from '@/config/phone';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -44,7 +45,7 @@ export function ShareFooter() {
       </View>
       {/* Clear space of a quarter of the badge height on every side (Google's badge guidelines). */}
       <View style={{ alignItems: 'center', gap: BADGE_HEIGHT / 4, paddingLeft: BADGE_HEIGHT / 4 }}>
-        <GooglePlayBadge height={BADGE_HEIGHT} />
+        {IPHONE ? null : <GooglePlayBadge height={BADGE_HEIGHT} />}
         <Text style={[t.caption, { fontSize: 11, lineHeight: 13, color: SOFT }]}>{WEBSITE.replace(/^https?:\/\//, '')}</Text>
       </View>
     </View>

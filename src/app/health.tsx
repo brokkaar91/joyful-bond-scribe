@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, PrimaryButton, TextButton, useOnShow } from '@/components';
+import { IPHONE } from '@/config/phone';
 import { protectionStatus } from '@/lib/protection';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { turnAccessibilityOn } from '@/services/accessibility';
@@ -88,7 +89,7 @@ export default function Health() {
                     label={tr('Or allow showing on top, for the slower backup')}
                     onPress={() => void PauseLoopNative.openOverlaySettings()}
                   />
-                ) : status === 'off' ? (
+                ) : status === 'off' && !IPHONE ? (
                   <TextButton
                     label={tr('Use usage access instead (slower)')}
                     onPress={() => void PauseLoopNative.openUsageAccessSettings()}

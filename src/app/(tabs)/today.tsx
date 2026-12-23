@@ -77,6 +77,7 @@ import { addFocusWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { PREMIUM_PREVIEW } from '@/config/billing';
+import { IPHONE } from '@/config/phone';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
@@ -234,6 +235,8 @@ export default function Today() {
   // Screen time comes only from the phone's own log; without access there is
   // no number to show, so none is shown.
   const needsUsage = useNeedsUsageAccess();
+  // An iPhone can step in and still keep the minutes to itself.
+  const minutesKept = IPHONE && needsUsage && protection === 'protected';
 
   async function startFocus() {
     // Shared with the home-screen widget (src/services/focus.ts).
@@ -276,6 +279,8 @@ export default function Today() {
   const firstWeek = settings.startedAt > 0 && Date.now() - settings.startedAt < 7 * 24 * 60 * 60 * 1000;
   const sub = running
     ? tr('Your apps wait until {time}. Calls and chats still work.', { time: formatClock(new Date(session.endsAt)) })
+    : minutesKept
+      ? tr('Your iPhone keeps your minutes to itself. Your pause, limits and blocks work without them.')
     : needsUsage
       ? tr('Allow usage access and your screen time shows up here.')
       : budget === 0
@@ -487,7 +492,7 @@ export default function Today() {
                 label={tr('Start Focus · {length}', { length: focusLabel(focusMin) })}
                 onPress={() => void startFocus()}
               />
-              <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addFocusWidget()} />
+              {IPHONE ? null : <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addFocusWidget()} />}
             </>
           )}
         </View>
@@ -510,7 +515,7 @@ export default function Today() {
       wonBackWeek={wonBackWeek}
       wonBackSeries={wonBackSeries(completeWeek, chosen, beforeDaily)}
       wonBackGoal={timeBackFromTimers(settings.appTimers, settings.baseline?.perAppDailyMinutes ?? {}, settings.age).weekly}
-      opens={summary.opens}
+      opens={IPHONE ? null : summary.opens}
       opensYesterday={opensYesterday}
       letGo={summary.letGo}
       pausesTotal={usage.pauseStats.total}
@@ -557,7 +562,7 @@ export default function Today() {
             <HelpButton spot="today" />
           </View>
           <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{sub}</Text>
-          {needsUsage ? (
+          {needsUsage && !minutesKept ? (
             <Pressable accessibilityRole="button" onPress={() => void PauseLoopNative.openUsageAccessSettings()} style={styles.link}>
               <Text style={[t.button, { fontSize: 15, color: c.link }]}>{tr('Allow usage access')}</Text>
             </Pressable>

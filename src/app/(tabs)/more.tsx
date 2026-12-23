@@ -9,8 +9,10 @@ import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
+import { IPHONE } from '@/config/phone';
 import { FIRMNESS_META } from '@/lib/firmness';
 import { appLimitSummary } from '@/lib/appLimitSummary';
+import { nameList } from '@/lib/appName';
 import { pauseStyleName } from '@/lib/pauseScene';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
@@ -25,6 +27,9 @@ import { tr } from '@/i18n';
 import { languageName } from '@/i18n/detect';
 
 /** A4 — Settings ("More" in the tab bar). */
+/** On an iPhone, Premium as a reward has to fit Apple's rules first (docs/IPHONE.md). */
+const invites = INVITES_ENABLED && !IPHONE;
+
 export default function More() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -66,7 +71,7 @@ export default function More() {
       rows: [
         {
           icon: 'home' as IconName, title: tr('Apps'),
-          value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
+          value: nameList(selected) || tr('None chosen'),
           href: '/settings/apps',
         },
         { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
@@ -94,9 +99,9 @@ export default function More() {
       label: tr('Your phone'),
       rows: [
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
-        { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
+        ...(IPHONE ? [] : [{ icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' }]),
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
-        { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Screen time and Focus on your home screen'), href: '/settings/widgets' },
+        ...(IPHONE ? [] : [{ icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Screen time and Focus on your home screen'), href: '/settings/widgets' }]),
         {
           icon: 'check' as IconName, title: tr('Your age'),
           value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
@@ -183,7 +188,7 @@ export default function More() {
             </View>
             <Icon name="chev" size={20} color={c.violetText} />
           </Pressable>
-          {accountsAvailable() || INVITES_ENABLED ? (
+          {accountsAvailable() || invites ? (
             <View style={styles.planChips}>
               {accountsAvailable() ? (
                 <Pressable
@@ -197,7 +202,7 @@ export default function More() {
                   </Text>
                 </Pressable>
               ) : null}
-              {INVITES_ENABLED ? (
+              {invites ? (
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => router.push('/invite')}

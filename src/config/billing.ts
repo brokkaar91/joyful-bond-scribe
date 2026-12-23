@@ -25,6 +25,9 @@ export const INVITES_ENABLED = BILLING_ENABLED;
 /** Public RevenueCat SDK key for Android, from eas.json (see above). */
 export const REVENUECAT_ANDROID_KEY = process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '';
 
+/** The same for the iPhone (appl_…), once the app is in App Store Connect and RevenueCat (docs/IPHONE.md). */
+export const REVENUECAT_IOS_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '';
+
 /**
  * Test builds only: unlock Premium without a purchase, so every screen can be
  * tried before the Play products exist. Never set this for a store build.
@@ -96,3 +99,5 @@ export function euro(amount: number): string {
 
 /** Where Google Play lets people manage or cancel a subscription. */
 export const PLAY_SUBSCRIPTIONS_URL = 'https://play.google.com/store/account/subscriptions';
+/** And Apple. */
+export const APPLE_SUBSCRIPTIONS_URL = 'https://apps.apple.com/account/subscriptions';

@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import Purchases, {
+  INTRO_ELIGIBILITY_STATUS,
   PACKAGE_TYPE,
   PERIOD_UNIT,
   STORE_REPLACEMENT_MODE,
@@ -19,9 +20,11 @@ import {
   OFFERING_DEFAULT,
   OFFERING_STUDENT,
   REVENUECAT_ANDROID_KEY,
+  REVENUECAT_IOS_KEY,
   type PlanKind,
   TRIAL_DAYS,
 } from '@/config/billing';
+import { IPHONE } from '@/config/phone';
 import { tr } from '@/i18n';
 import { purchaseFailure, type PurchaseFailure, type RestoreOutcome } from '@/lib/billingErrors';
 import { upgradeFrom, type OwnedPlan } from '@/lib/billingPlans';
@@ -50,16 +53,19 @@ export type PurchaseOutcome = { ok: true; entitlement: Entitlement } | PurchaseF
 
 let configured = false;
 
+/** RevenueCat's public key for the shop of this phone. */
+const STORE_KEY = Platform.select({ android: REVENUECAT_ANDROID_KEY, ios: REVENUECAT_IOS_KEY, default: '' });
+
 /** True when purchases can work in this build and on this platform. */
 export function billingAvailable(): boolean {
-  return BILLING_ENABLED && Platform.OS === 'android' && REVENUECAT_ANDROID_KEY.length > 0;
+  return BILLING_ENABLED && STORE_KEY.length > 0;
 }
 
 /** Start the SDK once, and hear about renewals, expiries and refunds. */
 export function configureBilling(onChange: (e: Entitlement) => void): void {
   if (!billingAvailable() || configured) return;
   Purchases.configure({
-    apiKey: REVENUECAT_ANDROID_KEY,
+    apiKey: STORE_KEY,
     automaticDeviceIdentifierCollectionEnabled: false,
     diagnosticsEnabled: false,
   });
@@ -93,13 +99,29 @@ export async function fetchEntitlement(): Promise<Entitlement | null> {
   }
 }
 
-function trialDays(pkg: PurchasesPackage): number | null {
+function trialDays(pkg: PurchasesPackage, canHaveIt: ReadonlySet<string>): number | null {
+  if (IPHONE) {
+    const intro = pkg.product.introPrice;
+    if (!intro || intro.price > 0 || !canHaveIt.has(pkg.product.identifier)) return null;
+    return inDays(intro.periodUnit, intro.periodNumberOfUnits * intro.cycles);
+  }
   const free = pkg.product.defaultOption?.freePhase;
   if (!free) return null;
   const { unit, value } = free.billingPeriod;
+  return inDays(unit, value);
+}
+
+function inDays(unit: string, value: number): number | null {
   const days =
     unit === PERIOD_UNIT.DAY ? value : unit === PERIOD_UNIT.WEEK ? value * 7 : unit === PERIOD_UNIT.MONTH ? value * 30 : null;
   return days && days > 0 ? days : null;
+}
+
+/** Google leaves the free month out for someone who had it; Apple names it for everyone and has to be asked. */
+async function canHaveTrial(packages: PurchasesPackage[]): Promise<ReadonlySet<string>> {
+  if (!IPHONE) return new Set();
+  const answer = await Purchases.checkTrialOrIntroductoryPriceEligibility(packages.map((p) => p.product.identifier));
+  return new Set(Object.keys(answer).filter((id) => answer[id]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE));
 }
 
 function kindOf(pkg: PurchasesPackage, student: boolean): PlanKind | null {
@@ -146,6 +168,7 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
     const offerings = await Purchases.getOfferings();
     const offering = offerings.all[student ? OFFERING_STUDENT : OFFERING_DEFAULT] ?? (student ? null : offerings.current);
     if (!offering) return null;
+    const canHaveIt = await canHaveTrial(offering.availablePackages);
     const order: PlanKind[] = ['yearly', 'monthly', 'lifetime', 'student'];
     return offering.availablePackages
       .map((pkg): Plan | null => {
@@ -156,7 +179,7 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
           price: pkg.product.priceString,
           perMonth: kind === 'yearly' || kind === 'student' ? pkg.product.pricePerMonthString : null,
           laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? laterPrice(pkg.product.price, pkg.product.currencyCode) : null,
-          trialDays: trialDays(pkg),
+          trialDays: trialDays(pkg, canHaveIt),
           pkg,
         };
       })

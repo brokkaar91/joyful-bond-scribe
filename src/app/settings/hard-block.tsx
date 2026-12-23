@@ -20,6 +20,7 @@ import {
   listHardBlockRules,
   saveHardBlockRule,
 } from '@/db/repositories';
+import { nameList } from '@/lib/appName';
 import { isSessionActive, startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { formatClock, formatHour } from '@/lib/format';
 import { STRICT_STOPS, durationLabel } from '@/lib/slider';
@@ -231,7 +232,7 @@ export default function StrictMode() {
           />
           <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>{tr('Until {until}', { until: formatClock(until) })}</Text>
           <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('No apps chosen yet.')}
+            {chosen.length > 0 ? nameList(chosen) : tr('No apps chosen yet.')}
           </Text>
           {chosen.length === 0 ? (
             <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />

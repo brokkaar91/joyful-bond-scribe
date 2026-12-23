@@ -3,8 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, NotificationsNotice, Segmented, SelectPill, SettingsScreen, TextButton, Toggle } from '@/components';
+import { IPHONE } from '@/config/phone';
 import { composeNudge } from '@/lib/nudges';
-import { formatHours } from '@/lib/format';
+import { formatDuration, formatHours } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -23,10 +24,16 @@ export default function NudgeSettings() {
   // With the Scroll limit on, a long session gets its pause in the app itself.
   const scrollLimit = settings.isModuleOn('doomscroll');
 
-  const preview = composeNudge({
-    appLabel: 'Instagram',
-    sessionMinutes: local.firstAfterMin,
-  });
+  // An iPhone tells when most of a limit is used, not how long one visit lasts.
+  const preview = IPHONE
+    ? {
+        title: tr('{used} of your {budget} on {app} today.', { used: formatDuration(24), budget: formatDuration(30), app: 'Instagram' }),
+        body: tr('Still what you came for? Fine if it is.'),
+      }
+    : composeNudge({
+        appLabel: 'Instagram',
+        sessionMinutes: local.firstAfterMin,
+      });
 
   async function save() {
     await settings.setNudges(local);
@@ -52,7 +59,7 @@ export default function NudgeSettings() {
           </Text>
           <TextButton label={tr('Open Scroll limit')} onPress={() => router.push('/settings/doomscroll')} />
         </GlassCard>
-      ) : (
+      ) : IPHONE ? null : (
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('First nudge after')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
@@ -82,7 +89,7 @@ export default function NudgeSettings() {
 
 
       <GlassCard style={styles.card}>
-        {scrollLimit ? null : (
+        {scrollLimit || IPHONE ? null : (
         <View style={styles.row}>
           <View style={styles.rowText}>
             <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('When a session runs long')}</Text>

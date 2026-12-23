@@ -3,7 +3,8 @@ import { Linking, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, GlassButton, PrimaryButton, SettingsScreen, TextButton } from '@/components';
-import { BILLING_ENABLED, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW } from '@/config/billing';
+import { APPLE_SUBSCRIPTIONS_URL, BILLING_ENABLED, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW } from '@/config/billing';
+import { IPHONE } from '@/config/phone';
 import { restore } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
 import { usePremium } from '@/store/premium';
@@ -72,7 +73,7 @@ export default function Subscription() {
         <PrimaryButton label={tr('See Premium')} onPress={() => router.push({ pathname: '/paywall', params: { source: 'settings' } })} />
       ) : null}
       {subscribed ? (
-        <GlassButton label={tr('Manage or cancel in Google Play')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
+        <GlassButton label={tr('Manage or cancel in Google Play')} onPress={() => void Linking.openURL(IPHONE ? APPLE_SUBSCRIPTIONS_URL : PLAY_SUBSCRIPTIONS_URL)} />
       ) : null}
       <GlassButton label={tr('What ScreenLimit brings you')} onPress={() => router.push('/value')} />
       <TextButton label={tr('Restore purchases')} onPress={() => void onRestore()} />

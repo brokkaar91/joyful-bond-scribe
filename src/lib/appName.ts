@@ -1,5 +1,5 @@
 import { knownLabel } from '@/data/apps';
-import { isThisApp, thisApp } from '@/i18n';
+import { isThisApp, thisApp, trCount } from '@/i18n';
 
 /**
  * The name we show for an app: never its system name ("com.whatsapp"). An app
@@ -41,4 +41,10 @@ export function appName(packageName: string, ...names: (string | null | undefine
   }
   if (isUnnamed(packageName)) return thisApp();
   return knownLabel(packageName) ?? readableAppName(packageName);
+}
+
+/** The apps in one line by name, or how many while an iPhone keeps one of the names to itself. */
+export function nameList(apps: readonly { package: string; label: string }[]): string {
+  if (apps.some((a) => isUnnamed(a.package))) return trCount(apps.length, '{n} app', '{n} apps');
+  return apps.map((a) => a.label).join(', ');
 }

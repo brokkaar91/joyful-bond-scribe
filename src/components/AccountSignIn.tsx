@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { googleAvailable } from '@/config/accounts';
+import { IPHONE } from '@/config/phone';
 import { cleanCode, isCode, isEmail, resendWait } from '@/lib/account';
 import {
   saveMarketingChoice,
@@ -102,7 +103,8 @@ export function AccountSignIn({ onDone }: { onDone: (account: Account) => void }
     <View style={styles.wrap}>
       {sentAt === null ? (
         <>
-          {googleAvailable() ? (
+          {/* Next to Google, Apple wants its own button too: for now an iPhone has the e-mail code. */}
+          {googleAvailable() && !IPHONE ? (
             <>
               <PrimaryButton label={busy === 'google' ? tr('One moment…') : tr('Continue with Google')} disabled={busy !== null} onPress={() => void google()} />
               <View style={styles.or}>

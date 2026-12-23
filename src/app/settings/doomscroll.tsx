@@ -13,6 +13,7 @@ import {
   useNeedsAccessibility,
   type IconName,
 } from '@/components';
+import { IPHONE } from '@/config/phone';
 import { getSetting, setSetting } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
 import {
@@ -144,6 +145,7 @@ export default function DoomscrollSettingsScreen() {
         </View>
       </GlassCard>
 
+      {IPHONE ? null : (
       <GlassCard style={[styles.card, styles.between]}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Dim the screen')}</Text>
@@ -153,6 +155,7 @@ export default function DoomscrollSettingsScreen() {
         </View>
         <Toggle value={current.dim} label={tr('Dim the screen')} onChange={(v) => void change({ dim: v })} />
       </GlassCard>
+      )}
 
       <TextButton label={tr('See your doomscroll pattern')} onPress={() => router.push('/week')} />
     </SettingsScreen>

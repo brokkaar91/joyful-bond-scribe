@@ -36,7 +36,8 @@ export type TodayDashboardProps = {
   wonBackSeries: number[];
   /** The time back a week the app timers aim for (GM1), when set. */
   wonBackGoal?: number | null;
-  opens: number;
+  /** Null on an iPhone, which does not count them. */
+  opens: number | null;
   opensYesterday: number | null;
   letGo: number;
   pausesTotal: number;
@@ -176,6 +177,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         ) : null}
       </Tile>
 
+      {p.opens !== null ? (
       <Tile>
         <Label text={tr('Opened')} />
         <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.opens}×`}</Text>
@@ -187,8 +189,9 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           </Text>
         ) : null}
       </Tile>
+      ) : null}
 
-      <Tile>
+      <Tile wide={p.opens === null}>
         <Label text={tr('Pauses')} />
         <View style={styles.ringRow}>
           <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={MINT} id="letgo">

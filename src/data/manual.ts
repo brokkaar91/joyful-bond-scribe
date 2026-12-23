@@ -2,6 +2,7 @@ import type { IconName } from '@/components/Icon';
 import { language, type Language } from '@/i18n';
 
 import raw from './manual.json';
+import { PHONE_MANUAL } from './manualPhone';
 
 /**
  * The manual (Geoff, 2026-10-04: HM1 + HM5 + HM4). One source of text, in
@@ -38,6 +39,9 @@ type StoredChapter = { id: string; icon: string; title: Text; sub: Text; article
  */
 type StoredManual = { off: string[]; chapters: StoredChapter[]; spots: Record<string, string> };
 
+/** What one kind of phone says differently: articles it leaves out, and lines by their English text (null: left out). */
+export type PhoneManual = { hide: readonly string[]; texts: Readonly<Record<string, Required<Text> | null>> };
+
 export type ManualStep = { title: string; text: string };
 export type ManualArticle = {
   id: string;
@@ -55,13 +59,33 @@ export type ManualChapter = { id: string; n: number; icon: IconName; title: stri
 
 const STORED = raw as StoredManual;
 const shipped = (item: { module?: string }) => !item.module || !STORED.off.includes(item.module);
-const MANUAL: StoredManual = {
-  ...STORED,
-  chapters: STORED.chapters
-    .filter(shipped)
-    .map((c) => ({ ...c, articles: c.articles.filter(shipped).map((a) => ({ ...a, steps: a.steps.filter(shipped) })) }))
-    .filter((c) => c.articles.length > 0),
-};
+
+/** The manual as this release ships it, on one kind of phone. */
+export function manualFor(phone: PhoneManual): StoredManual {
+  const said = (text: Text): Text | null => (text.en in phone.texts ? (phone.texts[text.en] ?? null) : text);
+  const say = (text: Text): Text => said(text) ?? text;
+  const article = (a: StoredArticle): StoredArticle => ({
+    ...a,
+    title: say(a.title),
+    intro: say(a.intro),
+    steps: a.steps.filter((s) => shipped(s) && said(s.text)).map((s) => ({ ...s, title: say(s.title), text: say(s.text) })),
+    tips: a.tips.filter(said).map(say),
+  });
+  return {
+    ...STORED,
+    chapters: STORED.chapters
+      .filter(shipped)
+      .map((c) => ({
+        ...c,
+        title: say(c.title),
+        sub: say(c.sub),
+        articles: c.articles.filter((a) => shipped(a) && !phone.hide.includes(`${c.id}/${a.id}`)).map(article),
+      }))
+      .filter((c) => c.articles.length > 0),
+  };
+}
+
+const MANUAL = manualFor(PHONE_MANUAL);
 
 /** Every screen that has a (?) button. */
 export type HelpSpot =
