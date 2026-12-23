@@ -23,7 +23,7 @@ export type DoomscrollSettings = {
   nightTo: number;
   /** Minutes between later pauses, after "5 more minutes". */
   repeatMin: number;
-  /** Dim the screen slowly after the first pause (Premium). */
+  /** Dim the screen slowly after the first pause. */
   dim: boolean;
 };
 
@@ -36,10 +36,7 @@ export const DEFAULT_DOOMSCROLL: DoomscrollSettings = {
   dim: true,
 };
 
-/** The Scroll limit without Premium, day and evening. */
-export const FREE_SCROLL_MIN = 15;
-
-/** The choices on the settings screen (Premium can pick; free has the defaults). */
+/** The choices on the settings screen, for everyone (Geoff, 2026-12-23). */
 export const AFTER_CHOICES = [10, 15, 20, 30] as const;
 export const NIGHT_AFTER_CHOICES = [5, 10, 15] as const;
 
@@ -51,19 +48,14 @@ export const DIM_RAMP_MS = 5 * 60_000;
 
 export type Mood = 'better' | 'same' | 'worse';
 
-/**
- * What applies: free has the defaults and no dimming; Premium its own
- * choices. Nonsense values fall back to the defaults.
- */
-export function effectiveSettings(saved: Partial<DoomscrollSettings> | null, entitled: boolean): DoomscrollSettings {
-  // Free: 15 minutes, day and evening alike, no dimming (Geoff, 2026-12-19).
-  if (!entitled) return { ...DEFAULT_DOOMSCROLL, afterMin: FREE_SCROLL_MIN, nightAfterMin: FREE_SCROLL_MIN, dim: false };
+/** What applies: the saved choices over the defaults. Nonsense values fall back to the defaults. */
+export function effectiveSettings(saved: Partial<DoomscrollSettings> | null): DoomscrollSettings {
   const s = { ...DEFAULT_DOOMSCROLL, ...(saved ?? {}) };
   const minutes = (v: number, d: number) => (Number.isFinite(v) && v >= 1 && v <= 240 ? v : d);
   return {
     ...s,
     afterMin: minutes(s.afterMin, DEFAULT_DOOMSCROLL.afterMin),
-    // The same 15 minutes in the evening, or sooner with Premium (5 or 10); an older 8 becomes 15 (Geoff, 2026-12-19).
+    // The same 15 minutes in the evening, or sooner (5 or 10); an older 8 becomes 15 (Geoff, 2026-12-19).
     nightAfterMin: (NIGHT_AFTER_CHOICES as readonly number[]).includes(s.nightAfterMin) ? s.nightAfterMin : DEFAULT_DOOMSCROLL.nightAfterMin,
     repeatMin: minutes(s.repeatMin, DEFAULT_DOOMSCROLL.repeatMin),
   };

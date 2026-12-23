@@ -17,7 +17,7 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { tr, trCount } from '@/i18n';
 import { formatDecimal } from '@/lib/format';
-import { FREE_LIMITS } from '@/lib/premium';
+import { FREE_APPS } from '@/lib/premium';
 import { TRIAL_REMINDER_MS } from '@/lib/trial';
 import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
@@ -529,14 +529,14 @@ export function TrialLine({ play, days }: { play: boolean; days: number }) {
 export function FreeVsPremium({ play }: { play: boolean }) {
   const { c, t } = useTheme();
   const yes = '✓';
+  const no = '–';
+  const said = (v: string) => (v === no ? tr('no') : v === yes ? tr('yes') : v);
   const rows: [string, string, string][] = [
-    [tr('A pause before your apps'), trCount(FREE_LIMITS.scrollApps, '{n} app', '{n} apps'), tr('All apps')],
-    [tr('Blocks with set times'), String(FREE_LIMITS.schedules), tr('Unlimited')],
-    [tr('Focus now'), tr('{m} min', { m: FREE_LIMITS.focusMinutes }), tr('Any length')],
-    [tr('Strict mode: no way around it'), '–', yes],
-    ...(FEATURES.doomscroll ? [[tr('Scroll limit: a pause mid-scroll'), tr('{m} min', { m: 15 }), tr('Your own time')] as [string, string, string]] : []),
-    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), '–', yes],
-    [tr('Your full weekly report'), '–', yes],
+    [tr('Your apps'), trCount(FREE_APPS, '{n} app', '{n} apps'), tr('All apps')],
+    [tr('Pause, limits, blocks and Focus'), yes, yes],
+    [tr('Strict mode: no way around it'), no, yes],
+    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), no, yes],
+    [tr('Your full weekly report'), no, yes],
   ];
   return (
     <View style={[styles.table, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
@@ -547,9 +547,9 @@ export function FreeVsPremium({ play }: { play: boolean }) {
       </View>
       {rows.map(([name, free, premium], i) => (
         <Reveal key={name} play={play} delay={300 + i * 160} style={[styles.tableRow, styles.tableLine, { borderTopColor: c.hairline }]}>
-          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: free === '–' ? tr('no') : free, premium })} style={styles.tableAccess}>
+          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: said(free), premium: said(premium) })} style={styles.tableAccess}>
             <Text style={[t.caption, { flex: 1.7, fontSize: 13, color: c.textPrimary }]}>{name}</Text>
-            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: c.textMuted }]}>{free}</Text>
+            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: free === yes ? c.accent : c.textMuted }]}>{free}</Text>
             <Text style={[t.caption, styles.tableCell, { fontSize: 13, fontWeight: '700', color: premium === yes ? c.accent : c.textPrimary }]}>{premium}</Text>
           </View>
         </Reveal>

@@ -1,16 +1,15 @@
 import type { DeepPauseSchedule, DeepPauseSession } from '../deepPause';
 import {
+  FREE_APPS,
   FREE_ENTITLEMENT,
-  FREE_LIMITS,
   NO_FREE_APP,
   RENEWING_GRACE_MS,
   activeApps,
   activeSchedules,
   restingApps,
   activeSessions,
-  canAddSchedule,
-  canFocusFor,
   entitlementValid,
+  followFreeApp,
   moduleAllowed,
   type Entitlement,
 } from '../premium';
@@ -89,7 +88,7 @@ describe('activeApps', () => {
   });
 
   it('keeps the most-used app free, and every AI app', () => {
-    expect(FREE_LIMITS.scrollApps).toBe(1); // the texts say "one app"
+    expect(FREE_APPS).toBe(1); // the texts say "one app"
     const active = activeApps(apps, false, { a: 5, b: 50, c: 20, d: 40 });
     expect([...active].sort()).toEqual(['b', 'chatgpt', 'gemini']);
   });
@@ -121,27 +120,44 @@ describe('activeApps', () => {
 });
 
 describe('blocks', () => {
-  it('runs only the first enabled schedule, never strict, without Premium', () => {
-    const list = [schedule('off', { enabled: false }), schedule('first', { unbreakable: true }), schedule('second')];
-    const free = activeSchedules(list, false);
-    expect(free.map((s) => s.id)).toEqual(['first']);
-    expect(free[0]!.unbreakable).toBe(false);
-    expect(activeSchedules(list, true)).toBe(list);
+  const ig = 'com.instagram.android';
+  const tt = 'com.zhiliaoapp.musically';
+
+  it('runs every block with Premium, untouched', () => {
+    const list = [schedule('night', { packages: [ig, tt], unbreakable: true }), schedule('work')];
+    expect(activeSchedules(list, true, new Set())).toBe(list);
+  });
+
+  it('closes only the free app without Premium, in as many blocks as it is in, never strict', () => {
+    const list = [
+      schedule('night', { packages: [ig, tt], unbreakable: true }),
+      schedule('work', { packages: [ig] }),
+      schedule('tiktok', { packages: [tt] }),
+      schedule('off', { packages: [ig], enabled: false }),
+    ];
+    const free = activeSchedules(list, false, new Set([ig]));
+    expect(free.map((s) => s.id)).toEqual(['night', 'work', 'off']);
+    expect(free.map((s) => s.packages)).toEqual([[ig], [ig], [ig]]);
+    expect(free.every((s) => !s.unbreakable)).toBe(true);
+    // The block itself is not changed: with Premium TikTok closes again.
+    expect(list[0]!.packages).toEqual([ig, tt]);
+    // No free app at all: nothing closes.
+    expect(activeSchedules(list, false, new Set())).toEqual([]);
+  });
+
+  it('takes the blocks along to another free app, and keeps the old one for Premium', () => {
+    const list = [schedule('night', { packages: [ig] }), schedule('both', { packages: [ig, tt] }), schedule('games', { packages: ['game'] })];
+    expect(followFreeApp(list, ig, tt)).toEqual([{ ...list[0], packages: [ig, tt] }]);
+    // The old free app was switched off first: every block gets the new one.
+    expect(followFreeApp(list, null, tt).map((s) => s.id)).toEqual(['night', 'games']);
+    const moved = [{ ...list[0]!, packages: [ig, tt] }];
+    expect(activeSchedules(moved, false, new Set([tt]))[0]!.packages).toEqual([tt]);
+    expect(followFreeApp(moved, tt, ig)).toEqual([]);
   });
 
   it('ends a strict session when Premium ends, but not a normal focus', () => {
     const list = [session('focus', false), session('strict', true)];
     expect(activeSessions(list, false).map((s) => s.id)).toEqual(['focus']);
     expect(activeSessions(list, true)).toHaveLength(2);
-  });
-
-  it('allows one block and a 30-minute focus for free', () => {
-    expect(canAddSchedule(0, false)).toBe(true);
-    expect(canAddSchedule(1, false)).toBe(false);
-    expect(canAddSchedule(5, true)).toBe(true);
-    expect(canFocusFor(30, false)).toBe(true);
-    expect(canFocusFor(35, false)).toBe(false);
-    expect(canFocusFor(60, false)).toBe(false);
-    expect(canFocusFor(240, true)).toBe(true);
   });
 });

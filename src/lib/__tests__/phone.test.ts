@@ -614,6 +614,19 @@ describe('the Scroll limit takes over', () => {
     expect(onScreen()?.params.late).toBe('1');
   });
 
+  it('comes at the minute you chose on the free version too', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    mockDb.settings.doomscroll = { afterMin: 10, nightAfterMin: 5 };
+    await start(clock(14));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(9);
+    expect(count()).toBe(1);
+    await user.waits(1.2);
+    expect(onScreen()?.route).toBe('doomscroll');
+  });
+
   it('works without the accessibility service too, right at the limit', async () => {
     mockState.accessibility = false;
     await start(clock(14));
@@ -718,15 +731,34 @@ describe('a block that begins while the app is open', () => {
     expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
   });
 
-  it('does nothing for the free version beyond its one block', async () => {
+  it('closes the free app in every block on the free version, not only the first', async () => {
     mockState.premium = false;
     mockState.freeApp = IG;
-    mockDb.schedules = [evening([TT], { id: 'a', fromHour: 1, toHour: 2 }), evening([IG], { id: 'b' })];
+    mockDb.schedules = [evening([TT], { id: 'a', fromHour: 1, toHour: 2 }), evening([IG, TT], { id: 'b' })];
     await start(clock(22, 55));
     await user.opens(IG);
     await user.opensAnyway();
-    await user.waits(8);
-    expect(count()).toBe(1);
+    await user.waits(5.2);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
+  });
+
+  it('leaves the other apps in a block alone on the free version', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    mockDb.schedules = [evening([IG, TT])];
+    await start(clock(23, 10));
+    await user.opens(TT);
+    await user.waits(20);
+    expect(count()).toBe(0);
+  });
+
+  it('is an ordinary block on the free version, also when it was made strict', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    mockDb.schedules = [evening([IG], { unbreakable: true })];
+    await start(clock(23, 10));
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
   });
 
   it('starts with "After 23:00" in Strict mode', async () => {

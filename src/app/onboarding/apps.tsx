@@ -12,7 +12,7 @@ import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { FREE_LIMITS } from '@/lib/premium';
+import { FREE_APPS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
 import { useTheme } from '@/theme';
 import { STEP } from '@/lib/onboardingSteps';
@@ -144,7 +144,7 @@ export default function Apps() {
     >
       {loading ? null : <RankedAppList apps={candidates} selected={selected} onToggle={toggle} />}
 
-      {!entitled && selected.size > FREE_LIMITS.scrollApps ? (
+      {!entitled && selected.size > FREE_APPS ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('One app is free, for as long as you like. Premium pauses them all, and its first month is free.')}
         </Text>

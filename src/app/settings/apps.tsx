@@ -11,6 +11,7 @@ import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { syncAppTimers } from '@/services/appTimers';
+import { moveBlocksToFreeApp } from '@/services/blocks';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -88,8 +89,11 @@ export default function AppsSettings() {
       void setFreeApp(NO_FREE_APP).then(() => setApp(app, false));
       return;
     }
-    const pick = () => void setFreeApp(pkg).then(() => setApp(app, true));
     const current = usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
+    const pick = () =>
+      void setFreeApp(pkg)
+        .then(() => setApp(app, true))
+        .then(() => moveBlocksToFreeApp(current?.package ?? null, pkg));
     if (!current) return pick();
     const name = appName(pkg, app.label);
     Alert.alert(

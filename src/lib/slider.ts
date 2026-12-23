@@ -39,16 +39,6 @@ export function positionOf(index: number, count: number): number {
   return count <= 1 ? 0 : index / (count - 1);
 }
 
-/** The last stop that may be chosen: stops above `max` are locked (free Focus). */
-export function lastAllowed(stops: readonly number[], max?: number): number {
-  if (max === undefined) return stops.length - 1;
-  let last = 0;
-  stops.forEach((s, i) => {
-    if (s <= max) last = i;
-  });
-  return last;
-}
-
 /** "45m", "2h", "2h 30m" — the number above the track. */
 export function durationLabel(min: number): string {
   const m = Math.max(0, Math.round(min));

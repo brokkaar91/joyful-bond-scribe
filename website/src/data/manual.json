@@ -293,10 +293,10 @@
      ],
      "tips": [
       {
-       "en": "Free: 1 app with a pause, and you pick which one. With Premium, every app. Apps marked “Resting” wait for that.",
-       "nl": "Gratis: 1 app met een pauze, en jij kiest welke. Met Premium elke app. Apps met “Rust” wachten daarop.",
-       "de": "Gratis: 1 App mit Pause, und du wählst, welche. Mit Premium jede App. Apps mit „Ruht“ warten darauf.",
-       "fr": "Gratuit : 1 app avec une pause, celle que tu choisis. Avec Premium, toutes les apps. Les apps marquées « Au repos » attendent Premium."
+       "en": "Free: 1 app of your choice, with its pause, App limit, Scroll limit, blocks and Focus. With Premium, every app. Apps marked “Resting” wait for that.",
+       "nl": "Gratis: 1 app die jij kiest, met pauze, App limit, Scroll limit, blokken en Focus. Met Premium elke app. Apps met “Rust” wachten daarop.",
+       "de": "Gratis: 1 App deiner Wahl, mit Pause, App limit, Scroll limit, Sperren und Focus. Mit Premium jede App. Apps mit „Ruht“ warten darauf.",
+       "fr": "Gratuit : 1 app de ton choix, avec sa pause, son App limit, sa Scroll limit, ses blocages et Focus. Avec Premium, toutes les apps. Les apps marquées « Au repos » attendent Premium."
       },
       {
        "en": "Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on.",
@@ -835,7 +835,7 @@
        "text": {
         "en": "Tap the Blocks tab at the bottom.",
         "nl": "Tik onderaan op het tabblad Blocks.",
-        "de": "Tipp unten auf den Tab „Sperren“.",
+        "de": "Tipp unten auf den Tab „Blocks“.",
         "fr": "Touche l’onglet Blocks en bas."
        }
       },
@@ -875,10 +875,10 @@
         "fr": "Choisis les apps"
        },
        "text": {
-        "en": "The apps that pull you most come first. Switch on the ones you want; the templates already do it for you.",
-        "nl": "De apps die je het meest trekken staan bovenaan. Zet aan wat je wilt; de sjablonen doen het al voor je.",
-        "de": "Die Apps, die am stärksten ziehen, stehen oben. Schalte die ein, die du willst; die Vorlagen machen das schon für dich.",
-        "fr": "Les apps qui t’aspirent le plus arrivent en premier. Active celles que tu veux ; les modèles le font déjà pour toi."
+        "en": "The apps that pull you most come first. Switch on the ones you want; the templates already do it for you. On the free version your free app is already in it.",
+        "nl": "De apps die je het meest trekken staan bovenaan. Zet aan wat je wilt; de sjablonen doen het al voor je. In de gratis versie staat je gratis app er al in.",
+        "de": "Die Apps, die am stärksten ziehen, stehen oben. Schalte die ein, die du willst; die Vorlagen machen das schon für dich. In der Gratis-Version ist deine Gratis-App schon drin.",
+        "fr": "Les apps qui t’aspirent le plus arrivent en premier. Active celles que tu veux ; les modèles le font déjà pour toi. Dans la version gratuite, ton app gratuite y est déjà."
        }
       },
       {
@@ -898,10 +898,10 @@
      ],
      "tips": [
       {
-       "en": "Free: 1 block. With Premium, as many as you need.",
-       "nl": "Gratis: 1 blok. Met Premium zoveel als je nodig hebt.",
-       "de": "Gratis: 1 Sperre. Mit Premium so viele, wie du brauchst.",
-       "fr": "Gratuit : 1 blocage. Avec Premium, autant que tu veux."
+       "en": "Make as many blocks as you like. On the free version they close your one free app; with Premium, every app you put in them.",
+       "nl": "Maak zoveel blokken als je wilt. In de gratis versie sluiten ze je ene gratis app, met Premium elke app die je erin zet.",
+       "de": "Leg so viele Sperren an, wie du willst. In der Gratis-Version schließen sie deine eine Gratis-App, mit Premium jede App, die du hineinlegst.",
+       "fr": "Crée autant de blocages que tu veux. Dans la version gratuite, ils ferment ton app gratuite ; avec Premium, toutes les apps que tu y mets."
       },
       {
        "en": "Switch “Strict” on in a block and it can’t be stopped halfway. See “Strict mode”.",
@@ -920,7 +920,7 @@
       "label": {
        "en": "Open Blocks",
        "nl": "Open Blocks",
-       "de": "Sperren öffnen",
+       "de": "Blocks öffnen",
        "fr": "Ouvrir Blocks"
       },
       "route": "/blocks?tab=schedules"
@@ -963,10 +963,10 @@
         "fr": "Choisis la durée"
        },
        "text": {
-        "en": "Free up to 30 minutes. With Premium up to 4 hours.",
-        "nl": "Gratis tot 30 minuten. Met Premium tot 4 uur.",
-        "de": "Gratis bis 30 Minuten. Mit Premium bis 4 Stunden.",
-        "fr": "Gratuit jusqu’à 30 minutes. Avec Premium, jusqu’à 4 heures."
+        "en": "From 5 minutes to 4 hours. On the free version Focus closes your free app; with Premium, all your apps.",
+        "nl": "Van 5 minuten tot 4 uur. In de gratis versie sluit Focus je gratis app, met Premium al je apps.",
+        "de": "Von 5 Minuten bis 4 Stunden. In der Gratis-Version schließt Focus deine Gratis-App, mit Premium alle deine Apps.",
+        "fr": "De 5 minutes à 4 heures. Dans la version gratuite, Focus ferme ton app gratuite ; avec Premium, toutes tes apps."
        }
       },
       {
@@ -1081,10 +1081,10 @@
         "fr": "Focus en une touche"
        },
        "text": {
-        "en": "On the Focus widget, tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running. Free goes up to 30 minutes; longer needs Premium.",
-        "nl": "Tik op de Focus-widget op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan. Gratis gaat tot 30 minuten; langer hoort bij Premium.",
-        "de": "Tipp auf dem Focus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Focus. Gratis geht bis 30 Minuten; länger gibt es mit Premium.",
-        "fr": "Sur le widget Focus, touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé. En gratuit, c’est jusqu’à 30 minutes ; plus long avec Premium."
+        "en": "On the Focus widget, tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running.",
+        "nl": "Tik op de Focus-widget op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan.",
+        "de": "Tipp auf dem Focus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Focus.",
+        "fr": "Sur le widget Focus, touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé."
        }
       }
      ],
@@ -1173,7 +1173,7 @@
        "text": {
         "en": "In Blocks, open a block and switch “Strict” on.",
         "nl": "Open bij Blocks een blok en zet “Strikt” aan.",
-        "de": "Öffne unter Sperren eine Sperre und schalte „Streng“ ein.",
+        "de": "Öffne unter Blocks eine Sperre und schalte „Streng“ ein.",
         "fr": "Dans Blocks, ouvre un blocage et active « Strict »."
        }
       }
@@ -1354,10 +1354,10 @@
         "fr": "Tard le soir"
        },
        "text": {
-        "en": "From 23:00, after 15 minutes too, on a darker screen that shows when your alarm goes off. With Premium you can make it 5 or 10.",
-        "nl": "Vanaf 23:00 ook na 15 minuten, op een donkerder scherm dat laat zien hoe laat je wekker gaat. Met Premium maak je er 5 of 10 van.",
-        "de": "Ab 23:00 ebenfalls nach 15 Minuten, auf einem dunkleren Bildschirm, der zeigt, wann dein Wecker klingelt. Mit Premium machst du 5 oder 10 daraus.",
-        "fr": "À partir de 23:00, aussi après 15 minutes, sur un écran plus sombre qui affiche l’heure de ton réveil. Avec Premium, tu peux passer à 5 ou 10."
+        "en": "From 23:00, after 15 minutes too, on a darker screen that shows when your alarm goes off. You can make it 5 or 10.",
+        "nl": "Vanaf 23:00 ook na 15 minuten, op een donkerder scherm dat laat zien hoe laat je wekker gaat. Je kunt er 5 of 10 van maken.",
+        "de": "Ab 23:00 ebenfalls nach 15 Minuten, auf einem dunkleren Bildschirm, der zeigt, wann dein Wecker klingelt. Du kannst 5 oder 10 daraus machen.",
+        "fr": "À partir de 23:00, aussi après 15 minutes, sur un écran plus sombre qui affiche l’heure de ton réveil. Tu peux passer à 5 ou 10."
        }
       },
       {
@@ -1481,10 +1481,10 @@
      ],
      "tips": [
       {
-       "en": "The Scroll limit is free after 15 minutes of scrolling. With Premium you choose your own time, and the screen can dim.",
-       "nl": "De Scroll limit is gratis, na 15 minuten scrollen. Met Premium kies je je eigen tijd en kan het scherm dimmen.",
-       "de": "Das Scroll limit ist gratis, nach 15 Minuten Scrollen. Mit Premium wählst du deine eigene Zeit, und der Bildschirm kann sich abdunkeln.",
-       "fr": "La Scroll limit est gratuite, après 15 minutes de scroll. Avec Premium, tu choisis ta propre durée, et l’écran peut s’assombrir."
+       "en": "It starts at 15 minutes, and choosing your own time is free. On the free version it watches your free app; with Premium, all your apps.",
+       "nl": "Hij begint op 15 minuten, en je eigen tijd kiezen is gratis. In de gratis versie let hij op je gratis app, met Premium op al je apps.",
+       "de": "Es beginnt bei 15 Minuten, und deine eigene Zeit zu wählen ist gratis. In der Gratis-Version gilt es für deine Gratis-App, mit Premium für alle deine Apps.",
+       "fr": "Elle commence à 15 minutes, et choisir ta propre durée est gratuit. Dans la version gratuite, elle surveille ton app gratuite ; avec Premium, toutes tes apps."
       }
      ],
      "try": {
@@ -2243,10 +2243,10 @@
       "fr": "Gratuit et Premium"
      },
      "intro": {
-      "en": "Free is for one app, for as long as you like. Premium is for all your apps, with more blocks and the firmer tools. The first month of the yearly plan is free.",
-      "nl": "Gratis is voor één app, zo lang je wilt. Premium is voor al je apps, met meer blokken en de stevigere hulpmiddelen. De eerste maand van het jaarabonnement is gratis.",
-      "de": "Gratis gilt für eine App, so lange du willst. Premium gilt für alle deine Apps, mit mehr Sperren und den festeren Werkzeugen. Der erste Monat im Jahresabo ist gratis.",
-      "fr": "La version gratuite, c’est pour une app, aussi longtemps que tu veux. Premium, c’est pour toutes tes apps, avec plus de blocages et les outils les plus fermes. Le premier mois de l’abonnement annuel est gratuit."
+      "en": "Free is one app, for as long as you like, with nothing cut short. Premium is all your apps, plus Strict mode, Site block and your full week. The first month of the yearly plan is free.",
+      "nl": "Gratis is één app, zo lang je wilt, zonder halve functies. Premium is al je apps, plus Strict mode, Site block en je hele week. De eerste maand van het jaarabonnement is gratis.",
+      "de": "Gratis heißt: eine App, so lange du willst, ohne halbe Funktionen. Premium heißt: alle deine Apps, dazu Strict mode, Site block und deine ganze Woche. Der erste Monat im Jahresabo ist gratis.",
+      "fr": "La version gratuite, c’est une app, aussi longtemps que tu veux, sans fonction à moitié. Premium, c’est toutes tes apps, plus le Strict mode, le Site block et ta semaine complète. Le premier mois de l’abonnement annuel est gratuit."
      },
      "steps": [
       {
@@ -2257,10 +2257,10 @@
         "fr": "Gratuit, pour toujours"
        },
        "text": {
-        "en": "One app of your choice, with its pause, App limit and the Scroll limit at 15 minutes. Plus 1 block, Focus up to 30 minutes, and blocking gambling and adult sites.",
-        "nl": "Eén app die jij kiest, met pauze, App limit en de Scroll limit na 15 minuten. Plus 1 blok, Focus tot 30 minuten, en gok- en pornosites blokkeren.",
-        "de": "Eine App deiner Wahl, mit Pause, App limit und dem Scroll limit nach 15 Minuten. Dazu 1 Sperre, Focus bis 30 Minuten und das Sperren von Glücksspiel- und Erwachsenen-Websites.",
-        "fr": "Une app de ton choix, avec sa pause, son App limit et la Scroll limit après 15 minutes. Plus 1 blocage, Focus jusqu’à 30 minutes, et le blocage des jeux d’argent et des sites pour adultes."
+        "en": "One app of your choice, with its pause, App limit and Scroll limit, as many blocks as you like and Focus up to 4 hours. Blocking gambling and adult sites is free too.",
+        "nl": "Eén app die jij kiest, met pauze, App limit en Scroll limit, zoveel blokken als je wilt en Focus tot 4 uur. Gok- en pornosites blokkeren is ook gratis.",
+        "de": "Eine App deiner Wahl, mit Pause, App limit und Scroll limit, so vielen Sperren, wie du willst, und Focus bis 4 Stunden. Glücksspiel- und Erwachsenen-Websites sperren ist auch gratis.",
+        "fr": "Une app de ton choix, avec sa pause, son App limit et sa Scroll limit, autant de blocages que tu veux et Focus jusqu’à 4 heures. Bloquer les jeux d’argent et les sites pour adultes est gratuit aussi."
        }
       },
       {
@@ -2285,10 +2285,10 @@
         "fr": "Premium"
        },
        "text": {
-        "en": "Every app and as many blocks as you need, Strict mode, your own time for the Scroll limit, Site block, Focus up to 4 hours, your full week report and sharing it.",
-        "nl": "Elke app en zoveel blokken als je nodig hebt, Strict mode, je eigen tijd voor de Scroll limit, Site block, Focus tot 4 uur, je hele weekrapport en het delen ervan.",
-        "de": "Jede App und so viele Sperren, wie du brauchst, der Strict mode, deine eigene Zeit fürs Scroll limit, Site block, Focus bis 4 Stunden, dein ganzer Wochenbericht und das Teilen.",
-        "fr": "Toutes les apps et autant de blocages que tu veux, le Strict mode, ta propre durée pour la Scroll limit, le Site block, Focus jusqu’à 4 heures, ton bilan complet de la semaine et son partage."
+        "en": "The same for every app, plus Strict mode, Site block for any website, your full week report and sharing it, and all your time back since day one.",
+        "nl": "Hetzelfde voor elke app, plus Strict mode, Site block voor elke website, je hele weekrapport en het delen ervan, en al je teruggewonnen tijd sinds dag één.",
+        "de": "Dasselbe für jede App, dazu Strict mode, Site block für jede Website, dein ganzer Wochenbericht und das Teilen, und deine ganze zurückgewonnene Zeit seit Tag eins.",
+        "fr": "La même chose pour toutes les apps, plus le Strict mode, le Site block pour n’importe quel site, ton bilan complet de la semaine et son partage, et tout ton temps regagné depuis le premier jour."
        }
       },
       {
@@ -2334,10 +2334,10 @@
        "fr": "Le paiement passe par Google Play. Résilie à tout moment dans Google Play."
       },
       {
-       "en": "When Premium ends, nothing locks you in: a strict block ends, extra blocks rest, and your settings stay.",
-       "nl": "Stopt Premium, dan zit je nergens aan vast: een strikt blok stopt, extra blokken rusten, en je instellingen blijven.",
-       "de": "Wenn Premium endet, hält dich nichts fest: Eine strenge Sperre endet, zusätzliche Sperren pausieren, und deine Einstellungen bleiben.",
-       "fr": "Quand Premium s’arrête, rien ne t’enferme : un blocage strict se termine, les blocages en plus se mettent en pause, et tes réglages restent."
+       "en": "When Premium ends, nothing locks you in: a strict block ends, one app keeps its pause, limits and blocks, and your settings stay.",
+       "nl": "Stopt Premium, dan zit je nergens aan vast: een strikt blok stopt, één app houdt zijn pauze, limieten en blokken, en je instellingen blijven.",
+       "de": "Wenn Premium endet, hält dich nichts fest: Eine strenge Sperre endet, eine App behält Pause, Limits und Sperren, und deine Einstellungen bleiben.",
+       "fr": "Quand Premium s’arrête, rien ne t’enferme : un blocage strict se termine, une app garde sa pause, ses limites et ses blocages, et tes réglages restent."
       }
      ],
      "try": {
@@ -3023,7 +3023,7 @@
       "label": {
        "en": "Open Blocks",
        "nl": "Open Blocks",
-       "de": "Sperren öffnen",
+       "de": "Blocks öffnen",
        "fr": "Ouvrir Blocks"
       },
       "route": "/blocks"

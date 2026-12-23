@@ -3,7 +3,6 @@ import {
   STRICT_STOPS,
   durationLabel,
   indexAt,
-  lastAllowed,
   nearestIndex,
   positionOf,
   wheelIndex,
@@ -36,11 +35,6 @@ describe('duration stops', () => {
     expect(indexAt(0.5, 11)).toBe(5);
     expect(positionOf(5, 11)).toBe(0.5);
     expect(positionOf(0, 1)).toBe(0);
-  });
-
-  it('lock the stops above the free limit', () => {
-    expect(FOCUS_STOPS[lastAllowed(FOCUS_STOPS, 25)]).toBe(25);
-    expect(lastAllowed(FOCUS_STOPS)).toBe(FOCUS_STOPS.length - 1);
   });
 
   it('label durations', () => {

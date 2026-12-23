@@ -34,8 +34,8 @@ import { formatClock, formatHour, formatHours, formatMinutes, weekdayLetter } fr
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { activeApps, activeSchedules, canAddSchedule } from '@/lib/premium';
-import { isPremium, requirePremium, usePremium } from '@/store/premium';
+import { activeApps, activeSchedules } from '@/lib/premium';
+import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -90,13 +90,30 @@ export default function Blocks() {
   }
 
   const colorFor = (id: string) => SEGMENT_COLORS[schedules.findIndex((s) => s.id === id) % SEGMENT_COLORS.length]!;
-  const segments = daySegments(schedules, now);
   const nowPct = ((now.getHours() * 60 + now.getMinutes()) / (24 * 60)) * 100;
 
   const chosen = usage.apps.filter((a) => a.selected);
-  // What really runs: free, that is the first block and the three most-used apps.
-  const inSchedule = new Set(activeSchedules(schedules, entitled).filter((s) => s.enabled).flatMap((s) => s.packages));
+  // What really runs: free, that is every block with the free app in it, for that app.
   const paused = activeApps(usage.apps, entitled, settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
+  const running = activeSchedules(schedules, entitled, paused);
+  const inSchedule = new Set(running.filter((s) => s.enabled).flatMap((s) => s.packages));
+  const segments = daySegments(running, now);
+  const nameOf = (pkg: string) => appName(pkg, usage.apps.find((a) => a.package === pkg)?.label);
+  const freeApp = entitled ? undefined : usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
+
+  /** What a block closes: how many apps with Premium, the free app by name without. */
+  function appsIn(s: DeepPauseSchedule): string {
+    if (entitled) {
+      return s.unbreakable
+        ? trCount(s.packages.length, '{n} app · strict', '{n} apps · strict')
+        : trCount(s.packages.length, '{n} app', '{n} apps');
+    }
+    const closes = running.find((x) => x.id === s.id)?.packages ?? [];
+    if (closes.length === 0) return trCount(s.packages.length, '{n} app', '{n} apps');
+    const app = closes.map(nameOf).join(', ');
+    const rest = s.packages.length - closes.length;
+    return rest === 0 ? app : trCount(rest, '{app} · {n} app rests', '{app} · {n} apps rest', { app });
+  }
 
   /** One line per app: everything that happens when you open it, strongest last. */
   function modeFor(pkg: string, category: string): { text: string; color: string } {
@@ -183,8 +200,8 @@ export default function Blocks() {
 
             {schedules.map((s) => {
               const win = nextWindow(s, now);
-              // Free, only the first block runs; the others rest until Premium.
-              const resting = s.enabled && !activeSchedules(schedules, entitled).some((x) => x.id === s.id);
+              // Free, a block without the free app rests until Premium.
+              const resting = s.enabled && !running.some((x) => x.id === s.id);
               return (
                 <GlassCard key={s.id} style={[styles.card, { opacity: s.enabled ? 1 : 0.65 }]}>
                   <View style={styles.row}>
@@ -223,11 +240,7 @@ export default function Blocks() {
                         );
                       })}
                     </View>
-                    <Text style={[t.caption, { color: c.textSecondary }]}>
-                      {s.unbreakable
-                        ? trCount(s.packages.length, '{n} app · strict', '{n} apps · strict')
-                        : trCount(s.packages.length, '{n} app', '{n} apps')}
-                    </Text>
+                    <Text style={[t.caption, { flexShrink: 1, textAlign: 'right', color: c.textSecondary }]}>{appsIn(s)}</Text>
                   </View>
                 </GlassCard>
               );
@@ -235,11 +248,7 @@ export default function Blocks() {
 
             <Pressable
               accessibilityRole="button"
-              onPress={() => {
-                if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
-                  router.push('/settings/block-editor');
-                }
-              }}
+              onPress={() => router.push('/settings/block-editor')}
               style={[styles.newBlock, { borderColor: 'rgba(255,255,255,0.25)' }]}
             >
               <Icon name="plus" size={20} color={c.accent} strokeWidth={2.4} />
@@ -249,7 +258,9 @@ export default function Blocks() {
             <View style={{ gap: space.sm }}>
               <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('Start from a template')}</Text>
               <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-                {tr('Ready to go: social media, video and games blocked at the right time. Change anything before you save.')}
+                {freeApp
+                  ? tr('Ready to go: {app} closes at the right time. With Premium, your social media, video and games close too.', { app: nameOf(freeApp.package) })
+                  : tr('Ready to go: social media, video and games blocked at the right time. Change anything before you save.')}
               </Text>
               {TEMPLATE_ORDER.map((key) => {
                 const tpl = SCHEDULE_TEMPLATES[key];
@@ -258,11 +269,7 @@ export default function Blocks() {
                     key={key}
                     accessibilityRole="button"
                     accessibilityLabel={tr('New block from template: {label}', { label: tpl.label })}
-                    onPress={() => {
-                      if (canAddSchedule(schedules.length, isPremium()) || requirePremium('schedules')) {
-                        router.push({ pathname: '/settings/block-editor', params: { template: key } });
-                      }
-                    }}
+                    onPress={() => router.push({ pathname: '/settings/block-editor', params: { template: key } })}
                     style={({ pressed }) => [
                       styles.template,
                       { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.85 : 1 },

@@ -21,7 +21,6 @@ import { earliest } from '@/lib/limits';
 import type { Stop } from '@/lib/nextStop';
 import { nextStopFor } from '@/services/limits';
 import { usePermissions } from '@/store/permissions';
-import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
 /**
@@ -76,7 +75,7 @@ function inOrder<T>(task: () => Promise<T>): Promise<T> {
 }
 
 export async function doomscrollSettings(): Promise<DoomscrollSettings> {
-  return effectiveSettings(await getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null), isPremium());
+  return effectiveSettings(await getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null));
 }
 
 function isOn(): boolean {

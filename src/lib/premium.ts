@@ -7,21 +7,16 @@ import { tr } from '@/i18n';
  * not (or no longer) active. Everything here is pure; the store and the
  * watcher only ask it questions.
  *
- * Free is everything ScreenLimit does for one app, for good (Geoff,
- * 2026-12-22; it was three): the pause, its limits, the Scroll limit at 15
- * minutes, one block and a short Focus. The second app is Premium, with the
- * first month free. When Premium ends nothing locks anyone in: strict blocks
- * end, extra blocks rest, and one app keeps its pause.
+ * Free is one app of your choice, for good, with everything ScreenLimit does
+ * for an app: its pause, App limit, Scroll limit, blocks and Focus, none of
+ * them cut short (Geoff, 2026-12-23). Premium is every app, Strict mode, Site
+ * block and the full week. A function is whole in one of the two, never half.
+ * When Premium ends nothing locks anyone in: strict blocks end, blocks close
+ * that one app only, and it keeps its pause.
  */
 
-export const FREE_LIMITS = {
-  /** Apps with a pause. AI apps with Think first do not count. Texts say "one app": change them with it. */
-  scrollApps: 1,
-  /** Blocks with set times (Bedtime, Deep work…). */
-  schedules: 1,
-  /** Longest Focus-now session. */
-  focusMinutes: 30,
-} as const;
+/** Apps with a pause on the free version. AI apps with Think first do not count. Texts say "one app": change them with it. */
+export const FREE_APPS = 1;
 
 /**
  * How long past its stored expiry a subscription that is set to renew is still
@@ -60,9 +55,6 @@ export const FREE_ENTITLEMENT: Entitlement = {
 /** Features that sit behind the paywall, each with its own paywall headline. */
 export type PremiumFeature =
   | 'apps'
-  | 'doomscroll'
-  | 'schedules'
-  | 'focus'
   | 'strict'
   | 'websites'
   | 'browserAi'
@@ -74,15 +66,6 @@ export type PremiumFeature =
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
     return tr('Block every app that pulls you in');
-  },
-  get doomscroll() {
-    return tr('Choose your own Scroll limit');
-  },
-  get schedules() {
-    return tr('As many blocks as your days need');
-  },
-  get focus() {
-    return tr('Focus for as long as you want');
   },
   get strict() {
     return tr('Blocks you can’t stop halfway');
@@ -109,7 +92,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
 
 /** The module a paywalled feature belongs to, if any. */
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
-  doomscroll: 'doomscroll',
   strict: 'hard',
   websites: 'websites',
   browserAi: 'browserAi',
@@ -160,7 +142,7 @@ export function activeApps(
         (usageBefore[b.package] ?? 0) - (usageBefore[a.package] ?? 0) ||
         a.package.localeCompare(b.package),
     )
-    .slice(0, FREE_LIMITS.scrollApps);
+    .slice(0, FREE_APPS);
   return new Set([...ai, ...other].map((a) => a.package));
 }
 
@@ -172,26 +154,31 @@ export function restingApps<T extends AppLike>(apps: T[], active: ReadonlySet<st
 }
 
 /**
- * The schedules that run. Free, only the first enabled one (in the order they
- * were made), and never as a strict block.
+ * The schedules that run, and what they close. Free, each of them closes the
+ * apps in it that are really paused (`active`), and never as a strict block;
+ * a block without the free app rests. The stored list stays as it is, so with
+ * Premium every app in it is back.
  */
-export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean): DeepPauseSchedule[] {
+export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean, active: ReadonlySet<string>): DeepPauseSchedule[] {
   if (entitled) return schedules;
-  const first = schedules.find((s) => s.enabled);
-  return first ? [{ ...first, unbreakable: false }] : [];
+  return schedules
+    .map((s) => ({ ...s, packages: s.packages.filter((p) => active.has(p)), unbreakable: false }))
+    .filter((s) => s.packages.length > 0);
+}
+
+/**
+ * Another free app ("TikTok instead"): the blocks that closed the old one close
+ * the new one too. With no old one (it was switched off), every block does.
+ * Only the schedules that change come back. The old app stays in them, for when
+ * Premium returns.
+ */
+export function followFreeApp(schedules: DeepPauseSchedule[], from: string | null, to: string): DeepPauseSchedule[] {
+  return schedules
+    .filter((s) => (from === null || s.packages.includes(from)) && !s.packages.includes(to))
+    .map((s) => ({ ...s, packages: [...s.packages, to] }));
 }
 
 /** Free, a strict session ends the moment Premium does; a normal focus keeps going. */
 export function activeSessions(sessions: DeepPauseSession[], entitled: boolean): DeepPauseSession[] {
   return entitled ? sessions : sessions.filter((s) => !s.unbreakable);
-}
-
-/** Whether another schedule may be made. */
-export function canAddSchedule(existing: number, entitled: boolean): boolean {
-  return entitled || existing < FREE_LIMITS.schedules;
-}
-
-/** Whether a Focus-now of this length may be started. */
-export function canFocusFor(minutes: number, entitled: boolean): boolean {
-  return entitled || minutes <= FREE_LIMITS.focusMinutes;
 }

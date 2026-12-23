@@ -9,23 +9,14 @@ import { formatDay } from '@/lib/format';
 import { diamondState, trialButton } from '@/lib/trial';
 import { usePremium } from '@/store/premium';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 import { PrimaryButton, TextButton } from './Buttons';
-import Icon, { type IconName } from './Icon';
+import Icon from './Icon';
+import { PREMIUM_POINTS } from './premiumPoints';
 
 const VIOLET = ['#E9D5FF', '#A78BFA', '#38BDF8'] as const;
 const GOLD = ['#FEF3C7', '#FBBF24', '#F59E0B'] as const;
-
-/** The same things the paywall lists. */
-const POINTS: { icon: IconName; text: () => string }[] = [
-  { icon: 'shield', text: () => tr('Every app, and as many blocks as you need') },
-  { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
-  { icon: 'wave', text: () => tr('Scroll limit: your own time, and a darker screen') },
-  { icon: 'globe', text: () => (FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser')) },
-  { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
-];
 
 function Diamond({ size, colors }: { size: number; colors: readonly [string, string, string] }) {
   const id = `dm${colors[1].slice(1)}`;
@@ -118,7 +109,7 @@ export default function PremiumDiamond() {
               ) : null}
             </View>
           </View>
-          {POINTS.map((p) => (
+          {PREMIUM_POINTS.map((p) => (
             <View key={p.icon} style={styles.point}>
               <Icon name={p.icon} size={18} color="#6EE7B7" />
               <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{p.text()}</Text>

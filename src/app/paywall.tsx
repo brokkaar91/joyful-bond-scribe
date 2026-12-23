@@ -4,16 +4,15 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StudentCheck } from '@/components/StudentCheck';
+import { PREMIUM_POINTS } from '@/components/premiumPoints';
 import {
   FreeVsPremium,
   GlassButton,
   Icon,
-  type IconName,
   PrimaryButton,
   ScreenBackground,
   TextButton,
   TrialLine,
-  UnlockGrid,
   useIntro,
 } from '@/components';
 import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
@@ -32,18 +31,9 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-const INCLUDED: { icon: IconName; text: string }[] = [
-  { icon: 'shield', get text() { return tr('Every app, and as many blocks as you need'); } },
-  { icon: 'lock', get text() { return tr('Strict mode: blocks you can’t stop halfway'); } },
-  { icon: 'wave', get text() { return tr('Scroll limit: your own time, and a darker screen'); } },
-  { icon: 'globe', get text() { return FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser'); } },
-  { icon: 'bars', get text() { return tr('Your full weekly report and all your time back'); } },
-];
 
 /**
  * The paywall (docs/DECISIONS.md, 2026-09-24). After onboarding it offers the
@@ -261,29 +251,19 @@ export default function Paywall() {
           </Text>
         </View>
 
-        {story ? (
-          <View style={styles.steps}>
+        <View style={styles.steps}>
+          {story ? (
             <FreeVsPremium play={play} />
-            {trial ? <TrialLine play={play} days={trial} /> : null}
-          </View>
-        ) : trial ? (
-          <View style={styles.steps}>
-            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Something new every day')}</Text>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-              {tr('Everything is on from the start. In the first week we put one feature forward each day, with a short how-to. Day 7 brings your first report.')}
-            </Text>
-            <UnlockGrid day={1} />
-          </View>
-        ) : (
-          <View style={styles.steps}>
-            {INCLUDED.map((i) => (
-              <View key={i.text} style={styles.included}>
-                <Icon name={i.icon} size={18} color={c.accent} />
-                <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{i.text}</Text>
+          ) : (
+            PREMIUM_POINTS.map((p) => (
+              <View key={p.icon} style={styles.included}>
+                <Icon name={p.icon} size={18} color={c.accent} />
+                <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{p.text()}</Text>
               </View>
-            ))}
-          </View>
-        )}
+            ))
+          )}
+          {trial ? <TrialLine play={play} days={trial} /> : null}
+        </View>
 
         <View accessibilityRole="radiogroup" style={styles.plans}>
           {loading ? <ActivityIndicator color={c.accent} /> : null}
@@ -434,7 +414,6 @@ const styles = StyleSheet.create({
   close: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   head: { gap: space.sm },
   steps: { gap: space.md },
-  step: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   included: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   plans: { gap: space.sm },
   plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1.5 },
