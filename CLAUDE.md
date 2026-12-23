@@ -22,7 +22,7 @@ Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok)
 Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 **Free and Premium (Geoff, 2026-12-23):** free is one app of the user's choice, for good, with nothing cut short: pause,
 App limit, Scroll limit at your own time, unlimited App blocks and Focus. Premium is every app, plus Strict mode, Site block
-and the full weekly report. A function is whole in free or whole in Premium, never half. The first month of the yearly plan is
+and the full week (its analysis and the report). A function is whole in free or whole in Premium, never half. The first month of the yearly plan is
 free (€39.99 a year). The full wording and what never to say: `docs/brand/BRAND.md`, "Free and Premium".
 
 The app UI language is English. The owner (Geoff) communicates in Dutch — explain decisions to him in Dutch, in plain language.

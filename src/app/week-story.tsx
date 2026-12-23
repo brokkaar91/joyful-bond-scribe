@@ -5,7 +5,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 
-import { Icon, PrimaryButton, ScreenBackground, TextButton, useNeedsUsageAccess, UsageAccessNotice } from '@/components';
+import {
+  Icon,
+  MoreInYourWeek,
+  PrimaryButton,
+  ScreenBackground,
+  TextButton,
+  UsageAccessNotice,
+  useNeedsUsageAccess,
+} from '@/components';
 import { WeekReportCard, WeekReportTiles } from '@/components/WeekReport';
 import { PREMIUM_PREVIEW } from '@/config/billing';
 import { APP_DOWNLOAD_URL } from '@/config/contact';
@@ -188,19 +196,9 @@ export default function WeekReportScreen() {
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xl }]}>
         <WeekReportTiles story={story} labels={labels} teaser={teaser} />
         {teaser ? (
-          <View style={[styles.locked, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
-            <View style={[styles.lockIcon, { backgroundColor: c.violetTint }]}>
-              <Icon name="lock" size={20} color={c.violetText} />
-            </View>
-            <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('There is more in your week')}</Text>
-            <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary, textAlign: 'center' }]}>
-              {tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses after which you did something else, and how your weeks are changing.')}
-            </Text>
-            <PrimaryButton
-              label={tr('See your full week with Premium')}
-              onPress={() => router.push({ pathname: '/paywall', params: { source: 'feature', feature: 'report' } })}
-            />
-          </View>
+          <MoreInYourWeek
+            text={tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses after which you did something else, and how your weeks are changing.')}
+          />
         ) : null}
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log. The image you share shows totals only, never which apps.')}
@@ -249,6 +247,4 @@ const styles = StyleSheet.create({
   share: { minHeight: 48, paddingHorizontal: space.base, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
   content: { paddingHorizontal: space.base, gap: space.md },
   making: { gap: space.md, backgroundColor: '#03050A' },
-  locked: { padding: space.lg, borderRadius: 20, borderWidth: 1, gap: space.md, alignItems: 'center' },
-  lockIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

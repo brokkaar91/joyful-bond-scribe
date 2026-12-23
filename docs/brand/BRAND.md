@@ -33,9 +33,10 @@ here; when a prompt or an older text says something else, this wins.
 
 - **Free: one app of your choice, for good, with nothing cut short.** Its pause, App limit and Scroll limit
   (it starts at 15 minutes; your own time and dimming are free), as many App blocks as you like and Focus up
-  to 4 hours. A block or a Focus closes that one app. Blocking gambling and adult sites is free for everyone.
-- **Premium: every app,** plus Strict mode, Site block for any website, and the full weekly report (with
-  sharing) and all your time back since day one.
+  to 4 hours. A block or a Focus closes that one app. Free sees the result of the week: time back and each day.
+  Blocking gambling and adult sites is free for everyone.
+- **Premium: every app,** plus Strict mode, Site block for any website, the full week (the analysis in Insights,
+  and the weekly report with sharing) and all your time back since day one.
 - **Prices:** €39.99 a year with the first month free, €6.99 a month, students €19.99 a year, lifetime €59.99
   as a launch offer (normally €119.99). In the US $39.99, $6.99, $19.99 and $59.99 (later $119.99).
 - **In one line:** EN "One app free. Premium for all of them." · NL "Eén app gratis. Premium voor al je apps." ·

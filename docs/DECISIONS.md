@@ -15,7 +15,11 @@ eight locks in the app, most of them halves (30 minutes of Focus, one block, a f
   App blocks as you like and Focus up to 4 hours. Gambling and adult sites stay free for everyone.
 - **Premium: every app, Strict mode, Site block for your own sites, and the full weekly report** with sharing and all time
   back. Strict mode stays Premium because whoever really wants to stop themselves pays for it soonest (one sec and AppBlock
-  charge for it too). Free still sees the top of the week, but shares nothing.
+  charge for it too).
+- **The week's analysis is Premium, its result is free** (Geoff: "Weekanalyse is premium"). Insights showed free and
+  Premium the same screen. Now free sees the time back and each day next to "before"; when the pull is strongest, urges
+  resisted, long scrolls, the tip and the report sit behind one card (`MoreInYourWeek`, also under the weekly report).
+  Free shares nothing.
 - **A function is whole in free or whole in Premium, never half.** Test every new lock against this.
 - **A block or a Focus closes the free app only** (`activeSchedules`). Before this, one free block could close every app on
   the phone, which made "one app" untrue. Other apps in a block stay in it and wait for Premium; a block without the free

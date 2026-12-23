@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { PREMIUM_PREVIEW } from '@/config/billing';
 import { FEATURES } from '@/config/features';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -9,6 +10,7 @@ import {
   GlassButton,
   GlassCard,
   Icon,
+  MoreInYourWeek,
   PrimaryButton,
   ScreenBackground,
   TAB_BAR_HEIGHT,
@@ -29,7 +31,7 @@ import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { requirePremium } from '@/store/premium';
+import { requirePremium, usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
@@ -43,7 +45,8 @@ const CHART_H = 140;
 /**
  * A5 — Your week (v2). The week's story from real numbers only: Android's
  * usage log for minutes, measured against the "before" baseline, and
- * ScreenLimit's own records for urges and Think first.
+ * ScreenLimit's own records for urges and Think first. Free shows the result
+ * (time back and each day); the analysis under it is Premium (Geoff, 2026-12-23).
  */
 export default function Week() {
   const needsUsage = useNeedsUsageAccess();
@@ -51,6 +54,7 @@ export default function Week() {
   const insets = useSafeAreaInsets();
   const usage = useUsage();
   const settings = useSettings();
+  const locked = !usePremium((s) => s.entitled) && !PREMIUM_PREVIEW;
 
   const [rows, setRows] = useState<Row[]>([]);
   /** The last fourteen full days from Android's log, oldest first. */
@@ -239,6 +243,12 @@ export default function Week() {
           </GlassCard>
         ) : null}
 
+        {locked ? (
+          <MoreInYourWeek
+            text={tr('When the pull is strongest, how often you didn’t open an app, your long scrolls, and one thing to try next week. Plus your full report, to share.')}
+          />
+        ) : (
+        <>
         <View style={styles.tiles}>
           <GlassCard style={styles.tile}>
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Urges resisted')}</Text>
@@ -317,6 +327,8 @@ export default function Week() {
           label={tr('See all your time back')}
           onPress={() => requirePremium('timeBack') && router.push('/settings/time-back')}
         />
+        </>
+        )}
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
         </Text>

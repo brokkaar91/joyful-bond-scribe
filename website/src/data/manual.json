@@ -1472,10 +1472,10 @@
         "fr": "Voir ton schéma"
        },
        "text": {
-        "en": "Insights shows your longest scroll, when it happens most, and how you felt afterwards.",
-        "nl": "Inzichten laat je langste scrollsessie zien, wanneer het het vaakst gebeurt en hoe je je daarna voelde.",
-        "de": "Unter Einblicke siehst du dein längstes Scrollen, wann es am häufigsten passiert und wie du dich danach gefühlt hast.",
-        "fr": "Bilan montre ton plus long scroll, quand ça arrive le plus, et comment tu te sentais après."
+        "en": "With Premium, Insights shows your longest scroll, when it happens most, and how you felt afterwards.",
+        "nl": "Met Premium zie je bij Inzichten je langste scrollsessie, wanneer het het vaakst gebeurt en hoe je je daarna voelde.",
+        "de": "Mit Premium siehst du unter Einblicke dein längstes Scrollen, wann es am häufigsten passiert und wie du dich danach gefühlt hast.",
+        "fr": "Avec Premium, Bilan montre ton plus long scroll, quand ça arrive le plus, et comment tu te sentais après."
        }
       }
      ],
@@ -2026,15 +2026,15 @@
       {
        "title": {
         "en": "Urges resisted",
-        "nl": "Impulsen weerstaan",
+        "nl": "Niet toegegeven",
         "de": "Impulsen widerstanden",
         "fr": "Envies surmontées"
        },
        "text": {
-        "en": "Of the pauses you answered, how often you didn’t open the app.",
-        "nl": "Van de pauzes die je beantwoordde, hoe vaak je de app niet opende.",
-        "de": "Bei den Pausen, die du beantwortet hast: wie oft du die App nicht geöffnet hast.",
-        "fr": "Parmi les pauses auxquelles tu as répondu, combien de fois tu n’as pas ouvert l’app."
+        "en": "With Premium: of the pauses you answered, how often you didn’t open the app.",
+        "nl": "Met Premium: van de pauzes die je beantwoordde, hoe vaak je de app niet opende.",
+        "de": "Mit Premium: bei den Pausen, die du beantwortet hast, wie oft du die App nicht geöffnet hast.",
+        "fr": "Avec Premium : parmi les pauses auxquelles tu as répondu, combien de fois tu n’as pas ouvert l’app."
        }
       },
       {
@@ -2045,10 +2045,10 @@
         "fr": "Quand l’envie est la plus forte"
        },
        "text": {
-        "en": "The hours you open your apps most, with one idea to try next week.",
-        "nl": "De uren waarop je je apps het vaakst opent, met één idee om volgende week te proberen.",
-        "de": "Die Stunden, in denen du deine Apps am meisten öffnest, mit einer Idee für nächste Woche.",
-        "fr": "Les heures où tu ouvres le plus tes apps, avec une idée à essayer la semaine prochaine."
+        "en": "With Premium: the hours you open your apps most, with one idea to try next week.",
+        "nl": "Met Premium: de uren waarop je je apps het vaakst opent, met één idee om volgende week te proberen.",
+        "de": "Mit Premium: die Stunden, in denen du deine Apps am meisten öffnest, mit einer Idee für nächste Woche.",
+        "fr": "Avec Premium : les heures où tu ouvres le plus tes apps, avec une idée à essayer la semaine prochaine."
        }
       }
      ],
@@ -2257,10 +2257,10 @@
         "fr": "Gratuit, pour toujours"
        },
        "text": {
-        "en": "One app of your choice, with its pause, App limit and Scroll limit, as many blocks as you like and Focus up to 4 hours. Blocking gambling and adult sites is free too.",
-        "nl": "Eén app die jij kiest, met pauze, App limit en Scroll limit, zoveel blokken als je wilt en Focus tot 4 uur. Gok- en pornosites blokkeren is ook gratis.",
-        "de": "Eine App deiner Wahl, mit Pause, App limit und Scroll limit, so vielen Sperren, wie du willst, und Focus bis 4 Stunden. Glücksspiel- und Erwachsenen-Websites sperren ist auch gratis.",
-        "fr": "Une app de ton choix, avec sa pause, son App limit et sa Scroll limit, autant de blocages que tu veux et Focus jusqu’à 4 heures. Bloquer les jeux d’argent et les sites pour adultes est gratuit aussi."
+        "en": "One app of your choice, with its pause, App limit and Scroll limit, as many blocks as you like and Focus up to 4 hours. You also see what you win back each week. Blocking gambling and adult sites is free too.",
+        "nl": "Eén app die jij kiest, met pauze, App limit en Scroll limit, zoveel blokken als je wilt en Focus tot 4 uur. Je ziet ook elke week wat je terugwint. Gok- en pornosites blokkeren is ook gratis.",
+        "de": "Eine App deiner Wahl, mit Pause, App limit und Scroll limit, so vielen Sperren, wie du willst, und Focus bis 4 Stunden. Du siehst auch jede Woche, was du zurückgewinnst. Glücksspiel- und Erwachsenen-Websites sperren ist auch gratis.",
+        "fr": "Une app de ton choix, avec sa pause, son App limit et sa Scroll limit, autant de blocages que tu veux et Focus jusqu’à 4 heures. Tu vois aussi ce que tu regagnes chaque semaine. Bloquer les jeux d’argent et les sites pour adultes est gratuit aussi."
        }
       },
       {
@@ -2285,10 +2285,10 @@
         "fr": "Premium"
        },
        "text": {
-        "en": "The same for every app, plus Strict mode, Site block for any website, your full week report and sharing it, and all your time back since day one.",
-        "nl": "Hetzelfde voor elke app, plus Strict mode, Site block voor elke website, je hele weekrapport en het delen ervan, en al je teruggewonnen tijd sinds dag één.",
-        "de": "Dasselbe für jede App, dazu Strict mode, Site block für jede Website, dein ganzer Wochenbericht und das Teilen, und deine ganze zurückgewonnene Zeit seit Tag eins.",
-        "fr": "La même chose pour toutes les apps, plus le Strict mode, le Site block pour n’importe quel site, ton bilan complet de la semaine et son partage, et tout ton temps regagné depuis le premier jour."
+        "en": "The same for every app, plus Strict mode, Site block for any website, your full week (the analysis, the report and sharing it), and all your time back since day one.",
+        "nl": "Hetzelfde voor elke app, plus Strict mode, Site block voor elke website, je hele week (de analyse, het rapport en het delen ervan), en al je teruggewonnen tijd sinds dag één.",
+        "de": "Dasselbe für jede App, dazu Strict mode, Site block für jede Website, deine ganze Woche (die Analyse, der Bericht und das Teilen), und deine ganze zurückgewonnene Zeit seit Tag eins.",
+        "fr": "La même chose pour toutes les apps, plus le Strict mode, le Site block pour n’importe quel site, ta semaine complète (l’analyse, le bilan et son partage), et tout ton temps regagné depuis le premier jour."
        }
       },
       {

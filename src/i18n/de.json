@@ -795,7 +795,7 @@
  "≈ {days} days": "≈ {days} Tage",
  "By age 80": "Bis 80",
  "{years} yr": "{years} J.",
- "of waking life": "wache Lebenszeit",
+ "of waking life": "wache Zeit",
  "Your phone has no usage history yet. We’ll show your time back after a few days.": "Dein Handy hat noch keinen Nutzungsverlauf. In ein paar Tagen zeigen wir dir deine zurückgewonnene Zeit.",
  "usually {min} min": "sonst {min} Min.",
  "+{min} min back": "+{min} Min. zurück",
@@ -1052,7 +1052,7 @@
  "Yearly plan": "Jahresabo",
  "Yesterday": "Gestern",
  "You choose. We only do the sum.": "Du entscheidest. Wir rechnen nur.",
- "You got back": "Du hast zurückbekommen",
+ "You got back": "Du hast zurück",
  "You paid": "Du hast bezahlt",
  "You paid {cost} for these days: that is what every hour that came back cost you.": "Du hast {cost} für diese Tage bezahlt: So viel hat dich jede zurückgewonnene Stunde gekostet.",
  "Your first day": "Dein erster Tag",
@@ -1476,5 +1476,6 @@
  "Your free app. {n} other apps in this block wait for Premium.": "Deine Gratis-App. {n} weitere Apps in dieser Sperre warten auf Premium.",
  "Your free app. With Premium a block closes every app you want.": "Deine Gratis-App. Mit Premium schließt eine Sperre jede App, die du willst.",
  "Close more apps": "Mehr Apps sperren",
- "Your screen then slowly gets darker, until you leave the app.": "Dein Bildschirm wird dann langsam dunkler, bis du die App verlässt."
+ "Your screen then slowly gets darker, until you leave the app.": "Dein Bildschirm wird dann langsam dunkler, bis du die App verlässt.",
+ "When the pull is strongest, how often you didn’t open an app, your long scrolls, and one thing to try next week. Plus your full report, to share.": "Wann der Sog am stärksten ist, wie oft du eine App nicht geöffnet hast, deine langen Scrolls und ein Tipp für nächste Woche. Dazu dein ganzer Wochenbericht, zum Teilen."
 }
