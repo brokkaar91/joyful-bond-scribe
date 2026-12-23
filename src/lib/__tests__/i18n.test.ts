@@ -5,7 +5,9 @@ import de from '../../i18n/de.json';
 import fr from '../../i18n/fr.json';
 import nl from '../../i18n/nl.json';
 import { setLanguage, tr, trCount } from '../../i18n';
+import { PHONE_TEXTS } from '../../i18n/phoneTexts.ios';
 import { FACTS } from '../../data/facts';
+import { MAX_SITES } from '../iphonePlan';
 
 /** Every tr('…') / trCount(n, '…', '…') string literal in the app's source. */
 function keysInSource(): { key: string; file: string }[] {
@@ -33,6 +35,8 @@ function keysInSource(): { key: string; file: string }[] {
     }
   };
   walk(root);
+  // What an iPhone says instead of some of these.
+  for (const key of Object.values(PHONE_TEXTS)) out.push({ key, file: 'phoneTexts.ios.ts' });
   return out;
 }
 
@@ -64,6 +68,23 @@ describe.each(TABLES)('%s translations', (name, dict) => {
     const used = new Set(keys.map((k) => k.key));
     const unused = Object.keys(dict).filter((k) => !used.has(k) && !k.startsWith('data:'));
     expect(unused).toEqual([]);
+  });
+});
+
+describe('What an iPhone says instead', () => {
+  it('only replaces texts that are still in the app, with the same {placeholders}', () => {
+    const used = new Set(keysInSource().map((k) => k.key));
+    expect(Object.keys(PHONE_TEXTS).filter((k) => !used.has(k))).toEqual([]);
+    expect(Object.entries(PHONE_TEXTS).filter(([a, b]) => placeholders(a) !== placeholders(b))).toEqual([]);
+  });
+
+  it('never sends anyone to Android or Google Play', () => {
+    const said = Object.values(PHONE_TEXTS).flatMap((en) => [en, nl, de, fr].map((t) => (typeof t === 'string' ? t : (t as Record<string, string>)[en])));
+    expect(said.filter((t) => !t || /Android|Google/.test(t))).toEqual([]);
+  });
+
+  it('gives the real number of websites', () => {
+    expect(Object.values(PHONE_TEXTS).some((t) => t.includes(`up to ${MAX_SITES} sites`))).toBe(true);
   });
 });
 

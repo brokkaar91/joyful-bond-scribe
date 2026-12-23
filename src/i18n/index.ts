@@ -1,6 +1,7 @@
 import deStrings from './de.json';
 import frStrings from './fr.json';
 import nlStrings from './nl.json';
+import { PHONE_TEXTS } from './phoneTexts';
 
 /**
  * Translations (docs/DECISIONS.md, 2026-09-24). The English text is the key:
@@ -59,7 +60,8 @@ export function usesImperial(): boolean {
 
 export type Vars = Record<string, string | number | null | undefined>;
 
-export function tr(en: string, vars?: Vars): string {
+export function tr(key: string, vars?: Vars): string {
+  const en = PHONE_TEXTS[key] ?? key;
   const text = current === 'en' ? en : (TABLES[current][en] ?? en);
   if (!vars) return text;
   const filled = keepUnits(text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key] ?? '') : whole)));
