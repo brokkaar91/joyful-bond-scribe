@@ -1,0 +1,59 @@
+title: It's when
+hook_type: hook-contrarian
+# Spam test (LEARNINGS 2026-12-23): carousels were flagged as "potential spam" three days running,
+# all with 8 slides. One change today: 6 slides. Caption and waitlist line stay as usual.
+slides:
+  - type: hook
+    title: "It's not just how much you scroll. *It's when.*"
+    sub: "New data from 233 teens' phones."
+    phone: "11:48 PM. One more?"
+  - type: stat
+    eyebrow: Measured, not guessed
+    number: "6"
+    unit: hours a day
+    body: "A meter on the phones of 233 US teens, ages 13 to 18, logged which apps they used, and when, for about two weeks. The average: six hours a day. More than half spent over 5.5 hours."
+    source: "Source: Stony Brook University, Dec 2026 · Pediatric Research · Study · association"
+  - type: statement
+    title: "The *evening* hours mattered most."
+    body: "More phone time went with falling asleep later, sleeping less and more catch-up sleep on free days. The strongest links: evening and nighttime use, and social media."
+    source: "Source: Journal of Adolescent Health, 2026 · Study · association, sleep self-reported"
+  - type: statement
+    title: "With limits at home: *over an hour less.*"
+    body: "Teens whose parents set screen time limits spent more than an hour a day less on their phones than the others. You can set a limit for yourself, too."
+    source: "Source: Stony Brook University, Dec 2026 · Pediatric Research · Study · association"
+  - type: list
+    title: "Give your evening *a cut-off*"
+    items:
+      - "Pick your last-scroll time, like 10 PM."
+      - "Settings › Digital Wellbeing › Bedtime mode: set those hours."
+      - Charge your phone outside your bedroom.
+      - Use a real alarm clock.
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "It's not just how much you scroll. It's when. New data from 233 teens' phones. A phone shows 11:48 PM. One more?"
+  - "Measured, not guessed: 6 hours a day. A meter on the phones of 233 US teens, ages 13 to 18, logged which apps they used, and when, for about two weeks. The average was six hours a day, and more than half spent over 5.5 hours. Source: Stony Brook University, December 2026, Pediatric Research. An association study."
+  - "The evening hours mattered most. More phone time went with falling asleep later, sleeping less and more catch-up sleep on free days. The strongest links were evening and nighttime use, and social media. Source: Journal of Adolescent Health, 2026. An association study; sleep was self-reported."
+  - "With limits at home: over an hour less. Teens whose parents set screen time limits spent more than an hour a day less on their phones than the others. You can set a limit for yourself, too. Source: Stony Brook University, December 2026, Pediatric Research."
+  - "Give your evening a cut-off: pick your last-scroll time, like 10 PM. In Settings, open Digital Wellbeing, then Bedtime mode, and set those hours. Charge your phone outside your bedroom. Use a real alarm clock."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  Teen screen time: it's not just how much you scroll, it's when.
+
+  New this month from Stony Brook University: researchers put a meter on the phones of 233 US teens (13 to 18) for about two weeks. Average use was six hours a day, and more than half spent over 5.5 hours (Pediatric Research).
+
+  More phone time went with falling asleep later, sleeping less and more catch-up sleep on free days. The strongest links were with evening and nighttime use, and with social media (Journal of Adolescent Health). It's a link, not proof of cause, and sleep was self-reported. One hopeful number: teens with screen time limits at home spent more than an hour a day less on their phones.
+
+  Holiday break is when evenings stretch. Give yours a cut-off: pick a last-scroll time and set it in Settings, Digital Wellbeing, Bedtime mode (names differ a little per phone).
+
+  What time does your phone actually go down? Drop the time in the comments.
+  Save this for tonight, and send it to the friend who's always online at 1 AM.
+
+  ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio.
+
+  #screentime #doomscrolling #socialmediadetox #switchoff #digitalwellbeing
+tiktok_caption: |
+  It's not just how much you scroll, it's when. Phones of 233 teens were tracked for two weeks: six hours a day on average, and evening and nighttime use had the strongest links with later, shorter sleep (Stony Brook University, Dec 2026). What time does your phone go down? ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Coming soon to Android, join the waitlist via the link in bio. #screentime #doomscrolling #socialmediadetox #switchoff #digitalwellbeing
