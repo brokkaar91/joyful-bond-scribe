@@ -203,7 +203,8 @@ and "times opened" (iOS does not let an app do that or know that). The manual sa
 branch. Tell Geoff, or the conversation that works on `main`:
 
 - `MAKES_ROOM` in `src/config/phone.ts`: on Today the switch "Today | Week | Month" sticks out of its card on phones of 360
-  points wide, in all four languages, and on Blocks "now 15:30" does so in French. The heading next to it has to shrink.
+  points wide, in all four languages, and on Blocks "now 15:30" does so in French. The heading next to it has to shrink. With
+  large text the same goes for the top row of Today (Settings leaves the screen), the language button on Welcome and "Show 6 apps you hardly use".
 - `src/app/onboarding/_layout.tsx`: without `initialRouteName: 'welcome'` choosing a language in the first step jumped to step 8.
   Seen on the iPhone. Not seen for Android, which can only be tried on a phone, but the code is the same.
 
@@ -247,7 +248,9 @@ npx eas build --platform ios --profile iphone-simulator --no-wait           # fr
   effective settings changed in groups ["shield"]"), has no Instagram and gives no minutes of use. So the tap on Apple's screen is
   written down by hand (`shield.py`). Do not wait for Apple's screen there again: that cost two rounds.
 - The browser preview lays texts out like a phone: a text in a row keeps its width unless it is told to shrink.
-  `shot.js` reports what sticks out of its card (`OVER ITS CARD`).
+  `shot.js` reports what sticks out of its card (`OVER ITS CARD`). `TEXT=1.35` shows the largest ordinary text size of an iPhone,
+  `TEXT=3.1` about the largest there is: then everything still has to be reachable, if only by scrolling. In that preview the green button
+  and the glow are missing on the setup steps. That is the browser (two screens with the same gradient), not the app.
 - **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
 - A package that does not belong in the iPhone app gets a twin that never imports it: `googleSignIn.ios.ts`.
 - A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small

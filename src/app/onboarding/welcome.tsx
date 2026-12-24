@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppOrbit, Icon, LogoLockup, PrimaryButton, Reveal, ScreenBackground, useIntro } from '@/components';
+import { IPHONE } from '@/config/phone';
 import { SCROLL_PACKAGES } from '@/data/apps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useSettings } from '@/store/settings';
@@ -41,7 +42,8 @@ export default function Welcome() {
   return (
     <ScreenBackground>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]}>
-        <View style={styles.top}>
+        {/* With large text the language moves to a line of its own instead of off the screen. */}
+        <View style={[styles.top, IPHONE && { flexWrap: 'wrap' }]}>
           <LogoLockup height={30} fontSize={19} />
           <Pressable
             accessibilityRole="button"

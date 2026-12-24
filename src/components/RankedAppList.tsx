@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { MAKES_ROOM } from '@/config/phone';
 import { tr } from '@/i18n';
 import { spokenName } from '@/lib/appName';
 import { answersTo, selectedMinutes, splitTop, type RankedApp } from '@/lib/appRanking';
@@ -102,9 +103,9 @@ export default function RankedAppList({
                 accessibilityRole="button"
                 accessibilityState={{ expanded: open }}
                 onPress={() => setOpen((v) => !v)}
-                style={[styles.more, { borderTopColor: c.hairline }]}
+                style={[styles.more, { borderTopColor: c.hairline }, MAKES_ROOM && { paddingHorizontal: space.base }]}
               >
-                <Text style={[t.button, { fontSize: 15, color: c.link }]}>
+                <Text style={[t.button, { fontSize: 15, color: c.link }, MAKES_ROOM]}>
                   {open ? tr('Hide the apps you hardly use') : tr('Show {n} apps you hardly use', { n: rest.length })}
                 </Text>
                 <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>

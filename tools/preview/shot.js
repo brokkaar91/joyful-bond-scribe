@@ -17,6 +17,11 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': types[path.extname(f)] ?? 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
+// TEXT=1.35: as if the phone is set to larger text. 1.35 is the largest ordinary size on an iPhone, 2 the largest on Android.
+const larger = (k) => {
+  const texts = [...document.querySelectorAll('[dir="auto"], [dir="auto"] span, input')].map((el) => [el, getComputedStyle(el)].map((x, i) => (i ? [x.fontSize, x.lineHeight] : x)));
+  for (const [el, sizes] of texts) sizes.forEach((v, i) => { if (parseFloat(v)) el.style.setProperty(i ? 'line-height' : 'font-size', `${parseFloat(v) * k}px`, 'important'); });
+};
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   await new Promise((r) => server.listen(0, r));
@@ -42,6 +47,7 @@ const server = http.createServer((req, res) => {
       // On a phone a text in a row keeps its width unless it is told to shrink. A browser would shrink it.
       await page.addStyleTag({ content: ':where([dir="auto"]) { flex-shrink: 0; max-width: 100%; }' });
       await page.waitForTimeout(Number(process.env.WAIT ?? 1800));
+      if (process.env.TEXT) await page.evaluate(larger, Number(process.env.TEXT));
       for (const label of clicks) {
         const target = page.getByRole('button', { name: label }).or(page.getByRole('switch', { name: label })).or(page.getByRole('checkbox', { name: label })).last();
         await target.click({ timeout: 3000 }).catch((e) => errors.push('CLICK ' + label + ': ' + e.message.split('\n')[0]));

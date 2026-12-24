@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,7 +26,7 @@ export default function GoBack() {
 
   return (
     <ScreenBackground>
-      <View style={[styles.content, { paddingTop: insets.top + space.lg }]}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
         <View style={styles.top}>
           <AppIcon packageName={pkg} label={app} size={40} />
           <AppName packageName={pkg} label={app} numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]} />
@@ -46,7 +46,7 @@ export default function GoBack() {
         <SwipeHint />
         <GlassButton label={tr('Go to Today')} onPress={() => void leavePause('home')} />
         <View style={{ height: insets.bottom + space.base }} />
-      </View>
+      </ScrollView>
     </ScreenBackground>
   );
 }
@@ -83,9 +83,9 @@ function SwipeHint() {
 }
 
 const styles = StyleSheet.create({
-  content: { flex: 1, paddingHorizontal: space.xl, gap: space.lg },
+  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  middle: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.base },
+  middle: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: space.base },
   center: { textAlign: 'center' },
   track: { height: DOT + 2, borderRadius: DOT, borderWidth: 1, alignSelf: 'center', width: 180 },
   dot: { width: DOT, height: DOT, borderRadius: DOT / 2, alignItems: 'center', justifyContent: 'center' },

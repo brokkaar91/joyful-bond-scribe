@@ -78,7 +78,7 @@ import { addFocusWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { PREMIUM_PREVIEW } from '@/config/billing';
-import { IPHONE } from '@/config/phone';
+import { IPHONE, MAKES_ROOM } from '@/config/phone';
 import { FEATURES } from '@/config/features';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 
@@ -121,7 +121,9 @@ export default function Today() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   // On a narrow phone the name next to the shield pushed Settings off the screen.
-  const narrow = useWindowDimensions().width < 400;
+  // Larger text does the same, and on an iPhone it can get very large.
+  const { width, fontScale } = useWindowDimensions();
+  const narrow = width < 400 * (IPHONE ? Math.max(1, fontScale) : 1);
   const usage = useUsage();
   const installedLabels = useAppIcons((s) => s.labels);
   const settings = useSettings();
@@ -530,7 +532,7 @@ export default function Today() {
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         {narrow ? <Logo height={28} /> : <LogoLockup height={26} fontSize={16} />}
-        <View style={styles.headerRight}>
+        <View style={[styles.headerRight, MAKES_ROOM]}>
           <StatusPill status={protection} />
           <PremiumDiamond />
           <Pressable
@@ -733,13 +735,14 @@ function StatusPill({ status }: { status: ReturnType<typeof protectionStatus> })
       onPress={() => router.push('/health')}
       style={[
         styles.pill,
+        MAKES_ROOM,
         ok
           ? { backgroundColor: c.glass, borderColor: c.glassBorder }
           : { backgroundColor: c.amberTint, borderColor: 'rgba(243,179,122,0.4)' },
       ]}
     >
       {ok ? <BreathingDot color={c.accent} /> : <View style={[styles.dot, { backgroundColor: c.amber }]} />}
-      <Text numberOfLines={1} style={[t.caption, { fontWeight: '700', color: ok ? c.textPrimary : c.amber }]}>{label}</Text>
+      <Text numberOfLines={1} style={[t.caption, { fontWeight: '700', color: ok ? c.textPrimary : c.amber }, MAKES_ROOM]}>{label}</Text>
     </Pressable>
   );
 }
