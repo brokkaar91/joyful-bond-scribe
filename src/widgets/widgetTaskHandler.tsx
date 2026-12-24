@@ -26,7 +26,7 @@ export async function widgetTaskHandler({ widgetInfo, widgetAction, renderWidget
     applyLanguage('system');
   }
   if (widgetInfo.widgetName === FOCUS_WIDGET) {
-    renderWidget(await renderFocusWidget());
+    renderWidget(await renderFocusWidget(widgetInfo.width));
     return;
   }
   // Fresh numbers from Android's log when it can be read here; otherwise the

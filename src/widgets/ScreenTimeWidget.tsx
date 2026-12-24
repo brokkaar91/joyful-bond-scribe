@@ -1,11 +1,11 @@
 import React from 'react';
-import { PixelRatio } from 'react-native';
-import { FlexWidget, SvgWidget, TextWidget } from 'react-native-android-widget';
+import { FlexWidget, SvgWidget } from 'react-native-android-widget';
 
 import { sizeToFit } from '@/lib/format';
 import { fits } from '@/lib/screenTimeWidget';
 
 import { SHIELD_SVG } from './FocusWidget';
+import { T, textScale } from './text';
 
 /**
  * The screen-time widget (Geoff, 2026-12-13: ST1 "Eén getal" and ST2 "Je week").
@@ -55,16 +55,6 @@ const SHIELD = 28;
 const COLUMN = 132;
 const GAP = 14;
 const BAR_GAP = 6;
-
-/** The system's font size counts, up to a fifth larger: beyond that nothing fits in two cells. */
-const MAX_TEXT_SCALE = 1.2;
-
-type TextProps = { text: string; size: number; color: `#${string}`; weight?: '400' | '700' | '800'; lines?: number };
-
-/** Sizes are in dp, already scaled: Android must not scale them again. */
-function T({ text, size, color, weight = '400', lines = 1 }: TextProps) {
-  return <TextWidget text={text} allowFontScaling={false} maxLines={lines} truncate="END" style={{ fontSize: size, fontWeight: weight, color }} />;
-}
 
 /** `k` is the text scale, `room` the width inside, in dp. */
 type LayoutProps = { v: ScreenTimeView; k: number; room: number };
@@ -161,7 +151,7 @@ function WeekLayout({ v, k, room }: LayoutProps) {
 export function ScreenTimeWidget({ view, style, widthDp }: { view: ScreenTimeView; style: ScreenTimeStyle; widthDp: number }) {
   // A launcher that doesn't know the size yet says 0: draw for two ordinary cells.
   const width = widthDp > 0 ? widthDp : 150;
-  const layout = { v: view, k: Math.min(MAX_TEXT_SCALE, Math.max(1, PixelRatio.getFontScale())), room: width - EDGES };
+  const layout = { v: view, k: textScale(), room: width - EDGES };
   // "Your week" needs the width of four cells; narrower, it shows the number.
   const week = style === 'week' && width >= 250;
   return (

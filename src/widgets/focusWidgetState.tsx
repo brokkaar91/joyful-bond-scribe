@@ -27,8 +27,8 @@ export function focusWidgetText(endsAt: number | null): FocusWidgetText {
   };
 }
 
-/** The widget as it should look now. */
-export async function renderFocusWidget(): Promise<React.JSX.Element> {
+/** The widget as it should look now, for the given width. */
+export async function renderFocusWidget(widthDp: number): Promise<React.JSX.Element> {
   let endsAt: number | null = null;
   try {
     const stored = Number(await AsyncStorage.getItem(ENDS_KEY));
@@ -36,7 +36,7 @@ export async function renderFocusWidget(): Promise<React.JSX.Element> {
   } catch {
     endsAt = null;
   }
-  return <FocusWidget text={focusWidgetText(endsAt)} running={endsAt !== null} />;
+  return <FocusWidget text={focusWidgetText(endsAt)} running={endsAt !== null} widthDp={widthDp} />;
 }
 
 /**
@@ -48,7 +48,7 @@ export async function updateFocusWidget(endsAt: number | null): Promise<void> {
   try {
     if (endsAt) await AsyncStorage.setItem(ENDS_KEY, String(endsAt));
     else await AsyncStorage.removeItem(ENDS_KEY);
-    await requestWidgetUpdate({ widgetName: FOCUS_WIDGET, renderWidget: () => renderFocusWidget() });
+    await requestWidgetUpdate({ widgetName: FOCUS_WIDGET, renderWidget: (info) => renderFocusWidget(info.width) });
   } catch {
     // No widget placed, or no native module (tests, web): nothing to redraw.
   }

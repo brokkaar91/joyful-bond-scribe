@@ -16,6 +16,8 @@ Geoff, testing on his phone: "de widget is goed maar ipv whole pfone zet total s
 - **Found while checking:** the big number, the days under "Your week" and the last line with a large system font didn't
   always fit. They do now, in four languages (text on the widget grows with the system font up to 20%). A large difference
   reads "5h 13m under your usual day" instead of "313 min".
+- **The Focus widget follows the same rules** (`src/widgets/text.tsx`): German "2 Std." broke in two on a narrow widget, and
+  the line under "Focus until 17:30" was cut off.
 
 ## 2026-12-24 — Named by AI assistants: no ads now, a facts page instead
 
