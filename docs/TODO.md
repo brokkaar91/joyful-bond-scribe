@@ -73,6 +73,7 @@ Laatst bijgewerkt: 24 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
+- [ ] **Kiezen: nieuwe widgets** (Geoff, 2026-12-24: Focus mag compacter, en liever "hoeveel tijd heb je nog in je apps" dan het totaal): https://claude.ai/artifact/McivrsSXmksNLUNYG59RYu. Zes voorbeelden voor tijd over (Balkjes, Ringen, Het schild, Eén balk, Wie is het eerst op?, Alles in één) en drie voor Focus (Eén rij, Vierkant, Eén knop). Advies: Ringen + Eén rij, en Total screen time als tweede keuze bij Instellingen. Een widget loopt niet live mee: hij springt zodra je een app verlaat, en verder elk halfuur. Pas bouwen na Geoffs keuze, in vier talen, daarna een nieuwe Premium-test-APK.
 - [x] Gratis versie houden of niet? Middenweg gekozen en gebouwd (2026-12-22): 1 app gratis, eerste maand gratis bij het jaarabonnement.
 - [x] Wat is gratis en wat is Premium? (2026-12-23) Eén app helemaal gratis, zonder halve functies: pauze, App limit, Scroll limit op je eigen tijd, blokken en Focus. Premium: al je apps, Strict mode, elke website en de weekanalyse.
 - [ ] Idee, voor na de lancering: standen (School, Werk, Weekend), met één tik andere apps en limieten. Past bij Premium, want je hebt er pas iets aan met meer apps.
