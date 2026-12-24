@@ -54,7 +54,6 @@ maak dan een screenshot en stuur hem naar Claude.
 | 5.1 | Vergelijk "schermtijd vandaag" op de widget met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
 | 5.2 | Kijk na een paar dagen bij Inzichten | Alleen de dagen sinds je begon tellen mee als tijd terug; de dagen ervoor zijn grijs |
 | 5.3 | Instellingen → Mijn gegevens exporteren | Android vraagt waar het bestand heen moet |
-| 5.4 | Open je weekrapport en scrol naar onderen | Een kaartje "Eén korte tip per week?" om je met je mailadres aan te melden. Zeg je nee, dan komt het niet terug |
 
 ## 6. Kopen (als licentietester, zonder echt geld)
 

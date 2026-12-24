@@ -66,7 +66,7 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email.')}
+          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your school email address, only if you ask for the student price.')}
         </Text>
         {accountsAvailable() ? (
           <Text style={[t.body, { color: c.textPrimary }]}>

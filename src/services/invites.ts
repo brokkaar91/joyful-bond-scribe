@@ -11,8 +11,8 @@ import { billingAvailable } from '@/services/billing';
 import { useSettings } from '@/store/settings';
 
 /**
- * Invites (docs/DECISIONS.md, 2026-10-03). The second exception to "nothing
- * leaves the phone", after the newsletter: the app sends its anonymous
+ * Invites (docs/DECISIONS.md, 2026-10-03). An exception to "nothing leaves the
+ * phone", next to buying and the student check: the app sends its anonymous
  * RevenueCat id to getscreenlimit.com — to get its invite link and count, or,
  * for an invited friend, once, to count for the person who invited them.
  * Never a name, never screen time or apps. The 3 days of use are counted here.
