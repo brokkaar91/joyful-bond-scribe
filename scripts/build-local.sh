@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Builds the store file (.aab) on this machine instead of on Expo's servers, for when the free
-# cloud builds of the month are used up. Same profile, same version counter and the same signing
-# key as a cloud build (eas-cli fetches the key; the work folder is removed afterwards).
+# Builds the app on this machine instead of on Expo's servers, for when the free cloud builds of
+# the month are used up. Same profile, same version counter and the same signing key as a cloud
+# build (eas-cli fetches the key; the work folder is removed afterwards).
 #
-#   EXPO_TOKEN=… bash scripts/build-local.sh [out.aab]   build (about 20 minutes, Linux x64)
-#   bash scripts/build-local.sh --setup                  only install the tools
+#   EXPO_TOKEN=… bash scripts/build-local.sh [out.aab]             the store file (about 20 minutes, Linux x64)
+#   EXPO_TOKEN=… bash scripts/build-local.sh --premium [out.apk]   to test on a phone, with Premium switched on
+#   bash scripts/build-local.sh --setup                            only install the tools
 #
 # Tools (JDK 17, Android SDK and NDK, about 5 GB) go to $SCREENLIMIT_ANDROID and are kept.
 set -euo pipefail
@@ -54,12 +55,18 @@ if [ "${1:-}" = "--setup" ]; then
   exit 0
 fi
 
+PROFILE=production
 OUT=${1:-$A/app.aab}
+if [ "${1:-}" = "--premium" ]; then
+  PROFILE=preview-premium # no store file, so it leaves the version counter alone
+  OUT=${2:-$A/app-premium.apk}
+  export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a,armeabi-v7a # phones only, half the work
+fi
 trap 'rm -rf "$A/work"' EXIT # holds the signing key while it builds
 rm -rf "$A/work" && mkdir -p "$A/work"
 export EAS_LOCAL_BUILD_WORKINGDIR=$A/work GRADLE_USER_HOME=$A/gradle CI=1
 export GRADLE_OPTS="-Dorg.gradle.workers.max=4 -Dorg.gradle.daemon=false"
 cd "$REPO"
-npx --yes eas-cli@latest build --local --platform android --profile production --non-interactive --output "$OUT"
+npx --yes eas-cli@latest build --local --platform android --profile "$PROFILE" --non-interactive --output "$OUT"
 echo "Ready: $OUT"
 echo "Download link: npx eas-cli@latest upload --platform android --build-path $OUT"

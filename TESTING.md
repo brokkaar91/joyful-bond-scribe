@@ -10,6 +10,26 @@ maak dan een screenshot en stuur hem naar Claude.
 2. Open ScreenLimit. Bovenaan Vandaag moet **Beschermd** staan, met een groen lampje.
 3. Kies bij Instellingen → Apps in elk geval Instagram en nog een app die je veel gebruikt.
 
+### Of: de testversie met Premium (een APK)
+
+Dezelfde app, met Premium altijd aan. Handig voor hoofdstuk 1 tot en met 5. Kopen (hoofdstuk 6) en de
+gratis versie (hoofdstuk 7) test je hier niet mee: daarvoor heb je de versie uit Google Play nodig.
+
+1. Staat ScreenLimit er al op via Google Play? Verwijder die eerst. Android weigert de APK anders, want de
+   handtekening is anders. Je instellingen en cijfers op die telefoon ben je dan kwijt. Een eerdere APK
+   hoef je niet te verwijderen.
+2. Open de downloadlink op je telefoon en tik op het bestand. Android vraagt of je browser apps mag
+   installeren: zet dat aan en tik op **Installeren**. Waarschuwt Play Protect, kies dan toch installeren.
+3. Samsung zegt dat Auto Blocker het tegenhoudt? Instellingen → Beveiliging en privacy → **Auto Blocker** uit.
+   Zet hem na het testen weer aan.
+4. Zegt Android bij Toegankelijkheid "Beperkte instelling"? Ga dan naar Instellingen → Apps → ScreenLimit →
+   ⋮ rechtsboven → **Beperkte instellingen toestaan**. Probeer de schakelaar daarna opnieuw.
+   Staat die regel er niet, tik dan eerst nog een keer op de schakelaar bij Toegankelijkheid.
+5. Controle: Instellingen → Premium in ScreenLimit zegt **Testversie**.
+
+Klaar met testen? Verwijder de APK en installeer ScreenLimit weer via de testlink van Google Play.
+Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
+
 ## 1. De pauze
 
 | # | Wat je doet | Wat je moet zien |
