@@ -26,9 +26,20 @@ export function readableAppName(packageName: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-/** An app on an iPhone that keeps its name to itself (modules/screentime-native): iOS only draws it. */
+/** An app that ScreenLimit does not know, on an iPhone (src/data/iphoneApps.ts): iOS draws its name, and does not tell it. */
 export function isUnnamed(packageName: string): boolean {
+  return packageName.startsWith('ios.');
+}
+
+/** iOS does not even say which app this is: a number of our own (modules/screentime-native). */
+export function isSecret(packageName: string): boolean {
   return /^ios\.[0-9a-f]{12}$/.test(packageName);
+}
+
+/** The name to read out for an app in a list: a name that iOS draws is a picture, so then what the app's id gives away. */
+export function spokenName(packageName: string, label: string): string {
+  if (label && !isThisApp(label)) return label;
+  return isSecret(packageName) ? thisApp() : readableAppName(packageName);
 }
 
 /**
@@ -45,6 +56,6 @@ export function appName(packageName: string, ...names: (string | null | undefine
 
 /** The apps in one line by name, or how many while an iPhone keeps one of the names to itself. */
 export function nameList(apps: readonly { package: string; label: string }[]): string {
-  if (apps.some((a) => isUnnamed(a.package))) return trCount(apps.length, '{n} app', '{n} apps');
+  if (apps.some((a) => isUnnamed(a.package) && (!a.label || isThisApp(a.label)))) return trCount(apps.length, '{n} app', '{n} apps');
   return apps.map((a) => a.label).join(', ');
 }

@@ -1,5 +1,5 @@
 import { setLanguage, tr, type Language } from '../../i18n';
-import { appName, isUnnamed, looksLikePackageName, nameList, readableAppName } from '../appName';
+import { appName, isUnnamed, looksLikePackageName, nameList, readableAppName, spokenName } from '../appName';
 
 describe('appName', () => {
   it('uses the first real name it is given', () => {
@@ -46,6 +46,12 @@ describe('an app whose name an iPhone keeps to itself', () => {
     expect(appName(HIDDEN, '')).toBe('deze app');
     expect(appName(HIDDEN, 'this app')).toBe('deze app');
     expect(appName(HIDDEN, 'Instagram')).toBe('Instagram');
+  });
+
+  it('is read out by what its id gives away, when it has one', () => {
+    expect(spokenName('ios.com.king.candycrushsaga', '')).toBe('Candycrushsaga');
+    expect(spokenName(HIDDEN, '')).toBe('this app');
+    expect(spokenName('com.netflix.mediaclient', 'Netflix')).toBe('Netflix');
   });
 
   it('still reads as a sentence, in every language', () => {

@@ -1,6 +1,6 @@
 import { requireNativeModule, type EventSubscription } from 'expo-modules-core';
 
-import { idForIphone } from '@/data/iphoneApps';
+import { idForIphone, nameOnIphone } from '@/data/iphoneApps';
 import type { IphonePlan } from '@/lib/iphonePlan';
 import type { HourOfUse } from '@/lib/iphoneUsage';
 import type { ShieldLine } from '@/lib/shieldLog';
@@ -18,7 +18,7 @@ import type { ShieldLine } from '@/lib/shieldLog';
  */
 export type ScreenTimePermission = 'data' | 'approved' | 'denied' | 'notDetermined';
 
-/** `name` is null while iOS does not tell it. */
+/** `name` is null while iOS does not tell it and we do not know it. */
 export type PhoneApp = { id: string; name: string | null };
 
 /** The shield whose button opened ScreenLimit, and what it was about. */
@@ -59,7 +59,7 @@ function ours(lines: AppLine[]): PhoneApp[] {
   return lines.map((a) => {
     const id = idForIphone(a.id);
     iphoneIds.set(id, a.id);
-    return { id, name: a.name ?? null };
+    return { id, name: a.name ?? nameOnIphone(id) };
   });
 }
 
@@ -111,7 +111,7 @@ export const ScreenTime = {
   apps,
   /** The iPhone's own id for an app, once `apps` has answered. */
   nativeId: (id: string): string => iphoneIds.get(id) ?? id,
-  /** Every app on this iPhone with its name; only with 'data'. */
+  /** Every app on this iPhone; only with 'data'. */
   async installedApps(): Promise<PhoneApp[]> {
     const found = ours(await native.getInstalledApps());
     known = null;

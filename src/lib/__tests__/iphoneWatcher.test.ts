@@ -21,6 +21,10 @@ const mockPhone = {
   moves: [] as string[],
   shieldsOff: [] as string[],
   state: null as null | ((next: string) => void),
+  permission: null as null | (() => void),
+  historyWorks: true,
+  /** How often the names of the apps were read. */
+  namesRead: 0,
 };
 
 jest.mock('react-native', () => ({
@@ -67,10 +71,16 @@ jest.mock('expo-router', () => {
 
 jest.mock('../../native/ScreenTimeNative', () => ({
   ScreenTime: {
-    onPermission: () => ({ remove: () => undefined }),
+    onPermission: (listener: () => void) => {
+      mockPhone.permission = listener;
+      return { remove: () => undefined };
+    },
     refreshApps: async () => undefined,
     setPlan: async () => undefined,
-    takeLog: async () => [],
+    takeLog: async () => {
+      if (!mockPhone.historyWorks) throw new Error('disk full');
+      return [];
+    },
     takeAsked: async () => {
       const asked = mockPhone.asked;
       mockPhone.asked = null;
@@ -103,7 +113,12 @@ jest.mock('../../services/doomscroll', () => ({
 }));
 jest.mock('../../services/strictCooldown', () => ({}));
 jest.mock('../iphonePlan', () => ({ buildPlan: () => ({ apps: [], blocks: [], limits: [] }) }));
-jest.mock('../../store/icons', () => ({ useAppIcons: { getState: () => ({ labels: {} }) } }));
+jest.mock('../../store/icons', () => ({
+  useAppIcons: {
+    getState: () => ({ labels: {}, load: async () => void mockPhone.namesRead++ }),
+    setState: () => undefined,
+  },
+}));
 jest.mock('../../store/siteGuard', () => ({ currentSiteGuard: async () => ({}) }));
 jest.mock('../siteGuard', () => ({ activeCategories: () => [] }));
 jest.mock('../../store/usage', () => ({
@@ -154,7 +169,9 @@ async function goesAwayAndComesBack(): Promise<void> {
 
 beforeEach(async () => {
   jest.resetModules();
-  Object.assign(mockPhone, { asked: null, linksWork: true, setUp: true, screens: ['/(tabs)/today'], moves: [], shieldsOff: [] });
+  Object.assign(mockPhone, {
+    asked: null, linksWork: true, setUp: true, screens: ['/(tabs)/today'], moves: [], shieldsOff: [], historyWorks: true, namesRead: 0,
+  });
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh watcher for every test
   watcher = require('../../services/foregroundWatcher.ios');
   await watcher.startForegroundWatcher();
@@ -176,12 +193,35 @@ describe('a tapped shield', () => {
   });
 });
 
+it('shows the pause, also when the history of the shields cannot be written', async () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  mockPhone.historyWorks = false;
+  await tapsShield(IG);
+  expect(front()).toBe('/pause/pause');
+  expect(warn).toHaveBeenCalledTimes(1);
+  warn.mockRestore();
+});
+
+it('reads the names of the apps again once iOS gives them', () => {
+  mockPhone.permission?.();
+  expect(mockPhone.namesRead).toBe(1);
+});
+
 describe('after the choice', () => {
   it('opens the app and leaves Today behind it', async () => {
     await tapsShield(IG);
     await watcher.leavePause('app');
     expect(mockPhone.shieldsOff).toEqual([IG]);
     expect(mockPhone.screens).toEqual(['/(tabs)/today']);
+  });
+
+  it('goes once, however often the button is tapped', async () => {
+    mockPhone.linksWork = false;
+    await tapsShield(IG);
+    mockPhone.moves = [];
+    await Promise.all([watcher.leavePause('app'), watcher.leavePause('app'), watcher.leavePause('home')]);
+    expect(mockPhone.shieldsOff).toEqual([IG]);
+    expect(mockPhone.moves).toEqual(['replace /pause/go-back']);
   });
 
   it.each([

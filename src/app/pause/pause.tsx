@@ -24,6 +24,7 @@ import { leavePause } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { usePause, type ActivePause } from '@/store/pause';
+import { usePauseOnScreen } from '@/store/pauseOnScreen';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -67,7 +68,7 @@ export default function BlockScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
   const demo = params.demo === '1';
-  const stored = usePause((s) => s.active);
+  const stored = usePauseOnScreen();
   // `&block=1` previews the pause during a Focus (BS1).
   const [demoPause] = useState<ActivePause>(() =>
     params.block === '1' ? { ...DEMO, block: { label: tr('Focus'), until: Date.now() + 47 * 60_000 } } : DEMO,

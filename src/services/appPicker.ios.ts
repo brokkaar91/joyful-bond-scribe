@@ -1,6 +1,7 @@
 import { categoryFor, isNeverPaused } from '@/data/apps';
 import { listApps, upsertApp } from '@/db/repositories';
 import { tr } from '@/i18n';
+import { isSecret } from '@/lib/appName';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { ScreenTime } from '@/native/ScreenTimeNative';
 import { syncAppTimers } from '@/services/appTimers';
@@ -9,9 +10,12 @@ import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { useUsage } from '@/store/usage';
 
-/** Without your minutes iOS does not name your apps either: then they are ticked in Apple's own list. */
+/** Without your minutes iOS does not say which apps you have either: then they are ticked in Apple's own list. */
 export function usePicksInAppleList(): boolean {
-  return usePermissions((s) => s.checked && !s.usageStats);
+  const kept = usePermissions((s) => s.checked && !s.usageStats);
+  // The minutes, and still no list of apps: Apple's own works all the same.
+  const noList = useAppIcons((s) => s.loaded && Object.keys(s.labels).every(isSecret));
+  return kept || noList;
 }
 
 /** Opens Apple's list and keeps what was ticked. False when nothing changed. */

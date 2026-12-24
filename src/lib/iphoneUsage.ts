@@ -4,6 +4,7 @@ import type { DayUsage } from './usage';
 export type HourOfUse = { id: string; start: number; ms: number };
 
 const OWN = 'com.getscreenlimit.app';
+const HOUR_MS = 3_600_000;
 
 /**
  * Minutes per day from hours of use. `opens` stays out: an iPhone does not
@@ -15,8 +16,10 @@ export function usageByDay(hours: readonly HourOfUse[], days: readonly { key: st
     let total = 0;
     for (const h of hours) {
       if (h.start < start.getTime() || h.start >= end.getTime() || h.id === OWN) continue;
-      ms[h.id] = (ms[h.id] ?? 0) + h.ms;
-      total += h.ms;
+      // "Yesterday by now" ends halfway an hour: then that hour counts for its share.
+      const part = h.ms * Math.min(1, (end.getTime() - h.start) / HOUR_MS);
+      ms[h.id] = (ms[h.id] ?? 0) + part;
+      total += part;
     }
     const perPackage = Object.fromEntries(Object.entries(ms).map(([id, v]) => [id, Math.round(v / 60_000)]));
     return { key, perPackage, total: Math.round(total / 60_000) };

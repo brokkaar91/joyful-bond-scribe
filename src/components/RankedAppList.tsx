@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { tr } from '@/i18n';
-import { selectedMinutes, splitTop, type RankedApp } from '@/lib/appRanking';
+import { spokenName } from '@/lib/appName';
+import { answersTo, selectedMinutes, splitTop, type RankedApp } from '@/lib/appRanking';
 import { formatMinutes } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
@@ -46,8 +47,7 @@ export default function RankedAppList({
   const { top, rest } = useMemo(() => (folds ? splitTop(apps, selected) : { top: apps, rest: [] }), [apps, selected, folds]);
   const most = Math.max(1, ...apps.map((a) => a.dailyMinutes));
   const total = selectedMinutes(apps, selected);
-  const q = query.trim().toLowerCase();
-  const found = q ? [...top, ...rest].filter((a) => a.label.toLowerCase().includes(q)) : null;
+  const found = query.trim() ? [...top, ...rest].filter((a) => answersTo(a, query)) : null;
 
   return (
     <View style={styles.wrap}>
@@ -144,11 +144,12 @@ function Row({
 }) {
   const { c, t } = useTheme();
   const m = app.dailyMinutes;
+  const spoken = spokenName(app.packageName, app.label);
   return (
     <Pressable
       accessibilityRole="switch"
       accessibilityState={{ checked: on }}
-      accessibilityLabel={m > 0 ? `${app.label}, ${tr('{time} a day', { time: formatMinutes(m) })}` : app.label}
+      accessibilityLabel={m > 0 ? `${spoken}, ${tr('{time} a day', { time: formatMinutes(m) })}` : spoken}
       onPress={() => onToggle(app.packageName)}
       style={[styles.row, { borderTopColor: c.hairline }]}
     >
@@ -167,7 +168,7 @@ function Row({
       </View>
       {trailing?.(app) ?? (
         <View pointerEvents="none">
-          <Toggle value={on} onChange={() => undefined} label={app.label} />
+          <Toggle value={on} onChange={() => undefined} label={spoken} />
         </View>
       )}
     </Pressable>

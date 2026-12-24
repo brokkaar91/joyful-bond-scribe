@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { IPHONE } from '@/config/phone';
 import { openDb } from '@/db';
+import { inTime } from '@/lib/patience';
 import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
 import { trackInvite } from '@/services/invites';
@@ -73,7 +74,8 @@ export default function RootLayout() {
       await openDb();
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
-      await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);
+      // Apple can take its time over the minutes: on an iPhone they may come in later.
+      await Promise.all([loadSettings(), IPHONE ? inTime(refreshUsage(), 800, undefined) : refreshUsage(), refreshPermissions()]);
       if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
       console.error('ScreenLimit failed to start', e);

@@ -56,6 +56,8 @@ export const PHONE_TEXTS: Record<string, string> = {
     'A heads-up when most of a limit is used. Never more than you set here.',
   'Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on here.':
     'Leave out your bank, maps and anything you can’t do without. ScreenLimit skips the ones it recognizes.',
+  'No app with that name on this phone.':
+    'No app found by that name. Your iPhone keeps some names to itself, so look in the list too.',
   'In Chrome, Samsung Internet, Firefox, Brave and Edge. Only the web address is read, never the page.':
     'Your iPhone does the blocking. ScreenLimit never looks at which sites you visit.',
   'Always · every browser listed below':

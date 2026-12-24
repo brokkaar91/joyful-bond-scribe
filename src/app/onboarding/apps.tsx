@@ -90,7 +90,8 @@ function AppsByTime() {
       setCandidates(list);
       // Back on this step: what was chosen before, not our suggestion again.
       const before = stored.filter((a) => a.selected && a.category === 'scroll').map((a) => a.package);
-      setSelected(stored.length > 0 ? new Set(before) : preselect(list));
+      // An app without a name (an iPhone can keep it to itself) could be a bank: never our suggestion.
+      setSelected(stored.length > 0 ? new Set(before) : preselect(list.filter((a) => a.label)));
       setLoading(false);
     })();
   }, []);

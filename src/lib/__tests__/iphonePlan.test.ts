@@ -165,7 +165,7 @@ describe('the iPhone’s names for apps', () => {
   ]);
 
   it('all lead to an app ScreenLimit knows', () => {
-    expect(IPHONE_APPS.map((a) => a.id).filter((id) => !ours.has(id))).toEqual([]);
+    expect(IPHONE_APPS.map((a) => a.id).filter((id) => !ours.has(id))).toEqual(['com.getscreenlimit.app']);
   });
 
   it('never call two apps that can be paused the same', () => {
@@ -180,7 +180,7 @@ describe('the iPhone’s names for apps', () => {
 
   it('translate, and open with a link', () => {
     expect(idForIphone('com.burbn.instagram')).toBe(INSTA);
-    expect(idForIphone('com.example.unknown')).toBe('com.example.unknown');
+    expect(idForIphone('com.example.unknown')).toBe('ios.com.example.unknown');
     expect(appLink(INSTA)).toBe('instagram://');
     expect(appLink(UNNAMED)).toBeNull();
     expect(IPHONE_APPS.every((a) => !a.link || /^[a-z0-9+.-]+:\/\/$/.test(a.link))).toBe(true);

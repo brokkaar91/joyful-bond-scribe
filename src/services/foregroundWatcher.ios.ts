@@ -68,9 +68,11 @@ export async function startForegroundWatcher(): Promise<void> {
     if (next === 'background') wasAway = true;
     if (next !== 'active') void syncNativeWatchLists();
   });
-  // Permission given or taken away: iOS forgot what it was told.
   const permission = ScreenTime.onPermission(() => {
+    // Given or taken away: iOS forgot what it was told, and may say more or less about the apps.
     written = '';
+    useAppIcons.setState({ loaded: false });
+    void useAppIcons.getState().load();
     void syncNativeWatchLists();
   });
   subscriptions = [state, permission, ...stops.map((remove) => ({ remove }))];
@@ -160,7 +162,8 @@ export function ownAppOpened(): Promise<void> {
 }
 
 async function arrive(): Promise<void> {
-  await writeHistory();
+  // First, because this opening is counted from it; but a pause comes up without it, too.
+  await writeHistory().catch((e: unknown) => console.warn('The history could not be written', e));
   const asked = await ScreenTime.takeAsked();
   if (asked) {
     if (over) dropScreen();
@@ -257,12 +260,22 @@ async function show({ id, cover, minutes }: Asked): Promise<void> {
 
 /* ----------------------------------------------------------- 3. and back */
 
+let leaving: Promise<void> | null = null;
+
 /**
  * Close the pause: 'home' for "Do something else", 'app' for every way of
  * opening the app anyway. An iPhone has no way to send someone to the home
  * screen, so "Do something else" ends on Today.
  */
-export async function leavePause(to: 'home' | 'app'): Promise<void> {
+export function leavePause(to: 'home' | 'app'): Promise<void> {
+  // The pause stays on screen until the app is there, so its buttons can be tapped twice.
+  leaving ??= leave(to).finally(() => {
+    leaving = null;
+  });
+  return leaving;
+}
+
+async function leave(to: 'home' | 'app'): Promise<void> {
   const was = over;
   over = null;
   thinkingUntil = 0;

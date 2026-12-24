@@ -1,6 +1,8 @@
 import * as Notifications from 'expo-notifications';
 import { Linking } from 'react-native';
 
+import { canBeOpened, mayPull } from '@/data/iphoneApps';
+import { inTime } from '@/lib/patience';
 import type { UsageEvent } from '@/lib/usage';
 import { ScreenTime, type ScreenTimePermission } from './ScreenTimeNative';
 import type { InstalledApp, PermissionStatus } from './types';
@@ -30,6 +32,11 @@ async function ask(enough: readonly ScreenTimePermission[]): Promise<void> {
 const askToStepIn = () => ask(['approved', 'data']);
 const askForMinutes = () => ask(['data']);
 
+/** How long Apple may take to list the apps on this phone. */
+const LIST_MS = 5000;
+/** Android's category for social media: "this app can hold you" (src/lib/appGroups.ts). */
+const PULLS = 4;
+
 export const PauseLoopNative = {
   available: isNativeAvailable,
 
@@ -42,10 +49,12 @@ export const PauseLoopNative = {
   openOverlaySettings: askToStepIn,
   openNotificationSettings: () => Linking.openSettings(),
 
-  /** Every app with its name in the EU; elsewhere the ones chosen in Apple's list. */
+  /** Every app in the EU; elsewhere, or when Apple does not answer, the ones it has shown us before. */
   async getInstalledApps(): Promise<InstalledApp[]> {
-    const apps = await (ScreenTime.permission() === 'data' ? ScreenTime.installedApps() : ScreenTime.apps()).catch(() => ScreenTime.apps());
-    return apps.map((a) => ({ packageName: a.id, label: a.name ?? '', iconBase64: null }));
+    const all = ScreenTime.permission() === 'data' ? await inTime(ScreenTime.installedApps(), LIST_MS, null).catch(() => null) : null;
+    return (all ?? (await ScreenTime.apps()))
+      .filter((a) => canBeOpened(a.id))
+      .map((a) => ({ packageName: a.id, label: a.name ?? '', iconBase64: null, ...(mayPull(a.id) ? { category: PULLS } : {}) }));
   },
 
   /** An iPhone does not say when an app was opened. Its minutes: src/services/usageLog.ios.ts. */

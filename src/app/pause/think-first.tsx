@@ -31,6 +31,7 @@ import {
 } from '@/lib/thinkFirst';
 import { leavePause, thinkingStarted } from '@/services/foregroundWatcher';
 import { usePause, type ActivePause } from '@/store/pause';
+import { usePauseOnScreen } from '@/store/pauseOnScreen';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -76,7 +77,7 @@ export default function ThinkFirstScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ demo?: string; step?: string; kind?: string; fact?: string }>();
   const demo = params.demo === '1';
-  const stored = usePause((s) => s.active);
+  const stored = usePauseOnScreen();
   const demoActive = useMemo(() => (demo ? demoPause(params.fact) : null), [demo, params.fact]);
   const active = demoActive ?? stored;
   const resolve = usePause((s) => s.resolve);

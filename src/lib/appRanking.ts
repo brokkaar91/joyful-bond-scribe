@@ -70,6 +70,12 @@ export function splitTop<T extends RankedApp>(apps: T[], selected: ReadonlySet<s
   };
 }
 
+/** What was typed in the search. An iPhone keeps some names to itself; then the app's id has to do ("com.king.candycrushsaga"). */
+export function answersTo(app: RankedApp, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  return app.label ? app.label.toLowerCase().includes(q) : app.packageName.toLowerCase().includes(q.replace(/[^\p{L}\p{N}]/gu, ''));
+}
+
 /** Minutes a day in the apps switched on. */
 export function selectedMinutes(apps: RankedApp[], selected: ReadonlySet<string>): number {
   return apps.reduce((sum, a) => sum + (selected.has(a.packageName) ? a.dailyMinutes : 0), 0);

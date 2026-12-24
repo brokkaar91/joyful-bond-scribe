@@ -9,6 +9,7 @@ import {
   type AppRow,
   type PauseStats,
 } from '@/db/repositories';
+import { IPHONE } from '@/config/phone';
 import { categoryFor } from '@/data/apps';
 import { limitedApps } from '@/lib/appTimers';
 import { budgetStatus, type BudgetState } from '@/lib/budget';
@@ -64,6 +65,8 @@ export const useUsage = create<UsageState>((set, get) => ({
   async refresh() {
     set({ loading: true });
     try {
+      // What is our own does not wait for Apple's minutes.
+      if (IPHONE) set({ apps: await listApps(), budgetMin: await getBudget(), pauseStats: await pauseStatsForDay() });
       const [apps, budgetMin, pauseStats, week, complete] = await Promise.all([
         listApps(),
         getBudget(),
