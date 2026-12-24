@@ -333,13 +333,13 @@
      "id": "firmness",
      "title": {
       "en": "How firm should it be?",
-      "nl": "Hoe streng mag het zijn?",
+      "nl": "Hoe stevig mag het zijn?",
       "de": "Wie konsequent soll es sein?",
       "fr": "Ça doit être ferme à quel point ?"
      },
      "intro": {
       "en": "You decide how firm the pause is.",
-      "nl": "Jij bepaalt hoe streng de pauze is.",
+      "nl": "Jij bepaalt hoe stevig de pauze is.",
       "de": "Du entscheidest, wie konsequent die Pause ist.",
       "fr": "C’est toi qui décides à quel point la pause est ferme."
      },
@@ -630,7 +630,7 @@
        },
        "text": {
         "en": "The second time it fills twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Your pause.",
-        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe streng je het instelt bij Je pauze.",
+        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe stevig je het instelt bij Je pauze.",
         "de": "Beim zweiten Mal füllt es sich zweimal (16 s), beim dritten Mal dreimal (24 s). Wie weit es wächst, hängt davon ab, wie konsequent du es unter „Deine Pause“ eingestellt hast.",
         "fr": "La deuxième fois, il se remplit deux fois (16 s), la troisième fois trois fois (24 s). Jusqu’où ça monte dépend de la fermeté réglée dans Ta pause."
        }
