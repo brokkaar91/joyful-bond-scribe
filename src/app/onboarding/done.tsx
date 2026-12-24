@@ -141,7 +141,7 @@ export default function Done() {
             <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Put your screen time on your home screen?')}</Text>
           </View>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('A small widget with the shield: the screen time of your whole phone today, next to your usual day. You see it without opening ScreenLimit.')}
+            {tr('A small widget with the shield: your total screen time today, next to your usual day. You see it without opening ScreenLimit.')}
           </Text>
           <GlassButton
             label={widgetAsked ? tr('Check your home screen') : tr('Add the widget')}

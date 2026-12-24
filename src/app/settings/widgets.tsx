@@ -36,7 +36,7 @@ export default function WidgetSettings() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textPrimary }]}>{tr('Screen-time widget')}</Text>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('The screen time of your whole phone today: every app together, as Android measures it. Not only the apps you chose. Your usual day is your average of the last 7 days.')}
+          {tr('Your total screen time today: every app together, as Android measures it. Not only the apps you chose. Your usual day is your average of the last 7 days.')}
         </Text>
         <View style={styles.pills}>
           <SelectPill label={tr('One number')} selected={style === 'number'} onPress={() => pick('number')} />
@@ -44,8 +44,8 @@ export default function WidgetSettings() {
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {style === 'number'
-            ? tr('Your whole phone today in one number, against your usual day. Fits a small widget.')
-            : tr('Your whole phone today next to your week in bars. Needs a wide widget; a small one shows the number.')}
+            ? tr('Your total screen time today in one number, against your usual day. Fits a small widget.')
+            : tr('Your total screen time today, next to your week in bars. Needs a wide widget; a small one shows the number.')}
         </Text>
         {Platform.OS === 'android' ? (
           <GlassButton label={tr('Put screen time on your home screen')} onPress={() => void addWidget(SCREEN_TIME_WIDGET)} />

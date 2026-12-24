@@ -1,5 +1,5 @@
 import { setLanguage } from '../../i18n';
-import { screenTimeView } from '../screenTimeWidget';
+import { fits, screenTimeView } from '../screenTimeWidget';
 import type { DayUsage } from '../usage';
 
 const day = (key: string, total: number): DayUsage => ({ key, perPackage: {}, total });
@@ -13,7 +13,8 @@ describe('the screen-time widget', () => {
     expect(v.big).toBe('1h 48m');
     expect(v.delta).toBe('▼ 34\u00a0min under your usual day');
     expect(v.deltaShort).toBe('▼ 34\u00a0min');
-    expect(v.scope).toBe('Whole phone · today');
+    expect(v.label).toBe('Total screen time');
+    expect(v.scope).toBe('Today');
     expect(v.under).toBe(true);
     expect(v.fill).toBeCloseTo(108 / 142);
     expect(v.days).toHaveLength(7);
@@ -28,6 +29,12 @@ describe('the screen-time widget', () => {
     expect(v.fill).toBe(1);
   });
 
+  it('writes a large difference in hours', () => {
+    expect(screenTimeView([day('2026-12-13', 30)], 343).delta).toMatch(/^▼ 5h.13m under your usual day$/);
+    expect(screenTimeView([day('2026-12-13', 643)], 142).deltaShort).toMatch(/^▲ 8h.21m$/);
+    expect(screenTimeView([day('2026-12-13', 82)], 142).deltaShort).toMatch(/^▼ 1h.0m$/);
+  });
+
   it('shows only today while there is no usual day yet', () => {
     const v = screenTimeView([day('2026-12-13', 40)], 0);
     expect(v.delta).toBe('');
@@ -38,5 +45,23 @@ describe('the screen-time widget', () => {
   it('speaks the app language', () => {
     setLanguage('nl');
     expect(screenTimeView(WEEK, 142).big).toBe('1u 48m');
+    expect(screenTimeView(WEEK, 142).label).toBe('Totale schermtijd');
+  });
+
+  it('knows where its name fits on one line', () => {
+    // Real widths in Android's Roboto Bold at 12 dp: 93, 94, 129 and 106.
+    const widths = { en: 93, nl: 94, de: 129, fr: 106 } as const;
+    for (const lang of ['en', 'nl', 'de', 'fr'] as const) {
+      setLanguage(lang);
+      const { label } = screenTimeView(WEEK, 142);
+      expect(fits(label, 12, widths[lang] - 1)).toBe(false);
+      expect(fits(label, 12, widths[lang] * 1.12)).toBe(true);
+    }
+  });
+
+  it('knows when a sentence needs more than two lines', () => {
+    const { delta } = screenTimeView(WEEK, 142);
+    expect(fits(delta, 12, 100, 2)).toBe(true);
+    expect(fits(delta, 14.4, 100, 2)).toBe(false);
   });
 });

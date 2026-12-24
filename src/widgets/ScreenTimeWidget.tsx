@@ -1,5 +1,9 @@
 import React from 'react';
+import { PixelRatio } from 'react-native';
 import { FlexWidget, SvgWidget, TextWidget } from 'react-native-android-widget';
+
+import { sizeToFit } from '@/lib/format';
+import { fits } from '@/lib/screenTimeWidget';
 
 import { SHIELD_SVG } from './FocusWidget';
 
@@ -12,11 +16,11 @@ import { SHIELD_SVG } from './FocusWidget';
 export type ScreenTimeStyle = 'number' | 'week';
 
 export type ScreenTimeView = {
-  /** "Screen time". */
+  /** "Total screen time". */
   label: string;
-  /** "Whole phone · today". */
+  /** "Today". */
   scope: string;
-  /** "▼ 34 min", for the week layout. */
+  /** "▼ 34 min", for the week layout and where the sentence doesn't fit. */
   deltaShort: string;
   /** "1h 48m". */
   big: string;
@@ -38,55 +42,98 @@ export type ScreenTimeView = {
 
 const MINT = '#34D399';
 const AMBER = '#F3B37A';
+const WHITE = '#F3F6FF';
+const SOFT = '#A7B0C8';
+const MUTED = '#8E97AE';
 
-function NumberLayout({ v }: { v: ScreenTimeView }) {
+const PADDING = 14;
+/** The padding and the border, on both sides. */
+const EDGES = 2 * (PADDING + 1);
+/** The shield (20) and the gap next to it (8). */
+const SHIELD = 28;
+/** The week layout: its left column, the gap to the bars, and the gaps between them. */
+const COLUMN = 132;
+const GAP = 14;
+const BAR_GAP = 6;
+
+/** The system's font size counts, up to a fifth larger: beyond that nothing fits in two cells. */
+const MAX_TEXT_SCALE = 1.2;
+
+type TextProps = { text: string; size: number; color: `#${string}`; weight?: '400' | '700' | '800'; lines?: number };
+
+/** Sizes are in dp, already scaled: Android must not scale them again. */
+function T({ text, size, color, weight = '400', lines = 1 }: TextProps) {
+  return <TextWidget text={text} allowFontScaling={false} maxLines={lines} truncate="END" style={{ fontSize: size, fontWeight: weight, color }} />;
+}
+
+/** `k` is the text scale, `room` the width inside, in dp. */
+type LayoutProps = { v: ScreenTimeView; k: number; room: number };
+
+const nameFits = ({ v, k, room }: LayoutProps) => fits(v.label, 12 * k, room - SHIELD);
+
+/**
+ * The shield with "Total screen time" and "Today" next to it. Without room for
+ * the name (a narrow widget, German) it goes above the number, see Numbers.
+ */
+function Head(p: LayoutProps) {
+  const named = nameFits(p);
+  return (
+    <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
+      <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
+      <FlexWidget style={{ flexDirection: 'column' }}>
+        {named ? <T text={p.v.label} size={12 * p.k} weight="700" color="#E2E7F5" /> : null}
+        <T text={p.v.scope} size={(named ? 10 : 12) * p.k} color={SOFT} />
+      </FlexWidget>
+    </FlexWidget>
+  );
+}
+
+/** Today's total, with how it compares to the usual day under it. */
+function Numbers({ size, delta, ...p }: LayoutProps & { size: number; delta: string }) {
+  return (
+    <FlexWidget style={{ flexDirection: 'column' }}>
+      {nameFits(p) ? null : <T text={p.v.label} size={12 * p.k} weight="700" color="#E2E7F5" lines={2} />}
+      <T text={p.v.big} size={sizeToFit(p.v.big, size * p.k, p.room)} weight="800" color={WHITE} />
+      {delta ? <T text={delta} size={12 * p.k} weight="700" color={p.v.under ? MINT : AMBER} lines={3} /> : null}
+    </FlexWidget>
+  );
+}
+
+function NumberLayout(p: LayoutProps) {
+  const { v, k, room } = p;
   return (
     <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
-      <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-        <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
-        <FlexWidget style={{ flexDirection: 'column' }}>
-          <TextWidget text={v.label} style={{ fontSize: 12, fontWeight: '700', color: '#E2E7F5' }} maxLines={1} truncate="END" />
-          <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={1} truncate="END" />
-        </FlexWidget>
-      </FlexWidget>
-      <FlexWidget style={{ flexDirection: 'column' }}>
-        <TextWidget text={v.big} style={{ fontSize: 32, fontWeight: '800', color: '#F3F6FF' }} />
-        {v.delta ? <TextWidget text={v.delta} style={{ fontSize: 12, fontWeight: '700', color: v.under ? MINT : AMBER }} maxLines={2} /> : null}
-      </FlexWidget>
+      <Head {...p} />
+      <Numbers {...p} size={32} delta={fits(v.delta, 12 * k, room, 2) ? v.delta : v.deltaShort} />
       {v.usualLabel ? (
         <FlexWidget style={{ flexDirection: 'column', flexGap: 4, width: 'match_parent' }}>
           <FlexWidget style={{ width: 'match_parent', height: 8, borderRadius: 4, backgroundColor: '#20263A', flexDirection: 'row' }}>
             <FlexWidget style={{ flex: Math.max(1, Math.round(v.fill * 100)), height: 8, borderRadius: 4, backgroundColor: v.under ? MINT : AMBER }} />
             {v.fill < 1 ? <FlexWidget style={{ flex: Math.max(1, Math.round((1 - v.fill) * 100)), height: 8 }} /> : null}
           </FlexWidget>
-          <TextWidget text={v.usualLabel} style={{ fontSize: 10, color: '#8E97AE' }} maxLines={1} />
+          <T text={v.usualLabel} size={10 * k} color={MUTED} lines={2} />
         </FlexWidget>
       ) : null}
     </FlexWidget>
   );
 }
 
-function WeekLayout({ v }: { v: ScreenTimeView }) {
+function WeekLayout({ v, k, room }: LayoutProps) {
+  const left = { v, k, room: COLUMN };
   const top = Math.max(v.usual, ...v.days.map((d) => d.minutes), 1);
   const BAR = 70;
+  // "Mo" needs about 17 dp under its bar; with less, one letter.
+  const bar = (room - COLUMN - GAP - 6 * BAR_GAP) / 7;
+  const short = bar < 17 * k;
   return (
-    <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'row', flexGap: 14 }}>
-      <FlexWidget style={{ width: 132, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-          <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
-          <FlexWidget style={{ flexDirection: 'column' }}>
-            <TextWidget text={v.label} style={{ fontSize: 12, fontWeight: '700', color: '#E2E7F5' }} maxLines={1} truncate="END" />
-            <TextWidget text={v.scope} style={{ fontSize: 10, color: '#A7B0C8' }} maxLines={2} />
-          </FlexWidget>
-        </FlexWidget>
-        <FlexWidget style={{ flexDirection: 'column' }}>
-          <TextWidget text={v.big} style={{ fontSize: 28, fontWeight: '800', color: '#F3F6FF' }} />
-          {v.deltaShort ? <TextWidget text={v.deltaShort} style={{ fontSize: 12, fontWeight: '700', color: v.under ? MINT : AMBER }} maxLines={1} /> : null}
-        </FlexWidget>
-        <TextWidget text={v.weekLabel} style={{ fontSize: 11, color: '#8E97AE' }} maxLines={1} />
+    <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'row', flexGap: GAP }}>
+      <FlexWidget style={{ width: COLUMN, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Head {...left} />
+        <Numbers {...left} size={28} delta={v.deltaShort} />
+        <T text={v.weekLabel} size={fits(v.weekLabel, 11 * k, COLUMN) ? 11 * k : 10} color={MUTED} lines={2} />
       </FlexWidget>
       <FlexWidget style={{ flex: 1, height: 'match_parent', flexDirection: 'column', justifyContent: 'flex-end', flexGap: 4 }}>
-        <FlexWidget style={{ width: 'match_parent', height: BAR, flexDirection: 'row', alignItems: 'flex-end', flexGap: 6 }}>
+        <FlexWidget style={{ width: 'match_parent', height: BAR, flexDirection: 'row', alignItems: 'flex-end', flexGap: BAR_GAP }}>
           {v.days.map((d, i) => (
             <FlexWidget
               key={i}
@@ -99,10 +146,10 @@ function WeekLayout({ v }: { v: ScreenTimeView }) {
             />
           ))}
         </FlexWidget>
-        <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', flexGap: 6 }}>
+        <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', flexGap: BAR_GAP }}>
           {v.days.map((d, i) => (
             <FlexWidget key={i} style={{ flex: 1, alignItems: 'center' }}>
-              <TextWidget text={d.letter} style={{ fontSize: 10, color: d.today ? '#F3F6FF' : '#8E97AE' }} />
+              <T text={short ? d.letter.slice(0, 1) : d.letter} size={10 * k} color={d.today ? WHITE : MUTED} />
             </FlexWidget>
           ))}
         </FlexWidget>
@@ -112,8 +159,11 @@ function WeekLayout({ v }: { v: ScreenTimeView }) {
 }
 
 export function ScreenTimeWidget({ view, style, widthDp }: { view: ScreenTimeView; style: ScreenTimeStyle; widthDp: number }) {
+  // A launcher that doesn't know the size yet says 0: draw for two ordinary cells.
+  const width = widthDp > 0 ? widthDp : 150;
+  const layout = { v: view, k: Math.min(MAX_TEXT_SCALE, Math.max(1, PixelRatio.getFontScale())), room: width - EDGES };
   // "Your week" needs the width of four cells; narrower, it shows the number.
-  const week = style === 'week' && widthDp >= 250;
+  const week = style === 'week' && width >= 250;
   return (
     <FlexWidget
       clickAction="OPEN_URI"
@@ -121,14 +171,14 @@ export function ScreenTimeWidget({ view, style, widthDp }: { view: ScreenTimeVie
       style={{
         height: 'match_parent',
         width: 'match_parent',
-        padding: 14,
+        padding: PADDING,
         borderRadius: 26,
         backgroundColor: '#0B0F1C',
         borderWidth: 1,
         borderColor: '#262C3D',
       }}
     >
-      {week ? <WeekLayout v={view} /> : <NumberLayout v={view} />}
+      {week ? <WeekLayout {...layout} /> : <NumberLayout {...layout} />}
     </FlexWidget>
   );
 }

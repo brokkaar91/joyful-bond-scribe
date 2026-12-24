@@ -7,6 +7,6 @@
   <string name="screenlimit_stopped_text">Android hat ScreenLimit ausgeschaltet, deine Apps öffnen sich also ohne Pause. Tippe, um es wieder einzuschalten.</string>
   <string name="screenlimit_widget_focus">ScreenLimit Focus</string>
   <string name="screenlimit_widget_focus_desc">Starte Focus mit einem Tipp: 15, 30 oder 60 Minuten oder 2 Stunden.</string>
-  <string name="screenlimit_widget_screentime">Bildschirmzeit · ganzes Handy</string>
-  <string name="screenlimit_widget_screentime_desc">Die Bildschirmzeit deines ganzen Handys heute, neben deinem normalen Tag. Das Aussehen wählst du in ScreenLimit.</string>
+  <string name="screenlimit_widget_screentime">Gesamte Bildschirmzeit</string>
+  <string name="screenlimit_widget_screentime_desc">Deine gesamte Bildschirmzeit heute, alle Apps zusammen, neben deinem normalen Tag. Das Aussehen wählst du in ScreenLimit.</string>
 </resources>

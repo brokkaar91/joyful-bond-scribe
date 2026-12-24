@@ -1058,10 +1058,10 @@
       "fr": "Des widgets sur ton écran d’accueil"
      },
      "intro": {
-      "en": "Two widgets with the shield: the screen time of your whole phone today, and Focus with one tap. You can also add the screen-time widget at the end of setup.",
-      "nl": "Twee widgets met het schild: de schermtijd van je hele telefoon vandaag, en Focus met één tik. De schermtijd-widget kun je ook meteen aan het eind van de installatie toevoegen.",
-      "de": "Zwei Widgets mit dem Schild: die Bildschirmzeit deines ganzen Handys heute und Focus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
-      "fr": "Deux widgets avec le bouclier : le temps d’écran de tout ton téléphone aujourd’hui, et Focus en une touche. Tu peux aussi ajouter le widget temps d’écran à la fin de la configuration."
+      "en": "Two widgets with the shield: your total screen time today, and Focus with one tap. You can also add the screen-time widget at the end of setup.",
+      "nl": "Twee widgets met het schild: je totale schermtijd van vandaag, en Focus met één tik. De schermtijd-widget kun je ook meteen aan het eind van de installatie toevoegen.",
+      "de": "Zwei Widgets mit dem Schild: deine gesamte Bildschirmzeit heute und Focus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
+      "fr": "Deux widgets avec le bouclier : ton temps d’écran total aujourd’hui, et Focus en une touche. Tu peux aussi ajouter le widget temps d’écran à la fin de la configuration."
      },
      "steps": [
       {

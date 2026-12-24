@@ -72,7 +72,7 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 5.1 | Vergelijk "schermtijd vandaag" op de widget met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
+| 5.1 | Vergelijk "Totale schermtijd" op de widget met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
 | 5.2 | Kijk na een paar dagen bij Inzichten | Alleen de dagen sinds je begon tellen mee als tijd terug; de dagen ervoor zijn grijs |
 | 5.3 | Instellingen → Mijn gegevens exporteren | Android vraagt waar het bestand heen moet |
 

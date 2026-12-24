@@ -8,6 +8,6 @@
   <string name="screenlimit_stopped_text">Android switched ScreenLimit off, so your apps open without a pause. Tap to switch it back on.</string>
   <string name="screenlimit_widget_focus">ScreenLimit Focus</string>
   <string name="screenlimit_widget_focus_desc">Start Focus in one tap: 15, 30 or 60 minutes, or 2 hours.</string>
-  <string name="screenlimit_widget_screentime">Screen time · whole phone</string>
-  <string name="screenlimit_widget_screentime_desc">Your whole phone’s screen time today, against your usual day. Choose its look in ScreenLimit.</string>
+  <string name="screenlimit_widget_screentime">Total screen time</string>
+  <string name="screenlimit_widget_screentime_desc">Your total screen time today, every app together, against your usual day. Choose its look in ScreenLimit.</string>
 </resources>

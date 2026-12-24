@@ -7,6 +7,6 @@
   <string name="screenlimit_stopped_text">Android heeft ScreenLimit uitgezet, dus je apps gaan open zonder pauze. Tik om het weer aan te zetten.</string>
   <string name="screenlimit_widget_focus">ScreenLimit Focus</string>
   <string name="screenlimit_widget_focus_desc">Start Focus met één tik: 15, 30 of 60 minuten, of 2 uur.</string>
-  <string name="screenlimit_widget_screentime">Schermtijd · hele telefoon</string>
-  <string name="screenlimit_widget_screentime_desc">De schermtijd van je hele telefoon vandaag, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
+  <string name="screenlimit_widget_screentime">Totale schermtijd</string>
+  <string name="screenlimit_widget_screentime_desc">Je totale schermtijd van vandaag, alle apps samen, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
 </resources>

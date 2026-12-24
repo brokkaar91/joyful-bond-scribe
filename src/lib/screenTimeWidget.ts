@@ -9,33 +9,31 @@ import { dayInitials } from './week';
  * out from the phone's own log. Pure, so it is tested without a phone.
  * `week` is the last seven days, oldest first, today last; `usual` is the
  * average of the complete days before today (0 when there are none yet).
- * The total is the whole phone, every app together as Android measures it
- * (Geoff, 2026-12-13), so the widget says so.
+ * The total is every app together as Android measures it, not only the apps
+ * you chose, so the widget calls it "Total screen time" (Geoff, 2026-12-24).
  */
 export function screenTimeView(week: DayUsage[], usual: number) {
   const days = week.slice(-7);
   const today = days[days.length - 1]?.total ?? 0;
   const known = usual > 0;
-  const diff = today - usual;
+  const diff = Math.round(today - usual);
+  const gap = Math.abs(diff);
+  // "34 min", and from an hour "5h 13m": early in the day the difference is large.
+  const time = gap < 60 ? tr('{m} min', { m: gap }) : formatDuration(gap);
   const used = days.filter((d) => d.total > 0);
   const weekAvg = used.length ? Math.round(used.reduce((a, d) => a + d.total, 0) / used.length) : 0;
   const letters = dayInitials(days.map((d) => d.key));
   return {
-    label: tr('Screen time'),
-    /** Says plainly that this is every app together, not only the ones you chose. */
-    scope: tr('Whole phone · today'),
+    label: tr('Total screen time'),
+    scope: tr('Today'),
     big: formatDuration(today),
     delta: !known
       ? ''
       : diff <= 0
-        ? tr('▼ {n} min under your usual day', { n: Math.round(-diff) })
-        : tr('▲ {n} min over your usual day', { n: Math.round(diff) }),
+        ? tr('▼ {time} under your usual day', { time })
+        : tr('▲ {time} over your usual day', { time }),
     /** The same, short, for the narrow column next to the week bars. */
-    deltaShort: !known
-      ? ''
-      : diff <= 0
-        ? tr('▼ {n} min', { n: Math.round(-diff) })
-        : tr('▲ {n} min', { n: Math.round(diff) }),
+    deltaShort: !known ? '' : `${diff <= 0 ? '▼' : '▲'} ${time}`,
     under: !known || diff <= 0,
     fill: known ? Math.min(1, today / usual) : 0,
     usualLabel: known ? tr('Usual day: {time}', { time: formatDuration(usual) }) : '',
@@ -43,4 +41,13 @@ export function screenTimeView(week: DayUsage[], usual: number) {
     usual: known ? usual : 0,
     weekLabel: tr('Week: {time} a day', { time: formatDuration(weekAvg) }),
   };
+}
+
+/**
+ * Whether text of `size` dp fits in `room` dp, on one line or a few. A letter
+ * is a bit under half as wide as it is tall (measured in Roboto, in our four
+ * languages); over more lines, words never fill a line completely.
+ */
+export function fits(text: string, size: number, room: number, lines = 1): boolean {
+  return text.length * size * 0.5 <= room * (lines === 1 ? 1 : lines * 0.9);
 }

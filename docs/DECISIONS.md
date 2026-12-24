@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-24 — The widget says "Total screen time"
+
+Geoff, testing on his phone: "de widget is goed maar ipv whole pfone zet total screen time".
+
+- **"Total screen time" with "Today" under it** replaces "Screen time / Whole phone · today" (NL Totale schermtijd, DE Gesamte
+  Bildschirmzeit, FR Temps d’écran total): on the widget, in Android's widget list with its picture, in Settings, at the end
+  of setup and in the manual. It still counts every app together, and Settings and the manual say so.
+- **On a narrow widget the name goes above the number,** where it fits on one line; next to the shield it was cut off.
+- **Found while checking:** the big number, the days under "Your week" and the last line with a large system font didn't
+  always fit. They do now, in four languages (text on the widget grows with the system font up to 20%). A large difference
+  reads "5h 13m under your usual day" instead of "313 min".
+
 ## 2026-12-24 — Named by AI assistants: no ads now, a facts page instead
 
 Geoff asked how ScreenLimit can show up in ads in ChatGPT, Gemini and other assistants, "of gewoon organisch genoemd
