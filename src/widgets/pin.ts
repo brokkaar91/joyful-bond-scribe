@@ -3,7 +3,7 @@ import { Alert } from 'react-native';
 import { tr } from '@/i18n';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
-import { FOCUS_WIDGET } from './focusWidgetState';
+import { MAIN_WIDGET } from './timeLeftState';
 
 /**
  * "Put … on your home screen": Android asks the user in its own dialog.
@@ -19,7 +19,7 @@ export async function addWidget(name: string): Promise<void> {
   );
 }
 
-/** The Focus widget, from the Focus card on Today. */
-export function addFocusWidget(): Promise<void> {
-  return addWidget(FOCUS_WIDGET);
+/** The all-in-one widget: what is left per app, and Focus. */
+export function addMainWidget(): Promise<void> {
+  return addWidget(MAIN_WIDGET);
 }

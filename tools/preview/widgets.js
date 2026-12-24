@@ -1,7 +1,8 @@
-// Draws both home-screen widgets from their real code, in four languages, several widths, and with
+// Draws both home-screen widgets from their real code, in four languages, several sizes, and with
 // normal and large system text, and lists every text that gets cut off. No phone needed.
 //
-//   NODE_PATH=$(npm root -g) node tools/preview/widgets.js <outdir>     → <outdir>/screentime.png, focus.png
+//   NODE_PATH=$(npm root -g) node tools/preview/widgets.js <outdir>     → <outdir>/timeleft.png, states.png, screentime.png
+//   … node tools/preview/widgets.js <outdir> assets                     → also the pictures Android shows when you add a widget
 //
 // Uses esbuild from website/node_modules and Android's own font (Roboto, downloaded once to <outdir>).
 // It follows Android's layout rules closely, but a real phone has the last word.
@@ -12,6 +13,8 @@ const vm = require('node:vm');
 
 const { chromium } = require('playwright');
 
+const { esc, html } = require('./shims/widget-html');
+
 const REPO = path.resolve(__dirname, '../..');
 const esbuild = require(path.join(REPO, 'website/node_modules/esbuild'));
 const OUT = path.resolve(process.argv[2] || 'widget-pictures');
@@ -19,7 +22,7 @@ const ROBOTO = 'https://github.com/googlefonts/roboto-3-classic/releases/downloa
 
 const STUBS = {
   'react-native': 'export const Platform = { OS: "android" }; export const PixelRatio = { getFontScale: () => globalThis.SCALE };',
-  'react-native-android-widget': "export const FlexWidget = 'FlexWidget', TextWidget = 'TextWidget', SvgWidget = 'SvgWidget', requestWidgetUpdate = () => {};",
+  'react-native-android-widget': "export const FlexWidget = 'FlexWidget', TextWidget = 'TextWidget', SvgWidget = 'SvgWidget', ImageWidget = 'ImageWidget', OverlapWidget = 'OverlapWidget', requestWidgetUpdate = () => {};",
   '@react-native-async-storage/async-storage': 'export default {};',
 };
 
@@ -27,30 +30,45 @@ const ENTRY = `
 import { setLanguage } from '@/i18n';
 import { screenTimeView } from '@/lib/screenTimeWidget';
 import { ScreenTimeWidget } from '@/widgets/ScreenTimeWidget';
-import { FocusWidget } from '@/widgets/FocusWidget';
-import { focusWidgetText } from '@/widgets/focusWidgetState';
-const tree = (e) => {
-  if (e === null || e === undefined || e === false) return null;
-  if (Array.isArray(e)) return e.map(tree);
-  if (typeof e.type === 'function') return tree(e.type(e.props));
-  const { children, ...props } = e.props;
-  return { type: e.type, props, children: tree(children) };
-};
+import { TimeLeftWidget } from '@/widgets/TimeLeftWidget';
+import { focusLeft, timeLeft } from '@/lib/timeLeft';
+import { widgetTree as tree } from './tools/preview/shims/widget-html';
 const day = (key, total) => ({ key, perPackage: {}, total });
 const WEEK = [171, 155, 118, 131, 96, 102, 108].map((m, i) => day('2026-12-' + (18 + i), m));
 const LONG = [...WEEK.slice(0, 6), day('2026-12-24', 643)];
-const screentime = [], focus = [];
+const screentime = [], timeleft = [], states = [];
+// Four apps with a limit, and how much of it is used in the evening.
+const APPS = [['com.instagram.android', 'Instagram', 45, 41], ['com.zhiliaoapp.musically', 'TikTok', 30, 30], ['com.google.android.youtube', 'YouTube', 60, 28], ['com.snapchat.android', 'Snapchat', 20, 14]];
+const LONGER = APPS.map(([pkg, label, limit, used]) => [pkg, label, limit * 3, used]);
+// Without the phone's own icons: the built-in ones stand in.
+const icons = {};
+const left = (apps, { kept = null, total = 0, fresh = false } = {}) => timeLeft({ day: '', total, kept, apps: apps.map(([pkg, label, limit]) => ({ pkg, label, limit })), used: Object.fromEntries(apps.map(([pkg, , , used]) => [pkg, fresh ? 0 : used])) });
+const NOW = new Date(2026, 11, 24, 20, 6).getTime();
+const running = (minutes) => focusLeft({ startedAt: NOW - 6 * 60000, endsAt: NOW + minutes * 60000 }, NOW);
+const main = (time, widthDp, heightDp, focus = null, measured = true) => tree(TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp }));
 for (const scale of [1, 1.3]) {
   globalThis.SCALE = scale;
   for (const lang of ['en', 'nl', 'de', 'fr']) {
     setLanguage(lang);
     for (const [style, width, week] of [['number', 130, WEEK], ['number', 150, WEEK], ['number', 172, WEEK], ['number', 150, LONG], ['week', 300, WEEK], ['week', 338, WEEK]])
       screentime.push({ name: [lang, style, width, 'text x' + scale].join(' '), row: lang + scale, width, height: style === 'week' ? 164 : 192, tree: tree(ScreenTimeWidget({ view: screenTimeView(week, 142), style, widthDp: width })) });
-    for (const width of [250, 300]) for (const running of [false, true])
-      focus.push({ name: [lang, running ? 'running' : 'choose', width, 'text x' + scale].join(' '), row: lang + scale, width, height: 150, tree: tree(FocusWidget({ text: focusWidgetText(running ? new Date(2026, 11, 24, 17, 30).getTime() : null), running, widthDp: width })) });
+    const add = (list, what, width, height, picture) => list.push({ name: [lang, what, width + 'x' + height, 'text x' + scale].join(' '), row: lang + scale, width, height, tree: picture });
+    add(timeleft, 'evening', 320, 164, main(left(APPS), 320, 164));
+    add(timeleft, 'focus runs', 320, 164, main(left(APPS), 320, 164, running(24)));
+    add(timeleft, 'long limits', 338, 190, main(left(LONGER), 338, 190, running(114)));
+    add(timeleft, 'narrow', 250, 160, main(left(APPS), 250, 160));
+    add(timeleft, 'narrow, focus runs', 250, 160, main(left(LONGER), 250, 160, running(114)));
+    add(timeleft, 'low', 300, 118, main(left(APPS), 300, 118));
+    add(states, 'one app', 320, 164, main(left(APPS.slice(0, 1)), 320, 164));
+    add(states, 'one app used up', 250, 160, main(left(APPS.slice(1, 2)), 250, 160, running(24)));
+    add(states, 'morning', 320, 164, main(left(APPS, { kept: 88, fresh: true }), 320, 164));
+    add(states, 'morning, narrow', 250, 160, main(left(APPS, { kept: 28, fresh: true }), 250, 160));
+    add(states, 'one limit for all', 300, 164, main(left(APPS, { total: 120 }), 300, 164));
+    add(states, 'no limits', 300, 164, main(null, 300, 164));
+    add(states, 'no usage access', 250, 160, main(null, 250, 160, null, false));
   }
 }
-globalThis.RESULT = { screentime, focus };
+globalThis.RESULT = { timeleft, states, screentime };
 `;
 
 async function trees() {
@@ -73,37 +91,6 @@ async function trees() {
   return sandbox.RESULT;
 }
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const size = (v) => (v === 'match_parent' ? '100%' : `${v}px`);
-let shields = 0;
-
-/** Android's rules in CSS: children take their own width unless told otherwise, and text has Android's font padding. */
-function html(e, scale) {
-  if (!e) return '';
-  if (Array.isArray(e)) return e.map((x) => html(x, scale)).join('');
-  const s = e.props.style || {};
-  if (e.type === 'SvgWidget') {
-    shields += 1;
-    return e.props.svg.replace(/id="g"/, `id="g${shields}"`).replace(/url\(#g\)/g, `url(#g${shields})`).replace('<svg ', `<svg style="flex-shrink:0" width="${s.width}" height="${s.height}" `);
-  }
-  if (e.type === 'TextWidget') {
-    const px = s.fontSize * (e.props.allowFontScaling === false ? 1 : scale);
-    return `<div class="text" title="${esc(e.props.text)}" style="font:${s.fontWeight || 400} ${px}px/1.172 Roboto;color:${s.color};padding:.129em 0 .027em;max-width:100%;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${e.props.maxLines || 9};overflow:hidden">${esc(e.props.text)}</div>`;
-  }
-  const css = { display: 'flex', 'box-sizing': 'border-box', 'min-width': 0, 'flex-direction': s.flexDirection || 'column', 'align-items': s.alignItems || 'flex-start', 'justify-content': s.justifyContent || 'flex-start' };
-  if (s.width !== undefined) css.width = size(s.width);
-  if (typeof s.width === 'number') css['flex-shrink'] = 0;
-  if (s.height !== undefined) css.height = size(s.height);
-  if (s.flex !== undefined) css.flex = `${s.flex} 1 0`;
-  if (s.flexGap) css.gap = `${s.flexGap}px`;
-  if (s.padding) css.padding = `${s.padding}px`;
-  if (s.marginTop) css['margin-top'] = `${s.marginTop}px`;
-  if (s.borderRadius) css['border-radius'] = `${s.borderRadius}px`;
-  if (s.backgroundColor) css.background = s.backgroundColor;
-  if (s.borderWidth) css.border = `${s.borderWidth}px solid ${s.borderColor}`;
-  return `<div style="${Object.entries(css).map(([k, v]) => `${k}:${v}`).join(';')}">${html(e.children, scale)}</div>`;
-}
-
 function fonts() {
   const dir = path.join(OUT, 'roboto');
   if (!fs.existsSync(path.join(dir, 'Roboto-Black.ttf'))) {
@@ -122,7 +109,7 @@ function fonts() {
   const browser = await chromium.launch();
   let cut = 0;
   for (const [name, widgets] of Object.entries(all)) {
-    const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 2000, height: 900 } });
     const rows = [...new Set(widgets.map((w) => w.row))].map((r) => `<div style="display:flex;gap:10px;margin:8px;align-items:flex-start">${widgets.filter((w) => w.row === r).map((w) => `<div class="widget" title="${esc(w.name)}" style="width:${w.width}px;height:${w.height}px;flex-shrink:0">${html(w.tree, w.row.endsWith('1.3') ? 1.3 : 1)}</div>`).join('')}</div>`);
     await page.setContent(`<style>${face}body{margin:0;background:#5b6472}</style>${rows.join('')}`);
     await page.evaluate(() => document.fonts.ready);
@@ -137,6 +124,16 @@ function fonts() {
     console.log(`${name}: ${widgets.length} drawn, ${found.length} cut off`);
     for (const f of found) console.log(`  ${f}`);
     cut += found.length;
+  }
+  // The pictures Android shows in its list of widgets (app.config.ts), in English and at three times the size.
+  if (process.argv[3]) {
+    for (const [file, w] of [['widget-timeleft-preview.png', all.timeleft[0]], ['widget-screentime-preview.png', all.screentime[2]]]) {
+      const page = await browser.newPage({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: 3 });
+      await page.setContent(`<style>${face}body{margin:0;background:transparent}</style><div style="width:${w.width}px;height:${w.height}px">${html(w.tree, 1)}</div>`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(process.argv[3], file), omitBackground: true });
+      console.log(`${file}: ${w.width}x${w.height} dp`);
+    }
   }
   await browser.close();
   process.exit(cut ? 1 : 0);

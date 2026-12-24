@@ -50,6 +50,7 @@ import {
   type DeepPauseSchedule,
   type DeepPauseSession,
 } from '@/lib/deepPause';
+import { isDoneForToday } from '@/lib/doneForToday';
 import { formatClock, formatDuration, formatMinutes } from '@/lib/format';
 import { activeApps, activeSchedules, restingApps, type PremiumFeature } from '@/lib/premium';
 import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
@@ -73,7 +74,7 @@ import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { endFocus as endFocusNow, startFocus as startFocusNow } from '@/services/focus';
-import { addFocusWidget } from '@/widgets/pin';
+import { addMainWidget } from '@/widgets/pin';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { tr, trCount } from '@/i18n';
 import { PREMIUM_PREVIEW } from '@/config/billing';
@@ -155,7 +156,8 @@ export default function Today() {
 
   const load = useCallback(async () => {
     const [list, sch, rules, sites, byPackage, days] = await Promise.all([
-      activeDeepPauseSessions(),
+      // An app that is done for today is not a Focus: it has its place under Blocks.
+      activeDeepPauseSessions().then((all) => all.filter((x) => !isDoneForToday(x))),
       listDeepPauseSchedules(),
       listHardBlockRules(),
       getSetting<string[]>('blockedSites', []),
@@ -487,7 +489,7 @@ export default function Today() {
                 label={tr('Start Focus · {length}', { length: focusLabel(focusMin) })}
                 onPress={() => void startFocus()}
               />
-              <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addFocusWidget()} />
+              <TextButton label={tr('Put Focus on your home screen')} onPress={() => void addMainWidget()} />
             </>
           )}
         </View>

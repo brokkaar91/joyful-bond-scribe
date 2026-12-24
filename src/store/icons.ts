@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 
 import { isNeverPaused } from '@/data/apps';
+import { BRAND_ICONS } from '@/data/brandIcons';
 import type { PickerApp } from '@/lib/appGroups';
 
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -50,6 +51,15 @@ export const useAppIcons = create<IconsState>((set, get) => ({
     return loading;
   },
 }));
+
+/**
+ * The first of these apps with a picture people recognize: the phone's own
+ * icon, or the built-in one. Where an app stands alone in a picture its first
+ * letter says nothing (Geoff, 2026-12-24: "what is that A?").
+ */
+export function firstWithPicture<T extends { pkg: string }>(apps: T[], icons: Record<string, string>): T | undefined {
+  return apps.find((a) => a.pkg in icons || a.pkg in BRAND_ICONS);
+}
 
 /** ScreenLimit itself never appears in its own lists. */
 const SELF = 'com.getscreenlimit.app';

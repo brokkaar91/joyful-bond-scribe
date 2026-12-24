@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,11 +17,13 @@ import {
   useOnShow,
   type IconName,
 } from '@/components';
+import { timersTotal } from '@/lib/appTimers';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { setupNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
+import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -60,7 +62,9 @@ export default function ShieldStep() {
     { key: 'notifications', icon: 'msg', title: tr('A heads-up in time'), body: tr('Notifications: when a limit is almost up, when your week is ready, and if Android switches ScreenLimit off.'), on: perms.notifications },
   ];
   const allOn = rows.every((r) => r.on);
-  const next = () => router.push('/onboarding/done');
+  // The widget shows what is left of the limits, so it needs both: a limit, and usage access to measure.
+  const hasLimits = useSettings((s) => timersTotal(s.appTimers) > 0);
+  const next = () => router.push(Platform.OS === 'android' && perms.usageStats && hasLimits ? '/onboarding/widget' : '/onboarding/done');
 
   async function ask(key: Row['key']) {
     if (key === 'accessibility') {

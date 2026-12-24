@@ -11,7 +11,7 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
- * Your pause: how firm it is, and whether it shows a fact. This was the
+ * Your pause: how firm it is, and how it looks and feels. This was the
  * Modules screen, a second list of switches next to each feature's own screen
  * (Geoff, 2026-12-05: "Modules scherm weg"). Every other feature is switched
  * on and off where it lives.
@@ -28,7 +28,8 @@ export default function YourPause() {
   // Everything about how the pause looks and feels, in one place (they used to
   // be loose switches in Settings).
   const switches = [
-    ...(FEATURES.facts
+    // Only Think first still shows a fact (2026-12-24).
+    ...(FEATURES.facts && FEATURES.ai
       ? [{ title: MODULE_META.facts.title, text: MODULE_META.facts.description, value: settings.modules.facts, onChange: (v: boolean) => void settings.setModule('facts', v) }]
       : []),
     { title: tr('Evening mode'), text: tr('A darker pause after {time}', { time: formatHour(23) }), value: settings.nightModeEnabled, onChange: (v: boolean) => void settings.setNightMode(v) },
@@ -39,7 +40,7 @@ export default function YourPause() {
     <SettingsScreen help="modules"
       backLabel={tr('Settings')}
       title={tr('Your pause')}
-      subtitle={tr('How firm the pause is, and what it shows.')}
+      subtitle={tr('How firm the pause is, and how it looks and feels.')}
       saveLabel={tr('Done')}
       onSave={() => router.back()}
     >

@@ -23,8 +23,8 @@ import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
-import BreathingShield, { OUTLINE, SHIELD } from './BreathingShield';
-import { DoorsShield } from './BlockIntros';
+import { OUTLINE, SHIELD } from './BreathingShield';
+import GlassCard from './GlassCard';
 import Icon from './Icon';
 import { Reveal, thud, useCountUp, useMotionOn } from './Motion';
 import StrictShield from './StrictShield';
@@ -267,65 +267,57 @@ function YearCell({
   );
 }
 
-// ------------------------------------------------------------------ NO6 · three moves, as a short story
+// ------------------------------------------------------------------ NO6 · three moves, all on one screen
 
-const SLIDE_MS = 4000;
-
-export function ThreeMoves({ topPkg, topLabel }: { topPkg: string; topLabel: string }) {
+/**
+ * What ScreenLimit does, in three pictures next to each other in time: nothing
+ * to wait for or to tap through (Geoff, 2026-12-24: the story that advanced by
+ * itself took too long).
+ */
+export function ThreeMoves({ play, top }: { play: boolean; top: { pkg: string; label: string } }) {
   const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const [slide, setSlide] = useState(0);
-
-  useEffect(() => {
-    if (!motion || slide >= 2) return;
-    const timer = setTimeout(() => setSlide((s) => Math.min(2, s + 1)), SLIDE_MS);
-    return () => clearTimeout(timer);
-  }, [slide, motion]);
-
-  const slides = [
-    { title: tr('A pause'), text: tr('Before the apps that pull you in. You breathe, then you choose.') },
-    { title: tr('A block'), text: tr('At night or while you work, {app} simply stays closed. Calls and messages still come through.', { app: topLabel }) },
-    { title: tr('Time back'), text: tr('Every day you see what came back. Measured on this phone, never guessed.') },
+  const moves = [
+    {
+      title: tr('A pause'),
+      text: tr('Before the apps that pull you in. You breathe, then you choose.'),
+      art: (
+        <BreathShield size={64}>
+          <View style={styles.pauseBars}>
+            <View style={styles.pauseBar} />
+            <View style={styles.pauseBar} />
+          </View>
+        </BreathShield>
+      ),
+    },
+    {
+      title: tr('A block'),
+      text: tr('At night or while you work, {app} simply stays closed. Calls and messages still come through.', { app: top.label }),
+      art: (
+        <View>
+          <AppIcon packageName={top.pkg} label={top.label} size={56} />
+          <View style={styles.closedBadge}>
+            <StrictShield size={34} solid>
+              <Icon name="lock" size={13} color="#F1EDFF" strokeWidth={2.8} />
+            </StrictShield>
+          </View>
+        </View>
+      ),
+    },
+    { title: tr('Time back'), text: tr('Every day you see what came back. Measured on this phone, never guessed.'), art: <WeekGrowing /> },
   ];
-  const s = slides[slide]!;
-
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${s.title}. ${s.text}`}
-      accessibilityHint={tr('Tap for the next one')}
-      onPress={() => setSlide((x) => (x + 1) % 3)}
-      style={styles.moves}
-    >
-      <View style={styles.storyBars}>
-        {slides.map((_, i) => (
-          <StoryBar key={`${i}-${slide}`} state={i < slide ? 'done' : i === slide ? 'now' : 'next'} motion={motion} />
-        ))}
-      </View>
-      <View style={styles.moveArt} key={slide}>
-        {slide === 0 ? <BreathingShield seconds={8} size={120} showLabel={false} /> : null}
-        {slide === 1 ? (
-          <DoorsShield play={motion} size={130} packageName={topPkg} label={topLabel}>
-            <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />
-          </DoorsShield>
-        ) : null}
-        {slide === 2 ? <WeekGrowing /> : null}
-      </View>
-      <Text style={[t.display, { fontSize: 28, lineHeight: 32, color: c.textPrimary, textAlign: 'center' }]}>{s.title}</Text>
-      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary, textAlign: 'center' }]}>{s.text}</Text>
-    </Pressable>
-  );
-}
-
-function StoryBar({ state, motion }: { state: 'done' | 'now' | 'next'; motion: boolean }) {
-  const p = useSharedValue(state === 'done' || (state === 'now' && !motion) ? 1 : 0);
-  useEffect(() => {
-    if (state === 'now' && motion) p.value = withTiming(1, { duration: SLIDE_MS, easing: Easing.linear });
-  }, [state, motion, p]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
-  return (
-    <View style={styles.storyTrack}>
-      <Animated.View style={[styles.storyFill, { transformOrigin: 'left' }, style]} />
+    <View style={styles.moves}>
+      {moves.map((m, i) => (
+        <Reveal key={m.title} play={play} delay={i * 110} duration={350}>
+          <GlassCard style={styles.move} accessible accessibilityLabel={`${m.title}. ${m.text}`}>
+            <View style={styles.moveArt}>{m.art}</View>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={[t.heading, { fontSize: 19, lineHeight: 24, color: c.textPrimary }]}>{m.title}</Text>
+              <Text style={[t.body, { fontSize: 14.5, lineHeight: 20, color: c.textSecondary }]}>{m.text}</Text>
+            </View>
+          </GlassCard>
+        </Reveal>
+      ))}
     </View>
   );
 }
@@ -333,10 +325,10 @@ function StoryBar({ state, motion }: { state: 'done' | 'now' | 'next'; motion: b
 function WeekGrowing() {
   const { c } = useTheme();
   return (
-    <View style={[styles.bars, { width: 200, height: 120 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View style={[styles.bars, { width: 66, height: 54, gap: 4 }]}>
       {[0.3, 0.45, 0.4, 0.6, 0.7, 0.85, 1].map((h, i) => (
         <View key={i} style={styles.barSlot}>
-          <GrowBarColor height={h} delay={i * 120} color={i === 6 ? c.accent : 'rgba(52,211,153,0.4)'} />
+          <GrowBarColor height={h} delay={200 + i * 60} color={i === 6 ? c.accent : 'rgba(52,211,153,0.4)'} />
         </View>
       ))}
     </View>
@@ -350,7 +342,7 @@ function GrowBarColor({ height, delay, color }: { height: number; delay: number;
     if (motion) p.value = withDelay(delay, withSpring(1, { damping: 12 }));
   }, [motion, delay, p]);
   const style = useAnimatedStyle(() => ({ transform: [{ scaleY: p.value }] }));
-  return <Animated.View style={[styles.bar, { height: `${height * 100}%`, backgroundColor: color, transformOrigin: 'bottom' }, style]} />;
+  return <Animated.View style={[styles.bar, { height: `${height * 100}%`, borderRadius: 3, backgroundColor: color, transformOrigin: 'bottom' }, style]} />;
 }
 
 // ------------------------------------------------------------------ NO10 · sign by holding the shield
@@ -584,11 +576,12 @@ const styles = StyleSheet.create({
   cell: { borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.07)', overflow: 'hidden' },
   cellAmber: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: AMBER },
   cellMint: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: MINT },
-  moves: { alignItems: 'center', gap: 14, paddingVertical: 8 },
-  storyBars: { flexDirection: 'row', gap: 5, alignSelf: 'stretch' },
-  storyTrack: { flex: 1, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden' },
-  storyFill: { height: 3, backgroundColor: '#F3F6FF' },
-  moveArt: { height: 190, alignItems: 'center', justifyContent: 'center' },
+  moves: { gap: 12 },
+  move: { flexDirection: 'row', alignItems: 'center', gap: 16, padding: 16, borderRadius: 24 },
+  moveArt: { width: 70, height: 78, alignItems: 'center', justifyContent: 'center' },
+  pauseBars: { flexDirection: 'row', gap: 5 },
+  pauseBar: { width: 7, height: 22, borderRadius: 4, backgroundColor: '#F1EDFF' },
+  closedBadge: { position: 'absolute', right: -13, bottom: -13 },
   holdWrap: { alignItems: 'center', gap: 12 },
   holdGlow: { position: 'absolute', backgroundColor: 'rgba(52,211,153,0.4)' },
   holdInside: { alignItems: 'center', justifyContent: 'center', paddingBottom: '6%' },

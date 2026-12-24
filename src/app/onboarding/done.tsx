@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { DoorsShield, GlassButton, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
+import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
 import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
 import { formatDuration, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
@@ -11,14 +11,13 @@ import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
 import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { firstWithPicture, useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
-import { addWidget } from '@/widgets/pin';
-import { SCREEN_TIME_WIDGET } from '@/widgets/screenTimeState';
 
 /**
  * NO13 — you're protected: the shield closes over the person's own top app
@@ -30,13 +29,13 @@ export default function Done() {
   const settings = useSettings();
   const usage = useUsage();
   const perms = usePermissions();
+  const icons = useAppIcons((s) => s.icons);
   const [firmness, setFirmness] = useState<Firmness>('balanced');
   const [eveningFrom, setEveningFrom] = useState<number | null>(null);
   useEffect(() => {
     void listDeepPauseSchedules().then((list) => setEveningFrom(list.find((s) => s.id === EVENING_BLOCK_ID && s.enabled)?.fromHour ?? null));
   }, []);
   const play = useIntro();
-  const [widgetAsked, setWidgetAsked] = useState(false);
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
@@ -61,7 +60,12 @@ export default function Done() {
     else router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
-  const first = scrollApps[0];
+  // The app the shield closes over: the one used most, and one with a picture people know.
+  const usual = settings.baseline?.perAppDailyMinutes ?? {};
+  const first = firstWithPicture(
+    scrollApps.map((a) => ({ pkg: a.package, label: a.label })).sort((a, b) => (usual[b.pkg] ?? 0) - (usual[a.pkg] ?? 0)),
+    icons,
+  );
   const rows: { icon: IconName; label: string; value: string }[] = [
     { icon: 'lock', label: tr('Pause'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
     ...(eveningFrom !== null
@@ -91,7 +95,7 @@ export default function Done() {
     >
       <View style={styles.badge}>
         {ready && first ? (
-          <DoorsShield play={play} size={150} packageName={first.package} label={first.label}>
+          <DoorsShield play={play} size={150} packageName={first.pkg} label={first.label}>
             <Icon name="lock" size={46} color="#F1EDFF" strokeWidth={2.4} />
           </DoorsShield>
         ) : (
@@ -134,26 +138,6 @@ export default function Done() {
         <Text style={[t.caption, { color: c.textSecondary }]}>{FIRMNESS_META[firmness].description}</Text>
       </GlassCard>
 
-      {Platform.OS === 'android' && perms.usageStats ? (
-        <GlassCard style={styles.card}>
-          <View style={styles.widgetHead}>
-            <Icon name="bars" size={20} color={c.textPrimary} />
-            <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Put your screen time on your home screen?')}</Text>
-          </View>
-          <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('A small widget with the shield: your total screen time today, next to your usual day. You see it without opening ScreenLimit.')}
-          </Text>
-          <GlassButton
-            label={widgetAsked ? tr('Check your home screen') : tr('Add the widget')}
-            onPress={() => {
-              setWidgetAsked(true);
-              void addWidget(SCREEN_TIME_WIDGET);
-            }}
-          />
-          <Text style={[t.caption, { color: c.textMuted }]}>{tr('Not now? It is always in Settings → Home-screen widgets.')}</Text>
-        </GlassCard>
-      ) : null}
-
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
         {tr('You can change all of this later. Every block can be opened anyway, except in Strict mode. You switch that on yourself, and even then your app opens after a short wait.')}
       </Text>
@@ -169,5 +153,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
   tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   card: { gap: space.md },
-  widgetHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

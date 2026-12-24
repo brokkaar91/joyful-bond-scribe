@@ -14,6 +14,7 @@ import {
   TAB_BAR_HEIGHT,
   Toggle,
   type IconName,
+  TextButton,
   useNeedsAccessibility,
   useOnShow,
   HelpButton,
@@ -29,10 +30,12 @@ import {
   SCHEDULE_TEMPLATES,
   TEMPLATE_ORDER,
   type DeepPauseSchedule,
+  type DeepPauseSession,
 } from '@/lib/deepPause';
 import { formatClock, formatHour, formatHours, formatMinutes, weekdayLetter } from '@/lib/format';
 import { appLimitSummary } from '@/lib/appLimitSummary';
 import { normalizeSite, SITE_SUGGESTIONS } from '@/lib/sites';
+import { closedForToday, openAgainToday } from '@/services/doneForToday';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { activeApps, activeSchedules } from '@/lib/premium';
 import { requirePremium, usePremium } from '@/store/premium';
@@ -68,6 +71,8 @@ export default function Blocks() {
     if (params.tab === 'apps' || params.tab === 'websites' || params.tab === 'schedules') setTab(params.tab);
   }, [params.tab]);
   const [schedules, setSchedules] = useState<DeepPauseSchedule[]>([]);
+  /** Apps closed until the morning with "Done for today" on a pause. */
+  const [doneToday, setDoneToday] = useState<DeepPauseSession[]>([]);
   const entitled = usePremium((s) => s.entitled);
   const [now, setNow] = useState(new Date());
 
@@ -77,6 +82,7 @@ export default function Blocks() {
         setSchedules(s);
         setNow(new Date());
       });
+      void closedForToday().then(setDoneToday);
       // The editor may have changed which apps a block covers.
       void syncNativeWatchLists();
     }, []),
@@ -87,6 +93,11 @@ export default function Blocks() {
     await setDeepPauseScheduleEnabled(s.id, !s.enabled);
     setSchedules((prev) => prev.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)));
     await syncNativeWatchLists();
+  }
+
+  async function openAgain(session: DeepPauseSession) {
+    await openAgainToday(session.packages[0]!);
+    setDoneToday((prev) => prev.filter((x) => x.id !== session.id));
   }
 
   const colorFor = (id: string) => SEGMENT_COLORS[schedules.findIndex((s) => s.id === id) % SEGMENT_COLORS.length]!;
@@ -117,6 +128,8 @@ export default function Blocks() {
 
   /** One line per app: everything that happens when you open it, strongest last. */
   function modeFor(pkg: string, category: string): { text: string; color: string } {
+    const done = doneToday.find((x) => x.packages.includes(pkg));
+    if (done) return { text: tr('Done for today · until {time}', { time: formatClock(new Date(done.endsAt)) }), color: c.violetText };
     if (category === 'ai' && settings.isModuleOn('ai')) return { text: tr('Think first'), color: '#D8B4FE' };
     const limit = settings.appTimers[pkg] ?? 0;
     const parts = [
@@ -156,6 +169,24 @@ export default function Blocks() {
       >
         {tab === 'schedules' ? (
           <>
+            {doneToday.length > 0 ? (
+              <GlassCard style={[styles.card, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
+                <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{tr('Done for today')}</Text>
+                {doneToday.map((x) => {
+                  const pkg = x.packages[0]!;
+                  return (
+                    <View key={x.id} style={styles.row}>
+                      <AppIcon packageName={pkg} label={nameOf(pkg)} size={36} />
+                      <View style={{ flex: 1 }}>
+                        <Text numberOfLines={1} style={[t.bodyMedium, { color: c.textPrimary }]}>{nameOf(pkg)}</Text>
+                        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('closed until {time}', { time: formatClock(new Date(x.endsAt)) })}</Text>
+                      </View>
+                      <TextButton label={tr('Open again')} accessibilityHint={nameOf(pkg)} onPress={() => void openAgain(x)} />
+                    </View>
+                  );
+                })}
+              </GlassCard>
+            ) : null}
             <GlassCard style={styles.card}>
               <View style={styles.between}>
                 <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{tr('Today at a glance')}</Text>

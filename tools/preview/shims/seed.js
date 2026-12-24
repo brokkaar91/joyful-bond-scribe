@@ -49,6 +49,11 @@ export async function seed(h) {
   for (const [i, s] of [[{ nl: 'Bedtijd', de: 'Schlafenszeit', fr: 'Coucher' }[cfg.lang] ?? 'Bedtime', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, 0], [{ nl: 'Studeren', de: 'Lernen', fr: 'Révisions' }[cfg.lang] ?? 'Study', [1, 2, 3, 4, 5], 9, 12, 1]].entries()) {
     await h.runAsync('INSERT INTO deep_pause_schedules (id, label, days, from_hour, to_hour, packages, unbreakable, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, 1)', ['s' + i, s[0], JSON.stringify(s[1]), s[2], s[3], JSON.stringify(chosen.map((a) => a[0])), s[4]]);
   }
+  // "Done for today" on the first app: `&done=1`.
+  if (cfg.done) {
+    const six = new Date(now); six.setHours(6, 0, 0, 0); if (six.getTime() <= now) six.setDate(six.getDate() + 1);
+    await h.runAsync('INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable) VALUES (?, ?, ?, ?, ?, 0)', ['today-' + chosen[0][0], 'Done for today', now - 3600000, six.getTime(), JSON.stringify([chosen[0][0]])]);
+  }
   for (let ago = 5; ago >= 0; ago--) {
     const d = new Date(now - ago * DAY); d.setHours(21, 10);
     if (d.getTime() > now) continue;

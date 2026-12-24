@@ -132,6 +132,9 @@ class PauseLoopNativeModule : Module() {
       manager.requestPinAppWidget(provider, null, null)
     }
 
+    // The green bar of a running Focus on the widget, a minute at a time; 0 stops.
+    AsyncFunction("setWidgetClock") { untilMs: Double -> WidgetClock.set(context, untilMs.toLong()) }
+
     AsyncFunction("getInstalledApps") {
       apps.launcherApps().map {
         mapOf(

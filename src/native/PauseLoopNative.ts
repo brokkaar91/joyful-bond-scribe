@@ -22,9 +22,10 @@ export type ForegroundEvent = {
    * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
    * 'screen' is the screen going off (packageName SCREEN_OFF);
    * 'home' is the home screen coming up (packageName HOME_SCREEN);
-   * 'doomscroll' is the Scroll limit's timer finding the app still in front.
+   * 'doomscroll' is the Scroll limit's timer finding the app still in front;
+   * 'widget' is a minute passing on the home screen while a Focus runs.
    */
-  source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'doomscroll';
+  source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'doomscroll' | 'widget';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just
@@ -104,6 +105,7 @@ type NativeModuleShape = {
   // Optional: a build from before it has none.
   getNextAlarm?(): Promise<number | null>;
   requestPinWidget?(name: string): Promise<boolean>;
+  setWidgetClock?(untilMs: number): Promise<void>;
   addListener(event: string, listener: (payload: unknown) => void): EventSubscription;
 };
 
@@ -266,6 +268,10 @@ export const PauseLoopNative = {
   /** Asks Android to put a widget on the home screen; false when it can't (then: long-press the home screen). */
   async requestPinWidget(name: string): Promise<boolean> {
     return (await native?.requestPinWidget?.(name).catch(() => false)) ?? false;
+  },
+  /** Report every minute on the home screen until then, for the bar of a running Focus on the widget; null stops it. */
+  async setWidgetClock(until: Date | null): Promise<void> {
+    await native?.setWidgetClock?.(until?.getTime() ?? 0);
   },
   /** When the next alarm goes off, or null when none is set (or unknown). */
   async getNextAlarm(): Promise<Date | null> {

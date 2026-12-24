@@ -4,8 +4,8 @@ import type { Fact, FactTheme } from '@/data/facts';
 export type FactSeen = { id: string; seenAt: number };
 
 /**
- * Fact rotation (SPEC.md §4 L1): at most one fact per pause, and never the
- * same fact twice within 7 days. If every fact is on cooldown — which happens
+ * Fact rotation for Think first, the one pause that still shows a fact: never
+ * the same one twice within 7 days. If every fact is on cooldown — which happens
  * once the library is small relative to how much someone pauses — we fall back
  * to the least recently seen one rather than showing nothing.
  */
@@ -45,4 +45,11 @@ export function themeForContext(context: {
   if (context.category === 'ai') return 'ai';
   if (context.isNight) return 'sleep';
   return undefined;
+}
+
+/** The fact in Insights: another one each day, and round again after the last. */
+export function factOfTheDay(facts: Fact[], now: Date): Fact | null {
+  if (facts.length === 0) return null;
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
+  return facts[day % facts.length]!;
 }

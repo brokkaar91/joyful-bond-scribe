@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   DoomscrollCard,
+  FactCard,
   GlassButton,
   GlassCard,
   Icon,
@@ -20,8 +21,10 @@ import {
   HelpButton,
 } from '@/components';
 import { categoryFor } from '@/data/apps';
+import { FACTS } from '@/data/facts';
 import { getDb } from '@/db';
 import { insightsDays, lastCompleteDays } from '@/lib/day';
+import { factOfTheDay } from '@/lib/facts';
 import { formatDelta, formatDuration } from '@/lib/format';
 import { daysUnder, resistRate, thinkFirstRate, tipFor } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
@@ -41,6 +44,9 @@ type Row = { ts: number; package: string; outcome: string | null; alternative: s
 const RAMP = ['rgba(255,255,255,0.05)', '#075985', '#0284C7', '#38BDF8', '#BAE6FD'];
 
 const CHART_H = 140;
+
+/** Facts about AI only where Think first is part of the app. */
+const DAILY_FACTS = FACTS.filter((f) => FEATURES.ai || f.theme !== 'ai');
 
 /**
  * A5 — Your week (v2). The week's story from real numbers only: Android's
@@ -132,6 +138,7 @@ export default function Week() {
   const initials = dayInitials(heat.days);
 
   const max = Math.max(1, before, ...days.map((d) => d.minutes));
+  const fact = factOfTheDay(DAILY_FACTS, new Date());
   const hasBefore = before > 0;
 
   return (
@@ -329,6 +336,12 @@ export default function Week() {
         />
         </>
         )}
+        {/* Here there is time to read it; the pause is for breathing (Geoff, 2026-12-24). */}
+        {fact ? (
+          <Pressable accessibilityRole="button" accessibilityHint={tr('All facts, with their sources')} onPress={() => router.push('/settings/library')}>
+            <FactCard fact={fact} />
+          </Pressable>
+        ) : null}
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.')}
         </Text>

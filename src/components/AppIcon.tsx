@@ -11,7 +11,7 @@ import Icon from './Icon';
 /**
  * An app's own icon from the phone; for well-known apps the phone has no icon
  * for (not installed, or still loading), the built-in one; otherwise its
- * first letter. A website gets a globe. Decorative: the row or
+ * first letter, once the phone's icons are in. A website gets a globe. Decorative: the row or
  * button around it carries the name for screen readers.
  */
 export default function AppIcon({
@@ -27,6 +27,7 @@ export default function AppIcon({
 }) {
   const { c, t } = useTheme();
   const icon = useAppIcons((s) => s.icons[packageName]);
+  const loaded = useAppIcons((s) => s.loaded);
   const load = useAppIcons((s) => s.load);
 
   useEffect(() => {
@@ -84,7 +85,7 @@ export default function AppIcon({
     >
       {site ? (
         <Icon name="globe" size={Math.round(size * 0.5)} color={c.link} />
-      ) : (
+      ) : !loaded ? null : (
         <Text style={[t.heading, { fontSize: Math.round(size * 0.42), lineHeight: Math.round(size * 0.5), color: c.textPrimary }]}>
           {label.charAt(0).toUpperCase()}
         </Text>

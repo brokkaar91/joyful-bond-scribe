@@ -7,6 +7,7 @@
  */
 import type { DeepPauseSchedule, DeepPauseSession } from '../deepPause';
 import type { HardBlockRule } from '../hardBlock';
+import { dayKey } from '../day';
 
 const IG = 'com.instagram.android';
 const TT = 'com.zhiliaoapp.musically';
@@ -29,6 +30,9 @@ const mockDb = {
   pauses: [] as { id: number; package: string; outcome: string | null }[],
   scrolls: [] as { id: number; startedAt: number; endedAt?: number; outcome?: string; pauses?: number }[],
 };
+const mockDay = () => dayKey(new Date());
+/** The day the app last read the phone's log. */
+let mockReadOn = '';
 const mockState = {
   premium: true,
   modules: {} as Record<string, boolean>,
@@ -55,6 +59,8 @@ const mockPhone = {
   urlListener: null as null | ((e: object) => void),
   watched: new Set<string>(),
   quiet: {} as Record<string, number>,
+  /** What the widget on the home screen got: numbers read again, or drawn with the ones it had. */
+  widget: [] as ('read' | 'drawn')[],
 };
 
 jest.mock('react-native', () => ({
@@ -156,6 +162,12 @@ jest.mock('../../db/repositories', () => ({
   },
   listDeepPauseSchedules: async () => mockDb.schedules,
   activeDeepPauseSessions: async () => mockDb.sessions.filter((s) => s.startedAt <= Date.now() && s.endsAt > Date.now()),
+  insertDeepPauseSession: async (s: DeepPauseSession) => {
+    mockDb.sessions.push(s);
+  },
+  deleteDeepPauseSession: async (id: string) => {
+    mockDb.sessions = mockDb.sessions.filter((s) => s.id !== id);
+  },
   listHardBlockRules: async () => mockDb.rules,
   openCountToday: async (p: string) => mockDb.pauses.filter((x) => x.package === p && x.outcome !== null).length,
   insertPause: async (p: { package: string }) => {
@@ -197,7 +209,22 @@ jest.mock('../../services/notifications', () => ({
 jest.mock('expo-notifications', () => ({ addNotificationResponseReceivedListener: jest.fn(), dismissNotificationAsync: jest.fn() }));
 jest.mock('../../store/icons', () => ({ useAppIcons: { getState: () => ({ loaded: true, labels: {}, load: async () => undefined }) } }));
 jest.mock('../../store/usage', () => ({
-  useUsage: { getState: () => ({ apps: mockDb.apps, budgetMin: mockDb.budget, refresh: async () => undefined }) },
+  useUsage: {
+    getState: () => ({
+      apps: mockDb.apps,
+      budgetMin: mockDb.budget,
+      today: { key: mockReadOn },
+      refresh: async () => {
+        mockReadOn = mockDay();
+        mockPhone.widget.push('read');
+      },
+    }),
+  },
+}));
+jest.mock('../../widgets/timeLeftState', () => ({
+  tickTimeLeftWidget: async () => {
+    mockPhone.widget.push('drawn');
+  },
 }));
 jest.mock('../../store/permissions', () => ({
   usePermissions: { getState: () => ({ accessibility: mockState.accessibility, serviceHealthy: mockState.accessibility }) },
@@ -235,10 +262,12 @@ type Watcher = typeof import('../../services/foregroundWatcher');
 type PauseStore = typeof import('../../store/pause');
 type Scroll = typeof import('../../services/doomscroll');
 type Strict = typeof import('../../services/strictCooldown');
+type Done = typeof import('../../services/doneForToday');
 let watcher: Watcher;
 let pause: PauseStore;
 let scroll: Scroll;
 let strict: Strict;
+let done: Done;
 
 /** What a person does with the phone. */
 const user = {
@@ -282,6 +311,13 @@ const user = {
   },
   async doesSomethingElse() {
     await pause.usePause.getState().resolve('let-go');
+    await watcher.leavePause('home');
+    await settle();
+  },
+  /** The purple button, as the pause itself does it. */
+  async isDoneForToday(pkg: string) {
+    await pause.usePause.getState().resolve('let-go');
+    await done.closeForToday(pkg);
     await watcher.leavePause('home');
     await settle();
   },
@@ -349,6 +385,7 @@ async function screenLimitStarts(): Promise<void> {
   pause = jest.requireActual('../../store/pause');
   scroll = jest.requireActual('../../services/doomscroll');
   strict = jest.requireActual('../../services/strictCooldown');
+  done = jest.requireActual('../../services/doneForToday');
   await watcher.startForegroundWatcher();
   await settle();
 }
@@ -392,7 +429,9 @@ beforeEach(() => {
     urlListener: null,
     watched: new Set(),
     quiet: {},
+    widget: [],
   });
+  mockReadOn = '';
 });
 afterEach(() => {
   jest.useRealTimers();
@@ -861,6 +900,135 @@ describe('two blocks at once', () => {
     await user.opensAnyway();
     await user.waits(13, () => user.tapsAround(IG));
     expect(count()).toBe(1);
+  });
+});
+
+describe('done for today', () => {
+  it('closes that one app at once, and says so, while the others are as they were', async () => {
+    await start(clock(21));
+    await user.opens(IG);
+    await user.isDoneForToday(IG);
+    expect(onScreen()).toBeNull();
+    expect(mockPhone.under).toBe('home.screen');
+    await user.opens(IG); // straight back: no minute of grace
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+    expect(pause.usePause.getState().active?.block).toMatchObject({ label: 'Done for today', until: clock(6, 0, 15), today: true });
+    await user.doesSomethingElse();
+    await user.opens(TT);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: null });
+  });
+
+  it('still opens for ten minutes with "Open anyway", and closes again in the middle of the app', async () => {
+    await start(clock(21));
+    await user.opens(IG);
+    await user.isDoneForToday(IG);
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(9, () => user.tapsAround(IG));
+    expect(onScreen()).toBeNull();
+    await user.waits(1.5);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+  });
+
+  it('lasts through the night and a restart, and is over at six', async () => {
+    await start(clock(23, 30));
+    await user.opens(IG);
+    await user.isDoneForToday(IG);
+    jest.setSystemTime(clock(5, 50, 15));
+    await screenLimitStarts();
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+    await user.doesSomethingElse();
+    jest.setSystemTime(clock(6, 1, 15));
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: null });
+  });
+
+  it('works from the Scroll limit pause, too, and "Open again" undoes it', async () => {
+    await start(clock(14));
+    await user.opens(TT);
+    await user.opensAnyway();
+    await user.waits(15.5);
+    expect(onScreen()?.route).toBe('doomscroll');
+    await scroll.doomscrollChoice('stop', null);
+    await user.isDoneForToday(TT);
+    await user.opens(TT);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+    await user.doesSomethingElse();
+    expect(await done.closedForToday()).toHaveLength(1);
+    await done.openAgainToday(TT);
+    await user.opens(TT);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: null });
+  });
+
+  it('can be undone right after a slip of the thumb: the same pause goes on as an ordinary one', async () => {
+    await start(clock(21));
+    await user.opens(IG);
+    await user.isDoneForToday(IG);
+    await user.opens(IG);
+    expect(pause.usePause.getState().active?.block?.since).toBe(Date.now());
+    await done.openAgainToday(IG);
+    pause.usePause.getState().leaveBlock();
+    await user.opensAnyway();
+    await user.waits(12, () => user.tapsAround(IG)); // the whole visit, not ten minutes
+    expect(count()).toBe(2);
+    expect(onScreen()).toBeNull();
+  });
+
+  it('pressed twice is still one, and leaves a Focus alone', async () => {
+    const now = clock(20);
+    mockDb.sessions = [{ id: 'f', label: 'Focus', startedAt: now, endsAt: now + 3_600_000, packages: [IG, TT], unbreakable: false }];
+    await start(now + 1000);
+    await done.closeForToday(IG);
+    await done.closeForToday(IG);
+    expect(mockDb.sessions.map((s) => s.id)).toEqual(['f', `today-${IG}`]);
+    await user.opens(TT);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Focus' });
+    await user.doesSomethingElse();
+    await user.opens(IG); // the one that lasts longest says why
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+  });
+
+  it('is there in the free version, for the free app', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    await start(clock(21));
+    await user.opens(IG);
+    await user.isDoneForToday(IG);
+    await user.opens(IG);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });
+  });
+});
+
+describe('the widget on the home screen', () => {
+  it('has the minutes of a visit when you get back to it, and only then reads the log', async () => {
+    await start(clock(14));
+    await user.goesHome();
+    mockPhone.widget = [];
+    await user.waits(1);
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(3);
+    await user.goesHome();
+    expect(mockPhone.widget).toContain('read');
+    mockPhone.widget = [];
+    await user.waits(1);
+    await user.opens(GAME); // not one of your apps: nothing to read
+    await user.waits(2);
+    await user.goesHome();
+    expect(mockPhone.widget).toEqual(['drawn']);
+  });
+
+  it('starts over on a new day', async () => {
+    await start(clock(23, 55));
+    await user.goesHome();
+    await user.waits(3);
+    await user.locks();
+    jest.setSystemTime(clock(7, 0, 15));
+    mockPhone.widget = [];
+    await user.unlocks();
+    await user.goesHome();
+    expect(mockPhone.widget).toEqual(['read']);
   });
 });
 

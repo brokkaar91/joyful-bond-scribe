@@ -96,7 +96,7 @@ export default function More() {
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
-        { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Screen time and Focus on your home screen'), href: '/settings/widgets' },
+        { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Time left and Focus on your home screen'), href: '/settings/widgets' },
         {
           icon: 'check' as IconName, title: tr('Your age'),
           value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',

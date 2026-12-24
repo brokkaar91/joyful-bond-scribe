@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, BackHandler, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, BackHandler, Easing, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  FactCard,
   FeedBrake,
   GlassButton,
   Icon,
@@ -14,16 +13,18 @@ import {
   PrimaryButton,
   Reveal,
   ScreenBackground,
+  VioletButton,
   useCountUp,
   useIntro,
 } from '@/components';
-import { FACTS } from '@/data/facts';
 import { appName } from '@/lib/appName';
+import { doneUntil } from '@/lib/doneForToday';
 import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
 import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
 import { sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice, willDim } from '@/services/doomscroll';
+import { closeForToday } from '@/services/doneForToday';
 import { leavePause } from '@/services/foregroundWatcher';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
@@ -38,10 +39,6 @@ const MOODS: { id: Mood; label: string }[] = [
 
 /** How long the feed brakes or the moon rises before the screen fills in. */
 const INTRO_MS = 2700;
-
-const SLEEP_FACTS = FACTS.filter((f) => f.theme === 'sleep');
-/** By day: what scrolling does to mood and attention. */
-const DAY_FACTS = FACTS.filter((f) => f.theme === 'scroll' || f.theme === 'mood' || f.theme === 'attention');
 
 /** "07:30" → the next time the clock shows it (the web preview's made-up alarm). */
 function nextAt(clock: string | undefined): Date | null {
@@ -58,10 +55,10 @@ function nextAt(clock: string | undefined): Date | null {
  * a long, unbroken stretch (Geoff, 2026-09-28: D1 + D3). By day the distance
  * the thumb scrolled is the headline (no landmark next to it since
  * 2026-10-13). Late at night it turns to sleep: when the alarm
- * goes off and what stopping now is worth, with a sourced sleep fact. The
- * shield breathes a little longer each time (8, 16, 24 seconds) before "5 more
- * minutes"; "Stop scrolling" is always right there. Never a block, never a
- * lecture.
+ * goes off and what stopping now is worth. The shield breathes a little longer
+ * each time (8, 16, 24 seconds) before "5 more minutes"; "Stop scrolling" is
+ * always right there, and "Done for today" closes the app until 06:00
+ * (2026-12-24, when the facts moved to Insights). Never a lecture.
  */
 export default function DoomscrollPause() {
   const { c, t } = useTheme();
@@ -133,6 +130,18 @@ export default function DoomscrollPause() {
     await leavePause('home');
   }
 
+  async function doneForToday() {
+    if (busy) return;
+    if (demo || !pkg) {
+      router.back();
+      return;
+    }
+    setBusy(true);
+    await doomscrollChoice('stop', mood);
+    await closeForToday(pkg);
+    await leavePause('home');
+  }
+
   async function more() {
     if (busy || left > 0) return;
     if (demo) {
@@ -162,9 +171,6 @@ export default function DoomscrollPause() {
   const counted = useCountUp(Math.round(meters), play && !late, INTRO_MS, 1300);
   const shownDistance = counted === Math.round(meters) ? distance : metersLabel(counted, formatDecimal);
   const sleep = late ? sleepStory(new Date(), alarm, minutes) : null;
-  // A different fact each day, and each pause of the day.
-  const facts = late ? SLEEP_FACTS : DAY_FACTS;
-  const fact = facts.length > 0 ? facts[(new Date().getDate() * 3 + loops) % facts.length]! : null;
 
   const tint = late ? c.amber : c.accent;
   const lead = measured
@@ -222,8 +228,6 @@ export default function DoomscrollPause() {
             </View>
           ) : null}
 
-          {fact ? <FactCard fact={fact} compact small /> : null}
-
           {late ? null : (
             <View style={styles.question}>
               <Text accessibilityRole="header" style={[t.heading, { fontSize: 14, color: c.textPrimary }]}>
@@ -264,12 +268,14 @@ export default function DoomscrollPause() {
             disabled={left > 0 || busy}
             onPress={() => void more()}
           />
-          {/* Said before it happens: a screen that goes dark by itself looks broken. */}
+          {/* Said before it happens: a screen that goes dark by itself looks broken. Right
+              under the button it is about. */}
           {dims && (
             <Text style={[t.caption, styles.dims, { color: c.textSecondary }]}>
               {tr('Your screen then slowly gets darker, until you leave the app.')}
             </Text>
           )}
+          <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} disabled={busy} onPress={() => void doneForToday()} />
       </Reveal>
       <IntroStage play={play} hold={INTRO_MS - 250}>
         <FeedBrake play={play} night={late} />
@@ -279,6 +285,9 @@ export default function DoomscrollPause() {
 }
 
 const RING = 220;
+/** On a short screen, so the question under it stays clear of the three buttons. */
+const RING_SHORT = 164;
+const SHORT_SCREEN = 740;
 const STROKE = 10;
 const RADIUS = (RING - STROKE) / 2 - 1;
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -289,6 +298,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  */
 function BreathRing({ total, left, color, night }: { total: number; left: number; color: string; night: boolean }) {
   const { c, t, reducedMotion: reduce } = useTheme();
+  const size = useWindowDimensions().height < SHORT_SCREEN ? RING_SHORT : RING;
   const around = 2 * Math.PI * RADIUS;
   const done = useRef(new Animated.Value(0)).current;
   const gone = total - left;
@@ -312,9 +322,9 @@ function BreathRing({ total, left, color, night }: { total: number; left: number
       accessible
       accessibilityRole="timer"
       accessibilityLabel={left > 0 ? `${phase}. ${tr('{seconds} seconds left', { seconds: left })}` : phase}
-      style={styles.ring}
+      style={[styles.ring, { width: size, height: size }]}
     >
-      <Svg width={RING} height={RING} viewBox={`0 0 ${RING} ${RING}`}>
+      <Svg width={size} height={size} viewBox={`0 0 ${RING} ${RING}`}>
         <Circle
           cx={RING / 2}
           cy={RING / 2}
@@ -338,7 +348,7 @@ function BreathRing({ total, left, color, night }: { total: number; left: number
       </Svg>
       <View style={styles.ringText} pointerEvents="none">
         <Text style={[t.bodyMedium, { fontSize: 14, color: night ? '#FCD9B8' : '#A7F3D0' }]}>{phase}</Text>
-        <Text style={[t.display, { fontSize: 64, lineHeight: 68, color: c.textPrimary }]}>{Math.max(0, left)}</Text>
+        <Text style={[t.display, { fontSize: size * 0.29, lineHeight: size * 0.31, color: c.textPrimary }]}>{Math.max(0, left)}</Text>
         <Text style={[t.caption, { fontSize: 13, color: c.textSecondary }]}>{tr('seconds')}</Text>
       </View>
     </View>
@@ -373,7 +383,7 @@ const styles = StyleSheet.create({
   hero: { gap: 6 },
   center: { textAlign: 'center' },
   ringWrap: { alignItems: 'center', gap: space.md },
-  ring: { width: RING, height: RING, alignItems: 'center', justifyContent: 'center' },
+  ring: { alignItems: 'center', justifyContent: 'center' },
   ringText: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', gap: 2 },
   tiles: { flexDirection: 'row', gap: space.md },
   tile: { flex: 1, padding: 14, borderRadius: 18, borderWidth: 1, gap: 2 },
@@ -381,6 +391,6 @@ const styles = StyleSheet.create({
   moods: { flexDirection: 'row', gap: space.sm },
   mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   dims: { textAlign: 'center' },
-  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
+  actions: { gap: 10, paddingHorizontal: space.xl, paddingTop: space.sm },
   rest: { flexGrow: 1, gap: space.base },
 });

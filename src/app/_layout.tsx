@@ -25,7 +25,8 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
-import { updateFocusWidget } from '@/widgets/focusWidgetState';
+import { watchWidgets } from '@/services/widgets';
+import { updateFocusWidget } from '@/widgets/timeLeftState';
 import { ThemeProvider } from '@/theme';
 
 export default function RootLayout() {
@@ -89,12 +90,10 @@ export default function RootLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The Focus widget follows the app: its language, and whether a Focus runs.
+  // The widget follows the app: its language, and whether a Focus runs.
   useEffect(() => {
     if (!ready) return;
-    void runningFocus()
-      .then((f) => updateFocusWidget(f?.endsAt ?? null))
-      .catch(() => undefined);
+    void runningFocus().then(updateFocusWidget).catch(() => undefined);
   }, [ready, language]);
 
   // The watcher may navigate straight away (a pause left waiting while the app
@@ -104,6 +103,8 @@ export default function RootLayout() {
     void startForegroundWatcher().catch((e: unknown) => console.error('Detection failed to start', e));
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
+    // What is left per app, on the home-screen widget.
+    const stopWidgets = watchWidgets();
     const stopNotifications = openNotificationTargets((url) => router.push(url as never));
     // "5 more min" on a nudge; the buttons are set again so an update reaches them.
     const stopNudgeActions = listenForNudgeActions();
@@ -132,9 +133,7 @@ export default function RootLayout() {
       void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
       void trackInvite().catch(() => undefined);
       // A Focus may have ended while the app was away.
-      void runningFocus()
-        .then((f) => updateFocusWidget(f?.endsAt ?? null))
-        .catch(() => undefined);
+      void runningFocus().then(updateFocusWidget).catch(() => undefined);
     });
     void ensureBaseline().catch(() => undefined);
     void dropChallenge().catch(() => undefined);
@@ -143,6 +142,7 @@ export default function RootLayout() {
 
     return () => {
       stopForegroundWatcher();
+      stopWidgets();
       stopNotifications();
       stopNudgeActions();
       stopPremium();

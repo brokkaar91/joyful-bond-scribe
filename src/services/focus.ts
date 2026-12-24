@@ -5,12 +5,13 @@ import {
 } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { startSession, type DeepPauseSession } from '@/lib/deepPause';
+import { isDoneForToday } from '@/lib/doneForToday';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { pausedPackages } from '@/services/blocks';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
-import { updateFocusWidget } from '@/widgets/focusWidgetState';
+import { updateFocusWidget } from '@/widgets/timeLeftState';
 
 /**
  * Focus, shared by Today and the home-screen widget (Geoff, 2026-12-13: W5,
@@ -38,7 +39,7 @@ export async function startFocus(minutes: number, packages?: string[]): Promise<
   const settings = useSettings.getState();
   if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
   await syncNativeWatchLists();
-  void updateFocusWidget(next.endsAt);
+  void updateFocusWidget(next);
   return next;
 }
 
@@ -54,5 +55,5 @@ export async function endFocus(session: DeepPauseSession): Promise<void> {
 /** The breakable Focus running now, if any. */
 export async function runningFocus(): Promise<DeepPauseSession | null> {
   const list = await activeDeepPauseSessions();
-  return [...list].reverse().find((x) => !x.unbreakable) ?? null;
+  return [...list].reverse().find((x) => !x.unbreakable && !isDoneForToday(x)) ?? null;
 }

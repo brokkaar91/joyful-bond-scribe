@@ -5,9 +5,10 @@ import { FEATURES } from '@/config/features';
  * The onboarding's steps, in order (docs/DECISIONS.md, 2026-10-06: the new
  * onboarding, canvas "Nieuwe onboarding: het hele verhaal"; 2026-10-12: without
  * the pact and without the pause demo ("How ScreenLimit helps" shows how it
- * works, Geoff 2026-10-12), and without the AI step while Think first is off). Welcome has no
- * number; a step that is skipped (no usage access, no late night) keeps its
- * number, so the bar never jumps back.
+ * works, Geoff 2026-10-12), and without the AI step while Think first is off;
+ * 2026-12-24: the widget has its own step). Welcome has no number; a step that
+ * is skipped (no usage access, no late night, no limits) keeps its number, so
+ * the bar never jumps back.
  */
 export type OnboardingStepKey =
   | 'access'
@@ -19,10 +20,11 @@ export type OnboardingStepKey =
   | 'evenings'
   | 'ai'
   | 'shield'
+  | 'widget'
   | 'done'
   | 'account';
 
-const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'done', 'account'];
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'widget', 'done', 'account'];
 
 /** The steps this build shows, in order. */
 export function onboardingOrder(withAi: boolean, withAccount = false): OnboardingStepKey[] {

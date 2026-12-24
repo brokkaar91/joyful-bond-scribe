@@ -24,6 +24,9 @@ export type Palette = {
   violetTint: string;
   violetBorder: string;
   violetText: string;
+  /** "Done for today", the third button on a pause. */
+  violetButton: string;
+  violetButtonBorder: string;
   /** Emerald tint for highlighted cards. */
   accentTint: string;
   accentBorder: string;
@@ -62,6 +65,8 @@ export const aurora: Palette = {
   violetTint: 'rgba(168,85,247,0.14)',
   violetBorder: 'rgba(168,85,247,0.4)',
   violetText: '#E9D5FF',
+  violetButton: 'rgba(168,85,247,0.30)',
+  violetButtonBorder: 'rgba(168,85,247,0.70)',
 
   accentTint: 'rgba(52,211,153,0.14)',
   accentBorder: 'rgba(52,211,153,0.4)',

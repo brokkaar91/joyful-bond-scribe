@@ -6,7 +6,7 @@ describe('the onboarding steps', () => {
     expect(FEATURES.ai).toBe(false);
     expect(onboardingOrder(false)).not.toContain('ai');
     expect(onboardingOrder(true)).toContain('ai');
-    expect(ONBOARDING_STEPS).toBe(9);
+    expect(ONBOARDING_STEPS).toBe(10);
     expect(AFTER_EVENINGS).toBe('/onboarding/shield');
   });
 
@@ -14,6 +14,7 @@ describe('the onboarding steps', () => {
     expect(STEP.access).toBe(1);
     expect(STEP.evenings).toBe(7);
     expect(STEP.shield).toBe(8);
+    expect(STEP.widget).toBe(9);
     expect(STEP.done).toBe(ONBOARDING_STEPS);
   });
 });

@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  FactCard,
   GlassButton,
   GlassCard,
   HoldButton,
@@ -13,12 +12,15 @@ import {
   PauseSceneView,
   PrimaryButton,
   ScreenBackground,
+  TextButton,
   TodayCard,
+  VioletButton,
 } from '@/components';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
-import { FACTS } from '@/data/facts';
+import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
+import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
@@ -39,7 +41,7 @@ const DEMO: ActivePause = {
   category: 'scroll',
   shape: { loops: 2, holdToOpen: false, suggestHardBlock: false },
   arm: null,
-  fact: FACTS.find((f) => f.id === 'pnas-nexus-2025-attention') ?? null,
+  fact: null,
   openCountToday: 2,
   overBudget: false,
   block: null,
@@ -51,28 +53,46 @@ const DEMO_MINUTES = 72;
 
 type DemoResult = { kind: 'closed' } | { kind: 'opened' };
 
+/** Under this height the picture is drawn smaller, so the numbers below it stay clear of the buttons. */
+const SHORT_SCREEN = 820;
+
 /**
  * B1 — the pause (Geoff, 2026-09-28; 2026-10-13: everything on one screen).
  * The shield closes over the app and breathes while the seconds count down
  * inside it; they grow with every open of the app today (8 → 16 → 24 s).
- * Below it the minutes in the app today and the times opened, and a sourced
- * fact. Closing is the big button;
- * opening stays possible (CLAUDE.md rule 5) once the pause has run. One pause
- * per opening: after that the Scroll limit takes over (2026-12-19). Nothing
- * here shames.
+ * Below it the minutes in the app today and the times opened; no fact, those
+ * are in Insights (2026-12-24). Three choices: do something else, open anyway
+ * once the pause has run (CLAUDE.md rule 5), or "Done for today", which closes
+ * the app until 06:00. One pause per opening: after that the Scroll limit
+ * takes over (2026-12-19). Nothing here shames.
  */
 export default function BlockScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const short = useWindowDimensions().height < SHORT_SCREEN;
   const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
   const demo = params.demo === '1';
   const stored = usePause((s) => s.active);
-  // `&block=1` previews the pause during a Focus (BS1).
+  // `&block=1` previews the pause during a Focus (BS1), `&block=today` an app that is
+  // done for today, and `&block=now` that same one right after the tap.
   const [demoPause] = useState<ActivePause>(() =>
-    params.block === '1' ? { ...DEMO, block: { label: tr('Focus'), until: Date.now() + 47 * 60_000 } } : DEMO,
+    params.block === 'today' || params.block === 'now'
+      ? {
+          ...DEMO,
+          block: {
+            label: tr('Done for today'),
+            until: doneUntil(new Date()).getTime(),
+            today: true,
+            since: params.block === 'now' ? Date.now() : 0,
+          },
+        }
+      : params.block === '1'
+        ? { ...DEMO, block: { label: tr('Focus'), until: Date.now() + 47 * 60_000 } }
+        : DEMO,
   );
   const active = demo ? demoPause : stored;
   const resolve = usePause((s) => s.resolve);
+  const leaveBlock = usePause((s) => s.leaveBlock);
   const appTimers = useSettings((s) => s.appTimers);
   const pauseStyle = useSettings((s) => s.pauseStyle);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
@@ -144,7 +164,12 @@ export default function BlockScreen() {
 
   // The top says plainly what this screen is, and why the pause is this long.
   const timer = active.site === null ? appTimers[active.packageName] ?? 0 : 0;
-  const intro = block
+  const intro = block?.today
+    ? {
+        title: tr('Done for today'),
+        sub: tr('{app} opens again at {until}. You chose that yourself. Messages and calls still reach you.', { app, until }),
+      }
+    : block
     ? {
         title: tr('{app} is paused', { app }),
         sub: tr('{block} runs until {until}. Messages and calls still reach you.', { block: block.label, until }),
@@ -175,6 +200,27 @@ export default function BlockScreen() {
     await leavePause('app');
   }
 
+  async function doneForToday() {
+    if (!active) return;
+    if (demo) {
+      setDemoResult({ kind: 'closed' });
+      return;
+    }
+    await resolve('let-go');
+    await closeForToday(active.packageName);
+    await leavePause('home');
+  }
+
+  async function undo() {
+    if (!active) return;
+    if (demo) {
+      router.back();
+      return;
+    }
+    await openAgainToday(active.packageName);
+    leaveBlock();
+  }
+
   const holdSeconds = holdSecondsFor(active.shape.loops);
   // Inside a block, or on a blocked site, opening lasts ten minutes and then
   // the block is back; say so on the button. A plain pause has no timer.
@@ -202,7 +248,7 @@ export default function BlockScreen() {
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{intro.sub}</Text>
         </View>
 
-        <View style={styles.shield}>
+        <View style={[styles.shield, short && styles.shieldSmall]}>
           {scene ? (
             <PauseSceneView
               scene={scene}
@@ -225,8 +271,6 @@ export default function BlockScreen() {
             opens={active.openCountToday}
           />
         ) : null}
-
-        {active.fact ? <FactCard fact={active.fact} compact small /> : null}
 
       </ScrollView>
 
@@ -265,6 +309,14 @@ export default function BlockScreen() {
                 onPress={() => void open()}
               />
             )}
+            {/* Not on a site, and not where the app is closed already. */}
+            {block === null && active.site === null ? (
+              <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
+            ) : null}
+            {/* The purple button is where a thumb lands: a slip must not cost the evening. */}
+            {block?.today && canUndo(block.since) ? (
+              <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} />
+            ) : null}
           </>
         )}
       </View>
@@ -277,8 +329,9 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   hero: { gap: 6 },
   shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
+  shieldSmall: { transform: [{ scale: 0.84 }], marginVertical: -18 },
   // Holds the place for the moment before the picture is chosen.
   scenePlace: { height: 190 },
-  actions: { gap: space.md, paddingHorizontal: space.xl, paddingTop: space.sm },
+  actions: { gap: 10, paddingHorizontal: space.xl, paddingTop: space.sm },
   card: { gap: 10, borderRadius: 24, padding: space.base },
 });

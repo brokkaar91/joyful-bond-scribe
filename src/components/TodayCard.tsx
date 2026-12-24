@@ -75,7 +75,8 @@ function useCountUp(target: number, motion: boolean): number {
 
 const styles = StyleSheet.create({
   card: { borderRadius: 22, paddingVertical: space.md, paddingHorizontal: space.base },
-  nums: { flexDirection: 'row', alignItems: 'flex-end' },
+  // From the top: a label that wraps ("op Instagram / vandaag") must not push its number up.
+  nums: { flexDirection: 'row', alignItems: 'stretch' },
   num: { flex: 1 },
   numRight: { borderLeftWidth: 1, paddingLeft: space.base },
   big: { flexDirection: 'row', alignItems: 'baseline', gap: 5 },

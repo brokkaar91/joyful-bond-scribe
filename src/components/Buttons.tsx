@@ -77,6 +77,27 @@ export function GlassButton({ label, style, disabled, ...rest }: Base) {
   );
 }
 
+/** The purple button: "Done for today", the third choice on a pause (Geoff, 2026-12-24). */
+export function VioletButton({ label, style, disabled, ...rest }: Base) {
+  const { c, t } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      style={({ pressed }) => [
+        styles.btn,
+        { backgroundColor: c.violetButton, borderWidth: 1, borderColor: c.violetButtonBorder, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
+        style,
+      ]}
+      {...rest}
+    >
+      <Text style={[t.button, styles.label, { color: c.textPrimary }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
 /**
  * Hold-to-confirm button. Used where opening should cost a deliberate moment:
  * "Open anyway · hold 3 s" (P2) and the intention confirm (P5). Releasing

@@ -230,6 +230,7 @@ object ForegroundBus {
     if (guardRules.isEmpty()) {
       guardRules = prefs.getStringSet(KEY_GUARD, null)?.mapNotNull { GuardRule.parse(it) } ?: emptyList()
     }
+    WidgetClock.restore(app)
   }
 
   /** Set, and keep on disk, when a watched app may bring the app up without JavaScript. */
@@ -410,8 +411,23 @@ object ForegroundBus {
     if (lastPackage == HOME_SCREEN) return
     lastPackage = HOME_SCREEN
     lastAt = now
-    val target = listener ?: return
+    val target = listener
+    if (target == null) {
+      appContext?.let { WidgetClock.homeShown(it) }
+      return
+    }
     deliver("home", { target(Foreground(HOME_SCREEN, "home", now, false)) }) {
+      if (listener === target) listener = null
+    }
+  }
+
+  /**
+   * A minute passed on the home screen while a Focus runs: JavaScript draws the
+   * widget again. False when nothing is listening.
+   */
+  fun publishWidgetTick(now: Long = System.currentTimeMillis()): Boolean {
+    val target = listener ?: return false
+    return deliver("widget tick", { target(Foreground(HOME_SCREEN, "widget", now, false)) }) {
       if (listener === target) listener = null
     }
   }

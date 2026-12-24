@@ -1,5 +1,5 @@
 import { FACTS } from '@/data/facts';
-import { pickFact, themeForContext } from '../facts';
+import { factOfTheDay, pickFact, themeForContext } from '../facts';
 
 const NOW = new Date(2026, 8, 21, 20, 0);
 const DAY = 24 * 60 * 60 * 1000;
@@ -83,5 +83,15 @@ describe('themeForContext', () => {
 
   it('AI wins over the night theme on an AI app', () => {
     expect(themeForContext({ isNight: true, category: 'ai' })).toBe('ai');
+  });
+});
+
+describe('the fact of the day in Insights', () => {
+  it('is the same all day, another one tomorrow, and starts over after the last', () => {
+    const day = (d: number, h = 9) => factOfTheDay(FACTS, new Date(2026, 11, d, h))!.id;
+    expect(day(24, 0)).toBe(day(24, 23));
+    expect(day(25)).not.toBe(day(24));
+    expect(factOfTheDay(FACTS, new Date(2026, 11, 24 + FACTS.length))!.id).toBe(day(24));
+    expect(factOfTheDay([], new Date())).toBeNull();
   });
 });

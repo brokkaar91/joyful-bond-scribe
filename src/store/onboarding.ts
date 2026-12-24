@@ -6,6 +6,7 @@ import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import type { LateNight } from '@/lib/lastNight';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
+import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 
@@ -65,8 +66,12 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
       const perApp = perPackageDaily(days);
       const yesterday = days[days.length - 1];
       const opens = yesterday?.opens ?? {};
+      // An app that was removed since is still in Android's log, but there is nothing left to pause.
+      await useAppIcons.getState().load().catch(() => undefined);
+      const { labels, loaded } = useAppIcons.getState();
+      const onPhone = (pkg: string) => !loaded || Object.keys(labels).length === 0 || pkg in labels;
       const top = Object.entries(perApp)
-        .filter(([pkg, minutes]) => pulls(pkg) && minutes > 0)
+        .filter(([pkg, minutes]) => pulls(pkg) && onPhone(pkg) && minutes > 0)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 5)
         .map(([pkg, minutes]) => ({ pkg, minutes, opensYesterday: opens[pkg] ?? 0 }));

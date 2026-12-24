@@ -25,6 +25,8 @@ import {
 } from '@/db/repositories';
 import { limitedApps, limitFor } from '@/lib/appTimers';
 import { budgetStatus } from '@/lib/budget';
+import { dayKey } from '@/lib/day';
+import { isDoneForToday } from '@/lib/doneForToday';
 import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
@@ -40,13 +42,14 @@ import {
   type Due,
 } from '@/services/doomscroll';
 import { cancelCheckIn, nudgeOnSwitch, startNudgeSession } from '@/services/nudges';
-import { graceKey, readPauseWindows, usePause } from '@/store/pause';
+import { graceKey, readPauseWindows, usePause, type PauseBlock } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { currentSiteGuard } from '@/store/siteGuard';
 import { useUsage } from '@/store/usage';
 import { isNightHour } from '@/theme/night';
+import { tickTimeLeftWidget } from '@/widgets/timeLeftState';
 
 /**
  * The bridge between the native detector and the pause flow.
@@ -77,8 +80,10 @@ const HOME_SETTLE_MS = 700;
 /** An app switch that takes longer than this to handle must not hold up the ones after it. */
 const HANDLE_TIMEOUT_MS = 10_000;
 
-/** Leaving an app refreshes the numbers (and the widget) at most this often. */
+/** Leaving an app refreshes the numbers at most this often … */
 const REFRESH_EVERY_MS = 60_000;
+/** … and coming to the home screen, where the widget is, nearly always. */
+const HOME_REFRESH_EVERY_MS = 5_000;
 
 type Current = { packageName: string; since: number; watched: boolean } | null;
 
@@ -86,6 +91,8 @@ let current: Current = null;
 let lastHandledAt = 0;
 let lastHandledPackage = '';
 let lastRefreshAt = 0;
+/** A chosen app was used since the numbers were read. */
+let numbersStale = false;
 
 /** An app the user is in without a pause in the way. */
 type Inside = { packageName: string; label: string; /** Chosen: nudges and the Scroll limit count there. */ chosen: boolean };
@@ -147,6 +154,8 @@ function shown(what: Over): void {
 /** Every app switch waits its turn: see the top of this file. */
 let events: Promise<void> = Promise.resolve();
 function onEvent(event: ForegroundEvent): Promise<void> {
+  // Not an app switch: a minute passed on the home screen, and a Focus runs.
+  if (event.source === 'widget') return tickTimeLeftWidget();
   if (event.source !== 'doomscroll') front = event.packageName;
   events = events.then(async () => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -324,6 +333,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   if (packageName === HOME_SCREEN) {
     if (pauseShownAt !== null && timestamp - pauseShownAt > HOME_SETTLE_MS) await abandonPause(null, timestamp);
     await leaveApp(timestamp, null);
+    homeScreenShown(timestamp);
     return;
   }
 
@@ -599,15 +609,17 @@ async function decideAndShow(
   // Name the block this open falls in, for the block screen's first line. A
   // strict one (session or schedule) is the one that decides, so it names the
   // block; among equals, the one that ends last.
-  const candidates = [
+  const candidates: (PauseBlock & { strict: boolean })[] = [
     ...sessions
       .filter((x) => isSessionActive(x, now) && x.packages.includes(packageName))
-      .map((x) => ({ label: x.label, until: x.endsAt, strict: x.unbreakable })),
+      .map((x) => ({ label: x.label, until: x.endsAt, strict: x.unbreakable, ...(isDoneForToday(x) ? { today: true, since: x.startedAt } : {}) })),
     ...schedules
       .filter((x) => x.packages.includes(packageName) && isScheduleActive(x, now))
       .map((x) => ({ label: x.label, until: nextWindow(x, now)?.end.getTime() ?? 0, strict: x.unbreakable })),
   ].sort((p, q) => Number(q.strict) - Number(p.strict) || q.until - p.until);
-  const block = inBlock && candidates[0] ? { label: candidates[0].label, until: candidates[0].until } : null;
+  const [first] = candidates;
+  const block: PauseBlock | null =
+    inBlock && first ? { label: first.label, until: first.until, ...(first.today ? { today: true, since: first.since } : {}) } : null;
 
   const about = {
     packageName,
@@ -708,12 +720,25 @@ async function closeCurrent(at: number): Promise<void> {
     await saveLabArms(next);
   }
 
-  // The numbers for the widget, and for when ScreenLimit is opened next. Reading
+  // The numbers for the widgets, and for when ScreenLimit is opened next. Reading
   // Android's log on every app switch of the whole phone would cost battery
   // for nothing: only after a watched app, and not every few seconds.
-  if (!watched || at - lastRefreshAt < REFRESH_EVERY_MS) return;
+  if (!watched) return;
+  numbersStale = true;
+  if (at - lastRefreshAt >= REFRESH_EVERY_MS) refreshNumbers(at);
+}
+
+function refreshNumbers(at: number): void {
   lastRefreshAt = at;
+  numbersStale = false;
   void useUsage.getState().refresh().catch(() => undefined);
+}
+
+/** The home screen is where the widget is: what it shows must be right when it comes up. */
+function homeScreenShown(at: number): void {
+  const newDay = useUsage.getState().today.key !== dayKey(new Date(at));
+  if ((numbersStale || newDay) && at - lastRefreshAt >= HOME_REFRESH_EVERY_MS) refreshNumbers(at);
+  else void tickTimeLeftWidget();
 }
 
 /** A pause screen is gone, so detection resumes. */

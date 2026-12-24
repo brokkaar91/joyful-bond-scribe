@@ -4,7 +4,7 @@ import { FlexWidget, SvgWidget } from 'react-native-android-widget';
 import { sizeToFit } from '@/lib/format';
 import { fits } from '@/lib/screenTimeWidget';
 
-import { SHIELD_SVG } from './FocusWidget';
+import { SHIELD_SVG } from './drawings';
 import { T, textScale } from './text';
 
 /**

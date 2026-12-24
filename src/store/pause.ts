@@ -24,6 +24,9 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { useSettings } from './settings';
 
+/** The block an app is in. `today`: its own, "Done for today" (src/lib/doneForToday.ts), tapped at `since`. */
+export type PauseBlock = { label: string; until: number; today?: boolean; since?: number };
+
 /** The pause currently on screen. One at a time, by construction. */
 export type ActivePause = {
   /** Row id in `pauses`, so the outcome can be written to the same row. */
@@ -37,7 +40,7 @@ export type ActivePause = {
   openCountToday: number;
   overBudget: boolean;
   /** The block (focus session or schedule) that covers this app now, if any. */
-  block: { label: string; until: number } | null;
+  block: PauseBlock | null;
   /** Set when a blocked website, not an app, was opened (in `packageName`'s browser). */
   site: string | null;
   startedAt: number;
@@ -60,9 +63,12 @@ export type PauseState = {
     shape: PauseShape;
     overBudget: boolean;
     isNight: boolean;
-    block?: { label: string; until: number } | null;
+    block?: PauseBlock | null;
     site?: string | null;
   }) => Promise<ActivePause>;
+
+  /** "Done for today" was a slip of the thumb: the pause on screen is an ordinary one again. */
+  leaveBlock: () => void;
 
   /** Record what the user did and, if the lab is on, teach the arm. */
   resolve: (
@@ -170,9 +176,10 @@ export const usePause = create<PauseState>((set, get) => ({
       arm = chooseArm(arms, days);
     }
 
-    // At most one fact per pause, never repeated within 7 days.
+    // Only Think first shows a fact, never the same one within 7 days. The other
+    // pauses are for breathing; facts have their place in Insights (Geoff, 2026-12-24).
     let fact: Fact | null = null;
-    if (settings.isModuleOn('facts')) {
+    if (category === 'ai' && settings.isModuleOn('facts')) {
       const seen = await listFactsSeen();
       fact = pickFact(FACTS, seen, new Date(), {
         ...(themeForContext({ isNight, category }) ? { theme: themeForContext({ isNight, category })! } : {}),
@@ -213,6 +220,11 @@ export const usePause = create<PauseState>((set, get) => ({
     };
     set({ active });
     return active;
+  },
+
+  leaveBlock() {
+    const active = get().active;
+    if (active) set({ active: { ...active, block: null } });
   },
 
   async resolve(outcome, extra) {
