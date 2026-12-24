@@ -199,6 +199,14 @@ asked right after a yes is asked again: the list twice a second for 5 seconds (`
 for rewards first); Google sign-in (Apple then also wants "Sign in with Apple"; the e-mail code works); dimming the screen
 and "times opened" (iOS does not let an app do that or know that). The manual says it right for the iPhone: `src/data/manualPhone.ios.ts`.
 
+**Belongs on `main`, for both phones.** Found here, fixed here for the iPhone only, because Android must not change on this
+branch. Tell Geoff, or the conversation that works on `main`:
+
+- `MAKES_ROOM` in `src/config/phone.ts`: on Today the switch "Today | Week | Month" sticks out of its card on phones of 360
+  points wide, in all four languages, and on Blocks "now 15:30" does so in French. The heading next to it has to shrink.
+- `src/app/onboarding/_layout.tsx`: without `initialRouteName: 'welcome'` choosing a language in the first step jumped to step 8.
+  Seen on the iPhone. Not seen for Android, which can only be tried on a phone, but the code is the same.
+
 **Launch advice: EU first.** Outside the EU (UK, US, Switzerland) an iPhone never shares its minutes, so Today and Insights
 stay without numbers and the weekly report in Premium cannot be delivered. So: start with the EU storefronts, and decide about
 the rest once we know what is left of Premium there.
@@ -231,10 +239,15 @@ npx eas build --platform ios --profile iphone-simulator --no-wait           # fr
 - `tests/plan.json` is the plan both sides agree on. After a deliberate change: delete it, run the Jest test (it writes it
   again), then the Swift tests.
 - The simulator build then uses the app like a person would (`scripts/ios-simulator.sh`, taps with Maestro in
-  `scripts/ios-walk/`): the whole setup in English and in Dutch, Apple's question and Apple's app list, a pause, and the
-  other screens by link. Pictures, videos, the app's notes for the extensions (`notes-…`) and iOS's own Screen Time log are
-  the build's artifacts. A simulator has no shields and no Instagram: the chosen app and the tap on its shield are written
-  down by hand (`shield.py`). So it proves that the app runs and takes over from a shield, not that blocking works.
+  `scripts/ios-walk/`): the whole setup in English with a no to Apple and in Dutch with a yes, a pause, a while in the app,
+  and the other screens by link. Pictures, videos, the app's notes for the extensions (`notes-…`) and iOS's own Screen Time
+  log (`screen-time.log`) are the build's artifacts.
+- **What a simulator can and cannot show** (iOS 26.5). After a yes it gives real keys for Apple's own apps, takes our covers
+  ("Successfully set “shield.applications”") and wakes our extension on time. **It never draws a cover** ("Nobody cares that
+  effective settings changed in groups ["shield"]"), has no Instagram and gives no minutes of use. So the tap on Apple's screen is
+  written down by hand (`shield.py`). Do not wait for Apple's screen there again: that cost two rounds.
+- The browser preview lays texts out like a phone: a text in a row keeps its width unless it is told to shrink.
+  `shot.js` reports what sticks out of its card (`OVER ITS CARD`).
 - **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
 - A package that does not belong in the iPhone app gets a twin that never imports it: `googleSignIn.ios.ts`.
 - A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small
