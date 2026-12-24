@@ -22,9 +22,10 @@ gratis versie (hoofdstuk 7) test je hier niet mee: daarvoor heb je de versie uit
    installeren: zet dat aan en tik op **Installeren**. Waarschuwt Play Protect, kies dan toch installeren.
 3. Samsung zegt dat Auto Blocker het tegenhoudt? Instellingen → Beveiliging en privacy → **Auto Blocker** uit.
    Zet hem na het testen weer aan.
-4. Zegt Android bij Toegankelijkheid "Beperkte instelling"? Ga dan naar Instellingen → Apps → ScreenLimit →
-   ⋮ rechtsboven → **Beperkte instellingen toestaan**. Probeer de schakelaar daarna opnieuw.
-   Staat die regel er niet, tik dan eerst nog een keer op de schakelaar bij Toegankelijkheid.
+4. Zegt Android bij een schakelaar "Beperkte instelling" (bijna altijd bij Toegankelijkheid, soms ook bij
+   gebruikstoegang)? Ga dan naar de Instellingen van je telefoon → Apps → ScreenLimit → ⋮ rechtsboven →
+   **Beperkte instellingen toestaan**. Probeer de schakelaar daarna opnieuw. Staat die regel er niet, tik
+   dan eerst nog een keer op de geblokkeerde schakelaar.
 5. Controle: Instellingen → Premium in ScreenLimit zegt **Testversie**.
 
 Klaar met testen? Verwijder de APK en installeer ScreenLimit weer via de testlink van Google Play.
