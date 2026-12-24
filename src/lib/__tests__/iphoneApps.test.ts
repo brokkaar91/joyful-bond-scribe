@@ -74,13 +74,28 @@ describe('the list of apps', () => {
   });
 
   it.each([
+    ['refuses', () => Promise.reject(new Error('UsageTrackingErrorDomain 2'))],
+    ['has none', async () => []],
+  ])('is asked for again when Apple %s: iOS is not done with the yes yet', async (_, list) => {
+    jest.useFakeTimers();
+    let asked = 0;
+    Object.assign(mockPhone, { list: () => (++asked < 4 ? list() : Promise.resolve([phoneApp('com.burbn.instagram')])) });
+    const answer = getInstalledApps();
+    await jest.advanceTimersByTimeAsync(1500);
+    jest.useRealTimers();
+    expect((await answer).map((a) => a.label)).toEqual(['Instagram']);
+    expect(asked).toBe(4);
+  });
+
+  it.each([
     ['refuses', () => Promise.reject(new Error('no'))],
+    ['has none', async () => []],
     ['says nothing', () => new Promise<never>(() => undefined)],
   ])('is the one of before when Apple %s', async (_, list) => {
     jest.useFakeTimers();
     Object.assign(mockPhone, { list, before: [phoneApp('com.burbn.instagram')] });
     const answer = getInstalledApps();
-    await jest.advanceTimersByTimeAsync(5000);
+    await jest.advanceTimersByTimeAsync(5500);
     jest.useRealTimers();
     expect((await answer).map((a) => a.label)).toEqual(['Instagram']);
   });

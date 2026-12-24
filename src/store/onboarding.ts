@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
 
+import { IPHONE } from '@/config/phone';
 import { AI_PACKAGES, isNeverPaused } from '@/data/apps';
 import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import type { LateNight } from '@/lib/lastNight';
@@ -54,9 +55,11 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
     set({ measuring: true });
     try {
       const withAccess = usePermissions.getState().usageStats;
+      const until = Date.now() + (IPHONE ? 8000 : 0);
       let days = await systemUsage.completeDays(7);
       // Right after access is given, Android can take a moment: one more try.
-      if (withAccess && averageDaily(days).days === 0) {
+      // An iPhone only then starts to count its week, so it gets a few.
+      for (let more = withAccess; more && averageDaily(days).days === 0; more = Date.now() < until) {
         await new Promise((r) => setTimeout(r, 1200));
         systemUsage.clearUsageCache();
         days = await systemUsage.completeDays(7);

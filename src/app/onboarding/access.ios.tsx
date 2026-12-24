@@ -22,6 +22,7 @@ export default function Access() {
   const { c, t } = useTheme();
   const perms = usePermissions();
   const measure = useOnboarding((s) => s.measure);
+  const reading = useOnboarding((s) => s.measuring) && perms.usageStats;
   const [declined, setDeclined] = useState(false);
   const minutes = mayShareMinutes(phoneRegion());
 
@@ -68,13 +69,16 @@ export default function Access() {
       step={STEP.access}
       title={minutes ? tr('Your week is already on your phone') : tr('One yes, and ScreenLimit can step in')}
       subtitle={
-        minutes
-          ? tr('Your iPhone keeps track of every minute. One yes, and you see it clearly, for the first time.')
-          : tr('Your iPhone puts a pause in front of the apps you choose. For that it asks you once for access to Screen Time.')
+        reading
+          ? tr('Reading your own screen-time data…')
+          : minutes
+            ? tr('Your iPhone keeps track of every minute. One yes, and you see it clearly, for the first time.')
+            : tr('Your iPhone puts a pause in front of the apps you choose. For that it asks you once for access to Screen Time.')
       }
       ctaLabel={tr('Allow Screen Time')}
+      ctaDisabled={reading}
       onContinue={() => void ask()}
-      skipLabel={tr('Not now')}
+      skipLabel={reading ? undefined : tr('Not now')}
       onSkip={() => setDeclined(true)}
     >
       {minutes ? (

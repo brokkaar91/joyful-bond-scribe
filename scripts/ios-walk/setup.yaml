@@ -122,6 +122,9 @@ appId: com.getscreenlimit.app
 - tapOn: { text: 'Continue|Doorgaan|Not now|Niet nu', optional: true }
 - waitForAnimationToEnd: { timeout: 4000 }
 - takeScreenshot: '${WALK}-16-done'
+# Its button is below what a phone shows.
+- scroll
+- waitForAnimationToEnd: { timeout: 1500 }
 - tapOn: { text: 'Continue|Doorgaan', optional: true }
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: '${WALK}-17-paywall'

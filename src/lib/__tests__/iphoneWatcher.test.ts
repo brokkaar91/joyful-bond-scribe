@@ -271,10 +271,12 @@ it('goes back to the step someone was at while still setting up', async () => {
 
 describe('an app that iOS can no longer cover', () => {
   const lost = () => require('../../store/lostApps').useLostApps.getState().ids; // eslint-disable-line @typescript-eslint/no-require-imports -- the one this watcher filled
-  const again = async () => {
+  const again = async (ms = 5000) => {
     mockPhone.permission?.();
-    await new Promise((done) => setTimeout(done, 20));
+    await jest.advanceTimersByTimeAsync(ms);
   };
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
 
   it('is mentioned on Today, and no longer once it was chosen again', async () => {
     Object.assign(mockPhone, { chosen: [IG, BEREAL], apps: [{ id: IG, lost: true }, { id: BEREAL, lost: false }] });
@@ -282,6 +284,15 @@ describe('an app that iOS can no longer cover', () => {
     expect(lost()).toEqual([IG]);
     mockPhone.apps = [{ id: IG, lost: false }, { id: BEREAL, lost: false }];
     await again();
+    expect(lost()).toEqual([]);
+  });
+
+  it('is not mentioned while iOS is not done with the yes yet', async () => {
+    Object.assign(mockPhone, { chosen: [IG], apps: [{ id: IG, lost: true }] });
+    await again(900);
+    expect(lost()).toEqual([]);
+    mockPhone.apps = [{ id: IG, lost: false }];
+    await jest.advanceTimersByTimeAsync(5000);
     expect(lost()).toEqual([]);
   });
 

@@ -74,12 +74,23 @@ export async function startForegroundWatcher(): Promise<void> {
     written = '';
     useAppIcons.setState({ loaded: false });
     void useAppIcons.getState().load();
-    void ScreenTime.refreshApps().catch(() => undefined).then(syncNativeWatchLists);
+    void readAppsAgain();
   });
   subscriptions = [state, permission, ...stops.map((remove) => ({ remove }))];
 
   await ScreenTime.refreshApps().catch(() => undefined);
   await ownAppOpened();
+  await syncNativeWatchLists();
+}
+
+/** Right after a yes iOS may not be able to read our apps yet. One it still cannot read after this is lost. */
+async function readAppsAgain(): Promise<void> {
+  for (const wait of [0, 1000, 3000]) {
+    if (wait) await new Promise((done) => setTimeout(done, wait));
+    await ScreenTime.refreshApps().catch(() => undefined);
+    if (!(await ScreenTime.apps()).some((a) => a.lost)) break;
+  }
+  written = '';
   await syncNativeWatchLists();
 }
 

@@ -80,8 +80,21 @@ film setup-nl walk setup-nl setup nl NL yes
 kill "$faces"
 notes setup-nl
 
-# Reminders was chosen, so Apple's screen has to be over it.
 FILES=$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime
+# choose <our id> <name>: an app chosen by hand instead of in the setup, with the setup behind us.
+choose() {
+  xcrun simctl terminate booted "$ID"
+  sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pauseloop8.db" \
+    "update apps set selected = 0;
+     insert or replace into apps (package, label, category, selected) values ('$1', '$2', 'scroll', 1);
+     insert or replace into settings (key, value) values ('onboardingDone', 'true');" || say "not written down: $2"
+}
+# Apple's screen over a real app. The walk above chose Reminders, if iOS gave it the list of apps.
+if ! grep -q com.apple.reminders "$FILES/plan.json"; then
+  say 'shield: Reminders was not chosen in the setup, so written down by hand'
+  choose ios.com.apple.reminders Reminders
+  xcrun simctl launch booted "$ID"; sleep 10; shot shield-0-chosen-by-hand
+fi
 if grep -q com.apple.reminders "$FILES/plan.json"; then
   film shield walk shield shield
   notes after-the-shield
@@ -92,15 +105,12 @@ if grep -q com.apple.reminders "$FILES/plan.json"; then
   sleep 250; notes left-alone
   walk shield-back shield-back
 else
-  say 'shield: Reminders was not chosen, so not tried'
+  say 'shield: iOS did not give us Reminders, so not tried'
 fi
 
-# A pause for an app that is not here, written down by hand, with the setup behind us.
+# A pause for an app that is not here, written down by hand.
 # From here on the app does it all itself, as on a real iPhone.
-xcrun simctl terminate booted "$ID"
-sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pauseloop8.db" \
-  "insert or replace into apps (package, label, category, selected) values ('com.instagram.android', 'Instagram', 'scroll', 1);
-   insert or replace into settings (key, value) values ('onboardingDone', 'true');" || say 'app not written down'
+choose com.instagram.android Instagram
 write() { python3 scripts/ios-walk/shield.py "$FILES" "$1" || say "not written down: $1"; }
 write app
 xcrun simctl launch booted "$ID"; sleep 10; shot 02-with-an-app
