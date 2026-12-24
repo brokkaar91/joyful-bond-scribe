@@ -76,7 +76,7 @@ export default function Access() {
           {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
-      <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. Then tap back: we’re waiting with your numbers.')} />
+      <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. ScreenLimit then comes back with your numbers. If not, tap back.')} />
     </OnboardingStep>
   );
 }

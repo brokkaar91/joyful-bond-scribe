@@ -74,7 +74,7 @@ function events(from, to) {
 const given = {};
 // With grant=1 every switch goes on when the app sends you to it; without it you come back empty-handed.
 const came = (key) => { if (get('grant', '0') === '1') { given[key] = true; if (key === 'accessibility') given.serviceHealthy = true; if (key === 'usageStats') cfg.usage = true; } setTimeout(() => { document.dispatchEvent(new Event('visibilitychange')); }, 50); };
-const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: cfg.detect, notifications: cfg.detect && get('notif', '1') === '1', serviceHealthy: cfg.detect, ...given });
+const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: get('overlay', cfg.detect ? '1' : '0') === '1', notifications: cfg.detect && get('notif', '1') === '1', serviceHealthy: cfg.detect, ...given });
 export const phone = {
   async start() {}, async stop() {},
   async getPermissionStatus() { return perms(); },

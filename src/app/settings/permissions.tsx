@@ -16,7 +16,7 @@ import {
 import { tr } from '@/i18n';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
-import { setupNotifications } from '@/services/notifications';
+import { allowNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 
@@ -86,10 +86,15 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Show on top of other apps')}
-        body={tr('Puts the pause screen on top at once, instead of a moment later.')}
+        body={
+          accessibilityOn
+            ? tr('Only for the backup. With the first one on, the pause comes up without it.')
+            : tr('For the backup: without the first one, the pause can only come up with this on.')
+        }
         on={perms.overlay}
+        optional={accessibilityOn}
       >
-        {perms.overlay ? null : (
+        {perms.overlay || accessibilityOn ? null : (
           <PrimaryButton label={tr('Allow showing on top')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
         )}
       </Item>
@@ -102,12 +107,7 @@ export default function PermissionsSettings() {
         {perms.notifications ? null : (
           <PrimaryButton
             label={tr('Allow notifications')}
-            onPress={() =>
-              void setupNotifications().then(async (granted) => {
-                if (!granted) await PauseLoopNative.openNotificationSettings();
-                await perms.refresh();
-              })
-            }
+            onPress={() => void allowNotifications().catch(() => undefined)}
           />
         )}
       </Item>
@@ -117,13 +117,14 @@ export default function PermissionsSettings() {
   );
 }
 
-function Item({ title, body, on, children }: { title: string; body: string; on: boolean; children?: React.ReactNode }) {
+/** `optional`: off is fine, ScreenLimit works without it. */
+function Item({ title, body, on, optional = false, children }: { title: string; body: string; on: boolean; optional?: boolean; children?: React.ReactNode }) {
   const { c, t } = useTheme();
   return (
     <GlassCard style={styles.card}>
       <View style={styles.head}>
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{title}</Text>
-        <Chip label={on ? tr('On') : tr('Off')} tone={on ? 'tint' : 'warning'} />
+        <Chip label={on ? tr('On') : optional ? tr('Not needed') : tr('Off')} tone={on ? 'tint' : optional ? 'neutral' : 'warning'} />
       </View>
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>{body}</Text>
       {children}

@@ -3,7 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { nudgeSentToday, nudgesToday, recordNudge } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { limitedApps, limitFor } from '@/lib/appTimers';
-import { formatDuration } from '@/lib/format';
+import { formatMinutes } from '@/lib/format';
 import { composeNudge, planSessionNudge, shouldBudgetNudge } from '@/lib/nudges';
 import { sumPackages } from '@/lib/usage';
 import { cancelNudge, scheduleIntentionCheck, scheduleNudge } from '@/services/notifications';
@@ -81,8 +81,8 @@ export function startNudgeSession(packageName: string, label: string, now = Date
       if (send) {
         const title =
           own
-            ? tr('{used} of your {budget} on {app} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin), app: label })
-            : tr('{used} of your {budget} today.', { used: formatDuration(usedMin), budget: formatDuration(limitMin) });
+            ? tr('{used} of your {budget} on {app} today.', { used: formatMinutes(usedMin), budget: formatMinutes(limitMin), app: label })
+            : tr('{used} of your {budget} today.', { used: formatMinutes(usedMin), budget: formatMinutes(limitMin) });
         const id = await scheduleNudge({
           title,
           body: tr('Still what you came for? Fine if it is.'),

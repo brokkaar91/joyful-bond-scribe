@@ -93,7 +93,7 @@ export default function More() {
     {
       label: tr('Your phone'),
       rows: [
-        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('Accessibility, usage access, overlay'), href: '/settings/permissions' },
+        { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('What ScreenLimit may do on your phone'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
         { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Time left and Focus on your home screen'), href: '/settings/widgets' },

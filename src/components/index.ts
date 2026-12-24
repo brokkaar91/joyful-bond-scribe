@@ -16,6 +16,8 @@ export { PrimaryButton, GlassButton, HoldButton, TextButton, VioletButton } from
 export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primitives';
 export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './AccessibilityDisclosure';
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
+export { default as BottomSheet } from './BottomSheet';
+export { default as NotificationsSheet, NotificationsQuestion } from './NotificationsSheet';
 export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
 export { default as TodayDashboard } from './TodayDashboard';

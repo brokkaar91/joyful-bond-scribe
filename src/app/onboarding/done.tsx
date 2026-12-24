@@ -9,7 +9,7 @@ import { listDeepPauseSchedules } from '@/db/repositories';
 import { accountsAvailable } from '@/config/accounts';
 import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
-import { registerNudgeActions, scheduleWeeklyReport } from '@/services/notifications';
+import { scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { firstWithPicture, useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -49,8 +49,7 @@ export default function Done() {
   async function finish() {
     await settings.setFirmness('scroll', firmness);
     await settings.completeOnboarding();
-    // Without notifications these can fail; setup still finishes.
-    await registerNudgeActions().catch(() => undefined);
+    // Notifications are asked later, on Today (NotificationsSheet); until then this may fail.
     await scheduleWeeklyReport().catch(() => undefined);
     await syncNativeWatchLists().catch(() => undefined);
     // Before the paywall: an optional account (Google or an e-mail code), when

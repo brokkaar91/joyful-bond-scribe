@@ -420,12 +420,12 @@ export function ShieldHold({ seconds = 3, size = 150, onSigned }: { seconds?: nu
   );
 }
 
-// ------------------------------------------------------------------ NO12 · the shield fills a third per permission
+// ------------------------------------------------------------------ NO12 · the shield fills up, an equal part per switch
 
 export function ShieldSegments({ done, size = 120 }: { done: boolean[]; size?: number }) {
   const all = done.every(Boolean);
   const h = (size * 366) / 312;
-  const third = OUTLINE / done.length;
+  const part = OUTLINE / done.length;
   return (
     <View style={{ width: size, height: h, alignSelf: 'center' }} accessible accessibilityLabel={tr('{n} of {total} switched on', { n: done.filter(Boolean).length, total: done.length })}>
       <Svg width={size} height={h} viewBox="-20 -20 312 366">
@@ -437,7 +437,7 @@ export function ShieldSegments({ done, size = 120 }: { done: boolean[]; size?: n
         </Defs>
         <Path d={SHIELD} fill="#1A1440" stroke="rgba(255,255,255,0.10)" strokeWidth={30} strokeLinejoin="round" />
         {done.map((on, i) => (
-          <Segment key={i} on={on} from={i * third} length={third} />
+          <Segment key={i} on={on} from={i * part} length={part} />
         ))}
       </Svg>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.holdInside]}>
@@ -454,7 +454,8 @@ function Segment({ on, from, length }: { on: boolean; from: number; length: numb
     p.value = motion ? withTiming(on ? 1 : 0, { duration: 600, easing: Easing.out(Easing.cubic) }) : on ? 1 : 0;
     if (on && motion) thud(false);
   }, [on, motion, p]);
-  const props = useAnimatedProps(() => ({ strokeDasharray: `${length * p.value} ${OUTLINE}` }));
+  // Off is really nothing: a round end on a line without length still draws a dot.
+  const props = useAnimatedProps(() => ({ strokeDasharray: `${length * p.value} ${OUTLINE}`, strokeOpacity: p.value > 0.01 ? 1 : 0 }));
   return (
     <AnimatedPath
       d={SHIELD}

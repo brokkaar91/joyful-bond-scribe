@@ -17,7 +17,7 @@ import { openDb } from '@/db';
 import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
 import { trackInvite } from '@/services/invites';
-import { dropChallenge, openNotificationTargets, registerNudgeActions, syncTrialReminder } from '@/services/notifications';
+import { dropChallenge, openNotificationTargets, prepareNotifications, syncTrialReminder } from '@/services/notifications';
 import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
@@ -108,7 +108,7 @@ export default function RootLayout() {
     const stopNotifications = openNotificationTargets((url) => router.push(url as never));
     // "5 more min" on a nudge; the buttons are set again so an update reaches them.
     const stopNudgeActions = listenForNudgeActions();
-    void registerNudgeActions().catch(() => undefined);
+    void prepareNotifications().catch(() => undefined);
 
     // When Premium starts or ends, what is paused changes with it: refresh the
     // screens that read modules, and tell the native side.

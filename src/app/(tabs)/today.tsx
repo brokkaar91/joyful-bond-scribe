@@ -20,6 +20,7 @@ import {
   InviteTodayCard,
   Logo,
   LogoLockup,
+  NotificationsSheet,
   PrimaryButton,
   ProgressRing,
   ScreenBackground,
@@ -699,6 +700,7 @@ export default function Today() {
           </View>
         </View>
       </ScrollView>
+      <NotificationsSheet />
     </ScreenBackground>
   );
 }

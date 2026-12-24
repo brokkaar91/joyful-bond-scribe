@@ -136,6 +136,12 @@ export async function openCountToday(packageName: string, now = new Date()): Pro
 
 export type PauseStats = { total: number; letGo: number; alternatives: number };
 
+/** Whether a pause has ever come up and been answered, before any app. */
+export async function pausedBefore(): Promise<boolean> {
+  const row = await getDb().getFirstAsync<{ n: number }>('SELECT EXISTS (SELECT 1 FROM pauses WHERE outcome IS NOT NULL) AS n');
+  return (row?.n ?? 0) > 0;
+}
+
 export async function pauseStatsForDay(now = new Date()): Promise<PauseStats> {
   const r = await getDb().getFirstAsync<{ total: number; letGo: number; alt: number }>(
     `SELECT COUNT(*) AS total,

@@ -42,7 +42,12 @@ async function ensureChannels(): Promise<void> {
   }
 }
 
-export async function setupNotifications(): Promise<boolean> {
+/**
+ * At every start: how our notifications look and sound. It asks for nothing.
+ * Without its channel Android would not show a notification as we mean it,
+ * also on phones where they are allowed from the start (before Android 13).
+ */
+export async function prepareNotifications(): Promise<void> {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
@@ -51,13 +56,24 @@ export async function setupNotifications(): Promise<boolean> {
       shouldSetBadge: false,
     }),
   });
-
   await ensureChannels();
+  await registerNudgeActions();
+}
 
-  const current = await Notifications.getPermissionsAsync();
-  if (current.granted) return true;
-  const asked = await Notifications.requestPermissionsAsync();
-  return asked.granted;
+/**
+ * "Allow notifications": Android's own small question. A no there is a no; its
+ * settings page opens only when Android no longer asks. True when they are on.
+ */
+export async function allowNotifications(): Promise<boolean> {
+  await prepareNotifications().catch(() => undefined);
+  const now = await Notifications.getPermissionsAsync();
+  let on = now.granted;
+  if (!on && now.canAskAgain) on = (await Notifications.requestPermissionsAsync()).granted;
+  else if (!on) await PauseLoopNative.openNotificationSettings();
+  // Planned in the setup, but Android drops what it may not show.
+  if (on) await scheduleWeeklyReport().catch(() => undefined);
+  await usePermissions.getState().refresh();
+  return on;
 }
 
 /**
@@ -187,10 +203,9 @@ export async function notificationsAllowed(): Promise<boolean> {
   }
 }
 
-/** Android's own question, or its settings page when it no longer asks; then the reminder is set. */
+/** Notifications on, and then the reminder before the first payment is set. */
 export async function allowTrialReminder(e: Entitlement): Promise<void> {
-  if (!(await setupNotifications())) await PauseLoopNative.openNotificationSettings();
-  await usePermissions.getState().refresh();
+  await allowNotifications();
   await syncTrialReminder(e);
 }
 
