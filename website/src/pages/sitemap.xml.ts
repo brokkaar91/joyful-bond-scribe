@@ -10,7 +10,6 @@ const PAGES = [
   '/science',
   '/help',
   ...manual.chapters.map((c) => `/help/${c.id}`),
-  '/plan',
   '/blog',
   '/privacy',
   '/terms',

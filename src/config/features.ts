@@ -157,13 +157,6 @@ export const MODULE_ORDER: ModuleKey[] = [
 ];
 
 /**
- * The optional "tips by email" card under the weekly report
- * (docs/DECISIONS.md, 2026-09-25). False removes it and with it
- * the app's only request to our own website.
- */
-export const NEWSLETTER_ENABLED = true;
-
-/**
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).
  * Free; the user's own switches decide, this only lets a build ship without it.
  */

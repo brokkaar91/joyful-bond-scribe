@@ -496,8 +496,9 @@
         "en": "7 day screen time challenge",
         "nl": "schermtijd challenge 7 dagen"
       },
-      "angle": "A day-by-day plan, linking to the free 7-day plan",
-      "status": "todo"
+      "angle": "A day-by-day plan",
+      "status": "skipped",
+      "reason": "Geoff, 2026-12-24: no 7-day plan or challenge anymore, in the app or on the site"
     },
     {
       "slug": "phone-in-another-room",

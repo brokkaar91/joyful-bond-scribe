@@ -8,8 +8,8 @@ import { isCode, playLink } from '../server/invites.js';
  * The Cloudflare Worker for getscreenlimit.com (the "joyful-bond-scribe"
  * Worker, built from main by Workers Builds). The site itself is static and
  * served from dist/ by the assets binding; only the /api endpoints run code
- * here, plus /i/<code>, the app's invite links, and the Dutch pages (for their
- * own "not found" page). They share their handlers
+ * here, plus /i/<code>, the app's invite links, the old /plan addresses, and
+ * the Dutch pages (for their own "not found" page). They share their handlers
  * with functions/api/*, so the behaviour and the tests are the same wherever
  * the site is hosted.
  */
@@ -20,6 +20,18 @@ const ROUTES = {
   '/api/student': handleStudent,
   '/api/invite/status': handleInviteStatus,
   '/api/invite/join': handleInviteJoin,
+};
+
+/**
+ * Pages that are gone, and where their visitors are helped now. The free 7-day
+ * plan by email left the site on 2026-12-24 (docs/DECISIONS.md); links in old
+ * mails and posts open the guide about the same thing.
+ */
+const MOVED = {
+  '/plan': '/blog/how-to-stop-doomscrolling/',
+  '/plan/start': '/blog/how-to-stop-doomscrolling/',
+  '/nl/plan': '/nl/blog/how-to-stop-doomscrolling/',
+  '/nl/plan/start': '/nl/blog/how-to-stop-doomscrolling/',
 };
 
 /** Our own addresses; a form on any other site may not post here. */
@@ -64,6 +76,9 @@ export async function route(request, env) {
     if (!isCode(invite[1])) return env.ASSETS.fetch(new Request(new URL('/', url), request));
     return new Response(null, { status: 302, headers: { location: playLink(invite[1]), 'cache-control': 'no-store' } });
   }
+  const moved = MOVED[url.pathname.replace(/\/+$/, '')];
+  if (moved) return Response.redirect(new URL(moved + url.search, url).href, 301);
+
   const handler = ROUTES[url.pathname];
   if (!handler) return page(request, url, env);
   if (request.method !== 'POST') return plain(405, 'Method Not Allowed', { allow: 'POST' });

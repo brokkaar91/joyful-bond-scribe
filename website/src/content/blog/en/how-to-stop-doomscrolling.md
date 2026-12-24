@@ -107,7 +107,7 @@ How to do it: read the news at two fixed moments a day, from a source that ends 
 
 ## 7. Fill the gap with something small
 
-When you take away a habit, a gap remains, and an empty gap fills itself with the old habit. Prepare [two-minute alternatives](/blog/things-to-do-instead-of-scrolling) for your main cues: a book on the nightstand, a podcast for the commute, a glass of water and a stretch when a task gets hard. The free [7-day reset plan](/plan) walks you through this one day at a time.
+When you take away a habit, a gap remains, and an empty gap fills itself with the old habit. Prepare [two-minute alternatives](/blog/things-to-do-instead-of-scrolling) for your main cues: a book on the nightstand, a podcast for the commute, a glass of water and a stretch when a task gets hard.
 
 ## What tends not to work
 

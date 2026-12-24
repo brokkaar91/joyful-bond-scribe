@@ -17,7 +17,7 @@ faq:
   - q: "Wat is goedkoper, one sec of ScreenLimit?"
     a: "Voor een jaarabonnement one sec: de eigen FAQ noemt € 14,99 per jaar, tegenover € 39,99 voor ScreenLimit Premium. Bij ScreenLimit is de eerste maand gratis in plaats van één week, kun je op Android ook per maand betalen (€ 6,99), en kost lifetime € 59,99 als introductieaanbod, tegenover € 99,99 bij one sec."
   - q: "Wanneer kan ik ScreenLimit gebruiken?"
-    a: "ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is. Tot die tijd kun je beginnen met het gratis 7-dagenplan, zonder app."
+    a: "ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is."
 related:
   - /features/pause-before-apps
   - /features/doomscroll-limit
@@ -100,4 +100,4 @@ Eerlijk is eerlijk: one sec doet een paar dingen die ScreenLimit niet doet. Je k
 
 **Kies one sec als** je dezelfde pauze ook op een iPhone, een Mac of in de browser op je computer wilt, of als je alleen een pauze voor één app zoekt en de laagste jaarprijs wilt.
 
-ScreenLimit komt in januari 2027 naar Android. Bekijk alles wat hij doet op de pagina [app blocker voor Android](/nl/app-blocker-android) en zet je op de wachtlijst, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
+ScreenLimit komt in januari 2027 naar Android. Bekijk alles wat hij doet op de pagina [app blocker voor Android](/nl/app-blocker-android) en zet je op de wachtlijst.

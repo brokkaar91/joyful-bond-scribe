@@ -111,7 +111,7 @@ Zo doe je het: lees het nieuws op twee vaste momenten per dag, via een bron die 
 
 ## 7. Vul het gat met iets kleins
 
-Haal je een gewoonte weg, dan blijft er een gat over, en een leeg gat vult zich met de oude gewoonte. Bedenk [alternatieven van twee minuten](/nl/blog/things-to-do-instead-of-scrolling) voor je belangrijkste aanleidingen: een boek op je nachtkastje, een podcast voor onderweg, een glas water en even rekken als een taak lastig wordt. Het gratis [7-dagenplan](/nl/plan) helpt je daar dag voor dag mee.
+Haal je een gewoonte weg, dan blijft er een gat over, en een leeg gat vult zich met de oude gewoonte. Bedenk [alternatieven van twee minuten](/nl/blog/things-to-do-instead-of-scrolling) voor je belangrijkste aanleidingen: een boek op je nachtkastje, een podcast voor onderweg, een glas water en even rekken als een taak lastig wordt.
 
 ## Wat meestal niet werkt
 

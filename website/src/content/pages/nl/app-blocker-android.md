@@ -54,4 +54,4 @@ Geen verplicht account, geen advertenties, geen trackers en geen analytics. Welk
 
 ## Prijs
 
-De gratis versie is op zichzelf al bruikbaar, zo lang als je wilt. Premium kost € 6,99 per maand of € 39,99 per jaar, met de eerste maand gratis bij het jaarabonnement; studenten betalen € 19,99 per jaar. ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
+De gratis versie is op zichzelf al bruikbaar, zo lang als je wilt. Premium kost € 6,99 per maand of € 39,99 per jaar, met de eerste maand gratis bij het jaarabonnement; studenten betalen € 19,99 per jaar. ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is.

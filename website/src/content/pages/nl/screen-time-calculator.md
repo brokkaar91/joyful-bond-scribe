@@ -18,7 +18,6 @@ related:
   - /blog/how-many-years-on-your-phone
   - /blog/how-to-stop-doomscrolling
   - /app-blocker-android
-  - /plan
   - /blog/check-screen-time-android
   - /blog/phone-addiction-signs
 ---

@@ -107,8 +107,7 @@ have any health features" of het dichtst daarbij.)
 
 ### Data safety
 Al het gebruik blijft op de telefoon. Alleen de betaaldienst (RevenueCat, via Google Play)
-ziet iets, plus het e-mailadres als iemand dat zelf intypt op de kaart "Eén korte tip per
-week". Vul in:
+ziet iets, plus het mailadres van een school, als iemand om de studentenprijs vraagt. Vul in:
 
 | Vraag | Antwoord |
 |---|---|
@@ -122,11 +121,16 @@ Gegevenstypen die je aanvinkt:
 |---|---|---|---|---|
 | Financial info → **Purchase history** | Yes | No | App functionality | Required (alleen bij kopen) |
 | Device or other IDs (anoniem RevenueCat-id; ook gebruikt om uitnodigingen te tellen) | Yes | No | App functionality | Required |
-| Personal info → **Email address** | Yes | No | Developer communications, Marketing | **Optional** |
+| Personal info → **Email address** (alleen het schooladres van de studentencheck) | Yes | No | App functionality, Fraud prevention, security and compliance | **Optional** |
 
-Het e-mailadres gaat naar Brevo (onze mailingdienst). Brevo verwerkt het in opdracht van jou
-(verwerker), dus dat telt bij Google níet als "shared". Zet je `NEWSLETTER_ENABLED` in
-`src/config/features.ts` op `false`, dan vervalt deze regel.
+Het schooladres gaat naar Brevo (onze mailingdienst), die er de code naartoe stuurt. Brevo doet
+dat in opdracht van jou (verwerker), dus dat telt bij Google níet als "shared". Wij bewaren alleen
+een onherkenbare vingerafdruk, zodat één adres de studentenprijs maar één keer opent.
+
+**Aangepast op 24 december 2026:** tot versie 15 vroeg de app ook een e-mailadres voor tips. Dat
+is weg. Zet in Play Console bij E-mailadres de doelen **Berichten van de ontwikkelaar** en
+**Advertenties of marketing** uit, en **App-functionaliteit** en **Fraudepreventie, beveiliging en
+naleving** aan.
 
 Alles anders (locatie, contacten, berichten, app-activiteit, webgeschiedenis…): **niet
 aanvinken** — het blijft op de telefoon en telt daarom niet als "verzameld".
@@ -144,7 +148,8 @@ of apps. Werk dan het formulier bij:
 | Personal info → **Email address** | Yes | No | **Account management**, Developer communications, Marketing | **Optional** |
 | Personal info → **User IDs** (het account-id) | Yes | No | Account management | **Optional** |
 
-- De regel "Email address" bestond al (de tipkaart): vink daar nu ook **Account management** aan.
+- De regel "Email address" bestond al (de studentencheck): vink daar nu ook **Account management**,
+  **Developer communications** en **Marketing** aan.
 - Bij Google-inloggen geeft Google ook naam en profielfoto mee. De app gebruikt die niet, maar
   Supabase zet ze wel in de accountgegevens. Vink daarom ook **Personal info → Name** aan
   (Collected, Optional, Account management).
@@ -218,7 +223,7 @@ aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
 ### Release-opmerkingen (plakken bij "Nieuwe release maken")
 
-Versiecode 15 (2026-12-23); 7 tot en met 14 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
+Versiecode 16 (2026-12-24); 7 tot en met 15 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
 proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" meteen.
 
 ```

@@ -13,6 +13,7 @@ import ShareButtons from './ShareButtons.astro';
 import { SITE_URL, localPath, type FullLang } from '../../i18n/site';
 import { findPage, pagePath, type SeoPage } from '../../lib/pages';
 import { getPosts, postPath } from '../../lib/blog';
+import { appSchema } from '../../lib/schema';
 
 interface Props {
   lang: FullLang;
@@ -32,7 +33,7 @@ const copy = {
     home: 'ScreenLimit',
     section: { landing: 'ScreenLimit', feature: 'Features', compare: 'Compare', tool: 'Tools' },
     join: 'Join the waitlist',
-    plan: 'Or start the free 7-day reset plan',
+    see: 'See how it works',
     soon: 'Android, launching January 2027. No account needed, no ads, no trackers.',
     faq: 'Questions',
     more: 'Read more',
@@ -41,13 +42,13 @@ const copy = {
     updated: (d: string) => `Updated ${d}`,
     ctaTitle: 'A calm pause before the apps that pull you in',
     ctaBody: 'Be the first to try ScreenLimit on Android.',
-    staticTitles: { '/plan': 'The free 7-day reset plan', '/science': 'The science behind ScreenLimit', '/help': 'The ScreenLimit manual', '/blog': 'The ScreenLimit blog', '/compare': 'Compare ScreenLimit' } as Record<string, string>,
+    staticTitles: { '/science': 'The science behind ScreenLimit', '/help': 'The ScreenLimit manual', '/blog': 'The ScreenLimit blog', '/compare': 'Compare ScreenLimit' } as Record<string, string>,
   },
   nl: {
     home: 'ScreenLimit',
     section: { landing: 'ScreenLimit', feature: 'Functies', compare: 'Vergelijken', tool: 'Tools' },
     join: 'Zet me op de wachtlijst',
-    plan: 'Of begin met het gratis 7-dagenplan',
+    see: 'Zo werkt het',
     soon: 'Android, vanaf januari 2027. Geen account nodig, geen advertenties, geen trackers.',
     faq: 'Vragen',
     more: 'Lees verder',
@@ -56,7 +57,7 @@ const copy = {
     updated: (d: string) => `Bijgewerkt ${d}`,
     ctaTitle: 'Een rustige pauze vóór de apps die je meetrekken',
     ctaBody: 'Probeer ScreenLimit als een van de eersten op Android.',
-    staticTitles: { '/plan': 'Het gratis 7-dagenplan', '/science': 'De wetenschap achter ScreenLimit', '/help': 'De handleiding van ScreenLimit', '/blog': 'De ScreenLimit-blog', '/compare': 'ScreenLimit vergelijken' } as Record<string, string>,
+    staticTitles: { '/science': 'De wetenschap achter ScreenLimit', '/help': 'De handleiding van ScreenLimit', '/blog': 'De ScreenLimit-blog', '/compare': 'ScreenLimit vergelijken' } as Record<string, string>,
   },
 }[lang];
 
@@ -85,17 +86,7 @@ const jsonLd: object[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) },
 ];
 if (d.kind !== 'compare') {
-  jsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'ScreenLimit',
-    operatingSystem: 'Android',
-    applicationCategory: 'LifestyleApplication',
-    url: SITE_URL,
-    description: d.description,
-    inLanguage: lang,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  });
+  jsonLd.push(appSchema(lang, { url: SITE_URL, description: d.description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }));
 }
 if (d.faq?.length) {
   jsonLd.push({
@@ -117,7 +108,7 @@ if (d.faq?.length) {
       <p class="lead">{d.lead}</p>
       <div class="actions">
         <a class="btn" href="#join">{copy.join}</a>
-        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+        <a class="link-arrow" href={`${localPath(lang, '/')}#how`}>{copy.see} →</a>
       </div>
       <p class="muted soon">{copy.soon}</p>
 
@@ -164,7 +155,7 @@ if (d.faq?.length) {
         <h2 id="cta-title">{copy.ctaTitle}</h2>
         <p>{copy.ctaBody}</p>
         <WaitlistForm lang={lang} id="seo" source={`seo-${page.slug.replace(/\//g, '-')}`} />
-        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+        <a class="link-arrow" href={`${localPath(lang, '/')}#how`}>{copy.see} →</a>
       </section>
 
       {

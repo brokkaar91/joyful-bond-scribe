@@ -1,7 +1,7 @@
 # Takenlijst ScreenLimit
 
 Wat er nog moet gebeuren tot de lancering, in een logische volgorde. Vink af met `[x]`.
-Laatst bijgewerkt: 13 december 2026.
+Laatst bijgewerkt: 24 december 2026.
 
 ## 1. Mail en website
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
@@ -90,6 +90,8 @@ Laatst bijgewerkt: 13 december 2026.
 - [x] Studentencheck: D1-database `screenlimit-students` (EU) gekoppeld
 - [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
+- [ ] De naam: er bestaan al een kinder-app “ScreenLimit: Kids Mode & Timer” in Google Play en een gestopt programma met een Wikipedia-pagina (24 december 2026). Advies: de naam houden en altijd voluit schrijven. Wil je toch een andere, beslis dat vóór de lancering. Uitleg in `docs/seo/AI-VERMELDINGEN.md`.
+- [ ] YouTube: een kanaal voor ScreenLimit koppelen in Buffer (gratis tot 3 kanalen, je gebruikt er 2). AI's lezen YouTube veel vaker dan Instagram en TikTok. Daarna zet Claude de video's er vanzelf op.
 
 ## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")
 - [ ] iPhone-versie: eigen gesprek https://claude.ai/code/session_01PsatrXRLyJ5Ucvv2QdcYm3, branch `iphone`, bouwopdracht `docs/IPHONE.md` op die branch (2026-12-22). Eerst alleen het uitzoekwerk en de tekeningen. Geoff regelt: Apple Developer-account (€ 99 per jaar), Apple's toestemming voor Family Controls (voor de app en voor elk los onderdeel), en een iPhone om op te testen.

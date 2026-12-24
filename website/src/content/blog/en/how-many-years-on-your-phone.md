@@ -146,6 +146,6 @@ An hour a day is also not a heroic target, especially once you know [what to do 
 3. **Give the phone a place to sleep that is not your bed.** Evenings in bed are where many of the autopilot hours hide.
 4. **Measure again after a week.** Check your unlocks as well as your total time: fewer pickups is often the first sign it is working.
 
-ScreenLimit, the Android app we are building, does the first and last of these: a calm pause before the apps you choose, App limits, and a weekly overview that shows your real numbers. It keeps your usage on your phone, with no account. If you would rather start without any app, the free [7-day reset plan](/plan) walks you through one small change a day.
+ScreenLimit, the Android app we are building, does the first and last of these: a calm pause before the apps you choose, App limits, and a weekly overview that shows your real numbers. It keeps your usage on your phone, with no account. If you would rather start without any app, our guide on [how to stop doomscrolling](/blog/how-to-stop-doomscrolling) takes you through it step by step.
 
 Whatever you use, do the calculation twice: once now with your real number, and once in a month. The second number is the one you will want to share. And if you want to know where the figures in ScreenLimit come from, our [science page](/science) lists every source.

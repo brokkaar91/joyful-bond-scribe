@@ -88,22 +88,6 @@ test('inviting yourself, a broken link or no secret adds no invite fields', asyn
   }
 });
 
-test('the plan form gets its own confirmation page and template', async () => {
-  const brevo = fakeBrevo({});
-  const fd = new FormData();
-  fd.append('email', 'cat@example.com');
-  fd.append('source', 'plan');
-  await handleWaitlist(
-    new Request('https://getscreenlimit.com/api/waitlist', { method: 'POST', body: fd, headers: { accept: 'application/json' } }),
-    { ...env, BREVO_TEMPLATE_PLAN_EN: '9' },
-    brevo.send,
-  );
-  const sent = JSON.parse(brevo.calls[0].init.body);
-  assert.equal(sent.templateId, 9);
-  assert.equal(sent.redirectionUrl, 'https://getscreenlimit.com/plan/start/');
-  assert.equal(sent.attributes.SOURCE, 'plan');
-});
-
 test('a confirmed friend counts once for the inviter', async () => {
   const contacts = {
     'amy@example.nl': { listIds: [7], attributes: { REFERRALS: 1 } },
