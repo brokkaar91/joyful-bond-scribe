@@ -36,9 +36,10 @@ bedrag kwijt aan een test. Dan één campagne, een vast maximum, en daarna stopp
 ## 2. Gewoon genoemd worden
 
 Wat we weten:
-- **Lijstjes tellen het zwaarst.** 43,8% van de pagina's waar ChatGPT naar verwijst, is een "beste X"-lijst. Hoger op de
-  lijst is vaker genoemd ([Ahrefs](https://ahrefs.com/blog/best-lists-research/)).
+- **Lijstjes tellen het zwaarst.** 43,8% van de pagina's waar ChatGPT naar verwijst, is een "beste X"-lijst. Wie hoger
+  staat, wordt vaker genoemd ([Ahrefs](https://ahrefs.com/blog/best-lists-research/)).
 - **YouTube en Reddit.** Bij vragen aan Gemini over apps kwam YouTube in 74% van de categorieën terug, Reddit in 59%.
+  Instagram en TikTok stonden niet tussen de bronnen.
   Genoemde apps hebben veel minder reviews dan de grootste apps, dus klein zijn is geen probleem
   ([Metarun](https://metarun.dev/research/ai-app-discovery); Amerikaanse App Store, van een verkoper van AI-metingen).
 - **Gemini leest Google Play.** Het raadt apps aan op basis van winkeltekst en reviews
