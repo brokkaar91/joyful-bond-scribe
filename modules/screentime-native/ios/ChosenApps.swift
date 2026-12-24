@@ -14,8 +14,9 @@ extension ScreenTime {
         guard let token = app.token else { continue }
         let index = known.firstIndex { $0.token == token || ($0.bundleId != nil && $0.bundleId == app.bundleIdentifier) }
         var entry = index.map { known[$0] } ?? ChosenApp(id: app.bundleIdentifier ?? id(for: token), token: token)
-        changed = changed || entry.token != token
+        changed = changed || entry.token != token || entry.lost != nil
         entry.token = token
+        entry.lost = nil
         entry.name = app.localizedDisplayName ?? entry.name
         entry.bundleId = app.bundleIdentifier ?? entry.bundleId
         if let index { known[index] = entry } else { known.append(entry) }

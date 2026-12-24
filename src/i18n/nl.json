@@ -1490,5 +1490,8 @@
  "Allow them, and we remind you two days before the first payment.": "Zet ze aan, dan krijg je twee dagen vóór de eerste betaling een seintje.",
  "Your nudges and your weekly report.": "Je seintjes en je weekrapport.",
  "Notifications: when a limit is almost up, and when your week is ready.": "Meldingen: als een limiet bijna op is, en als je week klaarstaat.",
- "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "In de vraag van Apple staan ook websites. ScreenLimit kijkt nooit welke jij bezoekt."
+ "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "In de vraag van Apple staan ook websites. ScreenLimit kijkt nooit welke jij bezoekt.",
+ "Choose your apps again": "Kies je apps opnieuw",
+ "Your iPhone no longer recognizes one of your apps, so it opens without a pause.": "Je iPhone herkent een van je apps niet meer. Die gaat nu open zonder pauze.",
+ "Your iPhone no longer recognizes {n} of your apps, so they open without a pause.": "Je iPhone herkent {n} van je apps niet meer. Die gaan nu open zonder pauze."
 }

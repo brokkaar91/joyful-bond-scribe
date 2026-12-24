@@ -160,5 +160,6 @@ private func appLine(_ app: ChosenApp) -> [String: String] {
   var line = ["id": app.id]
   line["name"] = app.name
   line["bundleId"] = app.bundleId
+  if app.lost == true { line["lost"] = "yes" }
   return line
 }

@@ -18,6 +18,7 @@ import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
 import { useAppIcons } from '@/store/icons';
+import { useLostApps } from '@/store/lostApps';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -29,6 +30,7 @@ const SELF = 'com.getscreenlimit.app';
 export default function AppsSettings() {
   const needsUsage = useNeedsUsageAccess();
   const inAppleList = usePicksInAppleList();
+  const lost = useLostApps((s) => s.ids);
   const { c, t } = useTheme();
   const usage = useUsage();
   const entitled = usePremium((s) => s.entitled);
@@ -61,13 +63,15 @@ export default function AppsSettings() {
     // A name iOS draws needs an app that is still on this iPhone.
     const there = new Set(installed.map((a) => a.packageName));
     return [
-      ...usage.apps.filter((a) => !inAppleList || a.selected || there.has(a.package)).map((a) => ({ packageName: a.package, label: a.label })),
+      ...usage.apps
+        .filter((a) => !inAppleList || ((a.selected || there.has(a.package)) && !lost.includes(a.package)))
+        .map((a) => ({ packageName: a.package, label: a.label })),
       ...installed
         .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
         .map((a) => ({ packageName: a.packageName, label: a.label })),
     ];
-  }, [usage.apps, installed, inAppleList]);
-  const selected = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
+  }, [usage.apps, installed, inAppleList, lost]);
+  const selected = new Set(usage.apps.filter((a) => a.selected && !lost.includes(a.package)).map((a) => a.package));
   const categories = useAppIcons((s) => s.categories);
   const ranked = useMemo(() => toRanked(all, needsUsage ? {} : average, categories), [all, needsUsage, average, categories]);
 

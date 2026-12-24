@@ -30,7 +30,7 @@ final class AppLabelView: ExpoView {
     let file = SharedStore.shared.folder.appendingPathComponent("apps.json").path
     let at = (try? FileManager.default.attributesOfItem(atPath: file))?[.modificationDate] as? Date
     if at == nil || at != read.at {
-      read = (at, Dictionary(ScreenTime.apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a }))
+      read = (at, ScreenTime.tokens)
     }
     return read.tokens[id]
   }

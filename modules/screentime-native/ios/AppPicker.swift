@@ -16,7 +16,7 @@ enum AppPicker {
   static func choose(_ chosen: [String], _ words: PickerWords, over context: AppContext?) async -> [String]? {
     guard let screen = context?.utilities?.currentViewController() else { return nil }
     var selection = FamilyActivitySelection(includeEntireCategory: true)
-    selection.applicationTokens = Set(ScreenTime.apps.filter { chosen.contains($0.id) }.map(\.token))
+    selection.applicationTokens = Set(ScreenTime.tokens.filter { chosen.contains($0.key) }.values)
 
     let picked: FamilyActivitySelection? = await withCheckedContinuation { answer in
       let sheet = UIHostingController(rootView: PickerSheet(words: words, selection: selection) { picked in

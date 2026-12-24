@@ -53,7 +53,7 @@ export const PauseLoopNative = {
   async getInstalledApps(): Promise<InstalledApp[]> {
     const all = ScreenTime.permission() === 'data' ? await inTime(ScreenTime.installedApps(), LIST_MS, null).catch(() => null) : null;
     return (all ?? (await ScreenTime.apps()))
-      .filter((a) => canBeOpened(a.id))
+      .filter((a) => !a.lost && canBeOpened(a.id))
       .map((a) => ({ packageName: a.id, label: a.name ?? '', iconBase64: null, ...(mayPull(a.id) ? { category: PULLS } : {}) }));
   },
 

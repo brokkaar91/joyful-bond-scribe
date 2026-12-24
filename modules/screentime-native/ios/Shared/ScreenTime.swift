@@ -5,9 +5,12 @@ import ManagedSettings
 
 /// An app the user chose. iOS gives a token, not a name; the id is ours and stays
 /// the same when iOS replaces the token.
-struct ChosenApp: Codable {
+struct ChosenApp: Codable, Equatable {
   var id: String
   var token: ApplicationToken
+  /// iOS can no longer read the token: the permission was taken away and given back,
+  /// for example. The app opens without a pause until iOS gives us a new one.
+  var lost: Bool?
   /// Only known in the EU, with the user's permission.
   var name: String?
   var bundleId: String?
@@ -34,7 +37,7 @@ enum ScreenTime {
       let result = work(&engine, now)
       engine.keepWatch(at: now)
       engine.state.alarmAt = engine.nextChange(after: now)
-      shield(engine, now)
+      shield(&engine, now)
       if engine.state != before { files.write(engine.state, to: "state.json") }
       files.add(engine.log)
       return result
@@ -90,6 +93,11 @@ enum ScreenTime {
     set { SharedStore.shared.write(newValue, to: "apps.json") }
   }
 
+  /// What iOS can cover, by our id.
+  static var tokens: [String: ApplicationToken] {
+    Dictionary(apps.filter { $0.lost != true }.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
+  }
+
   /// Our id for the app iOS asks about; "?" for one we do not know.
   static func id(of token: ApplicationToken?) -> String {
     apps.first { $0.token == token }?.id ?? "?"
@@ -98,16 +106,34 @@ enum ScreenTime {
   /// iOS lets its tokens expire now and then, and then a shield stops working.
   /// This gets new ones; our ids stay the same.
   static func refreshApps() {
-    let changed = SharedStore.shared.locked { () -> Bool in
-      var known = apps
-      var tokens = known.map(\.token)
-      guard !tokens.isEmpty, (try? ManagedSettingsStore.refresh(&tokens)) != nil, tokens.count == known.count else { return false }
-      guard tokens != known.map(\.token) else { return false }
-      for index in known.indices { known[index].token = tokens[index] }
-      apps = known
-      return true
+    if SharedStore.shared.locked(renewTokens) { renewed() }
+  }
+
+  /// With the files held. True when a token is new, lost, or found again.
+  private static func renewTokens() -> Bool {
+    let before = apps
+    var after = before
+    for (index, token) in renew(before.map(\.token)[...]).enumerated() {
+      after[index].token = token ?? before[index].token
+      after[index].lost = token == nil ? true : nil
     }
-    if changed { renewed() }
+    guard after != before else { return false }
+    apps = after
+    SharedStore.shared.add(zip(before, after).filter { $0.lost != $1.lost }.map {
+      Happened(at: clock, id: $1.id, what: $1.lost == true ? "lost" : "found")
+    })
+    return true
+  }
+
+  /// In the same order, and nil for what iOS cannot read. One of those makes it refuse
+  /// the whole list, so then the halves are asked.
+  private static func renew(_ tokens: ArraySlice<ApplicationToken>) -> [ApplicationToken?] {
+    guard !tokens.isEmpty else { return [] }
+    var all = Array(tokens)
+    if (try? ManagedSettingsStore.refresh(&all)) != nil, all.count == tokens.count { return all }
+    guard tokens.count > 1 else { return [nil] }
+    let half = tokens.startIndex + tokens.count / 2
+    return renew(tokens[..<half]) + renew(tokens[half...])
   }
 
   /// Apps got new tokens. The alarms still hold the old ones: forget their stamps, so
@@ -118,10 +144,17 @@ enum ScreenTime {
 
   // MARK: - Shields
 
-  private static func shield(_ engine: Engine, _ now: Double) {
-    let tokens = Dictionary(apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
-    let covered = Set(engine.covered(at: now).compactMap { tokens[$0] }.prefix(mostShields))
-    if store.shield.applications ?? [] != covered { store.shield.applications = covered.isEmpty ? nil : covered }
+  /// With one app among them that iOS cannot read, it covers none at all, and only says
+  /// so in its own log (simulator, 2026-12-24). Then find that one, and cover the others.
+  private static func shield(_ engine: inout Engine, _ now: Double) {
+    for first in [true, false] {
+      let tokens = tokens
+      let covered = Set(engine.covered(at: now).compactMap { tokens[$0] }.prefix(mostShields))
+      guard store.shield.applications ?? [] != covered else { break }
+      store.shield.applications = covered.isEmpty ? nil : covered
+      guard first, store.shield.applications ?? [] != covered, renewTokens() else { break }
+      engine.state.alarms = [:]
+    }
 
     let sites = Set(engine.plan.sites.prefix(mostSites).map { WebDomain(domain: $0) })
     let filter: WebContentSettings.FilterPolicy? =
@@ -155,7 +188,7 @@ enum ScreenTime {
       guard let work else { return }
       refused = []
       if !work.stop.isEmpty { center.stopMonitoring(work.stop.map { DeviceActivityName($0) }) }
-      let tokens = Dictionary(apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
+      let tokens = tokens
       for alarm in work.start {
         do {
           try center.startMonitoring(DeviceActivityName(alarm.name), during: schedule(alarm.when), events: events(alarm, tokens))

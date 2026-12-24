@@ -25,6 +25,10 @@ const mockPhone = {
   historyWorks: true,
   /** How often the names of the apps were read. */
   namesRead: 0,
+  allowed: 'approved',
+  /** The apps iOS has a key for, and the ones the user chose. */
+  apps: [] as { id: string; lost: boolean }[],
+  chosen: [] as string[],
 };
 
 jest.mock('react-native', () => ({
@@ -75,6 +79,8 @@ jest.mock('../../native/ScreenTimeNative', () => ({
       mockPhone.permission = listener;
       return { remove: () => undefined };
     },
+    permission: () => mockPhone.allowed,
+    apps: async () => mockPhone.apps,
     refreshApps: async () => undefined,
     setPlan: async () => undefined,
     takeLog: async () => {
@@ -93,7 +99,7 @@ jest.mock('../../native/ScreenTimeNative', () => ({
 }));
 
 jest.mock('../../db/repositories', () => ({
-  listApps: async () => [],
+  listApps: async () => mockPhone.chosen.map((id) => ({ package: id, label: '', category: 'scroll', selected: true })),
   getApp: async () => null,
   getBudget: async () => 0,
   getStrictBudget: async () => 0,
@@ -171,6 +177,7 @@ beforeEach(async () => {
   jest.resetModules();
   Object.assign(mockPhone, {
     asked: null, linksWork: true, setUp: true, screens: ['/(tabs)/today'], moves: [], shieldsOff: [], historyWorks: true, namesRead: 0,
+    allowed: 'approved', apps: [], chosen: [],
   });
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh watcher for every test
   watcher = require('../../services/foregroundWatcher.ios');
@@ -260,4 +267,27 @@ it('goes back to the step someone was at while still setting up', async () => {
   await tapsShield(IG);
   await watcher.leavePause('home');
   expect(mockPhone.screens).toEqual(['/onboarding/timers']);
+});
+
+describe('an app that iOS can no longer cover', () => {
+  const lost = () => require('../../store/lostApps').useLostApps.getState().ids; // eslint-disable-line @typescript-eslint/no-require-imports -- the one this watcher filled
+  const again = async () => {
+    mockPhone.permission?.();
+    await new Promise((done) => setTimeout(done, 20));
+  };
+
+  it('is mentioned on Today, and no longer once it was chosen again', async () => {
+    Object.assign(mockPhone, { chosen: [IG, BEREAL], apps: [{ id: IG, lost: true }, { id: BEREAL, lost: false }] });
+    await again();
+    expect(lost()).toEqual([IG]);
+    mockPhone.apps = [{ id: IG, lost: false }, { id: BEREAL, lost: false }];
+    await again();
+    expect(lost()).toEqual([]);
+  });
+
+  it('is not when it is simply gone from a phone that lists its apps', async () => {
+    Object.assign(mockPhone, { chosen: [IG], apps: [{ id: IG, lost: true }], allowed: 'data' });
+    await again();
+    expect(lost()).toEqual([]);
+  });
 });

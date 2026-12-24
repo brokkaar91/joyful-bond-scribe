@@ -18,6 +18,7 @@ import {
   Icon,
   FreeAppCard,
   InviteTodayCard,
+  LostAppsNotice,
   Logo,
   LogoLockup,
   PrimaryButton,
@@ -591,7 +592,9 @@ export default function Today() {
             </Text>
             <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/health')} />
           </GlassCard>
-        ) : null}
+        ) : (
+          <LostAppsNotice />
+        )}
 
         {!entitled && settings.freeApp === null && freeApp && resting.length > 0 ? <FreeAppCard active={freeApp} resting={resting} /> : null}
 

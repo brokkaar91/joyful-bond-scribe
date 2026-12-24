@@ -80,9 +80,45 @@ import ManagedSettings
     check(answer == .defer && covered.isEmpty, "no pause is a dead end")
     check(settled() && Phone.alarms["visit.0"] != nil, "and the pause comes back later")
 
+    lostApps()
     await minutes()
     print(failures == 0 ? "Phone: all \(checks) checks passed." : "\(failures) of \(checks) checks failed.")
     exit(failures == 0 ? 0 : 1)
+  }
+
+  /// iOS cannot read one of the apps any more: the others have to stay covered.
+  static func lostApps() {
+    let ids = ["a", "b", "c", "d", "e"]
+    let tokens = ids.map { ApplicationToken($0) }
+    ScreenTime.apps = zip(ids, tokens).map { ChosenApp(id: $0, token: $1) }
+    let plan = Plan(apps: ids.map { PlannedApp(id: $0, pause: .scroll, scroll: false) })
+    ScreenTime.change { e, _ in SharedStore.shared.write(plan, to: "plan.json"); e.plan = plan; e.state = EngineState() }
+    check(covered == Set(tokens), "five apps are covered")
+    _ = SharedStore.shared.takeLog()
+
+    ManagedSettingsStore.unreadable = [tokens[3]]
+    ScreenTime.change { $0.open("a", at: $1) }
+    check(covered == [tokens[1], tokens[2], tokens[4]], "one lost app does not take the others with it: \(covered.count) covered")
+    check(ScreenTime.apps.filter { $0.lost == true }.map(\.id) == ["d"], "and we know which one it is")
+    check(SharedStore.shared.takeLog().map { "\($0.id) \($0.what)" } == ["d lost"], "it is written down once")
+    ScreenTime.setAlarms()
+    let today = Phone.alarms["today"] ?? 0
+
+    ScreenTime.refreshApps()
+    check(ScreenTime.apps.filter { $0.lost == true }.map(\.id) == ["d"], "asked again, it still is")
+    ManagedSettingsStore.unreadable = []
+    ManagedSettingsStore.expired = [tokens[1]: ApplicationToken("b2")]
+    ScreenTime.refreshApps()
+    check(covered == [ApplicationToken("b2"), tokens[2], tokens[3], tokens[4]], "read again, covered again, and an expired one is replaced")
+    ScreenTime.setAlarms()
+    check(settled() && Phone.alarms["today"] ?? 0 > today, "the alarms hold the new ones")
+
+    // Everything lost: nothing to cover, and no error.
+    ManagedSettingsStore.unreadable = Set(ScreenTime.apps.map(\.token))
+    ScreenTime.refreshApps()
+    check(ScreenTime.apps.allSatisfy { $0.lost == true } && covered.isEmpty, "all of them lost")
+    ManagedSettingsStore.unreadable = []
+    ManagedSettingsStore.expired = [:]
   }
 
   /// Apple may answer, refuse, go on for ever, or say nothing at all.

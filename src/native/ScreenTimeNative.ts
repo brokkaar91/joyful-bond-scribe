@@ -18,8 +18,8 @@ import type { ShieldLine } from '@/lib/shieldLog';
  */
 export type ScreenTimePermission = 'data' | 'approved' | 'denied' | 'notDetermined';
 
-/** `name` is null while iOS does not tell it and we do not know it. */
-export type PhoneApp = { id: string; name: string | null };
+/** `name` is null while iOS does not tell it and we do not know it. A `lost` app iOS can no longer cover. */
+export type PhoneApp = { id: string; name: string | null; lost: boolean };
 
 /** The shield whose button opened ScreenLimit, and what it was about. */
 export type Asked = {
@@ -30,7 +30,7 @@ export type Asked = {
   minutes?: number;
 };
 
-type AppLine = { id: string; name?: string };
+type AppLine = { id: string; name?: string; lost?: string };
 
 type NativeShape = {
   getPermission(): ScreenTimePermission;
@@ -59,7 +59,7 @@ function ours(lines: AppLine[]): PhoneApp[] {
   return lines.map((a) => {
     const id = idForIphone(a.id);
     iphoneIds.set(id, a.id);
-    return { id, name: a.name ?? nameOnIphone(id) };
+    return { id, name: a.name ?? nameOnIphone(id), lost: a.lost !== undefined };
   });
 }
 
@@ -96,6 +96,8 @@ export const ScreenTime = {
         limits: plan.limits.map((l) => ({ ...l, apps: all(l.apps) })),
       }),
     );
+    // Only now it shows whether iOS can cover them all.
+    known = null;
   },
   openApp: async (id: string) => native.openApp(await theirs(id)),
   moreTime: async (id: string) => native.moreTime(await theirs(id)),
@@ -127,5 +129,8 @@ export const ScreenTime = {
   usage: async (from: Date, to: Date): Promise<HourOfUse[]> =>
     (await native.getUsage(from.getTime(), to.getTime())).map(({ id, start, ms }) => ({ id: idForIphone(id), start, ms })),
   /** iOS may change how it names a chosen app; this keeps up. */
-  refreshApps: () => native.refreshApps(),
+  async refreshApps(): Promise<void> {
+    await native.refreshApps();
+    known = null;
+  },
 };

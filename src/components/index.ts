@@ -10,6 +10,7 @@ export { default as AppName } from './AppName';
 export { default as AppleAppsStep } from './AppleAppsStep';
 export { default as ListRow } from './ListRow';
 export { default as UsageAccessNotice, useNeedsUsageAccess } from './UsageAccessNotice';
+export { default as LostAppsNotice } from './LostAppsNotice';
 export { default as AppChip } from './AppChip';
 export { default as OnboardingStep } from './OnboardingStep';
 export { default as SettingsScreen } from './SettingsScreen';

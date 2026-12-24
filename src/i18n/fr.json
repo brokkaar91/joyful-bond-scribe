@@ -1490,5 +1490,8 @@
  "Allow them, and we remind you two days before the first payment.": "Autorise-les, et on te prévient deux jours avant le premier paiement.",
  "Your nudges and your weekly report.": "Tes petits rappels et ton bilan hebdo.",
  "Notifications: when a limit is almost up, and when your week is ready.": "Notifications : quand une limite est presque atteinte, et quand ta semaine est prête.",
- "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "La question d’Apple parle aussi de sites web. ScreenLimit ne regarde jamais lesquels tu visites."
+ "Apple’s question also covers websites. ScreenLimit never looks at which ones you visit.": "La question d’Apple parle aussi de sites web. ScreenLimit ne regarde jamais lesquels tu visites.",
+ "Choose your apps again": "Choisis à nouveau tes apps",
+ "Your iPhone no longer recognizes one of your apps, so it opens without a pause.": "Ton iPhone ne reconnaît plus une de tes apps : elle s’ouvre sans pause.",
+ "Your iPhone no longer recognizes {n} of your apps, so they open without a pause.": "Ton iPhone ne reconnaît plus {n} de tes apps : elles s’ouvrent sans pause."
 }

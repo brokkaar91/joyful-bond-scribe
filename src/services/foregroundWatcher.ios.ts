@@ -29,6 +29,7 @@ import { ScreenTime, type Asked } from '@/native/ScreenTimeNative';
 import { pausedPackages, runningBlocks, strictRules } from '@/services/blocks';
 import { doomscrollSettings, openStretch, setOpenStretch } from '@/services/doomscroll';
 import { useAppIcons } from '@/store/icons';
+import { useLostApps } from '@/store/lostApps';
 import { readPauseWindows, usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { currentSiteGuard } from '@/store/siteGuard';
@@ -73,7 +74,7 @@ export async function startForegroundWatcher(): Promise<void> {
     written = '';
     useAppIcons.setState({ loaded: false });
     void useAppIcons.getState().load();
-    void syncNativeWatchLists();
+    void ScreenTime.refreshApps().catch(() => undefined).then(syncNativeWatchLists);
   });
   subscriptions = [state, permission, ...stops.map((remove) => ({ remove }))];
 
@@ -149,6 +150,10 @@ async function writePlan(): Promise<void> {
   if (next === written) return;
   await ScreenTime.setPlan(plan);
   written = next;
+
+  // With the minutes iOS gives every app a new key by itself. Without, only choosing it again helps.
+  const covered = ScreenTime.permission() === 'approved' ? new Set((await ScreenTime.apps()).filter((a) => !a.lost).map((a) => a.id)) : null;
+  useLostApps.setState({ ids: covered ? apps.filter((a) => a.selected && !covered.has(a.package)).map((a) => a.package) : [] });
 }
 
 /* ------------------------------------------------ 2. what a shield asked for */

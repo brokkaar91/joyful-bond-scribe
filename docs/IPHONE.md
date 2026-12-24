@@ -7,7 +7,7 @@ Geoff wants an iPhone version of the app. It stays one code base: screens, texts
 stores, database, facts and the RevenueCat code are React Native and shared. What sees, pauses and closes apps is
 Android code today. That part has to be written again in Swift, on Apple's Screen Time API.
 
-**Where things stand (2026-12-23).** Geoff said "Bouw de apple versie" on 2026-12-22. Steps 2 and 3 are written: the
+**Where things stand (2026-12-24).** Geoff said "Bouw de apple versie" on 2026-12-22. Steps 2 and 3 are written: the
 shared app runs on iOS, and the Apple side (permission, picker, shields, pause, limits, blocks, sites, minutes) is Swift
 of our own. **Nothing has run on a real iPhone yet**, and only there can the blocking itself be seen. Step 4 waits for
 Geoff's Apple account. Android still goes first: it is in the closed test, not in the store.
@@ -143,6 +143,27 @@ used, or says nothing. So the engine never believes what cannot be true, asks ag
 
 **Twenty alarms at most**, for everything together: five are for visits. At most 50 apps under a shield and 50 websites.
 
+**Never tell iOS about alarms while holding the shared files.** `startMonitoring` and `stopMonitoring` call our own monitor
+extension and wait for it, and that extension needs the same files. In the simulator (2026-12-24) the app and its extension
+waited for each other this way after "Open anyway". So `ScreenTime.swift` first writes down what has to be over the apps and
+lets go, and only then sets the alarms, one process at a time (`alarmWork` in `Alarms.swift`). `tests/phone.swift` runs our real extensions on
+a pretend iPhone that behaves that way, and fails when someone brings this back.
+
+**What an app is called.** Everywhere in ScreenLimit an app goes by one id. On an iPhone (`src/data/iphoneApps.ts`):
+
+| The app | Its id | Its name |
+|---|---|---|
+| One we know (Instagram, WhatsApp, a bank) | Android's package name, so lists, history and rules are the same on both phones | Ours |
+| Any other app iOS names by bundle id | `ios.<bundle id>` | iOS draws it in our lists and does not tell us, so our texts say "this app" |
+| Ticked in Apple's list without the minutes | `ios.` and 12 characters of its token | The same |
+
+Of Apple's own apps only those on its published list are offered: iOS also reports wallpapers and other things nobody opens. An
+app we do not know by name is never switched on for the user.
+
+**Nothing waits long for Apple.** iOS may refuse the minutes or never answer; the simulator does both. The app opens after
+0.8 seconds at most without them, a question gets 8 seconds (1 after a phone that stayed silent), and then the last known answer
+counts (`src/services/usageLog.ios.ts`). The list of apps gets 5 seconds, and then Apple's own list takes over.
+
 ### Per feature
 
 "Minutes" means the extra permission in the EU. Everyone else, and everyone who says no, has the last column.
@@ -183,12 +204,15 @@ the rest once we know what is left of Premium there.
 
 ```bash
 npm run typecheck && npm run typecheck:ios && npm run lint && npm test     # both phones
-SWIFTC=<path to swiftc> bash modules/screentime-native/tests/run.sh         # the engine, also on Linux (Swift 6.1)
+SWIFTC=<path to swiftc> bash modules/screentime-native/tests/run.sh         # engine and extensions, also on Linux (Swift 6.1)
 npm run check:bundle && npm run check:bundle:ios
 PHONE=iphone python3 tools/preview/build.py                                 # every screen in a browser
 npx eas build --platform ios --profile iphone-simulator --no-wait           # free, no Apple account; 15 iOS builds a month
 ```
 
+- The Swift tests: `tests/main.swift` checks the engine, `tests/phone.swift` runs the three extensions on a pretend iPhone made
+  of small stand-ins for Apple's frameworks (`tests/apple/`). `ScreenTimeNativeModule`, `ChosenApps`, `AppLabelView` and
+  `AppPicker` are only compiled in the cloud build. The Swift compiler for Linux: swift.org, 6.1 for Ubuntu 24.04.
 - `tests/plan.json` is the plan both sides agree on. After a deliberate change: delete it, run the Jest test (it writes it
   again), then the Swift tests.
 - The simulator build then uses the app like a person would (`scripts/ios-simulator.sh`, taps with Maestro in
@@ -197,6 +221,7 @@ npx eas build --platform ios --profile iphone-simulator --no-wait           # fr
   the build's artifacts. A simulator has no shields and no Instagram: the chosen app and the tap on its shield are written
   down by hand (`shield.py`). So it proves that the app runs and takes over from a shield, not that blocking works.
 - **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
+- A package that does not belong in the iPhone app gets a twin that never imports it: `googleSignIn.ios.ts`.
 - A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small
   difference: `IPHONE` from `@/config/phone`.
 - To prove Android has not changed: build the preview of `main` and of this branch and compare the pictures byte for byte

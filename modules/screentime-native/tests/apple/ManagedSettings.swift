@@ -44,15 +44,28 @@ public class ManagedSettingsStore {
   private nonisolated(unsafe) static var all = (shield: ShieldSettings(), web: WebContentSettings())
   private static let lock = NSLock()
   public init(named: Name) {}
+  /// Tokens of another iPhone, or from before the permission was taken away.
+  public nonisolated(unsafe) static var unreadable: Set<ApplicationToken> = []
+  /// Expired tokens, and what takes their place.
+  public nonisolated(unsafe) static var expired: [ApplicationToken: ApplicationToken] = [:]
+
+  /// With one it cannot read iOS changes nothing, and only says so in its log.
   public var shield: ShieldSettings {
     get { ManagedSettingsStore.lock.withLock { ManagedSettingsStore.all.shield } }
-    set { ManagedSettingsStore.lock.withLock { ManagedSettingsStore.all.shield = newValue } }
+    set {
+      guard ManagedSettingsStore.unreadable.isDisjoint(with: newValue.applications ?? []) else { return }
+      ManagedSettingsStore.lock.withLock { ManagedSettingsStore.all.shield = newValue }
+    }
   }
   public var webContent: WebContentSettings {
     get { ManagedSettingsStore.lock.withLock { ManagedSettingsStore.all.web } }
     set { ManagedSettingsStore.lock.withLock { ManagedSettingsStore.all.web = newValue } }
   }
-  public static func refresh(_ tokens: inout [ApplicationToken]) throws {}
+  public static func refresh(_ tokens: inout [ApplicationToken]) throws {
+    struct Unreadable: Error {}
+    guard unreadable.isDisjoint(with: tokens) else { throw Unreadable() }
+    tokens = tokens.map { expired[$0] ?? $0 }
+  }
 }
 
 public enum ShieldAction: Sendable { case primaryButtonPressed, secondaryButtonPressed, firstSecondarySubmenuItemPressed }
