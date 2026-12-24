@@ -56,10 +56,10 @@
         "fr": "Voir comment ça marche"
        },
        "text": {
-        "en": "Three short screens show what ScreenLimit does: a pause before the apps that pull you in, a block that keeps an app closed, and the time you win back.",
-        "nl": "Drie korte schermen laten zien wat ScreenLimit doet: een pauze vóór de apps die je meetrekken, een blok dat een app dicht houdt, en de tijd die je terugwint.",
-        "de": "Drei kurze Bildschirme zeigen, was ScreenLimit macht: eine Pause vor den Apps, die dich reinziehen, eine Sperre, die eine App zu lässt, und die Zeit, die du zurückgewinnst.",
-        "fr": "Trois écrans courts montrent ce que fait ScreenLimit : une pause avant les apps qui t’aspirent, un blocage qui garde une app fermée, et le temps que tu regagnes."
+        "en": "One screen with three examples: a pause before the apps that pull you in, a block that keeps an app closed, and the time you win back.",
+        "nl": "Eén scherm met drie voorbeelden: een pauze vóór de apps die je meetrekken, een blok dat een app dicht houdt, en de tijd die je terugwint.",
+        "de": "Ein Bildschirm mit drei Beispielen: eine Pause vor den Apps, die dich reinziehen, eine Sperre, die eine App zu lässt, und die Zeit, die du zurückgewinnst.",
+        "fr": "Un écran avec trois exemples : une pause avant les apps qui t’aspirent, un blocage qui garde une app fermée, et le temps que tu regagnes."
        }
       },
       {
@@ -85,7 +85,7 @@
        },
        "text": {
         "en": "If last night ran late, you see last night against tonight. “Close my apps at 23:00” sets up an evening block until 07:00; “Not now” skips it.",
-        "nl": "Liep gisteravond laat uit, dan zie je gisteravond tegen vanavond. “Close my apps at 23:00” zet een avondblok tot 07:00 klaar; “Not now” slaat het over.",
+        "nl": "Liep gisteravond laat uit, dan zie je gisteravond tegen vanavond. “Sluit mijn apps om 23:00” zet een avondblok tot 07:00 klaar; “Niet nu” slaat het over.",
         "de": "War es gestern spät, siehst du gestern Nacht neben heute Abend. „Meine Apps um 23:00 schließen“ legt eine Abend-Sperre bis 07:00 an; „Jetzt nicht“ überspringt sie.",
         "fr": "Si hier soir s’est fini tard, tu vois hier soir face à ce soir. « Fermer mes apps à 23:00 » crée un blocage du soir jusqu’à 07:00 ; « Pas maintenant » le passe."
        }
@@ -105,14 +105,28 @@
        "title": {
         "en": "Switch your shield on",
         "nl": "Zet je schild aan",
-        "de": "Schalt dein Schild ein",
+        "de": "Schalt deinen Schild ein",
         "fr": "Active ton bouclier"
        },
        "text": {
-        "en": "Three switches in one list: see which app opens (with the full explanation first), show the pause over it, and notifications. Each opens Android’s own page. Then you’re protected, and you choose how you’d like to go on: free with one app, or with all of them, the first month free.",
-        "nl": "Drie schakelaars in één lijst: zien welke app opengaat (eerst met de volledige uitleg), de pauze eroverheen tonen, en meldingen. Elk opent de eigen pagina van Android. Dan ben je beschermd, en kies je hoe je verder wilt: gratis met één app, of met al je apps en de eerste maand gratis.",
-        "de": "Drei Schalter in einer Liste: sehen, welche App aufgeht (vorher mit der ganzen Erklärung), die Pause darüber legen und Benachrichtigungen. Jeder öffnet die passende Android-Seite. Dann bist du geschützt und wählst, wie es weitergeht: gratis mit einer App, oder mit allen Apps und dem ersten Monat gratis.",
-        "fr": "Trois boutons dans une liste : voir quelle app s’ouvre (avec toute l’explication d’abord), afficher la pause par-dessus, et les notifications. Chacun ouvre la page d’Android concernée. Ensuite, tu es protégé·e, et tu choisis la suite : gratuit avec une app, ou toutes tes apps avec le premier mois gratuit."
+        "en": "Two switches: count your minutes, which you may have switched on at the start, and see which app opens, with the full explanation first. Each opens Android’s own page. Rather not? ScreenLimit then shows you a slower way that works without the second one.",
+        "nl": "Twee schakelaars: je minuten tellen, die je misschien aan het begin al aanzette, en zien welke app opengaat, eerst met de volledige uitleg. Elke knop opent de pagina van Android zelf. Liever niet? Dan laat ScreenLimit een tragere manier zien die ook zonder de tweede werkt.",
+        "de": "Zwei Schalter: deine Minuten zählen, den du vielleicht schon am Anfang eingeschaltet hast, und sehen, welche App aufgeht, vorher mit der ganzen Erklärung. Jeder öffnet die passende Android-Seite. Lieber nicht? Dann zeigt dir ScreenLimit einen langsameren Weg, der ohne den zweiten auskommt.",
+        "fr": "Deux boutons : compter tes minutes, que tu as peut-être déjà activé au début, et voir quelle app s’ouvre, avec toute l’explication d’abord. Chacun ouvre la page d’Android concernée. Tu préfères t’en passer ? ScreenLimit te montre alors une façon plus lente, qui marche sans le deuxième."
+       }
+      },
+      {
+       "title": {
+        "en": "The widget, and how you go on",
+        "nl": "De widget, en hoe je verdergaat",
+        "de": "Das Widget, und wie es weitergeht",
+        "fr": "Le widget, et la suite"
+       },
+       "text": {
+        "en": "Your apps have a limit? Then you can put them on your home screen right away: how much time each one has left, and Focus with one tap. After that you choose how you’d like to go on: free with one app, or with all of them, the first month free.",
+        "nl": "Hebben je apps een limiet? Dan zet je ze meteen op je beginscherm: hoeveel tijd elke app nog heeft, en Focus met één tik. Daarna kies je hoe je verder wilt: gratis met één app, of met al je apps en de eerste maand gratis.",
+        "de": "Haben deine Apps ein Limit? Dann legst du sie gleich auf den Startbildschirm: wie viel Zeit jede noch hat, und Focus mit einem Tipp. Danach wählst du, wie es weitergeht: gratis mit einer App, oder mit allen Apps und dem ersten Monat gratis.",
+        "fr": "Tes apps ont une limite ? Mets-les tout de suite sur ton écran d’accueil : le temps qu’il reste à chacune, et Focus en une touche. Ensuite, tu choisis la suite : gratuit avec une app, ou toutes tes apps avec le premier mois gratuit."
        }
       }
      ],
@@ -149,10 +163,10 @@
       "fr": "Les autorisations, et pourquoi"
      },
      "intro": {
-      "en": "ScreenLimit asks for four things. Each one has one job, and you can switch any of them off in Android’s settings.",
-      "nl": "ScreenLimit vraagt om vier dingen. Elk heeft één taak, en je kunt ze allemaal uitzetten in de instellingen van Android.",
-      "de": "ScreenLimit fragt nach vier Dingen. Jedes hat eine Aufgabe, und du kannst jedes davon in den Android-Einstellungen ausschalten.",
-      "fr": "ScreenLimit demande quatre choses. Chacune a un rôle, et tu peux toutes les couper dans les paramètres d’Android."
+      "en": "The setup asks for two things. The other two come later, or not at all. Each one has one job, and you can switch any of them off in Android’s settings.",
+      "nl": "Bij het instellen vraagt ScreenLimit om twee dingen. De andere twee komen later, of helemaal niet. Elk heeft één taak, en je kunt ze allemaal uitzetten in de instellingen van Android.",
+      "de": "Bei der Einrichtung fragt ScreenLimit nach zwei Dingen. Die anderen zwei kommen später oder gar nicht. Jedes hat eine Aufgabe, und du kannst jedes davon in den Android-Einstellungen ausschalten.",
+      "fr": "La configuration demande deux choses. Les deux autres viennent plus tard, ou pas du tout. Chacune a un rôle, et tu peux toutes les couper dans les paramètres d’Android."
      },
      "steps": [
       {
@@ -191,10 +205,10 @@
         "fr": "Afficher par-dessus les autres apps"
        },
        "text": {
-        "en": "Puts the pause screen on top at once, instead of a moment later.",
-        "nl": "Zet het pauzescherm meteen bovenop, in plaats van een moment later.",
-        "de": "Legt den Pausenbildschirm sofort nach vorne statt einen Moment später.",
-        "fr": "Affiche l’écran de pause tout de suite, au lieu d’un instant plus tard."
+        "en": "Only for the backup. As long as the first one is on, the pause comes up without it. Is the first one off, then this lets the pause come up after all.",
+        "nl": "Alleen voor de reserve. Zolang de eerste aan staat, komt de pauze ook zonder deze. Staat de eerste uit, dan kan de pauze hiermee toch komen.",
+        "de": "Nur für den Ersatzweg. Solange die erste an ist, kommt die Pause auch ohne diese. Ist die erste aus, kann die Pause damit trotzdem kommen.",
+        "fr": "Seulement pour la solution de secours. Tant que la première est activée, la pause arrive sans celle-ci. Si la première est coupée, c’est elle qui permet à la pause d’arriver quand même."
        }
       },
       {
@@ -205,10 +219,10 @@
         "fr": "Notifications"
        },
        "text": {
-        "en": "For your nudges and your weekly report, and to tell you if Android switches ScreenLimit off.",
-        "nl": "Voor je seintjes en je weekrapport, en om het je te laten weten als Android ScreenLimit uitzet.",
-        "de": "Für deine Stupser und deinen Wochenbericht, und um dir Bescheid zu geben, wenn Android ScreenLimit ausschaltet.",
-        "fr": "Pour tes petits rappels et ton bilan hebdo, et pour te prévenir si Android désactive ScreenLimit."
+        "en": "For your nudges and your weekly report, and to tell you if Android switches ScreenLimit off. ScreenLimit asks for them once, after your first pause.",
+        "nl": "Voor je seintjes en je weekrapport, en om het je te laten weten als Android ScreenLimit uitzet. ScreenLimit vraagt er één keer om, na je eerste pauze.",
+        "de": "Für deine Stupser und deinen Wochenbericht, und um dir Bescheid zu geben, wenn Android ScreenLimit ausschaltet. ScreenLimit fragt einmal danach, nach deiner ersten Pause.",
+        "fr": "Pour tes petits rappels et ton bilan hebdo, et pour te prévenir si Android désactive ScreenLimit. ScreenLimit les demande une seule fois, après ta première pause."
        }
       },
       {
@@ -219,10 +233,10 @@
         "fr": "Les vérifier à tout moment"
        },
        "text": {
-        "en": "Go to Settings → Permissions. Each row says On or Off, with a button that opens the right Android page.",
-        "nl": "Ga naar Instellingen → Toestemmingen. Bij elke regel staat Aan of Uit, met een knop die de juiste Android-pagina opent.",
-        "de": "Geh zu Einstellungen → Berechtigungen. Jede Zeile zeigt An oder Aus, mit einem Knopf, der die richtige Android-Seite öffnet.",
-        "fr": "Va dans Réglages → Autorisations. Chaque ligne indique Activé ou Désactivé, avec un bouton qui ouvre la bonne page d’Android."
+        "en": "Go to Settings → Permissions. Each row says On, Off or Not needed, with a button that opens the right Android page.",
+        "nl": "Ga naar Instellingen → Toestemmingen. Bij elke regel staat Aan, Uit of Niet nodig, met een knop die de juiste Android-pagina opent.",
+        "de": "Geh zu Einstellungen → Berechtigungen. Jede Zeile zeigt An, Aus oder Nicht nötig, mit einem Knopf, der die richtige Android-Seite öffnet.",
+        "fr": "Va dans Réglages → Autorisations. Chaque ligne indique Activé, Désactivé ou Pas nécessaire, avec un bouton qui ouvre la bonne page d’Android."
        }
       }
      ],
@@ -360,10 +374,10 @@
         "fr": "Ouvre Réglages → Ta pause"
        },
        "text": {
-        "en": "Here you choose how firm the pause is, and whether it shows a short fact.",
-        "nl": "Hier kies je hoe streng de pauze is, en of hij een kort feitje laat zien.",
-        "de": "Hier wählst du, wie konsequent die Pause ist und ob sie einen kurzen Fakt zeigt.",
-        "fr": "Ici, tu choisis à quel point la pause est ferme, et si elle affiche un petit fait."
+        "en": "Here you choose how firm the pause is, and how it looks and feels.",
+        "nl": "Hier kies je hoe stevig de pauze is, en hoe hij eruitziet en aanvoelt.",
+        "de": "Hier wählst du, wie konsequent die Pause ist, wie sie aussieht und sich anfühlt.",
+        "fr": "Ici, tu choisis à quel point la pause est ferme, à quoi elle ressemble et comment tu la sens."
        }
       },
       {
@@ -447,14 +461,14 @@
        "title": {
         "en": "The shield fills up",
         "nl": "Het schild loopt vol",
-        "de": "Das Schild füllt sich",
+        "de": "Der Schild füllt sich",
         "fr": "Le bouclier se remplit"
        },
        "text": {
-        "en": "Breathe along: in while it fills, out while it empties. A first pause takes 8 seconds, with one short fact and its source.",
-        "nl": "Adem mee: in terwijl het volloopt, uit terwijl het leegloopt. Een eerste pauze duurt 8 seconden, met één kort feit en de bron.",
-        "de": "Atme mit: ein, während es sich füllt, aus, während es sich leert. Eine erste Pause dauert 8 Sekunden, mit einem kurzen Fakt und seiner Quelle.",
-        "fr": "Respire avec lui : inspire pendant qu’il se remplit, expire pendant qu’il se vide. Une première pause dure 8 secondes, avec un petit fait et sa source."
+        "en": "Breathe along: in while it fills, out while it empties. A first pause takes 8 seconds.",
+        "nl": "Adem mee: in terwijl het volloopt, uit terwijl het leegloopt. Een eerste pauze duurt 8 seconden.",
+        "de": "Atme mit: ein, während er sich füllt, aus, während er sich leert. Eine erste Pause dauert 8 Sekunden.",
+        "fr": "Respire avec lui : inspire pendant qu’il se remplit, expire pendant qu’il se vide. Une première pause dure 8 secondes."
        }
       },
       {
@@ -487,6 +501,20 @@
       },
       {
        "title": {
+        "en": "Or be done with it for today",
+        "nl": "Of vandaag niet meer",
+        "de": "Oder heute nicht mehr",
+        "fr": "Ou fini pour aujourd’hui"
+       },
+       "text": {
+        "en": "Tap “Done for today” and that app stays closed until 06:00. “Open anyway” still lets you in for 10 minutes. Tapped by mistake? Open the app again and tap “Undo”, or open it later in Blocks.",
+        "nl": "Tik op “Vandaag niet meer” en die app blijft dicht tot 06:00. Met “Toch openen” kun je er nog 10 minuten in. Per ongeluk getikt? Open de app nog eens en tik op “Zet terug”, of open hem later bij Blocks.",
+        "de": "Tipp auf „Heute nicht mehr“, und diese App bleibt bis 06:00 zu. Mit „Trotzdem öffnen“ kommst du noch für 10 Minuten rein. Aus Versehen getippt? Öffne die App noch mal und tipp auf „Rückgängig“, oder öffne sie später unter Blocks.",
+        "fr": "Touche « Fini pour aujourd’hui » et cette app reste fermée jusqu’à 06:00. « Ouvrir quand même » te laisse encore entrer 10 minutes. Appuyé par erreur ? Rouvre l’app et touche « Annuler », ou rouvre-la plus tard dans Blocks."
+       }
+      },
+      {
+       "title": {
         "en": "Keep scrolling, and the Scroll limit comes",
         "nl": "Blijf je scrollen, dan komt de Scroll limit",
         "de": "Scrollst du weiter, kommt das Scroll limit",
@@ -504,7 +532,7 @@
       {
        "en": "The shield closes over the app like doors, then breathes with you. Under it: your minutes in the app today and how often you opened it.",
        "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende.",
-       "de": "Das Schild schließt sich wie Türen über der App und atmet dann mit dir. Darunter: deine Minuten in der App heute und wie oft du sie geöffnet hast.",
+       "de": "Der Schild schließt sich wie Türen über der App und atmet dann mit dir. Darunter: deine Minuten in der App heute und wie oft du sie geöffnet hast.",
        "fr": "Le bouclier se referme sur l’app comme des portes, puis respire avec toi. En dessous : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
       },
       {
@@ -553,10 +581,10 @@
         "fr": "1. Blocages"
        },
        "text": {
-        "en": "During Focus or an App block your apps are closed, also when the block begins while you’re in one. “Open anyway” lets you in for 10 minutes. A strict block has no “Open anyway”.",
-        "nl": "Tijdens Focus of een App block zijn je apps dicht, ook als het blok begint terwijl je erin zit. Met ‘Toch openen’ kun je er 10 minuten in. Een strikt blok heeft geen ‘Toch openen’.",
-        "de": "Während Focus oder eines App blocks sind deine Apps zu, auch wenn der Block beginnt, während du gerade in einer bist. Mit „Trotzdem öffnen“ kommst du für 10 Minuten rein. Ein strenger Block hat kein „Trotzdem öffnen“.",
-        "fr": "Pendant Focus ou un App block, tes apps sont fermées, même si le blocage commence quand tu es dedans. « Ouvrir quand même » te laisse entrer 10 minutes. Un blocage strict n’a pas ce bouton."
+        "en": "During Focus or an App block your apps are closed, also when the block begins while you’re in one. The same goes for an app that is done for today. “Open anyway” lets you in for 10 minutes. A strict block has no “Open anyway”.",
+        "nl": "Tijdens Focus of een App block zijn je apps dicht, ook als het blok begint terwijl je erin zit. Dat geldt ook voor een app die je op “Vandaag niet meer” zette. Met “Toch openen” kun je er 10 minuten in. Een strikt blok heeft geen “Toch openen”.",
+        "de": "Während Focus oder eines App blocks sind deine Apps zu, auch wenn der Block beginnt, während du gerade in einer bist. Das gilt auch für eine App, die heute nicht mehr dran ist. Mit „Trotzdem öffnen“ kommst du für 10 Minuten rein. Ein strenger Block hat kein „Trotzdem öffnen“.",
+        "fr": "Pendant Focus ou un App block, tes apps sont fermées, même si le blocage commence quand tu es dedans. C’est pareil pour une app finie pour aujourd’hui. « Ouvrir quand même » te laisse entrer 10 minutes. Un blocage strict n’a pas ce bouton."
        }
       },
       {
@@ -591,7 +619,7 @@
      "tips": [
       {
        "en": "Every pause can be skipped with “Open anyway”. Only a strict block, which you switch on yourself, keeps the app closed.",
-       "nl": "Elke pauze kun je overslaan met ‘Toch openen’. Alleen een strikt blok, dat je zelf aanzet, houdt de app dicht.",
+       "nl": "Elke pauze kun je overslaan met “Toch openen”. Alleen een strikt blok, dat je zelf aanzet, houdt de app dicht.",
        "de": "Jede Pause kannst du mit „Trotzdem öffnen“ überspringen. Nur ein strenger Block, den du selbst einschaltest, hält die App zu.",
        "fr": "Tu peux passer chaque pause avec « Ouvrir quand même ». Seul un blocage strict, que tu actives toi-même, garde l’app fermée."
       }
@@ -622,7 +650,7 @@
        "text": {
         "en": "The shield fills once.",
         "nl": "Het schild loopt één keer vol.",
-        "de": "Das Schild füllt sich einmal.",
+        "de": "Der Schild füllt sich einmal.",
         "fr": "Le bouclier se remplit une fois."
        }
       },
@@ -809,10 +837,10 @@
      ],
      "tips": [
       {
-       "en": "Nudges need notifications. If they are off, ScreenLimit shows a button to switch them on.",
-       "nl": "Seintjes hebben meldingen nodig. Staan die uit, dan toont ScreenLimit een knop om ze aan te zetten.",
-       "de": "Stupser brauchen Benachrichtigungen. Sind sie aus, zeigt ScreenLimit einen Knopf zum Einschalten.",
-       "fr": "Les rappels ont besoin des notifications. Si elles sont désactivées, ScreenLimit affiche un bouton pour les activer."
+       "en": "Nudges need notifications. ScreenLimit asks for them once, after your first pause. Said no? Switch them on in Settings → Permissions.",
+       "nl": "Seintjes hebben meldingen nodig. ScreenLimit vraagt er één keer om, na je eerste pauze. Toen nee gezegd? Zet ze aan bij Instellingen → Toestemmingen.",
+       "de": "Stupser brauchen Benachrichtigungen. ScreenLimit fragt einmal danach, nach deiner ersten Pause. Nein gesagt? Schalt sie unter Einstellungen → Berechtigungen ein.",
+       "fr": "Les rappels ont besoin des notifications. ScreenLimit les demande une seule fois, après ta première pause. Tu as dit non ? Active-les dans Réglages → Autorisations."
       }
      ],
      "try": {
@@ -1058,26 +1086,12 @@
       "fr": "Des widgets sur ton écran d’accueil"
      },
      "intro": {
-      "en": "Two widgets with the shield: your total screen time today, and Focus with one tap. You can also add the screen-time widget at the end of setup.",
-      "nl": "Twee widgets met het schild: je totale schermtijd van vandaag, en Focus met één tik. De schermtijd-widget kun je ook meteen aan het eind van de installatie toevoegen.",
-      "de": "Zwei Widgets mit dem Schild: deine gesamte Bildschirmzeit heute und Focus mit einem Tipp. Das Bildschirmzeit-Widget kannst du auch direkt am Ende der Einrichtung hinzufügen.",
-      "fr": "Deux widgets avec le bouclier : ton temps d’écran total aujourd’hui, et Focus en une touche. Tu peux aussi ajouter le widget temps d’écran à la fin de la configuration."
+      "en": "Two widgets: how much time your apps have left, with Focus under it, and your total screen time.",
+      "nl": "Twee widgets: hoeveel tijd je apps nog hebben, met Focus eronder, en je totale schermtijd.",
+      "de": "Zwei Widgets: wie viel Zeit deine Apps noch haben, mit Focus darunter, und deine gesamte Bildschirmzeit.",
+      "fr": "Deux widgets : le temps qu’il reste à tes apps, avec Focus en dessous, et ton temps d’écran total."
      },
      "steps": [
-      {
-       "title": {
-        "en": "Open Settings → Home-screen widgets",
-        "nl": "Open Instellingen → Widgets op je beginscherm",
-        "de": "Öffne Einstellungen → Widgets auf dem Startbildschirm",
-        "fr": "Ouvre Réglages → Widgets de l’écran d’accueil"
-       },
-       "text": {
-        "en": "Choose how the screen-time widget looks: “One number” (the standard) or “Your week” in bars.",
-        "nl": "Kies hoe de schermtijd-widget eruitziet: “Eén getal” (standaard) of “Je week” in staafjes.",
-        "de": "Wähl, wie das Bildschirmzeit-Widget aussieht: „Eine Zahl“ (Standard) oder „Deine Woche“ in Balken.",
-        "fr": "Choisis l’apparence du widget de temps d’écran : « Un seul chiffre » (par défaut) ou « Ta semaine » en barres."
-       }
-      },
       {
        "title": {
         "en": "Put it on your home screen",
@@ -1086,47 +1100,61 @@
         "fr": "Mets-le sur ton écran d’accueil"
        },
        "text": {
-        "en": "Tap “Put screen time on your home screen” or “Put Focus on your home screen” and confirm. Or touch and hold an empty spot on your home screen, tap Widgets and drag a ScreenLimit widget into place.",
-        "nl": "Tik op “Zet schermtijd op je beginscherm” of “Zet Focus op je beginscherm” en bevestig. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep een ScreenLimit-widget naar zijn plek.",
-        "de": "Tipp auf „Bildschirmzeit auf den Startbildschirm legen“ oder „Focus auf den Startbildschirm legen“ und bestätige. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh ein ScreenLimit-Widget an seinen Platz.",
-        "fr": "Touche « Mettre le temps d’écran sur ton écran d’accueil » ou « Mettre Focus sur ton écran d’accueil » et confirme. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais glisser un widget ScreenLimit à sa place."
+        "en": "Open Settings → Home-screen widgets, tap “Put it on my home screen” and confirm. The setup offers you the first one, too. Or touch and hold an empty spot on your home screen, tap Widgets and drag one into place.",
+        "nl": "Open Instellingen → Widgets op je beginscherm, tik op “Zet op mijn beginscherm” en bevestig. De eerste krijg je ook al aangeboden bij het instellen. Of houd een lege plek op je beginscherm ingedrukt, tik op Widgets en sleep er een naar zijn plek.",
+        "de": "Öffne Einstellungen → Widgets auf dem Startbildschirm, tipp auf „Auf meinen Startbildschirm“ und bestätige. Das erste bietet dir auch schon die Einrichtung an. Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tipp auf Widgets und zieh eines an seinen Platz.",
+        "fr": "Ouvre Réglages → Widgets de l’écran d’accueil, touche « Mettre sur mon écran d’accueil » et confirme. La configuration te propose aussi le premier. Ou maintiens un espace vide de ton écran d’accueil, touche Widgets et fais-en glisser un à sa place."
        }
       },
       {
        "title": {
-        "en": "Your screen time at a glance",
-        "nl": "Je schermtijd in één oogopslag",
-        "de": "Deine Bildschirmzeit auf einen Blick",
-        "fr": "Ton temps d’écran d’un coup d’œil"
+        "en": "See what is left",
+        "nl": "Zie wat je nog over hebt",
+        "de": "Sehen, was noch übrig ist",
+        "fr": "Voir ce qu’il te reste"
        },
        "text": {
-        "en": "It counts every app together, as Android measures it, not only the apps you chose. Your usual day is your average of the last 7 days. Green when you are under it, amber when you are over it. “Your week” needs a wide widget; a small one shows the number.",
-        "nl": "Hij telt alle apps samen, zoals Android het meet, dus niet alleen de apps die je koos. Je gewone dag is je gemiddelde van de afgelopen 7 dagen. Groen als je eronder zit, amber als je erboven zit. “Je week” heeft een brede widget nodig; een kleine laat het getal zien.",
-        "de": "Es zählt alle Apps zusammen, so wie Android sie misst, nicht nur die Apps, die du gewählt hast. Dein normaler Tag ist dein Durchschnitt der letzten 7 Tage. Grün, wenn du darunter bist, bernsteinfarben, wenn du darüber bist. „Deine Woche“ braucht ein breites Widget; ein kleines zeigt die Zahl.",
-        "fr": "Il compte toutes les applis ensemble, comme Android le mesure, pas seulement celles que tu as choisies. Ta journée habituelle, c’est ta moyenne des 7 derniers jours. Vert quand tu es en dessous, ambre quand tu es au-dessus. « Ta semaine » demande un widget large ; un petit affiche le chiffre."
+        "en": "Every app with an App limit gets a ring that runs empty, four at most. Green: plenty of time. Amber: almost up. Gray: used up for today. The shield adds them all up. In the morning you see what you kept yesterday. The free version shows your free app.",
+        "nl": "Elke app met een App limit krijgt een ring die leegloopt, hooguit vier. Groen: nog genoeg tijd. Oranje: bijna op. Grijs: op voor vandaag. Het schild telt alles op. ’s Ochtends zie je wat je gisteren overhield. In de gratis versie zie je je gratis app.",
+        "de": "Jede App mit einem App limit bekommt einen Ring, der sich leert, höchstens vier. Grün: noch genug Zeit. Orange: fast aufgebraucht. Grau: für heute aufgebraucht. Der Schild zählt alles zusammen. Morgens siehst du, was gestern übrig blieb. In der Gratis-Version siehst du deine Gratis-App.",
+        "fr": "Chaque app avec une App limit a un anneau qui se vide, quatre au maximum. Vert : il te reste du temps. Orange : presque épuisé. Gris : épuisé pour aujourd’hui. Le bouclier additionne le tout. Le matin, tu vois ce que tu as gardé la veille. La version gratuite montre ton app gratuite."
        }
       },
       {
        "title": {
-        "en": "Focus with one tap",
-        "nl": "Focus met één tik",
-        "de": "Focus mit einem Tipp",
-        "fr": "Focus en une touche"
+        "en": "Start Focus with one tap",
+        "nl": "Start Focus met één tik",
+        "de": "Focus mit einem Tipp starten",
+        "fr": "Lancer Focus en une touche"
        },
        "text": {
-        "en": "On the Focus widget, tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running.",
-        "nl": "Tik op de Focus-widget op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan.",
-        "de": "Tipp auf dem Focus-Widget auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Focus.",
-        "fr": "Sur le widget Focus, touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé."
+        "en": "Tap 15, 30 or 60 minutes or 2 hours. ScreenLimit opens with your Focus already running, and on the widget a green bar shows how long it still takes.",
+        "nl": "Tik op 15, 30 of 60 minuten of 2 uur. ScreenLimit opent met je Focus al aan, en op de widget zie je een groen balkje met hoelang nog.",
+        "de": "Tipp auf 15, 30 oder 60 Minuten oder 2 Stunden. ScreenLimit öffnet sich mit laufendem Focus, und auf dem Widget zeigt ein grüner Balken, wie lange noch.",
+        "fr": "Touche 15, 30 ou 60 minutes, ou 2 heures. ScreenLimit s’ouvre avec ton Focus déjà lancé, et sur le widget une barre verte montre le temps qu’il reste."
+       }
+      },
+      {
+       "title": {
+        "en": "Or your total screen time",
+        "nl": "Of je totale schermtijd",
+        "de": "Oder deine gesamte Bildschirmzeit",
+        "fr": "Ou ton temps d’écran total"
+       },
+       "text": {
+        "en": "The second widget counts every app together, as Android measures it, next to your usual day: your average of the last 7 days. Choose “One number” or “Your week” in bars; that one needs a wide widget.",
+        "nl": "De tweede widget telt alle apps samen, zoals Android het meet, naast je gewone dag: je gemiddelde van de laatste 7 dagen. Kies “Eén getal” of “Jouw week” in staafjes; die laatste heeft een brede widget nodig.",
+        "de": "Das zweite Widget zählt alle Apps zusammen, so wie Android es misst, neben deinem normalen Tag: deinem Durchschnitt der letzten 7 Tage. Wähl „Eine Zahl“ oder „Deine Woche“ in Balken; dafür braucht es ein breites Widget.",
+        "fr": "Le deuxième widget compte toutes les apps ensemble, comme Android les mesure, à côté de ta journée habituelle : ta moyenne des 7 derniers jours. Choisis « Un seul chiffre » ou « Ta semaine » en barres ; celle-ci demande un widget large."
        }
       }
      ],
      "tips": [
       {
-       "en": "Android never puts a widget on your home screen by itself: you choose where it goes. The numbers update about every half hour, and as soon as you open ScreenLimit.",
-       "nl": "Android zet nooit zelf een widget op je beginscherm: jij kiest waar hij komt. De cijfers verversen ongeveer elk halfuur, en meteen als je ScreenLimit opent.",
-       "de": "Android legt nie von selbst ein Widget auf deinen Startbildschirm: Du wählst, wo es hinkommt. Die Zahlen aktualisieren sich etwa jede halbe Stunde und sofort, wenn du ScreenLimit öffnest.",
-       "fr": "Android ne place jamais un widget tout seul sur ton écran d’accueil : c’est toi qui choisis où il va. Les chiffres se mettent à jour environ toutes les demi-heures, et dès que tu ouvres ScreenLimit."
+       "en": "Android never puts a widget on your home screen by itself: you choose where it goes. The numbers change when you leave an app, and at least every half hour. To make one bigger or smaller, hold it.",
+       "nl": "Android zet nooit zelf een widget op je beginscherm: jij kiest waar hij komt. De cijfers veranderen als je een app verlaat, en minstens elk halfuur. Groter of kleiner maken? Houd de widget vast.",
+       "de": "Android legt nie von selbst ein Widget auf deinen Startbildschirm: Du wählst, wo es hinkommt. Die Zahlen ändern sich, wenn du eine App verlässt, und mindestens jede halbe Stunde. Größer oder kleiner? Halte das Widget gedrückt.",
+       "fr": "Android ne place jamais un widget tout seul sur ton écran d’accueil : c’est toi qui choisis où il va. Les chiffres changent quand tu quittes une app, et au moins toutes les demi-heures. Pour l’agrandir ou le réduire, garde le doigt dessus."
       }
      ],
      "try": {
@@ -2369,10 +2397,10 @@
      ],
      "tips": [
       {
-       "en": "Every fact in the app, with its source, is in Settings → Awareness library.",
-       "nl": "Elk feit in de app, met de bron, staat in Instellingen → Feitenbibliotheek.",
-       "de": "Jeden Fakt aus der App, mit Quelle, findest du unter Einstellungen → Wissensbibliothek.",
-       "fr": "Chaque fait de l’app, avec sa source, se trouve dans Réglages → Bibliothèque de faits."
+       "en": "At the bottom of Insights you find one fact a day. All of them, with their source, are in Settings → Awareness library.",
+       "nl": "Onderaan Inzichten staat elke dag één feit. Ze staan allemaal, met de bron, in Instellingen → Feitenbibliotheek.",
+       "de": "Unten in den Einblicken steht jeden Tag ein Fakt. Alle zusammen, mit Quelle, findest du unter Einstellungen → Wissensbibliothek.",
+       "fr": "En bas de Bilan, tu trouves un fait par jour. Ils sont tous, avec leur source, dans Réglages → Bibliothèque de faits."
       }
      ],
      "premium": true,
@@ -2980,10 +3008,10 @@
         "fr": "ScreenLimit continue de marcher, un peu plus lentement"
        },
        "text": {
-        "en": "With usage access and “Show on top of other apps” on, blocks still come, just a moment later. If Android stops that too, you get a notification.",
-        "nl": "Staan ‘Toegang tot gebruiksgegevens’ en ‘Bovenop andere apps’ aan, dan komen blokken nog steeds, alleen iets later. Zet Android dat ook uit, dan krijg je een melding.",
-        "de": "Sind Nutzungszugriff und „Über anderen Apps anzeigen“ an, kommen Blocks weiterhin, nur einen Moment später. Stoppt Android auch das, bekommst du eine Mitteilung.",
-        "fr": "Avec « Accès à l’utilisation » et « Afficher par-dessus les autres apps », les blocages arrivent toujours, juste un peu plus tard. Si Android arrête ça aussi, tu reçois une notification."
+        "en": "With usage access and “Show on top of other apps” on, blocks still come, just a moment later. The setup doesn’t ask for that second one: switch it on in Settings → Permissions if you want the backup ready. If Android stops that too, you get a notification.",
+        "nl": "Staan “Toegang tot gebruiksgegevens” en “Bovenop andere apps” aan, dan komen blokken nog steeds, alleen iets later. Om die tweede vraagt ScreenLimit niet bij het instellen: zet hem aan bij Instellingen → Toestemmingen als je de reserve klaar wilt hebben. Zet Android dat ook uit, dan krijg je een melding.",
+        "de": "Sind Nutzungszugriff und „Über anderen Apps anzeigen“ an, kommen Blocks weiterhin, nur einen Moment später. Nach dem zweiten fragt die Einrichtung nicht: Schalt es unter Einstellungen → Berechtigungen ein, wenn der Ersatzweg bereitstehen soll. Stoppt Android auch das, bekommst du eine Mitteilung.",
+        "fr": "Avec « Accès à l’utilisation » et « Afficher par-dessus les autres apps », les blocages arrivent toujours, juste un peu plus tard. La configuration ne demande pas la deuxième : active-la dans Réglages → Autorisations si tu veux que la solution de secours soit prête. Si Android arrête ça aussi, tu reçois une notification."
        }
       },
       {

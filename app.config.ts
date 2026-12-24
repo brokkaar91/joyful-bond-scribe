@@ -66,22 +66,24 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     './modules/pauseloop-native/plugin/withPauseLoopNative',
-    // The Focus widget on the home screen (src/widgets, Geoff 2026-12-13: W5).
+    // The widgets on the home screen (src/widgets): first the all-in-one with the time left per app
+    // and Focus (Geoff, 2026-12-24), then the total screen time (2026-12-13).
     [
       'react-native-android-widget',
       {
         widgets: [
           {
+            // The name stays: a Focus widget already on someone's home screen becomes this one.
             name: 'Focus',
-            label: '@string/screenlimit_widget_focus',
+            label: '@string/screenlimit_widget_timeleft',
             // A reference, so Android shows it in the phone's language (res/values*/strings.xml).
-            description: '@string/screenlimit_widget_focus_desc',
+            description: '@string/screenlimit_widget_timeleft_desc',
             minWidth: '250dp',
             minHeight: '110dp',
             targetCellWidth: 4,
             targetCellHeight: 2,
             resizeMode: 'horizontal|vertical',
-            previewImage: './assets/widget-focus-preview.png',
+            previewImage: './assets/widget-timeleft-preview.png',
             updatePeriodMillis: 1800000,
           },
           {

@@ -12,8 +12,8 @@ Positioning: an awareness app for phone and AI use, 18+ (young adults 18–29, N
 Tagline: "Take back your life." Second slogan (never together with it): "Less scrolling. More living."  Subline: "Pause before you scroll. Think before you prompt."
 
 ## 0. The pause
-Every pause is a short breathing moment (8 s; 16 s or 24 s when a limit is used up) with one sourced fact, then a
-free choice. Look and logo: `docs/brand/BRAND.md`.
+Every pause is a short breathing moment (8 s; 16 s or 24 s when a limit is used up), then a free choice. Since
+2026-12-24 without a fact: one a day is in Insights (docs/DECISIONS.md). Look and logo: `docs/brand/BRAND.md`.
 
 ## 1. Onboarding (tap-only, never typing)
 | ID | Screen | Content |
@@ -23,7 +23,7 @@ free choice. Look and logo: `docs/brand/BRAND.md`.
 | O2 | More time for | Goal chips (read, move, outside, friends, make something, learn, music, rest…); per goal pick 1–3 suggested mini versions of 1–5 min (e.g. "Read 2 pages", "Walk around the block") — these feed P4 and nudges |
 | O2b | Your own mind | The AI pillar: "Think first. Prompt second." 2 fact cards with evidence badge; segmented choice of AI strictness |
 | O3a | Accessibility disclosure | Google Play prominent disclosure: WHAT PAUSELOOP8 SEES (which app is open; and — only if you enable Feed filter / Browser AI — the parts of those screens needed) / WHAT PAUSELOOP8 NEVER DOES (read messages, type, click, send data). Checkbox + "Allow" |
-| O3b | Permissions | Usage access, Display over other apps, Notifications, Accessibility; each row open/granted state, deep link, short why |
+| O3b | Permissions | Two (2026-12-24): usage access and Accessibility. Display over other apps only without Accessibility; notifications later, on Today |
 | O4 | Apps & budget | Installed launcher apps with real icons + 7-day average; preselect top scrollers and AI apps; daily budget chips (suggestion = ~20 % below current, or "measure a week first") |
 | O4b | If nothing changes | Age-range chip → years projection from the phone's real 7-day average: daily_hours × (80 − age) ÷ 16 years. Always paired with "what you can win back" at the budget |
 | O4c | Firmness | Gentle / Balanced / Strict (see §8) |

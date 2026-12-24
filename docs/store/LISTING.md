@@ -28,12 +28,12 @@ ScreenLimit is an app blocker that puts one calm breath between you and the apps
 App blocker, focus mode and screen time tracker in one, for people who want to use their phone less, not lose it.
 
 HOW IT WORKS
-• A pause before your apps: before Instagram, TikTok, YouTube or any social media app you pick, you breathe along for 8 seconds. Open it again that day and the pause gets a little longer. Then you choose: do something else, or open it anyway. Keep scrolling, and the Scroll limit takes over.
+• A pause before your apps: before Instagram, TikTok, YouTube or any social media app you pick, you breathe along for 8 seconds. Open it again that day and the pause gets a little longer. Then you choose: do something else, open it anyway, or be done with it for today. Keep scrolling, and the Scroll limit takes over.
 • Stop doomscrolling: the Scroll limit puts a pause right in the middle of a long scroll. Late at night it shows what stopping now means for your sleep.
 • Focus: one tap and your distracting apps rest for half an hour or longer. Calls and chats keep working.
 • App block: apps closed on a schedule. Bedtime, study, deep work, or a whole digital detox evening. Blocks that start on their own.
 • Strict mode: a block you can’t stop halfway. Still need an app? Wait 15 minutes first.
-• App limit: a daily screen time limit for each app.
+• App limit: a daily screen time limit for each app. A widget on your home screen shows what is left.
 • Site block: the same blocks for sites in your browser. Close gambling and adult sites for free, with anonymous help lines right on the block screen.
 • Your week on one screen: time won back, your top apps and how often you opened them. Share it as one image.
 
@@ -74,12 +74,12 @@ ScreenLimit is een app blocker die één rustige ademhaling zet tussen jou en de
 Apps blokkeren, Focus en inzicht in je schermtijd in één app, voor iedereen die minder op zijn telefoon wil zitten zonder hem kwijt te raken.
 
 ZO WERKT HET
-• Een pauze vóór je apps: vóór Instagram, TikTok, YouTube of elke andere sociale media-app die je kiest, adem je 8 seconden mee. Open je hem die dag opnieuw, dan duurt de pauze iets langer. Daarna kies jij: iets anders doen, of hem toch openen. Blijf je scrollen, dan neemt de Scroll limit het over.
+• Een pauze vóór je apps: vóór Instagram, TikTok, YouTube of elke andere sociale media-app die je kiest, adem je 8 seconden mee. Open je hem die dag opnieuw, dan duurt de pauze iets langer. Daarna kies jij: iets anders doen, toch openen, of vandaag niet meer. Blijf je scrollen, dan neemt de Scroll limit het over.
 • Stop met doomscrollen: de Scroll limit zet een pauze midden in lang scrollen. ’s Avonds laat zie je wat nu stoppen betekent voor je nachtrust.
 • Focus: één tik en je afleidende apps rusten een halfuur of langer. Bellen en chatten blijft werken.
 • App block: apps dicht op vaste tijden. Bedtijd, studeren, diep werk, of een hele avond digitale detox. Blokken die vanzelf beginnen.
 • Strict mode: een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten.
-• App limit: een daglimiet voor je schermtijd per app.
+• App limit: een daglimiet voor je schermtijd per app. Een widget op je beginscherm laat zien wat je nog over hebt.
 • Site block: dezelfde blokken voor sites in je browser. Gok- en 18+-sites sluit je gratis af, met anonieme hulplijnen direct op het blokkadescherm.
 • Je week op één scherm: teruggewonnen tijd, je topapps en hoe vaak je ze opende. Te delen als één afbeelding.
 
@@ -122,12 +122,12 @@ ScreenLimit ist ein App-Blocker, der einen ruhigen Atemzug zwischen dich und die
 App-Blocker, Focus und Bildschirmzeit im Blick, alles in einer App. Für alle, die weniger am Handy hängen wollen, ohne es wegzuwerfen.
 
 SO FUNKTIONIERT’S
-• Eine Pause vor deinen Apps: Vor Instagram, TikTok, YouTube oder jeder anderen Social-Media-App, die du wählst, atmest du 8 Sekunden mit. Öffnest du sie am selben Tag wieder, wird die Pause etwas länger. Dann entscheidest du: was anderes machen oder trotzdem öffnen. Scrollst du weiter, übernimmt das Scroll limit.
+• Eine Pause vor deinen Apps: Vor Instagram, TikTok, YouTube oder jeder anderen Social-Media-App, die du wählst, atmest du 8 Sekunden mit. Öffnest du sie am selben Tag wieder, wird die Pause etwas länger. Dann entscheidest du: was anderes machen, trotzdem öffnen oder heute nicht mehr. Scrollst du weiter, übernimmt das Scroll limit.
 • Doomscrolling stoppen: Das Scroll limit setzt eine Pause mitten ins lange Scrollen. Spät abends zeigt es dir, was Aufhören jetzt für deinen Schlaf bedeutet.
 • Focus: Ein Tipp, und deine ablenkenden Apps haben eine halbe Stunde oder länger Pause. Anrufe und Chats gehen weiter.
 • App block: Apps zu festen Zeiten zu. Schlafenszeit, Lernen, konzentriertes Arbeiten oder ein ganzer Digital-Detox-Abend. Sperren, die von selbst starten.
 • Strict mode: eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten.
-• App limit: ein Tageslimit für deine Bildschirmzeit, für jede App einzeln.
+• App limit: ein Tageslimit für deine Bildschirmzeit, für jede App einzeln. Ein Widget auf dem Startbildschirm zeigt, was noch übrig ist.
 • Site block: dieselben Sperren für Websites in deinem Browser. Glücksspiel- und Erwachsenen-Websites sperrst du gratis.
 • Deine Woche auf einem Bildschirm: zurückgewonnene Zeit, deine Top-Apps und wie oft du sie geöffnet hast. Als ein Bild teilbar.
 
@@ -170,12 +170,12 @@ ScreenLimit est un bloqueur d’apps qui glisse une respiration calme entre toi 
 Bloqueur d’apps, mode focus et suivi du temps d’écran dans une seule app, pour celles et ceux qui veulent moins utiliser leur téléphone, pas s’en débarrasser.
 
 COMMENT ÇA MARCHE
-• Une pause avant tes apps : avant Instagram, TikTok, YouTube ou n’importe quel réseau social que tu choisis, tu respires 8 secondes. Tu la rouvres le même jour ? La pause s’allonge un peu. Ensuite, c’est toi qui choisis : faire autre chose, ou l’ouvrir quand même. Tu continues à scroller ? La Scroll limit prend le relais.
+• Une pause avant tes apps : avant Instagram, TikTok, YouTube ou n’importe quel réseau social que tu choisis, tu respires 8 secondes. Tu la rouvres le même jour ? La pause s’allonge un peu. Ensuite, c’est toi qui choisis : faire autre chose, l’ouvrir quand même, ou en finir pour aujourd’hui. Tu continues à scroller ? La Scroll limit prend le relais.
 • Stopper le doomscroll : la Scroll limit place une pause en plein milieu d’un long scroll. Tard le soir, elle te montre ce qu’arrêter maintenant change pour ton sommeil.
 • Focus : une touche, et tes apps qui distraient se mettent en pause pour une demi-heure ou plus. Les appels et les messages passent toujours.
 • App block : des apps fermées à heures fixes. Coucher, révisions, travail concentré, ou toute une soirée de détox digitale. Des blocages qui démarrent tout seuls.
 • Strict mode : un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes.
-• App limit : une limite de temps d’écran par jour, pour chaque app.
+• App limit : une limite de temps d’écran par jour, pour chaque app. Un widget sur ton écran d’accueil montre ce qu’il te reste.
 • Site block : les mêmes blocages pour les sites de ton navigateur. Les jeux d’argent et les sites pour adultes se bloquent gratuitement.
 • Ta semaine sur un seul écran : le temps regagné, tes apps les plus utilisées et combien de fois tu les as ouvertes. À partager en une image.
 

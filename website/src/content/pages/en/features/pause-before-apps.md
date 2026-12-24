@@ -1,8 +1,8 @@
 ---
 title: "Pause before opening apps: how ScreenLimit's pause works"
 h1: "A calm pause before the apps that pull you in"
-description: "ScreenLimit shows a short breathing pause before Instagram, TikTok or any app you pick. Then you choose: do something else, or open it anyway."
-lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, read one sourced fact, and then you choose. It never says no."
+description: "ScreenLimit shows a short breathing pause before Instagram, TikTok or any app you pick. Then you choose: do something else, open it, or be done for today."
+lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, and then you choose. It never says no."
 keyword: "pause before opening apps"
 kind: feature
 updated: 2026-12-24
@@ -10,7 +10,9 @@ faq:
   - q: "How long is the pause?"
     a: "The first pause of the day takes 8 seconds. Open the same app again that day and it fills twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
   - q: "Can I skip the pause?"
-    a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: do something else, or open the app anyway."
+    a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: do something else, open the app anyway, or be done with it for today."
+  - q: "What does 'Done for today' do?"
+    a: "It closes that one app until 06:00 the next morning. Changed your mind? 'Open anyway' still lets you in for 10 minutes, and you can open the app again in ScreenLimit whenever you want."
   - q: "Which apps can I pause?"
     a: "Any app on your phone. The free version pauses one app, and you pick which; Premium pauses every app you choose."
 related:
@@ -24,10 +26,11 @@ related:
 
 ## How the pause works
 
-1. **The shield fills up.** Breathe in while it fills, out while it empties. The first pause of the day takes 8 seconds and shows one short fact with its source.
+1. **The shield fills up.** Breathe in while it fills, out while it empties. The first pause of the day takes 8 seconds.
 2. **Then you choose.** "Do something else" closes the app and takes you back to your home screen. No lecture, no streak lost.
 3. **Or open it anyway.** The app opens, and moving around inside it never brings the pause back. One pause per opening.
-4. **Keep scrolling, and the [Scroll limit](/features/doomscroll-limit) takes over.** It starts at 15 minutes, and you choose your own time.
+4. **Or be done with it.** "Done for today" keeps the app closed until 06:00. One tap on a good moment saves you a dozen decisions later that evening.
+5. **Keep scrolling, and the [Scroll limit](/features/doomscroll-limit) takes over.** It starts at 15 minutes, and you choose your own time.
 
 Under the shield you see how many minutes you spent in that app today and how often you opened it. After 23:00 the pause turns darker, so it doesn't light up your room.
 

@@ -3,8 +3,8 @@
 > Take back your life. Second line: "Less scrolling. More living." (Dutch: "Minder scherm. Meer leven.")
 
 An Android app blocker against doomscrolling, in English, Dutch, German and French. Open an app you
-chose and a short breathing pause comes first, with one sourced fact. Then you choose: do something else, or
-open anyway. Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
+chose and a short breathing pause comes first. Then you choose: do something else, open it anyway, or be done with it
+for today. Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 
 Everything stays on the phone. No analytics, no ads, no trackers.
 

@@ -152,7 +152,7 @@ Merken is al het moeilijkste, want doomscrollen draait op de automatische piloot
 
 - **Geef nieuws een vaste tijd en plek.** Kies een of twee betrouwbare bronnen, bijvoorbeeld de NOS-app of je krant, en een vast moment, zoals na het ontbijt. Dan weet je wat ertoe doet zonder dat het de hele dag doordruppelt.
 - **Haal nieuws uit je feed.** Een nieuwssite met een begin en een eind is iets anders dan nieuws tussen eindeloze posts, zoals het dagboekonderzoek al liet zien.
-- **Geef het scrollen een einde.** Bepaal vóór je de app opent wanneer je stopt. ScreenLimit, de Android-app die wij maken, heeft een [Pauze](/nl/features/pause-before-apps) vóór de apps die jij kiest, waar je kunt kiezen voor iets anders doen, en een [Scroll limit](/nl/features/doomscroll-limit) die je midden in een lange scrollsessie onderbreekt (voor iedereen gratis op 15 minuten).
+- **Geef het scrollen een einde.** Bepaal vóór je de app opent wanneer je stopt. ScreenLimit, de Android-app die wij maken, heeft een [Pauze](/nl/features/pause-before-apps) vóór de apps die jij kiest, waar je kunt kiezen voor iets anders doen, en een [Scroll limit](/nl/features/doomscroll-limit) die je midden in een lange scrollsessie onderbreekt (gratis, na een tijd die je zelf kiest; hij begint op 15 minuten).
 - **Laat je telefoon buiten de slaapkamer.** Dat haalt de sterkste prikkel van allemaal weg.
 
 Het volledige stappenplan staat in [stoppen met doomscrollen](/nl/blog/how-to-stop-doomscrolling). En ben je benieuwd wat al die minuten bij elkaar optellen, probeer dan de [schermtijdcalculator](/nl/screen-time-calculator).

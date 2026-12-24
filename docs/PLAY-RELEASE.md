@@ -39,8 +39,8 @@ In Play Console: **Create app**.
 
 | Veld | Invullen |
 |---|---|
-| App name | `ScreenLimit – App Blocker` |
-| Default language | English (United Kingdom) – en-GB |
+| App name | `ScreenLimit: Screen Time Guard` |
+| Default language | English (United States) – en-US |
 | App or game | App |
 | Free or paid | Free (Premium verkoop je via in-app aankopen) |
 | Declarations | Beide vinkjes aan (beleid en Amerikaanse exportregels) |
@@ -198,7 +198,9 @@ Neem hem op met de schermopname van je telefoon, zet de telefoon op **Engels**.
 5. (1:00) Ga naar het beginscherm en **open Instagram**: de ScreenLimit-pauze verschijnt.
    Tik **Do something else**.
 6. (1:30) Laat in **Settings → About & privacy** zien dat berichten nooit gelezen worden.
-7. (1:40) Zet in de Android-instellingen de toegankelijkheidsservice **uit**. Open daarna
+7. (1:40) Zet eerst in ScreenLimit bij Settings → Permissions **Show on top of other apps** aan (de start
+   vraagt daar sinds 24 december 2026 niet meer om; de reservedienst heeft het nodig).
+   Zet dan in de Android-instellingen de toegankelijkheidsservice **uit**. Open daarna
    **eerst ScreenLimit één keer** (Android laat de reservedienst niet vanuit de achtergrond
    starten), ga naar het beginscherm en open Instagram opnieuw: de pauze komt nog steeds, via
    de reservedienst, met een melding van ScreenLimit. Trek de meldingenbalk even omlaag. Dat
@@ -262,6 +264,35 @@ proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" m
 - Des textes plus clairs quand Android désactive ScreenLimit.
 - Plus simple : fini le défi de 7 jours.
 - ScreenLimit n’a plus besoin d’accéder au stockage.
+</fr-FR>
+```
+
+**Voor de volgende winkelversie (19, nog niet gebouwd):**
+
+```
+<en-US>
+- New widget: see how much time each app has left, and start Focus with one tap.
+- New on every pause: "Done for today" closes that app until 6 in the morning.
+- Setup is shorter: two switches instead of four.
+- The pause is calmer. One fact a day is in Insights now.
+</en-US>
+<nl-NL>
+- Nieuwe widget: zie hoeveel tijd elke app nog heeft, en start Focus met één tik.
+- Nieuw op elke pauze: met “Vandaag niet meer” blijft die app dicht tot 6 uur ’s ochtends.
+- Korter instellen: twee schakelaars in plaats van vier.
+- De pauze is rustiger. Elke dag één feit vind je nu bij Inzichten.
+</nl-NL>
+<de-DE>
+- Neues Widget: Sieh, wie viel Zeit jede App noch hat, und starte Focus mit einem Tipp.
+- Neu in jeder Pause: „Heute nicht mehr“ lässt die App bis 6 Uhr morgens zu.
+- Kürzere Einrichtung: zwei Schalter statt vier.
+- Die Pause ist ruhiger. Jeden Tag ein Fakt steht jetzt unter Einblicke.
+</de-DE>
+<fr-FR>
+- Nouveau widget : vois le temps qu’il reste à chaque app et lance Focus en une touche.
+- Nouveau sur chaque pause : « Fini pour aujourd’hui » ferme l’app jusqu’à 6 h du matin.
+- Configuration plus courte : deux boutons au lieu de quatre.
+- La pause est plus calme. Un fait par jour t’attend maintenant dans Bilan.
 </fr-FR>
 ```
 

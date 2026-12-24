@@ -1,7 +1,7 @@
 # Takenlijst ScreenLimit
 
 Wat er nog moet gebeuren tot de lancering, in een logische volgorde. Vink af met `[x]`.
-Laatst bijgewerkt: 24 december 2026.
+Laatst bijgewerkt: 25 december 2026.
 
 ## 1. Mail en website
 - [x] `hello@getscreenlimit.com` ontvangen (Cloudflare Email Routing) en versturen (Gmail + Brevo)
@@ -27,16 +27,15 @@ Laatst bijgewerkt: 24 december 2026.
 - [ ] Privacybeleid en voorwaarden in het Duits en Frans (nu Engels; voor gebruikers in Duitsland en Frankrijk is een eigen taal netter)
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
-## 1c. Focus-widget testen
+## 1c. De nieuwste versie testen
 - [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 18 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/lrjMvp0dPFFAAFAkBmXC2fiWOz9IhF1RgAF0hKvlfPI.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 tot en met 17 kun je overslaan. Er is een kant-en-klare opdracht voor Claude in Chrome (`opdracht-play-console.txt`, verstuurd op 24 december).
 - [ ] Winkelvermelding vervangen in Play Console: de volledige beschrijving (`docs/store/LISTING.md`), de 8 screenshots per taal (`docs/store/screenshots/`) en de functieafbeelding (`docs/store/feature-graphic-*.jpg`). De beelden tonen nu de echte app.
-- [ ] Eerst zelf testen met de Premium-testversie (APK, 24 december 2026, met “Total screen time” op de widget): https://expo.dev/artifacts/eas/tWLKJ0EbWjriIUm5aROKwNhVJksvs3ssz1HRtZbKEfM.apk · installeren: `TESTING.md`, "Of: de testversie met Premium". Daarna hoofdstuk 1 tot en met 5 nalopen.
-- [ ] Volgende winkelversie (doet Claude, als Geoff klaar is met testen): “Total screen time” op de widget zit nog niet in versiecode 18
+- [ ] Eerst zelf testen met de Premium-testversie (APK, 25 december 2026: nieuwe widget, “Vandaag niet meer”, twee toestemmingen): @@APK@@ · installeren: `TESTING.md`, "Of: de testversie met Premium". Loop daarna hoofdstuk 1 tot en met 5 en hoofdstuk 8 na. **Vooral 1.9:** komt de pauze ook met “Weergeven over andere apps” uit?
+- [ ] Volgende winkelversie, versiecode 19 (doet Claude, als Geoff klaar is met testen): de nieuwe widget, “Vandaag niet meer”, de kortere start en de meldingen op een later moment zitten nog niet in versiecode 18. De release-opmerkingen staan klaar in `docs/PLAY-RELEASE.md`, en de nieuwe winkelbeelden in `docs/store/`
 - [ ] Versiecode 18 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, hoofdstuk 6 (de gratis maand starten) en vooral hoofdstuk 7 (de gratis versie met één app)
-- [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
-- [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
-- [ ] Gratis account: op 60 tikken start Focus ook, en alleen je gratis app gaat dicht
-- [ ] Instellingen → Widgets op je beginscherm: schermtijd-widget plaatsen, kijken of het getal klopt met Android's Digitaal welzijn, en wisselen tussen “Eén getal” en “Je week”
+- [ ] De widget “Tijd over & Focus” op je beginscherm zetten en testen (`TESTING.md`, 8.4 tot en met 8.10)
+- [ ] Gratis account: de widget laat alleen je gratis app zien, en op 60 tikken start Focus voor die ene app
+- [ ] Tweede widget, “Totale schermtijd”: klopt het getal met Android's Digitaal welzijn? (`TESTING.md`, 5.1)
 
 ## 2. Google Play: testen
 - [ ] Opzoeken of het ontwikkelaarsaccount persoonlijk of zakelijk is (Instellingen → Ontwikkelaarsaccount → Accountgegevens)
@@ -73,7 +72,7 @@ Laatst bijgewerkt: 24 december 2026.
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
 ## 5. Beslissingen die nog open staan
-- [ ] **Kiezen: nieuwe widgets** (Geoff, 2026-12-24: Focus mag compacter, en liever "hoeveel tijd heb je nog in je apps" dan het totaal): https://claude.ai/artifact/McivrsSXmksNLUNYG59RYu. Zes voorbeelden voor tijd over (Balkjes, Ringen, Het schild, Eén balk, Wie is het eerst op?, Alles in één) en drie voor Focus (Eén rij, Vierkant, Eén knop). Advies: Ringen + Eén rij, en Total screen time als tweede keuze bij Instellingen. Een widget loopt niet live mee: hij springt zodra je een app verlaat, en verder elk halfuur. Pas bouwen na Geoffs keuze, in vier talen, daarna een nieuwe Premium-test-APK.
+- [x] Nieuwe widgets kiezen (2026-12-24): “Alles in één”, met een groen balkje als Focus loopt. Gebouwd, met een eigen stap in de start. “Totale schermtijd” blijft de tweede keuze. De andere voorbeelden: https://claude.ai/artifact/McivrsSXmksNLUNYG59RYu
 - [x] Gratis versie houden of niet? Middenweg gekozen en gebouwd (2026-12-22): 1 app gratis, eerste maand gratis bij het jaarabonnement.
 - [x] Wat is gratis en wat is Premium? (2026-12-23) Eén app helemaal gratis, zonder halve functies: pauze, App limit, Scroll limit op je eigen tijd, blokken en Focus. Premium: al je apps, Strict mode, elke website en de weekanalyse.
 - [ ] Idee, voor na de lancering: standen (School, Werk, Weekend), met één tik andere apps en limieten. Past bij Premium, want je hebt er pas iets aan met meer apps.

@@ -17,7 +17,7 @@ Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after openi
 48 dp. Run a few of these next to each other in one command; four at a time is fine.
 
 Query: `lang=nl|en|de|fr` · `premium=0|1` · `trial=1` (with premium=1: in the free month) · `onboarded=0` (first start) · `detect=0` (accessibility off) ·
-`usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `empty=1` (no use at
+`usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `done=1` (first app "Done for today") · `overlay=0|1` (show on top) · `empty=1` (no use at
 all) · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
 **The phone pictures on the website** come from here too. Do this whenever a screen, a name or a slogan changes

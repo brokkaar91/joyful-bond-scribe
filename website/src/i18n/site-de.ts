@@ -54,7 +54,7 @@ export const de: SiteText = {
     title: 'Weniger Bildschirm. Mehr Leben.',
     lead: 'ScreenLimit ist dein Screen Time Guard: Apps sperren, ein Scroll limit setzen und Focus. Es hält dich vor den Apps auf, die dich reinziehen, und dann entscheidest du. Sanft, wenn du willst. Konsequent, wenn du es brauchst.',
     small: 'Gratis starten · Kein Konto nötig · Deine Daten bleiben auf deinem Handy',
-    shotPause: 'Die Pause von ScreenLimit: Das Schild schließt sich über der App und atmet mit dir, mit deinen Minuten und Öffnungen von heute.',
+    shotPause: 'Die Pause von ScreenLimit: Der Schild schließt sich über der App und atmet mit dir, mit deinen Minuten und Öffnungen von heute.',
     shotThink: 'Erst denken: zwei Minuten selbst nachdenken, bevor die KI aufgeht.',
   },
   recognition: {
@@ -72,7 +72,7 @@ export const de: SiteText = {
     steps: [
       ['Wähl deine Apps', 'Instagram, TikTok, YouTube – alles, was dich reinzieht.'],
       ['Öffne sie wie immer', 'ScreenLimit ist mit einer kurzen Atempause da und zeigt dir, wie viele Minuten du heute schon dort warst und wie oft du sie geöffnet hast.'],
-      ['Du entscheidest', 'Mach was anderes oder öffne sie trotzdem. Scrollst du weiter, übernimmt das Scroll limit. Mit jedem Öffnen an diesem Tag wird die nächste Pause etwas länger. Ohne Predigt.'],
+      ['Du entscheidest', 'Mach was anderes, öffne sie trotzdem oder sag: heute nicht mehr. Scrollst du weiter, übernimmt das Scroll limit. Mit jedem Öffnen an diesem Tag wird die nächste Pause etwas länger. Ohne Predigt.'],
     ] as Pair[],
   },
   timers: {
@@ -84,6 +84,7 @@ export const de: SiteText = {
       ['Ein Hinweis bei 80 %', 'Öffnest du eine App, deren Zeit fast aufgebraucht ist, hörst du es einmal an diesem Tag.'],
       ['Dann eine längere Pause, nie eine Sperre', '„Die 30 Minuten für Instagram sind für heute um.“ Weitermachen geht trotzdem.'],
       ['Dein Ziel unter „Heute“', 'Zurückgewonnene Zeit diese Woche, neben dem Ziel, das deine Limits setzen.'],
+      ['Auf dem Startbildschirm', 'Ein Widget zeigt, wie viel Zeit jede App heute noch hat, mit Focus in einem Tipp.'],
     ] as Pair[],
     shot: 'App limits in ScreenLimit: ein Limit pro App, und wie viel Zeit pro Woche sie zusammen zurückholen.',
   },
@@ -99,7 +100,7 @@ export const de: SiteText = {
       ['Ein Scroll-Meter', 'Sieh, wie weit dein Daumen gekommen ist, in Metern. Er unterscheidet auch Scrollen von Schauen: Ein langes Video oder ein Podcast bekommt nie eine Pause.'],
       ['Ein Bildschirm, der dimmt', 'Machst du weiter, wird der Bildschirm langsam dunkler und wärmer. Lieber nicht? Schalt es aus.'],
     ] as Pair[],
-    shotPause: 'Das Scroll limit am Tag: wie weit dein Daumen gescrollt hat, mit einem Fakt samt Quelle.',
+    shotPause: 'Das Scroll limit am Tag: wie weit dein Daumen gescrollt hat und wie du dich jetzt fühlst.',
     shotToday: 'Heute in ScreenLimit: wie viel Zeit heute noch bleibt, was du diese Woche zurückgewonnen hast, und Focus.',
   },
   ladder: {
@@ -109,6 +110,7 @@ export const de: SiteText = {
     firmness: 'Konsequenz {n} von 4',
     rungs: [
       ['Pause', 'Atme mit dem Schild, bevor die App aufgeht – mit jedem Öffnen an diesem Tag etwas länger. Dann mach was anderes oder öffne sie, und das Scroll limit übernimmt.', 'Gratis', 1],
+      ['Heute nicht mehr', 'Ein Tipp auf der Pause, und diese App bleibt bis 06:00 zu. Doch nötig? Dann geht sie noch für 10 Minuten auf.', 'Gratis', 2],
       ['Focus jetzt', 'Stell ein, wie lange deine Apps Pause haben, von 5 Minuten bis 4 Stunden. Früher aufhören geht.', 'Gratis', 2],
       ['Sperren nach Zeitplan', 'Schlafenszeit, Lernen, konzentriertes Arbeiten: Starte mit einer fertigen Vorlage, wähl die Apps, die am stärksten ziehen, und dreh an den Stundenrädern. Sie starten von selbst.', 'Gratis', 3],
       ['Strict mode', 'Eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten: Der Impuls geht meistens von selbst vorbei. Ein echter Notfall? 3 Sekunden gedrückt halten, und sie geht sofort auf, 3-mal pro Woche.', 'Premium', 4],

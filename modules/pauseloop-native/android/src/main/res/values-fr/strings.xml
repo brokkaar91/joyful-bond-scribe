@@ -5,8 +5,8 @@
   <string name="screenlimit_stopped_channel">ScreenLimit est désactivé</string>
   <string name="screenlimit_stopped_title">Tes pauses sont désactivées</string>
   <string name="screenlimit_stopped_text">Android a désactivé ScreenLimit : tes apps s’ouvrent donc sans pause. Appuie pour le réactiver.</string>
-  <string name="screenlimit_widget_focus">ScreenLimit Focus</string>
-  <string name="screenlimit_widget_focus_desc">Lance Focus en un geste : 15, 30 ou 60 minutes, ou 2 heures.</string>
+  <string name="screenlimit_widget_timeleft">Temps restant &amp; Focus</string>
+  <string name="screenlimit_widget_timeleft_desc">Le temps qu’il reste à chacune de tes apps aujourd’hui, avec Focus en une touche.</string>
   <string name="screenlimit_widget_screentime">Temps d’écran total</string>
   <string name="screenlimit_widget_screentime_desc">Ton temps d’écran total aujourd’hui, toutes les applis ensemble, comparé à ta journée habituelle. Choisis son style dans ScreenLimit.</string>
 </resources>

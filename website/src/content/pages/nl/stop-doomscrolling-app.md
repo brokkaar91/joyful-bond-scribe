@@ -28,7 +28,7 @@ Het lastige aan doomscrollen is niet het beginnen. Het is het stoppen, want een 
 
 ## Moment één: voordat de app opengaat
 
-Je kiest de apps die je meetrekken, bijvoorbeeld TikTok, Instagram en YouTube. Open je er een, dan vult een schild zich 8 seconden terwijl je meeademt, met één kort feit en de bron erbij. Daarna kies jij: "Iets anders doen" brengt je terug naar je beginscherm, "Toch openen" opent de app, en blijf je scrollen, dan neemt de Scroll limit het over. Open je hem dezelfde dag opnieuw, dan duurt de pauze iets langer. Morgen begint hij weer kort.
+Je kiest de apps die je meetrekken, bijvoorbeeld TikTok, Instagram en YouTube. Open je er een, dan vult een schild zich 8 seconden terwijl je meeademt. Daarna kies jij: "Iets anders doen" brengt je terug naar je beginscherm, "Vandaag niet meer" houdt de app dicht tot 06:00, en "Toch openen" opent hem. Blijf je scrollen, dan neemt de Scroll limit het over. Open je hem dezelfde dag opnieuw, dan duurt de pauze iets langer. Morgen begint hij weer kort.
 
 Waarom dit werkt: in een gecontroleerd experiment bleek het belangrijkste deel van zo'n pauze een duidelijke optie om te stoppen, meer nog dan het wachten zelf. We lopen het onderzoek door in [Doomscrollen stoppen: 7 stappen die echt werken](/nl/blog/how-to-stop-doomscrolling). Meer over de pauze op [de eigen pagina](/nl/features/pause-before-apps).
 

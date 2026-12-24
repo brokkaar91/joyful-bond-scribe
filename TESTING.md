@@ -35,12 +35,15 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 1.1 | Open Instagram | De pauze komt meteen, met "Iets anders doen" en "Toch openen" allebei in beeld |
+| 1.1 | Open Instagram | De pauze komt meteen, zonder feitje, met drie knoppen in beeld: "Iets anders doen", "Toch openen" en paars "Vandaag niet meer" |
 | 1.2 | Tik na de pauze op **Toch openen** en open een paar Reels en profielen | Geen nieuwe pauze |
 | 1.3 | Ga naar je beginscherm en open Instagram **binnen een minuut** weer | Geen pauze: dat is hetzelfde bezoek |
 | 1.4 | Wacht **twee minuten** en open Instagram weer | De pauze komt opnieuw, en duurt langer |
 | 1.5 | Zet je scherm twee minuten uit en ontgrendel met Instagram nog open | De pauze komt opnieuw |
 | 1.6 | Open je bankapp en DigiD of itsme | Nooit een pauze |
+| 1.7 | Tik op de pauze op **Vandaag niet meer** en open Instagram meteen weer | "Vandaag niet meer", met "Instagram gaat om 06:00 weer open". Onderaan staat twee minuten lang "Per ongeluk getikt? Zet terug" |
+| 1.8 | Kijk bij Blocks → App block | Een paarse kaart met Instagram en **Weer openen**. Tik je daarop, dan is alles weer gewoon |
+| 1.9 | **Belangrijk.** Zet in de instellingen van je telefoon "Weergeven over andere apps" (of "Bovenop weergeven") uit voor ScreenLimit, laat Toegankelijkheid aan, en open Instagram | De pauze komt nog steeds. Komt hij niet, meld dat dan meteen: dan moet die toestemming terug in de start |
 
 ## 2. Scroll limit en App limit
 
@@ -65,14 +68,14 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 4.1 | Zet in Android bij Toegankelijkheid ScreenLimit uit | Een melding "Je pauzes staan uit" (niet als de reserve het overneemt), en op Vandaag een kaart of het label **Trager** |
+| 4.1 | Zet in Android bij Toegankelijkheid ScreenLimit uit | Een melding "Je pauzes staan uit", en op Vandaag een kaart. Staat "Bovenop andere apps" aan, dan neemt de reserve het over: geen melding, en het label **Trager** |
 | 4.2 | Tik op de kaart of het label → **Weer aanzetten** en zet de schakelaar aan | Je komt vanzelf terug in ScreenLimit |
 
 ## 5. Je cijfers
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 5.1 | Vergelijk "Totale schermtijd" op de widget met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
+| 5.1 | Vergelijk de widget "Totale schermtijd" (Instellingen → Widgets op je beginscherm) met Digitaal welzijn | Ongeveer gelijk (een paar minuten verschil mag) |
 | 5.2 | Kijk na een paar dagen bij Inzichten | Alleen de dagen sinds je begon tellen mee als tijd terug; de dagen ervoor zijn grijs |
 | 5.3 | Instellingen → Mijn gegevens exporteren | Android vraagt waar het bestand heen moet |
 
@@ -102,6 +105,25 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 | 7.10 | Kijk op Vandaag bij "Waar je tijd heen ging" | Er staat "Vandaag", zonder keuze voor week of maand. Met Premium staan die er wel |
 | 7.11 | Open Inzichten | Je ziet je tijd terug en elke dag naast je oude gebruik. Daaronder staat één kaart: "Er zit meer in je week" |
 | 7.12 | Tik op die kaart, op Strict mode, en op een eigen website bij Site block | Alleen hier zie je Premium |
+
+## 8. De start, de meldingen en de widget (nieuw op 24 december)
+
+Wil je de start opnieuw zien? Tik in ScreenLimit op Instellingen → **Alles verwijderen**. Je cijfers en
+instellingen zijn dan weg, en ScreenLimit begint opnieuw. De toestemmingen blijven staan; zet ze eerst uit in je
+telefoon als je die stappen ook wilt zien.
+
+| # | Wat je doet | Wat je moet zien |
+|---|---|---|
+| 8.1 | Loop de start door | Er wordt om twee dingen gevraagd: je gebruiksgegevens (stap 1) en Toegankelijkheid (stap 8). Na het aanzetten kom je vanzelf terug in ScreenLimit |
+| 8.2 | Kijk bij "Zo helpt ScreenLimit" | Drie voorbeelden staan meteen onder elkaar, en nergens een losse letter |
+| 8.3 | Tik bij "Zet je schild aan" op **Niet nu** | Een vel van onder: "Het werkt ook zonder". **Later** brengt je gewoon verder |
+| 8.4 | Stap 9: tik op **Zet op mijn beginscherm** | Je eigen beginscherm met de widget als voorbeeld, en Android vraagt of je hem wilt plaatsen |
+| 8.5 | Rond de start af, open een gekozen app (de pauze komt) en ga terug naar ScreenLimit | Na een seconde komt van onder "Wil je op tijd een seintje?". **Meldingen toestaan** geeft de vraag van Android zelf. Daarna komt hij nooit meer |
+| 8.6 | Kijk op je beginscherm naar de widget | Per app met een limiet een ring met hoeveel tijd er nog is, en het schild telt alles op |
+| 8.7 | Zit een paar minuten in een van die apps en ga terug naar je beginscherm | De ring en het getal zijn meteen bijgewerkt |
+| 8.8 | Tik op de widget op **15** | ScreenLimit opent met Focus aan. Terug op je beginscherm zie je een groen balkje met "nog 15 min", dat elke minuut korter wordt |
+| 8.9 | Stop Focus in ScreenLimit | De vier tijden staan weer op de widget |
+| 8.10 | Stond de oude Focus-widget nog op je beginscherm? | Dan is hij vanzelf de nieuwe geworden. Zo niet: verwijder hem en zet hem opnieuw neer |
 
 ## Meld dit altijd meteen
 

@@ -94,7 +94,9 @@ export default function PermissionsSettings() {
         on={perms.overlay}
         optional={accessibilityOn}
       >
-        {perms.overlay || accessibilityOn ? null : (
+        {perms.overlay ? null : accessibilityOn ? (
+          <TextButton label={tr('Switch it on anyway, so the backup is ready')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
+        ) : (
           <PrimaryButton label={tr('Allow showing on top')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
         )}
       </Item>

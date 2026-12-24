@@ -5,6 +5,60 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-24 — The setup asks for two switches; notifications come later
+
+Geoff: "de permissions in de onboarding naar 2 … En de meldingen dan later bij een slim moment vragen met een pop up van onder".
+
+- **Two in the setup:** usage access (step 1, "your week is already on your phone") and the Accessibility Service (step 8).
+- **"Show on top of other apps" is only for the backup.** An app with a connected accessibility service may open its own
+  screen, so the pause comes up without it. Whoever says "Not now" to that service gets a short sheet, "It works without it,
+  too", that asks for this one; "Later" always works. **Still to be proven on Geoff's phone** (TESTING.md 1.9): if the pause
+  stays away with it off, it comes back as a third switch.
+- **The price of that:** when Android switches the service off, the backup only takes over for people who allowed "on top"
+  themselves. Settings → Permissions offers it, and the notification that ScreenLimit was switched off tells the rest.
+- **Notifications:** a sheet from below on Today, once, the first time back in ScreenLimit after a pause really came up
+  (`src/lib/askNotifications.ts`). It shows the very nudge people would get at 80%, about their own app. "Not now" is final;
+  Settings → Permissions still has the switch. A no in Android's own question no longer opens its settings page.
+- ScreenLimit now also comes back by itself after usage access and "on top" (`SettingsLauncher.comeBackWhen`). Android may
+  refuse, so the texts also say to tap back.
+
+## 2026-12-24 — "Done for today", the third button on a pause; facts move to Insights
+
+Geoff: "ik zag in de pause scherm weer feitjes dit was niet de bedoeling toch. En we hadden laatst een leuke 3e balk bedacht
+paars". Both come from the trial conversation of 2026-12-21 and 22.
+
+- **No fact on a pause any more,** neither the pause nor the Scroll limit pause: a pause is for breathing and choosing. Under
+  the shield only today's minutes and opens stay. One fact a day is at the bottom of Insights, also in the free version, and
+  all of them are in the Awareness library. Think first (off in this build) keeps its fact.
+- **"Done for today"** (NL Vandaag niet meer, DE Heute nicht mehr, FR Fini pour aujourd’hui), purple, on both pauses: that one
+  app is closed until 06:00. Not until midnight, or a late night would open everything again.
+- It is a block for one app (`src/lib/doneForToday.ts`), so it survives a restart and works while ScreenLimit is closed.
+  "Open anyway" still gives ten minutes (rule 5 in CLAUDE.md). Free too, for the free app.
+- **A slip of the thumb must not cost the evening:** the next pause offers "Tapped by mistake? Undo" for two minutes, and
+  Blocks → App block has "Open again" all day. On the widget the app counts as used up.
+- Not on a blocked website and not inside a Focus or a block, where the app is closed already.
+- On short phones the picture on both pauses is smaller, so the three buttons and the numbers fit together. The line about
+  the dimming screen now sits right under "5 more minutes", the button it is about.
+
+## 2026-12-24 — One widget: the time left per app, with Focus under it
+
+Geoff, after six examples (https://claude.ai/artifact/McivrsSXmksNLUNYG59RYu): "Alles in 1 widget word het" and "als je focus
+doet komt er een groen balkje met hoelang nog".
+
+- **Top:** a ring per app with an App limit that runs empty, four at most, the ones that took most first; the shield adds them
+  up. Green, amber from 80% (the same line as the heads-up), gray when used up. Free: the free app. In the morning, before the
+  first of them is opened, it says what was kept yesterday, so "20 minutes left" does not read as time to use up.
+- **Bottom:** Focus with 15, 30, 60 minutes and 2 hours. While a Focus runs, a green bar runs empty with "24 min left".
+- **When it changes:** when you leave one of your apps, at the latest every half hour (Android's own limit), and every minute
+  while a Focus runs and the home screen is in front (`WidgetClock.kt`, off otherwise, so it costs no battery).
+- It keeps Android's widget name `Focus`: one already on a home screen turns into this one. **Total screen time** stays as the
+  second choice in Settings → Home-screen widgets.
+- **Its own step in the setup,** after the switches and only when there is a limit to show: a picture of your own home screen
+  with the real widget, and one button.
+- **"How ScreenLimit helps"** shows its three examples at once. It played them one after the other, which took too long, and
+  it could show a loose letter: the first letter of an app without a known icon, for example one that is no longer on the
+  phone but still in Android's log. Such an app is now never picked for a picture.
+
 ## 2026-12-24 — The widget says "Total screen time"
 
 Geoff, testing on his phone: "de widget is goed maar ipv whole pfone zet total screen time".

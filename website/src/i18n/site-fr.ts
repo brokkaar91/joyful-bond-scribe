@@ -72,7 +72,7 @@ export const fr: SiteText = {
     steps: [
       ['Choisis tes apps', 'Instagram, TikTok, YouTube, tout ce qui t’aspire.'],
       ['Ouvre-les comme d’habitude', 'ScreenLimit intervient avec une courte pause pour respirer, et te montre tes minutes du jour dans l’app et combien de fois tu l’as ouverte.'],
-      ['Tu choisis', 'Fais autre chose, ou ouvre-la quand même. Tu continues à scroller ? La Scroll limit prend le relais. Chaque ouverture dans la journée rallonge un peu la pause suivante. Sans sermon.'],
+      ['Tu choisis', 'Fais autre chose, ouvre-la quand même, ou dis : fini pour aujourd’hui. Tu continues à scroller ? La Scroll limit prend le relais. Chaque ouverture dans la journée rallonge un peu la pause suivante. Sans sermon.'],
     ] as Pair[],
   },
   timers: {
@@ -84,6 +84,7 @@ export const fr: SiteText = {
       ['Un avertissement à 80 %', 'Tu ouvres une app dont le temps est presque écoulé ? Tu en es averti·e une fois dans la journée.'],
       ['Puis une pause plus longue, jamais un verrou', '« Les 30 minutes d’Instagram sont écoulées pour aujourd’hui. » Tu peux quand même continuer.'],
       ['Ton objectif dans Aujourd’hui', 'Le temps regagné cette semaine, à côté de l’objectif fixé par tes limites.'],
+      ['Sur ton écran d’accueil', 'Un widget montre le temps qu’il reste à chaque app aujourd’hui, avec Focus en une touche.'],
     ] as Pair[],
     shot: 'Les App limits dans ScreenLimit : une limite par app, et le temps regagné par semaine qu’ils représentent.',
   },
@@ -99,7 +100,7 @@ export const fr: SiteText = {
       ['Un compteur de scroll', 'Vois jusqu’où ton pouce est allé, en mètres. Il fait aussi la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
       ['Un écran qui s’assombrit', 'Si tu continues, l’écran devient peu à peu plus sombre et plus chaud. Tu préfères sans ? Désactive-le.'],
     ] as Pair[],
-    shotPause: 'La Scroll limit en journée : la distance scrollée par ton pouce, avec un fait sourcé.',
+    shotPause: 'La Scroll limit en journée : la distance scrollée par ton pouce, et comment tu te sens maintenant.',
     shotToday: 'Aujourd’hui dans ScreenLimit : ce qu’il te reste pour la journée, le temps regagné cette semaine, et Focus.',
   },
   ladder: {
@@ -109,6 +110,7 @@ export const fr: SiteText = {
     firmness: 'Fermeté {n} sur 4',
     rungs: [
       ['Pause', 'Respire avec le bouclier avant l’ouverture de l’app, un peu plus longtemps à chaque fois dans la journée. Puis fais autre chose, ou ouvre-la, et la Scroll limit prend le relais.', 'Gratuit', 1],
+      ['Fini pour aujourd’hui', 'Une touche sur la pause, et cette app reste fermée jusqu’à 06:00. Vraiment besoin ? Elle s’ouvre encore 10 minutes.', 'Gratuit', 2],
       ['Focus maintenant', 'Choisis combien de temps tes apps se reposent, de 5 minutes à 4 heures. Tu peux arrêter plus tôt.', 'Gratuit', 2],
       ['Blocages programmés', 'Coucher, révisions, travail concentré : pars d’un modèle tout prêt, choisis les apps qui t’aspirent le plus et tourne les roues des heures. Ils démarrent tout seuls.', 'Gratuit', 3],
       ['Strict mode', 'Un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes : l’envie passe généralement toute seule. Une vraie urgence ? Maintiens 3 secondes et elle s’ouvre tout de suite, 3 fois par semaine.', 'Premium', 4],

@@ -1417,5 +1417,6 @@
  "It works without it, too": "Ça marche aussi sans",
  "Switch ScreenLimit on there. It then comes back by itself. If not, tap back.": "Active ScreenLimit sur cette page. Il revient ensuite tout seul. Sinon, touche Retour.",
  "The pause then comes a second or two later, and Site block doesn’t work. All it needs is this one: show on top of other apps.": "La pause arrive alors une ou deux secondes plus tard, et Site block ne fonctionne pas. Il te reste une seule chose à autoriser : l’affichage par-dessus les autres apps.",
- "The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.": "La pause arrive alors une ou deux secondes plus tard, et Site block ne fonctionne pas. On commence par l’accès à l’utilisation."
+ "The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.": "La pause arrive alors une ou deux secondes plus tard, et Site block ne fonctionne pas. On commence par l’accès à l’utilisation.",
+ "Switch it on anyway, so the backup is ready": "L’activer quand même, pour que le secours soit prêt"
 }

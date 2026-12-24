@@ -16,7 +16,7 @@ Twee delen:
 
 ScreenLimit helpt je minder op je telefoon te zitten. Als je een app opent die jij hebt
 gekozen (Instagram, TikTok…), komt er een korte pauze voordat je verder gaat. Jij kiest altijd
-zelf: "Do something else" of "Open anyway".
+zelf: "Do something else", "Open anyway" of "Done for today".
 
 Je hoeft niets te "kunnen". **Gebruik de app gewoon zoals je zelf zou doen, en schrijf op
 wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten.
@@ -27,13 +27,13 @@ wat je vreemd, lastig of onduidelijk vindt.** Dat is precies wat we willen weten
    ScreenLimit via de Play Store-link.
 2. Open de app en loop de instelling door. Let hierbij op:
    - Begrijp je bij elke stap wat er gebeurt en waarom?
-   - De app vraagt om **vier toestemmingen** (gebruiksgegevens, "Toegankelijkheid",
-     "Weergave over andere apps" en meldingen). Is duidelijk waarom, en voelde het veilig?
+   - De app vraagt om **twee toestemmingen** (gebruiksgegevens en "Toegankelijkheid"), en na je
+     eerste pauze om meldingen. Is duidelijk waarom, en voelde het veilig?
    - Kon je op elk moment terug of overslaan, en klopte dat?
 3. Kies bij "Your apps" de apps die jou echt trekken. Staan jouw drie meest gebruikte apps
    bovenaan?
-4. Open daarna een gekozen app. Je krijgt de pauze. Tik één keer op **Do something else** en één keer
-   op **Open anyway**. Klopt het wat er dan gebeurt?
+4. Open daarna een gekozen app. Je krijgt de pauze. Tik één keer op **Do something else**, één keer
+   op **Open anyway** en 's avonds een keer op **Done for today**. Klopt het wat er dan gebeurt?
 
 ### Dag 2 tot 14: gewoon gebruiken, en één ding per dag proberen
 

@@ -136,7 +136,7 @@ const en = {
     steps: [
       ['Choose your apps', 'Instagram, TikTok, YouTube, whatever pulls you in.'],
       ['Open them as usual', 'ScreenLimit steps in with a short breathing pause, and shows your minutes there today and how often you opened it.'],
-      ['You choose', 'Do something else, or open it anyway. Keep scrolling, and the Scroll limit takes over. Each open that day makes the next pause a little longer. No lectures.'],
+      ['You choose', 'Do something else, open it anyway, or be done with it for today. Keep scrolling, and the Scroll limit takes over. Each open that day makes the next pause a little longer. No lectures.'],
     ] as Pair[],
   },
   timers: {
@@ -148,6 +148,7 @@ const en = {
       ['A heads-up at 80%', 'Open an app with most of its time used, and you hear it once that day.'],
       ['Then a longer pause, never a lock', '“Instagram’s 30 minutes are up for today.” You can still carry on.'],
       ['Your goal on Today', 'Time back this week, next to the goal your limits set.'],
+      ['On your home screen', 'A widget shows what each app has left today, with Focus in one tap.'],
     ] as Pair[],
     shot: 'App limit in ScreenLimit: a limit per app, and the time back a week they add up to.',
   },
@@ -163,7 +164,7 @@ const en = {
       ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Rather not? Switch it off.'],
     ] as Pair[],
-    shotPause: 'The Scroll limit by day: how far your thumb scrolled, with a sourced fact.',
+    shotPause: 'The Scroll limit by day: how far your thumb scrolled, and how you feel now.',
     shotToday: 'Today in ScreenLimit: what is left of today, your time back this week, and Focus.',
   },
   ladder: {
@@ -173,6 +174,7 @@ const en = {
     firmness: 'Firmness {n} of 4',
     rungs: [
       ['Pause', 'Breathe with the shield before the app opens, a little longer each time that day. Then do something else, or open it, and the Scroll limit takes over.', 'Free', 1],
+      ['Done for today', 'One tap on the pause, and that app stays closed until 06:00. Really need it? It still opens for 10 minutes.', 'Free', 2],
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free', 2],
       ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick the apps that pull you most and turn the hour wheels. They start on their own.', 'Free', 3],
       ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
@@ -452,7 +454,7 @@ const nl: SiteText = {
     steps: [
       ['Kies je apps', 'Instagram, TikTok, YouTube: alles waar je in blijft hangen.'],
       ['Open ze zoals altijd', 'Eerst komt een korte ademhalingspauze, met hoeveel minuten je er vandaag al zat en hoe vaak je de app opende.'],
-      ['Jij kiest', 'Doe iets anders, of open hem toch. Blijf je scrollen, dan neemt de Scroll limit het over. Elke keer dat je hem die dag opent, duurt de pauze iets langer. Zonder preek.'],
+      ['Jij kiest', 'Doe iets anders, open hem toch, of zeg: vandaag niet meer. Blijf je scrollen, dan neemt de Scroll limit het over. Elke keer dat je hem die dag opent, duurt de pauze iets langer. Zonder preek.'],
     ],
   },
   timers: {
@@ -464,6 +466,7 @@ const nl: SiteText = {
       ['Een seintje bij 80%', 'Is de tijd van een app bijna op, dan hoor je dat één keer per dag.'],
       ['Daarna een langere pauze, nooit op slot', '‘De 30 minuten van Instagram zitten erop voor vandaag.’ Toch doorgaan kan altijd.'],
       ['Je doel op Vandaag', 'Je teruggewonnen tijd deze week, naast het doel dat je limieten samen vormen.'],
+      ['Op je beginscherm', 'Een widget laat zien hoeveel tijd elke app vandaag nog heeft, met Focus in één tik.'],
     ] as Pair[],
     shot: 'App limit in ScreenLimit: een limiet per app, en hoeveel tijd je daarmee per week terugkrijgt.',
   },
@@ -479,7 +482,7 @@ const nl: SiteText = {
       ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet ScreenLimit ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je toch door, dan wordt het scherm langzaam donkerder en warmer. Liever niet? Zet het uit.'],
     ] as Pair[],
-    shotPause: 'De Scroll limit overdag: hoe ver je duim scrolde, met een feitje mét bron.',
+    shotPause: 'De Scroll limit overdag: hoe ver je duim scrolde, en hoe je je nu voelt.',
     shotToday: 'Vandaag in ScreenLimit: hoeveel tijd je nog hebt, wat je deze week terugkreeg, en Focus.',
   },
   ladder: {
@@ -489,6 +492,7 @@ const nl: SiteText = {
     firmness: 'Strengheid {n} van 4',
     rungs: [
       ['Pauze', 'Adem mee met het schild voordat de app opengaat, en elke keer die dag iets langer. Daarna doe je iets anders, of open je hem, en neemt de Scroll limit het over.', 'Gratis', 1],
+      ['Vandaag niet meer', 'Eén tik op de pauze, en die app blijft dicht tot 06:00. Echt nodig? Dan gaat hij nog 10 minuten open.', 'Gratis', 2],
       ['Focus', 'Kies hoe lang je apps rusten, van 5 minuten tot 4 uur. Eerder stoppen kan altijd.', 'Gratis', 2],
       ["Schema's", 'Bedtijd, Studeren, Diep werk: kies een kant-en-klaar sjabloon, vink de apps aan die je het meest afleiden en draai aan de uurwielen. Ze gaan vanzelf aan.', 'Gratis', 3],
       ['Strict mode', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: meestal is de zin dan al over. Echt een noodgeval? Houd 3 tellen ingedrukt en hij gaat meteen open, 3 keer per week.', 'Premium', 4],

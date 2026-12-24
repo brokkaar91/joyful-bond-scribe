@@ -18,7 +18,7 @@ never together (not in the same line, heading, slide, caption block or video end
 word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
-(8 s, longer when a limit is used up) with a sourced awareness fact, then lets the user choose: "Do something else" or "Open anyway". One pause per opening; staying in the app hands over to the Scroll limit (starts at 15 min).
+(8 s, longer when a limit is used up), then lets the user choose: "Do something else", "Open anyway" or "Done for today" (closed until 06:00). One pause per opening; staying in the app hands over to the Scroll limit (starts at 15 min). No facts on a pause (Geoff, 2026-12-24): one a day is in Insights.
 Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 **Free and Premium (Geoff, 2026-12-23):** free is one app of the user's choice, for good, with nothing cut short: pause,
 App limit, Scroll limit at your own time, unlimited App blocks and Focus. Premium is every app, plus Strict mode, Site block
