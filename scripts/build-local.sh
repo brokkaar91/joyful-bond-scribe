@@ -62,11 +62,21 @@ if [ "${1:-}" = "--premium" ]; then
   OUT=${2:-$A/app-premium.apk}
   export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a,armeabi-v7a # phones only, half the work
 fi
-trap 'rm -rf "$A/work"' EXIT # holds the signing key while it builds
-rm -rf "$A/work" && mkdir -p "$A/work"
+trap 'rm -rf "$A/work" "$A/tmp"' EXIT # work holds the signing key while it builds
+rm -rf "$A/work" "$A/tmp" && mkdir -p "$A/work" "$A/tmp"
+# A temp folder of its own: the bundler keeps compiled files in there, with the profile's settings
+# baked in, and would reuse them for another profile (Premium off in a test build, or on in a store file).
+export TMPDIR=$A/tmp
 export EAS_LOCAL_BUILD_WORKINGDIR=$A/work GRADLE_USER_HOME=$A/gradle CI=1
 export GRADLE_OPTS="-Dorg.gradle.workers.max=4 -Dorg.gradle.daemon=false"
 cd "$REPO"
 npx --yes eas-cli@latest build --local --platform android --profile "$PROFILE" --non-interactive --output "$OUT"
+WANT=off
+if [ "$PROFILE" = "preview-premium" ]; then WANT=on; fi
+if ! python3 "$REPO/scripts/check-premium-flag.py" "$OUT" "$WANT"; then
+  mv "$OUT" "$OUT.wrong"
+  echo "Premium should be $WANT in this build. Do not use $OUT.wrong." >&2
+  exit 1
+fi
 echo "Ready: $OUT"
 echo "Download link: npx eas-cli@latest upload --platform android --build-path $OUT"
