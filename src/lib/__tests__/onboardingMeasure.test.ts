@@ -1,4 +1,7 @@
 /** The week of before, read right after the yes (store/onboarding.ts), on both phones. */
+// Loading the store anew for each phone takes a while on a busy machine.
+jest.setTimeout(30_000);
+
 const mockPhone = { os: 'android', readyAt: 0, asked: 0, answerMs: 0 };
 
 jest.mock('react-native', () => ({

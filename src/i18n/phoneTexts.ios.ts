@@ -16,8 +16,7 @@ export const PHONE_TEXTS: Record<string, string> = {
     'iOS doesn’t let ScreenLimit step in yet, so your apps open without a pause.',
   'Measured on this phone from Android’s screen-time log and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.':
     'Measured on this iPhone from Apple’s Screen Time and ScreenLimit’s own counts. “Before” is your daily average in the 7 days before you started. Nothing leaves your phone.',
-  'Measured on this phone from Android’s screen-time log. The image you share shows totals only, never which apps.':
-    'Measured on this iPhone from Apple’s Screen Time. The image you share shows totals only, never which apps.',
+  'Measured on this phone from Android’s screen-time log.': 'Measured on this iPhone from Apple’s Screen Time.',
   'Every time you opened one of your apps this week.':
     'Every pause before one of your apps this week.',
   'When you set up ScreenLimit there was no screen-time history on this phone to measure, so there is no honest baseline. Grant usage access and your chosen apps will be compared from here on.':
@@ -90,8 +89,8 @@ export const PHONE_TEXTS: Record<string, string> = {
     'Couldn’t reach the App Store. Check your connection and try again.',
   'Your payment is being processed. Premium will unlock automatically once Google Play confirms it.':
     'Your payment is being processed. Premium will unlock automatically once Apple confirms it.',
-  'Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email.':
-    'Purchases: Apple and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your email address, only if you type it in yourself for tips by email.',
+  'Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your school email address, only if you ask for the student price.':
+    'Purchases: Apple and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. And your school email address, only if you ask for the student price.',
   'Free until {date}. After that Premium continues and Google Play charges you.':
     'Free until {date}. After that Premium continues and Apple charges you.',
   'Your e-mail address and your e-mail choice are deleted at once. ScreenLimit keeps working on this phone, and your Premium stays with Google Play.':

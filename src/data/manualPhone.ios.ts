@@ -253,11 +253,11 @@ export const PHONE_MANUAL: PhoneManual = {
     },
 
     /* ------------------------------------------------ privacy, help */
-    'Purchases through Google Play, counting invites with an anonymous number, and your email address only if you type it in yourself for tips.': {
-      en: 'Purchases through the App Store, with an anonymous number, and your email address only if you type it in yourself.',
-      nl: 'Aankopen via de App Store, met een anoniem nummer, en je e-mailadres alleen als je het zelf intypt.',
-      de: 'Käufe über den App Store, mit einer anonymen Nummer, und deine E-Mail-Adresse, nur wenn du sie selbst eingibst.',
-      fr: 'Les achats via l’App Store, avec un numéro anonyme, et ton adresse e-mail seulement si tu la tapes toi-même.',
+    'Purchases through Google Play, counting invites with an anonymous number, and your school email address only if you ask for the student price.': {
+      en: 'Purchases through the App Store, with an anonymous number, and your school email address only if you ask for the student price.',
+      nl: 'Aankopen via de App Store, met een anoniem nummer, en het mailadres van je school alleen als je om de studentenprijs vraagt.',
+      de: 'Käufe über den App Store, mit einer anonymen Nummer, und die Mailadresse deiner Uni oder Schule, nur wenn du den Studi-Preis möchtest.',
+      fr: 'Les achats via l’App Store, avec un numéro anonyme, et l’adresse e-mail de ton école seulement si tu demandes le prix étudiant.',
     },
     'Signing in with Google or an e-mail code is optional. It keeps your e-mail address, and whether you want our e-mails, with Supabase in the EU. Never your screen time or your apps. Delete it any time in Settings → Account.': {
       en: 'Signing in with an e-mail code is optional. It keeps your e-mail address, and whether you want our e-mails, with Supabase in the EU. Never your screen time or your apps. Delete it any time in Settings → Account.',
