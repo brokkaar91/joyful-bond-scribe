@@ -6,6 +6,60 @@ post, hooks, video length, A/B tests, and learning from the numbers. Brand and c
 `docs/brand/BRAND.md` ("Social media"); this file is about what makes content spread.
 What we learned so far is in `docs/social/LEARNINGS.md`. Read both before making content.
 
+## Rule zero (Geoff, 2026-12-24)
+
+Geoff should never have to tell us what's wrong. Every run starts by looking for problems itself
+(failures, spam flags, zero reach, early drop-off, anything repetitive) and fixes all likely causes
+the same day. No rule in this file is a reason to keep doing something the numbers show isn't
+working: change the rule and log why.
+
+## Current strategy: reset of 2026-12-24 (wins over anything below that differs)
+
+Geoff, 2026-12-24: "the content doesn't create followers; you should change the strategy, and you
+don't." He was right. Nine days of data: Instagram reach 0–7 per post, 0 shares, 0 saves, 0 follows,
+three carousels flagged as "potential spam"; TikTok ~200–280 views per video but people leave after
+1.9–2.7 s of 23–32 s videos. The old rule "≥5 posts per variant before deciding" meant we kept testing
+hook labels inside a format that was failing as a whole. New rules:
+
+1. **Judge every post after 24 hours, every day, not only on Mondays.** No waiting for 5 posts when
+   the whole format is at zero.
+2. **Kill fast:** a format that gets under 3 s average watch time (video) or 0 interactions
+   (carousel) three times in a row is stopped. **Scale fast:** anything with ≥5 s average watch, a
+   share, a save or a follow gets two variations in the next three days.
+3. **Escalate:** if a format family has 0 follows after 7 days, change the *format family*, not the
+   hook. Log it in LEARNINGS.md the same day.
+4. **TikTok is the test bed** (it shows every video to ~200 people; Instagram shows ours to almost no
+   one yet). Instagram gets what proved itself on TikTok.
+5. **Video is short and native:** 7–12 s, `reel.py --native --keep <1–2 slides>`: no logo bar, no
+   slide counter, the payoff starts in the first second, the brand only at the end. Instagram Reels
+   get a sound via Buffer's `search_instagram_audio` (low-key, no lyrics).
+6. **Less volume on Instagram:** at most one feed post a day; Stories paused until 100 followers
+   (they had 0–1 views); carousels only Tue/Thu/Sat as save-worthy posts; the waitlist line moves out
+   of the caption (link in bio stays) to rule out the spam flag; 3–5 hashtags.
+7. **Format families to rotate:** A) short native text video (daily); B) Geoff on camera (scripts
+   every day, he films when he can: this is what usually grows a small account); C) carousel, IG only.
+8. **A new account needs activity:** 10–15 minutes a day of real engagement from the account
+   (following and commenting on niche accounts) by Geoff. Claude can't do this.
+
+9. **Never look like a bot (spam flags of 21–23 Dec).** What the flagged posts had in common: the
+   same footer sentence word for word every day, nearly the same 5 hashtags every day (#screentime
+   #digitaldetox #socialmediadetox #unplug), the same template, posted through the API at exactly
+   the same minute. So, every post:
+   - **No fixed sentences.** No footer, no repeated CTA line in captions; every caption written new.
+     Before posting, compare it with the last 14 captions: no sentence of 6+ words may repeat.
+   - **Hashtags rotate:** 3–5 per post from the pool, never the same set twice in 7 days, and no
+     single tag on more than 3 posts in a row.
+   - **Time varies:** post at a random minute in a window (video 16:30–18:00, carousel 18:30–20:30)
+     instead of 17:00/19:00 sharp; never two feed posts within 4 hours.
+   - **No links** or domains in captions or first comments (Instagram treats them as spam).
+   - **After a spam flag:** never repost the same post; wait 24 hours, then a new post with new text
+     and newly rendered files (new file names).
+10. **Never the same thing twice.** Before making anything, list the hooks, topics and facts of the
+    last 21 days (`content/carousels/*/spec.yaml` and Buffer): no topic or fact again (except a
+    deliberate variation of a post that scaled), never the same hook type two days in a row, and
+    rotate the look: alternate dark slides with the other format families (Geoff's own videos,
+    screen recordings of the app). If today's idea resembles one of the last 7 posts, pick another.
+
 ## What we optimize for
 
 1. **Waitlist signups from social** (`?src=instagram`, `?src=instagram-story`, `?src=tiktok`).

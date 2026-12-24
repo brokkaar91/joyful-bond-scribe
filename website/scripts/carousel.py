@@ -71,6 +71,7 @@ PAD = 96
 # Where the logo sits, where content may start and how much room stays free at the bottom.
 # render() switches these for "format: story".
 HEADER_Y, TOP, BOTTOM = 84, 190, 90
+SHOW_HEADER = True  # "header: false" in a spec hides wordmark and counter (native-looking Reels)
 FEED = (1350, 84, 190, 90)
 STORY = (1920, 270, 400, 300)
 TEXT, SECONDARY, EMERALD, ON_ACCENT = brand.TEXT, brand.SECONDARY, brand.EMERALD, brand.ON_ACCENT
@@ -152,6 +153,8 @@ def glass(img, box, radius=48):
 
 def base(index: int, total: int) -> Image.Image:
     img = brand.slide_background(W, H).convert("RGBA")
+    if not SHOW_HEADER:
+        return img
     img.alpha_composite(brand.wordmark(56), (PAD, HEADER_Y))
     if total > 1:
         d = ImageDraw.Draw(img)
@@ -277,8 +280,9 @@ def slide(spec: dict, index: int, total: int) -> Image.Image:
 
 
 def render(spec_path: Path, out: Path | None = None) -> list[Path]:
-    global H, HEADER_Y, TOP, BOTTOM
+    global H, HEADER_Y, TOP, BOTTOM, SHOW_HEADER
     spec = yaml.safe_load(spec_path.read_text())
+    SHOW_HEADER = spec.get("header", True)
     H, HEADER_Y, TOP, BOTTOM = STORY if spec.get("format") == "story" else FEED
     out = out or spec_path.parent
     out.mkdir(parents=True, exist_ok=True)
