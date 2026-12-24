@@ -28,9 +28,9 @@ Laatst bijgewerkt: 24 december 2026.
 - [ ] Een moedertaalspreker de Duitse en Franse app één keer laten doorlopen
 
 ## 1c. Focus-widget testen
-- [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 15 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/gFDIi-b4HPIfXlQI0NdGaPn6LtjeovMwmqoDm-1gmrc.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 tot en met 14 kun je overslaan. Er is een kant-en-klare opdracht voor Claude in Chrome (`opdracht-play-console.txt`, verstuurd op 23 december).
+- [ ] Eerst de proefperiode op 30 dagen zetten (zie hoofdstuk 5), dan versiecode 18 uploaden in Play Console (gesloten test). Bestand: https://expo.dev/artifacts/eas/lrjMvp0dPFFAAFAkBmXC2fiWOz9IhF1RgAF0hKvlfPI.aab · tekst: `docs/PLAY-RELEASE.md`, "Release-opmerkingen". Versiecode 7 tot en met 17 kun je overslaan. Er is een kant-en-klare opdracht voor Claude in Chrome (`opdracht-play-console.txt`, verstuurd op 24 december).
 - [ ] Winkelvermelding vervangen in Play Console: de volledige beschrijving (`docs/store/LISTING.md`), de 8 screenshots per taal (`docs/store/screenshots/`) en de functieafbeelding (`docs/store/feature-graphic-*.jpg`). De beelden tonen nu de echte app.
-- [ ] Versiecode 15 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, hoofdstuk 6 (de gratis maand starten) en vooral hoofdstuk 7 (de gratis versie met één app)
+- [ ] Versiecode 18 op je telefoon zetten via de testlink en `TESTING.md` nalopen (een half uur): pauze, limieten, blokken, wat er gebeurt als Android ScreenLimit uitzet, hoofdstuk 6 (de gratis maand starten) en vooral hoofdstuk 7 (de gratis versie met één app)
 - [ ] Op Vandaag “Zet Focus op je beginscherm” en de widget plaatsen
 - [ ] Op 30 tikken: ScreenLimit opent met Focus aan, widget wordt groen met “Focus tot …”
 - [ ] Gratis account: op 60 tikken start Focus ook, en alleen je gratis app gaat dicht
@@ -66,6 +66,7 @@ Laatst bijgewerkt: 24 december 2026.
 ## 4. Verklaringen bij het indienen (`docs/PLAY-RELEASE.md`, hoofdstuk 4 en 5)
 - [x] Demonstratievideo opnemen (draaiboek in hoofdstuk 5) en op YouTube zetten als "Niet vermeld"
 - [ ] Play Console → App-content → **Inloggegevens**: de uitleg voor de beoordelaar vervangen (tekst in `docs/PLAY-RELEASE.md`, hoofdstuk 4, "App access"). De oude noemde de Scroll limit nog Premium en een proefweek van 7 dagen.
+- [ ] Play Console → App-content → **Veiligheid van gegevens**: bij E-mailadres alleen de doelen App-functionaliteit en Fraudepreventie, beveiliging en naleving (deel E van de opdracht voor Claude in Chrome). De app vraagt geen mailadres meer voor tips.
 - [ ] Verklaring toegankelijkheid (Accessibility API) met de video
 - [ ] Verklaring foreground service (Special use) met dezelfde video
 
@@ -91,10 +92,12 @@ Laatst bijgewerkt: 24 december 2026.
 - [ ] Lifetime: kies een einddatum voor het lanceringsaanbod (€59,99 i.p.v. €119,99). Daarna: prijs in Play Console naar €119,99 en `LIFETIME_OFFER` op `false`.
 - [x] Gratis voorproefje van het weekrapport voor gratis gebruikers (gebouwd 12-12)
 - [ ] De naam: er bestaan al een kinder-app “ScreenLimit: Kids Mode & Timer” in Google Play en een gestopt programma met een Wikipedia-pagina (24 december 2026). Advies: de naam houden en altijd voluit schrijven. Wil je toch een andere, beslis dat vóór de lancering. Uitleg in `docs/seo/AI-VERMELDINGEN.md`.
-- [ ] YouTube: een kanaal voor ScreenLimit koppelen in Buffer (gratis tot 3 kanalen, je gebruikt er 2). AI's lezen YouTube veel vaker dan Instagram en TikTok. Daarna zet Claude de video's er vanzelf op.
+- [ ] YouTube: een kanaal voor ScreenLimit koppelen in Buffer (gratis tot 3 kanalen, je gebruikt er 2). AI's gebruiken YouTube vaak als bron; Instagram en TikTok stonden in het onderzoek niet tussen de bronnen. Daarna zet Claude de video's er vanzelf op.
 
 ## 6. Na de lancering (`docs/store/LISTING.md`, "Na de lancering")
 - [ ] iPhone-versie: eigen gesprek https://claude.ai/code/session_01PsatrXRLyJ5Ucvv2QdcYm3, branch `iphone`, bouwopdracht `docs/IPHONE.md` op die branch (2026-12-22). Eerst alleen het uitzoekwerk en de tekeningen. Geoff regelt: Apple Developer-account (€ 99 per jaar), Apple's toestemming voor Family Controls (voor de app en voor elk los onderdeel), en een iPhone om op te testen.
+- [ ] Website (doet Claude): overal “January 2027” en “januari 2027” vervangen, de wachtlijst wordt een knop naar Google Play, en de regel Status op `/about` en `/nl/about` bijwerken
+- [ ] De mails uit de vrijdagse perstaak versturen naar de schrijvers van lijstjes, en elke maand de vijf vragen uit `docs/seo/AI-VERMELDINGEN.md` aan ChatGPT en Gemini stellen
 - [ ] Store listing experiment: korte beschrijving, daarna screenshots (elk minstens 7 dagen)
 - [ ] Reviews beantwoorden in Play Console
 - [ ] Na een maand de zoektermen bekijken en de tekst bijstellen

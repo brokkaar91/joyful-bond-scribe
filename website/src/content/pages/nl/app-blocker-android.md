@@ -10,7 +10,7 @@ faq:
   - q: "Is ScreenLimit gratis?"
     a: "Ja. De gratis versie is voor één app die jij kiest, met pauze, Scroll limit, App limit, blokken op schema en Focus, zonder halve functies. Gok- en pornosites blokkeren is ook gratis. Premium doet het voor al je apps, met Strict mode, websites blokkeren en je hele weekrapport erbij."
   - q: "Heb ik een account nodig?"
-    a: "Nee. Je gebruikt ScreenLimit zonder account, en je gebruik blijft op je telefoon. Een account is optioneel."
+    a: "Nee. Je installeert de app, kiest je apps en begint. Je gebruik blijft op je telefoon."
   - q: "Kan ik een app nog openen als ik hem echt nodig heb?"
     a: "Ja. Bij een pauze kies je altijd zelf 'Toch openen'. Zelfs Strict mode heeft een uitweg na een wachttijd, plus een noodopening drie keer per week."
   - q: "Is ScreenLimit er ook voor iPhone?"
