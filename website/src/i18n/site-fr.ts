@@ -260,6 +260,7 @@ export const fr: SiteText = {
       blocker: 'Bloqueur d’apps pour Android',
       calculator: 'Calculateur de temps d’écran',
       compare: 'Comparer les apps',
+      about: 'À propos et presse',
     },
     legal: '© 2026 ScreenLimit · getscreenlimit.com · 13 ans et + · Pas un dispositif médical · Pas de traceurs, pas de pub',
   },

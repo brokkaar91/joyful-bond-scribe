@@ -12,6 +12,7 @@ import WaitlistForm from './WaitlistForm.astro';
 import facts from '../../data/facts.json';
 import { PRICES, SITE_URL, TEXT, USD_PRICES, fill, localPath, type Lang } from '../../i18n/site';
 import { shipped } from '../../config/shipped';
+import { appSchema } from '../../lib/schema';
 
 interface Props {
   lang: Lang;
@@ -39,20 +40,14 @@ const faq = t.faq.items.map(([q, a]) => [q, fill(a, { yearly: price.yearly, mont
 
 const home = new URL(localPath(lang, '/'), SITE_URL).href;
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'ScreenLimit',
-    operatingSystem: 'Android',
-    applicationCategory: 'LifestyleApplication',
-    description: t.meta.description,
+  appSchema(lang, {
     url: home,
-    inLanguage: lang,
+    description: t.meta.description,
     offers: [
       { '@type': 'Offer', name: t.pricing.free, price: '0', priceCurrency: 'EUR' },
       { '@type': 'Offer', name: `${t.pricing.premium} (${t.nav.pricing})`, price: '39.99', priceCurrency: 'EUR' },
     ],
-  },
+  }),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

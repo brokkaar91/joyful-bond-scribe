@@ -86,7 +86,11 @@ for (const file of pages) {
 
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
-      JSON.parse(m[1]);
+      const ld = JSON.parse(m[1]);
+      // An older program was also called ScreenLimit (src/lib/schema.ts), so the app always goes by its full name.
+      for (const item of [ld].flat().filter((x) => x['@type'] === 'SoftwareApplication')) {
+        if (item.name !== 'ScreenLimit: Screen Time Guard' || !item.disambiguatingDescription) err(page, 'structured data: the app needs its full name and says which ScreenLimit it is');
+      }
     } catch {
       err(page, 'structured data (JSON-LD) does not parse');
     }

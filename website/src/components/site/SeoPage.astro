@@ -13,6 +13,7 @@ import ShareButtons from './ShareButtons.astro';
 import { SITE_URL, localPath, type FullLang } from '../../i18n/site';
 import { findPage, pagePath, type SeoPage } from '../../lib/pages';
 import { getPosts, postPath } from '../../lib/blog';
+import { appSchema } from '../../lib/schema';
 
 interface Props {
   lang: FullLang;
@@ -85,17 +86,7 @@ const jsonLd: object[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) },
 ];
 if (d.kind !== 'compare') {
-  jsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'ScreenLimit',
-    operatingSystem: 'Android',
-    applicationCategory: 'LifestyleApplication',
-    url: SITE_URL,
-    description: d.description,
-    inLanguage: lang,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  });
+  jsonLd.push(appSchema(lang, { url: SITE_URL, description: d.description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }));
 }
 if (d.faq?.length) {
   jsonLd.push({

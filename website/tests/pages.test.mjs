@@ -11,6 +11,7 @@ import { parse } from 'yaml';
 const ROOT = new URL('../src/content/pages/', import.meta.url).pathname;
 const BLOG = new URL('../src/content/blog/', import.meta.url).pathname;
 const PAGES = new URL('../src/pages/', import.meta.url).pathname;
+const PUBLIC = new URL('../public/', import.meta.url).pathname;
 const MIN_WORDS = { landing: 450, feature: 350, compare: 800, tool: 300 };
 
 function walk(dir) {
@@ -42,6 +43,7 @@ function exists(href, lang) {
   if (blog) return blogExists(lang, blog[1]);
   const slug = clean.slice(1);
   if ((lang === 'nl' ? nl : en).has(slug)) return true;
+  if (/\.[a-z]+$/.test(slug)) return fs.existsSync(path.join(PUBLIC, slug));
   const rel = clean === '/' ? 'index' : slug;
   return [`${rel}.astro`, `${rel}/index.astro`].some((f) => fs.existsSync(path.join(PAGES, f))) || /^\/help\/[a-z-]+$/.test(clean);
 }

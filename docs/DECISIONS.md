@@ -5,6 +5,22 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-24 — Named by AI assistants: no ads now, a facts page instead
+
+Geoff asked how ScreenLimit can show up in ads in ChatGPT, Gemini and other assistants, "of gewoon organisch genoemd
+worden". The research, with sources, the plan and the monthly check: `docs/seo/AI-VERMELDINGEN.md`.
+
+- **No ads for now.** In the Netherlands only ChatGPT sells them, a click costs about ten times what a download brings in,
+  and an ad does not make an assistant recommend the app. Measuring installs would take a tracker in the app.
+- **Organic:** lists of the best apps, YouTube, Reddit and Google Play reviews. The Friday press task now looks for authors
+  of such lists first.
+- **The name existed before.** A parental-control program called ScreenLimit closed in 2019 and still has a Wikipedia page,
+  and Google Play has "ScreenLimit: Kids Mode & Timer". No trademark "ScreenLimit" in TMview that day. We keep the name
+  and always write it in full, "ScreenLimit: Screen Time Guard", at first mention.
+- **The site says which one we are:** the page /about (facts, prices, data, logo files, "Not the older ScreenLimit"), linked
+  in every footer, and `website/src/lib/schema.ts`, the one place for what search engines read about the app.
+  `npm run seo:check` fails when a page describes the app without its full name.
+
 ## 2026-12-24 — The 7-day plan by email is gone too, and the app asks for no email address
 
 Geoff, asked whether the free 7-day plan on the website could stay: "Nee haal het weg en ook in de app".
