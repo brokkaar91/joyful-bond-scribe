@@ -29,6 +29,8 @@ struct EngineState: Codable, Equatable {
   var askedAgain = 0
   /// What iOS has been asked for: the name of each set of alarms and its stamp.
   var alarms: [String: String] = [:]
+  /// The app or an extension is telling iOS about the alarms, since then (see `alarmWork`).
+  var settingSince: Double?
   /// The moment the alarm clock is set for.
   var alarmAt: Double?
   /// The shield whose button asked for ScreenLimit, until ScreenLimit has seen it.

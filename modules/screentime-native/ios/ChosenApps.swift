@@ -6,13 +6,15 @@ import ManagedSettings
 extension ScreenTime {
   /// Adds apps to the ones we know, or completes them. Returns those same apps.
   static func remember(_ found: some Sequence<Application>) -> [ChosenApp] {
+    var result: [ChosenApp] = []
+    var changed = false
     SharedStore.shared.locked {
       var known = apps
-      var result: [ChosenApp] = []
       for app in found {
         guard let token = app.token else { continue }
         let index = known.firstIndex { $0.token == token || ($0.bundleId != nil && $0.bundleId == app.bundleIdentifier) }
         var entry = index.map { known[$0] } ?? ChosenApp(id: app.bundleIdentifier ?? id(for: token), token: token)
+        changed = changed || entry.token != token
         entry.token = token
         entry.name = app.localizedDisplayName ?? entry.name
         entry.bundleId = app.bundleIdentifier ?? entry.bundleId
@@ -20,8 +22,9 @@ extension ScreenTime {
         result.append(entry)
       }
       apps = known
-      return result
     }
+    if changed { renewed() }
+    return result
   }
 
   /// An id of our own for an app iOS does not name.

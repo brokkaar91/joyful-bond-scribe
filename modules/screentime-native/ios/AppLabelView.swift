@@ -23,8 +23,20 @@ final class AppLabelView: ExpoView {
     host.view.frame = bounds
   }
 
+  /// A list of every app draws hundreds of these, so the file is only read again when it changed.
+  private static var read: (at: Date?, tokens: [String: ApplicationToken]) = (nil, [:])
+
+  private static func token(_ id: String) -> ApplicationToken? {
+    let file = SharedStore.shared.folder.appendingPathComponent("apps.json").path
+    let at = (try? FileManager.default.attributesOfItem(atPath: file))?[.modificationDate] as? Date
+    if at == nil || at != read.at {
+      read = (at, Dictionary(ScreenTime.apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a }))
+    }
+    return read.tokens[id]
+  }
+
   func draw() {
-    guard let token = ScreenTime.apps.first(where: { $0.id == appId })?.token else {
+    guard let token = AppLabelView.token(appId) else {
       host.rootView = AnyView(EmptyView())
       return
     }

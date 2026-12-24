@@ -14,16 +14,17 @@ struct ChosenApp: Codable {
 }
 
 /// Carries out what the engine decides, with Apple's Screen Time API. The app and
-/// its extensions all go through `run`, one at a time.
+/// its extensions all go through `change`, one at a time.
 enum ScreenTime {
   private static let store = ManagedSettingsStore(named: .init("screenlimit"))
   /// Apple's limits.
   private static let mostShields = 50
   private static let mostSites = 50
 
-  /// Changes something, then brings the shields and the alarms up to date.
+  /// Changes something, then brings the shields up to date. The alarms come after
+  /// this: `setAlarms`.
   @discardableResult
-  static func run<T>(_ work: (inout Engine, _ now: Double) -> T) -> T {
+  static func change<T>(_ work: (inout Engine, _ now: Double) -> T) -> T {
     let files = SharedStore.shared
     return files.locked {
       var engine = load(files)
@@ -32,12 +33,38 @@ enum ScreenTime {
       engine.tidy(at: now)
       let result = work(&engine, now)
       engine.keepWatch(at: now)
-      shield(engine, now, files)
-      let failed = setAlarms(&engine, now, files)
+      engine.state.alarmAt = engine.nextChange(after: now)
+      shield(engine, now)
       if engine.state != before { files.write(engine.state, to: "state.json") }
-      files.add(engine.log + failed)
+      files.add(engine.log)
       return result
     }
+  }
+
+  /// For the extensions: a change and its alarms. iOS may put an extension to sleep
+  /// once it has answered, so it waits for the alarms; but not for long, because iOS
+  /// may be waiting for that same extension before it sets one.
+  @discardableResult
+  static func run<T>(_ work: (inout Engine, _ now: Double) -> T) -> T {
+    let result = change(work)
+    let done = DispatchSemaphore(value: 0)
+    DispatchQueue.global(qos: .userInitiated).async {
+      awake { setAlarms() }
+      done.signal()
+    }
+    _ = done.wait(timeout: .now() + 2)
+    return result
+  }
+
+  /// iOS ends a process that is put to sleep while it holds a shared file, so it has
+  /// to stay awake until we are done.
+  static func awake<T>(_ work: () throws -> T) rethrows -> T {
+    let done = DispatchSemaphore(value: 0)
+    ProcessInfo.processInfo.performExpiringActivity(withReason: "Screen Time") { ending in
+      if !ending { done.wait() }
+    }
+    defer { done.signal() }
+    return try work()
   }
 
   static func load(_ files: SharedStore = .shared) -> Engine {
@@ -46,9 +73,12 @@ enum ScreenTime {
       state: files.read(EngineState.self, from: "state.json") ?? EngineState())
   }
 
-  /// Whole milliseconds. An alarm that comes a moment early counts as on time.
-  static func clock(_ state: EngineState) -> Double {
-    let now = (Date().timeIntervalSince1970 * 1000).rounded(.down)
+  /// Now, in whole milliseconds.
+  private static var clock: Double { (Date().timeIntervalSince1970 * 1000).rounded(.down) }
+
+  /// An alarm that comes a moment early counts as on time.
+  private static func clock(_ state: EngineState) -> Double {
+    let now = clock
     guard let alarm = state.alarmAt, alarm > now, alarm - now < 5000 else { return now }
     return alarm
   }
@@ -77,13 +107,18 @@ enum ScreenTime {
       apps = known
       return true
     }
-    // The alarms still hold the old tokens: forget their stamps, so all are set anew.
-    if changed { run { engine, _ in engine.state.alarms = [:] } }
+    if changed { renewed() }
+  }
+
+  /// Apps got new tokens. The alarms still hold the old ones: forget their stamps, so
+  /// all are set anew.
+  static func renewed() {
+    change { engine, _ in engine.state.alarms = [:] }
   }
 
   // MARK: - Shields
 
-  private static func shield(_ engine: Engine, _ now: Double, _ files: SharedStore) {
+  private static func shield(_ engine: Engine, _ now: Double) {
     let tokens = Dictionary(apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
     let covered = Set(engine.covered(at: now).compactMap { tokens[$0] }.prefix(mostShields))
     if store.shield.applications ?? [] != covered { store.shield.applications = covered.isEmpty ? nil : covered }
@@ -96,30 +131,40 @@ enum ScreenTime {
 
   // MARK: - Alarms
 
-  /// Sets what is new or changed and stops the rest. Returns what iOS refused.
-  private static func setAlarms(_ engine: inout Engine, _ now: Double, _ files: SharedStore) -> [Happened] {
+  /// Sets what is new or changed and stops the rest.
+  ///
+  /// Never while we hold the files: iOS calls our own monitor before `startMonitoring`
+  /// returns, and that needs them too. On the simulator (2026-12-24) it gave up after
+  /// a second and a half, went on with what it knew, and put back the shield that
+  /// "Open anyway" had just taken away.
+  static func setAlarms() {
+    let files = SharedStore.shared
     let center = DeviceActivityCenter()
-    let tokens = Dictionary(apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
-    let wanted = engine.alarms(at: now)
-    let running = Set(center.activities.map(\.rawValue))
-    let names = Set(wanted.map(\.name))
-    let over = running.subtracting(names)
-    if !over.isEmpty { center.stopMonitoring(over.map { DeviceActivityName($0) }) }
-
-    var set = engine.state.alarms.filter { names.contains($0.key) && running.contains($0.key) }
-    var failed: [Happened] = []
-    for alarm in wanted where set[alarm.name] != alarm.stamp {
-      do {
-        try center.startMonitoring(DeviceActivityName(alarm.name), during: schedule(alarm.when), events: events(alarm, tokens))
-        set[alarm.name] = alarm.stamp
-      } catch {
-        set[alarm.name] = nil
-        failed.append(Happened(at: now, id: alarm.name, what: "refused: \(error)"))
+    var round = AlarmRound()
+    var refused: [Happened] = []
+    while true {
+      let running = Set(center.activities.map(\.rawValue))
+      let work = files.locked { () -> AlarmWork? in
+        var engine = load(files)
+        let before = engine.state
+        let work = engine.alarmWork(at: clock(engine.state), running: running, &round)
+        if engine.state != before { files.write(engine.state, to: "state.json") }
+        files.add(refused)
+        return work
+      }
+      guard let work else { return }
+      refused = []
+      if !work.stop.isEmpty { center.stopMonitoring(work.stop.map { DeviceActivityName($0) }) }
+      let tokens = Dictionary(apps.map { ($0.id, $0.token) }, uniquingKeysWith: { a, _ in a })
+      for alarm in work.start {
+        do {
+          try center.startMonitoring(DeviceActivityName(alarm.name), during: schedule(alarm.when), events: events(alarm, tokens))
+          round.taken[alarm.name] = alarm.stamp
+        } catch {
+          refused.append(Happened(at: clock, id: alarm.name, what: "refused: \(error)"))
+        }
       }
     }
-    engine.state.alarms = set
-    engine.state.alarmAt = engine.nextChange(after: now)
-    return failed
   }
 
   private static func schedule(_ when: Alarm.When) -> DeviceActivitySchedule {

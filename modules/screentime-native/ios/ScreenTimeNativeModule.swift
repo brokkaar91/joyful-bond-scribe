@@ -40,42 +40,39 @@ public class ScreenTimeNativeModule: Module {
 
     AsyncFunction("setPlan") { (json: String) in
       let plan = try JSONDecoder().decode(Plan.self, from: Data(json.utf8))
-      busy {
-        ScreenTime.run { engine, now in
-          SharedStore.shared.write(plan, to: "plan.json")
-          engine.plan = plan
-          engine.tidy(at: now)
-        }
+      change { engine, now in
+        SharedStore.shared.write(plan, to: "plan.json")
+        engine.plan = plan
+        engine.tidy(at: now)
       }
     }
 
     /// "Open anyway": the shield goes, until the user has left the app.
     AsyncFunction("openApp") { (id: String) in
-      busy { ScreenTime.run { engine, now in engine.open(id, at: now) } }
+      change { engine, now in engine.open(id, at: now) }
     }
 
     /// "5 more minutes" on the Scroll limit.
     AsyncFunction("moreTime") { (id: String) in
-      busy { ScreenTime.run { engine, now in engine.more(id, at: now) } }
+      change { engine, now in engine.more(id, at: now) }
     }
 
     AsyncFunction("stopScrolling") { (id: String) in
-      busy { ScreenTime.run { engine, now in engine.stop(id, at: now) } }
+      change { engine, now in engine.stop(id, at: now) }
     }
 
     /// Which shield just opened ScreenLimit, if one did. Only answers once.
     AsyncFunction("takeAsked") { () -> [String: Any]? in
-      busy { ScreenTime.run { engine, now in engine.takeAsked(at: now) } }
-        .map { asked in
-          var line: [String: Any] = ["id": asked.id, "cover": asked.cover, "at": asked.at]
-          if let minutes = asked.minutes { line["minutes"] = minutes }
-          return line
-        }
+      change { engine, now in engine.takeAsked(at: now) }.map { asked in
+        var line: [String: Any] = ["id": asked.id, "cover": asked.cover, "at": asked.at]
+        if let minutes = asked.minutes { line["minutes"] = minutes }
+        return line
+      }
     }
 
     /// What happened on the shields since the last time, for the history on this phone.
     AsyncFunction("takeLog") { () -> [[String: Any]] in
-      busy { SharedStore.shared.takeLog() }.map { item in
+      ScreenTime.awake { SharedStore.shared.takeLog() }.map { item in
         var line: [String: Any] = ["at": item.at, "id": item.id, "what": item.what]
         if let minutes = item.minutes { line["minutes"] = minutes }
         return line
@@ -99,10 +96,12 @@ public class ScreenTimeNativeModule: Module {
       await AppPicker.choose(chosen, words, over: self.appContext)
     }
 
-    /// Every app on this phone, with its name: only in the EU, with permission.
+    /// Every app on this phone: only in the EU, with permission. iOS gives ids, no names.
     AsyncFunction("getInstalledApps") { () async throws -> [[String: String]] in
       let found = try await FamilyActivityData.shared.installedApplications
-      return busy { ScreenTime.remember(found) }.map(appLine)
+      let known = ScreenTime.awake { ScreenTime.remember(found) }
+      setAlarms()
+      return known.map(appLine)
     }
 
     /// Minutes of use per app and hour: only in the EU, with permission.
@@ -111,7 +110,8 @@ public class ScreenTimeNativeModule: Module {
     }
 
     AsyncFunction("refreshApps") { () in
-      busy { ScreenTime.refreshApps() }
+      ScreenTime.awake { ScreenTime.refreshApps() }
+      setAlarms()
     }
 
     View(AppLabelView.self) {
@@ -124,15 +124,17 @@ public class ScreenTimeNativeModule: Module {
   }
 }
 
-/// iOS ends an app that is put to sleep while it holds a shared file, so it has
-/// to stay awake until we are done.
-private func busy<T>(_ work: () throws -> T) rethrows -> T {
-  let done = DispatchSemaphore(value: 0)
-  ProcessInfo.processInfo.performExpiringActivity(withReason: "Screen Time") { ending in
-    if !ending { done.wait() }
-  }
-  defer { done.signal() }
-  return try work()
+/// A change from ScreenLimit itself. Whoever taps "Open anyway" waits for the shield
+/// to go, not for the alarms: iOS can take seconds for those.
+private func change<T>(_ work: (inout Engine, _ now: Double) -> T) -> T {
+  defer { setAlarms() }
+  return ScreenTime.awake { ScreenTime.change(work) }
+}
+
+private let alarms = DispatchQueue(label: "com.getscreenlimit.app.alarms", qos: .userInitiated)
+
+private func setAlarms() {
+  alarms.async { ScreenTime.awake { ScreenTime.setAlarms() } }
 }
 
 /// "It stays on this phone": so not in the iCloud backup either, as on Android.

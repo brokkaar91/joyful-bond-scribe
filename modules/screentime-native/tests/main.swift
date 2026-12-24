@@ -531,5 +531,35 @@ do {
   equal(e.log.last?.what, "opened", "opened on the shield itself: noted here")
 }
 
+// Telling iOS about the alarms: the app and an extension may both want to, at the same moment.
+do {
+  var e = engine(Plan(apps: [app("a")], scroll: scroll10))
+  e.open("a", at: at(12))
+  var ours = AlarmRound(), theirs = AlarmRound()
+  let work = e.alarmWork(at: at(12), running: ["old"], &ours)
+  equal(work?.stop, ["old"], "what is no longer needed stops")
+  equal(work?.start.map(\.name), ["alarm", "alarm.end", "today", "visit.0"], "the clock first: it brings the rest back when we are cut off")
+  check(e.alarmWork(at: at(12), running: ["alarm"], &theirs) == nil, "someone else is at it: leave it to them")
+  check(ours.mine && !theirs.mine, "and we know which of the two we are")
+
+  // While iOS is busy with ours, the extension opens another app. We look again, and see that too.
+  e.plan.apps.append(app("b"))
+  e.open("b", at: at(12, 0, 1))
+  for alarm in work!.start where alarm.name != "today" { ours.taken[alarm.name] = alarm.stamp }
+  let more = e.alarmWork(at: at(12, 0, 2), running: ["alarm", "alarm.end", "visit.0"], &ours)
+  equal(more?.start.map(\.name), ["visit.1"], "only the new one, and not again what iOS just refused")
+  ours.taken["visit.1"] = more!.start[0].stamp
+  check(e.alarmWork(at: at(12, 0, 3), running: ["alarm", "alarm.end", "visit.0", "visit.1"], &ours) == nil, "all told")
+  equal(e.state.settingSince, nil, "and free for the next")
+
+  // The next go asks again for what was refused, and for what iOS has forgotten.
+  var next = AlarmRound()
+  equal(e.alarmWork(at: at(12, 0, 4), running: ["alarm.end", "visit.0", "visit.1"], &next)?.start.map(\.name), ["alarm", "today"], "nothing is lost")
+  // iOS stopped that process halfway: after a while anyone may go on.
+  var later = AlarmRound()
+  check(e.alarmWork(at: at(12, 0, 10), running: [], &later) == nil, "still theirs")
+  check(e.alarmWork(at: at(12, 0, 30), running: [], &later) != nil, "taken over")
+}
+
 print(failures == 0 ? "Engine: all \(checks) checks passed." : "\(failures) of \(checks) checks failed.")
 exit(failures == 0 ? 0 : 1)

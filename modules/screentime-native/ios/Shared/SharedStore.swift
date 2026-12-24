@@ -34,7 +34,8 @@ struct SharedStore {
   }
 
   /// One process at a time. Waits a second at most: a lost update is better
-  /// than an extension that hangs.
+  /// than an extension that hangs. So nothing in `work` may wait for another
+  /// process of ours, and setting an alarm does (see `ScreenTime.setAlarms`).
   func locked<T>(_ work: () -> T) -> T {
     let file = open(folder.appendingPathComponent("lock").path, O_CREAT | O_RDWR, 0o600)
     defer { if file >= 0 { close(file) } }

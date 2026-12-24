@@ -115,3 +115,40 @@ extension Engine {
     return nil
   }
 }
+
+/// One go at telling iOS about the alarms, by the app or by an extension.
+struct AlarmRound {
+  /// What iOS took since the last look: name → stamp.
+  var taken: [String: String] = [:]
+  /// Everything asked in this go. Asking again at once only gives the same answer.
+  var asked: Set<String> = []
+  /// We are the one that is telling iOS.
+  var mine = false
+}
+
+struct AlarmWork: Equatable {
+  var stop: [String]
+  var start: [Alarm]
+}
+
+extension Engine {
+  /// Whoever is at it for longer than this was stopped by iOS halfway.
+  static let settingMs = 15_000.0
+
+  /// What iOS still has to hear, given the alarms it is `running`. Nil when that is
+  /// nothing, or when another process is telling it: that one looks once more
+  /// before it stops, so it sees our changes too.
+  mutating func alarmWork(at now: Double, running: Set<String>, _ round: inout AlarmRound) -> AlarmWork? {
+    if !round.mine, let since = state.settingSince, now >= since, now - since < Engine.settingMs { return nil }
+    let wanted = alarms(at: now)
+    let names = Set(wanted.map(\.name))
+    state.alarms = state.alarms.merging(round.taken) { $1 }.filter { names.contains($0.key) && running.contains($0.key) }
+    round.taken = [:]
+    let work = AlarmWork(
+      stop: running.subtracting(names).sorted().filter { round.asked.insert("stop \($0)").inserted },
+      start: wanted.filter { state.alarms[$0.name] != $0.stamp && round.asked.insert("\($0.name) \($0.stamp)").inserted })
+    round.mine = !work.stop.isEmpty || !work.start.isEmpty
+    state.settingSince = round.mine ? now : nil
+    return round.mine ? work : nil
+  }
+}
