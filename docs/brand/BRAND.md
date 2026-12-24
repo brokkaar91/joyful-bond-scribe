@@ -26,6 +26,26 @@ Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
 - The last slide of every carousel and the end of every video: name, line 2, slogan, waitlist.
   Never "a short pause before you open an app" as the description of what ScreenLimit is.
 
+## How it works (Geoff, 2026-12-24)
+
+The one place for what happens when someone opens an app. Posts, videos, articles, pitches and scheduled tasks
+read it here; when a prompt or an older text says something else, this wins.
+
+- **You open one of your apps, and a breathing pause comes, once:** 8 seconds, then 16 and 24 the more often you
+  open that app on one day. Under the shield are your own minutes and opens in it today. **No fact on a pause:**
+  never show one on the pause screen in a picture, a slide or a video.
+- **Then three choices:** EN "Do something else" · "Open anyway" · "Done for today" — NL "Iets anders doen" ·
+  "Toch openen" · "Vandaag niet meer" — DE "Was anderes machen" · "Trotzdem öffnen" · "Heute nicht mehr" —
+  FR "Faire autre chose" · "Ouvrir quand même" · "Fini pour aujourd’hui". "Done for today" (purple) keeps that one
+  app closed until 06:00; "Open anyway" then still opens it for 10 minutes.
+- **Stay and keep scrolling, and the Scroll limit takes over:** it starts at 15 minutes, and you choose your own time.
+- **An App limit that is used up** gives a longer pause, never a lock, and a heads-up at 80%.
+- **On the home screen:** a widget with the time each app has left today, and Focus in one tap. There is a second one
+  with your total screen time.
+- **The setup asks for two permissions,** usage access and Accessibility. Notifications come after the first pause.
+- **One fact a day,** with its source, is at the bottom of Insights.
+- **Never say** "Let it go" (or "Laat maar" as a button), "open for 5, 10 or 15 minutes", or that every pause shows a fact.
+
 ## Free and Premium (Geoff, 2026-12-23)
 
 The one place for what is free and what it costs. Posts, articles, pitches and scheduled tasks read it
