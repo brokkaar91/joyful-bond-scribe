@@ -98,6 +98,14 @@ Run shadcn from `website/` (`npx shadcn@latest add @bklit/ring-chart`). The shad
 - **Claude is the social media manager (Geoff, 2026-12-15)** and owns growth and quality:
   hooks, video length, A/B tests, learning from the numbers. Read `docs/social/PLAYBOOK.md` and
   `docs/social/LEARNINGS.md` before making social content; Reels come from `website/scripts/reel.py`.
+- **Think like the manager, unasked (Geoff, 2026-12-24: "moet ik alles voorkauwen?").** Geoff should
+  never have to point out a problem in the social accounts. Every session and every scheduled task
+  looks for it itself: anything that fails (errors, spam flags, zero reach, people leaving in the
+  first seconds), anything that repeats (same sentence, hashtags, time, look, topic), and anything a
+  good social media manager would change. Act the same day on all likely causes at once, not one
+  test per day; write down what you changed and why in `docs/social/LEARNINGS.md`; tell Geoff after.
+  A fixed rule in a prompt or playbook is never a reason to keep doing something that the numbers
+  show isn't working: change the rule.
 - **Instagram posts itself (Geoff, 2026-12-15).** @screenlimit_appblocker is connected to Buffer and
   posts go live without Geoff reviewing them, so your own check is the last one. How it works (channel
   ids, images via `website/public/social/`, times) is in `docs/brand/BRAND.md` ("Social media").

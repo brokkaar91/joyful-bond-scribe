@@ -6,6 +6,13 @@ post, hooks, video length, A/B tests, and learning from the numbers. Brand and c
 `docs/brand/BRAND.md` ("Social media"); this file is about what makes content spread.
 What we learned so far is in `docs/social/LEARNINGS.md`. Read both before making content.
 
+## Rule zero (Geoff, 2026-12-24)
+
+Geoff should never have to tell us what's wrong. Every run starts by looking for problems itself
+(failures, spam flags, zero reach, early drop-off, anything repetitive) and fixes all likely causes
+the same day. No rule in this file is a reason to keep doing something the numbers show isn't
+working: change the rule and log why.
+
 ## Current strategy: reset of 2026-12-24 (wins over anything below that differs)
 
 Geoff, 2026-12-24: "the content doesn't create followers; you should change the strategy, and you
