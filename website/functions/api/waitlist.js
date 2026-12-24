@@ -12,9 +12,6 @@
  *   BREVO_TEMPLATE_EN     the id of the English double opt-in template
  *   BREVO_TEMPLATE_NL     the id of the Dutch double opt-in template
  *   BREVO_TEMPLATE_DE / _FR  optional: German and French templates (English until set)
- *   BREVO_TEMPLATE_PLAN_EN / _NL
- *                         optional: the confirmation email for the free 7-day
- *                         plan; without them the waitlist templates are used
  *   REFERRAL_SECRET       optional, secret: switches on invite links. Create
  *                         the Brevo attributes REFERRED_BY, REF_LINK,
  *                         REFERRALS and REF_CREDITED first (README).
@@ -92,14 +89,12 @@ export async function handleWaitlist(request, env, send = fetch) {
   // Where the visitor came from (?src=instagram on a link in a bio or post).
   const channel = slug(field('channel'));
   const source = (channel ? `${place}/${channel}` : place).slice(0, 48);
-  const plan = place === 'plan';
 
   if (!env.BREVO_API_KEY) return reply(200, { ok: true, test: true });
 
-  const planTemplate = lang === 'nl' ? env.BREVO_TEMPLATE_PLAN_NL : env.BREVO_TEMPLATE_PLAN_EN;
   // German and French use their own template once it is set, and the English one until then.
   const own = { en: env.BREVO_TEMPLATE_EN, nl: env.BREVO_TEMPLATE_NL, de: env.BREVO_TEMPLATE_DE, fr: env.BREVO_TEMPLATE_FR }[lang];
-  const template = Number((plan && planTemplate) || own || env.BREVO_TEMPLATE_EN);
+  const template = Number(own || env.BREVO_TEMPLATE_EN);
   const listId = Number(env.BREVO_LIST_ID);
   if (!template || !listId) return reply(500, { ok: false, error: 'not-configured' });
 
@@ -113,7 +108,6 @@ export async function handleWaitlist(request, env, send = fetch) {
     if (inviter && inviter !== email) attributes.REFERRED_BY = inviter;
     confirmed += `?t=${token}`;
   }
-  const redirectionUrl = plan ? `${SITE}${prefix}/plan/start/` : confirmed;
 
   const response = await send('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
     method: 'POST',
@@ -122,7 +116,7 @@ export async function handleWaitlist(request, env, send = fetch) {
       email,
       includeListIds: [listId],
       templateId: template,
-      redirectionUrl,
+      redirectionUrl: confirmed,
       attributes,
     }),
   }).catch(() => null);

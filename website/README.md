@@ -19,7 +19,6 @@ Gebouwd met Astro, statisch, gehost op **Cloudflare Pages**. De wachtlijst loopt
 | App-screenshots (4 talen) | `src/assets/screens/{en,nl,de,fr}/` |
 | Wachtlijst-server | `functions/api/waitlist.js` (via `worker/index.js`) |
 | Uitnodigingen tellen | `functions/api/referral.js`, `server/referral.js` |
-| Gratis 7-dagenplan (teksten) | `src/i18n/plan.ts` |
 | Beveiligingsheaders | `public/_headers` |
 | Deelafbeeldingen (social) | `public/og-en.png`, `public/og-nl.png` |
 
@@ -101,10 +100,8 @@ Zet achter elke link die je deelt `?src=` met een naam van het kanaal. Brevo bew
 | Instagram-bio | `https://getscreenlimit.com/nl/?src=instagram` |
 | TikTok-bio | `https://getscreenlimit.com/nl/?src=tiktok` |
 | LinkedIn-post | `https://getscreenlimit.com/?src=linkedin` |
-| Gratis plan in een post | `https://getscreenlimit.com/nl/plan/?src=instagram` |
 
-Gedeeld vanuit de app komt binnen als `…/share`. Aanmeldingen vanuit de app zelf als
-`app-report` (de kaart onder het weekrapport). In Brevo: **Contacts → filter op SOURCE**.
+Gedeeld vanuit de app komt binnen als `…/share`. In Brevo: **Contacts → filter op SOURCE**.
 
 ## Uitnodigingslinks (3 vrienden = een maand Premium)
 
@@ -157,17 +154,6 @@ zet Premium zelf aan via RevenueCat. Zo aanzetten:
 
 Zonder deze twee geheimen toont de app geen uitnodigingskaart. De link is
 `getscreenlimit.com/i/<code>` en stuurt door naar Google Play.
-
-## Het gratis 7-dagenplan
-
-`/plan/` (en `/nl/plan/`) is een aanmeldpagina voor een gratis plan van 7 dagen. De aanmelding
-komt op dezelfde Brevo-lijst met `SOURCE` = `plan`. Na het bevestigen opent `/plan/start/` met
-het hele plan. De teksten staan in `src/i18n/plan.ts`.
-
-Wil je een eigen bevestigingsmail voor het plan (aanrader: "Bevestig en je plan opent"),
-maak dan twee extra Double opt-in-templates en zet in Cloudflare:
-`BREVO_TEMPLATE_PLAN_EN` en `BREVO_TEMPLATE_PLAN_NL`. Zonder die twee gaat de gewone
-wachtlijstmail.
 
 ## Mensen die je mailen (feedback, support)
 

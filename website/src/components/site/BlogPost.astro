@@ -54,8 +54,8 @@ const copy = {
     about:
       'Geoff builds ScreenLimit, an Android app that puts a short pause between you and the apps that pull you in. He writes about attention, phones and habits, and checks every claim against its source.',
     ctaTitle: 'Want a calm pause before your apps?',
-    ctaBody: 'ScreenLimit is coming to Android. Join the waitlist, or start the free 7-day reset plan today, no app needed.',
-    plan: 'Start the free 7-day plan',
+    ctaBody: 'ScreenLimit is coming to Android. Join the waitlist and you hear it first.',
+    see: 'See how ScreenLimit works',
     more: 'Read next',
     note: 'This article is general information, not medical advice.',
     calcJump: 'Work out how many years of your life go to your phone',
@@ -73,8 +73,8 @@ const copy = {
     about:
       'Geoff bouwt ScreenLimit, een Android-app die een korte pauze zet tussen jou en de apps die je meetrekken. Hij schrijft over aandacht, telefoons en gewoontes, en controleert elke bewering aan de bron.',
     ctaTitle: 'Zin in een rustige pauze vóór je apps?',
-    ctaBody: 'ScreenLimit komt naar Android. Zet je op de wachtlijst, of begin vandaag nog met het gratis 7-dagenplan, zonder app.',
-    plan: 'Start het gratis 7-dagenplan',
+    ctaBody: 'ScreenLimit komt naar Android. Zet je op de wachtlijst, dan hoor je het als eerste.',
+    see: 'Zo werkt ScreenLimit',
     more: 'Lees ook',
     note: 'Dit artikel is algemene informatie, geen medisch advies.',
     calcJump: 'Reken uit hoeveel jaar van je leven naar je telefoon gaat',
@@ -226,7 +226,7 @@ if (d.faq?.length) {
         <h2 id="cta-title">{copy.ctaTitle}</h2>
         <p>{copy.ctaBody}</p>
         <WaitlistForm lang={lang} id="blog" source="blog" />
-        <a class="link-arrow" href={localPath(lang, '/plan')}>{copy.plan} →</a>
+        <a class="link-arrow" href={`${localPath(lang, '/')}#how`}>{copy.see} →</a>
       </section>
 
       {

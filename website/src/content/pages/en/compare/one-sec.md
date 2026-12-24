@@ -17,7 +17,7 @@ faq:
   - q: "Which is cheaper, one sec or ScreenLimit?"
     a: "For a yearly plan, one sec: its FAQ lists €14.99 a year, against €39.99 for ScreenLimit Premium. ScreenLimit gives you the first month free instead of one week, a monthly plan of €6.99 on Android, and lifetime for €59.99 as a launch offer, against €99.99 at one sec."
   - q: "When can I use ScreenLimit?"
-    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready. Until then you can start the free 7-day reset plan, no app needed."
+    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready."
 related:
   - /features/pause-before-apps
   - /features/doomscroll-limit
@@ -100,4 +100,4 @@ To be fair, one sec does some things ScreenLimit does not. It is available today
 
 **Choose one sec if** you want the same pause on an iPhone, a Mac or your desktop browser, or you only need a pause for one app and want the lowest yearly price.
 
-ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page and join the waitlist, or start the free [7-day reset plan](/plan) today, no app needed.
+ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page and join the waitlist.

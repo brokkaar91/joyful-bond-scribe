@@ -53,4 +53,4 @@ That is all. From then on the app works in the background and only shows up at t
 
 ScreenLimit compares your screen time with your own week before you started, measured by Android itself and never guessed. Want to know what is at stake? The [screen time calculator](/screen-time-calculator) shows how many years of your waking life go to your phone at your current pace.
 
-ScreenLimit launches on Android in January 2027. Join the waitlist, or start the free [7-day reset plan](/plan) today.
+ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready.

@@ -54,4 +54,4 @@ ScreenLimit has no account requirement, no ads, no trackers and no analytics. Wh
 
 ## Price
 
-The free version is useful on its own, for as long as you like. Premium costs €6.99 a month or €39.99 a year, with the first month free on the yearly plan, and students pay €19.99 a year. ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready, or start the free [7-day reset plan](/plan) today, no app needed.
+The free version is useful on its own, for as long as you like. Premium costs €6.99 a month or €39.99 a year, with the first month free on the yearly plan, and students pay €19.99 a year. ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready.

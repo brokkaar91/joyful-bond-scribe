@@ -17,6 +17,18 @@ test('pages come from the static assets', async () => {
   assert.equal(await r.text(), 'page');
 });
 
+test('the old 7-day plan opens the guide about the same thing, in its own language', async () => {
+  for (const [from, to] of [
+    ['/plan', '/blog/how-to-stop-doomscrolling/'],
+    ['/plan/start/', '/blog/how-to-stop-doomscrolling/'],
+    ['/nl/plan/?src=instagram', '/nl/blog/how-to-stop-doomscrolling/?src=instagram'],
+  ]) {
+    const r = await route(new Request(`https://getscreenlimit.com${from}`), env);
+    assert.equal(r.status, 301, from);
+    assert.equal(r.headers.get('location'), `https://getscreenlimit.com${to}`);
+  }
+});
+
 test('the form endpoints only take POST', async () => {
   const r = await route(new Request('https://getscreenlimit.com/api/waitlist'), env);
   assert.equal(r.status, 405);

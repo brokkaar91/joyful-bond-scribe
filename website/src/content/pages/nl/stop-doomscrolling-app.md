@@ -53,4 +53,4 @@ Soms weet je al hoe een avond eindigt. Een blok vanaf 23:00 sluit je apps tot de
 
 ScreenLimit vergelijkt je schermtijd met je eigen week voordat je begon, gemeten door Android zelf en nooit geschat. Wil je weten waar het om gaat? De [schermtijd-rekentool](/nl/screen-time-calculator) laat zien hoeveel jaar van je wakkere leven in je huidige tempo naar je telefoon gaat.
 
-ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, of begin vandaag met het gratis [7-dagenplan](/nl/plan).
+ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is.

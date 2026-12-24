@@ -17,7 +17,7 @@ faq:
   - q: "Do I need an account for ScreenLimit?"
     a: "No. You can use ScreenLimit without signing up, and which apps you open and for how long stays on your phone. There are no ads, trackers or analytics."
   - q: "When can I use ScreenLimit?"
-    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready. Until then you can start the free 7-day reset plan, no app needed."
+    a: "ScreenLimit launches on Android in January 2027. Join the waitlist and we will let you know the day it is ready."
 related:
   - /app-blocker-android
   - /features/doomscroll-limit
@@ -87,4 +87,4 @@ To be fair, Opal does two things ScreenLimit does not. It is available today and
 
 **Choose Opal if** you also need to block apps on an iPhone, iPad or Mac, or you want a block that cannot be undone in any way.
 
-ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page and join the waitlist, or start the free [7-day reset plan](/plan) today, no app needed.
+ScreenLimit launches on Android in January 2027. See everything it does on the [app blocker for Android](/app-blocker-android) page and join the waitlist.

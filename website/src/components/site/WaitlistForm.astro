@@ -14,14 +14,12 @@ interface Props {
   /** Where on the page the form sits, sent along so we can see which one works. */
   source: string;
   centered?: boolean;
-  /** Other words for another offer on the same list (the free plan). */
-  text?: { cta?: string; consent?: string; successTitle?: string; successBody?: string };
 }
 
-const { lang, id, source, centered = false, text = {} } = Astro.props;
+const { lang, id, source, centered = false } = Astro.props;
 const t = TEXT[lang];
-const f = { ...t.form, ...text };
-const cta = text.cta ?? t.cta;
+const f = t.form;
+const cta = t.cta;
 ---
 
 <form

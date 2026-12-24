@@ -48,7 +48,7 @@ this bar, it is not published.
 - **`faq`**: 3–5 real questions people search for (check "People also ask"),
   answered in 2–3 sentences each.
 - **Internal links**: 2–4 links to other blog articles (same language) or pages such
-  as `/plan`, `/science`, `/help`, a feature page (`/features/focus-mode`) or
+  as `/science`, `/help`, a feature page (`/features/focus-mode`) or
   `/screen-time-calculator` (Dutch: `/nl/…`). Only to pages that exist.
 
 ## 4. Voice
@@ -76,8 +76,8 @@ this bar, it is not published.
   you choose), Daily limit, App limit (minutes per app per day), Scroll limit (a pause in
   the middle of a long scroll), App block (blocks on a schedule), Site block (Premium;
   gambling and adult sites free), Strict mode (Premium), Focus and the weekly overview (the
-  full one is Premium). There is no 7-day challenge anymore; the free 7-day reset plan on
-  /plan is something else and stays. Never the old names (App timers, Doomscroll limit,
+  full one is Premium). There is no 7-day plan, reset or challenge anymore, in the app or
+  on the site (Geoff, 2026-12-24). Never the old names (App timers, Doomscroll limit,
   Feed filter, Websites); the tests fail on "Doomscroll limit". URLs such as
   /features/app-timers and search keywords like "app timer android" stay as they are,
   because that is what people type. No account; usage stays on the phone; no ads or

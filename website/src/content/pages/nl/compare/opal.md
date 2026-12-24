@@ -17,7 +17,7 @@ faq:
   - q: "Heb ik een account nodig voor ScreenLimit?"
     a: "Nee. Je gebruikt ScreenLimit zonder je aan te melden, en welke apps je opent en hoe lang blijft op je telefoon. Er zitten geen advertenties, trackers of analytics in."
   - q: "Wanneer kan ik ScreenLimit gebruiken?"
-    a: "ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is. Tot die tijd kun je beginnen met het gratis 7-dagenplan, zonder app."
+    a: "ScreenLimit komt in januari 2027 naar Android. Zet je op de wachtlijst, dan hoor je het op de dag dat hij klaar is."
 related:
   - /app-blocker-android
   - /features/doomscroll-limit
@@ -87,4 +87,4 @@ Eerlijk is eerlijk: Opal doet twee dingen die ScreenLimit niet doet. Je kunt het
 
 **Kies Opal als** je ook apps wilt blokkeren op een iPhone, iPad of Mac, of als je een blok wilt dat je op geen enkele manier ongedaan maakt.
 
-ScreenLimit komt in januari 2027 naar Android. Bekijk alles wat hij doet op de pagina [app blocker voor Android](/nl/app-blocker-android) en zet je op de wachtlijst, of begin vandaag met het gratis [7-dagenplan](/nl/plan), zonder app.
+ScreenLimit komt in januari 2027 naar Android. Bekijk alles wat hij doet op de pagina [app blocker voor Android](/nl/app-blocker-android) en zet je op de wachtlijst.

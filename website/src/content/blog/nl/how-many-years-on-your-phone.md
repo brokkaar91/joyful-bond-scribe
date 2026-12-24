@@ -152,6 +152,6 @@ Een uur per dag is ook geen heldendaad, zeker als je weet [wat je er in plaats d
 3. **Geef je telefoon een slaapplek die niet je bed is.** In de avonduren in bed zitten veel van de automatische uren verstopt.
 4. **Meet na een week opnieuw.** Kijk niet alleen naar je totale tijd, maar ook naar hoe vaak je ontgrendelt: minder vaak oppakken is vaak het eerste teken dat het werkt.
 
-ScreenLimit, de Android-app die wij maken, helpt bij de eerste en de laatste stap: een rustige pauze vóór de apps die jij kiest, App limits en een weekoverzicht met je echte cijfers. Je gebruik blijft op je telefoon en je hebt geen account nodig. Wil je liever zonder app beginnen, dan neemt het gratis [7-dagenplan](/nl/plan) je mee langs één kleine verandering per dag.
+ScreenLimit, de Android-app die wij maken, helpt bij de eerste en de laatste stap: een rustige pauze vóór de apps die jij kiest, App limits en een weekoverzicht met je echte cijfers. Je gebruik blijft op je telefoon en je hebt geen account nodig. Wil je liever zonder app beginnen, dan helpt onze gids over [stoppen met doomscrollen](/nl/blog/how-to-stop-doomscrolling) je stap voor stap op weg.
 
 Wat je ook gebruikt: reken het twee keer uit. Een keer nu met je echte getal, en een keer over een maand. Dat tweede getal is het getal dat je wilt delen. Benieuwd waar de cijfers in ScreenLimit vandaan komen? Op onze [wetenschapspagina](/nl/science) staat elke bron.

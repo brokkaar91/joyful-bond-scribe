@@ -257,7 +257,6 @@ export const fr: SiteText = {
       terms: 'Conditions',
       contact: 'Contact',
       deleteAccount: 'Supprimer tes données',
-      plan: 'Reset gratuit de 7 jours',
       blocker: 'Bloqueur d’apps pour Android',
       calculator: 'Calculateur de temps d’écran',
       compare: 'Comparer les apps',

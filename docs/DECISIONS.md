@@ -5,6 +5,18 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-24 — The 7-day plan by email is gone too, and the app asks for no email address
+
+Geoff, asked whether the free 7-day plan on the website could stay: "Nee haal het weg en ook in de app".
+
+- **Website:** /plan and /plan/start are gone, with every link to them (homepage, footer, articles, comparisons, tool) and
+  their confirmation mail. Old links answer 301 to the guide about the same thing, `/blog/how-to-stop-doomscrolling`, in
+  the visitor's language (`MOVED` in `website/worker/index.js`). The waitlist is the only place that asks for an address.
+- **App:** the card "One short tip a week?" is gone, with its screen texts, service and switch. It came from the challenge,
+  and nobody writes such a weekly tip, so it promised something that did not come.
+- **What the app still sends:** purchases (Google Play, RevenueCat), the anonymous number for invites, and a school address
+  only from someone who asks for the student price. Google's data form and the privacy page say the same.
+
 ## 2026-12-23 — The 7-day challenge is gone
 
 Geoff: "Dan moet ook de 7day trail dingen eruit dat hij je meeneemt de eerste 7 dagen." The trial is a month now, and
@@ -17,7 +29,8 @@ the app calmer: some people found it a bit messy.
   (`welcomeToPremium`). The reminder two days before the trial ends stays.
 - **The review card of Google Play** still comes once, after a week of use, on Today. The second moment, after a good
   challenge week, is gone.
-- **The email card "One short tip a week?"** moved under the weekly report. It only showed on the challenge's last day.
+- **The email card "One short tip a week?"** moved under the weekly report; it only showed on the challenge's last day.
+  (Gone on 2026-12-24, see above.)
 - A phone that still had a challenge drops its waiting check-ins once (`dropChallenge`); a tap on one already shown opens
   Insights.
 - **Notifications are named for what they are.** The check-ins were the challenge's, and setup promised an evening reminder
@@ -26,7 +39,7 @@ the app calmer: some people found it a bit messy.
 - **The reminder before the first payment can really arrive.** Without notifications it never would, while the paywall
   promises it: so a trial that starts without them asks for them (`welcomeToPremium`, `allowTrialReminder`), and the plan
   screen says so during the trial. Unexpected costs are the first complaint about apps like ours.
-- **Not touched:** the free 7-day reset plan by email on the website (/plan). It is for people without the app.
+- **Not touched then:** the free 7-day reset plan by email on the website (/plan). Gone on 2026-12-24, see above.
 
 Replaces C3 of 2026-10-03 and the challenge parts of 2026-09-24.
 

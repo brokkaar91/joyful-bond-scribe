@@ -44,8 +44,7 @@ here; when a prompt or an older text says something else, this wins.
   DE "Eine App gratis. Premium für alle." · FR "Une app gratuite. Premium pour toutes."
 - **Never say** "everything is free" (Strict mode, websites and the full week are Premium), "3 apps free",
   "7 days free", "1 free block", "Focus up to 30 minutes" or "the Scroll limit is Premium". There is no
-  "7-day challenge" anymore (Geoff, 2026-12-23): the app no longer takes people through a first week. The free
-  7-day reset plan by email (/plan) is for people without the app, and stays.
+  7-day challenge, plan or reset anymore, in the app or on the site (Geoff, 2026-12-23 and 2026-12-24).
 
 ## Look at this first
 
