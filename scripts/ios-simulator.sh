@@ -4,7 +4,9 @@
 # fails the build; what went wrong is in sim-output/result.txt, next to the pictures.
 #
 # With a yes to Apple's question the simulator lets us cover its own apps, such as
-# Reminders. Apps like Instagram and real minutes of use only exist on a real iPhone.
+# Reminders, and wakes our extension when it should. It never draws the cover ("Nobody
+# cares that effective settings changed in groups [shield]", in screen-time.log), and has
+# no Instagram and no minutes of use. Those only exist on a real iPhone.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT=$PWD/sim-output
@@ -81,48 +83,37 @@ kill "$faces"
 notes setup-nl
 
 FILES=$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime
-# choose <our id> <name>: an app chosen by hand instead of in the setup, with the setup behind us.
+write() { python3 scripts/ios-walk/shield.py "$FILES" "$@" || say "not written down: $*"; }
+# choose <our id> <name>: one more app chosen, by hand, with the setup behind us.
 choose() {
-  xcrun simctl terminate booted "$ID"
+  xcrun simctl terminate booted "$ID" >/dev/null 2>&1
   sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pauseloop8.db" \
-    "update apps set selected = 0;
-     insert or replace into apps (package, label, category, selected) values ('$1', '$2', 'scroll', 1);
+    "insert or replace into apps (package, label, category, selected) values ('$1', '$2', 'scroll', 1);
      insert or replace into settings (key, value) values ('onboardingDone', 'true');" || say "not written down: $2"
 }
-# Apple's screen over a real app. The walk above chose Reminders, if iOS gave it the list of apps.
-if ! grep -q com.apple.reminders "$FILES/plan.json"; then
-  say 'shield: Reminders was not chosen in the setup, so written down by hand'
-  choose ios.com.apple.reminders Reminders
-  xcrun simctl launch booted "$ID"; sleep 10; shot shield-0-chosen-by-hand
-fi
-if grep -q com.apple.reminders "$FILES/plan.json"; then
-  film shield walk shield shield
-  notes after-the-shield
-  # Then a while in the app, out of it, and ScreenLimit stopped. After three quiet
-  # minutes iOS has to wake our extension, which puts the shield back.
-  sleep 75; notes in-the-app
-  xcrun simctl terminate booted com.apple.reminders; xcrun simctl terminate booted "$ID"
-  sleep 250; notes left-alone
-  walk shield-back shield-back
-else
-  say 'shield: iOS did not give us Reminders, so not tried'
-fi
-
-# A pause for an app that is not here, written down by hand.
-# From here on the app does it all itself, as on a real iPhone.
+grep -q com.apple.reminders "$FILES/plan.json" || say 'Reminders was not chosen in the setup, so written down by hand'
+choose ios.com.apple.reminders Reminders
+# Next to it an app that is not here, with a key iOS cannot read: Reminders has to stay covered.
 choose com.instagram.android Instagram
-write() { python3 scripts/ios-walk/shield.py "$FILES" "$1" || say "not written down: $1"; }
 write app
 xcrun simctl launch booted "$ID"; sleep 10; shot 02-with-an-app
 notes with-an-app
 xcrun simctl terminate booted "$ID"
-write tapped
+
+# The tap on Apple's screen over Reminders is written down by hand. The rest is real: the
+# pause, "Open anyway", a while in the app. Then both are closed, and after three quiet
+# minutes iOS has to wake our extension, which covers Reminders again.
+write tapped com.apple.reminders
 film pause walk pause pause
 notes after-the-pause
+xcrun simctl launch booted com.apple.reminders >/dev/null; sleep 75; notes in-the-app
+xcrun simctl terminate booted com.apple.reminders; xcrun simctl terminate booted "$ID"
+sleep 200; notes left-alone
+xcrun simctl launch booted "$ID" >/dev/null; sleep 8
 # Again, with ScreenLimit still running behind another app and the paywall open in it.
 xcrun simctl openurl booted 'screenlimit:///paywall'; sleep 4
 xcrun simctl launch booted com.apple.Preferences >/dev/null; sleep 3
-write tapped
+write tapped com.burbn.instagram
 film pause-again walk pause-again pause-again
 
 # Fresh for the rest: nothing left open underneath.
@@ -149,6 +140,8 @@ xcrun simctl spawn booted log show --last 50m --style compact --predicate 'proce
 xcrun simctl spawn booted log show --last 50m --style compact \
   --predicate 'subsystem IN {"com.apple.DeviceActivity", "com.apple.FamilyControls", "com.apple.ManagedSettings"}
     OR process IN {"ActivityMonitor", "ShieldAction", "ShieldConfiguration"}' > "$OUT/screen-time.log" 2>/dev/null
+# Every time a cover came or went, and who did it: the app or its extension.
+grep -E 'Successfully (set|deleted) .*shield.applications' "$OUT/screen-time.log" | cut -c1-200 | sed 's/^/cover: /' | tee -a "$OUT/result.txt"
 grep -iE 'error|fault|exception|fatal' "$OUT/app.log" | grep -viE 'CFNetwork|boringssl|nw_|com.apple' | head -40 > "$OUT/errors.txt"
 say "lines with an error: $(wc -l < "$OUT/errors.txt")"
 head -15 "$OUT/errors.txt"

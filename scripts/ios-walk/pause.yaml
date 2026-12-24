@@ -1,6 +1,6 @@
 # The pause the way a shield opens it: scripts/ios-simulator.sh wrote down that
-# its button was tapped. Breathe, then "Open anyway". The app itself is not on a
-# simulator, so this ends on "You can go back now."
+# its button was tapped. Breathe, then "Open anyway". ScreenLimit knows no link to
+# Reminders, so this ends on "You can go back now."
 appId: com.getscreenlimit.app
 ---
 - launchApp

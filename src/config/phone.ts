@@ -11,3 +11,9 @@ export const IPHONE = Platform.OS === 'ios';
  * iOS shows what is behind it: light gray, unless it is told otherwise.
  */
 export const DARK_BEHIND = IPHONE ? { contentStyle: { backgroundColor: '#070A12' } } : {};
+
+/**
+ * A heading with something next to it, that takes a second line instead of pushing the
+ * other thing off its card. Android needs this just as much; there it belongs on `main`.
+ */
+export const MAKES_ROOM = IPHONE ? ({ flexShrink: 1 } as const) : null;

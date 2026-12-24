@@ -20,6 +20,7 @@ import {
   HelpButton,
 } from '@/components';
 import { FEATURES, SITE_GUARD_ENABLED } from '@/config/features';
+import { MAKES_ROOM } from '@/config/phone';
 import { appName, nameList } from '@/lib/appName';
 import { getSetting, listDeepPauseSchedules, setDeepPauseScheduleEnabled, setSetting } from '@/db/repositories';
 import {
@@ -159,7 +160,7 @@ export default function Blocks() {
           <>
             <GlassCard style={styles.card}>
               <View style={styles.between}>
-                <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{tr('Today at a glance')}</Text>
+                <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }, MAKES_ROOM]}>{tr('Today at a glance')}</Text>
                 <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>{tr('now {now}', { now: formatClock(now) })}</Text>
               </View>
               <View

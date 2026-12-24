@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
 import { FEATURES } from '@/config/features';
+import { MAKES_ROOM } from '@/config/phone';
 import { formatDecimal, formatDuration, numberSize, weekdayLetter } from '@/lib/format';
 import { metersLabel } from '@/lib/doomscroll';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
@@ -236,7 +237,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
 
   function Label({ text }: { text: string }) {
     return (
-      <Text accessibilityRole="header" style={[t.label, { fontSize: 11, color: c.textSecondary }]}>
+      <Text accessibilityRole="header" style={[t.label, { fontSize: 11, color: c.textSecondary }, MAKES_ROOM]}>
         {text.toUpperCase()}
       </Text>
     );

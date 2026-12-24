@@ -1,7 +1,7 @@
 """What Apple's picker and the shield would have written down (scripts/ios-simulator.sh).
 
-shield.py <folder> app      Instagram is chosen
-shield.py <folder> tapped   "Take the pause" was tapped on its shield
+shield.py <folder> app                  Instagram is chosen
+shield.py <folder> tapped <bundle id>   "Take the pause" was tapped on that app's shield
 """
 import base64
 import json
@@ -31,6 +31,6 @@ if what == "app":
     change("apps.json", [], lambda apps: apps.append(INSTAGRAM))
 else:
     # A little ahead: the app only answers a tap of the last two minutes.
-    asked = {"id": INSTAGRAM["id"], "cover": "pause", "at": time.time() * 1000 + 60_000}
+    asked = {"id": sys.argv[3], "cover": "pause", "at": time.time() * 1000 + 60_000}
     empty = {"visits": {}, "lifted": {}, "reached": {}, "warnedAt": [], "askedAgain": 0, "alarms": {}}
     change("state.json", empty, lambda state: state.update(asked=asked))
