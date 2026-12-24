@@ -10,7 +10,7 @@ faq:
   - q: "Is ScreenLimit free?"
     a: "Yes. The free version covers one app of your choice with its pause, Scroll limit, App limit, scheduled blocks and Focus, none of them cut short. Blocking gambling and adult sites is free too. Premium does it for every app, and adds Strict mode, website blocking and your full week report."
   - q: "Does ScreenLimit need an account?"
-    a: "No. You can use it without an account, and your usage stays on your phone. An account is optional."
+    a: "No. You install it, pick your apps and start. Your usage stays on your phone."
   - q: "Can I still use an app when I really need it?"
     a: "Yes. A pause always lets you choose 'Open anyway'. Even Strict mode has a way out after a wait, plus an emergency open three times a week."
   - q: "Is ScreenLimit available on iPhone?"

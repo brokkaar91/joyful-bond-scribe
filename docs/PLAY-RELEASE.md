@@ -217,13 +217,17 @@ npx eas build --platform android --profile production
 ```
 Dat maakt een **AAB** (geen APK). Het versienummer telt vanzelf op (dat regelt EAS).
 
+Zijn de gratis bouwbeurten van Expo op (zoals in december 2026; op de 1e van de maand komen er nieuwe)?
+Dan bouwt Claude het bestand zelf, met dezelfde sleutel en zonder kosten: `bash scripts/build-local.sh`.
+Versie 18 is zo gemaakt.
+
 De **eerste** keer upload je het AAB **met de hand**: **Testing → Internal testing → Create
 new release**, sleep het bestand erin. Laat Google het ondertekenen ("Play App Signing" —
 aanzetten, dat is de standaard). Later kan het automatisch met `npx eas submit`.
 
 ### Release-opmerkingen (plakken bij "Nieuwe release maken")
 
-Versiecode 16 (2026-12-24); 7 tot en met 15 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
+Versiecode 18 (2026-12-24); 7 tot en met 17 kun je overslaan. Plak alleen de talen die je in Play Console hebt toegevoegd. Zet eerst de
 proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" meteen.
 
 ```

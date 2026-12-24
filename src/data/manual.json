@@ -118,10 +118,10 @@
      ],
      "tips": [
       {
-       "en": "An account is optional. Everything you set up stays on your phone.",
+       "en": "You don’t need an account. Everything you set up stays on your phone.",
        "nl": "Een account is niet nodig. Alles wat je instelt, blijft op je telefoon.",
-       "de": "Ein Konto ist optional. Alles, was du einrichtest, bleibt auf deinem Handy.",
-       "fr": "Un compte est facultatif. Tout ce que tu configures reste sur ton téléphone."
+       "de": "Du brauchst kein Konto. Alles, was du einrichtest, bleibt auf deinem Handy.",
+       "fr": "Tu n’as pas besoin de compte. Tout ce que tu configures reste sur ton téléphone."
       },
       {
        "en": "Every step can be skipped. What is still off shows later on Today, with one tap to switch it on.",
