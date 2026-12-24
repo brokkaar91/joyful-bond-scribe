@@ -287,7 +287,7 @@ Shortcuts when an app closes, so the pause would be there at every opening, exac
   Geoff made. Nothing built, nothing tried on a device.
 - 2026-12-22 and 23: Geoff's go. The shared app on iOS, the Swift side, texts and manual for the iPhone in four languages.
   `main` merged in several times.
-- 2026-12-23 and 24: eleven simulator builds. They found what no test on a computer did: "Open anyway" waited for our own
+- 2026-12-22 to 24: eleven simulator builds, eight of them to the end. They found what no test on a computer did: "Open anyway" waited for our own
   background part, one unreadable key took every cover away, a yes came before iOS was done with it, the setup jumped to step 8
   after choosing a language, and texts stuck out of their card. All fixed, and seen working in the last build. After it only small things
   changed: room for large text, and the texts that follow `main`. Those were checked in the browser preview and by the tests.
