@@ -174,6 +174,11 @@ app we do not know by name is never switched on for the user.
 0.8 seconds at most without them, a question gets 8 seconds (1 after a phone that stayed silent), and then the last known answer
 counts (`src/services/usageLog.ios.ts`). The list of apps gets 5 seconds, and then Apple's own list takes over.
 
+**We hear of a yes before iOS is done with it.** For the first milliseconds it still refuses the list of apps and the minutes
+(simulator, 2026-12-24). Asked only then, someone who said yes got Apple's bare list and "Nothing to measure yet". So what is
+asked right after a yes is asked again: the list twice a second for 5 seconds (`PauseLoopNative.ios.ts`), the week for up to 8
+(`store/onboarding.ts`), and unreadable apps after 1 and 4 seconds (`foregroundWatcher.ios.ts`).
+
 ### Per feature
 
 "Minutes" means the extra permission in the EU. Everyone else, and everyone who says no, has the last column.
