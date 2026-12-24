@@ -155,6 +155,10 @@ happen after the permission was taken away and given back. So a token iOS cannot
 `ScreenTime.swift`), the other apps stay covered, and it is tried again at every start. With the minutes iOS gives a new token by
 itself; without them Today asks to choose those apps again (`LostAppsNotice.ios.tsx`).
 
+**The app and its extensions share the covers**, because the store has a name: "These named stores are also automatically shared
+between your app and all your app extensions" ([Apple](https://developer.apple.com/videos/play/wwdc2022/110336/)). Never use
+one without a name.
+
 **What an app is called.** Everywhere in ScreenLimit an app goes by one id. On an iPhone (`src/data/iphoneApps.ts`):
 
 | The app | Its id | Its name |
