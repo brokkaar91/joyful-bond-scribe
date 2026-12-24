@@ -97,7 +97,8 @@
     "autolinking": {
       "ios": {
         "exclude": [
-          "@bacons/apple-targets"
+          "@bacons/apple-targets",
+          "@react-native-google-signin/google-signin"
         ]
       }
     }

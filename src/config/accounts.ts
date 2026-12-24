@@ -1,3 +1,5 @@
+import { GOOGLE_SIGN_IN } from './googleSignIn';
+
 /**
  * Optional accounts (Geoff, 2026-10-12): Google or an e-mail code, offered
  * before the paywall and skippable, for marketing e-mail (only with a separate
@@ -20,4 +22,4 @@ export const GOOGLE_WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID
 export const accountsAvailable = (): boolean => ACCOUNTS_ENABLED && SUPABASE_URL !== '' && SUPABASE_ANON_KEY !== '';
 
 /** "Continue with Google" can be offered as well. */
-export const googleAvailable = (): boolean => accountsAvailable() && GOOGLE_WEB_CLIENT_ID !== '';
+export const googleAvailable = (): boolean => GOOGLE_SIGN_IN && accountsAvailable() && GOOGLE_WEB_CLIENT_ID !== '';
