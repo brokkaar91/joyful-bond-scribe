@@ -149,6 +149,12 @@ waited for each other this way after "Open anyway". So `ScreenTime.swift` first 
 lets go, and only then sets the alarms, one process at a time (`alarmWork` in `Alarms.swift`). `tests/phone.swift` runs our real extensions on
 a pretend iPhone that behaves that way, and fails when someone brings this back.
 
+**One key iOS cannot read stops them all.** iOS covers apps by their token. With one among them that it cannot decrypt it
+refuses the whole list, and only says so in its own log ("Unable to set “shield.applications”", simulator, 2026-12-24). That can
+happen after the permission was taken away and given back. So a token iOS cannot read is found and left out (`lost` in
+`ScreenTime.swift`), the other apps stay covered, and it is tried again at every start. With the minutes iOS gives a new token by
+itself; without them Today asks to choose those apps again (`LostAppsNotice.ios.tsx`).
+
 **What an app is called.** Everywhere in ScreenLimit an app goes by one id. On an iPhone (`src/data/iphoneApps.ts`):
 
 | The app | Its id | Its name |
@@ -206,7 +212,7 @@ the rest once we know what is left of Premium there.
 npm run typecheck && npm run typecheck:ios && npm run lint && npm test     # both phones
 SWIFTC=<path to swiftc> bash modules/screentime-native/tests/run.sh         # engine and extensions, also on Linux (Swift 6.1)
 npm run check:bundle && npm run check:bundle:ios
-PHONE=iphone python3 tools/preview/build.py                                 # every screen in a browser
+PHONE=iphone python3 tools/preview/build.py                                 # every screen in a browser (tools/preview/shims/iphone.js)
 npx eas build --platform ios --profile iphone-simulator --no-wait           # free, no Apple account; 15 iOS builds a month
 ```
 

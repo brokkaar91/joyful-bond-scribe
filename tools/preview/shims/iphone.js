@@ -1,6 +1,6 @@
 // The made-up phone as an iPhone: what modules/screentime-native answers there. Same apps and days as phone.js.
 // data=0: allowed, but without minutes and names (outside the EU, or said no). asked=pause|limit|scroll|block|strict:
-// the button on a shield just opened ScreenLimit.
+// the button on a shield just opened ScreenLimit. lost=2: iOS no longer knows two of the chosen apps, until they are chosen again.
 import React from 'react';
 import { Text, View } from 'react-native';
 import { APPS, cfg, minutesOf } from './phone';
@@ -20,6 +20,7 @@ export const sharesMinutes = !window.__iphone || status !== 'approved';
 const lines = (list) => list.map((_, i) => (data ? { id: BUNDLES[i], name: APPS[i][1] } : { id: hidden(i) }));
 
 let asked = get('asked', '');
+let lost = Number(get('lost', '0'));
 export const phone = {
   getPermission: () => status,
   async askPermission() {
@@ -34,9 +35,9 @@ export const phone = {
   },
   async takeLog() { return []; },
   async getState() { return '{}'; },
-  async getApps() { return status === 'data' || status === 'approved' ? lines(data ? APPS : APPS.slice(0, cfg.apps)) : []; },
+  async getApps() { return status === 'data' || status === 'approved' ? lines(data ? APPS : APPS.slice(0, cfg.apps)).map((a, i) => (i < lost ? { ...a, lost: 'yes' } : a)) : []; },
   async getInstalledApps() { return lines(APPS); },
-  async pickApps() { return lines(APPS.slice(0, 3)).map((a) => a.id); },
+  async pickApps() { lost = 0; return lines(APPS.slice(0, 3)).map((a) => a.id); },
   async getUsage(from, to) {
     const out = [];
     for (let h = new Date(from).setMinutes(0, 0, 0); h < to; h += 3600000) {
