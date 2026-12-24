@@ -34,6 +34,25 @@ hook labels inside a format that was failing as a whole. New rules:
 8. **A new account needs activity:** 10–15 minutes a day of real engagement from the account
    (following and commenting on niche accounts) by Geoff. Claude can't do this.
 
+9. **Never look like a bot (spam flags of 21–23 Dec).** What the flagged posts had in common: the
+   same footer sentence word for word every day, nearly the same 5 hashtags every day (#screentime
+   #digitaldetox #socialmediadetox #unplug), the same template, posted through the API at exactly
+   the same minute. So, every post:
+   - **No fixed sentences.** No footer, no repeated CTA line in captions; every caption written new.
+     Before posting, compare it with the last 14 captions: no sentence of 6+ words may repeat.
+   - **Hashtags rotate:** 3–5 per post from the pool, never the same set twice in 7 days, and no
+     single tag on more than 3 posts in a row.
+   - **Time varies:** post at a random minute in a window (video 16:30–18:00, carousel 18:30–20:30)
+     instead of 17:00/19:00 sharp; never two feed posts within 4 hours.
+   - **No links** or domains in captions or first comments (Instagram treats them as spam).
+   - **After a spam flag:** never repost the same post; wait 24 hours, then a new post with new text
+     and newly rendered files (new file names).
+10. **Never the same thing twice.** Before making anything, list the hooks, topics and facts of the
+    last 21 days (`content/carousels/*/spec.yaml` and Buffer): no topic or fact again (except a
+    deliberate variation of a post that scaled), never the same hook type two days in a row, and
+    rotate the look: alternate dark slides with the other format families (Geoff's own videos,
+    screen recordings of the app). If today's idea resembles one of the last 7 posts, pick another.
+
 ## What we optimize for
 
 1. **Waitlist signups from social** (`?src=instagram`, `?src=instagram-story`, `?src=tiktok`).
