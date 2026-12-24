@@ -7,9 +7,10 @@ Geoff wants an iPhone version of the app. It stays one code base: screens, texts
 stores, database, facts and the RevenueCat code are React Native and shared. What sees, pauses and closes apps is
 Android code today. That part has to be written again in Swift, on Apple's Screen Time API.
 
-**Where things stand (2026-12-24).** Geoff said "Bouw de apple versie" on 2026-12-22. Steps 2 and 3 are written: the
-shared app runs on iOS, and the Apple side (permission, picker, shields, pause, limits, blocks, sites, minutes) is Swift
-of our own. **Nothing has run on a real iPhone yet**, and only there can the blocking itself be seen. Step 4 waits for
+**Where things stand (2026-12-24).** Geoff said "Bouw de apple versie" on 2026-12-22. Steps 2 and 3 are done as far as a
+computer can tell: the shared app runs on iOS, and the Apple side (permission, picker, shields, pause, limits, blocks, sites,
+minutes) is Swift of our own. In the simulator the setup, the pause and "Open anyway" work, and iOS puts the cover back by
+itself. **Nothing has run on a real iPhone yet**, and only there can the blocking itself be seen. Step 4 waits for
 Geoff's Apple account. Android still goes first: it is in the closed test, not in the store.
 
 The layout of the app is still open (`docs/TODO.md`, section 5). Do not redesign screens here: whichever layout wins
@@ -231,7 +232,7 @@ npm run typecheck && npm run typecheck:ios && npm run lint && npm test     # bot
 SWIFTC=<path to swiftc> bash modules/screentime-native/tests/run.sh         # engine and extensions, also on Linux (Swift 6.1)
 npm run check:bundle && npm run check:bundle:ios
 PHONE=iphone python3 tools/preview/build.py                                 # every screen in a browser (tools/preview/shims/iphone.js)
-npx eas build --platform ios --profile iphone-simulator --no-wait           # free, no Apple account; 15 iOS builds a month
+npx eas build --platform ios --profile iphone-simulator --no-wait           # free, no Apple account
 ```
 
 - The Swift tests: `tests/main.swift` checks the engine, `tests/phone.swift` runs the three extensions on a pretend iPhone made
@@ -247,11 +248,16 @@ npx eas build --platform ios --profile iphone-simulator --no-wait           # fr
   ("Successfully set “shield.applications”") and wakes our extension on time. **It never draws a cover** ("Nobody cares that
   effective settings changed in groups ["shield"]"), has no Instagram and gives no minutes of use. So the tap on Apple's screen is
   written down by hand (`shield.py`). Do not wait for Apple's screen there again: that cost two rounds.
+- **Proven there on 2026-12-24** (build `f40cd20f`): at "Open anyway" ScreenLimit took the cover off Reminders, both were closed,
+  and exactly three minutes later iOS started our monitor extension, which put the cover back. Next to it an app with a key iOS
+  cannot read was left out, and Reminders stayed covered. `result.txt` lists every cover that came or went, and who did it.
 - The browser preview lays texts out like a phone: a text in a row keeps its width unless it is told to shrink.
   `shot.js` reports what sticks out of its card (`OVER ITS CARD`). `TEXT=1.35` shows the largest ordinary text size of an iPhone,
   `TEXT=3.1` about the largest there is: then everything still has to be reachable, if only by scrolling. In that preview the green button
   and the glow are missing on the setup steps. That is the browser (two screens with the same gradient), not the app.
 - **Do not touch the working folder until `eas build` has printed the build id:** it uploads what is there at that moment.
+- **Free builds:** 15 for the iPhone and 15 for Android every calendar month, counted apart (`npx eas account:usage <account>`).
+  In December 2026 the iPhone used 9; Android's were used up on the 24th.
 - A package that does not belong in the iPhone app gets a twin that never imports it: `googleSignIn.ios.ts`.
 - A text that differs on the iPhone: `src/i18n/phoneTexts.ios.ts`. A screen that differs: `<name>.ios.tsx` next to it. A small
   difference: `IPHONE` from `@/config/phone`.
@@ -280,4 +286,8 @@ Shortcuts when an app closes, so the pause would be there at every opening, exac
 - 2026-12-22: step 1. Open points settled in Apple's and Expo's documentation; EU data access (iOS 26.4) found; page for
   Geoff made. Nothing built, nothing tried on a device.
 - 2026-12-22 and 23: Geoff's go. The shared app on iOS, the Swift side, texts and manual for the iPhone in four languages.
-  `main` merged in several times. Simulator builds: see "Building and testing".
+  `main` merged in several times.
+- 2026-12-23 and 24: eleven simulator builds. They found what no test on a computer did: "Open anyway" waited for our own
+  background part, one unreadable key took every cover away, a yes came before iOS was done with it, the setup jumped to step 8
+  after choosing a language, and texts stuck out of their card. All fixed, and seen working in the last build. After it only small things
+  changed: room for large text, and the texts that follow `main`. Those were checked in the browser preview and by the tests.
