@@ -120,7 +120,7 @@ Gray feeds are boring feeds. In a [study at the University of Amsterdam](https:/
 
 In **Digital Wellbeing > App timers**, tap **Set timer** next to the app that took most of your week and pick a daily amount, ideally a bit below your current average. When the time is up the app closes and its icon dims until midnight. On a Samsung, choose **App timers**, select the app and tap **Add schedule**, where you also pick the days the limit applies.
 
-Start with one app. Timers on everything at once feel like a punishment and tend to get deleted together.
+Start with one app. Timers on everything at once feel like a punishment and tend to get deleted together. If your number one app is Instagram, skip its built-in daily limit as your only line of defense: it is a reminder you can tap away, as we explain in [how to set an Instagram time limit](/blog/instagram-time-limit).
 
 ### 4. Lock your timers with a PIN
 

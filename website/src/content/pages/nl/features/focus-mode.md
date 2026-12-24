@@ -19,6 +19,7 @@ related:
   - /blog/how-to-stop-doomscrolling
   - /app-blocker-android
   - /blog/reduce-screen-time-android
+  - /blog/instagram-time-limit
 ---
 
 ## Focus: schild omhoog, nu meteen
