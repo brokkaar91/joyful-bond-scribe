@@ -661,9 +661,10 @@
         "en": "one sec alternative android",
         "nl": "one sec alternatief android"
       },
-      "angle": "Both put a pause before apps; where each is stronger, prices, privacy",
-      "status": "todo",
-      "path": "compare/one-sec"
+      "angle": "Both pause before apps; ScreenLimit adds a whole free version (limits, Scroll limit, blocks), Site block on Android and a month free; one sec is cross-platform with a cheaper yearly plan",
+      "status": "published",
+      "path": "compare/one-sec",
+      "published": "2026-12-24"
     },
     {
       "slug": "digital-wellbeing",

@@ -5,7 +5,7 @@ description: "ScreenLimit laat een korte ademhalingspauze zien vóór Instagram,
 lead: "Open je een app die je hebt gekozen, dan laat ScreenLimit eerst een korte pauze zien. Je ademt mee terwijl een schild zich vult, leest één feit met bron, en daarna kies jij. Hij zegt nooit nee."
 keyword: "pauze voor apps"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-24
 faq:
   - q: "Hoe lang duurt de pauze?"
     a: "De eerste pauze van de dag duurt 8 seconden. Open je dezelfde app die dag opnieuw, dan vult het schild zich twee keer (16 seconden), daarna drie keer (24 seconden). Morgen begint hij weer kort."
@@ -26,8 +26,8 @@ related:
 
 1. **Het schild vult zich.** Adem in terwijl het vult, uit terwijl het leegloopt. De eerste pauze van de dag duurt 8 seconden en laat één kort feit zien, met de bron erbij.
 2. **Daarna kies jij.** "Iets anders doen" sluit de app en brengt je terug naar je beginscherm. Geen preek, geen verloren streak.
-3. **Of toch openen.** Kies 5, 10 of 15 minuten. Zo lang gaat de app open zonder nieuwe pauze.
-4. **Is de tijd om, dan volgt een korte check** of je klaar bent. Ga je door, dan komt de volgende pauze.
+3. **Of toch openen.** De app gaat open, en rondkijken in de app brengt de pauze niet terug. Eén pauze per keer openen.
+4. **Blijf je scrollen, dan neemt de [Scroll limit](/nl/features/doomscroll-limit) het over.** Die begint op 15 minuten, en je kiest zelf je tijd.
 
 Onder het schild zie je hoeveel minuten je vandaag in die app zat en hoe vaak je hem opende. Na 23:00 wordt de pauze donkerder, zodat hij je slaapkamer niet verlicht.
 
