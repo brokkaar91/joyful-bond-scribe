@@ -1,0 +1,10 @@
+# Later, with ScreenLimit stopped: the shield came back by itself, and its other button
+# closes the app.
+appId: com.apple.reminders
+---
+- launchApp
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 'shield-6-back-by-itself'
+- tapOn: { text: 'Do something else|Iets anders doen', optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 'shield-7-something-else'

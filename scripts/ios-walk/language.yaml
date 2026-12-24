@@ -5,7 +5,9 @@ appId: com.getscreenlimit.app
 - launchApp
 - waitForAnimationToEnd: { timeout: 4000 }
 - openLink: 'screenlimit:///settings/language'
-- waitForAnimationToEnd: { timeout: 3000 }
+- extendedWaitUntil:
+    visible: 'English.*'
+    timeout: 20000
 - takeScreenshot: 'language-1-choose'
 - tapOn: 'English.*'
 - waitForAnimationToEnd: { timeout: 4000 }

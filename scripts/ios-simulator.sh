@@ -3,8 +3,8 @@
 # app, taps through it like a user, takes pictures and keeps the logs. It never
 # fails the build; what went wrong is in sim-output/result.txt, next to the pictures.
 #
-# A simulator has no shields: Apple's screen over another app, and measuring
-# use, only exist on a real iPhone. Everything around them runs here.
+# With a yes to Apple's question the simulator lets us cover its own apps, such as
+# Reminders. Apps like Instagram and real minutes of use only exist on a real iPhone.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT=$PWD/sim-output
@@ -80,12 +80,27 @@ film setup-nl walk setup-nl setup nl NL yes
 kill "$faces"
 notes setup-nl
 
-# A chosen app and a tapped shield, written down by hand: a simulator has neither.
+# Reminders was chosen, so Apple's screen has to be over it.
+FILES=$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime
+if grep -q com.apple.reminders "$FILES/plan.json"; then
+  film shield walk shield shield
+  notes after-the-shield
+  # Then a while in the app, out of it, and ScreenLimit stopped. After three quiet
+  # minutes iOS has to wake our extension, which puts the shield back.
+  sleep 75; notes in-the-app
+  xcrun simctl terminate booted com.apple.reminders; xcrun simctl terminate booted "$ID"
+  sleep 250; notes left-alone
+  walk shield-back shield-back
+else
+  say 'shield: Reminders was not chosen, so not tried'
+fi
+
+# A pause for an app that is not here, written down by hand, with the setup behind us.
 # From here on the app does it all itself, as on a real iPhone.
 xcrun simctl terminate booted "$ID"
-FILES=$(xcrun simctl get_app_container booted "$ID" "$GROUP")/ScreenTime
 sqlite3 "$(xcrun simctl get_app_container booted "$ID" data)/Documents/SQLite/pauseloop8.db" \
-  "insert or replace into apps (package, label, category, selected) values ('com.instagram.android', 'Instagram', 'scroll', 1)" || say 'app not written down'
+  "insert or replace into apps (package, label, category, selected) values ('com.instagram.android', 'Instagram', 'scroll', 1);
+   insert or replace into settings (key, value) values ('onboardingDone', 'true');" || say 'app not written down'
 write() { python3 scripts/ios-walk/shield.py "$FILES" "$1" || say "not written down: $1"; }
 write app
 xcrun simctl launch booted "$ID"; sleep 10; shot 02-with-an-app
@@ -114,14 +129,16 @@ done
 running && say 'still running after the links: yes' || say 'still running after the links: NO'
 walk language language
 
-# Maestro's pictures next to the others, a good deal smaller; not the ones it makes of a missing step.
-find "$OUT" -name 'screenshot-*.png' -delete
+# Maestro's pictures next to the others, a good deal smaller. Of the ones it makes itself
+# only where a walk stopped, not of every step that was not there.
+find "$OUT" -name 'screenshot-*.png' ! -name '*❌*' -delete
 find "$OUT" -name '*.png' | while read -r png; do
   sips -s format jpeg -s formatOptions 80 "$png" --out "$OUT/$(basename "$png" .png).jpg" >/dev/null 2>&1 && rm "$png"
 done
-xcrun simctl spawn booted log show --last 30m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
-xcrun simctl spawn booted log show --last 30m --style compact \
-  --predicate 'subsystem IN {"com.apple.DeviceActivity", "com.apple.FamilyControls", "com.apple.ManagedSettings"}' > "$OUT/screen-time.log" 2>/dev/null
+xcrun simctl spawn booted log show --last 50m --style compact --predicate 'process == "ScreenLimit"' > "$OUT/app.log" 2>/dev/null
+xcrun simctl spawn booted log show --last 50m --style compact \
+  --predicate 'subsystem IN {"com.apple.DeviceActivity", "com.apple.FamilyControls", "com.apple.ManagedSettings"}
+    OR process IN {"ActivityMonitor", "ShieldAction", "ShieldConfiguration"}' > "$OUT/screen-time.log" 2>/dev/null
 grep -iE 'error|fault|exception|fatal' "$OUT/app.log" | grep -viE 'CFNetwork|boringssl|nw_|com.apple' | head -40 > "$OUT/errors.txt"
 say "lines with an error: $(wc -l < "$OUT/errors.txt")"
 head -15 "$OUT/errors.txt"
