@@ -67,7 +67,7 @@ First, a fair word about why it is so hard. A feed has no last page. Each swipe 
 
 Doomscrolling rarely starts as a decision. It starts with a cue: lying in bed, waiting for a train, the first minute after waking, the moment a task gets hard. For three days, just notice. Each time you catch yourself deep in a feed, note the place, the time and how you felt right before.
 
-Most people find two or three cues that cover most of their scrolling. Those are the moments the next steps should target. Fighting "phone use" in general is vague; fighting "Instagram in bed after 23:00" is a plan.
+Most people find two or three cues that cover most of their scrolling. Those are the moments the next steps should target. Fighting "phone use" in general is vague; fighting "Instagram in bed after 23:00" is a plan, and one you can back up with [a time limit on Instagram that actually holds](/blog/instagram-time-limit).
 
 ## 2. Put a short pause before the apps that pull you in
 

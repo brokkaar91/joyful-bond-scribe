@@ -71,7 +71,7 @@ Je bent er niet de enige in. Nederlanders van 15 tot en met 35 jaar zitten volge
 
 Doomscrollen begint zelden als een besluit. Het begint met een aanleiding: in bed liggen, wachten op de trein, de eerste minuut na het wakker worden, het moment dat een taak lastig wordt. Merk drie dagen lang alleen maar op. Elke keer dat je jezelf diep in een feed betrapt, noteer je de plek, het tijdstip en hoe je je net daarvoor voelde.
 
-De meeste mensen vinden twee of drie aanleidingen die het grootste deel van hun scrollen verklaren. Op die momenten richt je de volgende stappen. Vechten tegen "telefoongebruik" in het algemeen is vaag; vechten tegen "Instagram in bed na elf uur" is een plan.
+De meeste mensen vinden twee of drie aanleidingen die het grootste deel van hun scrollen verklaren. Op die momenten richt je de volgende stappen. Vechten tegen "telefoongebruik" in het algemeen is vaag; vechten tegen "Instagram in bed na elf uur" is een plan. Hoe je Instagram op zo'n moment echt dichtzet, lees je in [Instagram blokkeren of een tijdslimiet instellen](/nl/blog/instagram-time-limit).
 
 ## 2. Zet een korte pauze vóór de apps die je meetrekken
 

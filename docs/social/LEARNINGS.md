@@ -4,6 +4,18 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-24 — spam flag three days running: test 1 (6 slides)
+
+- The 2026-12-23 carousel ("365 hours") was flagged too, so 21, 22 and 23 Dec all failed in Buffer with
+  "potential spam" and appeared on Instagram ~9 minutes later anyway (reach 1, 1, 0). The 2026-12-20
+  carousel went through. All four had 8 slides and the same waitlist line, so neither explains it alone.
+- Test 1 today, one change: 6 slides instead of 8 (caption, waitlist line and hashtags as usual).
+  If it still fails, test 2 is the caption without the waitlist line.
+- Yesterday: TikTok Reel "52 books" 204 views, 2.0 s average of 25.5 s; Instagram Reel 1 view. TikTok
+  Reels keep getting ~200 views each, but people leave in the first 2–3 seconds. Best hold so far:
+  hook-contrarian ("It's not your willpower", 2.65 s). Today's carousel is hook-contrarian.
+- TikTok photo post retried today (failed on 2026-12-20 because of a TikTok issue at Buffer).
+
 ## 2026-12-23 — Instagram "potential spam" on two carousels
 
 - The 19:00 carousels of 2026-12-21 ("No bottom") and 2026-12-22 ("Six minutes") failed in Buffer with

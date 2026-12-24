@@ -112,7 +112,7 @@ Een grijze feed is een saaie feed. Communicatiewetenschappers van de UvA [lieten
 
 Tik in Digitaal welzijn op **App-timers**, dan naast de app die je de meeste tijd kostte op **Timer instellen**, en kies een tijd per dag, het liefst iets onder je huidige gemiddelde. Is de tijd op, dan sluit de app en wordt het icoon tot middernacht gedimd. Op een Samsung kies je de app-timers, selecteer je de app en voeg je een schema toe, waarbij je ook de dagen kiest.
 
-Begin met één app. Limieten op alles tegelijk voelen als straf, en worden dan ook vaak allemaal tegelijk weer verwijderd.
+Begin met één app. Limieten op alles tegelijk voelen als straf, en worden dan ook vaak allemaal tegelijk weer verwijderd. Is die ene app Instagram, vertrouw dan niet alleen op de tijdslimiet in Instagram zelf: dat is een herinnering die je wegtikt, zoals we uitleggen in [Instagram blokkeren of een tijdslimiet instellen](/nl/blog/instagram-time-limit).
 
 ### 4. Zet een pincode op je limieten
 
