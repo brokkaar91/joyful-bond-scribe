@@ -82,6 +82,9 @@ this bar, it is not published.
   /features/app-timers and search keywords like "app timer android" stay as they are,
   because that is what people type. No account; usage stays on the phone; no ads or
   trackers.
+- What happens when someone opens an app: `docs/brand/BRAND.md`, "How it works", always. In short (2026-12-24): one
+  pause per opening with three choices, "Do something else", "Open anyway" and "Done for today" (closed until 06:00);
+  no fact on a pause any more.
 - What is free and what it costs: `docs/brand/BRAND.md`, "Free and Premium", always. In short: one app of
   your choice is free with nothing cut short (pause, App limit, Scroll limit, blocks and Focus); Premium is every
   app, plus Strict mode, Site block and the full week, €6.99/month or €39.99/year with the first month free;
