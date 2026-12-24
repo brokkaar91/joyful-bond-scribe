@@ -8,6 +8,7 @@ import { tr } from '@/i18n';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton, TextButton } from './Buttons';
 import Icon from './Icon';
+import useCloseWhenLeft from './useCloseWhenLeft';
 
 /** How many steps the sheet shows before "Read it all". */
 const SHEET_STEPS = 3;
@@ -41,6 +42,7 @@ export default function HelpButton({ spot }: { spot: HelpSpot }) {
 export function HelpSheet({ spot, visible, onClose }: { spot: HelpSpot; visible: boolean; onClose: () => void }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  useCloseWhenLeft(onClose);
   const article = spotArticle(spot);
   if (!article) return null;
   const steps = article.steps.slice(0, SHEET_STEPS);

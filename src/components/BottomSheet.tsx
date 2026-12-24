@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tr } from '@/i18n';
 import { space, useTheme } from '@/theme';
 
+import useCloseWhenLeft from './useCloseWhenLeft';
+
 /** How far the sheet still has to rise when the screen behind it goes dark. */
 const RISE = 420;
 
@@ -17,17 +19,21 @@ const RISE = 420;
 export default function BottomSheet({
   visible,
   onClose,
+  onLeave = onClose,
   footer,
   children,
 }: {
   visible: boolean;
   onClose: () => void;
+  /** The screen under it went away while the question was open: not an answer. */
+  onLeave?: () => void;
   footer: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { c, reducedMotion } = useTheme();
   const insets = useSafeAreaInsets();
   const y = useSharedValue(0);
+  useCloseWhenLeft(onLeave);
   useEffect(() => {
     if (!visible || reducedMotion) {
       y.value = 0;

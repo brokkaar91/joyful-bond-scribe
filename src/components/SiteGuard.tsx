@@ -16,6 +16,7 @@ import { PrimaryButton, TextButton } from './Buttons';
 import GlassCard from './GlassCard';
 import Icon, { type IconName } from './Icon';
 import { Toggle } from './Primitives';
+import useCloseWhenLeft from './useCloseWhenLeft';
 
 /** "3 November", or "Monday 5 October, 12:00" with the time. */
 export function guardDate(ms: number, withTime = false): string {
@@ -27,6 +28,7 @@ export function guardDate(ms: number, withTime = false): string {
 /** "Talk to someone": real, free, anonymous places, the ones about this category first. */
 export function TalkSheet({ visible, onClose, category }: { visible: boolean; onClose: () => void; category: SiteCategory | null }) {
   const { c, t } = useTheme();
+  useCloseWhenLeft(onClose);
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} style={styles.scrim} onPress={onClose} />

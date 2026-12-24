@@ -14,6 +14,7 @@ import { tr } from '@/i18n';
 import { PrimaryButton, TextButton } from './Buttons';
 import Icon from './Icon';
 import { PREMIUM_POINTS } from './premiumPoints';
+import useCloseWhenLeft from './useCloseWhenLeft';
 
 const VIOLET = ['#E9D5FF', '#A78BFA', '#38BDF8'] as const;
 const GOLD = ['#FEF3C7', '#FBBF24', '#F59E0B'] as const;
@@ -59,6 +60,8 @@ export default function PremiumDiamond() {
       : trial
         ? tr('Premium, free until {date}', { date: formatDay(state.until) })
         : tr('Your Premium subscription');
+
+  useCloseWhenLeft(() => setOpen(false));
 
   // Free and during the trial: what Premium gives. Paid: the subscription.
   function press() {

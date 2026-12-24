@@ -17,7 +17,7 @@ export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primi
 export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './AccessibilityDisclosure';
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
 export { default as BottomSheet } from './BottomSheet';
-export { default as NotificationsSheet, NotificationsQuestion } from './NotificationsSheet';
+export { default as NotificationsSheet } from './NotificationsSheet';
 export { default as DoomscrollCard } from './DoomscrollCard';
 export { default as LifeProjection } from './LifeProjection';
 export { default as TodayDashboard } from './TodayDashboard';
@@ -36,6 +36,7 @@ export { default as MoreInYourWeek } from './MoreInYourWeek';
 export { ChapterBar, ChapterPager } from './ManualNav';
 export { AccountSignIn, accountErrorText } from './AccountSignIn';
 export { default as ScreenError } from './ScreenError';
+export { default as useCloseWhenLeft } from './useCloseWhenLeft';
 export { default as useOnShow } from './useOnShow';
 export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
 export { PauseBackdrop, PauseSceneView } from './PauseScenes';
