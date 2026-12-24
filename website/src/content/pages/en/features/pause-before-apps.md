@@ -5,7 +5,7 @@ description: "ScreenLimit shows a short breathing pause before Instagram, TikTok
 lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, read one sourced fact, and then you choose. It never says no."
 keyword: "pause before opening apps"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-24
 faq:
   - q: "How long is the pause?"
     a: "The first pause of the day takes 8 seconds. Open the same app again that day and it fills twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
@@ -26,8 +26,8 @@ related:
 
 1. **The shield fills up.** Breathe in while it fills, out while it empties. The first pause of the day takes 8 seconds and shows one short fact with its source.
 2. **Then you choose.** "Do something else" closes the app and takes you back to your home screen. No lecture, no streak lost.
-3. **Or open it anyway.** Choose 5, 10 or 15 minutes. For that time the app opens without a new pause.
-4. **When the time is up, a short check-in** asks if you are done. Keep going and the next pause comes.
+3. **Or open it anyway.** The app opens, and moving around inside it never brings the pause back. One pause per opening.
+4. **Keep scrolling, and the [Scroll limit](/features/doomscroll-limit) takes over.** It starts at 15 minutes, and you choose your own time.
 
 Under the shield you see how many minutes you spent in that app today and how often you opened it. After 23:00 the pause turns darker, so it doesn't light up your room.
 

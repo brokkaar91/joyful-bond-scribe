@@ -5,7 +5,7 @@ description: "ScreenLimit merkt wanneer je te lang scrolt en stelt één vraag: 
 lead: "Een pauze midden in een lange scroll. Hij blokkeert nooit: 'Nog 5 minuten' kan altijd. Maar je merkt het, en vaak is dat genoeg."
 keyword: "doomscroll limiet"
 kind: feature
-updated: 2026-12-23
+updated: 2026-12-24
 faq:
   - q: "Wanneer komt de Scroll limit?"
     a: "Standaard na 15 minuten scrollen zonder pauze. Je kunt je eigen limiet kiezen, ook een kortere voor laat op de avond."
@@ -44,7 +44,7 @@ Een lange scroll eindigt zelden omdat je dat besloot. Eén simpele vraag maakt v
 ## Goed om te weten
 
 - **Video's tellen niet.** Een video kijken of een podcast luisteren is geen scrollen, dus een film of een college zet hem nooit in gang.
-- **Begin met de standaard.** Vijftien minuten overdag en acht 's avonds laat werkt voor de meeste mensen. Pas het na een week aan, als Inzichten je eigen patroon laat zien.
+- **Begin met de standaard.** Vijftien minuten, overdag en 's avonds laat, werkt voor de meeste mensen. Pas het na een week aan, als Inzichten je eigen patroon laat zien.
 - **Je antwoorden zijn van jou.** Of je je beter, hetzelfde of slechter voelde blijft op je telefoon en voedt alleen je eigen Inzichten.
 
 ## Privacy

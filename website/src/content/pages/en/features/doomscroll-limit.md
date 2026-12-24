@@ -5,7 +5,7 @@ description: "ScreenLimit notices when you have been scrolling too long and asks
 lead: "A pause in the middle of a long scroll. It never blocks: '5 more minutes' is always there. But it makes you notice, which is often all it takes."
 keyword: "doomscroll limit"
 kind: feature
-updated: 2026-12-23
+updated: 2026-12-24
 faq:
   - q: "When does the Scroll limit come?"
     a: "By default after 15 minutes of scrolling without a break. You can set your own limit, also a shorter one for late in the evening."
@@ -44,7 +44,7 @@ A long scroll rarely ends because you decided it should. Asking one plain questi
 ## Good to know
 
 - **Videos don't count.** Watching a video or listening to a podcast is not scrolling, so a film or a lecture never triggers it.
-- **Start with the defaults.** Fifteen minutes during the day and eight late at night work for most people. Change them after a week, when Insights shows your own pattern.
+- **Start with the defaults.** Fifteen minutes, during the day and late at night, works for most people. Change them after a week, when Insights shows your own pattern.
 - **Your answers are yours.** Whether you felt better, the same or worse stays on your phone and only feeds your own Insights.
 
 ## Privacy
