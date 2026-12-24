@@ -7,6 +7,10 @@ enough to read it (based on its word count) with a short crossfade. The first fr
 with no fade-in, because the first 1-2 seconds decide whether people keep watching. The video has
 a silent audio track so every platform accepts it; trending audio can be added in the app.
 
+--native makes a short, native-looking cut (Geoff 2026-12-24: TikTok viewers left after ~2 s of
+25-30 s slide videos): no wordmark or counter, hook 1.5 s, faster holds, and only the slides named in
+--keep (1-based, e.g. "2,3"; the hook and the last slide always stay). Aim for 7-12 s.
+
 --hook (and --hook-sub) replace the title (and sub line) of slide 1, for an A/B test of two hooks on the same content.
 """
 from __future__ import annotations
@@ -35,7 +39,13 @@ def words(s) -> int:
     return 0
 
 
-def hold(s: dict) -> float:
+def hold(s: dict, native: bool = False) -> float:
+    if native:
+        if s.get("type") == "hook":
+            return 1.5
+        if s.get("type") == "cta":
+            return 2.0
+        return max(1.5, min(3.0, 0.6 + words(s) * 0.2))
     if s.get("type") == "hook":
         return 2.2
     if s.get("type") == "cta":
@@ -44,10 +54,16 @@ def hold(s: dict) -> float:
     return max(1.8, min(4.0, 0.8 + words(s) * 0.22))
 
 
-def build(spec_path: Path, out: Path, hook: str | None = None, hook_sub: str | None = None) -> Path:
+def build(spec_path: Path, out: Path, hook: str | None = None, hook_sub: str | None = None,
+          native: bool = False, keep: str | None = None) -> Path:
     spec = yaml.safe_load(spec_path.read_text())
     spec = copy.deepcopy(spec)
     spec["format"] = "story"
+    if native:
+        spec["header"] = False
+        sl = spec["slides"]
+        idx = {int(i) for i in keep.split(",")} if keep else set()
+        spec["slides"] = [sl[0]] + [s for i, s in enumerate(sl[1:-1], 2) if i in idx] + [sl[-1]]
     if hook:
         spec["slides"][0]["title"] = hook
     if hook_sub is not None:
@@ -57,7 +73,7 @@ def build(spec_path: Path, out: Path, hook: str | None = None, hook_sub: str | N
         tspec = tmp / "spec.yaml"
         tspec.write_text(yaml.safe_dump(spec, allow_unicode=True))
         pngs = carousel.render(tspec, tmp / "frames")
-        durs = [hold(s) for s in spec["slides"]]
+        durs = [hold(s, native) for s in spec["slides"]]
         args = ["ffmpeg", "-y", "-loglevel", "error"]
         for p, d in zip(pngs, durs):
             args += ["-loop", "1", "-framerate", "30", "-t", f"{d + FADE:.2f}", "-i", str(p)]
@@ -88,5 +104,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path)
     ap.add_argument("--hook")
     ap.add_argument("--hook-sub")
+    ap.add_argument("--native", action="store_true")
+    ap.add_argument("--keep")
     a = ap.parse_args()
-    print(build(a.spec, a.out or a.spec.parent / "reel.mp4", a.hook, a.hook_sub))
+    print(build(a.spec, a.out or a.spec.parent / "reel.mp4", a.hook, a.hook_sub, a.native, a.keep))

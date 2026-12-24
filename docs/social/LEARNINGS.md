@@ -4,6 +4,18 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-24 — strategy reset (Geoff: "no followers, change the strategy")
+
+- 9 days, Instagram: reach 0–7 per post, 0 shares, 0 saves, 0 follows; 3 of the last 4 carousels
+  flagged as spam. TikTok: 204–284 views per video, average watch 1.9–2.7 s of 23–32 s, 0 follows.
+- Conclusion: not a hook problem but a format and account problem. The 25–30 s slide videos lose
+  people in the first 2 s; Instagram barely distributes the account (new, automated, 3 posts a day).
+- My mistake: the "≥5 posts per variant" rule made every review say "too early", so only hook labels
+  changed while the format kept failing.
+- Changes (PLAYBOOK.md, "Current strategy"): daily 24-hour review with kill/scale rules; 7–12 s native
+  videos (`reel.py --native`) every day to TikTok and Instagram; Instagram Stories paused, carousels
+  3× a week without the waitlist line; Geoff on camera + 10–15 min daily engagement.
+
 ## 2026-12-24 — spam flag three days running: test 1 (6 slides)
 
 - The 2026-12-23 carousel ("365 hours") was flagged too, so 21, 22 and 23 Dec all failed in Buffer with
