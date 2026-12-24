@@ -72,7 +72,12 @@ running && say 'still running after 12 s: yes' || say 'still running after 12 s:
 walk setup-en setup en US no
 notes setup-en
 fresh
+# Apple's question ends with a face: one the simulator knows, held in front of it all the time.
+face() { xcrun simctl spawn booted notifyutil "$@" >/dev/null 2>&1; }
+face -s com.apple.BiometricKit.enrollmentChanged 1; face -p com.apple.BiometricKit.enrollmentChanged
+(while sleep 2; do face -p com.apple.BiometricKit_Sim.pearl.match; done) & faces=$!
 film setup-nl walk setup-nl setup nl NL yes
+kill "$faces"
 notes setup-nl
 
 # A chosen app and a tapped shield, written down by hand: a simulator has neither.
@@ -95,6 +100,8 @@ xcrun simctl launch booted com.apple.Preferences >/dev/null; sleep 3
 write tapped
 film pause-again walk pause-again pause-again
 
+# Fresh for the rest: nothing left open underneath.
+xcrun simctl terminate booted "$ID"; xcrun simctl launch booted "$ID" >/dev/null; sleep 6
 # Past the other screens, through the app's own links: screenlimit:///settings/apps
 # Full-screen pages last: iOS makes a card of what opens on top of one.
 for path in today blocks week more settings/permissions settings/apps settings/budget settings/doomscroll settings/hard-block \
@@ -105,6 +112,7 @@ for path in today blocks week more settings/permissions settings/apps settings/b
   sleep 4; shot "10-$(echo "$path" | tr '/?=&' '----' | cut -c1-40)"
 done
 running && say 'still running after the links: yes' || say 'still running after the links: NO'
+walk language language
 
 # Maestro's pictures next to the others, a good deal smaller; not the ones it makes of a missing step.
 find "$OUT" -name 'screenshot-*.png' -delete

@@ -1,0 +1,13 @@
+# Another language in Settings: every screen is built again, and the walk has to
+# end on Settings, in that language.
+appId: com.getscreenlimit.app
+---
+- launchApp
+- waitForAnimationToEnd: { timeout: 4000 }
+- openLink: 'screenlimit:///settings/language'
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 'language-1-choose'
+- tapOn: 'English.*'
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: 'language-2-chosen'
+- assertVisible: 'Settings'

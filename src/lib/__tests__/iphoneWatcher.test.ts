@@ -155,6 +155,7 @@ async function goesAwayAndComesBack(): Promise<void> {
 beforeEach(async () => {
   jest.resetModules();
   Object.assign(mockPhone, { asked: null, linksWork: true, setUp: true, screens: ['/(tabs)/today'], moves: [], shieldsOff: [] });
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- a fresh watcher for every test
   watcher = require('../../services/foregroundWatcher.ios');
   await watcher.startForegroundWatcher();
   mockPhone.moves = [];

@@ -62,7 +62,7 @@ appId: com.getscreenlimit.app
 - takeScreenshot: '${WALK}-06-after-apple'
 
 # With a no: "you can do this later". With a yes and minutes: the week and the years.
-- tapOn: { text: 'Continue without|Verder zonder|What does that add up to\?|Wat is dat bij elkaar\?', optional: true }
+- tapOn: { text: 'Continue without|Verder zonder|What does that add up to\?|Wat is dat bij elkaar\?|Continue|Doorgaan', optional: true }
 - tapOn: { text: 'Show me how|Laat zien hoe', optional: true }
 - extendedWaitUntil:
     visible: 'Set it up for me|Zet het voor me klaar'
@@ -73,14 +73,15 @@ appId: com.getscreenlimit.app
 - waitForAnimationToEnd: { timeout: 2500 }
 - takeScreenshot: '${WALK}-08-apps'
 
-# Apple's list. It draws itself, so its rows are tapped by place.
-- tapOn: { text: 'Choose apps|Kies apps', optional: true }
-- waitForAnimationToEnd: { timeout: 6000 }
-- takeScreenshot: '${WALK}-09-list'
+# Apple's list. It draws itself, so its rows are tapped by place. After a no this
+# button asks Apple's question again, so that walk goes on without apps.
 - runFlow:
     when:
       true: '${WALK_ANSWER == "yes"}'
     commands:
+      - tapOn: { text: 'Choose apps|Kies apps', optional: true }
+      - waitForAnimationToEnd: { timeout: 6000 }
+      - takeScreenshot: '${WALK}-09-list'
       - tapOn: { point: '9%,32%' }
       - tapOn: { point: '9%,40%' }
       - tapOn: { point: '9%,48%' }
