@@ -32,4 +32,7 @@ node tools/preview/site-shots.js en,nl,de,fr sharecard,today                    
 - New stored settings can be filled in `shims/seed.js`.
 - `python3 tools/preview/sheet.py out.png a.png b.png:0:900` puts pictures side by side (needs Pillow, in a venv).
 - `node tools/preview/keys.js` lists texts without a translation and texts nobody uses.
+- `node tools/preview/widgets.js <outdir>` draws both home-screen widgets from their real code, in four languages, on
+  narrow and wide widgets, with normal and large system text, and lists every text that gets cut off. Run it after
+  every change to `src/widgets` or to a text on a widget.
 - `adjustsFontSizeToFit` does nothing in a browser, so such a text can show as `CUT` here and fit on a phone.
