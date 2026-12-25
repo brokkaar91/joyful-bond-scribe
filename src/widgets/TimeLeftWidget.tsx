@@ -90,22 +90,28 @@ function Ring({ app, icon, size }: { app: AppLeft; icon?: string; size: number }
 
 const leftText = (min: number) => (min > 0 ? tr('{time} left', { time: formatDuration(min) }) : tr('Used up'));
 
-/** One limit for all apps together (from before App limits existed): a name, what is left and a bar. */
-function One({ name, left, share, tone, picture, k, room }: { name: string; left: number; share: number; tone: Tone; picture: React.JSX.Element; k: number; room: number }) {
+/** One app, or one limit for all of them: the emptying shield, a name, what is left and a bar over the full width. */
+function One({ name, left, share, tone, picture, icon, large = false, k, room }: { name: string; left: number; share: number; tone: Tone; picture: React.JSX.Element; icon?: React.JSX.Element; large?: boolean; k: number; room: number }) {
   // The name next to it goes first: what is left steps down a size when both don't fit.
   const words = leftText(left);
-  const size = [16, 14, 12].find((s) => fits(name, 13 * k, room - 8 - textWidth(words, s * k) * 0.92)) ?? 12;
+  const nameSize = (large ? 15 : 13) * k;
+  const sizes = [...(large ? [22, 19] : []), 16, 14, 12];
+  const largest = (spare: number) => sizes.find((s) => fits(name, nameSize, spare - textWidth(words, s * k) * 0.92));
+  // Too narrow for all three: the picture gives way to the name.
+  const withIcon = icon ? largest(room - 40) : undefined;
+  const size = withIcon ?? largest(room - 8) ?? 12;
   return (
     <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 12 }}>
       {picture}
       <FlexWidget style={{ flex: 1, flexDirection: 'column', flexGap: 7 }}>
         <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
+          {withIcon ? icon : null}
           <FlexWidget style={{ flex: 1 }}>
-            <T text={name} size={13 * k} weight="700" color="#E2E7F5" />
+            <T text={name} size={nameSize} weight="700" color="#E2E7F5" />
           </FlexWidget>
           <T text={words} size={size * k} weight="800" color={tone === 'out' ? SOFT : WHITE} />
         </FlexWidget>
-        <Bar share={share} color={TONES[tone]} track="#20263A" height={10} />
+        <Bar share={share} color={TONES[tone]} track="#20263A" height={large ? 12 : 10} />
       </FlexWidget>
     </FlexWidget>
   );
@@ -195,7 +201,15 @@ function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 
     const picture = <SvgWidget svg={shieldSvg(time)} style={{ width: 34, height: 41 }} />;
     return { uri, picture: <One name={tr('All your apps')} left={time.left} share={time.share} tone={time.tone} k={k} room={room - 46} picture={picture} /> };
   }
-  // One app too: the shield empties for it, with its ring beside it (Geoff, 2026-12-25).
+  // One app: no ring in a corner with a hole next to it, but the whole width for that app (Geoff, 2026-12-25).
+  if (time.apps.length === 1) {
+    const large = space.height >= 48 * k;
+    const high = large ? 48 : 41;
+    const wide = Math.round((high * 34) / 41);
+    const picture = <SvgWidget svg={shieldSvg(time)} style={{ width: wide, height: high }} />;
+    const icon = <AppPicture app={only} icon={icons[only.pkg]} size={24} used={only.tone === 'out'} />;
+    return { uri, picture: <One name={only.label} left={only.left} share={only.share} tone={only.tone} k={k} room={room - wide - 12} picture={picture} icon={icon} large={large} /> };
+  }
   return { uri, picture: <Rings time={time} icons={icons} {...space} /> };
 }
 
@@ -272,16 +286,18 @@ export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp
   const room = width - 2 * (padding + 1);
   const inside = height - 2 * (padding + 1);
   const below = Math.max(low ? 34 : MIN_TOUCH, Math.min(62, Math.round(inside * 0.36)));
-  const all = inside - below - 2 * gap - 1;
+  // The name sits closer to the top edge than the rest.
+  const NAME_TOP = 7;
+  const all = inside - below - 2 * gap - 1 + padding - NAME_TOP;
   // The name takes a line of its own, unless the widget is made so low that the rings would suffer.
   const nameSize = (all >= 74 * k ? 14 : 12) * k;
   const nameLine = Math.ceil(nameSize * 1.35) + 3;
   const named = all - nameLine >= LABELED_RING + 3 + 15 * k;
-  const above = named ? all - nameLine : all;
+  const above = named ? all - nameLine : all - padding + NAME_TOP;
   const top = topHalf({ time, measured, icons, k, room, height: above });
   return (
     <FlexWidget
-      style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', padding, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
+      style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', paddingHorizontal: padding, paddingBottom: padding, paddingTop: named ? NAME_TOP : padding, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
     >
       {named ? <Name size={nameSize} /> : null}
       <FlexWidget {...open(top.uri)} style={{ width: 'match_parent', flex: 1, flexDirection: 'column', justifyContent: 'center' }}>

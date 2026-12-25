@@ -57,3 +57,5 @@ Time left first · set up per app · plain words first, feature name small · on
 **2026-12-25, gratis echt kunnen kiezen (Geoff liep vast).** De vakken "Gratis" en "Premium" op het Premium-scherm zijn nu de keuze zelf. Bij Gratis verdwijnen de prijzen. In de testapp bleef Premium aan na "Doorgaan met de gratis versie"; die knop (en het kruisje in de start) zet nu "Test: gratis versie" aan. In testapp 10, die testapp 9 vervangt.
 
 **2026-12-25, naam op de widget (Geoff).** Schild en "ScreenLimit" bovenaan in het midden van de alles-in-één-widget (`Name` in `src/widgets/TimeLeftWidget.tsx`). Maakt iemand de widget heel laag of zet die grote letters aan, dan valt de naam weg zodat de ringen leesbaar blijven. In testapp 11.
+
+**2026-12-25, widget met één app (Geoff).** Geen ring meer in de hoek met een gat ernaast: schild, icoon, naam, wat er nog over is (groot) en een balk over de volle breedte (`One` in `TimeLeftWidget.tsx`). Vanaf twee apps blijven het ringen. De naam ScreenLimit staat dichter bij de bovenrand (`NAME_TOP`). In testapp 12.

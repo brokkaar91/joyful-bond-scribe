@@ -42,6 +42,8 @@ function html(e, scale) {
   if (s.flexGap) css.gap = `${s.flexGap}px`;
   if (s.padding) css.padding = `${s.padding}px`;
   if (s.paddingHorizontal) css['padding-inline'] = `${s.paddingHorizontal}px`;
+  if (s.paddingTop) css['padding-top'] = `${s.paddingTop}px`;
+  if (s.paddingBottom) css['padding-bottom'] = `${s.paddingBottom}px`;
   if (s.marginVertical) css['margin-block'] = `${s.marginVertical}px`;
   if (s.marginTop) css['margin-top'] = `${s.marginTop}px`;
   if (s.borderRadius) css['border-radius'] = `${s.borderRadius}px`;
