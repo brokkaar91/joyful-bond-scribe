@@ -38,6 +38,8 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 Instellingen, bovenaan: **Test: één afspraak per app**. Uit is de vorige testversie, met alles wat daar was ingesteld. Eén app met een schakelaar
 en geen tweede app: twee apps geven dubbele pauzes en vragen alle toestemmingen opnieuw. Daar staan ook "alle schilden bekijken" en "een nieuwe dag".
 
+Testapp 13 is gemaakt van commit 0a37186 (2026-12-25), over testapp 12 heen te installeren.
+
 ## Waar het staat
 
 - `src/lib/deal.ts`: alle regels, zonder telefoon te testen (`deal.test.ts`).
