@@ -38,7 +38,7 @@ const { lang } = Astro.props;
         <li>Confirm</li>
       </ol>
       <p>
-        That removes every pause, every total, every answer and every setting. Uninstalling the app does the same. There
+        That removes every pause, every total, every choice and every setting. Uninstalling the app does the same. There
         is no copy anywhere else. Want a copy first? <strong>Settings → Export my data</strong> gives you all of it as
         JSON.
       </p>
@@ -71,6 +71,14 @@ const { lang } = Astro.props;
         links, unlock requests and any weekly totals you shared.
       </p>
 
+      <h2>Purchases, invites and the student check</h2>
+      <p>
+        RevenueCat, our payment service, keeps an anonymous id with your purchases and invite counts. To have that
+        deleted, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> (with your Google Play order number if you bought
+        something); we answer within 30 days. If you used the student check, we also keep a scrambled fingerprint of your
+        school address, which can't be turned back into the address, so that one address works once.
+      </p>
+
       <h2>Your subscription</h2>
       <p>
         A subscription is held by Google Play, not by us, so cancel it there: Play Store → your profile → Payments and
@@ -100,7 +108,7 @@ const { lang } = Astro.props;
         <li>Bevestig</li>
       </ol>
       <p>
-        Dat wist elke pauze, elk totaal, elk antwoord en elke instelling. De app verwijderen doet hetzelfde. Er is nergens
+        Dat wist elke pauze, elk totaal, elke keuze en elke instelling. De app verwijderen doet hetzelfde. Er is nergens
         anders een kopie. Eerst een kopie? <strong>Instellingen → Mijn gegevens exporteren</strong> geeft je alles als
         JSON.
       </p>
@@ -131,6 +139,14 @@ const { lang } = Astro.props;
       <p>
         De kring is er nog niet. Zodra die er is, wist het verwijderen van je account ook je weergavenaam, je
         kringverbindingen, ontgrendelverzoeken en eventuele gedeelde weektotalen.
+      </p>
+
+      <h2>Aankopen, uitnodigingen en de studentencheck</h2>
+      <p>
+        RevenueCat, onze betaaldienst, bewaart een anoniem id met je aankopen en het aantal uitnodigingen. Wil je dat
+        laten verwijderen, mail dan naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a> (met je Google Play-bestelnummer als je
+        iets kocht); we antwoorden binnen 30 dagen. Deed je de studentencheck, dan bewaren we ook een onherkenbare
+        vingerafdruk van je schooladres, waar het adres niet uit terug te halen is, zodat één adres één keer werkt.
       </p>
 
       <h2>Je abonnement</h2>

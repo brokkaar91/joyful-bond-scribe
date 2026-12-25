@@ -22,11 +22,11 @@ const { lang } = Astro.props;
       description="What ScreenLimit stores, where it stays, and what never leaves your phone."
       eyebrow="Privacy policy"
       heading="What we know about you"
-      updated="24 December 2026"
+      updated="25 December 2026"
     >
       <p>
         Almost nothing. ScreenLimit is built so that the interesting data — which apps you open, for how long, what you
-        were looking for — stays on your phone. This page says exactly what that means, and where the exceptions are.
+        chose at a pause — stays on your phone. This page says exactly what that means, and where the exceptions are.
       </p>
 
       <h2>Who is responsible</h2>
@@ -42,9 +42,8 @@ const { lang } = Astro.props;
       <ul>
         <li>Which apps you chose, and how long you spend in them</li>
         <li>Every pause: when it happened, what you chose, how long you stayed</li>
-        <li>What you tapped when a pause asked what you needed</li>
         <li>Your blocks, goals, App limits and settings</li>
-        <li>Which awareness facts you have seen, and what the on-device lab learned</li>
+        <li>Which awareness facts you have seen</li>
         <li>Your weekly reports</li>
       </ul>
       <p>
@@ -53,10 +52,28 @@ const { lang } = Astro.props;
         have no copy, so there is nothing for us to give to anyone, sell, lose in a breach, or be made to hand over.
       </p>
 
+      <h2>The Android permissions ScreenLimit asks for</h2>
+      <ul>
+        <li>
+          <strong>Usage access:</strong> reads the screen time Android already keeps per app, including from before you
+          installed ScreenLimit. It is also the backup way to notice which app is in front.
+        </li>
+        <li>
+          <strong>Accessibility service:</strong> the fastest way to notice that you just opened an app. More below.
+        </li>
+        <li>
+          <strong>Show on top of other apps:</strong> only for the backup, so the pause can appear when the
+          accessibility service is off.
+        </li>
+      </ul>
+      <p>
+        ScreenLimit also reads the list of apps on your home screen, so you can choose some. All of this stays on your
+        phone.
+      </p>
+
       <h2>What the accessibility service sees</h2>
       <p>
-        Android only lets an app know that you just opened another app through the accessibility service. That is what
-        ScreenLimit uses it for:
+        This is what ScreenLimit uses it for:
       </p>
       <ul>
         <li>
@@ -73,15 +90,16 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>
-        One optional feature looks at slightly more, and only while you have it switched on:
+        Two optional features look slightly further, and only while you have them switched on:
       </p>
       <ul>
         <li>
-          <strong>Site block</strong> reads the address in your browser's address
-          bar, in the listed browsers only. Not the page, not your tabs, not your searches.
+          <strong>Site block</strong> (your own list) and the <strong>gambling and adult site blocks</strong>. Both read
+          only the address in your browser's address bar, in the listed browsers. Not the page, not your tabs, not your
+          searches.
         </li>
       </ul>
-      <p>With it off, the only thing read is the name of the app in front.</p>
+      <p>With both off, no address bar is read.</p>
 
       <h2>No analytics in the app. None.</h2>
       <p>
@@ -213,11 +231,11 @@ const { lang } = Astro.props;
       description="Wat ScreenLimit bewaart, waar het blijft, en wat je telefoon nooit verlaat."
       eyebrow="Privacybeleid"
       heading="Wat we van je weten"
-      updated="24 december 2026"
+      updated="25 december 2026"
     >
       <p>
         Bijna niets. ScreenLimit is zo gebouwd dat de interessante gegevens — welke apps je opent, hoe lang, wat je
-        zocht — op je telefoon blijven. Op deze pagina staat precies wat dat betekent, en waar de uitzonderingen zitten.
+        bij een pauze koos — op je telefoon blijven. Op deze pagina staat precies wat dat betekent, en waar de uitzonderingen zitten.
       </p>
 
       <h2>Wie is verantwoordelijk</h2>
@@ -232,9 +250,8 @@ const { lang } = Astro.props;
       <ul>
         <li>Welke apps je koos, en hoe lang je erin zit</li>
         <li>Elke pauze: wanneer, wat je koos, hoe lang je bleef</li>
-        <li>Wat je aantikte als een pauze vroeg wat je nodig had</li>
         <li>Je blokken, doelen, App limits en instellingen</li>
-        <li>Welke feitjes je zag, en wat het lab op je toestel leerde</li>
+        <li>Welke feitjes je zag</li>
         <li>Je weekrapporten</li>
       </ul>
       <p>
@@ -242,10 +259,29 @@ const { lang } = Astro.props;
         weg. Wij hebben geen kopie, dus er is niets om aan iemand te geven, te verkopen, te lekken of af te staan.
       </p>
 
+      <h2>De Android-toestemmingen die ScreenLimit vraagt</h2>
+      <ul>
+        <li>
+          <strong>Gebruikstoegang:</strong> hiermee leest ScreenLimit de schermtijd die Android al per app bijhoudt, ook
+          van vóór de installatie. Het is ook de reserve om te zien welke app open is.
+        </li>
+        <li>
+          <strong>Toegankelijkheidsservice:</strong> de snelste manier om te merken dat je net een app opende. Meer
+          hieronder.
+        </li>
+        <li>
+          <strong>Weergeven over andere apps:</strong> alleen voor de reserve, zodat de pauze kan verschijnen als de
+          toegankelijkheidsservice uit staat.
+        </li>
+      </ul>
+      <p>
+        ScreenLimit leest ook de lijst met apps op je telefoon, zodat jij er kunt kiezen. Dit blijft allemaal op je
+        telefoon.
+      </p>
+
       <h2>Wat de toegankelijkheidsservice ziet</h2>
       <p>
-        Android laat een app alleen via de toegankelijkheidsservice weten dat je net een andere app opende. Daar
-        gebruikt ScreenLimit hem voor:
+        Hier gebruikt ScreenLimit hem voor:
       </p>
       <ul>
         <li>
@@ -263,15 +299,16 @@ const { lang } = Astro.props;
         </li>
       </ul>
       <p>
-        Eén optionele functie kijkt iets verder, en alleen zolang jij hem aan hebt staan:
+        Twee optionele functies kijken iets verder, en alleen zolang jij ze aan hebt staan:
       </p>
       <ul>
         <li>
-          <strong>Site block</strong> leest het adres in de adresbalk van je
-          browser, alleen in de genoemde browsers. Niet de pagina, niet je tabbladen, niet je zoekopdrachten.
+          <strong>Site block</strong> (je eigen lijst) en het <strong>blokkeren van gok- en pornosites</strong>. Beide lezen
+          alleen het adres in de adresbalk van je browser, in de genoemde browsers. Niet de pagina, niet je tabbladen,
+          niet je zoekopdrachten.
         </li>
       </ul>
-      <p>Staat hij uit, dan wordt alleen de naam van de app op de voorgrond gelezen.</p>
+      <p>Staan ze allebei uit, dan wordt er geen adresbalk gelezen.</p>
 
       <h2>Geen analytics in de app. Helemaal niet.</h2>
       <p>

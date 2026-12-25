@@ -1,6 +1,6 @@
-# Concept: privacytekst en voorwaarden kloppend maken (2026-12-25, niet doorgevoerd)
+# Concept: privacytekst en voorwaarden kloppend maken (2026-12-25, website doorgevoerd na Geoffs ja)
 
-Rol Privacy en juridisch, vergeleken met de code. Niets is veranderd: dit wacht op Geoffs ja.
+Rol Privacy en juridisch, vergeleken met de code. De teksten voor de website staan live, behalve de verwijderbelofte voor de studentencheck (deel 5).
 Bestanden: `website/src/components/site/PrivacyPage.astro`, `TermsPage.astro`, `DeletePage.astro`. Duits en Frans tonen Engels.
 
 ## 1. Lege plekken (ook live op /privacy)
