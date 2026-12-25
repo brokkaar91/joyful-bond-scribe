@@ -1,4 +1,4 @@
-import { SAME_VISIT_MS } from '@/config/constants';
+import { QUIET_AFTER_PAUSE_MS, SAME_VISIT_MS } from '@/config/constants';
 import { getSetting, insertDoomscroll, updateDoomscroll } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
 import {
@@ -53,6 +53,8 @@ type Stretch = {
   showing: boolean;
   /** The next thing that has to happen in this app whatever the thumb does. */
   stop: Stop | null;
+  /** Until when no limit may bring a pause of its own: the last one was only just there. */
+  quietUntil: number;
 };
 
 let stretch: Stretch | null = null;
@@ -134,26 +136,31 @@ async function end(now: number, outcome: 'stopped' | 'left'): Promise<void> {
 /**
  * The user is in this app now, without a pause in the way. Still the same
  * stretch when they never left it, or were back within a minute; what comes
- * next (a block, a limit) is looked up again either way.
+ * next (a block, a limit) is looked up again either way. `afterPause`: they
+ * come straight from a pause of ours, so no limit follows right on it.
  */
-export function doomscrollStart(packageName: string, label: string, chosen = true, now = Date.now()): Promise<void> {
+export function doomscrollStart(packageName: string, label: string, chosen = true, afterPause = false, now = Date.now()): Promise<void> {
   return inOrder(async () => {
-    const stop = await nextStopFor(packageName, now);
-    if (stretch?.packageName === packageName) {
-      stretch.stop = stop;
-      stretch.chosen = chosen;
-      await scheduleNext(stretch, now, await doomscrollSettings());
+    const same = stretch?.packageName === packageName ? stretch : null;
+    const back = !same && left?.stretch.packageName === packageName && now - left.at < SAME_VISIT_MS ? left.stretch : null;
+    const visit = same ?? back;
+    const quietUntil = afterPause ? now + QUIET_AFTER_PAUSE_MS : (visit?.quietUntil ?? 0);
+    const stop = await nextStopFor(packageName, now, { quietUntil, before: visit?.stop ?? null });
+    if (same) {
+      same.stop = stop;
+      same.chosen = chosen;
+      same.quietUntil = quietUntil;
+      await scheduleNext(same, now, await doomscrollSettings());
       return;
     }
     await end(now, 'left');
-    const back = left && left.stretch.packageName === packageName && now - left.at < SAME_VISIT_MS ? left.stretch : null;
     left = null;
     if (!(chosen && isOn()) && stop === null) return;
     const settings = await doomscrollSettings();
     const meters = await metersNow(packageName);
     const s: Stretch = back
-      ? { ...back, label, chosen, stop, showing: false, run: resumeRun(back.run, now, meters) }
-      : { packageName, label, chosen, run: startRun(now, meters), pauses: 0, rowId: null, showing: false, stop };
+      ? { ...back, label, chosen, stop, quietUntil, showing: false, run: resumeRun(back.run, now, meters) }
+      : { packageName, label, chosen, run: startRun(now, meters), pauses: 0, rowId: null, showing: false, stop, quietUntil };
     stretch = s;
     await scheduleNext(s, now, settings);
   });

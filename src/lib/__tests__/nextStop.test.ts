@@ -1,6 +1,6 @@
 import type { DeepPauseSchedule } from '../deepPause';
 import type { HardBlockRule } from '../hardBlock';
-import { firstStop, nextBlockAt } from '../nextStop';
+import { firstStop, limitStopAt, nextBlockAt } from '../nextStop';
 
 const IG = 'com.instagram.android';
 /** Monday 14 December 2026. */
@@ -63,5 +63,19 @@ describe('firstStop', () => {
     expect(firstStop(20, 10)).toEqual({ at: 10, why: 'limit' });
     expect(firstStop(10, 10)).toEqual({ at: 10, why: 'block' });
     expect(firstStop(null, 5)).toEqual({ at: 5, why: 'limit' });
+  });
+});
+
+describe('limitStopAt', () => {
+  it('is the moment the limit runs out, but never right after a pause', () => {
+    expect(limitStopAt(100, 0, null)).toBe(100);
+    expect(limitStopAt(100, 300, null)).toBe(300);
+    expect(limitStopAt(400, 300, { at: 350, why: 'limit' })).toBe(400);
+  });
+
+  it('keeps a limit that ran out while it was waiting', () => {
+    expect(limitStopAt(null, 300, { at: 300, why: 'limit' })).toBe(300);
+    expect(limitStopAt(null, 300, { at: 300, why: 'block' })).toBeNull();
+    expect(limitStopAt(null, 300, null)).toBeNull();
   });
 });

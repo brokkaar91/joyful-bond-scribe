@@ -1,7 +1,7 @@
 import { getBudget, getStrictBudget, listApps } from '@/db/repositories';
 import { limitedApps, limitFor } from '@/lib/appTimers';
 import { limitEndsAt } from '@/lib/limits';
-import { firstStop, nextBlockAt, type Stop } from '@/lib/nextStop';
+import { firstStop, limitStopAt, nextBlockAt, type Stop } from '@/lib/nextStop';
 import { sumPackages } from '@/lib/usage';
 import { runningBlocks, strictRules } from '@/services/blocks';
 import * as systemUsage from '@/services/usage';
@@ -12,9 +12,15 @@ import { useSettings } from '@/store/settings';
  * What comes first for an app that is open now: a block that begins (or whose
  * ten minutes are up), or its App limit or the Daily limit running out. Null
  * when nothing is coming. A limit already used up on opening is not a stop:
- * that opening had the longer pause (Geoff, 2026-12-18).
+ * that opening had the longer pause (Geoff, 2026-12-18). `quietUntil`: no limit
+ * comes before this, so it never follows right on the last pause; `before` is
+ * the stop that was planned until now, so a limit still waiting is not lost.
  */
-export async function nextStopFor(packageName: string, now = Date.now()): Promise<Stop | null> {
+export async function nextStopFor(
+  packageName: string,
+  now = Date.now(),
+  { quietUntil = 0, before = null }: { quietUntil?: number; before?: Stop | null } = {},
+): Promise<Stop | null> {
   try {
     const settings = useSettings.getState();
     const [today, apps, budgetMin, strictBudgetMin, { schedules }, rules] = await Promise.all([
@@ -34,7 +40,7 @@ export async function nextStopFor(packageName: string, now = Date.now()): Promis
     if (windowUntil !== null || !chosen.has(packageName) || !settings.isModuleOn('budget')) return firstStop(blockAt, null);
     const limit = limitFor(packageName, settings.appTimers, budgetMin);
     const used = limit?.scope === 'app' ? (today.perPackage[packageName] ?? 0) : usedMin;
-    return firstStop(blockAt, limit ? limitEndsAt(now, used, limit.min) : null);
+    return firstStop(blockAt, limitStopAt(limit ? limitEndsAt(now, used, limit.min) : null, quietUntil, before));
   } catch {
     return null;
   }

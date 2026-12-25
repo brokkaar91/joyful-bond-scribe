@@ -1,4 +1,4 @@
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { router } from 'expo-router';
 
 import { AI_HOSTS, categoryFor, isNeverPaused } from '@/data/apps';
@@ -131,6 +131,7 @@ async function showSiteBlock(packageName: string, category: SiteCategory): Promi
   if (busy()) return;
   pausePending = true;
   try {
+    if (!(await mayComeUp())) return;
     if (!(await PauseLoopNative.showPause(packageName, 'site-blocked')) && PauseLoopNative.available) return;
     shown({ packageName, label: '', chosen: false, kind: 'site', resume: inside });
     router.push({ pathname: '/pause/site-blocked', params: { package: packageName, category } });
@@ -141,6 +142,19 @@ async function showSiteBlock(packageName: string, category: SiteCategory): Promi
 
 function busy(): boolean {
   return pausePending || pauseShownAt !== null;
+}
+
+/**
+ * Whether a screen of ours can come up over another app at all. From Android 10
+ * a screen from the background is refused, silently, unless the accessibility
+ * service is on or "Display over other apps" is allowed (only the backup needs
+ * that one, so the setup does not ask for it). Without this the pause counted
+ * as shown, and stood waiting for the next time ScreenLimit was opened.
+ */
+async function mayComeUp(): Promise<boolean> {
+  if (!PauseLoopNative.available || (Platform.OS === 'android' && Number(Platform.Version) < 29)) return true;
+  const phone = await PauseLoopNative.getPermissionStatus();
+  return phone.accessibility || phone.overlay;
 }
 
 /** A pause or block screen of ours is up now, over this app. */
@@ -401,11 +415,12 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
  * The user is in this app now, without a pause in the way: opened in the same
  * visit, or with "Open anyway". From here time counts towards a nudge and the
  * Scroll limit (a chosen app), and a block or limit that comes is waited for.
+ * `afterPause`: straight from a pause of ours, so a limit keeps quiet for a while.
  */
-function enterApp(app: Inside): void {
+function enterApp(app: Inside, afterPause = false): void {
   inside = app;
   if (app.chosen) void startNudgeSession(app.packageName, app.label);
-  void doomscrollStart(app.packageName, app.label, app.chosen);
+  void doomscrollStart(app.packageName, app.label, app.chosen, afterPause);
 }
 
 /** The app that was open is not in front any more; `to` is what is, or null (home, screen off, ScreenLimit). */
@@ -464,7 +479,7 @@ async function showScrollPause(app: Inside, due: Extract<Due, { why: 'scroll' }>
   try {
     // It takes the place of a check-in that was waiting: one moment, not two.
     await cancelCheckIn(app.packageName, at);
-    if (!(await PauseLoopNative.showPause(app.packageName, 'doomscroll')) && PauseLoopNative.available) {
+    if (!(await mayComeUp()) || (!(await PauseLoopNative.showPause(app.packageName, 'doomscroll')) && PauseLoopNative.available)) {
       await doomscrollChoice('more', null, at);
       return;
     }
@@ -605,6 +620,15 @@ async function decideAndShow(
   // Deciding took a moment. Someone who opened the app by mistake and is
   // already somewhere else does not need a pause for it.
   if (front !== null && front !== packageName) return;
+
+  // Nothing of ours can come up now: the app is simply open, and nothing is
+  // written down for a pause that nobody saw.
+  if (!(await mayComeUp())) {
+    if (!because && !site && !fromBrowser) {
+      enterApp({ packageName, label: await nameOf(packageName, app?.label, label), chosen: chosen && category === 'scroll' });
+    }
+    return;
+  }
 
   // Name the block this open falls in, for the block screen's first line. A
   // strict one (session or schedule) is the one that decides, so it names the
@@ -764,8 +788,8 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   if (to === 'app' && was) {
     // The user is in the app from this moment on, before Android says so: its
     // own event right after this must not be taken for a new opening.
-    if (was.kind !== 'site') enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen });
-    else if (was.resume) enterApp(was.resume);
+    if (was.kind !== 'site') enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen }, true);
+    else if (was.resume) enterApp(was.resume, true);
   }
   if (to === 'home') await PauseLoopNative.goHome();
   else await PauseLoopNative.closePause();
@@ -806,7 +830,7 @@ async function abandonPause(to: string | null, at: number): Promise<boolean> {
   if (was?.kind !== 'scroll') return false;
   if (to === was.packageName) {
     await doomscrollChoice('more', null, at);
-    enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen });
+    enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen }, true);
     return true;
   }
   await doomscrollEnd(at);

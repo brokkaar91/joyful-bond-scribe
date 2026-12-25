@@ -39,6 +39,8 @@ const mockState = {
   appTimers: {} as Record<string, number>,
   freeApp: null as string | null,
   accessibility: true,
+  /** "Display over other apps": only the backup needs it. */
+  overlay: true,
 };
 
 /** The phone itself: what is in front, how long, and what Android would tell us. */
@@ -143,7 +145,7 @@ jest.mock('../../native/PauseLoopNative', () => ({
     },
     startDim: async () => true,
     stopDim: async () => undefined,
-    getPermissionStatus: async () => ({ accessibility: mockState.accessibility }),
+    getPermissionStatus: async () => ({ accessibility: mockState.accessibility, overlay: mockState.overlay }),
   },
 }));
 
@@ -414,7 +416,7 @@ beforeEach(() => {
     pauses: [],
     scrolls: [],
   });
-  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, freeApp: null, accessibility: true });
+  Object.assign(mockState, { premium: true, modules: {}, appTimers: {}, freeApp: null, accessibility: true, overlay: true });
   Object.assign(mockPhone, {
     under: 'home.screen',
     ours: false,
@@ -1054,6 +1056,69 @@ describe('a limit that runs out while the app is open', () => {
     expect(onScreen()?.route).toBe('doomscroll');
   });
 
+  it('waits until five minutes after the last pause: never two right after each other', async () => {
+    // One minute left when the app opens: the pause you just had is enough for now.
+    mockState.appTimers = { [IG]: 30 };
+    mockDb.budget = 30;
+    mockPhone.usedMs = { [IG]: 29 * 60_000 };
+    await start(clock(16));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(4.8, () => user.tapsAround(IG));
+    expect(count()).toBe(1);
+    await user.waits(0.4);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
+    expect(count()).toBe(2);
+  });
+
+  it('keeps waiting for its pause when you hop out and back in those five minutes', async () => {
+    mockState.appTimers = { [IG]: 30 };
+    mockDb.budget = 30;
+    mockPhone.usedMs = { [IG]: 29 * 60_000 };
+    await start(clock(16));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(3);
+    await user.opens(CHAT);
+    await user.waits(0.5);
+    await user.opens(IG);
+    expect(count()).toBe(1);
+    await user.waits(1.2);
+    expect(count()).toBe(1);
+    await user.waits(0.6);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
+    // Once: after this one only the Scroll limit is left.
+    await user.opensAnyway();
+    await user.waits(14);
+    expect(count()).toBe(2);
+  });
+
+  it('is one pause, not two, when it runs out right after "5 more minutes"', async () => {
+    mockState.appTimers = { [IG]: 30 };
+    mockDb.budget = 30;
+    mockPhone.usedMs = { [IG]: 14 * 60_000 };
+    await start(clock(16));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(15.3);
+    expect(onScreen()?.route).toBe('doomscroll');
+    await user.takesFiveMore();
+    await user.waits(4.8);
+    expect(count()).toBe(2);
+    await user.waits(0.5);
+    expect(onScreen()).toMatchObject({ route: 'pause', overBudget: true });
+    expect(count()).toBe(3);
+  });
+
+  it('lets a block that begins come on the minute, also right after a pause', async () => {
+    mockDb.schedules = [evening([IG])];
+    await start(clock(22, 58));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(2.2);
+    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
+  });
+
   it('counts the Daily limit over all chosen apps together', async () => {
     mockDb.budget = 60;
     mockPhone.usedMs = { [TT]: 50 * 60_000 };
@@ -1140,6 +1205,40 @@ describe('a blocked website', () => {
     await user.opensAnyway();
     await user.waits(3, () => user.tapsAround(CHROME));
     expect(count()).toBe(2);
+  });
+});
+
+describe('when Android does not let our screen come up', () => {
+  // Accessibility off and "Display over other apps" off: Android refuses a
+  // screen from the background, and does not say so.
+  beforeEach(() => {
+    mockState.accessibility = false;
+    mockState.overlay = false;
+  });
+
+  it('leaves no pause behind for when you open ScreenLimit, and counts nothing', async () => {
+    mockDb.schedules = [evening([TT], { fromHour: 14, toHour: 23, unbreakable: true })];
+    await start(clock(16));
+    await user.opens(IG);
+    await user.waits(3);
+    await user.opens(TT);
+    await user.waits(3);
+    await user.goesHome();
+    await user.opensScreenLimit();
+    expect(mockPhone.open).toEqual([]);
+    expect(count()).toBe(0);
+    expect(mockDb.pauses).toEqual([]);
+  });
+
+  it('pauses again as soon as one of the two is on', async () => {
+    await start(clock(16));
+    await user.opens(IG);
+    expect(onScreen()).toBeNull();
+    await user.goesHome();
+    await user.waits(2);
+    mockState.overlay = true;
+    await user.opens(IG);
+    expect(onScreen()?.route).toBe('pause');
   });
 });
 

@@ -75,6 +75,16 @@ export function nextBlockAt(p: {
   return times.length > 0 ? Math.min(...times) : null;
 }
 
+/**
+ * When the limit's pause comes: as it runs out, but never before `quietUntil`
+ * (five minutes after the last pause). One that ran out while it waited for
+ * that has no minutes left to count from, so it keeps the time it had.
+ */
+export function limitStopAt(endsAt: number | null, quietUntil: number, before: Stop | null): number | null {
+  if (endsAt !== null) return Math.max(endsAt, quietUntil);
+  return before?.why === 'limit' ? before.at : null;
+}
+
 /** The first of the two; a block goes before a limit when they fall together. */
 export function firstStop(blockAt: number | null, limitAt: number | null): Stop | null {
   if (blockAt === null && limitAt === null) return null;
