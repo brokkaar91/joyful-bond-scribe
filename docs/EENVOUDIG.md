@@ -26,3 +26,6 @@ Dutch and English. German, French, the manual, website and store texts follow if
 
 ## Assumed, to be answered by Geoff
 Time left first · set up per app · plain words first, feature name small · one limit.
+
+## Builds
+- 2026-12-25, commit 57e01b7: https://expo.dev/artifacts/eas/vvXbYnIu4Xx0349fbj6qHvcSq8RXFRfkn1xWlKAYCnY.apk (not yet tried on a real phone)
