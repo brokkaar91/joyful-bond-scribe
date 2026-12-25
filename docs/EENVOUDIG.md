@@ -42,3 +42,4 @@ Time left first · set up per app · plain words first, feature name small · on
 - 2026-12-25, with the lock on Focus: https://expo.dev/artifacts/eas/llLsAiZ01KlPBzDL9zriG040PImigbm8V88fJ3l7tug.apk
 - 2026-12-25, one pause for everyone: no Expo link (the free uploads are used up until 2027-01-01), file sent in the chat (buttons confirmed good on a real phone in the build before)
 - 2026-12-25, commit 50a3d9c, the emptying shield: file sent in the chat (ScreenLimit-Test-5.apk)
+- 2026-12-25, commit ef7efc3, everything free for one app: file sent in the chat (ScreenLimit-Test-6.apk)
