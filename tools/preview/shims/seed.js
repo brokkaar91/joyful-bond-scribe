@@ -10,7 +10,7 @@ export async function seed(h) {
   await set('language', cfg.lang);
   if (cfg.version) await set('trial.version', cfg.version);
   if (cfg.free) await set('trial.asFree', true);
-  await set('dealMode', cfg.deal);
+  if (!cfg.old) await set('dealMode', cfg.deal);
   if (!cfg.onboarded) return;
   const now = Date.now();
   const started = now - cfg.days * DAY;
@@ -24,7 +24,7 @@ export async function seed(h) {
     if (i < 8) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', i < cfg.apps ? 1 : 0]);
   }
   const words = [{ times: 3, minutes: 10, from: 22.5, lock: true }, { times: 2, minutes: 10, from: 22.5, lock: true }, { times: 4, minutes: 20, from: null, lock: false }, { times: null, minutes: 15, from: 22, lock: true }, { times: 0, minutes: 10, from: 22.5, lock: true }, { times: 5, minutes: 5, from: 23, lock: true }];
-  await set('deals', { base: words[0], deals: Object.fromEntries(chosen.map((a, i) => [a[0], { deal: words[i % words.length], started: key(new Date(started)), changedAt: started }])) });
+  if (!cfg.old) await set('deals', { base: words[0], deals: Object.fromEntries(chosen.map((a, i) => [a[0], { deal: words[i % words.length], started: key(new Date(started)), changedAt: started }])) });
   const used = [1, 1, 1, 3, 0, 5];
   const log = {};
   for (let ago = Math.min(20, cfg.days); ago >= (cfg.used ? 0 : 1); ago--) {
@@ -34,7 +34,7 @@ export async function seed(h) {
       return [a[0], { used: n, extra: false, until: 0, times: w.times }];
     }));
   }
-  await set('dealLog', log);
+  if (!cfg.old) await set('dealLog', log);
   const timers = Object.fromEntries(chosen.map((a) => [a[0], Math.max(5, Math.round((usual[a[0]] * 0.7) / 5) * 5)]));
   await set('appTimers', timers);
   const total = Object.values(timers).reduce((x, y) => x + y, 0);

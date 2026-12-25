@@ -22,6 +22,8 @@ export const cfg = {
   // One agreement per app (docs/AFSPRAAK.md); deal=0 for the separate limits. used=0 for a fresh day.
   deal: get('deal', '1') === '1',
   used: get('used', '1') === '1',
+  // old=1: someone who had the version before, with limits and a Bedtime but no agreements yet.
+  old: get('old', '0') === '1',
 };
 
 export const APPS = [

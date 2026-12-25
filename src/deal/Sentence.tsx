@@ -60,6 +60,8 @@ export function SentenceWhy({ app, deal, word }: { app: string; deal: Deal; word
         const stop = /^[.,]/.exec(l.after)?.[0] ?? '';
         return (
           <React.Fragment key={l.word}>
+            {/* A sentence of its own, so a line of its own. */}
+            {l.word === 'lock' ? <View style={styles.newLine} /> : null}
             {words(l.before, `${l.word}-before`)}
             <View style={styles.pair}>
               <View style={lit ? [styles.lit, { backgroundColor: WORD_COLOR[l.word] }] : null}>
@@ -81,6 +83,7 @@ const styles = StyleSheet.create({
   word: { minHeight: 40, borderRadius: 11, paddingHorizontal: 11, justifyContent: 'center' },
   tight: { marginLeft: -8 },
   why: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4, rowGap: 2, borderWidth: 1, borderRadius: 18, backgroundColor: 'rgba(10,15,30,0.8)', paddingHorizontal: space.base, paddingVertical: space.md },
+  newLine: { width: '100%', height: 0, marginBottom: -2 },
   pair: { flexDirection: 'row', alignItems: 'center' },
   lit: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 1 },
 });

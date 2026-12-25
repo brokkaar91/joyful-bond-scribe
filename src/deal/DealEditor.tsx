@@ -153,7 +153,8 @@ function Gain({ total, usual, count, before }: { total: number | null; usual: nu
   return (
     <View style={{ gap: 7 }}>
       {bar(before ? tr('Before') : tr('Now'), now, c.textMuted)}
-      {bar(before ? tr('Now') : tr('Then'), then, less ? c.accent : c.amber)}
+      {/* Not "Now": that is how often they open it these days, right above. */}
+      {bar(before ? tr('Agreed') : tr('Then'), then, less ? c.accent : c.amber)}
       {less ? say(tr('You get {time} a week back.', { time: formatMinutes((now - then) * 7) }), c.textPrimary) : say(before ? tr('That is not less than before, so it will not help.') : tr('That is not less than now, so it will not help.'), c.amber)}
     </View>
   );
@@ -172,6 +173,6 @@ const styles = StyleSheet.create({
   chip: { flexGrow: 1, flexBasis: 0, minHeight: MIN_TOUCH, borderRadius: 15, borderWidth: 1.5, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
   third: { flexBasis: '30%' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  barLabel: { width: 56 },
+  barLabel: { width: 62 },
   barValue: { minWidth: 62, textAlign: 'right' },
 });
