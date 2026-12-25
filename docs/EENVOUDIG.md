@@ -15,7 +15,7 @@ The older trial (branch `proef`) stays as it is; only its separate test app was 
 - One limit: the total is the sum of the App limits.
 
 - **Focus and Strict mode are one**: Focus has a switch "Lock it" (Premium); a block with set times has the same switch;
-  the automatic rules are "Locked by itself" under Rules. The name Strict mode is gone from the screens. (Shown to Geoff, not decided yet.)
+  the automatic rules are "Locked by itself" under Rules. The name Strict mode is gone from the screens. (Geoff: yes, 2026-12-25.)
 
 The engine, the pauses and the database are those of the real app.
 
