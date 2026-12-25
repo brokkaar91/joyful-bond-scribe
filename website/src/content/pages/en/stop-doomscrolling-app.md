@@ -28,7 +28,7 @@ The hard part of doomscrolling is not starting. It is stopping, because a feed n
 
 ## Moment one: before the app opens
 
-You pick the apps that pull you in, for example TikTok, Instagram and YouTube. When you open one, a shield fills for 8 seconds while you breathe along. Then you choose: "Do something else" takes you back to your home screen, "Done for today" keeps the app closed until 06:00, and "Open anyway" opens it. If you keep scrolling, the Scroll limit takes over. Open it again the same day and the pause gets a little longer. Tomorrow it starts short again.
+You pick the apps that pull you in, for example TikTok, Instagram and YouTube. When you open one, a shield closes over it for 8 seconds while you breathe along. Then you choose: "Do something else" takes you back to your home screen, "Done for today" keeps the app closed until 06:00, and "Open anyway" opens it. If you keep scrolling, the Scroll limit takes over. Open it again the same day and the pause gets a little longer. Tomorrow it starts short again.
 
 Why this works: in a controlled experiment, the most effective part of such a pause was being offered a clear way to stop, more than the waiting itself. We go through the research in [How to stop doomscrolling: 7 steps backed by research](/blog/how-to-stop-doomscrolling). More about the pause on [its own page](/features/pause-before-apps).
 

@@ -35,7 +35,7 @@ At the top of Site block are two switches that block whole categories:
 - **Gambling sites:** casinos, sports betting, poker, lotteries.
 - **Adult sites:** porn, cams and escort sites.
 
-Open one and you see "Not this site." with a button to leave. There is no "open anyway" here: you switched it on for a reason. The block screen always shows free and anonymous help lines in the Netherlands and Belgium, by chat or phone.
+Open one and you see "Not this site" with a button to leave. There is no "open anyway" here: you switched it on for a reason. The block screen always shows free and anonymous help lines in the Netherlands and Belgium, by chat or phone.
 
 ## Lock it in, on a strong day
 

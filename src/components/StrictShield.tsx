@@ -2,13 +2,13 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { OUTLINE, SHIELD } from './BreathingShield';
+import { OUTLINE, SHIELD } from './shieldShape';
 
 /**
- * The shield on the strict block screen. Its outline shows how far a wait has
- * come (`progress` 0–1, full when closed or done); inside it sits a lock, the
- * time left or a check. It follows the clock, not an animation, so it is the
- * same with "Remove animations" on (CLAUDE.md rule 7).
+ * The shield itself, wherever it is shown. Its outline shows how far a wait has
+ * come (`progress` 0–1, full when closed or done); inside it sits a lock, a
+ * number or a check. It follows the clock, not an animation, so it is the same
+ * with "Remove animations" on (CLAUDE.md rule 7).
  */
 const TONES = {
   violet: ['#6F6BFF', '#9A5CF6', '#C77DFF'],

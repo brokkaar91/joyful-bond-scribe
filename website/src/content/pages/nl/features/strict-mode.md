@@ -42,9 +42,9 @@ Een blok dat nooit opengaat, wordt voorgoed uitgezet. Strict mode heeft een uitw
 
 Toch niet nodig? Tik op "Laat maar dicht".
 
-## Strict mode is iets anders dan een strikte pauze
+## Strict mode is iets anders dan een stevige pauze
 
-Bij Je pauze kun je ook "Strikt" kiezen. Dat maakt alleen de [pauze](/nl/features/pause-before-apps) langer. Strict mode sluit apps helemaal.
+Bij Je pauze kun je ook "Stevig" kiezen. Dat maakt alleen de [pauze](/nl/features/pause-before-apps) langer. Strict mode sluit apps helemaal.
 
 ## Goed om te weten
 

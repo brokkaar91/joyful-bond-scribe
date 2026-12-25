@@ -28,7 +28,7 @@ Een app blocker hoort de impuls zichtbaar te maken, niet je een schuldgevoel te 
 
 ## Twee manieren van blokkeren, één app
 
-**Een pauze vóór je apps.** De eerste keer die dag dat je Instagram, TikTok of YouTube opent, vult een schild zich 8 seconden terwijl je meeademt. Open je hem die dag opnieuw, dan duurt de pauze langer. Onderzoek naar zo'n pauze is veelbelovend: in een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak. We leggen die studie uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling). Hoe de pauze werkt lees je op [de pauzepagina](/nl/features/pause-before-apps).
+**Een pauze vóór je apps.** De eerste keer die dag dat je Instagram, TikTok of YouTube opent, sluit een schild er 8 seconden overheen terwijl je meeademt. Open je hem die dag opnieuw, dan duurt de pauze langer. Onderzoek naar zo'n pauze is veelbelovend: in een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak. We leggen die studie uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling). Hoe de pauze werkt lees je op [de pauzepagina](/nl/features/pause-before-apps).
 
 **Echte blokken als je het meent.** Blokken op schema sluiten apps op vaste tijden, bijvoorbeeld van 23:00 tot 07:00. [Focus](/nl/features/focus-mode) sluit ze nu meteen, zo lang als jij wilt. [Strict mode](/nl/features/strict-mode) is een blok dat je niet halverwege uitzet, met een eerlijke uitweg na een wachttijd.
 

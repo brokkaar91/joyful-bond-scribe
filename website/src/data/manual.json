@@ -352,10 +352,10 @@
         "fr": "Ouvre Réglages → Ta pause"
        },
        "text": {
-        "en": "Here you choose how firm the pause is, and how it looks and feels.",
-        "nl": "Hier kies je hoe stevig de pauze is, en hoe hij eruitziet en aanvoelt.",
-        "de": "Hier wählst du, wie konsequent die Pause ist, wie sie aussieht und sich anfühlt.",
-        "fr": "Ici, tu choisis à quel point la pause est ferme, à quoi elle ressemble et comment tu la sens."
+        "en": "Here you choose how firm the pause is, and how it feels.",
+        "nl": "Hier kies je hoe stevig de pauze is, en hoe hij aanvoelt.",
+        "de": "Hier wählst du, wie fest die Pause ist und wie sie sich anfühlt.",
+        "fr": "Ici, tu choisis à quel point la pause est ferme, et comment tu la sens."
        }
       },
       {
@@ -375,10 +375,10 @@
      ],
      "tips": [
       {
-       "en": "“Strict” here only makes the pause longer. It is not the same as Strict mode, which closes apps completely.",
-       "nl": "“Strikt” maakt hier alleen de pauze langer. Het is iets anders dan Strict mode, die apps helemaal dichtzet.",
-       "de": "„Streng“ macht hier nur die Pause länger. Das ist nicht dasselbe wie der Strict mode, der Apps ganz zumacht.",
-       "fr": "« Stricte » rend ici seulement la pause plus longue. Ce n’est pas la même chose que le Strict mode, qui ferme complètement les apps."
+       "en": "“Firm” only makes the pause longer. Strict mode is something else: that closes apps completely.",
+       "nl": "“Stevig” maakt alleen de pauze langer. Strict mode is iets anders: die zet apps helemaal dicht.",
+       "de": "„Fest“ macht nur die Pause länger. Strict mode ist etwas anderes: Damit sind Apps ganz zu.",
+       "fr": "« Ferme » rend seulement la pause plus longue. Strict mode, c’est autre chose : il ferme complètement les apps."
       }
      ],
      "try": {
@@ -426,16 +426,16 @@
      "steps": [
       {
        "title": {
-        "en": "The shield fills up",
-        "nl": "Het schild loopt vol",
-        "de": "Der Schild füllt sich",
-        "fr": "Le bouclier se remplit"
+        "en": "The shield closes",
+        "nl": "Het schild sluit",
+        "de": "Der Schild geht zu",
+        "fr": "Le bouclier se ferme"
        },
        "text": {
-        "en": "Breathe along: in while it fills, out while it empties. A first pause takes 8 seconds.",
-        "nl": "Adem mee: in terwijl het volloopt, uit terwijl het leegloopt. Een eerste pauze duurt 8 seconden.",
-        "de": "Atme mit: ein, während er sich füllt, aus, während er sich leert. Eine erste Pause dauert 8 Sekunden.",
-        "fr": "Respire avec lui : inspire pendant qu’il se remplit, expire pendant qu’il se vide. Une première pause dure 8 secondes."
+        "en": "It closes over the app and breathes with you: in while it grows, out while it shrinks. A first pause takes 8 seconds.",
+        "nl": "Het schuift dicht over de app en ademt met je mee: in als het groter wordt, uit als het kleiner wordt. Een eerste pauze duurt 8 seconden.",
+        "de": "Er schließt sich über der App und atmet mit dir: ein, wenn er größer wird, aus, wenn er kleiner wird. Eine erste Pause dauert 8 Sekunden.",
+        "fr": "Il se referme sur l’app et respire avec toi : inspire quand il grandit, expire quand il rétrécit. Une première pause dure 8 secondes."
        }
       },
       {
@@ -497,10 +497,16 @@
      ],
      "tips": [
       {
-       "en": "The shield closes over the app like doors, then breathes with you. Under it: your minutes in the app today and how often you opened it.",
-       "nl": "Het schild sluit als deuren over de app en ademt dan met je mee. Eronder: je minuten in de app vandaag en hoe vaak je hem opende.",
-       "de": "Der Schild schließt sich wie Türen über der App und atmet dann mit dir. Darunter: deine Minuten in der App heute und wie oft du sie geöffnet hast.",
-       "fr": "Le bouclier se referme sur l’app comme des portes, puis respire avec toi. En dessous : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
+       "en": "Every pause looks like this: when you open an app, when a limit runs out, in the middle of a long scroll and during a block. The line under the title says why it’s there.",
+       "nl": "Elke pauze ziet er zo uit: als je een app opent, als een limiet op is, midden in een lange scroll en tijdens een blok. De regel onder de titel zegt waarom hij er is.",
+       "de": "Jede Pause sieht so aus: wenn du eine App öffnest, wenn ein Limit aufgebraucht ist, mitten im langen Scrollen und während eines Blocks. Die Zeile unter dem Titel sagt, warum sie da ist.",
+       "fr": "Chaque pause se ressemble : quand tu ouvres une app, quand une limite est épuisée, au milieu d’un long scroll et pendant un blocage. La ligne sous le titre dit pourquoi elle est là."
+      },
+      {
+       "en": "Under the shield you see your minutes in the app today and how often you opened it.",
+       "nl": "Onder het schild staan je minuten in de app van vandaag en hoe vaak je hem opende.",
+       "de": "Unter dem Schild stehen deine Minuten in der App heute und wie oft du sie geöffnet hast.",
+       "fr": "Sous le bouclier : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
       },
       {
        "en": "After 23:00 the pause turns darker, so it doesn’t light up your room. Switch this off in Settings → Your pause.",
@@ -562,10 +568,10 @@
         "fr": "2. Limites"
        },
        "text": {
-        "en": "Is your App limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway.",
-        "nl": "Is je App limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd.",
-        "de": "Ist dein App limit aufgebraucht oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer.",
-        "fr": "Ta App limit est épuisée, ou tu as dépassé ta Scroll limit ? La pause arrive tout de suite, même au milieu d’une app. Tu peux toujours ouvrir quand même."
+        "en": "Is your App limit used up, or have you scrolled past your Scroll limit? Then the pause comes right away, also in the middle of an app. You can still open anyway. Only just had a pause? Then a limit waits five minutes.",
+        "nl": "Is je App limit op, of scrol je langer dan je Scroll limit? Dan komt de pauze meteen, ook midden in een app. Toch openen kan altijd. Had je net een pauze? Dan wacht een limiet nog vijf minuten.",
+        "de": "Ist dein App limit aufgebraucht oder scrollst du länger als dein Scroll limit? Dann kommt die Pause sofort, auch mitten in einer App. Trotzdem öffnen geht immer. Hattest du gerade eine Pause? Dann wartet ein Limit noch fünf Minuten.",
+        "fr": "Ta App limit est épuisée, ou tu as dépassé ta Scroll limit ? La pause arrive tout de suite, même au milieu d’une app. Tu peux toujours ouvrir quand même. Tu viens d’avoir une pause ? Une limite attend alors encore cinq minutes."
        }
       },
       {
@@ -615,10 +621,10 @@
         "fr": "Première fois aujourd’hui : 8 secondes"
        },
        "text": {
-        "en": "The shield fills once.",
-        "nl": "Het schild loopt één keer vol.",
-        "de": "Der Schild füllt sich einmal.",
-        "fr": "Le bouclier se remplit une fois."
+        "en": "One breath along with the shield.",
+        "nl": "Je ademt één keer mee met het schild.",
+        "de": "Du atmest einmal mit dem Schild mit.",
+        "fr": "Une respiration avec le bouclier."
        }
       },
       {
@@ -629,10 +635,10 @@
         "fr": "Encore : un tour de plus"
        },
        "text": {
-        "en": "The second time it fills twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Your pause.",
-        "nl": "De tweede keer loopt het twee keer vol (16 s), de derde keer drie keer (24 s). Hoe ver het groeit, hangt af van hoe stevig je het instelt bij Je pauze.",
-        "de": "Beim zweiten Mal füllt es sich zweimal (16 s), beim dritten Mal dreimal (24 s). Wie weit es wächst, hängt davon ab, wie konsequent du es unter „Deine Pause“ eingestellt hast.",
-        "fr": "La deuxième fois, il se remplit deux fois (16 s), la troisième fois trois fois (24 s). Jusqu’où ça monte dépend de la fermeté réglée dans Ta pause."
+        "en": "The second time you breathe along twice (16 s), the third time three times (24 s). How far it grows depends on how firm you set it in Your pause.",
+        "nl": "De tweede keer adem je twee keer mee (16 s), de derde keer drie keer (24 s). Hoe ver het oploopt, hangt af van hoe stevig je het instelt bij Je pauze.",
+        "de": "Beim zweiten Mal atmest du zweimal mit (16 s), beim dritten Mal dreimal (24 s). Wie weit es geht, hängt davon ab, wie fest du es unter „Deine Pause“ eingestellt hast.",
+        "fr": "La deuxième fois, tu respires deux fois avec lui (16 s), la troisième fois trois fois (24 s). Jusqu’où ça monte dépend de la fermeté réglée dans Ta pause."
        }
       },
       {
@@ -1382,10 +1388,10 @@
         "fr": "Tard le soir"
        },
        "text": {
-        "en": "From 23:00, after 15 minutes too, on a darker screen that shows when your alarm goes off. You can make it 5 or 10.",
-        "nl": "Vanaf 23:00 ook na 15 minuten, op een donkerder scherm dat laat zien hoe laat je wekker gaat. Je kunt er 5 of 10 van maken.",
-        "de": "Ab 23:00 ebenfalls nach 15 Minuten, auf einem dunkleren Bildschirm, der zeigt, wann dein Wecker klingelt. Du kannst 5 oder 10 daraus machen.",
-        "fr": "À partir de 23:00, aussi après 15 minutes, sur un écran plus sombre qui affiche l’heure de ton réveil. Tu peux passer à 5 ou 10."
+        "en": "From 23:00, after 15 minutes too: the same pause, a little darker. With your alarm set, it shows how much sleep you get if you stop now. You can make it 5 or 10.",
+        "nl": "Vanaf 23:00 ook na 15 minuten: dezelfde pauze, iets donkerder. Staat je wekker aan, dan zie je hoeveel je slaapt als je nu stopt. Je kunt er 5 of 10 van maken.",
+        "de": "Ab 23:00 ebenfalls nach 15 Minuten: dieselbe Pause, etwas dunkler. Ist dein Wecker gestellt, siehst du, wie viel Schlaf du bekommst, wenn du jetzt aufhörst. Du kannst 5 oder 10 daraus machen.",
+        "fr": "À partir de 23:00, aussi après 15 minutes : la même pause, un peu plus sombre. Si ton réveil est mis, tu vois combien tu dors si tu arrêtes maintenant. Tu peux passer à 5 ou 10."
        }
       },
       {
@@ -1404,10 +1410,10 @@
       },
       {
        "title": {
-        "en": "Stop, or 5 more minutes",
-        "nl": "Stop, of nog 5 minuten",
-        "de": "Aufhören oder 5 Minuten mehr",
-        "fr": "Arrêter, ou 5 minutes de plus"
+        "en": "Do something else, or 5 more minutes",
+        "nl": "Iets anders doen, of nog 5 minuten",
+        "de": "Was anderes machen oder 5 Minuten mehr",
+        "fr": "Faire autre chose, ou 5 minutes de plus"
        },
        "text": {
         "en": "Keep going and the next pause is longer: 8, then 16, then 24 seconds.",
@@ -1427,10 +1433,10 @@
      ],
      "try": {
       "label": {
-       "en": "See the doomscroll pause",
-       "nl": "Bekijk de doomscrollpauze",
-       "de": "Die Doomscroll-Pause ansehen",
-       "fr": "Voir la pause doomscroll"
+       "en": "See the Scroll limit’s pause",
+       "nl": "Bekijk de pauze van de Scroll limit",
+       "de": "Die Pause vom Scroll limit ansehen",
+       "fr": "Voir la pause de la Scroll limit"
       },
       "route": "/pause/doomscroll?demo=1"
      }
@@ -1678,9 +1684,9 @@
        },
        "text": {
         "en": "You see “Not this site.” Tap “Leave this site” to go back.",
-        "nl": "Je ziet “Niet deze site.” Tik op “Verlaat deze site” om terug te gaan.",
-        "de": "Du siehst „Nicht diese Website.“ Tipp auf „Diese Website verlassen“, um zurückzugehen.",
-        "fr": "Tu vois « Pas ce site. » Touche « Quitter ce site » pour revenir."
+        "nl": "Je ziet “Niet deze site”. Tik op “Verlaat deze site” om terug te gaan.",
+        "de": "Du siehst „Nicht diese Website“. Tipp auf „Diese Website verlassen“, um zurückzugehen.",
+        "fr": "Tu vois « Pas ce site ». Touche « Quitter ce site » pour revenir."
        }
       },
       {

@@ -163,18 +163,11 @@ export const MODULE_ORDER: ModuleKey[] = [
 export const SITE_GUARD_ENABLED = true;
 
 /**
- * The moving pictures of the pause and block screens (docs/DECISIONS.md,
- * 2026-10-05: SP1–SP5, SP4, BS1–BS8). False brings back the plain breathing
- * shield and screens without intros, for a phone where they would stutter.
+ * Movement on the pause and in the setup: the shield that closes and breathes,
+ * numbers that count up. False shows everything still, in its last frame, for a
+ * phone where it would stutter.
  */
-export const PAUSE_SCENES_ENABLED = true;
-
-/**
- * Settings → Pause style (doors, taking turns, northern lights, water, sand).
- * Off for v1 (Geoff, 2026-12-05): every ordinary pause is the shield closing.
- * A Focus, a block and a used-up timer keep their own picture.
- */
-export const PAUSE_STYLE_PICKER_ENABLED = false;
+export const MOTION_ENABLED = true;
 
 /**
  * Your path (Start → Practice → …). Off for v1 (Geoff, 2026-12-05): Insights

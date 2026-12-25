@@ -26,7 +26,7 @@ Always say what the app is, the way Opal does ("Opal: Screen Time Control"):
 - The last slide of every carousel and the end of every video: name, line 2, slogan, waitlist.
   Never "a short pause before you open an app" as the description of what ScreenLimit is.
 
-## How it works (Geoff, 2026-12-24)
+## How it works (Geoff, 2026-12-24 and 25)
 
 The one place for what happens when someone opens an app. Posts, videos, articles, pitches and scheduled tasks
 read it here; when a prompt or an older text says something else, this wins.
@@ -34,11 +34,19 @@ read it here; when a prompt or an older text says something else, this wins.
 - **You open one of your apps, and a breathing pause comes, once:** 8 seconds, then 16 and 24 the more often you
   open that app on one day. Under the shield are your own minutes and opens in it today. **No fact on a pause:**
   never show one on the pause screen in a picture, a slide or a video.
+- **There is one pause screen (Geoff, 2026-12-25).** Opening an app, a limit that is used up, the Scroll limit, Focus, an
+  App block, "Done for today", Strict mode and a blocked site all show the same screen: the app's icon and name, one title,
+  one line, the violet shield that closes over the app and breathes with the seconds in it (a lock where the app stays
+  closed), one card, and the buttons. Only the words differ. Never draw a ring, a braking feed, a moon or any other picture
+  for one of them.
 - **Then three choices:** EN "Do something else" · "Open anyway" · "Done for today" — NL "Iets anders doen" ·
   "Toch openen" · "Vandaag niet meer" — DE "Was anderes machen" · "Trotzdem öffnen" · "Heute nicht mehr" —
   FR "Faire autre chose" · "Ouvrir quand même" · "Fini pour aujourd’hui". "Done for today" (purple) keeps that one
   app closed until 06:00; "Open anyway" then still opens it for 10 minutes.
-- **Stay and keep scrolling, and the Scroll limit takes over:** it starts at 15 minutes, and you choose your own time.
+- **Stay and keep scrolling, and the Scroll limit takes over:** it starts at 15 minutes, and you choose your own time. The
+  same screen, with "5 more minutes" in the middle and one question on the card: do you feel better than when you started?
+- **Never two right after each other:** a limit that runs out just after a pause waits five minutes. Only a block that
+  begins comes on the minute.
 - **An App limit that is used up** gives a longer pause, never a lock, and a heads-up at 80%.
 - **On the home screen:** a widget with the time each app has left today, and Focus in one tap. There is a second one
   with your total screen time.

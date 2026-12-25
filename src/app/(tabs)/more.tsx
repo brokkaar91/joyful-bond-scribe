@@ -7,11 +7,10 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { shareMyData } from '@/services/exportData';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { FEATURES, PATH_ENABLED, PAUSE_SCENES_ENABLED, PAUSE_STYLE_PICKER_ENABLED } from '@/config/features';
+import { FEATURES, PATH_ENABLED } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
 import { FIRMNESS_META } from '@/lib/firmness';
 import { appLimitSummary } from '@/lib/appLimitSummary';
-import { pauseStyleName } from '@/lib/pauseScene';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
@@ -83,9 +82,6 @@ export default function More() {
             }]
           : []),
         ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        ...(PAUSE_SCENES_ENABLED && PAUSE_STYLE_PICKER_ENABLED
-          ? [{ icon: 'star' as IconName, title: tr('Pause style'), value: pauseStyleName(settings.pauseStyle), href: '/settings/pause-style' }]
-          : []),
         { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
         ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
       ],

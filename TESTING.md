@@ -9,6 +9,8 @@ maak dan een screenshot en stuur hem naar Claude.
 1. Installeer de nieuwste versie via de testlink van Google Play (Interne of Gesloten test).
 2. Open ScreenLimit. Bovenaan Vandaag moet **Beschermd** staan, met een groen lampje.
 3. Kies bij Instellingen → Apps in elk geval Instagram en nog een app die je veel gebruikt.
+4. Staat de proefapp **ScreenLimit Test** nog op je telefoon? Zet hem uit bij Toegankelijkheid, of verwijder hem.
+   Anders pauzeren twee apps tegelijk, en zie je steeds twee pauzes na elkaar.
 
 ### Of: de testversie met Premium (een APK)
 
@@ -45,11 +47,22 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 | 1.8 | Kijk bij Blocks → App block | Een paarse kaart met Instagram en **Weer openen**. Tik je daarop, dan is alles weer gewoon |
 | 1.9 | **Belangrijk.** Zet in de instellingen van je telefoon "Weergeven over andere apps" (of "Bovenop weergeven") uit voor ScreenLimit, laat Toegankelijkheid aan, en open Instagram | De pauze komt nog steeds. Komt hij niet, meld dat dan meteen: dan moet die toestemming terug in de start |
 
+### Eén pauzescherm (nieuw op 25 december)
+
+Elke pauze en elke blokkade is nu hetzelfde scherm: het schild in het midden, één kaart eronder en de knoppen op
+dezelfde plek. Alleen de woorden zeggen waarom hij er is. Zie je ergens nog een ring, een maan of een ander plaatje,
+stuur dan een screenshot.
+
+| # | Wat je doet | Wat je moet zien |
+|---|---|---|
+| 1.10 | Vergelijk de pauze bij het openen met die van de Scroll limit (2.1), Focus (3.3), "Vandaag niet meer" (1.7) en Strict mode (3.4) | Steeds hetzelfde scherm |
+| 1.11 | Blocks → Apps → App limit: zet Instagram op 1 minuut meer dan je vandaag al gebruikte. Open Instagram, tik op **Toch openen** en blijf erin | De volgende pauze komt pas na 5 minuten, niet al na 1 minuut |
+
 ## 2. Scroll limit en App limit
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 2.1 | Scrol 15 minuten door in Instagram | Midden in de app komt de Scroll limit-pauze |
+| 2.1 | Scrol 15 minuten door in Instagram | Midden in de app komt de pauze: "Even pauze van Instagram", met hoe lang en hoe ver je scrolde, en de vraag of je je beter voelt |
 | 2.2 | Tik op **Nog 5 minuten** en scrol door | Na 5 minuten komt hij weer |
 | 2.3 | Blocks → Apps → App limit: zet Instagram op 5 minuten meer dan je vandaag al gebruikte. Blijf erin | Na 5 minuten komt de langere pauze, ook midden in de app |
 | 2.4 | Tik bij een app op **✕** | Er staat "Geen limiet"; die app krijgt alleen nog de gewone pauze |
@@ -100,8 +113,8 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 | 7.5 | Blocks → Nieuw blok | Je gratis app staat er al in, met daaronder hoeveel apps er op Premium wachten. Sla op, en maak er nog een: er is geen maximum |
 | 7.6 | Kies een andere gratis app (7.3) en kijk weer bij Blocks | Bij je blokken staat nu de nieuwe app |
 | 7.7 | Vandaag → Focus, schuif naar 1 uur en start | Focus start zonder betaalscherm en sluit alleen je gratis app |
-| 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten. Onder "Nog 5 minuten" staat dat je scherm dan langzaam donkerder wordt |
-| 7.9 | Tik op "Nog 5 minuten" en blijf in de app | Het scherm wordt langzaam donkerder en warmer, en is weer normaal zodra je de app verlaat. Uitzetten kan bij Instellingen → Scroll limit → Scherm dimmen |
+| 7.8 | Instellingen → Scroll limit → 10 min, en scrol 10 minuten in je gratis app | De pauze komt na 10 minuten. Na het ademen staat er op de knop "Nog 5 minuten, scherm dimt" |
+| 7.9 | Tik op die knop en blijf in de app | Het scherm wordt langzaam donkerder en warmer, en is weer normaal zodra je de app verlaat. Uitzetten kan bij Instellingen → Scroll limit → Scherm dimmen |
 | 7.10 | Kijk op Vandaag bij "Waar je tijd heen ging" | Er staat "Vandaag", zonder keuze voor week of maand. Met Premium staan die er wel |
 | 7.11 | Open Inzichten | Je ziet je tijd terug en elke dag naast je oude gebruik. Daaronder staat één kaart: "Er zit meer in je week" |
 | 7.12 | Tik op die kaart, op Strict mode, en op een eigen website bij Site block | Alleen hier zie je Premium |

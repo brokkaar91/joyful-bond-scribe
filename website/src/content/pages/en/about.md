@@ -45,7 +45,7 @@ Writing about ScreenLimit, comparing apps, or just curious? Here is everything i
 
 ## What it does
 
-- **Pause.** Open an app you picked and a shield fills for 8 seconds while you breathe along. Then you choose: do something else, or open it anyway. [How the pause works](/features/pause-before-apps)
+- **Pause.** Open an app you picked and a shield closes over it for 8 seconds while you breathe along. Then you choose: do something else, or open it anyway. [How the pause works](/features/pause-before-apps)
 - **Scroll limit.** Keep scrolling and a second pause comes in the middle of the scroll, after 15 minutes or at a time you set yourself. [About the Scroll limit](/features/doomscroll-limit)
 - **App limit and Daily limit.** Minutes per app, or for all your chosen apps together. When they run out, the pause gets longer. [About the App limit](/features/app-timers)
 - **App block and Focus.** Close apps at set times, such as every night from 23:00, or right now for up to 4 hours. [About Focus](/features/focus-mode)

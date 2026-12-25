@@ -5,7 +5,7 @@ description: "ScreenLimit notices when you have been scrolling too long and asks
 lead: "A pause in the middle of a long scroll. It never blocks: '5 more minutes' is always there. But it makes you notice, which is often all it takes."
 keyword: "doomscroll limit"
 kind: feature
-updated: 2026-12-24
+updated: 2026-12-25
 faq:
   - q: "When does the Scroll limit come?"
     a: "By default after 15 minutes of scrolling without a break. You can set your own limit, also a shorter one for late in the evening."
@@ -24,10 +24,10 @@ related:
 
 ## How it works
 
-1. **You scroll without a break.** During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there.
-2. **Late in the evening it shows your night.** From 23:00 the pause is darker and shows when your alarm goes off.
+1. **You scroll without a break.** During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there. It looks the same as the [pause](/features/pause-before-apps) when you open an app.
+2. **Late in the evening it shows your night.** From 23:00 the pause is a little darker. With your alarm set, it shows how much sleep you get if you stop now.
 3. **Answer one question:** do you feel better than when you started? Better, the same, or worse.
-4. **Stop, or take 5 more minutes.** Keep going and the next pause is longer: 8, then 16, then 24 seconds.
+4. **Do something else, or take 5 more minutes.** Keep going and the next pause is longer: 8, then 16, then 24 seconds.
 
 ## Make it yours
 

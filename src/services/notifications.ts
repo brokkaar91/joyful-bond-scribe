@@ -108,7 +108,7 @@ export async function scheduleCooldownDone(appLabel: string, minutes: number, in
   try {
     return await Notifications.scheduleNotificationAsync({
       content: {
-        title: tr('You waited {minutes} minutes.', { minutes }),
+        title: tr('You waited {minutes} minutes', { minutes }),
         body: tr('{app} may open for {open} minutes now. Still need it? Open {app}.', { app: appLabel, open: EARLY_OPEN_MIN }),
         ...(Platform.OS === 'android' ? { channelId: CHANNEL_NUDGES } : {}),
       },

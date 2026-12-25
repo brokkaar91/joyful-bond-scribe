@@ -2,13 +2,13 @@
 title: "Pauze voordat je een app opent: zo werkt ScreenLimit"
 h1: "Een rustige pauze vóór de apps die je meetrekken"
 description: "Een korte ademhalingspauze vóór Instagram, TikTok of elke app die je kiest. Daarna kies jij: iets anders doen, toch openen, of vandaag niet meer."
-lead: "Open je een app die je hebt gekozen, dan laat ScreenLimit eerst een korte pauze zien. Je ademt mee terwijl een schild zich vult, en daarna kies jij. Hij zegt nooit nee."
+lead: "Open je een app die je hebt gekozen, dan laat ScreenLimit eerst een korte pauze zien. Er sluit een schild over de app, je ademt mee, en daarna kies jij. Hij zegt nooit nee."
 keyword: "pauze voor apps"
 kind: feature
-updated: 2026-12-24
+updated: 2026-12-25
 faq:
   - q: "Hoe lang duurt de pauze?"
-    a: "De eerste pauze van de dag duurt 8 seconden. Open je dezelfde app die dag opnieuw, dan vult het schild zich twee keer (16 seconden), daarna drie keer (24 seconden). Morgen begint hij weer kort."
+    a: "De eerste pauze van de dag duurt 8 seconden. Open je dezelfde app die dag opnieuw, dan adem je twee keer mee (16 seconden), daarna drie keer (24 seconden). Morgen begint hij weer kort."
   - q: "Kan ik de pauze overslaan?"
     a: "Je kiest zelf hoe stevig hij is. Op Zacht is hij kort en makkelijk over te slaan. Je eindigt altijd met een keuze: Iets anders doen, Toch openen, of Vandaag niet meer."
   - q: "Wat doet 'Vandaag niet meer'?"
@@ -26,13 +26,15 @@ related:
 
 ## Zo werkt de pauze
 
-1. **Het schild vult zich.** Adem in terwijl het vult, uit terwijl het leegloopt. De eerste pauze van de dag duurt 8 seconden.
+1. **Het schild sluit.** Het schuift dicht over de app en ademt met je mee: in als het groter wordt, uit als het kleiner wordt. De eerste pauze van de dag duurt 8 seconden.
 2. **Daarna kies jij.** "Iets anders doen" sluit de app en brengt je terug naar je beginscherm. Geen preek, geen verloren streak.
 3. **Of toch openen.** De app gaat open, en rondkijken in de app brengt de pauze niet terug. Eén pauze per keer openen.
 4. **Of klaar ermee.** Met "Vandaag niet meer" blijft de app dicht tot 06:00. Eén tik op een goed moment scheelt je later op de avond tien keer kiezen.
 5. **Blijf je scrollen, dan neemt de [Scroll limit](/nl/features/doomscroll-limit) het over.** Die begint op 15 minuten, en je kiest zelf je tijd.
 
 Onder het schild zie je hoeveel minuten je vandaag in die app zat en hoe vaak je hem opende. Na 23:00 wordt de pauze donkerder, zodat hij je slaapkamer niet verlicht.
+
+Elke pauze in ScreenLimit ziet er zo uit, ook als een limiet op is, midden in een lange scroll en tijdens een blok. Eén regel zegt waarom hij er is. En je krijgt er nooit twee vlak na elkaar: een limiet die net na een pauze opraakt, wacht vijf minuten.
 
 ## Waarom een pauze beter werkt dan een muur
 

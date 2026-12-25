@@ -32,6 +32,10 @@ export async function seed(h) {
     await set('blockedSites', ['reddit.com', '9gag.com']);
     await set('modules', { doomscroll: true, websites: true, hard: true, deep: true, scroll: true, budget: true, nudges: true, facts: true });
   }
+  // Gambling and adult sites locked, with the key at a friend's: `&friend=Sam`.
+  if (cfg.friend) {
+    await set('siteGuard', { gambling: true, adult: true, lock: { since: started, until: null }, offRequestedAt: null, key: { salt: 's', code: 'c', friend: cfg.friend, since: started }, pendingKey: null, misses: [] });
+  }
   if (cfg.empty) return;
   // Days that are over, as the app keeps them itself.
   for (let ago = cfg.days; ago > 10; ago--) {

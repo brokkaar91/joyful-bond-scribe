@@ -1,24 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
-  DoorsShield,
+  BottomSheet,
+  ClosedShield,
   GlassButton,
   GlassCard,
   HoldButton,
   Icon,
-  IntroStage,
-  LiftAway,
+  NumbersCard,
+  PauseLayout,
   PrimaryButton,
-  Reveal,
-  ScreenBackground,
-  StrictShield,
   TextButton,
   useIntro,
-  type IconName,
 } from '@/components';
 import { listHardBlockRules } from '@/db/repositories';
 import {
@@ -45,6 +41,7 @@ import {
   strictCooldownState,
   strictEmergencies,
 } from '@/services/foregroundWatcher';
+import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 import { dateLocale, tr } from '@/i18n';
 
@@ -62,17 +59,18 @@ function demoCooldown(demo: string | undefined, now: number): Cooldown | null {
 }
 
 /**
- * B2 — the strict block (DECISIONS.md 2026-09-28, S2): a rule or a Strict block
- * the user set in advance. Unlike the pause there is no "Open anyway". The way
- * out is a wait — 15 minutes, longer each time today — after which the app may
- * open for 10 minutes. An urge usually fades while you wait. It is always
- * possible, so no one is locked in, and we never use Device Admin or stop the
- * user uninstalling the app (CLAUDE.md rules 4 and 5). For a real need that
- * cannot wait there is the emergency open: right away, a few times a week.
+ * The strict block (DECISIONS.md 2026-09-28, S2): a rule or a Strict block the
+ * user set in advance. The same screen as every pause (2026-12-25,
+ * `PauseLayout`), with a lock in the shield, because there is no "Open anyway".
+ * The way out is a wait — 15 minutes, longer each time today — after which the
+ * app may open for 10 minutes. An urge usually fades while you wait. It is
+ * always possible, so no one is locked in, and we never use Device Admin or
+ * stop the user uninstalling the app (CLAUDE.md rules 4 and 5). For a real need
+ * that cannot wait there is the emergency open: right away, a few times a week.
+ * Both ask their question in a sheet, so the screen itself stays as it is.
  */
 export default function HardBlockScreen() {
   const { c, t } = useTheme();
-  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{
     package?: string;
     label?: string;
@@ -94,13 +92,16 @@ export default function HardBlockScreen() {
   const [asking, setAsking] = useState(demo === 'asking');
   const [emergency, setEmergency] = useState(demo === 'emergency');
   const [emergencies, setEmergencies] = useState<number[]>([]);
-  // SP4: the doors close once per block; coming back to it (after a
-  // notification, say) shows it settled. Only on a closed block, never on a wait.
+  // The doors close once per block; coming back to it (after a notification,
+  // say) shows it shut already. Only on a closed block, never on a wait.
   const firstTime = useIntro(`${pkg}|${params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
   const play = firstTime && pkg !== '' && (!demo || demo === 'closed');
   const [opensAt, setOpensAt] = useState<Date | null>(
     params.until ? new Date(Number(params.until)) : demo ? new Date(Date.now() + 134 * 60_000) : null,
   );
+
+  // Asked for only after the first pause, so it may well be off (2026-12-24).
+  const canNotify = usePermissions((p) => p.notifications);
 
   // The wait comes from what is stored, never from the link that opened this
   // screen: a hand-made link must not open anything.
@@ -182,6 +183,7 @@ export default function HardBlockScreen() {
   }
 
   async function openNow() {
+    setEmergency(false);
     if (demo) {
       router.back();
       return;
@@ -193,48 +195,33 @@ export default function HardBlockScreen() {
   const emergencyLeft = emergenciesLeft(emergencies, now);
   const emergencyBack = nextEmergencyAt(emergencies, now);
 
-  // Strict mode started by hand has no name of its own: "Strict mode · strict" says it twice.
+  // Strict mode started by hand has no name of its own.
   const named = params.blockLabel && params.blockLabel !== tr('Strict mode') ? params.blockLabel : null;
-  const source =
-    params.source === 'deep-pause'
-      ? named
-        ? tr('{block} · strict', { block: named })
-        : tr('Strict mode')
-      : tr('A rule you set yourself');
   // The block ended while this screen was still up (a phone left on the table).
   const over = !demo && opensAt !== null && now >= opensAt.getTime();
   const remaining = opensAt && !over ? Math.max(1, Math.ceil((opensAt.getTime() - now) / 60_000)) : null;
+  const waiting = phase.kind === 'waiting' && !over;
+  const ready = phase.kind === 'ready' && !over;
 
   let title: string;
   let sub: string;
-  let shield: React.ReactNode;
-  let progress = 1;
   if (over) {
-    title = tr('{label} is open again.', { label });
+    title = tr('{label} is open again', { label });
     sub = tr('The block is over. You made it.');
-    shield = <Icon name="check" size={46} color="#6EE7B7" strokeWidth={2.6} />;
-  } else if (phase.kind === 'waiting') {
-    title = tr('You’re waiting a moment.');
+  } else if (waiting) {
+    title = tr('You’re waiting a moment');
     sub = tr('At {time}, {label} may open for {open} minutes. You decide, not the urge.', {
       time: formatClock(new Date(cooldown!.readyAt)),
       label,
       open: EARLY_OPEN_MIN,
     });
-    progress = phase.progress;
-    shield = (
-      <View style={styles.inside}>
-        <Text style={[t.display, { fontSize: 36, lineHeight: 40, color: '#F1EDFF' }]}>{mmss(phase.leftMs)}</Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('left')}</Text>
-      </View>
-    );
-  } else if (phase.kind === 'ready') {
-    title = tr('You waited {minutes} minutes.', { minutes: waited });
+  } else if (ready) {
+    title = tr('You waited {minutes} minutes', { minutes: waited });
     sub = tr('Still need it? Then {label} opens for {open} minutes, and closes again after.', { label, open: EARLY_OPEN_MIN });
-    shield = <Icon name="check" size={46} color="#6EE7B7" strokeWidth={2.6} />;
   } else {
     title = opensAt
-      ? tr('{label} is closed until {time}.', { label, time: formatClock(opensAt) })
-      : tr('{label} is closed for now.', { label });
+      ? tr('{label} is closed until {time}', { label, time: formatClock(opensAt) })
+      : tr('{label} is closed for now', { label });
     sub =
       params.source === 'deep-pause'
         ? named
@@ -243,114 +230,124 @@ export default function HardBlockScreen() {
         : loosenedToday
           ? tr('You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.')
           : tr('A rule you set yourself. Calls and messages still work.');
-    shield = <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />;
+  }
+
+  // One card at a time, like on every pause.
+  let card: React.ReactNode = null;
+  if (waiting)
+    card = (
+      <Note
+        text={
+          canNotify
+            ? tr('You can put your phone down. We’ll send a notification when it’s time.')
+            : tr('You can put your phone down. Just open {app} again when it’s time.', { app: label })
+        }
+      />
+    );
+  else if (ready) card = <Note text={tr('If you open it, the next wait today is {minutes} minutes.', { minutes: cooldownMinutes(earlyOpens + 1) })} />;
+  else if (remaining !== null) {
+    const left = formatDuration(remaining);
+    card = <NumbersCard label={tr('Opens again in {time}', { time: left })} first={{ value: left, caption: tr('until {app} opens again', { app: label }) }} />;
   }
 
   return (
-    <ScreenBackground>
-      <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
-        ]}
-      >
-        <View style={styles.top}>
-          {pkg ? <AppIcon packageName={pkg} label={label} size={32} /> : null}
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {label}
-          </Text>
-          <Text numberOfLines={1} style={[t.caption, { color: c.textMuted, flexShrink: 1 }]}>
-            {demo ? tr('ScreenLimit · preview') : source}
-          </Text>
-        </View>
-
-        <Reveal play={play} delay={2750} kind="pop" style={styles.shield}>
-          <StrictShield
-            progress={progress}
-            size={phase.kind === 'waiting' && !over ? 150 : 110}
-            tone={over || phase.kind === 'ready' ? 'mint' : phase.kind === 'waiting' ? 'amber' : 'violet'}
+    <>
+      <PauseLayout
+        icon={pkg ? <AppIcon packageName={pkg} label={label} size={40} /> : null}
+        name={label}
+        preview={!!demo}
+        title={title}
+        sub={sub}
+        shield={
+          <ClosedShield
+            play={play}
+            packageName={pkg}
+            label={label}
+            progress={waiting ? phase.progress : 1}
+            caption={over || ready ? tr('Well done.') : waiting ? tr('It usually passes.') : tr('Closed')}
           >
-            {shield}
-          </StrictShield>
-        </Reveal>
+            {(size) =>
+              over || ready ? (
+                <Icon name="check" size={size * 0.4} color="#6EE7B7" strokeWidth={2.6} />
+              ) : waiting ? (
+                <Text style={[t.display, { fontSize: size * 0.25, lineHeight: size * 0.32, color: '#F1EDFF' }]}>{mmss(phase.leftMs)}</Text>
+              ) : (
+                <Icon name="lock" size={size * 0.36} color="#F1EDFF" strokeWidth={2.4} />
+              )
+            }
+          </ClosedShield>
+        }
+        actions={
+          over ? (
+            <>
+              <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
+              <GlassButton label={tr('Open {label}', { label })} onPress={() => void leavePause('app')} />
+            </>
+          ) : waiting ? (
+            <>
+              <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
+              <GlassButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
+              <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
+            </>
+          ) : ready ? (
+            <>
+              <PrimaryButton label={tr('Don’t need it anymore')} onPress={() => void keepClosed()} />
+              <GlassButton label={tr('Open {label} · {open} min', { label, open: EARLY_OPEN_MIN })} onPress={() => void open()} />
+            </>
+          ) : (
+            <>
+              <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
+              <GlassButton
+                label={tr('Still need it? Wait {minutes} minutes', { minutes: nextWait })}
+                disabled={!loaded || (!pkg && !demo)}
+                onPress={() => setAsking(true)}
+              />
+              <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
+            </>
+          )
+        }
+      >
+        {card}
+      </PauseLayout>
 
-        <Reveal play={play} delay={2950} style={styles.hero}>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            {title}
-          </Text>
-          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{sub}</Text>
-        </Reveal>
-
-        <Reveal play={play} delay={3150} style={styles.rest}>
-
-        {phase.kind === 'none' && remaining !== null ? (
-          <GlassCard style={styles.card}>
-            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Opens again in')}</Text>
-            <Text style={[t.stat, { color: c.textPrimary }]}>{formatDuration(remaining)}</Text>
-          </GlassCard>
-        ) : null}
-
-        {phase.kind === 'waiting' && !over ? (
+      <BottomSheet
+        visible={asking && !over}
+        onClose={() => setAsking(false)}
+        footer={
           <>
-            <Note icon="msg" text={tr('You can put this screen away and do something else. We’ll send a notification when it’s time.')} />
-            <Note icon="wave" text={tr('No longer needed? Tap “Keep it closed”. An urge usually passes on its own.')} />
-          </>
-        ) : null}
-
-        {phase.kind === 'ready' && !over ? (
-          <Note icon="alert" text={tr('If you open it, the next wait today is {minutes} minutes.', { minutes: cooldownMinutes(earlyOpens + 1) })} />
-        ) : null}
-
-        {asking && !over ? (
-          <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
-            <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, color: c.textPrimary }]}>
-              {tr('Open {label} earlier?', { label })}
-            </Text>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-              {tr('You can, after a wait. An urge comes like a wave: it usually fades on its own while you wait. If you still need {label} after that, it opens for {open} minutes.', {
-                label,
-                open: EARLY_OPEN_MIN,
-              })}
-            </Text>
-            <View style={styles.steps}>
-              <Step n={1} text={tr('Wait {minutes} min', { minutes: nextWait })} on />
-              <Step n={2} text={tr('Open {open} min', { open: EARLY_OPEN_MIN })} />
-              <Step n={3} text={tr('Closed again')} />
-            </View>
-            <Text style={[t.caption, { color: c.textSecondary }]}>
-              {tr('Each time today the wait gets longer: {a}, {b}, then {c} minutes. Tomorrow it starts at {a} again.', {
-                a: COOLDOWN_STEPS_MIN[0],
-                b: COOLDOWN_STEPS_MIN[1],
-                c: COOLDOWN_STEPS_MIN[2],
-              })}
-            </Text>
             <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
             <GlassButton label={tr('Start waiting')} onPress={() => void startWaiting()} />
-          </GlassCard>
-        ) : null}
+          </>
+        }
+      >
+        <Text accessibilityRole="header" style={[t.heading, styles.sheetTitle, { color: c.textPrimary }]}>
+          {tr('Open {label} earlier?', { label })}
+        </Text>
+        <Text style={[t.body, styles.sheetText, { color: c.textSecondary }]}>
+          {tr('You can, after a wait. An urge comes like a wave: it usually fades on its own while you wait. If you still need {label} after that, it opens for {open} minutes.', {
+            label,
+            open: EARLY_OPEN_MIN,
+          })}
+        </Text>
+        <View style={styles.steps}>
+          <Step n={1} text={tr('Wait {minutes} min', { minutes: nextWait })} on />
+          <Step n={2} text={tr('Open {open} min', { open: EARLY_OPEN_MIN })} />
+          <Step n={3} text={tr('Closed again')} />
+        </View>
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          {tr('Each time today the wait gets longer: {a}, {b}, then {c} minutes. Tomorrow it starts at {a} again.', {
+            a: COOLDOWN_STEPS_MIN[0],
+            b: COOLDOWN_STEPS_MIN[1],
+            c: COOLDOWN_STEPS_MIN[2],
+          })}
+        </Text>
+      </BottomSheet>
 
-        {emergency && !over ? (
-          <GlassCard accessibilityRole="alert" style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
-            <View style={styles.note}>
-              <Icon name="alert" size={22} color={c.amber} />
-              <Text accessibilityRole="header" style={[t.heading, { flex: 1, fontSize: 18, color: c.textPrimary }]}>
-                {tr('Emergency open')}
-              </Text>
-            </View>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-              {tr('For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.', {
-                label,
-                open: EMERGENCY_OPEN_MIN,
-              })}
-            </Text>
-            <Text style={[t.caption, { color: c.textSecondary }]}>
-              {emergencyLeft > 0
-                ? tr('{left} of {max} emergency opens left this week.', { left: emergencyLeft, max: EMERGENCY_PER_WEEK })
-                : tr('You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.', {
-                    max: EMERGENCY_PER_WEEK,
-                    day: new Date(emergencyBack ?? now).toLocaleDateString(dateLocale(), { weekday: 'long' }),
-                  })}
-            </Text>
+      <BottomSheet
+        visible={emergency && !over}
+        onClose={() => setEmergency(false)}
+        footer={
+          <>
             {emergencyLeft > 0 ? (
               <HoldButton
                 label={tr('Hold to open {label} now', { label })}
@@ -360,63 +357,37 @@ export default function HardBlockScreen() {
               />
             ) : null}
             <GlassButton label={tr('Never mind')} onPress={() => setEmergency(false)} />
-          </GlassCard>
-        ) : null}
-
-        <View style={styles.spacer} />
-
-        {over ? (
-          <>
-            <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
-            <GlassButton label={tr('Open {label}', { label })} onPress={() => void leavePause('app')} />
           </>
-        ) : asking || emergency ? null : phase.kind === 'waiting' ? (
-          <>
-            <PrimaryButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
-            <GlassButton label={tr('Put it away')} onPress={() => void goHome()} />
-          </>
-        ) : phase.kind === 'ready' ? (
-          <>
-            <PrimaryButton label={tr('Don’t need it anymore')} onPress={() => void keepClosed()} />
-            <GlassButton label={tr('Open {label} · {open} min', { label, open: EARLY_OPEN_MIN })} onPress={() => void open()} />
-          </>
-        ) : (
-          <>
-            <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
-            <GlassButton
-              label={tr('Still need it? Wait {minutes} minutes', { minutes: nextWait })}
-              disabled={!loaded || (!pkg && !demo)}
-              onPress={() => setAsking(true)}
-            />
-          </>
-        )}
-        {!over && !asking && !emergency && phase.kind !== 'ready' ? (
-          <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
-        ) : null}
-        </Reveal>
-      </ScrollView>
-      <IntroStage play={play} hold={2700}>
-        <LiftAway play={play} at={2350}>
-          <DoorsShield play={play} size={200} packageName={pkg} label={label}>
-            <Icon name="lock" size={64} color="#F1EDFF" strokeWidth={2.4} />
-          </DoorsShield>
-          <Reveal play={play} delay={1500} style={{ marginTop: space.lg }}>
-            <Text style={[t.display, { fontSize: 26, lineHeight: 32, color: c.textPrimary, textAlign: 'center' }]}>
-              {tr('{label} is closed.', { label })}
-            </Text>
-          </Reveal>
-        </LiftAway>
-      </IntroStage>
-    </ScreenBackground>
+        }
+      >
+        <Text accessibilityRole="header" style={[t.heading, styles.sheetTitle, { color: c.textPrimary }]}>
+          {tr('Emergency open')}
+        </Text>
+        <Text style={[t.body, styles.sheetText, { color: c.textSecondary }]}>
+          {tr('For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.', {
+            label,
+            open: EMERGENCY_OPEN_MIN,
+          })}
+        </Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>
+          {emergencyLeft > 0
+            ? tr('{left} of {max} emergency opens left this week.', { left: emergencyLeft, max: EMERGENCY_PER_WEEK })
+            : tr('You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.', {
+                max: EMERGENCY_PER_WEEK,
+                day: new Date(emergencyBack ?? now).toLocaleDateString(dateLocale(), { weekday: 'long' }),
+              })}
+        </Text>
+      </BottomSheet>
+    </>
   );
 }
 
-function Note({ icon, text }: { icon: IconName; text: string }) {
+/** The card with a sentence in it, with the same edges as the one with numbers. */
+function Note({ text }: { text: string }) {
   const { c, t } = useTheme();
   return (
-    <GlassCard style={[styles.card, styles.note]}>
-      <Icon name={icon} size={20} color={c.violetText} />
-      <Text style={[t.body, { flex: 1, fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>{text}</Text>
+    <GlassCard style={styles.card}>
+      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{text}</Text>
     </GlassCard>
   );
 }
@@ -434,16 +405,10 @@ function Step({ n, text, on = false }: { n: number; text: string; on?: boolean }
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.base },
-  top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  shield: { alignItems: 'center', paddingTop: space.xs },
-  inside: { alignItems: 'center' },
-  hero: { gap: 6 },
-  rest: { flexGrow: 1, gap: space.base },
-  card: { gap: 10, borderRadius: 22, padding: space.base },
-  note: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
+  card: { borderRadius: 22, paddingVertical: space.md, paddingHorizontal: space.base },
+  sheetTitle: { fontSize: 22 },
+  sheetText: { fontSize: 15, lineHeight: 22 },
   steps: { flexDirection: 'row', gap: space.sm },
   step: { flex: 1, alignItems: 'center', gap: 6 },
   stepDot: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  spacer: { flexGrow: 1 },
 });

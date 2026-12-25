@@ -1,16 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  AppIcon,
+  ClosedShield,
   GlassButton,
   Icon,
   KeyToFriend,
+  PauseLayout,
   PrimaryButton,
-  Reveal,
-  ScreenBackground,
-  StrictShield,
   TalkSheet,
   TextButton,
   guardDate,
@@ -24,14 +23,15 @@ import { useSiteGuard } from '@/store/siteGuard';
 import { space, useTheme } from '@/theme';
 
 /**
- * A gambling or adult site in the browser (Geoff, 2026-10-04: PK5). Not a
- * pause with "open anyway": the user switched these off on purpose. The ways
- * out are the friend's key, switching off (24 hours while locked), or, when
- * not locked, the switch in Websites. Someone to talk to is always here.
+ * A gambling or adult site in the browser (Geoff, 2026-10-04: PK5). The same
+ * screen as every pause (2026-12-25, `PauseLayout`), but shut: the user
+ * switched these off on purpose. The ways out are the friend's key, switching
+ * off (24 hours while locked), or, when not locked, the switch in Site block.
+ * Someone to talk to is always here. The top row says "Site block", never what
+ * kind of site it was: somebody may be looking along.
  */
 export default function SiteBlockedScreen() {
   const { c, t } = useTheme();
-  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ package?: string; category?: string; demo?: string }>();
   const category: SiteCategory = params.category === 'adult' ? 'adult' : 'gambling';
   const stored = useSiteGuard((s) => s.guard);
@@ -43,11 +43,9 @@ export default function SiteBlockedScreen() {
   const guard = settle(stored, Date.now());
   const lock = guard.lock;
   const friend = guard.key?.friend ?? null;
-  // BS7: calm on purpose, no flash. The shield fades in; when a friend holds
-  // the key, a small key flies to them, so you see who has it.
+  // When a friend holds the key, a small key flies to them from the shield, so
+  // you see who has it (BS7).
   const play = useIntro();
-  const keyShown = !!(lock && friend);
-  const textAt = play && keyShown ? 2600 : 700;
 
   const leave = useCallback(async () => {
     if (params.demo) {
@@ -78,59 +76,58 @@ export default function SiteBlockedScreen() {
     : tr('You blocked {what}. This one stays closed while the switch is on.', { what });
 
   return (
-    <ScreenBackground>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
-        <View style={styles.top}>
-          <View style={styles.shieldRow}>
-            <Reveal play={play} duration={900} kind="fade">
-              <StrictShield size={120}>
-                <Icon name="lock" size={40} color="#F1EDFF" strokeWidth={2.4} />
-              </StrictShield>
-            </Reveal>
-            {keyShown ? <KeyToFriend play={play} name={friend!} /> : null}
-          </View>
-          <Reveal play={play} delay={textAt} style={styles.text}>
-            <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>{tr('Not this site.')}</Text>
-            <Text style={[t.body, { color: c.textSecondary }]}>{sub}</Text>
-          </Reveal>
-        </View>
-
-        <Reveal play={play} delay={textAt + 400} style={styles.actions}>
-          {lock && friend ? <GlassButton label={tr('Ask {name} for the key', { name: friend })} onPress={() => router.push('/pause/site-key')} /> : null}
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setTalk(true)}
-            style={({ pressed }) => [styles.talk, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
+    <>
+      <PauseLayout
+        icon={<AppIcon packageName={params.package ?? ''} label="" size={40} site />}
+        name={tr('Site block')}
+        preview={!!params.demo}
+        title={tr('Not this site')}
+        sub={sub}
+        shield={
+          <ClosedShield
+            play={play}
+            packageName={params.package ?? ''}
+            label=""
+            site
+            caption={tr('Closed')}
+            beside={lock && friend ? <KeyToFriend play={play} name={friend} /> : null}
           >
-            <View style={[styles.tile, { backgroundColor: 'rgba(52,211,153,0.16)' }]}>
-              <Icon name="msg" size={20} color={c.accent} />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
-              <Text style={[t.caption, { color: c.textMuted }]}>{tr('Free and anonymous, by chat or phone')}</Text>
-            </View>
-            <Icon name="chev" size={16} color={c.textMuted} />
-          </Pressable>
-          <PrimaryButton label={tr('Leave this site')} onPress={() => void leave()} />
-          {!lock ? (
-            <TextButton label={tr('Change this in Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
-          ) : !friend ? (
-            <TextButton label={tr('Switch off · takes 24 hours')} onPress={() => router.push('/pause/site-key')} />
-          ) : null}
-        </Reveal>
-      </ScrollView>
+            {(size) => <Icon name="lock" size={size * 0.36} color="#F1EDFF" strokeWidth={2.4} />}
+          </ClosedShield>
+        }
+        actions={
+          <>
+            <PrimaryButton label={tr('Leave this site')} onPress={() => void leave()} />
+            {lock && friend ? <GlassButton label={tr('Ask {name} for the key', { name: friend })} onPress={() => router.push('/pause/site-key')} /> : null}
+            {!lock ? (
+              <TextButton label={tr('Change this in Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
+            ) : !friend ? (
+              <TextButton label={tr('Switch off · takes 24 hours')} onPress={() => router.push('/pause/site-key')} />
+            ) : null}
+          </>
+        }
+      >
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setTalk(true)}
+          style={({ pressed }) => [styles.talk, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
+        >
+          <View style={[styles.tile, { backgroundColor: 'rgba(52,211,153,0.16)' }]}>
+            <Icon name="msg" size={20} color={c.accent} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
+            <Text style={[t.caption, { color: c.textMuted }]}>{tr('Free and anonymous, by chat or phone')}</Text>
+          </View>
+          <Icon name="chev" size={16} color={c.textMuted} />
+        </Pressable>
+      </PauseLayout>
       <TalkSheet visible={talk} onClose={() => setTalk(false)} category={category} />
-    </ScreenBackground>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.lg, justifyContent: 'space-between', gap: space.xl },
-  top: { gap: space.md, alignItems: 'flex-start' },
-  title: { fontSize: 34, lineHeight: 40 },
-  shieldRow: { alignSelf: 'stretch', height: 141 },
-  text: { gap: space.md },
-  actions: { gap: space.md },
-  talk: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 18, borderWidth: 1 },
+  talk: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 22, borderWidth: 1 },
   tile: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

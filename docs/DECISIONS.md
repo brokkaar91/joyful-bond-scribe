@@ -5,6 +5,30 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-25 — One pause screen, and never two right after each other
+
+Geoff, testing on his phone: "ik wil maar 1 pauzescherm, waarom zie ik er meerdere?" There were seven: each kind of pause had
+grown its own look (a shield, a ring with a small shield, a green ring, an amber one, a big lock with an opening scene, a
+page of its own for sites). He is right: someone who sees a new screen wonders what is wrong with their phone.
+
+- **One screen for all of them** (`src/components/PauseLayout.tsx`): whose pause it is, a title, one line that says why it is
+  there, the shield, at most one card, and the choices. Everything in the same place; only the words differ. It replaces
+  SP1–SP3, BS1–BS3 and BS7's own page, DS1's ring, and the opening scene of Strict mode.
+- **One shield** (`src/components/PauseShield.tsx`): it closes over the app like doors, then breathes with the seconds in it.
+  Where an app stays closed (Strict mode, gambling and adult sites) it has a lock in it instead.
+- **One card:** minutes and opens today; on the Scroll limit the question how you feel, or late in the evening with an alarm
+  set the sleep you get if you stop now; on a strict block how long it still takes. Questions of Strict mode ("Open earlier?",
+  "Emergency open") come in a sheet over the pause.
+- **The same buttons:** the Scroll limit now says "Do something else" too, not "Stop scrolling" or "Good night". What dimming
+  does stands on the button itself: "5 more minutes, screen dims".
+- **The setting "Pause style" and its pictures are gone from the code** (it was off since 2026-12-05).
+- **Never two right after each other.** With one minute left of an App limit, the limit's pause came a minute after the pause
+  on opening; the same after "5 more minutes". A limit now waits until five minutes after the last pause
+  (`QUIET_AFTER_PAUSE_MS`). A block still begins on the minute.
+- **No pause that waits for later.** With the Accessibility Service off and "Display over other apps" off, Android refuses our
+  screen without saying so. That pause used to stand waiting the next time ScreenLimit was opened, and counted as answered.
+  Now nothing is shown and nothing is counted (`mayComeUp` in the watcher).
+
 ## 2026-12-24 — The setup asks for two switches; notifications come later
 
 Geoff: "de permissions in de onboarding naar 2 … En de meldingen dan later bij een slim moment vragen met een pop up van onder".

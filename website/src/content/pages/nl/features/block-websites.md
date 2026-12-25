@@ -35,7 +35,7 @@ Bovenaan bij Site block staan twee schakelaars die hele categorieën blokkeren:
 - **Goksites:** casino's, sportweddenschappen, poker, loterijen.
 - **Sites voor volwassenen:** porno, cams en escortsites.
 
-Open je er een, dan zie je "Niet deze site." met de knop "Verlaat deze site". Er is hier geen "Toch openen": je zette het niet voor niets aan. Op het blokscherm staan altijd gratis en anonieme hulplijnen in Nederland en België, via chat of telefoon.
+Open je er een, dan zie je "Niet deze site" met de knop "Verlaat deze site". Er is hier geen "Toch openen": je zette het niet voor niets aan. Op het blokscherm staan altijd gratis en anonieme hulplijnen in Nederland en België, via chat of telefoon.
 
 ## Zet het vast, op een sterke dag
 

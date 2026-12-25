@@ -32,7 +32,7 @@ const SHOTS = {
   storyhour: { at: EVE, url: `/week-story?demo=1&${base}`, wait: 3500 },
   invite: { at: EVE, url: `/invite?demo=1&${base}`, wait: 2500 },
   // Only for the Play Store; the site shows the pause by day.
-  night: { at: NIGHT, url: `/pause/doomscroll?demo=1&${TT}&minutes=15&loops=2&meters=84&late=1&alarm=07:30&${base}`, wait: 8500, label: '23:22', store: true },
+  night: { at: NIGHT, url: `/pause/doomscroll?demo=1&${TT}&minutes=15&loops=2&meters=84&late=1&alarm=07:30&${base}`, wait: 8500, store: true },
   sharecard: { at: EVE, url: `/week-story?demo=1&card=1&${base}`, wait: 2500, size: [360, 640] },
 };
 const STUDY = { en: 'Study', nl: 'Studeren', de: 'Lernen', fr: 'Révisions' };
@@ -54,10 +54,10 @@ const STUDY = { en: 'Study', nl: 'Studeren', de: 'Lernen', fr: 'Révisions' };
       await page.goto(`http://localhost:${port}${s.url.replace('__STUDY__', encodeURIComponent(STUDY[lang]))}&lang=${lang}${LETTERS}`);
       await page.waitForTimeout(s.wait);
       // The real pause says "ScreenLimit" where the try-out says "ScreenLimit · preview".
-      await page.evaluate((label) => {
+      await page.evaluate(() => {
         const it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = it.nextNode(); n; n = it.nextNode()) if (/^ScreenLimit · /.test(n.data)) n.data = label;
-      }, s.label ?? 'ScreenLimit');
+        for (let n = it.nextNode(); n; n = it.nextNode()) if (/^ScreenLimit · /.test(n.data)) n.data = 'ScreenLimit';
+      });
       fs.mkdirSync(`${OUT}/${lang}`, { recursive: true });
       await page.screenshot({ path: `${OUT}/${lang}/${name}.jpg`, type: 'jpeg', quality: 88 });
       if (errs.length) console.log(lang, name, 'ERR', errs[0]);

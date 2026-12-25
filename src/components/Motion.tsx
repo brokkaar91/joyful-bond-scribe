@@ -3,15 +3,15 @@ import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 
-import { PAUSE_SCENES_ENABLED } from '@/config/features';
+import { MOTION_ENABLED } from '@/config/features';
 import { useSettings } from '@/store/settings';
 import { useTheme } from '@/theme';
 
 /**
- * The small parts the block screens' intros are made of (docs/DECISIONS.md,
- * 2026-10-05: SP4, BS1–BS8). An intro plays once, takes 2–3 seconds, and then
- * the screen is calm with everything on it. With "Remove animations" on, or
- * the build flag off, every part is simply in its final place (CLAUDE.md rule 7).
+ * The small parts the opening moments of a screen are made of (docs/DECISIONS.md,
+ * 2026-10-05). One plays once, takes 2–3 seconds, and then the screen is calm
+ * with everything on it. With "Remove animations" on, or the build flag off,
+ * every part is simply in its final place (CLAUDE.md rule 7).
  */
 
 /** Intros already shown, so coming back to the same block shows it settled. */
@@ -25,7 +25,7 @@ const played = new Set<string>();
 export function useIntro(key?: string | null): boolean {
   const { reducedMotion } = useTheme();
   const [play] = useState(() => {
-    if (!PAUSE_SCENES_ENABLED || reducedMotion) return false;
+    if (!MOTION_ENABLED || reducedMotion) return false;
     if (key) {
       if (played.has(key)) return false;
       played.add(key);
@@ -38,7 +38,7 @@ export function useIntro(key?: string | null): boolean {
 /** Whether moving pictures are allowed at all right now. */
 export function useMotionOn(): boolean {
   const { reducedMotion } = useTheme();
-  return PAUSE_SCENES_ENABLED && !reducedMotion;
+  return MOTION_ENABLED && !reducedMotion;
 }
 
 /** A soft thud at the moment something closes, if haptics are on. */

@@ -28,7 +28,7 @@ An app blocker should make the impulse visible, not make you feel guilty. That i
 
 ## Two ways to block, one app
 
-**A pause before your apps.** The first time you open Instagram, TikTok or YouTube on a day, a shield fills for 8 seconds while you breathe along. Open it again that day and the pause gets longer. Research on this kind of pause is promising: in a study published in PNAS, people who used a pause app opened their chosen apps 57% less after six weeks. We explain the study in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling). Read how the pause works on [the pause page](/features/pause-before-apps).
+**A pause before your apps.** The first time you open Instagram, TikTok or YouTube on a day, a shield closes over it for 8 seconds while you breathe along. Open it again that day and the pause gets longer. Research on this kind of pause is promising: in a study published in PNAS, people who used a pause app opened their chosen apps 57% less after six weeks. We explain the study in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling). Read how the pause works on [the pause page](/features/pause-before-apps).
 
 **Real blocks when you mean it.** Scheduled blocks close apps at set times, for example from 23:00 to 07:00. [Focus](/features/focus-mode) closes them right now, for as long as you choose. [Strict mode](/features/strict-mode) is a block you cannot switch off halfway, with a fair way out after a wait.
 

@@ -23,10 +23,10 @@ import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
-import { OUTLINE, SHIELD } from './BreathingShield';
 import GlassCard from './GlassCard';
 import Icon from './Icon';
 import { Reveal, thud, useCountUp, useMotionOn } from './Motion';
+import { OUTLINE, SHIELD } from './shieldShape';
 import StrictShield from './StrictShield';
 
 /**

@@ -2,13 +2,13 @@
 title: "Pause before opening apps: how ScreenLimit's pause works"
 h1: "A calm pause before the apps that pull you in"
 description: "ScreenLimit shows a short breathing pause before Instagram, TikTok or any app you pick. Then you choose: do something else, open it, or be done for today."
-lead: "When you open an app you picked, ScreenLimit first shows a short pause. You breathe along while a shield fills, and then you choose. It never says no."
+lead: "When you open an app you picked, ScreenLimit first shows a short pause. A shield closes over the app, you breathe along, and then you choose. It never says no."
 keyword: "pause before opening apps"
 kind: feature
-updated: 2026-12-24
+updated: 2026-12-25
 faq:
   - q: "How long is the pause?"
-    a: "The first pause of the day takes 8 seconds. Open the same app again that day and it fills twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
+    a: "The first pause of the day takes 8 seconds. Open the same app again that day and you breathe along twice (16 seconds), then three times (24 seconds). Tomorrow it starts short again."
   - q: "Can I skip the pause?"
     a: "You can choose how firm it is. On Gentle it is short and easy to skip. You always end with a choice: do something else, open the app anyway, or be done with it for today."
   - q: "What does 'Done for today' do?"
@@ -26,13 +26,15 @@ related:
 
 ## How the pause works
 
-1. **The shield fills up.** Breathe in while it fills, out while it empties. The first pause of the day takes 8 seconds.
+1. **The shield closes.** It slides shut over the app and breathes with you: in while it grows, out while it shrinks. The first pause of the day takes 8 seconds.
 2. **Then you choose.** "Do something else" closes the app and takes you back to your home screen. No lecture, no streak lost.
 3. **Or open it anyway.** The app opens, and moving around inside it never brings the pause back. One pause per opening.
 4. **Or be done with it.** "Done for today" keeps the app closed until 06:00. One tap on a good moment saves you a dozen decisions later that evening.
 5. **Keep scrolling, and the [Scroll limit](/features/doomscroll-limit) takes over.** It starts at 15 minutes, and you choose your own time.
 
 Under the shield you see how many minutes you spent in that app today and how often you opened it. After 23:00 the pause turns darker, so it doesn't light up your room.
+
+Every pause in ScreenLimit looks like this, also when a limit runs out, in the middle of a long scroll and during a block. One line tells you why it is there. And you never get two right after each other: a limit that runs out just after a pause waits five minutes.
 
 ## Why a pause works better than a wall
 

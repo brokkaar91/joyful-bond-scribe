@@ -42,9 +42,9 @@ A block that can never open gets switched off for good. Strict mode has a way ou
 
 Don't need it after all? Tap "Keep it closed".
 
-## Strict mode is not the same as a strict pause
+## Strict mode is not the same as a firm pause
 
-In your pause settings you can also choose "Strict". That only makes the [pause](/features/pause-before-apps) longer. Strict mode closes apps completely.
+In your pause settings you can also choose "Firm". That only makes the [pause](/features/pause-before-apps) longer. Strict mode closes apps completely.
 
 ## Good to know
 

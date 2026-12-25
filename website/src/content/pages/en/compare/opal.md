@@ -65,7 +65,7 @@ Opal's prices come from its pricing page, in US dollars; the monthly and yearly 
 
 ## Why ScreenLimit fits Android users who want to scroll less
 
-**More than a wall.** Most blockers give you one tool: a block. ScreenLimit gives you layers. A Pause before the apps you choose, where you breathe along while a shield fills and then decide: "Do something else", or open the app anyway. Go back again the same day and the pause gets longer. In a study published in PNAS, people with a pause app opened their chosen apps 57% less often after six weeks; we explain the research in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling). When choosing is not enough, App block, Focus and Strict mode close apps completely.
+**More than a wall.** Most blockers give you one tool: a block. ScreenLimit gives you layers. A Pause before the apps you choose, where a shield closes over the app, you breathe along and then decide: "Do something else", or open the app anyway. Go back again the same day and the pause gets longer. In a study published in PNAS, people with a pause app opened their chosen apps 57% less often after six weeks; we explain the research in [How to stop doomscrolling](/blog/how-to-stop-doomscrolling). When choosing is not enough, App block, Focus and Strict mode close apps completely.
 
 **It stops the long scroll, not just the start.** Many people are fine opening Instagram; the trouble is the 40 minutes after. The Scroll limit notices when you have been scrolling for a long time, by default after 15 minutes, free for everyone, and asks one question: do you feel better than when you started? Watching a video does not count, only scrolling. We did not find anything like it on Opal's pages.
 

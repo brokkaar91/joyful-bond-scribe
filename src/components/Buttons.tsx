@@ -13,6 +13,9 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import Icon, { type IconName } from './Icon';
 import { tr } from '@/i18n';
 
+/** Every button; the pause screen keeps this much room for each choice. */
+export const BUTTON_HEIGHT = 56;
+
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
 /** Primary button: the 135° emerald → sky gradient, dark label. */
@@ -196,7 +199,7 @@ export function TextButton({ label, style, ...rest }: Base) {
 
 const styles = StyleSheet.create({
   btn: {
-    minHeight: 56,
+    minHeight: BUTTON_HEIGHT,
     borderRadius: 18,
     flexDirection: 'row',
     // No \`gap\` here: Android's layout engine counts the absolutely placed

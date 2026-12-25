@@ -5,7 +5,7 @@ description: "ScreenLimit merkt wanneer je te lang scrolt en stelt één vraag: 
 lead: "Een pauze midden in een lange scroll. Hij blokkeert nooit: 'Nog 5 minuten' kan altijd. Maar je merkt het, en vaak is dat genoeg."
 keyword: "doomscroll limiet"
 kind: feature
-updated: 2026-12-24
+updated: 2026-12-25
 faq:
   - q: "Wanneer komt de Scroll limit?"
     a: "Standaard na 15 minuten scrollen zonder pauze. Je kunt je eigen limiet kiezen, ook een kortere voor laat op de avond."
@@ -24,10 +24,10 @@ related:
 
 ## Zo werkt het
 
-1. **Je scrolt zonder pauze.** Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze.
-2. **'s Avonds laat laat hij je nacht zien.** Vanaf 23:00 is de pauze donkerder en zie je hoe laat je wekker gaat.
+1. **Je scrolt zonder pauze.** Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze. Hij ziet er hetzelfde uit als de [pauze](/nl/features/pause-before-apps) bij het openen van een app.
+2. **'s Avonds laat laat hij je nacht zien.** Vanaf 23:00 is de pauze iets donkerder. Staat je wekker aan, dan zie je hoeveel je slaapt als je nu stopt.
 3. **Beantwoord één vraag:** voel je je beter dan toen je begon? Beter, hetzelfde, of slechter.
-4. **Stop, of neem nog 5 minuten.** Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.
+4. **Iets anders doen, of nog 5 minuten.** Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.
 
 ## Maak hem van jou
 

@@ -40,7 +40,7 @@ export default function YourPause() {
     <SettingsScreen help="modules"
       backLabel={tr('Settings')}
       title={tr('Your pause')}
-      subtitle={tr('How firm the pause is, and how it looks and feels.')}
+      subtitle={tr('How firm the pause is, and how it feels.')}
       saveLabel={tr('Done')}
       onSave={() => router.back()}
     >

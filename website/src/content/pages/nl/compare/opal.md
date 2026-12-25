@@ -65,7 +65,7 @@ De prijzen van Opal komen van de eigen prijspagina, in Amerikaanse dollars; de m
 
 ## Waarom ScreenLimit past als je op Android minder wilt scrollen
 
-**Meer dan een muur.** De meeste blockers geven je één middel: een blok. ScreenLimit werkt in lagen. Een Pauze vóór de apps die jij kiest: je ademt mee terwijl een schild zich vult, en daarna kies je "Iets anders doen" of open je de app toch. Ga je dezelfde dag weer terug, dan duurt de pauze langer. In een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak; we leggen het onderzoek uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling). Is kiezen niet genoeg, dan sluiten App block, Focus en Strict mode apps helemaal.
+**Meer dan een muur.** De meeste blockers geven je één middel: een blok. ScreenLimit werkt in lagen. Een Pauze vóór de apps die jij kiest: er sluit een schild over de app, je ademt mee, en daarna kies je "Iets anders doen" of open je de app toch. Ga je dezelfde dag weer terug, dan duurt de pauze langer. In een studie in PNAS openden mensen met een pauze-app hun gekozen apps na zes weken 57% minder vaak; we leggen het onderzoek uit in [Doomscrollen stoppen](/nl/blog/how-to-stop-doomscrolling). Is kiezen niet genoeg, dan sluiten App block, Focus en Strict mode apps helemaal.
 
 **Het stopt de lange scroll, niet alleen het begin.** Instagram even openen is voor veel mensen het probleem niet; de veertig minuten erna wel. De Scroll limit merkt het als je lang achter elkaar scrolt, standaard na 15 minuten, gratis voor iedereen, en stelt één vraag: voel je je beter dan toen je begon? Een video kijken telt niet mee, alleen scrollen. Op de pagina's van Opal vonden we niets vergelijkbaars.
 

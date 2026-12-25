@@ -1,17 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { BackHandler, StyleSheet, Text } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
+  BreathingShield,
   GlassButton,
   GlassCard,
   HoldButton,
-  PauseBackdrop,
-  PauseSceneView,
+  PauseLayout,
   PrimaryButton,
-  ScreenBackground,
   TextButton,
   TodayCard,
   VioletButton,
@@ -23,7 +21,6 @@ import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
-import { choosePauseScene, type PauseScene, type PauseStyle } from '@/lib/pauseScene';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -53,27 +50,23 @@ const DEMO_MINUTES = 72;
 
 type DemoResult = { kind: 'closed' } | { kind: 'opened' };
 
-/** Under this height the picture is drawn smaller, so the numbers below it stay clear of the buttons. */
-const SHORT_SCREEN = 820;
-
 /**
- * B1 — the pause (Geoff, 2026-09-28; 2026-10-13: everything on one screen).
- * The shield closes over the app and breathes while the seconds count down
- * inside it; they grow with every open of the app today (8 → 16 → 24 s).
- * Below it the minutes in the app today and the times opened; no fact, those
- * are in Insights (2026-12-24). Three choices: do something else, open anyway
- * once the pause has run (CLAUDE.md rule 5), or "Done for today", which closes
- * the app until 06:00. One pause per opening: after that the Scroll limit
- * takes over (2026-12-19). Nothing here shames.
+ * The pause on opening an app (Geoff, 2026-09-28), and the same one while a
+ * Focus or a block runs or the app is done for today: one screen for all of
+ * them (2026-12-25, `PauseLayout`). The shield closes over the app and breathes
+ * while the seconds count down inside it; they grow with every open of the app
+ * today (8 → 16 → 24 s). Below it the minutes in the app today and the times
+ * opened; no fact, those are in Insights (2026-12-24). Three choices: do
+ * something else, open anyway once the pause has run (CLAUDE.md rule 5), or
+ * "Done for today", which closes the app until 06:00. One pause per opening:
+ * after that the Scroll limit takes over (2026-12-19). Nothing here shames.
  */
 export default function BlockScreen() {
   const { c, t } = useTheme();
-  const insets = useSafeAreaInsets();
-  const short = useWindowDimensions().height < SHORT_SCREEN;
-  const params = useLocalSearchParams<{ demo?: string; from?: string; style?: PauseStyle; block?: string }>();
+  const params = useLocalSearchParams<{ demo?: string; from?: string; block?: string }>();
   const demo = params.demo === '1';
   const stored = usePause((s) => s.active);
-  // `&block=1` previews the pause during a Focus (BS1), `&block=today` an app that is
+  // `&block=1` previews the pause during a Focus, `&block=today` an app that is
   // done for today, and `&block=now` that same one right after the tap.
   const [demoPause] = useState<ActivePause>(() =>
     params.block === 'today' || params.block === 'now'
@@ -94,16 +87,10 @@ export default function BlockScreen() {
   const resolve = usePause((s) => s.resolve);
   const leaveBlock = usePause((s) => s.leaveBlock);
   const appTimers = useSettings((s) => s.appTimers);
-  const pauseStyle = useSettings((s) => s.pauseStyle);
   const [demoResult, setDemoResult] = useState<DemoResult | null>(null);
 
   const [paused, setPaused] = useState(true);
   const [minutesToday, setMinutesToday] = useState<number | null>(demo ? DEMO_MINUTES : null);
-  // The picture is chosen once, when today's minutes are in (or after a short
-  // wait without them), so it never changes halfway through the breath.
-  const [picked, setPicked] = useState<{ id: number; scene: PauseScene } | null>(null);
-  const scene = picked && active && picked.id === active.id ? picked.scene : null;
-  const [waited, setWaited] = useState(demo);
 
   // Time already spent in this app today, from the phone's own log. Not for a
   // website: the log only knows the browser, not the minutes on that site.
@@ -130,25 +117,6 @@ export default function BlockScreen() {
     });
     return () => sub.remove();
   }, [closeApp, demo]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setWaited(true), 800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (scene || !active || (minutesToday === null && !waited)) return;
-    setPicked({
-      id: active.id,
-      scene: choosePauseScene({
-        style: params.style ?? pauseStyle,
-        block: active.block !== null,
-        overBudget: active.overBudget,
-        minutesKnown: (minutesToday ?? 0) > 0,
-        turn: active.openCountToday + new Date().getDate(),
-      }),
-    });
-  }, [scene, active, minutesToday, waited, params.style, pauseStyle]);
 
   // Only for the moment between the choice being recorded and the screen
   // closing (see leavePause).
@@ -227,111 +195,73 @@ export default function BlockScreen() {
   const forTen = block !== null || active.site !== null;
   const openLabel = forTen ? tr('Open anyway · {minutes} min', { minutes: GRACE_WINDOW_MIN }) : tr('Open anyway');
 
+  const actions = demoResult ? (
+    <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
+      <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
+        {tr('That’s the pause.')}
+      </Text>
+      <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
+        {demoResult.kind === 'closed'
+          ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
+          : tr('In real life, Instagram now opens. Keep scrolling, and the Scroll limit pauses you in the middle of it.')}
+      </Text>
+      <PrimaryButton label={params.from === 'help' ? tr('Back to the manual') : tr('Set it up for my apps')} onPress={() => router.back()} />
+    </GlassCard>
+  ) : (
+    <>
+      <PrimaryButton label={tr('Do something else')} onPress={() => void closeApp()} />
+      {active.shape.holdToOpen && !paused ? (
+        <HoldButton
+          label={
+            forTen
+              ? tr('Hold {holdSeconds} s · {minutes} min open', { holdSeconds, minutes: GRACE_WINDOW_MIN })
+              : tr('Hold {holdSeconds} s to open', { holdSeconds })
+          }
+          seconds={holdSeconds}
+          onConfirm={() => void open()}
+        />
+      ) : (
+        <GlassButton
+          label={paused ? tr('Open anyway (after the pause)') : openLabel}
+          disabled={paused}
+          onPress={() => void open()}
+        />
+      )}
+      {/* Not on a site, and not where the app is closed already. */}
+      {block === null && active.site === null ? (
+        <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
+      ) : null}
+      {/* The purple button is where a thumb lands: a slip must not cost the evening. */}
+      {block?.today && canUndo(block.since) ? (
+        <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} />
+      ) : null}
+    </>
+  );
+
   return (
-    <ScreenBackground>
-      {scene ? <PauseBackdrop scene={scene} /> : null}
-      <ScrollView
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: space.md }]}
-      >
-        <View style={styles.top}>
-          <AppIcon packageName={active.packageName} label={app} size={40} site={active.site !== null} />
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {app}
-          </Text>
-          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : 'ScreenLimit'}</Text>
-        </View>
-
-        <View style={styles.hero}>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
-            {intro.title}
-          </Text>
-          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{intro.sub}</Text>
-        </View>
-
-        <View style={[styles.shield, short && styles.shieldSmall]}>
-          {scene ? (
-            <PauseSceneView
-              scene={scene}
-              seconds={seconds}
-              onDone={() => setPaused(false)}
-              packageName={active.packageName}
-              appLabel={app}
-              site={active.site !== null}
-              minutesToday={spent}
-            />
-          ) : (
-            <View style={styles.scenePlace} />
-          )}
-        </View>
-
-        {spent > 0 ? (
-          <TodayCard
-            appLabel={app}
-            minutes={spent}
-            opens={active.openCountToday}
-          />
-        ) : null}
-
-      </ScrollView>
-
-      {/* Outside the scrolling part: on a small phone "Open anyway" fell below the
-          edge, and both choices have to be there at once (CLAUDE.md rule 5). */}
-      <View style={[styles.actions, { paddingBottom: insets.bottom + space.base }]}>
-        {demoResult ? (
-          <GlassCard accessibilityRole="summary" style={[styles.card, { borderColor: c.accentBorder }]}>
-            <Text accessibilityRole="header" style={[t.heading, { fontSize: 17, color: c.textPrimary }]}>
-              {tr('That’s the pause.')}
-            </Text>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: '#C9D0E0' }]}>
-              {demoResult.kind === 'closed'
-                ? tr('In real life, Instagram now closes and you’re back on your home screen. No lecture, no streak lost.')
-                : tr('In real life, Instagram now opens. Keep scrolling, and the Scroll limit pauses you in the middle of it.')}
-            </Text>
-            <PrimaryButton label={params.from === 'help' ? tr('Back to the manual') : tr('Set it up for my apps')} onPress={() => router.back()} />
-          </GlassCard>
-        ) : (
-          <>
-            <PrimaryButton label={tr('Do something else')} onPress={() => void closeApp()} />
-            {active.shape.holdToOpen && !paused ? (
-              <HoldButton
-                label={
-                  forTen
-                    ? tr('Hold {holdSeconds} s · {minutes} min open', { holdSeconds, minutes: GRACE_WINDOW_MIN })
-                    : tr('Hold {holdSeconds} s to open', { holdSeconds })
-                }
-                seconds={holdSeconds}
-                onConfirm={() => void open()}
-              />
-            ) : (
-              <GlassButton
-                label={paused ? tr('Open anyway (after the pause)') : openLabel}
-                disabled={paused}
-                onPress={() => void open()}
-              />
-            )}
-            {/* Not on a site, and not where the app is closed already. */}
-            {block === null && active.site === null ? (
-              <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
-            ) : null}
-            {/* The purple button is where a thumb lands: a slip must not cost the evening. */}
-            {block?.today && canUndo(block.since) ? (
-              <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} />
-            ) : null}
-          </>
-        )}
-      </View>
-    </ScreenBackground>
+    <PauseLayout
+      icon={<AppIcon packageName={active.packageName} label={app} size={40} site={active.site !== null} />}
+      name={app}
+      preview={demo}
+      title={intro.title}
+      sub={intro.sub}
+      shield={
+        <BreathingShield
+          key={active.id}
+          seconds={seconds}
+          onDone={() => setPaused(false)}
+          packageName={active.packageName}
+          label={app}
+          site={active.site !== null}
+        />
+      }
+      actions={actions}
+    >
+      {spent > 0 ? <TodayCard appLabel={app} minutes={spent} opens={active.openCountToday} /> : null}
+    </PauseLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.md },
-  top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  hero: { gap: 6 },
-  shield: { alignItems: 'center', gap: space.sm, paddingVertical: space.xs },
-  shieldSmall: { transform: [{ scale: 0.84 }], marginVertical: -18 },
-  // Holds the place for the moment before the picture is chosen.
-  scenePlace: { height: 190 },
-  actions: { gap: 10, paddingHorizontal: space.xl, paddingTop: space.sm },
   card: { gap: 10, borderRadius: 24, padding: space.base },
 });

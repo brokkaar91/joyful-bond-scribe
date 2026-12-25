@@ -45,7 +45,7 @@ Schrijf je over ScreenLimit, vergelijk je apps of ben je gewoon nieuwsgierig? Hi
 
 ## Wat de app doet
 
-- **Pauze.** Je opent een app die je hebt gekozen, en een schild vult zich 8 seconden lang terwijl je meeademt. Daarna kies jij: iets anders doen of toch openen. [Zo werkt de pauze](/nl/features/pause-before-apps)
+- **Pauze.** Je opent een app die je hebt gekozen, en een schild sluit er 8 seconden overheen terwijl je meeademt. Daarna kies jij: iets anders doen of toch openen. [Zo werkt de pauze](/nl/features/pause-before-apps)
 - **Scroll limit.** Blijf je scrollen, dan komt er midden in de feed een tweede pauze. Dat gebeurt na 15 minuten, of na een tijd die je zelf instelt. [Meer over de Scroll limit](/nl/features/doomscroll-limit)
 - **App limit en Daily limit.** Een aantal minuten per app, of voor al je gekozen apps samen. Zijn ze op, dan duurt de pauze langer. [Meer over de App limit](/nl/features/app-timers)
 - **App block en Focus.** Sluit apps op vaste tijden, bijvoorbeeld elke avond vanaf 23:00, of nu meteen, tot 4 uur lang. [Meer over Focus](/nl/features/focus-mode)
