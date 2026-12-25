@@ -12,7 +12,7 @@ import {
   TextButton,
   OneOrAll,
 } from '@/components';
-import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { LIFETIME_OFFER_ENDS, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { appName } from '@/lib/appName';
 import { setSetting } from '@/db/repositories';
@@ -178,7 +178,7 @@ export default function Paywall() {
         ? tr('We remind you 2 days before. Cancel in Google Play before then and you pay nothing.')
         : tr('Renews automatically. Cancel anytime in Google Play.');
   // What is paid, and when, for the plan that is chosen.
-  const per = plan?.kind === 'monthly' ? tr('a month') : tr('a year');
+  const again = plan ? (plan.kind === 'monthly' ? tr('{price}, every month', { price: plan.price }) : tr('{price}, once a year', { price: plan.price })) : '';
   const payments: { when: string; what: string }[] = !plan
     ? []
     : plan.kind === 'lifetime'
@@ -189,12 +189,16 @@ export default function Paywall() {
       : trial && firstCharge
         ? [
             { when: tr('Today'), what: tr('Nothing') },
-            { when: tr('From {date}', { date: formatDay(firstCharge) }), what: `${plan.price} ${per}` },
+            { when: tr('From {date}', { date: formatDay(firstCharge) }), what: again },
           ]
         : [
             { when: tr('Today'), what: plan.price },
-            { when: tr('After that'), what: `${plan.price} ${per}` },
+            { when: tr('After that'), what: again },
           ];
+  // How much less a year costs than twelve single months.
+  const month = plans.find((p) => p.kind === 'monthly')?.amount ?? 0;
+  const year = plans.find((p) => p.kind === 'yearly')?.amount ?? 0;
+  const saved = month > 0 && year > 0 ? Math.floor((1 - year / (month * 12)) * 100) : 0;
   const needsCheck = student && !verified;
 
   /** Monthly to yearly: Google Play replaces the subscription, so there is never a second one. */
@@ -323,13 +327,13 @@ export default function Paywall() {
     const unit = p.kind === 'lifetime' ? tr('one time') : p.kind === 'monthly' ? tr('a month') : tr('a year');
     const sub =
       p.kind === 'lifetime'
-        ? p.laterPrice
-          ? tr('Later {price}', { price: p.laterPrice })
+        ? p.laterPrice && Date.now() < LIFETIME_OFFER_ENDS
+          ? tr('Until {date}, then {price}', { date: formatDay(LIFETIME_OFFER_ENDS), price: p.laterPrice })
           : tr('Yours for good')
         : p.trialDays
           ? tr('First {days} days free', { days: p.trialDays })
           : tr('Cancel anytime');
-    const badge = p.laterPrice ? tr('−{n}%', { n: LIFETIME_DISCOUNT }) : null;
+    const badge = p.kind === 'yearly' && saved >= 10 ? tr('Save {n}%', { n: saved }) : null;
     return (
       <Pressable
         accessibilityRole="radio"

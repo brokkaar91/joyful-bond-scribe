@@ -18,6 +18,7 @@ import {
   euro,
   OFFERING_DEFAULT,
   OFFERING_STUDENT,
+  PLAN_AMOUNTS,
   REVENUECAT_ANDROID_KEY,
   type PlanKind,
   TRIAL_DAYS,
@@ -37,6 +38,8 @@ import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 export type Plan = {
   kind: PlanKind;
   price: string;
+  /** The same price as a number, in the buyer's currency. */
+  amount: number;
   perMonth: string | null;
   /** Lifetime during the launch offer: the regular price it goes back to. */
   laterPrice: string | null;
@@ -129,10 +132,11 @@ export function laterPrice(price: number, currency: string): string | null {
 export function fallbackPlans(student: boolean): Plan[] {
   const kinds: PlanKind[] = student
     ? ['student']
-    : ['yearly', 'monthly', 'lifetime'];
+    : ['monthly', 'yearly', 'lifetime'];
   return kinds.map((kind) => ({
     kind,
     price: FALLBACK_PRICES[kind].price,
+    amount: PLAN_AMOUNTS[kind],
     perMonth: FALLBACK_PRICES[kind].perMonth ?? null,
     laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? euro(LIFETIME_REGULAR) : null,
     trialDays: kind === 'yearly' || kind === 'student' ? TRIAL_DAYS : null,
@@ -146,7 +150,7 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
     const offerings = await Purchases.getOfferings();
     const offering = offerings.all[student ? OFFERING_STUDENT : OFFERING_DEFAULT] ?? (student ? null : offerings.current);
     if (!offering) return null;
-    const order: PlanKind[] = ['yearly', 'monthly', 'lifetime', 'student'];
+    const order: PlanKind[] = ['monthly', 'yearly', 'lifetime', 'student'];
     return offering.availablePackages
       .map((pkg): Plan | null => {
         const kind = kindOf(pkg, student);
@@ -154,6 +158,7 @@ export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
         return {
           kind,
           price: pkg.product.priceString,
+          amount: pkg.product.price,
           perMonth: kind === 'yearly' || kind === 'student' ? pkg.product.pricePerMonthString : null,
           laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? laterPrice(pkg.product.price, pkg.product.currencyCode) : null,
           trialDays: trialDays(pkg),

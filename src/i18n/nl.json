@@ -1535,7 +1535,10 @@
  "Nothing": "Niets",
  "From {date}": "Vanaf {date}",
  "What you pay": "Wat je betaalt",
- "Later {price}": "Straks {price}",
  "Yours for good": "Voor altijd van jou",
- "First {days} days free": "Eerste {days} dagen gratis"
+ "First {days} days free": "Eerste {days} dagen gratis",
+ "{price}, every month": "{price}, elke maand",
+ "{price}, once a year": "{price}, één keer per jaar",
+ "Until {date}, then {price}": "Tot en met {date}, daarna {price}",
+ "Save {n}%": "Bespaar {n}%"
 }

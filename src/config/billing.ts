@@ -48,8 +48,12 @@ export const LIFETIME_OFFER = true;
 export const LIFETIME_REGULAR = 119.99;
 export const LIFETIME_OFFER_PRICE = 59.99;
 
-/** "50": how much lower the launch offer is than the regular lifetime price. */
-export const LIFETIME_DISCOUNT = Math.round((1 - LIFETIME_OFFER_PRICE / LIFETIME_REGULAR) * 100);
+/**
+ * The last day of the launch offer, shown on the Premium screen. AN EXAMPLE, to
+ * be chosen by Geoff before launch. On that day the price in Play Console really
+ * has to go up, and it is never moved: a date that keeps shifting is misleading.
+ */
+export const LIFETIME_OFFER_ENDS = new Date(2027, 2, 31, 23, 59).getTime();
 
 /** The student plan, behind a code sent to a school address (services/student.ts). */
 export const STUDENT_PLAN = true;

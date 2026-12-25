@@ -46,3 +46,5 @@ Time left first · set up per app · plain words first, feature name small · on
 - 2026-12-25, one difference on the Premium screen, websites free: file sent in the chat (ScreenLimit-Test-7.apk)
 
 **2026-12-25, prijzen.** Geoff laat de prijzen zoals ze zijn (39,99 / 6,99 / 59,99, straks 119,99 / student 19,99), maar ze moeten duidelijker. Voorbeeld in `paywall.tsx`: achter elke prijs staat "per jaar", "per maand" of "één keer", en boven de knop staat "Wat je betaalt": vandaag en daarna. Nog niet goedgekeurd, nog niet in een testapp.
+
+**2026-12-25, volgorde van de prijzen (idee van Geoff, voorbeeld).** Eerst Maandelijks, dan Jaarlijks met "Bespaar 52%" (uitgerekend uit de echte prijzen, blijft voorgeselecteerd), dan Voor altijd met de einddatum van het aanbod in plaats van "−50%". `LIFETIME_OFFER_ENDS` (31 maart 2027) is een voorbeeld: Geoff kiest de datum vóór de lancering, en op die dag gaat de prijs in Play Console echt omhoog. Open: ook een proefperiode van 7 dagen bij Maandelijks? Dan moet ook de tekst van `trialReminder` ("a year") mee.
