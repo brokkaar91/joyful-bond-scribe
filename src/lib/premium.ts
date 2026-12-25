@@ -1,5 +1,6 @@
 import { MODULE_META, type ModuleKey } from '@/config/features';
-import type { DeepPauseSchedule, DeepPauseSession } from './deepPause';
+import type { DeepPauseSchedule } from './deepPause';
+import type { HardBlockRule } from './hardBlock';
 import { tr } from '@/i18n';
 
 /**
@@ -7,12 +8,11 @@ import { tr } from '@/i18n';
  * not (or no longer) active. Everything here is pure; the store and the
  * watcher only ask it questions.
  *
- * Free is one app of your choice, for good, with everything ScreenLimit does
- * for an app: its pause, App limit, Scroll limit, blocks and Focus, none of
- * them cut short (Geoff, 2026-12-23). Premium is every app, Strict mode, Site
- * block and the full week. A function is whole in one of the two, never half.
- * When Premium ends nothing locks anyone in: strict blocks end, blocks close
- * that one app only, and it keeps its pause.
+ * Free is one app of your choice, for good, with every function ScreenLimit
+ * has for an app: its pause, limits, blocks, Focus, the lock and its full week
+ * (Geoff, 2026-12-25). Premium is all of that for every app, and your own
+ * websites, because a website is another app. When Premium ends, blocks close
+ * that one app only, and the others open without a pause.
  */
 
 /** Apps with a pause on the free version. AI apps with Think first do not count. Texts say "one app": change them with it. */
@@ -55,20 +55,14 @@ export const FREE_ENTITLEMENT: Entitlement = {
 /** Features that sit behind the paywall, each with its own paywall headline. */
 export type PremiumFeature =
   | 'apps'
-  | 'strict'
   | 'websites'
   | 'browserAi'
   | 'lab'
-  | 'report'
-  | 'timeBack'
   | 'circle';
 
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
     return tr('Block every app that pulls you in');
-  },
-  get strict() {
-    return tr('Blocks you can’t stop halfway');
   },
   get websites() {
     return tr('Block websites too');
@@ -79,12 +73,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get lab() {
     return tr('Let the lab learn what works for you');
   },
-  get report() {
-    return tr('Your full weekly report');
-  },
-  get timeBack() {
-    return tr('All your time back, since day one');
-  },
   get circle() {
     return tr('Do it together with someone');
   },
@@ -92,7 +80,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
 
 /** The module a paywalled feature belongs to, if any. */
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
-  strict: 'hard',
   websites: 'websites',
   browserAi: 'browserAi',
   lab: 'lab',
@@ -155,14 +142,14 @@ export function restingApps<T extends AppLike>(apps: T[], active: ReadonlySet<st
 
 /**
  * The schedules that run, and what they close. Free, each of them closes the
- * apps in it that are really paused (`active`), and never as a strict block;
+ * apps in it that are really paused (`active`), locked or not as it was made;
  * a block without the free app rests. The stored list stays as it is, so with
  * Premium every app in it is back.
  */
 export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean, active: ReadonlySet<string>): DeepPauseSchedule[] {
   if (entitled) return schedules;
   return schedules
-    .map((s) => ({ ...s, packages: s.packages.filter((p) => active.has(p)), unbreakable: false }))
+    .map((s) => ({ ...s, packages: s.packages.filter((p) => active.has(p)) }))
     .filter((s) => s.packages.length > 0);
 }
 
@@ -178,7 +165,13 @@ export function followFreeApp(schedules: DeepPauseSchedule[], from: string | nul
     .map((s) => ({ ...s, packages: [...s.packages, to] }));
 }
 
-/** Free, a strict session ends the moment Premium does; a normal focus keeps going. */
-export function activeSessions(sessions: DeepPauseSession[], entitled: boolean): DeepPauseSession[] {
-  return entitled ? sessions : sessions.filter((s) => !s.unbreakable);
+/** The strict rules that count: free, only for the free app, also in the version that was loosened today. */
+export function activeRules(rules: HardBlockRule[], entitled: boolean, active: ReadonlySet<string>): HardBlockRule[] {
+  if (entitled) return rules;
+  const own = (packages: string[]) => packages.filter((p) => active.has(p));
+  return rules.map((r) => ({
+    ...r,
+    packages: own(r.packages),
+    ...(r.previous ? { previous: r.previous.map((v) => ({ ...v, packages: own(v.packages) })) } : {}),
+  }));
 }

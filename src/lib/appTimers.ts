@@ -40,6 +40,21 @@ export function limitFor(pkg: string, timers: AppTimers, totalMin: number): { sc
   return { scope: 'all', min: totalMin };
 }
 
+/** The timers of only these apps. */
+export function timersOf(timers: AppTimers, apps: ReadonlySet<string>): AppTimers {
+  return Object.fromEntries(Object.entries(timers).filter(([pkg]) => apps.has(pkg)));
+}
+
+/**
+ * The limit "an hour over my limit" goes by when only some apps count (free:
+ * the free app). `total` is the limit now and `strict` the one that still holds
+ * today, so a limit raised today stays the lower one until tomorrow here too.
+ */
+export function strictLimitOf(timers: AppTimers, counted: ReadonlySet<string>, total: number, strict: number): number {
+  if (Object.keys(timers).length === 0) return strict;
+  return Math.max(0, timersTotal(timersOf(timers, counted)) - Math.max(0, total - strict));
+}
+
 export function suggestedTimer(usualMin: number): number {
   if (usualMin <= 0) return TIMER_WITHOUT_DATA_MIN;
   const rounded = Math.round((usualMin * SUGGESTED_SHARE) / TIMER_STEP_MIN) * TIMER_STEP_MIN;

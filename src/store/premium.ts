@@ -28,8 +28,12 @@ type PremiumState = {
   apply: (e: Entitlement) => Promise<void>;
 };
 
+/** Test builds only: look at the app as a free customer (the card in Settings). */
+let tryFree = false;
+
 function isEntitled(e: Entitlement, now = Date.now()): boolean {
-  return !BILLING_ENABLED || PREMIUM_PREVIEW || entitlementValid(e, now);
+  if (PREMIUM_PREVIEW) return !tryFree;
+  return !BILLING_ENABLED || entitlementValid(e, now);
 }
 
 export const usePremium = create<PremiumState>((set, get) => ({
@@ -40,6 +44,7 @@ export const usePremium = create<PremiumState>((set, get) => ({
   available: billingAvailable(),
 
   async load() {
+    if (PREMIUM_PREVIEW) tryFree = await getSetting('trial.asFree', false);
     const [cached, hadPremium] = await Promise.all([
       getSetting<Entitlement>('entitlement', FREE_ENTITLEMENT),
       getSetting('hadPremium', false),
@@ -96,4 +101,12 @@ export function requirePremium(feature: PremiumFeature): boolean {
   if (isPremium()) return true;
   router.push({ pathname: '/paywall', params: { source: 'feature', feature } });
   return false;
+}
+
+/** Test builds only: switch between the free version and Premium. */
+export async function setTryFree(on: boolean): Promise<void> {
+  if (!PREMIUM_PREVIEW) return;
+  tryFree = on;
+  await setSetting('trial.asFree', on);
+  usePremium.setState({ entitled: isEntitled(usePremium.getState().entitlement) });
 }

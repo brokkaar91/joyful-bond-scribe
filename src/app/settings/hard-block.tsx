@@ -16,7 +16,9 @@ import {
   listHardBlockRules,
   saveHardBlockRule,
 } from '@/db/repositories';
+import { appName } from '@/lib/appName';
 import { formatHour } from '@/lib/format';
+import { activeApps } from '@/lib/premium';
 import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
@@ -27,7 +29,7 @@ import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
 import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
-import { requirePremium } from '@/store/premium';
+import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -62,6 +64,8 @@ export default function StrictMode() {
   const usage = useUsage();
   const settings = useSettings();
   const chosen = usage.apps.filter((a) => a.selected);
+  const entitled = usePremium((p) => p.entitled);
+  const freeApp = entitled ? undefined : [...activeApps(usage.apps, false, settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp)].map((p) => chosen.find((a) => a.package === p)).find((a) => a && a.category !== 'ai');
   // A strict rule can cover any app on the phone.
   const phoneApps = usePhoneApps(usage.apps);
   const ranked = useRankedApps(phoneApps);
@@ -97,9 +101,7 @@ export default function StrictMode() {
     a.enabled === b.enabled && a.trigger === b.trigger && [...a.packages].sort().join() === [...b.packages].sort().join();
   const changed = stored ? !same(rule, stored) : rule.enabled;
 
-  /** False when it was not saved: the paywall came up instead. */
   async function saveRules(): Promise<boolean> {
-    if (rule.enabled && !requirePremium('strict')) return false;
     // Compared with the rule as it is stored, not with what is on screen: that
     // is how a loosened rule keeps holding until midnight.
     const before = (await listHardBlockRules()).find((r) => r.id === RULE_ID) ?? { ...rule, enabled: false, effectiveFrom: 0, previous: [] };
@@ -117,7 +119,7 @@ export default function StrictMode() {
 
   /** Switched on for the first time: start with the apps already chosen. */
   function toggleRule(enabled: boolean) {
-    setRule({ ...rule, enabled, packages: enabled && rule.packages.length === 0 ? chosen.map((a) => a.package) : rule.packages });
+    setRule({ ...rule, enabled, packages: enabled ? [...new Set([...(rule.packages.length === 0 ? chosen.map((a) => a.package) : rule.packages), ...(freeApp ? [freeApp.package] : [])])] : rule.packages });
     setSaved(false);
   }
 
@@ -158,6 +160,8 @@ export default function StrictMode() {
               <TextButton label={tr('Set an App limit')} onPress={() => router.push('/settings/budget')} />
             </View>
           ) : null}
+          {entitled ? (
+            <>
           <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Which apps')}</Text>
           {rule.enabled && rule.packages.length === 0 ? (
             <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.amber }]}>{tr('Pick at least one app, or this rule has nothing to close.')}</Text>
@@ -173,6 +177,12 @@ export default function StrictMode() {
               setSaved(false);
             }}
           />
+            </>
+          ) : (
+            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
+              {freeApp ? tr('For {app}, your free app. With Premium, for all your apps.', { app: appName(freeApp.package, freeApp.label) }) : tr('Choose your free app first.')}
+            </Text>
+          )}
           <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
             {tr('Switching a rule off, or making it lighter, takes effect tomorrow — so it can’t be undone in a weak moment. Making it firmer works right away.')}
           </Text>

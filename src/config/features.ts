@@ -114,7 +114,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   hard: {
     get title() { return tr('Strict mode'); },
     get description() { return tr('Blocks you can’t stop halfway, only when you switch them on'); },
-    premium: true,
+    premium: false,
   },
   browserAi: {
     get title() { return tr('Browser AI'); },

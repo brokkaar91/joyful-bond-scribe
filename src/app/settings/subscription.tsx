@@ -26,14 +26,14 @@ export default function Subscription() {
   const until = formatDay(entitlement.expiresAt ?? 0);
   const status = !BILLING_ENABLED
     ? { title: tr('Everything is included'), text: tr('This version has no paid parts.') }
-    : PREMIUM_PREVIEW
+    : PREMIUM_PREVIEW && entitled
       ? { title: tr('Test version'), text: tr('Premium is unlocked for testing. Nothing is charged.') }
       : !entitlement.active || !entitled
         ? {
             title: tr('Free'),
             text: FEATURES.ai
               ? tr('One app with its pause, limits, blocks and Focus, and Think first. Free for good.')
-              : tr('One app with its pause, limits, blocks and Focus. Free for good.'),
+              : tr('Everything ScreenLimit does, for one app. Free for good.'),
           }
         : entitlement.kind === 'lifetime'
           ? { title: tr('Premium for life'), text: tr('Paid once. Nothing renews.') }
@@ -82,7 +82,7 @@ export default function Subscription() {
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('When Premium ends, nothing locks you in: a strict block ends, and one app of your choice keeps its pause, limits and blocks. Your settings stay, so Premium picks up where you left off.')}
+        {tr('When Premium ends, one app of your choice keeps everything. The others open without a pause. Your settings stay, so Premium picks up where you left off.')}
       </Text>
     </SettingsScreen>
   );

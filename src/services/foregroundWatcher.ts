@@ -15,7 +15,6 @@ import { buildWakeRules, encodeWakeRule } from '@/lib/wakeRules';
 import {
   getApp,
   getBudget,
-  getStrictBudget,
   getSetting,
   listApps,
   loadLabArms,
@@ -31,7 +30,7 @@ import { sumPackages } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { HOME_SCREEN, PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { runningBlocks, strictRules } from '@/services/blocks';
+import { runningBlocks, strictCount, strictRules } from '@/services/blocks';
 import {
   doomscrollCheck,
   doomscrollChoice,
@@ -546,11 +545,10 @@ async function decideAndShow(
   // Windows survive Android closing the app: read back once, then kept in memory.
   await readPauseWindows();
 
-  const [todayUsage, apps, budgetMin, strictBudgetMin, rules, { sessions, schedules }] = await Promise.all([
+  const [todayUsage, apps, budgetMin, rules, { sessions, schedules }] = await Promise.all([
     systemUsage.today(),
     listApps(),
     getBudget(),
-    getStrictBudget(),
     strictRules(),
     runningBlocks(),
   ]);
@@ -560,6 +558,7 @@ async function decideAndShow(
     todayUsage,
     limitedApps(apps.filter((a) => a.selected).map((a) => a.package), settings.appTimers),
   );
+  const strict = await strictCount(todayUsage);
   const limit = limitFor(packageName, settings.appTimers, budgetMin);
 
   const now = new Date();
@@ -573,9 +572,9 @@ async function decideAndShow(
     : activeRule(rules, {
         now,
         packageName,
-        budgetUsedMin: usedMin,
+        budgetUsedMin: strict.usedMin,
         // Raising the limit today loosens a strict rule only from tomorrow.
-        budgetMin: strictBudgetMin,
+        budgetMin: strict.limitMin,
         deepPauseActive: deep.packages.has(packageName),
       });
 

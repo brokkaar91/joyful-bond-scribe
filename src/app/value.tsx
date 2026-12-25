@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Share, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
@@ -26,9 +26,9 @@ import {
 } from '@/lib/value';
 import { formatYears, MIN_PACE_DAYS, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
+import { useCounted } from '@/simple/useCounted';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
-import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
 type Way = 'life' | 'money';
@@ -81,13 +81,12 @@ export default function ValueScreen() {
   const { c, t } = useTheme();
   const needsUsage = useNeedsUsageAccess();
   const settings = useSettings();
-  const apps = useUsage((s) => s.apps);
   const entitlement = usePremium((s) => s.entitlement);
   const [perDay, setPerDay] = useState<number[] | null>(null);
   const [hourValue, setHourValue] = useState(DEFAULT_HOUR_VALUE);
   const [way, setWay] = useState<Way>('life');
 
-  const chosen = useMemo(() => new Set(apps.filter((a) => a.selected).map((a) => a.package)), [apps]);
+  const chosen = useCounted();
   const baseline = settings.baseline;
   const before = baseline ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0) : 0;
 

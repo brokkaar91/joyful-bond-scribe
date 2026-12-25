@@ -1488,5 +1488,21 @@
  "Each time you open one of your apps, you take a breath first. The pause gets a bit longer each time you open that app today, and tomorrow it starts short again.": "Open je een van je apps, dan haal je eerst even adem. De pauze wordt iets langer als je die app vandaag vaker opent, en begint morgen weer kort.",
  "Vibration": "Trilling",
  "Pause · a breath first": "Pauze · eerst even ademhalen",
- "You take a breath before it opens.": "Je haalt eerst even adem voordat hij opent."
+ "You take a breath before it opens.": "Je haalt eerst even adem voordat hij opent.",
+ "Test: free version": "Test: gratis versie",
+ "Off: you see Premium": "Uit: je ziet Premium",
+ "On: you see the app as a free customer": "Aan: je ziet de app als gratis klant",
+ "This is the week of your free app. With Premium you see all your apps together.": "Dit is de week van je gratis app. Met Premium zie je al je apps samen.",
+ "For {app}, your free app. With Premium, for all your apps.": "Voor {app}, je gratis app. Met Premium voor al je apps.",
+ "Choose your free app first.": "Kies eerst je gratis app.",
+ "Everything ScreenLimit does, for one app. Free for good.": "Alles wat ScreenLimit kan, voor één app. Voor altijd gratis.",
+ "When Premium ends, one app of your choice keeps everything. The others open without a pause. Your settings stay, so Premium picks up where you left off.": "Stopt Premium, dan houdt één app naar keuze alles. De andere gaan open zonder pauze. Je instellingen blijven bewaard, dus met Premium ga je verder waar je was.",
+ "All your apps, with everything ScreenLimit does": "Al je apps, met alles wat ScreenLimit kan",
+ "Lock them all at once with Focus": "Zet ze met Focus in één keer op slot",
+ "Your week and time back for all your apps together": "Je week en je tijd terug voor al je apps samen",
+ "All your apps and your own sites are open now. Thank you for supporting ScreenLimit.": "Al je apps en je eigen websites doen nu mee. Bedankt dat je ScreenLimit steunt.",
+ "Your app is locked": "Je app zit op slot",
+ "You can choose another free app when the lock is off. That way it can’t be undone in a weak moment.": "Je kiest een andere gratis app zodra het slot eraf is. Zo draai je het niet terug in een zwak moment.",
+ "Everything is free for one app. With Premium it works for all your apps.": "Alles is gratis voor één app. Met Premium werkt het voor al je apps.",
+ "All your apps in one week": "Al je apps in één week"
 }

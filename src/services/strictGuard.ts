@@ -3,8 +3,10 @@ import { Alert } from 'react-native';
 import { activeDeepPauseSessions, listDeepPauseSchedules, listHardBlockRules } from '@/db/repositories';
 import { isScheduleLocked, isSessionActive, nextWindow, type DeepPauseSchedule } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
-import { ruleInForce } from '@/lib/hardBlock';
+import { activeRule, ruleInForce } from '@/lib/hardBlock';
+import { runningBlocks, strictCount, strictRules } from '@/services/blocks';
 import { isPremium } from '@/store/premium';
+import { useUsage } from '@/store/usage';
 import { tr } from '@/i18n';
 
 /**
@@ -16,8 +18,7 @@ import { tr } from '@/i18n';
 
 /** True, after telling the user why, when this schedule cannot change now. */
 export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date()): boolean {
-  // Without Premium a strict block is an ordinary one (src/lib/premium.ts).
-  if (!isPremium() || !isScheduleLocked(schedule, now)) return false;
+  if (!isScheduleLocked(schedule, now)) return false;
   const end = nextWindow(schedule, now)?.end;
   Alert.alert(
     end ? tr('Locked until {time}', { time: formatClock(end) }) : tr('Your apps are locked'),
@@ -32,8 +33,6 @@ export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date
  */
 export async function refuseStrictModuleOff(key: string, now = new Date()): Promise<boolean> {
   if (key === 'deep') {
-    // Without Premium strict blocks end (src/lib/premium.ts), so none can be cut short.
-    if (!isPremium()) return false;
     const [sessions, schedules] = await Promise.all([activeDeepPauseSessions(), listDeepPauseSchedules()]);
     const running =
       sessions.some((s) => s.unbreakable && isSessionActive(s, now)) ||
@@ -47,7 +46,7 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
   }
   if (key === 'hard') {
     const rules = await listHardBlockRules();
-    if (!isPremium() || !rules.some((r) => ruleInForce(r, now))) return false;
+    if (!rules.some((r) => ruleInForce(r, now))) return false;
     Alert.alert(
       tr('Your apps are locked'),
       tr('Switch it off first under Rules, at “Locked by itself”. That takes effect tomorrow, so it can’t be undone in a weak moment.'),
@@ -55,4 +54,23 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
     return true;
   }
   return false;
+}
+
+/**
+ * True, after telling the user why, when another free app (or none) would open
+ * the one that is locked right now. With Premium nothing depends on that choice.
+ */
+export async function refuseFreeAppChange(current: string | null, now = new Date()): Promise<boolean> {
+  if (isPremium() || !current) return false;
+  const [{ schedules }, rules, count] = await Promise.all([runningBlocks(), strictRules(), strictCount(useUsage.getState().today)]);
+  const ctx = { now, packageName: current, budgetUsedMin: count.usedMin, budgetMin: count.limitMin, deepPauseActive: false };
+  const locked =
+    schedules.some((s) => s.packages.includes(current) && isScheduleLocked(s, now)) ||
+    activeRule(rules, ctx) !== null;
+  if (!locked) return false;
+  Alert.alert(
+    tr('Your app is locked'),
+    tr('You can choose another free app when the lock is off. That way it can’t be undone in a weak moment.'),
+  );
+  return true;
 }

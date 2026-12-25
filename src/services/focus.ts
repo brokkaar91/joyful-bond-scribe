@@ -22,7 +22,7 @@ export async function focusPackages(): Promise<string[]> {
   return [...(await pausedPackages())];
 }
 
-/** Starts a Focus now for `minutes`, and shows it on the widget. `strict`: no stopping halfway (Premium, asked for by the caller). */
+/** Starts a Focus now for `minutes`, and shows it on the widget. `strict`: no stopping halfway. */
 export async function startFocus(minutes: number, packages?: string[], strict = false): Promise<DeepPauseSession> {
   const next = startSession({
     label: tr('Focus'),

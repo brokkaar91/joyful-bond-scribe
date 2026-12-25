@@ -30,7 +30,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useUsage } from '@/store/usage';
 import { activeApps } from '@/lib/premium';
 import { FOCUS_STOPS } from '@/lib/slider';
-import { requirePremium, usePremium } from '@/store/premium';
+import { usePremium } from '@/store/premium';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -147,7 +147,7 @@ export default function DeepPauseSettings() {
             </View>
             <Toggle
               value={unbreakable}
-              onChange={(v) => (!v || requirePremium('strict') ? setUnbreakable(v) : undefined)}
+              onChange={setUnbreakable}
               label={tr('Unbreakable')}
             />
           </View>

@@ -100,7 +100,7 @@ export default function Rules() {
                 <ListRow
                   key={s.id}
                   first={i === 0}
-                  icon={s.unbreakable && apps.entitled ? 'lock' : 'moon'}
+                  icon={s.unbreakable ? 'lock' : 'moon'}
                   iconColor={BLUE}
                   title={s.label}
                   detail={
@@ -119,7 +119,7 @@ export default function Rules() {
                   iconColor={VIOLET}
                   title={tr('Locked by itself')}
                   detail={lockRule ? tr('On · you can’t stop it early') : tr('Like after {time}, or past your limit', { time: formatHour(23) })}
-                  onPress={() => (requirePremium('strict') ? router.push('/settings/hard-block') : undefined)}
+                  onPress={() => router.push('/settings/hard-block')}
                 />
               ) : null}
             </GlassCard>

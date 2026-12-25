@@ -5,7 +5,7 @@ import { activeDeepPauseSessions, listDeepPauseSchedules } from '@/db/repositori
 import { appName } from '@/lib/appName';
 import { isSessionActive, type DeepPauseSchedule, type DeepPauseSession } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
-import { activeApps, activeSchedules, activeSessions } from '@/lib/premium';
+import { activeApps, activeSchedules } from '@/lib/premium';
 import { timeLeft } from '@/lib/timeLeft';
 import { useAppIcons } from '@/store/icons';
 import { usePremium } from '@/store/premium';
@@ -52,7 +52,7 @@ export function useApps() {
 
   const usual = useMemo(() => baseline?.perAppDailyMinutes ?? {}, [baseline]);
   const paused = useMemo(() => activeApps(apps, entitled, usual, freeApp), [apps, entitled, usual, freeApp]);
-  const live = activeSessions(sessions, entitled).filter((s) => isSessionActive(s, now));
+  const live = sessions.filter((s) => isSessionActive(s, now));
   const rows: AppRow[] = apps
     .filter((a) => a.selected && a.category !== 'ai')
     .map((a) => {

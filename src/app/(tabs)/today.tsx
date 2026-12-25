@@ -21,7 +21,6 @@ import { maybeRequestReviewAfterWeek } from '@/services/review';
 import RealAppCard from '@/simple/RealAppCard';
 import { useApps } from '@/simple/useApps';
 import { usePermissions } from '@/store/permissions';
-import { requirePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -184,7 +183,7 @@ export default function Today() {
           <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{tr('Lock it')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>{tr('You can’t stop early')}</Text>
         </View>
-        <Toggle value={strict} label={tr('Lock it')} onChange={(on) => (on && !requirePremium('strict') ? undefined : setStrict(on))} />
+        <Toggle value={strict} label={tr('Lock it')} onChange={setStrict} />
       </View>
       <PrimaryButton {...(strict ? { icon: 'lock' as const } : {})} label={tr('Start Focus')} onPress={() => (strict ? setSure(true) : void start())} />
     </GlassCard>

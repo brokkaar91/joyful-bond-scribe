@@ -6,6 +6,7 @@ import { formatDuration } from '@/lib/format';
 import { averageDaily, timeBack } from '@/lib/usage';
 import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
+import { useCounted } from '@/simple/useCounted';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -36,7 +37,7 @@ export default function TimeBack() {
     current: number;
   } | null>(null);
 
-  const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  const chosen = useCounted();
   const baseline = settings.baseline;
   const baselineDaily = baseline
     ? [...chosen].reduce((sum, pkg) => sum + (baseline.perAppDailyMinutes[pkg] ?? 0), 0)

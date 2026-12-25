@@ -247,7 +247,7 @@ jest.mock('../../store/settings', () => ({
       startedAt: 0,
       nudges: { firstAfterMin: 20, maxPerDay: 3, quietFrom: 23, quietTo: 8, sleepIsGoal: false, triggers: { session: true, budget80: true } },
       isModuleOn: (k: string) =>
-        k in mockState.modules ? mockState.modules[k] : ['scroll', 'doomscroll', 'budget', 'deep', 'websites', 'nudges'].includes(k) || (k === 'hard' && mockState.premium),
+        k in mockState.modules ? mockState.modules[k] : ['scroll', 'doomscroll', 'budget', 'deep', 'websites', 'nudges', 'hard'].includes(k),
     }),
   },
 }));
@@ -804,13 +804,38 @@ describe('a block that begins while the app is open', () => {
     expect(count()).toBe(0);
   });
 
-  it('is an ordinary block on the free version, also when it was made strict', async () => {
+  it('is locked on the free version too, for the free app and no other', async () => {
     mockState.premium = false;
     mockState.freeApp = IG;
-    mockDb.schedules = [evening([IG], { unbreakable: true })];
+    mockDb.schedules = [evening([IG, TT], { unbreakable: true })];
     await start(clock(23, 10));
+    await user.opens(TT);
+    expect(count()).toBe(0);
     await user.opens(IG);
-    expect(onScreen()).toMatchObject({ route: 'pause', block: 'Evening' });
+    expect(onScreen()?.route).toBe('hard-block');
+  });
+
+  it('counts only the free app for "an hour over my limit" on the free version', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    mockState.appTimers = { [IG]: 30, [TT]: 60 };
+    mockDb.budget = 90;
+    mockPhone.usedMs = { [IG]: 95 * 60_000 };
+    mockDb.rules = [{ id: 'r', trigger: 'over-budget-1h', packages: [IG, TT], firmness: 'until-rule-ends', enabled: true, effectiveFrom: 0 }];
+    await start(clock(15));
+    await user.opens(IG);
+    expect(onScreen()?.route).toBe('hard-block');
+  });
+
+  it('locks by itself on the free version, only the free app', async () => {
+    mockState.premium = false;
+    mockState.freeApp = IG;
+    mockDb.rules = [{ id: 'r', trigger: 'after-23', packages: [IG, TT], firmness: 'until-rule-ends', enabled: true, fromHour: 23, toHour: 7, effectiveFrom: 0 }];
+    await start(clock(23, 10));
+    await user.opens(TT);
+    expect(count()).toBe(0);
+    await user.opens(IG);
+    expect(onScreen()?.route).toBe('hard-block');
   });
 
   it('starts with "After 23:00" in Strict mode', async () => {

@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react';
-import { PREMIUM_PREVIEW } from '@/config/billing';
 import { FEATURES } from '@/config/features';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -34,7 +33,8 @@ import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
-import { requirePremium, usePremium } from '@/store/premium';
+import { useCounted } from '@/simple/useCounted';
+import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
 
@@ -51,8 +51,8 @@ const DAILY_FACTS = FACTS.filter((f) => FEATURES.ai || f.theme !== 'ai');
 /**
  * A5 — Your week (v2). The week's story from real numbers only: Android's
  * usage log for minutes, measured against the "before" baseline, and
- * ScreenLimit's own records for urges and Think first. Free shows the result
- * (time back and each day); the analysis under it is Premium (Geoff, 2026-12-23).
+ * ScreenLimit's own records for urges and Think first. Whole for everyone:
+ * about the free app without Premium, about all apps with it (Geoff, 2026-12-25).
  */
 export default function Week() {
   const needsUsage = useNeedsUsageAccess();
@@ -60,7 +60,8 @@ export default function Week() {
   const insets = useSafeAreaInsets();
   const usage = useUsage();
   const settings = useSettings();
-  const locked = !usePremium((s) => s.entitled) && !PREMIUM_PREVIEW;
+  const chosen = useCounted();
+  const entitled = usePremium((s) => s.entitled);
 
   const [rows, setRows] = useState<Row[]>([]);
   /** The last fourteen full days from Android's log, oldest first. */
@@ -93,7 +94,6 @@ export default function Week() {
   }
 
   // "Before" = the chosen apps' daily average in the 7 days before install.
-  const chosen = new Set(usage.apps.filter((a) => a.selected).map((a) => a.package));
   const before = settings.baseline
     ? [...chosen].reduce((sum, p) => sum + (settings.baseline?.perAppDailyMinutes[p] ?? 0), 0)
     : 0;
@@ -263,12 +263,6 @@ export default function Week() {
           </GlassCard>
         ) : null}
 
-        {locked ? (
-          <MoreInYourWeek
-            text={tr('When the pull is strongest, how often you didn’t open an app, your long scrolls, and one thing to try next week. Plus your full report, to share.')}
-          />
-        ) : (
-        <>
         <View style={styles.tiles}>
           <GlassCard style={styles.tile}>
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Urges resisted')}</Text>
@@ -345,10 +339,11 @@ export default function Week() {
         />
         <GlassButton
           label={tr('See all your time back')}
-          onPress={() => requirePremium('timeBack') && router.push('/settings/time-back')}
+          onPress={() => router.push('/settings/time-back')}
         />
-        </>
-        )}
+        {!entitled && usage.apps.some((x) => x.selected && !chosen.has(x.package)) ? (
+          <MoreInYourWeek text={tr('This is the week of your free app. With Premium you see all your apps together.')} />
+        ) : null}
         {/* Here there is time to read it; the pause is for breathing (Geoff, 2026-12-24). */}
         {fact ? (
           <Pressable accessibilityRole="button" accessibilityHint={tr('All facts, with their sources')} onPress={() => router.push('/settings/library')}>

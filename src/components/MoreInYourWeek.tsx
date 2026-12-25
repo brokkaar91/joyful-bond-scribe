@@ -9,21 +9,21 @@ import { PrimaryButton } from './Buttons';
 import Icon from './Icon';
 
 /**
- * Where the free part of the week stops (Geoff, 2026-12-23: the week's analysis
- * is Premium). Free shows the result; `text` says what the analysis adds here.
+ * Under the week of someone with a free app and more apps that rest: Premium
+ * shows them all together (Geoff, 2026-12-25).
  */
 export default function MoreInYourWeek({ text }: { text: string }) {
   const { c, t } = useTheme();
   return (
     <View style={[styles.card, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
       <View style={[styles.icon, { backgroundColor: c.violetTint }]}>
-        <Icon name="lock" size={20} color={c.violetText} />
+        <Icon name="bars" size={20} color={c.violetText} />
       </View>
-      <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('There is more in your week')}</Text>
+      <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('All your apps in one week')}</Text>
       <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary, textAlign: 'center' }]}>{text}</Text>
       <PrimaryButton
-        label={tr('See your full week with Premium')}
-        onPress={() => router.push({ pathname: '/paywall', params: { source: 'feature', feature: 'report' } })}
+        label={tr('See Premium')}
+        onPress={() => router.push({ pathname: '/paywall', params: { source: 'feature', feature: 'apps' } })}
       />
     </View>
   );

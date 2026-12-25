@@ -11,6 +11,8 @@ import {
   TIMER_MAX_MIN,
   TIMER_MIN_MIN,
   TIMER_WITHOUT_DATA_MIN,
+  timersOf,
+  strictLimitOf,
 } from '../appTimers';
 
 const IG = 'com.instagram.android';
@@ -115,5 +117,20 @@ describe('no limit for one app', () => {
 
   it('stays without a limit when other apps are chosen or dropped', () => {
     expect(timersFor(['ig', 'wa', 'tt'], { tt: 50 }, timers)).toEqual({ ig: 30, wa: 0, tt: 35 });
+  });
+});
+
+describe('only the apps that count', () => {
+  it('leaves the timers of resting apps out', () => {
+    expect(timersOf({ a: 30, b: 45 }, new Set(['a', 'c']))).toEqual({ a: 30 });
+  });
+
+  it('counts only the free app for "an hour over my limit", and a raise from tomorrow', () => {
+    const timers = { a: 30, b: 45 };
+    expect(strictLimitOf(timers, new Set(['a']), 75, 75)).toBe(30);
+    // Raised by 15 today: the old limit still holds.
+    expect(strictLimitOf({ a: 45, b: 45 }, new Set(['a']), 90, 75)).toBe(30);
+    // One total for all apps, from before App limits.
+    expect(strictLimitOf({}, new Set(['a']), 60, 60)).toBe(60);
   });
 });

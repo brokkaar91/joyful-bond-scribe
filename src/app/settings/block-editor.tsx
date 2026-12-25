@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, Chip, GlassButton, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
+import { AppIcon, GlassButton, GlassCard, RankedAppList, SettingsScreen, TextButton, TimeWheels, Toggle } from '@/components';
 import {
   deleteDeepPauseSchedule,
   listDeepPauseSchedules,
@@ -248,7 +248,6 @@ export default function BlockEditor() {
         <View style={{ flex: 1, gap: 2 }}>
           <View style={[styles.row, { gap: space.sm }]}>
             <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Lock it')}</Text>
-            {!entitled ? <Chip label={tr('Premium')} tone="tint" /> : null}
           </View>
           <Text style={[t.caption, { color: c.textSecondary }]}>
             {tr('You can’t stop early. Really need an app? Wait {wait} minutes, or use your emergency button once a day.', { wait: COOLDOWN_STEPS_MIN[0] })}
@@ -256,10 +255,7 @@ export default function BlockEditor() {
         </View>
         <Toggle
           value={draft.unbreakable}
-          onChange={(unbreakable) => {
-            if (unbreakable && !requirePremium('strict')) return;
-            set({ unbreakable });
-          }}
+          onChange={(unbreakable) => set({ unbreakable })}
           label={tr('Lock it')}
         />
       </GlassCard>

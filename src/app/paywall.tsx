@@ -27,7 +27,7 @@ import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/servi
 import { restoreMessage } from '@/lib/billingErrors';
 import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
 import { studentVerifiedAt } from '@/services/student';
-import { usePremium } from '@/store/premium';
+import { usePremium, setTryFree } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -120,7 +120,8 @@ export default function Paywall() {
     setError('');
     setOfferRestore(false);
     if (PREMIUM_PREVIEW) {
-      // Test builds: everything is open already.
+      // Test builds: nothing is bought, Premium just goes on.
+      await setTryFree(false);
       close();
       return;
     }
@@ -250,7 +251,7 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {story
-              ? tr('Free works for one app. Premium works for all of them, and adds a block you can’t stop halfway.')
+              ? tr('Everything is free for one app. With Premium it works for all your apps.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
               : tr('Everything is open right away, for every app that pulls you in. And you see what you win back.')}

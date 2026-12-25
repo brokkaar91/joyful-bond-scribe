@@ -1,11 +1,13 @@
 import { getDb } from '@/db';
 import { getBudget, getSetting, listApps, loadLabArms } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
-import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
+import { limitedApps, timeBackFromTimers, timersOf, timersTotal } from '@/lib/appTimers';
 import { foregroundIntervals, fullDaysSince, sumPackages, type DayUsage } from '@/lib/usage';
 import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, type StoryInput, type WeekStory } from '@/lib/weekStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
+import { activeApps } from '@/lib/premium';
+import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
 /**
@@ -45,8 +47,10 @@ function minutesOf(days: DayUsage[], pkg: string): number {
 export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const settings = useSettings.getState();
   const [all, apps] = await Promise.all([systemUsage.completeDays(WEEKS * 7, now), listApps()]);
-  const chosen = new Set(apps.filter((a) => a.selected).map((a) => a.package));
+  // Free, the week is about the free app; with Premium about all of them.
+  const chosen = activeApps(apps, isPremium(), settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
   const limited = limitedApps(chosen, settings.appTimers);
+  const timers = timersOf(settings.appTimers, chosen);
   const thisWeek = all.slice(-7);
   const previous = all.slice(-14, -7);
   const first = thisWeek[0]?.key ?? dayKey(now);
@@ -78,13 +82,13 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
     : 0;
   const history = weekHistory(all.slice(0, -7), chosen, settings.startedAt);
-  const goal = settings.baseline ? timeBackFromTimers(settings.appTimers, settings.baseline.perAppDailyMinutes, settings.age).weekly : 0;
+  const goal = settings.baseline ? timeBackFromTimers(timers, settings.baseline.perAppDailyMinutes, settings.age).weekly : 0;
 
   const input: StoryInput = {
     days: storyDays(thisWeek, chosen, limited, settings.startedAt),
     previousDays: storyDays(previous, chosen, limited, settings.startedAt),
     intervals,
-    limitMin: await getBudget(),
+    limitMin: timersTotal(timers) || (Object.keys(settings.appTimers).length > 0 ? 0 : await getBudget()),
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     scrollsStopped: scrolls?.n ?? 0,
@@ -96,7 +100,7 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     age: settings.age,
     spentOn: await getSetting<SpentOn[]>(spentKey(first), []),
     apps: apps
-      .filter((a) => a.selected)
+      .filter((a) => chosen.has(a.package))
       .map((a) => ({ pkg: a.package, label: a.label, minutes: minutesOf(thisWeek, a.package), previous: minutesOf(previous, a.package) })),
     opensPerDay: { now: opensPerDay(thisWeek, chosen), previous: opensPerDay(previous, chosen) },
   };

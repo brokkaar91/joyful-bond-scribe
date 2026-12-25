@@ -8,13 +8,13 @@ import { shareMyData } from '@/services/exportData';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
-import { INVITES_ENABLED } from '@/config/billing';
+import { INVITES_ENABLED, PREMIUM_PREVIEW } from '@/config/billing';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { formatDay } from '@/lib/format';
-import { usePremium } from '@/store/premium';
+import { setTryFree, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -176,6 +176,19 @@ export default function More() {
             </View>
           ) : null}
         </GlassCard>
+
+        {/* Only in the test app, never in a store file: scripts/check-premium-flag.py. */}
+        {PREMIUM_PREVIEW ? (
+          <GlassCard padded={false} style={styles.card}>
+            <ListRow
+              first
+              icon="gear"
+              title={tr('Test: free version')}
+              detail={entitled ? tr('Off: you see Premium') : tr('On: you see the app as a free customer')}
+              toggle={{ value: !entitled, onChange: (on) => void setTryFree(on) }}
+            />
+          </GlassCard>
+        ) : null}
 
         {sections.map((section) => (
           <View key={section.label} style={styles.section}>

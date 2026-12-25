@@ -1,18 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { router } from 'expo-router';
 
 import { SettingsScreen, TodayDashboard, useNeedsUsageAccess, useOnShow, UsageAccessNotice } from '@/components';
-import { PREMIUM_PREVIEW } from '@/config/billing';
 import { pausesByPackageToday } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { appName } from '@/lib/appName';
-import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
+import { limitedApps, timeBackFromTimers, timersOf } from '@/lib/appTimers';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
+import { useCounted } from '@/simple/useCounted';
 import { useAppIcons } from '@/store/icons';
-import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 
@@ -21,10 +20,8 @@ export default function Day() {
   const usage = useUsage();
   const settings = useSettings();
   const labels = useAppIcons((s) => s.labels);
-  const fullWeek = usePremium((s) => s.entitled) || PREMIUM_PREVIEW;
   const needsUsage = useNeedsUsageAccess();
-  const [picked, setPeriod] = useState<Period>('day');
-  const period: Period = fullWeek ? picked : 'day';
+  const [period, setPeriod] = useState<Period>('day');
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
   /** Seven full days, the same as in Insights, so both say the same time back. */
   const [lastSeven, setLastSeven] = useState<DayUsage[]>([]);
@@ -46,7 +43,7 @@ export default function Day() {
     void Promise.all([systemUsage.completeDays(29), systemUsage.today()]).then(([past, now]) => setMonthDays([...past, now]));
   }, [period]);
 
-  const chosen = useMemo(() => new Set(usage.apps.filter((a) => a.selected).map((a) => a.package)), [usage.apps]);
+  const chosen = useCounted();
   const usual = settings.baseline?.perAppDailyMinutes ?? {};
   const before = [...chosen].reduce((sum, pkg) => sum + (usual[pkg] ?? 0), 0);
   const days = weekDays.length > 0 ? [...weekDays.slice(0, -1), usage.today] : [usage.today];
@@ -77,7 +74,7 @@ export default function Day() {
       ) : (
         <TodayDashboard
           period={period}
-          onPeriod={fullWeek ? setPeriod : undefined}
+          onPeriod={setPeriod}
           where={where}
           label={label}
           pauses={pauses.perPackage}
@@ -87,7 +84,7 @@ export default function Day() {
           wholePhone={summary.scope === 'phone'}
           wonBackWeek={back && back.days > 0 ? back.totalMinutes : null}
           wonBackSeries={wonBackSeries(complete, chosen, before)}
-          wonBackGoal={timeBackFromTimers(settings.appTimers, usual, settings.age).weekly}
+          wonBackGoal={timeBackFromTimers(timersOf(settings.appTimers, chosen), usual, settings.age).weekly}
           opens={summary.opens}
           opensYesterday={yesterday && yesterday.total > 0 ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null}
           letGo={summary.letGo}

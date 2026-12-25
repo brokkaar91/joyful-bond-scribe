@@ -1,13 +1,14 @@
-import type { DeepPauseSchedule, DeepPauseSession } from '../deepPause';
+import type { DeepPauseSchedule } from '../deepPause';
+import type { HardBlockRule } from '../hardBlock';
 import {
   FREE_APPS,
   FREE_ENTITLEMENT,
   NO_FREE_APP,
   RENEWING_GRACE_MS,
   activeApps,
+  activeRules,
   activeSchedules,
   restingApps,
-  activeSessions,
   entitlementValid,
   followFreeApp,
   moduleAllowed,
@@ -28,15 +29,6 @@ const schedule = (id: string, over: Partial<DeepPauseSchedule> = {}): DeepPauseS
   ...over,
 });
 
-const session = (id: string, unbreakable: boolean): DeepPauseSession => ({
-  id,
-  label: id,
-  startedAt: 0,
-  endsAt: 1,
-  packages: ['com.instagram.android'],
-  unbreakable,
-});
-
 describe('modules', () => {
   it('keeps the free modules free and asks Premium for the rest', () => {
     expect(moduleAllowed('scroll', false)).toBe(true);
@@ -44,7 +36,7 @@ describe('modules', () => {
     expect(moduleAllowed('budget', false)).toBe(true);
     // Deep Pause is free up to its limits, not locked as a whole.
     expect(moduleAllowed('deep', false)).toBe(true);
-    expect(moduleAllowed('hard', false)).toBe(false);
+    expect(moduleAllowed('hard', false)).toBe(true);
     expect(moduleAllowed('websites', false)).toBe(false);
     expect(moduleAllowed('hard', true)).toBe(true);
   });
@@ -128,7 +120,7 @@ describe('blocks', () => {
     expect(activeSchedules(list, true, new Set())).toBe(list);
   });
 
-  it('closes only the free app without Premium, in as many blocks as it is in, never strict', () => {
+  it('closes only the free app without Premium, in as many blocks as it is in, and keeps the lock', () => {
     const list = [
       schedule('night', { packages: [ig, tt], unbreakable: true }),
       schedule('work', { packages: [ig] }),
@@ -138,7 +130,7 @@ describe('blocks', () => {
     const free = activeSchedules(list, false, new Set([ig]));
     expect(free.map((s) => s.id)).toEqual(['night', 'work', 'off']);
     expect(free.map((s) => s.packages)).toEqual([[ig], [ig], [ig]]);
-    expect(free.every((s) => !s.unbreakable)).toBe(true);
+    expect(free.map((s) => s.unbreakable)).toEqual([true, false, false]);
     // The block itself is not changed: with Premium TikTok closes again.
     expect(list[0]!.packages).toEqual([ig, tt]);
     // No free app at all: nothing closes.
@@ -155,9 +147,14 @@ describe('blocks', () => {
     expect(followFreeApp(moved, tt, ig)).toEqual([]);
   });
 
-  it('ends a strict session when Premium ends, but not a normal focus', () => {
-    const list = [session('focus', false), session('strict', true)];
-    expect(activeSessions(list, false).map((s) => s.id)).toEqual(['focus']);
-    expect(activeSessions(list, true)).toHaveLength(2);
+  it('locks only the free app by itself, also in a rule loosened today', () => {
+    const rule: HardBlockRule = {
+      id: 'r', trigger: 'always', packages: [ig, tt], firmness: 'until-rule-ends', enabled: true, effectiveFrom: 0,
+      previous: [{ trigger: 'after-23', packages: [tt, ig], firmness: 'until-rule-ends', enabled: true }],
+    };
+    const [free] = activeRules([rule], false, new Set([ig]));
+    expect(free!.packages).toEqual([ig]);
+    expect(free!.previous![0]!.packages).toEqual([ig]);
+    expect(activeRules([rule], true, new Set([ig]))[0]).toBe(rule);
   });
 });

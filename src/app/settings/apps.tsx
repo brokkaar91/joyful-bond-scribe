@@ -12,6 +12,7 @@ import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { syncAppTimers } from '@/services/appTimers';
 import { moveBlocksToFreeApp } from '@/services/blocks';
+import { refuseFreeAppChange } from '@/services/strictGuard';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -84,7 +85,7 @@ export default function AppsSettings() {
 
     // Free: one app with a pause, and always the one you pick.
     if (paused.has(pkg)) {
-      void setFreeApp(NO_FREE_APP).then(() => setApp(app, false));
+      void refuseFreeAppChange(pkg).then((no) => (no ? undefined : setFreeApp(NO_FREE_APP).then(() => setApp(app, false))));
       return;
     }
     const current = usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
@@ -94,7 +95,7 @@ export default function AppsSettings() {
         .then(() => moveBlocksToFreeApp(current?.package ?? null, pkg));
     if (!current) return pick();
     const name = appName(pkg, app.label);
-    Alert.alert(
+    void refuseFreeAppChange(current.package).then((no) => no ? undefined : Alert.alert(
       tr('One app is free'),
       tr('Now that is {current}. Pause {app} instead, or pause them all with Premium?', { current: appName(current.package, current.label), app: name }),
       [
@@ -103,7 +104,7 @@ export default function AppsSettings() {
         { text: tr('{app} instead', { app: name }), onPress: pick },
       ],
       { cancelable: true },
-    );
+    ));
   }
 
   return (

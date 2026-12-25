@@ -7,7 +7,6 @@ import { captureRef } from 'react-native-view-shot';
 
 import {
   Icon,
-  MoreInYourWeek,
   PrimaryButton,
   ScreenBackground,
   TextButton,
@@ -15,7 +14,6 @@ import {
   useNeedsUsageAccess,
 } from '@/components';
 import { WeekReportCard, WeekReportTiles } from '@/components/WeekReport';
-import { PREMIUM_PREVIEW } from '@/config/billing';
 import { APP_DOWNLOAD_URL } from '@/config/contact';
 import { shareUrl } from '@/lib/feedback';
 import { durationLabel as formatDuration } from '@/lib/slider';
@@ -23,7 +21,6 @@ import { formatWeekRange } from '@/lib/week';
 import { keyStart, type WeekStory } from '@/lib/weekStory';
 import { exampleWeekStory, loadWeekStory } from '@/services/weekStory';
 import { useAppIcons } from '@/store/icons';
-import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -50,14 +47,13 @@ class ShareBoundary extends React.Component<{ onError: () => void; children: Rea
 
 /**
  * Your week on one screen (Geoff, 2026-12-07: WR2A, in place of the ten-screen
- * story). Free users see the top of it and the rest with Premium (Geoff,
- * 2026-12-12). Share (Premium) makes one 9:16 image with totals only.
+ * story). Whole for everyone since 2026-12-25: about the free app, or about all
+ * apps with Premium. Share makes one 9:16 image with totals only.
  */
 export default function WeekReportScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const { demo, card } = useLocalSearchParams<{ demo?: string; card?: string }>();
-  const entitled = usePremium((s) => s.entitled);
   const needsUsage = useNeedsUsageAccess();
   const labels = useAppIcons((s) => s.labels);
   const [story, setStory] = useState<WeekStory | null>(demo ? exampleWeekStory() : null);
@@ -72,7 +68,6 @@ export default function WeekReportScreen() {
 
   useEffect(() => {
     if (demo) return;
-    // Free users read their week too and see the top of it (`teaser`).
     if (needsUsage) return;
     setFailed(false);
     void loadWeekStory()
@@ -82,9 +77,6 @@ export default function WeekReportScreen() {
         setFailed(true);
       });
   }, [demo, needsUsage, attempt]);
-
-  /** Free: the headline and your top app, then the rest behind Premium (Geoff, 2026-12-12). */
-  const teaser = !demo && !entitled && !PREMIUM_PREVIEW;
 
   /**
    * Draw the image on screen, save it and open Android's share sheet. It is
@@ -179,30 +171,23 @@ export default function WeekReportScreen() {
           <Text accessibilityRole="header" style={[t.title, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary }]}>{range}</Text>
         </View>
-        {teaser ? null : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityHint={tr('Only totals are shared: never which apps.')}
-            disabled={making}
-            onPress={() => void share()}
-            style={({ pressed }) => [styles.share, { backgroundColor: c.accent, opacity: pressed || making ? 0.8 : 1 }]}
-          >
-            <Icon name="share" size={16} color={c.textOnAccent} />
-            <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Share')}</Text>
-          </Pressable>
-        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint={tr('Only totals are shared: never which apps.')}
+          disabled={making}
+          onPress={() => void share()}
+          style={({ pressed }) => [styles.share, { backgroundColor: c.accent, opacity: pressed || making ? 0.8 : 1 }]}
+        >
+          <Icon name="share" size={16} color={c.textOnAccent} />
+          <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Share')}</Text>
+        </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xl }]}>
-        <WeekReportTiles story={story} labels={labels} teaser={teaser} />
-        {teaser ? (
-          <MoreInYourWeek
-            text={tr('Where all your time went, how often you picked up your phone, your hardest hour, the pauses after which you did something else, and how your weeks are changing.')}
-          />
-        ) : null}
+        <WeekReportTiles story={story} labels={labels} />
         <Text style={[t.caption, { color: c.textMuted }]}>
           {tr('Measured on this phone from Android’s screen-time log.')}
-          {teaser ? '' : ` ${tr('The image you share shows totals only, never which apps.')}`}
+          {` ${tr('The image you share shows totals only, never which apps.')}`}
         </Text>
       </ScrollView>
 
