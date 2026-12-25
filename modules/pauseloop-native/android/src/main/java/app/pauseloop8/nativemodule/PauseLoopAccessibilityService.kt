@@ -7,26 +7,22 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.graphics.Color
-import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.View
-import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 
 /**
  * The fast detector.
  *
  * TYPE_WINDOW_STATE_CHANGED tells us which package came to the front, which is
- * all PauseLoop8 needs for the pause. Window CONTENT is only looked at for the
+ * all ScreenLimit needs for the shield. Window CONTENT is only looked at for the
  * handful of packages in ForegroundBus.contentReadingPackages, which is empty
  * unless the user blocks a website or switched on Browser AI (CLAUDE.md rule 2).
  *
- * What this service never does: read text the user types, read messages, tap,
- * scroll or type in another app, or send anything anywhere.
+ * What this service never does: read text the user types, read messages, look at
+ * how someone scrolls, tap, scroll or type in another app, or send anything anywhere.
  */
 class PauseLoopAccessibilityService : AccessibilityService() {
 
@@ -35,14 +31,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     @Volatile
     var isRunning: Boolean = false
       private set
-
-    /** The running service, for the Doomscroll limit's screen dimming. */
-    @Volatile
-    var instance: PauseLoopAccessibilityService? = null
-      private set
-
-    /** How often the dimming steps darker. */
-    private const val DIM_STEP_MS = 3_000L
 
     /**
      * Content changes arrive many times a second while a feed scrolls; the
@@ -69,17 +57,13 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   /**
    * The screen going off ends time in an app just like switching away does, so
-   * a nudge about "20 minutes in Instagram" never reaches a phone in a pocket.
+   * "1 more minute" never reaches a phone in a pocket.
    * After unlocking, the app that is in front again is reported again.
    */
   private val screenOffReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
       when (intent?.action) {
-        Intent.ACTION_SCREEN_OFF -> {
-          stopDim()
-          ScrollMeter.flush(this@PauseLoopAccessibilityService)
-          ForegroundBus.publishScreenOff()
-        }
+        Intent.ACTION_SCREEN_OFF -> ForegroundBus.publishScreenOff()
         Intent.ACTION_USER_PRESENT -> handler.postDelayed({
           try {
             ForegroundBus.publishAfterUnlock(UsageReader(this@PauseLoopAccessibilityService).currentForegroundPackage())
@@ -91,83 +75,11 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     }
   }
 
-  // --- Doomscroll limit: the screen slowly dims while the user keeps scrolling ---
-
-  private var dimView: View? = null
-  private var dimTarget: String? = null
-  private var dimStartedAt = 0L
-  private var dimRampMs = 1L
-  private var dimMax = 0f
-
-  private val dimStep = object : Runnable {
-    override fun run() {
-      val view = dimView ?: return
-      val progress = ((System.currentTimeMillis() - dimStartedAt).toFloat() / dimRampMs).coerceIn(0f, 1f)
-      view.alpha = progress * dimMax
-      if (progress < 1f) handler.postDelayed(this, DIM_STEP_MS)
-    }
-  }
-
-  /**
-   * Lay a warm, dark layer over `packageName` that grows to `maxAlpha` over
-   * `rampMs`. It never takes a touch (the app works as before) and it is gone
-   * the moment another app comes to the front or the screen goes off.
-   */
-  fun startDim(packageName: String, rampMs: Long, maxAlpha: Float) {
-    handler.post {
-      stopDimNow()
-      val windows = getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return@post
-      val view = View(this).apply {
-        setBackgroundColor(Color.rgb(24, 12, 4))
-        alpha = 0f
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-      }
-      val params = WindowManager.LayoutParams(
-        WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-        WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-          WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-          WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-          WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-        PixelFormat.TRANSLUCENT,
-      )
-      try {
-        windows.addView(view, params)
-      } catch (t: Throwable) {
-        Log.w(ForegroundBus.TAG, "Could not dim the screen: ${t.message}")
-        return@post
-      }
-      dimView = view
-      dimTarget = packageName
-      dimStartedAt = System.currentTimeMillis()
-      dimRampMs = rampMs.coerceAtLeast(1L)
-      dimMax = maxAlpha.coerceIn(0f, 0.6f)
-      handler.post(dimStep)
-    }
-  }
-
-  fun stopDim() {
-    handler.post { stopDimNow() }
-  }
-
-  private fun stopDimNow() {
-    handler.removeCallbacks(dimStep)
-    val view = dimView ?: return
-    dimView = null
-    dimTarget = null
-    try {
-      (getSystemService(Context.WINDOW_SERVICE) as? WindowManager)?.removeView(view)
-    } catch (t: Throwable) {
-      Log.w(ForegroundBus.TAG, "Could not remove the dimming: ${t.message}")
-    }
-  }
   private var screenOffRegistered = false
 
   override fun onServiceConnected() {
     super.onServiceConnected()
     isRunning = true
-    instance = this
     ForegroundBus.attach(this)
     ForegroundBus.reset()
     registerScreenOff()
@@ -228,11 +140,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         // The home screen also reports its folders and menus, sometimes just
         // after another app opened from it. Only the screen itself counts.
         if (ForegroundBus.homePackages.contains(packageName) && !isActivityWindow(packageName, e.className?.toString())) return
-        // Another app (or ScreenLimit itself) in front: the dimming was for the
-        // app the user kept scrolling in, so it goes.
-        // ScreenLimit's own screens are handled from JavaScript.
-        if (dimTarget != null && packageName != dimTarget && packageName != applicationContext.packageName) stopDimNow()
-        ScrollMeter.flush(this)
         ForegroundBus.publishForeground(packageName, "accessibility")
         if (ForegroundBus.mayReadContent(packageName)) {
           inspectContent(packageName)
@@ -244,11 +151,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         // that need them, so everything else leaves immediately.
         if (!ForegroundBus.mayReadContent(packageName)) return
         throttledInspect(packageName)
-      }
-
-      AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
-        // The scroll meter: how far a list moved, never what is in it.
-        ScrollMeter.record(this, packageName, e.scrollDeltaY, e.toIndex)
       }
 
       else -> Unit
@@ -347,9 +249,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   override fun onUnbind(intent: android.content.Intent?): Boolean {
     isRunning = false
-    instance = null
-    stopDimNow()
-    ScrollMeter.flush(this)
     unregisterScreenOff()
     Log.i(ForegroundBus.TAG, "Accessibility service unbound")
     // Switched off (by the user, an update or the OEM): hand over to the
@@ -369,8 +268,6 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   }
 
   override fun onDestroy() {
-    stopDimNow()
-    instance = null
     handler.removeCallbacksAndMessages(null)
     unregisterScreenOff()
     isRunning = false

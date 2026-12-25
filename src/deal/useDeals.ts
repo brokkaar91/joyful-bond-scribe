@@ -78,6 +78,8 @@ export function useDeals() {
     /** The names of the apps that count, for the sentence of a set time. */
     names: Object.fromEntries(counting.map((r) => [r.pkg, r.label])) as Record<string, string>,
     plans: closed.plans,
+    /** Set times that were opened again: until when each one is skipped. */
+    skips: closed.skips,
     quiet,
     /** "Quiet time" itself, when that is what runs. */
     session: [...closed.sessions].reverse().find((s) => !isDoneForToday(s) && isSessionActive(s, now)) ?? null,

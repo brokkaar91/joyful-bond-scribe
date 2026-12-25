@@ -42,7 +42,7 @@ export default function Access() {
       <OnboardingStep
         step={STEP.access}
         title={tr('No problem. We start without your numbers.')}
-        subtitle={tr('You still get the pause and blocks. Your numbers appear as soon as you allow usage access, any time, from Today.')}
+        subtitle={tr('You still get your shield. Your numbers appear as soon as you allow usage access, any time, from Today.')}
         ctaLabel={tr('Allow it after all')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
         skipLabel={tr('Continue without')}

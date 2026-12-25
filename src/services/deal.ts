@@ -84,7 +84,7 @@ export async function watchDeal(packageName: string, now = new Date()): Promise<
   const at = now.getTime();
   const end = moment.state.kind === 'open' ? moment.state.until : at + 1000;
   const first = useSettings.getState().headsUp && end - at > TOO_SOON_MS ? end - LAST_MINUTE_MS : end;
-  await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(Math.max(first, at + 1000))).catch(() => undefined);
+  await PauseLoopNative.scheduleCheck(packageName, new Date(Math.max(first, at + 1000))).catch(() => undefined);
 }
 
 /** The timer went off and the app is still open: a minute to round off. */
@@ -100,7 +100,7 @@ export async function stopDealWatch(left?: { packageName: string; at: number }):
     const look = leaveTurn(recordOf(useDeal.getState(), left.packageName, day), left.at);
     if (look) await useDeal.getState().record(left.packageName, look, day);
   }
-  await Promise.all([PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined), hideLastMinute()]);
+  await Promise.all([PauseLoopNative.cancelCheck().catch(() => undefined), hideLastMinute()]);
 }
 
 /**

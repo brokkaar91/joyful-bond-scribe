@@ -1,12 +1,12 @@
 <resources>
-  <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat het op het juiste moment met je pauze kan komen. Het ziet de naam van de app die open is, en in de apps die je koos hoe ver je scrollt (de afstand, nooit wat er op het scherm staat) voor de Scroll limit. Alleen als je websites blokkeert (je eigen lijst, of gok- en pornosites), kijkt het ook naar het adres in je browser, nooit naar de pagina. Het leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en er gaat niets van je telefoon af.</string>
-  <string name="pauseloop_service_channel">Pauzedetectie</string>
-  <string name="pauseloop_service_notification">Klaar om je gekozen apps te pauzeren.</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit moet weten welke app je opent, zodat je schild op het juiste moment kan komen. Het ziet de naam van de app die open is. Alleen als je websites dichtzet (je eigen lijst, of gok- en pornosites), kijkt het ook naar het adres in je browser, nooit naar de pagina. Het leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en er gaat niets van je telefoon af.</string>
+  <string name="pauseloop_service_channel">Je schild</string>
+  <string name="pauseloop_service_notification">Je schild let op je apps.</string>
   <string name="screenlimit_stopped_channel">ScreenLimit staat uit</string>
-  <string name="screenlimit_stopped_title">Je pauzes staan uit</string>
-  <string name="screenlimit_stopped_text">Android heeft ScreenLimit uitgezet, dus je apps gaan open zonder pauze. Tik om het weer aan te zetten.</string>
-  <string name="screenlimit_widget_timeleft">Tijd over &amp; Focus</string>
-  <string name="screenlimit_widget_timeleft_desc">Hoeveel tijd elk van je apps vandaag nog heeft, met Focus in één tik.</string>
+  <string name="screenlimit_stopped_title">Je schild staat uit</string>
+  <string name="screenlimit_stopped_text">Android heeft ScreenLimit uitgezet, dus je apps gaan open zonder schild. Tik om het weer aan te zetten.</string>
+  <string name="screenlimit_widget_timeleft">Mijn afspraken</string>
+  <string name="screenlimit_widget_timeleft_desc">Hoe vaak elke app vandaag nog mag. Met één tik zijn ze allemaal even dicht.</string>
   <string name="screenlimit_widget_screentime">Totale schermtijd</string>
   <string name="screenlimit_widget_screentime_desc">Je totale schermtijd van vandaag, alle apps samen, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
 </resources>

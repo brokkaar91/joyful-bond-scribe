@@ -69,10 +69,10 @@ export default function Health() {
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {status === 'backup'
-                ? tr('The fast detector is off, so a block can arrive a second or two late. It often switches off after an Android update.')
+                ? tr('The fast detector is off, so your shield can come a second or two late. That often happens after an Android update.')
                 : status === 'unavailable'
-                  ? tr('This build has no app detection, so nothing can be blocked here.')
-                  : tr('ScreenLimit can’t see which app is open, so blocked apps open without a pause. It often switches off after an Android update.')}
+                  ? tr('This build has no app detection, so your shield cannot come up here.')
+                  : tr('ScreenLimit can’t see which app is open, so your apps open without a shield. That often happens after an Android update.')}
             </Text>
             {status !== 'unavailable' ? (
               <>

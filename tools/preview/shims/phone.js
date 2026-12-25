@@ -16,12 +16,12 @@ export const cfg = {
   empty: get('empty', '0') === '1',
   done: get('done', '0') === '1',
   friend: get('friend', ''),
-  // The trial app (docs/EENVOUDIG.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
-  version: get('version', ''),
+  // The test app as a free customer.
   free: get('free', '0') === '1',
-  // One agreement per app (docs/AFSPRAAK.md); deal=0 for the separate limits. used=0 for a fresh day.
-  deal: get('deal', '1') === '1',
+  // used=0 for a fresh day. plans: 0 for none, now for one that runs (nowlocked: locked). quiet: minutes of "Quiet time" that runs.
   used: get('used', '1') === '1',
+  plans: get('plans', '1'),
+  quiet: Number(get('quiet', '0')),
   // old=1: someone who had the version before, with limits and a Bedtime but no agreements yet.
   old: get('old', '0') === '1',
 };
@@ -81,6 +81,20 @@ const given = {};
 // With grant=1 every switch goes on when the app sends you to it; without it you come back empty-handed.
 const came = (key) => { if (get('grant', '0') === '1') { given[key] = true; if (key === 'accessibility') given.serviceHealthy = true; if (key === 'usageStats') cfg.usage = true; } setTimeout(() => { document.dispatchEvent(new Event('visibilitychange')); }, 50); };
 const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: get('overlay', cfg.detect ? '1' : '0') === '1', notifications: cfg.detect && get('notif', '1') === '1', serviceHealthy: cfg.detect, ...given });
+// The phone in someone's hand: phone.open('com.instagram.android') opens an app as far as ScreenLimit can tell, so its
+// watcher, its rules and its screens run together (tools/preview/walk.js). Time is the page's own clock.
+const listeners = {};
+const tell = (event, payload) => { for (const f of [...(listeners[event] ?? [])]) f(payload); };
+let watched = [], front = null, check;
+const report = (packageName, source) => tell('onForeground', { packageName, source, timestamp: Date.now(), watched: watched.includes(packageName) });
+window.phone = {
+  /** What stands in the notification shade, by id. */
+  messages: {},
+  open(pkg) { front = pkg; report(pkg, 'accessibility'); },
+  home() { front = null; report('home.screen', 'home'); },
+  off() { front = null; report('screen.off', 'screen'); },
+  browse(host) { tell('onBrowserUrl', { packageName: 'com.android.chrome', host, timestamp: Date.now() }); },
+};
 export const phone = {
   async start() {}, async stop() {},
   async getPermissionStatus() { return perms(); },
@@ -89,15 +103,17 @@ export const phone = {
   async openOemAutostartSettings() { return true; },
   async getInstalledApps() { return APPS.map(([packageName, label, category]) => ({ packageName, label, category, iconBase64: null })); },
   async getUsageEvents(a, b) { return { names, ...events(a, b), ignored: ['com.google.android.apps.nexuslauncher'] }; },
-  async showPause() { return true; }, async goHome() {}, async closePause() {}, async consumePendingPause() { return null; },
-  async setWatchedPackages() {}, async setWakeRules() {}, async setQuietUntil() {}, async setGuardRules() {}, async setContentReadingPackages() {},
-  async scheduleDeepPause() {}, async cancelDeepPause() {}, async scheduleDoomscrollCheck() {}, async cancelDoomscrollCheck() {},
-  async getScrolledMeters() { return cfg.empty ? {} : { 'com.instagram.android': 61, 'com.zhiliaoapp.musically': 34 }; },
-  async startDim() { return true; }, async stopDim() {},
+  async showPause() { return true; }, async goHome() { setTimeout(() => window.phone.home(), 50); },
+  // The app was still open behind the shield, and says so.
+  async closePause() { const pkg = front; setTimeout(() => { if (pkg && front === pkg) report(pkg, 'accessibility'); }, 50); },
+  async consumePendingPause() { return null; },
+  async setWatchedPackages(packages) { watched = packages; }, async setWakeRules() {}, async setQuietUntil() {}, async setGuardRules() {}, async setContentReadingPackages() {},
+  async scheduleDeepPause() {}, async cancelDeepPause() {}, 
+  async scheduleCheck(pkg, at) { clearTimeout(check); check = setTimeout(() => { if (front === pkg) report(pkg, 'timer'); }, Math.max(0, at - Date.now())); }, async cancelCheck() { clearTimeout(check); },
   async getOemName() { return get('maker', 'samsung'); },
   async isSystemDark() { return get('dark', '1') === '1'; },
   async getNextAlarm() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(7, 0, 0, 0); return d.getTime(); },
   async requestPinWidget() { return true; },
   async setFocusTile() {}, async takeFocusTile() { return null; }, async requestFocusTile() { return get('tile', 'added'); }, onFocusTile() { return null; },
-  addListener() { return { remove() {} }; },
+  addListener(event, f) { (listeners[event] ??= new Set()).add(f); return { remove() { listeners[event].delete(f); } }; },
 };

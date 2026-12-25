@@ -14,7 +14,7 @@ import { formatClock } from '@/lib/format';
 import { dealStateOf, doneSince, startTurn } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
-import { openAgain } from '@/services/plans';
+import { agreedPackages, openAgain } from '@/services/plans';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 
@@ -48,7 +48,7 @@ export default function DealShield() {
   const pkg = demo ? 'com.instagram.android' : (params.package ?? '');
   const app = demo ? 'Instagram' : (params.label ?? '');
   const over = demo ? DEMOS.some((d) => d.key === demo && d.over) : params.over === '1';
-  const [shown, setShown] = useState<{ moment: DealMoment; at: number } | null>(() => (demo ? { moment: demoMoment(demo, new Date()), at: Date.now() } : null));
+  const [shown, setShown] = useState<{ moment: DealMoment; at: number; /** Every app with an agreement that counts, for "all my apps". */ agreed: string[] } | null>(() => (demo ? { moment: demoMoment(demo, new Date()), at: Date.now(), agreed: [] } : null));
   const [waited, setWaited] = useState(false);
   /** "Done for today" was tapped only just now: a slip can be taken back here. */
   const [since, setSince] = useState<number | undefined>(undefined);
@@ -56,14 +56,14 @@ export default function DealShield() {
   /** What holds now. Read once and then left alone: the screen must not change under a thumb. */
   const look = useCallback(async () => {
     if (demo) return;
-    const [moment, tapped] = await Promise.all([dealStateOf(pkg), doneSince(pkg)]);
+    const [moment, tapped, agreed] = await Promise.all([dealStateOf(pkg), doneSince(pkg), agreedPackages()]);
     setWaited(false);
     setSince(tapped);
     // Meanwhile it may be open ("Quiet time" that was ended): then there is nothing to ask.
     if (!moment || moment.state.kind === 'open') {
       await usePause.getState().resolve('opened', { timed: true });
       await leavePause('app');
-    } else setShown({ moment, at: Date.now() });
+    } else setShown({ moment, at: Date.now(), agreed });
   }, [demo, pkg]);
   useEffect(() => void look(), [look]);
 
@@ -83,7 +83,7 @@ export default function DealShield() {
 
   // Only while the moment is read; a few thousandths of a second.
   if (!shown) return <ScreenBackground>{null}</ScreenBackground>;
-  const { moment, at } = shown;
+  const { moment, at, agreed } = shown;
   const { deal, state } = moment;
   const text = shieldFor(app, moment, over, at);
   const about = { packageName: pkg, label: app, tone: text.tone };
@@ -163,7 +163,7 @@ export default function DealShield() {
     >
       {/* Not where something else closes it: then the sentence has nothing to explain. */}
       {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} /> : null}
-      {text.plan ? <PlanWhy plan={text.plan} labels={Object.fromEntries(text.plan.packages.map((p) => [p, p === pkg ? app : appName(p, labels[p])]))} /> : null}
+      {text.plan ? <PlanWhy plan={text.plan} labels={Object.fromEntries(agreed.map((p) => [p, p === pkg ? app : appName(p, labels[p])]))} /> : null}
     </PauseLayout>
   );
 }

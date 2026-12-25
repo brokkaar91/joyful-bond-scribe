@@ -102,7 +102,7 @@ export default function More() {
   function onDelete() {
     Alert.alert(
       tr('Delete everything?'),
-      tr('Every pause, every total, every setting. This cannot be undone.'),
+      tr('Every agreement, every total, every setting. This cannot be undone.'),
       [
         { text: tr('Keep it'), style: 'cancel' },
         {

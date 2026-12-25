@@ -8,9 +8,9 @@ const rnd = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.545
 export async function seed(h) {
   const set = (k, v) => h.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [k, JSON.stringify(v)]);
   await set('language', cfg.lang);
-  if (cfg.version) await set('trial.version', cfg.version);
   if (cfg.free) await set('trial.asFree', true);
-  if (!cfg.old) await set('dealMode', cfg.deal);
+  // Someone who had the version with separate limits still has to be moved in (src/services/settleIn.ts).
+  if (!cfg.old) await set('oneAgreement', true);
   if (!cfg.onboarded) return;
   const now = Date.now();
   const started = now - cfg.days * DAY;
@@ -35,15 +35,14 @@ export async function seed(h) {
     }));
   }
   if (!cfg.old) await set('dealLog', log);
-  const timers = Object.fromEntries(chosen.map((a) => [a[0], Math.max(5, Math.round((usual[a[0]] * 0.7) / 5) * 5)]));
-  await set('appTimers', timers);
-  const total = Object.values(timers).reduce((x, y) => x + y, 0);
-  await set('budgetMin', total);
-  await h.runAsync('INSERT INTO budgets (day_key, budget_min) VALUES (?, ?)', [key(new Date(started)), total]);
+  if (cfg.old) {
+    const timers = Object.fromEntries(chosen.map((a) => [a[0], Math.max(5, Math.round((usual[a[0]] * 0.7) / 5) * 5)]));
+    await set('appTimers', timers);
+    await set('budgetMin', Object.values(timers).reduce((x, y) => x + y, 0));
+  }
   if (cfg.premium) {
     await set('entitlement', { active: true, kind: cfg.trial ? 'trial' : 'subscription', productId: 'screenlimit_premium:yearly', expiresAt: now + (cfg.trial ? 29 : 200) * DAY, willRenew: true, purchasedAt: started, managementUrl: null });
     await set('blockedSites', ['reddit.com', '9gag.com']);
-    await set('modules', { doomscroll: true, websites: true, hard: true, deep: true, scroll: true, budget: true, nudges: true, facts: true });
   }
   // Gambling and adult sites locked, with the key at a friend's: `&friend=Sam`.
   if (cfg.friend) {
@@ -63,17 +62,22 @@ export async function seed(h) {
       await h.runAsync('INSERT INTO pauses (package, ts, day_key, arm, firmness, loops, outcome) VALUES (?, ?, ?, NULL, ?, 1, ?)', [APPS[i % cfg.apps || 0][0], d.getTime(), key(d), 'balanced', rnd(ago * 3, i) > 0.42 ? 'let-go' : 'opened']);
     }
   }
-  for (const [i, s] of [[{ nl: 'Bedtijd', de: 'Schlafenszeit', fr: 'Coucher' }[cfg.lang] ?? 'Bedtime', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, 0], [{ nl: 'Studeren', de: 'Lernen', fr: 'Révisions' }[cfg.lang] ?? 'Study', [1, 2, 3, 4, 5], 9, 12, 1]].entries()) {
-    await h.runAsync('INSERT INTO deep_pause_schedules (id, label, days, from_hour, to_hour, packages, unbreakable, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, 1)', ['s' + i, s[0], JSON.stringify(s[1]), s[2], s[3], JSON.stringify(chosen.map((a) => a[0])), s[4]]);
+  // The hours of a set time, in halves: the one that runs now began an hour ago.
+  const half = Math.floor((new Date(now).getHours() * 60 + new Date(now).getMinutes()) / 30) / 2;
+  const running = cfg.plans.startsWith('now');
+  const word = { nl: 'Studeren', de: 'Lernen', fr: 'Révisions' }[cfg.lang] ?? 'Study';
+  const plans = [
+    ...(cfg.old ? [['evening', { nl: 'Bedtijd' }[cfg.lang] ?? 'Bedtime', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, chosen.map((a) => a[0]), 0]] : []),
+    ...(cfg.plans === '0' ? [] : [['study', word, running ? [0, 1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], running ? Math.max(0, half - 1) : 9, running ? Math.min(23.5, half + 1.5) : 12, ['*'], cfg.plans === 'nowlocked' ? 1 : 0]]),
+    ...(cfg.plans === '2' ? [['dinner', { nl: 'Eten' }[cfg.lang] ?? 'Dinner', [0, 1, 2, 3, 4, 5, 6], 18, 19, chosen.slice(0, 2).map((a) => a[0]), 1]] : []),
+  ];
+  for (const [id, label, days, from, to, packages, locked] of plans) {
+    await h.runAsync('INSERT INTO deep_pause_schedules (id, label, days, from_hour, to_hour, packages, unbreakable, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, 1)', [id, label, JSON.stringify(days), from, to, JSON.stringify(packages), locked]);
   }
+  if (cfg.quiet) await h.runAsync('INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable) VALUES (?, ?, ?, ?, ?, 0)', ['quiet', 'Quiet time', now - 360000, now + cfg.quiet * 60000, JSON.stringify(chosen.map((a) => a[0]))]);
   // "Done for today" on the first app: `&done=1`.
   if (cfg.done) {
     const six = new Date(now); six.setHours(6, 0, 0, 0); if (six.getTime() <= now) six.setDate(six.getDate() + 1);
     await h.runAsync('INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable) VALUES (?, ?, ?, ?, ?, 0)', ['today-' + chosen[0][0], 'Done for today', now - 3600000, six.getTime(), JSON.stringify([chosen[0][0]])]);
-  }
-  for (let ago = 5; ago >= 0; ago--) {
-    const d = new Date(now - ago * DAY); d.setHours(21, 10);
-    if (d.getTime() > now) continue;
-    await h.runAsync("INSERT INTO doomscroll_sessions (day_key, package, started_at, ended_at, pauses, outcome) VALUES (?, ?, ?, ?, 1, ?)", [key(d), APPS[0][0], d.getTime(), d.getTime() + 19 * 60000, ago % 2 ? 'stopped' : 'more']);
   }
 }

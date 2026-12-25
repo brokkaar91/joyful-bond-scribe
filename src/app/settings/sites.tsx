@@ -43,7 +43,7 @@ export default function Sites() {
     setError(null);
     setDraft('');
     if (!sites.includes(site)) void save([...sites, site]);
-    // Adding a site means "block it": a list that blocks nothing is a dead end.
+    // Adding a site means "close it": a list that closes nothing is a dead end.
     if (!settings.isModuleOn('websites')) void settings.setModule('websites', true).then(() => syncNativeWatchLists());
   }
 
@@ -52,22 +52,22 @@ export default function Sites() {
   const needsAccessibility = useNeedsAccessibility();
 
   return (
-    <SettingsScreen backLabel={tr('Rules')} title={tr('Websites')} subtitle={tr('Close websites in your browser. We call that a Site block.')}>
+    <SettingsScreen backLabel={tr('Today')} title={tr('Websites that stay closed')} subtitle={tr('In your browser, all day long.')}>
       {SITE_GUARD_ENABLED ? <SiteGuardCard /> : null}
       {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
-        <AccessibilityNotice feature={tr('Site block')} />
+        <AccessibilityNotice feature={tr('Closing websites')} />
       ) : null}
       <GlassCard style={[styles.row, styles.card]}>
         <Icon name="globe" size={22} color={c.link} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Site block')}</Text>
+          <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your own list')}</Text>
           <Text style={[t.caption, { color: c.textSecondary }]}>
-            {websitesOn ? tr('The sites below are blocked in your browser.') : tr('Off — the list is kept, nothing is blocked.')}
+            {websitesOn ? tr('These websites are closed.') : tr('Off. The list is kept, and nothing is closed.')}
           </Text>
         </View>
         <Toggle
           value={websitesOn}
-          label={tr('Site block')}
+          label={tr('Your own list')}
           onChange={(v) => {
             void settings.setModule('websites', v).then(() => syncNativeWatchLists());
           }}
@@ -75,7 +75,7 @@ export default function Sites() {
       </GlassCard>
 
       <GlassCard style={[styles.card, { opacity: websitesOn ? 1 : 0.55 }]}>
-        <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>{tr('Block a website')}</Text>
+        <Text nativeID="add-site" style={[t.heading, { color: c.textPrimary }]}>{tr('Close a website')}</Text>
         <View style={styles.row}>
           <TextInput
             accessibilityLabelledBy="add-site"
@@ -111,7 +111,7 @@ export default function Sites() {
               <Pressable
                 key={s}
                 accessibilityRole="button"
-                accessibilityLabel={tr('Block {site}', { site: s })}
+                accessibilityLabel={tr('Close {site}', { site: s })}
                 onPress={() => add(s)}
                 style={[styles.siteChip, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
               >
@@ -134,7 +134,7 @@ export default function Sites() {
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={tr('Stop blocking {site}', { site })}
+                accessibilityLabel={tr('Open {site} again', { site })}
                 onPress={() => void save(sites.filter((x) => x !== site))}
                 style={styles.remove}
               >

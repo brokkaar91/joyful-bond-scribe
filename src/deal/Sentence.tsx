@@ -10,7 +10,7 @@ import { WORD_COLOR, lineText, planColor, planSentence, sentence, sticks, type L
 
 const DARK = '#0A1120';
 
-type EditorProps<W extends string> = { lines: Line<W>[]; color: (word: W) => string; open: W; onOpen: (word: W) => void; small?: boolean };
+type EditorProps<W extends string> = { lines: Line<W>[]; color: (word: W) => string; /** The word its choices are shown for; null while nothing can be changed. */ open: W | null; onOpen: (word: W) => void; small?: boolean };
 
 /** A sentence to change: each of its words is a button in its own color. */
 export function SentenceEditor<W extends string>({ lines, color, open, onOpen, small = false }: EditorProps<W>) {

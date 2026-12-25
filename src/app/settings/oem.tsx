@@ -26,7 +26,7 @@ export default function Oem() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Keep ScreenLimit running')}
-      subtitle={tr('Some phones switch background apps off to save battery. When that happens the pause stops appearing.')}
+      subtitle={tr('Some phones switch background apps off to save battery. Then your shield stops coming up.')}
     >
       {guide ? (
         <GlassCard style={styles.card}>

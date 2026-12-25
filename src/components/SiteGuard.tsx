@@ -122,9 +122,9 @@ export function SiteGuardCard() {
 
   return (
     <>
-      {needsAccessibility && anyOn ? <AccessibilityNotice feature={tr('Blocking gambling and adult sites')} /> : null}
+      {needsAccessibility && anyOn ? <AccessibilityNotice feature={tr('Closing gambling and adult sites')} /> : null}
       <GlassCard style={styles.card}>
-        <Text accessibilityRole="header" style={[t.label, { color: c.accent }]}>{tr('ALWAYS BLOCKED · FREE')}</Text>
+        <Text accessibilityRole="header" style={[t.label, { color: c.accent }]}>{tr('A WHOLE KIND AT ONCE')}</Text>
         <Row icon="dice" tint="rgba(251,191,36,0.16)" title={tr('Gambling sites')} sub={tr('Casinos, sports betting, poker, lotteries')}>
           {locked && guard.gambling ? <Icon name="lock" size={16} color={c.textMuted} /> : null}
           <Toggle value={guard.gambling} onChange={(v) => toggle('gambling', v)} label={tr('Gambling sites')} />

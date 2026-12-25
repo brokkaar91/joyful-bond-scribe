@@ -55,7 +55,7 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Notice which app you open')}
-        body={tr('Lets a pause or block step in the moment you open an app.')}
+        body={tr('Lets your shield come up the moment you open an app.')}
         on={accessibilityOn}
       >
         {accessibilityOn ? null : showFacts ? (
@@ -88,8 +88,8 @@ export default function PermissionsSettings() {
         title={tr('Show on top of other apps')}
         body={
           accessibilityOn
-            ? tr('Only for the backup. With the first one on, the pause comes up without it.')
-            : tr('For the backup: without the first one, the pause can only come up with this on.')
+            ? tr('Only for the backup. With the first one on, your shield comes up without it.')
+            : tr('For the backup: without the first one, your shield can only come up with this on.')
         }
         on={perms.overlay}
         optional={accessibilityOn}
@@ -103,7 +103,7 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Notifications')}
-        body={tr('Your nudges, your weekly report, and a heads-up if Android switches ScreenLimit off.')}
+        body={tr('“1 more minute” before your shield is back, your weekly report, and a heads-up if Android switches ScreenLimit off.')}
         on={perms.notifications}
       >
         {perms.notifications ? null : (

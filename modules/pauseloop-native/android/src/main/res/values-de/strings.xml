@@ -1,12 +1,12 @@
 <resources>
-  <string name="pauseloop_accessibility_description">ScreenLimit muss wissen, welche App du öffnest, damit es im richtigen Moment mit deiner Pause da ist. Es sieht den Namen der App, die vorne ist, und in den Apps, die du gewählt hast, wie weit du scrollst (die Strecke, nie was auf dem Bildschirm ist) für das Scroll limit. Nur wenn du Websites sperrst (deine eigene Liste oder Glücksspiel- und Erwachsenen-Websites), schaut es auch auf die Adresse in deinem Browser, nie auf die Seite. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich, und nichts verlässt dein Handy.</string>
-  <string name="pauseloop_service_channel">Pausen-Erkennung</string>
-  <string name="pauseloop_service_notification">Bereit, deine gewählten Apps zu pausieren.</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit muss wissen, welche App du öffnest, damit dein Schild im richtigen Moment kommt. Es sieht den Namen der App, die vorne ist. Nur wenn du Websites sperrst (deine eigene Liste oder Glücksspiel- und Erwachsenen-Websites), schaut es auch auf die Adresse in deinem Browser, nie auf die Seite. Es liest nie deine Nachrichten oder was du tippst, tippt oder klickt nie für dich, und nichts verlässt dein Handy.</string>
+  <string name="pauseloop_service_channel">Dein Schild</string>
+  <string name="pauseloop_service_notification">Dein Schild behält deine Apps im Blick.</string>
   <string name="screenlimit_stopped_channel">ScreenLimit ist aus</string>
-  <string name="screenlimit_stopped_title">Deine Pausen sind aus</string>
-  <string name="screenlimit_stopped_text">Android hat ScreenLimit ausgeschaltet, deine Apps öffnen sich also ohne Pause. Tippe, um es wieder einzuschalten.</string>
-  <string name="screenlimit_widget_timeleft">Restzeit &amp; Focus</string>
-  <string name="screenlimit_widget_timeleft_desc">Wie viel Zeit deine Apps heute noch haben, mit Focus in einem Tipp.</string>
+  <string name="screenlimit_stopped_title">Dein Schild ist aus</string>
+  <string name="screenlimit_stopped_text">Android hat ScreenLimit ausgeschaltet, deine Apps öffnen sich also ohne Schild. Tippe, um es wieder einzuschalten.</string>
+  <string name="screenlimit_widget_timeleft">Meine Abmachungen</string>
+  <string name="screenlimit_widget_timeleft_desc">Wie oft jede App heute noch drin ist. Ein Tipp schließt alle für eine Weile.</string>
   <string name="screenlimit_widget_screentime">Gesamte Bildschirmzeit</string>
   <string name="screenlimit_widget_screentime_desc">Deine gesamte Bildschirmzeit heute, alle Apps zusammen, neben deinem normalen Tag. Das Aussehen wählst du in ScreenLimit.</string>
 </resources>

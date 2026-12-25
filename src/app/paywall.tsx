@@ -266,8 +266,8 @@ export default function Paywall() {
           <Text style={[t.body, { color: c.textSecondary }]}>
             {openDaily >= 5
               ? resting.length === 1
-                ? tr('{app} still opens without a pause. That was {time} a day.', { app: resting[0]!.label, time: formatMinutes(openDaily) })
-                : tr('Your other apps still open without a pause. Together that was {time} a day.', { time: formatMinutes(openDaily) })
+                ? tr('{app} still opens without a shield. That was {time} a day.', { app: resting[0]!.label, time: formatMinutes(openDaily) })
+                : tr('Your other apps still open without a shield. Together that was {time} a day.', { time: formatMinutes(openDaily) })
               : tr('One app is free, for good. With Premium you protect them all.')}
           </Text>
         </View>

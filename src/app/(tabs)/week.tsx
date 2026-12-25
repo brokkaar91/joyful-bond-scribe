@@ -268,7 +268,7 @@ export default function Week() {
             <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{tr('Urges resisted')}</Text>
             <Text style={[t.numeric, { color: c.textPrimary }]}>{resist.total === 0 ? '—' : tr('{pct}%', { pct: resist.pct })}</Text>
             <Text style={[t.caption, { color: c.textSecondary }]}>
-              {resist.total === 0 ? tr('No pauses yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
+              {resist.total === 0 ? tr('Your shield has not come up yet') : trCount(resist.total, '{resisted} of {n} time you didn’t open it', '{resisted} of {n} times you didn’t open it', { resisted: resist.resisted })}
             </Text>
           </GlassCard>
           {FEATURES.ai ? (

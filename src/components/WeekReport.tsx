@@ -143,8 +143,8 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   const letGo = f.letGo;
   if (letGo !== null) {
     small.push((wide) => (
-      <Tile key="pauses" wide={wide} label={tr('{pct}% of pauses: app not opened', { pct: letGo })}>
-        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Pauses')}</Text>
+      <Tile key="pauses" wide={wide} label={tr('{pct}% of the times your shield came up, you left the app closed', { pct: letGo })}>
+        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('At your shield')}</Text>
         <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>
           {letGo}%
         </Text>
@@ -301,7 +301,7 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
         : tr('opens a day'),
     });
   }
-  if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of pauses, I did something else') });
+  if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of the times at my shield, I did something else') });
   if (f.turns && f.turns.left > 0) stats.push({ big: trCount(f.turns.left, '{n} time', '{n} times'), small: tr('left over from what I agreed on') });
   if (f.years !== null) stats.push({ big: tr('+{n} yrs', { n: formatYears(f.years) }), small: tr('back by age 80'), violet: true });
 

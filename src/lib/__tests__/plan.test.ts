@@ -2,7 +2,7 @@ import { setLanguage } from '@/i18n';
 
 import { nextWindow } from '../deepPause';
 import { doneForToday } from '../doneForToday';
-import { ALL_DAYS, NOTHING_CLOSED, WEEKDAYS, WEEKEND, appsWord, closes, closesNext, comingUp, daysWord, isEvening, isPlanOn, planIdeas, planProblem, quietOf, type Closings, type Plan } from '../plan';
+import { ALL_DAYS, NOTHING_CLOSED, WEEKDAYS, WEEKEND, appsWord, closes, closesNext, comingUp, daysWord, freshIdea, isEvening, isPlanOn, planIdeas, planProblem, quietOf, type Closings, type Plan } from '../plan';
 
 /** The week of Monday 11 January 2027. */
 const at = (day: number, h: number, m = 0) => new Date(2027, 0, 10 + day, h, m);
@@ -73,6 +73,8 @@ describe('the words of a set time', () => {
   it('names one or two apps, and counts more', () => {
     const labels = { ig: 'Instagram', tt: 'TikTok', yt: 'YouTube' };
     expect(appsWord(plan(), labels)).toBe('all my apps');
+    // Someone with one app, as on the free version: its name says more.
+    expect(appsWord(plan(), { ig: 'Instagram' })).toBe('Instagram');
     expect(appsWord(plan({ packages: ['ig'] }), labels)).toBe('Instagram');
     expect(appsWord(plan({ packages: ['ig', 'tt'] }), labels)).toBe('Instagram and TikTok');
     expect(appsWord(plan({ packages: ['ig', 'tt', 'yt'] }), labels)).toBe('3 apps');
@@ -102,4 +104,12 @@ it('knows an evening block of before from any other', () => {
   const block = (fromHour: number, toHour: number) => isEvening({ fromHour, toHour });
   expect([block(22.5, 7), block(23, 7), block(0, 6), block(21, 7)]).toEqual([true, true, true, true]);
   expect([block(9, 17), block(18, 20), block(7, 9), block(20, 22)]).toEqual([false, false, false, false]);
+});
+
+describe('a new set time', () => {
+  it('starts with an idea that is not there yet', () => {
+    expect(freshIdea([]).label).toBe('Study');
+    expect(freshIdea([{ label: 'Study' }, { label: 'Dinner' }]).label).toBe('Work');
+    expect(freshIdea(planIdeas()).label).toBe('Study');
+  });
 });

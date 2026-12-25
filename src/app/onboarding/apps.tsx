@@ -145,7 +145,7 @@ export default function Apps() {
 
       {!entitled && selected.size > FREE_APPS ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('One app is free, for as long as you like. Premium pauses them all, and its first month is free.')}
+          {tr('One app is free, for as long as you like. Premium is for all your apps, with 30 days free on the yearly plan.')}
         </Text>
       ) : null}
     </OnboardingStep>

@@ -106,10 +106,14 @@ export function listed(names: string[]): string {
   return tr('{names} and {last}', { names: names.slice(0, -1).join(', '), last: names[names.length - 1]! });
 }
 
+/** The names of the apps it really closes. "All my apps" is one app for someone with one, as on the free version. */
+export const closedNames = (plan: Pick<Plan, 'packages'>, labels: Record<string, string>): string[] =>
+  plan.packages.includes(ALL_APPS) ? Object.values(labels) : plan.packages.flatMap((p) => labels[p] ?? []);
+
 /** The apps as they stand in the sentence. `labels`: the ones that are really closed, by package. */
 export function appsWord(plan: Pick<Plan, 'packages'>, labels: Record<string, string>): string {
-  if (plan.packages.includes(ALL_APPS)) return tr('all my apps');
-  const names = plan.packages.flatMap((p) => labels[p] ?? []);
+  const names = closedNames(plan, labels);
+  if (plan.packages.includes(ALL_APPS) && names.length !== 1) return tr('all my apps');
   if (names.length === 0) return tr('no apps');
   return names.length <= 2 ? listed(names) : trCount(names.length, '{n} app', '{n} apps');
 }
@@ -123,6 +127,12 @@ export function planProblem(p: Pick<Plan, 'days' | 'fromHour' | 'toHour' | 'pack
 }
 
 export type PlanIdea = Pick<Plan, 'label' | 'days' | 'fromHour' | 'toHour'>;
+
+/** The first idea that is not a set time yet, to start a new one with. */
+export function freshIdea(plans: Pick<Plan, 'label'>[]): PlanIdea {
+  const ideas = planIdeas();
+  return ideas.find((idea) => !plans.some((p) => p.label === idea.label)) ?? ideas[0]!;
+}
 
 /** To start from: one tap and the sentence is there. */
 export function planIdeas(): PlanIdea[] {

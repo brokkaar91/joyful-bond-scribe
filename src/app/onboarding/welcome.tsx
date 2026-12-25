@@ -84,7 +84,7 @@ export default function Welcome() {
           </Text>
           {/* The app in one sentence, the same on Today and in the store (Geoff, 2026-12-05). */}
           <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, color: c.textPrimary }]}>
-            {tr('A pause before your apps, and blocks whenever you want.')}
+            {tr('You make one agreement per app. Your shield keeps an eye on it.')}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {tr('Let’s look at what your phone takes from you. Then we win some of it back. Two minutes.')}

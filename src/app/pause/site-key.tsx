@@ -83,12 +83,12 @@ export default function SiteKeyScreen() {
             </View>
             <Reveal play={done} delay={900} style={styles.top}>
               <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>{tr('The lock is off.')}</Text>
-              <Text style={[t.body, { color: c.textSecondary }]}>{tr('The switches stay on until you switch them off yourself, in Site block.')}</Text>
+              <Text style={[t.body, { color: c.textSecondary }]}>{tr('The switches stay on until you switch them off yourself, in Websites.')}</Text>
             </Reveal>
           </View>
           <Reveal play={done} delay={1300} style={styles.actions}>
             <PrimaryButton label={tr('Leave this site')} onPress={() => void (params.demo ? router.back() : leavePause('home'))} />
-            <TextButton label={tr('Go to Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/settings/sites'))} />
+            <TextButton label={tr('Go to Websites')} onPress={() => (params.demo ? router.back() : leavePauseTo('/settings/sites'))} />
           </Reveal>
         </View>
       </ScreenBackground>

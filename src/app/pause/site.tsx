@@ -54,7 +54,7 @@ export default function SiteShield() {
     <PauseLayout
       icon={<AppIcon packageName={active.packageName} label={site} size={40} site />}
       name={site}
-      feature={tr('Websites that stay closed')}
+      feature={tr('Website')}
       preview={demo}
       emergency={<EmergencyOpen label={site} preview={demo} onConfirm={() => void openNow()} />}
       title={tr('{app} stays closed', { app: site })}

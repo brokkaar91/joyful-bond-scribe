@@ -376,13 +376,13 @@ object ForegroundBus {
     homePackages.contains(packageName) || !ignoredPackages.contains(packageName)
 
   /**
-   * The Doomscroll limit's check came due and `packageName` is still in front:
-   * tell JavaScript, which decides whether a doomscroll pause is due. Without
-   * JavaScript there is nobody to decide, so nothing happens.
+   * The check came due and `packageName` is still in front: tell JavaScript,
+   * which decides whether the shield is due. Without JavaScript there is nobody
+   * to decide, so nothing happens.
    */
-  fun publishDoomscroll(packageName: String, now: Long = System.currentTimeMillis()) {
+  fun publishStillInFront(packageName: String, now: Long = System.currentTimeMillis()) {
     val target = listener ?: return
-    deliver("doomscroll", { target(Foreground(packageName, "doomscroll", now, watchedPackages.contains(packageName))) }) {
+    deliver("timer", { target(Foreground(packageName, "timer", now, watchedPackages.contains(packageName))) }) {
       if (listener === target) listener = null
     }
   }

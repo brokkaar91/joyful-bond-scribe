@@ -19,7 +19,7 @@ export default function About() {
   const promises = [
     {
       title: tr('Your usage never leaves this phone'),
-      body: tr('Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.'),
+      body: tr('Which apps you open, how long, what you agreed on and what you chose at your shield: all of it is in a database on your phone and nowhere else.'),
     },
     {
       title: tr('No analytics, no ads, no trackers'),
@@ -28,8 +28,8 @@ export default function About() {
     {
       title: tr('We never read your messages'),
       body: FEATURES.browserAi
-        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Browser AI or block a website, and then only at the address in your browser.')
-        : tr('The accessibility service reports which app is in front. It only looks inside an app if you block a website, and then only at the address in your browser.'),
+        ? tr('The accessibility service reports which app is in front. It only looks inside an app if you switch on Browser AI or close a website, and then only at the address in your browser.')
+        : tr('The accessibility service reports which app is in front. It only looks inside an app if you close a website, and then only at the address in your browser.'),
     },
     {
       title: tr('We never type or tap for you'),

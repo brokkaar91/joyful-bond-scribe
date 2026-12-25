@@ -31,6 +31,9 @@ class PauseLoopNativeModule : Module() {
 
     OnCreate {
       ForegroundBus.attach(context)
+      // Versions with the Scroll limit counted how far someone scrolled. Nothing
+      // uses that any more, so what was counted goes too.
+      context.deleteSharedPreferences("pauseloop_scroll")
       // Never react to ourselves, the launcher, system UI or a keyboard.
       rememberIgnoredPackages()
     }
@@ -233,26 +236,12 @@ class PauseLoopNativeModule : Module() {
 
     AsyncFunction("cancelDeepPause") { id: String -> scheduler.cancelDeepPause(id) }
 
-    // --- Doomscroll limit ---
-
-    /** At `atMs`, report `packageName` again (source "doomscroll") if it is still in front. */
-    AsyncFunction("scheduleDoomscrollCheck") { packageName: String, atMs: Double ->
-      scheduler.scheduleDoomscrollCheck(packageName, atMs.toLong())
+    /** At `atMs`, report `packageName` again (source "timer") if it is still in front. */
+    AsyncFunction("scheduleCheck") { packageName: String, atMs: Double ->
+      scheduler.scheduleCheck(packageName, atMs.toLong())
     }
 
-    AsyncFunction("cancelDoomscrollCheck") { scheduler.cancelDoomscrollCheck() }
-
-    /** Meters scrolled per chosen app on `day` ("2026-09-25"). Scroll distance only. */
-    AsyncFunction("getScrolledMeters") { day: String -> ScrollMeter.metersFor(context, day) }
-
-    /** Slowly dim `packageName`; false when the accessibility service is not running. */
-    AsyncFunction("startDim") { packageName: String, rampMs: Double, maxAlpha: Double ->
-      val service = PauseLoopAccessibilityService.instance ?: return@AsyncFunction false
-      service.startDim(packageName, rampMs.toLong(), maxAlpha.toFloat())
-      true
-    }
-
-    AsyncFunction("stopDim") { PauseLoopAccessibilityService.instance?.stopDim() }
+    AsyncFunction("cancelCheck") { scheduler.cancelCheck() }
 
     /**
      * HealthCheck: an OS update or an OEM can switch the accessibility service

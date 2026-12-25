@@ -153,7 +153,7 @@ let events: Promise<void> = Promise.resolve();
 function onEvent(event: ForegroundEvent): Promise<void> {
   // Not an app switch: a minute passed on the home screen, and a Focus runs.
   if (event.source === 'widget') return tickTimeLeftWidget();
-  if (event.source !== 'doomscroll') front = event.packageName;
+  if (event.source !== 'timer') front = event.packageName;
   events = events.then(async () => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const late = new Promise<void>((done) => {
@@ -305,7 +305,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
 
   // The timer: the same app is still in front, and its time is (nearly) over.
   // Not an app switch, so nothing else below applies.
-  if (event.source === 'doomscroll') {
+  if (event.source === 'timer') {
     await handleDue(packageName);
     return;
   }
@@ -473,7 +473,8 @@ async function askFirst(packageName: string, category: 'scroll' | 'ai', label: s
   const settings = useSettings.getState();
   const pause = usePause.getState();
   const apps = await listApps();
-  const about: Inside = { packageName, label: await nameOf(packageName, apps.find((a) => a.package === packageName)?.label, label) };
+  // A site is asked about by its own name, also when its browser is one of their apps.
+  const about: Inside = { packageName, label: site ?? (await nameOf(packageName, apps.find((a) => a.package === packageName)?.label, label)) };
   /** Nothing to ask: an app is simply open, a site is part of the visit to the browser. */
   const letIn = () => {
     if (!site && !fromBrowser) enterApp(about);

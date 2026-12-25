@@ -2,7 +2,7 @@ import { tr, trCount } from '@/i18n';
 import type { Deal, DealMoment, DealNow } from '@/lib/deal';
 import { turnsLeft } from '@/lib/deal';
 import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
-import { appsWord, daysWord, type Plan } from '@/lib/plan';
+import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
 
 /**
  * The sentences in words (docs/AFSPRAAK.md). The agreement of an app: "I open
@@ -92,7 +92,7 @@ export function planSentence(plan: Plan, labels: Record<string, string>): Line<P
   const from = formatHour(plan.fromHour);
   const to = formatHour(plan.toHour);
   const apps = appsWord(plan, labels);
-  const one = !plan.packages.includes('*') && plan.packages.length === 1;
+  const one = closedNames(plan, labels).length === 1;
   return [
     line(tr('{name}:'), { name: plan.label }),
     [{ text: daysWord(plan.days), word: 'days' }],

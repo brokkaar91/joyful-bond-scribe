@@ -13,28 +13,28 @@ import Icon, { type IconName } from './Icon';
  * every time before we send someone to switch the service on.
  *
  * This wording is a Play requirement AND a promise. Window content is only read
- * when the user switches on Browser AI or blocks a website, and
+ * when the user switches on Browser AI or closes a website, and
  * then only for those apps' packages (CLAUDE.md rule 2).
  */
 const ROWS = [
   {
     icon: 'eye' as IconName,
     get label() { return tr('WHAT SCREENLIMIT SEES'); },
-    get body() { return tr('Which app you open, and when. In the apps you pick, also how far you scroll (the distance, not what is on screen), for the Scroll limit.'); },
+    get body() { return tr('Which app you open, and when.'); },
   },
   {
     icon: 'filter' as IconName,
     get label() { return tr('ONLY IF YOU SWITCH IT ON'); },
     get body() {
       return FEATURES.browserAi
-        ? tr('Websites you block (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
-        : tr('Websites you block (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+        ? tr('Websites you close (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
+        : tr('Websites you close (your own list, or gambling and adult sites): only the address in your browser, never the page.');
     },
   },
   {
     icon: 'lock' as IconName,
     get label() { return tr('WHAT SCREENLIMIT NEVER DOES'); },
-    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere. The only thing it may put on screen is the pause, and a dimming layer after a long scroll if you want one.'); },
+    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere. The only thing it puts on screen is your shield.'); },
   },
   {
     icon: 'bulb' as IconName,

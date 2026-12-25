@@ -10,7 +10,7 @@ import { capital, planColor, planSentence, type PlanWord } from '@/deal/words';
 import { tr } from '@/i18n';
 import { nextWindow } from '@/lib/deepPause';
 import { formatClock, weekdayName, weekdayShort } from '@/lib/format';
-import { ALL_APPS, ALL_DAYS, WEEKDAYS, WEEKEND, comingUp, planIdeas, planProblem, type Plan } from '@/lib/plan';
+import { ALL_APPS, ALL_DAYS, WEEKDAYS, WEEKEND, comingUp, freshIdea, planIdeas, planProblem, type Plan } from '@/lib/plan';
 import { refuseLockedPlan } from '@/services/locks';
 import { deletePlan, savePlan } from '@/services/plans';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -23,20 +23,22 @@ export default function PlanScreen() {
   const { id, from } = useLocalSearchParams<{ id?: string; from?: string }>();
   const apps = useDeals();
   if (!apps.ready) return <ScreenBackground>{null}</ScreenBackground>;
-  return <Sentence key={id ?? 'new'} stored={apps.plans.find((p) => p.id === id) ?? null} from={from ? Number(from) : null} names={apps.names} />;
+  return <Sentence key={id ?? 'new'} stored={apps.plans.find((p) => p.id === id) ?? null} from={from ? Number(from) : null} names={apps.names} others={apps.plans} skipped={(apps.skips[id ?? ''] ?? 0) > apps.now.getTime()} />;
 }
 
-function newPlan(from: number | null): Plan {
-  const idea = planIdeas()[0]!;
+function newPlan(from: number | null, others: Plan[]): Plan {
+  const idea = freshIdea(others);
   const hours = from !== null && Number.isFinite(from) ? { fromHour: from, toHour: (from + 2) % 24, days: ALL_DAYS, label: tr('Quiet') } : {};
   return { ...idea, ...hours, id: `plan-${Date.now()}`, packages: [ALL_APPS], unbreakable: false, enabled: true };
 }
 
-function Sentence({ stored, from, names }: { stored: Plan | null; from: number | null; names: Record<string, string> }) {
+type Props = { stored: Plan | null; from: number | null; names: Record<string, string>; /** The ones there are already. */ others: Plan[]; /** It would run now, but the apps were opened again. */ skipped: boolean };
+
+function Sentence({ stored, from, names, others, skipped }: Props) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const small = useWindowDimensions().height < 700;
-  const [plan, setPlan] = useState<Plan>(() => stored ?? newPlan(from));
+  const [plan, setPlan] = useState<Plan>(() => stored ?? newPlan(from, others));
   // A new one starts with what it is for, and that fills in the rest.
   const [word, setWord] = useState<PlanWord>(stored || from !== null ? 'hours' : 'name');
   const [ownHours, setOwnHours] = useState(stored !== null || from !== null);
@@ -46,6 +48,10 @@ function Sentence({ stored, from, names }: { stored: Plan | null; from: number |
   const problem = planProblem(plan);
   const win = problem ? null : nextWindow({ ...plan, enabled: true }, now);
   const next = problem ? null : comingUp([{ ...plan, enabled: true }], now);
+  // As it stands it runs now. With a lock on it there is nothing to change until it ends.
+  const running = stored?.enabled ? nextWindow(stored, now) : null;
+  const held = running?.active === true && stored!.unbreakable;
+  const same = running?.active === true && JSON.stringify(plan) === JSON.stringify(stored);
 
   async function save() {
     if (problem || (stored && refuseLockedPlan(stored))) return;
@@ -92,9 +98,9 @@ function Sentence({ stored, from, names }: { stored: Plan | null; from: number |
         </Text>
       </View>
       <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]} keyboardShouldPersistTaps="handled">
-        <SentenceEditor lines={planSentence(plan, names)} color={planColor} open={word} onOpen={setWord} small={small} />
+        <SentenceEditor lines={planSentence(plan, names)} color={planColor} open={held ? null : word} onOpen={held ? () => undefined : setWord} small={small} />
 
-        <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
+        {held ? null : <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
           {word === 'name' ? (
             <>
               <View style={styles.chips}>
@@ -187,10 +193,14 @@ function Sentence({ stored, from, names }: { stored: Plan | null; from: number |
               {note(plan.unbreakable ? tr('It ends by itself. The emergency button on your shield still works.') : tr('On your shield and on Today you can open your apps again.'))}
             </>
           )}
-        </View>
+        </View>}
 
         <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: problem ? c.amber : c.textSecondary }]}>
-          {problem ?? (win?.active
+          {held
+            ? tr('Running now, and locked until {time}. After that you can change it.', { time: formatClock(running!.end) })
+            : same
+              ? skipped ? tr('Not today any more: you opened your apps again.') : tr('Running now, until {time}.', { time: formatClock(running!.end) })
+              : problem ?? (win?.active
             ? plan.unbreakable
               ? tr('It is {now} now, so this closes right away and stays locked until {time}.', { now: formatClock(now), time: formatClock(win.end) })
               : tr('It is {now} now, so this closes right away, until {time}.', { now: formatClock(now), time: formatClock(win.end) })
@@ -199,10 +209,12 @@ function Sentence({ stored, from, names }: { stored: Plan | null; from: number |
               : '')}
         </Text>
       </ScrollView>
-      <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
-        <PrimaryButton label={tr('That’s the deal')} disabled={problem !== null} onPress={() => void save()} />
-        {stored ? <TextButton label={tr('Delete')} onPress={remove} /> : null}
-      </View>
+      {held ? null : (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
+          <PrimaryButton label={tr('That’s the deal')} disabled={problem !== null} onPress={() => void save()} />
+          {stored ? <TextButton label={tr('Delete')} onPress={remove} /> : null}
+        </View>
+      )}
     </ScreenBackground>
   );
 }

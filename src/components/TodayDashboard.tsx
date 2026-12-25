@@ -187,7 +187,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
       </Tile>
 
       <Tile>
-        <Label text={tr('Pauses')} />
+        <Label text={tr('At your shield')} />
         <View style={styles.ringRow}>
           <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={MINT} id="letgo">
             <View />

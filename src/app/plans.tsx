@@ -2,9 +2,9 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { GlassButton, GlassCard, Icon, SettingsScreen, Toggle } from '@/components';
+import { GlassButton, GlassCard, Icon, PrimaryButton, SettingsScreen, Toggle } from '@/components';
 import { useDeals } from '@/deal/useDeals';
-import { WORD_COLOR, planWhen } from '@/deal/words';
+import { WORD_COLOR, capital, planWhen } from '@/deal/words';
 import { tr } from '@/i18n';
 import { appsWord, type Plan } from '@/lib/plan';
 import { refuseLockedPlan } from '@/services/locks';
@@ -38,12 +38,12 @@ export default function Plans() {
               {plan.unbreakable ? <Icon name="lock" size={15} color={WORD_COLOR.from} strokeWidth={2.2} /> : null}
             </View>
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{planWhen(plan)}</Text>
-            <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>{appsWord(plan, names)}</Text>
+            <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>{capital(appsWord(plan, names))}</Text>
           </Pressable>
           <Toggle value={plan.enabled} label={plan.label} onChange={(on) => void turn(plan, on)} />
         </GlassCard>
       ))}
-      <GlassButton label={tr('Add a set time')} onPress={() => router.push('/plan')} />
+      {ready && plans.length === 0 ? <PrimaryButton label={tr('Add a set time')} onPress={() => router.push('/plan')} /> : <GlassButton label={tr('Add a set time')} onPress={() => router.push('/plan')} />}
       {/* Two ways to say the same thing would be one too many. */}
       <Text style={[t.caption, { color: c.textMuted }]}>{tr('The evening is in the agreement of each app: tap an app on Today for that.')}</Text>
     </SettingsScreen>

@@ -127,10 +127,10 @@ jest.mock('../../native/PauseLoopNative', () => ({
       mockPhone.under = 'home.screen';
       mockTell('home.screen');
     },
-    scheduleDoomscrollCheck: async (pkg: string, at: Date) => {
+    scheduleCheck: async (pkg: string, at: Date) => {
       mockPhone.timer = { pkg, at: at.getTime() };
     },
-    cancelDoomscrollCheck: async () => {
+    cancelCheck: async () => {
       mockPhone.timer = null;
     },
     scheduleDeepPause: async () => undefined,
@@ -328,7 +328,7 @@ const user = {
       if (t && t.at <= Date.now()) {
         mockPhone.timer = null;
         // As ScheduleReceiver.checkStillInFront does: screen on, same app in front.
-        if (mockPhone.screenOn && mockPhone.under === t.pkg) mockTell(t.pkg, 'doomscroll');
+        if (mockPhone.screenOn && mockPhone.under === t.pkg) mockTell(t.pkg, 'timer');
         await settle();
       }
       if (tick) await tick();

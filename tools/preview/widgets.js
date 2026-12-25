@@ -31,61 +31,47 @@ import { setLanguage } from '@/i18n';
 import { screenTimeView } from '@/lib/screenTimeWidget';
 import { ScreenTimeWidget } from '@/widgets/ScreenTimeWidget';
 import { TimeLeftWidget } from '@/widgets/TimeLeftWidget';
-import { focusLeft, timeLeft } from '@/lib/timeLeft';
+import { barOf, turnsView } from '@/lib/timeLeft';
 import { widgetTree as tree } from './tools/preview/shims/widget-html';
 const day = (key, total) => ({ key, perPackage: {}, total });
 const WEEK = [171, 155, 118, 131, 96, 102, 108].map((m, i) => day('2026-12-' + (18 + i), m));
 const LONG = [...WEEK.slice(0, 6), day('2026-12-24', 643)];
-const screentime = [], timeleft = [], states = [], turns = [];
-// Four apps with a limit, and how much of it is used in the evening.
-const APPS = [['com.instagram.android', 'Instagram', 45, 41], ['com.zhiliaoapp.musically', 'TikTok', 30, 30], ['com.google.android.youtube', 'YouTube', 60, 28], ['com.snapchat.android', 'Snapchat', 20, 14]];
-const LONGER = APPS.map(([pkg, label, limit, used]) => [pkg, label, limit * 3, used]);
+const screentime = [], timeleft = [], states = [];
 // Without the phone's own icons: the built-in ones stand in.
 const icons = {};
-const left = (apps, { kept = null, total = 0, fresh = false } = {}) => timeLeft({ day: '', total, kept, apps: apps.map(([pkg, label, limit]) => ({ pkg, label, limit })), used: Object.fromEntries(apps.map(([pkg, , , used]) => [pkg, fresh ? 0 : used])) });
-const NOW = new Date(2026, 11, 24, 20, 6).getTime();
-const running = (minutes) => focusLeft({ startedAt: NOW - 6 * 60000, endsAt: NOW + minutes * 60000 }, NOW);
+const NOW = new Date(2026, 11, 24, 20, 6);
+const LATE = new Date(2026, 11, 24, 23, 6);
 const D = { times: 3, minutes: 10, from: 22.5, lock: true };
-const TURNS = [['com.instagram.android', 'Instagram', 3, 1], ['com.zhiliaoapp.musically', 'TikTok', 2, 2], ['com.google.android.youtube', 'YouTube', 4, 1], ['com.snapchat.android', 'Snapchat', null, 6]];
-const turnsOf = (apps, at = NOW, more = {}) => timeLeft({ day: '', total: 0, kept: null, apps: [], used: {}, turns: { day: '2026-12-24', apps: apps.map(([pkg, label, times, used]) => ({ pkg, label, deal: { ...D, times }, used, ...more })) } }, at);
-const deals = (time, widthDp, heightDp, focus = null) => tree(TimeLeftWidget({ time, measured: true, icons, focus: focus && focusLeft(focus, NOW, true), deals: true, widthDp, heightDp }));
-const quiet = (minutes) => ({ startedAt: NOW - 6 * 60000, endsAt: NOW + minutes * 60000 });
-const LATE = new Date(2026, 11, 24, 23, 6).getTime();
-const main = (time, widthDp, heightDp, focus = null, measured = true) => tree(TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp }));
+// Four apps with an agreement, and what is used of it in the evening.
+const APPS = [['com.instagram.android', 'Instagram', 3, 1], ['com.zhiliaoapp.musically', 'TikTok', 2, 2], ['com.google.android.youtube', 'YouTube', 4, 1], ['com.snapchat.android', 'Snapchat', null, 6]];
+const state = (apps, plans = []) => ({ day: '2026-12-24', apps: apps.map(([pkg, label, times, used]) => ({ pkg, label, deal: { ...D, times }, used })), plans, skips: {} });
+const plan = (packages) => ({ id: 'p', label: { nl: 'Studeren', de: 'Hausaufgaben', fr: 'Révisions' }[globalThis.LANG] ?? 'Homework', days: [0, 1, 2, 3, 4, 5, 6], fromHour: 19, toHour: 21.5, packages, unbreakable: false, enabled: true });
+const quiet = (minutes) => ({ startedAt: NOW.getTime() - 6 * 60000, endsAt: NOW.getTime() + minutes * 60000 });
+const main = (s, widthDp, heightDp, span = null, at = NOW) => tree(TimeLeftWidget({ turns: turnsView(s, at), icons, bar: barOf(s, span, at.getTime()), widthDp, heightDp }));
 for (const scale of [1, 1.3]) {
   globalThis.SCALE = scale;
   for (const lang of ['en', 'nl', 'de', 'fr']) {
     setLanguage(lang);
+    globalThis.LANG = lang;
     for (const [style, width, week] of [['number', 130, WEEK], ['number', 150, WEEK], ['number', 172, WEEK], ['number', 150, LONG], ['week', 300, WEEK], ['week', 338, WEEK]])
       screentime.push({ name: [lang, style, width, 'text x' + scale].join(' '), row: lang + scale, width, height: style === 'week' ? 164 : 192, tree: tree(ScreenTimeWidget({ view: screenTimeView(week, 142), style, widthDp: width })) });
-    const add = (list, what, width, height, picture) => list.push({ name: [lang, what, width + 'x' + height, 'text x' + scale].join(' '), row: lang + scale, width, height, tree: picture });
-    add(timeleft, 'evening', 320, 164, main(left(APPS), 320, 164));
-    add(timeleft, 'focus runs', 320, 164, main(left(APPS), 320, 164, running(24)));
-    add(timeleft, 'long limits', 338, 190, main(left(LONGER), 338, 190, running(114)));
-    add(timeleft, 'narrow', 250, 160, main(left(APPS), 250, 160));
-    add(timeleft, 'narrow, focus runs', 250, 160, main(left(LONGER), 250, 160, running(114)));
-    add(timeleft, 'low', 300, 118, main(left(APPS), 300, 118));
-    add(turns, 'evening', 320, 164, deals(turnsOf(TURNS), 320, 164));
-    add(turns, 'quiet runs', 320, 164, deals(turnsOf(TURNS), 320, 164, quiet(24)));
-    add(turns, 'three, narrow', 250, 160, deals(turnsOf(TURNS.slice(0, 3)), 250, 160));
-    add(turns, 'low', 300, 118, deals(turnsOf(TURNS), 300, 118));
-    add(turns, 'one app', 333, 179, deals(turnsOf(TURNS.slice(0, 1)), 333, 179));
-    add(turns, 'one app, narrow', 250, 160, deals(turnsOf(TURNS.slice(0, 1)), 250, 160, quiet(114)));
-    add(turns, 'one app, no maximum', 320, 164, deals(turnsOf(TURNS.slice(3)), 320, 164));
-    add(turns, 'one app, used up', 320, 164, deals(turnsOf(TURNS.slice(1, 2)), 320, 164));
-    add(turns, 'at night', 320, 164, deals(turnsOf(TURNS, LATE), 320, 164));
-    add(turns, 'no apps', 250, 160, deals(turnsOf([]), 250, 160));
-    add(states, 'one app', 320, 164, main(left(APPS.slice(0, 1)), 320, 164));
-    add(states, 'one app, Samsung', 333, 179, main(left(APPS.slice(0, 1)), 333, 179));
-    add(states, 'one app used up', 250, 160, main(left(APPS.slice(1, 2)), 250, 160, running(24)));
-    add(states, 'morning', 320, 164, main(left(APPS, { kept: 88, fresh: true }), 320, 164));
-    add(states, 'morning, narrow', 250, 160, main(left(APPS, { kept: 28, fresh: true }), 250, 160));
-    add(states, 'one limit for all', 300, 164, main(left(APPS, { total: 120 }), 300, 164));
-    add(states, 'no limits', 300, 164, main(null, 300, 164));
-    add(states, 'no usage access', 250, 160, main(null, 250, 160, null, false));
+    const add = (list, what, width, height, s, ...more) => list.push({ name: [lang, what, width + 'x' + height, 'text x' + scale].join(' '), row: lang + scale, width, height, tree: main(s, width, height, ...more) });
+    add(timeleft, 'evening', 320, 164, state(APPS));
+    add(timeleft, 'quiet runs', 320, 164, state(APPS), quiet(24));
+    add(timeleft, 'three, narrow', 250, 160, state(APPS.slice(0, 3)));
+    add(timeleft, 'low', 300, 118, state(APPS));
+    add(timeleft, 'set time for all', 320, 164, state(APPS, [plan(['*'])]));
+    add(timeleft, 'set time for all, narrow', 250, 160, state(APPS, [plan(['*'])]));
+    add(timeleft, 'set time for two', 320, 164, state(APPS, [plan([APPS[0][0], APPS[2][0]])]));
+    add(states, 'one app', 333, 179, state(APPS.slice(0, 1)));
+    add(states, 'one app, narrow', 250, 160, state(APPS.slice(0, 1)), quiet(114));
+    add(states, 'one app, no maximum', 320, 164, state(APPS.slice(3)));
+    add(states, 'one app, used up', 320, 164, state(APPS.slice(1, 2)));
+    add(states, 'at night', 320, 164, state(APPS), null, LATE);
+    add(states, 'no apps', 250, 160, state([]));
   }
 }
-globalThis.RESULT = { timeleft, states, turns, screentime };
+globalThis.RESULT = { timeleft, states, screentime };
 `;
 
 async function trees() {

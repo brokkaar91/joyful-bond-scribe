@@ -22,10 +22,10 @@ export type ForegroundEvent = {
    * 'accessibility' is fast; 'usage-stats' is the slower fallback path;
    * 'screen' is the screen going off (packageName SCREEN_OFF);
    * 'home' is the home screen coming up (packageName HOME_SCREEN);
-   * 'doomscroll' is the Scroll limit's timer finding the app still in front;
-   * 'widget' is a minute passing on the home screen while a Focus runs.
+   * 'timer' is the check at the end of a turn finding the app still in front;
+   * 'widget' is a minute passing on the home screen while a "Quiet time" runs.
    */
-  source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'doomscroll' | 'widget';
+  source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'timer' | 'widget';
   timestamp: number;
   /**
    * True when the user selected this app. Every app switch is reported, not just
@@ -97,12 +97,8 @@ type NativeModuleShape = {
   setContentReadingPackages(packages: string[]): Promise<void>;
   scheduleDeepPause(id: string, startMs: number, endMs: number): Promise<void>;
   cancelDeepPause(id: string): Promise<void>;
-  // Doomscroll limit. Optional: a build from before it has none of these.
-  scheduleDoomscrollCheck?(packageName: string, atMs: number): Promise<void>;
-  cancelDoomscrollCheck?(): Promise<void>;
-  getScrolledMeters?(day: string): Promise<Record<string, number>>;
-  startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
-  stopDim?(): Promise<void>;
+  scheduleCheck(packageName: string, atMs: number): Promise<void>;
+  cancelCheck(): Promise<void>;
   getOemName(): Promise<string>;
   isSystemDark?(): Promise<boolean>;
   // Optional: a build from before it has none.
@@ -247,27 +243,12 @@ export const PauseLoopNative = {
   async cancelDeepPause(id: string): Promise<void> {
     await native?.cancelDeepPause(id);
   },
-  /** Doomscroll limit: report `packageName` again at `at`, if it is still in front then. */
-  async scheduleDoomscrollCheck(packageName: string, at: Date): Promise<void> {
-    await native?.scheduleDoomscrollCheck?.(packageName, at.getTime());
+  /** Report `packageName` again at `at`, if it is still in front then. There is one such check at a time. */
+  async scheduleCheck(packageName: string, at: Date): Promise<void> {
+    await native?.scheduleCheck(packageName, at.getTime());
   },
-  async cancelDoomscrollCheck(): Promise<void> {
-    await native?.cancelDoomscrollCheck?.();
-  },
-  /** True when this build has the scroll meter (older native builds do not). */
-  hasScrollMeter(): boolean {
-    return typeof native?.getScrolledMeters === 'function';
-  },
-  /** Meters scrolled per chosen app on a day ("2026-09-25"). Distance only, never content. */
-  async getScrolledMeters(day: string): Promise<Record<string, number>> {
-    return (await native?.getScrolledMeters?.(day)) ?? {};
-  },
-  /** Slowly dim the screen over `packageName`; false without the accessibility service. */
-  async startDim(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean> {
-    return (await native?.startDim?.(packageName, rampMs, maxAlpha)) ?? false;
-  },
-  async stopDim(): Promise<void> {
-    await native?.stopDim?.();
+  async cancelCheck(): Promise<void> {
+    await native?.cancelCheck();
   },
   /** The phone's own dark mode; the app itself is always dark. */
   async isSystemDark(): Promise<boolean> {

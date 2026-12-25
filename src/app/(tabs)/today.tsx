@@ -102,21 +102,17 @@ export default function Today() {
   );
 
   const until = quiet ? formatClock(new Date(quiet.until)) : '';
+  const names = quiet?.apps.map((a) => a.label) ?? [];
+  const who = names.length > 1 && names.length === deals.length ? tr('All your apps') : names.length > 2 ? trCount(names.length, '{n} app', '{n} apps') : names.length > 0 ? listed(names) : '';
   const quietCard = quiet ? (
     <GlassCard style={[styles.quiet, { borderColor: 'rgba(125,211,252,0.45)', backgroundColor: 'rgba(56,189,248,0.10)' }]}>
       <View style={styles.kicker}>
         {quiet.strict ? <Icon name="lock" size={17} color={BLUE} strokeWidth={2.2} /> : null}
         <Text accessibilityRole="header" style={[t.heading, { color: BLUE }]}>{quiet.plan ? quiet.plan.label : tr('Quiet time')}</Text>
       </View>
-      <Text style={[t.title, { fontSize: 25, lineHeight: 31, color: c.textPrimary }]}>
-        {quiet.apps.length === deals.length
-          ? trCount(deals.length, 'Your app is closed until {time}', 'Your apps are closed until {time}', { time: until })
-          : quiet.apps.length > 2
-            ? trCount(quiet.apps.length, '{n} app is closed until {time}', '{n} apps are closed until {time}', { time: until })
-            : trCount(quiet.apps.length, '{apps} is closed until {time}', '{apps} are closed until {time}', { apps: listed(quiet.apps.map((a) => a.label)), time: until })}
-      </Text>
+      <Text style={[t.title, { fontSize: 27, lineHeight: 33, color: c.textPrimary }]}>{tr('Closed until {time}', { time: until })}</Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-        {quiet.strict ? tr('It is locked, so it ends by itself. Calls and chats still work.') : tr('Calls and chats still work.')}
+        {`${who}. ${quiet.strict ? tr('It is locked, so it ends by itself. Calls and chats still work.') : tr('Calls and chats still work.')}`}
       </Text>
       {quiet.strict ? null : (
         <>

@@ -31,7 +31,7 @@ class ScheduleReceiver : BroadcastReceiver() {
         ForegroundBus.publishForeground(really, "usage-stats")
         return
       }
-      ForegroundBus.publishDoomscroll(target)
+      ForegroundBus.publishStillInFront(target)
     }
 
     private const val MAX_LOOK_BACK_MS = 60 * 60_000L
@@ -51,10 +51,10 @@ class ScheduleReceiver : BroadcastReceiver() {
     val id = intent.getStringExtra(Scheduler.EXTRA_ID) ?: return
     Log.i(ForegroundBus.TAG, "Schedule fired: $action for $id")
 
-    if (action == Scheduler.ACTION_DOOMSCROLL_CHECK) {
+    if (action == Scheduler.ACTION_CHECK) {
       if (context == null) return
       val target = intent.getStringExtra(Scheduler.EXTRA_PACKAGE) ?: return
-      Scheduler(context).dropDoomscrollTimer()
+      Scheduler(context).dropTimer()
       checkStillInFront(context, target)
       return
     }

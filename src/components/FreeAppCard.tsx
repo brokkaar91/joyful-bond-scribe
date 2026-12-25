@@ -31,14 +31,14 @@ export default function FreeAppCard({ active, resting }: { active: AppRow; resti
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('{app} is your free app', { app: appName(active.package, active.label) })}</Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
             {resting.length === 1
-              ? tr('{app} is resting: it opens without a pause.', { app: appName(first.package, first.label) })
-              : trCount(resting.length - 1, '{app} and {n} other app are resting: they open without a pause.', '{app} and {n} other apps are resting: they open without a pause.', {
+              ? tr('{app} is resting: it opens without a shield.', { app: appName(first.package, first.label) })
+              : trCount(resting.length - 1, '{app} and {n} other app are resting: they open without a shield.', '{app} and {n} other apps are resting: they open without a shield.', {
                   app: appName(first.package, first.label),
                 })}
           </Text>
         </View>
       </View>
-      <PrimaryButton label={tr('Pause them all')} onPress={() => requirePremium('apps')} />
+      <PrimaryButton label={tr('A shield for all my apps')} onPress={() => requirePremium('apps')} />
       <GlassButton label={tr('Choose another app')} onPress={() => router.push('/settings/apps')} />
       <TextButton label={tr('Fine by me')} onPress={() => void setFreeApp(active.package)} />
     </GlassCard>

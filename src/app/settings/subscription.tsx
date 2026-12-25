@@ -32,7 +32,7 @@ export default function Subscription() {
         ? {
             title: tr('Free'),
             text: FEATURES.ai
-              ? tr('One app with its pause, limits, blocks and Focus, and Think first. Free for good.')
+              ? tr('Everything ScreenLimit does, for one app, and Think first. Free for good.')
               : tr('Everything ScreenLimit does, for one app. Free for good.'),
           }
         : entitlement.kind === 'lifetime'
@@ -82,7 +82,7 @@ export default function Subscription() {
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('When Premium ends, one app of your choice keeps everything. The others open without a pause. Your settings stay, so Premium picks up where you left off.')}
+        {tr('When Premium ends, one app of your choice keeps everything. The others open without a shield. Your agreements stay, so Premium picks up where you left off.')}
       </Text>
     </SettingsScreen>
   );

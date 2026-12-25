@@ -60,7 +60,7 @@ export type PremiumFeature =
 
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
-    return tr('Block every app that pulls you in');
+    return tr('An agreement for every app that pulls you in');
   },
   get browserAi() {
     return tr('Think first on AI sites as well');
