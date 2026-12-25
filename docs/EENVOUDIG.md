@@ -47,6 +47,7 @@ Time left first · set up per app · plain words first, feature name small · on
 - 2026-12-25, commit c5ec886, clearer prices (month, year with the saving, lifetime with its end date): file sent in the chat (ScreenLimit-Test-8.apk)
 - 2026-12-25, commit 025d83a, status light and a real Free choice: file sent in the chat (ScreenLimit-Test-10.apk; 9 was never sent)
 - 2026-12-25, commit 4b25162, name on the widget: file sent in the chat (ScreenLimit-Test-11.apk)
+- 2026-12-25, commit 9edbc0e, wide widget for one app: file sent in the chat (ScreenLimit-Test-12.apk)
 
 **2026-12-25, prijzen.** Geoff laat de prijzen zoals ze zijn (39,99 / 6,99 / 59,99, straks 119,99 / student 19,99), maar ze moeten duidelijker. Voorbeeld in `paywall.tsx`: achter elke prijs staat "per jaar", "per maand" of "één keer", en boven de knop staat "Wat je betaalt": vandaag en daarna. Nog niet goedgekeurd, nog niet in een testapp.
 
