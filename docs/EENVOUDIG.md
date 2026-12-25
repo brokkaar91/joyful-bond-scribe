@@ -54,3 +54,5 @@ Time left first · set up per app · plain words first, feature name small · on
 **2026-12-25, het lampje terug (Geoff).** Bovenaan Vandaag, `src/components/StatusLight.tsx`: groen "Beschermd", amber "Trager", rood "Staat uit", langzaam knipperend; tik opent `/health`. Rood is hier een uitzondering op "amber, nooit rood", alleen voor een storing van ScreenLimit zelf. De titel "Vandaag" is weg uit de kop (staat al in de tabbalk). Het meldingenvel komt niet zolang ScreenLimit uitstaat. In testapp 9.
 
 **2026-12-25, gratis echt kunnen kiezen (Geoff liep vast).** De vakken "Gratis" en "Premium" op het Premium-scherm zijn nu de keuze zelf. Bij Gratis verdwijnen de prijzen. In de testapp bleef Premium aan na "Doorgaan met de gratis versie"; die knop (en het kruisje in de start) zet nu "Test: gratis versie" aan. In testapp 10, die testapp 9 vervangt.
+
+**2026-12-25, naam op de widget (Geoff).** Schild en "ScreenLimit" bovenaan in het midden van de alles-in-één-widget (`Name` in `src/widgets/TimeLeftWidget.tsx`). Maakt iemand de widget heel laag of zet die grote letters aan, dan valt de naam weg zodat de ringen leesbaar blijven. In testapp 11.

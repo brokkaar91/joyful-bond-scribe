@@ -60,6 +60,7 @@ for (const scale of [1, 1.3]) {
     add(timeleft, 'narrow, focus runs', 250, 160, main(left(LONGER), 250, 160, running(114)));
     add(timeleft, 'low', 300, 118, main(left(APPS), 300, 118));
     add(states, 'one app', 320, 164, main(left(APPS.slice(0, 1)), 320, 164));
+    add(states, 'one app, Samsung', 333, 179, main(left(APPS.slice(0, 1)), 333, 179));
     add(states, 'one app used up', 250, 160, main(left(APPS.slice(1, 2)), 250, 160, running(24)));
     add(states, 'morning', 320, 164, main(left(APPS, { kept: 88, fresh: true }), 320, 164));
     add(states, 'morning, narrow', 250, 160, main(left(APPS, { kept: 28, fresh: true }), 250, 160));

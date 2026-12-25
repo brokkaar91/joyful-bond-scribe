@@ -37,6 +37,8 @@ const MINT = TONES.ok;
 /** The most rings side by side: more and they are too small to read. */
 const MAX_RINGS = 4;
 const MIN_RING = 32;
+/** A ring may be this small when the minutes stand under it. */
+const LABELED_RING = 28;
 const MIN_TOUCH = 46;
 
 type Room = { /** Text scale. */ k: number; /** Inside, in dp. */ room: number; height: number };
@@ -137,7 +139,7 @@ function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record
   let count = Math.min(MAX_RINGS, time.apps.length);
   const across = (n: number) => Math.floor((space - (n - 1) * 8) / n);
   while (count > 2 && across(count) < MIN_RING) count -= 1;
-  const labels = height >= MIN_RING + 3 + 15 * k;
+  const labels = height >= LABELED_RING + 3 + 15 * k;
   const size = Math.max(26, Math.min(52, across(count), Math.floor(height - (labels ? 3 + 15 * k : 0))));
   return (
     <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -246,6 +248,19 @@ function FocusBar({ focus, k, room, height }: { focus: NonNullable<TimeLeftWidge
   );
 }
 
+/** Whose widget this is: the shield and the name, in the middle at the top (Geoff, 2026-12-25). */
+function Name({ size }: { size: number }) {
+  return (
+    <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexGap: 5 }}>
+      <SvgWidget svg={SHIELD_SVG} style={{ width: Math.round(size * 1.05), height: Math.round(size * 1.26) }} />
+      <FlexWidget style={{ flexDirection: 'row' }}>
+        <T text="Screen" size={size} weight="800" color={WHITE} />
+        <T text="Limit" size={size} weight="800" color="#A98BFF" />
+      </FlexWidget>
+    </FlexWidget>
+  );
+}
+
 export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp }: TimeLeftWidgetProps) {
   const k = textScale();
   // A launcher that doesn't know the size yet says 0: draw for four by two ordinary cells.
@@ -257,12 +272,18 @@ export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp
   const room = width - 2 * (padding + 1);
   const inside = height - 2 * (padding + 1);
   const below = Math.max(low ? 34 : MIN_TOUCH, Math.min(62, Math.round(inside * 0.36)));
-  const above = inside - below - 2 * gap - 1;
+  const all = inside - below - 2 * gap - 1;
+  // The name takes a line of its own, unless the widget is made so low that the rings would suffer.
+  const nameSize = (all >= 74 * k ? 14 : 12) * k;
+  const nameLine = Math.ceil(nameSize * 1.35) + 3;
+  const named = all - nameLine >= LABELED_RING + 3 + 15 * k;
+  const above = named ? all - nameLine : all;
   const top = topHalf({ time, measured, icons, k, room, height: above });
   return (
     <FlexWidget
       style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', padding, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
     >
+      {named ? <Name size={nameSize} /> : null}
       <FlexWidget {...open(top.uri)} style={{ width: 'match_parent', flex: 1, flexDirection: 'column', justifyContent: 'center' }}>
         {top.picture}
       </FlexWidget>
