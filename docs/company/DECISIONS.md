@@ -5,6 +5,7 @@
 en de CEO kan dan ook wijzigingen maken als dit nodig is." De CEO stuurt ze via `OPDRACHTEN.md` en mag zo nodig
 hun opdracht of tijd aanpassen. Geld, berichten aan mensen, prijzen, voorwaarden, privacy en app-versies blijven
 Geoffs ja. De SEO-check is niet genoemd.
+De tekst van de CEO-taak zelf is nog niet aangepast (dat vraagt Geoffs goedkeuring in een nieuw bericht); tot dan geldt dit besluit en loopt de sturing via `OPDRACHTEN.md`.
 
 ## 2026-12-25 — Privacytekst en voorwaarden bijgewerkt (Geoff: ja)
 Het voorstel in `concepten/` staat op de website. Nog open: bedrijfsgegevens (Geoff), een manier om een
