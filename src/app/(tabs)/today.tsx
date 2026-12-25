@@ -4,11 +4,12 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  AppIcon, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
-  ScreenBackground, TAB_BAR_HEIGHT, useNeedsUsageAccess,
+  AppIcon, BottomSheet, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
+  ScreenBackground, TAB_BAR_HEIGHT, TextButton, Toggle, useNeedsUsageAccess,
 } from '@/components';
 import { tr, trCount } from '@/i18n';
 import { formatClock, formatMinutes, numberSize } from '@/lib/format';
+import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
 import { restingApps } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
 import { comingUp } from '@/lib/rulesView';
@@ -20,6 +21,7 @@ import { maybeRequestReviewAfterWeek } from '@/services/review';
 import RealAppCard from '@/simple/RealAppCard';
 import { useApps } from '@/simple/useApps';
 import { usePermissions } from '@/store/permissions';
+import { requirePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -43,6 +45,9 @@ export default function Today() {
   const startedAt = useSettings((s) => s.startedAt);
   const needsUsage = useNeedsUsageAccess();
   const [minutes, setMinutes] = useState(30);
+  /** One function with a lock on it, instead of Focus next to Strict mode (Geoff, 2026-12-25). */
+  const [strict, setStrict] = useState(false);
+  const [sure, setSure] = useState(false);
   const status = protectionStatus(perms);
   // How many apps fit without scrolling to the Focus button; the rest is one tap away.
   const small = useWindowDimensions().height < 700;
@@ -66,7 +71,9 @@ export default function Today() {
   const free = all.find((a) => active.has(a.package) && a.category !== 'ai');
 
   async function start() {
-    await startFocus(minutes, counting.map((a) => a.pkg));
+    setSure(false);
+    await startFocus(minutes, counting.map((a) => a.pkg), strict);
+    setStrict(false);
     await apps.reload();
   }
   async function stop() {
@@ -136,11 +143,14 @@ export default function Today() {
   );
 
   const focusCard = focus ? (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(125,211,252,0.45)', backgroundColor: 'rgba(56,189,248,0.10)' }]}>
-      <Text style={[t.heading, { color: BLUE }]}>{focus.unbreakable ? tr('Strict mode is on') : tr('Focus is on')}</Text>
+    <GlassCard style={[styles.card, focus.unbreakable ? { borderColor: c.violetBorder, backgroundColor: c.violetTint } : { borderColor: 'rgba(125,211,252,0.45)', backgroundColor: 'rgba(56,189,248,0.10)' }]}>
+      <View style={styles.kicker}>
+        {focus.unbreakable ? <Icon name="lock" size={18} color={c.violetText} strokeWidth={2.2} /> : null}
+        <Text style={[t.heading, { color: focus.unbreakable ? c.violetText : BLUE }]}>{focus.unbreakable ? tr('Focus is locked') : tr('Focus is on')}</Text>
+      </View>
       <Text style={[t.title, { fontSize: 26, lineHeight: 32, color: c.textPrimary }]}>{tr('Your apps are closed until {time}', { time: formatClock(new Date(focus.endsAt)) })}</Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-        {focus.unbreakable ? tr('It ends by itself, not earlier.') : tr('Calls and chats still work.')}
+        {focus.unbreakable ? tr('It ends by itself. Really need an app? Open it: you can wait {wait} minutes, or use your emergency button once a day.', { wait: COOLDOWN_STEPS_MIN[0] }) : tr('Calls and chats still work.')}
       </Text>
       {apps.canEnd ? <GlassButton label={focus.unbreakable ? tr('End the Focus (strict keeps going)') : tr('Stop Focus')} onPress={() => void stop()} /> : null}
     </GlassCard>
@@ -166,7 +176,15 @@ export default function Today() {
           );
         })}
       </View>
-      <PrimaryButton label={tr('Start Focus')} onPress={() => void start()} />
+      <View style={styles.strict}>
+        <Icon name="lock" size={20} color={strict ? c.violetText : c.textSecondary} strokeWidth={2.1} />
+        <View style={{ flex: 1 }}>
+          <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{tr('Lock it')}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('You can’t stop early')}</Text>
+        </View>
+        <Toggle value={strict} label={tr('Lock it')} onChange={(on) => (on && !requirePremium('strict') ? undefined : setStrict(on))} />
+      </View>
+      <PrimaryButton {...(strict ? { icon: 'lock' as const } : {})} label={tr('Start Focus')} onPress={() => (strict ? setSure(true) : void start())} />
     </GlassCard>
   );
 
@@ -238,6 +256,21 @@ export default function Today() {
           </>
         )}
       </ScrollView>
+      <BottomSheet
+        visible={sure}
+        onClose={() => setSure(false)}
+        footer={
+          <>
+            <PrimaryButton icon="lock" label={tr('Yes, lock it')} onPress={() => void start()} />
+            <TextButton label={tr('Not now')} onPress={() => setSure(false)} />
+          </>
+        }
+      >
+        <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
+          {tr('Lock your apps until {time}?', { time: formatClock(new Date(apps.now.getTime() + minutes * 60_000)) })}
+        </Text>
+        <Text style={[t.body, { color: c.textSecondary }]}>{tr('You can’t stop it halfway. Calls and chats still work, and once a day there is an emergency button.')}</Text>
+      </BottomSheet>
       <NotificationsSheet />
     </ScreenBackground>
   );
@@ -255,6 +288,8 @@ const styles = StyleSheet.create({
   app: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, borderTopWidth: 1 },
   card: { gap: space.md, borderRadius: 26 },
   focusHead: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
+  kicker: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  strict: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.md, marginVertical: -4 },
   lengths: { flexDirection: 'row', gap: space.sm },
   length: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 16, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   next: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 20, borderWidth: 1 },

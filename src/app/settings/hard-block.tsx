@@ -1,43 +1,35 @@
 import React, { useCallback, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import {
   RankedAppList,
   Chip,
-  DurationSlider,
   GlassCard,
   Icon,
-  PrimaryButton,
   SettingsScreen,
   TextButton,
   Tile,
   Toggle,
 } from '@/components';
 import {
-  activeDeepPauseSessions,
-  insertDeepPauseSession,
   listHardBlockRules,
   saveHardBlockRule,
 } from '@/db/repositories';
-import { isSessionActive, startSession, type DeepPauseSession } from '@/lib/deepPause';
-import { formatClock, formatHour } from '@/lib/format';
-import { STRICT_STOPS, durationLabel } from '@/lib/slider';
+import { formatHour } from '@/lib/format';
 import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
   EMERGENCY_OPEN_MIN,
   scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { usePhoneApps } from '@/store/icons';
 import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { requirePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
-import { tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 
 
 const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[] = [
@@ -60,18 +52,10 @@ const TRIGGERS: { value: HardBlockTrigger; label: string; description: string }[
 
 const RULE_ID = 'primary';
 
-/** Minutes from now until the next 07:00. */
-function minutesUntilMorning(now: Date): number {
-  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 7, 0, 0, 0);
-  if (next.getTime() <= now.getTime()) next.setDate(next.getDate() + 1);
-  return Math.round((next.getTime() - now.getTime()) / 60_000);
-}
-
 /**
- * A4 — Strict mode (v2). Start a strict block now — it cannot be ended early,
- * an app opens only after a wait (S2, the cooldown) — and, below, the automatic
- * rules. Loosening a rule only takes effect tomorrow. We never use Device
- * Admin and never stop anyone uninstalling (CLAUDE.md rules 4 and 5).
+ * Locked by itself (docs/EENVOUDIG.md): only the automatic rules. A lock for now is the switch on Focus, and
+ * for a set time the switch on that block. Loosening a rule takes effect tomorrow. We never use Device Admin
+ * and never stop anyone uninstalling (CLAUDE.md rules 4 and 5).
  */
 export default function StrictMode() {
   const { c, t } = useTheme();
@@ -82,9 +66,6 @@ export default function StrictMode() {
   const phoneApps = usePhoneApps(usage.apps);
   const ranked = useRankedApps(phoneApps);
 
-  const [length, setLength] = useState(120);
-  const [tillMorning, setTillMorning] = useState(false);
-  const [session, setSession] = useState<DeepPauseSession | null>(null);
   const [rule, setRule] = useState<HardBlockRule>({
     id: RULE_ID,
     trigger: 'over-budget-1h',
@@ -101,7 +82,6 @@ export default function StrictMode() {
 
   useFocusEffect(
     useCallback(() => {
-      void activeDeepPauseSessions().then((list) => setSession(list.find((s) => s.unbreakable) ?? null));
       void listHardBlockRules().then((rules) => {
         const found = rules.find((r) => r.id === RULE_ID);
         if (!found) return;
@@ -113,50 +93,9 @@ export default function StrictMode() {
     }, []),
   );
 
-  const now = new Date();
-  const minutes = tillMorning ? minutesUntilMorning(now) : length;
-  const until = new Date(now.getTime() + minutes * 60_000);
-  const running = session !== null && isSessionActive(session, now);
-  const lengthLabel = durationLabel(minutes);
   const same = (a: HardBlockRule, b: HardBlockRule) =>
     a.enabled === b.enabled && a.trigger === b.trigger && [...a.packages].sort().join() === [...b.packages].sort().join();
   const changed = stored ? !same(rule, stored) : rule.enabled;
-
-  // There is no way to stop it halfway, so it asks once more.
-  function askStrict() {
-    if (!requirePremium('strict')) return;
-    Alert.alert(
-      tr('Start Strict mode?'),
-      trCount(
-        chosen.length,
-        '{n} app stays closed until {time}. You can’t stop it halfway.',
-        '{n} apps stay closed until {time}. You can’t stop it halfway.',
-        { time: formatClock(new Date(Date.now() + minutes * 60_000)) },
-      ),
-      [
-        { text: tr('Not now'), style: 'cancel' },
-        { text: tr('Start'), onPress: () => void startStrict() },
-      ],
-    );
-  }
-
-  async function startStrict() {
-    const next = startSession({
-      label: tr('Strict mode'),
-      minutes,
-      packages: chosen.map((a) => a.package),
-      unbreakable: true,
-      now: new Date(),
-    });
-    await insertDeepPauseSession(next);
-    // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
-    await usePause.getState().endGrace(next.packages);
-    await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
-    // A strict block is enforced through Deep Pause, so make sure it is on.
-    if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
-    await syncNativeWatchLists();
-    setSession(next);
-  }
 
   /** False when it was not saved: the paywall came up instead. */
   async function saveRules(): Promise<boolean> {
@@ -184,83 +123,21 @@ export default function StrictMode() {
 
   return (
     <SettingsScreen help="strict"
-      backLabel={tr('Today')}
-      title={tr('Strict mode')}
-      subtitle={tr('For when you really mean it. Once it’s on, you can’t switch it off halfway.')}
+      backLabel={tr('Rules')}
+      title={tr('Locked by itself')}
+      subtitle={tr('Your apps close by themselves, and you can’t stop it halfway.')}
       saveLabel={saved ? tr('Rules saved') : tr('Save rules')}
       onSave={() => void saveRules()}
       unsaved={changed}
       saveAndLeave={() => void saveRules().then((ok) => (ok ? router.back() : undefined))}
     >
-      {running ? (
-        <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
-          <View style={styles.row}>
-            <Icon name="lock" size={22} color={c.accent} strokeWidth={2.1} />
-            <Text style={[t.label, { color: c.accent }]}>{tr('Strict mode is on')}</Text>
-          </View>
-          <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
-            {tr('Until {time}', { time: formatClock(new Date(session.endsAt)) })}
-          </Text>
-          <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {trCount(
-              session.packages.length,
-              '{n} app blocked. It ends on its own; there is no stop button.',
-              '{n} apps blocked. It ends on its own; there is no stop button.',
-            )}
-          </Text>
-        </GlassCard>
-      ) : (
-        <GlassCard style={styles.card}>
-          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('How long')}</Text>
-          <DurationSlider
-            label={tr('How long')}
-            value={minutes}
-            valueLabel={tillMorning ? lengthLabel : undefined}
-            stops={STRICT_STOPS}
-            ticks={[15, 180, 360, 720]}
-            onChange={(m) => {
-              setTillMorning(false);
-              setLength(m);
-            }}
-          />
-          <TextButton
-            label={`${tr('Till morning · {time}', { time: formatHour(7) })}${tillMorning ? ' ✓' : ''}`}
-            onPress={() => setTillMorning(true)}
-            style={{ alignSelf: 'center' }}
-          />
-          <Text style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>{tr('Until {until}', { until: formatClock(until) })}</Text>
-          <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-            {chosen.length > 0 ? chosen.map((a) => a.label).join(', ') : tr('No apps chosen yet.')}
-          </Text>
-          {chosen.length === 0 ? (
-            <PrimaryButton label={tr('Choose apps')} onPress={() => router.push('/settings/apps')} />
-          ) : (
-            <PrimaryButton
-              icon="lock"
-              label={tr('Start Strict mode · {length}', { length: lengthLabel })}
-              onPress={askStrict}
-            />
-          )}
-        </GlassCard>
-      )}
-
-      <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>{tr('While it’s on')}</Text>
-        <Point icon="lock" text={tr('The blocked apps stay closed instead of offering a choice')} />
-        <Point icon="lock" text={tr('It can’t be ended early, not even from Today')} />
-        <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>{tr('Always')}</Text>
-        <Point icon="shield" color={c.accent} text={tr('Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.', { wait: COOLDOWN_STEPS_MIN[0], open: EARLY_OPEN_MIN })} />
-        <Point icon="alert" color={c.accent} text={tr('A real emergency? Open the app right away for {open} minutes, once a day.', { open: EMERGENCY_OPEN_MIN })} />
-        <Point icon="check" color={c.accent} text={tr('Uninstalling is never blocked — your phone stays yours')} />
-      </GlassCard>
-
       <View style={styles.section}>
-        <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>{tr('Automatic rules')}</Text>
+        <Text accessibilityRole="header" style={[t.label, { color: c.textSecondary }]}>{tr('When?')}</Text>
         <GlassCard style={styles.card}>
           <View style={styles.row}>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Strict on its own')}</Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('A firm block that starts by itself.')}</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Lock by itself')}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{tr('For the moments you know you will give in.')}</Text>
             </View>
             <Toggle value={rule.enabled} onChange={toggleRule} label={tr('Automatic strict rule')} />
           </View>
@@ -302,6 +179,16 @@ export default function StrictMode() {
           {pending ? <Chip label={tr('Your change starts tomorrow')} tone="warning" /> : null}
         </GlassCard>
       </View>
+
+      <GlassCard style={styles.card}>
+        <Text style={[t.label, { color: c.textSecondary }]}>{tr('While it’s on')}</Text>
+        <Point icon="lock" text={tr('The blocked apps stay closed instead of offering a choice')} />
+        <Point icon="lock" text={tr('It can’t be ended early, not even from Today')} />
+        <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>{tr('Always')}</Text>
+        <Point icon="shield" color={c.accent} text={tr('Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.', { wait: COOLDOWN_STEPS_MIN[0], open: EARLY_OPEN_MIN })} />
+        <Point icon="alert" color={c.accent} text={tr('A real emergency? Open the app right away for {open} minutes, once a day.', { open: EMERGENCY_OPEN_MIN })} />
+        <Point icon="check" color={c.accent} text={tr('Uninstalling is never blocked — your phone stays yours')} />
+      </GlassCard>
     </SettingsScreen>
   );
 

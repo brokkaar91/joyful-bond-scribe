@@ -5,12 +5,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, GlassCard, HelpButton, ListRow, ScreenBackground, SelectPill, TAB_BAR_HEIGHT, useOnShow } from '@/components';
 import { FEATURES } from '@/config/features';
-import { getSetting, setDeepPauseScheduleEnabled } from '@/db/repositories';
+import { getSetting, listHardBlockRules, setDeepPauseScheduleEnabled } from '@/db/repositories';
 import { tr, trCount } from '@/i18n';
 import { daysLabel, SCHEDULE_TEMPLATES, TEMPLATE_ORDER, type DeepPauseSchedule } from '@/lib/deepPause';
 import { effectiveSettings, type DoomscrollSettings } from '@/lib/doomscroll';
 import { FIRMNESS_META } from '@/lib/firmness';
-import { formatHours } from '@/lib/format';
+import { formatHour, formatHours } from '@/lib/format';
 import { appLine } from '@/lib/rulesView';
 import { activeCategories, settle } from '@/lib/siteGuard';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -36,6 +36,7 @@ export default function Rules() {
   const settings = useSettings();
   const guard = useSiteGuard((s) => s.guard);
   const params = useLocalSearchParams<{ tab?: string }>();
+  const [lockRule, setLockRule] = useState(false);
   const [sites, setSites] = useState<string[]>([]);
   const [scroll, setScroll] = useState<Partial<DoomscrollSettings> | null>(null);
 
@@ -49,6 +50,7 @@ export default function Rules() {
   useOnShow(
     useCallback(() => {
       void getSetting<string[]>('blockedSites', []).then(setSites);
+      void listHardBlockRules().then((rules) => setLockRule(rules.some((r) => r.enabled)));
       void getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null).then(setScroll);
       if (!useSiteGuard.getState().loaded) void useSiteGuard.getState().load();
       void syncNativeWatchLists();
@@ -93,7 +95,7 @@ export default function Rules() {
 
         <View style={styles.section}>
           {title(tr('Closed at set times'))}
-          {apps.schedules.length > 0 ? (
+          {apps.schedules.length > 0 || FEATURES.hard ? (
             <GlassCard padded={false} style={styles.list}>
               {apps.schedules.map((s, i) => (
                 <ListRow
@@ -111,6 +113,16 @@ export default function Rules() {
                   switchOn={{ value: s.enabled, onChange: () => void toggle(s) }}
                 />
               ))}
+              {FEATURES.hard ? (
+                <ListRow
+                  first={apps.schedules.length === 0}
+                  icon="lock"
+                  iconColor={VIOLET}
+                  title={tr('Locked by itself')}
+                  detail={lockRule ? tr('On · you can’t stop it early') : tr('Like after {time}, or past your limit', { time: formatHour(23) })}
+                  onPress={() => (requirePremium('strict') ? router.push('/settings/hard-block') : undefined)}
+                />
+              ) : null}
             </GlassCard>
           ) : (
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('Pick a moment, and your apps close by themselves.')}</Text>
@@ -154,15 +166,6 @@ export default function Rules() {
               detail={closedSites > 0 ? trCount(closedSites, 'Site block · {n} closed', 'Site block · {n} closed') : tr('Site block · off')}
               onPress={() => router.push('/settings/sites')}
             />
-            {FEATURES.hard ? (
-              <ListRow
-                icon="lock"
-                iconColor={VIOLET}
-                title={tr('No way back')}
-                detail={tr('Strict mode · you can’t stop it halfway')}
-                onPress={() => (requirePremium('strict') ? router.push('/settings/hard-block') : undefined)}
-              />
-            ) : null}
           </GlassCard>
         </View>
       </ScrollView>

@@ -9,7 +9,7 @@ import type { IconName } from './Icon';
  */
 export const PREMIUM_POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('Every app, with its pause, limits, blocks and Focus') },
-  { icon: 'lock', text: () => tr('Strict mode: blocks you can’t stop halfway') },
+  { icon: 'lock', text: () => tr('Lock it: you can’t stop halfway') },
   { icon: 'globe', text: () => (FEATURES.ai ? tr('Block websites, and Think first on AI sites') : tr('Block websites in your browser')) },
   { icon: 'bars', text: () => tr('Your full weekly report and all your time back') },
 ];

@@ -486,7 +486,7 @@ export function FreeVsPremium({ play }: { play: boolean }) {
   const rows: [string, string, string][] = [
     [tr('Your apps'), trCount(FREE_APPS, '{n} app', '{n} apps'), tr('All apps')],
     [tr('Pause, limits, blocks and Focus'), yes, yes],
-    [tr('Strict mode: blocks you can’t stop halfway'), no, yes],
+    [tr('Lock it: you can’t stop halfway'), no, yes],
     [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), no, yes],
     [tr('Your full weekly report'), no, yes],
   ];

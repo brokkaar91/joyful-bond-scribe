@@ -52,7 +52,7 @@ export function welcomeToPremium(e: Entitlement, now: number, canNotify: boolean
   }
   return {
     title: tr('Premium is on'),
-    body: tr('Every app, Strict mode, your own sites and your full week are open now. Thank you for supporting ScreenLimit.'),
+    body: tr('Every app, the lock, your own sites and your full week are open now. Thank you for supporting ScreenLimit.'),
     ask: false,
   };
 }

@@ -14,6 +14,9 @@ The older trial (branch `proef`) stays as it is; only its separate test app was 
 - The colors of the pause shields come back: violet = opening an app, green = scrolling, blue = Focus and blocks.
 - One limit: the total is the sum of the App limits.
 
+- **Focus and Strict mode are one**: Focus has a switch "Lock it" (Premium); a block with set times has the same switch;
+  the automatic rules are "Locked by itself" under Rules. The name Strict mode is gone from the screens. (Shown to Geoff, not decided yet.)
+
 The engine, the pauses and the database are those of the real app.
 
 ## The test app
@@ -29,3 +32,4 @@ Time left first · set up per app · plain words first, feature name small · on
 
 ## Builds
 - 2026-12-25, commit 57e01b7: https://expo.dev/artifacts/eas/vvXbYnIu4Xx0349fbj6qHvcSq8RXFRfkn1xWlKAYCnY.apk (not yet tried on a real phone)
+- 2026-12-25, commit 4665b5c: https://expo.dev/artifacts/eas/g1ot9n8fSqZ_CFitj61lJh4cpWADCyXZjXtCIzF50LY.apk (clear maximum, Android look, buttons)

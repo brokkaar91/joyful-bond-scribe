@@ -138,7 +138,7 @@ export default function Done() {
       </GlassCard>
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {tr('You can change all of this later. Every block can be opened anyway, except in Strict mode. You switch that on yourself, and even then your app opens after a short wait.')}
+        {tr('You can change all of this later. Every block can be opened anyway, except when you lock it. You choose that yourself, and even then your app opens after a short wait.')}
       </Text>
       </Reveal>
     </OnboardingStep>

@@ -183,8 +183,8 @@ export default function HardBlockScreen() {
   }
 
 
-  // Strict mode started by hand has no name of its own.
-  const named = params.blockLabel && params.blockLabel !== tr('Strict mode') ? params.blockLabel : null;
+  // A locked Focus has no name of its own.
+  const named = params.blockLabel && params.blockLabel !== tr('Focus') ? params.blockLabel : null;
   // The block ended while this screen was still up (a phone left on the table).
   const over = !demo && opensAt !== null && now >= opensAt.getTime();
   const remaining = opensAt && !over ? Math.max(1, Math.ceil((opensAt.getTime() - now) / 60_000)) : null;
@@ -213,8 +213,8 @@ export default function HardBlockScreen() {
     sub =
       params.source === 'deep-pause'
         ? named
-          ? tr('You set {block} to strict yourself. Calls and messages still work.', { block: named })
-          : tr('You switched Strict mode on yourself. Calls and messages still work.')
+          ? tr('You locked {block} yourself. Calls and chats still work.', { block: named })
+          : tr('You locked your apps yourself. Calls and chats still work.')
         : loosenedToday
           ? tr('You switched this rule off today. That starts at midnight, so a weak moment can’t undo it. Calls and messages still work.')
           : tr('A rule you set yourself. Calls and messages still work.');
@@ -243,7 +243,7 @@ export default function HardBlockScreen() {
       <PauseLayout
         icon={pkg ? <AppIcon packageName={pkg} label={label} size={40} /> : null}
         name={label}
-        feature={tr('Strict mode')}
+        feature={tr('{name} · locked', { name: params.source === 'deep-pause' ? params.blockLabel || tr('Focus') : tr('App block') })}
         emergency={over || !pkg ? null : <EmergencyOpen label={label} preview={!!demo} startOpen={demo === 'emergency'} onConfirm={() => void openNow()} />}
         preview={!!demo}
         title={title}

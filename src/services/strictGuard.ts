@@ -20,7 +20,7 @@ export function refuseLockedSchedule(schedule: DeepPauseSchedule, now = new Date
   if (!isPremium() || !isScheduleLocked(schedule, now)) return false;
   const end = nextWindow(schedule, now)?.end;
   Alert.alert(
-    end ? tr('This strict block runs until {time}', { time: formatClock(end) }) : tr('Strict mode is on'),
+    end ? tr('Locked until {time}', { time: formatClock(end) }) : tr('Your apps are locked'),
     tr('It can’t be switched off, changed or deleted until then. On the block screen you can still open an app after a short wait.'),
   );
   return true;
@@ -40,7 +40,7 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
       schedules.some((s) => isScheduleLocked(s, now));
     if (!running) return false;
     Alert.alert(
-      tr('Strict mode is on'),
+      tr('Your apps are locked'),
       tr('Blocks can’t be switched off while a strict block is running. It ends on its own.'),
     );
     return true;
@@ -49,8 +49,8 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
     const rules = await listHardBlockRules();
     if (!isPremium() || !rules.some((r) => ruleInForce(r, now))) return false;
     Alert.alert(
-      tr('Strict mode is on'),
-      tr('Switch the automatic rule off under Strict mode first. That takes effect tomorrow, so it can’t be undone in a weak moment.'),
+      tr('Your apps are locked'),
+      tr('Switch it off first under Rules, at “Locked by itself”. That takes effect tomorrow, so it can’t be undone in a weak moment.'),
     );
     return true;
   }
