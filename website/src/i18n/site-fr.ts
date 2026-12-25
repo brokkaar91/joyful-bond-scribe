@@ -95,12 +95,12 @@ export const fr: SiteText = {
     lead: 'Après 15 minutes de scroll sans pause, une pause s’ouvre directement dans l’app. Plutôt 10 ou 30 ? C’est toi qui choisis. Si tu continues, la suivante dure un peu plus longtemps. Elle ne bloque jamais : continuer reste toujours possible.',
     points: [
       ['Un peu plus long à chaque fois', '8, puis 16, puis 24 secondes pour respirer avant « 5 minutes de plus ».'],
-      ['Une question honnête', 'Tu te sens mieux qu’au début ? Tes réponses restent sur ton téléphone.'],
+      ['Ta journée en deux chiffres', 'Le temps passé dans l’app aujourd’hui, et combien de fois tu l’as ouverte. Ça reste sur ton téléphone.'],
       ['Ta nuit en vue', 'Après 23:00, la pause devient sombre et montre combien de sommeil il te reste avant ton réveil. Tu la veux plus tôt le soir ? C’est toi qui règles.'],
       ['Un compteur de scroll', 'Vois jusqu’où ton pouce est allé, en mètres. Il fait aussi la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
       ['Un écran qui s’assombrit', 'Si tu continues, l’écran devient peu à peu plus sombre et plus chaud. Tu préfères sans ? Désactive-le.'],
     ] as Pair[],
-    shotPause: 'La Scroll limit en journée : la distance scrollée par ton pouce, et comment tu te sens maintenant.',
+    shotPause: 'La Scroll limit : un bouclier vert qui respire avec toi, avec tes minutes et tes ouvertures du jour.',
     shotToday: 'Aujourd’hui dans ScreenLimit : ce qu’il te reste pour la journée, le temps regagné cette semaine, et Focus.',
   },
   ladder: {

@@ -5,6 +5,13 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-25 — No more "do you feel better?"
+
+Geoff: "voel je je beter dan toen je begon moet helemaal uit de app, en gewoon tijd en app open". The Scroll limit's pause has
+the same card as every pause, day and night: minutes and opens today. The question, its answers and "afterwards you felt
+worse" in Insights are gone (the empty database column stays, so no migration). Late in the evening the line under the title
+says how much sleep is left if you stop now. He also confirmed: no emergency button on gambling and adult sites.
+
 ## 2026-12-25 — Four fixed pause screens, and an emergency button on all of them
 
 Geoff, after seeing the one screen: each function may have its own screen, "ik wil alleen niet dat de schermen wisselen"; no

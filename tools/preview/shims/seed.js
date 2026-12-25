@@ -61,6 +61,6 @@ export async function seed(h) {
   for (let ago = 5; ago >= 0; ago--) {
     const d = new Date(now - ago * DAY); d.setHours(21, 10);
     if (d.getTime() > now) continue;
-    await h.runAsync("INSERT INTO doomscroll_sessions (day_key, package, started_at, ended_at, pauses, outcome, mood, meters) VALUES (?, ?, ?, ?, 1, ?, ?, ?)", [key(d), APPS[0][0], d.getTime(), d.getTime() + 19 * 60000, ago % 2 ? 'stopped' : 'more', 'same', 74]);
+    await h.runAsync("INSERT INTO doomscroll_sessions (day_key, package, started_at, ended_at, pauses, outcome, meters) VALUES (?, ?, ?, ?, 1, ?, ?)", [key(d), APPS[0][0], d.getTime(), d.getTime() + 19 * 60000, ago % 2 ? 'stopped' : 'more', 74]);
   }
 }

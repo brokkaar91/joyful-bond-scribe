@@ -159,12 +159,12 @@ const en = {
     lead: 'After 15 minutes of scrolling without a break, a pause opens right inside the app. Rather 10 or 30? You choose. Keep going and the next one lasts a little longer. It never blocks: carrying on is always possible.',
     points: [
       ['A little longer each time', '8, then 16, then 24 seconds to breathe before “5 more minutes”.'],
-      ['One honest question', 'Do you feel better than when you started? Your answers stay on your phone.'],
+      ['Your day in two numbers', 'How long you’ve been in the app today, and how often you opened it. That stays on your phone.'],
       ['Your night in view', 'After 23:00 the pause turns dark and shows how much sleep is left before your alarm. Want it sooner at night? You choose.'],
       ['A scroll meter', 'See how far your thumb went, in meters. It also tells scrolling from watching: a long video or podcast never gets a pause.'],
       ['A screen that dims', 'Keep going and the screen slowly gets darker and warmer. Rather not? Switch it off.'],
     ] as Pair[],
-    shotPause: 'The Scroll limit by day: how far your thumb scrolled, and how you feel now.',
+    shotPause: 'The Scroll limit: a green shield that breathes with you, with your minutes and opens today.',
     shotToday: 'Today in ScreenLimit: what is left of today, your time back this week, and Focus.',
   },
   ladder: {
@@ -477,12 +477,12 @@ const nl: SiteText = {
     lead: 'Scrol je 15 minuten zonder pauze, dan verschijnt er midden in de app een pauze. Liever na 10 of 30? Dat kies je zelf. Ga je door, dan duurt de volgende iets langer. Hij zet nooit iets op slot: doorgaan kan altijd.',
     points: [
       ['Elke keer iets langer', 'Eerst 8, dan 16, dan 24 seconden ademen voordat ‘Nog 5 minuten’ kan.'],
-      ['Eén eerlijke vraag', 'Voel je je beter dan toen je begon? Je antwoorden blijven op je telefoon.'],
+      ['Je dag in twee cijfers', 'Hoelang je vandaag in de app zat, en hoe vaak je hem opende. Dat blijft op je telefoon.'],
       ['Je nacht in beeld', 'Na 23:00 wordt de pauze donker en zie je hoeveel slaap je nog hebt tot je wekker gaat. Moet hij dan eerder komen? Dat stel je zelf in.'],
       ['Een scrollmeter', 'Zie hoe ver je duim ging, in meters. Zo weet ScreenLimit ook of je scrolt of kijkt: een lange video of podcast krijgt nooit een pauze.'],
       ['Een scherm dat dimt', 'Ga je toch door, dan wordt het scherm langzaam donkerder en warmer. Liever niet? Zet het uit.'],
     ] as Pair[],
-    shotPause: 'De Scroll limit overdag: hoe ver je duim scrolde, en hoe je je nu voelt.',
+    shotPause: 'De Scroll limit: een groen schild dat met je mee ademt, met je minuten en hoe vaak je de app vandaag opende.',
     shotToday: 'Vandaag in ScreenLimit: hoeveel tijd je nog hebt, wat je deze week terugkreeg, en Focus.',
   },
   ladder: {

@@ -485,7 +485,7 @@ async function showScrollPause(app: Inside, due: Extract<Due, { why: 'scroll' }>
     // It takes the place of a check-in that was waiting: one moment, not two.
     await cancelCheckIn(app.packageName, at);
     if (!(await mayComeUp()) || (!(await PauseLoopNative.showPause(app.packageName, 'doomscroll')) && PauseLoopNative.available)) {
-      await doomscrollChoice('more', null, at);
+      await doomscrollChoice('more', at);
       return;
     }
     shown({ ...app, kind: 'scroll', resume: null });
@@ -833,7 +833,7 @@ async function abandonPause(to: string | null, at: number): Promise<boolean> {
   closePauseRoutes();
   if (was?.kind !== 'scroll') return false;
   if (to === was.packageName) {
-    await doomscrollChoice('more', null, at);
+    await doomscrollChoice('more', at);
     enterApp({ packageName: was.packageName, label: was.label, chosen: was.chosen }, true);
     return true;
   }

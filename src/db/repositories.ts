@@ -8,7 +8,7 @@ import type { Firmness } from '@/lib/firmness';
 
 import { withThinkFirst } from '@/data/apps';
 import { getDb } from './index';
-import type { DoomscrollSession, Mood } from '@/lib/doomscroll';
+import type { DoomscrollSession } from '@/lib/doomscroll';
 
 /* ------------------------------------------------------------------ apps */
 
@@ -379,13 +379,12 @@ export async function insertDoomscroll(p: { package: string; startedAt: number }
 
 export async function updateDoomscroll(
   id: number,
-  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome' | 'mood' | 'meters'>>,
+  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome' | 'meters'>>,
 ): Promise<void> {
   const columns: Record<string, string> = {
     endedAt: 'ended_at',
     pauses: 'pauses',
     outcome: 'outcome',
-    mood: 'mood',
     meters: 'meters',
   };
   const sets: string[] = [];
@@ -409,7 +408,6 @@ export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
     ended_at: number | null;
     pauses: number;
     outcome: string | null;
-    mood: string | null;
     meters: number | null;
   }>('SELECT * FROM doomscroll_sessions WHERE started_at >= ? ORDER BY started_at', [since]);
   return rows.map((r) => ({
@@ -420,7 +418,6 @@ export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
     endedAt: r.ended_at,
     pauses: r.pauses,
     outcome: (r.outcome as DoomscrollSession['outcome']) ?? null,
-    mood: (r.mood as Mood | null) ?? null,
     meters: r.meters,
   }));
 }

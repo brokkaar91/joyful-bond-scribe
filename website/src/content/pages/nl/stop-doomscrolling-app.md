@@ -34,7 +34,7 @@ Waarom dit werkt: in een gecontroleerd experiment bleek het belangrijkste deel v
 
 ## Moment twee: midden in de scroll
 
-De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: standaard na 15 minuten. Er opent dan meteen een pauze met één vraag: voel je je beter dan toen je begon? Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoe laat je wekker gaat.
+De [Scroll limit](/nl/features/doomscroll-limit) merkt wanneer je zonder pauze blijft scrollen: standaard na 15 minuten. Er opent dan meteen een pauze, met je minuten in de app van vandaag en hoe vaak je hem opende. Daarna stop je, of neem je nog 5 minuten. Ga je door, dan duurt de volgende pauze langer, en als je dimmen aanzet wordt je scherm langzaam donkerder en warmer tot je de app verlaat. 's Avonds laat zie je ook hoelang je nog kunt slapen.
 
 ## Stel het in twee minuten in
 

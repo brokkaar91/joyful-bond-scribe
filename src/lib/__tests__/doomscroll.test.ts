@@ -66,23 +66,21 @@ describe('summarizeWeek', () => {
     endedAt: at(h).getTime() + minutes * 60_000,
     pauses: 1,
     outcome: 'continued',
-    mood: null,
     meters: null,
     ...extra,
   });
 
-  it('counts stretches, the longest, stops, the time of day and how it felt', () => {
+  it('counts stretches, the longest, stops and the time of day', () => {
     const week = summarizeWeek([
-      s(23, 40, { mood: 'worse', outcome: 'stopped' }),
-      s(0, 25, { mood: 'worse' }),
-      s(13, 18, { mood: 'same' }),
+      s(23, 40, { outcome: 'stopped' }),
+      s(0, 25),
+      s(13, 18),
     ]);
     expect(week).toEqual({
       count: 3,
       longestMin: 40,
       stopped: 1,
       peak: 'late',
-      mood: { answered: 3, better: 0, same: 1, worse: 2 },
     });
   });
 

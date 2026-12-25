@@ -13,7 +13,6 @@ import {
   sampleRun,
   startRun,
   type DoomscrollSettings,
-  type Mood,
   type ScrollRun,
 } from '@/lib/doomscroll';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -264,11 +263,10 @@ export function doomscrollCheck(packageName: string, now = Date.now()): Promise<
  * minutes" schedules the next, longer pause and, unless it is switched off,
  * starts dimming the screen (willDim tells the pause to say so first).
  */
-export function doomscrollChoice(choice: 'stop' | 'more', mood: Mood | null, now = Date.now()): Promise<void> {
+export function doomscrollChoice(choice: 'stop' | 'more', now = Date.now()): Promise<void> {
   return inOrder(async () => {
     const s = stretch;
     if (!s) return;
-    if (mood && s.rowId !== null) await updateDoomscroll(s.rowId, { mood }).catch(() => undefined);
     if (choice === 'stop') {
       await end(now, 'stopped');
       return;

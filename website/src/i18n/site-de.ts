@@ -95,12 +95,12 @@ export const de: SiteText = {
     lead: 'Nach 15 Minuten Scrollen ohne Pause geht direkt in der App eine Pause auf. Lieber nach 10 oder 30? Das wählst du. Machst du weiter, dauert die nächste etwas länger. Es sperrt nie: Weitermachen geht immer.',
     points: [
       ['Jedes Mal etwas länger', '8, dann 16, dann 24 Sekunden zum Atmen vor „5 Minuten mehr“.'],
-      ['Eine ehrliche Frage', 'Fühlst du dich besser als am Anfang? Deine Antworten bleiben auf deinem Handy.'],
+      ['Dein Tag in zwei Zahlen', 'Wie lange du heute in der App warst und wie oft du sie geöffnet hast. Das bleibt auf deinem Handy.'],
       ['Deine Nacht im Blick', 'Nach 23:00 wird die Pause dunkel und zeigt, wie viel Schlaf bis zu deinem Wecker bleibt. Soll sie dann früher kommen? Das stellst du ein.'],
       ['Ein Scroll-Meter', 'Sieh, wie weit dein Daumen gekommen ist, in Metern. Er unterscheidet auch Scrollen von Schauen: Ein langes Video oder ein Podcast bekommt nie eine Pause.'],
       ['Ein Bildschirm, der dimmt', 'Machst du weiter, wird der Bildschirm langsam dunkler und wärmer. Lieber nicht? Schalt es aus.'],
     ] as Pair[],
-    shotPause: 'Das Scroll limit am Tag: wie weit dein Daumen gescrollt hat und wie du dich jetzt fühlst.',
+    shotPause: 'Das Scroll limit: ein grüner Schild, der mit dir atmet, mit deinen Minuten und Öffnungen von heute.',
     shotToday: 'Heute in ScreenLimit: wie viel Zeit heute noch bleibt, was du diese Woche zurückgewonnen hast, und Focus.',
   },
   ladder: {

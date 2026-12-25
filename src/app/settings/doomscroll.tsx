@@ -79,7 +79,6 @@ export default function DoomscrollSettingsScreen() {
         }]
       : []),
     { icon: 'lock', text: tr('Keep going and the next pause is longer: 8, then 16, then 24 seconds.') },
-    { icon: 'check', text: tr('One question each time: do you feel better than when you started?') },
   ];
 
   return (

@@ -34,7 +34,7 @@ Why this works: in a controlled experiment, the most effective part of such a pa
 
 ## Moment two: in the middle of the scroll
 
-The [Scroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break: after 15 minutes by default. A pause opens right there and asks one question: do you feel better than when you started? Then you stop, or take 5 more minutes. If you keep going, the next pause is longer, and if you switch on dimming, the screen slowly gets darker and warmer until you leave the app. Late at night it also shows when your alarm goes off.
+The [Scroll limit](/features/doomscroll-limit) notices when you have been scrolling without a break: after 15 minutes by default. A pause opens right there, with your minutes in the app today and how often you opened it. Then you stop, or take 5 more minutes. If you keep going, the next pause is longer, and if you switch on dimming, the screen slowly gets darker and warmer until you leave the app. Late at night it also shows how much sleep you still get.
 
 ## For the nights you know you will lose
 

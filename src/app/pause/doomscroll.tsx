@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { BackHandler } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import {
@@ -7,31 +7,28 @@ import {
   BreathingShield,
   EmergencyOpen,
   GlassButton,
-  GlassCard,
-  NumbersCard,
   PauseLayout,
   PrimaryButton,
+  TodayCard,
   VioletButton,
 } from '@/components';
+import { openCountToday } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import { doneUntil } from '@/lib/doneForToday';
 import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
-import { DEFAULT_DOOMSCROLL, metersLabel, type Mood } from '@/lib/doomscroll';
-import { sleepStory } from '@/lib/scrollStory';
+import { DEFAULT_DOOMSCROLL, metersLabel } from '@/lib/doomscroll';
+import { sleepLeftMin } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice, willDim } from '@/services/doomscroll';
+import * as systemUsage from '@/services/usage';
 import { closeForToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
-import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-const MOODS: { id: Mood; label: string }[] = [
-  { id: 'better', get label() { return tr('Better'); } },
-  { id: 'same', get label() { return tr('The same'); } },
-  { id: 'worse', get label() { return tr('Worse'); } },
-];
+/** What the preview pretends was spent in the app today. */
+const DEMO_TODAY = { minutes: 72, opens: 2 };
 
 /** "07:30" → the next time the clock shows it (the web preview's made-up alarm). */
 function nextAt(clock: string | undefined): Date | null {
@@ -47,14 +44,14 @@ function nextAt(clock: string | undefined): Date | null {
  * The Scroll limit's pause, over an app someone has been scrolling in for a
  * long, unbroken stretch (Geoff, 2026-09-28). It is the same screen as the
  * pause on opening (2026-12-25, `PauseLayout`): the line under the title says
- * how long and how far the thumb went, and the card asks how it felt. Late in
- * the evening, with an alarm set, the line and the card are about sleep. The
+ * how long and how far the thumb went, or late in the evening, with an alarm set,
+ * how much sleep is left. The card has today's minutes and opens, like every
+ * pause; the question how it felt is gone (2026-12-25). The
  * shield breathes a little longer each time (8, 16, 24 seconds) before
  * "5 more minutes"; "Do something else" is always right there, and "Done for
  * today" closes the app until 06:00. Never a lecture.
  */
 export default function DoomscrollPause() {
-  const { c, t } = useTheme();
   const params = useLocalSearchParams<{
     package?: string;
     label?: string;
@@ -77,10 +74,18 @@ export default function DoomscrollPause() {
   const seconds = 8 * loops;
 
   const [paused, setPaused] = useState(true);
-  const [mood, setMood] = useState<Mood | null>(null);
+  const [today, setToday] = useState<{ minutes: number; opens: number } | null>(demo ? DEMO_TODAY : null);
   const [busy, setBusy] = useState(false);
   const [dims, setDims] = useState(false);
   const [alarm, setAlarm] = useState<Date | null>(demo ? nextAt(params.alarm) : null);
+
+  // The same two numbers as on the pause when an app opens.
+  useEffect(() => {
+    if (demo || !pkg) return;
+    void Promise.all([systemUsage.today(), openCountToday(pkg)])
+      .then(([day, opens]) => setToday({ minutes: day.perPackage[pkg] ?? 0, opens: Math.max(1, opens) }))
+      .catch(() => undefined);
+  }, [demo, pkg]);
 
   // The phone's own next alarm, for "7h 09m of sleep if you stop now".
   useEffect(() => {
@@ -101,7 +106,7 @@ export default function DoomscrollPause() {
       return;
     }
     setBusy(true);
-    await doomscrollChoice('stop', mood);
+    await doomscrollChoice('stop');
     await leavePause('home');
   }
 
@@ -112,7 +117,7 @@ export default function DoomscrollPause() {
       return;
     }
     setBusy(true);
-    await doomscrollChoice('stop', mood);
+    await doomscrollChoice('stop');
     await closeForToday(pkg);
     await leavePause('home');
   }
@@ -128,7 +133,7 @@ export default function DoomscrollPause() {
       setBusy(false);
       return;
     }
-    await doomscrollChoice('more', mood);
+    await doomscrollChoice('more');
     await leavePause('app');
   }
 
@@ -139,7 +144,7 @@ export default function DoomscrollPause() {
       return;
     }
     setBusy(true);
-    await doomscrollChoice('more', mood);
+    await doomscrollChoice('more');
     // No regular pause on the way back in: this was the choice.
     await usePause.getState().grantGrace(pkg, new Date(Date.now() + (DEFAULT_DOOMSCROLL.repeatMin + 1) * 60_000));
     await leavePause('app');
@@ -152,16 +157,16 @@ export default function DoomscrollPause() {
     });
     return () => sub.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mood]);
+  }, []);
 
   // Under 20 m the distance says little; then the minutes tell it.
   const measured = meters >= 20;
-  const sleep = late ? sleepStory(new Date(), alarm, minutes) : null;
+  const sleep = late ? sleepLeftMin(new Date(), alarm) : null;
   const sub =
-    sleep && alarm
-      ? tr('{minutes} minutes without a break, and your alarm goes off at {time}. Breathe along, then you choose.', {
+    sleep !== null
+      ? tr('{minutes} minutes without a break. Stop now and you still get {time} of sleep. Breathe along, then you choose.', {
           minutes,
-          time: formatClock(alarm),
+          time: formatDuration(sleep),
         })
       : !first
         ? tr('{minutes} minutes of scrolling by now, so this pause takes {seconds} s. Breathe along, then you choose.', { minutes, seconds })
@@ -195,50 +200,7 @@ export default function DoomscrollPause() {
         </>
       }
     >
-      {sleep ? (
-        <NumbersCard
-          label={tr('{now} of sleep if you stop now, {later} after {minutes} more minutes.', {
-            now: formatDuration(sleep.stopNowMin),
-            later: formatDuration(sleep.laterMin),
-            minutes,
-          })}
-          first={{ value: formatDuration(sleep.stopNowMin), caption: tr('of sleep if you stop now') }}
-          second={{ value: formatDuration(sleep.laterMin), caption: tr('after {minutes} more minutes', { minutes }) }}
-        />
-      ) : (
-        <GlassCard style={styles.card}>
-          <Text style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{tr('Feel better than when you started?')}</Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel={tr('Feel better than when you started?')} style={styles.moods}>
-            {MOODS.map((m) => {
-              const on = mood === m.id;
-              return (
-                <Pressable
-                  key={m.id}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: on }}
-                  onPress={() => setMood(on ? null : m.id)}
-                  style={[
-                    styles.mood,
-                    {
-                      backgroundColor: on ? c.accentTint : 'rgba(255,255,255,0.05)',
-                      borderColor: on ? c.accentBorder : 'rgba(255,255,255,0.14)',
-                    },
-                  ]}
-                >
-                  <Text style={[t.bodyMedium, { fontSize: 15, color: on ? c.textPrimary : c.textSecondary }]}>{m.label}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </GlassCard>
-      )}
+      {today && today.minutes > 0 ? <TodayCard appLabel={app} minutes={today.minutes} opens={today.opens} /> : null}
     </PauseLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  // The same edges as the card on the pause when an app opens (NumbersCard).
-  card: { borderRadius: 22, paddingVertical: space.md, paddingHorizontal: space.base, gap: space.sm },
-  moods: { flexDirection: 'row', gap: space.sm },
-  mood: { flex: 1, minHeight: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-});

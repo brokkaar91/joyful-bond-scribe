@@ -64,7 +64,7 @@ functie een keer iets anders, stuur dan een screenshot.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 2.1 | Scrol 15 minuten door in Instagram | Midden in de app komt de pauze: "Even pauze van Instagram", met hoe lang en hoe ver je scrolde, en de vraag of je je beter voelt |
+| 2.1 | Scrol 15 minuten door in Instagram | Midden in de app komt de pauze: "Even pauze van Instagram", met hoe lang en hoe ver je scrolde. Eronder je minuten van vandaag en hoe vaak je hem opende |
 | 2.2 | Tik op **Nog 5 minuten** en scrol door | Na 5 minuten komt hij weer |
 | 2.3 | Blocks → Apps → App limit: zet Instagram op 5 minuten meer dan je vandaag al gebruikte. Blijf erin | Na 5 minuten komt de langere pauze, ook midden in de app |
 | 2.4 | Tik bij een app op **✕** | Er staat "Geen limiet"; die app krijgt alleen nog de gewone pauze |

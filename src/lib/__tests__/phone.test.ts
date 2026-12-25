@@ -324,12 +324,12 @@ const user = {
     await settle();
   },
   async takesFiveMore() {
-    await scroll.doomscrollChoice('more', null);
+    await scroll.doomscrollChoice('more');
     await watcher.leavePause('app');
     await settle();
   },
   async stopsScrolling() {
-    await scroll.doomscrollChoice('stop', null);
+    await scroll.doomscrollChoice('stop');
     await watcher.leavePause('home');
     await settle();
   },
@@ -984,7 +984,7 @@ describe('done for today', () => {
     await user.opensAnyway();
     await user.waits(15.5);
     expect(onScreen()?.route).toBe('doomscroll');
-    await scroll.doomscrollChoice('stop', null);
+    await scroll.doomscrollChoice('stop');
     await user.isDoneForToday(TT);
     await user.opens(TT);
     expect(onScreen()).toMatchObject({ route: 'pause', block: 'Done for today' });

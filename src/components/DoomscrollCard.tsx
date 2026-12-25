@@ -73,23 +73,6 @@ export default function DoomscrollCard({ from, to }: { from: string; to: string 
               <Line text={trCount(week.stopped, 'You stopped at the pause {n} time', 'You stopped at the pause {n} times')} />
             ) : null}
             {week.peak ? <Line text={tr('Most often: {band}', { band: bandLabel(week.peak).toLowerCase() })} /> : null}
-            {/* "Worse 0 of 5 times" says nothing. */}
-            {week.mood.answered >= 2 && week.mood.worse + week.mood.better > 0 ? (
-              <Line
-                text={
-                  week.mood.better > 0
-                    ? tr('Afterwards you felt worse {worse} of {answered} times, better {better} times.', {
-                        worse: week.mood.worse,
-                        answered: week.mood.answered,
-                        better: week.mood.better,
-                      })
-                    : tr('Afterwards you felt worse {worse} of {answered} times.', {
-                        worse: week.mood.worse,
-                        answered: week.mood.answered,
-                      })
-                }
-              />
-            ) : null}
             {meters >= 1 ? (
               <Line text={tr('Your thumb scrolled {distance} this week.', { distance: metersLabel(meters, formatDecimal) })} />
             ) : null}

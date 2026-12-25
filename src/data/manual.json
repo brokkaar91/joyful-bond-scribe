@@ -1435,16 +1435,16 @@
       },
       {
        "title": {
-        "en": "Answer one question",
-        "nl": "Beantwoord één vraag",
-        "de": "Beantworte eine Frage",
-        "fr": "Répondre à une question"
+        "en": "See your day",
+        "nl": "Zie je dag",
+        "de": "Sieh deinen Tag",
+        "fr": "Vois ta journée"
        },
        "text": {
-        "en": "Do you feel better than when you started? Better, the same, or worse.",
-        "nl": "Voel je je beter dan toen je begon? Beter, hetzelfde of slechter.",
-        "de": "Fühlst du dich besser als am Anfang? Besser, gleich oder schlechter.",
-        "fr": "Tu te sens mieux qu’au début ? Mieux, pareil, ou moins bien."
+        "en": "Under the shield: your minutes in the app today and how often you opened it.",
+        "nl": "Onder het schild staan je minuten in de app van vandaag en hoe vaak je hem opende.",
+        "de": "Unter dem Schild stehen deine Minuten in der App heute und wie oft du sie geöffnet hast.",
+        "fr": "Sous le bouclier : tes minutes dans l’app aujourd’hui et combien de fois tu l’as ouverte."
        }
       },
       {
@@ -1545,10 +1545,10 @@
         "fr": "Voir ton schéma"
        },
        "text": {
-        "en": "With Premium, Insights shows your longest scroll, when it happens most, and how you felt afterwards.",
-        "nl": "Met Premium zie je bij Inzichten je langste scrollsessie, wanneer het het vaakst gebeurt en hoe je je daarna voelde.",
-        "de": "Mit Premium siehst du unter Einblicke dein längstes Scrollen, wann es am häufigsten passiert und wie du dich danach gefühlt hast.",
-        "fr": "Avec Premium, Bilan montre ton plus long scroll, quand ça arrive le plus, et comment tu te sentais après."
+        "en": "With Premium, Insights shows your longest scroll and when it happens most.",
+        "nl": "Met Premium zie je bij Inzichten je langste scrollsessie en wanneer het het vaakst gebeurt.",
+        "de": "Mit Premium siehst du unter Einblicke dein längstes Scrollen und wann es am häufigsten passiert.",
+        "fr": "Avec Premium, Bilan montre ton plus long scroll et quand ça arrive le plus."
        }
       }
      ],

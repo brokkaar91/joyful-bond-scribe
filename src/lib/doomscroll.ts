@@ -6,8 +6,7 @@ import { bandFor, type TimeBand } from './week';
 /**
  * The Doomscroll limit (docs/DECISIONS.md, 2026-09-25). A long, unbroken
  * stretch in one chosen app gets a pause in the middle of it, one loop of the 8
- * longer each time, with one question: do you feel better than when you
- * started? Late in the evening it comes sooner. It never blocks: every pause
+ * longer each time. Late in the evening it comes sooner. It never blocks: every pause
  * has "5 more minutes".
  *
  * Everything here is pure; src/services/doomscroll.ts does the scheduling.
@@ -45,8 +44,6 @@ export const MAX_LOOPS = 3;
 
 /** How long the dimming takes to reach its darkest, and how dark that is. */
 export const DIM_RAMP_MS = 5 * 60_000;
-
-export type Mood = 'better' | 'same' | 'worse';
 
 /** What applies: the saved choices over the defaults. Nonsense values fall back to the defaults. */
 export function effectiveSettings(saved: Partial<DoomscrollSettings> | null): DoomscrollSettings {
@@ -199,7 +196,6 @@ export type DoomscrollSession = {
   endedAt: number | null;
   pauses: number;
   outcome: 'stopped' | 'continued' | 'left' | null;
-  mood: Mood | null;
   meters: number | null;
 };
 
@@ -211,7 +207,6 @@ export type DoomscrollWeek = {
   stopped: number;
   /** The part of the day it happens most, when there is one. */
   peak: TimeBand | null;
-  mood: { answered: number; better: number; same: number; worse: number };
 };
 
 /** One week of stretches, summed up for Insights and the weekly report. */
@@ -219,17 +214,12 @@ export function summarizeWeek(sessions: DoomscrollSession[], now = Date.now()): 
   const bands = new Map<TimeBand, number>();
   let longest = 0;
   let stopped = 0;
-  const mood = { answered: 0, better: 0, same: 0, worse: 0 };
   for (const s of sessions) {
     const minutes = ((s.endedAt ?? now) - s.startedAt) / 60_000;
     longest = Math.max(longest, minutes);
     if (s.outcome === 'stopped') stopped++;
     const band = bandFor(new Date(s.startedAt));
     bands.set(band, (bands.get(band) ?? 0) + 1);
-    if (s.mood) {
-      mood.answered++;
-      mood[s.mood]++;
-    }
   }
   let peak: TimeBand | null = null;
   let best = 0;
@@ -241,7 +231,7 @@ export function summarizeWeek(sessions: DoomscrollSession[], now = Date.now()): 
   }
   // One stretch is not a pattern.
   if (best < 2) peak = null;
-  return { count: sessions.length, longestMin: Math.round(longest), stopped, peak, mood };
+  return { count: sessions.length, longestMin: Math.round(longest), stopped, peak };
 }
 
 /** Meters in words: "85 m", or "1.2 km" from a kilometre. */

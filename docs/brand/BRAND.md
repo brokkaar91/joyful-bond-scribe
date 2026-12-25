@@ -46,7 +46,8 @@ read it here; when a prompt or an older text says something else, this wins.
   FR "Faire autre chose" · "Ouvrir quand même" · "Fini pour aujourd’hui". "Done for today" (purple) keeps that one
   app closed until 06:00; "Open anyway" then still opens it for 10 minutes.
 - **Stay and keep scrolling, and the Scroll limit takes over:** it starts at 15 minutes, and you choose your own time. The
-  same screen, with "5 more minutes" in the middle and one question on the card: do you feel better than when you started?
+  same layout, with "5 more minutes" in the middle and the same card: minutes and opens today. It never asks how you feel
+  ("do you feel better than when you started?" is gone since 2026-12-25).
 - **Never two right after each other:** a limit that runs out just after a pause waits five minutes. Only a block that
   begins comes on the minute.
 - **An App limit that is used up** gives a longer pause, never a lock, and a heads-up at 80%.
