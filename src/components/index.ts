@@ -47,3 +47,4 @@ export { default as useOnShow } from './useOnShow';
 export { IntroStage, Reveal, thud, useCountUp, useIntro, useMotionOn } from './Motion';
 export { DoorsShield, KeyToFriend, SparkToBulb, UnlockShield } from './BlockIntros';
 export { AppOrbit, BreathShield, CountUpText, HiddenWeek, ShieldHold, ShieldSegments, ThreeMoves, YearsGrid } from './OnboardingArt';
+export { default as StatusLight } from './StatusLight';

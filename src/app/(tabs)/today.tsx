@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
-  ScreenBackground, TAB_BAR_HEIGHT, TextButton, Toggle, useNeedsUsageAccess,
+  ScreenBackground, StatusLight, TAB_BAR_HEIGHT, TextButton, Toggle, useNeedsUsageAccess,
 } from '@/components';
 import { tr, trCount } from '@/i18n';
 import { formatClock, formatMinutes, numberSize } from '@/lib/format';
@@ -193,7 +193,7 @@ export default function Today() {
     <ScreenBackground>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         <Logo height={28} />
-        <Text accessibilityRole="header" numberOfLines={1} style={[t.title, { flex: 1, fontSize: 24, lineHeight: 30, color: c.textPrimary }]}>{tr('Today')}</Text>
+        <View style={{ flex: 1, flexDirection: 'row' }}>{perms.checked ? <StatusLight status={status} /> : null}</View>
         <PremiumDiamond />
         <Pressable
           accessibilityRole="button"
@@ -206,7 +206,7 @@ export default function Today() {
       </View>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.lg }]}>
         <RealAppCard />
-        {/* One line when something is wrong; nothing at all while everything works. */}
+        {/* What is wrong and where to fix it, next to the light above; nothing while everything works. */}
         {(status === 'off' || status === 'backup') && perms.checked ? (
           <Pressable accessibilityRole="button" onPress={() => router.push('/health')} style={[styles.alert, { backgroundColor: c.amberTint, borderColor: 'rgba(243,179,122,0.45)' }]}>
             <Icon name="alert" size={20} color={c.amber} />
@@ -272,7 +272,8 @@ export default function Today() {
         </Text>
         <Text style={[t.body, { color: c.textSecondary }]}>{tr('You can’t stop it halfway. Calls and chats still work, and once a day there is an emergency button.')}</Text>
       </BottomSheet>
-      <NotificationsSheet />
+      {/* First things first: not while ScreenLimit itself is off. */}
+      {status === 'off' ? null : <NotificationsSheet />}
     </ScreenBackground>
   );
 }
