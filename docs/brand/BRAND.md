@@ -157,11 +157,14 @@ Netherlands, …" with their source. Messages to Geoff about the work stay in Du
   slogan `Take back your life.`, button `Join the waitlist: link in bio`.
 - Caption line before the hashtags: `ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus.
   Coming soon to Android, join the waitlist via the link in bio.` After the launch: point to the Play Store.
+  **Paused since 2026-12-24** (spam-flag test, `docs/social/PLAYBOOK.md` rule 9): no fixed line in captions;
+  the link stays in the bio.
 - Story eyebrow: `Fact of the day`. Evidence badges as in the app: `Strong · randomized trial`,
   `Study · association`, `Early · small study`.
 - Hashtags (updated by Geoff's request, 2026-12-19; research in `docs/social/PLAYBOOK.md`, "Hashtags"):
-  exactly 5 (Instagram's hard limit since December 2025), in the caption, all from the **mid-size range
-  (about 10K–1M posts)**, never a mega tag. Always `#screentime`; 2 core tags from #digitaldetox
+  3–5 (Instagram's hard limit is 5 since December 2025), in the caption, all from the **mid-size range
+  (about 10K–1M posts)**, never a mega tag. Often `#screentime`, but no tag (that one included) on more than
+  3 posts in a row (2026-12-25, against the spam flags); 2 core tags from #digitaldetox
   #socialmediadetox #unplug #offline #doomscrolling; 1 topic tag from the list in the playbook
   (e.g. #productivitytips #studyinspo #revision #jomo #switchoff #disconnecttoreconnect); 1 moment tag
   when there is one (#newyearsresolution, #examseason), otherwise a second topic tag. Never #instagram,

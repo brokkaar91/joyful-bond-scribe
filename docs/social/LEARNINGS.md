@@ -4,6 +4,30 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-25 — daily review: first native video; carousel flagged a 4th time
+
+- **Error:** the 2026-12-24 carousel ("It's when", 6 slides) was flagged "potential spam" again and appeared
+  via the network at 18:41 (reach 1, views 2). Test 1 (6 instead of 8 slides) failed. That makes four in a row.
+- **Judged (TikTok, ≥24 h):** "52 books" 206 views, 2.07 s average of 25.5 s; "No bottom" 212 views, 2.65 s of
+  29.5 s; "37 dog videos" 252 views, 1.86 s; "11:47 PM" 285 views, 1.86 s. All under 3 s: the slide-video format
+  is killed (it already was on 24 Dec). The TikTok photo carousel of 24 Dec did go through (first one that
+  worked) but has no metrics yet: judge it tomorrow.
+- **Judged (Instagram):** last 9 posts reach 0–2, 0 shares, 0 saves, 0 follows. The Story of 24 Dec had 2 views
+  (scheduled before the pause).
+- **Scale:** nothing qualifies (no ≥5 s average, no share, save or follow in the last 7 days).
+- **Escalate:** the slide-video family had 0 follows after 10 days, so it is already replaced by family A, the
+  7–12 s native video. No native video had been posted yet (24 Dec was a carousel day): today is day 1.
+- **Followers:** Buffer gives no follower count; 0 follows from any post since 15 Dec. Geoff to read the real
+  count in the apps; it goes in the next entry.
+- **Changed today:** first native video (8.2 s, hook-relatable, a Christmas dinner moment, no fact, no number to
+  check). Hashtags: #screentime and #socialmediadetox were on 6 posts in a row, which breaks our own "no tag on
+  more than 3 posts in a row" rule, so today none of the tags of the last 3 posts (#offline #unplug #jomo
+  #digitaldetox, 4 tags). The "always #screentime" rule is changed in PLAYBOOK.md and BRAND.md.
+- **Next carousel (Sat 26 Dec), all remaining spam causes at once:** no waitlist line and no footer in the
+  caption, a hashtag set not used in the last 7 days, 4 tags, a random minute, a new look for slide 1.
+  If it is still flagged, the cause is the account or the API carousel itself: then carousels pause and
+  Instagram gets only Reels until the account has some reach.
+
 ## 2026-12-24 — strategy reset (Geoff: "no followers, change the strategy")
 
 - 9 days, Instagram: reach 0–7 per post, 0 shares, 0 saves, 0 follows; 3 of the last 4 carousels

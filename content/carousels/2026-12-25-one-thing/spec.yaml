@@ -1,0 +1,33 @@
+title: Just checking one thing
+hook_type: hook-relatable
+format_family: "A, short native text video; video only (Friday, no carousel)"
+# Daily native video (PLAYBOOK "Current strategy", reset 2026-12-24). First native cut ever:
+# 7-12 s, no logo bar, hook in the first frame, no facts (a relatable moment needs no source).
+video_keep: "2,3"
+slides:
+  - type: hook
+    title: "Christmas dinner. *“Just checking one thing.”*"
+  - type: statement
+    title: "*40 minutes* later, the pie is gone."
+  - type: statement
+    title: "The feed will be there tomorrow. *This table won’t.*"
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "Christmas dinner. “Just checking one thing.”"
+  - "40 minutes later, the pie is gone."
+  - "The feed will be there tomorrow. This table won't."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  Phone at Christmas dinner: "just checking one thing."
+
+  Then the pie is gone and nobody saved you a slice. The feed will still be there tomorrow.
+
+  How many phones are on your table right now? Give us a number.
+
+  #offline #unplug #jomo #digitaldetox
+tiktok_caption: |
+  Christmas dinner phone check: "just one thing." Then the pie's gone. How many phones are on your table right now? #offline #unplug #jomo #digitaldetox

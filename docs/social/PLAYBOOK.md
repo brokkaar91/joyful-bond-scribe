@@ -48,7 +48,8 @@ hook labels inside a format that was failing as a whole. New rules:
    - **No fixed sentences.** No footer, no repeated CTA line in captions; every caption written new.
      Before posting, compare it with the last 14 captions: no sentence of 6+ words may repeat.
    - **Hashtags rotate:** 3–5 per post from the pool, never the same set twice in 7 days, and no
-     single tag on more than 3 posts in a row.
+     single tag on more than 3 posts in a row, #screentime included (2026-12-25: #screentime and
+     #socialmediadetox had been on 6 posts in a row).
    - **Time varies:** post at a random minute in a window (video 16:30–18:00, carousel 18:30–20:30)
      instead of 17:00/19:00 sharp; never two feed posts within 4 hours.
    - **No links** or domains in captions or first comments (Instagram treats them as spam).
@@ -132,7 +133,7 @@ Post counts (best-hashtags.com, counted 2024–2025, so treat as rough sizes):
 
 | Tag | Posts | Use |
 |---|---|---|
-| #screentime | ~159K | always |
+| #screentime | ~159K | often, but never on more than 3 posts in a row |
 | #digitaldetox | ~167K–233K | core |
 | #socialmediadetox | ~58K | core |
 | #unplug | ~443K | core |
@@ -147,7 +148,7 @@ Post counts (best-hashtags.com, counted 2024–2025, so treat as rough sizes):
 | #focus / #productivity / #studytips | ~52M / ~5.5M / ~2.2M | too big, don't use |
 | #instagram | ~1.75B | never |
 
-Recipe: `#screentime` + 2 core + 1 topic + 1 moment (or a second topic). Vary the core tags so we
+Recipe: `#screentime` (unless it was on the last 3 posts) + 2 core + 1 topic + 1 moment (or a second topic). Vary the core tags so we
 learn which brings reach; Buffer shows reach per post, so after ~10 posts per tag combination
 compare them in the Monday review. Re-check sizes once a quarter.
 
