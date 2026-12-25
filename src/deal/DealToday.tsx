@@ -22,6 +22,7 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
+import NewHere from './NewHere';
 import { useDeals, type DealRow } from './useDeals';
 import { WORD_COLOR, leftText, shortDeal, timesWord } from './words';
 
@@ -187,6 +188,7 @@ export default function DealToday() {
         ) : (
           <>
             {focus ? quietCard : null}
+            {deals.length > 0 ? <NewHere /> : null}
             {deals.length > 0 ? agreements : null}
             {!apps.entitled && freeApp === null && free && resting.length > 0 ? <FreeAppCard active={free} resting={restingApps(all, active, apps.usual)} /> : null}
             {!focus && deals.length > 0 ? quietCard : null}
