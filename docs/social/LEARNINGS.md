@@ -23,6 +23,8 @@ conclusion. Rules for deciding are in `PLAYBOOK.md`.
   check). Hashtags: #screentime and #socialmediadetox were on 6 posts in a row, which breaks our own "no tag on
   more than 3 posts in a row" rule, so today none of the tags of the last 3 posts (#offline #unplug #jomo
   #digitaldetox, 4 tags). The "always #screentime" rule is changed in PLAYBOOK.md and BRAND.md.
+- **Instagram sound failed:** Buffer says the channel must be connected through Facebook Login to search
+  and attach music. Reel posted without sound; Geoff asked to reconnect.
 - **Next carousel (Sat 26 Dec), all remaining spam causes at once:** no waitlist line and no footer in the
   caption, a hashtag set not used in the last 7 days, 4 tags, a random minute, a new look for slide 1.
   If it is still flagged, the cause is the account or the API carousel itself: then carousels pause and
