@@ -11,6 +11,7 @@ Gedeeld geheugen van de CEO-taak en alle agents (Geoff, 2026-12-25).
 | `rapporten/` | korte terugmelding per taak | de taken zelf |
 | `SCOREBOARD.md` | cijfers per dag, alleen wat echt gemeten is | CEO |
 | `DECISIONS.md` | besluiten van de CEO-taak en van Geoff over het bedrijf | CEO |
+| `SEARCH-CONSOLE.md` | cijfers uit Google Search Console (zoekwoorden, pagina's, indexering) | CEO, via het browsergesprek |
 | `LEARNINGS.md` | wat werkte en wat niet (social staat in `docs/social/LEARNINGS.md`) | CEO |
 
 **Deze repo is openbaar.** Zet hier nooit: omzet, kosten, bankgegevens, sleutels, namen of adressen van

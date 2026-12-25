@@ -22,7 +22,9 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
   Android-gebruikers gezocht om te testen; actie: op de wachtlijst het vakje voor de bèta aanvinken.
 
 ## Blog (dagelijks) en vergelijkingen (wekelijks)
-- Geen extra opdracht. De lifetime-regel hierboven geldt voor alles wat je nieuw schrijft of bijwerkt.
+- Lees `docs/company/SEARCH-CONSOLE.md` ("Kansen"). Kies onderwerpen en titels die aansluiten op zoekwoorden met
+  veel vertoningen en weinig klikken (nu: "screen time limit", "app timer", "best app blocker android"), en link
+  vanuit elk nieuw artikel naar /features/app-timers/, de schermtijdcalculator en best-app-blockers-android. De lifetime-regel hierboven geldt voor alles wat je nieuw schrijft of bijwerkt.
 
 ## Pers en creators (vrijdag)
 - Vraag creators ook of ze nu willen meetesten op Android.
