@@ -2663,10 +2663,10 @@
       "fr": "Tes données restent sur ton téléphone"
      },
      "intro": {
-      "en": "Which apps you open, for how long, and what you answered during a pause: all of it lives on your phone and nowhere else.",
-      "nl": "Welke apps je opent, hoe lang, en wat je antwoordde tijdens een pauze: het staat allemaal op je telefoon en nergens anders.",
-      "de": "Welche Apps du öffnest, wie lange und was du in einer Pause geantwortet hast: Das alles liegt auf deinem Handy und nirgendwo sonst.",
-      "fr": "Les apps que tu ouvres, combien de temps, et ce que tu as répondu pendant une pause : tout ça vit sur ton téléphone et nulle part ailleurs."
+      "en": "Which apps you open, for how long, and what you chose at a pause: all of it lives on your phone and nowhere else.",
+      "nl": "Welke apps je opent, hoe lang, en wat je koos bij een pauze: het staat allemaal op je telefoon en nergens anders.",
+      "de": "Welche Apps du öffnest, wie lange und was du in einer Pause gewählt hast: Das alles liegt auf deinem Handy und nirgendwo sonst.",
+      "fr": "Les apps que tu ouvres, combien de temps, et ce que tu as choisi pendant une pause : tout ça vit sur ton téléphone et nulle part ailleurs."
      },
      "steps": [
       {
