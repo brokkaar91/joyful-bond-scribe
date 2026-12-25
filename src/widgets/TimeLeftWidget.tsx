@@ -1,6 +1,7 @@
 import React from 'react';
 import { FlexWidget, ImageWidget, OverlapWidget, SvgWidget } from 'react-native-android-widget';
 
+import { appLink } from '@/config/trial';
 import { tr } from '@/i18n';
 import { formatDuration, sizeToFit } from '@/lib/format';
 import { fits } from '@/lib/screenTimeWidget';
@@ -161,12 +162,12 @@ function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record
 function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 'time' | 'measured' | 'icons'> & Room): { uri: string; picture: React.JSX.Element } {
   const { k, room, height } = space;
   if (!measured) {
-    return { uri: 'screenlimit://health', picture: <Message {...space} shield={SHIELD_SVG} title={tr('Allow usage access')} text={tr('Then ScreenLimit can show what is left.')} /> };
+    return { uri: appLink('health'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Allow usage access')} text={tr('Then ScreenLimit can show what is left.')} /> };
   }
   if (!time) {
-    return { uri: 'screenlimit://settings/budget', picture: <Message {...space} shield={SHIELD_SVG} title={tr('Give your apps a limit')} text={tr('Then you see here how much is left.')} /> };
+    return { uri: appLink('settings/budget'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Give your apps a limit')} text={tr('Then you see here how much is left.')} /> };
   }
-  const uri = 'screenlimit://today';
+  const uri = appLink('today');
   if (time.kept !== null) {
     // Nothing used yet today, so every ring is full: what you kept yesterday says more.
     const title = tr('You kept {time} yesterday', { time: formatDuration(time.kept) });
@@ -217,7 +218,7 @@ function FocusButtons({ k, room, height }: Room) {
       {options.map((m) => (
         <FlexWidget
           key={m}
-          {...open(`screenlimit://focus?minutes=${m}`)}
+          {...open(appLink(`focus?minutes=${m}`))}
           style={{ flex: 1, height, borderRadius: 16, backgroundColor: '#161C2B', borderWidth: 1, borderColor: '#2A3147', justifyContent: 'center', alignItems: 'center', flexDirection: 'column' }}
         >
           <T text={big[m]} size={sizeToFit(big[m], 17 * k, inside)} weight="800" color={WHITE} />
@@ -234,7 +235,7 @@ function FocusBar({ focus, k, room, height }: { focus: NonNullable<TimeLeftWidge
   const until = fits(focus.until, 12 * k, inside - textWidth(focus.left, 15 * k) - 8) ? focus.until : tr('Focus');
   return (
     <FlexWidget
-      {...open('screenlimit://focus?stop=1')}
+      {...open(appLink('focus?stop=1'))}
       style={{ width: 'match_parent', height, borderRadius: 16, backgroundColor: '#0D2B23', borderWidth: 1, borderColor: '#2F8F6E', paddingHorizontal: 12, justifyContent: 'center', flexDirection: 'column', flexGap: height >= 46 ? 6 : 3 }}
     >
       <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>

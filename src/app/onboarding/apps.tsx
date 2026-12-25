@@ -20,7 +20,6 @@ import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & RankedApp;
 
-const OWN_PACKAGE = 'com.getscreenlimit.app';
 
 /**
  * O2 — Apps (Geoff, 2026-10-13: design AK4). One list by time, from the
@@ -64,7 +63,7 @@ export default function Apps() {
       // not ScreenLimit, not the phone's own dialer, messages or maps.
       const rows: Candidate[] = installed
         .filter((a) => categoryFor(a.packageName) !== 'ai')
-        .filter((a) => !isNeverPaused(a.packageName) && a.packageName !== OWN_PACKAGE)
+        .filter((a) => !isNeverPaused(a.packageName))
         .map((app) => ({
           ...app,
           dailyMinutes: perApp[app.packageName] ?? 0,

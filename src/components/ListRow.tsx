@@ -19,6 +19,7 @@ export default function ListRow({
   value,
   onPress,
   toggle,
+  switchOn,
   danger,
   first,
   leading,
@@ -30,6 +31,8 @@ export default function ListRow({
   value?: string;
   onPress?: () => void;
   toggle?: { value: boolean; onChange: (v: boolean) => void };
+  /** A switch next to a row that opens something itself. */
+  switchOn?: { value: boolean; onChange: (v: boolean) => void };
   danger?: boolean;
   first?: boolean;
   /** Replaces the icon tile, e.g. an AppIcon. */
@@ -52,11 +55,26 @@ export default function ListRow({
       </View>
       {value ? <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>{value}</Text> : null}
       {toggle ? <Toggle value={toggle.value} onChange={toggle.onChange} label={title} /> : null}
-      {onPress && !toggle ? <Icon name="chev" size={18} color={c.textSecondary} /> : null}
+      {onPress && !toggle && !switchOn ? <Icon name="chev" size={18} color={c.textSecondary} /> : null}
     </>
   );
 
   const style = [styles.row, !first && { borderTopWidth: 1, borderTopColor: c.hairline }];
+  if (onPress && switchOn) {
+    return (
+      <View style={[...style, { gap: space.md }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={detail ? tr('{title}. {detail}', { title, detail }) : title}
+          onPress={onPress}
+          style={({ pressed }) => [styles.open, { opacity: pressed ? 0.7 : 1 }]}
+        >
+          {body}
+        </Pressable>
+        <Toggle value={switchOn.value} onChange={switchOn.onChange} label={title} />
+      </View>
+    );
+  }
   if (onPress && !toggle) {
     return (
       <Pressable
@@ -74,6 +92,7 @@ export default function ListRow({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 68, paddingVertical: space.sm },
+  open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 52 },
   tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
 });

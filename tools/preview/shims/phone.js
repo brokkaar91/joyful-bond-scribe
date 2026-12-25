@@ -16,7 +16,7 @@ export const cfg = {
   empty: get('empty', '0') === '1',
   done: get('done', '0') === '1',
   friend: get('friend', ''),
-  // The trial app (docs/PROEF.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
+  // The trial app (docs/EENVOUDIG.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
   version: get('version', ''),
   free: get('free', '0') === '1',
 };

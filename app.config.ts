@@ -6,18 +6,21 @@ import type { ExpoConfig } from 'expo/config';
  * foreground service, overlay permission, <queries>) are added by the config
  * plugin in modules/pauseloop-native/plugin.
  */
+/** The trial app next to the real one (docs/EENVOUDIG.md); same switch as src/config/trial.ts. */
+const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
+
 const config: ExpoConfig = {
-  name: 'ScreenLimit',
+  name: PROEF ? 'ScreenLimit Test' : 'ScreenLimit',
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
-  scheme: 'screenlimit',
+  scheme: PROEF ? 'screenlimitproef' : 'screenlimit',
   version: '1.0.0',
   orientation: 'portrait',
   platforms: ['android'],
   // The app is dark (Aurora) everywhere, so the system UI matches it.
   userInterfaceStyle: 'dark',
   backgroundColor: '#070A12',
-  icon: './assets/icon.png',
+  icon: PROEF ? './assets/proef/icon.png' : './assets/icon.png',
   splash: {
     image: './assets/splash.png',
     resizeMode: 'contain',
@@ -25,7 +28,7 @@ const config: ExpoConfig = {
   },
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
-    package: 'com.getscreenlimit.app',
+    package: PROEF ? 'com.getscreenlimit.app.proef' : 'com.getscreenlimit.app',
     // Usage data never leaves the phone (CLAUDE.md rule 1), so Android's
     // automatic backup to Google Drive is off too.
     allowBackup: false,
@@ -41,9 +44,9 @@ const config: ExpoConfig = {
     // monochrome layer.
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundImage: './assets/adaptive-background.png',
+      backgroundImage: PROEF ? './assets/proef/adaptive-background.png' : './assets/adaptive-background.png',
       monochromeImage: './assets/monochrome-icon.png',
-      backgroundColor: '#1A1648',
+      backgroundColor: PROEF ? '#7EE8C1' : '#1A1648',
     },
     // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
     permissions: [

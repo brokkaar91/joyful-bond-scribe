@@ -1,0 +1,28 @@
+# Branch `eenvoudig`: the simpler app, to try
+
+Started 2026-12-25 from `main`. Geoff finds the app still too technical and Today too full, and wants to
+try the ideas on his phone without touching the real app. **Never merge or push this to `main` without his yes.**
+The older trial (branch `proef`) stays as it is; only its separate test app was taken over.
+
+## What is different
+- **Today**: how much time is left (with the apps), one Focus button, what comes next. Figures moved to
+  Insights → "Today in numbers" (`src/app/day.tsx`). A status line only when something is wrong.
+- **Rules** (was Blocks): your apps, closed at set times, for all your apps. One place for everything you can set.
+- **One page per app** (`src/app/settings/app.tsx`): its limit, when it is closed, what happens by itself.
+  Questions in plain words, the feature's name small above them. Changes hold at once.
+- **Settings**: only the phone, the plan, help and privacy.
+- The colors of the pause shields come back: violet = opening an app, green = scrolling, blue = Focus and blocks.
+- One limit: the total is the sum of the App limits.
+
+The engine, the pauses and the database are those of the real app.
+
+## The test app
+Profile `proef` (`EXPO_PUBLIC_PROEF=1`): "ScreenLimit Test", package `com.getscreenlimit.app.proef`, mint icon,
+Premium open, no RevenueCat. Without that switch the app builds as ScreenLimit. It replaces the older test app on
+the phone (same package). Build: `bash scripts/build-local.sh --proef out.apk`.
+
+## Only here
+Dutch and English. German, French, the manual, website and store texts follow if this version wins.
+
+## Assumed, to be answered by Geoff
+Time left first · set up per app · plain words first, feature name small · one limit.

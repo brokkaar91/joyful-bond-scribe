@@ -123,6 +123,10 @@ class SettingsLauncher(private val context: Context) {
     ops.stopWatchingMode(listener)
   }
 
+  /** Another app's page in Android's settings (App info), for the trial app: putting the real one to rest. */
+  fun openAppInfo(packageName: String): Boolean =
+    open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+
   fun openNotifications() = open(
     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
       .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),

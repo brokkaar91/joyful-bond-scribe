@@ -192,6 +192,19 @@ export default function Week() {
           </View>
         </GlassCard>
 
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/day')}
+          style={({ pressed }) => [styles.worth, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
+        >
+          <Icon name="bars" size={22} color={c.link} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Today in numbers')}</Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Where your time went, and how often you opened your apps')}</Text>
+          </View>
+          <Icon name="chev" size={16} color={c.textMuted} />
+        </Pressable>
+
         {hasBefore && back.totalMinutes > 0 ? (
           <Pressable
             accessibilityRole="button"

@@ -16,13 +16,11 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
+import { isScreenLimit } from '@/config/trial';
 import { useAppIcons } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
-
-/** ScreenLimit itself never appears in its own list. */
-const SELF = 'com.getscreenlimit.app';
 
 /** Settings → Apps: which apps get a pause, and which get Think first. */
 export default function AppsSettings() {
@@ -59,7 +57,7 @@ export default function AppsSettings() {
     return [
       ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
       ...installed
-        .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && a.packageName !== SELF)
+        .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && !isScreenLimit(a.packageName))
         .map((a) => ({ packageName: a.packageName, label: a.label })),
     ];
   }, [usage.apps, installed]);

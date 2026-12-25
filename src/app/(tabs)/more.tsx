@@ -7,10 +7,8 @@ import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type 
 import { shareMyData } from '@/services/exportData';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { FEATURES, PATH_ENABLED } from '@/config/features';
+import { FEATURES } from '@/config/features';
 import { INVITES_ENABLED } from '@/config/billing';
-import { FIRMNESS_META } from '@/lib/firmness';
-import { appLimitSummary } from '@/lib/appLimitSummary';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
@@ -18,7 +16,6 @@ import { useAccount } from '@/store/account';
 import { formatDay } from '@/lib/format';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
-import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 import { languageName } from '@/i18n/detect';
@@ -28,14 +25,12 @@ export default function More() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const settings = useSettings();
-  const usage = useUsage();
   const account = useAccount();
   useEffect(() => {
     if (accountsAvailable() && !account.loaded) void account.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const selected = usage.apps.filter((a) => a.selected);
   const premium = usePremium((s) => s.entitlement);
   const entitled = usePremium((s) => s.entitled);
   const planValue = !entitled
@@ -61,34 +56,9 @@ export default function More() {
     }[];
   }[] = [
     {
-      label: tr('Your apps & blocks'),
-      rows: [
-        {
-          icon: 'home' as IconName, title: tr('Apps'),
-          value: selected.map((a) => a.label).join(', ') || tr('None chosen'),
-          href: '/settings/apps',
-        },
-        { icon: 'shield' as IconName, title: tr('Your pause'), value: FIRMNESS_META[settings.firmness.scroll].label, href: '/settings/modules' },
-        {
-          icon: 'bars' as IconName, title: tr('App limit'),
-          value: appLimitSummary(settings.appTimers),
-          href: '/settings/budget',
-        },
-        ...(FEATURES.doomscroll
-          ? [{
-              icon: 'wave' as IconName, title: tr('Scroll limit'),
-              value: settings.isModuleOn('doomscroll') ? tr('A pause in the middle of a long scroll') : tr('Off'),
-              href: '/settings/doomscroll',
-            }]
-          : []),
-        ...(FEATURES.hard ? [{ icon: 'lock' as IconName, title: tr('Strict mode'), value: tr('A block you can’t stop halfway'), href: '/settings/hard-block' }] : []),
-        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
-        ...(PATH_ENABLED ? [{ icon: 'shield' as IconName, title: tr('Your path'), value: tr('How your blocks get lighter over time'), href: '/path' }] : []),
-      ],
-    },
-    {
       label: tr('Your phone'),
       rows: [
+        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('What ScreenLimit may do on your phone'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
@@ -236,7 +206,7 @@ export default function More() {
           </View>
         ))}
 
-        <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{tr('Time back and the weekly report live in Insights.')}</Text>
+        <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{tr('Your apps, limits and blocks are under Rules.')}</Text>
         <Chip label={tr('No analytics. No trackers. No ads.')} tone="tint" style={styles.centered} />
       </ScrollView>
     </ScreenBackground>

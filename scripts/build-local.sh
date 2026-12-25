@@ -5,6 +5,7 @@
 #
 #   EXPO_TOKEN=… bash scripts/build-local.sh [out.aab]             the store file (about 20 minutes, Linux x64)
 #   EXPO_TOKEN=… bash scripts/build-local.sh --premium [out.apk]   to test on a phone, with Premium switched on
+#   EXPO_TOKEN=… bash scripts/build-local.sh --proef [out.apk]     the separate "ScreenLimit Test" (docs/EENVOUDIG.md)
 #   bash scripts/build-local.sh --setup                            only install the tools
 #
 # Tools (JDK 17, Android SDK and NDK, about 5 GB) go to $SCREENLIMIT_ANDROID and are kept.
@@ -62,6 +63,11 @@ if [ "${1:-}" = "--premium" ]; then
   OUT=${2:-$A/app-premium.apk}
   export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a,armeabi-v7a # phones only, half the work
 fi
+if [ "${1:-}" = "--proef" ]; then
+  PROFILE=proef
+  OUT=${2:-$A/app-proef.apk}
+  export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a,armeabi-v7a
+fi
 trap 'rm -rf "$A/work" "$A/tmp"' EXIT # work holds the signing key while it builds
 rm -rf "$A/work" "$A/tmp" && mkdir -p "$A/work" "$A/tmp"
 # A temp folder of its own: the bundler keeps compiled files in there, with the profile's settings
@@ -72,7 +78,7 @@ export GRADLE_OPTS="-Dorg.gradle.workers.max=4 -Dorg.gradle.daemon=false"
 cd "$REPO"
 npx --yes eas-cli@latest build --local --platform android --profile "$PROFILE" --non-interactive --output "$OUT"
 WANT=off
-if [ "$PROFILE" = "preview-premium" ]; then WANT=on; fi
+if [ "$PROFILE" != "production" ]; then WANT=on; fi
 if ! python3 "$REPO/scripts/check-premium-flag.py" "$OUT" "$WANT"; then
   mv "$OUT" "$OUT.wrong"
   echo "Premium should be $WANT in this build. Do not use $OUT.wrong." >&2
