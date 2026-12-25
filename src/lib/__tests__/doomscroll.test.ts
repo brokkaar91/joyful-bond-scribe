@@ -5,7 +5,6 @@ import {
   firstCheckAt,
   isScrolling,
   loopsFor,
-  metersLabel,
   nextCheckAt,
   nextSampleAt,
   sampleRun,
@@ -66,7 +65,6 @@ describe('summarizeWeek', () => {
     endedAt: at(h).getTime() + minutes * 60_000,
     pauses: 1,
     outcome: 'continued',
-    meters: null,
     ...extra,
   });
 
@@ -87,20 +85,6 @@ describe('summarizeWeek', () => {
   it('does not call one stretch a pattern', () => {
     expect(summarizeWeek([s(23, 40)]).peak).toBeNull();
     expect(summarizeWeek([]).count).toBe(0);
-  });
-});
-
-describe('metersLabel', () => {
-  const dec = (n: number, d: number) => n.toFixed(d);
-  it('shows meters, and kilometres from a kilometre', () => {
-    expect(metersLabel(84.6, dec)).toBe('85\u00A0m');
-    expect(metersLabel(1234, dec)).toBe('1.2\u00A0km');
-  });
-
-  it('shows feet, and miles from a mile, only where people measure that way', () => {
-    expect(metersLabel(84, dec, true)).toBe('276\u00A0ft');
-    expect(metersLabel(2000, dec, true)).toBe('1.2\u00A0mi');
-    expect(metersLabel(84, dec, false)).toBe('84\u00A0m');
   });
 });
 

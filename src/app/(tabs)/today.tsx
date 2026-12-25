@@ -58,7 +58,6 @@ import { FOCUS_STOPS, durationLabel } from '@/lib/slider';
 import { protectionStatus } from '@/lib/protection';
 import { appName } from '@/lib/appName';
 import { limitedApps, timeBackFromTimers } from '@/lib/appTimers';
-import { dayKey } from '@/lib/day';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
 import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
@@ -151,7 +150,6 @@ export default function Today() {
   const [loads, setLoads] = useState(0);
   const guard = useSiteGuard((s) => s.guard);
   const [pausesToday, setPausesToday] = useState<Awaited<ReturnType<typeof pausesByPackageToday>>>({ perPackage: {}, thoughtFirst: 0 });
-  const [meters, setMeters] = useState<Record<string, number> | null>(null);
   /** Yesterday up to this time of day: half a day is not compared with a whole one. */
   const [yesterday, setYesterday] = useState<DayUsage | null>(null);
 
@@ -169,7 +167,6 @@ export default function Today() {
     setPausesToday(byPackage);
     setWeekDays(days);
     setYesterday(await systemUsage.yesterdayByNow().catch(() => null));
-    setMeters(PauseLoopNative.hasScrollMeter() ? await PauseLoopNative.getScrolledMeters(dayKey(new Date())) : null);
     setSession(list.find((x) => x.unbreakable) ?? list[list.length - 1] ?? null);
     setFocusSession([...list].reverse().find((x) => !x.unbreakable) ?? null);
     setSchedules(sch);
@@ -323,7 +320,6 @@ export default function Today() {
     usualDays: shownDays.slice(0, -1).filter((d) => d.total > 0).length + dayFraction(now),
   });
   const opensYesterday = yesterday && yesterday.total > 0 ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null;
-  const metersToday = meters ? [...chosen].reduce((m, pkg) => m + (meters[pkg] ?? 0), 0) : null;
   // Only full days with ScreenLimit, like the number next to it.
   const completeWeek = fullDaysSince(weekDays.slice(0, -1), settings.startedAt).filter((d) => d.total > 0);
 
@@ -518,7 +514,6 @@ export default function Today() {
       letGo={summary.letGo}
       pausesTotal={usage.pauseStats.total}
       thoughtFirst={pausesToday.thoughtFirst}
-      meters={metersToday}
       week={weekDays.length > 0 ? weekBars([...weekDays.slice(0, -1), usage.today], chosen, beforeDaily) : []}
     />
   );

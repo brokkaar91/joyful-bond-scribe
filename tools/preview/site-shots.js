@@ -23,7 +23,7 @@ const NIGHT = '2026-12-21T23:22:00+01:00', EVE = '2026-12-21T19:12:00+01:00', DA
 const base = 'premium=1&apps=4&days=40';
 const SHOTS = {
   pause: { at: DAY, url: `/pause/pause?demo=1&${base}`, wait: 9500 },
-  doomscroll: { at: DAY, url: `/pause/doomscroll?${TT}&minutes=15&loops=1&meters=84&${base}`, wait: 6500 },
+  doomscroll: { at: DAY, url: `/pause/doomscroll?${TT}&minutes=15&loops=1&${base}`, wait: 6500 },
   strict: { at: DAY, url: `/pause/hard-block?${IG}&blockLabel=__STUDY__&source=deep-pause&until=${until}&${base}`, wait: 8500 },
   today: { at: EVE, url: `/today?${base}`, wait: 3000 },
   insights: { at: EVE, url: `/week?${base}`, wait: 3500 },
@@ -32,7 +32,7 @@ const SHOTS = {
   storyhour: { at: EVE, url: `/week-story?demo=1&${base}`, wait: 3500 },
   invite: { at: EVE, url: `/invite?demo=1&${base}`, wait: 2500 },
   // Only for the Play Store; the site shows the pause by day.
-  night: { at: NIGHT, url: `/pause/doomscroll?demo=1&${TT}&minutes=15&loops=2&meters=84&late=1&alarm=07:30&${base}`, wait: 8500, store: true },
+  night: { at: NIGHT, url: `/pause/doomscroll?demo=1&${TT}&minutes=15&loops=2&late=1&alarm=07:30&${base}`, wait: 8500, store: true },
   sharecard: { at: EVE, url: `/week-story?demo=1&card=1&${base}`, wait: 2500, size: [360, 640] },
 };
 const STUDY = { en: 'Study', nl: 'Studeren', de: 'Lernen', fr: 'Révisions' };

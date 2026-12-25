@@ -3,8 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Polyline, Stop } from 'react-native-svg';
 
 import { FEATURES } from '@/config/features';
-import { formatDecimal, formatDuration, numberSize, weekdayLetter } from '@/lib/format';
-import { metersLabel } from '@/lib/doomscroll';
+import { formatDuration, numberSize, weekdayLetter } from '@/lib/format';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -40,8 +39,6 @@ export type TodayDashboardProps = {
   letGo: number;
   pausesTotal: number;
   thoughtFirst: number;
-  /** Meters scrolled today in the chosen apps; null when the phone cannot measure it. */
-  meters: number | null;
   week: WeekBar[];
   /** Shown full width right under Time back: the Focus card on Today. */
   afterTimeBack?: React.ReactNode;
@@ -51,7 +48,7 @@ export type TodayDashboardProps = {
  * Today as tiles (Geoff, 2026-09-29: design K1a). Time won back this week,
  * where the time went — per app, against the user's own usual, for today, the
  * week or the month — and small tiles for opened, let go, thought first, the
- * scroll meter and the week. Figures come
+ * week. Figures come
  * from src/lib/todayDashboard.ts; this only draws them.
  */
 export default function TodayDashboard(p: TodayDashboardProps) {
@@ -205,15 +202,6 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <Label text={tr('Thought first')} />
           <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.thoughtFirst}×`}</Text>
           <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('before AI')}</Text>
-        </Tile>
-      ) : null}
-
-      {/* Only where the phone can measure it: a dash says nothing. */}
-      {p.meters !== null ? (
-        <Tile>
-          <Label text={tr('Scroll meter')} />
-          <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{metersLabel(p.meters, formatDecimal)}</Text>
-          <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('your thumb today')}</Text>
         </Tile>
       ) : null}
 

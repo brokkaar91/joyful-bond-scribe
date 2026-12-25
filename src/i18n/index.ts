@@ -38,8 +38,6 @@ export function language(): Language {
  */
 const TWELVE_HOUR = new Set(['US', 'CA', 'AU', 'NZ', 'IN', 'PH', 'PK', 'BD', 'EG', 'SA', 'MY', 'MX', 'CO']);
 
-/** Countries that measure in feet and miles. */
-const IMPERIAL = new Set(['US', 'LR', 'MM']);
 
 /** The phone's country and clock, so English follows the local way. */
 export function setLocaleHints(hints: { region: string | null; clock24: boolean }): void {
@@ -50,11 +48,6 @@ export function setLocaleHints(hints: { region: string | null; clock24: boolean 
 /** False only in English, in a 12-hour country, on a phone set to 12 hours. */
 export function uses24hClock(): boolean {
   return current !== 'en' || clock24 || !region || !TWELVE_HOUR.has(region);
-}
-
-/** Feet and miles instead of meters, only in countries that use them. */
-export function usesImperial(): boolean {
-  return region !== null && IMPERIAL.has(region);
 }
 
 export type Vars = Record<string, string | number | null | undefined>;

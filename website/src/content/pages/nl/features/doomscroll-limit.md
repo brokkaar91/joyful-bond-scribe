@@ -45,11 +45,11 @@ Een lange scroll eindigt zelden omdat je dat besloot: een feed heeft geen laatst
 
 - **Video's tellen niet.** Een video kijken of een podcast luisteren is geen scrollen, dus een film of een college zet hem nooit in gang.
 - **Begin met de standaard.** Vijftien minuten, overdag en 's avonds laat, werkt voor de meeste mensen. Pas het na een week aan, als Inzichten je eigen patroon laat zien.
-- **Je cijfers zijn van jou.** Je minuten, hoe vaak je opende en hoe ver je scrolde blijven op je telefoon.
+- **Je cijfers zijn van jou.** Je minuten en hoe vaak je opende blijven op je telefoon.
 
 ## Privacy
 
-Om een lange scroll op te merken telt ScreenLimit hoe ver je scrolt in de apps die je koos. Alleen afstand, nooit wat er op je scherm staat, en er wordt niets verstuurd.
+Om scrollen van kijken te onderscheiden telt ScreenLimit op de achtergrond hoe ver je scrolt in de apps die je koos. Alleen afstand, nooit wat er op je scherm staat, en er wordt niets verstuurd.
 
 ## Gratis of Premium
 

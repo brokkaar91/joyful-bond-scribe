@@ -17,7 +17,7 @@ python3 build.py && node export.js
 ```
 
 `LETTERS=1` puts first letters where the app shows other companies' logos: no Instagram or TikTok logo in the store.
-Check that the numbers in the labels (`dur(...)`, "84 m", "22:30") still match the screens.
+Check that the numbers in the labels (`dur(...)`, "15 min", "22:30") still match the screens.
 
 `out/en/01.jpg … 08.jpg`, `out/nl/…`, `out/de/…` and `out/fr/…` are the 1080 × 1920 screenshots (cut from one panorama;
 1, 2 and 3 form one picture), `out/feature-en.jpg`, `-nl`, `-de` and `-fr` the 1024 × 500 feature

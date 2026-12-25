@@ -39,14 +39,14 @@ T = {
         cap7='Scroll less at night. Sleep more.',
         cap8='See your screen time go down.',
         c_pause='pause before TikTok',
-        c_scroll='paused mid-scroll',
+        c_scroll='Scroll limit',
         c_letgo='not opened today',
         c_bed='bedtime block',
         c_focus='focus',
         c_sleep='sleep',
         c_back='back this week',
-        k4n='84 m',
-        k4='scrolled in 15 min',
+        k4n='15 min',
+        k4='of scrolling, then a pause',
         k5n='8 → 16 → 24 s',
         k5='a little longer each time',
         k6n='30 min',
@@ -65,14 +65,14 @@ T = {
         cap7='Minder scrollen, meer slapen.',
         cap8='Zie je schermtijd dalen.',
         c_pause='pauze vóór TikTok',
-        c_scroll='gestopt midden in de scroll',
+        c_scroll='Scroll limit',
         c_letgo='vandaag niet geopend',
         c_bed='bedtijdblok',
         c_focus='focus',
         c_sleep='slaap',
         c_back='terug deze week',
-        k4n='84 m',
-        k4='gescrold in 15 min',
+        k4n='15 min',
+        k4='scrollen, dan een pauze',
         k5n='8 → 16 → 24 s',
         k5='elke keer iets langer',
         k6n='30 min',
@@ -91,14 +91,14 @@ T = {
         cap7='Weniger scrollen, mehr schlafen.',
         cap8='Weniger Handyzeit, jede Woche.',
         c_pause='Pause vor TikTok',
-        c_scroll='mitten im Scrollen gestoppt',
+        c_scroll='Scroll limit',
         c_letgo='heute nicht geöffnet',
         c_bed='Schlafenszeit-Sperre',
         c_focus='Focus',
         c_sleep='Schlaf',
         c_back='zurück diese Woche',
-        k4n='84 m',
-        k4='gescrollt in 15 Min.',
+        k4n='15 min',
+        k4='Scrollen, dann eine Pause',
         k5n='8 → 16 → 24 s',
         k5='jedes Mal etwas länger',
         k6n='30 Min.',
@@ -117,14 +117,14 @@ T = {
         cap7='Moins scroller la nuit. Mieux dormir.',
         cap8='Regarde ton temps d’écran baisser.',
         c_pause='pause avant TikTok',
-        c_scroll='stoppé en plein scroll',
+        c_scroll='Scroll limit',
         c_letgo='pas ouvert aujourd’hui',
         c_bed='blocage coucher',
         c_focus='focus',
         c_sleep='de sommeil',
         c_back='regagnées cette semaine',
-        k4n='84 m',
-        k4='scrollés en 15 min',
+        k4n='15 min',
+        k4='de scroll, puis une pause',
         k5n='8 → 16 → 24 s',
         k5='un peu plus long à chaque fois',
         k6n='30 min',
@@ -187,7 +187,7 @@ def panorama(lang):
     h.append('<h1 class="cap" style="left:1120px;top:60px;width:460px;text-align:right">%s</h1>' % t['cap3'])
     h.append(chip(140, 380, '12×', t['c_letgo']))
     h.append(chip(140, 590, '16 s', t['c_pause'], '#F3F6FF', 'rgba(196,181,253,0.5)'))
-    h.append(chip(26, 810, '84 m', t['c_scroll'], align='left'))
+    h.append(chip(26, 810, '15 min', t['c_scroll'], align='left'))
     h.append(chip(1260, 300, '22:30', t['c_bed'], '#C4B5FD', 'rgba(196,181,253,0.5)'))
     h.append(chip(1215, 520, '30 min', t['c_focus']))
     h.append(chip(1440, 650, dur(t, 8, 7), t['c_sleep'], '#F3B37A', 'rgba(243,179,122,0.6)', 'rgba(42,28,20,0.94)', '#DCC7B5'))
@@ -225,7 +225,7 @@ def feature(lang):
               '<span style="font-size:22px;line-height:28px;font-weight:700;color:#34D399;letter-spacing:0.2px">Screen Time Guard</span></div></div>'
               '<span class="b" style="font-size:34px;line-height:40px;letter-spacing:-0.4px;font-weight:700">%s</span></div>' % (logo(48), t['fg'])
             + chip(520, 150, '16 s', '', '#F3F6FF', 'rgba(196,181,253,0.5)').replace('<span class="l"></span>', '')
-            + chip(965, 250, '84 m', '').replace('<span class="l"></span>', '')
+            + chip(965, 250, '15 min', '').replace('<span class="l"></span>', '')
             + chip(520, 400, dur(t, 9, 18), '').replace('<span class="l"></span>', '')
             + '</div></body></html>')
 

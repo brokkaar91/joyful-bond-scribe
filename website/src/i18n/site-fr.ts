@@ -97,7 +97,7 @@ export const fr: SiteText = {
       ['Un peu plus long à chaque fois', '8, puis 16, puis 24 secondes pour respirer avant « 5 minutes de plus ».'],
       ['Ta journée en deux chiffres', 'Le temps passé dans l’app aujourd’hui, et combien de fois tu l’as ouverte. Ça reste sur ton téléphone.'],
       ['Ta nuit en vue', 'Après 23:00, la pause devient sombre et montre combien de sommeil il te reste avant ton réveil. Tu la veux plus tôt le soir ? C’est toi qui règles.'],
-      ['Un compteur de scroll', 'Vois jusqu’où ton pouce est allé, en mètres. Il fait aussi la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
+      ['Scroller, pas regarder', 'ScreenLimit fait la différence entre scroller et regarder : une longue vidéo ou un podcast n’a jamais de pause.'],
       ['Un écran qui s’assombrit', 'Si tu continues, l’écran devient peu à peu plus sombre et plus chaud. Tu préfères sans ? Désactive-le.'],
     ] as Pair[],
     shotPause: 'La Scroll limit : un bouclier vert qui respire avec toi, avec tes minutes et tes ouvertures du jour.',

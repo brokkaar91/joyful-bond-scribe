@@ -45,11 +45,11 @@ A long scroll rarely ends because you decided it should: a feed has no last page
 
 - **Videos don't count.** Watching a video or listening to a podcast is not scrolling, so a film or a lecture never triggers it.
 - **Start with the defaults.** Fifteen minutes, during the day and late at night, works for most people. Change them after a week, when Insights shows your own pattern.
-- **Your numbers are yours.** Your minutes, your opens and how far you scrolled stay on your phone.
+- **Your numbers are yours.** Your minutes and your opens stay on your phone.
 
 ## Privacy
 
-To notice a long scroll, ScreenLimit counts how far you scroll in the apps you chose. Distance only, never what is on screen, and it sends nothing anywhere.
+To tell scrolling from watching, ScreenLimit counts in the background how far you scroll in the apps you chose. Distance only, never what is on screen, and it sends nothing anywhere.
 
 ## Free or Premium
 

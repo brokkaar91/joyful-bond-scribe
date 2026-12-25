@@ -496,7 +496,6 @@ async function showScrollPause(app: Inside, due: Extract<Due, { why: 'scroll' }>
         label: due.label,
         minutes: String(due.minutes),
         loops: String(due.loops),
-        meters: String(due.meters),
         late: due.late ? '1' : '0',
       },
     });

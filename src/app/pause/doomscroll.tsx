@@ -15,8 +15,8 @@ import {
 import { openCountToday } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import { doneUntil } from '@/lib/doneForToday';
-import { formatClock, formatDecimal, formatDuration } from '@/lib/format';
-import { DEFAULT_DOOMSCROLL, metersLabel } from '@/lib/doomscroll';
+import { formatClock, formatDuration } from '@/lib/format';
+import { DEFAULT_DOOMSCROLL } from '@/lib/doomscroll';
 import { sleepLeftMin } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice, willDim } from '@/services/doomscroll';
@@ -44,7 +44,7 @@ function nextAt(clock: string | undefined): Date | null {
  * The Scroll limit's pause, over an app someone has been scrolling in for a
  * long, unbroken stretch (Geoff, 2026-09-28). It is the same screen as the
  * pause on opening (2026-12-25, `PauseLayout`): the line under the title says
- * how long and how far the thumb went, or late in the evening, with an alarm set,
+ * how long, or late in the evening, with an alarm set,
  * how much sleep is left. The card has today's minutes and opens, like every
  * pause; the question how it felt is gone (2026-12-25). The
  * shield breathes a little longer each time (8, 16, 24 seconds) before
@@ -57,7 +57,6 @@ export default function DoomscrollPause() {
     label?: string;
     minutes?: string;
     loops?: string;
-    meters?: string;
     late?: string;
     demo?: string;
     alarm?: string;
@@ -69,7 +68,6 @@ export default function DoomscrollPause() {
   const app = pkg ? appName(pkg, params.label, labels[pkg]) : params.label || tr('this app');
   const minutes = Number(params.minutes) || DEFAULT_DOOMSCROLL.afterMin;
   const loops = Math.min(3, Math.max(1, Number(params.loops) || 1));
-  const meters = Number(params.meters) || 0;
   const late = params.late === '1';
   const seconds = 8 * loops;
 
@@ -159,8 +157,6 @@ export default function DoomscrollPause() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Under 20 m the distance says little; then the minutes tell it.
-  const measured = meters >= 20;
   const sleep = late ? sleepLeftMin(new Date(), alarm) : null;
   const sub =
     sleep !== null
@@ -170,12 +166,7 @@ export default function DoomscrollPause() {
         })
       : !first
         ? tr('{minutes} minutes of scrolling by now, so this pause takes {seconds} s. Breathe along, then you choose.', { minutes, seconds })
-        : measured
-          ? tr('{minutes} minutes without a break, {distance} scrolled. Breathe along, then you choose.', {
-              minutes,
-              distance: metersLabel(meters, formatDecimal),
-            })
-          : tr('{minutes} minutes without a break. Breathe along, then you choose.', { minutes });
+        : tr('{minutes} minutes without a break. Breathe along, then you choose.', { minutes });
 
   return (
     <PauseLayout

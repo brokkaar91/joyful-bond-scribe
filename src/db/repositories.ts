@@ -379,13 +379,12 @@ export async function insertDoomscroll(p: { package: string; startedAt: number }
 
 export async function updateDoomscroll(
   id: number,
-  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome' | 'meters'>>,
+  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome'>>,
 ): Promise<void> {
   const columns: Record<string, string> = {
     endedAt: 'ended_at',
     pauses: 'pauses',
     outcome: 'outcome',
-    meters: 'meters',
   };
   const sets: string[] = [];
   const values: (string | number | null)[] = [];
@@ -408,7 +407,6 @@ export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
     ended_at: number | null;
     pauses: number;
     outcome: string | null;
-    meters: number | null;
   }>('SELECT * FROM doomscroll_sessions WHERE started_at >= ? ORDER BY started_at', [since]);
   return rows.map((r) => ({
     id: r.id,
@@ -418,7 +416,6 @@ export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
     endedAt: r.ended_at,
     pauses: r.pauses,
     outcome: (r.outcome as DoomscrollSession['outcome']) ?? null,
-    meters: r.meters,
   }));
 }
 

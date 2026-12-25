@@ -48,6 +48,8 @@ read it here; when a prompt or an older text says something else, this wins.
 - **Stay and keep scrolling, and the Scroll limit takes over:** it starts at 15 minutes, and you choose your own time. The
   same layout, with "5 more minutes" in the middle and the same card: minutes and opens today. It never asks how you feel
   ("do you feel better than when you started?" is gone since 2026-12-25).
+- **No meters scrolled:** never show or mention how far someone scrolled, in the app, a post or a picture (gone since
+  2026-12-25; it only measures in the background to tell scrolling from watching).
 - **Never two right after each other:** a limit that runs out just after a pause waits five minutes. Only a block that
   begins comes on the minute.
 - **An App limit that is used up** gives a longer pause, never a lock, and a heads-up at 80%.

@@ -1483,10 +1483,10 @@
     {
      "id": "settings",
      "title": {
-      "en": "Your limit, the scroll meter and dimming",
-      "nl": "Je limiet, de scrollmeter en dimmen",
-      "de": "Dein Limit, der Scroll-Meter und das Dimmen",
-      "fr": "Ta limite, le compteur de scroll et l’assombrissement"
+      "en": "Your limit and dimming",
+      "nl": "Je limiet en dimmen",
+      "de": "Dein Limit und das Dimmen",
+      "fr": "Ta limite et l’assombrissement"
      },
      "intro": {
       "en": "Change when the pause comes, and see your pattern.",
@@ -3057,10 +3057,10 @@
      ],
      "tips": [
       {
-       "en": "Website blocking and the scroll meter need it. Without it, they do nothing yet.",
-       "nl": "Websites blokkeren en de scrollmeter hebben het nodig. Zonder doen ze nog niets.",
-       "de": "Das Sperren von Websites und der Scroll-Meter brauchen es. Ohne das bewirken sie noch nichts.",
-       "fr": "Le Site block et le compteur de scroll en ont besoin. Sans lui, ils ne font encore rien."
+       "en": "Site block and dimming need it. Without it, they do nothing yet.",
+       "nl": "Site block en het dimmen hebben het nodig. Zonder doen ze nog niets.",
+       "de": "Site block und das Dimmen brauchen es. Ohne das bewirken sie noch nichts.",
+       "fr": "Le Site block et l’assombrissement en ont besoin. Sans lui, ils ne font encore rien."
       }
      ],
      "try": {

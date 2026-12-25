@@ -64,7 +64,7 @@ let left: { stretch: Stretch; at: number } | null = null;
 /** What is due in the app that is open: the Scroll limit pause, or a limit or block to decide on. */
 export type Due =
   | { why: 'limit' | 'block' }
-  | { why: 'scroll'; label: string; minutes: number; loops: number; meters: number; late: boolean };
+  | { why: 'scroll'; label: string; minutes: number; loops: number; late: boolean };
 
 let queue: Promise<void> = Promise.resolve();
 function inOrder<T>(task: () => Promise<T>): Promise<T> {
@@ -119,8 +119,7 @@ async function scheduleNext(s: Stretch, now: number, settings: DoomscrollSetting
 /** Close the database row of a run that reached the limit. */
 async function closeRow(s: Stretch, now: number, outcome: 'stopped' | 'left'): Promise<void> {
   if (s.rowId === null) return;
-  const meters = Math.max(0, (await metersNow(s.packageName)) - s.run.sinceMeters);
-  await updateDoomscroll(s.rowId, { endedAt: now, outcome, meters: Math.round(meters) }).catch(() => undefined);
+  await updateDoomscroll(s.rowId, { endedAt: now, outcome }).catch(() => undefined);
   s.rowId = null;
 }
 
@@ -252,7 +251,6 @@ export function doomscrollCheck(packageName: string, now = Date.now()): Promise<
       label: s.label,
       minutes: Math.max(1, Math.round((now - since) / 60_000)),
       loops,
-      meters: Math.round(meters === null ? 0 : Math.max(0, meters - s.run.sinceMeters)),
       late: isLate(new Date(now), settings),
     };
   });

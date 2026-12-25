@@ -540,9 +540,6 @@
  "5 more minutes": "5 Minuten mehr",
  "Keep going and the next pause is longer: 8, then 16, then 24 seconds.": "Machst du weiter, wird die nächste Pause länger: 8, dann 16, dann 24 Sekunden.",
  "A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.": "Eine Pause mitten in langem Scrollen. Sie sperrt nie: „5 Minuten mehr“ ist immer da.",
- "Scroll meter": "Scroll-Meter",
- "How far your thumb scrolled today in your chosen apps. Measured on this phone, never sent anywhere.": "Wie weit dein Daumen heute in deinen gewählten Apps gescrollt hat. Gemessen auf diesem Handy, nie irgendwohin geschickt.",
- "The scroll meter and dimming": "Der Scroll-Meter und das Dimmen",
  "Your own limit": "Dein eigenes Limit",
  "During the day": "Tagsüber",
  "Late in the evening": "Spät am Abend",
@@ -553,7 +550,6 @@
  "No long scrolls this week. When one reaches your limit, it shows up here.": "Diese Woche kein langes Scrollen. Erreicht eins dein Limit, siehst du es hier.",
  "Longest: {minutes} minutes without a break": "Am längsten: {minutes} Minuten ohne Pause",
  "Most often: {band}": "Am häufigsten: {band}",
- "Your thumb scrolled {distance} this week.": "Dein Daumen hat diese Woche {distance} gescrollt.",
  "Add a Bedtime block": "Schlafenszeit-Sperre hinzufügen",
  "Your Scroll limit": "Dein Scroll limit",
  "{n} long scroll": "{n} langes Scrollen",
@@ -700,7 +696,6 @@
  "Opened": "Geöffnet",
  "Thought first": "Erst gedacht",
  "before AI": "vor KI",
- "your thumb today": "dein Daumen heute",
  "gray = before ScreenLimit": "grau = vor ScreenLimit",
  "{day}: {time}": "{day}: {time}",
  "Biggest win: {app}, {pct}% less than your usual.": "Größter Erfolg: {app}, {pct} % weniger als sonst.",
@@ -1369,7 +1364,6 @@
  "The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.": "Die Pause kommt dann ein, zwei Sekunden später, und Site block geht nicht. Los geht es mit dem Nutzungszugriff.",
  "Switch it on anyway, so the backup is ready": "Trotzdem einschalten, dann steht der Ersatzweg bereit",
  "A break from {app}": "Eine Pause von {app}",
- "{minutes} minutes without a break, {distance} scrolled. Breathe along, then you choose.": "{minutes} Minuten ohne Pause, {distance} gescrollt. Atme mit, dann entscheidest du.",
  "{minutes} minutes without a break. Breathe along, then you choose.": "{minutes} Minuten ohne Pause. Atme mit, dann entscheidest du.",
  "{minutes} minutes of scrolling by now, so this pause takes {seconds} s. Breathe along, then you choose.": "Schon {minutes} Minuten am Scrollen, deshalb dauert diese Pause {seconds} s. Atme mit, dann entscheidest du.",
  "5 more minutes (after the pause)": "5 Minuten mehr (nach der Pause)",
@@ -1385,5 +1379,6 @@
  "You’ve already used it today. Tomorrow it’s back.": "Du hast es heute schon genutzt. Morgen ist es wieder da.",
  "You have this once a day, for all your apps together.": "Das geht einmal am Tag, für alle deine Apps zusammen.",
  "A real emergency? Open the app right away for {open} minutes, once a day.": "Ein echter Notfall? Öffne die App sofort für {open} Minuten, einmal am Tag.",
- "{minutes} minutes without a break. Stop now and you still get {time} of sleep. Breathe along, then you choose.": "{minutes} Minuten ohne Pause. Hörst du jetzt auf, schläfst du noch {time}. Atme mit, dann entscheidest du."
+ "{minutes} minutes without a break. Stop now and you still get {time} of sleep. Breathe along, then you choose.": "{minutes} Minuten ohne Pause. Hörst du jetzt auf, schläfst du noch {time}. Atme mit, dann entscheidest du.",
+ "Telling scrolling from watching, and dimming": "Scrollen von Schauen unterscheiden, und Dimmen"
 }

@@ -14,25 +14,21 @@ import {
   type IconName,
 } from '@/components';
 import { getSetting, setSetting } from '@/db/repositories';
-import { dayKey } from '@/lib/day';
 import {
   AFTER_CHOICES,
   DEFAULT_DOOMSCROLL,
   NIGHT_AFTER_CHOICES,
   effectiveSettings,
-  metersLabel,
   type DoomscrollSettings,
 } from '@/lib/doomscroll';
-import { formatDecimal, formatHour } from '@/lib/format';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { formatHour } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 /**
  * Scroll limit: the pause after 15 minutes of scrolling, free (2026-12-19),
- * longer each time, with the check-in and the scroll meter. Your own minutes
- * and the screen that slowly dims are Premium.
+ * longer each time, with your own minutes and a screen that slowly dims.
  */
 export default function DoomscrollSettingsScreen() {
   const { c, t } = useTheme();
@@ -41,14 +37,10 @@ export default function DoomscrollSettingsScreen() {
   const on = settings.isModuleOn('doomscroll');
 
   const [saved, setSaved] = useState<Partial<DoomscrollSettings> | null>(null);
-  const [today, setToday] = useState<number | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       void getSetting<Partial<DoomscrollSettings> | null>('doomscroll', null).then(setSaved);
-      void PauseLoopNative.getScrolledMeters(dayKey(new Date())).then((m) =>
-        setToday(Object.values(m).reduce((sum, v) => sum + v, 0)),
-      );
     }, []),
   );
 
@@ -105,17 +97,7 @@ export default function DoomscrollSettingsScreen() {
         ))}
       </GlassCard>
 
-      {today !== null && today >= 1 ? (
-        <GlassCard style={styles.card}>
-          <Text style={[t.label, { color: c.textMuted }]}>{tr('Scroll meter')}</Text>
-          <Text style={[t.numeric, { color: c.textPrimary }]}>{metersLabel(today, formatDecimal)}</Text>
-          <Text style={[t.caption, { color: c.textSecondary }]}>
-            {tr('How far your thumb scrolled today in your chosen apps. Measured on this phone, never sent anywhere.')}
-          </Text>
-        </GlassCard>
-      ) : null}
-
-      {on && needsAccessibility ? <AccessibilityNotice feature={tr('The scroll meter and dimming')} /> : null}
+      {on && needsAccessibility ? <AccessibilityNotice feature={tr('Telling scrolling from watching, and dimming')} /> : null}
 
       <GlassCard style={styles.card}>
         <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Your own limit')}</Text>

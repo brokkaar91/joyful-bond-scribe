@@ -540,9 +540,6 @@
  "5 more minutes": "Nog 5 minuten",
  "Keep going and the next pause is longer: 8, then 16, then 24 seconds.": "Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.",
  "A pause in the middle of a long scroll. It never blocks: “5 more minutes” is always there.": "Een pauze midden in lang scrollen. Hij blokkeert nooit: ‘Nog 5 minuten’ is er altijd.",
- "Scroll meter": "Scrollmeter",
- "How far your thumb scrolled today in your chosen apps. Measured on this phone, never sent anywhere.": "Hoe ver je duim vandaag scrolde in je gekozen apps. Gemeten op deze telefoon, nergens heen gestuurd.",
- "The scroll meter and dimming": "De scrollmeter en het dimmen",
  "Your own limit": "Je eigen limiet",
  "During the day": "Overdag",
  "Late in the evening": "Laat op de avond",
@@ -553,7 +550,6 @@
  "No long scrolls this week. When one reaches your limit, it shows up here.": "Deze week nog geen lange scrollsessies. Haalt er een je limiet, dan zie je hem hier.",
  "Longest: {minutes} minutes without a break": "Langste: {minutes} minuten zonder pauze",
  "Most often: {band}": "Het vaakst: {band}",
- "Your thumb scrolled {distance} this week.": "Je duim scrolde deze week {distance}.",
  "Add a Bedtime block": "Voeg een Bedtijd-blok toe",
  "Your Scroll limit": "Je Scroll limit",
  "{n} long scroll": "{n} lange scrollsessie",
@@ -700,7 +696,6 @@
  "Opened": "Geopend",
  "Thought first": "Zelf gedacht",
  "before AI": "vóór AI",
- "your thumb today": "je duim vandaag",
  "gray = before ScreenLimit": "grijs = vóór ScreenLimit",
  "{day}: {time}": "{day}: {time}",
  "Biggest win: {app}, {pct}% less than your usual.": "Grootste winst: {app}, {pct}% minder dan je gewone dag.",
@@ -1369,7 +1364,6 @@
  "The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.": "De pauze komt dan een of twee seconden later, en Site block werkt niet. Het begint met toegang tot je gebruiksgegevens.",
  "Switch it on anyway, so the backup is ready": "Toch aanzetten, dan staat de reserve klaar",
  "A break from {app}": "Even pauze van {app}",
- "{minutes} minutes without a break, {distance} scrolled. Breathe along, then you choose.": "{minutes} minuten zonder pauze, {distance} gescrold. Adem mee, daarna kies jij.",
  "{minutes} minutes without a break. Breathe along, then you choose.": "{minutes} minuten zonder pauze. Adem mee, daarna kies jij.",
  "{minutes} minutes of scrolling by now, so this pause takes {seconds} s. Breathe along, then you choose.": "Al {minutes} minuten aan het scrollen, dus deze pauze duurt {seconds} s. Adem mee, daarna kies jij.",
  "5 more minutes (after the pause)": "Nog 5 minuten (na de pauze)",
@@ -1385,5 +1379,6 @@
  "You’ve already used it today. Tomorrow it’s back.": "Je hebt hem vandaag al gebruikt. Morgen is hij er weer.",
  "You have this once a day, for all your apps together.": "Dit kan één keer per dag, voor al je apps samen.",
  "A real emergency? Open the app right away for {open} minutes, once a day.": "Echt een noodgeval? Open de app meteen voor {open} minuten, één keer per dag.",
- "{minutes} minutes without a break. Stop now and you still get {time} of sleep. Breathe along, then you choose.": "{minutes} minuten zonder pauze. Stop je nu, dan slaap je nog {time}. Adem mee, daarna kies jij."
+ "{minutes} minutes without a break. Stop now and you still get {time} of sleep. Breathe along, then you choose.": "{minutes} minuten zonder pauze. Stop je nu, dan slaap je nog {time}. Adem mee, daarna kies jij.",
+ "Telling scrolling from watching, and dimming": "Scrollen van kijken onderscheiden, en dimmen"
 }

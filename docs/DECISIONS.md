@@ -5,6 +5,12 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-25 — No more meters scrolled
+
+Geoff: "haal meters gescrolled uit de hele app, het heeft niet echt een functie en is verwarrend". Gone from Today, the pause,
+Insights, the settings, the manual, the site and the store pictures. The measuring itself stays in the background: it is how
+the Scroll limit tells scrolling from watching a video. So the privacy text and the accessibility declaration still name it.
+
 ## 2026-12-25 — No more "do you feel better?"
 
 Geoff: "voel je je beter dan toen je begon moet helemaal uit de app, en gewoon tijd en app open". The Scroll limit's pause has

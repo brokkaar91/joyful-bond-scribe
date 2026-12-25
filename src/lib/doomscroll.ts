@@ -1,5 +1,3 @@
-import { usesImperial } from '@/i18n';
-
 import { inTimeWindow } from './day';
 import { bandFor, type TimeBand } from './week';
 
@@ -106,8 +104,6 @@ export function isScrolling(meters: number, minutes: number): boolean {
 export type ScrollRun = {
   /** When the current unbroken scrolling began, or null while the thumb rests. */
   since: number | null;
-  /** The scroll meter at `since`, for "your thumb scrolled … in this stretch". */
-  sinceMeters: number;
   /** After "5 more minutes": the next pause counts from here, with the repeat limit. */
   moreAt: number | null;
   /** The last sample. */
@@ -117,7 +113,7 @@ export type ScrollRun = {
 
 /** A stretch that just began counts as scrolling until a sample says otherwise. */
 export function startRun(now: number, meters: number): ScrollRun {
-  return { since: now, sinceMeters: meters, moreAt: null, sampleAt: now, sampleMeters: meters };
+  return { since: now, moreAt: null, sampleAt: now, sampleMeters: meters };
 }
 
 /** "5 more minutes": the next, shorter limit counts from now. */
@@ -170,12 +166,11 @@ export function sampleRun(
   const next: ScrollRun = scrolling
     ? {
         since: run.since ?? run.sampleAt,
-        sinceMeters: run.since === null ? run.sampleMeters : run.sinceMeters,
         moreAt: run.moreAt,
         sampleAt: now,
         sampleMeters: current,
       }
-    : { since: null, sinceMeters: current, moreAt: null, sampleAt: now, sampleMeters: current };
+    : { since: null, moreAt: null, sampleAt: now, sampleMeters: current };
   const due = dueAt(next, s);
   // A minute early is close enough: alarms on Android are not to the second.
   return { run: next, due: due !== null && due <= now + 30_000 };
@@ -196,7 +191,6 @@ export type DoomscrollSession = {
   endedAt: number | null;
   pauses: number;
   outcome: 'stopped' | 'continued' | 'left' | null;
-  meters: number | null;
 };
 
 export type DoomscrollWeek = {
@@ -232,19 +226,4 @@ export function summarizeWeek(sessions: DoomscrollSession[], now = Date.now()): 
   // One stretch is not a pattern.
   if (best < 2) peak = null;
   return { count: sessions.length, longestMin: Math.round(longest), stopped, peak };
-}
-
-/** Meters in words: "85 m", or "1.2 km" from a kilometre. */
-export function metersLabel(
-  meters: number,
-  decimal: (n: number, digits: number) => string,
-  imperial: boolean = usesImperial(),
-): string {
-  // A no-break space, so the number and its unit stay on one line.
-  if (imperial) {
-    if (meters >= 1609.344) return `${decimal(meters / 1609.344, 1)}\u00A0mi`;
-    return `${Math.round(meters * 3.28084)}\u00A0ft`;
-  }
-  if (meters >= 1000) return `${decimal(meters / 1000, 1)}\u00A0km`;
-  return `${Math.round(meters)}\u00A0m`;
 }

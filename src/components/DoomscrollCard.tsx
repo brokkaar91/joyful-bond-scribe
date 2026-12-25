@@ -4,12 +4,9 @@ import { router, useFocusEffect } from 'expo-router';
 
 import { FEATURES } from '@/config/features';
 import { listDoomscroll } from '@/db/repositories';
-import { keysBetween } from '@/lib/day';
-import { metersLabel, summarizeWeek, type DoomscrollWeek } from '@/lib/doomscroll';
-import { formatDecimal } from '@/lib/format';
+import { summarizeWeek, type DoomscrollWeek } from '@/lib/doomscroll';
 import { bandLabel } from '@/lib/week';
 import { keyStart } from '@/lib/weekStory';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
@@ -18,15 +15,13 @@ import Icon from './Icon';
 
 /**
  * Insights: this week's doomscrolling. How many long, unbroken stretches
- * reached the limit, the longest, when they happen, how they felt, and how far
- * the thumb went. All from this phone, over the days from `from` to `to`: the
+ * reached the limit, the longest and when they happen. All from this phone, over the days from `from` to `to`: the
  * week in the title of the screen.
  */
 export default function DoomscrollCard({ from, to }: { from: string; to: string }) {
   const { c, t } = useTheme();
   const on = useSettings((s) => s.isModuleOn('doomscroll'));
   const [week, setWeek] = useState<DoomscrollWeek | null>(null);
-  const [meters, setMeters] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -34,9 +29,6 @@ export default function DoomscrollCard({ from, to }: { from: string; to: string 
       void listDoomscroll(keyStart(from))
         .then((rows) => setWeek(summarizeWeek(rows.filter((r) => r.dayKey <= to))))
         .catch(() => setWeek(null));
-      void Promise.all(keysBetween(from, to).map((key) => PauseLoopNative.getScrolledMeters(key)))
-        .then((perDay) => setMeters(perDay.reduce((sum, m) => sum + Object.values(m).reduce((a, b) => a + b, 0), 0)))
-        .catch(() => setMeters(0));
     }, [from, to]),
   );
 
@@ -73,9 +65,6 @@ export default function DoomscrollCard({ from, to }: { from: string; to: string 
               <Line text={trCount(week.stopped, 'You stopped at the pause {n} time', 'You stopped at the pause {n} times')} />
             ) : null}
             {week.peak ? <Line text={tr('Most often: {band}', { band: bandLabel(week.peak).toLowerCase() })} /> : null}
-            {meters >= 1 ? (
-              <Line text={tr('Your thumb scrolled {distance} this week.', { distance: metersLabel(meters, formatDecimal) })} />
-            ) : null}
           </View>
           {eveningPeak ? (
             <Link
