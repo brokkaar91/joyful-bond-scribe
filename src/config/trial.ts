@@ -8,6 +8,9 @@ export const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
 export const REAL_PACKAGE = 'com.getscreenlimit.app';
 export const TRIAL_PACKAGE = 'com.getscreenlimit.app.proef';
 
+/** As the phone's settings show it. */
+export const APP_NAME = PROEF ? 'ScreenLimit Test' : 'ScreenLimit';
+
 /** This app's own package name, as in app.config.ts. */
 export const OWN_PACKAGE = PROEF ? TRIAL_PACKAGE : REAL_PACKAGE;
 

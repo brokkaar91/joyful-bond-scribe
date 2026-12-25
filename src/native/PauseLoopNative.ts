@@ -104,6 +104,7 @@ type NativeModuleShape = {
   startDim?(packageName: string, rampMs: number, maxAlpha: number): Promise<boolean>;
   stopDim?(): Promise<void>;
   getOemName(): Promise<string>;
+  isSystemDark?(): Promise<boolean>;
   // Optional: a build from before it has none.
   getNextAlarm?(): Promise<number | null>;
   requestPinWidget?(name: string): Promise<boolean>;
@@ -267,6 +268,10 @@ export const PauseLoopNative = {
   },
   async stopDim(): Promise<void> {
     await native?.stopDim?.();
+  },
+  /** The phone's own dark mode; the app itself is always dark. */
+  async isSystemDark(): Promise<boolean> {
+    return (await native?.isSystemDark?.()) ?? true;
   },
   async getOemName(): Promise<string> {
     return (await native?.getOemName()) ?? 'unknown';

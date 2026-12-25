@@ -111,6 +111,7 @@ class PauseLoopNativeModule : Module() {
     AsyncFunction("openAppInfo") { packageName: String -> settings.openAppInfo(packageName) }
     AsyncFunction("openOemAutostartSettings") { settings.openOemAutostart() }
     AsyncFunction("getOemName") { settings.manufacturer() }
+    AsyncFunction("isSystemDark") { settings.isSystemDark() }
 
     // When the user's next alarm goes off (epoch ms), for the night pause's
     // "stop now: 7h 09m of sleep". Public without any permission; null when

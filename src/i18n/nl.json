@@ -1451,5 +1451,15 @@
  "How much time a day do you want to spend in each app, at most?": "Hoeveel tijd per dag wil je maximaal op elke app?",
  "Set a maximum for each app. When you reach it, you get a longer pause.": "Kies een maximum per app. Bereik je dat, dan krijg je een langere pauze.",
  "You get a heads-up before you reach your maximum. The app never locks. You can change this any time under Rules.": "Je krijgt een seintje voordat je je maximum bereikt. De app gaat nooit op slot. Je past dit altijd aan bij Regels.",
- "Set this maximum": "Zet dit maximum"
+ "Set this maximum": "Zet dit maximum",
+ "Downloaded apps": "Gedownloade apps",
+ "Allow": "Toestaan",
+ "Accessibility": "Toegankelijkheid",
+ "Done!": "Klaar!",
+ "Turn the switch on": "Zet de schakelaar aan",
+ "Tap “{name}”": "Tik op “{name}”",
+ "In Android’s settings, tap: {steps}": "Tik in de instellingen van Android op: {steps}",
+ "Then ScreenLimit comes back by itself.": "Daarna komt ScreenLimit vanzelf terug.",
+ "Then ScreenLimit comes back. If not, just tap back.": "Daarna komt ScreenLimit terug. Zo niet, tik dan op terug.",
+ "This is what you tap": "Hier tik je op"
 }

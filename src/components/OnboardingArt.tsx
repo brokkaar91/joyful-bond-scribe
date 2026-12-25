@@ -139,47 +139,6 @@ function GrowBar({ height, delay }: { height: number; delay: number }) {
   );
 }
 
-/**
- * NO2b / NO12c: what Android's own page will look like, with ScreenLimit's
- * switch going on, so people know what to look for before they leave.
- */
-export function SettingsHint({ page, text }: { page: string; text: string }) {
-  const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const on = useSharedValue(motion ? 0 : 1);
-  useEffect(() => {
-    if (!motion) return;
-    on.value = withRepeat(withSequence(withDelay(900, withTiming(1, { duration: 250 })), withDelay(2600, withTiming(0, { duration: 1 }))), -1);
-  }, [motion, on]);
-  const track = useAnimatedStyle(() => ({ backgroundColor: on.value > 0.5 ? '#8AB4F8' : '#5F6368' }));
-  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: 18 * on.value }] }));
-  return (
-    <View style={[styles.hint, { borderColor: c.glassBorder }]}>
-      <View style={styles.hintPhone} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Text style={[t.caption, { color: '#E8EAED', fontSize: 13 }]}>{page}</Text>
-        {['', 'ScreenLimit', ''].map((name, i) => (
-          <View key={i} style={[styles.hintRow, name ? { backgroundColor: 'rgba(138,180,248,0.12)' } : null]}>
-            <View style={[styles.hintIcon, { backgroundColor: name ? '#8B5CF6' : '#3C4043' }]} />
-            <View style={{ flex: 1 }}>
-              {name ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[t.caption, { color: '#E8EAED', fontSize: 12 }]}>{name}</Text> : <View style={styles.hintLine} />}
-            </View>
-            {name ? (
-              <Animated.View style={[styles.toggle, track]}>
-                <Animated.View style={[styles.toggleKnob, knob]} />
-              </Animated.View>
-            ) : (
-              <View style={[styles.toggle, { backgroundColor: '#5F6368' }]}>
-                <View style={styles.toggleKnob} />
-              </View>
-            )}
-          </View>
-        ))}
-      </View>
-      <Text style={[t.caption, { flex: 1, fontSize: 13, lineHeight: 18, color: c.textSecondary }]}>{text}</Text>
-    </View>
-  );
-}
-
 // ------------------------------------------------------------------ NO4 / NO8 · your life in years
 
 /**
@@ -566,13 +525,6 @@ const styles = StyleSheet.create({
   barSlot: { flex: 1, height: '100%', justifyContent: 'flex-end' },
   bar: { width: '100%', borderRadius: 8, backgroundColor: 'rgba(167,139,250,0.55)' },
   lockPill: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14 },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 18, padding: 10 },
-  hintPhone: { width: 150, borderRadius: 12, backgroundColor: '#121316', padding: 8, gap: 4 },
-  hintRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4, paddingHorizontal: 4, borderRadius: 6 },
-  hintIcon: { width: 14, height: 14, borderRadius: 4 },
-  hintLine: { height: 6, width: '70%', borderRadius: 3, backgroundColor: '#3C4043' },
-  toggle: { width: 34, height: 16, borderRadius: 8, justifyContent: 'center', paddingHorizontal: 2 },
-  toggleKnob: { width: 12, height: 12, borderRadius: 6, backgroundColor: '#FFFFFF' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
   cell: { borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.07)', overflow: 'hidden' },
   cellAmber: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: AMBER },

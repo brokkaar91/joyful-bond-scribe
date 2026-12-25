@@ -53,10 +53,12 @@ export default function OnboardingStep({
     <ScreenBackground>
       {backdrop}
       <ScrollView
+        // Starts under the status bar, so nothing slides behind the clock.
+        style={{ marginTop: insets.top }}
         contentContainerStyle={[
           styles.content,
           {
-            paddingTop: insets.top + space.lg,
+            paddingTop: space.lg,
             paddingBottom: insets.bottom + space.lg,
           },
         ]}

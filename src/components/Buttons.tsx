@@ -21,6 +21,8 @@ type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle }
 /** Primary button: the 135° emerald → sky gradient, dark label. */
 export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
   const { c, t } = useTheme();
+  // Drawn anew when the button's width changes: on a real phone the gradient kept an old width (Geoff, 2026-12-25).
+  const [width, setWidth] = useState(0);
   return (
     <Pressable
       accessibilityRole="button"
@@ -33,8 +35,9 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
         { opacity: disabled ? 0.45 : pressed ? 0.88 : 1 },
       ]}
       {...rest}
+      onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}
     >
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+      <Svg key={width} width={width || '100%'} height="100%" style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={c.gradientFrom} />

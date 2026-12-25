@@ -11,7 +11,7 @@ import {
   OnboardingStep,
   PrimaryButton,
   RestrictedSettingsHelp,
-  SettingsHint,
+  SettingsPhone,
   ShieldSegments,
   TextButton,
   useOnShow,
@@ -27,8 +27,8 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 type Row = { key: 'usage' | 'accessibility'; icon: IconName; title: string; body: string; on: boolean };
-/** why: Google's explanation and a yes. backup: the way without the Accessibility Service. */
-type Sheet = 'why' | 'backup' | null;
+/** why: Google's explanation and a yes. how: what to tap on Android's pages. backup: the way without the Accessibility Service. */
+type Sheet = 'why' | 'how' | 'backup' | null;
 
 /**
  * NO12 — switch your shield on. Two switches in the whole setup (Geoff,
@@ -154,17 +154,25 @@ export default function ShieldStep() {
               />
               <TextButton label={tr('Later')} onPress={next} />
             </>
+          ) : sheet === 'how' ? (
+            <>
+              <PrimaryButton
+                label={tr('Open settings')}
+                onPress={() => {
+                  setSheet(null);
+                  void openAccessibilityWithConsent();
+                }}
+              />
+              <TextButton label={tr('Not now')} onPress={notNow} />
+            </>
           ) : (
             <>
               {/* Always in view, right above the button: no scrolling to find it (Geoff, 2026-10-13). */}
               <ConsentCheck checked={consent} onChange={setConsent} />
               <PrimaryButton
-                label={consent ? tr('Open settings') : tr('Tick the box first')}
+                label={consent ? tr('Continue') : tr('Tick the box first')}
                 disabled={!consent}
-                onPress={() => {
-                  setSheet(null);
-                  void openAccessibilityWithConsent();
-                }}
+                onPress={() => setSheet('how')}
               />
               <TextButton label={tr('Not now')} onPress={notNow} />
             </>
@@ -181,10 +189,13 @@ export default function ShieldStep() {
                 ? tr('The pause then comes a second or two later, and Site block doesn’t work. All it needs is this one: show on top of other apps.')
                 : tr('The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.')}
             </Text>
-            <SettingsHint
-              page={perms.usageStats ? tr('Show on top of other apps') : tr('Usage access')}
-              text={tr('Switch ScreenLimit on there. It then comes back by itself. If not, tap back.')}
-            />
+            <SettingsPhone kind={perms.usageStats ? 'overlay' : 'usage'} />
+          </>
+        ) : sheet === 'how' ? (
+          <>
+            <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('This is what you tap')}</Text>
+            <SettingsPhone kind="accessibility" />
+            <RestrictedSettingsHelp />
           </>
         ) : (
           <>
@@ -193,8 +204,6 @@ export default function ShieldStep() {
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>{tr("For this we use Android's Accessibility Service. Here's what that means:")}</Text>
             <AccessibilityFacts compact />
-            <SettingsHint page={tr('Installed apps')} text={tr('On the next page, tap ScreenLimit, switch it on and allow. ScreenLimit comes back by itself.')} />
-            <RestrictedSettingsHelp />
           </>
         )}
       </BottomSheet>

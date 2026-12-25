@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, SettingsHint } from '@/components';
+import { BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, SettingsPhone } from '@/components';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useOnboarding } from '@/store/onboarding';
@@ -76,7 +76,7 @@ export default function Access() {
           {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
-      <SettingsHint page={tr('Usage access')} text={tr('Find ScreenLimit and switch it on. ScreenLimit then comes back with your numbers. If not, tap back.')} />
+      <SettingsPhone kind="usage" />
     </OnboardingStep>
   );
 }
