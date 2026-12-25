@@ -45,6 +45,11 @@ const server = http.createServer((req, res) => {
         await target.click({ timeout: 3000 }).catch((e) => errors.push('CLICK ' + label + ': ' + e.message.split('\n')[0]));
         await page.waitForTimeout(500);
       }
+      // REAL=1: the real pause says "ScreenLimit" where the try-out says "ScreenLimit · preview".
+      if (process.env.REAL) await page.evaluate(() => {
+        const it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = it.nextNode(); n; n = it.nextNode()) if (/^ScreenLimit · /.test(n.data)) n.data = 'ScreenLimit';
+      });
       const h = await page.evaluate(() => {
         let max = 0;
         for (const el of document.querySelectorAll('div')) {
