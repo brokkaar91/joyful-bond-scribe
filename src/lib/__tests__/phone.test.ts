@@ -866,6 +866,38 @@ describe('a block that begins while the app is open', () => {
   });
 });
 
+describe('the emergency open', () => {
+  it('opens from an ordinary pause, keeps ten minutes free of pauses, and is there once a day', async () => {
+    mockDb.settings.doomscroll = { nightAfterMin: 5 };
+    await start(clock(23, 10));
+    await user.opens(IG);
+    expect(await strict.openInEmergency(IG)).toBe(true);
+    await user.opensAnyway();
+    await user.waits(9.8, () => user.tapsAround(IG));
+    expect(count()).toBe(1);
+    // The next look at the scrolling is at most three minutes away.
+    await user.waits(3.5);
+    expect(onScreen()?.route).toBe('doomscroll');
+    expect(await strict.openInEmergency(IG)).toBe(false);
+    expect(await strict.openInEmergency(TT)).toBe(false);
+  });
+
+  it('gives ten minutes from the Scroll limit pause, too', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.opensAnyway();
+    await user.waits(15.3);
+    expect(onScreen()?.route).toBe('doomscroll');
+    expect(await strict.openInEmergency(IG)).toBe(true);
+    await user.takesFiveMore();
+    await user.waits(9.8);
+    expect(count()).toBe(2);
+    // The next look at the scrolling is at most three minutes away.
+    await user.waits(3.5);
+    expect(count()).toBe(3);
+  });
+});
+
 describe('two blocks at once', () => {
   it('keeps a Focus one you can open, next to a strict block for another app', async () => {
     const now = clock(20);

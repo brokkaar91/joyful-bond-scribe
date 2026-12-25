@@ -80,6 +80,7 @@ export default function SiteBlockedScreen() {
       <PauseLayout
         icon={<AppIcon packageName={params.package ?? ''} label="" size={40} site />}
         name={tr('Site block')}
+        feature={tr('Closed')}
         preview={!!params.demo}
         title={tr('Not this site')}
         sub={sub}

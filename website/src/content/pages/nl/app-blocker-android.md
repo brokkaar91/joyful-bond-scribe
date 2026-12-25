@@ -12,7 +12,7 @@ faq:
   - q: "Heb ik een account nodig?"
     a: "Nee. Je installeert de app, kiest je apps en begint. Je gebruik blijft op je telefoon."
   - q: "Kan ik een app nog openen als ik hem echt nodig heb?"
-    a: "Ja. Bij een pauze kies je altijd zelf 'Toch openen'. Zelfs Strict mode heeft een uitweg na een wachttijd, plus een noodopening drie keer per week."
+    a: "Ja. Bij een pauze kies je altijd zelf 'Toch openen'. Zelfs Strict mode heeft een uitweg na een wachttijd, plus een noodopening één keer per dag."
   - q: "Is ScreenLimit er ook voor iPhone?"
     a: "Nog niet. ScreenLimit is eerst voor Android gemaakt en komt in januari 2027. Op de homepage kun je je aanmelden voor de iPhone-wachtlijst."
 related:

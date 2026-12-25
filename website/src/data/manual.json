@@ -497,10 +497,16 @@
      ],
      "tips": [
       {
-       "en": "Every pause looks like this: when you open an app, when a limit runs out, in the middle of a long scroll and during a block. The line under the title says why it’s there.",
-       "nl": "Elke pauze ziet er zo uit: als je een app opent, als een limiet op is, midden in een lange scroll en tijdens een blok. De regel onder de titel zegt waarom hij er is.",
-       "de": "Jede Pause sieht so aus: wenn du eine App öffnest, wenn ein Limit aufgebraucht ist, mitten im langen Scrollen und während eines Blocks. Die Zeile unter dem Titel sagt, warum sie da ist.",
-       "fr": "Chaque pause se ressemble : quand tu ouvres une app, quand une limite est épuisée, au milieu d’un long scroll et pendant un blocage. La ligne sous le titre dit pourquoi elle est là."
+       "en": "Every pause has the same layout, and its shield has one fixed color. Violet: you open an app. Green: the Scroll limit. Blue: Focus or a block. With a lock: Strict mode.",
+       "nl": "Elke pauze heeft dezelfde opzet, en het schild heeft één vaste kleur. Paars: je opent een app. Groen: de Scroll limit. Blauw: Focus of een blok. Met een slot: Strict mode.",
+       "de": "Jede Pause ist gleich aufgebaut, und ihr Schild hat eine feste Farbe. Violett: Du öffnest eine App. Grün: das Scroll limit. Blau: Focus oder eine Sperre. Mit Schloss: Strict mode.",
+       "fr": "Chaque pause a la même disposition, et son bouclier a une couleur fixe. Violet : tu ouvres une app. Vert : la Scroll limit. Bleu : Focus ou un blocage. Avec un cadenas : Strict mode."
+      },
+      {
+       "en": "A real emergency? Tap “Emergency” at the top right and hold the button: the app opens right away for 10 minutes. Once a day, for all your apps together.",
+       "nl": "Echt een noodgeval? Tik rechtsboven op “Noodgeval” en houd de knop ingedrukt: de app gaat meteen 10 minuten open. Eén keer per dag, voor al je apps samen.",
+       "de": "Ein echter Notfall? Tipp oben rechts auf „Notfall“ und halte den Knopf gedrückt: Die App geht sofort für 10 Minuten auf. Einmal am Tag, für alle deine Apps zusammen.",
+       "fr": "Une vraie urgence ? Touche « Urgence » en haut à droite et maintiens le bouton : l’app s’ouvre tout de suite pour 10 minutes. Une fois par jour, pour toutes tes apps ensemble."
       },
       {
        "en": "Under the shield you see your minutes in the app today and how often you opened it.",
@@ -1311,10 +1317,10 @@
      ],
      "tips": [
       {
-       "en": "A real emergency, like a ticket or a code? “Emergency open” opens the app right away for 10 minutes, 3 times a week. Hold the button to use it.",
-       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, 3 keer per week. Houd de knop ingedrukt om hem te gebruiken.",
-       "de": "Ein echter Notfall, etwa ein Ticket oder ein Code? „Notfall-Öffnen“ öffnet die App sofort für 10 Minuten, 3-mal pro Woche. Halte den Knopf gedrückt, um es zu nutzen.",
-       "fr": "Une vraie urgence, comme un billet ou un code ? « Ouverture d’urgence » ouvre l’app tout de suite pour 10 minutes, 3 fois par semaine. Maintiens le bouton pour l’utiliser."
+       "en": "A real emergency, like a ticket or a code? “Emergency open” opens the app right away for 10 minutes, once a day. Hold the button to use it.",
+       "nl": "Een echt noodgeval, zoals een ticket of een code? “Noodopening” opent de app meteen voor 10 minuten, één keer per dag. Houd de knop ingedrukt om hem te gebruiken.",
+       "de": "Ein echter Notfall, etwa ein Ticket oder ein Code? „Notfall-Öffnen“ öffnet die App sofort für 10 Minuten, einmal am Tag. Halte den Knopf gedrückt, um es zu nutzen.",
+       "fr": "Une vraie urgence, comme un billet ou un code ? « Ouverture d’urgence » ouvre l’app tout de suite pour 10 minutes, une fois par jour. Maintiens le bouton pour l’utiliser."
       },
       {
        "en": "Don’t need it after all? Tap “Keep it closed”.",

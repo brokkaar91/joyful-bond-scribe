@@ -30,6 +30,7 @@ export { default as InviteTodayCard } from './InviteTodayCard';
 export { default as RankedAppList } from './RankedAppList';
 export { default as PauseLayout } from './PauseLayout';
 export { BreathingShield, ClosedShield } from './PauseShield';
+export { default as EmergencyOpen } from './EmergencyOpen';
 export { default as NumbersCard } from './NumbersCard';
 export { default as StrictShield } from './StrictShield';
 export { SiteGuardCard, TalkSheet, guardDate } from './SiteGuard';

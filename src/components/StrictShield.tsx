@@ -16,7 +16,15 @@ const TONES = {
   amber: ['#F3B37A', '#F0A061', '#E8875A'],
   // A lock that opened (BS8).
   mint: ['#34D399', '#36C9C3', '#38BDF8'],
+  // The pause screen: one fixed color per kind of pause (2026-12-25).
+  green: ['#6EE7B7', '#34D399', '#10B981'],
+  blue: ['#7DD3FC', '#38BDF8', '#3B82F6'],
 } as const;
+
+/** The dark body and the soft fill that go with a color. */
+const BODY = { violet: ['#1A1440', '#7C6CFF'], amber: ['#1A1440', '#7C6CFF'], mint: ['#1A1440', '#7C6CFF'], green: ['#0B2A22', '#34D399'], blue: ['#0B2340', '#38BDF8'] } as const;
+
+export type ShieldTone = keyof typeof TONES;
 
 export default function StrictShield({
   progress = 1,
@@ -48,7 +56,7 @@ export default function StrictShield({
         </Defs>
         <Path
           d={SHIELD}
-          fill={solid ? '#1A1440' : '#7C6CFF'}
+          fill={BODY[tone][solid ? 0 : 1]}
           fillOpacity={solid ? 1 : 0.18}
           stroke="rgba(255,255,255,0.12)"
           strokeWidth={30}

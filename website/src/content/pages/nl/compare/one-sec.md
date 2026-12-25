@@ -84,7 +84,7 @@ Volgens de FAQ van one sec verschillen de prijzen per land en zie je de actuele 
 
 **Site block op je Android-telefoon.** Gaat je avond op aan nieuwssites of Reddit in de browser, dan laat alleen een app-blocker een gat. Site block van ScreenLimit werkt in Chrome, Samsung Internet, Firefox, Brave en Edge. Gok- en pornosites blokkeren is voor iedereen gratis.
 
-**Streng als je het meent, met een eerlijke uitweg.** Strict mode zet je niet halverwege uit, en een regel lichter maken telt pas vanaf morgen. Toch kun je altijd 15 minuten wachten om een app 10 minuten te openen, en drie keer per week is er een noodopening voor een ticket of een code. Een blok dat nooit opengaat, zet je uiteindelijk voorgoed uit; een blok met een eerlijke uitweg blijft werken.
+**Streng als je het meent, met een eerlijke uitweg.** Strict mode zet je niet halverwege uit, en een regel lichter maken telt pas vanaf morgen. Toch kun je altijd 15 minuten wachten om een app 10 minuten te openen, en één keer per dag is er een noodopening voor een ticket of een code. Een blok dat nooit opengaat, zet je uiteindelijk voorgoed uit; een blok met een eerlijke uitweg blijft werken.
 
 **Privé vanaf het begin.** Geen account, geen advertenties, geen trackers, geen analytics. Welke apps je opent en hoe lang blijft op je telefoon, en ScreenLimit leest nooit je berichten.
 

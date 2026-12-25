@@ -461,6 +461,11 @@ async function handleDue(packageName: string, at: number): Promise<void> {
   }
   const app = inside;
   if (app?.packageName !== packageName) return;
+  // Ten minutes given by the emergency open (or an early open) are free of pauses.
+  if ((usePause.getState().unlockedUntilFor(packageName)?.getTime() ?? 0) > at + 1000) {
+    await doomscrollLater(packageName, at);
+    return;
+  }
   const due = await doomscrollCheck(packageName, at);
   if (!due) return;
   if (due.why === 'scroll') {
@@ -718,7 +723,6 @@ export {
   openInEmergency,
   startStrictCooldown,
   strictCooldownState,
-  strictEmergencies,
 } from './strictCooldown';
 
 /**

@@ -6,26 +6,21 @@ import {
   AppIcon,
   BottomSheet,
   ClosedShield,
+  EmergencyOpen,
   GlassButton,
   GlassCard,
-  HoldButton,
   Icon,
   NumbersCard,
   PauseLayout,
   PrimaryButton,
-  TextButton,
   useIntro,
 } from '@/components';
 import { listHardBlockRules } from '@/db/repositories';
 import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
-  EMERGENCY_OPEN_MIN,
-  EMERGENCY_PER_WEEK,
   cooldownMinutes,
   cooldownPhase,
-  emergenciesLeft,
-  nextEmergencyAt,
   opensAgainAt,
   pendingVersions,
   type Cooldown,
@@ -39,11 +34,10 @@ import {
   openInEmergency,
   startStrictCooldown,
   strictCooldownState,
-  strictEmergencies,
 } from '@/services/foregroundWatcher';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
-import { dateLocale, tr } from '@/i18n';
+import { tr } from '@/i18n';
 
 /** "mm:ss" for the time left in a wait. */
 function mmss(ms: number): string {
@@ -66,7 +60,7 @@ function demoCooldown(demo: string | undefined, now: number): Cooldown | null {
  * app may open for 10 minutes. An urge usually fades while you wait. It is
  * always possible, so no one is locked in, and we never use Device Admin or
  * stop the user uninstalling the app (CLAUDE.md rules 4 and 5). For a real need
- * that cannot wait there is the emergency open: right away, a few times a week.
+ * that cannot wait there is the emergency open: right away, once a day.
  * Both ask their question in a sheet, so the screen itself stays as it is.
  */
 export default function HardBlockScreen() {
@@ -90,8 +84,6 @@ export default function HardBlockScreen() {
   const [cooldown, setCooldown] = useState<Cooldown | null>(() => demoCooldown(demo, Date.now()));
   const [earlyOpens, setEarlyOpens] = useState(0);
   const [asking, setAsking] = useState(demo === 'asking');
-  const [emergency, setEmergency] = useState(demo === 'emergency');
-  const [emergencies, setEmergencies] = useState<number[]>([]);
   // The doors close once per block; coming back to it (after a notification,
   // say) shows it shut already. Only on a closed block, never on a wait.
   const firstTime = useIntro(`${pkg}|${params.rule ?? params.blockLabel ?? ''}|${params.until ?? new Date().toDateString()}`);
@@ -107,10 +99,9 @@ export default function HardBlockScreen() {
   // screen: a hand-made link must not open anything.
   const reload = useCallback(async () => {
     if (demo || !pkg) return;
-    const [state, used] = await Promise.all([strictCooldownState(pkg), strictEmergencies()]);
+    const state = await strictCooldownState(pkg);
     setCooldown(state.cooldown);
     setEarlyOpens(state.earlyOpensToday);
-    setEmergencies(used);
     setLoaded(true);
   }, [demo, pkg]);
 
@@ -183,7 +174,6 @@ export default function HardBlockScreen() {
   }
 
   async function openNow() {
-    setEmergency(false);
     if (demo) {
       router.back();
       return;
@@ -192,8 +182,6 @@ export default function HardBlockScreen() {
     else await reload();
   }
 
-  const emergencyLeft = emergenciesLeft(emergencies, now);
-  const emergencyBack = nextEmergencyAt(emergencies, now);
 
   // Strict mode started by hand has no name of its own.
   const named = params.blockLabel && params.blockLabel !== tr('Strict mode') ? params.blockLabel : null;
@@ -255,6 +243,8 @@ export default function HardBlockScreen() {
       <PauseLayout
         icon={pkg ? <AppIcon packageName={pkg} label={label} size={40} /> : null}
         name={label}
+        feature={tr('Strict mode')}
+        emergency={over || !pkg ? null : <EmergencyOpen label={label} preview={!!demo} startOpen={demo === 'emergency'} onConfirm={() => void openNow()} />}
         preview={!!demo}
         title={title}
         sub={sub}
@@ -287,7 +277,6 @@ export default function HardBlockScreen() {
             <>
               <PrimaryButton label={tr('Do something else')} onPress={() => void goHome()} />
               <GlassButton label={tr('Keep it closed')} onPress={() => void keepClosed()} />
-              <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
             </>
           ) : ready ? (
             <>
@@ -302,7 +291,6 @@ export default function HardBlockScreen() {
                 disabled={!loaded || (!pkg && !demo)}
                 onPress={() => setAsking(true)}
               />
-              <TextButton label={tr('Emergency? Open it now')} onPress={() => setEmergency(true)} />
             </>
           )
         }
@@ -340,42 +328,6 @@ export default function HardBlockScreen() {
             b: COOLDOWN_STEPS_MIN[1],
             c: COOLDOWN_STEPS_MIN[2],
           })}
-        </Text>
-      </BottomSheet>
-
-      <BottomSheet
-        visible={emergency && !over}
-        onClose={() => setEmergency(false)}
-        footer={
-          <>
-            {emergencyLeft > 0 ? (
-              <HoldButton
-                label={tr('Hold to open {label} now', { label })}
-                seconds={3}
-                disabled={!loaded || (!pkg && !demo)}
-                onConfirm={() => void openNow()}
-              />
-            ) : null}
-            <GlassButton label={tr('Never mind')} onPress={() => setEmergency(false)} />
-          </>
-        }
-      >
-        <Text accessibilityRole="header" style={[t.heading, styles.sheetTitle, { color: c.textPrimary }]}>
-          {tr('Emergency open')}
-        </Text>
-        <Text style={[t.body, styles.sheetText, { color: c.textSecondary }]}>
-          {tr('For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.', {
-            label,
-            open: EMERGENCY_OPEN_MIN,
-          })}
-        </Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>
-          {emergencyLeft > 0
-            ? tr('{left} of {max} emergency opens left this week.', { left: emergencyLeft, max: EMERGENCY_PER_WEEK })
-            : tr('You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.', {
-                max: EMERGENCY_PER_WEEK,
-                day: new Date(emergencyBack ?? now).toLocaleDateString(dateLocale(), { weekday: 'long' }),
-              })}
         </Text>
       </BottomSheet>
     </>

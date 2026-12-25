@@ -274,25 +274,25 @@ proefperiode op 30 dagen (`docs/PREMIUM-SETUP.md`), dan klopt "1 maand gratis" m
 - New widget: see how much time each app has left, and start Focus with one tap.
 - New on every pause: "Done for today" closes that app until 6 in the morning.
 - Setup is shorter: two switches instead of four.
-- One calm pause screen for everything, and never two pauses in a row. One fact a day is in Insights now.
+- Each kind of pause has its own fixed color, with an emergency button once a day. One fact a day is in Insights now.
 </en-US>
 <nl-NL>
 - Nieuwe widget: zie hoeveel tijd elke app nog heeft, en start Focus met één tik.
 - Nieuw op elke pauze: met “Vandaag niet meer” blijft die app dicht tot 6 uur ’s ochtends.
 - Korter instellen: twee schakelaars in plaats van vier.
-- Eén rustig pauzescherm voor alles, en nooit twee pauzes vlak na elkaar. Elke dag één feit vind je nu bij Inzichten.
+- Elke soort pauze heeft een vaste kleur, met één keer per dag een noodknop. Elke dag één feit vind je nu bij Inzichten.
 </nl-NL>
 <de-DE>
 - Neues Widget: Sieh, wie viel Zeit jede App noch hat, und starte Focus mit einem Tipp.
 - Neu in jeder Pause: „Heute nicht mehr“ lässt die App bis 6 Uhr morgens zu.
 - Kürzere Einrichtung: zwei Schalter statt vier.
-- Ein ruhiger Pausenbildschirm für alles, und nie zwei Pausen direkt hintereinander. Jeden Tag ein Fakt steht jetzt unter Einblicke.
+- Jede Art Pause hat ihre feste Farbe, mit einem Notfallknopf einmal am Tag. Jeden Tag ein Fakt steht jetzt unter Einblicke.
 </de-DE>
 <fr-FR>
 - Nouveau widget : vois le temps qu’il reste à chaque app et lance Focus en une touche.
 - Nouveau sur chaque pause : « Fini pour aujourd’hui » ferme l’app jusqu’à 6 h du matin.
 - Configuration plus courte : deux boutons au lieu de quatre.
-- Un seul écran de pause, tout calme, et jamais deux pauses d’affilée. Un fait par jour t’attend maintenant dans Bilan.
+- Chaque type de pause a sa couleur fixe, avec un bouton d’urgence une fois par jour. Un fait par jour t’attend maintenant dans Bilan.
 </fr-FR>
 ```
 

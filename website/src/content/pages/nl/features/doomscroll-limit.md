@@ -24,7 +24,7 @@ related:
 
 ## Zo werkt het
 
-1. **Je scrolt zonder pauze.** Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze. Hij ziet er hetzelfde uit als de [pauze](/nl/features/pause-before-apps) bij het openen van een app.
+1. **Je scrolt zonder pauze.** Overdag opent er na 15 minuten scrollen in een van je apps meteen een pauze. Hij werkt net als de [pauze](/nl/features/pause-before-apps) bij het openen van een app, met een groen schild.
 2. **'s Avonds laat laat hij je nacht zien.** Vanaf 23:00 is de pauze iets donkerder. Staat je wekker aan, dan zie je hoeveel je slaapt als je nu stopt.
 3. **Beantwoord één vraag:** voel je je beter dan toen je begon? Beter, hetzelfde, of slechter.
 4. **Iets anders doen, of nog 5 minuten.** Ga je door, dan duurt de volgende pauze langer: 8, dan 16, dan 24 seconden.

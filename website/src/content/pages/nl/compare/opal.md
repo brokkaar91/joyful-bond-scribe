@@ -71,7 +71,7 @@ De prijzen van Opal komen van de eigen prijspagina, in Amerikaanse dollars; de m
 
 **Limieten die optellen tot tijd terug.** Met Daily limit en App limit kies je zelf hoeveel minuten je je telefoon en elke app geeft. Bij 80% krijg je een seintje, en is de tijd op, dan wordt de volgende pauze langer. App limits zitten in de gratis versie. Hoe ze werken lees je op de [pagina over App limit](/nl/features/app-timers).
 
-**Streng als je het meent, met een eerlijke uitweg.** Strict mode zet je niet halverwege uit, en een regel lichter maken telt pas vanaf morgen. Zo draai je om 1 uur 's nachts, moe en met je duim op de knop, niets terug. Toch kun je altijd 15 minuten wachten om een app 10 minuten te openen, en drie keer per week is er een noodopening voor een ticket of een code. Een blok dat nooit opengaat, zet je uiteindelijk voorgoed uit; een blok met een eerlijke uitweg blijft werken.
+**Streng als je het meent, met een eerlijke uitweg.** Strict mode zet je niet halverwege uit, en een regel lichter maken telt pas vanaf morgen. Zo draai je om 1 uur 's nachts, moe en met je duim op de knop, niets terug. Toch kun je altijd 15 minuten wachten om een app 10 minuten te openen, en één keer per dag is er een noodopening voor een ticket of een code. Een blok dat nooit opengaat, zet je uiteindelijk voorgoed uit; een blok met een eerlijke uitweg blijft werken.
 
 **Privé vanaf het begin.** Geen account, geen advertenties, geen trackers, geen analytics. Welke apps je opent en hoe lang blijft op je telefoon. ScreenLimit vertelt precies wat hij leest voordat je toestemming geeft, en leest nooit je berichten.
 

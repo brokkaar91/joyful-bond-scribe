@@ -12,7 +12,7 @@ import {
   spotArticle,
   type HelpSpot,
 } from '../../data/manual';
-import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, EMERGENCY_OPEN_MIN, EMERGENCY_PER_WEEK } from '../hardBlock';
+import { COOLDOWN_STEPS_MIN, EARLY_OPEN_MIN, EMERGENCY_OPEN_MIN } from '../hardBlock';
 import { FREE_APPS } from '../premium';
 import { INVITE_ACTIVE_DAYS } from '../invites';
 import { AFTER_CHOICES, DEFAULT_DOOMSCROLL, NIGHT_AFTER_CHOICES } from '../doomscroll';
@@ -203,7 +203,7 @@ describe('the manual matches the app', () => {
   it('states the strict-mode waits and emergency opens', () => {
     expect(en).toContain(`${COOLDOWN_STEPS_MIN[0]}, then ${COOLDOWN_STEPS_MIN[1]}, then ${COOLDOWN_STEPS_MIN[2]} minutes`);
     expect(en).toContain(`Then it opens for ${EARLY_OPEN_MIN} minutes`);
-    expect(en).toContain(`right away for ${EMERGENCY_OPEN_MIN} minutes, ${EMERGENCY_PER_WEEK} times a week`);
+    expect(en).toContain(`right away for ${EMERGENCY_OPEN_MIN} minutes, once a day`);
   });
 
   it('states the doomscroll defaults and choices', () => {

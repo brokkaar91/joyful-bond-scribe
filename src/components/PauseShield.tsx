@@ -17,10 +17,13 @@ import { tr } from '@/i18n';
 
 import { DOORS_CLOSE_MS, DoorsShield } from './BlockIntros';
 import { useMotionOn } from './Motion';
+import type { ShieldTone } from './StrictShield';
 
 /**
  * The shield on the pause screen (./PauseLayout): one picture for every pause
- * and block (Geoff, 2026-12-25). Its two halves slide over the app and close
+ * and block (Geoff, 2026-12-25), in one fixed color per kind: violet when an app
+ * opens, green for the Scroll limit, blue for Focus and blocks, violet with a
+ * lock where it stays closed. Its two halves slide over the app and close
  * with a soft thud (SP4, 2026-10-12). After that it either breathes with you
  * while the seconds count down in it, or stays shut with a lock in it. With
  * "Remove animations" on it is simply closed and only the number counts down
@@ -39,7 +42,10 @@ function useShieldSize(): number {
   return height < SHORT_SCREEN ? 80 : height < 820 ? 118 : 140;
 }
 
-type About = { packageName: string; label: string; site?: boolean };
+type About = { packageName: string; label: string; site?: boolean; tone?: ShieldTone };
+
+/** The glow behind the shield, in its color. */
+const GLOW: Partial<Record<ShieldTone, [string, string]>> = { green: ['#10B981', '#34D399'], blue: ['#3B82F6', '#38BDF8'] };
 
 /** A pause: breathe along for `seconds`, then `onDone`. */
 export function BreathingShield({ seconds, onDone, ...about }: About & { seconds: number; onDone: () => void }) {
@@ -85,7 +91,7 @@ export function BreathingShield({ seconds, onDone, ...about }: About & { seconds
       accessibilityRole="timer"
       accessibilityLabel={tr('{seconds} seconds left. Breathe with the shield.', { seconds: left })}
     >
-      <Stage size={size} glow={glow} caption={left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}>
+      <Stage size={size} tone={about.tone} glow={glow} caption={left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}>
         <Animated.View style={swell}>
           <DoorsShield play={motion} size={size} {...about}>
             <Text style={[t.display, { fontSize: size * 0.32, lineHeight: size * 0.36, color: '#F1EDFF' }]}>{String(left)}</Text>
@@ -129,12 +135,14 @@ export function ClosedShield({
 /** Where the shield stands: its glow behind it, one line under it. */
 function Stage({
   size,
+  tone = 'violet',
   glow,
   caption,
   beside,
   children,
 }: {
   size: number;
+  tone?: ShieldTone;
   glow: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>;
   caption: string;
   beside?: React.ReactNode;
@@ -142,6 +150,7 @@ function Stage({
 }) {
   const { c, t } = useTheme();
   const halo = size * 1.57;
+  const [inner, outer] = GLOW[tone] ?? ['#9A5CF6', '#6F6BFF'];
   return (
     <View style={styles.stage}>
       <View style={[styles.row, { height: (size * 366) / 312 + 8 }]}>
@@ -149,9 +158,9 @@ function Stage({
           <Svg width={halo} height={halo} viewBox="0 0 220 220">
             <Defs>
               <RadialGradient id="shield-glow" cx="50%" cy="50%" r="50%">
-                <Stop offset="0" stopColor="#9A5CF6" stopOpacity={0.55} />
-                <Stop offset="0.6" stopColor="#6F6BFF" stopOpacity={0.15} />
-                <Stop offset="1" stopColor="#6F6BFF" stopOpacity={0} />
+                <Stop offset="0" stopColor={inner} stopOpacity={0.55} />
+                <Stop offset="0.6" stopColor={outer} stopOpacity={0.15} />
+                <Stop offset="1" stopColor={outer} stopOpacity={0} />
               </RadialGradient>
             </Defs>
             <Circle cx={110} cy={110} r={110} fill="url(#shield-glow)" />

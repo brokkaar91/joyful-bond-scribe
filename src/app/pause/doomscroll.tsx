@@ -5,6 +5,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import {
   AppIcon,
   BreathingShield,
+  EmergencyOpen,
   GlassButton,
   GlassCard,
   NumbersCard,
@@ -20,7 +21,7 @@ import { sleepStory } from '@/lib/scrollStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { doomscrollChoice, willDim } from '@/services/doomscroll';
 import { closeForToday } from '@/services/doneForToday';
-import { leavePause } from '@/services/foregroundWatcher';
+import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -116,6 +117,21 @@ export default function DoomscrollPause() {
     await leavePause('home');
   }
 
+  async function openNow() {
+    if (busy) return;
+    if (demo || !pkg) {
+      router.back();
+      return;
+    }
+    setBusy(true);
+    if (!(await openInEmergency(pkg))) {
+      setBusy(false);
+      return;
+    }
+    await doomscrollChoice('more', mood);
+    await leavePause('app');
+  }
+
   async function more() {
     if (busy || paused) return;
     if (demo) {
@@ -160,10 +176,12 @@ export default function DoomscrollPause() {
     <PauseLayout
       icon={pkg ? <AppIcon packageName={pkg} label={app} size={40} /> : null}
       name={app}
+      feature={tr('Scroll limit')}
+      emergency={<EmergencyOpen label={app} preview={demo} onConfirm={() => void openNow()} />}
       preview={demo}
       title={tr('A break from {app}', { app })}
       sub={sub}
-      shield={<BreathingShield seconds={seconds} onDone={() => setPaused(false)} packageName={pkg} label={app} />}
+      shield={<BreathingShield seconds={seconds} onDone={() => setPaused(false)} packageName={pkg} label={app} tone="green" />}
       actions={
         <>
           <PrimaryButton label={tr('Do something else')} onPress={() => void stop()} />

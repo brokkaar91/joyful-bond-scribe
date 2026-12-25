@@ -5,6 +5,19 @@ SPEC.md, **these win**. Newest first.
 
 ---
 
+## 2026-12-25 — Four fixed pause screens, and an emergency button on all of them
+
+Geoff, after seeing the one screen: each function may have its own screen, "ik wil alleen niet dat de schermen wisselen"; no
+green ring but "gewoon het schild"; "en een noodknop bij alle schermen 1x per dag". This refines the entry below: the layout
+stays one, the shield gets a fixed look per kind.
+
+- **Violet:** opening an app. **Green:** Scroll limit, day and night. **Blue:** Focus, App block, "Done for today", own blocked
+  sites. **Violet with a lock:** Strict mode, gambling and adult sites. The feature's name stands under the app's name.
+- **Emergency open:** top right on every pause (`EmergencyOpen`), hold 3 seconds, ten minutes without a pause. Once a calendar
+  day for all apps together; this replaces three times a week in Strict mode.
+- **Not on gambling and adult sites** (Claude's choice, told to Geoff): it would undo the lock and the friend's key in the
+  weak moment they are for. "Talk to someone" is there instead.
+
 ## 2026-12-25 — One pause screen, and never two right after each other
 
 Geoff, testing on his phone: "ik wil maar 1 pauzescherm, waarom zie ik er meerdere?" There were seven: each kind of pause had

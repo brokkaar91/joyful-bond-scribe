@@ -3,8 +3,7 @@ import {
   EARLY_OPEN_MIN,
   EMERGENCY_OPEN_MIN,
   cooldownPhase,
-  emergenciesLeft,
-  recentEmergencies,
+  emergencyLeft,
   startCooldown,
   type Cooldown,
 } from '@/lib/hardBlock';
@@ -80,22 +79,23 @@ export async function openAfterCooldown(packageName: string, now = new Date()): 
 
 const EMERGENCY_KEY = 'strictEmergencies';
 
-/** The emergency opens of the last 7 days (epoch ms). */
-export async function strictEmergencies(now = new Date()): Promise<number[]> {
-  return recentEmergencies(await getSetting<number[]>(EMERGENCY_KEY, []), now.getTime());
+/** Whether today's emergency open is still there. */
+export async function emergencyAvailable(now = new Date()): Promise<boolean> {
+  return emergencyLeft(await getSetting<number[]>(EMERGENCY_KEY, []), now);
 }
 
 /**
- * The emergency open: the app opens right away for EMERGENCY_OPEN_MIN
- * minutes, a few times a week. A running wait for it ends. Returns false
- * when none are left this week.
+ * The emergency open: the app opens right away for EMERGENCY_OPEN_MIN minutes,
+ * once a day, from any pause. A running wait for it ends. A website has a
+ * window of its own (`site`), so the rest of the browser stays as it was.
+ * Returns false when it was used today.
  */
-export async function openInEmergency(packageName: string, now = new Date()): Promise<boolean> {
-  const used = await strictEmergencies(now);
-  if (emergenciesLeft(used, now.getTime()) === 0) return false;
+export async function openInEmergency(packageName: string, now = new Date(), site = false): Promise<boolean> {
+  if (!(await emergencyAvailable(now))) return false;
   // Saved first, like the early open: Android closing ScreenLimit must not
   // cost the user an open they already used.
-  await setSetting(EMERGENCY_KEY, [...used, now.getTime()]);
+  await setSetting(EMERGENCY_KEY, [now.getTime()]);
+  if (site) return true;
   await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));
   await cancelStrictCooldown(packageName);
   return true;

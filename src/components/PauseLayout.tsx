@@ -10,17 +10,20 @@ import { SHORT_SCREEN } from './PauseShield';
 import ScreenBackground from './ScreenBackground';
 
 /**
- * The one pause screen (Geoff, 2026-12-25: "ik wil maar 1 pauzescherm").
+ * The layout of every pause screen (Geoff, 2026-12-25).
  * Opening an app, a limit, the Scroll limit, Focus, an App block, "Done for
  * today", Strict mode and a blocked site all look the same and have everything
  * in the same place: whose pause it is, what is going on in one line, the
- * shield, one card, and the choices. Only the words differ. Whatever else a
+ * shield, one card, and the choices. Only the words and the fixed color of the
+ * shield differ (four kinds, see ./PauseShield). Whatever else a
  * moment needs comes in a sheet over it, never in a screen of its own.
  */
 export default function PauseLayout({
   icon,
   name,
+  feature,
   preview = false,
+  emergency,
   title,
   sub,
   shield,
@@ -30,7 +33,11 @@ export default function PauseLayout({
   /** The app or site this is about: its icon and its name. */
   icon: React.ReactNode;
   name: string;
+  /** Which feature this is, under the name: "Scroll limit", "Focus". */
+  feature: string;
   preview?: boolean;
+  /** The emergency open (`EmergencyOpen`), always top right. */
+  emergency?: React.ReactNode;
   title: string;
   sub: string;
   /** `BreathingShield` or `ClosedShield` (./PauseShield). */
@@ -48,10 +55,15 @@ export default function PauseLayout({
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }, short && styles.tight]}>
         <View style={styles.top}>
           {icon}
-          <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
-            {name}
-          </Text>
-          <Text style={[t.caption, { color: c.textMuted }]}>{preview ? tr('ScreenLimit · preview') : 'ScreenLimit'}</Text>
+          <View style={{ flex: 1 }}>
+            <Text numberOfLines={1} style={[t.bodyMedium, { color: c.textPrimary }]}>
+              {name}
+            </Text>
+            <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary }]}>
+              {preview ? `${feature} · ${tr('preview')}` : feature}
+            </Text>
+          </View>
+          {emergency}
         </View>
 
         <View style={[styles.hero, !short && styles.heroRoom]}>

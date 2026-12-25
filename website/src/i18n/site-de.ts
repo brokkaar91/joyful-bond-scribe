@@ -113,7 +113,7 @@ export const de: SiteText = {
       ['Heute nicht mehr', 'Ein Tipp auf der Pause, und diese App bleibt bis 06:00 zu. Doch nötig? Dann geht sie noch für 10 Minuten auf.', 'Gratis', 2],
       ['Focus jetzt', 'Stell ein, wie lange deine Apps Pause haben, von 5 Minuten bis 4 Stunden. Früher aufhören geht.', 'Gratis', 2],
       ['Sperren nach Zeitplan', 'Schlafenszeit, Lernen, konzentriertes Arbeiten: Starte mit einer fertigen Vorlage, wähl die Apps, die am stärksten ziehen, und dreh an den Stundenrädern. Sie starten von selbst.', 'Gratis', 3],
-      ['Strict mode', 'Eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten: Der Impuls geht meistens von selbst vorbei. Ein echter Notfall? 3 Sekunden gedrückt halten, und sie geht sofort auf, 3-mal pro Woche.', 'Premium', 4],
+      ['Strict mode', 'Eine Sperre, die du nicht mittendrin abbrichst. Brauchst du doch eine App? Erst 15 Minuten warten: Der Impuls geht meistens von selbst vorbei. Ein echter Notfall? 3 Sekunden gedrückt halten, und sie geht sofort auf, einmal am Tag.', 'Premium', 4],
       ['Site block', 'Dieselben Sperren für Websites in deinem Browser.', 'Premium', 4],
       ['Glücksspiel und Erwachsenen-Websites', 'Zwei Schalter, und sie bleiben in deinem Browser zu. Sperr sie für Wochen; ein Freund kann den Schlüssel aufbewahren.', 'Gratis', 4],
     ] as (readonly [string, string, string, number])[],
@@ -214,7 +214,7 @@ export const de: SiteText = {
     items: [
       [
         'Kann ich meine Apps trotzdem öffnen?',
-        'Immer. Eine Pause fragt, sie verbietet nicht. Nur der Strict mode ist konsequent, und nur, wenn du ihn einschaltest. Selbst dann kannst du eine App früher öffnen: Warte erst 15 Minuten (30, dann 60, wenn du es am selben Tag wieder tust), dann geht sie für 10 Minuten auf. Bei einem echten Notfall geht sie sofort für 10 Minuten auf, 3-mal pro Woche.',
+        'Immer. Eine Pause fragt, sie verbietet nicht. Nur der Strict mode ist konsequent, und nur, wenn du ihn einschaltest. Selbst dann kannst du eine App früher öffnen: Warte erst 15 Minuten (30, dann 60, wenn du es am selben Tag wieder tust), dann geht sie für 10 Minuten auf. Bei einem echten Notfall geht sie sofort für 10 Minuten auf, einmal am Tag.',
       ],
       [
         'Warum eine Wartezeit und kein Entsperr-Knopf?',

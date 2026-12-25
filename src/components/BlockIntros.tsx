@@ -17,7 +17,7 @@ import { space, useTheme } from '@/theme';
 import AppIcon from './AppIcon';
 import Icon from './Icon';
 import { thud } from './Motion';
-import StrictShield from './StrictShield';
+import StrictShield, { type ShieldTone } from './StrictShield';
 
 /**
  * The small moments around the shield (docs/DECISIONS.md, 2026-10-05). Each is
@@ -36,6 +36,7 @@ export function DoorsShield({
   label,
   site = false,
   progress = 1,
+  tone = 'violet',
   children,
 }: {
   play: boolean;
@@ -46,6 +47,7 @@ export function DoorsShield({
   site?: boolean;
   /** 0–1: how far a wait has come, drawn along the outline. */
   progress?: number;
+  tone?: ShieldTone;
   children?: React.ReactNode;
 }) {
   const height = (size * 366) / 312;
@@ -74,18 +76,18 @@ export function DoorsShield({
             <AppIcon packageName={packageName} label={label} size={size * 0.42} site={site} />
           </Animated.View>
           <Animated.View style={[styles.half, { width: size / 2, height, left: 0 }, left]}>
-            <StrictShield size={size} solid />
+            <StrictShield size={size} tone={tone} solid />
           </Animated.View>
           <Animated.View style={[styles.half, { width: size / 2, height, left: size / 2 }, right]}>
             <View style={{ marginLeft: -size / 2 }}>
-              <StrictShield size={size} solid />
+              <StrictShield size={size} tone={tone} solid />
             </View>
           </Animated.View>
           <Animated.View pointerEvents="none" style={[styles.flash, { width: size * 1.4, height: size * 1.4, borderRadius: size * 0.7, left: -size * 0.2, top: height / 2 - size * 0.7 }, flash]} />
         </>
       ) : null}
       <Animated.View style={[StyleSheet.absoluteFill, play ? sealed : null]}>
-        <StrictShield size={size} solid={play} progress={progress}>
+        <StrictShield size={size} tone={tone} solid={play} progress={progress}>
           {children}
         </StrictShield>
       </Animated.View>

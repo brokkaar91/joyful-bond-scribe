@@ -19,9 +19,9 @@ word-for-word translation of the English one.
 
 Core mechanic: when the user opens an app they selected (e.g. Instagram, TikTok), ScreenLimit shows a short breathing pause
 (8 s, longer when a limit is used up), then lets the user choose: "Do something else", "Open anyway" or "Done for today" (closed until 06:00). One pause per opening; staying in the app hands over to the Scroll limit (starts at 15 min). No facts on a pause (Geoff, 2026-12-24): one a day is in Insights.
-**One pause screen (Geoff, 2026-12-25):** opening an app, a limit, the Scroll limit, Focus, a block, Strict mode and a blocked site
-all use `PauseLayout` with the same shield; only the words differ. Never give one of them a look of its own, and never let two
-come right after each other.
+**Four fixed pause screens (Geoff, 2026-12-25):** all use `PauseLayout`; the shield is violet when an app opens, green for the Scroll limit,
+blue for Focus and blocks, violet with a lock for Strict mode and gambling/adult sites. A kind never changes its look, and two never
+come right after each other. Every pause has "Emergency" at the top right: once a day, 10 minutes (not on gambling/adult sites).
 Around it: Daily limit, App limit, Scroll limit, App block, Site block, Strict mode and Focus.
 **Free and Premium (Geoff, 2026-12-23):** free is one app of the user's choice, for good, with nothing cut short: pause,
 App limit, Scroll limit at your own time, unlimited App blocks and Focus. Premium is every app, plus Strict mode, Site block

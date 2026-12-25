@@ -752,12 +752,8 @@
  "Think first before AI apps": "Think first voor AI-apps",
  "Emergency open": "Noodopening",
  "For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.": "Voor iets dat echt niet kan wachten: een ticket, een code, een bericht over iets dringends. {label} gaat meteen open voor {open} minuten, zonder wachten.",
- "{left} of {max} emergency opens left this week.": "Nog {left} van de {max} noodopeningen deze week.",
- "You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.": "Je hebt je {max} noodopeningen deze week gebruikt. De volgende komt terug op {day}. Wachten kan nog steeds.",
  "Hold to open {label} now": "Houd ingedrukt om {label} nu te openen",
  "Never mind": "Laat maar",
- "Emergency? Open it now": "Noodgeval? Nu openen",
- "A real emergency? Open the app right away for {open} minutes, {max} times a week.": "Echt een noodgeval? Open de app meteen voor {open} minuten, {max} keer per week.",
  "Session length": "Duur van de sessie",
  "Shorter": "Korter",
  "Longer": "Langer",
@@ -1394,5 +1390,10 @@
  "until {app} opens again": "tot {app} weer opengaat",
  "It usually passes.": "Het zakt meestal vanzelf.",
  "Closed": "Dicht",
- "5 more minutes, screen dims": "Nog 5 minuten, scherm dimt"
+ "5 more minutes, screen dims": "Nog 5 minuten, scherm dimt",
+ "Emergency": "Noodgeval",
+ "preview": "voorproefje",
+ "You’ve already used it today. Tomorrow it’s back.": "Je hebt hem vandaag al gebruikt. Morgen is hij er weer.",
+ "You have this once a day, for all your apps together.": "Dit kan één keer per dag, voor al je apps samen.",
+ "A real emergency? Open the app right away for {open} minutes, once a day.": "Echt een noodgeval? Open de app meteen voor {open} minuten, één keer per dag."
 }

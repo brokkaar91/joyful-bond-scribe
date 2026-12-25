@@ -12,7 +12,7 @@ faq:
   - q: "Does ScreenLimit need an account?"
     a: "No. You install it, pick your apps and start. Your usage stays on your phone."
   - q: "Can I still use an app when I really need it?"
-    a: "Yes. A pause always lets you choose 'Open anyway'. Even Strict mode has a way out after a wait, plus an emergency open three times a week."
+    a: "Yes. A pause always lets you choose 'Open anyway'. Even Strict mode has a way out after a wait, plus an emergency open once a day."
   - q: "Is ScreenLimit available on iPhone?"
     a: "Not yet. ScreenLimit is built for Android first and launches in January 2027. You can join the iPhone waitlist on the homepage."
 related:

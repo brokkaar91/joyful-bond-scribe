@@ -71,7 +71,7 @@ Opal's prices come from its pricing page, in US dollars; the monthly and yearly 
 
 **Limits that add up to time back.** Daily limit and App limit let you choose how many minutes you want to give your phone and each app. At 80% you get a heads-up, and when the time is up the next pause gets longer. App limits are part of the free version. Read how they work on the [App limit page](/features/app-timers).
 
-**Strict when you mean it, with a fair way out.** Strict mode cannot be switched off halfway, and making a rule lighter only counts from tomorrow, so a tired 1 a.m. version of you can't undo it. You can still wait 15 minutes to open an app for 10 minutes, and there is an emergency open three times a week for a ticket or a code. A block that never opens tends to get switched off for good; one with a fair way out keeps working.
+**Strict when you mean it, with a fair way out.** Strict mode cannot be switched off halfway, and making a rule lighter only counts from tomorrow, so a tired 1 a.m. version of you can't undo it. You can still wait 15 minutes to open an app for 10 minutes, and there is an emergency open once a day for a ticket or a code. A block that never opens tends to get switched off for good; one with a fair way out keeps working.
 
 **Private by design.** No account, no ads, no trackers, no analytics. Which apps you open and for how long stays on your phone. ScreenLimit tells you exactly what it reads before you allow it, and it never reads your messages.
 

@@ -20,6 +20,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { earliest } from '@/lib/limits';
 import type { Stop } from '@/lib/nextStop';
 import { nextStopFor } from '@/services/limits';
+import { usePause } from '@/store/pause';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 
@@ -276,7 +277,8 @@ export function doomscrollChoice(choice: 'stop' | 'more', mood: Mood | null, now
     const settings = await doomscrollSettings();
     s.run = continueRun(s.run, now, await metersNow(s.packageName));
     await scheduleNext(s, now, settings);
-    if (settings.dim) {
+    // Not in the ten minutes of the emergency open: that is no time to go dark.
+    if (settings.dim && (usePause.getState().unlockedUntilFor(s.packageName)?.getTime() ?? 0) <= now) {
       // Once our pause has gone and the app is back in front.
       const target = s.packageName;
       const level = dimLevel(new Date(now), settings);

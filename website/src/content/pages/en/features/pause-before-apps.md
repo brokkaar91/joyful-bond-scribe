@@ -34,7 +34,7 @@ related:
 
 Under the shield you see how many minutes you spent in that app today and how often you opened it. After 23:00 the pause turns darker, so it doesn't light up your room.
 
-Every pause in ScreenLimit looks like this, also when a limit runs out, in the middle of a long scroll and during a block. One line tells you why it is there. And you never get two right after each other: a limit that runs out just after a pause waits five minutes.
+Every pause in ScreenLimit has this layout, and the shield has one fixed color per kind: violet when you open an app, green for the Scroll limit, blue during Focus or a block. For a real emergency there is a button at the top right: hold it and the app opens right away for 10 minutes, once a day. And you never get two right after each other: a limit that runs out just after a pause waits five minutes.
 
 ## Why a pause works better than a wall
 

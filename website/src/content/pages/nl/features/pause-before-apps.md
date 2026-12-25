@@ -34,7 +34,7 @@ related:
 
 Onder het schild zie je hoeveel minuten je vandaag in die app zat en hoe vaak je hem opende. Na 23:00 wordt de pauze donkerder, zodat hij je slaapkamer niet verlicht.
 
-Elke pauze in ScreenLimit ziet er zo uit, ook als een limiet op is, midden in een lange scroll en tijdens een blok. Eén regel zegt waarom hij er is. En je krijgt er nooit twee vlak na elkaar: een limiet die net na een pauze opraakt, wacht vijf minuten.
+Elke pauze in ScreenLimit heeft deze opzet, en het schild heeft per soort één vaste kleur: paars als je een app opent, groen bij de Scroll limit, blauw tijdens Focus of een blok. Voor een echt noodgeval staat er rechtsboven een knop: houd hem ingedrukt en de app gaat meteen 10 minuten open, één keer per dag. En je krijgt er nooit twee vlak na elkaar: een limiet die net na een pauze opraakt, wacht vijf minuten.
 
 ## Waarom een pauze beter werkt dan een muur
 

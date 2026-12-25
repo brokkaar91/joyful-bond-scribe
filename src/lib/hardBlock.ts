@@ -1,5 +1,5 @@
 import { budgetOverrun } from './budget';
-import { addDays, atHour, inTimeWindow, startOfDay } from './day';
+import { addDays, atHour, dayKey, inTimeWindow, startOfDay } from './day';
 
 /**
  * The hard block (SPEC.md §7). Opt-in, off by default, and always escapable:
@@ -238,27 +238,15 @@ export function cooldownPhase(cooldown: Cooldown | null | undefined, now: number
 }
 
 /**
- * The emergency open (Geoff, 2026-10-03): for a real need that cannot wait
- * 15 minutes — a ticket, a code, a route someone sent. It opens the app
- * straight away for EMERGENCY_OPEN_MIN minutes, a few times a week, after a
- * hold so it is never a reflex. It does not make the next wait longer.
+ * The emergency open (Geoff, 2026-10-03): for a real need that cannot wait —
+ * a ticket, a code, a route someone sent. It opens the app straight away for
+ * EMERGENCY_OPEN_MIN minutes, after a hold so it is never a reflex. Since
+ * 2026-12-25 it is on every pause, once a day for all apps together. It does
+ * not make the next wait of a strict block longer.
  */
-export const EMERGENCY_PER_WEEK = 3;
 export const EMERGENCY_OPEN_MIN = 10;
-const WEEK_MS = 7 * 24 * 60 * 60_000;
 
-/** The emergency opens of the last 7 days, oldest first. Later ones (a clock set back) are dropped too. */
-export function recentEmergencies(usedAt: readonly number[], now: number): number[] {
-  return usedAt.filter((at) => at > now - WEEK_MS && at <= now).sort((a, b) => a - b);
-}
-
-export function emergenciesLeft(usedAt: readonly number[], now: number): number {
-  return Math.max(0, EMERGENCY_PER_WEEK - recentEmergencies(usedAt, now).length);
-}
-
-/** When the next emergency open comes back, or null when one is left now. */
-export function nextEmergencyAt(usedAt: readonly number[], now: number): number | null {
-  const recent = recentEmergencies(usedAt, now);
-  if (recent.length < EMERGENCY_PER_WEEK) return null;
-  return recent[recent.length - EMERGENCY_PER_WEEK]! + WEEK_MS;
+/** Whether today's emergency open is still there. A later time (a clock set back) does not count. */
+export function emergencyLeft(usedAt: readonly number[], now: Date): boolean {
+  return !usedAt.some((at) => at <= now.getTime() && dayKey(new Date(at)) === dayKey(now));
 }

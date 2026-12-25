@@ -84,7 +84,7 @@ one sec's FAQ notes that its prices differ by region and that you see the curren
 
 **Site block on your Android phone.** If a news site or Reddit in the browser is where your evening goes, an app blocker alone leaves a gap. ScreenLimit's Site block works in Chrome, Samsung Internet, Firefox, Brave and Edge. Blocking gambling and adult sites is free for everyone.
 
-**Strict when you mean it, with a fair way out.** Strict mode cannot be switched off halfway, and making a rule lighter only counts from tomorrow. You can still wait 15 minutes to open an app for 10 minutes, and there is an emergency open three times a week for a ticket or a code. A block that never opens tends to get switched off for good; one with a fair way out keeps working.
+**Strict when you mean it, with a fair way out.** Strict mode cannot be switched off halfway, and making a rule lighter only counts from tomorrow. You can still wait 15 minutes to open an app for 10 minutes, and there is an emergency open once a day for a ticket or a code. A block that never opens tends to get switched off for good; one with a fair way out keeps working.
 
 **Private by design.** No account, no ads, no trackers, no analytics. Which apps you open and for how long stays on your phone, and ScreenLimit never reads your messages.
 

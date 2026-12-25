@@ -1,10 +1,7 @@
 import { dayKey, startOfDay } from '../day';
 import {
   COOLDOWN_READY_MIN,
-  EMERGENCY_PER_WEEK,
-  emergenciesLeft,
-  nextEmergencyAt,
-  recentEmergencies,
+  emergencyLeft,
   cooldownMinutes,
   cooldownPhase,
   isRuleActive,
@@ -279,24 +276,12 @@ describe('opensAgainAt (audit probes)', () => {
   });
 });
 
-describe('emergency opens', () => {
-  const DAY = 24 * 60 * 60_000;
-  const now = Date.UTC(2026, 9, 3, 12);
+describe('the emergency open', () => {
+  const at = (day: number, h: number) => new Date(2026, 11, day, h);
 
-  it('allows a few a week', () => {
-    expect(emergenciesLeft([], now)).toBe(EMERGENCY_PER_WEEK);
-    expect(emergenciesLeft([now - DAY], now)).toBe(EMERGENCY_PER_WEEK - 1);
-    expect(emergenciesLeft([now - DAY, now - 2 * DAY, now - 3 * DAY, now - 4 * DAY], now)).toBe(0);
-  });
-
-  it('forgets opens older than 7 days and ignores ones in the future', () => {
-    expect(recentEmergencies([now - 8 * DAY, now - DAY, now + DAY], now)).toEqual([now - DAY]);
-    expect(emergenciesLeft([now - 7 * DAY], now)).toBe(EMERGENCY_PER_WEEK);
-  });
-
-  it('says when the next one comes back', () => {
-    expect(nextEmergencyAt([now - DAY], now)).toBeNull();
-    const used = [now - DAY, now - 3 * DAY, now - 2 * DAY];
-    expect(nextEmergencyAt(used, now)).toBe(now - 3 * DAY + 7 * DAY);
+  it('is there once a day, and back the next morning', () => {
+    expect(emergencyLeft([], at(25, 12))).toBe(true);
+    expect(emergencyLeft([at(25, 9).getTime()], at(25, 23))).toBe(false);
+    expect(emergencyLeft([at(25, 23).getTime()], at(26, 0))).toBe(true);
   });
 });

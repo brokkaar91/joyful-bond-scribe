@@ -27,7 +27,6 @@ import {
   COOLDOWN_STEPS_MIN,
   EARLY_OPEN_MIN,
   EMERGENCY_OPEN_MIN,
-  EMERGENCY_PER_WEEK,
   scheduleRuleChange, type HardBlockRule, type HardBlockTrigger } from '@/lib/hardBlock';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -251,7 +250,7 @@ export default function StrictMode() {
         <Point icon="lock" text={tr('It can’t be ended early, not even from Today')} />
         <Text style={[t.label, { color: c.textSecondary, marginTop: space.sm }]}>{tr('Always')}</Text>
         <Point icon="shield" color={c.accent} text={tr('Still need an app? Wait {wait} minutes, then it opens for {open}. An urge usually passes while you wait.', { wait: COOLDOWN_STEPS_MIN[0], open: EARLY_OPEN_MIN })} />
-        <Point icon="alert" color={c.accent} text={tr('A real emergency? Open the app right away for {open} minutes, {max} times a week.', { open: EMERGENCY_OPEN_MIN, max: EMERGENCY_PER_WEEK })} />
+        <Point icon="alert" color={c.accent} text={tr('A real emergency? Open the app right away for {open} minutes, once a day.', { open: EMERGENCY_OPEN_MIN })} />
         <Point icon="check" color={c.accent} text={tr('Uninstalling is never blocked — your phone stays yours')} />
       </GlassCard>
 

@@ -10,7 +10,7 @@ faq:
   - q: "Can I uninstall ScreenLimit during Strict mode?"
     a: "Yes. Uninstalling is never blocked. Your phone stays yours."
   - q: "What if I really need an app during a strict block?"
-    a: "Tap 'Still need it? Wait 15 minutes'. After the wait the app opens for 10 minutes. For a real emergency, such as a ticket or a code, 'Emergency open' works right away, three times a week."
+    a: "Tap 'Still need it? Wait 15 minutes'. After the wait the app opens for 10 minutes. For a real emergency, such as a ticket or a code, 'Emergency open' works right away, once a day."
   - q: "Is Strict mode free?"
     a: "Strict mode is part of Premium. The first month of the yearly plan is free, so you can try it."
 related:
@@ -38,7 +38,7 @@ A block that can never open gets switched off for good. Strict mode has a way ou
 
 - **Wait, then open.** Tap "Still need it? Wait 15 minutes". You can do something else meanwhile; a notification comes when it's time. The app then opens for 10 minutes, and the block returns.
 - **The wait grows.** 15, then 30, then 60 minutes on the same day. Tomorrow it starts at 15 again. An urge usually fades while you wait; a real need is still there.
-- **Emergency open.** For a ticket or a code: hold the button and the app opens right away for 10 minutes, three times a week.
+- **Emergency open.** For a ticket or a code: hold the button and the app opens right away for 10 minutes, once a day.
 
 Don't need it after all? Tap "Keep it closed".
 

@@ -5,6 +5,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import {
   AppIcon,
   BreathingShield,
+  EmergencyOpen,
   GlassButton,
   GlassCard,
   HoldButton,
@@ -19,7 +20,7 @@ import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock, ordinal } from '@/lib/format';
 import { holdSeconds as holdSecondsFor } from '@/lib/pauseDecision';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
-import { leavePause } from '@/services/foregroundWatcher';
+import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import * as systemUsage from '@/services/usage';
 import { usePause, type ActivePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
@@ -168,6 +169,17 @@ export default function BlockScreen() {
     await leavePause('app');
   }
 
+  async function openNow() {
+    if (!active) return;
+    if (demo) {
+      setDemoResult({ kind: 'opened' });
+      return;
+    }
+    if (!(await openInEmergency(active.packageName, new Date(), active.site !== null))) return;
+    await resolve('opened');
+    await leavePause('app');
+  }
+
   async function doneForToday() {
     if (!active) return;
     if (demo) {
@@ -242,6 +254,8 @@ export default function BlockScreen() {
     <PauseLayout
       icon={<AppIcon packageName={active.packageName} label={app} size={40} site={active.site !== null} />}
       name={app}
+      feature={active.site !== null ? tr('Site block') : block === null ? tr('Pause') : block.label === tr('Focus') ? tr('Focus') : tr('App block')}
+      emergency={demoResult ? null : <EmergencyOpen label={app} preview={demo} onConfirm={() => void openNow()} />}
       preview={demo}
       title={intro.title}
       sub={intro.sub}
@@ -253,6 +267,8 @@ export default function BlockScreen() {
           packageName={active.packageName}
           label={app}
           site={active.site !== null}
+          // One fixed color per kind of pause: blue where a block of your own closes it.
+          tone={block !== null || active.site !== null ? 'blue' : 'violet'}
         />
       }
       actions={actions}

@@ -34,11 +34,13 @@ read it here; when a prompt or an older text says something else, this wins.
 - **You open one of your apps, and a breathing pause comes, once:** 8 seconds, then 16 and 24 the more often you
   open that app on one day. Under the shield are your own minutes and opens in it today. **No fact on a pause:**
   never show one on the pause screen in a picture, a slide or a video.
-- **There is one pause screen (Geoff, 2026-12-25).** Opening an app, a limit that is used up, the Scroll limit, Focus, an
-  App block, "Done for today", Strict mode and a blocked site all show the same screen: the app's icon and name, one title,
-  one line, the violet shield that closes over the app and breathes with the seconds in it (a lock where the app stays
-  closed), one card, and the buttons. Only the words differ. Never draw a ring, a braking feed, a moon or any other picture
-  for one of them.
+- **Four pause screens, never switching (Geoff, 2026-12-25).** One layout: the app's icon and name with the feature under it,
+  one title, one line, the shield, one card, the buttons. The shield has one fixed look per kind: **violet** when an app
+  opens (also when a limit is used up), **green** for the Scroll limit, **blue** for Focus, an App block, "Done for today" and
+  your own blocked websites, **violet with a lock** for Strict mode and gambling and adult sites. Never a ring, a braking
+  feed or a moon.
+- **"Emergency" at the top right of every pause:** hold it and the app opens right away for 10 minutes, once a day for all apps
+  together. Not on gambling and adult sites. Never say "3 times a week".
 - **Then three choices:** EN "Do something else" · "Open anyway" · "Done for today" — NL "Iets anders doen" ·
   "Toch openen" · "Vandaag niet meer" — DE "Was anderes machen" · "Trotzdem öffnen" · "Heute nicht mehr" —
   FR "Faire autre chose" · "Ouvrir quand même" · "Fini pour aujourd’hui". "Done for today" (purple) keeps that one

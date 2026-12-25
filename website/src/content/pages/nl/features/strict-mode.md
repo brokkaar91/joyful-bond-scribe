@@ -10,7 +10,7 @@ faq:
   - q: "Kan ik ScreenLimit verwijderen tijdens Strict mode?"
     a: "Ja. Verwijderen wordt nooit geblokkeerd. Je telefoon blijft van jou."
   - q: "Wat als ik een app echt nodig heb tijdens een strikt blok?"
-    a: "Tik op 'Toch nodig? Wacht 15 minuten'. Na het wachten gaat de app 10 minuten open. Voor een echte noodsituatie, zoals een ticket of een code, werkt 'Noodopening' meteen, drie keer per week."
+    a: "Tik op 'Toch nodig? Wacht 15 minuten'. Na het wachten gaat de app 10 minuten open. Voor een echte noodsituatie, zoals een ticket of een code, werkt 'Noodopening' meteen, één keer per dag."
   - q: "Is Strict mode gratis?"
     a: "Strict mode hoort bij Premium. De eerste maand van het jaarabonnement is gratis, dus je kunt hem proberen."
 related:
@@ -38,7 +38,7 @@ Een blok dat nooit opengaat, wordt voorgoed uitgezet. Strict mode heeft een uitw
 
 - **Wachten, dan openen.** Tik op "Toch nodig? Wacht 15 minuten". Intussen kun je iets anders doen; je krijgt een melding als het zover is. De app gaat dan 10 minuten open, daarna komt het blok terug.
 - **Het wachten groeit.** 15, dan 30, dan 60 minuten op dezelfde dag. Morgen begint het weer bij 15. Een drang zakt meestal weg terwijl je wacht; een echte noodzaak is er daarna nog.
-- **Noodopening.** Voor een ticket of een code: houd de knop ingedrukt en de app gaat meteen 10 minuten open, drie keer per week.
+- **Noodopening.** Voor een ticket of een code: houd de knop ingedrukt en de app gaat meteen 10 minuten open, één keer per dag.
 
 Toch niet nodig? Tik op "Laat maar dicht".
 

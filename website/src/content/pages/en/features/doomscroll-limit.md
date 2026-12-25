@@ -24,7 +24,7 @@ related:
 
 ## How it works
 
-1. **You scroll without a break.** During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there. It looks the same as the [pause](/features/pause-before-apps) when you open an app.
+1. **You scroll without a break.** During the day, after 15 minutes of scrolling in one of your apps, a pause opens right there. It works like the [pause](/features/pause-before-apps) when you open an app, with a green shield.
 2. **Late in the evening it shows your night.** From 23:00 the pause is a little darker. With your alarm set, it shows how much sleep you get if you stop now.
 3. **Answer one question:** do you feel better than when you started? Better, the same, or worse.
 4. **Do something else, or take 5 more minutes.** Keep going and the next pause is longer: 8, then 16, then 24 seconds.

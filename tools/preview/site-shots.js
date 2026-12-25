@@ -53,10 +53,10 @@ const STUDY = { en: 'Study', nl: 'Studeren', de: 'Lernen', fr: 'Révisions' };
       await page.clock.install({ time: new Date(s.at) });
       await page.goto(`http://localhost:${port}${s.url.replace('__STUDY__', encodeURIComponent(STUDY[lang]))}&lang=${lang}${LETTERS}`);
       await page.waitForTimeout(s.wait);
-      // The real pause says "ScreenLimit" where the try-out says "ScreenLimit · preview".
+      // The real pause has no "· preview" after the feature.
       await page.evaluate(() => {
         const it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = it.nextNode(); n; n = it.nextNode()) if (/^ScreenLimit · /.test(n.data)) n.data = 'ScreenLimit';
+        for (let n = it.nextNode(); n; n = it.nextNode()) n.data = n.data.replace(/ · (preview|voorproefje|Vorschau|aperçu)$/, '');
       });
       fs.mkdirSync(`${OUT}/${lang}`, { recursive: true });
       await page.screenshot({ path: `${OUT}/${lang}/${name}.jpg`, type: 'jpeg', quality: 88 });

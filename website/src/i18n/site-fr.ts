@@ -113,7 +113,7 @@ export const fr: SiteText = {
       ['Fini pour aujourd’hui', 'Une touche sur la pause, et cette app reste fermée jusqu’à 06:00. Vraiment besoin ? Elle s’ouvre encore 10 minutes.', 'Gratuit', 2],
       ['Focus maintenant', 'Choisis combien de temps tes apps se reposent, de 5 minutes à 4 heures. Tu peux arrêter plus tôt.', 'Gratuit', 2],
       ['Blocages programmés', 'Coucher, révisions, travail concentré : pars d’un modèle tout prêt, choisis les apps qui t’aspirent le plus et tourne les roues des heures. Ils démarrent tout seuls.', 'Gratuit', 3],
-      ['Strict mode', 'Un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes : l’envie passe généralement toute seule. Une vraie urgence ? Maintiens 3 secondes et elle s’ouvre tout de suite, 3 fois par semaine.', 'Premium', 4],
+      ['Strict mode', 'Un blocage impossible à arrêter en cours. Besoin d’une app quand même ? Attends d’abord 15 minutes : l’envie passe généralement toute seule. Une vraie urgence ? Maintiens 3 secondes et elle s’ouvre tout de suite, une fois par jour.', 'Premium', 4],
       ['Site block', 'Les mêmes blocages pour les sites de ton navigateur.', 'Premium', 4],
       ['Jeux d’argent et sites pour adultes', 'Deux boutons, et ils restent fermés dans ton navigateur. Verrouille-les pour des semaines ; un·e ami·e peut garder la clé.', 'Gratuit', 4],
     ] as (readonly [string, string, string, number])[],
@@ -214,7 +214,7 @@ export const fr: SiteText = {
     items: [
       [
         'Je peux quand même ouvrir mes apps ?',
-        'Toujours. Une pause demande, elle n’interdit pas. Seul le Strict mode est ferme, et seulement si tu l’actives. Même là, tu peux ouvrir une app plus tôt : attends d’abord 15 minutes (30, puis 60 si tu recommences le même jour), et elle s’ouvre pour 10 minutes. Pour une vraie urgence, elle s’ouvre tout de suite pour 10 minutes, 3 fois par semaine.',
+        'Toujours. Une pause demande, elle n’interdit pas. Seul le Strict mode est ferme, et seulement si tu l’actives. Même là, tu peux ouvrir une app plus tôt : attends d’abord 15 minutes (30, puis 60 si tu recommences le même jour), et elle s’ouvre pour 10 minutes. Pour une vraie urgence, elle s’ouvre tout de suite pour 10 minutes, une fois par jour.',
       ],
       [
         'Pourquoi une attente, et pas un bouton de déblocage ?',

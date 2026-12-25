@@ -752,12 +752,8 @@
  "Think first before AI apps": "Erst denken vor KI-Apps",
  "Emergency open": "Notfall-Öffnen",
  "For a real need that can’t wait: a ticket, a code, a message about something urgent. {label} opens right away for {open} minutes, without a wait.": "Für einen echten Bedarf, der nicht warten kann: ein Ticket, ein Code, eine Nachricht zu etwas Dringendem. {label} geht sofort für {open} Minuten auf, ohne Wartezeit.",
- "{left} of {max} emergency opens left this week.": "Noch {left} von {max} Notfall-Öffnungen diese Woche.",
- "You’ve used your {max} emergency opens this week. The next one comes back on {day}. Waiting still works.": "Du hast diese Woche deine {max} Notfall-Öffnungen verbraucht. Die nächste gibt es am {day} wieder. Warten geht weiterhin.",
  "Hold to open {label} now": "Gedrückt halten, um {label} jetzt zu öffnen",
  "Never mind": "Doch nicht",
- "Emergency? Open it now": "Notfall? Jetzt öffnen",
- "A real emergency? Open the app right away for {open} minutes, {max} times a week.": "Ein echter Notfall? Öffne die App sofort für {open} Minuten, {max}-mal pro Woche.",
  "Session length": "Session-Dauer",
  "Shorter": "Kürzer",
  "Longer": "Länger",
@@ -1394,5 +1390,10 @@
  "until {app} opens again": "bis {app} wieder aufgeht",
  "It usually passes.": "Meist geht es vorbei.",
  "Closed": "Geschlossen",
- "5 more minutes, screen dims": "5 Minuten mehr, Bildschirm dimmt"
+ "5 more minutes, screen dims": "5 Minuten mehr, Bildschirm dimmt",
+ "Emergency": "Notfall",
+ "preview": "Vorschau",
+ "You’ve already used it today. Tomorrow it’s back.": "Du hast es heute schon genutzt. Morgen ist es wieder da.",
+ "You have this once a day, for all your apps together.": "Das geht einmal am Tag, für alle deine Apps zusammen.",
+ "A real emergency? Open the app right away for {open} minutes, once a day.": "Ein echter Notfall? Öffne die App sofort für {open} Minuten, einmal am Tag."
 }

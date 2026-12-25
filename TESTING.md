@@ -47,16 +47,18 @@ Zolang de APK erop staat, krijgt die telefoon geen updates van Google Play.
 | 1.8 | Kijk bij Blocks → App block | Een paarse kaart met Instagram en **Weer openen**. Tik je daarop, dan is alles weer gewoon |
 | 1.9 | **Belangrijk.** Zet in de instellingen van je telefoon "Weergeven over andere apps" (of "Bovenop weergeven") uit voor ScreenLimit, laat Toegankelijkheid aan, en open Instagram | De pauze komt nog steeds. Komt hij niet, meld dat dan meteen: dan moet die toestemming terug in de start |
 
-### Eén pauzescherm (nieuw op 25 december)
+### Vier vaste pauzeschermen en de noodknop (nieuw op 25 december)
 
-Elke pauze en elke blokkade is nu hetzelfde scherm: het schild in het midden, één kaart eronder en de knoppen op
-dezelfde plek. Alleen de woorden zeggen waarom hij er is. Zie je ergens nog een ring, een maan of een ander plaatje,
-stuur dan een screenshot.
+Elke pauze heeft dezelfde opzet, met een schild in een vaste kleur: paars bij het openen van een app, groen bij de
+Scroll limit, blauw bij Focus, een blok en "Vandaag niet meer", paars met een slot bij Strict mode. Zie je bij dezelfde
+functie een keer iets anders, stuur dan een screenshot.
 
 | # | Wat je doet | Wat je moet zien |
 |---|---|---|
-| 1.10 | Vergelijk de pauze bij het openen met die van de Scroll limit (2.1), Focus (3.3), "Vandaag niet meer" (1.7) en Strict mode (3.4) | Steeds hetzelfde scherm |
+| 1.10 | Vergelijk de pauze bij het openen met die van de Scroll limit (2.1), Focus (3.3), "Vandaag niet meer" (1.7) en Strict mode (3.4) | Steeds dezelfde opzet, met de vaste kleur die erbij hoort |
 | 1.11 | Blocks → Apps → App limit: zet Instagram op 1 minuut meer dan je vandaag al gebruikte. Open Instagram, tik op **Toch openen** en blijf erin | De volgende pauze komt pas na 5 minuten, niet al na 1 minuut |
+| 1.12 | Tik op een pauze rechtsboven op **Noodgeval** en houd de knop 3 seconden ingedrukt | De app gaat meteen open, en je krijgt er 10 minuten geen pauze |
+| 1.13 | Tik later die dag bij een andere app weer op **Noodgeval** | "Je hebt hem vandaag al gebruikt. Morgen is hij er weer." |
 
 ## 2. Scroll limit en App limit
 

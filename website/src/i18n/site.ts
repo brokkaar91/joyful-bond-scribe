@@ -177,7 +177,7 @@ const en = {
       ['Done for today', 'One tap on the pause, and that app stays closed until 06:00. Really need it? It still opens for 10 minutes.', 'Free', 2],
       ['Focus now', 'Slide how long your apps rest, from 5 minutes up to 4 hours. You can stop early.', 'Free', 2],
       ['Scheduled blocks', 'Bedtime, study, deep work: start from a ready-made template, pick the apps that pull you most and turn the hour wheels. They start on their own.', 'Free', 3],
-      ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, 3 times a week.', 'Premium', 4],
+      ['Strict mode', 'A block you can’t stop halfway. Still need an app? Wait 15 minutes first: the urge usually passes on its own. A real emergency? Hold for 3 seconds and it opens right away, once a day.', 'Premium', 4],
       ['Site block', 'The same blocks for sites in your browser.', 'Premium', 4],
       ['Gambling and adult sites', 'Two switches, and they stay closed in your browser. Lock them for weeks; a friend can hold the key.', 'Free', 4],
     ] as (readonly [string, string, string, number])[],
@@ -285,7 +285,7 @@ const en = {
     items: [
       [
         'Can I still open my apps?',
-        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then you can open an app early: wait 15 minutes first (30, then 60 if you do it again that day), and it opens for 10 minutes. For a real emergency it opens right away for 10 minutes, 3 times a week.',
+        'Always. A pause asks, it doesn’t forbid. Only Strict mode is firm, and only when you switch it on. Even then you can open an app early: wait 15 minutes first (30, then 60 if you do it again that day), and it opens for 10 minutes. For a real emergency it opens right away for 10 minutes, once a day.',
       ],
       [
         'Why a wait, and not an unlock button?',
@@ -495,7 +495,7 @@ const nl: SiteText = {
       ['Vandaag niet meer', 'Eén tik op de pauze, en die app blijft dicht tot 06:00. Echt nodig? Dan gaat hij nog 10 minuten open.', 'Gratis', 2],
       ['Focus', 'Kies hoe lang je apps rusten, van 5 minuten tot 4 uur. Eerder stoppen kan altijd.', 'Gratis', 2],
       ["Schema's", 'Bedtijd, Studeren, Diep werk: kies een kant-en-klaar sjabloon, vink de apps aan die je het meest afleiden en draai aan de uurwielen. Ze gaan vanzelf aan.', 'Gratis', 3],
-      ['Strict mode', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: meestal is de zin dan al over. Echt een noodgeval? Houd 3 tellen ingedrukt en hij gaat meteen open, 3 keer per week.', 'Premium', 4],
+      ['Strict mode', 'Een blok dat je niet halverwege stopt. Toch een app nodig? Eerst 15 minuten wachten: meestal is de zin dan al over. Echt een noodgeval? Houd 3 tellen ingedrukt en hij gaat meteen open, één keer per dag.', 'Premium', 4],
       ['Site block', 'Dezelfde blokken voor sites in je browser.', 'Premium', 4],
       ['Gok- en pornosites', 'Twee schakelaars, en ze blijven dicht in je browser. Zet ze wekenlang vast, en laat een vriend de sleutel bewaren.', 'Gratis', 4],
     ],
@@ -603,7 +603,7 @@ const nl: SiteText = {
     items: [
       [
         'Kan ik mijn apps nog openen?',
-        'Altijd. Een pauze stelt een vraag, maar verbiedt niets: ‘Toch openen’ staat er altijd. Alleen de Strict mode is streng, en alleen als jij hem aanzet. Ook dan kan een app eerder open: eerst 15 minuten wachten (30, en daarna 60 als je het die dag vaker doet), en dan gaat hij 10 minuten open. Bij een echt noodgeval gaat hij meteen 10 minuten open, 3 keer per week.',
+        'Altijd. Een pauze stelt een vraag, maar verbiedt niets: ‘Toch openen’ staat er altijd. Alleen de Strict mode is streng, en alleen als jij hem aanzet. Ook dan kan een app eerder open: eerst 15 minuten wachten (30, en daarna 60 als je het die dag vaker doet), en dan gaat hij 10 minuten open. Bij een echt noodgeval gaat hij meteen 10 minuten open, één keer per dag.',
       ],
       [
         'Waarom wachten, en geen ontgrendelknop?',
