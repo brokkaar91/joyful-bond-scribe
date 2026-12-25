@@ -60,7 +60,7 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## Testen
 
-- **Testapp 14** (2026-12-25), over testapp 13 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag, gratis versie.
+- **Testapp 14** (2026-12-25, commit 26824ea), over testapp 13 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag, gratis versie.
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
 - `tools/preview/walk.js`: loopt in een browser door de hele app. Het opent apps, wacht, tikt op het schild en leest wat er staat, met de echte
   detectie, regels en schermen achter elkaar: `python3 tools/preview/build.py`, daarna `node tools/preview/walk.js "$PREVIEW_DIR/dist"`.
