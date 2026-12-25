@@ -1,0 +1,17 @@
+# ScreenLimit: het AI-bedrijf
+
+Gedeeld geheugen van de CEO-taak en alle agents (Geoff, 2026-12-25).
+
+| Bestand | Wat erin staat | Wie schrijft |
+| --- | --- | --- |
+| `STRATEGY.md` | doel, fases en poorten | CEO, alleen bij een echte wijziging |
+| `TEAM.md` | alle agents en wanneer ze aan gaan | CEO |
+| `PRIORITIES.md` | de drie prioriteiten van vandaag; de CEO en de social-taak lezen dit | CEO, elke ochtend |
+| `SCOREBOARD.md` | cijfers per dag, alleen wat echt gemeten is | CEO |
+| `DECISIONS.md` | besluiten van de CEO-taak en van Geoff over het bedrijf | CEO |
+| `LEARNINGS.md` | wat werkte en wat niet (social staat in `docs/social/LEARNINGS.md`) | CEO |
+
+**Deze repo is openbaar.** Zet hier nooit: omzet, kosten, bankgegevens, sleutels, namen of adressen van
+testers, klanten, journalisten of creators, of de inhoud van e-mails. Die horen alleen in het bericht aan Geoff.
+
+App- en productbesluiten blijven in `docs/DECISIONS.md`; `CLAUDE.md` en `docs/brand/BRAND.md` winnen altijd.
