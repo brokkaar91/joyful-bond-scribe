@@ -33,3 +33,4 @@ Time left first · set up per app · plain words first, feature name small · on
 ## Builds
 - 2026-12-25, commit 57e01b7: https://expo.dev/artifacts/eas/vvXbYnIu4Xx0349fbj6qHvcSq8RXFRfkn1xWlKAYCnY.apk (not yet tried on a real phone)
 - 2026-12-25, commit 4665b5c: https://expo.dev/artifacts/eas/g1ot9n8fSqZ_CFitj61lJh4cpWADCyXZjXtCIzF50LY.apk (clear maximum, Android look, buttons)
+- 2026-12-25, with the lock on Focus: https://expo.dev/artifacts/eas/llLsAiZ01KlPBzDL9zriG040PImigbm8V88fJ3l7tug.apk
