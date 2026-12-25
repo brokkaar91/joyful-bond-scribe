@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
       await page.goto(`http://localhost:${port}${path0}${sep}${query}`);
       await page.waitForTimeout(Number(process.env.WAIT ?? 1800));
       for (const label of clicks) {
-        const target = page.getByRole('button', { name: label }).or(page.getByRole('switch', { name: label })).or(page.getByRole('checkbox', { name: label })).last();
+        const target = page.getByRole('button', { name: label }).or(page.getByRole('switch', { name: label })).or(page.getByRole('checkbox', { name: label })).or(page.getByRole('radio', { name: label })).last();
         await target.click({ timeout: 3000 }).catch((e) => errors.push('CLICK ' + label + ': ' + e.message.split('\n')[0]));
         await page.waitForTimeout(500);
       }

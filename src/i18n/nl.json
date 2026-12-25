@@ -1524,5 +1524,18 @@
  "All functions are in both.": "Alle functies zitten in allebei.",
  "ScreenLimit now works for all your apps. Thank you for supporting ScreenLimit.": "ScreenLimit werkt nu voor al je apps. Bedankt dat je ScreenLimit steunt.",
  "{app} still opens without a pause. That was {time} a day.": "{app} gaat nog open zonder pauze. Dat was {time} per dag.",
- "The first {days} days are free. We remind you 2 days before they end.": "De eerste {days} dagen zijn gratis. Je krijgt 2 dagen van tevoren een seintje."
+ "The first {days} days are free. We remind you 2 days before they end.": "De eerste {days} dagen zijn gratis. Je krijgt 2 dagen van tevoren een seintje.",
+ "No subscription, nothing renews.": "Geen abonnement, er wordt niets verlengd.",
+ "We remind you 2 days before. Cancel in Google Play before then and you pay nothing.": "Je krijgt 2 dagen van tevoren een seintje. Zeg je vóór die datum op in Google Play, dan betaal je niets.",
+ "Renews automatically. Cancel anytime in Google Play.": "Wordt automatisch verlengd. Opzeggen kan altijd in Google Play.",
+ "a month": "per maand",
+ "a year": "per jaar",
+ "one time": "één keer",
+ "After that": "Daarna",
+ "Nothing": "Niets",
+ "From {date}": "Vanaf {date}",
+ "What you pay": "Wat je betaalt",
+ "Later {price}": "Straks {price}",
+ "Yours for good": "Voor altijd van jou",
+ "First {days} days free": "Eerste {days} dagen gratis"
 }

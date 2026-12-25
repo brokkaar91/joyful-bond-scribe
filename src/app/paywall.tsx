@@ -18,7 +18,7 @@ import { appName } from '@/lib/appName';
 import { setSetting } from '@/db/repositories';
 import { formatDay, formatMinutes } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
-import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
+import { trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
 import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
@@ -173,20 +173,28 @@ export default function Paywall() {
   const fine = !plan
     ? ''
     : plan.kind === 'lifetime'
-      ? plan.laterPrice
-        ? tr('{price} once instead of {later}: a temporary launch offer. No subscription, nothing renews.', {
-            price: plan.price,
-            later: plan.laterPrice,
-          })
-        : tr('{price} once. No subscription, nothing renews.', { price: plan.price })
+      ? tr('No subscription, nothing renews.')
+      : trial
+        ? tr('We remind you 2 days before. Cancel in Google Play before then and you pay nothing.')
+        : tr('Renews automatically. Cancel anytime in Google Play.');
+  // What is paid, and when, for the plan that is chosen.
+  const per = plan?.kind === 'monthly' ? tr('a month') : tr('a year');
+  const payments: { when: string; what: string }[] = !plan
+    ? []
+    : plan.kind === 'lifetime'
+      ? [
+          { when: tr('Today'), what: plan.price },
+          { when: tr('After that'), what: tr('Nothing') },
+        ]
       : trial && firstCharge
-        ? tr(
-            'Free until {date}, then {price} a year. We remind you two days before. Cancel in Google Play before then and you pay nothing.',
-            { date: formatDay(firstCharge), price: plan.price },
-          )
-        : plan.kind === 'monthly'
-          ? tr('{price} a month. Renews automatically; cancel anytime in Google Play.', { price: plan.price })
-          : tr('{price} a year. Renews automatically; cancel anytime in Google Play.', { price: plan.price });
+        ? [
+            { when: tr('Today'), what: tr('Nothing') },
+            { when: tr('From {date}', { date: formatDay(firstCharge) }), what: `${plan.price} ${per}` },
+          ]
+        : [
+            { when: tr('Today'), what: plan.price },
+            { when: tr('After that'), what: `${plan.price} ${per}` },
+          ];
   const needsCheck = student && !verified;
 
   /** Monthly to yearly: Google Play replaces the subscription, so there is never a second one. */
@@ -254,14 +262,6 @@ export default function Paywall() {
 
         <View style={styles.steps}>
           <OneOrAll apps={own} />
-          {trial ? (
-            <View style={styles.included}>
-              <Icon name="check" size={18} color={c.accent} strokeWidth={2.4} />
-              <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-                {tr('The first {days} days are free. We remind you 2 days before they end.', { days: trial })}
-              </Text>
-            </View>
-          ) : null}
         </View>
 
         <View accessibilityRole="radiogroup" style={styles.plans}>
@@ -270,6 +270,18 @@ export default function Paywall() {
             <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
           ))}
         </View>
+
+        {payments.length > 0 ? (
+          <View style={[styles.pay, { borderColor: c.glassBorder }]}>
+            <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('What you pay')}</Text>
+            {payments.map((x) => (
+              <View key={x.when} accessible style={styles.payRow}>
+                <Text style={[t.body, { color: c.textPrimary }]}>{x.when}</Text>
+                <Text style={[t.heading, { color: c.textPrimary }]}>{x.what}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
 
         {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
 
@@ -308,30 +320,21 @@ export default function Paywall() {
       lifetime: tr('Lifetime'),
       student: tr('Student, yearly'),
     }[p.kind];
+    const unit = p.kind === 'lifetime' ? tr('one time') : p.kind === 'monthly' ? tr('a month') : tr('a year');
     const sub =
       p.kind === 'lifetime'
         ? p.laterPrice
-          ? tr('Launch offer · later {price}', { price: p.laterPrice })
-          : tr('Pay once · yours for good')
-        : p.perMonth
-          ? tr('{price} a month', { price: p.perMonth })
+          ? tr('Later {price}', { price: p.laterPrice })
+          : tr('Yours for good')
+        : p.trialDays
+          ? tr('First {days} days free', { days: p.trialDays })
           : tr('Cancel anytime');
-    const badge = p.trialDays
-      ? trialBadge(p.trialDays)
-      : p.laterPrice
-        ? tr('−{n}%', { n: LIFETIME_DISCOUNT })
-        : null;
+    const badge = p.laterPrice ? tr('−{n}%', { n: LIFETIME_DISCOUNT }) : null;
     return (
       <Pressable
         accessibilityRole="radio"
         accessibilityState={{ selected }}
-        accessibilityLabel={
-          p.trialDays
-            ? `${name}, ${p.price}, ${trialBadge(p.trialDays)}`
-            : p.laterPrice
-              ? `${name}, ${p.price}, ${tr('Launch offer · later {price}', { price: p.laterPrice })}`
-              : `${name}, ${p.price}`
-        }
+        accessibilityLabel={`${name}, ${p.price} ${unit}, ${sub}`}
         onPress={onPress}
         style={[
           styles.plan,
@@ -350,9 +353,12 @@ export default function Paywall() {
               </View>
             ) : null}
           </View>
-          <Text style={[t.caption, { color: c.textSecondary }]}>{sub}</Text>
+          <Text style={[t.caption, { color: p.trialDays ? c.accent : c.textSecondary }]}>{sub}</Text>
         </View>
-        <Text style={[t.heading, { color: c.textPrimary }]}>{p.price}</Text>
+        <View style={styles.amount}>
+          <Text style={[t.title, styles.price, { color: c.textPrimary }]}>{p.price}</Text>
+          <Text style={[t.caption, { color: c.textSecondary }]}>{unit}</Text>
+        </View>
       </Pressable>
     );
   }
@@ -413,9 +419,12 @@ const styles = StyleSheet.create({
   close: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   head: { gap: space.sm },
   steps: { gap: space.md },
-  included: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   plans: { gap: space.sm },
   plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1.5 },
+  amount: { alignItems: 'flex-end' },
+  price: { fontSize: 22, lineHeight: 28 },
+  pay: { gap: space.sm, borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: space.md },
+  payRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: space.md },
   planName: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 10, height: 10, borderRadius: 5 },

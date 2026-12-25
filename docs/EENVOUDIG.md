@@ -44,3 +44,5 @@ Time left first · set up per app · plain words first, feature name small · on
 - 2026-12-25, commit 50a3d9c, the emptying shield: file sent in the chat (ScreenLimit-Test-5.apk)
 - 2026-12-25, commit ef7efc3, everything free for one app: file sent in the chat (ScreenLimit-Test-6.apk)
 - 2026-12-25, one difference on the Premium screen, websites free: file sent in the chat (ScreenLimit-Test-7.apk)
+
+**2026-12-25, prijzen.** Geoff laat de prijzen zoals ze zijn (39,99 / 6,99 / 59,99, straks 119,99 / student 19,99), maar ze moeten duidelijker. Voorbeeld in `paywall.tsx`: achter elke prijs staat "per jaar", "per maand" of "één keer", en boven de knop staat "Wat je betaalt": vandaag en daarna. Nog niet goedgekeurd, nog niet in een testapp.
