@@ -18,6 +18,7 @@ related:
   - /features/focus-mode
   - /app-blocker-android
   - /help
+  - /blog/tiktok-screen-time-limit
 ---
 
 ## Blokkeer je eigen lijst

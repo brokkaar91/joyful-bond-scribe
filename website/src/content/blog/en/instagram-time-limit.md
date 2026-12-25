@@ -114,6 +114,8 @@ So here is the honest summary of Instagram's own tools:
 
 > A limit you can tap away in one second isn't a limit. It's a notification.
 
+TikTok's daily limit has the same weakness, only there you unlock it with a passcode you picked yourself. Our guide to the [TikTok screen time limit](/blog/tiktok-screen-time-limit) shows what TikTok's own documents say about it.
+
 ## Teen Accounts: the stricter version for under-18s
 
 There is one Instagram limit that does lock the app: the one a parent sets. Since 2024 Meta places teenagers in [Teen Accounts](https://about.fb.com/news/2024/09/instagram-teen-accounts/), and on June 11, 2025 it said these had rolled out to every country where Instagram is available. The built-in rules:

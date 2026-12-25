@@ -160,7 +160,7 @@ This is our own app, so weigh this paragraph with that in mind. ScreenLimit: Scr
 You don't need an app for this. With Focus mode:
 
 1. Open **Settings > Digital Wellbeing** and tap **Focus mode**.
-2. Select the apps you want to block, for example Instagram, TikTok and YouTube.
+2. Select the apps you want to block, for example Instagram, [TikTok](/blog/tiktok-screen-time-limit) and YouTube.
 3. Tap **Set a schedule**, choose the start and end time and the days, and save.
 4. During those hours the apps won't open and won't send notifications. If you really need one, **Take a break** opens them for a short time.
 

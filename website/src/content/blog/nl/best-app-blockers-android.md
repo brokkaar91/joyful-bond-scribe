@@ -160,7 +160,7 @@ Dit is onze eigen app, dus lees deze alinea met dat in je achterhoofd. ScreenLim
 Hiervoor heb je geen app nodig. Met Focusmodus:
 
 1. Open **Instellingen > Digitaal welzijn** en tik op **Focusmodus**.
-2. Kies de apps die dicht moeten, bijvoorbeeld Instagram, TikTok en YouTube.
+2. Kies de apps die dicht moeten, bijvoorbeeld Instagram, [TikTok](/nl/blog/tiktok-screen-time-limit) en YouTube.
 3. Tik op **Een schema instellen**, kies begin- en eindtijd en de dagen, en sla op.
 4. In die uren openen de apps niet en sturen ze geen meldingen. Moet het echt, dan geeft **Neem een pauze** je even toegang.
 

@@ -112,6 +112,8 @@ Op een rij:
 
 > Een limiet die je met één tik wegveegt, is geen limiet. Het is gewoon weer een melding.
 
+Bij TikTok is het niet anders, alleen maak je de limiet daar open met een code die je zelf hebt gekozen. Hoe je [TikTok blokkeert](/nl/blog/tiktok-screen-time-limit) zodat hij wel dichtgaat, lees je in ons stuk daarover.
+
 ## Instagram echt blokkeren op je Android-telefoon
 
 Wil je dat Instagram dichtgaat als je tijd op is, dan regel je dat in je telefoon, niet in de app. Kies er twee of drie uit die passen bij jouw moment van de dag.

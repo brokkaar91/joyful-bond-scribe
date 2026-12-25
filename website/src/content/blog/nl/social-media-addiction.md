@@ -116,7 +116,7 @@ Veel lijstjes met "symptomen van socialemediaverslaving" gooien normaal gedrag e
 | **Dingen laten liggen** | Je vult er dode momenten mee | Het gaat ten koste van slaap, huiswerk, werk, vrienden of hobby's, en dat merk je |
 | **Last ervan hebben** | Na het scrollen voel je je soms wat minder | Je voelt je er geregeld slechter door over jezelf, je krijgt er ruzie over of je verbergt hoeveel je erop zit |
 
-Stel jezelf daarna nog twee vragen. *Welke apps?* Het probleem zit zelden in "sociale media" als geheel. Uit een peiling van de Universiteit van Amsterdam onder bijna 1.000 kinderen en jongeren blijkt dat ze TikTok en Snapchat vaak als "te veel" ervaren, terwijl ze WhatsApp [goed in balans](https://www.uva.nl/nieuws/2026/jongeren-ontwerpen-alternatieven-voor-verslavende-sociale-media) vinden. En *waarvoor?* Pak je je feed vooral om weg te komen van eenzaamheid, stress of somberheid, dan dekt de app iets af wat zelf aandacht verdient.
+Stel jezelf daarna nog twee vragen. *Welke apps?* Het probleem zit zelden in "sociale media" als geheel. Uit een peiling van de Universiteit van Amsterdam onder bijna 1.000 kinderen en jongeren blijkt dat ze TikTok en Snapchat vaak als "te veel" ervaren, terwijl ze WhatsApp [goed in balans](https://www.uva.nl/nieuws/2026/jongeren-ontwerpen-alternatieven-voor-verslavende-sociale-media) vinden. Is TikTok jouw app, lees dan hoe je [TikTok blokkeert](/nl/blog/tiktok-screen-time-limit) als de eigen limiet niet helpt. En *waarvoor?* Pak je je feed vooral om weg te komen van eenzaamheid, stress of somberheid, dan dekt de app iets af wat zelf aandacht verdient.
 
 Wil je het grondiger nagaan, doe dan de negen vragen uit ons artikel over [telefoonverslaving herkennen](/nl/blog/phone-addiction-signs).
 
