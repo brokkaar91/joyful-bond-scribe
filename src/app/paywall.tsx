@@ -63,6 +63,8 @@ export default function Paywall() {
   const [plans, setPlans] = useState<Plan[]>(() => fallbackPlans(false));
   const [live, setLive] = useState(false);
   const [loading, setLoading] = useState(available);
+  /** The Free card is chosen: no plans, no prices, just on. */
+  const [asFree, setAsFree] = useState(false);
   const [kind, setKind] = useState<Plan['kind']>('yearly');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -107,6 +109,12 @@ export default function Paywall() {
   function close() {
     if (onboarding || !router.canGoBack()) router.replace('/(tabs)/today');
     else router.back();
+  }
+
+  /** Goes on without paying. A test build has Premium on by itself, so there it really goes off. */
+  async function stayFree() {
+    await setTryFree(true);
+    close();
   }
 
   async function start() {
@@ -242,7 +250,7 @@ export default function Paywall() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Close')}
-            onPress={close}
+            onPress={() => void (onboarding ? stayFree() : close())}
             hitSlop={8}
             style={[styles.close, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
           >
@@ -265,44 +273,58 @@ export default function Paywall() {
         </View>
 
         <View style={styles.steps}>
-          <OneOrAll apps={own} />
+          <OneOrAll apps={own} free={asFree} onChoose={setAsFree} />
         </View>
 
-        <View accessibilityRole="radiogroup" style={styles.plans}>
-          {loading ? <ActivityIndicator color={c.accent} /> : null}
-          {plans.map((p) => (
-            <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
-          ))}
-        </View>
+        {asFree ? (
+          <>
+            <Text style={[t.body, { color: c.textSecondary }]}>
+              {tr('You pay nothing, now or later. Want all your apps after all? You can switch to Premium anytime.')}
+            </Text>
+            <PrimaryButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
+          </>
+        ) : (
+          <>
+            <View accessibilityRole="radiogroup" style={styles.plans}>
+              {loading ? <ActivityIndicator color={c.accent} /> : null}
+              {plans.map((p) => (
+                <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
+              ))}
+            </View>
 
-        {payments.length > 0 ? (
-          <View style={[styles.pay, { borderColor: c.glassBorder }]}>
-            <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('What you pay')}</Text>
-            {payments.map((x) => (
-              <View key={x.when} accessible style={styles.payRow}>
-                <Text style={[t.body, { color: c.textPrimary }]}>{x.when}</Text>
-                <Text style={[t.heading, { color: c.textPrimary }]}>{x.what}</Text>
+            {payments.length > 0 ? (
+              <View style={[styles.pay, { borderColor: c.glassBorder }]}>
+                <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('What you pay')}</Text>
+                {payments.map((x) => (
+                  <View key={x.when} accessible style={styles.payRow}>
+                    <Text style={[t.body, { color: c.textPrimary }]}>{x.when}</Text>
+                    <Text style={[t.heading, { color: c.textPrimary }]}>{x.what}</Text>
+                  </View>
+                ))}
               </View>
-            ))}
-          </View>
-        ) : null}
+            ) : null}
 
-        {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
+            {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
 
-        <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
-        {fine ? <Text style={[t.caption, styles.center, { color: c.textMuted }]}>{fine}</Text> : null}
-        {error ? (
-          <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>
-            {error}
-          </Text>
-        ) : null}
-        {error && offerRestore ? <GlassButton label={tr('Restore purchases')} onPress={() => void onRestore()} /> : null}
+            <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
+            {fine ? <Text style={[t.caption, styles.center, { color: c.textMuted }]}>{fine}</Text> : null}
+            {error ? (
+              <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>
+                {error}
+              </Text>
+            ) : null}
+            {error && offerRestore ? <GlassButton label={tr('Restore purchases')} onPress={() => void onRestore()} /> : null}
 
-        <TextButton label={tr('Continue with the free version')} onPress={close} />
+            <TextButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
+          </>
+        )}
 
         <View style={styles.links}>
           {STUDENT_PLAN ? (
-            <Text accessibilityRole="button" onPress={() => setStudent(!student)} style={[t.caption, styles.link, { color: c.link }]}>
+            <Text accessibilityRole="button" onPress={() => {
+                setAsFree(false);
+                setStudent(!student);
+              }} style={[t.caption, styles.link, { color: c.link }]}>
               {student ? tr('Show all plans') : tr('Student? See the student price')}
             </Text>
           ) : null}

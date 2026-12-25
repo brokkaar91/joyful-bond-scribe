@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { tr } from '@/i18n';
 import { space, useTheme } from '@/theme';
@@ -15,9 +15,10 @@ const PLACES = 3;
 /**
  * Free is one app, Premium is all of them (Geoff, 2026-12-25). Every function
  * is in both, so that one difference is all there is to see, with the person's
- * own apps.
+ * own apps. The two cards are the choice itself: people tapped Free and
+ * nothing happened (Geoff, 2026-12-25).
  */
-export default function OneOrAll({ apps }: { apps: PremiumApp[] }) {
+export default function OneOrAll({ apps, free: chosen, onChoose }: { apps: PremiumApp[]; free: boolean; onChoose: (free: boolean) => void }) {
   const { c, t } = useTheme();
   const free = apps.filter((a) => a.free).slice(0, 1);
   const all = apps.slice(0, apps.length > PLACES ? PLACES - 1 : PLACES);
@@ -34,23 +35,30 @@ export default function OneOrAll({ apps }: { apps: PremiumApp[] }) {
       ) : null}
     </View>
   );
+  const look = (on: boolean) => ({ borderColor: on ? c.accent : c.glassBorder, backgroundColor: on ? c.accentTint : c.glass });
+  const name = (label: string, on: boolean) => (
+    <View style={styles.name}>
+      <Text style={[t.bodyMedium, { color: on ? c.accent : c.textSecondary }]}>{label}</Text>
+      {on ? <Icon name="check" size={16} color={c.accent} strokeWidth={2.8} /> : null}
+    </View>
+  );
   return (
-    <View style={{ gap: space.md }}>
-      <View accessible style={[styles.card, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
+    <View accessibilityRole="radiogroup" style={{ gap: space.md }}>
+      <Pressable accessibilityRole="radio" accessibilityState={{ checked: chosen }} accessibilityLabel={`${tr('Free')}, ${tr('1 app')}`} onPress={() => onChoose(true)} style={[styles.card, look(chosen)]}>
         <View style={{ flex: 1 }}>
-          <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('Free')}</Text>
+          {name(tr('Free'), chosen)}
           <Text style={[t.title, styles.big, { color: c.textPrimary }]}>{tr('1 app')}</Text>
         </View>
         {icons(free)}
-      </View>
-      <View accessible style={[styles.card, styles.premium, { borderColor: c.accent, backgroundColor: c.accentTint }]}>
+      </Pressable>
+      <Pressable accessibilityRole="radio" accessibilityState={{ checked: !chosen }} accessibilityLabel={`Premium, ${tr('All your apps')}`} onPress={() => onChoose(false)} style={[styles.card, look(!chosen)]}>
         <View style={{ flex: 1 }}>
-          <Text style={[t.bodyMedium, { color: c.accent }]}>Premium</Text>
+          {name('Premium', !chosen)}
           <Text style={[t.title, styles.big, { color: c.textPrimary }]}>{tr('All your apps')}</Text>
         </View>
         {/* One app chosen so far: the plus says there can be more. */}
         {icons(all, more > 0 ? `+${more}` : apps.length < 2 ? '+' : undefined)}
-      </View>
+      </Pressable>
       <View style={styles.both}>
         <Icon name="check" size={18} color={c.accent} strokeWidth={2.4} />
         <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('All functions are in both.')}</Text>
@@ -60,8 +68,8 @@ export default function OneOrAll({ apps }: { apps: PremiumApp[] }) {
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, borderRadius: 24, borderWidth: 1, paddingHorizontal: space.base, paddingVertical: space.md },
-  premium: { borderWidth: 2 },
+  card: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, borderRadius: 24, borderWidth: 2, paddingHorizontal: space.base, paddingVertical: space.md },
+  name: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   big: { fontSize: 24, lineHeight: 30 },
   icons: { flexDirection: 'row', gap: 6 },
   more: { width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
