@@ -1504,5 +1504,15 @@
  "Your app is locked": "Je app zit op slot",
  "You can choose another free app when the lock is off. That way it can’t be undone in a weak moment.": "Je kiest een andere gratis app zodra het slot eraf is. Zo draai je het niet terug in een zwak moment.",
  "Everything is free for one app. With Premium it works for all your apps.": "Alles is gratis voor één app. Met Premium werkt het voor al je apps.",
- "All your apps in one week": "Al je apps in één week"
+ "All your apps in one week": "Al je apps in één week",
+ "open": "open",
+ "Free: protected": "Gratis: beschermd",
+ "Free: opens without a pause": "Gratis: gaat open zonder pauze",
+ "Premium: protected": "Premium: beschermd",
+ "Every function is in both: the pause, limits, Focus, the lock and your week.": "Alle functies zitten in allebei: de pauze, limieten, Focus, het slot en je week.",
+ "{app} still opens without a pause": "{app} gaat nog open zonder pauze",
+ "Together that was {time} a day. With Premium they get a shield too.": "Samen was dat {time} per dag. Met Premium krijgen ze ook een schild.",
+ "With Premium they get a shield too.": "Met Premium krijgen ze ook een schild.",
+ "{n} app still opens without a pause": "{n} app gaat nog open zonder pauze",
+ "{n} apps still open without a pause": "{n} apps gaan nog open zonder pauze"
 }

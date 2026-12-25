@@ -11,6 +11,7 @@ export { default as ListRow } from './ListRow';
 export { default as UsageAccessNotice, useNeedsUsageAccess } from './UsageAccessNotice';
 export { default as AppChip } from './AppChip';
 export { default as OnboardingStep } from './OnboardingStep';
+export { default as YourAppsPremium } from './YourAppsPremium';
 export { default as SettingsPhone } from './SettingsPhone';
 export { default as SettingsScreen } from './SettingsScreen';
 export { PrimaryButton, GlassButton, HoldButton, TextButton, VioletButton } from './Buttons';

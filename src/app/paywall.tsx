@@ -14,12 +14,14 @@ import {
   TextButton,
   TrialLine,
   useIntro,
+  YourAppsPremium,
 } from '@/components';
 import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
+import { appName } from '@/lib/appName';
 import { timeBackFromTimers } from '@/lib/appTimers';
 import { setSetting } from '@/db/repositories';
-import { formatDay, formatDuration } from '@/lib/format';
+import { formatDay, formatDuration, formatMinutes } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
 import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
 import { formatYears, yearsLost } from '@/lib/years';
@@ -31,7 +33,7 @@ import { usePremium, setTryFree } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -109,6 +111,20 @@ export default function Paywall() {
   // NO14: the years the timers just set out to win back, from the onboarding.
   const yearsBack = useMemo(() => timeBackFromTimers(appTimers, baseline?.perAppDailyMinutes ?? {}, age).yearsBy80, [appTimers, baseline, age]);
   const story = onboarding && !featureLine;
+
+  // Free against Premium with the person's own apps, as soon as one of them rests.
+  const freeApp = useSettings((s) => s.freeApp);
+  const own = useMemo(() => {
+    const before = baseline?.perAppDailyMinutes ?? {};
+    const free = activeApps(apps, false, before, freeApp);
+    return apps
+      .filter((a) => a.selected && a.category !== 'ai')
+      .map((a) => ({ pkg: a.package, label: appName(a.package, a.label), usual: Math.round(before[a.package] ?? 0), free: free.has(a.package) }))
+      .sort((a, b) => Number(b.free) - Number(a.free) || b.usual - a.usual);
+  }, [apps, baseline, freeApp]);
+  const resting = own.filter((a) => !a.free);
+  const withApps = resting.length > 0 && feature !== 'websites';
+  const openDaily = resting.reduce((sum, a) => sum + a.usual, 0);
 
   function close() {
     if (onboarding || !router.canGoBack()) router.replace('/(tabs)/today');
@@ -247,10 +263,18 @@ export default function Paywall() {
         <View style={styles.head}>
           <Text style={[t.label, { color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
+            {withApps
+              ? resting.length === 1
+                ? tr('{app} still opens without a pause', { app: resting[0]!.label })
+                : trCount(resting.length, '{n} app still opens without a pause', '{n} apps still open without a pause')
+              : featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {story
+            {withApps
+              ? openDaily >= 5
+                ? tr('Together that was {time} a day. With Premium they get a shield too.', { time: formatMinutes(openDaily) })
+                : tr('With Premium they get a shield too.')
+              : story
               ? tr('Everything is free for one app. With Premium it works for all your apps.')
               : mine
               ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
@@ -259,7 +283,9 @@ export default function Paywall() {
         </View>
 
         <View style={styles.steps}>
-          {story ? (
+          {withApps ? (
+            <YourAppsPremium apps={own} />
+          ) : story ? (
             <FreeVsPremium play={play} />
           ) : (
             PREMIUM_POINTS.map((p) => (
