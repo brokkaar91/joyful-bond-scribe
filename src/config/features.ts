@@ -124,7 +124,7 @@ export const MODULE_META: Record<ModuleKey, { title: string; description: string
   websites: {
     get title() { return tr('Site block'); },
     get description() { return tr('Block the sites on your list in your browser'); },
-    premium: true,
+    premium: false,
   },
   circle: {
     get title() { return tr('Your circle'); },

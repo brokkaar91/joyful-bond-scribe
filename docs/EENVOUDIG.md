@@ -19,8 +19,8 @@ The older trial (branch `proef`) stays as it is; only its separate test app was 
 - **One pause for everyone**: the choice Gentle / Balanced / Firm is gone from the setup and the settings; everyone gets
   Balanced (8 s, a bit longer each time that day, longer past the limit). Geoff leaned to it, shown 2026-12-25.
 - **The shield empties** on Today, as on the widget (`src/components/DrainShield.tsx`); the widget with one app shows it too.
-- **Every function is free for one app** (Geoff, 2026-12-25): also the lock and the full week, about that app. Premium is every app, plus
-  your own websites (a website is another app). Changing the free app waits while it is locked. The test app has a switch
+- **Every function is free for one app** (Geoff, 2026-12-25): also the lock and the full week, about that app. Websites are free too (2026-12-25, later that day),
+  so Premium is every app and nothing else. The Premium screen shows just that: 1 app, or all your apps (`src/components/OneOrAll.tsx`). Changing the free app waits while it is locked. The test app has a switch
   "Test: free version" at the top of Settings. Website, store, manual and scheduled tasks follow when this goes to `main`.
 
 The engine, the pauses and the database are those of the real app.

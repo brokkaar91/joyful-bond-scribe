@@ -15,11 +15,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 import { formatDecimal } from '@/lib/format';
-import { FREE_APPS } from '@/lib/premium';
-import { TRIAL_REMINDER_MS } from '@/lib/trial';
-import { FEATURES } from '@/config/features';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
@@ -426,87 +423,6 @@ function Segment({ on, from, length }: { on: boolean; from: number; length: numb
       strokeDashoffset={-from}
       animatedProps={props}
     />
-  );
-}
-
-// ------------------------------------------------------------------ NO14 · the trial, drawn as a line
-
-/** Today, the reminder and the last day of the free trial, as long as Google Play says it is. */
-export function TrialLine({ play, days }: { play: boolean; days: number }) {
-  const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const on = play && motion;
-  const p = useSharedValue(on ? 0 : 1);
-  const bell = useSharedValue(0);
-  useEffect(() => {
-    if (!on) return;
-    p.value = withDelay(200, withTiming(1, { duration: 1200, easing: Easing.out(Easing.cubic) }));
-    bell.value = withDelay(1100, withSequence(withTiming(1, { duration: 120 }), withTiming(-1, { duration: 160 }), withTiming(0.6, { duration: 140 }), withTiming(0, { duration: 160 })));
-  }, [on, p, bell]);
-  const line = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
-  const ring = useAnimatedStyle(() => ({ transform: [{ rotate: `${18 * bell.value}deg` }] }));
-  const remind = Math.max(1, days - Math.round(TRIAL_REMINDER_MS / (24 * 60 * 60 * 1000)));
-  const points = [
-    { day: tr('Today'), text: tr('Everything on'), color: MINT },
-    { day: tr('Day {n}', { n: remind }), text: tr('We remind you'), color: AMBER },
-    { day: tr('Day {n}', { n: days }), text: tr('You decide'), color: '#A78BFA' },
-  ];
-  return (
-    <View style={[styles.trial, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessible accessibilityLabel={tr('Today everything is on. On day {remind} we remind you. On day {last} you decide.', { remind, last: days })}>
-      <View style={styles.trialTrack}>
-        <Animated.View style={[styles.trialLine, { transformOrigin: 'left' }, line]} />
-      </View>
-      <View style={styles.trialPoints}>
-        {points.map((pt, i) => (
-          <View key={pt.day} style={[styles.trialPoint, { alignItems: i === 0 ? 'flex-start' : i === 1 ? 'center' : 'flex-end' }]}>
-            {i === 1 ? (
-              <Animated.View style={[styles.bell, ring]}>
-                <Icon name="alert" size={14} color={AMBER} />
-              </Animated.View>
-            ) : (
-              <View style={styles.bell} />
-            )}
-            <View style={[styles.trialDot, { backgroundColor: pt.color }]} />
-            <Text style={[t.caption, { fontWeight: '700', color: c.textPrimary }]}>{pt.day}</Text>
-            <Text style={[t.caption, { fontSize: 11, color: c.textMuted, textAlign: i === 0 ? 'left' : i === 1 ? 'center' : 'right' }]}>{pt.text}</Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
-}
-
-// ------------------------------------------------------------------ NO14 · free against Premium, row by row
-
-export function FreeVsPremium({ play }: { play: boolean }) {
-  const { c, t } = useTheme();
-  const yes = '✓';
-  const no = '–';
-  const said = (v: string) => (v === no ? tr('no') : v === yes ? tr('yes') : v);
-  const rows: [string, string, string][] = [
-    [tr('Your apps'), trCount(FREE_APPS, '{n} app', '{n} apps'), tr('All apps')],
-    [tr('Pause, limits, blocks and Focus'), yes, yes],
-    [tr('Lock it: you can’t stop halfway'), yes, yes],
-    [tr('Your full weekly report'), yes, yes],
-    [FEATURES.ai ? tr('Websites, and Think first on AI sites') : tr('Websites in your browser'), no, yes],
-  ];
-  return (
-    <View style={[styles.table, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
-      <View style={styles.tableRow}>
-        <View style={{ flex: 1.7 }} />
-        <Text style={[t.label, styles.tableCell, { color: c.textMuted }]}>{tr('Free')}</Text>
-        <Text style={[t.label, styles.tableCell, { color: c.accent }]}>{tr('Premium')}</Text>
-      </View>
-      {rows.map(([name, free, premium], i) => (
-        <Reveal key={name} play={play} delay={300 + i * 160} style={[styles.tableRow, styles.tableLine, { borderTopColor: c.hairline }]}>
-          <View accessible accessibilityLabel={tr('{feature}: free {free}, Premium {premium}', { feature: name, free: said(free), premium: said(premium) })} style={styles.tableAccess}>
-            <Text style={[t.caption, { flex: 1.7, fontSize: 13, color: c.textPrimary }]}>{name}</Text>
-            <Text style={[t.caption, styles.tableCell, { fontSize: 13, color: free === yes ? c.accent : c.textMuted }]}>{free}</Text>
-            <Text style={[t.caption, styles.tableCell, { fontSize: 13, fontWeight: '700', color: premium === yes ? c.accent : c.textPrimary }]}>{premium}</Text>
-          </View>
-        </Reveal>
-      ))}
-    </View>
   );
 }
 

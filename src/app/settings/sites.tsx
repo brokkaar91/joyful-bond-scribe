@@ -35,7 +35,6 @@ export default function Sites() {
   }
 
   function add(input: string) {
-    if (!requirePremium('websites')) return;
     const site = normalizeSite(input);
     if (!site) {
       setError(tr('That doesn’t look like a website address, like reddit.com'));
@@ -70,7 +69,6 @@ export default function Sites() {
           value={websitesOn}
           label={tr('Site block')}
           onChange={(v) => {
-            if (v && !requirePremium('websites')) return;
             void settings.setModule('websites', v).then(() => syncNativeWatchLists());
           }}
         />

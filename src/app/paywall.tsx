@@ -4,27 +4,21 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StudentCheck } from '@/components/StudentCheck';
-import { PREMIUM_POINTS } from '@/components/premiumPoints';
 import {
-  FreeVsPremium,
   GlassButton,
   Icon,
   PrimaryButton,
   ScreenBackground,
   TextButton,
-  TrialLine,
-  useIntro,
-  YourAppsPremium,
+  OneOrAll,
 } from '@/components';
 import { LIFETIME_DISCOUNT, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { appName } from '@/lib/appName';
-import { timeBackFromTimers } from '@/lib/appTimers';
 import { setSetting } from '@/db/repositories';
-import { formatDay, formatDuration, formatMinutes } from '@/lib/format';
+import { formatDay, formatMinutes } from '@/lib/format';
 import { PREMIUM_FEATURE_COPY, activeApps, type PremiumFeature } from '@/lib/premium';
 import { trialBadge, trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
-import { formatYears, yearsLost } from '@/lib/years';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
 import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
@@ -33,7 +27,7 @@ import { usePremium, setTryFree } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -55,10 +49,7 @@ export default function Paywall() {
   const available = usePremium((s) => s.available);
   const apply = usePremium((s) => s.apply);
   const baseline = useSettings((s) => s.baseline);
-  const age = useSettings((s) => s.age);
   const apps = useUsage((s) => s.apps);
-  const appTimers = useSettings((s) => s.appTimers);
-  const play = useIntro();
   // Already on Premium: no list of plans to buy again (Geoff, 2026-12-19).
   const entitlement = usePremium((s) => s.entitlement);
   const owned = PREMIUM_PREVIEW ? null : ownedPlan(entitlement);
@@ -100,18 +91,6 @@ export default function Paywall() {
   // What the page is about, also while someone looks at a plan without a trial.
   const offer = plans.find((p) => p.trialDays)?.trialDays ?? null;
 
-  // The user's own numbers, only when they were measured (never estimated).
-  const mine = useMemo(() => {
-    const before = baseline?.perAppDailyMinutes ?? {};
-    const packages = activeApps(apps, true, before);
-    const daily = [...packages].reduce((sum, p) => sum + (before[p] ?? 0), 0);
-    return daily > 0 ? { daily, years: yearsLost(daily / 60, age) } : null;
-  }, [apps, baseline, age]);
-
-  // NO14: the years the timers just set out to win back, from the onboarding.
-  const yearsBack = useMemo(() => timeBackFromTimers(appTimers, baseline?.perAppDailyMinutes ?? {}, age).yearsBy80, [appTimers, baseline, age]);
-  const story = onboarding && !featureLine;
-
   // Free against Premium with the person's own apps, as soon as one of them rests.
   const freeApp = useSettings((s) => s.freeApp);
   const own = useMemo(() => {
@@ -123,7 +102,6 @@ export default function Paywall() {
       .sort((a, b) => Number(b.free) - Number(a.free) || b.usual - a.usual);
   }, [apps, baseline, freeApp]);
   const resting = own.filter((a) => !a.free);
-  const withApps = resting.length > 0 && feature !== 'websites';
   const openDaily = resting.reduce((sum, a) => sum + a.usual, 0);
 
   function close() {
@@ -263,43 +241,27 @@ export default function Paywall() {
         <View style={styles.head}>
           <Text style={[t.label, { color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {withApps
-              ? resting.length === 1
-                ? tr('{app} still opens without a pause', { app: resting[0]!.label })
-                : trCount(resting.length, '{n} app still opens without a pause', '{n} apps still open without a pause')
-              : featureLine ?? (story && yearsBack >= 0.1 ? tr('Keep your {years} years', { years: formatYears(yearsBack) }) : tr('Win back your evenings.'))}
+            {tr('Protect all your apps?')}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {withApps
+            {openDaily >= 5
               ? resting.length === 1
-                ? openDaily >= 5
-                  ? tr('That was {time} a day. With Premium it gets a shield too.', { time: formatMinutes(openDaily) })
-                  : tr('With Premium it gets a shield too.')
-                : openDaily >= 5
-                ? tr('Together that was {time} a day. With Premium they get a shield too.', { time: formatMinutes(openDaily) })
-                : tr('With Premium they get a shield too.')
-              : story
-              ? tr('Everything is free for one app. With Premium it works for all your apps.')
-              : mine
-              ? tr('You spend {daily} a day in your chosen apps. At this pace that’s {years} years of your waking life by 80. Let’s win some back.', { daily: formatDuration(mine.daily), years: formatYears(mine.years) })
-              : tr('Everything is open right away, for every app that pulls you in. And you see what you win back.')}
+                ? tr('{app} still opens without a pause. That was {time} a day.', { app: resting[0]!.label, time: formatMinutes(openDaily) })
+                : tr('Your other apps still open without a pause. Together that was {time} a day.', { time: formatMinutes(openDaily) })
+              : tr('One app is free, for good. With Premium you protect them all.')}
           </Text>
         </View>
 
         <View style={styles.steps}>
-          {withApps ? (
-            <YourAppsPremium apps={own} />
-          ) : story ? (
-            <FreeVsPremium play={play} />
-          ) : (
-            PREMIUM_POINTS.map((p) => (
-              <View key={p.icon} style={styles.included}>
-                <Icon name={p.icon} size={18} color={c.accent} />
-                <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{p.text()}</Text>
-              </View>
-            ))
-          )}
-          {trial ? <TrialLine play={play} days={trial} /> : null}
+          <OneOrAll apps={own} />
+          {trial ? (
+            <View style={styles.included}>
+              <Icon name="check" size={18} color={c.accent} strokeWidth={2.4} />
+              <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
+                {tr('The first {days} days are free. We remind you 2 days before they end.', { days: trial })}
+              </Text>
+            </View>
+          ) : null}
         </View>
 
         <View accessibilityRole="radiogroup" style={styles.plans}>

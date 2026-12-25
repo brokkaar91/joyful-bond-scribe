@@ -1516,5 +1516,13 @@
  "{n} app still opens without a pause": "{n} app gaat nog open zonder pauze",
  "{n} apps still open without a pause": "{n} apps gaan nog open zonder pauze",
  "That was {time} a day. With Premium it gets a shield too.": "Dat was {time} per dag. Met Premium krijgt hij ook een schild.",
- "With Premium it gets a shield too.": "Met Premium krijgt hij ook een schild."
+ "With Premium it gets a shield too.": "Met Premium krijgt hij ook een schild.",
+ "Protect all your apps?": "Al je apps beschermen?",
+ "Your other apps still open without a pause. Together that was {time} a day.": "Je andere apps gaan nog open zonder pauze. Samen was dat {time} per dag.",
+ "One app is free, for good. With Premium you protect them all.": "Eén app is gratis, voor altijd. Met Premium bescherm je ze allemaal.",
+ "1 app": "1 app",
+ "All functions are in both.": "Alle functies zitten in allebei.",
+ "ScreenLimit now works for all your apps. Thank you for supporting ScreenLimit.": "ScreenLimit werkt nu voor al je apps. Bedankt dat je ScreenLimit steunt.",
+ "{app} still opens without a pause. That was {time} a day.": "{app} gaat nog open zonder pauze. Dat was {time} per dag.",
+ "The first {days} days are free. We remind you 2 days before they end.": "De eerste {days} dagen zijn gratis. Je krijgt 2 dagen van tevoren een seintje."
 }

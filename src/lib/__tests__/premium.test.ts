@@ -37,7 +37,8 @@ describe('modules', () => {
     // Deep Pause is free up to its limits, not locked as a whole.
     expect(moduleAllowed('deep', false)).toBe(true);
     expect(moduleAllowed('hard', false)).toBe(true);
-    expect(moduleAllowed('websites', false)).toBe(false);
+    expect(moduleAllowed('websites', false)).toBe(true);
+    expect(moduleAllowed('browserAi', false)).toBe(false);
     expect(moduleAllowed('hard', true)).toBe(true);
   });
 });

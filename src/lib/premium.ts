@@ -10,8 +10,8 @@ import { tr } from '@/i18n';
  *
  * Free is one app of your choice, for good, with every function ScreenLimit
  * has for an app: its pause, limits, blocks, Focus, the lock and its full week
- * (Geoff, 2026-12-25). Premium is all of that for every app, and your own
- * websites, because a website is another app. When Premium ends, blocks close
+ * (Geoff, 2026-12-25). Websites are free too. Premium is
+ * all of that for every app, nothing else. When Premium ends, blocks close
  * that one app only, and the others open without a pause.
  */
 
@@ -55,7 +55,6 @@ export const FREE_ENTITLEMENT: Entitlement = {
 /** Features that sit behind the paywall, each with its own paywall headline. */
 export type PremiumFeature =
   | 'apps'
-  | 'websites'
   | 'browserAi'
   | 'lab'
   | 'circle';
@@ -63,9 +62,6 @@ export type PremiumFeature =
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
     return tr('Block every app that pulls you in');
-  },
-  get websites() {
-    return tr('Block websites too');
   },
   get browserAi() {
     return tr('Think first on AI sites as well');
@@ -80,7 +76,6 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
 
 /** The module a paywalled feature belongs to, if any. */
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
-  websites: 'websites',
   browserAi: 'browserAi',
   lab: 'lab',
   circle: 'circle',
