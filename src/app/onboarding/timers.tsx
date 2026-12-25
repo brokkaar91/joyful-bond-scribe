@@ -57,11 +57,11 @@ export default function TimersStep() {
   return (
     <OnboardingStep
       step={STEP.timers}
-      title={tr('Give each app its own limit. See what you win.')}
+      title={tr('How much time a day do you want to spend in each app, at most?')}
       subtitle={
         sorted.length === 0
           ? tr('No apps chosen, so there is nothing to limit yet. You can do this any time in Settings.')
-          : tr('Each limit is a bit under what you use now. Tap − or + to change it, or ✕ for an app you don’t want a limit on.')
+          : tr('Set a maximum for each app. When you reach it, you get a longer pause.')
       }
       ctaLabel={
         sorted.length === 0
@@ -70,10 +70,10 @@ export default function TimersStep() {
           ? tr('Win back {years} years', { years: formatYears(back.yearsBy80) })
           : weekly > 0
             ? tr('Win back {time} a week', { time: formatDuration(weekly) })
-            : tr('Set these limits')
+            : tr('Set this maximum')
       }
       onContinue={() => void save()}
-      footnote={sorted.length === 0 ? undefined : tr('At 80% of an app’s time you get a heads-up. When it’s up, that app gets a longer pause, never a lock. Change your App limits any time in Settings.')}
+      footnote={sorted.length === 0 ? undefined : tr('You get a heads-up before you reach your maximum. The app never locks. You can change this any time under Rules.')}
     >
       {sorted.length > 0 ? (
         <AppTimersEditor apps={sorted} usual={usual} timers={timers} age={settings.age} onChange={setEdits} onRemove={(pkg) => void usage.toggleApp(pkg)} />

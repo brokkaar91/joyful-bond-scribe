@@ -1443,5 +1443,13 @@
  "closed at {time}": "dicht om {time}",
  "Put the real ScreenLimit to rest": "Zet de echte ScreenLimit even stil",
  "It is on this phone too, so you would get two pauses. Tap the button, then “Force stop”. Nothing is deleted.": "Die staat ook op deze telefoon, dus je zou twee pauzes krijgen. Tik op de knop en dan op ‘Gedwongen stoppen’. Er wordt niets verwijderd.",
- "Open ScreenLimit’s page": "Open de pagina van ScreenLimit"
+ "Open ScreenLimit’s page": "Open de pagina van ScreenLimit",
+ "now {time} a day": "nu {time} per dag",
+ "{app}: at most {min} minutes a day": "{app}: maximaal {min} minuten per dag",
+ "Maximum": "Maximaal",
+ "No maximum": "Geen maximum",
+ "How much time a day do you want to spend in each app, at most?": "Hoeveel tijd per dag wil je maximaal op elke app?",
+ "Set a maximum for each app. When you reach it, you get a longer pause.": "Kies een maximum per app. Bereik je dat, dan krijg je een langere pauze.",
+ "You get a heads-up before you reach your maximum. The app never locks. You can change this any time under Rules.": "Je krijgt een seintje voordat je je maximum bereikt. De app gaat nooit op slot. Je past dit altijd aan bij Regels.",
+ "Set this maximum": "Zet dit maximum"
 }

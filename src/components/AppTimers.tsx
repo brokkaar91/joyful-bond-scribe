@@ -42,27 +42,6 @@ export default function AppTimers({
 
   return (
     <View style={styles.wrap}>
-      <GlassCard style={[styles.hero, { borderColor: 'rgba(110,231,183,0.3)', backgroundColor: 'rgba(52,211,153,0.12)' }]}>
-        <Text style={[t.label, { color: c.textMuted }]}>{tr('Your time back')}</Text>
-        {back.measured ? (
-          <>
-            <View style={styles.heroRow} accessible accessibilityLabel={tr('{time} a week back', { time: formatDuration(back.weekly) })}>
-              <Text style={[t.numeric, styles.heroNumber, { color: MINT_TEXT }]}>{formatDuration(back.weekly)}</Text>
-              <Text style={[t.body, { color: c.textSecondary }]}>{tr('a week back')}</Text>
-            </View>
-            <View style={styles.stats}>
-              <Stat label={tr('A day')} value={back.daily < 100 ? tr('{m} min', { m: Math.round(back.daily) }) : formatMinutes(back.daily)} sub={tr('back')} />
-              <Stat label={tr('A year')} value={tr('{h} h', { h: back.yearlyHours })} sub={tr('≈ {days} days', { days: formatDecimal(back.yearlyHours / 24) })} />
-              <Stat label={tr('By age 80')} value={tr('{years} yr', { years: formatDecimal(back.yearsBy80) })} sub={tr('of waking life')} strong />
-            </View>
-          </>
-        ) : (
-          <Text style={[t.body, { color: c.textSecondary }]}>
-            {tr('Your phone has no usage history yet. We’ll show your time back after a few days.')}
-          </Text>
-        )}
-      </GlassCard>
-
       <GlassCard style={styles.list} padded={false}>
         {apps.map((app, i) => {
           const timer = timers[app.packageName] ?? 0;
@@ -75,7 +54,7 @@ export default function AppTimers({
               <View style={styles.mid}>
                 <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 15, color: c.textPrimary }]}>{app.label}</Text>
                 <Text style={[t.caption, { color: c.textMuted }]}>
-                  {u > 0 ? tr('usually {min} min', { min: u }) : tr('not measured yet')}
+                  {u > 0 ? tr('now {time} a day', { time: formatMinutes(u) }) : tr('not measured yet')}
                   {timer > 0 && saved > 0 ? <Text style={{ color: MINT_TEXT, fontWeight: '700' }}>{` · ${tr('+{min} min back', { min: saved })}`}</Text> : null}
                 </Text>
               </View>
@@ -95,17 +74,16 @@ export default function AppTimers({
               {timer > 0 ? (
                 <>
                   <Step label={tr('Less time for {app}', { app: app.label })} sign="−" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, -1) })} />
-                  <Text
-                    accessibilityLabel={tr('{app}: {min} minutes a day', { app: app.label, min: timer })}
-                    style={[t.numeric, styles.value, { color: c.textPrimary }]}
-                  >
-                    {tr('{m} min', { m: timer })}
-                  </Text>
+                  <View accessible accessibilityLabel={tr('{app}: at most {min} minutes a day', { app: app.label, min: timer })} style={styles.max}>
+                    <Text style={[t.caption, { fontWeight: '700', color: MINT_TEXT }]}>{tr('Maximum')}</Text>
+                    <Text style={[t.numeric, styles.value, { color: c.textPrimary }]}>{formatMinutes(timer)}</Text>
+                    <Text style={[t.caption, { color: c.textSecondary }]}>{tr('a day')}</Text>
+                  </View>
                   <Step label={tr('More time for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: stepTimer(timer, 1) })} />
                 </>
               ) : (
                 <>
-                  <Text style={[t.caption, { color: c.textSecondary }]}>{tr('No limit')}</Text>
+                  <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textSecondary }]}>{tr('No maximum')}</Text>
                   <Step label={tr('Set a limit for {app}', { app: app.label })} sign="+" onPress={() => onChange({ ...timers, [app.packageName]: suggestedTimer(u) })} />
                 </>
               )}
@@ -121,6 +99,27 @@ export default function AppTimers({
               : tr('{limit} a day', { limit: formatMinutes(total) })}
           </Text>
         </View>
+      </GlassCard>
+
+      <GlassCard style={[styles.hero, { borderColor: 'rgba(110,231,183,0.3)', backgroundColor: 'rgba(52,211,153,0.12)' }]}>
+        <Text style={[t.label, { color: c.textMuted }]}>{tr('Your time back')}</Text>
+        {back.measured ? (
+          <>
+            <View style={styles.heroRow} accessible accessibilityLabel={tr('{time} a week back', { time: formatDuration(back.weekly) })}>
+              <Text style={[t.numeric, styles.heroNumber, { color: MINT_TEXT }]}>{formatDuration(back.weekly)}</Text>
+              <Text style={[t.body, { color: c.textSecondary }]}>{tr('a week back')}</Text>
+            </View>
+            <View style={styles.stats}>
+              <Stat label={tr('A day')} value={back.daily < 100 ? tr('{m} min', { m: Math.round(back.daily) }) : formatMinutes(back.daily)} sub={tr('back')} />
+              <Stat label={tr('A year')} value={tr('{h} h', { h: back.yearlyHours })} sub={tr('≈ {days} days', { days: formatDecimal(back.yearlyHours / 24) })} />
+              <Stat label={tr('By age 80')} value={tr('{years} yr', { years: formatDecimal(back.yearsBy80) })} sub={tr('of waking life')} strong />
+            </View>
+          </>
+        ) : (
+          <Text style={[t.body, { color: c.textSecondary }]}>
+            {tr('Your phone has no usage history yet. We’ll show your time back after a few days.')}
+          </Text>
+        )}
       </GlassCard>
     </View>
   );
@@ -166,9 +165,10 @@ const styles = StyleSheet.create({
   // The name on its own line: next to the buttons it was cut off on a narrow phone.
   row: { gap: 6, paddingVertical: 12, minHeight: MIN_TOUCH },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  steps: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 48 },
+  steps: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 18, padding: 8, backgroundColor: 'rgba(255,255,255,0.05)' },
+  max: { flex: 1, alignItems: 'center' },
   mid: { flex: 1, minWidth: 0 },
   step: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  value: { minWidth: 76, textAlign: 'center', fontSize: 18 },
+  value: { textAlign: 'center', fontSize: 28, lineHeight: 32 },
   together: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, paddingVertical: 12, borderTopWidth: 1, borderStyle: 'dashed' },
 });
