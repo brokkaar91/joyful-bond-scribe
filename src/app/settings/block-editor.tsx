@@ -26,6 +26,7 @@ import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr, trCount } from '@/i18n';
 import { formatMinutes, weekdayLetter, weekdayName } from '@/lib/format';
 
@@ -38,7 +39,7 @@ const DAYS = [1, 2, 3, 4, 5, 6, 0];
  * reads. Loosening rules for strict blocks still lives in Hard block. Free, it
  * closes the one free app; other apps in it wait for Premium.
  */
-export default function BlockEditor() {
+function BlockEditor() {
   const { c, t } = useTheme();
   const params = useLocalSearchParams<{ id?: string; template?: string }>();
   const usage = useUsage();
@@ -280,3 +281,5 @@ const styles = StyleSheet.create({
   wheelsPlace: { height: 226 },
   list: { paddingHorizontal: space.base, paddingVertical: space.sm },
 });
+
+export default onlySeparate(BlockEditor);

@@ -6,6 +6,7 @@ import { doomscrollReset } from '@/services/doomscroll';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { clearUsageCache } from '@/services/usage';
 import { useAccount } from '@/store/account';
+import { useDeal } from '@/store/deal';
 import { useOnboarding } from '@/store/onboarding';
 import { usePause } from '@/store/pause';
 import { usePremium } from '@/store/premium';
@@ -35,7 +36,8 @@ export async function deleteEverything(): Promise<void> {
   useOnboarding.setState({ measured: null, measuring: false });
   await premium.apply(premium.entitlement);
 
-  await useSettings.getState().load();
+  useDeal.getState().forget();
+  await Promise.all([useSettings.getState().load(), useDeal.getState().load()]);
   await useUsage.getState().refresh();
   // Nothing is chosen any more, so detection stops watching and reading.
   await syncNativeWatchLists();

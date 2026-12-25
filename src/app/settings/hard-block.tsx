@@ -31,6 +31,7 @@ import { useRankedApps } from '@/store/rankedApps';
 import { useUsage } from '@/store/usage';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 
@@ -59,7 +60,7 @@ const RULE_ID = 'primary';
  * for a set time the switch on that block. Loosening a rule takes effect tomorrow. We never use Device Admin
  * and never stop anyone uninstalling (CLAUDE.md rules 4 and 5).
  */
-export default function StrictMode() {
+function StrictMode() {
   const { c, t } = useTheme();
   const usage = useUsage();
   const settings = useSettings();
@@ -218,3 +219,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   point: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
 });
+
+export default onlySeparate(StrictMode);

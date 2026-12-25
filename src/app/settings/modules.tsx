@@ -6,6 +6,7 @@ import { FEATURES, MODULE_META } from '@/config/features';
 import { formatHour } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 /**
@@ -15,7 +16,7 @@ import { tr } from '@/i18n';
  * (Geoff, 2026-12-05: "Modules scherm weg"). Every other feature is switched
  * on and off where it lives.
  */
-export default function YourPause() {
+function YourPause() {
   const { c, t } = useTheme();
   const settings = useSettings();
 
@@ -62,3 +63,5 @@ const styles = StyleSheet.create({
   },
   rowText: { flex: 1, gap: 2 },
 });
+
+export default onlySeparate(YourPause);

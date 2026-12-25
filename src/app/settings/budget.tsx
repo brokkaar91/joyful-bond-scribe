@@ -10,13 +10,14 @@ import { ruleInForce } from '@/lib/hardBlock';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 /**
  * App limit (GM1): the same limits as in onboarding, for every chosen app.
  * Together they are the day's total.
  */
-export default function TimerSettings() {
+function TimerSettings() {
   const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
   const settings = useSettings();
@@ -82,3 +83,5 @@ export default function TimerSettings() {
 const styles = StyleSheet.create({
   note: { marginTop: space.sm },
 });
+
+export default onlySeparate(TimerSettings);

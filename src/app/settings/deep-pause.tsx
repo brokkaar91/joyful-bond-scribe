@@ -35,10 +35,11 @@ import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { refuseLockedSchedule } from '@/services/strictGuard';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 /** F3 — Deep Pause: start one now, or schedule the hours that matter. */
-export default function DeepPauseSettings() {
+function DeepPauseSettings() {
   const { c, t } = useTheme();
   const usage = useUsage();
   const baseline = useSettings((s) => s.baseline);
@@ -190,3 +191,5 @@ const styles = StyleSheet.create({
   scheduleRow: { paddingHorizontal: space.base, paddingVertical: space.md, minHeight: 60 },
   rowText: { flex: 1, gap: 2 },
 });
+
+export default onlySeparate(DeepPauseSettings);

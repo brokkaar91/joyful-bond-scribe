@@ -20,6 +20,7 @@ import { trackInvite } from '@/services/invites';
 import { dropChallenge, openNotificationTargets, prepareNotifications, syncTrialReminder } from '@/services/notifications';
 import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
+import { useDeal } from '@/store/deal';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -73,7 +74,7 @@ export default function RootLayout() {
       await openDb();
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
-      await Promise.all([loadSettings(), refreshUsage(), refreshPermissions()]);
+      await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load()]);
       if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
       console.error('ScreenLimit failed to start', e);

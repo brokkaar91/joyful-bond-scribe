@@ -12,8 +12,9 @@ import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { syncAppTimers } from '@/services/appTimers';
 import { moveBlocksToFreeApp } from '@/services/blocks';
-import { refuseFreeAppChange } from '@/services/strictGuard';
+import { refuseFreeAppChange, refuseHeldDeal } from '@/services/strictGuard';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { useDeal } from '@/store/deal';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
@@ -31,6 +32,7 @@ export default function AppsSettings() {
   const entitled = usePremium((s) => s.entitled);
   const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
   const freeApp = useSettings((s) => s.freeApp);
+  const deals = useDeal((s) => s.on);
   const setFreeApp = useSettings((s) => s.setFreeApp);
   const paused = activeApps(usage.apps, entitled, before ?? {}, freeApp);
   const thinkFirstOn = useSettings((s) => s.isModuleOn('ai'));
@@ -81,7 +83,10 @@ export default function AppsSettings() {
   function toggle(app: PickerApp) {
     const pkg = app.packageName;
     // Think first for AI apps is never limited.
-    if (entitled || categoryFor(pkg) === 'ai') return void setApp(app, !selected.has(pkg));
+    if (entitled || categoryFor(pkg) === 'ai') {
+      if (!selected.has(pkg)) return void setApp(app, true);
+      return void refuseHeldDeal(pkg).then((no) => (no ? undefined : setApp(app, false)));
+    }
 
     // Free: one app with a pause, and always the one you pick.
     if (paused.has(pkg)) {
@@ -111,7 +116,7 @@ export default function AppsSettings() {
     <SettingsScreen help="apps"
       backLabel={tr('Settings')}
       title={tr('Your apps')}
-      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : tr('Tick the apps that get a pause.')}
+      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : deals ? tr('Tick the apps you want an agreement for.') : tr('Tick the apps that get a pause.')}
       saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();

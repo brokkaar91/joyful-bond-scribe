@@ -26,6 +26,8 @@ export type DealState = {
   change: (packageName: string, wanted: Deal, now?: Date) => Promise<boolean>;
   /** The same sentence for these apps, and for every app chosen later. */
   changeAll: (packages: string[], wanted: Deal, now?: Date) => Promise<boolean>;
+  /** The setup: this sentence holds at once for these apps, whatever was there, also when it is late already. */
+  begin: (packages: string[], deal: Deal, now?: Date) => Promise<void>;
   record: (packageName: string, record: DealRecord, now?: Date) => Promise<void>;
   /** Only the test app: today starts over, and what waited for tomorrow holds now. */
   startDayOver: (now?: Date) => Promise<void>;
@@ -85,6 +87,13 @@ export const useDeal = create<DealState>((set, get) => {
       for (const p of packages) waits = (await get().change(p, wanted, now)) || waits;
       await saveDeals();
       return waits;
+    },
+
+    async begin(packages, deal, now = new Date()) {
+      await get().load();
+      const fresh = Object.fromEntries(packages.map((p) => [p, { deal, started: get().deals[p]?.started ?? dealDay(now), changedAt: now.getTime() }]));
+      set({ base: deal, deals: { ...get().deals, ...fresh } });
+      await saveDeals();
     },
 
     async record(packageName, record, now = new Date()) {

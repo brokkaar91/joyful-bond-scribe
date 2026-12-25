@@ -2,9 +2,12 @@ import { Alert } from 'react-native';
 
 import { activeDeepPauseSessions, listDeepPauseSchedules, listHardBlockRules } from '@/db/repositories';
 import { isScheduleLocked, isSessionActive, nextWindow, type DeepPauseSchedule } from '@/lib/deepPause';
+import { isHeld, newTurnsAt } from '@/lib/deal';
 import { formatClock } from '@/lib/format';
 import { activeRule, ruleInForce } from '@/lib/hardBlock';
 import { runningBlocks, strictCount, strictRules } from '@/services/blocks';
+import { quietFor } from '@/services/deal';
+import { dealMode, recordOf, useDeal } from '@/store/deal';
 import { isPremium } from '@/store/premium';
 import { useUsage } from '@/store/usage';
 import { tr } from '@/i18n';
@@ -57,10 +60,30 @@ export async function refuseStrictModuleOff(key: string, now = new Date()): Prom
 }
 
 /**
+ * True, after telling the user why, when taking this app off the list would be
+ * the way around its agreement: used up is used up, and a locked "Quiet time".
+ */
+export async function refuseHeldDeal(packageName: string, now = new Date()): Promise<boolean> {
+  if (!dealMode()) return false;
+  const s = useDeal.getState();
+  const saved = s.deals[packageName];
+  const locked = quietFor(packageName, await activeDeepPauseSessions(now), now)?.strict ?? false;
+  if (!locked && !(saved && isHeld(saved, recordOf(s, packageName, now), now))) return false;
+  Alert.alert(
+    tr('Your agreement holds today'),
+    locked
+      ? tr('Your apps are locked for now. After that you can take this app off the list.')
+      : tr('You can take this app off the list tomorrow from {time}. That way it can’t be undone in a weak moment.', { time: formatClock(newTurnsAt(now)) }),
+  );
+  return true;
+}
+
+/**
  * True, after telling the user why, when another free app (or none) would open
  * the one that is locked right now. With Premium nothing depends on that choice.
  */
 export async function refuseFreeAppChange(current: string | null, now = new Date()): Promise<boolean> {
+  if (dealMode()) return current !== null && refuseHeldDeal(current, now);
   if (isPremium() || !current) return false;
   const [{ schedules }, rules, count] = await Promise.all([runningBlocks(), strictRules(), strictCount(useUsage.getState().today)]);
   const ctx = { now, packageName: current, budgetUsedMin: count.usedMin, budgetMin: count.limitMin, deepPauseActive: false };

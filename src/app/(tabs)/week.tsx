@@ -33,7 +33,9 @@ import { formatYears, yearsAtPace } from '@/lib/years';
 import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import DealWeekCard from '@/deal/DealWeekCard';
 import { useCounted } from '@/simple/useCounted';
+import { useDeal } from '@/store/deal';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
@@ -62,6 +64,7 @@ export default function Week() {
   const settings = useSettings();
   const chosen = useCounted();
   const entitled = usePremium((s) => s.entitled);
+  const deals = useDeal((s) => s.on);
 
   const [rows, setRows] = useState<Row[]>([]);
   /** The last fourteen full days from Android's log, oldest first. */
@@ -205,6 +208,8 @@ export default function Week() {
           <Icon name="chev" size={16} color={c.textMuted} />
         </Pressable>
 
+        {deals ? <DealWeekCard days={shown.map((d) => d.key)} /> : null}
+
         {hasBefore && back.totalMinutes > 0 ? (
           <Pressable
             accessibilityRole="button"
@@ -317,9 +322,9 @@ export default function Week() {
           ) : null}
         </GlassCard>
 
-        <DoomscrollCard from={shown[0]!.key} to={lastShown.key} />
+        {deals ? null : <DoomscrollCard from={shown[0]!.key} to={lastShown.key} />}
 
-        {tip ? (
+        {tip && !deals ? (
           <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
             <View style={styles.tipHead}>
               <Icon name="bulb" size={20} color={c.accent} />

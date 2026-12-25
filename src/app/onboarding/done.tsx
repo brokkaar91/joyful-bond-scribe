@@ -6,11 +6,14 @@ import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, StrictShield, use
 import { formatDuration, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
 import { accountsAvailable } from '@/config/accounts';
+import { DEAL_DEFAULT } from '@/config/trial';
+import { SentenceWhy } from '@/deal/Sentence';
 import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
 import { scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { firstWithPicture, useAppIcons } from '@/store/icons';
+import { useDeal } from '@/store/deal';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -34,6 +37,7 @@ export default function Done() {
     void listDeepPauseSchedules().then((list) => setEveningFrom(list.find((s) => s.id === EVENING_BLOCK_ID && s.enabled)?.fromHour ?? null));
   }, []);
   const play = useIntro();
+  const base = useDeal((s) => s.base);
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
@@ -41,6 +45,7 @@ export default function Done() {
   const status = protectionStatus(perms);
   const detecting = status === 'protected' || status === 'backup';
   const hasApps = scrollApps.length + aiApps.length > 0;
+  const agreed = DEAL_DEFAULT && scrollApps.length > 0 ? base : null;
   // "Protected" only when detection runs AND there is something to protect.
   const ready = detecting && hasApps;
 
@@ -81,7 +86,9 @@ export default function Done() {
       title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready
-          ? tr('Your first blocks are on. Open one of your apps and see what happens.')
+          ? agreed
+            ? tr('Your agreement holds from now on. Open one of your apps and see what happens.')
+            : tr('Your first blocks are on. Open one of your apps and see what happens.')
           : detecting
             ? tr('No apps are chosen yet. Pick them in Settings → Apps whenever you are ready.')
             : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
@@ -102,6 +109,9 @@ export default function Done() {
       </View>
 
       <Reveal play={play && ready} delay={1800} style={styles.rest}>
+      {agreed ? (
+        <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" />
+      ) : (
       <GlassCard padded={false} style={styles.list}>
         {rows.map((r, i) => (
           <View
@@ -120,9 +130,10 @@ export default function Done() {
           </View>
         ))}
       </GlassCard>
+      )}
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {tr('You can change all of this later. Every block can be opened anyway, except when you lock it. You choose that yourself, and even then your app opens after a short wait.')}
+        {agreed ? tr('You can always change your agreement. Stricter holds at once, more room from tomorrow. And once a day there is an emergency button.') : tr('You can change all of this later. Every block can be opened anyway, except when you lock it. You choose that yourself, and even then your app opens after a short wait.')}
       </Text>
       </Reveal>
     </OnboardingStep>

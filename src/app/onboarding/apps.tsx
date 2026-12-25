@@ -15,7 +15,7 @@ import { useUsage } from '@/store/usage';
 import { FREE_APPS } from '@/lib/premium';
 import { usePremium } from '@/store/premium';
 import { useTheme } from '@/theme';
-import { STEP } from '@/lib/onboardingSteps';
+import { AFTER_APPS, STEP } from '@/lib/onboardingSteps';
 import { tr, trCount } from '@/i18n';
 
 type Candidate = InstalledApp & RankedApp;
@@ -119,7 +119,7 @@ export default function Apps() {
       await setBaseline(measured);
     }
     await refresh();
-    router.push('/onboarding/timers');
+    router.push(AFTER_APPS);
   }
 
 

@@ -25,6 +25,8 @@ export type TimeLeftWidgetProps = {
   /** The phone's own app icons (PNG, base64). */
   icons: Record<string, string>;
   focus: ReturnType<typeof focusLeft>;
+  /** One agreement per app: turns instead of minutes, and "Quiet" instead of Focus. */
+  deals?: boolean;
   widthDp: number;
   heightDp: number;
 };
@@ -90,10 +92,21 @@ function Ring({ app, icon, size }: { app: AppLeft; icon?: string; size: number }
 
 const leftText = (min: number) => (min > 0 ? tr('{time} left', { time: formatDuration(min) }) : tr('Used up'));
 
+/** Turns are counted, not poured: one piece of the bar per turn. */
+function Pieces({ left, of, color, height }: { left: number; of: number; color: `#${string}`; height: number }) {
+  return (
+    <FlexWidget style={{ width: 'match_parent', height, flexDirection: 'row', flexGap: 5 }}>
+      {Array.from({ length: of }, (_, i) => (
+        <FlexWidget key={i} style={{ flex: 1, height, borderRadius: height / 2, backgroundColor: i < left ? color : '#20263A' }} />
+      ))}
+    </FlexWidget>
+  );
+}
+
 /** One app, or one limit for all of them: the emptying shield, a name, what is left and a bar over the full width. */
-function One({ name, left, share, tone, picture, icon, large = false, k, room }: { name: string; left: number; share: number; tone: Tone; picture: React.JSX.Element; icon?: React.JSX.Element; large?: boolean; k: number; room: number }) {
+function One({ name, left, share, tone, picture, icon, large = false, long, pieces = 0, k, room }: { name: string; left: number; share: number; tone: Tone; long?: string; /** Turns: how many the bar is made of. */ pieces?: number; picture: React.JSX.Element; icon?: React.JSX.Element; large?: boolean; k: number; room: number }) {
   // The name next to it goes first: what is left steps down a size when both don't fit.
-  const words = leftText(left);
+  const words = long ?? leftText(left);
   const nameSize = (large ? 15 : 13) * k;
   const sizes = [...(large ? [22, 19] : []), 16, 14, 12];
   const largest = (spare: number) => sizes.find((s) => fits(name, nameSize, spare - textWidth(words, s * k) * 0.92));
@@ -111,7 +124,7 @@ function One({ name, left, share, tone, picture, icon, large = false, k, room }:
           </FlexWidget>
           <T text={words} size={size * k} weight="800" color={tone === 'out' ? SOFT : WHITE} />
         </FlexWidget>
-        <Bar share={share} color={TONES[tone]} track="#20263A" height={large ? 12 : 10} />
+        {pieces > 0 ? <Pieces left={left} of={pieces} color={TONES[tone]} height={large ? 12 : 10} /> : <Bar share={share} color={TONES[tone]} track="#20263A" height={large ? 12 : 10} />}
       </FlexWidget>
     </FlexWidget>
   );
@@ -136,8 +149,8 @@ function Message({ title, text, shield, k, room, height, pictures }: { title: st
 }
 
 function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record<string, string> } & Room) {
-  const total = formatDuration(time.left);
-  const small = tr('left today');
+  const total = time.total ?? formatDuration(time.left);
+  const small = time.unit ?? tr('left today');
   const totalSize = sizeToFit(total, 16 * k, 74);
   const words = Math.max(textWidth(total, totalSize), textWidth(small, 10 * k) * 0.92);
   const space = room - (30 + 8 + words) - 10;
@@ -159,7 +172,7 @@ function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record
       {mostUrgent(time.apps, count).map((app) => (
         <FlexWidget key={app.pkg} style={{ width: size + 6, flexDirection: 'column', alignItems: 'center', flexGap: 3 }}>
           <Ring app={app} icon={icons[app.pkg]} size={size} />
-          {labels ? <T text={shortTime(app.left)} size={sizeToFit(shortTime(app.left), 11 * k, size + 8)} weight="700" color={app.tone === 'out' ? '#8E97AE' : '#E2E7F5'} /> : null}
+          {labels ? <T text={app.words?.short ?? shortTime(app.left)} size={sizeToFit(app.words?.short ?? shortTime(app.left), 11 * k, size + 8)} weight="700" color={app.tone === 'out' ? '#8E97AE' : '#E2E7F5'} /> : null}
         </FlexWidget>
       ))}
     </FlexWidget>
@@ -167,10 +180,13 @@ function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record
 }
 
 /** The top half: what is left, or what to do first. */
-function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 'time' | 'measured' | 'icons'> & Room): { uri: string; picture: React.JSX.Element } {
+function topHalf({ time, measured, icons, deals, ...space }: Pick<TimeLeftWidgetProps, 'time' | 'measured' | 'icons' | 'deals'> & Room): { uri: string; picture: React.JSX.Element } {
   const { k, room } = space;
   if (!measured) {
     return { uri: appLink('health'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Allow usage access')} text={tr('Then ScreenLimit can show what is left.')} /> };
+  }
+  if (!time && deals) {
+    return { uri: appLink('settings/apps'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Choose your apps')} text={tr('Then you see here what you have left.')} /> };
   }
   if (!time) {
     return { uri: appLink('settings/budget'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Give your apps a limit')} text={tr('Then you see here how much is left.')} /> };
@@ -208,17 +224,17 @@ function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 
     const wide = Math.round((high * 34) / 41);
     const picture = <SvgWidget svg={shieldSvg(time)} style={{ width: wide, height: high }} />;
     const icon = <AppPicture app={only} icon={icons[only.pkg]} size={24} used={only.tone === 'out'} />;
-    return { uri, picture: <One name={only.label} left={only.left} share={only.share} tone={only.tone} k={k} room={room - wide - 12} picture={picture} icon={icon} large={large} /> };
+    return { uri, picture: <One name={only.label} left={only.left} share={only.share} tone={only.tone} long={only.words?.long} pieces={only.words ? only.limit : 0} k={k} room={room - wide - 12} picture={picture} icon={icon} large={large} /> };
   }
   return { uri, picture: <Rings time={time} icons={icons} {...space} /> };
 }
 
 /** Focus with one tap: as many of the four times as keep a button you can hit. */
-function FocusButtons({ k, room, height }: Room) {
-  const label = tr('Focus');
+function FocusButtons({ k, room, height, deals = false }: Room & { deals?: boolean }) {
+  const label = deals ? tr('Quiet') : tr('Focus');
   const words = textWidth(label, 13 * k);
-  const big = { 15: '15', 30: '30', 60: '60', 120: tr('{h} h', { h: 2 }) };
-  const small = { 15: tr('min'), 30: tr('min'), 60: tr('min'), 120: tr('Study') };
+  const big = { 15: '15', 30: '30', 60: '60', 120: deals ? '2' : tr('{h} h', { h: 2 }) };
+  const small = { 15: tr('min'), 30: tr('min'), 60: tr('min'), 120: deals ? tr('hours') : tr('Study') };
   const across = (n: number) => (room - words - n * 7) / n;
   const options = across(4) >= MIN_TOUCH ? FOCUS_OPTIONS : FOCUS_OPTIONS.slice(0, 3);
   const inside = across(options.length) - 4;
@@ -243,9 +259,11 @@ function FocusButtons({ k, room, height }: Room) {
 }
 
 /** While a Focus runs: a green bar that empties, with how long it still takes. A tap opens ScreenLimit. */
-function FocusBar({ focus, k, room, height }: { focus: NonNullable<TimeLeftWidgetProps['focus']> } & Room) {
+function FocusBar({ focus, k, room, height, deals = false }: { focus: NonNullable<TimeLeftWidgetProps['focus']>; deals?: boolean } & Room) {
   const inside = room - 26;
-  const until = fits(focus.until, 12 * k, inside - textWidth(focus.left, 15 * k) - 8) ? focus.until : tr('Focus');
+  const spare = inside - textWidth(focus.left, 15 * k) - 8;
+  // Narrow and large text: how long it still takes matters most, so the words next to it go first.
+  const until = [focus.until, deals ? tr('Closed') : tr('Focus')].find((words) => fits(words, 12 * k, spare)) ?? '';
   return (
     <FlexWidget
       {...open(appLink('focus?stop=1'))}
@@ -275,7 +293,7 @@ function Name({ size }: { size: number }) {
   );
 }
 
-export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp }: TimeLeftWidgetProps) {
+export function TimeLeftWidget({ time, measured, icons, focus, deals = false, widthDp, heightDp }: TimeLeftWidgetProps) {
   const k = textScale();
   // A launcher that doesn't know the size yet says 0: draw for four by two ordinary cells.
   const width = widthDp > 0 ? widthDp : 320;
@@ -294,7 +312,7 @@ export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp
   const nameLine = Math.ceil(nameSize * 1.35) + 3;
   const named = all - nameLine >= LABELED_RING + 3 + 15 * k;
   const above = named ? all - nameLine : all - padding + NAME_TOP;
-  const top = topHalf({ time, measured, icons, k, room, height: above });
+  const top = topHalf({ time, measured, icons, deals, k, room, height: above });
   return (
     <FlexWidget
       style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', paddingHorizontal: padding, paddingBottom: padding, paddingTop: named ? NAME_TOP : padding, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
@@ -304,7 +322,7 @@ export function TimeLeftWidget({ time, measured, icons, focus, widthDp, heightDp
         {top.picture}
       </FlexWidget>
       <FlexWidget style={{ width: 'match_parent', height: 1, marginVertical: gap, backgroundColor: '#22293B' }} />
-      {focus ? <FocusBar focus={focus} k={k} room={room} height={below} /> : <FocusButtons k={k} room={room} height={below} />}
+      {focus ? <FocusBar focus={focus} deals={deals} k={k} room={room} height={below} /> : <FocusButtons deals={deals} k={k} room={room} height={below} />}
     </FlexWidget>
   );
 }

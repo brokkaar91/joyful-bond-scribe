@@ -7,13 +7,14 @@ import { composeNudge } from '@/lib/nudges';
 import { formatHours } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 const FIRST_AFTER = [15, 20, 30];
 const PER_DAY = [1, 2, 3];
 
 /** N2 — Nudge settings, with a live preview of the tone. */
-export default function NudgeSettings() {
+function NudgeSettings() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const [local, setLocal] = useState(settings.nudges);
@@ -150,3 +151,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   rowText: { flex: 1, gap: 2 },
 });
+
+export default onlySeparate(NudgeSettings);

@@ -19,6 +19,9 @@ export const cfg = {
   // The trial app (docs/EENVOUDIG.md): version=simple|rules, or none for its first screen; free=1 as a free customer.
   version: get('version', ''),
   free: get('free', '0') === '1',
+  // One agreement per app (docs/AFSPRAAK.md); deal=0 for the separate limits. used=0 for a fresh day.
+  deal: get('deal', '1') === '1',
+  used: get('used', '1') === '1',
 };
 
 export const APPS = [

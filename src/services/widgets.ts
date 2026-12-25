@@ -1,7 +1,9 @@
 import { limitedApps, type AppTimers } from '@/lib/appTimers';
 import { appName } from '@/lib/appName';
 import { activeApps } from '@/lib/premium';
-import type { Limits } from '@/lib/timeLeft';
+import { dealDay } from '@/lib/deal';
+import type { Limits, Turns } from '@/lib/timeLeft';
+import { dealMode, dealOf, recordOf, useDeal } from '@/store/deal';
 import { useAppIcons } from '@/store/icons';
 import { usePermissions } from '@/store/permissions';
 import { isPremium, usePremium } from '@/store/premium';
@@ -33,6 +35,26 @@ function limitsNow(): Limits {
   return { apps, total: each ? 0 : settings.budgetMin };
 }
 
+/** With one agreement per app: every app that has one, and what was used of it today. */
+function turnsNow(done: Map<string | undefined, number>, now = new Date()): Turns {
+  const settings = useSettings.getState();
+  const usual = settings.baseline?.perAppDailyMinutes ?? {};
+  const rows = useUsage.getState().apps;
+  const active = activeApps(rows, isPremium(), usual, settings.freeApp);
+  const deals = useDeal.getState();
+  return {
+    day: dealDay(now),
+    apps: rows
+      .filter((a) => active.has(a.package) && a.category !== 'ai')
+      .sort((a, b) => (usual[b.package] ?? 0) - (usual[a.package] ?? 0))
+      .flatMap((a) => {
+        const deal = dealOf(deals, a.package, now);
+        const closedUntil = done.get(a.package);
+        return deal ? [{ pkg: a.package, label: appName(a.package, a.label), deal, used: recordOf(deals, a.package, now).used, ...(closedUntil ? { closedUntil } : {}) }] : [];
+      }),
+  };
+}
+
 /** What the app knows now, onto the widget. */
 export async function syncWidgets(): Promise<void> {
   const { today, week } = useUsage.getState();
@@ -43,7 +65,7 @@ export async function syncWidgets(): Promise<void> {
   const done = new Map((await closedForToday().catch(() => [])).map((s) => [s.packages[0], s.endsAt]));
   await saveTimeLeft(
     { today, yesterday: week[week.length - 2] ?? null, measured: usePermissions.getState().usageStats },
-    { apps: apps.map((a) => ({ ...a, closedUntil: done.get(a.pkg) })), total, icons: useAppIcons.getState().icons },
+    { apps: apps.map((a) => ({ ...a, closedUntil: done.get(a.pkg) })), total, icons: useAppIcons.getState().icons, ...(dealMode() ? { turns: turnsNow(done) } : {}) },
   );
   await redrawTimeLeftWidget();
 }
@@ -70,6 +92,7 @@ export function watchWidgets(): () => void {
   const stops = [
     useUsage.subscribe((s, p) => void ((s.today !== p.today || s.apps !== p.apps) && soon())),
     useSettings.subscribe((s, p) => void ((s.appTimers !== p.appTimers || s.freeApp !== p.freeApp || s.budgetMin !== p.budgetMin) && soon())),
+    useDeal.subscribe((s, p) => void ((s.log !== p.log || s.deals !== p.deals || s.on !== p.on) && soon())),
     usePremium.subscribe((s, p) => void (s.entitled !== p.entitled && soon())),
     usePermissions.subscribe((s, p) => void (s.usageStats !== p.usageStats && soon())),
   ];

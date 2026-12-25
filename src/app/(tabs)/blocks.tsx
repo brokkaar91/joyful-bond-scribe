@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppIcon, GlassCard, HelpButton, ListRow, ScreenBackground, SelectPill, TAB_BAR_HEIGHT, useOnShow } from '@/components';
 import { FEATURES } from '@/config/features';
 import { getSetting, listHardBlockRules, setDeepPauseScheduleEnabled } from '@/db/repositories';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr, trCount } from '@/i18n';
 import { daysLabel, SCHEDULE_TEMPLATES, TEMPLATE_ORDER, type DeepPauseSchedule } from '@/lib/deepPause';
 import { effectiveSettings, type DoomscrollSettings } from '@/lib/doomscroll';
@@ -28,7 +29,7 @@ const BLUE = '#7DD3FC';
  * Rules (docs/EENVOUDIG.md): everything you can set, in one place. Per app
  * first; then the set times; then what holds for all your apps.
  */
-export default function Rules() {
+function Rules() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const apps = useApps();
@@ -179,3 +180,5 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: space.base, borderRadius: 24 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });
+
+export default onlySeparate(Rules);

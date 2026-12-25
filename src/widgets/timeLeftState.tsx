@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requestWidgetUpdate } from 'react-native-android-widget';
 
-import { focusLeft, nextState, timeLeft, type FocusSpan, type LeftState, type Limits } from '@/lib/timeLeft';
+import { focusLeft, nextState, timeLeft, type FocusSpan, type LeftState, type Limits, type Turns } from '@/lib/timeLeft';
 import type { DayUsage } from '@/lib/usage';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
@@ -82,9 +82,11 @@ export async function renderTimeLeftWidget(widthDp: number, heightDp: number): P
   return (
     <TimeLeftWidget
       time={s ? timeLeft(s) : null}
-      measured={s?.measured ?? true}
+      // Turns are counted by ScreenLimit itself, so they need no usage access.
+      measured={s?.turns ? true : (s?.measured ?? true)}
       icons={s?.icons ?? {}}
-      focus={focusLeft(span, Date.now())}
+      focus={focusLeft(span, Date.now(), s?.turns !== undefined)}
+      deals={s?.turns !== undefined}
       widthDp={widthDp}
       heightDp={heightDp}
     />
@@ -120,7 +122,7 @@ export type Reading = { today: DayUsage; yesterday: DayUsage | null; measured: b
  * limits as they are now (else the ones from last time). Kept for the next
  * time Android asks for the widget; the caller draws it.
  */
-export async function saveTimeLeft(reading: Reading, limits?: Limits & { icons: Record<string, string> }): Promise<void> {
+export async function saveTimeLeft(reading: Reading, limits?: Limits & { icons: Record<string, string>; turns?: Turns }): Promise<void> {
   const before = await currentState();
   const { today, yesterday, measured } = reading;
   const now = limits ?? before;
@@ -135,11 +137,11 @@ export async function saveTimeLeft(reading: Reading, limits?: Limits & { icons: 
     usedYesterday: yesterday && before && yesterday.total > 0 ? only(yesterday, before) : null,
   });
   // An icon that isn't read yet keeps the one from last time.
-  const icons = Object.fromEntries(known.apps.flatMap(({ pkg }) => {
+  const icons = Object.fromEntries((now.turns?.apps ?? known.apps).flatMap(({ pkg }) => {
     const icon = now.icons[pkg] ?? before?.icons[pkg];
     return icon ? [[pkg, icon] as const] : [];
   }));
-  state = { ...next, measured, icons };
+  state = { ...next, measured, icons, ...(now.turns ? { turns: now.turns } : {}) };
   await write(STATE_KEY, state);
 }
 

@@ -1,5 +1,6 @@
 import { accountsAvailable } from '@/config/accounts';
 import { FEATURES } from '@/config/features';
+import { DEAL_DEFAULT } from '@/config/trial';
 
 /**
  * The onboarding's steps, in order (docs/DECISIONS.md, 2026-10-06: the new
@@ -16,6 +17,7 @@ export type OnboardingStepKey =
   | 'years'
   | 'moves'
   | 'apps'
+  | 'deal'
   | 'timers'
   | 'evenings'
   | 'ai'
@@ -24,14 +26,15 @@ export type OnboardingStepKey =
   | 'done'
   | 'account';
 
-const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'timers', 'evenings', 'ai', 'shield', 'widget', 'done', 'account'];
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'deal', 'timers', 'evenings', 'ai', 'shield', 'widget', 'done', 'account'];
 
-/** The steps this build shows, in order. */
-export function onboardingOrder(withAi: boolean, withAccount = false): OnboardingStepKey[] {
-  return ALL.filter((k) => (k !== 'ai' || withAi) && (k !== 'account' || withAccount));
+/** The steps this build shows, in order. One agreement per app is one step instead of a limit and an evening. */
+export function onboardingOrder(withAi: boolean, withAccount = false, withDeal = false): OnboardingStepKey[] {
+  const skipped: OnboardingStepKey[] = withDeal ? ['timers', 'evenings'] : ['deal'];
+  return ALL.filter((k) => (k !== 'ai' || withAi) && (k !== 'account' || withAccount) && !skipped.includes(k));
 }
 
-const ORDER = onboardingOrder(FEATURES.ai, accountsAvailable());
+const ORDER = onboardingOrder(FEATURES.ai, accountsAvailable(), DEAL_DEFAULT);
 
 export const ONBOARDING_STEPS = ORDER.length;
 
@@ -39,6 +42,9 @@ export const ONBOARDING_STEPS = ORDER.length;
 export const STEP = Object.fromEntries(
   ALL.map((key, i) => [key, Math.max(1, ALL.slice(0, i + 1).filter((k) => ORDER.includes(k)).length)]),
 ) as Record<OnboardingStepKey, number>;
+
+/** Where choosing the apps leads: the one sentence, or how much time each gets. */
+export const AFTER_APPS = DEAL_DEFAULT ? ('/onboarding/deal' as const) : ('/onboarding/timers' as const);
 
 /** Where the evening step goes next: the AI step, or straight to switching the shield on. */
 export const AFTER_EVENINGS = FEATURES.ai ? ('/onboarding/ai' as const) : ('/onboarding/shield' as const);

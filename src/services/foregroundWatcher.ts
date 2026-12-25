@@ -886,7 +886,8 @@ export function leavePauseTo(path: '/blocks?tab=websites'): void {
   pauseScreenClosed();
   closePauseRoutes();
   try {
-    router.push(path);
+    // With one agreement per app the websites have a page of their own, and there is no Blocks tab.
+    router.push(dealMode() ? '/settings/sites' : path);
   } catch {
     // Navigation not mounted yet.
   }

@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { GlassButton, GlassCard, SelectPill, SettingsScreen } from '@/components';
 import { tr } from '@/i18n';
+import { useDeal } from '@/store/deal';
 import { space, useTheme } from '@/theme';
 import type { ScreenTimeStyle } from '@/widgets/ScreenTimeWidget';
 import { addWidget } from '@/widgets/pin';
@@ -20,6 +21,7 @@ export default function WidgetSettings() {
   const { c, t } = useTheme();
   const [style, setStyle] = useState<ScreenTimeStyle>('number');
   const [width, setWidth] = useState(0);
+  const deals = useDeal((s) => s.on);
 
   useEffect(() => {
     void screenTimeStyle().then(setStyle);
@@ -34,15 +36,17 @@ export default function WidgetSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Home-screen widgets')}
-      subtitle={tr('Your time and Focus on your home screen, without opening ScreenLimit.')}
+      subtitle={deals ? tr('What you have left on your home screen, without opening ScreenLimit.') : tr('Your time and Focus on your home screen, without opening ScreenLimit.')}
     >
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textPrimary }]}>{tr('Time left & Focus')}</Text>
+        <Text style={[t.label, { color: c.textPrimary }]}>{deals ? tr('My agreements') : tr('Time left & Focus')}</Text>
         <View onLayout={(e) => setWidth(Math.floor(e.nativeEvent.layout.width))} style={styles.picture}>
           {width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} /> : null}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('What is left of each App limit today, and the shield empties with all of them together. Tap a time to start Focus; then a green bar shows how long it still takes.')}
+          {deals
+            ? tr('How often each app is still okay today, and the shield empties with all of them together. Tap a time below to close them all for a while.')
+            : tr('What is left of each App limit today, and the shield empties with all of them together. Tap a time to start Focus; then a green bar shows how long it still takes.')}
         </Text>
         {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
       </GlassCard>

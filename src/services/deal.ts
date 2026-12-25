@@ -7,8 +7,7 @@ import {
   suggestDeal,
   takeTurn,
   type Deal,
-  type DealNow,
-  type DealRecord,
+  type DealMoment,
 } from '@/lib/deal';
 import { isSessionActive, type DeepPauseSession } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
@@ -22,8 +21,6 @@ import { useSettings } from '@/store/settings';
  * (`dealStateOf`), a turn that starts, and the timer that brings the shield
  * back when it is over. When it comes up is for the foreground watcher.
  */
-
-export type DealMoment = { deal: Deal; record: DealRecord; state: DealNow };
 
 /** "Not now" for this app: the longest one that runs, and whether one of them is locked. */
 export function quietFor(packageName: string, sessions: DeepPauseSession[], now: Date): { until: number; strict: boolean } | null {
@@ -52,6 +49,11 @@ export function momentOf(packageName: string, sessions: DeepPauseSession[], now:
 export async function dealStateOf(packageName: string, now = new Date()): Promise<DealMoment | null> {
   await useDeal.getState().load();
   return momentOf(packageName, await activeDeepPauseSessions(), now);
+}
+
+/** When "Done for today" was tapped for this app, while it holds. */
+export async function doneSince(packageName: string): Promise<number | undefined> {
+  return (await activeDeepPauseSessions()).find((s) => isDoneForToday(s) && s.packages.includes(packageName))?.startedAt;
 }
 
 /** While ScreenLimit is not running, Android wakes it for this app only once its time is over. */
@@ -88,6 +90,11 @@ export async function startTurn(packageName: string, now = new Date()): Promise<
   await useDeal.getState().record(packageName, takeTurn(moment.record, moment.deal, now, moment.state.kind === 'extra'), now);
   await tellNative(packageName, await dealStateOf(packageName, now));
   return true;
+}
+
+/** The sentence changed: what Android was told about these apps may not hold any more. */
+export async function dealsChanged(packages: string[]): Promise<void> {
+  for (const p of packages) await tellNative(p, await dealStateOf(p));
 }
 
 /** The first sentence for apps that had an App limit or a Bedtime: as close to those as it gets. */

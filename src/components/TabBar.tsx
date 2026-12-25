@@ -4,6 +4,7 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { useDeal } from '@/store/deal';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import Icon, { type IconName } from './Icon';
 
@@ -13,10 +14,11 @@ const TABS: Record<string, IconName> = { today: 'home', blocks: 'shield', week: 
 /** Height of the bar above the safe area, for screens to pad their content. */
 export const TAB_BAR_HEIGHT = 72;
 
-/** The v2 bar: Today · Blocks · Insights, docked to the bottom. */
+/** The v2 bar: Today · Rules · Insights, docked to the bottom. With one agreement per app there are no separate rules. */
 export default function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const deals = useDeal((s) => s.on);
 
   return (
     <View
@@ -27,7 +29,7 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
     >
       {state.routes.map((route, index) => {
         const icon = TABS[route.name];
-        if (!icon) return null;
+        if (!icon || (deals && route.name === 'blocks')) return null;
         const { options } = descriptors[route.key]!;
         const label = options.title ?? route.name;
         const focused = state.index === index;

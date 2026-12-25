@@ -275,3 +275,10 @@ export function timeBack(
     days: used.length,
   };
 }
+
+/** How often a day this app was opened, over the days that were measured. Null when none was. */
+export function averageOpens(days: DayUsage[], packageName: string): number | null {
+  const measured = days.filter((d) => d.total > 0 && d.opens);
+  if (measured.length === 0) return null;
+  return Math.round(measured.reduce((sum, d) => sum + (d.opens?.[packageName] ?? 0), 0) / measured.length);
+}

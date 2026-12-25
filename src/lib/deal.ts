@@ -118,6 +118,8 @@ export function dealNow({ deal, record, quiet, doneUntil: done, unlockedUntil, n
   return { kind: 'closed', why: 'used', until: newTurnsAt(now).getTime() };
 }
 
+export type DealMoment = { deal: Deal; record: DealRecord; state: DealNow };
+
 /** Turns not used yet today, null without a maximum. The one extra does not make it negative. */
 export function turnsLeft(deal: Deal, record: DealRecord): number | null {
   return deal.times === null ? null : Math.max(0, deal.times - record.used);

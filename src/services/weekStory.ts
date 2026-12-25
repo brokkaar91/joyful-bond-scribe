@@ -7,6 +7,7 @@ import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, typ
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { activeApps } from '@/lib/premium';
+import { dealMode } from '@/store/deal';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
@@ -88,7 +89,8 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     days: storyDays(thisWeek, chosen, limited, settings.startedAt),
     previousDays: storyDays(previous, chosen, limited, settings.startedAt),
     intervals,
-    limitMin: timersTotal(timers) || (Object.keys(settings.appTimers).length > 0 ? 0 : await getBudget()),
+    // One agreement per app counts turns, not minutes.
+    limitMin: dealMode() ? 0 : timersTotal(timers) || (Object.keys(settings.appTimers).length > 0 ? 0 : await getBudget()),
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     scrollsStopped: scrolls?.n ?? 0,

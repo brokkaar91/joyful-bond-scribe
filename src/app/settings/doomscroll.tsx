@@ -24,13 +24,14 @@ import {
 import { formatHour } from '@/lib/format';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 
 /**
  * Scroll limit: the pause after 15 minutes of scrolling, free (2026-12-19),
  * longer each time, with your own minutes and a screen that slowly dims.
  */
-export default function DoomscrollSettingsScreen() {
+function DoomscrollSettingsScreen() {
   const { c, t } = useTheme();
   const settings = useSettings();
   const needsAccessibility = useNeedsAccessibility();
@@ -146,3 +147,5 @@ const styles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   between: { flexDirection: 'row', alignItems: 'center', gap: space.md },
 });
+
+export default onlySeparate(DoomscrollSettingsScreen);

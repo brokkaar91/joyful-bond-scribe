@@ -84,6 +84,8 @@ export function useApps() {
 
   return {
     now, ready, reload, rows, counting, left, usual, entitled, schedules,
+    /** Focus and "Done for today", as they run now. */
+    sessions: live,
     /** The blocks that really run, and what they close. */
     running: activeSchedules(schedules, entitled, paused),
     focus: focuses.find((s) => s.unbreakable) ?? focuses[focuses.length - 1] ?? null,

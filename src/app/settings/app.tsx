@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import { AppIcon, GlassCard, Icon, SettingsScreen, TextButton, Toggle, type IconName } from '@/components';
 import { listHardBlockRules, saveDeepPauseSchedule } from '@/db/repositories';
+import { onlySeparate } from '@/deal/onlySeparate';
 import { tr } from '@/i18n';
 import { stepTimer, suggestedTimer, timersTotal } from '@/lib/appTimers';
 import { daysLabel, type DeepPauseSchedule } from '@/lib/deepPause';
@@ -26,7 +27,7 @@ const BLUE = '#7DD3FC';
  * One app, and everything that holds for it (docs/EENVOUDIG.md). Questions in
  * plain words; the feature's name stands small above them. A change holds at once.
  */
-export default function OneApp() {
+function OneApp() {
   const { c, t } = useTheme();
   const { pkg = '' } = useLocalSearchParams<{ pkg?: string }>();
   const apps = useApps();
@@ -177,3 +178,5 @@ const styles = StyleSheet.create({
   step: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   row: { minHeight: MIN_TOUCH + 12, flexDirection: 'row', alignItems: 'center', gap: space.md, borderTopWidth: 1, paddingTop: space.sm },
 });
+
+export default onlySeparate(OneApp, ({ pkg = '' }) => ({ pathname: '/deal', params: { pkg } }));

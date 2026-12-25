@@ -4,6 +4,7 @@ import { Linking, StyleSheet, Text } from 'react-native';
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
 import { FEATURES } from '@/config/features';
+import { useDeal } from '@/store/deal';
 import { space, useTheme } from '@/theme';
 import { sitePath, tr } from '@/i18n';
 
@@ -15,6 +16,7 @@ const page = (path: string) => `${SITE}${sitePath(path)}`;
 /** About & privacy — the promises, in plain words. */
 export default function About() {
   const { c, t } = useTheme();
+  const deals = useDeal((s) => s.on);
 
   const promises = [
     {
@@ -37,7 +39,9 @@ export default function About() {
     },
     {
       title: tr('Every pause is escapable'),
-      body: tr('"Open anyway" is always there. The hard block is opt-in, and you can always get out after a short wait.'),
+      body: deals
+        ? tr('Once a day there is an emergency button on every shield. You can always change your agreement, and switch ScreenLimit off whenever you want.')
+        : tr('"Open anyway" is always there. The hard block is opt-in, and you can always get out after a short wait.'),
     },
     {
       title: tr('We never stop you leaving'),
@@ -53,7 +57,7 @@ export default function About() {
     <SettingsScreen backLabel={tr('Settings')} title={tr('About & privacy')}>
       <LogoLockup height={56} fontSize={28} />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        {tr('A pause before your apps, and blocks whenever you want.')}
+        {deals ? tr('One agreement per app, and a shield that keeps an eye on it.') : tr('A pause before your apps, and blocks whenever you want.')}
       </Text>
 
       {promises.map((p) => (

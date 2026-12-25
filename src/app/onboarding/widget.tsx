@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { router } from 'expo-router';
 
 import { HomeScreenPicture, OnboardingStep } from '@/components';
+import { DEAL_DEFAULT } from '@/config/trial';
 import { appName } from '@/lib/appName';
 import { STEP } from '@/lib/onboardingSteps';
 import { useSettings } from '@/store/settings';
@@ -43,8 +44,8 @@ export default function WidgetStep() {
   return (
     <OnboardingStep
       step={STEP.widget}
-      title={tr('Put your time on your home screen')}
-      subtitle={tr('See at a glance how much time each app has left. And start Focus with one tap.')}
+      title={DEAL_DEFAULT ? tr('Put your times on your home screen') : tr('Put your time on your home screen')}
+      subtitle={DEAL_DEFAULT ? tr('See at a glance how often each app is still okay today. And close them all for a while with one tap.') : tr('See at a glance how much time each app has left. And start Focus with one tap.')}
       ctaLabel={asked ? tr('Continue') : tr('Put it on my home screen')}
       onContinue={asked ? next : place}
       skipLabel={asked ? tr('Try again') : tr('Not now')}
@@ -54,7 +55,9 @@ export default function WidgetStep() {
       <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>
         {asked
           ? tr('Is it there? Hold it to move it or to make it bigger.')
-          : tr('Green: plenty of time. Amber: almost up. Gray: used up for today.')}
+          : DEAL_DEFAULT
+            ? tr('Purple is what you have left. Gray: used up for today.')
+            : tr('Green: plenty of time. Amber: almost up. Gray: used up for today.')}
       </Text>
     </OnboardingStep>
   );

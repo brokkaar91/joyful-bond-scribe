@@ -17,12 +17,14 @@ import {
   useOnShow,
   type IconName,
 } from '@/components';
+import { DEAL_DEFAULT } from '@/config/trial';
 import { timersTotal } from '@/lib/appTimers';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
+import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -58,7 +60,7 @@ export default function ShieldStep() {
       key: 'usage',
       icon: 'bars',
       title: tr('Count your minutes'),
-      body: tr('Usage access. Android’s own count, so your limits are right.'),
+      body: DEAL_DEFAULT ? tr('Usage access. Android’s own count, so you see what it brings you.') : tr('Usage access. Android’s own count, so your limits are right.'),
       on: perms.usageStats,
     },
     {
@@ -73,7 +75,10 @@ export default function ShieldStep() {
   const firstOff = rows.find((r) => !r.on);
   const backupOn = perms.usageStats && perms.overlay;
   // The widget shows what is left of the limits, so it needs both: a limit, and usage access to measure.
-  const hasLimits = useSettings((s) => timersTotal(s.appTimers) > 0);
+  const hasTimers = useSettings((s) => timersTotal(s.appTimers) > 0);
+  // With one agreement per app it shows the turns, which every chosen app has.
+  const hasApps = useUsage((s) => s.apps.some((a) => a.selected));
+  const hasLimits = DEAL_DEFAULT ? hasApps : hasTimers;
   const next = useCallback(() => {
     setSheet(null);
     router.push(Platform.OS === 'android' && perms.usageStats && hasLimits ? '/onboarding/widget' : '/onboarding/done');

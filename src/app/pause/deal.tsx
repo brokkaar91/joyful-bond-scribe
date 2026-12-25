@@ -1,0 +1,166 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { BackHandler, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+
+import { AppIcon, BreathingShield, ClosedShield, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
+import { SentenceWhy } from '@/deal/Sentence';
+import { DEMOS, demoMoment, type DemoShield } from '@/deal/demo';
+import { shieldFor } from '@/deal/words';
+import { tr } from '@/i18n';
+import { EXTRA_WAIT_S, type DealMoment } from '@/lib/deal';
+import { canUndo, doneUntil } from '@/lib/doneForToday';
+import { formatClock } from '@/lib/format';
+import { dealStateOf, doneSince, startTurn } from '@/services/deal';
+import { closeForToday, openAgainToday } from '@/services/doneForToday';
+import { endFocus, runningFocus } from '@/services/focus';
+import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
+import { usePause } from '@/store/pause';
+
+const LIGHT = '#F1EDFF';
+
+/** The two bars of the ScreenLimit shield itself. */
+function Bars({ size }: { size: number }) {
+  const bar = { width: size * 0.1, height: size * 0.33, borderRadius: size * 0.05, backgroundColor: LIGHT };
+  return (
+    <View style={{ flexDirection: 'row', gap: size * 0.07 }}>
+      <View style={bar} />
+      <View style={bar} />
+    </View>
+  );
+}
+
+/** One breath in and out: long enough to notice what your thumb was doing. */
+const BREATH_S = 8;
+
+/**
+ * The shield of an agreement (docs/AFSPRAAK.md): one screen for every moment,
+ * with the sentence on it and the word lit that applies now. Opening asks
+ * whether this is worth a turn; the end of a turn, the evening and used up are
+ * the same screen in their own color. `demo` shows one without anything behind it.
+ */
+export default function DealShield() {
+  const motion = useMotionOn();
+  const params = useLocalSearchParams<{ package?: string; label?: string; over?: string; demo?: string }>();
+  const demo = DEMOS.find((d) => d.key === params.demo)?.key as DemoShield | undefined;
+  const pkg = demo ? 'com.instagram.android' : (params.package ?? '');
+  const app = demo ? 'Instagram' : (params.label ?? '');
+  const over = demo ? DEMOS.some((d) => d.key === demo && d.over) : params.over === '1';
+  const [shown, setShown] = useState<{ moment: DealMoment; at: number } | null>(() => (demo ? { moment: demoMoment(demo, new Date()), at: Date.now() } : null));
+  const [waited, setWaited] = useState(false);
+  /** "Done for today" was tapped only just now: a slip can be taken back here. */
+  const [since, setSince] = useState<number | undefined>(undefined);
+
+  /** What holds now. Read once and then left alone: the screen must not change under a thumb. */
+  const look = useCallback(async () => {
+    if (demo) return;
+    const [moment, tapped] = await Promise.all([dealStateOf(pkg), doneSince(pkg)]);
+    setWaited(false);
+    setSince(tapped);
+    // Meanwhile it may be open (a "Not now" that was ended): then there is nothing to ask.
+    if (!moment || moment.state.kind === 'open') {
+      await usePause.getState().resolve('opened', { timed: true });
+      await leavePause('app');
+    } else setShown({ moment, at: Date.now() });
+  }, [demo, pkg]);
+  useEffect(() => void look(), [look]);
+
+  const close = useCallback(async () => {
+    if (demo) return router.back();
+    await usePause.getState().resolve('let-go');
+    await leavePause('home');
+  }, [demo]);
+  // Back never opens the app: it does the same as closing it.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      void close();
+      return true;
+    });
+    return () => sub.remove();
+  }, [close]);
+
+  // Only while the moment is read; a few thousandths of a second.
+  if (!shown) return <ScreenBackground>{null}</ScreenBackground>;
+  const { moment, at } = shown;
+  const { deal, state } = moment;
+  const text = shieldFor(app, moment, over, at);
+  const about = { packageName: pkg, label: app, tone: text.tone };
+
+  async function open() {
+    if (demo) return router.back();
+    // The night may have begun while the shield was up: then it says so instead.
+    if (!(await startTurn(pkg))) return look();
+    await usePause.getState().resolve('opened', { timed: true });
+    await leavePause('app');
+  }
+  async function openNow() {
+    if (demo) return router.back();
+    if (!(await openInEmergency(pkg))) return;
+    await usePause.getState().resolve('opened', { timed: true });
+    await leavePause('app');
+  }
+  async function doneForToday() {
+    if (demo) return router.back();
+    await usePause.getState().resolve('let-go');
+    await closeForToday(pkg);
+    await leavePause('home');
+  }
+  async function endQuiet() {
+    if (demo) return router.back();
+    const running = await runningFocus();
+    if (running) await endFocus(running);
+    await look();
+  }
+  async function undo() {
+    if (demo) return router.back();
+    await openAgainToday(pkg);
+    await look();
+  }
+
+  const asks = state.kind === 'ask' || state.kind === 'extra';
+  return (
+    <PauseLayout
+      icon={<AppIcon packageName={pkg} label={app} size={40} />}
+      name={app}
+      feature={tr('My agreement')}
+      preview={demo !== undefined}
+      emergency={<EmergencyOpen label={app} preview={demo !== undefined} onConfirm={() => void openNow()} />}
+      title={text.title}
+      sub={text.sub}
+      shield={
+        text.mark === 'breathe' ? (
+          <BreathingShield key={at} seconds={state.kind === 'extra' ? EXTRA_WAIT_S : BREATH_S} onDone={() => setWaited(true)} {...about} />
+        ) : (
+          <ClosedShield key={at} play={motion} caption={text.caption} {...about}>
+            {(size) => (text.mark === 'pause' ? <Bars size={size} /> : <Icon name={text.mark === 'moon' ? 'moon' : 'lock'} size={size * 0.36} color={LIGHT} strokeWidth={2.2} />)}
+          </ClosedShield>
+        )
+      }
+      actions={
+        <>
+          <PrimaryButton label={over ? tr('I’m done') : tr('Do something else')} onPress={() => void close()} />
+          {asks ? (
+            <GlassButton
+              disabled={!waited}
+              label={
+                state.kind === 'extra'
+                  ? tr('Once more after all')
+                  : state.left === null
+                    ? tr('Open for {n} min', { n: deal.minutes })
+                    : tr('Use time {n} · {min} min', { n: state.turn, min: deal.minutes })
+              }
+              onPress={() => void open()}
+            />
+          ) : null}
+          {state.kind === 'ask' && !over ? (
+            <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
+          ) : null}
+          {state.kind === 'closed' && state.why === 'quiet' && !state.strict ? <TextButton label={tr('Open my apps again')} onPress={() => void endQuiet()} /> : null}
+          {state.kind === 'closed' && state.why === 'done' && canUndo(since) ? <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} /> : null}
+        </>
+      }
+    >
+      {/* Not where something else closes it: then the sentence has nothing to explain. */}
+      {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} /> : null}
+    </PauseLayout>
+  );
+}

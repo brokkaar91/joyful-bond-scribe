@@ -1,0 +1,42 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { GlassCard, SettingsScreen } from '@/components';
+import DealMoves from '@/deal/DealMoves';
+import { useDeals } from '@/deal/useDeals';
+import { tr } from '@/i18n';
+import { newTurnsAt } from '@/lib/deal';
+import { formatClock } from '@/lib/format';
+import { EMERGENCY_OPEN_MIN } from '@/lib/hardBlock';
+import { space, useTheme } from '@/theme';
+
+/** The whole manual of one agreement per app: three moments and five questions. */
+export default function How() {
+  const { c, t } = useTheme();
+  const { deals } = useDeals();
+  const questions = [
+    { q: tr('When does a turn start?'), a: tr('When you tap “Use time 1” on your shield. Then the clock runs: in those minutes you go in and out of the app as you like. When they are up, your shield is back.') },
+    { q: tr('When do I have all my times again?'), a: tr('Every morning at {time}. Not at midnight, or you would get new ones in bed.', { time: formatClock(newTurnsAt(new Date())) }) },
+    { q: tr('Can I change my agreement?'), a: tr('Always: tap the app on Today, and then the word. Stricter holds at once. More room starts tomorrow, if you used the app today.') },
+    { q: tr('What if I really need an app?'), a: tr('Every shield has an emergency button. Once a day it opens an app for {n} minutes.', { n: EMERGENCY_OPEN_MIN }) },
+    { q: tr('What is Quiet time?'), a: tr('It closes all your apps for a while, however many times you have left. You keep those times.') },
+  ];
+  return (
+    <SettingsScreen backLabel={tr('Settings')} title={tr('How ScreenLimit works')} subtitle={tr('You make one agreement per app. Your shield keeps an eye on it.')}>
+      <DealMoves play={false} app={deals[0]?.label ?? 'Instagram'} />
+      <GlassCard padded={false} style={styles.card}>
+        {questions.map(({ q, a }, i) => (
+          <View key={q} style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
+            <Text style={[t.heading, { color: c.textPrimary }]}>{q}</Text>
+            <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{a}</Text>
+          </View>
+        ))}
+      </GlassCard>
+    </SettingsScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { paddingHorizontal: space.base, borderRadius: 24 },
+  row: { gap: 4, paddingVertical: space.md },
+});

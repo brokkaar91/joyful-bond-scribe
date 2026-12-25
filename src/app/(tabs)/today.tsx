@@ -7,6 +7,7 @@ import {
   AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
   ScreenBackground, StatusLight, TAB_BAR_HEIGHT, TextButton, Toggle, useNeedsUsageAccess,
 } from '@/components';
+import DealToday from '@/deal/DealToday';
 import { tr, trCount } from '@/i18n';
 import { formatClock, formatMinutes, numberSize } from '@/lib/format';
 import { COOLDOWN_STEPS_MIN } from '@/lib/hardBlock';
@@ -20,6 +21,7 @@ import { endFocus, startFocus } from '@/services/focus';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
 import RealAppCard from '@/simple/RealAppCard';
 import { useApps } from '@/simple/useApps';
+import { useDeal } from '@/store/deal';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -35,6 +37,10 @@ const BLUE = '#7DD3FC';
  * everything you can set in Rules.
  */
 export default function Today() {
+  return useDeal((s) => s.on) ? <DealToday /> : <SeparateToday />;
+}
+
+function SeparateToday() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const apps = useApps();
@@ -58,7 +64,7 @@ export default function Today() {
     return () => clearTimeout(review);
   }, [startedAt]);
 
-  const toneColor: Record<Tone, string> = { ok: c.accent, low: c.amber, out: c.textMuted };
+  const toneColor: Record<Tone, string> = { ok: c.accent, low: c.amber, out: c.textMuted, turns: c.violetText };
   const leftOf = (pkg: string) => left?.apps.find((a) => a.pkg === pkg);
   // On a small phone the app that runs out first; else their own fixed order.
   const soonest = small ? [...counting].sort((a, b) => (leftOf(a.pkg)?.left || Infinity) - (leftOf(b.pkg)?.left || Infinity)) : counting;

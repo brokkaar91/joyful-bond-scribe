@@ -14,9 +14,11 @@ import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { formatDay } from '@/lib/format';
-import { setTryFree, usePremium } from '@/store/premium';
+import { useDeal } from '@/store/deal';
+import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import TestCard from '@/deal/TestCard';
 import { tr } from '@/i18n';
 import { languageName } from '@/i18n/detect';
 
@@ -31,6 +33,7 @@ export default function More() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const deals = useDeal((s) => s.on);
   const premium = usePremium((s) => s.entitlement);
   const entitled = usePremium((s) => s.entitled);
   const planValue = !entitled
@@ -58,11 +61,12 @@ export default function More() {
     {
       label: tr('Your phone'),
       rows: [
-        { icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' },
+        // The shield itself is the reminder when there is one agreement per app.
+        ...(deals ? [] : [{ icon: 'msg' as IconName, title: tr('Nudges'), value: tr('When and how often'), href: '/settings/nudges' }]),
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('What ScreenLimit may do on your phone'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },
         { icon: 'globe' as IconName, title: tr('Language'), value: languageName(settings.language), href: '/settings/language' },
-        { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: tr('Time left and Focus on your home screen'), href: '/settings/widgets' },
+        { icon: 'bars' as IconName, title: tr('Home-screen widgets'), value: deals ? tr('Your times left on your home screen') : tr('Time left and Focus on your home screen'), href: '/settings/widgets' },
         {
           icon: 'check' as IconName, title: tr('Your age'),
           value: AGE_RANGES.find((r) => r.age === settings.age)?.label ?? '',
@@ -73,7 +77,7 @@ export default function More() {
     {
       label: tr('Privacy & help'),
       rows: [
-        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: tr('Every feature, step by step'), href: '/help' },
+        { icon: 'help' as IconName, title: tr('How ScreenLimit works'), value: deals ? tr('In three moments') : tr('Every feature, step by step'), href: deals ? '/how' : '/help' },
         { icon: 'shield' as IconName, title: tr('About & privacy'), value: tr('What we do and do not do'), href: '/settings/about' },
         { icon: 'search' as IconName, title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
         ...(CONTACT_EMAIL
@@ -179,15 +183,7 @@ export default function More() {
 
         {/* Only in the test app, never in a store file: scripts/check-premium-flag.py. */}
         {PREMIUM_PREVIEW ? (
-          <GlassCard padded={false} style={styles.card}>
-            <ListRow
-              first
-              icon="gear"
-              title={tr('Test: free version')}
-              detail={entitled ? tr('Off: you see Premium') : tr('On: you see the app as a free customer')}
-              toggle={{ value: !entitled, onChange: (on) => void setTryFree(on) }}
-            />
-          </GlassCard>
+          <TestCard />
         ) : null}
 
         {sections.map((section) => (
@@ -219,7 +215,7 @@ export default function More() {
           </View>
         ))}
 
-        <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{tr('Your apps, limits and blocks are under Rules.')}</Text>
+        <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{deals ? tr('Your agreements are under Today.') : tr('Your apps, limits and blocks are under Rules.')}</Text>
         <Chip label={tr('No analytics. No trackers. No ads.')} tone="tint" style={styles.centered} />
       </ScrollView>
     </ScreenBackground>

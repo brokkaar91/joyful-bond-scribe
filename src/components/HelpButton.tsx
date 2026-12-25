@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { spotArticle, type HelpSpot } from '@/data/manual';
 import { tr } from '@/i18n';
+import { useDeal } from '@/store/deal';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton, TextButton } from './Buttons';
 import Icon from './Icon';
@@ -22,7 +23,9 @@ export default function HelpButton({ spot }: { spot: HelpSpot }) {
   const { c } = useTheme();
   const [open, setOpen] = useState(false);
   const article = spotArticle(spot);
-  if (!article) return null;
+  // The manual is about the separate limits and blocks; one agreement per app has its own page (src/app/how.tsx).
+  const deals = useDeal((s) => s.on);
+  if (!article || deals) return null;
   return (
     <>
       <Pressable

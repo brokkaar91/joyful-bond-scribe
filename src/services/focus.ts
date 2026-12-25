@@ -43,6 +43,14 @@ export async function startFocus(minutes: number, packages?: string[], strict = 
   return next;
 }
 
+/** The Focus that runs can no longer be stopped halfway; it still ends when it would have. */
+export async function lockFocus(session: DeepPauseSession): Promise<void> {
+  if (session.unbreakable) return;
+  await deleteDeepPauseSession(session.id);
+  await insertDeepPauseSession({ ...session, unbreakable: true });
+  await syncNativeWatchLists();
+}
+
 /** Ends a breakable Focus early. A strict block is not cancellable: that is what the user asked for. */
 export async function endFocus(session: DeepPauseSession): Promise<void> {
   if (session.unbreakable) return;
