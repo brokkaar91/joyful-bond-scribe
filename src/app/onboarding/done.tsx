@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, Segmented, StrictShield, useIntro, type IconName } from '@/components';
-import { FIRMNESS_META, type Firmness } from '@/lib/firmness';
+import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, StrictShield, useIntro, type IconName } from '@/components';
 import { formatDuration, formatHour } from '@/lib/format';
 import { listDeepPauseSchedules } from '@/db/repositories';
 import { accountsAvailable } from '@/config/accounts';
@@ -30,7 +29,6 @@ export default function Done() {
   const usage = useUsage();
   const perms = usePermissions();
   const icons = useAppIcons((s) => s.icons);
-  const [firmness, setFirmness] = useState<Firmness>('balanced');
   const [eveningFrom, setEveningFrom] = useState<number | null>(null);
   useEffect(() => {
     void listDeepPauseSchedules().then((list) => setEveningFrom(list.find((s) => s.id === EVENING_BLOCK_ID && s.enabled)?.fromHour ?? null));
@@ -47,7 +45,6 @@ export default function Done() {
   const ready = detecting && hasApps;
 
   async function finish() {
-    await settings.setFirmness('scroll', firmness);
     await settings.completeOnboarding();
     // Notifications are asked later, on Today (NotificationsSheet); until then this may fail.
     await scheduleWeeklyReport().catch(() => undefined);
@@ -122,19 +119,6 @@ export default function Done() {
             </View>
           </View>
         ))}
-      </GlassCard>
-
-      <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textSecondary }]}>{tr('How firm should ScreenLimit be?')}</Text>
-        <Segmented
-          options={(['gentle', 'balanced', 'strict'] as Firmness[]).map((f) => ({
-            value: f,
-            label: FIRMNESS_META[f].label,
-          }))}
-          value={firmness}
-          onChange={setFirmness}
-        />
-        <Text style={[t.caption, { color: c.textSecondary }]}>{FIRMNESS_META[firmness].description}</Text>
       </GlassCard>
 
       <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>

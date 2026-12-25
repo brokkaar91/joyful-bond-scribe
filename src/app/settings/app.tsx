@@ -7,7 +7,6 @@ import { listHardBlockRules, saveDeepPauseSchedule } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { stepTimer, suggestedTimer, timersTotal } from '@/lib/appTimers';
 import { daysLabel, type DeepPauseSchedule } from '@/lib/deepPause';
-import { FIRMNESS_META } from '@/lib/firmness';
 import { formatClock, formatHours, formatMinutes } from '@/lib/format';
 import { ruleInForce } from '@/lib/hardBlock';
 import { withApp } from '@/lib/rulesView';
@@ -132,7 +131,7 @@ export default function OneApp() {
 
       <GlassCard style={styles.card}>
         <Text style={[t.heading, styles.question, { color: c.textPrimary }]}>{tr('This happens by itself')}</Text>
-        <Auto icon="shield" color={VIOLET} name={tr('Pause')} text={tr('You take a breath before it opens. Style: {style}.', { style: FIRMNESS_META[settings.firmness.scroll].label })} href="/settings/modules" />
+        <Auto icon="shield" color={VIOLET} name={tr('Pause')} text={tr('You take a breath before it opens.')} href="/settings/modules" />
         <Auto
           icon="wave"
           color={GREEN}

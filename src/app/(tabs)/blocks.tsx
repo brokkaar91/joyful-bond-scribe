@@ -9,7 +9,6 @@ import { getSetting, listHardBlockRules, setDeepPauseScheduleEnabled } from '@/d
 import { tr, trCount } from '@/i18n';
 import { daysLabel, SCHEDULE_TEMPLATES, TEMPLATE_ORDER, type DeepPauseSchedule } from '@/lib/deepPause';
 import { effectiveSettings, type DoomscrollSettings } from '@/lib/doomscroll';
-import { FIRMNESS_META } from '@/lib/firmness';
 import { formatHour, formatHours } from '@/lib/format';
 import { appLine } from '@/lib/rulesView';
 import { activeCategories, settle } from '@/lib/siteGuard';
@@ -143,7 +142,7 @@ export default function Rules() {
               icon="shield"
               iconColor={VIOLET}
               title={tr('When you open an app')}
-              detail={tr('Pause · {style}', { style: FIRMNESS_META[settings.firmness.scroll].label })}
+              detail={tr('Pause · a breath first')}
               onPress={() => router.push('/settings/modules')}
             />
             {FEATURES.doomscroll ? (

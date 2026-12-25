@@ -117,7 +117,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
       loaded: true,
       onboardingDone,
       modules: merged,
-      firmness,
+      // One pause for everyone (Geoff, 2026-12-25): a style chosen before no longer counts.
+      firmness: { ...firmness, scroll: 'balanced' },
       budgetMin,
       appTimers,
       freeApp,

@@ -1484,5 +1484,9 @@
  "Lock it: you can’t stop halfway": "Op slot: halverwege stoppen kan niet",
  "You can change all of this later. Every block can be opened anyway, except when you lock it. You choose that yourself, and even then your app opens after a short wait.": "Je kunt dit later allemaal aanpassen. Elk blok kun je toch openen, behalve als je het op slot zet. Dat kies je zelf, en zelfs dan gaat je app open na even wachten.",
  "Every app, the lock, your own sites and your full week are open now. Thank you for supporting ScreenLimit.": "Al je apps, het slot, je eigen websites en je hele week staan nu open. Bedankt dat je ScreenLimit steunt.",
- "You locked {block} yourself. Calls and chats still work.": "Je zette {block} zelf op slot. Bellen en berichten werken gewoon."
+ "You locked {block} yourself. Calls and chats still work.": "Je zette {block} zelf op slot. Bellen en berichten werken gewoon.",
+ "Each time you open one of your apps, you take a breath first. The pause gets a bit longer each time you open that app today, and tomorrow it starts short again.": "Open je een van je apps, dan haal je eerst even adem. De pauze wordt iets langer als je die app vandaag vaker opent, en begint morgen weer kort.",
+ "Vibration": "Trilling",
+ "Pause · a breath first": "Pauze · eerst even ademhalen",
+ "You take a breath before it opens.": "Je haalt eerst even adem voordat hij opent."
 }
