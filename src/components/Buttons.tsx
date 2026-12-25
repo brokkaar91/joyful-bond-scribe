@@ -21,8 +21,6 @@ type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle }
 /** Primary button: the 135° emerald → sky gradient, dark label. */
 export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
   const { c, t } = useTheme();
-  // Drawn anew when the button's width changes: on a real phone the gradient kept an old width (Geoff, 2026-12-25).
-  const [width, setWidth] = useState(0);
   return (
     <Pressable
       accessibilityRole="button"
@@ -35,17 +33,20 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
         { opacity: disabled ? 0.45 : pressed ? 0.88 : 1 },
       ]}
       {...rest}
-      onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}
     >
-      <Svg key={width} width={width || '100%'} height="100%" style={StyleSheet.absoluteFill}>
-        <Defs>
-          <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={c.gradientFrom} />
-            <Stop offset="1" stopColor={c.gradientTo} />
-          </LinearGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
-      </Svg>
+      {/* In a layer of its own: Android takes a percentage of the button without its padding, so the
+          gradient ended 48 dp early and the label looked off centre (Geoff, 2026-12-25). */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width="100%" height="100%">
+          <Defs>
+            <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0" stopColor={c.gradientFrom} />
+              <Stop offset="1" stopColor={c.gradientTo} />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
+        </Svg>
+      </View>
       {/* Wrapped so the icon always paints above the gradient, on every platform. */}
       {icon ? (
         <View style={styles.icon}>
@@ -174,12 +175,10 @@ export function HoldButton({
         style,
       ]}
     >
-      <View
-        style={[
-          StyleSheet.absoluteFillObject,
-          { backgroundColor: c.tint, width: `${held * 100}%` },
-        ]}
-      />
+      {/* A layer of its own, for the same reason as in PrimaryButton: else it stops before the end. */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <View style={{ height: '100%', backgroundColor: c.tint, width: `${held * 100}%` }} />
+      </View>
       <Text style={[t.button, styles.label, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
     </Pressable>
   );
