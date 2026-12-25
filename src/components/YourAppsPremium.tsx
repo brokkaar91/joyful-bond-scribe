@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
   card: { borderRadius: 24, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.sm, overflow: 'hidden' },
   // Behind the Premium column, so the eye goes there.
   column: { position: 'absolute', top: 5, bottom: 5, right: 4, width: 72, borderRadius: 18, borderWidth: 1 },
-  head: { flexDirection: 'row', alignItems: 'center', minHeight: 32 },
-  headCell: { width: 68, textAlign: 'center', fontWeight: '700' },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
+  headCell: { width: 68, marginRight: -6, textAlign: 'center', fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 48, borderTopWidth: 1 },
   cell: { width: 56, alignItems: 'center' },
   mark: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

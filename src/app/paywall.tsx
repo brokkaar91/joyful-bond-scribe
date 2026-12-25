@@ -271,7 +271,11 @@ export default function Paywall() {
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
             {withApps
-              ? openDaily >= 5
+              ? resting.length === 1
+                ? openDaily >= 5
+                  ? tr('That was {time} a day. With Premium it gets a shield too.', { time: formatMinutes(openDaily) })
+                  : tr('With Premium it gets a shield too.')
+                : openDaily >= 5
                 ? tr('Together that was {time} a day. With Premium they get a shield too.', { time: formatMinutes(openDaily) })
                 : tr('With Premium they get a shield too.')
               : story
