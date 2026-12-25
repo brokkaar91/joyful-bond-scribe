@@ -1,5 +1,8 @@
 # ScreenLimit brand: Aurora Glass
 
+**Scheduled tasks (content, blog, social, comparisons, press, weekly report): read
+`docs/company/OPDRACHTEN.md` before you start (Geoff, 2026-12-25). It holds the CEO task's current instructions.**
+
 **Rule (Geoff, 2026-12-14): everything made for ScreenLimit uses Aurora Glass. Never the
 old Dawn style.** That covers the app, the website, store images and every piece of
 content: slides, carousels, posts, stories, thumbnails, video frames, PDFs and

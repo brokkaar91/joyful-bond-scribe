@@ -1,5 +1,8 @@
 # Team: CEO en 33 agents
 
+**Onder de CEO (Geoff, 25 december):** social, contentpakket, blog, vergelijkingen, pers en weekrapport.
+De CEO stuurt ze via `OPDRACHTEN.md`, kijkt elke ochtend of hun laatste run lukte en past ze zo nodig aan.
+
 Een agent is een rol. De CEO roept hem op als het nodig is (als subagent in zijn eigen run); alleen wat
 "taak" heet draait als eigen geplande taak. Niet meer dan drie rollen per dag, vanwege de gebruikslimiet.
 

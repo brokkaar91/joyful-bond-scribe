@@ -7,6 +7,8 @@ Gedeeld geheugen van de CEO-taak en alle agents (Geoff, 2026-12-25).
 | `STRATEGY.md` | doel, fases en poorten | CEO, alleen bij een echte wijziging |
 | `TEAM.md` | alle agents en wanneer ze aan gaan | CEO |
 | `PRIORITIES.md` | de drie prioriteiten van vandaag; de CEO en de social-taak lezen dit | CEO, elke ochtend |
+| `OPDRACHTEN.md` | aanwijzingen aan de geplande taken onder de CEO | CEO, als het nodig is |
+| `rapporten/` | korte terugmelding per taak | de taken zelf |
 | `SCOREBOARD.md` | cijfers per dag, alleen wat echt gemeten is | CEO |
 | `DECISIONS.md` | besluiten van de CEO-taak en van Geoff over het bedrijf | CEO |
 | `LEARNINGS.md` | wat werkte en wat niet (social staat in `docs/social/LEARNINGS.md`) | CEO |

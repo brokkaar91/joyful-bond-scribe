@@ -18,3 +18,21 @@ Dank je wel!
 Geoff
 
 Gebruik voor de opdrachten per dag deel A van `docs/TESTER-GUIDE.md`.
+
+## Kort, voor WhatsApp (Geoff verstuurt zelf)
+
+Ik heb een app gemaakt tegen eindeloos scrollen en zoek mensen met een Android-telefoon om hem 14 dagen te testen.
+Doe je mee? Stuur me het Gmail-adres van je telefoon, dan krijg je de link.
+
+(Voeg je de adressen zelf toe als testers in Play Console, dan is er geen Google-groep nodig.)
+
+## Engels, voor de wachtlijst (wie het vakje voor de bèta aanvinkte)
+
+Subject: Want to try ScreenLimit before anyone else?
+
+Hi! You ticked "I'd like to test the beta" on our waitlist. To get ScreenLimit into Google Play, I need testers
+with an Android phone who stay opted in for 14 days. Want in? Reply with the Google account email on your phone
+and I'll send you the link.
+
+Thank you!
+Geoff

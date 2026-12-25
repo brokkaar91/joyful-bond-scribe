@@ -1,10 +1,12 @@
 # Prioriteiten: 2026-12-25
 
-1. **Testers (Geoff):** minstens 12, liefst 15 tot 20, die zich echt aanmelden voor de gesloten test en 14 dagen blijven.
-   Laatst bekend: 4 van 12. Met 12 vandaag kan de aanvraag op 8 januari en is de app op zijn vroegst rond 15 januari live
-   (beoordeling meestal binnen 7 dagen). Na ongeveer 10 januari halen we "January 2027" van de website niet meer.
-2. **Bedrijfsgegevens (Geoff):** de privacytekst en voorwaarden zijn op 25 december bijgewerkt en staan live. Op de
-   privacy- en contactpagina ontbreken nog bedrijfsnaam, adres, KvK- en btw-nummer.
-3. **Testversie:** Geoff test de APK van 25 december (`docs/TODO.md` 1c), daarna versiecode 19. Voorstel: versiecode 18 overslaan.
+1. **Testers (Geoff):** laatst bekend 4 van 12; mik op 20. Kerst is een goed moment om familie en vrienden met
+   Android te vragen. Met 12 vandaag kan de aanvraag op 8 januari en is de app op zijn vroegst rond 15 januari live.
+2. **Aanvraag die niet afketst (Geoff):** bedrijfsnaam, adres, KvK- en btw-nummer staan nog als lege plek op de
+   live privacy- en contactpagina. En twee verklaringen voor Google kloppen niet precies
+   (`concepten/play-verklaringen-2026-12-25.md`).
+3. **Lanceringsprijs (Geoff beslist):** "50% off / normaal €119,99" vervangen door een lanceringsprijs met einddatum.
 
-Voor de social-taak: het doel van social is nu ook testers en wachtlijst. Regels en teksten blijven zoals ze zijn.
+Daarnaast: versiecode 19 in plaats van 18 (de testergids beschrijft de nieuwe versie).
+
+Taken onder de CEO: zie `OPDRACHTEN.md`.

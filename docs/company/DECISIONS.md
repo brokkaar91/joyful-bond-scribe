@@ -1,5 +1,11 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-25 — De geplande taken vallen onder de CEO (Geoff)
+"De huidige content, blog, social, vergelijkingen, pers, weekrapport mag worden opgenomen in deze orchestrator
+en de CEO kan dan ook wijzigingen maken als dit nodig is." De CEO stuurt ze via `OPDRACHTEN.md` en mag zo nodig
+hun opdracht of tijd aanpassen. Geld, berichten aan mensen, prijzen, voorwaarden, privacy en app-versies blijven
+Geoffs ja. De SEO-check is niet genoemd.
+
 ## 2026-12-25 — Privacytekst en voorwaarden bijgewerkt (Geoff: ja)
 Het voorstel in `concepten/` staat op de website. Nog open: bedrijfsgegevens (Geoff), een manier om een
 vingerafdruk van de studentencheck te verwijderen (niet beloofd op de site), en `docs/PLAY-RELEASE.md` hoofdstuk 4.
