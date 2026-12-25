@@ -1,11 +1,6 @@
-import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 
-import { isScreenLimit } from '@/config/trial';
-import { isNeverPaused } from '@/data/apps';
 import { BRAND_ICONS } from '@/data/brandIcons';
-import type { PickerApp } from '@/lib/appGroups';
-
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 /**
@@ -60,25 +55,4 @@ export const useAppIcons = create<IconsState>((set, get) => ({
  */
 export function firstWithPicture<T extends { pkg: string }>(apps: T[], icons: Record<string, string>): T | undefined {
   return apps.find((a) => a.pkg in icons || a.pkg in BRAND_ICONS);
-}
-
-/**
- * Every app on the phone that can be picked (launcher apps, minus the dialer,
- * messages and maps that are never paused, and ScreenLimit itself), joined
- * with `known` so apps ScreenLimit already has keep their stored name.
- */
-export function usePhoneApps(known: { package: string; label: string }[] = []): PickerApp[] {
-  const labels = useAppIcons((s) => s.labels);
-  const load = useAppIcons((s) => s.load);
-  useEffect(() => {
-    void load();
-  }, [load]);
-  return useMemo(() => {
-    const out = new Map<string, string>();
-    for (const a of known) out.set(a.package, a.label);
-    for (const [pkg, label] of Object.entries(labels)) if (!out.has(pkg)) out.set(pkg, label);
-    return [...out]
-      .filter(([pkg]) => !isNeverPaused(pkg) && !isScreenLimit(pkg))
-      .map(([packageName, label]) => ({ packageName, label }));
-  }, [known, labels]);
 }

@@ -7,61 +7,43 @@ import { tr } from '@/i18n';
 import { startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { pausedPackages } from '@/services/blocks';
-import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { usePause } from '@/store/pause';
-import { useSettings } from '@/store/settings';
+import { dealsChanged } from '@/services/deal';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 
 /**
- * Focus, shared by Today and the home-screen widget (Geoff, 2026-12-13: W5,
- * "Focus kiezen"). A Focus closes the apps that are really paused: every
- * chosen one with Premium, one (plus AI apps) without.
+ * "Quiet time", shared by Today and the home-screen widget: all your apps are
+ * closed for as long as you picked, however many turns are left. In the code it
+ * is a Focus, as its link (screenlimit://focus) and its widget are.
  */
-export async function focusPackages(): Promise<string[]> {
-  return [...(await pausedPackages())];
-}
 
-/** Starts a Focus now for `minutes`, and shows it on the widget. `strict`: no stopping halfway. */
-export async function startFocus(minutes: number, packages?: string[], strict = false): Promise<DeepPauseSession> {
-  const next = startSession({
-    label: tr('Focus'),
-    minutes,
-    packages: packages ?? (await focusPackages()),
-    unbreakable: strict,
-    now: new Date(),
-  });
+/** Starts one now for `minutes`, and shows it on the widget. */
+export async function startFocus(minutes: number, packages: string[]): Promise<DeepPauseSession> {
+  const next = startSession({ label: tr('Quiet time'), minutes, packages, unbreakable: false, now: new Date() });
   await insertDeepPauseSession(next);
-  // A Focus covers its apps at once, also one let in by "Open anyway" a moment ago.
-  await usePause.getState().endGrace(next.packages);
   await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
-  // Focus is enforced through blocks, so make sure they are on.
-  const settings = useSettings.getState();
-  if (!settings.isModuleOn('deep')) await settings.setModule('deep', true);
-  await syncNativeWatchLists();
+  await dealsChanged(next.packages);
   void updateFocusWidget(next);
   return next;
 }
 
-/** The Focus that runs can no longer be stopped halfway; it still ends when it would have. */
+/** What runs can no longer be stopped halfway; it still ends when it would have. */
 export async function lockFocus(session: DeepPauseSession): Promise<void> {
   if (session.unbreakable) return;
   await deleteDeepPauseSession(session.id);
   await insertDeepPauseSession({ ...session, unbreakable: true });
-  await syncNativeWatchLists();
 }
 
-/** Ends a breakable Focus early. A strict block is not cancellable: that is what the user asked for. */
+/** Ends it early. A locked one is not cancellable: that is what the user asked for. */
 export async function endFocus(session: DeepPauseSession): Promise<void> {
   if (session.unbreakable) return;
   await deleteDeepPauseSession(session.id);
   await PauseLoopNative.cancelDeepPause(session.id);
-  await syncNativeWatchLists();
+  await dealsChanged(session.packages);
   void updateFocusWidget(null);
 }
 
-/** The breakable Focus running now, if any. */
+/** The one running now, if any: the last to end. */
 export async function runningFocus(): Promise<DeepPauseSession | null> {
   const list = await activeDeepPauseSessions();
-  return [...list].reverse().find((x) => !x.unbreakable && !isDoneForToday(x)) ?? null;
+  return [...list].reverse().find((x) => !isDoneForToday(x)) ?? null;
 }

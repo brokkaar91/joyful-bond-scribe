@@ -4,13 +4,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import { ScreenBackground } from '@/components';
 import { tr } from '@/i18n';
-import { focusPackages, runningFocus, startFocus } from '@/services/focus';
+import { runningFocus, startFocus } from '@/services/focus';
+import { agreedPackages } from '@/services/plans';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /**
  * screenlimit://focus?minutes=30 — a tap on the home-screen widget (W5). Starts
- * a Focus of that length and shows it on Today. No apps chosen yet, or a Focus
+ * "Quiet time" of that length and shows it on Today. No apps chosen yet, or one
  * already running, simply opens Today.
  */
 export default function FocusLink() {
@@ -25,7 +26,7 @@ export default function FocusLink() {
       if (stop || !Number.isFinite(m) || m <= 0) return today();
       try {
         if (await runningFocus()) return today();
-        const packages = await focusPackages();
+        const packages = await agreedPackages();
         if (packages.length > 0) await startFocus(Math.min(m, 240), packages);
       } catch {
         // Today shows what is running, or the card to start one by hand.

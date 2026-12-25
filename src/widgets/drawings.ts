@@ -3,7 +3,8 @@ import { ringPath, type Tone } from '@/lib/timeLeft';
 
 /** The pictures on our widgets, as SVG text (the only drawing a widget can do). */
 
-export const TONES: Record<Tone, `#${string}`> = { ok: '#34D399', low: '#F3B37A', out: '#8E97AE', turns: '#C4B5FD' };
+export const TONES: Record<Tone, `#${string}`> = { turns: '#C4B5FD', out: '#8E97AE' };
+export const MINT = '#34D399';
 
 const SHIELD = 'M136 20 C172 42 210 54 246 56 C250 56 252 58 252 62 L252 160 C252 226 208 274 136 306 C64 274 20 226 20 160 L20 62 C20 58 22 56 26 56 C62 54 100 42 136 20 Z';
 const TOP = 20;
@@ -45,7 +46,7 @@ export function brandSvg(pkg: string): string | null {
   );
 }
 
-/** The ring around an app: what is left of its limit. */
+/** The ring around an app: what is left of its turns. */
 export function ringSvg(share: number, tone: Tone): string {
   const left = share > 0 ? `<path d="${ringPath(share, 22, 20)}" fill="none" stroke="${TONES[tone]}" stroke-width="4" stroke-linecap="round"/>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#262D42" stroke-width="4"/>${left}</svg>`;

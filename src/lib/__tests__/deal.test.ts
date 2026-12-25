@@ -1,21 +1,26 @@
 import {
   FIRST_DEAL,
+  LOOK_MS,
   NO_TURNS,
   changeDeal,
   closesAt,
   dealDay,
   dealForGoal,
+  dealFromLimits,
   dealMinutes,
   dealNow,
   dealOn,
   isHeld,
   isLooser,
+  leaveTurn,
   nearestLateFrom,
   newTurnsAt,
+  resumeTurn,
   suggestDeal,
   takeTurn,
   turnsLeft,
   turnsOver,
+  weeklyGain,
   withRecord,
   type Deal,
   type DealInput,
@@ -25,7 +30,7 @@ import {
 const at = (h: number, m = 0, day = 14) => new Date(2027, 0, day, h, m);
 const deal: Deal = { times: 3, minutes: 10, from: 22.5, lock: true };
 const ask = (p: Partial<DealInput> = {}) =>
-  dealNow({ deal, record: NO_TURNS, quiet: null, doneUntil: null, unlockedUntil: null, now: at(14), ...p });
+  dealNow({ deal, record: NO_TURNS, quiet: null, closesNext: null, doneUntil: null, unlockedUntil: null, now: at(14), ...p });
 const used = (n: number, extra = false, until = 0) => ({ used: n, extra, until, times: 3 });
 
 describe('opening an app with an agreement', () => {
@@ -98,14 +103,54 @@ describe('the night', () => {
   });
 });
 
-describe('"Not now" and "Done for today"', () => {
+describe('"Quiet time", set times and "Done for today"', () => {
+  const quiet = (until: Date, strict = false) => ({ until: until.getTime(), strict, plan: null });
   it('close the app, also halfway through a turn', () => {
     const record = takeTurn(NO_TURNS, deal, at(14));
-    expect(ask({ record, now: at(14, 2), quiet: { until: at(14, 30).getTime(), strict: false } })).toEqual({ kind: 'closed', why: 'quiet', until: at(14, 30).getTime(), strict: false });
+    const half = quiet(at(14, 30));
+    expect(ask({ record, now: at(14, 2), quiet: half })).toEqual({ kind: 'closed', why: 'quiet', until: at(14, 30).getTime(), quiet: half });
     expect(ask({ record, now: at(14, 2), doneUntil: at(6, 0, 15).getTime() })).toMatchObject({ kind: 'closed', why: 'done' });
   });
   it('are over when they are over', () => {
-    expect(ask({ quiet: { until: at(13).getTime(), strict: true }, doneUntil: at(6).getTime() })).toMatchObject({ kind: 'ask' });
+    expect(ask({ quiet: quiet(at(13), true), doneUntil: at(6).getTime() })).toMatchObject({ kind: 'ask' });
+  });
+  it('end a turn at the minute the next one begins', () => {
+    const record = takeTurn(NO_TURNS, deal, at(14, 55));
+    expect(ask({ record, now: at(14, 56), closesNext: at(15).getTime() })).toMatchObject({ kind: 'open', until: at(15).getTime() });
+    expect(ask({ record, now: at(14, 56), closesNext: at(18).getTime() })).toMatchObject({ kind: 'open', until: at(15, 5).getTime() });
+  });
+});
+
+describe('a look', () => {
+  const start = at(14).getTime();
+  const record = takeTurn(used(1), deal, at(14));
+  it('is leaving within a minute of the start: the turn is back, its clock goes on', () => {
+    const look = leaveTurn(record, start + LOOK_MS - 1)!;
+    expect(look).toMatchObject({ used: 1, look: 'turn', until: at(14, 10).getTime() });
+    expect(ask({ record: look, now: at(14, 3) })).toEqual({ kind: 'open', until: at(14, 10).getTime(), why: 'look' });
+    expect(ask({ record: look, now: at(14, 10) })).toEqual({ kind: 'ask', turn: 2, left: 1 });
+    expect(turnsLeft(deal, look)).toBe(2);
+    expect(leaveTurn(record, start + LOOK_MS)).toBeNull();
+  });
+  it('is a turn after all when they come back while that clock runs', () => {
+    const look = leaveTurn(record, start + 20_000)!;
+    expect(resumeTurn(look, at(14, 9).getTime())).toEqual({ ...record, look: undefined });
+    expect(resumeTurn(look, at(14, 10).getTime())).toBeNull();
+    // Nothing to give back or to count twice.
+    expect(leaveTurn(look, start + 30_000)).toBeNull();
+    expect(resumeTurn(record, start + 30_000)).toBeNull();
+    expect(leaveTurn(NO_TURNS, start)).toBeNull();
+  });
+  it('gives back the one extra as the one extra', () => {
+    const extra = takeTurn(used(3), { ...deal, lock: false }, at(14), true);
+    const look = leaveTurn(extra, start + 5000)!;
+    expect(look).toMatchObject({ used: 3, extra: false, look: 'extra' });
+    expect(resumeTurn(look, start + 60_000)).toMatchObject({ used: 4, extra: true });
+  });
+  it('leaves room for a change of mind: more turns hold at once after only a look', () => {
+    const saved: SavedDeal = { deal, started: '2027-01-01', changedAt: 0 };
+    const look = leaveTurn(takeTurn(NO_TURNS, deal, at(14)), start + 5000)!;
+    expect(changeDeal(saved, { ...deal, times: 5 }, look, at(14, 1)).waits).toBe(false);
   });
 });
 
@@ -180,8 +225,12 @@ describe('a first sentence', () => {
     expect(suggestDeal(null)).toEqual(FIRST_DEAL);
     expect(suggestDeal(0, 23)).toEqual({ ...FIRST_DEAL, from: 23 });
   });
-  it('follows an App limit and a Bedtime that were there already', () => {
+  it('follows the App limit, the Scroll limit and the evening that were there already', () => {
     expect(dealForGoal(45, 23)).toEqual({ times: 4, minutes: 10, from: 23, lock: true });
+    expect(dealFromLimits({ limitMin: 45, turnMin: 15, from: 23 })).toEqual(dealForGoal(45, 23));
+    expect(dealFromLimits({ limitMin: 0, turnMin: 15, from: null })).toEqual({ times: null, minutes: 15, from: null, lock: true });
+    expect(dealFromLimits({ limitMin: 0, turnMin: 25, from: null }).minutes).toBe(20);
+    expect(dealFromLimits({ limitMin: 0, turnMin: 60, from: null }).minutes).toBe(30);
     expect(nearestLateFrom(22.5)).toBe(22.5);
     expect(nearestLateFrom(23.5)).toBe(23);
     expect(nearestLateFrom(0.5)).toBe(0);
@@ -199,6 +248,11 @@ describe('looking back', () => {
   it('has nothing to compare with when a day had no maximum', () => {
     const log = withRecord({}, '2027-01-13', 'ig', { used: 9, extra: false, until: 0, times: null });
     expect(turnsOver(log, 'ig', saved, ['2027-01-12', '2027-01-13'])).toEqual({ used: 9, agreed: null, days: 2 });
+  });
+  it('knows what the agreements come to in a week, against before', () => {
+    expect(weeklyGain([{ usual: 70, deal }, { usual: 20, deal }])).toBe(40 * 7); // 30 a day each; the second one gives nothing back
+    expect(weeklyGain([{ usual: 70, deal: { ...deal, times: null } }, { usual: 70, deal: null }])).toBe(0);
+    expect(weeklyGain([{ usual: 70, deal: { ...deal, times: 0 } }])).toBe(490);
   });
   it('forgets what is older than two months', () => {
     const log = withRecord({ '2026-10-01': { ig: used(1) }, '2026-12-20': { ig: used(1) } }, '2027-01-14', 'ig', used(1));

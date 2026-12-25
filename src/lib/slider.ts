@@ -6,18 +6,6 @@ import { tr } from '@/i18n';
  * (every 5 or 15 minutes) and the long end moves in bigger steps.
  */
 
-function range(from: number, to: number, step: number): number[] {
-  const out: number[] = [];
-  for (let v = from; v <= to; v += step) out.push(v);
-  return out;
-}
-
-/** Strict mode: 15 min → 3 h by quarter hours, then → 12 h by half hours. */
-export const STRICT_STOPS = [...range(15, 180, 15), ...range(210, 720, 30)];
-
-/** Focus: 5 min → 1 h by 5 minutes, then → 4 h by quarter hours. */
-export const FOCUS_STOPS = [...range(5, 60, 5), ...range(75, 240, 15)];
-
 /** The stop closest to `value` (a value between stops, like "until 07:00", lands on its neighbour). */
 export function nearestIndex(stops: readonly number[], value: number): number {
   let best = 0;

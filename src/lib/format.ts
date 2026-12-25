@@ -1,4 +1,4 @@
-import { dateLocale, decimalComma, language, tr, trCount, uses24hClock } from '@/i18n';
+import { dateLocale, decimalComma, language, tr, uses24hClock } from '@/i18n';
 
 /** Human-readable durations, matching the copy in the designs. */
 
@@ -11,11 +11,6 @@ export function formatDay(ms: number): string {
 export function formatDecimal(value: number, digits = 1): string {
   const text = value.toFixed(digits);
   return decimalComma() ? text.replace('.', ',') : text;
-}
-
-/** A whole number as is, anything else with one decimal: 2 → "2", 1.5 → "1.5". */
-function formatAmount(value: number): string {
-  return Number.isInteger(value) ? String(value) : formatDecimal(value);
 }
 
 /** 65 → "1h 5m", 48 → "48 min", 120 → "2h". */
@@ -50,13 +45,6 @@ export function numberSize(text: string, base: number, fits = 7): number {
  */
 export function sizeToFit(text: string, base: number, room: number): number {
   return Math.max(11, Math.min(base, Math.floor(room / (Math.max(1, text.length) * 0.56))));
-}
-
-/** Budget labels on the O4 chips: 30 → "30 min", 60 → "1 hour", 120 → "2 hours". */
-export function formatBudgetLabel(min: number): string {
-  if (min < 60) return tr('{m} min', { m: min });
-  const hours = min / 60;
-  return trCount(hours, '{n} hour', '{n} hours', { n: formatAmount(hours) });
 }
 
 /** "3rd time today" for the app chip on a pause. */
@@ -105,11 +93,6 @@ export function formatClock(date: Date): string {
 /** An hour from midnight as a time of day: 22.5 → "22:30" or "10:30 PM"; 24 is midnight. */
 export function formatHour(hour: number): string {
   return formatClock(new Date(2026, 0, 5, 0, Math.round(hour * 60)));
-}
-
-/** "22:30 – 07:00". */
-export function formatHours(from: number, to: number): string {
-  return `${formatHour(from)} – ${formatHour(to)}`;
 }
 
 /** Percentage change, signed, as the reports show it ("−20%", "+8%"). */

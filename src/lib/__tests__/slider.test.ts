@@ -1,6 +1,4 @@
 import {
-  FOCUS_STOPS,
-  STRICT_STOPS,
   durationLabel,
   indexAt,
   nearestIndex,
@@ -9,22 +7,9 @@ import {
 } from '../slider';
 
 describe('duration stops', () => {
-  it('run from short to long, finer at the start', () => {
-    expect(STRICT_STOPS[0]).toBe(15);
-    expect(STRICT_STOPS.at(-1)).toBe(720);
-    expect(STRICT_STOPS).toContain(150);
-    expect(FOCUS_STOPS[0]).toBe(5);
-    expect(FOCUS_STOPS).toContain(25);
-    expect(FOCUS_STOPS.at(-1)).toBe(240);
-    for (const stops of [STRICT_STOPS, FOCUS_STOPS]) {
-      for (let i = 1; i < stops.length; i++) expect(stops[i]!).toBeGreaterThan(stops[i - 1]!);
-    }
-  });
-
   it('find the nearest stop for any value', () => {
-    expect(STRICT_STOPS[nearestIndex(STRICT_STOPS, 150)]).toBe(150);
-    expect(STRICT_STOPS[nearestIndex(STRICT_STOPS, 1000)]).toBe(720);
-    expect(STRICT_STOPS[nearestIndex(STRICT_STOPS, 1)]).toBe(15);
+    const stops = [15, 30, 60, 120];
+    expect([1, 30, 50, 1000].map((v) => stops[nearestIndex(stops, v)])).toEqual([15, 30, 60, 120]);
   });
 
   it('turn a finger position into a stop and back', () => {

@@ -88,7 +88,7 @@ export default function SiteKeyScreen() {
           </View>
           <Reveal play={done} delay={1300} style={styles.actions}>
             <PrimaryButton label={tr('Leave this site')} onPress={() => void (params.demo ? router.back() : leavePause('home'))} />
-            <TextButton label={tr('Go to Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/blocks?tab=websites'))} />
+            <TextButton label={tr('Go to Site block')} onPress={() => (params.demo ? router.back() : leavePauseTo('/settings/sites'))} />
           </Reveal>
         </View>
       </ScreenBackground>

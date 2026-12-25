@@ -5,7 +5,6 @@ import { getSetting, pausedBefore, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { appName } from '@/lib/appName';
 import { timeToAskNotifications } from '@/lib/askNotifications';
-import { formatMinutes } from '@/lib/format';
 import { activeApps } from '@/lib/premium';
 import { allowNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
@@ -90,30 +89,25 @@ function NotificationsQuestion({ visible, onYes, onNo, onLeave }: { visible: boo
       <View style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Want a heads-up in time?')}</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          {tr('When your time is almost up, when your week is ready, and if Android switches ScreenLimit off. At most three nudges a day, and none at night.')}
+          {tr('A minute before your shield is back, so you can round off. When your week is ready. And if Android switches ScreenLimit off.')}
         </Text>
       </View>
     </BottomSheet>
   );
 }
 
-/** The real nudge at 80% of a limit (src/services/nudges.ts), with the person's own app and minutes. */
+/** The real message of the last minute (src/services/notifications.ts), about the person's own app. */
 function Example() {
   const { c, t } = useTheme();
-  const { appTimers, baseline, freeApp } = useSettings();
+  const { baseline, freeApp } = useSettings();
   const entitled = usePremium((s) => s.entitled);
   const apps = useUsage((s) => s.apps);
   const usual = baseline?.perAppDailyMinutes ?? {};
-  const paused = activeApps(apps, entitled, usual, freeApp);
+  const active = activeApps(apps, entitled, usual, freeApp);
   const first = apps
-    .filter((a) => paused.has(a.package) && (appTimers[a.package] ?? 0) > 0)
+    .filter((a) => active.has(a.package) && a.category !== 'ai')
     .sort((a, b) => (usual[b.package] ?? 0) - (usual[a.package] ?? 0))[0];
-  const limit = first ? appTimers[first.package]! : 30;
-  const title = tr('{used} of your {budget} on {app} today.', {
-    used: formatMinutes(Math.round(limit * 0.8)),
-    budget: formatMinutes(limit),
-    app: first ? appName(first.package, first.label) : 'Instagram',
-  });
+  const title = tr('1 more minute of {app}', { app: first ? appName(first.package, first.label) : 'Instagram' });
   return (
     <View accessible accessibilityLabel={title} style={[styles.note, { borderColor: c.glassBorder }]}>
       <View style={styles.icon}>
@@ -122,7 +116,7 @@ function Example() {
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[t.caption, { fontSize: 12, color: c.textMuted }]}>{`ScreenLimit · ${tr('just now')}`}</Text>
         <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{title}</Text>
-        <Text style={[t.body, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{tr('Still what you came for? Fine if it is.')}</Text>
+        <Text style={[t.body, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{tr('Round off in peace. Then your shield is back.')}</Text>
       </View>
     </View>
   );

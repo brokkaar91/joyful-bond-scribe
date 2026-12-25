@@ -1,5 +1,4 @@
 import {
-  formatBudgetLabel,
   formatClock,
   formatDelta,
   formatDuration,
@@ -68,14 +67,6 @@ describe('sizeToFit', () => {
   });
 });
 
-describe('formatBudgetLabel', () => {
-  it('writes hours out and keeps the singular right', () => {
-    expect(formatBudgetLabel(30)).toBe('30\u00a0min');
-    expect(formatBudgetLabel(60)).toBe('1 hour');
-    expect(formatBudgetLabel(120)).toBe('2 hours');
-  });
-});
-
 describe('ordinal', () => {
   it('handles the usual suffixes', () => {
     expect(ordinal(1)).toBe('1st');
@@ -141,7 +132,6 @@ describe('in Dutch', () => {
   it('writes hours with u and ordinals with e', () => {
     expect(formatMinutes(65)).toBe('1u 5m');
     expect(formatDuration(233)).toBe('3u 53m');
-    expect(formatBudgetLabel(60)).toBe('1 uur');
     expect(ordinal(3)).toBe('3e');
   });
 

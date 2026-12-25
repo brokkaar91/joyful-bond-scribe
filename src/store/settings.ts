@@ -1,11 +1,9 @@
 import { create } from 'zustand';
 
-import { FEATURES, MODULE_DEFAULTS, MODULES_WITHOUT_SWITCH, type ModuleKey } from '@/config/features';
+import { FEATURES, MODULE_DEFAULTS, type ModuleKey } from '@/config/features';
 import { FIRST_LANGUAGE } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
-import { timersTotal, type AppTimers } from '@/lib/appTimers';
 import type { Firmness } from '@/lib/firmness';
-import { DEFAULT_NUDGE_SETTINGS, type NudgeSettings } from '@/lib/nudges';
 import { moduleAllowed } from '@/lib/premium';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
@@ -32,17 +30,14 @@ export type SettingsState = {
   /** User toggles. A module is only live when its build flag is on too. */
   modules: Record<ModuleKey, boolean>;
   firmness: { scroll: Firmness; ai: Firmness };
-  /** 0 means "measure a week first" (O4). */
-  budgetMin: number;
-  /** Minutes a day per chosen app (GM1); they add up to budgetMin. */
-  appTimers: AppTimers;
   /** The one app that is paused on the free version: null = the most used, '' = none, on purpose. */
   freeApp: string | null;
   /** What they said they want back (O1), by key. */
   reaches: string[];
   /** Age range midpoint from O4b, used by the years projection. */
   age: number;
-  nudges: NudgeSettings;
+  /** "1 minute left", before the shield comes back (src/services/deal.ts). */
+  headsUp: boolean;
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
   /** The app's language: the phone's, or one picked in Settings. */
@@ -54,12 +49,9 @@ export type SettingsState = {
   setBaseline: (baseline: Baseline) => Promise<void>;
   setModule: (key: ModuleKey, value: boolean) => Promise<void>;
   setFirmness: (which: 'scroll' | 'ai', value: Firmness) => Promise<void>;
-  setBudgetMin: (min: number) => Promise<void>;
-  /** Saves the app timers, and their total as the daily budget. */
-  setAppTimers: (timers: AppTimers) => Promise<void>;
   setReaches: (keys: string[]) => Promise<void>;
   setAge: (age: number) => Promise<void>;
-  setNudges: (patch: Partial<NudgeSettings>) => Promise<void>;
+  setHeadsUp: (on: boolean) => Promise<void>;
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
   setLanguage: (choice: LanguageChoice) => Promise<void>;
@@ -77,12 +69,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
   onboardingDone: false,
   modules: { ...MODULE_DEFAULTS },
   firmness: { scroll: 'balanced', ai: 'balanced' },
-  budgetMin: 0,
-  appTimers: {},
   freeApp: null,
   reaches: [],
   age: 24,
-  nudges: { ...DEFAULT_NUDGE_SETTINGS },
+  headsUp: true,
   nightModeEnabled: true,
   hapticsEnabled: true,
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
@@ -91,21 +81,19 @@ export const useSettings = create<SettingsState>((set, get) => ({
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, budgetMin, reaches, age, nudges, night, haptics, startedAt, baseline, language, appTimers, freeApp] =
+    const [onboardingDone, modules, firmness, reaches, age, headsUp, night, haptics, startedAt, baseline, language, freeApp] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
         getSetting('firmness', { scroll: 'balanced' as Firmness, ai: 'balanced' as Firmness }),
-        getSetting('budgetMin', 0),
         getSetting<string[]>('reaches', []),
         getSetting('age', 24),
-        getSetting('nudges', { ...DEFAULT_NUDGE_SETTINGS }),
+        getSetting('headsUp', true),
         getSetting('nightModeEnabled', true),
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
         getSetting<LanguageChoice>('language', FIRST_LANGUAGE),
-        getSetting<AppTimers>('appTimers', {}),
         getSetting<string | null>('freeApp', null),
       ]);
     // Before anything renders, so every screen starts in the right language.
@@ -119,12 +107,10 @@ export const useSettings = create<SettingsState>((set, get) => ({
       modules: merged,
       // One pause for everyone (Geoff, 2026-12-25): a style chosen before no longer counts.
       firmness: { ...firmness, scroll: 'balanced' },
-      budgetMin,
-      appTimers,
       freeApp,
       reaches,
       age,
-      nudges: { ...DEFAULT_NUDGE_SETTINGS, ...nudges, sleepIsGoal: reaches.includes('sleep') },
+      headsUp,
       nightModeEnabled: night,
       hapticsEnabled: haptics,
       language,
@@ -156,22 +142,9 @@ export const useSettings = create<SettingsState>((set, get) => ({
     await setSetting('firmness', firmness);
   },
 
-  async setAppTimers(timers) {
-    const budgetMin = timersTotal(timers);
-    set({ appTimers: timers, budgetMin });
-    await Promise.all([setSetting('appTimers', timers), setSetting('budgetMin', budgetMin)]);
-  },
-
-  async setBudgetMin(min) {
-    set({ budgetMin: min });
-    await setSetting('budgetMin', min);
-  },
-
   async setReaches(keys) {
-    // Sleep as a goal is the one thing that lets a nudge into quiet hours.
-    const nudges = { ...get().nudges, sleepIsGoal: keys.includes('sleep') };
-    set({ reaches: keys, nudges });
-    await Promise.all([setSetting('reaches', keys), setSetting('nudges', nudges)]);
+    set({ reaches: keys });
+    await setSetting('reaches', keys);
   },
 
   async setAge(age) {
@@ -179,10 +152,9 @@ export const useSettings = create<SettingsState>((set, get) => ({
     await setSetting('age', age);
   },
 
-  async setNudges(patch) {
-    const nudges = { ...get().nudges, ...patch };
-    set({ nudges });
-    await setSetting('nudges', nudges);
+  async setHeadsUp(on) {
+    set({ headsUp: on });
+    await setSetting('headsUp', on);
   },
 
   async setNightMode(on) {
@@ -209,7 +181,6 @@ export const useSettings = create<SettingsState>((set, get) => ({
   },
 
   isModuleOn(key) {
-    const on = MODULES_WITHOUT_SWITCH.includes(key) || get().modules[key];
-    return FEATURES[key] && on && moduleAllowed(key, isPremium());
+    return FEATURES[key] && get().modules[key] && moduleAllowed(key, isPremium());
   },
 }));

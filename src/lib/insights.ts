@@ -34,29 +34,22 @@ export function thinkFirstRate(rows: PauseRow[], isAi: (pkg: string) => boolean)
   return { thought: ai.filter((r) => r.alternative === 'thought-first').length, total: ai.length };
 }
 
-/** One suggestion for next week, from when the pull was strongest. */
-export function tipFor(band: TimeBand | null): { text: string; action: string } | null {
+/**
+ * One suggestion for next week, from when the pull was strongest: a set time
+ * that starts at `from`, or for the late hours the evening of the agreement
+ * itself (null).
+ */
+export function tipFor(band: TimeBand | null): { text: string; action: string; from: number | null } | null {
+  const planned = (text: string, from: number) => ({ text, action: tr('Close them from {time}', { time: formatHour(from) }), from });
   switch (band) {
     case 'late':
-      return {
-        text: tr('Most of your urges come late at night. A Bedtime block could take them off your plate.'),
-        action: tr('Set up Bedtime'),
-      };
+      return { text: tr('Your apps pull hardest late at night. Tap an app on Today and choose when it closes.'), action: tr('Go to Today'), from: null };
     case 'evening':
-      return {
-        text: tr('Evenings pull hardest. An App block from {time} on weekdays might help.', { time: formatHour(18) }),
-        action: tr('Add an evening block'),
-      };
+      return planned(tr('Your apps pull hardest in the evening. Close them for two hours, and the evening is yours.'), 19);
     case 'midday':
-      return {
-        text: tr('The pull peaks around midday. A short focus block over lunch is worth a try.'),
-        action: tr('Add a midday block'),
-      };
+      return planned(tr('Your apps pull hardest around midday. Close them for a while then, and you really get your break.'), 12);
     case 'morning':
-      return {
-        text: tr('Mornings pull hardest. Try keeping the first hour after waking free.'),
-        action: tr('Add a morning block'),
-      };
+      return planned(tr('Your apps pull hardest in the morning. Close them right after you wake up, and the day starts calm.'), 7);
     default:
       return null;
   }

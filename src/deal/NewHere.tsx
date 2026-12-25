@@ -5,26 +5,23 @@ import { GlassCard, TextButton } from '@/components';
 import { PROEF } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
-import { useDeal } from '@/store/deal';
 import { space, useTheme } from '@/theme';
 
-/** Only in the test app, for whoever had the version before: where these agreements come from. Once. */
+/** Only in the test app, for whoever had a version before: what is new in this one. Once. */
 export default function NewHere() {
   const { c, t } = useTheme();
-  // Made in the setup: then it is not new to them.
-  const own = useDeal((s) => s.base !== null);
   const [show, setShow] = useState(false);
   useEffect(() => {
-    if (PROEF) void getSetting('trial.toldAboutDeals', false).then((told) => setShow(!told));
+    if (PROEF) void getSetting('trial.newInThis', false).then(setShow);
   }, []);
-  if (!show || own) return null;
+  if (!show) return null;
   return (
     <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>
-      <Text style={[t.heading, { color: c.textPrimary }]}>{tr('New: one agreement per app')}</Text>
+      <Text style={[t.heading, { color: c.textPrimary }]}>{tr('New: everything in one version')}</Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-        {tr('It takes the place of all the separate limits. Yours are filled in already, close to what you had. Tap an app to read and change it.')}
+        {tr('Your agreement per app is the core. Set times are back, a look of less than a minute is free, and you get a message a minute before your shield is back.')}
       </Text>
-      <TextButton label={tr('Got it')} onPress={() => { setShow(false); void setSetting('trial.toldAboutDeals', true); }} />
+      <TextButton label={tr('Got it')} onPress={() => { setShow(false); void setSetting('trial.newInThis', false); }} />
     </GlassCard>
   );
 }

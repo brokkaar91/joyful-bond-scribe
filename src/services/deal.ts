@@ -1,17 +1,11 @@
-import { activeDeepPauseSessions, deleteDeepPauseSession, listDeepPauseSchedules, setSetting } from '@/db/repositories';
-import {
-  FIRST_DEAL,
-  dealForGoal,
-  dealNow,
-  nearestLateFrom,
-  suggestDeal,
-  takeTurn,
-  type Deal,
-  type DealMoment,
-} from '@/lib/deal';
-import { isSessionActive, type DeepPauseSession } from '@/lib/deepPause';
+import { activeDeepPauseSessions, deleteDeepPauseSession, getSetting, listDeepPauseSchedules, setSetting } from '@/db/repositories';
+import { FIRST_DEAL, dealNow, leaveTurn, resumeTurn, suggestDeal, takeTurn, type Deal, type DealMoment } from '@/lib/deal';
+import { isSessionActive } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
+import { closesNext, quietOf, type Closings, type Skips } from '@/lib/plan';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { emergencyBack } from '@/services/emergency';
+import { hideLastMinute, showLastMinute } from '@/services/notifications';
 import { dealOf, recordOf, useDeal } from '@/store/deal';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
@@ -22,23 +16,23 @@ import { useSettings } from '@/store/settings';
  * back when it is over. When it comes up is for the foreground watcher.
  */
 
-/** "Not now" for this app: the longest one that runs, and whether one of them is locked. */
-export function quietFor(packageName: string, sessions: DeepPauseSession[], now: Date): { until: number; strict: boolean } | null {
-  const running = sessions.filter((s) => !isDoneForToday(s) && s.packages.includes(packageName) && isSessionActive(s, now));
-  if (running.length === 0) return null;
-  return { until: Math.max(...running.map((s) => s.endsAt)), strict: running.some((s) => s.unbreakable) };
+/** What closes apps next to their agreements, read from disk: the widget starts "Quiet time" without the app. */
+export async function closings(now = new Date()): Promise<Closings> {
+  const [sessions, plans, skips] = await Promise.all([activeDeepPauseSessions(now), listDeepPauseSchedules(), getSetting<Skips>('planSkips', {})]);
+  return { sessions, plans, skips };
 }
 
-/** What holds for this app now, from what is in memory. Null: it has no agreement. */
-export function momentOf(packageName: string, sessions: DeepPauseSession[], now: Date, s = useDeal.getState()): DealMoment | null {
+/** What holds for this app now. Null: it has no agreement. */
+export function momentOf(packageName: string, closed: Closings, now: Date, s = useDeal.getState()): DealMoment | null {
   const deal = dealOf(s, packageName, now);
   if (!deal) return null;
   const record = recordOf(s, packageName, now);
-  const done = sessions.find((x) => isDoneForToday(x) && x.packages.includes(packageName) && isSessionActive(x, now));
+  const done = closed.sessions.find((x) => isDoneForToday(x) && x.packages.includes(packageName) && isSessionActive(x, now));
   const state = dealNow({
     deal,
     record,
-    quiet: quietFor(packageName, sessions, now),
+    quiet: quietOf(packageName, closed, now),
+    closesNext: closesNext(packageName, closed, now),
     doneUntil: done?.endsAt ?? null,
     unlockedUntil: usePause.getState().unlockedUntilFor(packageName)?.getTime() ?? null,
     now,
@@ -48,7 +42,7 @@ export function momentOf(packageName: string, sessions: DeepPauseSession[], now:
 
 export async function dealStateOf(packageName: string, now = new Date()): Promise<DealMoment | null> {
   await useDeal.getState().load();
-  return momentOf(packageName, await activeDeepPauseSessions(), now);
+  return momentOf(packageName, await closings(now), now);
 }
 
 /** When "Done for today" was tapped for this app, while it holds. */
@@ -62,27 +56,51 @@ async function tellNative(packageName: string, moment: DealMoment | null): Promi
   await PauseLoopNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
 }
 
+// ------------------------------------------------------------------ while they are in the app
+
+/** The message comes this long before the shield does … */
+const LAST_MINUTE_MS = 60_000;
+/** … and not right after they opened the app. */
+const TOO_SOON_MS = 2 * 60_000;
+
 /** Which app the timer is for: raised with every app that is opened or left. */
 let watch = 0;
 
 /**
- * The user is in this app now: the shield comes back when the turn (or the
- * emergency open) ends or the night begins, whichever is first. Anything that
- * closed it meanwhile, a "Not now" from the widget say, comes at once.
+ * The user is in this app now. The timer goes off a minute before the turn (or
+ * the emergency open) ends or a closed hour begins, for the message, and then
+ * at that moment itself, for the shield. Anything that closed it meanwhile, a
+ * "Quiet time" from the widget say, comes at once.
  */
 export async function watchDeal(packageName: string, now = new Date()): Promise<void> {
   const mine = ++watch;
+  // Back inside the minutes of a turn that was only a look: it counts after all.
+  const back = resumeTurn(recordOf(useDeal.getState(), packageName, now), now.getTime());
+  if (back) await useDeal.getState().record(packageName, back, now);
   const moment = await dealStateOf(packageName, now);
   await tellNative(packageName, moment);
   // There is one timer: another app opened meanwhile, or this one was left.
   if (!moment || mine !== watch) return;
-  const at = moment.state.kind === 'open' ? moment.state.until : now.getTime() + 1000;
-  await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(Math.max(at, now.getTime() + 1000))).catch(() => undefined);
+  const at = now.getTime();
+  const end = moment.state.kind === 'open' ? moment.state.until : at + 1000;
+  const first = useSettings.getState().headsUp && end - at > TOO_SOON_MS ? end - LAST_MINUTE_MS : end;
+  await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(Math.max(first, at + 1000))).catch(() => undefined);
 }
 
-export async function stopDealWatch(): Promise<void> {
+/** The timer went off and the app is still open: a minute to round off. */
+export async function lastMinute(label: string): Promise<void> {
+  if (useSettings.getState().headsUp) await showLastMinute(label);
+}
+
+/** They left the app, or the shield is up. Out again within a minute of a turn's start was only a look (src/lib/deal.ts). */
+export async function stopDealWatch(left?: { packageName: string; at: number }): Promise<void> {
   watch += 1;
-  await PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined);
+  if (left) {
+    const day = new Date(left.at);
+    const look = leaveTurn(recordOf(useDeal.getState(), left.packageName, day), left.at);
+    if (look) await useDeal.getState().record(left.packageName, look, day);
+  }
+  await Promise.all([PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined), hideLastMinute()]);
 }
 
 /**
@@ -98,29 +116,23 @@ export async function startTurn(packageName: string, now = new Date()): Promise<
   return true;
 }
 
-/** The sentence changed: what Android was told about these apps may not hold any more. */
-export async function dealsChanged(packages: string[]): Promise<void> {
+/** A sentence or a set time changed: what Android was told about these apps may not hold any more. */
+export async function dealsChanged(packages = Object.keys(useDeal.getState().deals)): Promise<void> {
   for (const p of packages) await tellNative(p, await dealStateOf(p));
 }
 
-/** The first sentence for apps that had an App limit or a Bedtime: as close to those as it gets. */
-export async function firstDeals(): Promise<(packageName: string) => Deal> {
+/** What an app chosen later starts with: the last sentence given to all of them, or half of what they do now. */
+export function firstDeal(packageName: string): Deal {
   const { base } = useDeal.getState();
-  if (base) return () => base;
-  const { appTimers, baseline } = useSettings.getState();
-  const bedtime = (await listDeepPauseSchedules()).find((s) => s.enabled && (s.fromHour >= 20 || s.fromHour < 3) && s.toHour >= 4 && s.toHour <= 11);
-  const from = bedtime ? nearestLateFrom(bedtime.fromHour) : FIRST_DEAL.from;
-  return (p) => {
-    const limit = appTimers[p] ?? 0;
-    return limit > 0 ? dealForGoal(limit, from) : suggestDeal(baseline?.perAppDailyMinutes[p], from);
-  };
+  return base ?? suggestDeal(useSettings.getState().baseline?.perAppDailyMinutes[packageName], FIRST_DEAL.from);
 }
 
 /** Only the test app ("Test: a new day"): turns, "Done for today" and the emergency open are back. */
 export async function startDayOver(now = new Date()): Promise<void> {
   await useDeal.getState().startDayOver(now);
   for (const s of await activeDeepPauseSessions()) if (isDoneForToday(s)) await deleteDeepPauseSession(s.id);
-  await setSetting('strictEmergencies', []);
+  await emergencyBack();
+  await setSetting('planSkips', {});
   await usePause.getState().endUnlocks();
-  for (const p of Object.keys(useDeal.getState().deals)) await tellNative(p, null);
+  await dealsChanged();
 }

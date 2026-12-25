@@ -73,7 +73,7 @@ export default function SiteKeyScreen() {
   }
 
   return (
-    <SettingsScreen help="siteKey" backLabel={tr('Site block')} title={tr('Who holds your key?')} subtitle={tr('Their key ends the lock on gambling and adult sites. You never see it.')}>
+    <SettingsScreen backLabel={tr('Site block')} title={tr('Who holds your key?')} subtitle={tr('Their key ends the lock on gambling and adult sites. You never see it.')}>
       {guard.key ? (
         <GlassCard style={styles.card}>
           <View style={styles.row}>

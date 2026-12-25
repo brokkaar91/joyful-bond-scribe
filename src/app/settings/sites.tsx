@@ -52,7 +52,7 @@ export default function Sites() {
   const needsAccessibility = useNeedsAccessibility();
 
   return (
-    <SettingsScreen help="websites" backLabel={tr('Rules')} title={tr('Websites')} subtitle={tr('Close websites in your browser. We call that a Site block.')}>
+    <SettingsScreen backLabel={tr('Rules')} title={tr('Websites')} subtitle={tr('Close websites in your browser. We call that a Site block.')}>
       {SITE_GUARD_ENABLED ? <SiteGuardCard /> : null}
       {needsAccessibility && (websitesOn || settings.isModuleOn('browserAi')) ? (
         <AccessibilityNotice feature={tr('Site block')} />

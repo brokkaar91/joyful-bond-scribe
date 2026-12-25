@@ -1,18 +1,17 @@
-import { MODULE_META, type ModuleKey } from '@/config/features';
-import type { DeepPauseSchedule } from './deepPause';
-import type { HardBlockRule } from './hardBlock';
+import { PREMIUM_MODULES, type ModuleKey } from '@/config/features';
 import { tr } from '@/i18n';
+import { ALL_APPS, type Plan } from './plan';
 
 /**
  * What the free version includes, and what happens to the rest when Premium is
  * not (or no longer) active. Everything here is pure; the store and the
  * watcher only ask it questions.
  *
- * Free is one app of your choice, for good, with every function ScreenLimit
- * has for an app: its pause, limits, blocks, Focus, the lock and its full week
- * (Geoff, 2026-12-25). Websites are free too. Premium is
- * all of that for every app, nothing else. When Premium ends, blocks close
- * that one app only, and the others open without a pause.
+ * Free is one app of your choice, for good, with everything ScreenLimit does
+ * for an app: its agreement, set times, "Quiet time", the lock and its full
+ * week (Geoff, 2026-12-25). Websites are free too. Premium is all of that for
+ * every app, nothing else. When Premium ends, that one app keeps its
+ * agreement, and the others open without a shield.
  */
 
 /** Apps with a pause on the free version. AI apps with Think first do not count. Texts say "one app": change them with it. */
@@ -83,7 +82,7 @@ export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
 
 /** True when this module is available at all without Premium. */
 export function moduleAllowed(key: ModuleKey, entitled: boolean): boolean {
-  return entitled || !MODULE_META[key].premium;
+  return entitled || !PREMIUM_MODULES.includes(key);
 }
 
 /**
@@ -136,37 +135,13 @@ export function restingApps<T extends AppLike>(apps: T[], active: ReadonlySet<st
 }
 
 /**
- * The schedules that run, and what they close. Free, each of them closes the
- * apps in it that are really paused (`active`), locked or not as it was made;
- * a block without the free app rests. The stored list stays as it is, so with
- * Premium every app in it is back.
- */
-export function activeSchedules(schedules: DeepPauseSchedule[], entitled: boolean, active: ReadonlySet<string>): DeepPauseSchedule[] {
-  if (entitled) return schedules;
-  return schedules
-    .map((s) => ({ ...s, packages: s.packages.filter((p) => active.has(p)) }))
-    .filter((s) => s.packages.length > 0);
-}
-
-/**
- * Another free app ("TikTok instead"): the blocks that closed the old one close
- * the new one too. With no old one (it was switched off), every block does.
- * Only the schedules that change come back. The old app stays in them, for when
+ * Another free app ("TikTok instead"): the set times that closed the old one
+ * close the new one too. With no old one (it was switched off), every one does.
+ * Only the ones that change come back. The old app stays in them, for when
  * Premium returns.
  */
-export function followFreeApp(schedules: DeepPauseSchedule[], from: string | null, to: string): DeepPauseSchedule[] {
-  return schedules
-    .filter((s) => (from === null || s.packages.includes(from)) && !s.packages.includes(to))
-    .map((s) => ({ ...s, packages: [...s.packages, to] }));
-}
-
-/** The strict rules that count: free, only for the free app, also in the version that was loosened today. */
-export function activeRules(rules: HardBlockRule[], entitled: boolean, active: ReadonlySet<string>): HardBlockRule[] {
-  if (entitled) return rules;
-  const own = (packages: string[]) => packages.filter((p) => active.has(p));
-  return rules.map((r) => ({
-    ...r,
-    packages: own(r.packages),
-    ...(r.previous ? { previous: r.previous.map((v) => ({ ...v, packages: own(v.packages) })) } : {}),
-  }));
+export function followFreeApp(plans: Plan[], from: string | null, to: string): Plan[] {
+  return plans
+    .filter((p) => !p.packages.includes(ALL_APPS) && (from === null || p.packages.includes(from)) && !p.packages.includes(to))
+    .map((p) => ({ ...p, packages: [...p.packages, to] }));
 }

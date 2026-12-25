@@ -1,25 +1,21 @@
 import { create } from 'zustand';
 
-import { DEAL_DEFAULT } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { NO_TURNS, changeDeal, dealDay, dealOn, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
 
 /**
- * The agreements (src/lib/deal.ts): one per app, the turns taken per day, and
- * whether the app works this way at all. Read once at the start, then memory
- * is what counts, like the pause windows; every change is saved before it is used.
+ * The agreements (src/lib/deal.ts): one per app, and the turns taken per day.
+ * Read once at the start, then memory is what counts, like the pause windows;
+ * every change is saved before it is used.
  */
 export type DealState = {
   loaded: boolean;
-  /** Off: the app with its separate limits and blocks, as it was. */
-  on: boolean;
   /** What an app chosen later starts with: the sentence from the setup, or the last one given to all apps. */
   base: Deal | null;
   deals: Record<string, SavedDeal>;
   log: DealLog;
 
   load: () => Promise<void>;
-  setOn: (on: boolean) => Promise<void>;
   /** Apps without an agreement get one. */
   ensure: (packages: string[], first: (packageName: string) => Deal, now?: Date) => Promise<void>;
   /** A new sentence for one app. True when (part of) it waits until tomorrow. */
@@ -43,23 +39,17 @@ export const useDeal = create<DealState>((set, get) => {
   const saveDeals = () => setSetting('deals', { base: get().base, deals: get().deals } satisfies Saved);
   return {
     loaded: false,
-    on: DEAL_DEFAULT,
     base: null,
     deals: {},
     log: {},
 
     load() {
-      reading ??= Promise.all([getSetting('dealMode', DEAL_DEFAULT), getSetting<Saved>('deals', { base: null, deals: {} }), getSetting<DealLog>('dealLog', {})])
-        .then(([on, saved, log]) => set({ loaded: true, on, base: saved.base, deals: saved.deals, log }))
+      reading ??= Promise.all([getSetting<Saved>('deals', { base: null, deals: {} }), getSetting<DealLog>('dealLog', {})])
+        .then(([saved, log]) => set({ loaded: true, base: saved.base, deals: saved.deals, log }))
         .catch(() => {
           reading = null;
         });
       return reading;
-    },
-
-    async setOn(on) {
-      set({ on });
-      await setSetting('dealMode', on);
     },
 
     async ensure(packages, first, now = new Date()) {
@@ -97,7 +87,8 @@ export const useDeal = create<DealState>((set, get) => {
     },
 
     async record(packageName, record, now = new Date()) {
-      await get().load();
+      // Without waiting when it is in memory: leaving and coming back follow each other fast.
+      if (!get().loaded) await get().load();
       set({ log: withRecord(get().log, dealDay(now), packageName, record) });
       await setSetting('dealLog', get().log);
     },
@@ -114,15 +105,10 @@ export const useDeal = create<DealState>((set, get) => {
 
     forget() {
       reading = null;
-      set({ loaded: false, on: DEAL_DEFAULT, base: null, deals: {}, log: {} });
+      set({ loaded: false, base: null, deals: {}, log: {} });
     },
   };
 });
-
-/** Whether the app works with one agreement per app. */
-export function dealMode(): boolean {
-  return useDeal.getState().on;
-}
 
 /** This app's turns today. */
 export function recordOf(s: Pick<DealState, 'log'>, packageName: string, now: Date): DealRecord {

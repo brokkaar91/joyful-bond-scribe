@@ -5,12 +5,13 @@ import { SettingsScreen, TodayDashboard, useNeedsUsageAccess, useOnShow, UsageAc
 import { pausesByPackageToday } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { appName } from '@/lib/appName';
-import { limitedApps, timeBackFromTimers, timersOf } from '@/lib/appTimers';
+import { weeklyGain } from '@/lib/deal';
 import { biggestWin, dayFraction, weekBars, whereItWent, wonBackSeries, type Period } from '@/lib/todayDashboard';
 import { buildTodaySummary } from '@/lib/todaySummary';
 import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { useCounted } from '@/simple/useCounted';
+import { dealOf, useDeal } from '@/store/deal';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -20,6 +21,7 @@ export default function Day() {
   const usage = useUsage();
   const settings = useSettings();
   const labels = useAppIcons((s) => s.labels);
+  const deals = useDeal();
   const needsUsage = useNeedsUsageAccess();
   const [period, setPeriod] = useState<Period>('day');
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
@@ -58,14 +60,7 @@ export default function Day() {
     usualPerApp: usual,
     usualDays: shown.slice(0, -1).filter((d) => d.total > 0).length + dayFraction(new Date()),
   });
-  const summary = buildTodaySummary({
-    today: usage.today,
-    chosen,
-    limited: limitedApps(chosen, settings.appTimers),
-    budgetMin: usage.budgetMin,
-    beforeDaily: before,
-    pauses: { total: usage.pauseStats.total, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives },
-  });
+  const summary = buildTodaySummary({ today: usage.today, chosen, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives });
 
   return (
     <SettingsScreen backLabel={tr('Insights')} title={tr('Today in numbers')}>
@@ -84,7 +79,7 @@ export default function Day() {
           wholePhone={summary.scope === 'phone'}
           wonBackWeek={back && back.days > 0 ? back.totalMinutes : null}
           wonBackSeries={wonBackSeries(complete, chosen, before)}
-          wonBackGoal={timeBackFromTimers(timersOf(settings.appTimers, chosen), usual, settings.age).weekly}
+          wonBackGoal={weeklyGain([...chosen].map((pkg) => ({ usual: usual[pkg] ?? 0, deal: dealOf(deals, pkg, new Date()) })))}
           opens={summary.opens}
           opensYesterday={yesterday && yesterday.total > 0 ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null}
           letGo={summary.letGo}

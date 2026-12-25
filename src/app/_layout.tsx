@@ -18,7 +18,6 @@ import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNative
 import { ensureBaseline } from '@/services/baseline';
 import { trackInvite } from '@/services/invites';
 import { dropChallenge, openNotificationTargets, prepareNotifications, syncTrialReminder } from '@/services/notifications';
-import { listenForNudgeActions } from '@/services/nudges';
 import { useAppIcons } from '@/store/icons';
 import { useDeal } from '@/store/deal';
 import { usePermissions } from '@/store/permissions';
@@ -26,6 +25,7 @@ import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
+import { settleIn } from '@/services/settleIn';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 import { ThemeProvider } from '@/theme';
@@ -75,6 +75,7 @@ export default function RootLayout() {
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load()]);
+      await settleIn();
       if (!cancelled) setReady(true);
     })().catch((e: unknown) => {
       console.error('ScreenLimit failed to start', e);
@@ -91,7 +92,7 @@ export default function RootLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The widget follows the app: its language, and whether a Focus runs.
+  // The widget follows the app: its language, and whether "Quiet time" runs.
   useEffect(() => {
     if (!ready) return;
     void runningFocus().then(updateFocusWidget).catch(() => undefined);
@@ -107,8 +108,6 @@ export default function RootLayout() {
     // What is left per app, on the home-screen widget.
     const stopWidgets = watchWidgets();
     const stopNotifications = openNotificationTargets((url) => router.push(url as never));
-    // "5 more min" on a nudge; the buttons are set again so an update reaches them.
-    const stopNudgeActions = listenForNudgeActions();
     void prepareNotifications().catch(() => undefined);
 
     // When Premium starts or ends, what is paused changes with it: refresh the
@@ -127,13 +126,13 @@ export default function RootLayout() {
     const appState = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return;
       // Our own app is never reported as an app switch; being here ends any
-      // visit to another app, and with it its nudge and scroll stretch.
+      // visit to another app.
       void ownAppOpened();
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
       void trackInvite().catch(() => undefined);
-      // A Focus may have ended while the app was away.
+      // "Quiet time" may have ended while the app was away.
       void runningFocus().then(updateFocusWidget).catch(() => undefined);
     });
     void ensureBaseline().catch(() => undefined);
@@ -145,7 +144,6 @@ export default function RootLayout() {
       stopForegroundWatcher();
       stopWidgets();
       stopNotifications();
-      stopNudgeActions();
       stopPremium();
       appState.remove();
     };

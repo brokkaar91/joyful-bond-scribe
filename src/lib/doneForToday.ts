@@ -3,10 +3,10 @@ import type { DeepPauseSession } from './deepPause';
 
 /**
  * "Done for today" (Geoff, 2026-12-24; NL "Vandaag niet meer"): the third
- * button on a pause. One tap, and that app is closed until the next morning.
- * It is a block for one app, so everything a block does holds: it survives a
- * restart, it works while ScreenLimit is closed, and "Open anyway" still gives
- * ten minutes (CLAUDE.md rule 5). Pure, so it is tested.
+ * button on the shield. One tap, and that app is closed until the next morning,
+ * however many turns are left. It is kept like "Quiet time", for one app, so it
+ * survives a restart. The emergency button still opens it (CLAUDE.md rule 5).
+ * Pure, so it is tested.
  */
 
 /** The hour a new day starts for it: not midnight, or a late night would open everything again. */
@@ -37,12 +37,12 @@ export function doneForToday(packageName: string, label: string, now: Date): Dee
   };
 }
 
-/** Told apart from a Focus, which closes all your apps for as long as you picked. */
+/** Told apart from "Quiet time", which closes all your apps for as long as you picked. */
 export function isDoneForToday(session: { id: string }): boolean {
   return session.id.startsWith(PREFIX);
 }
 
-/** Only right after the tap: later it was a choice, and then the way back is on the Blocks tab. */
+/** Only right after the tap: later it was a choice, and then the way back is on the app's own page. */
 export function canUndo(since: number | undefined, now = Date.now()): boolean {
   return since !== undefined && now >= since && now - since < UNDO_MS;
 }

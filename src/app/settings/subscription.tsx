@@ -61,7 +61,7 @@ export default function Subscription() {
   const subscribed = entitlement.active && entitlement.kind !== 'lifetime' && !PREMIUM_PREVIEW;
 
   return (
-    <SettingsScreen help="premium" backLabel={tr('Settings')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
+    <SettingsScreen backLabel={tr('Settings')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
       <GlassCard style={[styles.card, entitled ? { borderColor: c.accentBorder } : null]}>
         <Text style={[t.label, { color: entitled ? c.accent : c.textSecondary }]}>{tr('Your plan')}</Text>
         <Text style={[t.title, { color: c.textPrimary }]}>{status.title}</Text>

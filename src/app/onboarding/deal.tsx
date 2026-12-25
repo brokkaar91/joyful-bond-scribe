@@ -7,7 +7,7 @@ import DealEditor from '@/deal/DealEditor';
 import { tr, trCount } from '@/i18n';
 import { suggestDeal, type Deal } from '@/lib/deal';
 import { appName } from '@/lib/appName';
-import { STEP } from '@/lib/onboardingSteps';
+import { AFTER_DEAL, STEP } from '@/lib/onboardingSteps';
 import { averageOpens } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { useDeal } from '@/store/deal';
@@ -50,7 +50,7 @@ export default function DealStep() {
 
   async function save() {
     await useDeal.getState().begin(apps.map((a) => a.pkg), deal);
-    router.push('/onboarding/shield');
+    router.push(AFTER_DEAL);
   }
 
   return (
@@ -59,7 +59,7 @@ export default function DealStep() {
       title={tr('Make one agreement with yourself')}
       subtitle={apps.length === 0 ? tr('No apps chosen, so there is nothing to agree on yet. You can do this any time on Today.') : tr('Tap a word to change it.')}
       ctaLabel={apps.length === 0 ? tr('Continue') : tr('That’s the deal')}
-      onContinue={() => void (apps.length === 0 ? router.push('/onboarding/shield') : save())}
+      onContinue={() => void (apps.length === 0 ? router.push(AFTER_DEAL) : save())}
       footnote={apps.length > 1 ? tr('Later you can give each app a sentence of its own.') : undefined}
     >
       {apps.length > 0 ? (

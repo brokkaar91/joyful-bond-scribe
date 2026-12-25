@@ -5,9 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
-import HelpButton from './HelpButton';
 import Icon from './Icon';
-import type { HelpSpot } from '@/data/manual';
 import ScreenBackground from './ScreenBackground';
 import { tr } from '@/i18n';
 
@@ -25,7 +23,6 @@ export default function SettingsScreen({
   unsaved = false,
   saveAndLeave = onSave,
   headerRight,
-  help,
 }: {
   backLabel?: string;
   title: string;
@@ -39,8 +36,6 @@ export default function SettingsScreen({
   saveAndLeave?: () => void;
   /** Shown to the right of the title, e.g. a module's master switch. */
   headerRight?: React.ReactNode;
-  /** A (?) at the top right that explains this screen from the manual. */
-  help?: HelpSpot;
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
@@ -84,7 +79,6 @@ export default function SettingsScreen({
           >
             <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />
           </Pressable>
-          {help ? <HelpButton spot={help} /> : null}
         </View>
 
         <View style={styles.titleRow}>

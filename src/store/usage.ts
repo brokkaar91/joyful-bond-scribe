@@ -1,20 +1,9 @@
 import { create } from 'zustand';
 
-import {
-  getBudget,
-  listApps,
-  pauseStatsForDay,
-  setBudget,
-  upsertApp,
-  type AppRow,
-  type PauseStats,
-} from '@/db/repositories';
+import { listApps, pauseStatsForDay, upsertApp, type AppRow, type PauseStats } from '@/db/repositories';
 import { categoryFor } from '@/data/apps';
-import { limitedApps } from '@/lib/appTimers';
-import { budgetStatus, type BudgetState } from '@/lib/budget';
-import { averageDaily, sumPackages, type DayUsage } from '@/lib/usage';
+import { averageDaily, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
-import { useSettings } from '@/store/settings';
 import { updateScreenTimeWidget } from '@/widgets/screenTimeState';
 
 /**
@@ -26,10 +15,6 @@ export type UsageState = {
   apps: AppRow[];
   /** Today so far: minutes per package, and the whole-phone total. */
   today: DayUsage;
-  /** Minutes today in the chosen apps with a limit — what the daily total counts. */
-  selectedMinutesToday: number;
-  budgetMin: number;
-  budget: BudgetState;
   pauseStats: PauseStats;
   /** The last 7 days including today, oldest first. */
   week: DayUsage[];
@@ -44,7 +29,6 @@ export type UsageState = {
   toggleApp: (packageName: string) => Promise<void>;
   /** Adds an app from the phone's app list, switched on. */
   addApp: (app: { packageName: string; label: string }) => Promise<void>;
-  saveBudget: (min: number) => Promise<void>;
 };
 
 const EMPTY_DAY: DayUsage = { key: '', perPackage: {}, total: 0 };
@@ -52,9 +36,6 @@ const EMPTY_DAY: DayUsage = { key: '', perPackage: {}, total: 0 };
 export const useUsage = create<UsageState>((set, get) => ({
   apps: [],
   today: EMPTY_DAY,
-  selectedMinutesToday: 0,
-  budgetMin: 0,
-  budget: 'under',
   pauseStats: { total: 0, letGo: 0, alternatives: 0 },
   week: [],
   selectedDailyAvg: 0,
@@ -64,23 +45,18 @@ export const useUsage = create<UsageState>((set, get) => ({
   async refresh() {
     set({ loading: true });
     try {
-      const [apps, budgetMin, pauseStats, week, complete] = await Promise.all([
+      const [apps, pauseStats, week, complete] = await Promise.all([
         listApps(),
-        getBudget(),
         pauseStatsForDay(),
         systemUsage.week(),
         systemUsage.completeDays(7),
       ]);
       const selected = new Set(apps.filter((a) => a.selected).map((a) => a.package));
       const today = week[week.length - 1] ?? EMPTY_DAY;
-      const selectedMinutesToday = sumPackages(today, limitedApps(selected, useSettings.getState().appTimers));
 
       set({
         apps,
         today,
-        selectedMinutesToday,
-        budgetMin,
-        budget: budgetStatus(selectedMinutesToday, budgetMin),
         pauseStats,
         week,
         selectedDailyAvg: averageDaily(complete, selected).minutes,
@@ -117,10 +93,5 @@ export const useUsage = create<UsageState>((set, get) => ({
     await upsertApp(row);
     set({ apps: [...get().apps.filter((a) => a.package !== packageName), row] });
     await get().refresh();
-  },
-
-  async saveBudget(min) {
-    await setBudget(min);
-    set({ budgetMin: min, budget: budgetStatus(get().selectedMinutesToday, min) });
   },
 }));

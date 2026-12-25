@@ -32,7 +32,7 @@ export type TodayDashboardProps = {
   wholePhone?: boolean;
   wonBackWeek: number | null;
   wonBackSeries: number[];
-  /** The time back a week the app timers aim for (GM1), when set. */
+  /** The time back a week the agreements come to, when they do. */
   wonBackGoal?: number | null;
   opens: number;
   opensYesterday: number | null;

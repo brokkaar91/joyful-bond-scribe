@@ -19,11 +19,9 @@ export type StoryDay = {
   key: string;
   /** Minutes in the chosen apps. */
   total: number;
-  /** Minutes in the apps with a limit, when not all of them have one. */
-  limited?: number;
   /** The phone logged use that day. False means no data (phone off, log gone), which is not the same as 0 minutes. */
   measured?: boolean;
-  /** A full day with ScreenLimit: only those can win time back or keep to a limit. */
+  /** A full day with ScreenLimit: only those can win time back. */
   counts?: boolean;
 };
 
@@ -34,12 +32,11 @@ export type StoryInput = {
   previousDays: StoryDay[];
   /** Visits to the chosen apps during the seven days (local times). */
   intervals: Interval[];
-  /** The daily limit (app timers together), 0 when none is set. */
-  limitMin: number;
+  /** Turns used and agreed this week, for the apps with a maximum; null without any. */
+  turns: { used: number; agreed: number } | null;
   /** Minutes a day in the chosen apps before ScreenLimit, 0 when unknown. */
   beforeDaily: number;
   pauses: { total: number; letGo: number };
-  scrollsStopped: number;
   ai: { thoughtFirst: number; solvedAlone: number };
   labArms: LabArm[];
   /** Daily averages of earlier weeks, oldest first, this week left out. */
@@ -68,14 +65,13 @@ export type WeekStory = {
   days: { key: string; total: number; previous: number }[];
   best: number;
   hardest: number;
-  /** Days at or under the limit, null without a limit. */
-  onTrack: number | null;
+  turns: { used: number; agreed: number } | null;
   /** Minutes per day (rows, like `days`) and hour (0–23). */
   heat: number[][];
   peak: { hour: number; scope: 'weekdays' | 'weekend' | 'all' } | null;
   reach: { perDay: number[]; average: number; gapMin: number | null; longest: Visit | null };
   autopilot: { quick: number; share: number };
-  wins: { letGo: number; pauses: number; thoughtFirst: number; solvedAlone: number; scrollsStopped: number };
+  wins: { letGo: number; pauses: number; thoughtFirst: number; solvedAlone: number };
   pause: { id: LabArmId; rate: number; n: number }[];
   weeks: { week: string; avg: number }[];
   bestWeek: boolean;
@@ -88,8 +84,6 @@ export type WeekStory = {
   apps: (AppWeek & { other: boolean })[];
   /** Minutes in the chosen apps per hour of the day (0–23), the week together. */
   hours: number[];
-  /** Per day: within the daily limit or not; null without a limit or without data that day. */
-  timerDays: (boolean | null)[];
   /** Opens a day, and the week before when known. */
   opens: { now: number; previous: number | null };
   /** Won back this week minus won back the week before; null when either is unknown. */
@@ -235,8 +229,6 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   const lowest = Math.min(...known.map((d) => d.total));
   const best = known.length > 0 ? input.days.findIndex((d) => isMeasured(d) && d.total === lowest) : 0;
   const hardest = totals.indexOf(Math.max(...totals));
-  const timerDays = input.days.map((d) => (input.limitMin > 0 && isOurs(d) ? (d.limited ?? d.total) <= input.limitMin : null));
-  const onTrack = input.limitMin > 0 ? timerDays.filter((d) => d === true).length : null;
 
   const heat = heatmap(input.intervals, keys);
   const peak = peakHour(heat, keys);
@@ -286,7 +278,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   if (peak && total >= 60) screens.push('hour');
   if (vs.length >= 7) screens.push('reach');
   if (vs.length >= 10 && quick > 0) screens.push('autopilot');
-  if (input.pauses.total > 0 || input.ai.thoughtFirst > 0 || input.scrollsStopped > 0) screens.push('wins');
+  if (input.pauses.total > 0 || input.ai.thoughtFirst > 0) screens.push('wins');
   if (pause.length >= 2) screens.push('pause');
   if (input.history.length > 0) screens.push('best');
   if (years && years.back >= 0.1) screens.push('years');
@@ -301,7 +293,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     days,
     best,
     hardest,
-    onTrack,
+    turns: input.turns,
     heat,
     peak,
     reach: { perDay, average: Math.round(mean(perDay)), gapMin: gap === null ? null : Math.round(gap), longest },
@@ -311,7 +303,6 @@ export function buildWeekStory(input: StoryInput): WeekStory {
       pauses: input.pauses.total,
       thoughtFirst: input.ai.thoughtFirst,
       solvedAlone: input.ai.solvedAlone,
-      scrollsStopped: input.scrollsStopped,
     },
     pause,
     weeks,
@@ -323,7 +314,6 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     screens,
     apps: appSplit(input.apps ?? []),
     hours: Array.from({ length: 24 }, (_, h) => Math.round(heat.reduce((a, row) => a + (row[h] ?? 0), 0))),
-    timerDays,
     opens: {
       now: input.opensPerDay?.now ?? Math.round(mean(perDay)),
       previous: input.opensPerDay?.previous ?? null,

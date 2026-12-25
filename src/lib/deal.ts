@@ -1,5 +1,6 @@
 import { addDays, atHour, dayKey, inTimeWindow } from './day';
 import { doneUntil } from './doneForToday';
+import type { Quiet } from './plan';
 
 /**
  * One agreement per app (Geoff, 2026-12-25; docs/AFSPRAAK.md): "I open
@@ -10,7 +11,9 @@ import { doneUntil } from './doneForToday';
  *
  * A turn ("keer") starts when the user says so on the shield, and then the
  * clock runs: inside those minutes they go in and out freely, after them the
- * shield is back. Pure, so it is tested; the watcher does what comes out of it.
+ * shield is back. Out again within a minute was only a look, and costs nothing.
+ * Set times (./plan) go before the sentence. Pure, so it is tested; the watcher
+ * does what comes out of it.
  */
 export type Deal = {
   /** Turns a day. 0: not at all. null: as often as you like, the shield still asks every time. */
@@ -29,6 +32,9 @@ export const LATE_FROM = [21, 22, 22.5, 23, 0] as const;
 /** The wait before the one extra turn, when "used up" is not final. */
 export const EXTRA_WAIT_S = 30;
 export const FIRST_DEAL: Deal = { times: 3, minutes: 10, from: 22.5, lock: true };
+
+/** Out again this soon after a turn started: a look, not a turn (Geoff, 2026-12-25). */
+export const LOOK_MS = 60_000;
 
 /** The night ends here for every app. */
 const MORNING = 7;
@@ -75,14 +81,25 @@ export function morningAfter(now: Date): Date {
 // ------------------------------------------------------------------ what holds right now
 
 /** One app on one day. `times` is what the sentence said that day, for looking back. */
-export type DealRecord = { used: number; extra: boolean; /** The running turn ends here. */ until: number; times: number | null };
+export type DealRecord = {
+  used: number;
+  extra: boolean;
+  /** The running turn ends here, and began at `started`. */
+  until: number;
+  started?: number;
+  times: number | null;
+  /** Its turn was only a look so far, so it is not in `used`: whether it was a turn of the day or the one extra. */
+  look?: 'turn' | 'extra';
+};
 export const NO_TURNS: DealRecord = { used: 0, extra: false, until: 0, times: null };
 
 export type DealInput = {
   deal: Deal;
   record: DealRecord;
-  /** "Not now": all apps are closed until then. */
-  quiet: { until: number; strict: boolean } | null;
+  /** "Quiet time" or a set time that runs: closed until then. */
+  quiet: Quiet | null;
+  /** When a set time closes it next; a turn that runs ends there. */
+  closesNext: number | null;
   /** "Done for today", from the shield. */
   doneUntil: number | null;
   /** The emergency open. */
@@ -91,27 +108,30 @@ export type DealInput = {
 };
 
 export type DealNow =
-  /** No shield before `until`. */
-  | { kind: 'open'; until: number; why: 'turn' | 'emergency' }
+  /** No shield before `until`. A look: they were out again so soon that it does not count, unless they come back before then. */
+  | { kind: 'open'; until: number; why: 'turn' | 'look' | 'emergency' }
   /** The shield asks whether this is worth a turn. `left`: how many remain after it, null without a maximum. */
   | { kind: 'ask'; turn: number; left: number | null }
   /** Used up, and one more may be taken. */
   | { kind: 'extra' }
-  | { kind: 'closed'; why: 'never' | 'quiet' | 'done' | 'late' | 'used'; until: number | null; strict?: boolean };
+  | { kind: 'closed'; why: 'quiet'; until: number; quiet: Quiet }
+  | { kind: 'closed'; why: 'never' | 'done' | 'late' | 'used'; until: number | null };
 
 /**
- * What the sentence says about opening this app now. The night and "Not now"
- * go before a running turn: "not after 22:30" means closed at 22:30, also
- * halfway through one.
+ * What the sentence says about opening this app now. A closed hour goes before
+ * a running turn: "not after 22:30" means closed at 22:30, also halfway
+ * through one.
  */
-export function dealNow({ deal, record, quiet, doneUntil: done, unlockedUntil, now }: DealInput): DealNow {
+export function dealNow({ deal, record, quiet, closesNext, doneUntil: done, unlockedUntil, now }: DealInput): DealNow {
   const at = now.getTime();
   if (unlockedUntil !== null && unlockedUntil > at) return { kind: 'open', until: unlockedUntil, why: 'emergency' };
   if (deal.times === 0) return { kind: 'closed', why: 'never', until: null };
-  if (quiet && quiet.until > at) return { kind: 'closed', why: 'quiet', until: quiet.until, strict: quiet.strict };
+  if (quiet && quiet.until > at) return { kind: 'closed', why: 'quiet', until: quiet.until, quiet };
   if (done !== null && done > at) return { kind: 'closed', why: 'done', until: done };
   if (isLate(deal, now)) return { kind: 'closed', why: 'late', until: morningAfter(now).getTime() };
-  if (record.until > at) return { kind: 'open', until: Math.min(record.until, closesAt(deal, now)?.getTime() ?? Infinity), why: 'turn' };
+  if (record.until > at) {
+    return { kind: 'open', until: Math.min(record.until, closesAt(deal, now)?.getTime() ?? Infinity, closesNext ?? Infinity), why: record.look ? 'look' : 'turn' };
+  }
   if (deal.times === null) return { kind: 'ask', turn: record.used + 1, left: null };
   if (record.used < deal.times) return { kind: 'ask', turn: record.used + 1, left: deal.times - record.used - 1 };
   if (!deal.lock && !record.extra) return { kind: 'extra' };
@@ -131,7 +151,25 @@ export function dealMinutes(deal: Deal): number | null {
 }
 
 export function takeTurn(record: DealRecord, deal: Deal, now: Date, extra = false): DealRecord {
-  return { used: record.used + 1, extra: record.extra || extra, until: now.getTime() + deal.minutes * 60_000, times: deal.times };
+  const at = now.getTime();
+  return { used: record.used + 1, extra: record.extra || extra, until: at + deal.minutes * 60_000, started: at, times: deal.times };
+}
+
+/**
+ * They leave the app. Within a minute of the start it was a look: the turn is
+ * theirs again. Its clock goes on, or every minute of scrolling would be a
+ * look of its own. Null: nothing changes.
+ */
+export function leaveTurn(record: DealRecord, now: number): DealRecord | null {
+  if (record.look || record.until <= now || record.started === undefined || now - record.started >= LOOK_MS) return null;
+  return { ...record, used: record.used - 1, extra: false, look: record.extra ? 'extra' : 'turn' };
+}
+
+/** Back while that clock still runs: it is a turn after all. Null: nothing changes. */
+export function resumeTurn(record: DealRecord, now: number): DealRecord | null {
+  if (!record.look || record.until <= now) return null;
+  const { look, ...rest } = record;
+  return { ...rest, used: record.used + 1, extra: look === 'extra' };
 }
 
 // ------------------------------------------------------------------ changing the sentence
@@ -208,10 +246,25 @@ export function suggestDeal(minutesADay: number | null | undefined, from?: numbe
   return minutesADay && minutesADay > 0 ? dealForGoal(minutesADay / 2, from) : { ...FIRST_DEAL, ...(from === undefined ? {} : { from }) };
 }
 
+/**
+ * The sentence closest to what someone had with separate limits. Without an
+ * App limit there is no maximum: the shield asked every time, and still does.
+ */
+export function dealFromLimits({ limitMin, turnMin, from }: { limitMin: number; /** The Scroll limit. */ turnMin: number; from: number | null }): Deal {
+  if (limitMin > 0) return dealForGoal(limitMin, from);
+  const minutes = TURN_MINUTES.reduce<number>((best, m) => (Math.abs(m - turnMin) < Math.abs(best - turnMin) ? m : best), TURN_MINUTES[0]);
+  return { times: null, minutes, from, lock: true };
+}
+
 /** The evening choice closest to an hour set elsewhere (a Bedtime block). */
 export function nearestLateFrom(hour: number): number {
   const target = eveningOrder(hour);
   return LATE_FROM.reduce<number>((best, h) => (Math.abs(eveningOrder(h) - target) < Math.abs(eveningOrder(best) - target) ? h : best), LATE_FROM[0]);
+}
+
+/** Minutes a week the agreements give back against before ScreenLimit: the goal in Insights. Apps without a maximum promise nothing. */
+export function weeklyGain(apps: { usual: number; deal: Deal | null }[]): number {
+  return Math.round(7 * apps.reduce((sum, { usual, deal }) => sum + Math.max(0, usual - ((deal && dealMinutes(deal)) ?? usual)), 0));
 }
 
 // ------------------------------------------------------------------ looking back

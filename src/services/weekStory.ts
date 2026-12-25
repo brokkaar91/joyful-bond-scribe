@@ -1,13 +1,13 @@
 import { getDb } from '@/db';
-import { getBudget, getSetting, listApps, loadLabArms } from '@/db/repositories';
+import { getSetting, listApps, loadLabArms } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
-import { limitedApps, timeBackFromTimers, timersOf, timersTotal } from '@/lib/appTimers';
+import { turnsOver, weeklyGain } from '@/lib/deal';
 import { foregroundIntervals, fullDaysSince, sumPackages, type DayUsage } from '@/lib/usage';
 import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, type StoryInput, type WeekStory } from '@/lib/weekStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { activeApps } from '@/lib/premium';
-import { dealMode } from '@/store/deal';
+import { dealOf, useDeal } from '@/store/deal';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
@@ -22,12 +22,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEKS = 13;
 const spentKey = (firstDay: string) => `spentOn:${firstDay}`;
 
-function storyDays(days: DayUsage[], chosen: ReadonlySet<string>, limited: ReadonlySet<string>, startedAt: number): StoryDay[] {
+function storyDays(days: DayUsage[], chosen: ReadonlySet<string>, startedAt: number): StoryDay[] {
   const ours = new Set(fullDaysSince(days, startedAt).map((d) => d.key));
   return days.map((d) => ({
     key: d.key,
     total: sumPackages(d, chosen),
-    limited: sumPackages(d, limited),
     measured: d.total > 0,
     counts: ours.has(d.key),
   }));
@@ -50,8 +49,6 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const [all, apps] = await Promise.all([systemUsage.completeDays(WEEKS * 7, now), listApps()]);
   // Free, the week is about the free app; with Premium about all of them.
   const chosen = activeApps(apps, isPremium(), settings.baseline?.perAppDailyMinutes ?? {}, settings.freeApp);
-  const limited = limitedApps(chosen, settings.appTimers);
-  const timers = timersOf(settings.appTimers, chosen);
   const thisWeek = all.slice(-7);
   const previous = all.slice(-14, -7);
   const first = thisWeek[0]?.key ?? dayKey(now);
@@ -74,26 +71,27 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
       WHERE a.category = 'ai' AND p.day_key >= ? AND p.day_key < ? AND p.outcome IS NOT NULL AND p.outcome != 'blocked'`,
     range,
   );
-  const scrolls = await db.getFirstAsync<{ n: number }>(
-    "SELECT COUNT(*) AS n FROM doomscroll_sessions WHERE outcome = 'stopped' AND day_key >= ? AND day_key < ?",
-    range,
-  );
-
   const before = settings.baseline
     ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
     : 0;
   const history = weekHistory(all.slice(0, -7), chosen, settings.startedAt);
-  const goal = settings.baseline ? timeBackFromTimers(timers, settings.baseline.perAppDailyMinutes, settings.age).weekly : 0;
+  const { deals, log } = useDeal.getState();
+  const goal = weeklyGain([...chosen].map((pkg) => ({ usual: settings.baseline?.perAppDailyMinutes[pkg] ?? 0, deal: dealOf({ deals }, pkg, now) })));
+  const turns = { used: 0, agreed: 0 };
+  for (const pkg of chosen) {
+    const week = deals[pkg] && turnsOver(log, pkg, deals[pkg], thisWeek.map((d) => d.key));
+    if (!week?.agreed) continue;
+    turns.used += week.used;
+    turns.agreed += week.agreed;
+  }
 
   const input: StoryInput = {
-    days: storyDays(thisWeek, chosen, limited, settings.startedAt),
-    previousDays: storyDays(previous, chosen, limited, settings.startedAt),
+    days: storyDays(thisWeek, chosen, settings.startedAt),
+    previousDays: storyDays(previous, chosen, settings.startedAt),
     intervals,
-    // One agreement per app counts turns, not minutes.
-    limitMin: dealMode() ? 0 : timersTotal(timers) || (Object.keys(settings.appTimers).length > 0 ? 0 : await getBudget()),
+    turns: turns.agreed > 0 ? turns : null,
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
-    scrollsStopped: scrolls?.n ?? 0,
     ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },
     // No "which pause worked" slide while the lab is off.
     labArms: settings.isModuleOn('lab') ? await loadLabArms() : [],
@@ -127,10 +125,9 @@ export function exampleWeekStory(): WeekStory {
     days: keys.map((key, i) => ({ key, total: [102, 98, 71, 105, 98, 120, 64][i]! })),
     previousDays: keys.map((key, i) => ({ key, total: [130, 118, 125, 140, 110, 150, 102][i]! })),
     intervals,
-    limitMin: 105,
+    turns: { used: 38, agreed: 56 },
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
-    scrollsStopped: 6,
     ai: { thoughtFirst: 7, solvedAlone: 4 },
     labArms: [
       { id: 'breathing8', alpha: 19, beta: 8 },

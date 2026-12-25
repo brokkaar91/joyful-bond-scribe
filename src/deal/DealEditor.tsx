@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { tr, trCount } from '@/i18n';
-import { FIRST_DEAL, LATE_FROM, MAX_TIMES, TURN_MINUTES, dealMinutes, isLate, morningAfter, type Deal } from '@/lib/deal';
+import { LATE_FROM, MAX_TIMES, TURN_MINUTES, dealMinutes, isLate, morningAfter, type Deal } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { SentenceEditor } from './Sentence';
-import { WORD_COLOR, timesWord, type Word } from './words';
+import { WORD_COLOR, capital, sentence, timesWord, type Word } from './words';
 
 /**
  * The sentence, the choice behind the word that was tapped, and what it comes
@@ -71,7 +71,7 @@ export default function DealEditor({
 
   return (
     <View style={{ gap: small ? space.md : space.base }}>
-      <SentenceEditor app={app} deal={deal} open={word} onOpen={setPicked} small={small} />
+      <SentenceEditor lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} open={word} onOpen={setPicked} small={small} />
 
       <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
         {word === 'times' ? (
@@ -130,8 +130,6 @@ export default function DealEditor({
   );
 }
 
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
 /** What the sentence comes to, against now. */
 function Gain({ total, usual, count, before }: { total: number | null; usual: number | null; count: number; before: boolean }) {
   const { c, t } = useTheme();
@@ -159,9 +157,6 @@ function Gain({ total, usual, count, before }: { total: number | null; usual: nu
     </View>
   );
 }
-
-/** What someone gets when nothing is known yet. */
-export const EMPTY_DEAL = FIRST_DEAL;
 
 const styles = StyleSheet.create({
   panel: { borderWidth: 1.5, borderRadius: 22, padding: space.md, gap: space.sm, minHeight: 92, justifyContent: 'center' },

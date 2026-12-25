@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { EMERGENCY_OPEN_MIN } from '@/lib/hardBlock';
-import { emergencyAvailable } from '@/services/strictCooldown';
+import { EMERGENCY_OPEN_MIN } from '@/lib/emergency';
+import { emergencyAvailable } from '@/services/emergency';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 

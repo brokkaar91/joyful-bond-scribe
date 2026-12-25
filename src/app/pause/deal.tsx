@@ -3,17 +3,19 @@ import { BackHandler, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { AppIcon, BreathingShield, ClosedShield, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
-import { SentenceWhy } from '@/deal/Sentence';
+import { PlanWhy, SentenceWhy } from '@/deal/Sentence';
 import { DEMOS, demoMoment, type DemoShield } from '@/deal/demo';
 import { shieldFor } from '@/deal/words';
 import { tr } from '@/i18n';
 import { EXTRA_WAIT_S, type DealMoment } from '@/lib/deal';
+import { appName } from '@/lib/appName';
 import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock } from '@/lib/format';
 import { dealStateOf, doneSince, startTurn } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
-import { endFocus, runningFocus } from '@/services/focus';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
+import { openAgain } from '@/services/plans';
+import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 
 const LIGHT = '#F1EDFF';
@@ -40,6 +42,7 @@ const BREATH_S = 8;
  */
 export default function DealShield() {
   const motion = useMotionOn();
+  const labels = useAppIcons((s) => s.labels);
   const params = useLocalSearchParams<{ package?: string; label?: string; over?: string; demo?: string }>();
   const demo = DEMOS.find((d) => d.key === params.demo)?.key as DemoShield | undefined;
   const pkg = demo ? 'com.instagram.android' : (params.package ?? '');
@@ -56,7 +59,7 @@ export default function DealShield() {
     const [moment, tapped] = await Promise.all([dealStateOf(pkg), doneSince(pkg)]);
     setWaited(false);
     setSince(tapped);
-    // Meanwhile it may be open (a "Not now" that was ended): then there is nothing to ask.
+    // Meanwhile it may be open ("Quiet time" that was ended): then there is nothing to ask.
     if (!moment || moment.state.kind === 'open') {
       await usePause.getState().resolve('opened', { timed: true });
       await leavePause('app');
@@ -106,8 +109,7 @@ export default function DealShield() {
   }
   async function endQuiet() {
     if (demo) return router.back();
-    const running = await runningFocus();
-    if (running) await endFocus(running);
+    await openAgain();
     await look();
   }
   async function undo() {
@@ -121,7 +123,7 @@ export default function DealShield() {
     <PauseLayout
       icon={<AppIcon packageName={pkg} label={app} size={40} />}
       name={app}
-      feature={tr('My agreement')}
+      feature={state.kind === 'closed' && state.why === 'quiet' ? (text.plan ? tr('Set time') : tr('Quiet time')) : tr('My agreement')}
       preview={demo !== undefined}
       emergency={<EmergencyOpen label={app} preview={demo !== undefined} onConfirm={() => void openNow()} />}
       title={text.title}
@@ -154,13 +156,14 @@ export default function DealShield() {
           {state.kind === 'ask' && !over ? (
             <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
           ) : null}
-          {state.kind === 'closed' && state.why === 'quiet' && !state.strict ? <TextButton label={tr('Open my apps again')} onPress={() => void endQuiet()} /> : null}
+          {state.kind === 'closed' && state.why === 'quiet' && !state.quiet.strict ? <TextButton label={tr('Open my apps again')} onPress={() => void endQuiet()} /> : null}
           {state.kind === 'closed' && state.why === 'done' && canUndo(since) ? <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} /> : null}
         </>
       }
     >
       {/* Not where something else closes it: then the sentence has nothing to explain. */}
       {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} /> : null}
+      {text.plan ? <PlanWhy plan={text.plan} labels={Object.fromEntries(text.plan.packages.map((p) => [p, p === pkg ? app : appName(p, labels[p])]))} /> : null}
     </PauseLayout>
   );
 }

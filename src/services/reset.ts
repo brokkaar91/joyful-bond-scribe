@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 
 import { activeDeepPauseSessions, deleteAllData } from '@/db';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { doomscrollReset } from '@/services/doomscroll';
+import { stopDealWatch } from '@/services/deal';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { clearUsageCache } from '@/services/usage';
 import { useAccount } from '@/store/account';
@@ -22,7 +22,7 @@ export async function deleteEverything(): Promise<void> {
   const sessions = await activeDeepPauseSessions().catch(() => []);
   for (const s of sessions) await PauseLoopNative.cancelDeepPause(s.id).catch(() => undefined);
 
-  await doomscrollReset();
+  await stopDealWatch();
   await deleteAllData();
   usePause.getState().forget();
   // Signed out on this phone; deleting the account itself is in Settings → Account.

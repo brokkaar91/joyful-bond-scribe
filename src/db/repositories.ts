@@ -1,14 +1,11 @@
-import { strictBudget } from '@/lib/budget';
 import { addDays, dayKey, startOfDay } from '@/lib/day';
 import { initialArms, LAB_ARM_IDS, type LabArm, type LabArmId } from '@/lib/lab';
 import type { DeepPauseSchedule, DeepPauseSession } from '@/lib/deepPause';
-import type { HardBlockFirmness, HardBlockRule, HardBlockRuleVersion, HardBlockTrigger } from '@/lib/hardBlock';
 import type { AppCategory } from '@/lib/pauseDecision';
 import type { Firmness } from '@/lib/firmness';
 
 import { withThinkFirst } from '@/data/apps';
 import { getDb } from './index';
-import type { DoomscrollSession } from '@/lib/doomscroll';
 
 /* ------------------------------------------------------------------ apps */
 
@@ -188,46 +185,6 @@ export async function needCounts(sinceDayKey: string): Promise<Record<string, nu
   return out;
 }
 
-/* --------------------------------------------------------------- budgets */
-
-export async function setBudget(budgetMin: number, date = new Date()): Promise<void> {
-  await getDb().runAsync(
-    `INSERT INTO budgets (day_key, budget_min) VALUES (?, ?)
-     ON CONFLICT(day_key) DO UPDATE SET budget_min = excluded.budget_min`,
-    [dayKey(date), budgetMin],
-  );
-}
-
-/**
- * Today's budget. Budgets are stored per day so a change is a fact about a day,
- * not a retroactive rewrite of the week; if today has no row we carry the most
- * recent one forward.
- */
-export async function getBudget(date = new Date()): Promise<number> {
-  const r = await getDb().getFirstAsync<{ budget_min: number }>(
-    'SELECT budget_min FROM budgets WHERE day_key <= ? ORDER BY day_key DESC LIMIT 1',
-    [dayKey(date)],
-  );
-  return r?.budget_min ?? 0;
-}
-
-/**
- * The budget a strict rule ("an hour over my limit") judges today by: the
- * lower of the one today started with and today's. Raising the limit then
- * only loosens the rule from tomorrow, like any other loosening (SPEC.md §7);
- * lowering it tightens at once. No budget (0) never counts as the lower one.
- */
-export async function getStrictBudget(date = new Date()): Promise<number> {
-  const [today, before] = await Promise.all([
-    getBudget(date),
-    getDb().getFirstAsync<{ budget_min: number }>(
-      'SELECT budget_min FROM budgets WHERE day_key < ? ORDER BY day_key DESC LIMIT 1',
-      [dayKey(date)],
-    ),
-  ]);
-  return strictBudget(before?.budget_min ?? 0, today);
-}
-
 /* ------------------------------------------------------------ facts seen */
 
 export async function markFactSeen(factId: string, at = new Date()): Promise<void> {
@@ -275,149 +232,11 @@ export async function saveLabArms(arms: LabArm[]): Promise<void> {
   });
 }
 
-/* -------------------------------------------------------- hard block */
-
-export async function listHardBlockRules(): Promise<HardBlockRule[]> {
-  const rows = await getDb().getAllAsync<{
-    id: string;
-    trigger_type: HardBlockTrigger;
-    packages: string;
-    firmness: HardBlockFirmness;
-    enabled: number;
-    effective_from: number;
-    from_hour: number | null;
-    to_hour: number | null;
-    previous: string | null;
-  }>('SELECT * FROM hard_block_rules');
-  return rows.map((r) => ({
-    id: r.id,
-    trigger: r.trigger_type,
-    packages: safeParseArray(r.packages),
-    firmness: r.firmness,
-    enabled: r.enabled === 1,
-    effectiveFrom: r.effective_from,
-    ...(r.from_hour !== null ? { fromHour: r.from_hour } : {}),
-    ...(r.to_hour !== null ? { toHour: r.to_hour } : {}),
-    previous: parseRuleVersions(r.previous),
-  }));
-}
-
-export async function saveHardBlockRule(rule: HardBlockRule): Promise<void> {
-  await getDb().runAsync(
-    `INSERT INTO hard_block_rules (id, trigger_type, packages, firmness, enabled, effective_from, from_hour, to_hour, previous)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET trigger_type = excluded.trigger_type,
-       packages = excluded.packages, firmness = excluded.firmness,
-       enabled = excluded.enabled, effective_from = excluded.effective_from,
-       from_hour = excluded.from_hour, to_hour = excluded.to_hour,
-       previous = excluded.previous`,
-    [
-      rule.id,
-      rule.trigger,
-      JSON.stringify(rule.packages),
-      rule.firmness,
-      rule.enabled ? 1 : 0,
-      rule.effectiveFrom,
-      rule.fromHour ?? null,
-      rule.toHour ?? null,
-      JSON.stringify(rule.previous ?? []),
-    ],
-  );
-}
-
-export async function emergencyUnlocksToday(now = new Date()): Promise<number> {
-  const r = await getDb().getFirstAsync<{ n: number }>(
-    'SELECT COUNT(*) AS n FROM emergency_unlocks WHERE day_key = ?',
-    [dayKey(now)],
-  );
-  return r?.n ?? 0;
-}
-
-export async function recordEmergencyUnlock(now = new Date()): Promise<void> {
-  await getDb().runAsync('INSERT INTO emergency_unlocks (day_key, used_at) VALUES (?, ?)', [
-    dayKey(now),
-    now.getTime(),
-  ]);
-}
-
-/* -------------------------------------------------------------- nudges */
-
-export async function recordNudge(trigger: string, now = new Date()): Promise<void> {
-  await getDb().runAsync(
-    'INSERT INTO nudges_sent (day_key, sent_at, trigger_type) VALUES (?, ?, ?)',
-    [dayKey(now), now.getTime(), trigger],
-  );
-}
-
-export async function nudgesToday(now = new Date()): Promise<{ count: number; lastSentAt: Date | null }> {
-  const r = await getDb().getFirstAsync<{ n: number; last: number | null }>(
-    'SELECT COUNT(*) AS n, MAX(sent_at) AS last FROM nudges_sent WHERE day_key = ?',
-    [dayKey(now)],
-  );
-  return { count: r?.n ?? 0, lastSentAt: r?.last ? new Date(r.last) : null };
-}
-
-export async function nudgeSentToday(trigger: string, now = new Date()): Promise<boolean> {
-  const r = await getDb().getFirstAsync<{ n: number }>(
-    'SELECT COUNT(*) AS n FROM nudges_sent WHERE day_key = ? AND trigger_type = ?',
-    [dayKey(now), trigger],
-  );
-  return (r?.n ?? 0) > 0;
-}
-
-/* ------------------------------------------------------------ doomscroll */
-
-export type DoomscrollRow = DoomscrollSession & { id: number; package: string; dayKey: string };
-
-export async function insertDoomscroll(p: { package: string; startedAt: number }): Promise<number> {
-  const r = await getDb().runAsync(
-    'INSERT INTO doomscroll_sessions (day_key, package, started_at) VALUES (?, ?, ?)',
-    [dayKey(new Date(p.startedAt)), p.package, p.startedAt],
-  );
-  return r.lastInsertRowId;
-}
-
-export async function updateDoomscroll(
-  id: number,
-  patch: Partial<Pick<DoomscrollSession, 'endedAt' | 'pauses' | 'outcome'>>,
-): Promise<void> {
-  const columns: Record<string, string> = {
-    endedAt: 'ended_at',
-    pauses: 'pauses',
-    outcome: 'outcome',
-  };
-  const sets: string[] = [];
-  const values: (string | number | null)[] = [];
-  for (const [key, column] of Object.entries(columns)) {
-    if (!(key in patch)) continue;
-    sets.push(`${column} = ?`);
-    values.push((patch as Record<string, string | number | null>)[key] ?? null);
-  }
-  if (sets.length === 0) return;
-  await getDb().runAsync(`UPDATE doomscroll_sessions SET ${sets.join(', ')} WHERE id = ?`, [...values, id]);
-}
-
-/** Stretches that started at or after `since`, oldest first. */
-export async function listDoomscroll(since: number): Promise<DoomscrollRow[]> {
-  const rows = await getDb().getAllAsync<{
-    id: number;
-    day_key: string;
-    package: string;
-    started_at: number;
-    ended_at: number | null;
-    pauses: number;
-    outcome: string | null;
-  }>('SELECT * FROM doomscroll_sessions WHERE started_at >= ? ORDER BY started_at', [since]);
-  return rows.map((r) => ({
-    id: r.id,
-    dayKey: r.day_key,
-    package: r.package,
-    startedAt: r.started_at,
-    endedAt: r.ended_at,
-    pauses: r.pauses,
-    outcome: (r.outcome as DoomscrollSession['outcome']) ?? null,
-  }));
-}
+/*
+ * The tables of the version with separate limits (budgets, hard_block_rules,
+ * emergency_unlocks, nudges_sent, doomscroll_sessions) stay in the schema,
+ * because migrations are append-only; nothing reads or writes them any more.
+ */
 
 /* ------------------------------------------------------------ settings */
 
@@ -465,32 +284,7 @@ export async function loadWeeklyReport<T>(weekStart: string): Promise<T | null> 
   }
 }
 
-/** A stored JSON array that we would rather read as empty than crash on. */
-/** The loosened versions of a strict rule; anything unreadable counts as none. */
-function parseRuleVersions(raw: string | null): HardBlockRuleVersion[] {
-  if (!raw) return [];
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (v): v is HardBlockRuleVersion =>
-        typeof v === 'object' && v !== null && Array.isArray((v as HardBlockRuleVersion).packages),
-    );
-  } catch {
-    return [];
-  }
-}
-
-function safeParseArray(raw: string): string[] {
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as string[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-/* ----------------------------------------------------------- deep pause */
+/* ------------------------------------- set times (src/lib/plan.ts) and "Quiet time" */
 
 export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
   const rows = await getDb().getAllAsync<{
@@ -515,31 +309,7 @@ export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
   }));
 }
 
-/** The session that is running now or still to end, if any. */
-export async function currentDeepPauseSession(now = new Date()): Promise<DeepPauseSession | null> {
-  const row = await getDb().getFirstAsync<{
-    id: string;
-    label: string;
-    started_at: number;
-    ends_at: number;
-    packages: string;
-    unbreakable: number;
-  }>('SELECT * FROM deep_pause_sessions WHERE ends_at > ? ORDER BY ends_at DESC LIMIT 1', [
-    now.getTime(),
-  ]);
-  return row
-    ? {
-        id: row.id,
-        label: row.label,
-        startedAt: row.started_at,
-        endsAt: row.ends_at,
-        packages: JSON.parse(row.packages) as string[],
-        unbreakable: row.unbreakable === 1,
-      }
-    : null;
-}
-
-/** Every session running now; they can overlap (a strict block during a Focus). */
+/** Every session running now; they can overlap ("Done for today" during "Quiet time"). */
 export async function activeDeepPauseSessions(now = new Date()): Promise<DeepPauseSession[]> {
   const rows = await getDb().getAllAsync<{
     id: string;
@@ -583,8 +353,7 @@ export async function deleteDeepPauseSession(id: string): Promise<void> {
 
 export async function saveDeepPauseSchedule(schedule: DeepPauseSchedule): Promise<void> {
   await getDb().runAsync(
-    // An upsert, not REPLACE: the row keeps its place, and the free version
-    // keeps the block that was made first (src/lib/premium.ts).
+    // An upsert, not REPLACE: the row keeps its place in the list.
     `INSERT INTO deep_pause_schedules
        (id, label, days, from_hour, to_hour, packages, unbreakable, enabled)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -602,10 +371,6 @@ export async function saveDeepPauseSchedule(schedule: DeepPauseSchedule): Promis
       schedule.enabled ? 1 : 0,
     ],
   );
-}
-
-export async function setDeepPauseScheduleEnabled(id: string, enabled: boolean): Promise<void> {
-  await getDb().runAsync('UPDATE deep_pause_schedules SET enabled = ? WHERE id = ?', [enabled ? 1 : 0, id]);
 }
 
 export async function deleteDeepPauseSchedule(id: string): Promise<void> {

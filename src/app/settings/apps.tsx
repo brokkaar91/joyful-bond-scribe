@@ -10,11 +10,9 @@ import { perPackageDaily } from '@/lib/usage';
 import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
-import { syncAppTimers } from '@/services/appTimers';
-import { moveBlocksToFreeApp } from '@/services/blocks';
-import { refuseFreeAppChange, refuseHeldDeal } from '@/services/strictGuard';
+import { refuseHeldDeal } from '@/services/locks';
+import { movePlansToFreeApp } from '@/services/plans';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { useDeal } from '@/store/deal';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
@@ -24,7 +22,7 @@ import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
-/** Settings → Apps: which apps get a pause, and which get Think first. */
+/** Which apps have an agreement (and which get Think first). */
 export default function AppsSettings() {
   const needsUsage = useNeedsUsageAccess();
   const { c, t } = useTheme();
@@ -32,7 +30,6 @@ export default function AppsSettings() {
   const entitled = usePremium((s) => s.entitled);
   const before = useSettings((s) => s.baseline?.perAppDailyMinutes);
   const freeApp = useSettings((s) => s.freeApp);
-  const deals = useDeal((s) => s.on);
   const setFreeApp = useSettings((s) => s.setFreeApp);
   const paused = activeApps(usage.apps, entitled, before ?? {}, freeApp);
   const thinkFirstOn = useSettings((s) => s.isModuleOn('ai'));
@@ -76,33 +73,30 @@ export default function AppsSettings() {
     } else if (row.selected !== on) {
       await usage.toggleApp(app.packageName);
     }
-    // A newly chosen app gets a timer; one switched off stops counting.
-    await syncAppTimers(average);
   }
 
   function toggle(app: PickerApp) {
     const pkg = app.packageName;
-    // Think first for AI apps is never limited.
     if (entitled || categoryFor(pkg) === 'ai') {
       if (!selected.has(pkg)) return void setApp(app, true);
       return void refuseHeldDeal(pkg).then((no) => (no ? undefined : setApp(app, false)));
     }
 
-    // Free: one app with a pause, and always the one you pick.
+    // Free: one app with an agreement, and always the one you pick.
     if (paused.has(pkg)) {
-      void refuseFreeAppChange(pkg).then((no) => (no ? undefined : setFreeApp(NO_FREE_APP).then(() => setApp(app, false))));
+      void refuseHeldDeal(pkg).then((no) => (no ? undefined : setFreeApp(NO_FREE_APP).then(() => setApp(app, false))));
       return;
     }
     const current = usage.apps.find((a) => paused.has(a.package) && a.category !== 'ai');
     const pick = () =>
       void setFreeApp(pkg)
         .then(() => setApp(app, true))
-        .then(() => moveBlocksToFreeApp(current?.package ?? null, pkg));
+        .then(() => movePlansToFreeApp(current?.package ?? null, pkg));
     if (!current) return pick();
     const name = appName(pkg, app.label);
-    void refuseFreeAppChange(current.package).then((no) => no ? undefined : Alert.alert(
+    void refuseHeldDeal(current.package).then((no) => no ? undefined : Alert.alert(
       tr('One app is free'),
-      tr('Now that is {current}. Pause {app} instead, or pause them all with Premium?', { current: appName(current.package, current.label), app: name }),
+      tr('Now that is {current}. Make an agreement for {app} instead, or for all of them with Premium?', { current: appName(current.package, current.label), app: name }),
       [
         { text: tr('Cancel'), style: 'cancel' },
         { text: tr('All of them'), onPress: () => requirePremium('apps') },
@@ -113,10 +107,10 @@ export default function AppsSettings() {
   }
 
   return (
-    <SettingsScreen help="apps"
+    <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Your apps')}
-      subtitle={FEATURES.ai ? tr('Tick the apps that get a pause. AI apps get Think first.') : deals ? tr('Tick the apps you want an agreement for.') : tr('Tick the apps that get a pause.')}
+      subtitle={FEATURES.ai ? tr('Tick the apps you want an agreement for. AI apps get Think first.') : tr('Tick the apps you want an agreement for.')}
       saveLabel={tr('Done')}
       onSave={() => {
         void syncNativeWatchLists();
@@ -144,7 +138,7 @@ export default function AppsSettings() {
 
       {!entitled ? (
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('One app is free, for as long as you like. With Premium you pause them all; apps marked “Resting” wait for that.')}
+          {tr('One app is free, for as long as you like. With Premium every app has an agreement; apps marked “Resting” wait for that.')}
         </Text>
       ) : null}
 
@@ -167,7 +161,7 @@ export default function AppsSettings() {
       />
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('Calls, text messages, maps, banking and login apps are never paused. Chat apps only if you switch them on here.')}
+        {tr('Calls, text messages, maps, banking and login apps never get a shield. Chat apps only if you switch them on here.')}
       </Text>
     </SettingsScreen>
   );

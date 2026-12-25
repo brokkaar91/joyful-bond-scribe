@@ -1,13 +1,10 @@
-import type { DeepPauseSchedule } from '../deepPause';
-import type { HardBlockRule } from '../hardBlock';
+import type { Plan } from '../plan';
 import {
   FREE_APPS,
   FREE_ENTITLEMENT,
   NO_FREE_APP,
   RENEWING_GRACE_MS,
   activeApps,
-  activeRules,
-  activeSchedules,
   restingApps,
   entitlementValid,
   followFreeApp,
@@ -17,7 +14,7 @@ import {
 
 const app = (pkg: string, category = 'scroll', selected = true) => ({ package: pkg, category, selected });
 
-const schedule = (id: string, over: Partial<DeepPauseSchedule> = {}): DeepPauseSchedule => ({
+const schedule = (id: string, over: Partial<Plan> = {}): Plan => ({
   id,
   label: id,
   days: [1, 2, 3, 4, 5],
@@ -31,15 +28,10 @@ const schedule = (id: string, over: Partial<DeepPauseSchedule> = {}): DeepPauseS
 
 describe('modules', () => {
   it('keeps the free modules free and asks Premium for the rest', () => {
-    expect(moduleAllowed('scroll', false)).toBe(true);
     expect(moduleAllowed('ai', false)).toBe(true);
-    expect(moduleAllowed('budget', false)).toBe(true);
-    // Deep Pause is free up to its limits, not locked as a whole.
-    expect(moduleAllowed('deep', false)).toBe(true);
-    expect(moduleAllowed('hard', false)).toBe(true);
     expect(moduleAllowed('websites', false)).toBe(true);
     expect(moduleAllowed('browserAi', false)).toBe(false);
-    expect(moduleAllowed('hard', true)).toBe(true);
+    expect(moduleAllowed('browserAi', true)).toBe(true);
   });
 });
 
@@ -112,50 +104,14 @@ describe('activeApps', () => {
   });
 });
 
-describe('blocks', () => {
+describe('set times and the free app', () => {
   const ig = 'com.instagram.android';
   const tt = 'com.zhiliaoapp.musically';
-
-  it('runs every block with Premium, untouched', () => {
-    const list = [schedule('night', { packages: [ig, tt], unbreakable: true }), schedule('work')];
-    expect(activeSchedules(list, true, new Set())).toBe(list);
-  });
-
-  it('closes only the free app without Premium, in as many blocks as it is in, and keeps the lock', () => {
-    const list = [
-      schedule('night', { packages: [ig, tt], unbreakable: true }),
-      schedule('work', { packages: [ig] }),
-      schedule('tiktok', { packages: [tt] }),
-      schedule('off', { packages: [ig], enabled: false }),
-    ];
-    const free = activeSchedules(list, false, new Set([ig]));
-    expect(free.map((s) => s.id)).toEqual(['night', 'work', 'off']);
-    expect(free.map((s) => s.packages)).toEqual([[ig], [ig], [ig]]);
-    expect(free.map((s) => s.unbreakable)).toEqual([true, false, false]);
-    // The block itself is not changed: with Premium TikTok closes again.
-    expect(list[0]!.packages).toEqual([ig, tt]);
-    // No free app at all: nothing closes.
-    expect(activeSchedules(list, false, new Set())).toEqual([]);
-  });
-
-  it('takes the blocks along to another free app, and keeps the old one for Premium', () => {
-    const list = [schedule('night', { packages: [ig] }), schedule('both', { packages: [ig, tt] }), schedule('games', { packages: ['game'] })];
+  it('go along to another free app, and keep the old one for Premium', () => {
+    const list = [schedule('night', { packages: [ig] }), schedule('both', { packages: [ig, tt] }), schedule('games', { packages: ['game'] }), schedule('all', { packages: ['*'] })];
     expect(followFreeApp(list, ig, tt)).toEqual([{ ...list[0], packages: [ig, tt] }]);
-    // The old free app was switched off first: every block gets the new one.
+    // The old free app was switched off first: every one that names its apps gets the new one.
     expect(followFreeApp(list, null, tt).map((s) => s.id)).toEqual(['night', 'games']);
-    const moved = [{ ...list[0]!, packages: [ig, tt] }];
-    expect(activeSchedules(moved, false, new Set([tt]))[0]!.packages).toEqual([tt]);
-    expect(followFreeApp(moved, tt, ig)).toEqual([]);
-  });
-
-  it('locks only the free app by itself, also in a rule loosened today', () => {
-    const rule: HardBlockRule = {
-      id: 'r', trigger: 'always', packages: [ig, tt], firmness: 'until-rule-ends', enabled: true, effectiveFrom: 0,
-      previous: [{ trigger: 'after-23', packages: [tt, ig], firmness: 'until-rule-ends', enabled: true }],
-    };
-    const [free] = activeRules([rule], false, new Set([ig]));
-    expect(free!.packages).toEqual([ig]);
-    expect(free!.previous![0]!.packages).toEqual([ig]);
-    expect(activeRules([rule], true, new Set([ig]))[0]).toBe(rule);
+    expect(followFreeApp([{ ...list[0]!, packages: [ig, tt] }], tt, ig)).toEqual([]);
   });
 });

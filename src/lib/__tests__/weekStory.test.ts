@@ -10,10 +10,9 @@ function input(over: Partial<StoryInput> = {}): StoryInput {
     days: KEYS.map((key, i) => ({ key, total: [102, 98, 71, 105, 98, 120, 64][i]! })),
     previousDays: KEYS.map((key, i) => ({ key, total: [130, 118, 125, 140, 110, 150, 102][i]! })),
     intervals: [],
-    limitMin: 105,
+    turns: { used: 38, agreed: 56 },
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
-    scrollsStopped: 6,
     ai: { thoughtFirst: 7, solvedAlone: 4 },
     labArms: [],
     history: [
@@ -37,7 +36,7 @@ describe('week story numbers', () => {
     expect(s.wonBack).toBe((165 - 94) * 7);
     expect(s.best).toBe(6);
     expect(s.hardest).toBe(5);
-    expect(s.onTrack).toBe(6);
+    expect(s.turns).toEqual({ used: 38, agreed: 56 });
   });
 
   it('knows the best week, the streaks and the years', () => {
@@ -105,7 +104,7 @@ describe('screens', () => {
 
   it('leaves out what it cannot show, and always ends on "spent"', () => {
     const thin = buildWeekStory(
-      input({ days: KEYS.map((key) => ({ key, total: 0 })), previousDays: KEYS.map((key) => ({ key, total: 0 })), beforeDaily: 0, history: [], pauses: { total: 0, letGo: 0 }, scrollsStopped: 0, ai: { thoughtFirst: 0, solvedAlone: 0 } }),
+      input({ days: KEYS.map((key) => ({ key, total: 0 })), previousDays: KEYS.map((key) => ({ key, total: 0 })), beforeDaily: 0, history: [], pauses: { total: 0, letGo: 0 }, ai: { thoughtFirst: 0, solvedAlone: 0 } }),
     );
     expect(thin.screens).toEqual(['spent']);
     const full = buildWeekStory(input());
@@ -125,14 +124,6 @@ describe('week report (WR2A)', () => {
     const six = appSplit([app('a', 10, 5), app('b', 40, 50), app('c', 20, 20), app('d', 5, 0), app('e', 3, 9), app('f', 0, 0)]);
     expect(six).toHaveLength(4);
     expect(six.at(-1)).toMatchObject({ other: true, minutes: 8, previous: 9 });
-  });
-
-  it('says per day whether it stayed within the limit, and nothing without one', () => {
-    const s = buildWeekStory(input({ limitMin: 100 }));
-    expect(s.timerDays).toEqual([false, true, true, false, true, false, true]);
-    expect(buildWeekStory(input({ limitMin: 0 })).timerDays.every((d) => d === null)).toBe(true);
-    const gap = buildWeekStory(input({ days: KEYS.map((key, i) => ({ key, total: i === 2 ? 0 : 50 })) }));
-    expect(gap.timerDays.at(2)).toBeNull();
   });
 
   it('compares won back with the week before, only when both are known', () => {
@@ -164,7 +155,6 @@ describe('honest numbers (audit 2026-12-21)', () => {
     expect(s.avg).toBe(60);
     expect(s.wonBack).toBe(5 * (165 - 60));
     expect(s.best).toBe(2);
-    expect(s.timerDays.slice(0, 2)).toEqual([null, null]);
   });
 
   it('a whole day without one of your apps does count, as the best day', () => {
@@ -178,7 +168,6 @@ describe('honest numbers (audit 2026-12-21)', () => {
     const s = buildWeekStory(input({ days: totals([20, 20, 20, 100, 100, 100, 100]).map((d, i) => ({ ...d, counts: i > 2 })) }));
     expect(s.wonBack).toBe(4 * (165 - 100));
     expect(s.years!.now).toBeCloseTo(buildWeekStory(input({ days: totals([100, 100, 100, 100, 100, 100, 100]) })).years!.now, 5);
-    expect(s.timerDays.slice(0, 3)).toEqual([null, null, null]);
     // A week before ScreenLimit cannot have won back anything to compare with.
     expect(buildWeekStory(input({ previousDays: input().previousDays.map((d) => ({ ...d, counts: false })) })).wonBackChange).toBeNull();
   });
@@ -194,12 +183,6 @@ describe('honest numbers (audit 2026-12-21)', () => {
     expect(s.previousAvg).toBe(0);
     expect(s.comparable).toBe(false);
     expect(buildWeekStory(input()).comparable).toBe(true);
-  });
-
-  it('judges the limit on the apps that have one', () => {
-    // 90 minutes of chat without a limit do not break a 60-minute limit on Instagram.
-    const s = buildWeekStory(input({ limitMin: 60, days: KEYS.map((key) => ({ key, total: 140, limited: 50, measured: true })) }));
-    expect(s.timerDays.every((d) => d === true)).toBe(true);
   });
 });
 

@@ -5,7 +5,6 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  DoomscrollCard,
   FactCard,
   GlassButton,
   GlassCard,
@@ -17,7 +16,6 @@ import {
   UsageAccessNotice,
   useNeedsUsageAccess,
   useOnShow,
-  HelpButton,
 } from '@/components';
 import { categoryFor } from '@/data/apps';
 import { FACTS } from '@/data/facts';
@@ -35,7 +33,6 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import DealWeekCard from '@/deal/DealWeekCard';
 import { useCounted } from '@/simple/useCounted';
-import { useDeal } from '@/store/deal';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
@@ -64,7 +61,6 @@ export default function Week() {
   const settings = useSettings();
   const chosen = useCounted();
   const entitled = usePremium((s) => s.entitled);
-  const deals = useDeal((s) => s.on);
 
   const [rows, setRows] = useState<Row[]>([]);
   /** The last fourteen full days from Android's log, oldest first. */
@@ -161,7 +157,6 @@ export default function Week() {
               {tr('Your week')}
             </Text>
           </View>
-          <HelpButton spot="insights" />
         </View>
 
         <GlassCard style={styles.hero}>
@@ -208,7 +203,7 @@ export default function Week() {
           <Icon name="chev" size={16} color={c.textMuted} />
         </Pressable>
 
-        {deals ? <DealWeekCard days={shown.map((d) => d.key)} /> : null}
+        <DealWeekCard days={shown.map((d) => d.key)} />
 
         {hasBefore && back.totalMinutes > 0 ? (
           <Pressable
@@ -322,16 +317,14 @@ export default function Week() {
           ) : null}
         </GlassCard>
 
-        {deals ? null : <DoomscrollCard from={shown[0]!.key} to={lastShown.key} />}
-
-        {tip && !deals ? (
+        {tip ? (
           <GlassCard style={[styles.card, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
             <View style={styles.tipHead}>
               <Icon name="bulb" size={20} color={c.accent} />
               <Text style={[t.label, { color: c.accent }]}>{tr('Try this next week')}</Text>
             </View>
             <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textPrimary }]}>{tip.text}</Text>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/blocks')} style={styles.tipBtn}>
+            <Pressable accessibilityRole="button" onPress={() => router.push(tip.from === null ? '/today' : { pathname: '/plan', params: { from: String(tip.from) } })} style={styles.tipBtn}>
               <Text style={[t.button, { color: c.link }]}>{tip.action}</Text>
               <Icon name="chev" size={16} color={c.link} />
             </Pressable>

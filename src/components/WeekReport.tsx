@@ -5,7 +5,7 @@ import Svg, { Circle, Polyline } from 'react-native-svg';
 import { appName } from '@/lib/appName';
 import { formatHour, numberSize } from '@/lib/format';
 import { durationLabel as formatDuration } from '@/lib/slider';
-import { dayInitials, formatWeekRange } from '@/lib/week';
+import { formatWeekRange } from '@/lib/week';
 import { keyStart, type WeekStory } from '@/lib/weekStory';
 import { formatYears } from '@/lib/years';
 import { space, useTheme } from '@/theme';
@@ -30,14 +30,13 @@ function signed(min: number): string {
 /** The facts both the screen and the share image draw from, decided once. */
 function facts(story: WeekStory) {
   const weeks = story.weeks.slice(-MAX_WEEKS);
-  const judged = story.timerDays.filter((d): d is boolean => d !== null);
   const hourTotal = story.hours.reduce((a, b) => a + b, 0);
   const peak = hourTotal >= 30 ? story.hours.indexOf(Math.max(...story.hours)) : null;
   return {
     won: story.before > 0 && story.wonBack > 0,
     weeks: weeks.length >= 2 ? weeks : null,
     letGo: story.wins.pauses > 0 ? Math.round((story.wins.letGo / story.wins.pauses) * 100) : null,
-    within: judged.length > 0 ? { ok: judged.filter(Boolean).length, of: judged.length } : null,
+    turns: story.turns && { left: Math.max(0, story.turns.agreed - story.turns.used), of: story.turns.agreed },
     peak,
     years: story.years && story.years.back >= 0.1 ? story.years.back : null,
     autopilot: story.autopilot.quick > 0 ? Math.round(story.autopilot.share * 100) : null,
@@ -110,7 +109,6 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
   const apps = teaser ? story.apps.filter((a) => !a.other).slice(0, 1) : story.apps;
   const totalApps = story.apps.reduce((a, x) => a + x.minutes, 0);
   const compareApps = story.comparable;
-  const initials = dayInitials(story.days.map((d) => d.key));
   const nameOf = (a: WeekStory['apps'][number]) => (a.other ? tr('Other apps') : appName(a.pkg, labels[a.pkg], a.label));
 
   // Half-width tiles; an odd one out at the end takes the whole row.
@@ -154,9 +152,7 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
           <View style={[styles.trackFill, { width: `${letGo}%`, backgroundColor: c.accent }]} />
         </View>
         <Text style={[styles.note, { color: c.textSecondary }]}>
-          {story.wins.scrollsStopped > 0
-            ? tr('{letGo} of {pauses} not opened · {n} long scrolls stopped', { letGo: story.wins.letGo, pauses: story.wins.pauses, n: story.wins.scrollsStopped })
-            : tr('{letGo} of {pauses} not opened', { letGo: story.wins.letGo, pauses: story.wins.pauses })}
+          {tr('{letGo} of {pauses} not opened', { letGo: story.wins.letGo, pauses: story.wins.pauses })}
         </Text>
       </Tile>
     ));
@@ -178,22 +174,16 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
       </Tile>
     ));
   }
-  const within = f.within;
-  if (within) {
+  const turns = f.turns;
+  if (turns) {
     small.push((wide) => (
-      <Tile key="timers" wide={wide} label={tr('{ok} of {of} days within your limits', { ok: within.ok, of: within.of })}>
-        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Within your limits')}</Text>
-        <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>{tr('{ok} of {of}', { ok: within.ok, of: within.of })}</Text>
-        <View style={styles.dayDots}>
-          {story.timerDays.map((d, i) => (
-            <View
-              key={story.days[i]?.key ?? i}
-              style={[styles.dayDot, { backgroundColor: d === null ? 'rgba(255,255,255,0.08)' : d ? c.accent : 'rgba(243,179,122,0.7)' }]}
-            >
-              <Text style={[styles.dayDotText, { color: d === null ? c.textMuted : c.textOnAccent }]}>{initials[i]?.slice(0, 1)}</Text>
-            </View>
-          ))}
+      <Tile key="turns" wide={wide} label={trCount(turns.left, '{n} time left over of the {of} you agreed on', '{n} times left over of the {of} you agreed on', { of: turns.of })}>
+        <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Left over')}</Text>
+        <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>{trCount(turns.left, '{n} time', '{n} times')}</Text>
+        <View style={[styles.track, { backgroundColor: 'rgba(255,255,255,0.12)' }]}>
+          <View style={[styles.trackFill, { width: `${Math.round((turns.left / turns.of) * 100)}%`, backgroundColor: '#C4B5FD' }]} />
         </View>
+        <Text style={[styles.note, { color: c.textSecondary }]}>{tr('of the {of} you agreed on', { of: turns.of })}</Text>
       </Tile>
     ));
   }
@@ -312,7 +302,7 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
     });
   }
   if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of pauses, I did something else') });
-  if (f.within) stats.push({ big: tr('{ok} of {of}', { ok: f.within.ok, of: f.within.of }), small: tr('days within my limits') });
+  if (f.turns && f.turns.left > 0) stats.push({ big: trCount(f.turns.left, '{n} time', '{n} times'), small: tr('left over from what I agreed on') });
   if (f.years !== null) stats.push({ big: tr('+{n} yrs', { n: formatYears(f.years) }), small: tr('back by age 80'), violet: true });
 
   return (
@@ -399,9 +389,6 @@ const styles = StyleSheet.create({
   track: { height: 6, borderRadius: 3, overflow: 'hidden' },
   trackFill: { height: 6, borderRadius: 3 },
   hours: { flexDirection: 'row', alignItems: 'flex-end', gap: 1.5, height: 34 },
-  dayDots: { flexDirection: 'row', gap: 4 },
-  dayDot: { flex: 1, height: 18, borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
-  dayDotText: { fontSize: 9, fontWeight: '700' },
   card: { width: 360, height: 640, padding: 22, gap: 10, backgroundColor: '#070A12' },
   cardTile: { padding: 12, borderRadius: 18, borderWidth: 1, gap: 4 },
 });

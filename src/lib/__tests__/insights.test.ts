@@ -39,7 +39,9 @@ describe('thinkFirstRate', () => {
 
 describe('tipFor', () => {
   it('suggests something for each time band, and nothing without data', () => {
-    expect(tipFor('late')?.action).toBe('Set up Bedtime');
+    // A set time that starts when it pulls; late at night it is the evening of the agreement itself.
+    expect((['morning', 'midday', 'evening', 'late'] as const).map((band) => tipFor(band)?.from)).toEqual([7, 12, 19, null]);
+    expect(tipFor('evening')?.action).toBe('Close them from 19:00');
     expect(tipFor(null)).toBeNull();
   });
 });

@@ -1,45 +1,24 @@
-import { tr } from '@/i18n';
-
 /**
  * Build-time feature flags (CLAUDE.md rule 9).
  *
- * Every module has BOTH a build-time flag here and a user toggle in Settings →
- * Modules (A5). If a flag is false the module is not compiled into the UI at
- * all, so a module that causes trouble in Google Play review can be shipped
- * disabled without blocking the launch.
+ * A module has BOTH a build-time flag here and the user's own switch. If a flag
+ * is false the module is not in the UI at all, so one that causes trouble in
+ * Google Play review can be shipped disabled without blocking the launch.
  *
- * A module is active only when `FEATURES[x] && userModules[x]`; see
- * `src/lib/modules.ts`.
+ * The agreement per app, set times and "Quiet time" have no flag: they are
+ * ScreenLimit (docs/AFSPRAAK.md).
  */
-export type ModuleKey =
-  | 'scroll'
-  | 'doomscroll'
-  | 'ai'
-  | 'budget'
-  | 'nudges'
-  | 'facts'
-  | 'lab'
-  | 'deep'
-  | 'hard'
-  | 'browserAi'
-  | 'websites'
-  | 'circle';
+export type ModuleKey = 'ai' | 'facts' | 'lab' | 'browserAi' | 'websites' | 'circle';
 
 export const FEATURES: Record<ModuleKey, boolean> = {
-  scroll: true,
-  doomscroll: true,
   // Off (Geoff, 2026-10-12: "think first uit deze versie halen"). The code
-  // stays, so it can come back later. Without Think first, AI apps get the
-  // ordinary pause (src/data/apps.ts withThinkFirst).
+  // stays, so it can come back later. Without Think first, AI apps are apps
+  // like any other (src/data/apps.ts withThinkFirst).
   ai: false,
-  budget: true,
-  nudges: true,
   facts: true,
   // Off for v1 (Geoff, 2026-12-05: fewer features, a clearer app). The code
   // stays, so they can come back later.
   lab: false,
-  deep: true,
-  hard: true,
   // Think first on AI sites in the browser: part of Think first, so off with it.
   browserAi: false,
   websites: true,
@@ -48,113 +27,19 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   circle: false,
 };
 
-/** Defaults for the user-facing toggles at first launch (SPEC.md §6, §7). */
+/** The user's own switches at first launch. */
 export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
-  scroll: true,
-  doomscroll: true,
   ai: true,
-  budget: true,
-  nudges: true,
   facts: true,
   lab: true,
-  deep: true,
-  hard: false,
   browserAi: false,
   // Inert until the user adds a site; the address bar is read only then.
   websites: true,
   circle: false,
 };
 
-/**
- * `premium` marks a module that needs Premium as a whole. The others are free,
- * whole, for one app (src/lib/premium.ts).
- */
-export const MODULE_META: Record<ModuleKey, { title: string; description: string; premium: boolean }> = {
-  scroll: {
-    get title() { return tr('Scroll control'); },
-    get description() { return tr('Pauses before your chosen apps open'); },
-    premium: false,
-  },
-  doomscroll: {
-    get title() { return tr('Scroll limit'); },
-    get description() { return tr('A pause in the middle of a long scroll, a little longer each time'); },
-    // Free with your own times and dimming (Geoff, 2026-12-23), for the free app.
-    premium: false,
-  },
-  ai: {
-    get title() { return tr('Think first'); },
-    get description() { return tr('Think first before AI apps open'); },
-    premium: false,
-  },
-  budget: {
-    get title() { return tr('App limit'); },
-    get description() { return tr('Longer pauses once your time is up'); },
-    premium: false,
-  },
-  nudges: {
-    get title() { return tr('Nudges'); },
-    get description() { return tr('Reminders about what you care about'); },
-    premium: false,
-  },
-  facts: {
-    get title() { return tr('Awareness facts'); },
-    get description() { return tr('Short, sourced facts during pauses'); },
-    premium: false,
-  },
-  lab: {
-    get title() { return tr('The lab'); },
-    get description() { return tr('Learns which pause works for you'); },
-    premium: true,
-  },
-  deep: {
-    get title() { return tr('Focus'); },
-    get description() { return tr('Scheduled or unbreakable focus sessions'); },
-    premium: false,
-  },
-  hard: {
-    get title() { return tr('Strict mode'); },
-    get description() { return tr('Blocks you can’t stop halfway, only when you switch them on'); },
-    premium: false,
-  },
-  browserAi: {
-    get title() { return tr('Browser AI'); },
-    get description() { return tr('Also think first on AI sites in your browser'); },
-    premium: true,
-  },
-  websites: {
-    get title() { return tr('Site block'); },
-    get description() { return tr('Block the sites on your list in your browser'); },
-    premium: false,
-  },
-  circle: {
-    get title() { return tr('Your circle'); },
-    get description() { return tr('Friend, partner or family, together'); },
-    premium: true,
-  },
-};
-
-/**
- * Modules without a switch of their own since the Modules screen went
- * (Geoff, 2026-12-05): they only act once set up (a timer, a Focus, a nudge
- * trigger), so they count as on, also for someone who switched one off before.
- */
-export const MODULES_WITHOUT_SWITCH: ModuleKey[] = ['scroll', 'budget', 'nudges', 'deep'];
-
-/** The order modules are listed in A5. */
-export const MODULE_ORDER: ModuleKey[] = [
-  'scroll',
-  'doomscroll',
-  'ai',
-  'budget',
-  'nudges',
-  'facts',
-  'lab',
-  'deep',
-  'hard',
-  'browserAi',
-  'websites',
-  'circle',
-];
+/** Modules that need Premium as a whole. Everything else is free, whole, for one app (src/lib/premium.ts). */
+export const PREMIUM_MODULES: ModuleKey[] = ['lab', 'browserAi', 'circle'];
 
 /**
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).

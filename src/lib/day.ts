@@ -43,10 +43,6 @@ export function dayKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-export function sameDay(a: Date, b: Date): boolean {
-  return dayKey(a) === dayKey(b);
-}
-
 /**
  * Whole calendar days from the day `from` falls in to the day `to` falls in:
  * 1 from 23:00 to 08:00 the next morning. Rounded, because the days that

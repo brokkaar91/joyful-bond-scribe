@@ -17,13 +17,10 @@ import {
   useOnShow,
   type IconName,
 } from '@/components';
-import { DEAL_DEFAULT } from '@/config/trial';
-import { timersTotal } from '@/lib/appTimers';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { usePermissions } from '@/store/permissions';
-import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -60,7 +57,7 @@ export default function ShieldStep() {
       key: 'usage',
       icon: 'bars',
       title: tr('Count your minutes'),
-      body: DEAL_DEFAULT ? tr('Usage access. Android’s own count, so you see what it brings you.') : tr('Usage access. Android’s own count, so your limits are right.'),
+      body: tr('Usage access. Android’s own count, so you see what it brings you.'),
       on: perms.usageStats,
     },
     {
@@ -74,15 +71,12 @@ export default function ShieldStep() {
   const allOn = rows.every((r) => r.on);
   const firstOff = rows.find((r) => !r.on);
   const backupOn = perms.usageStats && perms.overlay;
-  // The widget shows what is left of the limits, so it needs both: a limit, and usage access to measure.
-  const hasTimers = useSettings((s) => timersTotal(s.appTimers) > 0);
-  // With one agreement per app it shows the turns, which every chosen app has.
+  // The widget shows the turns of the chosen apps: without one there is nothing to show.
   const hasApps = useUsage((s) => s.apps.some((a) => a.selected));
-  const hasLimits = DEAL_DEFAULT ? hasApps : hasTimers;
   const next = useCallback(() => {
     setSheet(null);
-    router.push(Platform.OS === 'android' && perms.usageStats && hasLimits ? '/onboarding/widget' : '/onboarding/done');
-  }, [perms.usageStats, hasLimits]);
+    router.push(Platform.OS === 'android' && hasApps ? '/onboarding/widget' : '/onboarding/done');
+  }, [hasApps]);
 
   // Both switches of the backup are on: back from Android's page, straight on.
   useEffect(() => {
@@ -191,8 +185,8 @@ export default function ShieldStep() {
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {perms.usageStats
-                ? tr('The pause then comes a second or two later, and Site block doesn’t work. All it needs is this one: show on top of other apps.')
-                : tr('The pause then comes a second or two later, and Site block doesn’t work. It starts with usage access.')}
+                ? tr('Your shield then comes a second or two later, and websites can’t be closed. All it needs is this one: show on top of other apps.')
+                : tr('Your shield then comes a second or two later, and websites can’t be closed. It starts with usage access.')}
             </Text>
             <SettingsPhone kind={perms.usageStats ? 'overlay' : 'usage'} />
           </>

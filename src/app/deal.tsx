@@ -6,10 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppIcon, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground, TextButton } from '@/components';
 import DealEditor from '@/deal/DealEditor';
 import { useDeals, type DealRow } from '@/deal/useDeals';
-import { wholeDeal } from '@/deal/words';
+import { WORD_COLOR, planWhen, wholeDeal } from '@/deal/words';
 import { tr } from '@/i18n';
 import { dealDay, isHeld, isLooser, type Deal } from '@/lib/deal';
 import { formatClock } from '@/lib/format';
+import { closes, type Plan } from '@/lib/plan';
 import { averageOpens } from '@/lib/usage';
 import { dealsChanged } from '@/services/deal';
 import { openAgainToday } from '@/services/doneForToday';
@@ -26,16 +27,17 @@ export default function DealScreen() {
   useEffect(() => {
     if (apps.ready && !row) router.replace('/(tabs)/today');
   }, [apps.ready, row]);
-  return row ? <Agreement key={pkg} row={row} all={apps.deals.map((r) => r.pkg)} usual={apps.usual[pkg] ?? null} now={apps.now} reload={apps.reload} /> : <ScreenBackground>{null}</ScreenBackground>;
+  if (!row) return <ScreenBackground>{null}</ScreenBackground>;
+  return <Agreement key={pkg} row={row} all={apps.deals.map((r) => r.pkg)} plans={apps.plans.filter((p) => p.enabled && closes(p, pkg))} usual={apps.usual[pkg] ?? null} now={apps.now} reload={apps.reload} />;
 }
 
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/today'));
 
-function Agreement({ row, all, usual, now, reload }: { row: DealRow; all: string[]; usual: number | null; now: Date; reload: () => Promise<void> }) {
+function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all: string[]; /** Set times that close this app too. */ plans: Plan[]; usual: number | null; now: Date; reload: () => Promise<void> }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const small = useWindowDimensions().height < 700;
-  const { pkg, label, saved, record, deal: today } = row;
+  const { pkg, label, saved, record, state, deal: today } = row;
   // What waits for tomorrow is what they chose last, so that is what they go on with.
   const waiting = saved.next && saved.next.day > dealDay(now) ? saved.next.deal : null;
   const [draft, setDraft] = useState<Deal>(waiting ?? today);
@@ -65,9 +67,9 @@ function Agreement({ row, all, usual, now, reload }: { row: DealRow; all: string
         </Text>
       </View>
       <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]}>
-        {row.doneUntil ? (
+        {state.kind === 'closed' && state.why === 'done' && state.until !== null ? (
           <GlassCard style={[styles.done, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
-            <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Done for today · until {time}', { time: formatClock(new Date(row.doneUntil)) })}</Text>
+            <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Done for today · until {time}', { time: formatClock(new Date(state.until)) })}</Text>
             <TextButton label={tr('Open again')} onPress={() => void openAgainToday(pkg).then(() => dealsChanged([pkg])).then(reload)} />
           </GlassCard>
         ) : null}
@@ -84,6 +86,21 @@ function Agreement({ row, all, usual, now, reload }: { row: DealRow; all: string
             </Text>
           </View>
         ) : null}
+        {plans.map((plan) => (
+          <Pressable
+            key={plan.id}
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/plan', params: { id: plan.id } })}
+            style={({ pressed }) => [styles.plan, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: pressed ? 0.7 : 1 }]}
+          >
+            <Icon name="cal" size={18} color={WORD_COLOR.from} />
+            <View style={{ flex: 1 }}>
+              <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{tr('Also closed: {plan}', { plan: plan.label })}</Text>
+              <Text style={[t.caption, { color: c.textSecondary }]}>{planWhen(plan)}</Text>
+            </View>
+            <Icon name="chev" size={16} color={c.textMuted} />
+          </Pressable>
+        ))}
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
         <PrimaryButton label={later ? tr('That’s the deal, from tomorrow') : tr('That’s the deal')} onPress={() => void save([pkg])} />
@@ -99,5 +116,6 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.lg, gap: space.base },
   done: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderRadius: 20, paddingVertical: space.xs },
   later: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, borderRadius: 18, padding: space.md },
+  plan: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, borderRadius: 18, paddingHorizontal: space.md, paddingVertical: space.sm },
   footer: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
 });

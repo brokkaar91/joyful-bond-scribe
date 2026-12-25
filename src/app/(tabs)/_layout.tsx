@@ -5,7 +5,7 @@ import { TabBar } from '@/components';
 import { tr } from '@/i18n';
 
 /**
- * Today · Rules · Insights (docs/EENVOUDIG.md). Settings and Your path are routes in the same
+ * Today · Insights (docs/AFSPRAAK.md). Settings and Your path are routes in the same
  * navigator, reached from Today's gear and from Settings, not tabs of their own.
  */
 export default function TabsLayout() {
@@ -15,7 +15,6 @@ export default function TabsLayout() {
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}
     >
       <Tabs.Screen name="today" options={{ title: tr('Today') }} />
-      <Tabs.Screen name="blocks" options={{ title: tr('Rules') }} />
       <Tabs.Screen name="week" options={{ title: tr('Insights') }} />
       <Tabs.Screen name="more" options={{ title: tr('Settings') }} />
       <Tabs.Screen name="path" options={{ title: tr('Your path') }} />

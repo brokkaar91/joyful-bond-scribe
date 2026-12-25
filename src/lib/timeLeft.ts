@@ -1,143 +1,97 @@
-import { BUDGET_WARN_RATIO } from '@/config/constants';
 import { tr, trCount } from '@/i18n';
 
 import { NO_TURNS, dealDay, isLate, morningAfter, turnsLeft, type Deal } from './deal';
+import { nextWindow } from './deepPause';
 import { formatClock, formatDuration } from './format';
+import { quietOf, type Closings, type Plan, type Quiet, type Skips } from './plan';
 
 /**
- * The numbers on the all-in-one widget (Geoff, 2026-12-24: "Alles in één"):
- * how much of its App limit each app has left today, all of them together in
- * the shield, and the Focus that runs. Pure, so it is tested without a phone.
+ * What the all-in-one widget says (Geoff, 2026-12-24: "Alles in één"): how
+ * often each app is still okay today, all of them together in the shield, and
+ * a bar while they are closed for a while. Pure, so it is tested without a phone.
  */
 
-/** An app the widget counts: really paused now, with a limit. `closedUntil`: "Done for today" (doneForToday.ts), in ms. */
-export type LimitedApp = { pkg: string; label: string; limit: number; closedUntil?: number };
-
-export type Limits = {
-  apps: LimitedApp[];
-  /** One limit for all these apps together (from before App limits existed); 0 when each has its own. */
-  total: number;
-};
-
-/** What the widget draws from. Kept on the phone, so it can draw while ScreenLimit is closed. */
-export type LeftState = Limits & {
-  /** The day `used` is about ("2026-12-24"). */
+/** Kept on the phone, so the widget can draw while ScreenLimit is closed. */
+export type WidgetState = {
+  /** The day `used` is about. It starts at 06:00 (./deal). */
   day: string;
-  /** Minutes today per app. */
-  used: Record<string, number>;
-  /** What was left at the end of the day before; null when that day doesn't count. */
-  kept: number | null;
-  /** With one agreement per app the widget counts turns, not minutes. */
-  turns?: Turns;
+  apps: { pkg: string; label: string; deal: Deal; used: number; /** "Done for today", in ms. */ doneUntil?: number }[];
+  plans: Plan[];
+  skips: Skips;
 };
 
-/** The agreements and what was used of them on `day` (which starts at 06:00, src/lib/deal.ts). */
-export type Turns = { day: string; apps: { pkg: string; label: string; deal: Deal; used: number; closedUntil?: number }[] };
+/** Violet, like the shield that asks for them; gray when they are used up or the app is closed. */
+export type Tone = 'turns' | 'out';
 
-/** Green, amber for the last bit (the same 80% as the heads-up), gray when it is used up. Turns are violet, like the shield that asks for them. */
-export type Tone = 'ok' | 'low' | 'out' | 'turns';
-
-export type AppLeft = LimitedApp & {
+export type AppLeft = {
+  pkg: string;
+  label: string;
+  /** Turns agreed for a day; 0 without a maximum. */
+  of: number;
   left: number;
   share: number;
   tone: Tone;
-  /** Turns: under its ring, and next to its name. */
-  words?: { short: string; long: string };
+  /** Under its ring, and next to its name. */
+  short: string;
+  long: string;
 };
 
-export type TimeLeft = {
-  /** In the order the person put them in; none with one limit for all apps. */
+export type TurnsView = {
+  /** In the order of the app: what they used most first. */
   apps: AppLeft[];
-  left: number;
   share: number;
   tone: Tone;
-  /** Kept yesterday, until one of the apps is opened today. */
-  kept: number | null;
-  /** Turns: all of them together, in words; and what stands under it when that is not "left today". */
-  total?: string;
-  unit?: string;
+  /** All of them together: "6 times" "left today", or "Closed" "until 07:00". */
+  total: string;
+  unit: string;
 };
 
-/** Whole minutes: never 0 while there is still a bit, so "0m" always means used up. */
-function minutesLeft(used: number, limit: number): number {
-  return used >= limit ? 0 : Math.max(1, Math.round(limit - used));
+const closingsOf = ({ plans, skips }: WidgetState): Closings => ({ sessions: [], plans, skips });
+
+/** The set time that closes every app on the widget now: the first one to end. */
+function allClosed(state: WidgetState, now: Date): (Quiet & { plan: Plan }) | null {
+  const each = state.apps.map((a) => quietOf(a.pkg, closingsOf(state), now));
+  if (each.length === 0 || each.some((q) => !q)) return null;
+  const first = each.reduce((a, b) => (b!.until < a!.until ? b : a))!;
+  return first.plan ? { ...first, plan: first.plan } : null;
 }
 
-function toneFor(left: number, limit: number): Tone {
-  if (left <= 0) return 'out';
-  return limit - left >= limit * BUDGET_WARN_RATIO ? 'low' : 'ok';
-}
-
-const sumUsed = (apps: LimitedApp[], used: Record<string, number>) => apps.reduce((sum, a) => sum + (used[a.pkg] ?? 0), 0);
-
-/** What is left today, or null when no app has a limit. An app that is done for today has nothing left. */
-export function timeLeft(state: LeftState, now = Date.now()): TimeLeft | null {
-  if (state.turns) return turnsView(state.turns, new Date(now));
-  const kept = state.kept !== null && sumUsed(state.apps, state.used) < 1 ? state.kept : null;
-  if (state.total > 0) {
-    if (state.apps.length === 0) return null;
-    const left = minutesLeft(sumUsed(state.apps, state.used), state.total);
-    return { apps: [], left, share: left / state.total, tone: toneFor(left, state.total), kept };
-  }
-  const apps = state.apps
-    .filter((a) => a.limit > 0)
-    .map((a) => {
-      const left = (a.closedUntil ?? 0) > now ? 0 : minutesLeft(state.used[a.pkg] ?? 0, a.limit);
-      return { ...a, left, share: left / a.limit, tone: toneFor(left, a.limit) };
-    });
-  if (apps.length === 0) return null;
-  const limit = apps.reduce((sum, a) => sum + a.limit, 0);
-  // The apps' own rounded minutes added up, so the total is what you see.
-  const left = apps.reduce((sum, a) => sum + a.left, 0);
-  return { apps, left, share: left / limit, tone: toneFor(left, limit), kept };
-}
-
-/** The same for turns: per app what is left of its agreement, and all of them in the shield. */
-function turnsView({ day, apps }: Turns, now: Date): TimeLeft | null {
-  if (apps.length === 0) return null;
+/** What is left today, or null without any app with an agreement. */
+export function turnsView(state: WidgetState, now = new Date()): TurnsView | null {
+  if (state.apps.length === 0) return null;
   // Kept from another day: every turn is back.
-  const same = day === dealDay(now);
-  const rows = apps.map(({ pkg, label, deal, used, closedUntil = 0 }): AppLeft => {
+  const same = state.day === dealDay(now);
+  // The bar below says it when a set time closes them all: here it is about what they keep.
+  const bar = allClosed(state, now) !== null;
+  /** Closed until then; Infinity for an app that never opens, null when it is not closed. */
+  const closedUntil = ({ pkg, deal, doneUntil = 0 }: WidgetState['apps'][number]): number | null => {
+    if (deal.times === 0) return Infinity;
+    const until = Math.max(isLate(deal, now) ? morningAfter(now).getTime() : 0, doneUntil, bar ? 0 : (quietOf(pkg, closingsOf(state), now)?.until ?? 0));
+    return until > now.getTime() ? until : null;
+  };
+  const until = state.apps.map(closedUntil);
+  const rows = state.apps.map(({ pkg, label, deal, used }, i): AppLeft => {
+    const closed = until[i] !== null;
     const left = turnsLeft(deal, { ...NO_TURNS, used: same ? used : 0 });
-    const closed = deal.times === 0 || closedUntil > now.getTime() || isLate(deal, now);
     const long = closed ? tr('closed') : left === null ? tr('no maximum') : left === 0 ? tr('Used up') : trCount(left, '{n} time left', '{n} times left');
     const short = closed ? tr('closed') : left === null ? '∞' : left === 0 ? tr('up') : tr('{n}×', { n: left });
-    const over = closed ? 0 : (left ?? 0);
-    return { pkg, label, limit: deal.times ?? 0, left: over, share: closed ? 0 : left === null ? 1 : left / (deal.times ?? 1), tone: closed || left === 0 ? 'out' : 'turns', words: { short, long } };
+    return { pkg, label, of: deal.times ?? 0, left: closed ? 0 : (left ?? 0), share: closed ? 0 : left === null ? 1 : left / (deal.times ?? 1), tone: closed || left === 0 ? 'out' : 'turns', short, long };
   });
-  const limit = rows.reduce((sum, a) => sum + a.limit, 0);
+  const of = rows.reduce((sum, a) => sum + a.of, 0);
   const left = rows.reduce((sum, a) => sum + a.left, 0);
   // Only apps without a maximum: there is nothing to add up, so the shield stays full.
-  const free = limit === 0 && rows.some((a) => a.tone === 'turns');
-  // The night: everything is closed, whatever is left.
-  const night = apps.every((a) => isLate(a.deal, now));
+  const free = of === 0 && rows.some((a) => a.tone === 'turns');
+  const shut = until.every((u) => u !== null);
+  const opens = Math.min(...until.map((u) => u ?? Infinity));
   return {
     apps: rows,
-    left,
-    share: free ? 1 : limit === 0 ? 0 : left / limit,
+    share: free ? 1 : of === 0 ? 0 : left / of,
     tone: free || left > 0 ? 'turns' : 'out',
-    kept: null,
-    ...(night
-      ? { total: tr('Closed'), unit: tr('until {time}', { time: formatClock(morningAfter(now)) }) }
-      : { total: free ? tr('no maximum') : trCount(left, '{n} time', '{n} times') }),
+    // The night, say: everything is closed, whatever is left.
+    ...(shut
+      ? { total: tr('Closed'), unit: Number.isFinite(opens) ? tr('until {time}', { time: formatClock(new Date(opens)) }) : '' }
+      : { total: free ? tr('no maximum') : trCount(left, '{n} time', '{n} times'), unit: tr('left today') }),
   };
-}
-
-/**
- * The state after reading the phone's log. On a new day, what was kept the
- * day before is worked out once, with the limits as they were then; not
- * without a reading of that day, or after a day the widget knows nothing of.
- */
-export function nextState(
-  before: LeftState | null,
-  now: Limits & { day: string; yesterday: string; used: Record<string, number>; usedYesterday: Record<string, number> | null },
-): LeftState {
-  const { yesterday, usedYesterday, ...rest } = now;
-  if (before?.day === now.day) return { ...rest, kept: before.kept };
-  const counts = before?.day === yesterday && usedYesterday !== null;
-  // Closed or not, what wasn't used was kept.
-  const left = counts ? timeLeft({ ...before, used: usedYesterday, kept: null }, Infinity) : null;
-  return { ...rest, kept: left && left.left > 0 ? left.left : null };
 }
 
 /**
@@ -153,24 +107,28 @@ export function mostUrgent(apps: AppLeft[], room: number): AppLeft[] {
   return apps.filter((a) => chosen.has(a));
 }
 
-/** Time under a ring, short enough for its width: "4m", and from an hour "1h 05". */
-export function shortTime(min: number): string {
-  if (min < 60) return formatDuration(min);
-  return tr('{h}h {mm}', { h: Math.floor(min / 60), mm: String(min % 60).padStart(2, '0') });
-}
-
-/** A Focus that runs, in ms. */
+/** "Quiet time" that runs, in ms. */
 export type FocusSpan = { startedAt: number; endsAt: number };
 
-/** The green bar while a Focus runs: how long it still takes, and until when. `deals`: there it is "Quiet time". */
-export function focusLeft(span: FocusSpan | null, now: number, deals = false) {
-  if (!span || span.endsAt <= now) return null;
+export type Bar = { left: string; until: string; share: number; endsAt: number };
+
+/** The bar while everything is closed for a while: how long it still takes, and until when. Null: the four times to tap. */
+export function barOf(state: WidgetState | null, span: FocusSpan | null, now: number): Bar | null {
+  const quiet = state && allClosed(state, new Date(now));
+  const running =
+    span && span.endsAt > now
+      ? { from: span.startedAt, to: span.endsAt, until: tr('Closed until {time}', { time: formatClock(new Date(span.endsAt)) }) }
+      : quiet
+        ? { from: nextWindow(quiet.plan, new Date(now))!.start.getTime(), to: quiet.until, until: tr('{plan} until {time}', { plan: quiet.plan.label, time: formatClock(new Date(quiet.until)) }) }
+        : null;
+  if (!running) return null;
   // Rounded up: "1 min left" until it is really over.
-  const minutes = Math.ceil((span.endsAt - now) / 60_000);
+  const minutes = Math.ceil((running.to - now) / 60_000);
   return {
     left: tr('{time} left', { time: minutes < 60 ? tr('{m} min', { m: minutes }) : formatDuration(minutes) }),
-    until: deals ? tr('Closed until {time}', { time: formatClock(new Date(span.endsAt)) }) : tr('Focus until {time}', { time: formatClock(new Date(span.endsAt)) }),
-    share: Math.min(1, (span.endsAt - now) / Math.max(1, span.endsAt - span.startedAt)),
+    until: running.until,
+    share: Math.min(1, (running.to - now) / Math.max(1, running.to - running.from)),
+    endsAt: running.to,
   };
 }
 

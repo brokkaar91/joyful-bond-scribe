@@ -67,7 +67,7 @@ export default function InviteScreen() {
   }
 
   return (
-    <SettingsScreen help="invite" backLabel={tr('Back')} title={tr('Three rewards to unlock')} subtitle={tr('Invite friends and collect them one by one.')}>
+    <SettingsScreen backLabel={tr('Back')} title={tr('Three rewards to unlock')} subtitle={tr('Invite friends and collect them one by one.')}>
       <View style={styles.cards}>
         {INVITE_TIERS.map((tier) => (
           <RewardCard key={tier.friends} friends={tier.friends} reward={tier.reward} state={tierState(tier.friends, count)} count={count} />

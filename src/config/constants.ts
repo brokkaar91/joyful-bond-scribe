@@ -1,32 +1,10 @@
 /** Timing and sizing constants that the whole app agrees on. */
 
-/**
- * "Open anyway" inside a block lets you in for this long; then the block is
- * back (Focus, App block and Site block alike, like the 10 minutes after the
- * wait of a strict block). For an ordinary pause it is only the safety net for
- * when Android restarts ScreenLimit while the app is open: there, one pause
- * per opening counts (below).
- */
+/** "Open anyway" on a website that stays closed (and Think first) lets you in for this long. */
 export const GRACE_WINDOW_MIN = 10;
 
-/**
- * Out of an app and back within this time is the same visit: checking a
- * message halfway through does not bring a new pause, and does not start the
- * Scroll limit over (Geoff's rule of 2026-12-19, "one pause per opening").
- * The same minute `countOpens` uses to count how often an app was opened.
- */
+/** Out of an app and back within this time is the same visit, when counting how often an app was opened (`countOpens`). */
 export const SAME_VISIT_MS = 60_000;
-
-/**
- * After a pause it stays quiet for at least this long. A limit that runs out a
- * minute after the pause on opening, or after "5 more minutes", waits for it:
- * two pauses right after each other feel like a fault (Geoff, 2026-12-25). Only
- * a block that begins still comes on the minute.
- */
-export const QUIET_AFTER_PAUSE_MS = 5 * 60_000;
-
-/** Budget warning threshold (CLAUDE.md "Key formulas"). */
-export const BUDGET_WARN_RATIO = 0.8;
 
 /** Waking hours a day, used in the years projection. */
 export const WAKING_HOURS_PER_DAY = 16;

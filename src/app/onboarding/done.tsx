@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { DoorsShield, GlassCard, Icon, OnboardingStep, Reveal, StrictShield, useIntro, type IconName } from '@/components';
-import { formatDuration, formatHour } from '@/lib/format';
-import { listDeepPauseSchedules } from '@/db/repositories';
+import { DoorsShield, Icon, OnboardingStep, Reveal, StrictShield, useIntro } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
-import { DEAL_DEFAULT } from '@/config/trial';
 import { SentenceWhy } from '@/deal/Sentence';
-import { EVENING_BLOCK_ID, STEP } from '@/lib/onboardingSteps';
+import { STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
 import { scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
@@ -18,13 +15,12 @@ import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
-import { FEATURES } from '@/config/features';
 import { tr } from '@/i18n';
 
 /**
  * NO13 — you're protected: the shield closes over the person's own top app
- * like doors (SP4), then what is on now, in a few lines, and how firm the
- * blocks should be. It only says "protected" when detection really runs.
+ * like doors (SP4), then the agreement they just made. It only says
+ * "protected" when detection really runs.
  */
 export default function Done() {
   const { c, t } = useTheme();
@@ -32,22 +28,16 @@ export default function Done() {
   const usage = useUsage();
   const perms = usePermissions();
   const icons = useAppIcons((s) => s.icons);
-  const [eveningFrom, setEveningFrom] = useState<number | null>(null);
-  useEffect(() => {
-    void listDeepPauseSchedules().then((list) => setEveningFrom(list.find((s) => s.id === EVENING_BLOCK_ID && s.enabled)?.fromHour ?? null));
-  }, []);
   const play = useIntro();
   const base = useDeal((s) => s.base);
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
-  const aiApps = selected.filter((a) => a.category === 'ai');
   const status = protectionStatus(perms);
   const detecting = status === 'protected' || status === 'backup';
-  const hasApps = scrollApps.length + aiApps.length > 0;
-  const agreed = DEAL_DEFAULT && scrollApps.length > 0 ? base : null;
+  const agreed = scrollApps.length > 0 ? base : null;
   // "Protected" only when detection runs AND there is something to protect.
-  const ready = detecting && hasApps;
+  const ready = detecting && selected.length > 0;
 
   async function finish() {
     await settings.completeOnboarding();
@@ -67,18 +57,6 @@ export default function Done() {
     scrollApps.map((a) => ({ pkg: a.package, label: a.label })).sort((a, b) => (usual[b.pkg] ?? 0) - (usual[a.pkg] ?? 0)),
     icons,
   );
-  const rows: { icon: IconName; label: string; value: string }[] = [
-    { icon: 'lock', label: tr('Pause'), value: scrollApps.map((a) => a.label).join(', ') || tr('No apps yet') },
-    ...(eveningFrom !== null
-      ? [{ icon: 'moon' as IconName, label: tr('Your evening'), value: tr('Closed every evening from {time}', { time: formatHour(eveningFrom) }) }]
-      : []),
-    ...(FEATURES.ai ? [{ icon: 'bulb' as IconName, label: tr('Think first'), value: aiApps.map((a) => a.label).join(', ') || tr('No AI apps') }] : []),
-    {
-      icon: 'bars',
-      label: tr('App limit'),
-      value: settings.budgetMin === 0 ? tr('Not set yet') : tr('{limit} a day', { limit: formatDuration(settings.budgetMin) }),
-    },
-  ];
 
   return (
     <OnboardingStep
@@ -86,11 +64,9 @@ export default function Done() {
       title={ready ? tr('You’re protected') : tr('Almost ready')}
       subtitle={
         ready
-          ? agreed
-            ? tr('Your agreement holds from now on. Open one of your apps and see what happens.')
-            : tr('Your first blocks are on. Open one of your apps and see what happens.')
+          ? tr('Your agreement holds from now on. Open one of your apps and see what happens.')
           : detecting
-            ? tr('No apps are chosen yet. Pick them in Settings → Apps whenever you are ready.')
+            ? tr('No apps are chosen yet. Pick them on Today whenever you are ready.')
             : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
       }
       ctaLabel={tr('Continue')}
@@ -109,32 +85,10 @@ export default function Done() {
       </View>
 
       <Reveal play={play && ready} delay={1800} style={styles.rest}>
-      {agreed ? (
-        <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" />
-      ) : (
-      <GlassCard padded={false} style={styles.list}>
-        {rows.map((r, i) => (
-          <View
-            key={r.label}
-            accessible
-            accessibilityLabel={tr('{label}: {value}', { label: r.label, value: r.value })}
-            style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
-          >
-            <View style={[styles.tile, { backgroundColor: 'rgba(255,255,255,0.08)' }]}>
-              <Icon name={r.icon} size={20} color={c.textPrimary} />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{r.label}</Text>
-              <Text style={[t.heading, { color: c.textPrimary }]}>{r.value}</Text>
-            </View>
-          </View>
-        ))}
-      </GlassCard>
-      )}
-
-      <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-        {agreed ? tr('You can always change your agreement. Stricter holds at once, more room from tomorrow. And once a day there is an emergency button.') : tr('You can change all of this later. Every block can be opened anyway, except when you lock it. You choose that yourself, and even then your app opens after a short wait.')}
-      </Text>
+        {agreed ? <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" /> : null}
+        <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
+          {tr('You can always change your agreement. Stricter holds at once, more room from tomorrow. And once a day there is an emergency button.')}
+        </Text>
       </Reveal>
     </OnboardingStep>
   );
@@ -143,8 +97,4 @@ export default function Done() {
 const styles = StyleSheet.create({
   badge: { alignItems: 'center', justifyContent: 'center', paddingVertical: space.sm },
   rest: { gap: space.base },
-  list: { paddingHorizontal: space.base, borderRadius: 24 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: space.sm },
-  tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  card: { gap: space.md },
 });

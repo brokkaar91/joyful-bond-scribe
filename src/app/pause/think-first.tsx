@@ -46,12 +46,10 @@ function demoPause(factId: string | undefined): ActivePause {
     packageName: 'com.openai.chatgpt',
     appLabel: 'ChatGPT',
     category: 'ai',
-    shape: { loops: 1, holdToOpen: false, suggestHardBlock: false },
+    shape: { loops: 1 },
     arm: null,
     fact: FACTS.find((f) => f.id === (factId ?? 'mit-2025-cognitive-debt')) ?? null,
     openCountToday: 1,
-    overBudget: false,
-    block: null,
     site: null,
     startedAt: 0,
   };

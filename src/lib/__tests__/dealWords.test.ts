@@ -1,14 +1,15 @@
 import { DEMOS, demoMoment } from '@/deal/demo';
-import { leftText, sentence, sentenceText, shieldFor, shortDeal, wholeDeal } from '@/deal/words';
+import { leftText, lineText, minutesLeft, planSentence, planWhen, sentence, shieldFor, shortDeal, wholeDeal } from '@/deal/words';
 import { setLanguage } from '@/i18n';
 
 import type { Deal } from '../deal';
-import { focusLeft, timeLeft, type Turns } from '../timeLeft';
+import type { Plan } from '../plan';
 
 /** Numbers and their unit are kept together with a hard space. */
 const plain = (s: string) => s.replace(/\u00a0/g, ' ');
 const deal: Deal = { times: 3, minutes: 10, from: 22.5, lock: true };
 const NOW = new Date(2027, 0, 14, 14, 0);
+const sentenceText = (app: string, d: Deal) => lineText(sentence(app, d));
 beforeEach(() => setLanguage('nl'));
 afterAll(() => setLanguage('en'));
 
@@ -23,12 +24,14 @@ describe('the sentence', () => {
     expect(sentenceText('Instagram', { ...deal, times: 0 })).toBe('I don’t open Instagram anymore.');
   });
 
-  it('has one word per line to tap', () => {
-    expect(sentence('Instagram', deal).lines.map((l) => [l.word, l.before, l.text, l.after])).toEqual([
-      ['times', '', '3 keer', 'per dag,'],
-      ['minutes', '', '10 minuten', 'per keer,'],
-      ['from', 'niet na', '22:30', '.'],
-      ['lock', 'En', 'op is op', '.'],
+  it('has one word per line to tap, and a full stop right behind it', () => {
+    const lines = sentence('Instagram', deal);
+    expect(lines.map((parts) => parts.map((x) => (x.word ? `[${x.word}: ${x.text}]` : x.text)).join(' '))).toEqual([
+      'Ik open Instagram',
+      '[times: 3 keer] per dag,',
+      '[minutes: 10 minuten] per keer,',
+      'niet na [from: 22:30] .',
+      'En [lock: op is op] .',
     ]);
   });
 
@@ -51,6 +54,13 @@ describe('what is left, on Today', () => {
     expect(say({ kind: 'closed', why: 'never', until: null })).toBe('dicht');
     expect(say({ kind: 'ask', turn: 4, left: null }, {}, { ...deal, times: null })).toBe('onbeperkt');
   });
+  it('does not count a look', () => {
+    expect(say({ kind: 'open', why: 'look', until: NOW.getTime() + 60_000 })).toBe('nog 2 keer');
+  });
+  it('adds up what is left to minutes', () => {
+    const row = (d: Deal, used: number) => ({ deal: d, record: { ...record, used }, state: { kind: 'ask' as const, turn: 1, left: 1 } });
+    expect(plain(minutesLeft([row(deal, 1), row({ ...deal, times: 4, minutes: 15 }, 1)]))).toBe('1u 5m');
+  });
 });
 
 describe('the shield', () => {
@@ -64,6 +74,7 @@ describe('the shield', () => {
       ['used', 'violet', 'lock', 'lock'],
       ['extra', 'violet', 'breathe', 'lock'],
       ['late', 'blue', 'moon', 'from'],
+      ['plan', 'blue', 'pause', null],
       ['quiet', 'blue', 'pause', null],
       ['done', 'blue', 'pause', null],
       ['never', 'violet', 'lock', 'times'],
@@ -72,7 +83,8 @@ describe('the shield', () => {
   });
 
   it('says in plain words what is going on', () => {
-    expect([at('ask').title, at('ask').sub]).toEqual(['Keer 2 van 3', 'Daarna heb je er nog 1 over vandaag.']);
+    expect([at('ask').title, at('ask').sub]).toEqual(['Keer 2 van 3', 'Daarna heb je er nog 1 over vandaag. Binnen een minuut weer weg? Dan telt het niet.']);
+    expect([at('plan').title, at('plan').caption, at('plan').plan?.label]).toEqual(['Studeren', 'Dicht tot 12:00', 'Studeren']);
     expect([at('over').title, at('over').sub]).toEqual(['Je 10 minuten zijn om', 'Je hebt nog 2 keer over vandaag.']);
     expect([at('used').title, at('used').sub]).toEqual(['Op is op', 'Morgen heb je weer 3 keer.']);
     expect([at('late').title, at('late').caption]).toEqual(['Na 22:30 is het dicht', 'Dicht tot 07:00']);
@@ -84,37 +96,19 @@ describe('the shield', () => {
   });
 });
 
-describe('the widget with turns', () => {
-  const turns = (over: Partial<Turns> = {}): Turns => ({
-    day: '2027-01-14',
-    apps: [
-      { pkg: 'ig', label: 'Instagram', deal, used: 1 },
-      { pkg: 'tt', label: 'TikTok', deal: { ...deal, times: 2 }, used: 2 },
-      { pkg: 'sc', label: 'Snapchat', deal: { ...deal, times: null }, used: 9 },
-    ],
-    ...over,
+describe('the sentence of a set time', () => {
+  const plan: Plan = { id: 'p', label: 'Studeren', days: [1, 2, 3, 4, 5], fromHour: 9, toHour: 12, packages: ['*'], unbreakable: false, enabled: true };
+  const read = (over: Partial<Plan> = {}) => lineText(planSentence({ ...plan, ...over }, { ig: 'Instagram', tt: 'TikTok' }));
+  it('reads as one, whatever was chosen', () => {
+    expect(read()).toBe('Studeren: op werkdagen van 09:00 tot 12:00 blijven al mijn apps dicht. Eerder stoppen mag.');
+    expect(read({ packages: ['ig'], days: [0], unbreakable: true })).toBe('Studeren: op zondag van 09:00 tot 12:00 blijft Instagram dicht. Eerder stoppen kan niet.');
+    setLanguage('en');
+    expect(read({ label: 'Study', packages: ['ig', 'tt'] })).toBe('Study: on weekdays from 09:00 to 12:00 Instagram and TikTok stay closed. Stopping early is okay.');
   });
-  const view = (t: Turns, now = NOW) => timeLeft({ day: '', total: 0, kept: 88, apps: [], used: {}, turns: t }, now.getTime())!;
-
-  it('adds up what is left, and shows each app', () => {
-    const v = view(turns());
-    expect(v).toMatchObject({ total: '2 keer', share: 2 / 5, tone: 'turns', kept: null });
-    expect(v.apps.map((a) => [a.words?.short, a.share, a.tone])).toEqual([['2×', 2 / 3, 'turns'], ['op', 0, 'out'], ['∞', 1, 'turns']]);
+  it('has both hours as one choice', () => {
+    expect(planSentence(plan, {}).flat().filter((x) => x.word).map((x) => x.word)).toEqual(['name', 'days', 'hours', 'hours', 'apps', 'lock']);
   });
-  it('gives every turn back on a new day, also when ScreenLimit did not run', () => {
-    expect(view(turns(), new Date(2027, 0, 15, 8)).total).toBe('5 keer');
-    // Not at midnight: the day starts at 06:00.
-    expect(view(turns({ apps: [{ pkg: 'ig', label: 'Instagram', deal: { ...deal, from: null }, used: 3 }] }), new Date(2027, 0, 15, 1)).total).toBe('0 keer');
-  });
-  it('says until when it is closed at night', () => {
-    expect(view(turns(), new Date(2027, 0, 14, 23))).toMatchObject({ total: 'Dicht', unit: 'tot 07:00', share: 0, tone: 'out' });
-  });
-  it('knows an app without a maximum only, and no app at all', () => {
-    expect(view(turns({ apps: turns().apps.slice(2) }))).toMatchObject({ total: 'onbeperkt', share: 1, tone: 'turns' });
-    expect(timeLeft({ day: '', total: 0, kept: null, apps: [], used: {}, turns: { day: '', apps: [] } })).toBeNull();
-  });
-  it('calls a Focus "closed"', () => {
-    const at = NOW.getTime();
-    expect(focusLeft({ startedAt: at, endsAt: at + 30 * 60_000 }, at, true)?.until).toBe('Dicht tot 14:30');
+  it('fits on one line in the list', () => {
+    expect(planWhen(plan)).toBe('Op werkdagen, 09:00 – 12:00');
   });
 });

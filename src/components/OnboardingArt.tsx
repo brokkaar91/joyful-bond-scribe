@@ -9,7 +9,6 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
-  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
@@ -20,9 +19,8 @@ import { formatDecimal } from '@/lib/format';
 import { useTheme } from '@/theme';
 
 import AppIcon from './AppIcon';
-import GlassCard from './GlassCard';
 import Icon from './Icon';
-import { Reveal, thud, useCountUp, useMotionOn } from './Motion';
+import { thud, useCountUp, useMotionOn } from './Motion';
 import { OUTLINE, SHIELD } from './shieldShape';
 import StrictShield from './StrictShield';
 
@@ -221,84 +219,6 @@ function YearCell({
       {minted ? <Animated.View style={[styles.cellMint, { width: Math.round(mintShare * size), transformOrigin: 'right' }, mintStyle]} /> : null}
     </View>
   );
-}
-
-// ------------------------------------------------------------------ NO6 · three moves, all on one screen
-
-/**
- * What ScreenLimit does, in three pictures next to each other in time: nothing
- * to wait for or to tap through (Geoff, 2026-12-24: the story that advanced by
- * itself took too long).
- */
-export function ThreeMoves({ play, top }: { play: boolean; top: { pkg: string; label: string } }) {
-  const { c, t } = useTheme();
-  const moves = [
-    {
-      title: tr('A pause'),
-      text: tr('Before the apps that pull you in. You breathe, then you choose.'),
-      art: (
-        <BreathShield size={64}>
-          <View style={styles.pauseBars}>
-            <View style={styles.pauseBar} />
-            <View style={styles.pauseBar} />
-          </View>
-        </BreathShield>
-      ),
-    },
-    {
-      title: tr('A block'),
-      text: tr('At night or while you work, {app} simply stays closed. Calls and messages still come through.', { app: top.label }),
-      art: (
-        <View>
-          <AppIcon packageName={top.pkg} label={top.label} size={56} />
-          <View style={styles.closedBadge}>
-            <StrictShield size={34} solid>
-              <Icon name="lock" size={13} color="#F1EDFF" strokeWidth={2.8} />
-            </StrictShield>
-          </View>
-        </View>
-      ),
-    },
-    { title: tr('Time back'), text: tr('Every day you see what came back. Measured on this phone, never guessed.'), art: <WeekGrowing /> },
-  ];
-  return (
-    <View style={styles.moves}>
-      {moves.map((m, i) => (
-        <Reveal key={m.title} play={play} delay={i * 110} duration={350}>
-          <GlassCard style={styles.move} accessible accessibilityLabel={`${m.title}. ${m.text}`}>
-            <View style={styles.moveArt}>{m.art}</View>
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text style={[t.heading, { fontSize: 19, lineHeight: 24, color: c.textPrimary }]}>{m.title}</Text>
-              <Text style={[t.body, { fontSize: 14.5, lineHeight: 20, color: c.textSecondary }]}>{m.text}</Text>
-            </View>
-          </GlassCard>
-        </Reveal>
-      ))}
-    </View>
-  );
-}
-
-function WeekGrowing() {
-  const { c } = useTheme();
-  return (
-    <View style={[styles.bars, { width: 66, height: 54, gap: 4 }]}>
-      {[0.3, 0.45, 0.4, 0.6, 0.7, 0.85, 1].map((h, i) => (
-        <View key={i} style={styles.barSlot}>
-          <GrowBarColor height={h} delay={200 + i * 60} color={i === 6 ? c.accent : 'rgba(52,211,153,0.4)'} />
-        </View>
-      ))}
-    </View>
-  );
-}
-
-function GrowBarColor({ height, delay, color }: { height: number; delay: number; color: string }) {
-  const motion = useMotionOn();
-  const p = useSharedValue(motion ? 0 : 1);
-  useEffect(() => {
-    if (motion) p.value = withDelay(delay, withSpring(1, { damping: 12 }));
-  }, [motion, delay, p]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: p.value }] }));
-  return <Animated.View style={[styles.bar, { height: `${height * 100}%`, borderRadius: 3, backgroundColor: color, transformOrigin: 'bottom' }, style]} />;
 }
 
 // ------------------------------------------------------------------ NO10 · sign by holding the shield

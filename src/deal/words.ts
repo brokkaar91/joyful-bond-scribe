@@ -1,49 +1,56 @@
 import { tr, trCount } from '@/i18n';
 import type { Deal, DealMoment, DealNow } from '@/lib/deal';
 import { turnsLeft } from '@/lib/deal';
-import { formatClock, formatHour, formatMinutes } from '@/lib/format';
+import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
+import { appsWord, daysWord, type Plan } from '@/lib/plan';
 
 /**
- * The sentence in words (docs/AFSPRAAK.md): "I open Instagram / 3 times a day, /
- * 10 minutes at a time, / not after 22:30. / After that, it stays closed." Each
- * line has one word that can be changed, and that word has the color of the
- * shield it brings up.
+ * The sentences in words (docs/AFSPRAAK.md). The agreement of an app: "I open
+ * Instagram / 3 times a day, / 10 minutes at a time, / not after 22:30. / After
+ * that, it stays closed." A set time: "Study: / on weekdays / from 9:00 to
+ * 12:00 / all my apps stay closed. / Stopping early is okay." The words that
+ * can be changed have the color of the shield they bring up.
  */
+
+/** A piece of a sentence: loose text, or a word that can be changed. */
+export type Part<W extends string = string> = { text: string; word?: W };
+export type Line<W extends string = string> = Part<W>[];
+
+/** "not after {from}." in pieces, with its words filled in. */
+export function line<W extends string>(template: string, words: Partial<Record<W, string>>): Line<W> {
+  return template
+    .split(/\{(\w+)\}/)
+    .map((piece, i): Part<W> => (i % 2 === 1 ? { text: words[piece as W] ?? '', word: piece as W } : { text: piece.trim() }))
+    .filter((p) => p.text !== '');
+}
+
+/** A comma, a full stop or a colon belongs right behind the word before it. */
+export const sticks = (part: Part | undefined): boolean => part !== undefined && /^[.,:]/.test(part.text);
+
+/** The whole sentence as one text, for TalkBack. */
+export function lineText(lines: Line[]): string {
+  return lines.flat().reduce((text, part) => (text === '' || sticks(part) ? text + part.text : `${text} ${part.text}`), '');
+}
+
+// ------------------------------------------------------------------ the agreement of one app
+
 export type Word = 'times' | 'minutes' | 'from' | 'lock';
 
 export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6EE7B7', from: '#7DD3FC', lock: '#F3F6FF' };
 
-export type Line = { word: Word; text: string; before: string; after: string };
-
-/** A line with its word taken out: what comes before it and after it. */
-function line(word: Word, template: string, text: string): Line {
-  const [before = '', after = ''] = template.split('{word}');
-  return { word, text, before: before.trim(), after: after.trim() };
-}
-
-export function sentence(app: string, deal: Deal): { first: string; lines: Line[] } {
-  // {word} stays in: it is where the button goes.
-  const word = '{word}';
-  if (deal.times === 0) return { first: tr('I don’t open {app}', { app }), lines: [line('times', tr('{word}.', { word }), tr('anymore'))] };
+export function sentence(app: string, deal: Deal): Line<Word>[] {
+  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') })];
   const often = deal.times === null;
-  return {
-    first: tr('I open {app}', { app }),
-    lines: [
-      often ? line('times', tr('{word},', { word }), tr('as often as I like')) : line('times', tr('{word} a day,', { word }), timesWord(deal.times!)),
-      line('minutes', tr('{word} at a time,', { word }), trCount(deal.minutes, '{n} minute', '{n} minutes')),
-      deal.from === null ? line('from', tr('also {word}.', { word }), tr('late at night')) : line('from', tr('not after {word}.', { word }), formatHour(deal.from)),
-      ...(often ? [] : [deal.lock ? line('lock', tr('After that, {word}.', { word }), tr('it stays closed')) : line('lock', tr('Then {word}.', { word }), tr('one more is okay'))]),
-    ],
-  };
+  return [
+    line(tr('I open {app}', { app }), {}),
+    often ? line(tr('{times},'), { times: tr('as often as I like') }) : line(tr('{times} a day,'), { times: timesWord(deal.times!) }),
+    line(tr('{minutes} at a time,'), { minutes: trCount(deal.minutes, '{n} minute', '{n} minutes') }),
+    deal.from === null ? line(tr('also {from}.'), { from: tr('late at night') }) : line(tr('not after {from}.'), { from: formatHour(deal.from) }),
+    ...(often ? [] : [deal.lock ? line<Word>(tr('After that, {lock}.'), { lock: tr('it stays closed') }) : line<Word>(tr('Then {lock}.'), { lock: tr('one more is okay') })]),
+  ];
 }
 
 export const timesWord = (n: number): string => trCount(n, 'once', '{n} times');
-
-/** The whole sentence as one text, for TalkBack. */
-export function sentenceText(app: string, deal: Deal): string {
-  const { first, lines } = sentence(app, deal);
-  return [first, ...lines.map((l) => `${l.before} ${l.text}${/^[.,]/.test(l.after) ? '' : ' '}${l.after}`.trim())].join(' ');
-}
 
 /** What holds for an app in a few words, under its name on Today: "10 min, not after 22:30". One line on a small phone. */
 export function shortDeal(deal: Deal): string {
@@ -58,14 +65,50 @@ export function wholeDeal(deal: Deal): string {
   return `${deal.times === null ? tr('as often as you like') : timesWord(deal.times)}, ${shortDeal(deal)}`;
 }
 
-/** On the right of that row: what is left, or until when it is open or closed. */
+/** On the right of that row: what is left, or until when it is open or closed. A look does not count, so then it is what is left. */
 export function leftText({ deal, record, state }: DealMoment, now: number): string {
-  if (state.kind === 'open') return tr('{min} min left', { min: Math.max(1, Math.ceil((state.until - now) / 60_000)) });
+  if (state.kind === 'open' && state.why !== 'look') return tr('{min} min left', { min: Math.max(1, Math.ceil((state.until - now) / 60_000)) });
   if (state.kind === 'closed' && state.why !== 'used') return state.until === null ? tr('closed') : tr('until {time}', { time: formatClock(new Date(state.until)) });
   if (state.kind === 'extra') return tr('used up');
   const left = turnsLeft(deal, record);
   return left === null ? tr('no maximum') : left === 0 ? tr('used up') : trCount(left, '{n} time left', '{n} times left');
 }
+
+/** What the turns that are left come to together at the most, for the line under them. */
+export function minutesLeft(rows: DealMoment[]): string {
+  const min = rows.reduce((sum, { deal, record }) => sum + (turnsLeft(deal, record) ?? 0) * deal.minutes, 0);
+  return formatDuration(min);
+}
+
+// ------------------------------------------------------------------ a set time
+
+export type PlanWord = 'name' | 'hours' | 'days' | 'apps' | 'lock';
+
+/** A set time is a closed hour, so its words are blue, like that shield. */
+export const planColor = (word: PlanWord): string => (word === 'lock' ? WORD_COLOR.lock : WORD_COLOR.from);
+
+/** `labels`: the apps that are really closed by it, by package. */
+export function planSentence(plan: Plan, labels: Record<string, string>): Line<PlanWord>[] {
+  const from = formatHour(plan.fromHour);
+  const to = formatHour(plan.toHour);
+  const apps = appsWord(plan, labels);
+  const one = !plan.packages.includes('*') && plan.packages.length === 1;
+  return [
+    line(tr('{name}:'), { name: plan.label }),
+    [{ text: daysWord(plan.days), word: 'days' }],
+    // Two words for one choice: the wheels for both are next to each other.
+    tr('from {from} to {to}').split(/\{(\w+)\}/).map((piece, i): Part<PlanWord> => (i % 2 === 1 ? { text: piece === 'from' ? from : to, word: 'hours' } : { text: piece.trim() })).filter((x) => x.text !== ''),
+    line(one ? tr('{apps} stays closed.') : tr('{apps} stay closed.'), { apps }),
+    line(tr('Stopping early {lock}.'), { lock: plan.unbreakable ? tr('is not possible') : tr('is okay') }),
+  ];
+}
+
+/** Under its name in a list: "on weekdays, 09:00 – 12:00". */
+export function planWhen(plan: Plan): string {
+  return tr('{days}, {from} – {to}', { days: capital(daysWord(plan.days)), from: formatHour(plan.fromHour), to: formatHour(plan.toHour) });
+}
+
+export const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ the shield
 
@@ -79,6 +122,8 @@ export type Shield = {
   caption: string;
   /** The word of the sentence this is about; null when it is not the sentence that closes it. */
   word: Word | null;
+  /** The set time that closes it: then its sentence explains it. */
+  plan?: Plan;
 };
 
 /**
@@ -107,7 +152,8 @@ export function shieldFor(app: string, moment: { deal: Deal; record: { until: nu
       tone: 'violet',
       mark: 'breathe',
       title: tr('Time {n} of {total}', { n: state.turn, total: deal.times ?? 0 }),
-      sub: left > 0 ? tr('After this you have {n} left today.', { n: left }) : tr('This is your last time today.'),
+      // Knowing this is why some looks stay looks.
+      sub: `${left > 0 ? tr('After this you have {n} left today.', { n: left }) : tr('This is your last time today.')} ${tr('Out again within a minute? Then it doesn’t count.')}`,
       caption: '',
       word: 'times',
     };
@@ -119,7 +165,9 @@ export function shieldFor(app: string, moment: { deal: Deal; record: { until: nu
     case 'never':
       return { tone: 'violet', mark: 'lock', title: tr('{app} stays closed', { app }), sub: agreed, caption: until, word: 'times' };
     case 'quiet':
-      return { tone: 'blue', mark: state.strict ? 'lock' : 'pause', title: tr('Quiet time'), sub: tr('All your apps are closed for a while. You chose that yourself.'), caption: until, word: null };
+      return state.quiet.plan
+        ? { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: state.quiet.plan.label, sub: tr('{app} is closed now. That is what you agreed with yourself.', { app }), caption: until, word: null, plan: state.quiet.plan }
+        : { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: tr('Quiet time'), sub: tr('All your apps are closed for a while. You chose that yourself.'), caption: until, word: null };
     case 'done':
       return { tone: 'blue', mark: 'pause', title: tr('Done for today'), sub: tr('You chose that yourself. Tomorrow you start fresh.'), caption: until, word: null };
     case 'late':

@@ -8,53 +8,14 @@ const day = (perPackage: Record<string, number>, opens: Record<string, number> =
 });
 
 const chosen = new Set(['insta', 'tiktok', 'yt']);
-const summary = (used: number, over: Partial<Parameters<typeof buildTodaySummary>[0]> = {}) =>
-  buildTodaySummary({
-    today: day({ insta: used, maps: 300 }, { insta: 12, tiktok: 8, maps: 40 }),
-    chosen,
-    budgetMin: 120,
-    beforeDaily: 150,
-    pauses: { total: 5, letGo: 2 },
-    ...over,
-  });
+const summary = (used: number) => buildTodaySummary({ today: day({ insta: used, maps: 300 }, { insta: 12, tiktok: 8, maps: 40 }), chosen, letGo: 2 });
 
 describe('buildTodaySummary', () => {
   it('counts minutes and opens of the chosen apps only, and the let-gos', () => {
-    const s = summary(94);
-    expect(s.minutes).toBe(94);
-    expect(s.opens).toBe(20);
-    expect(s.letGo).toBe(2);
+    expect(summary(94)).toEqual({ scope: 'apps', minutes: 94, opens: 20, letGo: 2 });
   });
 
-  it('says the goal is less than before, and where today stands', () => {
-    expect(summary(94).goal).toEqual({
-      text: 'Your goal: under 2 hours a day, 30m less than your usual 2h\u00a030m.',
-      today: '26\u00a0min left of your 2h today.',
-      over: false,
-    });
-    expect(summary(135).goal).toMatchObject({ today: 'Past it today. Tomorrow is new.', over: true });
-    expect(summary(94, { beforeDaily: 0 }).goal!.text).toBe('Your goal: under 2 hours a day.');
-    expect(summary(120).goal).toMatchObject({ over: true });
-    expect(summary(94, { budgetMin: 0 }).goal).toBeNull();
-  });
-});
-
-describe('the block never sits empty', () => {
-  it('falls back to the whole phone while the chosen apps have almost nothing', () => {
-    const s = buildTodaySummary({
-      today: day({ whatsapp: 200, insta: 3 }),
-      chosen,
-      budgetMin: 120,
-      beforeDaily: 0,
-      pauses: { total: 0, letGo: 0 },
-    });
-    expect(s.scope).toBe('phone');
-    expect(s.minutes).toBe(203);
-    // The goal stays about the chosen apps.
-    expect(s.goal!.today).toBe('1h\u00a057m left of your 2h today.');
-  });
-
-  it('stays on the chosen apps once they have time', () => {
-    expect(summary(94).scope).toBe('apps');
+  it('never sits empty: the whole phone while the chosen apps have almost nothing', () => {
+    expect(buildTodaySummary({ today: day({ whatsapp: 200, insta: 3 }), chosen, letGo: 0 })).toMatchObject({ scope: 'phone', minutes: 203 });
   });
 });
