@@ -18,6 +18,7 @@ The older trial (branch `proef`) stays as it is; only its separate test app was 
   the automatic rules are "Locked by itself" under Rules. The name Strict mode is gone from the screens. (Geoff: yes, 2026-12-25.)
 - **One pause for everyone**: the choice Gentle / Balanced / Firm is gone from the setup and the settings; everyone gets
   Balanced (8 s, a bit longer each time that day, longer past the limit). Geoff leaned to it, shown 2026-12-25.
+- **The shield empties** on Today, as on the widget (`src/components/DrainShield.tsx`); the widget with one app shows it too.
 
 The engine, the pauses and the database are those of the real app.
 

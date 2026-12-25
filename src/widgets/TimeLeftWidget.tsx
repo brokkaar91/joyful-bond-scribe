@@ -88,7 +88,7 @@ function Ring({ app, icon, size }: { app: AppLeft; icon?: string; size: number }
 
 const leftText = (min: number) => (min > 0 ? tr('{time} left', { time: formatDuration(min) }) : tr('Used up'));
 
-/** One app with a limit (always so in the free version), or one limit for all apps: a name, what is left and a bar. */
+/** One limit for all apps together (from before App limits existed): a name, what is left and a bar. */
 function One({ name, left, share, tone, picture, k, room }: { name: string; left: number; share: number; tone: Tone; picture: React.JSX.Element; k: number; room: number }) {
   // The name next to it goes first: what is left steps down a size when both don't fit.
   const words = leftText(left);
@@ -160,7 +160,7 @@ function Rings({ time, icons, k, room, height }: { time: TimeLeft; icons: Record
 
 /** The top half: what is left, or what to do first. */
 function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 'time' | 'measured' | 'icons'> & Room): { uri: string; picture: React.JSX.Element } {
-  const { k, room, height } = space;
+  const { k, room } = space;
   if (!measured) {
     return { uri: appLink('health'), picture: <Message {...space} shield={SHIELD_SVG} title={tr('Allow usage access')} text={tr('Then ScreenLimit can show what is left.')} /> };
   }
@@ -193,10 +193,7 @@ function topHalf({ time, measured, icons, ...space }: Pick<TimeLeftWidgetProps, 
     const picture = <SvgWidget svg={shieldSvg(time)} style={{ width: 34, height: 41 }} />;
     return { uri, picture: <One name={tr('All your apps')} left={time.left} share={time.share} tone={time.tone} k={k} room={room - 46} picture={picture} /> };
   }
-  if (time.apps.length === 1) {
-    const size = Math.max(36, Math.min(50, Math.floor(height)));
-    return { uri, picture: <One name={only.label} left={only.left} share={only.share} tone={only.tone} k={k} room={room - size - 12} picture={<Ring app={only} icon={icons[only.pkg]} size={size} />} /> };
-  }
+  // One app too: the shield empties for it, with its ring beside it (Geoff, 2026-12-25).
   return { uri, picture: <Rings time={time} icons={icons} {...space} /> };
 }
 

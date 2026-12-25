@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  AppIcon, BottomSheet, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
+  AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
   ScreenBackground, TAB_BAR_HEIGHT, TextButton, Toggle, useNeedsUsageAccess,
 } from '@/components';
 import { tr, trCount } from '@/i18n';
@@ -86,16 +86,18 @@ export default function Today() {
       <View style={styles.timeHead}>
         {left ? (
           <>
-            <Text style={[t.body, { color: c.textSecondary }]}>{left.left > 0 ? tr('Left for today') : tr('Your time for today is up')}</Text>
-            <Text numberOfLines={1} style={[t.numeric, { fontSize: numberSize(durationLabel(left.left), small ? 40 : 52), lineHeight: small ? 46 : 58, color: left.tone === 'low' ? c.amber : c.textPrimary }]}>
-              {durationLabel(left.left)}
-            </Text>
-            <View style={[styles.track, { backgroundColor: c.track }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <View style={{ height: '100%', borderRadius: 4, width: `${Math.round(left.share * 100)}%`, backgroundColor: toneColor[left.tone] }} />
+            <View style={styles.leftRow}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={[t.body, { color: c.textSecondary }]}>{left.left > 0 ? tr('Left for today') : tr('Your time for today is up')}</Text>
+                <Text numberOfLines={1} style={[t.numeric, { fontSize: numberSize(durationLabel(left.left), small ? 40 : 52), lineHeight: small ? 46 : 58, color: left.tone === 'low' ? c.amber : c.textPrimary }]}>
+                  {durationLabel(left.left)}
+                </Text>
+                <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
+                  {left.left > 0 ? tr('of the {total} you gave yourself', { total: durationLabel(total) }) : tr('Tomorrow you start fresh.')}
+                </Text>
+              </View>
+              <DrainShield share={left.share} color={toneColor[left.tone]} height={small ? 80 : 104} />
             </View>
-            <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>
-              {left.left > 0 ? tr('of the {total} you gave yourself', { total: durationLabel(total) }) : tr('Tomorrow you start fresh.')}
-            </Text>
           </>
         ) : (
           <>
@@ -283,7 +285,7 @@ const styles = StyleSheet.create({
   alert: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1 },
   time: { borderRadius: 26, paddingHorizontal: space.base, paddingTop: space.base, paddingBottom: space.xs },
   timeHead: { gap: 4, paddingBottom: space.md },
-  track: { height: 8, borderRadius: 4, overflow: 'hidden', marginVertical: 4 },
+  leftRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   thin: { height: 4, borderRadius: 2, overflow: 'hidden' },
   app: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, borderTopWidth: 1 },
   card: { gap: space.md, borderRadius: 26 },
