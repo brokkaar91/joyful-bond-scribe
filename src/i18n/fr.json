@@ -264,7 +264,7 @@
  "{n} DAY FREE": "{n} JOUR GRATUIT",
  "{n} DAYS FREE": "{n} JOURS GRATUITS",
  "Your usage never leaves this phone": "Ton utilisation ne quitte jamais ce téléphone",
- "Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.": "Les apps que tu ouvres, combien de temps, ce que tu as répondu pendant une pause : tout ça vit dans une base de données sur ton appareil, et nulle part ailleurs.",
+ "Which apps you open, how long, what you chose at a pause — all of it lives in a database on your device and nowhere else.": "Les apps que tu ouvres, combien de temps, ce que tu as choisi pendant une pause : tout ça vit dans une base de données sur ton appareil, et nulle part ailleurs.",
  "No analytics, no ads, no trackers": "Pas d’analyse, pas de pub, pas de traceurs",
  "There is no analytics SDK in this app. We genuinely do not know how you use it.": "Il n’y a aucun SDK d’analyse dans cette app. On ne sait vraiment pas comment tu l’utilises.",
  "We never read your messages": "On ne lit jamais tes messages",

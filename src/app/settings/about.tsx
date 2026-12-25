@@ -19,7 +19,7 @@ export default function About() {
   const promises = [
     {
       title: tr('Your usage never leaves this phone'),
-      body: tr('Which apps you open, how long, what you answered during a pause — all of it lives in a database on your device and nowhere else.'),
+      body: tr('Which apps you open, how long, what you chose at a pause — all of it lives in a database on your device and nowhere else.'),
     },
     {
       title: tr('No analytics, no ads, no trackers'),
