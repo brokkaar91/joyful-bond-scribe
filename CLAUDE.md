@@ -10,6 +10,10 @@
 > (blocking is the core, new UI, AppBlock-style onboarding). Where it conflicts
 > with this file or SPEC.md, DECISIONS.md wins.
 
+> **This is the test branch `afspraak`.** What the app does here is in **`docs/AFSPRAAK.md`**: one agreement per app,
+> set times and "Quiet time", one shield. It goes before every line below about Pause, Daily limit, App limit,
+> Scroll limit, App block, Strict mode and Focus: those are the app on `main`. Never merge this into `main` without Geoff's yes.
+
 ## What we are building
 ScreenLimit is an Android-first app blocker against doomscrolling, for everyone from 13, with a focus on students and young
 adults in the Netherlands and Flanders (English, Dutch, German and French).

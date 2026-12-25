@@ -145,6 +145,12 @@ export function turnsLeft(deal: Deal, record: DealRecord): number | null {
   return deal.times === null ? null : Math.max(0, deal.times - record.used);
 }
 
+/** The ones that can still be used today: none in an app that is closed until tomorrow. A set time ends, so those stay. */
+export function turnsToday({ deal, record, state }: DealMoment): number | null {
+  const over = state.kind === 'closed' && (state.why === 'late' || state.why === 'done' || state.why === 'never');
+  return deal.times !== null && over ? 0 : turnsLeft(deal, record);
+}
+
 /** The most this app can take in a day, null without a maximum. */
 export function dealMinutes(deal: Deal): number | null {
   return deal.times === null ? null : deal.times * deal.minutes;

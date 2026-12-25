@@ -63,19 +63,25 @@ export function turnsView(state: WidgetState, now = new Date()): TurnsView | nul
   const same = state.day === dealDay(now);
   // The bar below says it when a set time closes them all: here it is about what they keep.
   const bar = allClosed(state, now) !== null;
-  /** Closed until then; Infinity for an app that never opens, null when it is not closed. */
-  const closedUntil = ({ pkg, deal, doneUntil = 0 }: WidgetState['apps'][number]): number | null => {
-    if (deal.times === 0) return Infinity;
-    const until = Math.max(isLate(deal, now) ? morningAfter(now).getTime() : 0, doneUntil, bar ? 0 : (quietOf(pkg, closingsOf(state), now)?.until ?? 0));
-    return until > now.getTime() ? until : null;
-  };
-  const until = state.apps.map(closedUntil);
+  /** Closed until tomorrow; Infinity for an app that never opens, 0 when it is not. */
+  const overUntil = ({ deal, doneUntil = 0 }: WidgetState['apps'][number]): number =>
+    deal.times === 0 ? Infinity : Math.max(isLate(deal, now) ? morningAfter(now).getTime() : 0, doneUntil > now.getTime() ? doneUntil : 0);
+  const over = state.apps.map((a) => overUntil(a));
+  /** The same, or closed by a set time for now; null when it is open. */
+  const until = state.apps.map((a, i) => Math.max(over[i]!, bar ? 0 : (quietOf(a.pkg, closingsOf(state), now)?.until ?? 0)) || null);
   const rows = state.apps.map(({ pkg, label, deal, used }, i): AppLeft => {
     const closed = until[i] !== null;
     const left = turnsLeft(deal, { ...NO_TURNS, used: same ? used : 0 });
     const long = closed ? tr('closed') : left === null ? tr('no maximum') : left === 0 ? tr('Used up') : trCount(left, '{n} time left', '{n} times left');
     const short = closed ? tr('closed') : left === null ? '∞' : left === 0 ? tr('up') : tr('{n}×', { n: left });
-    return { pkg, label, of: deal.times ?? 0, left: closed ? 0 : (left ?? 0), share: closed ? 0 : left === null ? 1 : left / (deal.times ?? 1), tone: closed || left === 0 ? 'out' : 'turns', short, long };
+    return {
+      pkg, label, short, long,
+      of: deal.times ?? 0,
+      // A set time ends: what is left stays left (turnsToday in ./deal).
+      left: over[i]! > 0 ? 0 : (left ?? 0),
+      share: closed ? 0 : left === null ? 1 : left / (deal.times ?? 1),
+      tone: closed || left === 0 ? 'out' : 'turns',
+    };
   });
   const of = rows.reduce((sum, a) => sum + a.of, 0);
   const left = rows.reduce((sum, a) => sum + a.left, 0);

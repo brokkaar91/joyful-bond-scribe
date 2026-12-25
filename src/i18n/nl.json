@@ -1878,5 +1878,7 @@
  "A WHOLE KIND AT ONCE": "EEN HELE SOORT TEGELIJK",
  "Running now, and locked until {time}. After that you can change it.": "Loopt nu, en staat op slot tot {time}. Daarna kun je hem veranderen.",
  "Not today any more: you opened your apps again.": "Vandaag niet meer: je hebt je apps weer geopend.",
- "Running now, until {time}.": "Loopt nu, tot {time}."
+ "Running now, until {time}.": "Loopt nu, tot {time}.",
+ "After this you have {n} left.": "Daarna heb je er nog {n}.",
+ "Your last time today.": "Je laatste keer vandaag."
 }

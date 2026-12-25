@@ -61,6 +61,8 @@ describe('the turns on the widget', () => {
     const some = state({ plans: [{ ...study, packages: ['ig'] }] });
     expect(turnsView(some, at(8, 59))!.apps[0]!.short).toBe('2×');
     expect(turnsView(some, at(9))!.apps.map((a) => a.short)).toEqual(['closed', 'up', '∞']);
+    // It is closed for a while, not used up: the turns are still there, as on Today.
+    expect(turnsView(some, at(9))).toMatchObject({ total: '2 times', share: 2 / 5, tone: 'turns' });
     expect(turnsView(some, at(12))!.apps[0]!.short).toBe('2×');
     expect(turnsView({ ...some, skips: { p: at(12).getTime() } }, at(10))!.apps[0]!.short).toBe('2×');
   });

@@ -1,6 +1,6 @@
 import { tr, trCount } from '@/i18n';
 import type { Deal, DealMoment, DealNow } from '@/lib/deal';
-import { turnsLeft } from '@/lib/deal';
+import { turnsLeft, turnsToday } from '@/lib/deal';
 import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
 
@@ -76,7 +76,7 @@ export function leftText({ deal, record, state }: DealMoment, now: number): stri
 
 /** What the turns that are left come to together at the most, for the line under them. */
 export function minutesLeft(rows: DealMoment[]): string {
-  const min = rows.reduce((sum, { deal, record }) => sum + (turnsLeft(deal, record) ?? 0) * deal.minutes, 0);
+  const min = rows.reduce((sum, row) => sum + (turnsToday(row) ?? 0) * row.deal.minutes, 0);
   return formatDuration(min);
 }
 
@@ -153,7 +153,7 @@ export function shieldFor(app: string, moment: { deal: Deal; record: { until: nu
       mark: 'breathe',
       title: tr('Time {n} of {total}', { n: state.turn, total: deal.times ?? 0 }),
       // Knowing this is why some looks stay looks.
-      sub: `${left > 0 ? tr('After this you have {n} left today.', { n: left }) : tr('This is your last time today.')} ${tr('Out again within a minute? Then it doesn’t count.')}`,
+      sub: `${left > 0 ? tr('After this you have {n} left.', { n: left }) : tr('Your last time today.')} ${tr('Out again within a minute? Then it doesn’t count.')}`,
       caption: '',
       word: 'times',
     };

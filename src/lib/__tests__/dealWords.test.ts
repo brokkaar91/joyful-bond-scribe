@@ -83,7 +83,7 @@ describe('the shield', () => {
   });
 
   it('says in plain words what is going on', () => {
-    expect([at('ask').title, at('ask').sub]).toEqual(['Keer 2 van 3', 'Daarna heb je er nog 1 over vandaag. Binnen een minuut weer weg? Dan telt het niet.']);
+    expect([at('ask').title, at('ask').sub]).toEqual(['Keer 2 van 3', 'Daarna heb je er nog 1. Binnen een minuut weer weg? Dan telt het niet.']);
     expect([at('plan').title, at('plan').caption, at('plan').plan?.label]).toEqual(['Studeren', 'Dicht tot 12:00', 'Studeren']);
     expect([at('over').title, at('over').sub]).toEqual(['Je 10 minuten zijn om', 'Je hebt nog 2 keer over vandaag.']);
     expect([at('used').title, at('used').sub]).toEqual(['Op is op', 'Morgen heb je weer 3 keer.']);

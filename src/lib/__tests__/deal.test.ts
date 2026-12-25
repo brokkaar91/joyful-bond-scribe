@@ -19,6 +19,7 @@ import {
   suggestDeal,
   takeTurn,
   turnsLeft,
+  turnsToday,
   turnsOver,
   weeklyGain,
   withRecord,
@@ -257,5 +258,18 @@ describe('looking back', () => {
   it('forgets what is older than two months', () => {
     const log = withRecord({ '2026-10-01': { ig: used(1) }, '2026-12-20': { ig: used(1) } }, '2027-01-14', 'ig', used(1));
     expect(Object.keys(log).sort()).toEqual(['2026-12-20', '2027-01-14']);
+  });
+});
+
+describe('what can still be used today', () => {
+  const left = (state: ReturnType<typeof ask>, d: Deal = deal) => turnsToday({ deal: d, record: used(1), state });
+  it('is what was not used, also while a set time closes the app for now', () => {
+    expect(left(ask({ record: used(1) }))).toBe(2);
+    expect(left({ kind: 'closed', why: 'quiet', until: 0, quiet: { until: 0, strict: false, plan: null } })).toBe(2);
+  });
+  it('is nothing once it is closed until tomorrow', () => {
+    expect(left(ask({ record: used(1), now: at(23) }))).toBe(0);
+    expect(left(ask({ record: used(1), doneUntil: at(6, 0, 15).getTime() }))).toBe(0);
+    expect(left(ask({ record: used(1) }), { ...deal, times: null })).toBeNull();
   });
 });

@@ -1,11 +1,12 @@
-# Eén afspraak per app (proef)
+# Eén versie: de afspraak per app is de kern (proef)
 
-Voor Geoff. Alleen op de branch `afspraak` en in de testapp. De echte app en de vorige testversie (`docs/EENVOUDIG.md`)
-blijven zoals ze zijn. Gekozen op 2026-12-25: "Bouw één afspraak per app als testapp".
+Voor Geoff. Alleen op de branch `afspraak` en in de testapp; de echte app op `main` is niet veranderd.
+2026-12-25: "Breng de 2 test versies samen in 1 versie waar de laatste versie de binnenkant kern van de app word".
+De vorige testversie (`docs/EENVOUDIG.md`, branch `eenvoudig`) blijft als reservekopie staan.
 
 ## Het idee
 
-Eén zin per app neemt de plek in van pauze, App limit, Scroll limit, App block en Op slot:
+Eén zin per app:
 
 > Ik open Instagram **3 keer** per dag, **10 minuten** per keer, niet na **22:30**. En **op is op**.
 
@@ -17,40 +18,68 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 | Je minuten zijn om | groen, "Je 10 minuten zijn om" | 10 minuten |
 | Het is laat | blauw met maan, "Na 22:30 is het dicht" | 22:30 |
 | Je keren zijn op | paars met slot, "Op is op" | op is op |
+| Een vaste tijd | blauw, met de naam ervan: "Studeren" | de zin van die vaste tijd |
 | Nu even niet, Vandaag niet meer | blauw | geen: dat koos je los van de zin |
+
+## Wat waar bleef
+
+| In de vorige testversie | In deze versie |
+|---|---|
+| Pauze bij het openen | Het paarse schild |
+| App limit (minuten per dag) | Keren per dag × minuten per keer |
+| Scroll limit | Het groene schild na je minuten |
+| Bedtijd | "niet na 22:30" in de zin van elke app |
+| Andere blokken | **Vaste tijden**: ook een zin, met dagen, uren, apps en een slot |
+| Focus | **Nu even niet**: 15 minuten tot 2 uur, met een slot als je wilt |
+| Op slot | "op is op", of het slot op een vaste tijd of Nu even niet |
+| Seintje bij 80% | "Nog 1 minuut", vlak voordat het schild terugkomt |
+| Tabblad Regels | Weg: tik op Vandaag op een app |
+| Handleiding in de app | Eén pagina: "Zo werkt ScreenLimit" |
+| Websites, gok- en pornosites, widget, lampje, prijzen, gratis voor één app | Zoals het was |
 
 ## De regels
 
 - **Een keer** begint met "Gebruik keer 2" en is kloktijd. In die minuten ga je vrij in en uit de app. Kijken naar het
   schild en iets anders doen kost niets.
+- **Kort kijken is gratis:** ben je binnen een minuut na het begin weer weg, dan telt die keer niet. Kom je terug in
+  dezelfde minuten, dan telt hij wel, en de klok liep door. Zo is er geen achterdeur.
+- **Nog 1 minuut:** een melding zonder geluid, een minuut voordat het schild terugkomt. Uit te zetten bij Instellingen.
 - **Een dag** begint om 06:00, niet om middernacht. De nacht duurt van het gekozen uur tot 07:00 en gaat vóór een keer die nog loopt.
+- **Een vaste tijd** gaat overal vóór, behalve vóór de noodknop. Je keren blijven staan. Zonder slot kun je je apps op het schild en op
+  Vandaag weer openen; dat geldt tot die keer voorbij is, de volgende dag is hij er gewoon weer. Op slot kan er niets meer aan veranderen tot hij stopt.
+- **"Nog over vandaag"** telt wat je vandaag echt nog kunt gebruiken. Een app die dicht is tot morgen telt niet mee, een app in een vaste tijd wel.
 - **Strenger geldt meteen.** Meer ruimte geldt vanaf morgen als op is op aan staat en je die dag al een keer gebruikte, of het al laat is.
   Ook een app van de lijst halen wacht dan tot morgen. Mag er 1 bij, dan verandert alles meteen.
 - **0 keer** is altijd dicht, **zo vaak ik wil** vraagt het wel elke keer. Na de laatste keer mag er (zonder op is op) één bij, na 30 seconden.
 - **Noodgeval** blijft: 1 keer per dag, 10 minuten, op elk schild, en het kost geen keer.
-- **Nu even niet** sluit alles 15 minuten tot 2 uur. Je keren blijven staan. Op slot zetten kan, daarna stopt het vanzelf.
-- **De eerste zin** is al ingevuld op ongeveer de helft van nu. Wie van de vorige versie komt, krijgt een zin die lijkt op zijn App limit en Bedtijd.
-- **Gratis** is één app, met alles erin. Websites en de gok- en pornosites werken zoals ze waren.
-- In deze vorm bestaan niet: de losse limieten, het seintje bij 80%, vaste tijden, het tabblad Regels en de oude handleiding.
+- **De eerste zin** is al ingevuld op ongeveer de helft van nu. Wie van de vorige versie komt, krijgt één keer een zin die lijkt op zijn
+  App limit, Scroll limit en Bedtijd; zijn andere blokken worden vaste tijden (`src/services/settleIn.ts`).
+- **Gratis** is één app, met alles erin.
+- **ScreenLimit meet niet meer hoever je scrolt.** Dat was voor de Scroll limit. De toegankelijkheidsdienst vraagt er niet meer om,
+  het dimmen van het scherm is weg, en wat er geteld was wordt gewist. In de uitleg vóór die toestemming staat het dus ook niet meer.
 
-## Vergelijken in de testapp
+## Testen
 
-Instellingen, bovenaan: **Test: één afspraak per app**. Uit is de vorige testversie, met alles wat daar was ingesteld. Eén app met een schakelaar
-en geen tweede app: twee apps geven dubbele pauzes en vragen alle toestemmingen opnieuw. Daar staan ook "alle schilden bekijken" en "een nieuwe dag".
-
-Testapp 13 is gemaakt van commit 0a37186 (2026-12-25), over testapp 12 heen te installeren.
+- **Testapp 14** (2026-12-25), over testapp 13 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag, gratis versie.
+- `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
+- `tools/preview/walk.js`: loopt in een browser door de hele app. Het opent apps, wacht, tikt op het schild en leest wat er staat, met de echte
+  detectie, regels en schermen achter elkaar: `python3 tools/preview/build.py`, daarna `node tools/preview/walk.js "$PREVIEW_DIR/dist"`.
+- `tools/preview/widgets.js`: tekent de widgets in elke stand, taal en maat.
 
 ## Waar het staat
 
-- `src/lib/deal.ts`: alle regels, zonder telefoon te testen (`deal.test.ts`).
-- `src/store/deal.ts`, `src/services/deal.ts`, `src/services/dealMode.ts`: bewaren, een keer starten, wisselen van vorm.
-- `src/services/foregroundWatcher.ts`: de delen met "Agreement". Getest met de nagespeelde telefoon (`phone.test.ts`, "one agreement per app").
-- `src/deal/` en `src/app/deal.tsx`, `src/app/pause/deal.tsx`, `src/app/how.tsx`, `src/app/onboarding/deal.tsx`: de schermen.
-- `src/lib/timeLeft.ts` (`Turns`) en `src/widgets/TimeLeftWidget.tsx`: de widget telt keren.
-- `DEAL_DEFAULT` in `src/config/trial.ts`: alleen de testapp begint ermee.
+- `src/lib/deal.ts` en `src/lib/plan.ts`: alle regels, zonder telefoon te testen.
+- `src/services/deal.ts`, `plans.ts`, `focus.ts`, `doneForToday.ts`, `emergency.ts`, `locks.ts`: bewaren en uitvoeren.
+- `src/services/foregroundWatcher.ts`: één weg van "app geopend" naar "schild of niet".
+- `src/deal/`: de zinnen en hun woorden. Schermen: `src/app/(tabs)/today.tsx`, `deal.tsx`, `plans.tsx`, `plan.tsx`, `pause/deal.tsx`, `how.tsx`.
+- `src/lib/timeLeft.ts` en `src/widgets/TimeLeftWidget.tsx`: de widget telt keren, ook als ScreenLimit niet draait.
 
-## Nog te beslissen
+## Als deze versie de echte app wordt
 
-- Een berichtje lezen kost ook een keer. Is dat te streng?
-- Een seintje één minuut voor het einde van een keer?
-- Wint deze vorm, dan volgen Duits en Frans, de handleiding, de website, de winkelteksten en de geplande taken.
+1. Duits en Frans schrijven (ruim 400 teksten; de testapp laat daar nu Engels zien).
+2. Handleiding (`src/data/manual.json`, die de website gebruikt), website met plaatjes (`tools/preview/site-shots.js` gebruikt nog de oude schermen),
+   winkelteksten en -beelden, `CLAUDE.md`, `TESTING.md` en de geplande taken.
+3. Play Console: de tekst bij de toegankelijkheidsverklaring en de video (er staat nu "hoever je scrolt" en "Scroll limit" in).
+4. Testknoppen eruit (`src/simple/`, `src/deal/TestCard.tsx`, `src/deal/NewHere.tsx`).
+5. **Fout in de echte app die hier al gemaakt is:** meldingen komen in een verkeerd Android-kanaal, omdat `channelId` op de inhoud stond in
+   plaats van op de trigger. Ook de grote knoppen met een te smalle kleur zijn alleen hier gemaakt.

@@ -11,7 +11,7 @@ import NewHere from '@/deal/NewHere';
 import { useDeals, type DealRow } from '@/deal/useDeals';
 import { WORD_COLOR, leftText, minutesLeft, shortDeal, timesWord } from '@/deal/words';
 import { tr, trCount } from '@/i18n';
-import { morningAfter, turnsLeft } from '@/lib/deal';
+import { morningAfter, turnsLeft, turnsToday } from '@/lib/deal';
 import { formatClock, numberSize } from '@/lib/format';
 import { listed } from '@/lib/plan';
 import { restingApps } from '@/lib/premium';
@@ -235,12 +235,14 @@ function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boole
   const { c, t } = useTheme();
   const counted = deals.filter((d) => d.deal.times !== null && d.deal.times > 0);
   const agreed = counted.reduce((n, d) => n + (d.deal.times ?? 0), 0);
-  const left = counted.reduce((n, d) => n + (turnsLeft(d.deal, d.record) ?? 0), 0);
+  const left = counted.reduce((n, d) => n + (turnsToday(d) ?? 0), 0);
+  /** At night nothing is left to use, but this is what they did not need. */
+  const unused = counted.reduce((n, d) => n + (turnsLeft(d.deal, d.record) ?? 0), 0);
   const night = deals.every((d) => d.state.kind === 'closed' && (d.state.why === 'late' || d.state.why === 'never')) && deals.some((d) => d.state.kind === 'closed' && d.state.why === 'late');
   const morning = tr('Your apps are closed until {time}.', { time: formatClock(morningAfter(now)) });
 
   const { kicker, big, under } = night
-    ? { kicker: tr('Today'), big: tr('Done'), under: agreed > 0 && left > 0 ? `${trCount(left, 'You had {n} time left.', 'You had {n} times left.')} ${morning}` : morning }
+    ? { kicker: tr('Today'), big: tr('Done'), under: unused > 0 ? `${trCount(unused, 'You had {n} time left.', 'You had {n} times left.')} ${morning}` : morning }
     : agreed === 0
       ? { kicker: tr('Today'), big: tr('No maximum'), under: tr('The shield asks every time.') }
       : {
@@ -256,7 +258,7 @@ function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boole
         <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: numberSize(big, size, 8), lineHeight: size + 6, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.body, { fontSize: 15, lineHeight: 20, color: c.textSecondary }]}>{under}</Text>
       </View>
-      {agreed > 0 ? <DrainShield share={left / agreed} color={left === 0 || night ? c.textMuted : WORD_COLOR.times} height={small ? 76 : 98} /> : null}
+      {agreed > 0 ? <DrainShield share={(night ? unused : left) / agreed} color={left === 0 ? c.textMuted : WORD_COLOR.times} height={small ? 76 : 98} /> : null}
     </View>
   );
 }
