@@ -25,3 +25,9 @@ export const appLink = (path: string): string => `${SCHEME}://${path}`;
 
 /** The language before anyone chose one: English first in the real app; the trial follows the phone. */
 export const FIRST_LANGUAGE = PROEF ? ('system' as const) : ('en' as const);
+
+/**
+ * One agreement per app (docs/AFSPRAAK.md): the test app starts with it, and
+ * Settings switches it off to compare. The real app does not have it.
+ */
+export const DEAL_DEFAULT = PROEF;

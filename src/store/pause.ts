@@ -73,7 +73,7 @@ export type PauseState = {
   /** Record what the user did and, if the lab is on, teach the arm. */
   resolve: (
     outcome: PauseOutcome,
-    extra?: { need?: NeedKey; alternative?: string; intentionMin?: number },
+    extra?: { need?: NeedKey; alternative?: string; intentionMin?: number; /** Its own clock runs already (a turn, src/services/deal.ts): no window next to it. */ timed?: boolean },
   ) => Promise<void>;
 
   graceUntilFor: (key: string) => Date | null;
@@ -90,6 +90,8 @@ export type PauseState = {
    */
   endGrace: (packageNames: string[]) => Promise<void>;
   unlockedUntilFor: (packageName: string) => Date | null;
+  /** Only the test app, "Test: a new day": the emergency open that runs is over. */
+  endUnlocks: () => Promise<void>;
   clear: () => void;
   /** "Delete everything": the windows in memory go with the ones on disk. */
   forget: () => void;
@@ -241,7 +243,7 @@ export const usePause = create<PauseState>((set, get) => ({
     // Opening starts a window, so the user is not paused again at once. What
     // happens next (the Scroll limit, a block that comes back) is up to the
     // foreground watcher, which knows when they are really in the app.
-    if (outcome === 'opened' || outcome === 'intention') {
+    if ((outcome === 'opened' || outcome === 'intention') && !extra?.timed) {
       const until = graceUntil(new Date(), extra?.intentionMin);
       // A website's window is its own: opening reddit.com does not open every
       // other blocked site in that browser.
@@ -309,6 +311,12 @@ export const usePause = create<PauseState>((set, get) => ({
   unlockedUntilFor(packageName) {
     const until = get().unlocked[packageName];
     return until ? new Date(until) : null;
+  },
+
+  async endUnlocks() {
+    await readPauseWindows();
+    set({ unlocked: {} });
+    await savePauseWindows();
   },
 
   clear() {
