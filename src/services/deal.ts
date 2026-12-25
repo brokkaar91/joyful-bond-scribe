@@ -62,20 +62,26 @@ async function tellNative(packageName: string, moment: DealMoment | null): Promi
   await PauseLoopNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
 }
 
+/** Which app the timer is for: raised with every app that is opened or left. */
+let watch = 0;
+
 /**
  * The user is in this app now: the shield comes back when the turn (or the
  * emergency open) ends or the night begins, whichever is first. Anything that
  * closed it meanwhile, a "Not now" from the widget say, comes at once.
  */
 export async function watchDeal(packageName: string, now = new Date()): Promise<void> {
+  const mine = ++watch;
   const moment = await dealStateOf(packageName, now);
   await tellNative(packageName, moment);
-  if (!moment) return;
+  // There is one timer: another app opened meanwhile, or this one was left.
+  if (!moment || mine !== watch) return;
   const at = moment.state.kind === 'open' ? moment.state.until : now.getTime() + 1000;
   await PauseLoopNative.scheduleDoomscrollCheck(packageName, new Date(Math.max(at, now.getTime() + 1000))).catch(() => undefined);
 }
 
 export async function stopDealWatch(): Promise<void> {
+  watch += 1;
   await PauseLoopNative.cancelDoomscrollCheck().catch(() => undefined);
 }
 

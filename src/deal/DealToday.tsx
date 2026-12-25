@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
+  AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, PremiumDiamond, PrimaryButton,
   ScreenBackground, StatusLight, TAB_BAR_HEIGHT, TextButton, type IconName,
 } from '@/components';
 import { tr, trCount } from '@/i18n';
@@ -212,8 +212,7 @@ export default function DealToday() {
         <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{focus ? tr('Lock your apps until {time}?', { time: formatClock(new Date(focus.endsAt)) }) : ''}</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>{tr('You can’t stop it halfway. Calls and chats still work, and once a day there is an emergency button.')}</Text>
       </BottomSheet>
-      {/* First things first: not while ScreenLimit itself is off. */}
-      {status === 'off' ? null : <NotificationsSheet />}
+      {/* No question about notifications: the message it promises (80% of a limit) does not exist here. */}
     </ScreenBackground>
   );
 }

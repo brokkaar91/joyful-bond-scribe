@@ -1535,6 +1535,24 @@ describe('one agreement per app', () => {
     expect(mockPhone.wake.sort()).toEqual([IG, TT, YT].sort());
   });
 
+  it('waits for the app you are in, however fast you switch', async () => {
+    await start(clock(14));
+    for (const pkg of [IG, TT]) {
+      await user.opens(pkg);
+      await user.usesTurn(pkg);
+      await user.waits(1);
+    }
+    // Back and forth without a breath in between: the last one counts.
+    mockPhone.under = IG;
+    mockTell(IG);
+    mockPhone.under = TT;
+    mockTell(TT);
+    await settle();
+    expect(mockPhone.timer).toEqual({ pkg: TT, at: clock(14, 11) });
+    await user.goesHome();
+    expect(mockPhone.timer).toBeNull();
+  });
+
   it('holds for one app on the free version', async () => {
     mockState.premium = false;
     mockState.freeApp = TT;
