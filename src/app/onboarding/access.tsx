@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
-import { BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, SettingsPhone } from '@/components';
+import { BottomSheet, BreathShield, GlassCard, HiddenWeek, Icon, OnboardingStep, PrimaryButton, SettingsPhone, TextButton } from '@/components';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { useOnboarding } from '@/store/onboarding';
@@ -21,6 +21,8 @@ export default function Access() {
   const perms = usePermissions();
   const measure = useOnboarding((s) => s.measure);
   const [declined, setDeclined] = useState(false);
+  /** What to tap on Android's page, shown right before it opens. */
+  const [how, setHow] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -65,7 +67,7 @@ export default function Access() {
       title={tr('Your week is already on your phone')}
       subtitle={tr('Android keeps track of every minute. One switch, and you see it clearly, for the first time.')}
       ctaLabel={tr('Allow usage access')}
-      onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
+      onContinue={() => setHow(true)}
       skipLabel={tr('Not now')}
       onSkip={() => setDeclined(true)}
     >
@@ -76,7 +78,25 @@ export default function Access() {
           {tr('It stays on this phone. No ads, no trackers.')}
         </Text>
       </GlassCard>
-      <SettingsPhone kind="usage" />
+      <BottomSheet
+        visible={how}
+        onClose={() => setHow(false)}
+        footer={
+          <>
+            <PrimaryButton
+              label={tr('Open settings')}
+              onPress={() => {
+                setHow(false);
+                void PauseLoopNative.openUsageAccessSettings();
+              }}
+            />
+            <TextButton label={tr('Not now')} onPress={() => { setHow(false); setDeclined(true); }} />
+          </>
+        }
+      >
+        <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('This is what you tap')}</Text>
+        <SettingsPhone kind="usage" />
+      </BottomSheet>
     </OnboardingStep>
   );
 }
