@@ -1,12 +1,12 @@
 ---
-title: "Screen time calculator: how many years go to your phone?"
+title: "Free screen time calculator: your phone time in years"
 h1: "Screen time calculator: how many years of your life go to your phone?"
-description: "Work out how many years of your waking life go to your phone at your current screen time, and how much one hour a day less would give back."
+description: "Move two sliders, no signup: see how many years of your waking life go to your phone, and what one hour less a day would give you back."
 lead: "Move the two sliders: your daily hours on your phone and your age. The calculator shows how many years of your waking life that adds up to, and what one hour less a day gives back."
 keyword: "screen time calculator"
 kind: tool
 tool: years
-updated: 2026-12-12
+updated: 2026-12-26
 faq:
   - q: "How is this calculated?"
     a: "Daily hours on your phone × (80 − your age) ÷ 16 waking hours a day. It shows how many full waking years your screen time adds up to until age 80, if nothing changes."

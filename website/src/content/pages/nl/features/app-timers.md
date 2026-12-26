@@ -1,11 +1,11 @@
 ---
-title: "App-timers voor Android: een daglimiet per app | ScreenLimit"
+title: "App-timer voor Android: schermtijdlimiet per app"
 h1: "App limit: een daglimiet per app die optelt tot tijd terug"
-description: "Geef elke app de minuten per dag die je eraan wilt besteden. ScreenLimit waarschuwt bij 80% en maakt de pauze langer als je tijd op is, zonder je buiten te sluiten."
+description: "Stel per app een schermtijdlimiet per dag in. ScreenLimit waarschuwt bij 80% en maakt de pauze langer als je tijd op is. Eén app gratis, geen account."
 lead: "Een App limit is hoeveel minuten per dag je een app wilt geven. ScreenLimit laat zien hoeveel tijd per week je limieten je teruggeven, waarschuwt voordat je tijd op is, en maakt de volgende pauze langer als het zover is."
 keyword: "app timer android"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-26
 faq:
   - q: "Wat gebeurt er als mijn tijd op is?"
     a: "Die app krijgt een langere pauze als je hem opnieuw opent. Hij gaat nooit op slot: je kunt nog steeds kiezen. Wil je wel een echt slot? Gebruik de regel 'Een uur over mijn limiet' in Strict mode."
