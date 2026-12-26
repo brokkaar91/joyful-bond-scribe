@@ -1,12 +1,12 @@
 ---
-title: "Schermtijd berekenen: hoeveel jaar gaat naar je telefoon?"
+title: "Schermtijd berekenen: gratis, in jaren van je leven"
 h1: "Schermtijd berekenen: hoeveel jaar van je leven gaat naar je telefoon?"
-description: "Reken uit hoeveel jaar van je wakkere leven naar je telefoon gaat bij je huidige schermtijd, en wat één uur per dag minder je teruggeeft."
+description: "Twee schuifjes, zonder aanmelden: zie hoeveel jaar van je wakkere leven naar je telefoon gaat en wat één uur per dag minder je teruggeeft."
 lead: "Schuif met de twee knoppen: je uren per dag op je telefoon en je leeftijd. De rekentool laat zien hoeveel jaar van je wakkere leven dat is, en wat één uur per dag minder je teruggeeft."
 keyword: "schermtijd berekenen"
 kind: tool
 tool: years
-updated: 2026-12-12
+updated: 2026-12-26
 faq:
   - q: "Hoe wordt dit berekend?"
     a: "Uren per dag op je telefoon × (80 − je leeftijd) ÷ 16 wakkere uren per dag. Het laat zien hoeveel volle wakkere jaren je schermtijd tot je tachtigste oplevert, als er niets verandert."

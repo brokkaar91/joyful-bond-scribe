@@ -1,11 +1,11 @@
 ---
-title: "App timers for Android: a daily limit per app | ScreenLimit"
+title: "App timer for Android: a screen time limit per app"
 h1: "App limit: a daily limit per app that adds up to time back"
-description: "Give each app the minutes a day you want to spend on it. ScreenLimit warns you at 80% and makes the pause longer when the time is up, without locking you out."
+description: "Set a daily screen time limit per app. ScreenLimit warns you at 80% and makes the pause longer when the time is up. One app is free, no account."
 lead: "An App limit is how many minutes a day you want to give an app. ScreenLimit shows how much time your limits win back each week, warns you before the time is up, and makes the next pause longer when it is."
 keyword: "app timer android"
 kind: feature
-updated: 2026-12-22
+updated: 2026-12-26
 faq:
   - q: "What happens when my time is up?"
     a: "That app gets a longer pause the next time you open it. It never locks: you can still choose to open it. Want a real lock? Use Strict mode's rule 'An hour over my limit'."
