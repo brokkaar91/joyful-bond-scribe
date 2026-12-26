@@ -1,6 +1,6 @@
-# Browseropdracht, 25 december 2026
+# Browseropdracht, 26 december 2026
 
-Je helpt mij (Geoff) in Google Play Console met mijn app ScreenLimit (com.getscreenlimit.app). Ik ben al ingelogd. Werk in het Nederlands, stap voor stap.
+Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner) en Google Search Console (getscreenlimit.com). Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 zoekvolumes en indexering (punt 8 en 9).
 
 VASTE REGELS
 - Kijk eerst wat al is ingevuld; doe alleen wat ontbreekt of anders is.
@@ -34,5 +34,16 @@ ScreenLimit helps people use their phone more consciously by showing a short pau
 Vraag mij om de YouTube-link van de demonstratievideo.
 
 Bij 6 en 7: opslaan als concept mag, indienen pas na mijn ja.
+
+8. ENGELSE ZOEKVOLUMES (alleen kijken)
+ads.google.com > Gereedschap > Planning > Zoekwoordplanner > "Zoekvolume en prognoses ontvangen". Locaties: Verenigde Staten en Verenigd Koninkrijk. Taal: Engels. Plak deze lijst:
+screen time limit, screen limit, app timer, app timer android, app limit, app blocker, app blocker android, best app blocker android, block apps, doomscrolling, doomscrolling meaning, how to stop doomscrolling, screen time calculator, screen time app, reduce screen time, digital detox app, focus app, instagram time limit, tiktok screen time limit
+Noteer per woord het gemiddelde aantal zoekopdrachten per maand. Zet de uitkomst in de repo brokkaar91/joyful-bond-scribe als docs/seo/zoekvolumes-2026-12-en.csv met de kolommen "zoekwoord,gem. zoekopdrachten per maand,bron" (bron: Google Ads Keyword Planner, US+UK, met de periode die het scherm toont) en push naar main. Maak NOOIT een campagne, verander niets aan het account of de betaling, geef niets uit.
+
+9. INDEXERING AANVRAGEN
+search.google.com/search-console > property getscreenlimit.com > bovenin "URL-inspectie". Doe dit voor:
+https://getscreenlimit.com/blog/tiktok-screen-time-limit/
+https://getscreenlimit.com/nl/blog/tiktok-screen-time-limit/
+Staat er dat de URL nog niet in Google staat, klik "Indexering aanvragen". Verander verder niets.
 
 KLAAR? Geef een lijstje: wat gelukt is, wat al goed stond, wat niet lukte.

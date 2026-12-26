@@ -1,12 +1,14 @@
-# Prioriteiten: 2026-12-25
+# Prioriteiten: 2026-12-26
 
-1. **Testers (Geoff):** laatst bekend 4 van 12; mik op 20. Kerst is een goed moment om familie en vrienden met
-   Android te vragen. Met 12 vandaag kan de aanvraag op 8 januari en is de app op zijn vroegst rond 15 januari live.
-2. **Aanvraag die niet afketst (Geoff):** bedrijfsnaam, adres, KvK- en btw-nummer staan nog als lege plek op de
-   live privacy- en contactpagina. En twee verklaringen voor Google kloppen niet precies
-   (`concepten/play-verklaringen-2026-12-25.md`).
-3. **Lanceringsprijs (Geoff beslist):** "50% off / normaal €119,99" vervangen door een lanceringsprijs met einddatum.
+1. **Testers (Geoff):** laatst bekend 4 van 12; mik op 20. 12 die vandaag aanmelden kunnen op 9 januari de
+   aanvraag doen en zijn dan op zijn vroegst rond 16 januari live. Voor "januari 2027" (staat op de site) moeten
+   er uiterlijk rond 10 januari 12 binnen zijn.
+2. **Aanvraag die niet afketst:** vanaf dag 1 bijhouden wat Google straks vraagt
+   (`concepten/productie-aanvraag.md`). Bedrijfsgegevens op de privacy- en contactpagina zijn nog leeg (Geoff).
+   De browseropdracht van vandaag zet Play Console recht.
+3. **Gevonden worden:** titels van App limit-pagina en schermtijdcalculator aangescherpt op branch
+   `ceo/2026-12-26` (wacht op Geoffs ja), en Engelse zoekvolumes opvragen (browseropdracht).
 
-Daarnaast: versiecode 19 in plaats van 18 (de testergids beschrijft de nieuwe versie).
+Nog open bij Geoff: lanceringsprijs met einddatum in plaats van "normaal €119,99"; versiecode 19.
 
 Taken onder de CEO: zie `OPDRACHTEN.md`.

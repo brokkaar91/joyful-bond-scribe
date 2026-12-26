@@ -1,5 +1,12 @@
 # Geleerd (nieuwste boven)
 
+## 2026-12-26
+- Google's [testeis](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en): 12 testers,
+  14 dagen aaneengesloten aangemeld, ook op het moment van aanvragen. De aanvraag vraagt naar gebruik en feedback
+  van testers en wat je veranderde; te weinig betrokkenheid is een reden om te moeten doortesten.
+- Vanuit deze geplande run liet WebFetch de Play-pagina en de eigen site niet ophalen (toestemming niet beantwoord).
+  Status van die twee vandaag: niet zelf gecontroleerd.
+
 ## 2026-12-25 (ochtendronde)
 - "50% korting / normaal €119,99" bij een prijs die nooit gerekend is, is een misleidingsrisico. De
   [ACM](https://www.acm.nl/system/files/documents/acm-leidraad-bescherming-online-consument.pdf): "Wek niet ten onrechte de indruk
