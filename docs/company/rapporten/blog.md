@@ -1,5 +1,5 @@
 # Blog: laatste run
 
-- Datum: 2026-12-25
-- Gedaan: "TikTok screen time limit: how it works and why it's easy to skip" / "TikTok blokkeren: waarom de tijdslimiet niet werkt en wat wel" (/blog/tiktok-screen-time-limit), met links vanuit 3 oudere artikelen per taal en de Site block-pagina.
-- Mislukt: TikToks huidige helppagina en de Android-helppagina's van Google waren niet te openen; stappen komen uit de gearchiveerde helppagina, TikToks nieuwsberichten en Internet Matters (2026).
+- Datum: 2026-12-26
+- Gedaan: "How much screen time is healthy for adults? Set a limit that works" / "Hoeveel schermtijd is gezond voor volwassenen? Zo kies je je limiet" (/blog/healthy-screen-time-adults), vóór de wachtrij gekozen omdat het aansluit op "screen time limit" (Search Console). Links naar /features/app-timers, de calculator en best-app-blockers-android; gelinkt vanuit 3 oudere artikelen per taal en de calculatorpagina.
+- Mislukt: PubMed-pagina van het Bochum-onderzoek en het VRT-artikel waren niet te openen; cijfers komen uit het persbericht van de universiteit en uit Sciensano.

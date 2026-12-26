@@ -88,7 +88,7 @@ Waking years spent on your phone by age 80, using the formula above:
 | 5 hours | 18.8 years | 17.2 years | 15.6 years | 12.5 years |
 | 6 hours | 22.5 years | 20.6 years | 18.8 years | 15 years |
 
-Four hours is not an extreme row. [Ofcom found](https://www.ofcom.org.uk/media-use-and-attitudes/online-habits/from-apps-to-ai-search-how-the-uk-goes-online-in-2025) that UK adults spent an average of four and a half hours online a day in 2025, up ten minutes on the year before, and that most of that time is spent on a smartphone. In the Netherlands, the [Grote Jongerenonderzoek 2026](https://www.kpn.com/beleef/blog/bewuster-omgaan-met-je-scherm) by Mediahuis and MediaTest put 15- to 35-year-olds at more than five hours a day on their smartphone, and almost two in three said that was too much.
+Four hours is not an extreme row. [Ofcom found](https://www.ofcom.org.uk/media-use-and-attitudes/online-habits/from-apps-to-ai-search-how-the-uk-goes-online-in-2025) that UK adults spent an average of four and a half hours online a day in 2025, up ten minutes on the year before, and that most of that time is spent on a smartphone. In the Netherlands, the [Grote Jongerenonderzoek 2026](https://www.kpn.com/beleef/blog/bewuster-omgaan-met-je-scherm) by Mediahuis and MediaTest put 15- to 35-year-olds at more than five hours a day on their smartphone, and almost two in three said that was too much. Whether it really is depends less on the total than on what it pushes out, as we explain in [how much screen time is healthy for adults](/blog/healthy-screen-time-adults).
 
 > An hour a day doesn't sound like much. At 25, it adds up to more than three years of your waking life.
 

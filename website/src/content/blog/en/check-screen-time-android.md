@@ -119,6 +119,8 @@ Daily checking tends to turn into guilt. A short weekly look works better.
 4. **Change one thing.** A timer for that app, notifications off, or the app off your home screen. One change you keep beats five you drop. Our guide to [reducing screen time on Android](/blog/reduce-screen-time-android) shows which of these worked best in studies.
 5. **Compare next week.** Did the surprise app go down? Did another one go up? Moving time from one feed to another is common, and good to know.
 
+Wondering whether your number is too high? There's no official limit for adults, but there are [four checks that say more than the total](/blog/healthy-screen-time-adults).
+
 ## How to set a screen time limit on Android
 
 ### App timers (all Android phones with Digital Wellbeing)

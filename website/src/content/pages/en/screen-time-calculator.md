@@ -20,6 +20,7 @@ related:
   - /app-blocker-android
   - /blog/check-screen-time-android
   - /blog/phone-addiction-signs
+  - /blog/healthy-screen-time-adults
 ---
 
 ## How the calculation works

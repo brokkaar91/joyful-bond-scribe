@@ -92,7 +92,7 @@ Wakkere jaren op je telefoon tot je 80e, volgens de formule hierboven:
 | 5 uur | 18,8 jaar | 17,2 jaar | 15,6 jaar | 12,5 jaar |
 | 6 uur | 22,5 jaar | 20,6 jaar | 18,8 jaar | 15 jaar |
 
-Vier of vijf uur is geen uitzondering. Nederlanders van 15 tot en met 35 jaar zitten volgens het [Grote Jongerenonderzoek 2026](https://www.kpn.com/beleef/blog/bewuster-omgaan-met-je-scherm) van Mediahuis en MediaTest ruim vijf uur per dag op hun smartphone. Bijna twee derde vindt dat zelf te veel. Wie 25 is en dat volhoudt, zit in de rij van 17 jaar of meer.
+Vier of vijf uur is geen uitzondering. Nederlanders van 15 tot en met 35 jaar zitten volgens het [Grote Jongerenonderzoek 2026](https://www.kpn.com/beleef/blog/bewuster-omgaan-met-je-scherm) van Mediahuis en MediaTest ruim vijf uur per dag op hun smartphone. Bijna twee derde vindt dat zelf te veel. Of het echt te veel is, hangt minder af van het totaal dan van wat het verdringt; daarover gaat ons artikel [hoeveel schermtijd gezond is voor volwassenen](/nl/blog/healthy-screen-time-adults). Wie 25 is en dat volhoudt, zit in de rij van 17 jaar of meer.
 
 > Een uur per dag klinkt als niks. Op je 25e is het ruim drie jaar van je wakkere leven.
 

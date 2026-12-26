@@ -408,7 +408,9 @@
         "nl": "hoeveel schermtijd is gezond voor volwassenen"
       },
       "angle": "Why there is no magic number, and what to measure instead",
-      "status": "todo"
+      "status": "published",
+      "published": "2026-12-26",
+      "reason": "Picked ahead of the queue on the CEO's Search Console instruction (OPDRACHTEN.md): matches the high-impression query 'screen time limit'."
     },
     {
       "slug": "alarm-clock-instead-of-phone",

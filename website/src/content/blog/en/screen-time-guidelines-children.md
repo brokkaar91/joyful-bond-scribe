@@ -138,7 +138,7 @@ One of the biggest shifts, as [EdSurge](https://www.edsurge.com/news/2026-02-05-
 
 Instead of a number, the AAP asks doctors to talk with families about five Cs: the **child** (what they're like and what they need), the **content**, whether screens are used to **calm** down, what they **crowd out**, and **communication** about it. It also points at the design of the apps themselves, noting that "social media and video platforms often contain endless scrolls and autoplay", and says that "autoplay should, by default, be turned off."
 
-This doesn't make the other guidelines wrong. It's a reminder that the hour limits are rules of thumb built on research about sitting, sleep and early development, not a line where harm begins. The NJi puts it simply: look at screen use, not just screen time.
+This doesn't make the other guidelines wrong. It's a reminder that the hour limits are rules of thumb built on research about sitting, sleep and early development, not a line where harm begins. The NJi puts it simply: look at screen use, not just screen time. The same goes for parents: there is no hour limit for adults at all, and [what your own screen time pushes out](/blog/healthy-screen-time-adults) tells you more than the total.
 
 ## A family screen plan in seven steps
 
