@@ -1,5 +1,9 @@
 # LinkedIn-bedrijfspagina: ScreenLimit
 
+**Live sinds 26 december 2026:** https://www.linkedin.com/company/getscreenlimit ("screenlimit" was bezet).
+Ingevuld: naam, slogan, website, branche, grootte, type Zelfstandig, overzicht, specialismen, knop "Website bezoeken".
+Nog te doen: logo en omslagfoto uploaden (Geoff, of via het browsergesprek als Geoff de bestanden in de chat zet).
+
 Geoff maakt de pagina zelf aan (de browser van Claude kan LinkedIn niet openen). Alles hieronder letterlijk
 overnemen. Taal: Engels (zoals alle social media). Beelden: `docs/social/linkedin/`.
 
