@@ -1,0 +1,65 @@
+title: Ten minutes per app
+hook_type: hook-question          # carousel; the video uses hook-number (--hook), an A/B on the same content
+video_hook_type: hook-number
+format_family: "A (native video, daily) + C (carousel, Saturday)"
+# Spam test 2 (LEARNINGS 2026-12-25): no waitlist line and no footer in the caption, a hashtag set not
+# used in 7 days, 4 tags, a random minute, and a new look: no wordmark/counter, no phone on slide 1.
+header: false
+video_keep: "3,4"
+video_hook: "10 minutes per app. *Per day.*"
+video_hook_sub: "143 students tried it for 3 weeks."
+slides:
+  - type: hook
+    title: "What if every app got *10 minutes* a day?"
+    sub: "143 students tried it for 3 weeks."
+  - type: stat
+    eyebrow: The experiment
+    number: "10"
+    unit: minutes per app, per day
+    body: "Students at the University of Pennsylvania capped Facebook, Instagram and Snapchat at 10 minutes each. A second group scrolled as usual."
+    source: "Source: Journal of Social and Clinical Psychology, 2018 · Strong · randomized trial"
+  - type: statement
+    title: "They felt *less lonely* and *less down.*"
+    body: "After three weeks, compared with the group that kept scrolling as usual."
+    source: "Source: Hunt et al., University of Pennsylvania, 2018 · Strong · randomized trial"
+  - type: statement
+    title: "Nobody had to *quit.*"
+    body: "They just used less than usual, and that was enough to feel a difference."
+  - type: list
+    title: "Try it for *3 weeks*"
+    items:
+      - Pick the 3 apps you open most.
+      - Give each one 10 minutes a day.
+      - "Set the timers in Settings › Digital Wellbeing."
+      - Check in with yourself after week one.
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "What if every app got 10 minutes a day? 143 students tried it for 3 weeks."
+  - "The experiment: 10 minutes per app, per day. Students at the University of Pennsylvania capped Facebook, Instagram and Snapchat at 10 minutes each. A second group scrolled as usual. Source: Journal of Social and Clinical Psychology, 2018. A randomized trial."
+  - "They felt less lonely and less down, after three weeks, compared with the group that kept scrolling as usual. Source: Hunt and colleagues, University of Pennsylvania, 2018. A randomized trial."
+  - "Nobody had to quit. They just used less than usual, and that was enough to feel a difference."
+  - "Try it for 3 weeks: pick the 3 apps you open most. Give each one 10 minutes a day. Set the timers in Settings, Digital Wellbeing. Check in with yourself after week one."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  What if every social app got 10 minutes a day?
+
+  Researchers at the University of Pennsylvania split 143 students into two groups. One kept Facebook, Instagram and Snapchat to 10 minutes each per day; the other scrolled as usual. After three weeks, the limited group felt less lonely and less down (Hunt et al., Journal of Social and Clinical Psychology, 2018).
+
+  The part people miss: nobody had to quit. They just used less than they normally would. The researchers didn't name a perfect number, so treat 10 minutes as a starting point, not a rule.
+
+  Save this for January 1st, or send it to whoever you'd do it with. Which app gets your first 10 minutes?
+
+  #digitalwellbeing #doomscrolling #newyearsresolution #switchoff
+tiktok_carousel_caption: |
+  143 students gave Instagram, Snapchat and Facebook 10 minutes a day each. Three weeks later they felt less lonely than the group that scrolled as usual (UPenn, 2018). Which app would you cap first? #digitalwellbeing #doomscrolling #newyearsresolution #studytok
+video_caption: |
+  Screen time limit idea: 10 minutes per app, per day. 143 students tried it for 3 weeks.
+  Which app would you cap first?
+
+  #screentime #socialmediadetox #studyinspo #phonehabits
+tiktok_caption: |
+  10 minutes per app, per day. 143 students did it for 3 weeks and felt less lonely. Which app would you cap first? #screentime #socialmediadetox #studytok #phonehabits

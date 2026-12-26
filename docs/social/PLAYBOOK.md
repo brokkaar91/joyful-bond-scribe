@@ -30,6 +30,8 @@ hook labels inside a format that was failing as a whole. New rules:
    hook. Log it in LEARNINGS.md the same day.
 4. **TikTok is the test bed** (it shows every video to ~200 people; Instagram shows ours to almost no
    one yet). Instagram gets what proved itself on TikTok.
+   Since 2026-12-26 TikTok also gets each carousel as a photo post (Tue/Thu/Sat, 18:30–20:30): the
+   24 Dec photo carousel held 3.1 s on average, better than any slide video (1.9–2.7 s).
 5. **Video is short and native:** 7–12 s, `reel.py --native --keep <1–2 slides>`: no logo bar, no
    slide counter, the payoff starts in the first second, the brand only at the end. Instagram Reels
    get a sound via Buffer's `search_instagram_audio` (low-key, no lyrics).

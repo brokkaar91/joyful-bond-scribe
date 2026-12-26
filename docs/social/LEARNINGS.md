@@ -4,6 +4,27 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-26 — daily review: native video not judgeable yet; TikTok photo carousel holds best
+
+- **Errors:** none new. The 24 Dec Instagram carousel spam flag was logged yesterday.
+- **Native video of 25 Dec ("Just checking one thing", 8.2 s):** not judgeable. It is live on TikTok
+  (Buffer has its TikTok link), but Buffer's TikTok numbers were last refreshed *before* it went out (0 everywhere)
+  and Instagram's 5 hours after (reach 0, views 0). Not counted as a failure; judge on 27 Dec.
+- **TikTok photo carousel of 24 Dec ("It's when"):** 185 views, 3.13 s average watch, 0 likes/shares. The best
+  hold of anything we posted on TikTok (slide videos: 1.86–2.65 s). Not a scale trigger (≥5 s, share, save or
+  follow), but clearly better than the killed format.
+- **Instagram (all posts since 19 Dec):** reach 0–4, 0 shares, 0 saves, 0 follows.
+- **Followers:** Buffer still exposes no follower count (get_channel has none). 0 follows from any post since 15 Dec.
+  Geoff asked again for the real count from the apps.
+- **Changed today:**
+  1. TikTok now also gets the carousel as a photo post on carousel days (Tue/Thu/Sat), because that format holds
+     people best there. PLAYBOOK "Current strategy" rule 4 updated.
+  2. Carousel spam test 2, every remaining cause at once: no waitlist line or fixed line in the caption, a hashtag
+     set not used in 7 days, 4 tags, a random minute, and a new look (no wordmark/counter, no phone on slide 1).
+     If Instagram flags it again, carousels pause on Instagram (Reels only) and keep running on TikTok.
+  3. Video and carousel on the same content with different hooks (video hook-number, carousel hook-question).
+  4. Instagram sound still refused (channel not connected through Facebook Login); Geoff asked again.
+
 ## 2026-12-25 — daily review: first native video; carousel flagged a 4th time
 
 - **Error:** the 2026-12-24 carousel ("It's when", 6 slides) was flagged "potential spam" again and appeared
