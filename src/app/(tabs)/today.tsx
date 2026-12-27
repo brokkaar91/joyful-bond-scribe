@@ -25,6 +25,7 @@ import RealAppCard from '@/simple/RealAppCard';
 import { usePermissions } from '@/store/permissions';
 import { requirePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { useStart } from '@/store/start';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
@@ -39,6 +40,11 @@ const MAX_DOTS = 6;
  * with rules: a tap on an app is its sentence. Figures live in Insights.
  */
 export default function Today() {
+  // Started for an app that was opened: its shield comes first (src/store/start.ts).
+  return useStart((s) => s.waiting) ? null : <TodayScreen />;
+}
+
+function TodayScreen() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
   const apps = useDeals();

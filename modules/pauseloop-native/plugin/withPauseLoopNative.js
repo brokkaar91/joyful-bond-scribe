@@ -1,6 +1,7 @@
 const {
   AndroidConfig,
   withAndroidManifest,
+  withAndroidStyles,
   withGradleProperties,
   withStringsXml,
 } = require('expo/config-plugins');
@@ -105,10 +106,29 @@ function withAccessibilityStrings(config) {
   });
 }
 
+/**
+ * The app is dark, whatever the phone is set to. While it started, a phone in
+ * light mode still drew a white strip behind Android's own buttons (seen on a
+ * real Android 14, 2026-12-27).
+ */
+function withDarkBars(config) {
+  return withAndroidStyles(config, (cfg) => {
+    for (const style of cfg.modResults.resources.style ?? []) {
+      if (!['AppTheme', 'Theme.App.SplashScreen'].includes(style.$.name)) continue;
+      for (const name of ['android:windowLightStatusBar', 'android:windowLightNavigationBar']) {
+        style.item = (style.item ?? []).filter((item) => item.$.name !== name);
+        style.item.push({ $: { name }, _: 'false' });
+      }
+    }
+    return cfg;
+  });
+}
+
 module.exports = function withPauseLoopNative(config) {
   config = withSdkVersions(config);
   config = withLauncherQueries(config);
   config = withPauseActivityFlags(config);
   config = withAccessibilityStrings(config);
+  config = withDarkBars(config);
   return config;
 };

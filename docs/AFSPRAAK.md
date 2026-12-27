@@ -108,12 +108,21 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - **Een keer die nog liep bij een herstart**, of waarin Android ScreenLimit had afgesloten: het einde kwam niet meer. Nu wel, zonder JavaScript
   (`ForegroundBus.showWithoutListener`, `publishStillInFront`).
 - **Trage start:** ScreenLimit kwam naar voren met Vandaag in plaats van het schild, omdat het maar een minuut onthield welke app openging.
-  Testapp 15 onthoudt het drie minuten; daarna is er `holdPendingPause` bij gekomen (nog niet op Android geprobeerd: doen bij de volgende bouw).
+  Testapp 15 onthoudt het drie minuten; daarna is er `holdPendingPause` bij gekomen. Geprobeerd op Android 14 terwijl de app nog laadde: het
+  schild kwam, na ruim een minuut op die trage telefoon.
 - **Drie tellen indrukken** telde tikken in plaats van tijd; op een trage telefoon duurde dat tien tellen.
 - **Afgesneden letters** waar de letter groter was gemaakt en de regel niet. `textRoom.test.ts` let daar nu op.
 - **Widget:** het logo miste zijn paarse rand (AndroidSVG geeft een rand met verloop de doorzichtigheid van de binnenkant), en het plaatje
   dat Android laat zien bij het neerzetten was nog het oude.
 - **Labels op een knop** krijgen op een telefoon niet meer ruimte dan de knop: "1 month free" werd "1 mo…".
+- **De minuten naast de klok bleven op 5 staan.** Android bundelt meldingen van dezelfde app, en zo'n bundel houdt het icoon van de
+  eerste. Elke melding heeft nu een eigen groep (`TurnClock.kt`, `ForegroundPollService.kt`).
+- **De kleur achter een langer woord** ("lezen", dan "wandelen") stopte halverwege. `ButtonFill` tekent nu opnieuw als de maat verandert.
+- **Na het typen** bleef er onderin een lege strook staan, met de knop erboven zwevend (React Native telt de balken van de telefoon mee
+  als het toetsenbord weggaat). `KeyboardRoom` maakt nu alleen plaats zolang het toetsenbord er is. Wat getypt was en niet op de plus
+  getikt, ging bij het opslaan verloren; nu telt het mee.
+- **Tekst schoof door de klok** bij Inzichten, Instellingen en Premium. De schermen beginnen nu onder de balk.
+- **Een flits van Vandaag** voor het schild, als Android ScreenLimit eerst moest starten. `_layout.tsx` houdt dat scherm nu even dicht.
 - **Android waarschuwt streng** bij de toegankelijkheidsschakelaar ("full control"). De uitleg bereidt mensen daar nu op voor.
 
 ## Waar het staat

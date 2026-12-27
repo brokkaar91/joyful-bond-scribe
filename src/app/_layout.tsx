@@ -23,6 +23,7 @@ import { useDeal } from '@/store/deal';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { useStart } from '@/store/start';
 import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
 import { settleIn } from '@/services/settleIn';
@@ -38,8 +39,7 @@ const FADE_MS = 400;
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
-  /** Started by Android for an app that was opened: no glimpse of Today before its shield. */
-  const [covered, setCovered] = useState(false);
+  const covered = useStart((s) => s.waiting);
   // Only the weights the app uses, imported one by one so the others are not
   // bundled. Fonts ship inside the app; nothing is fetched at runtime.
   const [fontsLoaded] = useFonts({
@@ -86,7 +86,7 @@ export default function RootLayout() {
       await settleIn();
       const waiting = await PauseLoopNative.hasPendingPause().catch(() => false);
       if (cancelled) return;
-      setCovered(waiting);
+      useStart.setState({ waiting });
       setReady(true);
     })().catch((e: unknown) => {
       console.error('ScreenLimit failed to start', e);
@@ -113,12 +113,13 @@ export default function RootLayout() {
   // was closed), so it starts only once the screens below are mounted.
   useEffect(() => {
     if (!ready) return;
-    let uncover = setTimeout(() => setCovered(false), COVER_MS);
+    const uncover = () => useStart.setState({ waiting: false });
+    let timer = setTimeout(uncover, COVER_MS);
     void startForegroundWatcher()
       .catch((e: unknown) => console.error('Detection failed to start', e))
       .finally(() => {
-        clearTimeout(uncover);
-        uncover = setTimeout(() => setCovered(false), FADE_MS);
+        clearTimeout(timer);
+        timer = setTimeout(uncover, FADE_MS);
       });
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
@@ -158,7 +159,7 @@ export default function RootLayout() {
     void trackInvite().catch(() => undefined);
 
     return () => {
-      clearTimeout(uncover);
+      clearTimeout(timer);
       stopForegroundWatcher();
       stopWidgets();
       stopNotifications();
