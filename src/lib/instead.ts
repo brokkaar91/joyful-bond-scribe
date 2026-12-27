@@ -85,10 +85,15 @@ function suits(id: string, hour: number): boolean {
   return true;
 }
 
-/** The one for this moment: it suits the hour, and was not seen for longest. Null without a list. */
-export function nextInstead(chosen: readonly string[], seen: Seen, now: Date): string | null {
-  const suiting = chosen.filter((id) => suits(id, now.getHours()));
-  const from = suiting.length > 0 ? suiting : chosen;
+/**
+ * The one for this moment: it suits the hour, and was not seen for longest.
+ * `not`: the one on the shield now, when they ask for another; then it is always
+ * another, if need be one that suits the hour less. Null without a list.
+ */
+export function nextInstead(chosen: readonly string[], seen: Seen, now: Date, not?: string): string | null {
+  const others = chosen.filter((id) => id !== not);
+  const suiting = others.filter((id) => suits(id, now.getHours()));
+  const from = suiting.length > 0 ? suiting : others.length > 0 ? others : chosen;
   return from.reduce<string | null>((best, id) => (best === null || (seen[id]?.at ?? 0) < (seen[best]?.at ?? 0) ? id : best), null);
 }
 

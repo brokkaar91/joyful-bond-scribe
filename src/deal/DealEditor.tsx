@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import Icon from '@/components/Icon';
+import { useTyping } from '@/components/KeyboardRoom';
 import { tr, trCount } from '@/i18n';
 import { LATE_FROM, MAX_TIMES, TURN_MINUTES, dealMinutes, isLate, morningAfter, type Deal } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
@@ -61,6 +62,14 @@ export default function DealEditor({
     setTyped('');
     if (id && !instead.includes(id)) onInstead([...instead, id].slice(-MOST_INSTEAD));
   }
+  // The keyboard put away without "Add": what stands there was meant to count, and saving would lose it.
+  const typing = useTyping();
+  const wasTyping = useRef(false);
+  useEffect(() => {
+    if (wasTyping.current && !typing) addOwn();
+    wasTyping.current = typing;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typing]);
 
   const chip = (key: string, text: string, on: boolean, patch: Partial<Deal>, third = false) => (
     <Pressable
@@ -160,6 +169,7 @@ export default function DealEditor({
                 value={typed}
                 onChangeText={setTyped}
                 onSubmitEditing={addOwn}
+                onBlur={addOwn}
                 maxLength={OWN_MAX}
                 autoCapitalize="none"
                 returnKeyType="done"

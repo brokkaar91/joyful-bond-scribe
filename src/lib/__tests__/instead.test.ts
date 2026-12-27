@@ -69,6 +69,14 @@ describe('which one the shield shows', () => {
     expect(new Set(shown(['walk', 'sleep', 'tea', 'call'], 23, 8))).toEqual(new Set(['sleep', 'tea']));
   });
 
+  it('gives another one when they ask for it, also when only one suits the hour', () => {
+    const seen = withSeen({}, 'read', at(15).getTime());
+    expect(nextInstead(['read', 'sleep'], seen, at(15, 1))).toBe('read');
+    expect(nextInstead(['read', 'sleep'], seen, at(15, 1), 'read')).toBe('sleep');
+    expect(nextInstead(['read', 'walk', 'sleep'], seen, at(15, 1), 'read')).toBe('walk');
+    expect(nextInstead(['read'], seen, at(15, 1), 'read')).toBe('read');
+  });
+
   it('would rather say something that suits less than nothing', () => {
     expect(nextInstead(['walk'], {}, at(23))).toBe('walk');
     expect(nextInstead([], {}, at(23))).toBeNull();

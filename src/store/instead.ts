@@ -10,8 +10,8 @@ type InsteadState = {
   seen: Seen;
   load: () => Promise<void>;
   choose: (list: string[]) => Promise<void>;
-  /** The one for this moment, and from now on it was seen: the next time it is another. Null without a list. */
-  take: (now?: Date) => Promise<string | null>;
+  /** The one for this moment, and from now on it was seen: the next time it is another. `not`: the one they see now. Null without a list. */
+  take: (not?: string, now?: Date) => Promise<string | null>;
   /** "Delete everything". */
   forget: () => void;
 };
@@ -38,9 +38,9 @@ export const useInstead = create<InsteadState>((set, get) => ({
     await setSetting('instead', get().chosen);
   },
 
-  async take(now = new Date()) {
+  async take(not, now = new Date()) {
     await get().load();
-    const next = nextInstead(get().chosen, get().seen, now);
+    const next = nextInstead(get().chosen, get().seen, now, not);
     if (next === null) return null;
     set({ seen: withSeen(get().seen, next, now.getTime()) });
     await setSetting('insteadSeen', get().seen).catch(() => undefined);

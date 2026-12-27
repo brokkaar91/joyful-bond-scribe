@@ -1,14 +1,14 @@
 /**
  * Walks through the app as someone with a phone would: opens apps, waits, taps the shield, and reads what is on screen.
  * The real watcher, rules, stores and screens run together on the made-up phone (shims/phone.js); the clock is ours.
- *   python3 tools/preview/build.py && NODE_PATH=$(npm root -g) node tools/preview/walk.js "$PREVIEW_DIR/dist"
+ *   python3 tools/preview/build.py && NODE_PATH=$(npm root -g) node tools/preview/walk.js "$PREVIEW_DIR/dist" [part of a name, or 1/3]
  */
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const DIST = process.argv[2], only = process.argv[3];
+const DIST = process.argv[2], part = /^(\d)\/(\d)$/.exec(process.argv[3] ?? ''), only = part ? undefined : process.argv[3];
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => { let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, 'index.html'); r.writeHead(200, { 'content-type': types[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 const IG = 'com.instagram.android', TT = 'com.zhiliaoapp.musically', YT = 'com.google.android.youtube';
-let bad = 0, n = 0;
+let bad = 0, n = 0, turn = 0;
 
 (async () => {
   await new Promise((r) => srv.listen(0, r));
@@ -16,6 +16,7 @@ let bad = 0, n = 0;
 
   async function walk(name, at, query, f, start = '/today') {
     if (only && !name.includes(only)) return;
+    if (part && turn++ % Number(part[2]) !== Number(part[1]) - 1) return;
     const ctx = await b.newContext({ viewport: { width: 380, height: 900 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', reducedMotion: 'reduce' });
     const p = await ctx.newPage(); p.setDefaultTimeout(2500); const errs = [], log = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());
     await p.clock.install({ time: new Date(at) });
@@ -136,7 +137,9 @@ let bad = 0, n = 0;
       await m.go(`/deal?pkg=${IG}`); await m.tap(/lezen of wandelen/); await m.tap(/thee zetten/, 'checkbox'); await m.p.getByPlaceholder(/Zelf iets/).fill('Gitaar spelen.'); await m.settle(); await m.tap(/^Toevoegen$/);
       await m.see('er een paar aanvinken, en zelf iets erbij', [/een van mijn 4 dingen/, /gitaar spelen/]); await m.tap(/Zo doen we het/);
       await m.go(`/deal?pkg=${TT}`); await m.see('het lijstje geldt voor al je apps', /een van mijn 4 dingen/);
-      await m.wait(60 * 9); await m.open(IG); await m.see('om half twaalf geen wandeling', /Ga (lezen|thee zetten|gitaar spelen)/, /Ga wandelen/);
+      await m.tap(/een van mijn 4 dingen/); await m.p.getByPlaceholder(/Zelf iets/).fill('koken'); await m.settle(); await m.tap(/Zo doen we het/);
+      await m.go(`/deal?pkg=${TT}`); await m.see('getypt en niet op de plus getikt telt ook', /een van mijn 5 dingen/);
+      await m.wait(60 * 9); await m.open(IG); await m.see('om half twaalf geen wandeling', /Ga (lezen|thee zetten|gitaar spelen|koken)/, /Ga wandelen/);
     }),
     walk('De vraag op zondag', '2026-12-20T11:00:00+01:00', '&weeks=1&plans=0', async (m) => {
       await m.see('één vraag, over één app', [/Eén vraag over je week/i, /YouTube genoeg aan 3 van je 4 keer/, /Nee, 4 is goed/]);

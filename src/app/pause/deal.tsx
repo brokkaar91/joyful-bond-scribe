@@ -61,11 +61,11 @@ export default function DealShield() {
   /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. Undefined until it is known. */
   const [idea, setIdea] = useState<{ id: string; step: string | null } | null | undefined>(undefined);
   const [several, setSeveral] = useState(false);
-  const another = useCallback(async () => {
+  const another = useCallback(async (not?: string) => {
     const store = useInstead.getState();
     // Looking at an example: also without a list there is something to see.
     if (demo && (await store.load(), useInstead.getState().chosen.length === 0)) return setIdea({ id: 'read', step: firstStep('read', 0) });
-    const id = await store.take();
+    const id = await store.take(not);
     const { chosen, seen } = useInstead.getState();
     setSeveral(chosen.length > 1);
     setIdea(id ? { id, step: firstStep(id, (seen[id]?.times ?? 1) - 1) } : null);
@@ -175,7 +175,7 @@ export default function DealShield() {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={tr('Another idea')}
-                  onPress={() => void another().catch(() => undefined)}
+                  onPress={() => void another(instead.id).catch(() => undefined)}
                   style={({ pressed }) => [styles.swap, { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.6 : 1 }]}
                 >
                   <Icon name="swap" size={22} color={c.textPrimary} />
