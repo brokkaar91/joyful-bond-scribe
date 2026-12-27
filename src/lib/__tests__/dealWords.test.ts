@@ -28,6 +28,14 @@ describe('the sentence', () => {
     expect(sentenceText('Instagram', { ...deal, day: 0 })).toBe('I don’t use Instagram anymore.');
   });
 
+  it('says nothing about "used up" when nothing can be', () => {
+    const open: Deal = { ...deal, day: null, from: null, lock: true };
+    expect(sentenceText('Instagram', open)).toBe('Ik gebruik Instagram zo lang ik wil, hooguit 10 achter elkaar.');
+    expect(shortDeal(open)).toBe('10 achter elkaar');
+    // With a number of times it can.
+    expect(sentenceText('Instagram', { ...open, times: 5 })).toMatch(/hooguit 5 keer\. En op is op\.$/);
+  });
+
   it('ends with what they do instead, once they added that', () => {
     const with1 = (d: Deal, list: string[]) => lineText(sentence('Instagram', d, { instead: insteadInSentence(list) }));
     expect(with1(deal, ['read'])).toBe('Ik gebruik Instagram 30 minuten per dag, hooguit 10 achter elkaar, niet na 22:30. Dan ga ik lezen.');

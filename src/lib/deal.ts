@@ -36,7 +36,9 @@ export type Rule = 'from' | 'early' | 'times' | 'longer' | 'lock';
 export const RULES: Rule[] = ['from', 'early', 'times', 'longer', 'lock'];
 export const RULE_ON: Pick<Deal, Rule> = { from: 22.5, early: 9, times: 5, longer: true, lock: true };
 const RULE_OFF: Pick<Deal, Rule> = { from: null, early: null, times: null, longer: false, lock: false };
-export const hasRule = (deal: Deal, rule: Rule): boolean => deal[rule] !== RULE_OFF[rule];
+/** Whether anything of it can be used up: without a maximum "used up is used up" says nothing. */
+export const runsOut = (deal: Deal): boolean => deal.day !== null || deal.times !== null;
+export const hasRule = (deal: Deal, rule: Rule): boolean => deal[rule] !== RULE_OFF[rule] && (rule !== 'lock' || runsOut(deal));
 export const withRule = (deal: Deal, rule: Rule, on: boolean): Deal => ({ ...deal, [rule]: (on ? RULE_ON : RULE_OFF)[rule] });
 
 /** What the − and + of the minutes a day go through; past the last one there is no maximum. */

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } fro
 import Icon from '@/components/Icon';
 import { useTyping } from '@/components/KeyboardRoom';
 import { tr, trCount } from '@/i18n';
-import { EARLY_UNTIL, EXTRA_MIN, LATE_FROM, MAX_TIMES, RULES, RULE_ON, STRETCHES, hasRule, isEarly, isLate, opensAt, stepDay, withRule, type Deal, type Rule } from '@/lib/deal';
+import { EARLY_UNTIL, EXTRA_MIN, LATE_FROM, MAX_TIMES, RULES, RULE_ON, STRETCHES, hasRule, isEarly, isLate, opensAt, runsOut, stepDay, withRule, type Deal, type Rule } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
 import { INSTEAD_KEYS, MOST_INSTEAD, OWN_MAX, insteadIcon, insteadInSentence, insteadWord, ownInstead, ownWords } from '@/lib/instead';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
@@ -93,7 +93,7 @@ export default function DealEditor({
     setPicked('day');
   };
   /** An app that stays closed has nothing to add but what they do instead. */
-  const free: Addable[] = [...(deal.day === 0 ? [] : RULES.filter((r) => !hasRule(deal, r))), ...(has('instead') || word === 'instead' ? [] : (['instead'] as const))];
+  const free: Addable[] = [...(deal.day === 0 ? [] : RULES.filter((r) => !hasRule(deal, r) && (r !== 'lock' || runsOut(deal)))), ...(has('instead') || word === 'instead' ? [] : (['instead'] as const))];
 
   const chip = (key: string, text: string, on: boolean, patch: Partial<Deal>, third = false) => (
     <Pressable
