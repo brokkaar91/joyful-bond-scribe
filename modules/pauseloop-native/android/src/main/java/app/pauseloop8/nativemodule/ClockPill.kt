@@ -328,7 +328,6 @@ private class PillView(context: Context) : View(context) {
   private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
   private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = DARK
-    textAlign = Paint.Align.CENTER
     typeface = try {
       // DM Sans Bold, as in the app; only the digits (SIL Open Font License).
       Typeface.createFromAsset(context.assets, "clock-digits.ttf")
@@ -371,18 +370,15 @@ private class PillView(context: Context) : View(context) {
   private val letters get() = tall * 15f / 28f
 
   /**
-   * The room of one character, for letters of size 1. The minutes stand as the
-   * font has them; a second always gets the same room, or the bar would tremble.
+   * How wide it is for its height, with the time that is on it now. The seconds
+   * always get the same room, wide digits or narrow, or the bar would tremble.
    */
-  private fun room(i: Int): Float {
-    if (i > time.indexOf(':')) return 0.65f
-    ink.textSize = 100f
-    return ink.measureText(time, i, i + 1) / 100f
-  }
-
-  /** How wide it is for its height, with the time that is on it now. */
   val shape: Float
-    get() = (8f + 18f * 272f / 326f + 6f + 15f * time.indices.sumOf { room(it).toDouble() }.toFloat() + 11f) / 28f
+    get() {
+      ink.textSize = 100f
+      val minutes = ink.measureText(time, 0, time.indexOf(':') + 1) / 100f
+      return (8f + 18f * 272f / 326f + 6f + 15f * (minutes + SECONDS) + 11f) / 28f
+    }
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
     setMeasuredDimension(ceil(tall * shape).toInt(), tall)
@@ -402,20 +398,16 @@ private class PillView(context: Context) : View(context) {
     canvas.restore()
 
     // DM Sans: a digit is 0.7 of the letter size high.
-    val foot = height / 2f + letters * 0.35f
-    var x = before + iconWide + between
-    for (i in time.indices) {
-      val room = letters * room(i)
-      ink.textSize = letters
-      canvas.drawText(time, i, i + 1, x + room / 2f, foot, ink)
-      x += room
-    }
+    ink.textSize = letters
+    canvas.drawText(time, before + iconWide + between, height / 2f + letters * 0.35f, ink)
   }
 
   private companion object {
     const val GREEN = 0xFF6EE7B7.toInt()
     const val AMBER = 0xFFF3B37A.toInt()
     const val DARK = 0xFF0A1120.toInt()
+    /** For two digits of an ordinary width, for letters of size 1. */
+    const val SECONDS = 1.3f
 
     /** src/components/shieldShape.ts, 272 × 326. */
     const val SHIELD =
