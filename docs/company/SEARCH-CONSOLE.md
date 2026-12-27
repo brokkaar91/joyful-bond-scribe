@@ -27,7 +27,8 @@ Top 10 pagina's (klikken / vertoningen):
 - Pagina met omleiding 68 (normaal: www en schuine streep sturen door)
 - Alternatieve pagina met correcte canonieke tag 37 (normaal: varianten)
 - Gevonden, momenteel niet geïndexeerd 28 (jonge site; verbetert met interne links en tijd)
-- Uitgesloten door tag noindex 5 (bewust; nog niet nagekeken welke)
+- Uitgesloten door tag noindex 5 (bewust; nagekeken 27 dec: de site zet noindex alleen op /key, de 404-pagina's en
+  de twee wachtlijst-bedankpagina's per taal, en die staan niet in de sitemap. Niets aan doen.)
 - Gecrawld, momenteel niet geïndexeerd 2
 
 **Handmatige acties:** geen problemen gedetecteerd.

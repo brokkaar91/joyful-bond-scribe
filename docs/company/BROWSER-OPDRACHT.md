@@ -50,7 +50,7 @@ https://getscreenlimit.com/nl/blog/healthy-screen-time-adults/
 Staat er dat de URL nog niet in Google staat, klik "Indexering aanvragen". Verander verder niets.
 
 10. SEARCH CONSOLE-CIJFERS (alleen kijken)
-search.google.com/search-console > getscreenlimit.com. Noteer: Prestaties, laatste 28 dagen (klikken, vertoningen, CTR, gemiddelde positie, top 25 zoekopdrachten en top 25 pagina's); Indexering > Pagina's (aantallen en redenen); Beveiliging en handmatige acties > Handmatige acties. Zet de uitkomst als nieuw blok met datum bovenaan de metingen in docs/company/SEARCH-CONSOLE.md (zelfde opbouw als het blok eronder) en push naar main. De repo is openbaar: zoekopdrachten met een persoonsnaam of e-mailadres laat je weg.
+search.google.com/search-console > getscreenlimit.com. Noteer: Prestaties, laatste 28 dagen (klikken, vertoningen, CTR, gemiddelde positie, top 25 zoekopdrachten en top 25 pagina's); Indexering > Pagina's (aantallen en redenen; klik op "Uitgesloten door tag noindex" en noteer alle URL's: verwacht zijn alleen adressen met /key, /404 of /waitlist/, meld elk ander adres aan mij); Beveiliging en handmatige acties > Handmatige acties. Zet de uitkomst als nieuw blok met datum bovenaan de metingen in docs/company/SEARCH-CONSOLE.md (zelfde opbouw als het blok eronder) en push naar main. De repo is openbaar: zoekopdrachten met een persoonsnaam of e-mailadres laat je weg.
 
 11. BETA-AANMELDINGEN TELLEN (alleen kijken)
 app.brevo.com > Contacts. Filter de lijst Waitlist op het veld BETA (aangevinkt). Vertel mij alleen het aantal, en hoeveel daarvan PLATFORM Android hebben. Zet geen namen, adressen of aantallen in de repo. Verstuur niets.
