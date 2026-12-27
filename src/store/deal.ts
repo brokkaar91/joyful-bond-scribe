@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { getSetting, setSetting } from '@/db/repositories';
+import { addDays } from '@/lib/day';
 import { NO_TURNS, changeDeal, dealDay, dealOn, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
 
 /**
@@ -110,9 +111,12 @@ export const useDeal = create<DealState>((set, get) => {
   };
 });
 
-/** This app's turns today. */
+/** This app's turns today. A turn taken just before 06:00 runs on into the new day, without counting for it. */
 export function recordOf(s: Pick<DealState, 'log'>, packageName: string, now: Date): DealRecord {
-  return s.log[dealDay(now)]?.[packageName] ?? NO_TURNS;
+  const today = s.log[dealDay(now)]?.[packageName];
+  if (today) return today;
+  const until = s.log[dealDay(addDays(now, -1))]?.[packageName]?.until ?? 0;
+  return until > now.getTime() ? { ...NO_TURNS, until } : NO_TURNS;
 }
 
 /** This app's sentence today, or null when it has none. */

@@ -65,6 +65,8 @@ const TOO_SOON_MS = 2 * 60_000;
 
 /** Which app the timer is for: raised with every app that is opened or left. */
 let watch = 0;
+/** The app they are in now, without a shield over it. */
+let inFront: string | null = null;
 
 /**
  * The user is in this app now. The timer goes off a minute before the turn (or
@@ -74,6 +76,7 @@ let watch = 0;
  */
 export async function watchDeal(packageName: string, now = new Date()): Promise<void> {
   const mine = ++watch;
+  inFront = packageName;
   // Back inside the minutes of a turn that was only a look: it counts after all.
   const back = resumeTurn(recordOf(useDeal.getState(), packageName, now), now.getTime());
   if (back) await useDeal.getState().record(packageName, back, now);
@@ -95,6 +98,7 @@ export async function lastMinute(label: string): Promise<void> {
 /** They left the app, or the shield is up. Out again within a minute of a turn's start was only a look (src/lib/deal.ts). */
 export async function stopDealWatch(left?: { packageName: string; at: number }): Promise<void> {
   watch += 1;
+  inFront = null;
   if (left) {
     const day = new Date(left.at);
     const look = leaveTurn(recordOf(useDeal.getState(), left.packageName, day), left.at);
@@ -116,9 +120,14 @@ export async function startTurn(packageName: string, now = new Date()): Promise<
   return true;
 }
 
-/** A sentence or a set time changed: what Android was told about these apps may not hold any more. */
+/**
+ * A sentence or a set time changed: what Android was told about these apps may
+ * not hold any more, and neither may the timer of the one that is open now
+ * (next to ScreenLimit, on a split screen).
+ */
 export async function dealsChanged(packages = Object.keys(useDeal.getState().deals)): Promise<void> {
   for (const p of packages) await tellNative(p, await dealStateOf(p));
+  if (inFront && packages.includes(inFront)) await watchDeal(inFront);
 }
 
 /** What an app chosen later starts with: the last sentence given to all of them, or half of what they do now. */

@@ -781,6 +781,21 @@ describe('a look of less than a minute', () => {
   });
 });
 
+describe('a turn around six in the morning', () => {
+  it('runs on into the new day, and does not count for it', async () => {
+    agree({ from: null });
+    await start(clock(5, 55));
+    await user.opens(YT);
+    await user.usesTurn(YT);
+    await user.waits(6);
+    expect(await state(YT)).toMatchObject({ kind: 'open', why: 'turn' });
+    expect(count()).toBe(1);
+    await user.waits(4.2);
+    expect(onScreen()?.params).toMatchObject({ package: YT, over: '1' });
+    expect(await state(YT)).toMatchObject({ kind: 'ask', turn: 1 });
+  });
+});
+
 describe('the last minute', () => {
   it('says so a minute before the shield is back, and is gone when it is', async () => {
     await start(clock(14));
@@ -841,6 +856,19 @@ describe('the last minute', () => {
     await user.waits(10);
     expect(mockPhone.messages).toEqual([]);
     expect(onScreen()?.at).toBe(clock(14, 10));
+  });
+});
+
+describe('something that closes an app while it is open', () => {
+  it('closes it at once, also next to ScreenLimit on a split screen', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    await user.waits(2);
+    await focus.startFocus(30, [IG, TT, YT]);
+    await user.waits(0.1);
+    expect(onScreen()?.params.package).toBe(IG);
+    expect(await state()).toMatchObject({ kind: 'closed', why: 'quiet' });
   });
 });
 
@@ -1212,4 +1240,211 @@ describe('when Android does not let our screen come up', () => {
     await user.opens(IG);
     expect(count()).toBe(1);
   });
+});
+
+/**
+ * Days nobody thought of: someone opens apps, walks away from shields, locks the phone, starts "Quiet time", changes
+ * their sentence, and Android closes ScreenLimit now and then. Whatever they do, these must hold. The dice are seeded:
+ * a day that goes wrong can be played again (RANDOM_FROM=<seed> RANDOM_DAYS=1).
+ */
+describe('whole days, at random', () => {
+  const FROM = Number(process.env.RANDOM_FROM ?? 1);
+  const DAYS = Number(process.env.RANDOM_DAYS ?? 25);
+  const AGREED = [IG, TT, YT];
+  /** Which shields came up, how often: a test that no longer reaches them proves nothing. */
+  const shields: Record<string, number> = {};
+  const dice = (seed: number) => {
+    let x = Math.imul(seed, 2654435761) >>> 0 || 1;
+    return () => {
+      x ^= x << 13;
+      x >>>= 0;
+      x ^= x >>> 17;
+      x ^= x << 5;
+      x >>>= 0;
+      return x / 2 ** 32;
+    };
+  };
+
+  async function day(seed: number): Promise<void> {
+    const roll = dice(seed);
+    const pick = <T,>(list: readonly T[]): T => list[Math.floor(roll() * list.length)]!;
+    const chance = (n: number) => roll() < n;
+    const wanted = (): Deal => ({ times: pick([0, 1, 2, 3, 4, null]), minutes: pick([5, 10, 20]), from: pick([21, 22.5, 0, null]), lock: chance(0.7) });
+    const story: string[] = [];
+    const say = (what: string) => story.push(`${time()} ${what}`);
+    const fail = (what: string): never => {
+      throw new Error(`seed ${seed}, ${time()}: ${what}\n${story.slice(-14).join('\n')}`);
+    };
+
+    const first = Object.fromEntries(AGREED.map((pkg) => [pkg, { deal: wanted(), started: '2026-12-01', changedAt: 0 }]));
+    mockDb.settings.deals = { base: null, deals: first };
+    if (chance(0.6)) {
+      const fromHour = Math.floor(roll() * 48) / 2;
+      mockDb.schedules = [plan({ days: [0, 1, 2, 3, 4, 5, 6], fromHour, toHour: (fromHour + 0.5 + Math.floor(roll() * 8) / 2) % 24, packages: chance(0.6) ? ['*'] : [IG], unbreakable: chance(0.4) })];
+    }
+    await start(clock(5, 30));
+    for (const pkg of AGREED) say(`${pkg}: ${JSON.stringify(first[pkg]!.deal)}`);
+    say(`set times: ${JSON.stringify(mockDb.schedules.map((x) => [x.fromHour, x.toHour, x.packages, x.unbreakable]))}`);
+
+    /** When the turn they took would end by itself. */
+    const ends: Record<string, number> = {};
+    /** Minutes in front, turns started and changes, per app since 06:00. */
+    let book: Record<string, { front: number; turns: number; free: boolean }> = {};
+    const page = (pkg: string) => (book[pkg] ??= { front: 0, turns: 0, free: false });
+    let openTooLong = 0;
+    let seen = count();
+    let last = Date.now();
+
+    async function look(): Promise<void> {
+      const at = Date.now();
+      const passed = at - last;
+      const sixth = new Date(at).setHours(6, 0, 0, 0);
+      if (last < sixth && at >= sixth) {
+        book = {};
+        // A turn from before six runs on, on yesterday's account.
+        for (const pkg of AGREED) if ((ends[pkg] ?? 0) > at) page(pkg).front -= ends[pkg]! - at;
+      }
+      last = at;
+      const { under, ours, screenOn, open, message } = mockPhone;
+      if (open.length > 1) fail(`two shields at once: ${open.join(', ')}`);
+      if (seen < count()) {
+        seen = count();
+        const shield = mockPhone.screens[seen - 1]!;
+        const about = shield.params.package!;
+        if (!AGREED.includes(about)) fail(`a shield over ${about}`);
+        if (about !== under) fail(`the shield of ${about} over ${under}`);
+        const st = await state(about);
+        say(`   shield over ${about}: ${JSON.stringify(st)}`);
+        const kind = shield.params.over === '1' ? 'after a turn' : st?.kind === 'closed' ? st.why : (st?.kind ?? 'none');
+        shields[kind] = (shields[kind] ?? 0) + 1;
+        const byRule = st?.kind === 'closed' && st.why !== 'used';
+        if ((ends[about] ?? 0) > at + 1000 && !byRule) fail(`a shield in the middle of a turn, ${Math.round((ends[about]! - at) / 1000)} s too early`);
+      }
+      const inApp = !ours && screenOn && AGREED.includes(under);
+      if (inApp) page(under).front += passed;
+      const st = inApp ? await state(under) : null;
+      openTooLong = st && st.kind !== 'open' ? openTooLong + passed : 0;
+      if (openTooLong > 10_000) fail(`in ${under} without a shield: ${JSON.stringify(st)}`);
+      if (message !== null && (!screenOn || ours || !inApp)) fail(`"1 more minute of ${message}" while not in it`);
+    }
+
+    /** What they had can never be more than the sentence, the emergency open, and the looks that were free. */
+    function count24h(): void {
+      for (const pkg of AGREED) {
+        const { deal } = first[pkg]!;
+        const { front, turns: started, free } = page(pkg);
+        if (deal.times === null || free) continue;
+        const most = deal.times * deal.minutes + (deal.lock ? 0 : deal.minutes) + 10 + started * 1.2 + 2;
+        if (front / 60_000 > most) fail(`${Math.round(front / 60_000)} minutes in ${pkg}, at most ${Math.round(most)}`);
+      }
+    }
+
+    const end = clock(5, 58, 15);
+    while (Date.now() < end) {
+      const shield = onScreen();
+      if (shield) {
+        const pkg = shield.params.package!;
+        await user.waits(0.1 + roll() * 0.6, look);
+        const st = await state(pkg);
+        if (!onScreen()) continue;
+        const r = roll();
+        if (r < 0.18) {
+          say('goes home without choosing');
+          await user.goesHome();
+        } else if (r < 0.25) {
+          const other = pick([CHAT, GAME, ...AGREED.filter((x) => x !== pkg)]);
+          say(`leaves the shield for ${other}`);
+          await user.opens(other);
+        } else if (r < 0.32) {
+          say('needs it now');
+          if (await user.needsItNow(pkg)) ends[pkg] = 0;
+          else await user.doesSomethingElse();
+        } else if (r < 0.36 && st?.kind === 'ask') {
+          say('done for today');
+          await user.isDoneForToday(pkg);
+        } else if (st?.kind === 'ask' || st?.kind === 'extra') {
+          if (r < 0.8) {
+            say(`uses a turn of ${pkg}`);
+            page(pkg).turns += 1;
+            const deal = (await turns.dealStateOf(pkg))!.deal;
+            ends[pkg] = Date.now() + deal.minutes * 60_000;
+            await user.usesTurn(pkg);
+          } else {
+            say('does something else');
+            await user.doesSomethingElse();
+          }
+        } else if (st?.kind === 'closed' && st.why === 'quiet' && !st.quiet.strict && r < 0.6) {
+          say('opens their apps again');
+          // As the shield does it: end it, and look again.
+          await plans.openAgain();
+          if ((await state(pkg))?.kind === 'open') {
+            await pause.usePause.getState().resolve('opened', { timed: true });
+            await watcher.leavePause('app');
+            await settle();
+          }
+        } else {
+          say('does something else');
+          await user.doesSomethingElse();
+        }
+      } else {
+        const r = roll();
+        if (r < 0.42) {
+          const pkg = pick([...AGREED, ...AGREED, CHAT, GAME]);
+          say(`opens ${pkg}`);
+          await user.opens(pkg);
+        } else if (r < 0.66) {
+          const min = chance(0.4) ? roll() * 0.9 : roll() * 16;
+          say(`waits ${min.toFixed(1)} min in ${mockPhone.under}`);
+          await user.waits(min, look);
+        } else if (r < 0.8) {
+          say('goes home');
+          await user.goesHome();
+          await user.waits(roll() * 25, look);
+        } else if (r < 0.88) {
+          say('locks the phone');
+          await user.locks();
+          await user.waits(roll() * (chance(0.3) ? 180 : 12), look);
+          say('unlocks it');
+          await user.unlocks();
+        } else if (r < 0.91) {
+          const min = pick([15, 30, 60]);
+          say(`quiet time, ${min} min`);
+          const session = await focus.startFocus(min, AGREED);
+          if (chance(0.3)) await focus.lockFocus(session);
+          await user.waits(0.1, look);
+        } else if (r < 0.94) {
+          const pkg = pick(AGREED);
+          const to = wanted();
+          const waits = await deals.useDeal.getState().change(pkg, to);
+          await turns.dealsChanged([pkg]);
+          say(`changes ${pkg} to ${JSON.stringify(to)}${waits ? ', from tomorrow' : ''}`);
+          for (const x of AGREED) page(x).free = true;
+          await user.waits(0.1, look);
+        } else if (r < 0.97) {
+          say('Android closes ScreenLimit, and starts it again');
+          await user.goesHome();
+          await screenLimitStarts();
+        } else {
+          say('opens ScreenLimit');
+          await user.opensScreenLimit();
+          await user.waits(roll() * 2, look);
+          await user.goesHome();
+        }
+      }
+      await look();
+      count24h();
+    }
+  }
+
+  it(`keeps its word on ${DAYS} days nobody planned`, async () => {
+    for (let i = 0; i < DAYS; i++) {
+      if (i > 0) {
+        Object.assign(mockDb, { schedules: [], sessions: [], settings: {}, pauses: [] });
+        Object.assign(mockPhone, { under: 'home.screen', ours: false, screenOn: true, timer: null, screens: [], open: [], listener: null, watched: new Set(), quiet: {}, messages: [], message: null });
+      }
+      await day(FROM + i);
+    }
+    if (process.env.RANDOM_DAYS) console.log(JSON.stringify(shields));
+    else for (const kind of ['ask', 'after a turn', 'extra', 'used', 'late', 'quiet', 'done', 'never']) expect(shields[kind] ?? 0).toBeGreaterThan(3);
+  }, 600_000);
 });
