@@ -152,7 +152,7 @@ function Privacy() {
     <View style={styles.step}>
       <Icon name="eye" size={16} color={c.textSecondary} />
       <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-        {tr('It only sees which app is open. Never your messages, never what you type.')}
+        {tr('It sees which app is open. Never your messages, never what you type.')}
       </Text>
     </View>
   );

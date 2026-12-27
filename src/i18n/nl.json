@@ -1989,5 +1989,7 @@
  "A message if this happens again?": "Een seintje als dit weer gebeurt?",
  "Then you know it right away.": "Dan weet je het meteen.",
  "Done. You hear it if your shield goes off.": "Geregeld. Je hoort het als je schild uitvalt.",
- "Your minutes are up, the first time": "Je minuten zijn om, de eerste keer"
+ "Your minutes are up, the first time": "Je minuten zijn om, de eerste keer",
+ "It sees which app is open. Never your messages, never what you type.": "Het ziet welke app open is. Nooit je berichten, nooit wat je typt.",
+ "Accessibility. The name of the app in front, never what you read or type in it.": "Toegankelijkheid. De naam van de app die open is, nooit wat je daarin leest of typt."
 }

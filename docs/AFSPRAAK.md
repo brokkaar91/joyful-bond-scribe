@@ -61,11 +61,18 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## Rijker: wat er op 2026-12-27 bij kwam
 
-- **De klok loopt mee.** Zolang je in een app bent, staat naast de klok van je telefoon hoeveel minuten je nog hebt
-  (`TurnClock.kt`, `src/services/turnClock.ts`). Een app kan niet in die balk tekenen, maar het icoon van een melding staat er wel.
-  Dat icoon is dus het getal: "8", een minuut later "7". Android 16 maakt er een blokje van met "min" erachter (een Live Update; op
-  Samsung vanaf One UI 8.5, met het veld `android.ongoingActivityNoti.automation`). Hij maakt geen geluid, is weg zodra je de app
-  verlaat, en blijft weg als je hem wegveegt. Zonder meldingen is er niets te zien. Uit te zetten bij Instellingen.
+- **De klok loopt mee.** Zolang je in een app bent, staat naast de klok van je telefoon een groen balkje met je schild en de tijd die je
+  nog hebt: "7:42", en dat loopt per seconde af. In de laatste minuut is het oranje, net als op Vandaag en de widget. Android laat een app
+  de kleur van zijn eigen blokje niet kiezen, dus de toegankelijkheidsdienst tekent het zelf over de statusbalk (`ClockPill.kt`). Daar is
+  geen extra toestemming voor nodig, elke telefoon krijgt hetzelfde balkje, en een tik gaat er dwars doorheen. Om ernaast te staan kijkt de
+  dienst waar de klok staat: alleen in de statusbalk, en alleen zolang er een keer loopt. Is de klok uit beeld (een film op volledig
+  scherm, de meldingen naar beneden, een bericht dat binnenvalt), dan is het balkje dat ook. Staat de klok rechts, dan komt het balkje
+  links. Zonder de dienst (de tragere reserve), of op een telefoon waar geen klok te vinden is, staat er een getal als melding, zoals in
+  testapp 16 (`TurnClock.kt`). Uit te zetten bij Instellingen.
+- **Meldingen op het juiste moment** (`src/lib/askNotifications.ts`). Niet bij de start, want dan weet niemand waarvoor, en niet op Vandaag,
+  want daar gebeurde net niets. Wel op het schild dat terugkomt als je tijd om is: "Volgende keer een seintje?" Eén tik op "Ja, graag", en
+  dan het venster van Android zelf. Hooguit op drie schilden, en na een antwoord nooit meer. Nog één moment: als je je schild net weer hebt
+  aangezet, want ook daar had een seintje geholpen (`health.tsx`).
 - **Het bordje "Gesloten"** (`ClosedSign.tsx`) hangt er als er voor vandaag niets meer over is: je keren zijn op, of "Vandaag niet
   meer". Ook op Vandaag. De avond en een vaste tijd houden hun schild, want die gaan vanzelf weer open.
 - **"Dan ga ik…"** (`src/lib/instead.ts`) is één lijst voor al je apps, aan te vinken achter het laatste woord van de zin. Je schild laat
@@ -140,8 +147,10 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 
 1. Duits en Frans schrijven (ruim 400 teksten; de testapp laat daar nu Engels zien).
 2. Handleiding (`src/data/manual.json`, die de website gebruikt), website met plaatjes (`tools/preview/site-shots.js` gebruikt nog de oude schermen),
-   winkelteksten en -beelden, `CLAUDE.md`, `TESTING.md` en de geplande taken.
-3. Play Console: de tekst bij de toegankelijkheidsverklaring en de video (er staat nu "hoever je scrolt" en "Scroll limit" in).
+   winkelteksten en -beelden, `CLAUDE.md`, `TESTING.md` en de geplande taken. In de privacytekst van de website komt erbij dat de
+   toegankelijkheidsdienst kijkt waar de klok staat, om je tijd ernaast te zetten.
+3. Play Console: de tekst bij de toegankelijkheidsverklaring en de video (er staat nu "hoever je scrolt" en "Scroll limit" in). Nieuw om te
+   noemen: de dienst zet je tijd naast de klok, en kijkt daarvoor waar de klok staat in de statusbalk. Er wordt niets van bewaard.
 4. Testknoppen eruit (`src/simple/`, `src/deal/TestCard.tsx`, `src/deal/NewHere.tsx`).
 5. **Fout in de echte app die hier al gemaakt is:** meldingen komen in een verkeerd Android-kanaal, omdat `channelId` op de inhoud stond in
    plaats van op de trigger. Ook alleen hier gemaakt: de grote knoppen met een te smalle kleur, de hoofdknop die op kleinere telefoons half achter

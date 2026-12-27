@@ -17,6 +17,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.graphics.PathParser
 import java.util.Date
@@ -115,7 +116,7 @@ internal class ClockPill(private val service: AccessibilityService, private val 
           find()
         } catch (t: Throwable) {
           Log.w(ForegroundBus.TAG, "Could not find the clock: ${t.message}")
-          null
+          UNKNOWN
         }
         main.post { place(spot) }
       }
@@ -142,21 +143,29 @@ internal class ClockPill(private val service: AccessibilityService, private val 
 
   // ---------------------------------------------------------------- where the clock is
 
+  /** Null: it is not to be seen now. UNKNOWN: the phone gave no answer, which says nothing about the clock. */
   private fun find(): Spot? {
     val screen = Point().also {
       @Suppress("DEPRECATION")
       windows?.defaultDisplay?.getRealSize(it)
     }
-    val system = service.windows.filter { it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
+    val all = service.windows
+    if (all.isEmpty()) return UNKNOWN
+    val system = all.filter { it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
+    var silent = false
     var bar: AccessibilityWindowInfo? = null
     var clock: Rect? = null
     for (window in system) {
       val at = window.place()
       // The status bar and nothing else: at the very top, all the way across, and low.
       if (at.top > 0 || at.width() < screen.x * 0.9f || at.height() > maxOf(screen.x, screen.y) / 6) continue
-      val root = window.root ?: continue
+      val root = window.root
+      if (root == null) {
+        silent = true
+        continue
+      }
       if (root.packageName?.toString() != SYSTEM_UI) continue
-      val found = root.findAccessibilityNodeInfosByViewId("$SYSTEM_UI:id/clock").orEmpty()
+      val found = clocksIn(root)
       if (found.isEmpty()) {
         if (bar == null) bar = window
         continue
@@ -166,15 +175,22 @@ internal class ClockPill(private val service: AccessibilityService, private val 
       clock = found.firstOrNull { it.isVisibleToUser }?.let { node -> Rect().also(node::getBoundsInScreen) } ?: return null
       break
     }
-    if (bar == null) return null
+    if (bar == null) return if (silent) UNKNOWN else null
     val at = bar.place()
-    // A phone that calls its clock something else: where one usually ends.
+    // A status bar that keeps its clock to itself: where one usually ends.
     val spot = beside(clock ?: usualClock(at), at)
     // The notifications, a message or a menu of the phone over it: those go first.
     val mine = Rect(spot.left, spot.middle - spot.height / 2, spot.left + spot.height * 3, spot.middle + spot.height / 2)
     if (system.any { it.layer > bar.layer && Rect.intersects(mine, it.place()) }) return null
     return spot
   }
+
+  /** By the name Android gives it; on a phone that calls it something else, whatever shows the time of now. */
+  private fun clocksIn(bar: AccessibilityNodeInfo): List<AccessibilityNodeInfo> =
+    bar.findAccessibilityNodeInfosByViewId("$SYSTEM_UI:id/clock").orEmpty().ifEmpty {
+      bar.findAccessibilityNodeInfosByText(DateFormat.format("mm", Date()).toString()).orEmpty()
+        .filter { TIME.containsMatchIn(it.text ?: it.contentDescription ?: "") }
+    }
 
   private fun AccessibilityWindowInfo.place() = Rect().also(::getBoundsInScreen)
 
@@ -210,8 +226,9 @@ internal class ClockPill(private val service: AccessibilityService, private val 
 
   private fun place(spot: Spot?) {
     if (until == 0L) return
-    if (spot == null) {
-      view?.visibility = View.INVISIBLE
+    if (spot == null || spot == UNKNOWN) {
+      // No answer: it stays where it was, or it would blink whenever the phone is busy.
+      if (spot == null) view?.visibility = View.INVISIBLE
       // Never seen on this phone, and looked for it long enough: another way then.
       misses += 1
       if (!known && misses >= GIVE_UP_LOOKS && System.currentTimeMillis() - shownAt > GIVE_UP_MS) stuck("no clock in the status bar")
@@ -271,12 +288,15 @@ internal class ClockPill(private val service: AccessibilityService, private val 
 
   private companion object {
     const val SYSTEM_UI = "com.android.systemui"
+    /** "6:21", "18.21", "6:21 PM". */
+    val TIME = Regex("""^\d{1,2}\D\d{2}\b""")
     const val HEIGHT_DP = 28f
     /** Small: a clock has some room of its own behind it, and more leaves half an icon of a notification in sight. */
     const val GAP_DP = 3f
     /** How wide it is for its height, about, and how small it may get before it goes past the camera. */
     const val NEEDS = 2.6f
     const val SMALLEST = 0.75f
+    val UNKNOWN = Spot(-1, -1, -1, -1)
     const val GIVE_UP_LOOKS = 4
     const val GIVE_UP_MS = 6_000L
   }

@@ -46,7 +46,7 @@ export default function NotificationsAsk({
   const on = state === 'on';
   return (
     <View accessibilityLiveRegion="polite" style={[styles.card, { borderColor: on ? 'rgba(110,231,183,0.5)' : c.glassBorder }]}>
-      <Icon name={on ? 'check' : 'msg'} size={22} color={MINT} strokeWidth={2} />
+      {on ? <Icon name="check" size={22} color={MINT} strokeWidth={2.2} /> : null}
       <View style={styles.words}>
         <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 22, color: c.textPrimary }]}>{on ? thanks : title}</Text>
         {on ? null : <Text style={[t.body, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{why}</Text>}

@@ -64,7 +64,7 @@ export default function ShieldStep() {
       key: 'accessibility',
       icon: 'eye',
       title: tr('See which app opens'),
-      body: tr('Accessibility. Only the name of the app in front, never what’s on your screen or what you type.'),
+      body: tr('Accessibility. The name of the app in front, never what you read or type in it.'),
       on: perms.accessibility,
     },
   ];

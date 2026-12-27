@@ -15,7 +15,7 @@ const ROUTES = [
   ...['welcome', 'access', 'reveal', 'years', 'moves', 'apps', 'deal', 'shield', 'widget', 'done'].map((r) => [`/onboarding/${r}`, ['deal', 'shield', 'widget', 'done'].includes(r) ? `${FIRST}&chosen=1&detect=0` : FIRST]),
   ['/today', Q], ['/week', Q], ['/more', Q], ['/deal?pkg=com.instagram.android', Q], ['/plans', Q], ['/plan', Q], ['/focus', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/invite', Q],
   ['/paywall', 'lang=nl&apps=3&free=1'], ['/paywall?source=onboarding', 'lang=nl&apps=3&free=1'], ['/week-story', Q],
-  ['/pause/deal?pkg=com.instagram.android&demo=ask', Q], ['/pause/deal?pkg=com.instagram.android&demo=after', Q], ['/pause/deal?pkg=com.instagram.android&demo=used', Q], ['/pause/deal?pkg=com.instagram.android&demo=late', Q], ['/pause/deal?pkg=com.instagram.android&demo=quiet', Q],
+  ['/pause/deal?pkg=com.instagram.android&demo=ask', Q], ['/pause/deal?pkg=com.instagram.android&demo=overFirst', Q], ['/pause/deal?pkg=com.instagram.android&demo=used', Q], ['/pause/deal?pkg=com.instagram.android&demo=late', Q], ['/pause/deal?pkg=com.instagram.android&demo=quiet', Q],
   ['/settings/widgets', Q], ['/settings/blocked-sites', Q], ['/settings/permissions', Q],
 ].filter((r) => r[0].includes(only));
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
