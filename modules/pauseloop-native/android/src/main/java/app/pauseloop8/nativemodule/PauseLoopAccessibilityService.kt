@@ -41,6 +41,10 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     /** After unlocking, the app in front gets this long to report itself. */
     private const val UNLOCK_LOOK_MS = 1_200L
 
+    /** After connecting: the same patience, and how far back the open app may have come forward. */
+    private const val CONNECT_LOOK_MS = 1_500L
+    private const val CONNECT_LOOK_BACK_MS = 60 * 60_000L
+
     /** Window classes that are never "the user opened an app". */
     private val NON_WINDOW_CLASSES = listOf(
       "Toast",
@@ -86,6 +90,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     StoppedNotice.clear(this)
     if (SettingsLauncher.shouldComeBack()) comeBack()
     ForegroundBus.publishServiceChange()
+    lookAtWhatIsOpen()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
   }
 
@@ -95,6 +100,17 @@ class PauseLoopAccessibilityService : AccessibilityService() {
    * settings. Android lets a connected accessibility service open its own app.
    */
   private fun comeBack() = SettingsLauncher.bringBack(this)
+
+  /** Once, for the app that was open before Android connected us (see ForegroundBus.publishAlreadyOpen). */
+  private fun lookAtWhatIsOpen() {
+    handler.postDelayed({
+      try {
+        ForegroundBus.publishAlreadyOpen(UsageReader(this).openApp(CONNECT_LOOK_BACK_MS))
+      } catch (t: Throwable) {
+        Log.w(ForegroundBus.TAG, "Could not look at what is open: ${t.message}")
+      }
+    }, CONNECT_LOOK_MS)
+  }
 
   private fun registerScreenOff() {
     if (screenOffRegistered) return

@@ -108,6 +108,28 @@ class UsageReader(private val context: Context) {
     return latest
   }
 
+  /**
+   * The app that is open right now, looking back further than a moment: the
+   * last one that came forward and has not gone away since. Null when the
+   * screen is off, or when Android logged nothing.
+   */
+  fun openApp(lookbackMs: Long): String? {
+    val usage = manager ?: return null
+    val now = System.currentTimeMillis()
+    val events = usage.queryEvents(now - lookbackMs, now)
+    val event = UsageEvents.Event()
+    var front: String? = null
+    while (events.hasNextEvent()) {
+      events.getNextEvent(event)
+      when (event.eventType) {
+        EVENT_RESUMED -> front = event.packageName
+        EVENT_PAUSED -> if (front == event.packageName) front = null
+        EVENT_SCREEN_NON_INTERACTIVE, EVENT_DEVICE_SHUTDOWN -> front = null
+      }
+    }
+    return front
+  }
+
   /** True when usage access is granted; queryEvents returns nothing without it. */
   fun hasPermission(): Boolean {
     val usage = manager ?: return false

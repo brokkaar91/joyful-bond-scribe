@@ -33,8 +33,12 @@ object ForegroundBus {
   /** Without JavaScript, bring the app up at most this often for one package. */
   private const val FALLBACK_REPEAT_MS = 10_000L
 
-  /** A pending pause older than this is stale: the user has long moved on. */
-  private const val PENDING_TTL_MS = 60_000L
+  /**
+   * How long an app opened without JavaScript is remembered. Going to another app
+   * clears it at once; this is only for a phone that is slow right after it has
+   * started. With one minute, ScreenLimit came forward there without the shield.
+   */
+  private const val PENDING_TTL_MS = 5 * 60_000L
 
   data class Foreground(
     val packageName: String,
@@ -358,6 +362,8 @@ object ForegroundBus {
       return false
     }
     if (ignoredPackages.contains(packageName)) return false
+    // Someone went on to another app (a site is remembered as "site|category|browser").
+    if (packageName != pendingPackage?.substringAfterLast('|')) pendingPackage = null
 
     // Both detectors can see the same switch; only the first one counts.
     if (packageName == lastPackage && now - lastAt < DEBOUNCE_MS) return false
@@ -396,14 +402,27 @@ object ForegroundBus {
 
   /**
    * The check came due and `packageName` is still in front: tell JavaScript,
-   * which decides whether the shield is due. Without JavaScript there is nobody
-   * to decide, so nothing happens.
+   * which decides whether the shield is due. When Android closed ScreenLimit
+   * halfway a turn there is no JavaScript, and the end still counts: then the
+   * app is brought up to decide.
    */
   fun publishStillInFront(packageName: String, now: Long = System.currentTimeMillis()) {
-    val target = listener ?: return
-    deliver("timer", { target(Foreground(packageName, "timer", now, watchedPackages.contains(packageName))) }) {
+    val watched = watchedPackages.contains(packageName)
+    val target = listener
+    val sent = target != null && deliver("timer", { target(Foreground(packageName, "timer", now, watched)) }) {
       if (listener === target) listener = null
     }
+    if (!sent && watched) showWithoutListener(packageName, now)
+  }
+
+  /**
+   * The service just connected and `current` was open already, so it never
+   * reports itself: right after a phone has started, or when Android restarted
+   * the service while someone was scrolling. Not when an app reported meanwhile.
+   */
+  fun publishAlreadyOpen(current: String?) {
+    if (lastPackage != null || current == null) return
+    publishForeground(current, "usage-stats")
   }
 
   /**
@@ -486,7 +505,12 @@ object ForegroundBus {
     // Nothing is switched on that could pause this app, or the user was just
     // let in: stay out of the way instead of coming forward to decide nothing.
     if (!mayWake(packageName, now)) return
-    if ((quietUntil[packageName] ?: 0L) > now) return
+    val until = quietUntil[packageName] ?: 0L
+    if (until > now) {
+      // A turn that still runs, while the clock for its end may be gone (the phone started again halfway).
+      Scheduler(ctx).scheduleCheck(packageName, until + 500L)
+      return
+    }
     if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return
     lastFallbackPackage = packageName
     lastFallbackAt = now

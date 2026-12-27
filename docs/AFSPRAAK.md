@@ -73,6 +73,24 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   `SCREENLIMIT_ARCHS=x86_64 bash scripts/build-local.sh --proef <bestand>`, starten met `ANDROID_I_WANT_MY_TCG=yes emulator … -accel off`. Bezig met
   `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app.
 
+## Gevonden op het echte Android (2026-12-27), en gemaakt
+
+Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `main`, en gaat mee als deze versie de echte wordt.
+
+- **Startschermen:** de hoofdknop viel op kleinere telefoons half achter de drie knoppen van Android, en "Niet nu" helemaal.
+- **Vals alarm:** na een update of herstart verbindt Android de dienst een paar tellen later dan de app opengaat. Het lampje keek één keer
+  en bleef rood. Het krijgt nu bericht van de dienst zelf, en wacht vijf tellen voor het slecht nieuws gelooft (`src/store/permissions.ts`).
+- **Na een herstart:** een app die al open stond voordat de dienst er was, meldde zich nooit. De dienst kijkt nu één keer wat er open staat.
+- **Een keer die nog liep bij een herstart**, of waarin Android ScreenLimit had afgesloten: het einde kwam niet meer. Nu wel, zonder JavaScript
+  (`ForegroundBus.showWithoutListener`, `publishStillInFront`).
+- **Trage start:** ScreenLimit kwam naar voren met Vandaag in plaats van het schild, omdat het maar een minuut onthield welke app openging.
+- **Drie tellen indrukken** telde tikken in plaats van tijd; op een trage telefoon duurde dat tien tellen.
+- **Afgesneden letters** waar de letter groter was gemaakt en de regel niet. `textRoom.test.ts` let daar nu op.
+- **Widget:** het logo miste zijn paarse rand (AndroidSVG geeft een rand met verloop de doorzichtigheid van de binnenkant), en het plaatje
+  dat Android laat zien bij het neerzetten was nog het oude.
+- **Labels op een knop** krijgen op een telefoon niet meer ruimte dan de knop: "1 month free" werd "1 mo…".
+- **Android waarschuwt streng** bij de toegankelijkheidsschakelaar ("full control"). De uitleg bereidt mensen daar nu op voor.
+
 ## Waar het staat
 
 - `src/lib/deal.ts` en `src/lib/plan.ts`: alle regels, zonder telefoon te testen.
