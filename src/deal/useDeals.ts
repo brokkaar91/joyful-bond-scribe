@@ -40,7 +40,7 @@ export function useDeals() {
   }, []);
   useOnShow(
     useCallback(() => {
-      void useUsage.getState().refresh();
+      void useUsage.getState().show().catch(() => undefined);
       void reload();
     }, [reload]),
   );

@@ -22,8 +22,8 @@ export async function openInEmergency(packageName: string, now = new Date(), sit
   await setSetting(KEY, [now.getTime()]);
   if (site) return true;
   await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));
-  // For looking back: a day with one is half a shield in Insights.
-  await useDeal.getState().note(packageName, (r) => ({ ...r, emergency: true }), now);
+  // For looking back: a day with one is half a shield in Insights. Not saved is no reason to stay closed.
+  await useDeal.getState().note(packageName, (r) => ({ ...r, emergency: true }), now).catch(() => undefined);
   return true;
 }
 

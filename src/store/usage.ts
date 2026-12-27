@@ -25,6 +25,8 @@ export type UsageState = {
   loading: boolean;
 
   refresh: () => Promise<void>;
+  /** The same, for a screen that came into view: its parts ask together, and Android's log is read once. */
+  show: () => Promise<void>;
   setApps: (apps: AppRow[]) => Promise<void>;
   toggleApp: (packageName: string) => Promise<void>;
   /** Adds an app from the phone's app list, switched on. */
@@ -32,6 +34,8 @@ export type UsageState = {
 };
 
 const EMPTY_DAY: DayUsage = { key: '', perPackage: {}, total: 0 };
+
+let showing: Promise<void> | null = null;
 
 export const useUsage = create<UsageState>((set, get) => ({
   apps: [],
@@ -67,6 +71,13 @@ export const useUsage = create<UsageState>((set, get) => ({
     } finally {
       set({ loading: false });
     }
+  },
+
+  show() {
+    showing ??= get().refresh().finally(() => {
+      showing = null;
+    });
+    return showing;
   },
 
   async setApps(apps) {

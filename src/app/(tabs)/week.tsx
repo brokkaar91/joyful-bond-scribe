@@ -74,7 +74,7 @@ export default function Week() {
     useCallback(() => {
       const first = lastCompleteDays(7)[0];
       if (!first) return;
-      void useUsage.getState().refresh();
+      void useUsage.getState().show().catch(() => undefined);
       void systemUsage.completeDays(14).then(setFourteen).catch(() => undefined);
       void getDb()
         .getAllAsync<Row>('SELECT ts, package, outcome, alternative FROM pauses WHERE day_key >= ?', [first.key])

@@ -24,6 +24,7 @@ import { isSuccess, updateArm } from '@/lib/lab';
 import { HOME_SCREEN, PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
 import { dealStateOf, firstDeal, lastMinute, stopDealWatch, watchDeal } from '@/services/deal';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { graceKey, readPauseWindows, usePause } from '@/store/pause';
 import { isPremium } from '@/store/premium';
 import { useAppIcons } from '@/store/icons';
@@ -176,7 +177,7 @@ export async function startForegroundWatcher(): Promise<void> {
   removeSubscriptions();
 
   // What Android closing the app must not erase: the windows given before.
-  await Promise.all([readPauseWindows(), useDeal.getState().load()]);
+  await Promise.all([readPauseWindows(), useDeal.getState().load(), useInstead.getState().load()]);
   await syncNativeWatchLists();
   await PauseLoopNative.start();
 

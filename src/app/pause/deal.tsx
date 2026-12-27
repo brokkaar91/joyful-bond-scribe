@@ -58,8 +58,8 @@ export default function DealShield() {
   /** "Done for today" was tapped only just now: a slip can be taken back here. */
   const [since, setSince] = useState<number | undefined>(undefined);
 
-  /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. */
-  const [idea, setIdea] = useState<{ id: string; step: string | null } | null>(null);
+  /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. Undefined until it is known. */
+  const [idea, setIdea] = useState<{ id: string; step: string | null } | null | undefined>(undefined);
   const [several, setSeveral] = useState(false);
   const another = useCallback(async () => {
     const store = useInstead.getState();
@@ -70,7 +70,7 @@ export default function DealShield() {
     setSeveral(chosen.length > 1);
     setIdea(id ? { id, step: firstStep(id, (seen[id]?.times ?? 1) - 1) } : null);
   }, [demo]);
-  useEffect(() => void another().catch(() => undefined), [another]);
+  useEffect(() => void another().catch(() => setIdea(null)), [another]);
 
   /** What holds now. Read once and then left alone: the screen must not change under a thumb. */
   const look = useCallback(async () => {
@@ -101,7 +101,7 @@ export default function DealShield() {
   }, [close]);
 
   // Only while the moment is read; a few thousandths of a second.
-  if (!shown) return <ScreenBackground>{null}</ScreenBackground>;
+  if (!shown || idea === undefined) return <ScreenBackground>{null}</ScreenBackground>;
   const { moment, at, agreed } = shown;
   const { deal, state } = moment;
   const text = shieldFor(app, moment, over, at);
@@ -141,7 +141,7 @@ export default function DealShield() {
   const instead = state.kind === 'closed' && state.why === 'quiet' ? null : idea;
   async function away() {
     // Counted for looking back: "14 times you chose something else".
-    if (instead && !demo) await useDeal.getState().note(pkg, (r) => choseInstead(r, instead.id));
+    if (instead && !demo) await useDeal.getState().note(pkg, (r) => choseInstead(r, instead.id)).catch(() => undefined);
     await close();
   }
 
@@ -175,7 +175,7 @@ export default function DealShield() {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={tr('Another idea')}
-                  onPress={() => void another()}
+                  onPress={() => void another().catch(() => undefined)}
                   style={({ pressed }) => [styles.swap, { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.6 : 1 }]}
                 >
                   <Icon name="swap" size={22} color={c.textPrimary} />
