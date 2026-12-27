@@ -30,7 +30,7 @@ function words(q: WeekQuestion, app: string): { ask: string; yes: string; no: st
       };
     case 'more':
       return {
-        ask: tr('This past week {now} of {app} was tight: on {hard} days you needed something extra. {then}', { now, app, hard: q.hard, then: q.lock ? tr('What helps you most?') : tr('Shall we make it {time}?', { time: q.day }) }),
+        ask: tr('This past week {now} of {app} was tight: on {hard} days it was more. {then}', { now, app, hard: q.hard, then: q.lock ? tr('What helps you most?') : tr('Shall we make it {time}?', { time: q.day }) }),
         yes: tr('Yes, {time}', { time: minutesWord(q.day) }),
         no,
         after: tr('From tomorrow {time} a day. An agreement you keep helps more than one you break.', { time: minutesWord(q.day) }),

@@ -93,7 +93,8 @@ export function leftView(state: WidgetState, now = new Date()): LeftView | null 
       left: over[i]! > 0 || up ? 0 : (minutes ?? 0),
       share: closed || up ? 0 : minutes === null ? 1 : Math.min(1, minutes / Math.max(1, of)),
       tone: closed || up ? 'out' : 'left',
-      short: closed ? tr('closed') : up ? tr('up') : minutes === null ? '∞' : minutes < 100 ? tr('{m} min', { m: minutes }) : formatDuration(minutes),
+      // Without the last word in hours: "1 h 44" fits under an icon, "1 h 44 min" does not.
+      short: closed ? tr('closed') : up ? tr('0 min') : minutes === null ? '∞' : minutes < 100 ? tr('{m} min', { m: minutes }) : formatDuration(minutes).replace(/\smin$/, ''),
       long: closed ? tr('closed') : up ? tr('Used up') : minutes === null ? tr('no maximum') : tr('{time} left', { time: formatMinutes(minutes) }),
     };
   });

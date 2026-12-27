@@ -6,7 +6,7 @@
  * tried in a second, with the blind spots between two moments in them.
  */
 import { dayKey } from '../day';
-import { FIRST_DEAL, NOTHING_YET, choseInstead, newDayAt, type Deal, type DealLog } from '../deal';
+import { FIRST_DEAL, NOTHING_YET, choseInstead, type Deal, type DealLog } from '../deal';
 import type { DeepPauseSession } from '../deepPause';
 import type { Plan } from '../plan';
 import type { UsageEvent } from '../usage';

@@ -29,7 +29,7 @@ describe('the minutes on the widget', () => {
     expect(plain(v.total)).toBe('18 min');
     expect(v.apps.map((a) => [plain(a.short), plain(a.long), a.share, a.tone])).toEqual([
       ['18 min', '18 min left', 0.6, 'left'],
-      ['up', 'Used up', 0, 'out'],
+      ['0 min', 'Used up', 0, 'out'],
       ['∞', 'no maximum', 1, 'left'],
     ]);
   });
@@ -72,7 +72,7 @@ describe('the minutes on the widget', () => {
     const some = state({ plans: [{ ...study, packages: ['ig'] }] });
     const first = (s: WidgetState, h: number, m = 0) => plain(leftView(s, at(h, m))!.apps[0]!.short);
     expect(first(some, 8, 59)).toBe('18 min');
-    expect(leftView(some, at(9))!.apps.map((a) => a.short)).toEqual(['closed', 'up', '∞']);
+    expect(leftView(some, at(9))!.apps.map((a) => a.short)).toEqual(['closed', '0 min', '∞']);
     // It is closed for a while, not used up: the minutes are still there, as on Today.
     expect(leftView(some, at(9))).toMatchObject({ share: 18 / 50, tone: 'left' });
     expect(first(some, 12)).toBe('18 min');

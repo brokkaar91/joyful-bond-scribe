@@ -28,18 +28,26 @@ export async function seed(h) {
   for (const [i, a] of APPS.entries()) {
     if (i < 8) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', i < cfg.apps ? 1 : 0]);
   }
-  const words = [{ times: 3, minutes: 10, from: 22.5, lock: true }, { times: 2, minutes: 10, from: 22.5, lock: true }, { times: 4, minutes: 20, from: null, lock: false }, { times: null, minutes: 15, from: 22, lock: true }, { times: 0, minutes: 10, from: 22.5, lock: true }, { times: 5, minutes: 5, from: 23, lock: true }];
+  const sentence = (more) => ({ day: 30, stretch: 10, from: 22.5, early: null, times: null, longer: false, lock: false, ...more });
+  // `&rules=1`: every rule behind the + on the first app.
+  const words = [sentence(cfg.rules ? { early: 9, times: 5, longer: true, lock: true } : {}), sentence({ day: 20, lock: true }), sentence({ day: 60, stretch: 15, from: null }), sentence({ day: null, stretch: 15, from: 22 }), sentence({ day: 0 }), sentence({ day: 40, stretch: 5, from: 23, times: 6 })];
   if (!cfg.old) await set('deals', { base: words[0], deals: Object.fromEntries(chosen.map((a, i) => [a[0], { deal: words[i % words.length], started: key(new Date(started)), changedAt: started }])) });
-  const used = [1, 1, 1, 3, 0, 5];
+  /** Minutes in the app today. */
+  const used = [12, 7, 16, 41, 0, 25];
   const instead = cfg.instead ? cfg.instead.split(',') : [];
   if (instead.length > 0) await set('instead', instead);
   const log = {};
   for (let ago = Math.min(cfg.weeks ? 40 : 20, cfg.days); ago >= (cfg.used ? 0 : 1); ago--) {
     log[key(new Date(now - ago * DAY))] = Object.fromEntries(chosen.map((a, i) => {
       const w = words[i % words.length];
-      if (cfg.weeks && ago > 0) return [a[0], { used: Math.max(0, (w.times ?? 4) - 1 - ((ago + i) % 3 === 0 ? 1 : 0)), extra: false, until: 0, times: w.times, minutes: w.minutes, emergency: i === 0 && (ago === 5 || ago === 12), did: instead.length > 0 && ago % 2 === 0 ? { [instead[(ago / 2 + i) % instead.length]]: 1 } : {} }];
-      const n = ago === 0 ? (cfg.allUsed ? (w.times ?? 0) : used[i % used.length]) : w.times === null ? 4 + Math.floor(rnd(ago, i) * 4) : Math.min(w.times, Math.floor(rnd(ago, i + 3) * (w.times + 1.6)));
-      return [a[0], { used: n, extra: false, until: 0, times: w.times }];
+      const min = (minutes, more = {}) => [a[0], { spent: Math.round(minutes) * 60000, run: 0, left: 0, opens: Math.ceil(minutes / 8), passed: Math.ceil(minutes / 6), extras: 0, extra: 0, day: w.day, ...more }];
+      if (cfg.weeks && ago > 0) return min(Math.max(0, (w.day ?? 60) * ((ago + i) % 3 === 0 ? 0.5 : 0.72)), { emergency: i === 0 && (ago === 5 || ago === 12), did: instead.length > 0 && ago % 2 === 0 ? { [instead[(ago / 2 + i) % instead.length]]: 1 } : {} });
+      // `&left=3`: so many minutes left today of the first app.
+      if (ago === 0) return min(cfg.allUsed ? (w.day ?? 0) : i === 0 && cfg.left !== null ? w.day - cfg.left : used[i % used.length]);
+      const most = w.day ?? 70;
+      // Now and then they took five minutes more after all.
+      const over = most > 0 && rnd(ago, i + 3) > 0.88;
+      return min(over ? most + 5 : most * (0.35 + rnd(ago, i) * 0.65), over ? { extras: 1, extra: 300000 } : {});
     }));
   }
   if (!cfg.old) await set('dealLog', log);
@@ -61,7 +69,7 @@ export async function seed(h) {
   for (let ago = cfg.days; ago > (cfg.weeks ? 0 : 10); ago--) {
     const d = new Date(now - ago * DAY);
     const per = Object.fromEntries(APPS.map((a, i) => [a[0], Math.round([62, 48, 40, 14, 38, 16, 9, 12, 22, 6, 5, 20][i] * (0.75 + rnd(ago, i) * 0.5 + ago / 90))]));
-    if (cfg.weeks) chosen.forEach((a, i) => { per[a[0]] = i === 0 && ago === 9 ? 140 : (log[key(d)]?.[a[0]]?.used ?? 0) * words[i % words.length].minutes; });
+    if (cfg.weeks) chosen.forEach((a, i) => { per[a[0]] = i === 0 && ago === 9 ? 140 : (log[key(d)]?.[a[0]]?.spent ?? 0) / 60000; });
     await h.runAsync('INSERT INTO day_usage (day_key, total, per_package, opens) VALUES (?, ?, ?, ?)', [key(d), Object.values(per).reduce((x, y) => x + y, 0), JSON.stringify(per), JSON.stringify(Object.fromEntries(APPS.map((a, i) => [a[0], 6 + (i % 5)])))]);
   }
   for (let ago = Math.min(7, cfg.days); ago >= 0; ago--) {
@@ -83,7 +91,7 @@ export async function seed(h) {
   for (const [id, label, days, from, to, packages, locked] of plans) {
     await h.runAsync('INSERT INTO deep_pause_schedules (id, label, days, from_hour, to_hour, packages, unbreakable, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, 1)', [id, label, JSON.stringify(days), from, to, JSON.stringify(packages), locked]);
   }
-  if (cfg.quiet) await h.runAsync('INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable) VALUES (?, ?, ?, ?, ?, 0)', ['quiet', 'Quiet time', now - 360000, now + cfg.quiet * 60000, JSON.stringify(chosen.map((a) => a[0]))]);
+  if (cfg.quiet) await h.runAsync('INSERT INTO deep_pause_sessions (id, label, started_at, ends_at, packages, unbreakable) VALUES (?, ?, ?, ?, ?, 0)', ['quiet', 'Shield up', now - 360000, now + cfg.quiet * 60000, JSON.stringify(chosen.map((a) => a[0]))]);
   // "Done for today" on the first app: `&done=1`.
   if (cfg.done) {
     const six = new Date(now); six.setHours(6, 0, 0, 0); if (six.getTime() <= now) six.setDate(six.getDate() + 1);

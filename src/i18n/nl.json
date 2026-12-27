@@ -1929,7 +1929,6 @@
  "I’d rather do {instead}.": "Ik doe liever {instead}.",
  "After that I’ll do {instead}.": "Daarna doe ik {instead}.",
  "Then I’ll do {instead}.": "Dan doe ik {instead}.",
- "This past week {now} of {app} was tight: on {hard} days you needed something extra. Shall we make it {times}?": "Afgelopen week was {now} {app} krap: op {hard} dagen had je iets extra nodig. Zullen we er {times} van maken?",
  "From tomorrow {times} a day. An agreement you keep helps more than one you break.": "Vanaf morgen {times} per dag. Een afspraak die lukt, helpt meer dan een die je breekt.",
  "New in this version": "Nieuw in deze versie",
  "Your minutes stand next to the clock while you are in an app.": "Je minuten staan naast de klok zolang je in een app bent.",
@@ -2051,7 +2050,6 @@
  "This past week {enough} of your {now} was enough for {app}. Shall we make it {time}?": "Afgelopen week had je voor {app} aan {enough} van je {now} genoeg. Zullen we er {time} van maken?",
  "Yes, {time}": "Ja, {time}",
  "From tomorrow {time} a day. You were doing that already.": "Vanaf morgen {time} per dag. Dat deed je eigenlijk al.",
- "This past week {now} of {app} was tight: on {hard} days you needed something extra. {then}": "Afgelopen week was {now} {app} krap: op {hard} dagen had je iets extra nodig. {then}",
  "What helps you most?": "Wat helpt jou het meest?",
  "Shall we make it {time}?": "Zullen we er {time} van maken?",
  "From tomorrow {time} a day. An agreement you keep helps more than one you break.": "Vanaf morgen {time} per dag. Een afspraak die je houdt, helpt meer dan een die je breekt.",
@@ -2100,5 +2098,7 @@
  "You agree on minutes now, not on times. Only the time in the app counts: leave it, and it stands still.": "Je spreekt nu minuten af in plaats van keren. Alleen de tijd in de app telt: ga je eruit, dan staat de teller stil.",
  "With the + you add a rule to your agreement, like “at most 5 times a day”. The cross takes it out again.": "Met de + zet je een regel bij je afspraak, zoals ‘hooguit 5 keer per dag’. Met het kruisje haal je hem weer weg.",
  "“Used up is used up” is one of those rules now, so it is off until you add it.": "‘Op is op’ is nu ook zo’n regel. Hij staat dus uit, tot je hem erbij zet.",
- "Closing everything for a while is now called Shield up.": "Alles even dicht heet nu Schild omhoog."
+ "Closing everything for a while is now called Shield up.": "Alles even dicht heet nu Schild omhoog.",
+ "This past week {now} of {app} was tight: on {hard} days it was more. {then}": "Afgelopen week was {now} {app} krap: op {hard} dagen werd het meer. {then}",
+ "0 min": "op"
 }

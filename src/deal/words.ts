@@ -1,5 +1,5 @@
 import { tr, trCount } from '@/i18n';
-import { RULES, hasRule, isUsedUp, leftMs, leftToday, type Deal, type DealMoment, type DealNow, type Rule } from '@/lib/deal';
+import { RULES, hasRule, isUsedUp, leftMs, leftToday, type Deal, type DealMoment, type Rule } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
 

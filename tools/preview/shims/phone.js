@@ -27,6 +27,9 @@ export const cfg = {
   // instead=read,walk,own:gitaar spelen: what they do instead. weeks=1: weeks behind them that went as agreed, with a few hard days.
   instead: get('instead', ''),
   weeks: get('weeks', '0') === '1',
+  // rules=1: the first app has every rule behind the +. left=3: so many minutes left of it today.
+  rules: get('rules', '0') === '1',
+  left: get('left', '') === '' ? null : Number(get('left', '')),
   plans: get('plans', '1'),
   quiet: Number(get('quiet', '0')),
   // old=1: someone who had the version before, with limits and a Bedtime but no agreements yet.
