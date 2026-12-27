@@ -11,6 +11,7 @@ import { AFTER_DEAL, STEP } from '@/lib/onboardingSteps';
 import { averageOpens } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -44,13 +45,14 @@ export default function DealStep() {
   const deal = edited ?? base ?? suggestDeal(measured && apps.length > 0 ? total / apps.length : null);
   const [opens, setOpens] = useState<number | null>(null);
   const [picks, setPicks] = useState(0);
+  const [instead, setInstead] = useState<string[]>(() => useInstead.getState().chosen);
   const only = apps.length === 1 ? apps[0]! : null;
   useEffect(() => {
     if (only) void systemUsage.completeDays(7).then((days) => setOpens(averageOpens(days, only.pkg))).catch(() => undefined);
   }, [only]);
 
   async function save() {
-    await useDeal.getState().begin(apps.map((a) => a.pkg), deal);
+    await Promise.all([useDeal.getState().begin(apps.map((a) => a.pkg), deal), useInstead.getState().choose(instead)]);
     router.push(AFTER_DEAL);
   }
 
@@ -74,7 +76,7 @@ export default function DealStep() {
               {apps.length > MAX_ICONS ? <Text style={[t.bodyMedium, { fontSize: 15, color: c.textSecondary }]}>{trCount(apps.length - MAX_ICONS, '+{n}', '+{n}')}</Text> : null}
             </View>
           ) : null}
-          <DealEditor app={only ? only.label : tr('each app')} deal={deal} onChange={setEdited} usual={measured ? total : null} opens={only ? opens : null} count={apps.length} onPick={() => setPicks((n) => n + 1)} />
+          <DealEditor app={only ? only.label : tr('each app')} deal={deal} onChange={setEdited} usual={measured ? total : null} opens={only ? opens : null} count={apps.length} instead={instead} onInstead={setInstead} onPick={() => setPicks((n) => n + 1)} />
         </>
       ) : null}
     </OnboardingStep>

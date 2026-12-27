@@ -26,14 +26,16 @@ export async function seed(h) {
   for (const [i, a] of APPS.entries()) {
     if (i < 8) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', i < cfg.apps ? 1 : 0]);
   }
-  const words = [{ times: 3, minutes: 10, from: 22.5, lock: true }, { times: 2, minutes: 10, from: 22.5, lock: true }, { times: 4, minutes: 20, from: null, lock: false }, { times: null, minutes: 15, from: 22, lock: true }, { times: 0, minutes: 10, from: 22.5, lock: true }, { times: 5, minutes: 5, from: 23, lock: true }].map((w) => (cfg.instead ? { ...w, instead: cfg.instead } : w));
+  const words = [{ times: 3, minutes: 10, from: 22.5, lock: true }, { times: 2, minutes: 10, from: 22.5, lock: true }, { times: 4, minutes: 20, from: null, lock: false }, { times: null, minutes: 15, from: 22, lock: true }, { times: 0, minutes: 10, from: 22.5, lock: true }, { times: 5, minutes: 5, from: 23, lock: true }];
   if (!cfg.old) await set('deals', { base: words[0], deals: Object.fromEntries(chosen.map((a, i) => [a[0], { deal: words[i % words.length], started: key(new Date(started)), changedAt: started }])) });
   const used = [1, 1, 1, 3, 0, 5];
+  const instead = cfg.instead ? cfg.instead.split(',') : [];
+  if (instead.length > 0) await set('instead', instead);
   const log = {};
   for (let ago = Math.min(cfg.weeks ? 40 : 20, cfg.days); ago >= (cfg.used ? 0 : 1); ago--) {
     log[key(new Date(now - ago * DAY))] = Object.fromEntries(chosen.map((a, i) => {
       const w = words[i % words.length];
-      if (cfg.weeks && ago > 0) return [a[0], { used: Math.max(0, (w.times ?? 4) - 1 - ((ago + i) % 3 === 0 ? 1 : 0)), extra: false, until: 0, times: w.times, minutes: w.minutes, emergency: i === 0 && (ago === 5 || ago === 12), did: cfg.instead && ago % 2 === 0 ? { [cfg.instead]: 1 } : {} }];
+      if (cfg.weeks && ago > 0) return [a[0], { used: Math.max(0, (w.times ?? 4) - 1 - ((ago + i) % 3 === 0 ? 1 : 0)), extra: false, until: 0, times: w.times, minutes: w.minutes, emergency: i === 0 && (ago === 5 || ago === 12), did: instead.length > 0 && ago % 2 === 0 ? { [instead[(ago / 2 + i) % instead.length]]: 1 } : {} }];
       const n = ago === 0 ? (cfg.allUsed ? (w.times ?? 0) : used[i % used.length]) : w.times === null ? 4 + Math.floor(rnd(ago, i) * 4) : Math.min(w.times, Math.floor(rnd(ago, i + 3) * (w.times + 1.6)));
       return [a[0], { used: n, extra: false, until: 0, times: w.times }];
     }));

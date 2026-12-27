@@ -1140,7 +1140,7 @@ describe('what is kept to look back at', () => {
   });
 
   it('counts what they chose instead, before and after a turn', async () => {
-    agree({ instead: 'read' });
+    agree();
     await start(clock(15));
     await user.opens(IG);
     const chooses = async () => {

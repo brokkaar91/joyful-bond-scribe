@@ -24,7 +24,7 @@ export const cfg = {
   used: get('used', '1') !== '0',
   // used=all: every time of today is used up.
   allUsed: get('used', '1') === 'all',
-  // instead=read: what they do instead, in every agreement. weeks=1: weeks behind them that went as agreed, with a few hard days.
+  // instead=read,walk,own:gitaar spelen: what they do instead. weeks=1: weeks behind them that went as agreed, with a few hard days.
   instead: get('instead', ''),
   weeks: get('weeks', '0') === '1',
   plans: get('plans', '1'),

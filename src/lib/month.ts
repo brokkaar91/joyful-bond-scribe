@@ -49,8 +49,8 @@ export type Month = {
   days: MonthDay[];
   kept: number;
   counted: number;
-  /** What they chose instead most often this month, and how often. */
-  did: { instead: string; times: number } | null;
+  /** What they chose instead this month, most often first. */
+  did: { id: string; times: number }[];
 };
 
 /** `back`: 0 is this month, 1 the one before. */
@@ -66,13 +66,12 @@ export function monthOf({ apps, log, usage, now, back = 0 }: { apps: AgreedApp[]
     days.push({ date: key, day: d.getDate(), mark: key === today ? 'today' : key > today ? 'ahead' : markOfDay(apps, log, byKey.get(key), key) });
     for (const { pkg } of apps) for (const [what, n] of Object.entries(log[key]?.[pkg]?.did ?? {})) did[what] = (did[what] ?? 0) + n;
   }
-  const most = Object.entries(did).sort((a, b) => b[1] - a[1])[0];
   return {
     first,
     lead: (first.getDay() + 6) % 7,
     days,
     kept: days.filter((d) => d.mark === 'kept').length,
     counted: days.filter((d) => d.mark === 'kept' || d.mark === 'half' || d.mark === 'empty').length,
-    did: most ? { instead: most[0], times: most[1] } : null,
+    did: Object.entries(did).map(([id, times]) => ({ id, times })).sort((a, b) => b.times - a.times),
   };
 }

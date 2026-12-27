@@ -16,6 +16,7 @@ import { dealsChanged } from '@/services/deal';
 import { openAgainToday } from '@/services/doneForToday';
 import * as systemUsage from '@/services/usage';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 /** The agreement for one app: read the sentence, tap a word, change it (docs/AFSPRAAK.md). */
@@ -45,6 +46,9 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
   useEffect(() => {
     void systemUsage.completeDays(7).then((days) => setOpens(averageOpens(days, pkg))).catch(() => undefined);
   }, [pkg]);
+  const chosen = useInstead((s) => s.chosen);
+  const [edited, setEdited] = useState<string[] | null>(null);
+  useEffect(() => void useInstead.getState().load(), []);
   const later = isLooser(draft, today) && isHeld(saved, record, now);
   /** What starts tomorrow is on screen, as it was left. */
   const untouched = waiting !== null && draft === waiting;
@@ -55,6 +59,7 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
 
   async function save(packages: string[]) {
     const store = useDeal.getState();
+    if (edited) await useInstead.getState().choose(edited);
     if (untouched && packages.length === 1) return leave();
     if (packages.length > 1) await store.changeAll(packages, draft);
     else await store.change(pkg, draft);
@@ -81,7 +86,7 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
             <TextButton label={tr('Open again')} onPress={() => void openAgainToday(pkg).then(() => dealsChanged([pkg])).then(reload)} />
           </GlassCard>
         ) : null}
-        <DealEditor app={label} deal={draft} onChange={setDraft} usual={usual} opens={opens} before onPick={showChoices} />
+        <DealEditor app={label} deal={draft} onChange={setDraft} usual={usual} opens={opens} before instead={edited ?? chosen} onInstead={setEdited} onPick={showChoices} />
         {later || waiting ? (
           <View style={[styles.later, { backgroundColor: 'rgba(56,189,248,0.10)', borderColor: 'rgba(125,211,252,0.45)' }]}>
             <Icon name="moon" size={18} color={c.link} />

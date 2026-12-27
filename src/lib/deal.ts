@@ -24,8 +24,6 @@ export type Deal = {
   from: number | null;
   /** Used up is used up. Without it one more may be taken, after a wait. */
   lock: boolean;
-  /** "Then I'll read": what they do instead (./instead), also the first button on the shield. None: "something else". */
-  instead?: string;
 };
 
 export const MAX_TIMES = 9;
@@ -94,7 +92,7 @@ export type DealRecord = {
   minutes?: number;
   /** The emergency open was used for this app. */
   emergency?: boolean;
-  /** How often they chose what they do instead, by what that was. */
+  /** How often they chose something of their own list instead (./instead), by what that was. */
   did?: Record<string, number>;
   /** Its turn was only a look so far, so it is not in `used`: whether it was a turn of the day or the one extra. */
   look?: 'turn' | 'extra';
@@ -228,8 +226,6 @@ function strictest(a: Deal, b: Deal): Deal {
     minutes: Math.min(a.minutes, b.minutes),
     from: eveningOrder(a.from) <= eveningOrder(b.from) ? a.from : b.from,
     lock: a.lock || b.lock,
-    // Not a matter of more or less room: what they want now holds now.
-    ...(b.instead ? { instead: b.instead } : {}),
   };
 }
 

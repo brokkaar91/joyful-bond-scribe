@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, View } from 'react-native';
+import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { AppIcon, BreathingShield, ClosedShield, ClosedSignStage, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
@@ -11,14 +11,16 @@ import { EXTRA_WAIT_S, choseInstead, type DealMoment } from '@/lib/deal';
 import { appName } from '@/lib/appName';
 import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock } from '@/lib/format';
-import { insteadButton, insteadIcon } from '@/lib/instead';
+import { firstStep, insteadButton, insteadIcon, insteadWord } from '@/lib/instead';
 import { dealStateOf, doneSince, startTurn } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { agreedPackages, openAgain } from '@/services/plans';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
+import { useTheme } from '@/theme';
 
 const LIGHT = '#F1EDFF';
 
@@ -43,6 +45,7 @@ const BREATH_S = 8;
  * the same screen in their own color. `demo` shows one without anything behind it.
  */
 export default function DealShield() {
+  const { c } = useTheme();
   const motion = useMotionOn();
   const labels = useAppIcons((s) => s.labels);
   const params = useLocalSearchParams<{ package?: string; label?: string; over?: string; demo?: string }>();
@@ -54,6 +57,20 @@ export default function DealShield() {
   const [waited, setWaited] = useState(false);
   /** "Done for today" was tapped only just now: a slip can be taken back here. */
   const [since, setSince] = useState<number | undefined>(undefined);
+
+  /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. */
+  const [idea, setIdea] = useState<{ id: string; step: string | null } | null>(null);
+  const [several, setSeveral] = useState(false);
+  const another = useCallback(async () => {
+    const store = useInstead.getState();
+    // Looking at an example: also without a list there is something to see.
+    if (demo && (await store.load(), useInstead.getState().chosen.length === 0)) return setIdea({ id: 'read', step: firstStep('read', 0) });
+    const id = await store.take();
+    const { chosen, seen } = useInstead.getState();
+    setSeveral(chosen.length > 1);
+    setIdea(id ? { id, step: firstStep(id, (seen[id]?.times ?? 1) - 1) } : null);
+  }, [demo]);
+  useEffect(() => void another().catch(() => undefined), [another]);
 
   /** What holds now. Read once and then left alone: the screen must not change under a thumb. */
   const look = useCallback(async () => {
@@ -120,11 +137,11 @@ export default function DealShield() {
     await look();
   }
 
-  /** What they do instead, as agreed. A set time or "Quiet time" is about something else, so there it says nothing. */
-  const instead = state.kind === 'closed' && state.why === 'quiet' ? undefined : deal.instead;
+  /** A set time ("Study") or "Quiet time" is a plan of its own, so there it says nothing. */
+  const instead = state.kind === 'closed' && state.why === 'quiet' ? null : idea;
   async function away() {
-    // Counted for looking back: "14 times you chose to read".
-    if (instead && !demo) await useDeal.getState().note(pkg, (r) => choseInstead(r, instead));
+    // Counted for looking back: "14 times you chose something else".
+    if (instead && !demo) await useDeal.getState().note(pkg, (r) => choseInstead(r, instead.id));
     await close();
   }
 
@@ -151,7 +168,23 @@ export default function DealShield() {
       }
       actions={
         <>
-          <PrimaryButton {...(instead ? { icon: insteadIcon(instead)! } : {})} label={instead ? insteadButton(instead) : over ? tr('I’m done') : tr('Do something else')} onPress={() => void away()} />
+          {instead ? (
+            <View style={styles.idea}>
+              <PrimaryButton icon={insteadIcon(instead.id)} label={insteadButton(instead.id)} {...(instead.step ? { detail: instead.step } : {})} onPress={() => void away()} style={styles.fill} />
+              {several ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={tr('Another idea')}
+                  onPress={() => void another()}
+                  style={({ pressed }) => [styles.swap, { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: pressed ? 0.6 : 1 }]}
+                >
+                  <Icon name="swap" size={22} color={c.textPrimary} />
+                </Pressable>
+              ) : null}
+            </View>
+          ) : (
+            <PrimaryButton label={over ? tr('I’m done') : tr('Do something else')} onPress={() => void away()} />
+          )}
           {asks ? (
             <GlassButton
               disabled={!waited}
@@ -174,8 +207,14 @@ export default function DealShield() {
       }
     >
       {/* Not where something else closes it: then the sentence has nothing to explain. */}
-      {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} /> : null}
+      {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} instead={instead ? { text: insteadWord(instead.id), does: false } : null} /> : null}
       {text.plan ? <PlanWhy plan={text.plan} labels={Object.fromEntries(agreed.map((p) => [p, p === pkg ? app : appName(p, labels[p])]))} /> : null}
     </PauseLayout>
   );
 }
+
+const styles = StyleSheet.create({
+  idea: { flexDirection: 'row', gap: 10 },
+  fill: { flex: 1 },
+  swap: { width: 56, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+});

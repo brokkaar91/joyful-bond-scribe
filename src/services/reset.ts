@@ -9,6 +9,7 @@ import { clearUsageCache } from '@/services/usage';
 import { useAccount } from '@/store/account';
 import { useCheckIn } from '@/store/checkIn';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { useOnboarding } from '@/store/onboarding';
 import { usePause } from '@/store/pause';
 import { usePremium } from '@/store/premium';
@@ -40,6 +41,7 @@ export async function deleteEverything(): Promise<void> {
 
   useDeal.getState().forget();
   useCheckIn.getState().forget();
+  useInstead.getState().forget();
   await Promise.all([useSettings.getState().load(), useDeal.getState().load()]);
   // There is nothing from an older version to move. Left open, the next start would
   // take a set time in the evening for an old Bedtime, and remove it.

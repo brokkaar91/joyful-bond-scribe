@@ -49,7 +49,7 @@ describe('the month', () => {
     const mark = (d: number) => m.days[d - 1]!.mark;
     expect([mark(3), mark(4), mark(5), mark(6), mark(7), mark(13), mark(14), mark(15)]).toEqual([null, null, 'kept', 'half', 'kept', 'kept', 'today', 'ahead']);
     expect([m.kept, m.counted]).toEqual([8, 9]);
-    expect(m.did).toEqual({ instead: 'read', times: 4 });
+    expect(m.did).toEqual([{ id: 'read', times: 4 }, { id: 'walk', times: 1 }]);
   });
 
   it('lets the hardest app of a day decide', () => {

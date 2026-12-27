@@ -5,12 +5,14 @@ import { router } from 'expo-router';
 import { DoorsShield, Icon, OnboardingStep, Reveal, StrictShield, useIntro } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
 import { SentenceWhy } from '@/deal/Sentence';
+import { insteadInSentence } from '@/lib/instead';
 import { STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
 import { scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { firstWithPicture, useAppIcons } from '@/store/icons';
 import { useDeal } from '@/store/deal';
+import { useInstead } from '@/store/instead';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -30,6 +32,7 @@ export default function Done() {
   const icons = useAppIcons((s) => s.icons);
   const play = useIntro();
   const base = useDeal((s) => s.base);
+  const instead = useInstead((s) => s.chosen);
 
   const selected = usage.apps.filter((a) => a.selected);
   const scrollApps = selected.filter((a) => a.category === 'scroll');
@@ -85,7 +88,7 @@ export default function Done() {
       </View>
 
       <Reveal play={play && ready} delay={1800} style={styles.rest}>
-        {agreed ? <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" /> : null}
+        {agreed ? <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" instead={instead.length > 0 ? insteadInSentence(instead) : null} /> : null}
         <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
           {tr('You can always change your agreement. Stricter holds at once, more room from tomorrow. And once a day there is an emergency button.')}
         </Text>

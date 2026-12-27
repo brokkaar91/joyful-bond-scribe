@@ -19,16 +19,17 @@ export const BUTTON_HEIGHT = 56;
 type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
 
 /** Primary button: the 135° emerald → sky gradient, dark label. */
-export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & { icon?: IconName }) {
+export function PrimaryButton({ label, style, disabled, icon, detail, ...rest }: Base & { icon?: IconName; /** A second, smaller line in it. */ detail?: string }) {
   const { c, t } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={detail ? `${label}. ${detail}` : label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       style={({ pressed }) => [
         styles.btn,
+        detail ? styles.twoLines : null,
         style,
         { opacity: disabled ? 0.45 : pressed ? 0.88 : 1 },
       ]}
@@ -41,7 +42,14 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
           <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
         </View>
       ) : null}
-      <Text style={[t.button, styles.label, { fontSize: 17, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
+      {detail ? (
+        <View style={styles.lines}>
+          <Text style={[t.button, { fontSize: 17, lineHeight: 22, color: c.textOnAccent }]}>{label}</Text>
+          <Text numberOfLines={2} style={[t.bodyMedium, { fontSize: 14, lineHeight: 18, color: c.textOnAccent }]}>{detail}</Text>
+        </View>
+      ) : (
+        <Text style={[t.button, styles.label, { fontSize: 17, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -200,6 +208,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.xl,
   },
+  twoLines: { minHeight: BUTTON_HEIGHT + 8, justifyContent: 'flex-start', paddingHorizontal: space.lg, paddingVertical: 8 },
+  lines: { flex: 1, marginLeft: 4 },
   // Centred on both axes, also when a long (Dutch) label wraps to two lines.
   icon: { marginRight: space.sm },
   label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },

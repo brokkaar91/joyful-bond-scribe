@@ -14,19 +14,20 @@ export const useExample = create<{ on: boolean; turn: (on: boolean) => void }>((
 
 const DAYS = 36;
 
-export function exampleWeeks(apps: AgreedApp[], now: Date): { apps: AgreedApp[]; log: DealLog; usage: DayUsage[]; sunday: string } {
+export function exampleWeeks(apps: AgreedApp[], now: Date, instead: string[]): { apps: AgreedApp[]; log: DealLog; usage: DayUsage[]; sunday: string } {
   const today = new Date(`${dealDay(now)}T12:00:00`);
   const day = (ago: number) => dayKey(addDays(today, -ago));
+  const chosen = instead.length > 0 ? instead : ['read', 'walk', 'tea'];
   const log: DealLog = {};
   const usage: DayUsage[] = [];
   for (let ago = DAYS; ago > 0; ago--) {
     const perPackage: Record<string, number> = {};
     log[day(ago)] = Object.fromEntries(
       apps.map(({ pkg, saved }, i): [string, DealRecord] => {
-        const { times, minutes, instead = 'read' } = saved.deal;
+        const { times, minutes } = saved.deal;
         const some = Math.max(0, (times ?? 4) - 1 - ((ago + i) % 3 === 0 ? 1 : 0));
         perPackage[pkg] = ago === 19 ? 240 : some * minutes;
-        return [pkg, { used: ago % 6 === 2 ? (times ?? 4) : some, extra: false, until: 0, times, minutes, emergency: i === 0 && (ago === 12 || ago === 25), did: ago % 2 === 0 ? { [instead]: 1 } : {} }];
+        return [pkg, { used: ago % 6 === 2 ? (times ?? 4) : some, extra: false, until: 0, times, minutes, emergency: i === 0 && (ago === 12 || ago === 25), did: ago % 2 === 0 ? { [chosen[ago % chosen.length]!]: 1 } : {} }];
       }),
     );
     usage.push({ key: day(ago), perPackage, total: 200 });

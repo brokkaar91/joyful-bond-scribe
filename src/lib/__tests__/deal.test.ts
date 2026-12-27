@@ -277,16 +277,6 @@ describe('what can still be used today', () => {
 });
 
 describe('what they do instead', () => {
-  const saved: SavedDeal = { deal: { ...deal, instead: 'read' }, started: '2027-01-10', changedAt: 0 };
-  it('is no matter of more or less room: it holds at once, also while more room waits', () => {
-    const only = { ...deal, instead: 'walk' };
-    expect(isLooser(only, saved.deal)).toBe(false);
-    expect(changeDeal(saved, only, used(2), at(14))).toEqual({ saved: { deal: only, started: '2027-01-10', changedAt: at(14).getTime() }, waits: false });
-    const more = changeDeal(saved, { ...deal, times: 5, instead: 'walk' }, used(2), at(14));
-    expect(more.waits).toBe(true);
-    expect(more.saved.deal).toEqual({ ...deal, instead: 'walk' });
-  });
-
   it('is counted by what it was, next to the turns of that day', () => {
     const once = choseInstead(used(1), 'read');
     expect(choseInstead(choseInstead(once, 'read'), 'own:gitaar spelen').did).toEqual({ read: 2, 'own:gitaar spelen': 1 });

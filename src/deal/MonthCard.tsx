@@ -6,13 +6,15 @@ import { GlassCard, Icon } from '@/components';
 import { SHIELD } from '@/components/shieldShape';
 import { dateLocale, tr, trCount } from '@/i18n';
 import { weekdayLetter } from '@/lib/format';
-import { insteadWord } from '@/lib/instead';
+import { insteadIcon, insteadWord } from '@/lib/instead';
 import { monthOf, type DayMark, type MonthDay } from '@/lib/month';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { useLookBack } from './useLookBack';
 import { WORD_COLOR, capital } from './words';
 
+/** Of what they chose instead. */
+const MOST_SHOWN = 4;
 const DARK = '#1A1440';
 const HEIGHT = 34;
 const WIDTH = Math.round((HEIGHT * 272) / 326);
@@ -44,6 +46,7 @@ export default function MonthCard() {
     </Pressable>
   );
   const did = month.did;
+  const total = did.reduce((sum, d) => sum + d.times, 0);
   return (
     <GlassCard style={styles.card}>
       <View>
@@ -73,10 +76,20 @@ export default function MonthCard() {
           {seen('empty') ? <Meaning mark="empty" text={tr('much more than agreed: your shield was off')} /> : null}
         </View>
       ) : null}
-      {did ? (
-        <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>
-          {trCount(did.times, 'Once you chose to {plan} instead.', '{n} times you chose to {plan} instead.', { plan: insteadWord(did.instead) })}
-        </Text>
+      {did.length > 0 ? (
+        <View style={[styles.did, { borderTopColor: c.hairline }]}>
+          <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>
+            {trCount(total, 'Once you chose something else:', '{n} times you chose something else:')}
+          </Text>
+          <View style={styles.things}>
+            {did.slice(0, MOST_SHOWN).map((d) => (
+              <View key={d.id} accessible accessibilityLabel={`${insteadWord(d.id)}: ${d.times}`} style={[styles.thing, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+                <Icon name={insteadIcon(d.id)} size={16} color={c.accent} />
+                <Text style={[t.caption, { fontSize: 14, lineHeight: 19, color: c.textPrimary }]}>{`${insteadWord(d.id)} ${d.times}×`}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
       ) : null}
     </GlassCard>
   );
@@ -143,5 +156,8 @@ const styles = StyleSheet.create({
   weekday: { textAlign: 'center', fontWeight: '600' },
   day: { width: WIDTH, height: HEIGHT, alignItems: 'center', justifyContent: 'center' },
   legend: { gap: 6 },
+  did: { borderTopWidth: 1, paddingTop: space.md, gap: space.sm },
+  things: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  thing: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 5 },
   meaning: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

@@ -18,7 +18,7 @@ export default function How() {
     { q: tr('When does a turn start?'), a: tr('When you tap “Use time 1” on your shield. Then your time runs, and stands next to the clock of your phone. In those minutes you go in and out of the app as you like. After that your shield is back.') },
     { q: tr('And if I only want to look something up?'), a: tr('Out again within a minute? Then that time doesn’t count. Come back in the same minutes, and it does.') },
     { q: tr('When do I have all my times again?'), a: tr('Every morning at {time}. Not at midnight, or you would get new ones in bed.', { time: formatClock(newTurnsAt(new Date())) }) },
-    { q: tr('What is “Then I’ll …”?'), a: tr('What you do instead, in your own words. It becomes the first button on your shield, and your month counts how often you chose it.') },
+    { q: tr('What is “Then I’ll …”?'), a: tr('What you do instead. Tick a few things: your shield shows one at a time, one that suits the moment, and your month counts how often you chose one.') },
     { q: tr('Can I change my agreement?'), a: tr('Always: tap the app on Today, and then the word. Stricter holds at once. More room starts tomorrow, if you used the app today.') },
     { q: tr('What if I really need an app?'), a: tr('Every shield has an emergency button. Once a day it opens an app for {n} minutes.', { n: EMERGENCY_OPEN_MIN }) },
     { q: tr('What is Quiet time?'), a: tr('It closes all your apps for a while, however many times you have left. You keep those times. With a set time it goes by itself, like every weekday while you study.') },

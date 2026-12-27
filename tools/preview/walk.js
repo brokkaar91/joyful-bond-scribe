@@ -56,7 +56,7 @@ let bad = 0, n = 0;
       await m.see('en nog geen schild', /5 keer/, /minuten zijn om/);
       await m.wait(1.1); await m.see('dan komt het groene schild vanzelf', [/Je 10 minuten zijn om/, /nog 1 keer over vandaag/]);
       const gone = await m.messages(); m.ok('en het seintje is weg', !/Nog 1 minuut/.test(gone), gone);
-      await m.wait(0.15); await m.tap(/Gebruik keer 3/); await m.wait(10.2); await m.see('na de laatste keer: op slot tot morgen', [/Je 10 minuten zijn om/, /laatste keer/, /Dicht tot morgen/], /Gebruik keer/);
+      await m.wait(0.15); await m.tap(/Gebruik keer 3/); await m.wait(10.2); await m.see('na de laatste keer: op slot tot morgen', [/Je 10 minuten zijn om/, /laatste keer/, /Gesloten/, /tot 06:00/], /Gebruik keer/);
       await m.tap(/^(Klaar|Iets anders doen)$/); await m.open(IG); await m.see('opnieuw openen: op is op', [/Op is op/, /Morgen heb je weer 3 keer/]);
       await m.tap(/Iets anders doen/); await m.go('/today'); await m.see('Vandaag klopt', [/4 keer/, /op/]);
     }),
@@ -109,7 +109,7 @@ let bad = 0, n = 0;
       await m.wait(61); await m.open(TT); await m.see('na een uur weer gewoon', /Keer 2 van 2/);
     }),
     walk('Iemand met de vorige versie', `${day}14:30:00+01:00`, '&old=1&used=0', async (m) => {
-      await m.see('ziet één keer wat er nieuw is', [/Nieuw: alles in één versie/, /Nog over vandaag/]); await m.tap(/Begrepen/); await m.see('en dan niet meer', /Nog over vandaag/, /Nieuw: alles/);
+      await m.see('ziet één keer wat er nieuw is', [/Nieuw in deze versie/, /Nog over vandaag/]); await m.tap(/Begrepen/); await m.see('en dan niet meer', /Nog over vandaag/, /Nieuw in deze versie/);
       await m.go('/plans'); await m.see('de bedtijd zit nu in de afspraken, het studeren bleef', /Studeren/, /Bedtijd/); await m.go(`/deal?pkg=${IG}`); await m.see('de afspraak lijkt op de oude limiet', [/niet na/, /22:30/, /keer/]);
     }),
     walk('Gratis', `${day}14:30:00+01:00`, '&free=1', async (m) => {

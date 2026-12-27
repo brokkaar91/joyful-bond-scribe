@@ -1,6 +1,5 @@
 import { tr, trCount } from '@/i18n';
 import type { Deal, DealMoment, DealNow } from '@/lib/deal';
-import { insteadWord } from '@/lib/instead';
 import { turnsLeft, turnsToday } from '@/lib/deal';
 import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
@@ -40,9 +39,9 @@ export type Word = 'times' | 'minutes' | 'from' | 'lock' | 'instead';
 /** What they do instead is no shield but the first button on it, so it looks like that button (./Sentence). */
 export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6EE7B7', from: '#7DD3FC', lock: '#F3F6FF', instead: '#36C9C3' };
 
-/** `whole`: with "Then I'll do something else" too, to tap and change; on a shield only a plan they made says something. */
-export function sentence(app: string, deal: Deal, whole = false): Line<Word>[] {
-  const then = (plan: string, none: string): Line<Word>[] => (whole || deal.instead ? [line<Word>(deal.instead ? plan : none, { instead: insteadWord(deal.instead) })] : []);
+/** `instead`: how it ends (insteadInSentence); left out, it ends with the lock. */
+export function sentence(app: string, deal: Deal, instead?: { text: string; does: boolean } | null): Line<Word>[] {
+  const then = (plan: string, does: string): Line<Word>[] => (instead ? [line<Word>(instead.does ? does : plan, { instead: instead.text })] : []);
   if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') }), ...then(tr('I’d rather {instead}.'), tr('I’d rather do {instead}.'))];
   const often = deal.times === null;
   return [

@@ -3,6 +3,7 @@ import { leftText, lineText, minutesLeft, planSentence, planWhen, sentence, shie
 import { setLanguage } from '@/i18n';
 
 import type { Deal } from '../deal';
+import { insteadInSentence } from '../instead';
 import type { Plan } from '../plan';
 
 /** Numbers and their unit are kept together with a hard space. */
@@ -25,13 +26,15 @@ describe('the sentence', () => {
   });
 
   it('ends with what they do instead, once they said so; to change it, always', () => {
-    const read = { ...deal, instead: 'read' };
-    expect(sentenceText('Instagram', read)).toBe('Ik open Instagram 3 keer per dag, 10 minuten per keer, niet na 22:30. En op is op. Dan ga ik lezen.');
-    expect(sentenceText('Instagram', { ...read, times: null })).toBe('Ik open Instagram zo vaak ik wil, 10 minuten per keer, niet na 22:30. Daarna ga ik lezen.');
-    expect(sentenceText('Instagram', { ...read, times: 0 })).toBe('Ik open Instagram niet meer. Ik ga liever lezen.');
-    expect(lineText(sentence('Instagram', deal, true))).toMatch(/En op is op\. Dan doe ik iets anders\.$/);
+    const with1 = (d: Deal, list: string[]) => lineText(sentence('Instagram', d, insteadInSentence(list)));
+    expect(with1(deal, ['read'])).toBe('Ik open Instagram 3 keer per dag, 10 minuten per keer, niet na 22:30. En op is op. Dan ga ik lezen.');
+    expect(with1({ ...deal, times: null }, ['read'])).toBe('Ik open Instagram zo vaak ik wil, 10 minuten per keer, niet na 22:30. Daarna ga ik lezen.');
+    expect(with1({ ...deal, times: 0 }, ['read'])).toBe('Ik open Instagram niet meer. Ik ga liever lezen.');
+    expect(with1(deal, [])).toMatch(/En op is op\. Dan doe ik iets anders\.$/);
+    expect(with1(deal, ['read', 'walk'])).toMatch(/Dan ga ik lezen of wandelen\.$/);
+    expect(with1(deal, ['read', 'walk', 'own:gitaar spelen'])).toMatch(/Dan doe ik een van mijn 3 dingen\.$/);
     setLanguage('en');
-    expect(sentenceText('Instagram', { ...deal, instead: 'own:play the guitar' })).toMatch(/After that, it stays closed\. Then I’ll play the guitar\.$/);
+    expect(with1(deal, ['own:play the guitar'])).toMatch(/After that, it stays closed\. Then I’ll play the guitar\.$/);
   });
 
   it('has one word per line to tap, and a full stop right behind it', () => {

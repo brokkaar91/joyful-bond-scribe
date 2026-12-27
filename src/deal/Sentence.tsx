@@ -86,8 +86,8 @@ function SentenceSmall<W extends string>({ lines, color, lit, large = false, own
  * The agreement of an app on its shield, with the word that applies now; or in
  * the setup, whole. What they do instead always looks like the button it is.
  */
-export function SentenceWhy({ app, deal, word }: { app: string; deal: Deal; word: Word | 'all' }) {
-  return <SentenceSmall lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine="lock" />;
+export function SentenceWhy({ app, deal, word, instead }: { app: string; deal: Deal; word: Word | 'all'; instead?: { text: string; does: boolean } | null }) {
+  return <SentenceSmall lines={sentence(app, deal, instead)} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine="lock" />;
 }
 
 /** The set time on the shield it brings up. */

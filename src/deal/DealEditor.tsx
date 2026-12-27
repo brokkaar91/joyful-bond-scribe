@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
+import Icon from '@/components/Icon';
 import { tr, trCount } from '@/i18n';
 import { LATE_FROM, MAX_TIMES, TURN_MINUTES, dealMinutes, isLate, morningAfter, type Deal } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
-import { INSTEAD_KEYS, OWN_MAX, insteadWord, ownInstead, ownWords } from '@/lib/instead';
+import { INSTEAD_KEYS, MOST_INSTEAD, OWN_MAX, insteadIcon, insteadInSentence, insteadWord, ownInstead, ownWords } from '@/lib/instead';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { SentenceEditor } from './Sentence';
@@ -22,6 +23,8 @@ export default function DealEditor({
   opens,
   count = 1,
   before = false,
+  instead,
+  onInstead,
   onPick,
 }: {
   /** "Instagram", or "each app" in the setup. */
@@ -36,28 +39,33 @@ export default function DealEditor({
   count?: number;
   /** ScreenLimit works already, so `usual` is what it was before. */
   before?: boolean;
+  /** What they do instead: one list for all their apps (@/lib/instead). */
+  instead: string[];
+  onInstead: (list: string[]) => void;
   /** A word was tapped: what to choose from is right under the sentence. */
   onPick?: () => void;
 }) {
   const { c, t } = useTheme();
   const small = useWindowDimensions().height < 700;
   const [picked, setPicked] = useState<Word>('times');
-  /** As typed; in the sentence it goes without the capital and the full stop. */
-  const [typed, setTyped] = useState(ownWords(deal.instead) ?? '');
+  /** Their own words, until they add them. */
+  const [typed, setTyped] = useState('');
   // "Not at all" and "as often as I like" have fewer words to choose from.
   const word: Word = (deal.times === 0 && picked !== 'instead') || (deal.times === null && picked === 'lock') ? 'times' : picked;
   const color = WORD_COLOR[word];
   const set = (patch: Partial<Deal>) => onChange({ ...deal, ...patch });
+  function addOwn() {
+    const id = ownInstead(typed);
+    setTyped('');
+    if (id && !instead.includes(id)) onInstead([...instead, id].slice(-MOST_INSTEAD));
+  }
 
   const chip = (key: string, text: string, on: boolean, patch: Partial<Deal>, third = false) => (
     <Pressable
       key={key}
       accessibilityRole="radio"
       accessibilityState={{ checked: on }}
-      onPress={() => {
-        set(patch);
-        if ('instead' in patch) setTyped('');
-      }}
+      onPress={() => set(patch)}
       style={[styles.chip, third && styles.third, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
     >
       <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: on ? c.textPrimary : c.textSecondary }]}>{text}</Text>
@@ -80,7 +88,7 @@ export default function DealEditor({
 
   return (
     <View style={{ gap: small ? space.md : space.base }}>
-      <SentenceEditor lines={sentence(app, deal, true)} color={(w) => WORD_COLOR[w]} open={word} onOpen={(w) => { setPicked(w); onPick?.(); }} small={small} />
+      <SentenceEditor lines={sentence(app, deal, insteadInSentence(instead))} color={(w) => WORD_COLOR[w]} open={word} onOpen={(w) => { setPicked(w); onPick?.(); }} small={small} />
 
       <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
         {word === 'times' ? (
@@ -120,25 +128,42 @@ export default function DealEditor({
           </>
         ) : word === 'instead' ? (
           <>
+            {note(tr('Tick a few. Your shield shows one at a time, one that suits the moment.'))}
             <View style={styles.chips}>
-              {chip('else', insteadWord(undefined), !deal.instead, { instead: undefined }, true)}
-              {INSTEAD_KEYS.map((key) => chip(key, insteadWord(key), deal.instead === key, { instead: key }, true))}
+              {/* Their own first: those say most about them. */}
+              {[...instead.filter((id) => ownWords(id) !== null), ...INSTEAD_KEYS].map((id) => {
+                const on = instead.includes(id);
+                return (
+                  <Pressable
+                    key={id}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: on }}
+                    onPress={() => onInstead(on ? instead.filter((x) => x !== id) : [...instead, id].slice(-MOST_INSTEAD))}
+                    style={[styles.chip, styles.idea, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
+                  >
+                    <Icon name={on ? 'check' : insteadIcon(id)} size={17} color={on ? color : c.textMuted} strokeWidth={on ? 2.8 : 1.9} />
+                    <Text style={[t.button, { flexShrink: 1, fontSize: 15, color: on ? c.textPrimary : c.textSecondary }]}>{insteadWord(id)}</Text>
+                  </Pressable>
+                );
+              })}
             </View>
-            <TextInput
-              accessibilityLabel={tr('Your own words')}
-              placeholder={tr('Or your own words: play the guitar')}
-              placeholderTextColor={c.textMuted}
-              value={typed}
-              onChangeText={(text) => {
-                setTyped(text);
-                set({ instead: ownInstead(text) ?? undefined });
-              }}
-              maxLength={OWN_MAX}
-              autoCapitalize="none"
-              returnKeyType="done"
-              style={[t.body, styles.input, { color: c.textPrimary, borderColor: typed ? color : c.glassBorder }]}
-            />
-            {note(tr('This is the first button on your shield.'))}
+            <View style={styles.own}>
+              <TextInput
+                accessibilityLabel={tr('Your own words')}
+                placeholder={tr('Your own: play the guitar')}
+                placeholderTextColor={c.textMuted}
+                value={typed}
+                onChangeText={setTyped}
+                onSubmitEditing={addOwn}
+                maxLength={OWN_MAX}
+                autoCapitalize="none"
+                returnKeyType="done"
+                style={[t.body, styles.input, { color: c.textPrimary, borderColor: typed ? color : c.glassBorder }]}
+              />
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('Add')} accessibilityState={{ disabled: !typed.trim() }} disabled={!typed.trim()} onPress={addOwn} style={[styles.add, { backgroundColor: c.accent, opacity: typed.trim() ? 1 : 0.35 }]}>
+                <Icon name="plus" size={20} color={c.textOnAccent} strokeWidth={2.4} />
+              </Pressable>
+            </View>
           </>
         ) : (
           <>
@@ -199,7 +224,10 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: { flexGrow: 1, flexBasis: 0, minHeight: MIN_TOUCH, borderRadius: 15, borderWidth: 1.5, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
   third: { flexBasis: '30%' },
-  input: { minHeight: MIN_TOUCH, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: space.md, fontSize: 16 },
+  idea: { flexBasis: '45%', flexDirection: 'row', gap: 7, paddingHorizontal: 8 },
+  own: { flexDirection: 'row', gap: space.sm },
+  input: { flex: 1, minHeight: MIN_TOUCH, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: space.md, fontSize: 16 },
+  add: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   barLabel: { width: 62 },
   barValue: { minWidth: 62, textAlign: 'right' },

@@ -46,6 +46,7 @@ export type IconName =
   | 'share'
   | 'clock'
   | 'cup'
+  | 'swap'
   | 'music'
   | 'phone';
 
@@ -83,6 +84,8 @@ function glyph(name: IconName, p: P): React.ReactNode {
           <Path {...p} d="M12 7v5l3.2 2" />
         </>
       );
+    case 'swap':
+      return <Path {...p} d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4.5v4h4M4 13a8 8 0 0 0 14.3 4.3L20 15.5M20 19.5v-4h-4" />;
     case 'cup':
       return <Path {...p} d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10.5h1.5a2.2 2.2 0 0 1 0 4.5H17M9 3.5v2M13 3.5v2" />;
     case 'music':
