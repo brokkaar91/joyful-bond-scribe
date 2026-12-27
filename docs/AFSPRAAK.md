@@ -121,6 +121,9 @@ De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat G
 
 ## Testen
 
+- **Testapp 19** (2026-12-27, commit 54f00f4): minuten in plaats van keren, regels met een +, op is op als regel, en Schild omhoog. Over testapp 18
+  heen te installeren: 3 keer 10 minuten wordt vanzelf 30 minuten per dag, hooguit 10 achter elkaar. Snel proberen: zet een app op 10 minuten per dag,
+  hooguit 5 achter elkaar.
 - **Testapp 18** (2026-12-27, commit 0c32af1): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met wat je
   nog hebt, en een blauwe knop die alles een half uur sluit. Zijn je apps dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
 - **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
@@ -165,6 +168,8 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - **Labels op een knop** krijgen op een telefoon niet meer ruimte dan de knop: "1 month free" werd "1 mo…".
 - **De minuten naast de klok bleven op 5 staan.** Android bundelt meldingen van dezelfde app, en zo'n bundel houdt het icoon van de
   eerste. Elke melding heeft nu een eigen groep (`TurnClock.kt`, `ForegroundPollService.kt`).
+- **Android start soms zonder zijn eigen onderdelen** in de emulator, en blijft dan opnieuw opstarten (`MediaStore` niet gevonden). Dat is de emulator,
+  niet de app: starten met `-wipe-data` helpt.
 - **De kleur achter een langer woord** ("lezen", dan "wandelen") stopte halverwege. `ButtonFill` tekent nu opnieuw als de maat verandert.
 - **Na het typen** bleef er onderin een lege strook staan, met de knop erboven zwevend (React Native telt de balken van de telefoon mee
   als het toetsenbord weggaat). `KeyboardRoom` maakt nu alleen plaats zolang het toetsenbord er is. Wat getypt was en niet op de plus
