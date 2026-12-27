@@ -1,32 +1,33 @@
-import type { Deal, DealLog, SavedDeal } from '../deal';
+import { FIRST_DEAL, NOTHING_YET, type Deal, type DealLog, type DealRecord, type SavedDeal } from '../deal';
 import { dayMark, monthOf, type AgreedApp } from '../month';
 import type { DayUsage } from '../usage';
 
-const deal: Deal = { times: 3, minutes: 10, from: 22.5, lock: true };
+const deal: Deal = FIRST_DEAL;
 const since = (started: string, d: Deal = deal): SavedDeal => ({ deal: d, started, changedAt: 0 });
 const day = (key: string, perPackage: Record<string, number> = {}, total = 180): DayUsage => ({ key, perPackage, total });
-const turns = (used: number, more = {}) => ({ used, extra: false, until: 0, times: 3, minutes: 10, ...more });
+/** So many minutes that day, of the thirty that were agreed. */
+const spent = (minutes: number, more: Partial<DealRecord> = {}): DealRecord => ({ ...NOTHING_YET, spent: minutes * 60_000, day: 30, ...more });
 
 describe('how one app went on one day', () => {
   it('is kept within the sentence, half with something extra, and empty when the shield was plainly off', () => {
     const saved = since('2027-01-01');
-    expect(dayMark(saved, turns(3), 30, '2027-01-10')).toBe('kept');
-    expect(dayMark(saved, turns(3, { emergency: true }), 40, '2027-01-10')).toBe('half');
-    expect(dayMark(saved, turns(4, { extra: true }), 40, '2027-01-10')).toBe('half');
+    expect(dayMark(saved, spent(30), 30, '2027-01-10')).toBe('kept');
+    expect(dayMark(saved, spent(30, { emergency: true }), 40, '2027-01-10')).toBe('half');
+    expect(dayMark(saved, spent(35, { extras: 1, extra: 5 * 60_000 }), 35, '2027-01-10')).toBe('half');
     expect(dayMark(saved, undefined, 0, '2027-01-10')).toBe('kept');
     expect(dayMark(saved, undefined, 95, '2027-01-10')).toBe('empty');
     // A few minutes over is how Android counts, not a broken word.
-    expect(dayMark(saved, turns(3), 36, '2027-01-10')).toBe('kept');
+    expect(dayMark(saved, spent(30), 36, '2027-01-10')).toBe('kept');
   });
 
   it('goes by what was agreed that day, not by the sentence of today', () => {
-    const stricter = since('2027-01-01', { ...deal, times: 1, minutes: 5 });
-    expect(dayMark(stricter, turns(3), 30, '2027-01-10')).toBe('kept');
+    const stricter = since('2027-01-01', { ...deal, day: 5 });
+    expect(dayMark(stricter, spent(30), 30, '2027-01-10')).toBe('kept');
   });
 
   it('promises nothing for an app without a maximum, and leaves room for a night that runs into the next day', () => {
-    expect(dayMark(since('2027-01-01', { ...deal, times: null }), undefined, 300, '2027-01-10')).toBe('kept');
-    expect(dayMark(since('2027-01-01', { ...deal, from: null }), turns(3), 55, '2027-01-10')).toBe('kept');
+    expect(dayMark(since('2027-01-01', { ...deal, day: null }), undefined, 300, '2027-01-10')).toBe('kept');
+    expect(dayMark(since('2027-01-01', { ...deal, from: null }), spent(30), 55, '2027-01-10')).toBe('kept');
   });
 });
 
@@ -35,10 +36,10 @@ describe('the month', () => {
   const apps: AgreedApp[] = [{ pkg: 'ig', saved: since('2027-01-04') }, { pkg: 'tt', saved: since('2027-01-08') }];
   const usage = Array.from({ length: 13 }, (_, i) => day(`2027-01-${String(i + 1).padStart(2, '0')}`, { ig: 20, tt: 10 }));
   const log: DealLog = {
-    '2027-01-06': { ig: turns(2, { emergency: true }) },
-    '2027-01-07': { ig: turns(2, { did: { read: 2 } }) },
-    '2027-01-09': { ig: turns(2, { did: { read: 1, walk: 1 } }), tt: turns(1) },
-    '2027-01-14': { ig: turns(1, { did: { read: 1 } }) },
+    '2027-01-06': { ig: spent(20, { emergency: true }) },
+    '2027-01-07': { ig: spent(20, { did: { read: 2 } }) },
+    '2027-01-09': { ig: spent(20, { did: { read: 1, walk: 1 } }), tt: spent(10) },
+    '2027-01-14': { ig: spent(10, { did: { read: 1 } }) },
   };
 
   it('has a shield for every day since the day after the first agreement', () => {

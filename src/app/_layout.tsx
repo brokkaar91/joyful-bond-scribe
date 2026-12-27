@@ -103,7 +103,7 @@ export default function RootLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The widget follows the app: its language, and whether "Quiet time" runs.
+  // The widget follows the app: its language, and whether "Shield up" runs.
   useEffect(() => {
     if (!ready) return;
     void runningFocus().then(updateFocusWidget).catch(() => undefined);
@@ -150,7 +150,7 @@ export default function RootLayout() {
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
       void trackInvite().catch(() => undefined);
-      // "Quiet time" may have ended while the app was away.
+      // "Shield up" may have ended while the app was away.
       void runningFocus().then(updateFocusWidget).catch(() => undefined);
     });
     void ensureBaseline().catch(() => undefined);

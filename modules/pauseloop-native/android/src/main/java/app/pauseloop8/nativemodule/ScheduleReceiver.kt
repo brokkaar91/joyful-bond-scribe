@@ -67,7 +67,9 @@ class ScheduleReceiver : BroadcastReceiver() {
       ForegroundBus.attach(context)
       // Re-evaluate the app in front right now, so a Deep Pause that begins
       // while the user is already scrolling takes effect immediately.
-      val current = UsageReader(context).currentForegroundPackage()
+      // With the screen off that waits until someone picks the phone up.
+      val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+      val current = if (power?.isInteractive == false) null else UsageReader(context).currentForegroundPackage()
       if (current != null) ForegroundBus.publishForeground(current, "usage-stats")
     }
   }

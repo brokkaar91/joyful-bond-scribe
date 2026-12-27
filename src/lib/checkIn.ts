@@ -1,25 +1,26 @@
 import { addDays, dayKey } from './day';
-import { MAX_TIMES, dealDay, dealOn, type Deal, type DealLog } from './deal';
+import { DAY_STEPS, dealDay, dealOn, stepDay, type Deal, type DealLog } from './deal';
 import { dayMark, type AgreedApp } from './month';
 import type { DayUsage } from './usage';
 
 /**
  * One question every Sunday (Geoff, 2026-12-27): does the agreement still fit?
  * It looks at the seven days before, picks one app, and asks one thing. Easy:
- * one time fewer. A struggle all week: one more, because an agreement you keep
- * does more than one you break. Never more than one question, and a "no" is
- * respected for weeks. Pure, so it is tested.
+ * a little less. A struggle all week: a little more, because an agreement you
+ * keep does more than one you break, or "used up is used up" for who took extra
+ * minutes. Never more than one question, and a "no" is respected for weeks.
+ * Pure, so it is tested.
  */
 export type WeekQuestion = { pkg: string; deal: Deal } & (
-  | { kind: 'fewer'; /** This many were enough on all but one day. */ enough: number; times: number }
-  | { kind: 'more'; /** Days with the emergency button, the one extra, or no shield at all. */ hard: number; times: number }
+  | { kind: 'less'; /** This many minutes were enough on all but one day. */ enough: number; day: number }
+  | { kind: 'more'; /** Days with the emergency button, extra minutes, or no shield at all. */ hard: number; day: number; /** "Used up is used up" may help more: it was the extra minutes. */ lock: boolean }
   | { kind: 'fits' }
 );
 
 export type Answers = {
   /** The Sunday that was answered last. */
   answered: string | null;
-  /** When each app was asked about, and what they said no to: "pkg|fewer". */
+  /** When each app was asked about, and what they said no to: "pkg|less". */
   asked: Record<string, string>;
   no: Record<string, string>;
 };
@@ -34,6 +35,9 @@ const NO_DAYS = 28;
 
 const noon = (key: string) => new Date(`${key}T12:00:00`);
 const daysAgo = (key: string, n: number) => dayKey(addDays(noon(key), -n));
+
+/** A little room above what was enough. */
+const less = (enough: number): number => DAY_STEPS.find((s) => s >= Math.max(10, enough + 5)) ?? Infinity;
 
 /** The Sunday this question belongs to: today, or yesterday for who was away on Sunday. Null on other days. */
 export function questionDay(now: Date): string | null {
@@ -57,21 +61,22 @@ export function weekQuestion({ apps, log, usage, answers, now, sunday = question
   for (const { pkg, saved } of apps) {
     const deal = dealOn(saved, dealDay(now));
     // Nothing to count, or changed so lately that the week says nothing about it.
-    if (!deal.times || saved.next || dayKey(new Date(saved.changedAt)) > daysAgo(sunday, ENOUGH_DAYS)) continue;
+    if (!deal.day || saved.next || dayKey(new Date(saved.changedAt)) > daysAgo(sunday, ENOUGH_DAYS)) continue;
     const days = week.filter((d) => d > saved.started && (log[d]?.[pkg] || (byKey.get(d)?.total ?? 0) > 0));
     if (days.length < ENOUGH_DAYS) continue;
-    const used = days.map((d) => log[d]?.[pkg]?.used ?? 0).sort((a, b) => a - b);
+    const used = days.map((d) => (log[d]?.[pkg]?.spent ?? 0) / 60_000).sort((a, b) => a - b);
     const total = used.reduce((a, b) => a + b, 0);
     const hard = days.filter((d) => dayMark(saved, log[d]?.[pkg], byKey.get(d)?.perPackage[pkg] ?? 0, d) !== 'kept').length;
-    const enough = used[used.length - 2]!;
+    // To five minutes: "22 was enough" is nothing to agree on.
+    const enough = Math.ceil(used[used.length - 2]! / 5) * 5;
     const refused = (kind: string) => (answers.no[`${pkg}|${kind}`] ?? '') > daysAgo(sunday, NO_DAYS);
     if (hard >= HARD_DAYS) {
       // Said no to one more, or there is no more: then a hard week needs no "it fits" either.
-      if (deal.times < MAX_TIMES && !refused('more')) asked.push({ kind: 'more', pkg, deal, hard, times: deal.times + 1, weight: 1e6 + hard });
-    } else if (hard === 0 && enough < deal.times && deal.times > 1 && !refused('fewer')) {
-      // A little room above what was enough, and at least one fewer.
-      const times = Math.max(1, Math.min(deal.times - 1, enough + 1));
-      asked.push({ kind: 'fewer', pkg, deal, enough, times, weight: 1e3 + (deal.times - times) * deal.minutes });
+      const day = stepDay(deal.day, true);
+      const lock = !deal.lock && days.filter((d) => log[d]?.[pkg]?.extras).length >= HARD_DAYS;
+      if (day !== null && !refused('more')) asked.push({ kind: 'more', pkg, deal, hard, day, lock, weight: 1e6 + hard });
+    } else if (hard === 0 && less(enough) < deal.day && !refused('less')) {
+      asked.push({ kind: 'less', pkg, deal, enough, day: less(enough), weight: 1e3 + deal.day - less(enough) });
     } else {
       // Nothing to change: the app that was not asked about for longest, then the one used most.
       const since = answers.asked[pkg] ? Math.min(30, Math.round((noon(sunday).getTime() - noon(answers.asked[pkg]!).getTime()) / 864e5)) : 31;

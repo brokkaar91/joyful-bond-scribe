@@ -1,6 +1,6 @@
 import { atHour } from './day';
 
-/** A stretch in which apps are closed: "Quiet time" from Today or the widget, or "Done for today" (./doneForToday). */
+/** A stretch in which apps are closed: "Shield up" from Today or the widget, or "Done for today" (./doneForToday). */
 export type DeepPauseSession = {
   id: string;
   label: string;

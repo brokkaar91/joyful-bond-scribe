@@ -32,8 +32,8 @@ export type StoryInput = {
   previousDays: StoryDay[];
   /** Visits to the chosen apps during the seven days (local times). */
   intervals: Interval[];
-  /** Turns used and agreed this week, for the apps with a maximum; null without any. */
-  turns: { used: number; agreed: number } | null;
+  /** Minutes used of the minutes agreed this week, for the apps with a maximum; null without any. */
+  agreed: { used: number; of: number } | null;
   /** Minutes a day in the chosen apps before ScreenLimit, 0 when unknown. */
   beforeDaily: number;
   pauses: { total: number; letGo: number };
@@ -65,7 +65,7 @@ export type WeekStory = {
   days: { key: string; total: number; previous: number }[];
   best: number;
   hardest: number;
-  turns: { used: number; agreed: number } | null;
+  agreed: { used: number; of: number } | null;
   /** Minutes per day (rows, like `days`) and hour (0–23). */
   heat: number[][];
   peak: { hour: number; scope: 'weekdays' | 'weekend' | 'all' } | null;
@@ -293,7 +293,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
     days,
     best,
     hardest,
-    turns: input.turns,
+    agreed: input.agreed,
     heat,
     peak,
     reach: { perDay, average: Math.round(mean(perDay)), gapMin: gap === null ? null : Math.round(gap), longest },

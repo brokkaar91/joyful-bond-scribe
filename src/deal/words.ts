@@ -1,14 +1,13 @@
 import { tr, trCount } from '@/i18n';
-import type { Deal, DealMoment, DealNow } from '@/lib/deal';
-import { turnsLeft, turnsToday } from '@/lib/deal';
-import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
+import { RULES, hasRule, isUsedUp, leftMs, leftToday, type Deal, type DealMoment, type DealNow, type Rule } from '@/lib/deal';
+import { formatClock, formatHour, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
 
 /**
- * The sentences in words (docs/AFSPRAAK.md). The agreement of an app: "I open
- * Instagram / 3 times a day, / 10 minutes at a time, / not after 22:30. / After
- * that, it stays closed." A set time: "Study: / on weekdays / from 9:00 to
- * 12:00 / all my apps stay closed. / Stopping early is okay." The words that
+ * The sentences in words (docs/AFSPRAAK.md). The agreement of an app: "I use
+ * Instagram / 30 minutes a day, / at most 10 in one go," and then the rules
+ * someone added: "not after 22:30." A set time: "Study: / on weekdays / from 9:00
+ * to 12:00 / all my apps stay closed. / Stopping early is okay." The words that
  * can be changed have the color of the shield they bring up.
  */
 
@@ -34,55 +33,86 @@ export function lineText(lines: Line[]): string {
 
 // ------------------------------------------------------------------ the agreement of one app
 
-export type Word = 'times' | 'minutes' | 'from' | 'lock' | 'instead';
+/** The words of the sentence: the two everyone has, and one for each rule that was added. */
+export type Word = 'day' | 'stretch' | Rule | 'instead';
+
+/** Whether this line was added with the +, so it can go again. */
+export const isAdded = (word: Word): boolean => word !== 'day' && word !== 'stretch';
 
 /** What they do instead is no shield but the first button on it, so it looks like that button (./Sentence). */
-export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6EE7B7', from: '#7DD3FC', lock: '#F3F6FF', instead: '#36C9C3' };
+export const WORD_COLOR: Record<Word, string> = {
+  day: '#C4B5FD', times: '#C4B5FD', stretch: '#6EE7B7', longer: '#6EE7B7', from: '#7DD3FC', early: '#7DD3FC', lock: '#F3F6FF', instead: '#36C9C3',
+};
 
-/** `instead`: how it ends (insteadInSentence); left out, it ends with the lock. */
-export function sentence(app: string, deal: Deal, instead?: { text: string; does: boolean } | null): Line<Word>[] {
-  const then = (plan: string, does: string): Line<Word>[] => (instead ? [line<Word>(instead.does ? does : plan, { instead: instead.text })] : []);
-  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') }), ...then(tr('I’d rather {instead}.'), tr('I’d rather do {instead}.'))];
-  const often = deal.times === null;
+const RULE_LINE: Record<Exclude<Rule, 'lock'>, (deal: Deal) => Line<Word>> = {
+  from: (d) => line(tr('not after {from}'), { from: formatHour(d.from!) }),
+  early: (d) => line(tr('not before {early}'), { early: formatHour(d.early!) }),
+  times: (d) => line(tr('at most {times}'), { times: timesWord(d.times!) }),
+  longer: () => line(tr('the shield {longer}'), { longer: tr('takes longer each time') }),
+};
+
+/**
+ * `instead`: what they do then, in words; left out while there is nothing.
+ * `about`: only the two lines everyone has and the rule it is about, for the
+ * shield; a sentence with every rule on it takes too long to read there.
+ */
+export function sentence(app: string, deal: Deal, { instead = null, about }: { instead?: { text: string; does: boolean } | null; about?: Word | null } = {}): Line<Word>[] {
+  const then: Line<Word>[] = instead ? [line(instead.does ? tr('Then I’ll do {instead}.') : tr('Then I’ll {instead}.'), { instead: instead.text })] : [];
+  if (deal.day === 0) return [line(tr('I don’t use {app}', { app }), {}), line('{day}.', { day: tr('anymore') }), ...then];
+  const rules = RULES.filter((r) => hasRule(deal, r) && (about === undefined || r === about));
+  const lines: Line<Word>[] = [
+    line(deal.day === null ? '{day}' : tr('{day} a day'), { day: deal.day === null ? tr('as long as I like') : minutesWord(deal.day) }),
+    line(tr('at most {stretch} in one go'), { stretch: String(deal.stretch) }),
+    ...rules.flatMap((r) => (r === 'lock' ? [] : [RULE_LINE[r](deal)])),
+  ];
   return [
-    line(tr('I open {app}', { app }), {}),
-    often ? line(tr('{times},'), { times: tr('as often as I like') }) : line(tr('{times} a day,'), { times: timesWord(deal.times!) }),
-    line(tr('{minutes} at a time,'), { minutes: trCount(deal.minutes, '{n} minute', '{n} minutes') }),
-    deal.from === null ? line(tr('also {from}.'), { from: tr('late at night') }) : line(tr('not after {from}.'), { from: formatHour(deal.from) }),
-    ...(often ? [] : [deal.lock ? line<Word>(tr('After that, {lock}.'), { lock: tr('it stays closed') }) : line<Word>(tr('Then {lock}.'), { lock: tr('one more is okay') })]),
-    ...(often ? then(tr('After that I’ll {instead}.'), tr('After that I’ll do {instead}.')) : then(tr('Then I’ll {instead}.'), tr('Then I’ll do {instead}.'))),
+    line(tr('I use {app}', { app }), {}),
+    ...lines.map((parts, i) => closed(parts, i < lines.length - 1 ? ',' : '.')),
+    ...(rules.includes('lock') ? [line<Word>(tr('After that, {lock}.'), { lock: tr('it stays closed') })] : []),
+    ...then,
   ];
 }
 
+/** The comma or full stop goes right behind the last word. */
+function closed(parts: Line<Word>, stop: string): Line<Word> {
+  const last = parts[parts.length - 1]!;
+  return last.word ? [...parts, { text: stop }] : [...parts.slice(0, -1), { ...last, text: last.text + stop }];
+}
+
 export const timesWord = (n: number): string => trCount(n, 'once', '{n} times');
+export const minutesWord = (n: number): string => (n < 100 ? trCount(n, '{n} minute', '{n} minutes') : formatMinutes(n));
 
-/** What holds for an app in a few words, under its name on Today: "10 min, not after 22:30". One line on a small phone. */
+/** Time in words, rounded up: a minute that is not over is still there. */
+export const timeText = (ms: number): string => formatMinutes(Math.ceil(ms / 60_000));
+
+/** The same in whole words, for a title. */
+const longTime = (ms: number): string => minutesWord(Math.ceil(ms / 60_000));
+
+/** What holds for an app in a few words, under its name on Today: "10 in one go, not after 22:30". One line on a small phone. */
 export function shortDeal(deal: Deal): string {
-  if (deal.times === 0) return tr('stays closed');
-  const min = formatMinutes(deal.minutes);
-  return deal.from === null ? tr('{min} at a time', { min }) : tr('{min}, not after {time}', { min, time: formatHour(deal.from) });
+  if (deal.day === 0) return tr('stays closed');
+  const go = tr('{n} in one go', { n: deal.stretch });
+  const rules = RULES.filter((r) => hasRule(deal, r));
+  return rules.length === 0 ? go : rules.length === 1 && deal.from !== null ? `${go}, ${tr('not after {from}', { from: formatHour(deal.from) })}` : trCount(rules.length, '{go}, {n} rule', '{go}, {n} rules', { go });
 }
 
-/** The same with how often in front: "3 times, 10 min at a time, not after 22:30". */
+/** All of it on one line, for what holds until tomorrow: "30 minutes a day, at most 10 in one go, not after 22:30". */
 export function wholeDeal(deal: Deal): string {
-  if (deal.times === 0) return shortDeal(deal);
-  return `${deal.times === null ? tr('as often as you like') : timesWord(deal.times)}, ${shortDeal(deal)}`;
+  if (deal.day === 0) return shortDeal(deal);
+  return lineText(sentence('', deal).slice(1)).replace(/\.$/, '');
 }
 
-/** On the right of that row: what is left, or until when it is open or closed. A look does not count, so then it is what is left. */
-export function leftText({ deal, record, state }: DealMoment, now: number): string {
-  if (state.kind === 'open' && state.why !== 'look') return tr('{min} min left', { min: Math.max(1, Math.ceil((state.until - now) / 60_000)) });
-  if (state.kind === 'closed' && state.why !== 'used') return state.until === null ? tr('closed') : tr('until {time}', { time: formatClock(new Date(state.until)) });
-  if (state.kind === 'extra') return tr('used up');
-  const left = turnsLeft(deal, record);
-  return left === null ? tr('no maximum') : left === 0 ? tr('used up') : trCount(left, '{n} time left', '{n} times left');
+/** On the right of that row: what is left, or until when it is closed. */
+export function leftText(moment: DealMoment, now: number): string {
+  const { state } = moment;
+  if (state.kind === 'extra' || isUsedUp(state)) return tr('used up');
+  if (state.kind === 'closed') return state.until === null ? tr('closed') : tr('until {time}', { time: formatClock(new Date(state.until)) });
+  const left = leftMs(moment, now);
+  return left === null ? tr('no maximum') : tr('{time} left', { time: timeText(left) });
 }
 
-/** What the turns that are left come to together at the most, for the line under them. */
-export function minutesLeft(rows: DealMoment[]): string {
-  const min = rows.reduce((sum, row) => sum + (turnsToday(row) ?? 0) * row.deal.minutes, 0);
-  return formatDuration(min);
-}
+/** Everything that can still be used today together, in ms. */
+export const allLeft = (rows: DealMoment[], now: number): number => rows.reduce((sum, row) => sum + (leftToday(row, now) ?? 0), 0);
 
 // ------------------------------------------------------------------ a set time
 
@@ -130,57 +160,63 @@ export type Shield = {
   plan?: Plan;
 };
 
+/** "Half a minute", "2 minutes". */
+const waitWord = (seconds: number): string => (seconds < 60 ? tr('half a minute') : minutesWord(Math.round(seconds / 60)));
+
 /**
- * What the shield says. Violet asks before a turn, green comes when one is over,
- * blue is a closed hour, a lock means it stays closed, and when nothing is left
- * for today the sign on the door says so. `over`: the app was open until now.
+ * What the shield says. Violet asks before it opens, green comes after the
+ * minutes in one go or when the day is used up, blue is a closed hour, a lock
+ * means it stays closed, and when nothing is left for today the sign on the door
+ * says so. `over`: the app was open until now.
  */
-export function shieldFor(app: string, moment: { deal: Deal; record: { until: number }; state: DealNow }, over: boolean, now: number): Shield {
-  const { deal, record, state } = moment;
-  // Their own turn just ran out, not the ten minutes of the emergency open.
-  const ended = over && now - record.until < 60_000;
-  const up = ended ? trCount(deal.minutes, 'Your minute is up', 'Your {n} minutes are up') : tr('Your time is up');
+export function shieldFor(app: string, { deal, record, state }: Pick<DealMoment, 'deal' | 'record' | 'state'>, over: boolean): Shield {
+  const daily = tr('Your {time} are used up', { time: minutesWord(deal.day ?? 0) });
+  const often = trCount(deal.times ?? 1, 'You opened it once already', 'You opened it {n} times already');
   if (state.kind === 'extra') {
-    return { tone: over ? 'green' : 'violet', mark: 'breathe', title: over ? up : tr('Your times are used up'), sub: tr('One more is okay, after waiting half a minute.'), caption: '', word: 'lock' };
+    const wait = waitWord(state.wait);
+    return state.of === 'day'
+      ? { tone: over ? 'green' : 'violet', mark: 'breathe', title: daily, sub: tr('5 more minutes after all? Then wait {wait} first.', { wait }), caption: '', word: 'day' }
+      : { tone: 'violet', mark: 'breathe', title: often, sub: tr('Once more after all? Then wait {wait} first.', { wait }), caption: '', word: 'times' };
   }
   if (state.kind !== 'closed') {
     const left = state.kind === 'ask' ? state.left : null;
-    if (over) {
-      const sub = left === null ? tr('You can stop here, or choose it once more.') : trCount(left + 1, 'You have {n} time left today.', 'You have {n} times left today.');
-      return { tone: 'green', mark: 'breathe', title: up, sub, caption: '', word: 'minutes' };
+    if (over || (state.kind === 'ask' && state.more)) {
+      // Not after the ten minutes of the emergency open: those are not in the sentence.
+      const title = state.kind === 'ask' && state.more ? trCount(deal.stretch, 'One minute in one go', '{n} minutes in one go') : tr('Your time is up');
+      const sub = left === null ? tr('You can stop here, or go on for a while.') : tr('You have {time} left today.', { time: longTime(left) });
+      return { tone: 'green', mark: 'breathe', title, sub, caption: '', word: 'stretch' };
     }
-    if (left === null || state.kind !== 'ask') {
-      return { tone: 'violet', mark: 'breathe', title: tr('Do you want {app} now?', { app }), sub: tr('Breathe along for a moment. Then you choose.'), caption: '', word: 'times' };
-    }
+    const breathe = tr('Breathe along for a moment. Then you choose.');
+    if (left === null) return { tone: 'violet', mark: 'breathe', title: tr('Do you want {app} now?', { app }), sub: breathe, caption: '', word: 'day' };
     return {
       tone: 'violet',
       mark: 'breathe',
-      title: tr('Time {n} of {total}', { n: state.turn, total: deal.times ?? 0 }),
-      // Knowing this is why some looks stay looks.
-      sub: `${left > 0 ? tr('After this you have {n} left.', { n: left }) : tr('Your last time today.')} ${tr('Out again within a minute? Then it doesn’t count.')}`,
+      title: tr('{time} left today', { time: longTime(left) }),
+      sub: deal.times === null ? breathe : `${tr('Time {n} of {total}.', { n: record.opens + 1, total: deal.times })} ${breathe}`,
       caption: '',
-      word: 'times',
+      word: 'day',
     };
   }
   const until = state.until === null ? tr('Closed') : tr('Closed until {time}', { time: formatClock(new Date(state.until)) });
   // On the sign, under "Closed".
   const tomorrow = state.until === null ? '' : tr('until {time}', { time: formatClock(new Date(state.until)) });
   const agreed = tr('That is what you agreed with yourself.');
-  const again = trCount(deal.times ?? 1, 'Tomorrow you have your one time again.', 'Tomorrow you have your {n} times again.');
   switch (state.why) {
     case 'never':
-      return { tone: 'violet', mark: 'lock', title: tr('{app} stays closed', { app }), sub: agreed, caption: until, word: 'times' };
+      return { tone: 'violet', mark: 'lock', title: tr('{app} stays closed', { app }), sub: agreed, caption: until, word: 'day' };
     case 'quiet':
       return state.quiet.plan
         ? { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: state.quiet.plan.label, sub: tr('{app} is closed now. That is what you agreed with yourself.', { app }), caption: until, word: null, plan: state.quiet.plan }
-        : { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: tr('Quiet time'), sub: tr('All your apps are closed for a while. You chose that yourself.'), caption: until, word: null };
+        : { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: tr('Shield up'), sub: tr('All your apps are closed for a while. You chose that yourself.'), caption: until, word: null };
     case 'done':
       return { tone: 'blue', mark: 'sign', title: tr('Done for today'), sub: tr('You chose that yourself. Tomorrow you start fresh.'), caption: tomorrow, word: null };
     case 'late':
-      return { tone: 'blue', mark: 'moon', title: tr('Closed after {time}', { time: deal.from === null ? '' : formatHour(deal.from) }), sub: agreed, caption: until, word: 'from' };
-    case 'used':
-      return over
-        ? { tone: 'green', mark: 'sign', title: up, sub: tr('That was your last time today.'), caption: tomorrow, word: 'times' }
-        : { tone: 'violet', mark: 'sign', title: deal.lock ? tr('That’s it for today') : tr('Your times are used up'), sub: again, caption: tomorrow, word: 'lock' };
+      return { tone: 'blue', mark: 'moon', title: tr('Closed after {time}', { time: formatHour(deal.from ?? 0) }), sub: agreed, caption: until, word: 'from' };
+    case 'early':
+      return { tone: 'blue', mark: 'moon', title: tr('Closed before {time}', { time: formatHour(deal.early ?? 0) }), sub: agreed, caption: until, word: 'early' };
+    case 'day':
+      return { tone: over ? 'green' : 'violet', mark: 'sign', title: daily, sub: tr('Tomorrow you have your {time} again.', { time: minutesWord(deal.day ?? 0) }), caption: tomorrow, word: 'lock' };
+    case 'times':
+      return { tone: 'violet', mark: 'sign', title: often, sub: tr('Tomorrow you start fresh.'), caption: tomorrow, word: 'times' };
   }
 }

@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requestWidgetUpdate } from 'react-native-android-widget';
 
-import { barOf, turnsView, type FocusSpan, type WidgetState } from '@/lib/timeLeft';
+import { barOf, leftView, type FocusSpan, type WidgetState } from '@/lib/timeLeft';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { TimeLeftWidget } from './TimeLeftWidget';
@@ -14,7 +14,7 @@ import { TimeLeftWidget } from './TimeLeftWidget';
  */
 export const MAIN_WIDGET = 'Focus';
 
-const STATE_KEY = 'widget.turns';
+const STATE_KEY = 'widget.left';
 const FOCUS_KEY = 'widget.focus';
 
 /** With the icons of these apps, so the widget has them while ScreenLimit is closed. */
@@ -23,8 +23,8 @@ type Stored = WidgetState & { icons: Record<string, string> };
 /** In memory while this JavaScript runs; undefined until read back. */
 let state: Stored | null | undefined;
 let focus: FocusSpan | null | undefined;
-/** The last drawing had something on it that counts minutes: a turn that runs, or the bar while everything is closed. */
-let counting = false;
+/** The last drawing had the bar on it, so the minutes move. */
+let barShown = false;
 /** The picture of the widget in ScreenLimit itself (WidgetPicture.tsx). */
 const listeners = new Set<() => void>();
 
@@ -72,12 +72,10 @@ async function currentFocus(): Promise<FocusSpan | null> {
 export async function renderTimeLeftWidget(widthDp: number, heightDp: number): Promise<React.JSX.Element> {
   const [s, span] = [await currentState(), await currentFocus()];
   const bar = barOf(s, span, Date.now());
-  const turns = s ? turnsView(s) : null;
-  const until = Math.max(bar?.endsAt ?? 0, turns?.runsUntil ?? 0);
-  counting = until > 0;
-  // While it does, the phone's clock redraws it every minute (WidgetClock.kt).
-  if (counting) void PauseLoopNative.setWidgetClock(new Date(until)).catch(() => undefined);
-  return <TimeLeftWidget turns={turns} icons={s?.icons ?? {}} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
+  barShown = bar !== null;
+  // While it is there, the phone's clock redraws it every minute (WidgetClock.kt).
+  if (bar) void PauseLoopNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
+  return <TimeLeftWidget left={s ? leftView(s) : null} icons={s?.icons ?? {}} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
 }
 
 /** Draws the widget again from what is known. Never throws. */
@@ -92,12 +90,12 @@ export async function redrawTimeLeftWidget(): Promise<void> {
 }
 
 /**
- * The home screen came up, or a minute passed there. Only what counts minutes
- * moves: a turn or a bar that runs or just ended, or a set time that began.
+ * The home screen came up, or a minute passed there. What is left stands still
+ * while nobody is in the app: only the bar moves, also when it just ended or a
+ * set time began.
  */
 export async function tickTimeLeftWidget(): Promise<void> {
-  const s = await currentState();
-  if (counting || (s && turnsView(s)?.runsUntil) || barOf(s, await currentFocus(), Date.now())) await redrawTimeLeftWidget();
+  if (barShown || barOf(await currentState(), await currentFocus(), Date.now())) await redrawTimeLeftWidget();
 }
 
 /** What ScreenLimit knows now, kept for the next time Android asks for the widget; the caller draws it. */
@@ -114,7 +112,7 @@ export async function saveTimeLeft(next: WidgetState, icons: Record<string, stri
   await write(STATE_KEY, state);
 }
 
-/** "Quiet time" began (or none runs any more): remembered, and shown on the widget. */
+/** "Shield up" began (or none runs any more): remembered, and shown on the widget. */
 export async function updateFocusWidget(span: FocusSpan | null): Promise<void> {
   if (Platform.OS !== 'android') return;
   focus = span && { startedAt: span.startedAt, endsAt: span.endsAt };

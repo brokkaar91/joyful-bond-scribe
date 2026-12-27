@@ -13,8 +13,8 @@ import { WORD_COLOR } from './words';
 export default function DealMoves({ play, app }: { play: boolean; app: string }) {
   const { c, t } = useTheme();
   const moves = [
-    { tone: 'violet' as const, color: WORD_COLOR.times, sign: <Bars />, title: tr('You open {app}', { app }), text: tr('Your shield asks: is this one of your {n} times?', { n: FIRST_DEAL.times ?? 3 }) },
-    { tone: 'green' as const, color: WORD_COLOR.minutes, sign: <Bars />, title: trCount(FIRST_DEAL.minutes, 'Your minute is up', 'Your {n} minutes are up'), text: tr('Your shield is back. Done, or once more?') },
+    { tone: 'violet' as const, color: WORD_COLOR.day, sign: <Bars />, title: tr('You open {app}', { app }), text: tr('Your shield says what you have left today, and asks if you really want this.') },
+    { tone: 'green' as const, color: WORD_COLOR.stretch, sign: <Bars />, title: trCount(FIRST_DEAL.stretch, 'One minute in one go', '{n} minutes in one go'), text: tr('Your shield is back. Done, or a little longer?') },
     { tone: 'blue' as const, color: WORD_COLOR.from, sign: <Icon name="moon" size={22} color="#F1EDFF" strokeWidth={2.2} />, title: tr('It is {time}', { time: formatHour(FIRST_DEAL.from ?? 22.5) }), text: tr('{app} closes until the morning. Calls and messages still come through.', { app }) },
   ];
   return (

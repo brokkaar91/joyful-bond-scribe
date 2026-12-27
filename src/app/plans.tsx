@@ -23,7 +23,7 @@ export default function Plans() {
   }
 
   return (
-    <SettingsScreen backLabel={tr('Today')} title={tr('Your set times')} subtitle={tr('Then your apps are closed, however often you may still open them.')}>
+    <SettingsScreen backLabel={tr('Today')} title={tr('Your set times')} subtitle={tr('Then your apps are closed, however many minutes you have left.')}>
       {ready && plans.length === 0 ? <Text style={[t.body, { color: c.textSecondary }]}>{tr('You have none yet.')}</Text> : null}
       {plans.map((plan) => (
         <GlassCard key={plan.id} padded={false} style={styles.card}>

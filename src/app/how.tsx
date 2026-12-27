@@ -5,7 +5,7 @@ import { GlassCard, SettingsScreen } from '@/components';
 import DealMoves from '@/deal/DealMoves';
 import { useDeals } from '@/deal/useDeals';
 import { tr } from '@/i18n';
-import { newTurnsAt } from '@/lib/deal';
+import { EXTRA_MIN, newDayAt } from '@/lib/deal';
 import { formatClock } from '@/lib/format';
 import { EMERGENCY_OPEN_MIN } from '@/lib/emergency';
 import { space, useTheme } from '@/theme';
@@ -15,13 +15,15 @@ export default function How() {
   const { c, t } = useTheme();
   const { deals } = useDeals();
   const questions = [
-    { q: tr('When does a turn start?'), a: tr('When you tap “Use time 1” on your shield. Then your time runs, and stands next to the clock of your phone. In those minutes you go in and out of the app as you like. After that your shield is back.') },
-    { q: tr('And if I only want to look something up?'), a: tr('Out again within a minute? Then that time doesn’t count. Come back in the same minutes, and it does.') },
-    { q: tr('When do I have all my times again?'), a: tr('Every morning at {time}. Not at midnight, or you would get new ones in bed.', { time: formatClock(newTurnsAt(new Date())) }) },
+    { q: tr('Which time counts?'), a: tr('Only the time you are really in the app. Leave it, or switch your screen off, and it stands still. So stopping early never costs you anything.') },
+    { q: tr('When does my shield come up?'), a: tr('Every time you open the app, and when you have been in it for as long as you agreed in one go. Back within a minute? Then it stays away.') },
+    { q: tr('What if my minutes are used up?'), a: tr('Then you can take {n} more, after waiting for a moment. That wait gets longer every time. Rather not? Add the rule “used up is used up”.', { n: EXTRA_MIN }) },
+    { q: tr('What does the + do?'), a: tr('There are rules you can add to your agreement, like “not after 22:30” or “at most 5 times a day”. The cross takes one out again.') },
+    { q: tr('When do I have all my minutes again?'), a: tr('Every morning at {time}. Not at midnight, or you would get new ones in bed.', { time: formatClock(newDayAt(new Date())) }) },
     { q: tr('What is “Then I’ll …”?'), a: tr('What you do instead. Tick a few things: your shield shows one at a time, one that suits the moment, and your month counts how often you chose one.') },
     { q: tr('Can I change my agreement?'), a: tr('Always: tap the app on Today, and then the word. Stricter holds at once. More room starts tomorrow, if you used the app today.') },
     { q: tr('What if I really need an app?'), a: tr('Every shield has an emergency button. Once a day it opens an app for {n} minutes.', { n: EMERGENCY_OPEN_MIN }) },
-    { q: tr('What is Quiet time?'), a: tr('It closes all your apps for a while, however many times you have left. You keep those times. With a set time it goes by itself, like every weekday while you study.') },
+    { q: tr('What is Shield up?'), a: tr('It closes all your apps for a while, however many minutes you have left. You keep those minutes. With a set time it goes by itself, like every weekday while you study.') },
   ];
   return (
     <SettingsScreen backLabel={tr('Settings')} title={tr('How ScreenLimit works')} subtitle={tr('You make one agreement per app. Your shield keeps an eye on it.')}>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import ButtonFill from '@/components/ButtonFill';
+import Icon from '@/components/Icon';
 import { tr } from '@/i18n';
 import type { Deal } from '@/lib/deal';
 import type { Plan } from '@/lib/plan';
@@ -11,17 +12,30 @@ import { WORD_COLOR, lineText, planColor, planSentence, sentence, sticks, type L
 
 const DARK = '#0A1120';
 
-type EditorProps<W extends string> = { lines: Line<W>[]; color: (word: W) => string; /** The word its choices are shown for; null while nothing can be changed. */ open: W | null; onOpen: (word: W) => void; small?: boolean };
+type EditorProps<W extends string> = {
+  lines: Line<W>[];
+  color: (word: W) => string;
+  /** The word its choices are shown for; null while nothing can be changed. */
+  open: W | null;
+  onOpen: (word: W) => void;
+  /** For a line that was added: takes it out again. Undefined for one that is always there. */
+  onRemove?: (word: W) => (() => void) | undefined;
+  small?: boolean;
+};
 
-/** A sentence to change: each of its words is a button in its own color. */
-export function SentenceEditor<W extends string>({ lines, color, open, onOpen, small = false }: EditorProps<W>) {
+/** A sentence to change: each of its words is a button in its own color, and a line that was added can go again. */
+export function SentenceEditor<W extends string>({ lines, color, open, onOpen, onRemove, small = false }: EditorProps<W>) {
   const { c, t } = useTheme();
   const size = small ? { fontSize: 22, lineHeight: 28 } : { fontSize: 25, lineHeight: 32 };
   const plain = [t.title, size, { color: c.textPrimary }];
   return (
     <View style={{ gap: small ? 0 : 3 }}>
-      {lines.map((parts, l) => (
-        <View key={l} style={styles.line}>
+      {lines.map((parts, l) => {
+        const word = parts.find((p) => p.word)?.word;
+        const remove = word && onRemove?.(word);
+        return (
+        <View key={l} style={styles.row}>
+        <View style={[styles.line, { flex: 1 }]}>
           {parts.map(({ text, word }, i) => {
             if (!word) return <Text key={i} style={[plain, i > 0 && sticks(parts[i]) ? styles.tight : null]}>{text}</Text>;
             const on = open === word;
@@ -43,19 +57,26 @@ export function SentenceEditor<W extends string>({ lines, color, open, onOpen, s
             );
           })}
         </View>
-      ))}
+        {remove ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('Take out: {line}', { line: lineText([parts]).replace(/[.,]$/, '') })} onPress={remove} style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}>
+            <Icon name="close" size={20} color={c.textMuted} strokeWidth={2.2} />
+          </Pressable>
+        ) : null}
+        </View>
+        );
+      })}
     </View>
   );
 }
 
 /** A sentence, small, with the words lit that it is about now; or all of them, to look back at what was agreed. */
-function SentenceSmall<W extends string>({ lines, color, lit, large = false, ownLine }: { lines: Line<W>[]; color: (word: W) => string; lit: (word: W) => boolean; large?: boolean; ownLine?: W }) {
+function SentenceSmall<W extends string>({ lines, color, lit, large = false, ownLine }: { lines: Line<W>[]; color: (word: W) => string; lit: (word: W) => boolean; large?: boolean; ownLine: (word: W) => boolean }) {
   const { c, t } = useTheme();
   const plain = [t.body, { fontSize: large ? 17 : 15, lineHeight: large ? 26 : 22, color: large ? c.textPrimary : c.textMuted }];
   // Loose words, so a line breaks where a sentence would; a full stop stays with the word before it.
   const pieces = lines.flatMap((parts, l) => [
     // A sentence of its own, so a line of its own.
-    ...(ownLine && parts.some((p) => p.word === ownLine) ? [<View key={`${l}new`} style={styles.newLine} />] : []),
+    ...(parts.some((p) => p.word && ownLine(p.word)) ? [<View key={`${l}new`} style={styles.newLine} />] : []),
     ...parts.flatMap(({ text, word }, i) => {
       const next = parts[i + 1];
       const stop = sticks(next) ? next!.text.charAt(0) : '';
@@ -83,19 +104,21 @@ function SentenceSmall<W extends string>({ lines, color, lit, large = false, own
 }
 
 /**
- * The agreement of an app on its shield, with the word that applies now; or in
- * the setup, whole. What they do instead always looks like the button it is.
+ * The agreement of an app on its shield: its two lines and the rule that applies
+ * now; or in the setup, whole. What they do instead always looks like the button it is.
  */
 export function SentenceWhy({ app, deal, word, instead }: { app: string; deal: Deal; word: Word | 'all'; instead?: { text: string; does: boolean } | null }) {
-  return <SentenceSmall lines={sentence(app, deal, instead)} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine="lock" />;
+  return <SentenceSmall lines={sentence(app, deal, { instead, ...(word === 'all' ? {} : { about: word }) })} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine={(w) => w === 'lock' || w === 'instead'} />;
 }
 
 /** The set time on the shield it brings up. */
 export function PlanWhy({ plan, labels }: { plan: Plan; labels: Record<string, string> }) {
-  return <SentenceSmall lines={planSentence(plan, labels)} color={planColor} lit={(w) => w === 'hours'} ownLine="lock" />;
+  return <SentenceSmall lines={planSentence(plan, labels)} color={planColor} lit={(w) => w === 'hours'} ownLine={(w) => w === 'lock'} />;
 }
 
 const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  remove: { width: 44, height: 44, marginRight: -10, alignItems: 'center', justifyContent: 'center' },
   line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 },
   outline: { borderWidth: 2, borderRadius: 15, padding: 2, marginLeft: -2 },
   word: { minHeight: 40, borderRadius: 11, paddingHorizontal: 11, justifyContent: 'center' },

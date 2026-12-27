@@ -36,7 +36,7 @@ function facts(story: WeekStory) {
     won: story.before > 0 && story.wonBack > 0,
     weeks: weeks.length >= 2 ? weeks : null,
     letGo: story.wins.pauses > 0 ? Math.round((story.wins.letGo / story.wins.pauses) * 100) : null,
-    turns: story.turns && { left: Math.max(0, story.turns.agreed - story.turns.used), of: story.turns.agreed },
+    spare: story.agreed && { left: Math.max(0, story.agreed.of - story.agreed.used), of: story.agreed.of },
     peak,
     years: story.years && story.years.back >= 0.1 ? story.years.back : null,
     autopilot: story.autopilot.quick > 0 ? Math.round(story.autopilot.share * 100) : null,
@@ -174,16 +174,16 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
       </Tile>
     ));
   }
-  const turns = f.turns;
-  if (turns) {
+  const spare = f.spare;
+  if (spare) {
     small.push((wide) => (
-      <Tile key="turns" wide={wide} label={trCount(turns.left, '{n} time left over of the {of} you agreed on', '{n} times left over of the {of} you agreed on', { of: turns.of })}>
+      <Tile key="spare" wide={wide} label={tr('{time} left over of the {of} you agreed on', { time: formatDuration(spare.left), of: formatDuration(spare.of) })}>
         <Text style={[styles.tileLabel, { color: c.textSecondary }]}>{tr('Left over')}</Text>
-        <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>{trCount(turns.left, '{n} time', '{n} times')}</Text>
+        <Text style={[t.numeric, styles.num, { color: c.textPrimary }]}>{formatDuration(spare.left)}</Text>
         <View style={[styles.track, { backgroundColor: 'rgba(255,255,255,0.12)' }]}>
-          <View style={[styles.trackFill, { width: `${Math.round((turns.left / turns.of) * 100)}%`, backgroundColor: '#C4B5FD' }]} />
+          <View style={[styles.trackFill, { width: `${Math.round((spare.left / spare.of) * 100)}%`, backgroundColor: '#C4B5FD' }]} />
         </View>
-        <Text style={[styles.note, { color: c.textSecondary }]}>{tr('of the {of} you agreed on', { of: turns.of })}</Text>
+        <Text style={[styles.note, { color: c.textSecondary }]}>{tr('of the {of} you agreed on', { of: formatDuration(spare.of) })}</Text>
       </Tile>
     ));
   }
@@ -302,7 +302,7 @@ export function WeekReportCard({ story }: { story: WeekStory }) {
     });
   }
   if (f.letGo !== null) stats.push({ big: `${f.letGo}%`, small: tr('of the times at my shield, I did something else') });
-  if (f.turns && f.turns.left > 0) stats.push({ big: trCount(f.turns.left, '{n} time', '{n} times'), small: tr('left over from what I agreed on') });
+  if (f.spare && f.spare.left > 0) stats.push({ big: formatDuration(f.spare.left), small: tr('left over from what I agreed on') });
   if (f.years !== null) stats.push({ big: tr('+{n} yrs', { n: formatYears(f.years) }), small: tr('back by age 80'), violet: true });
 
   return (

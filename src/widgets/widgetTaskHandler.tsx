@@ -12,7 +12,7 @@ import { MAIN_WIDGET, renderTimeLeftWidget } from './timeLeftState';
 
 /**
  * Runs when Android asks for a widget: placed, resized, due for its half-hourly
- * update, or a minute passed in "Quiet time" (WidgetClock.kt). It can run without
+ * update, or a minute passed in "Shield up" (WidgetClock.kt). It can run without
  * the app open, so it sets the language itself first. Taps open screenlimit://
  * links, which the app handles (src/app/focus.tsx).
  */

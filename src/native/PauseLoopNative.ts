@@ -23,7 +23,7 @@ export type ForegroundEvent = {
    * 'screen' is the screen going off (packageName SCREEN_OFF);
    * 'home' is the home screen coming up (packageName HOME_SCREEN);
    * 'timer' is the check at the end of a turn finding the app still in front;
-   * 'widget' is a minute passing on the home screen while a "Quiet time" runs.
+   * 'widget' is a minute passing on the home screen while a "Shield up" runs.
    */
   source: 'accessibility' | 'usage-stats' | 'screen' | 'home' | 'timer' | 'widget';
   timestamp: number;

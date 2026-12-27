@@ -72,7 +72,7 @@ export default function MonthCard() {
 
       {seen('half') || seen('empty') ? (
         <View style={styles.legend}>
-          {seen('half') ? <Meaning mark="half" text={tr('a time extra, or the emergency button')} /> : null}
+          {seen('half') ? <Meaning mark="half" text={tr('extra minutes, or the emergency button')} /> : null}
           {seen('empty') ? <Meaning mark="empty" text={tr('much more than agreed: your shield was off')} /> : null}
         </View>
       ) : null}

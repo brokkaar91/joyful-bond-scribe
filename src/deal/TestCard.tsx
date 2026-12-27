@@ -25,7 +25,7 @@ export default function TestCard() {
       <ListRow
         icon="cal"
         title={tr('Test: a new day')}
-        detail={fresh ? tr('Done: all your times are back') : tr('Your times and the emergency button are back')}
+        detail={fresh ? tr('Done: all your minutes are back') : tr('Your minutes and the emergency button are back')}
         onPress={() => void startDayOver().then(() => setFresh(true))}
       />
       <ListRow

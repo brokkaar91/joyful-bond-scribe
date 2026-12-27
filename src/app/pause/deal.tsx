@@ -7,12 +7,12 @@ import { PlanWhy, SentenceWhy } from '@/deal/Sentence';
 import { DEMOS, demoMoment, type DemoShield } from '@/deal/demo';
 import { shieldFor } from '@/deal/words';
 import { tr } from '@/i18n';
-import { EXTRA_WAIT_S, choseInstead, type DealMoment } from '@/lib/deal';
+import { EXTRA_MIN, breathSeconds, choseInstead, type DealMoment } from '@/lib/deal';
 import { appName } from '@/lib/appName';
 import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock } from '@/lib/format';
 import { firstStep, insteadButton, insteadIcon, insteadWord } from '@/lib/instead';
-import { dealStateOf, doneSince, startTurn } from '@/services/deal';
+import { dealStateOf, doneSince, openFromShield } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { acceptNotifications, offerNotifications } from '@/services/notifications';
@@ -36,14 +36,11 @@ function Bars({ size }: { size: number }) {
   );
 }
 
-/** One breath in and out: long enough to notice what your thumb was doing. */
-const BREATH_S = 8;
-
 /**
  * The shield of an agreement (docs/AFSPRAAK.md): one screen for every moment,
- * with the sentence on it and the word lit that applies now. Opening asks
- * whether this is worth a turn; the end of a turn, the evening and used up are
- * the same screen in their own color. `demo` shows one without anything behind it.
+ * with the sentence on it and the word lit that applies now. Opening says what
+ * is left today and asks whether they want this; the minutes in one go, the
+ * evening and used up are the same screen in their own color. `demo` shows one without anything behind it.
  */
 export default function DealShield() {
   const { c } = useTheme();
@@ -59,7 +56,7 @@ export default function DealShield() {
   /** "Done for today" was tapped only just now: a slip can be taken back here. */
   const [since, setSince] = useState<number | undefined>(undefined);
   /** Their minutes ran out without a word before it: then this shield asks whether they want one next time. */
-  const [offer, setOffer] = useState(demo === 'overFirst');
+  const [offer, setOffer] = useState(demo === 'moreFirst');
 
   /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. Undefined until it is known. */
   const [idea, setIdea] = useState<{ id: string; step: string | null } | null | undefined>(undefined);
@@ -83,7 +80,7 @@ export default function DealShield() {
     if (over && moment && moment.state.kind !== 'open') setOffer(await offerNotifications().catch(() => false));
     setWaited(false);
     setSince(tapped);
-    // Meanwhile it may be open ("Quiet time" that was ended): then there is nothing to ask.
+    // Meanwhile it may be open ("Shield up" that was ended): then there is nothing to ask.
     if (!moment || moment.state.kind === 'open') {
       await usePause.getState().resolve('opened', { timed: true });
       await leavePause('app');
@@ -109,13 +106,13 @@ export default function DealShield() {
   if (!shown || idea === undefined) return <ScreenBackground>{null}</ScreenBackground>;
   const { moment, at, agreed } = shown;
   const { deal, state } = moment;
-  const text = shieldFor(app, moment, over, at);
+  const text = shieldFor(app, moment, over);
   const about = { packageName: pkg, label: app, tone: text.tone };
 
   async function open() {
     if (demo) return router.back();
     // The night may have begun while the shield was up: then it says so instead.
-    if (!(await startTurn(pkg))) return look();
+    if (!(await openFromShield(pkg))) return look();
     await usePause.getState().resolve('opened', { timed: true });
     await leavePause('app');
   }
@@ -142,7 +139,7 @@ export default function DealShield() {
     await look();
   }
 
-  /** A set time ("Study") or "Quiet time" is a plan of its own, so there it says nothing. */
+  /** A set time ("Study") or "Shield up" is a plan of its own, so there it says nothing. */
   const instead = state.kind === 'closed' && state.why === 'quiet' ? null : idea;
   async function away() {
     // Counted for looking back: "14 times you chose something else".
@@ -151,11 +148,13 @@ export default function DealShield() {
   }
 
   const asks = state.kind === 'ask' || state.kind === 'extra';
+  /** What opening it gives now: the minutes in one go, or what is left. */
+  const minutes = state.kind === 'ask' && state.left !== null ? Math.min(deal.stretch, Math.ceil(state.left / 60_000)) : deal.stretch;
   return (
     <PauseLayout
       icon={<AppIcon packageName={pkg} label={app} size={40} />}
       name={app}
-      feature={state.kind === 'closed' && state.why === 'quiet' ? (text.plan ? tr('Set time') : tr('Quiet time')) : tr('My agreement')}
+      feature={state.kind === 'closed' && state.why === 'quiet' ? (text.plan ? tr('Set time') : tr('Shield up')) : tr('My agreement')}
       preview={demo !== undefined}
       emergency={<EmergencyOpen label={app} preview={demo !== undefined} onConfirm={() => void openNow()} />}
       title={text.title}
@@ -164,7 +163,7 @@ export default function DealShield() {
         text.mark === 'sign' ? (
           <ClosedSignStage key={at} play={motion} tone={text.tone} caption={text.caption} />
         ) : text.mark === 'breathe' ? (
-          <BreathingShield key={at} seconds={state.kind === 'extra' ? EXTRA_WAIT_S : BREATH_S} onDone={() => setWaited(true)} {...about} />
+          <BreathingShield key={at} seconds={breathSeconds(moment)} onDone={() => setWaited(true)} {...about} />
         ) : (
           <ClosedShield key={at} play={motion} caption={text.caption} {...about}>
             {(size) => (text.mark === 'pause' ? <Bars size={size} /> : <Icon name={text.mark === 'moon' ? 'moon' : 'lock'} size={size * 0.36} color={LIGHT} strokeWidth={2.2} />)}
@@ -195,18 +194,16 @@ export default function DealShield() {
               disabled={!waited}
               label={
                 state.kind === 'extra'
-                  ? tr('Once more after all')
-                  : state.left === null
-                    ? tr('Open for {n} min', { n: deal.minutes })
-                    : tr('Use time {n} · {min} min', { n: state.turn, min: deal.minutes })
+                  ? state.of === 'day' ? tr('{n} more minutes after all', { n: EXTRA_MIN }) : tr('Once more after all')
+                  : state.more ? tr('{n} more min', { n: minutes }) : tr('Open for {n} min', { n: minutes })
               }
               onPress={() => void open()}
             />
           ) : null}
-          {state.kind === 'ask' && !over ? (
+          {state.kind === 'ask' && !over && !state.more ? (
             <VioletButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} />
           ) : null}
-          {state.kind === 'closed' && state.why === 'quiet' && !state.quiet.strict ? <TextButton label={tr('Open my apps again')} onPress={() => void endQuiet()} /> : null}
+          {state.kind === 'closed' && state.why === 'quiet' && !state.quiet.strict ? <TextButton label={text.plan ? tr('Open my apps again') : tr('Shield down')} onPress={() => void endQuiet()} /> : null}
           {state.kind === 'closed' && state.why === 'done' && canUndo(since) ? <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} /> : null}
         </>
       }

@@ -4,7 +4,7 @@ import type { DeepPauseSession } from './deepPause';
 /**
  * "Done for today" (Geoff, 2026-12-24; NL "Vandaag niet meer"): the third
  * button on the shield. One tap, and that app is closed until the next morning,
- * however many turns are left. It is kept like "Quiet time", for one app, so it
+ * however many minutes are left. It is kept like "Shield up", for one app, so it
  * survives a restart. The emergency button still opens it (CLAUDE.md rule 5).
  * Pure, so it is tested.
  */
@@ -37,7 +37,7 @@ export function doneForToday(packageName: string, label: string, now: Date): Dee
   };
 }
 
-/** Told apart from "Quiet time", which closes all your apps for as long as you picked. */
+/** Told apart from "Shield up", which closes all your apps for as long as you picked. */
 export function isDoneForToday(session: { id: string }): boolean {
   return session.id.startsWith(PREFIX);
 }

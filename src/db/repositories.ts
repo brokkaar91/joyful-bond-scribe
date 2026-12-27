@@ -278,7 +278,7 @@ export async function loadWeeklyReport<T>(weekStart: string): Promise<T | null> 
   }
 }
 
-/* ------------------------------------- set times (src/lib/plan.ts) and "Quiet time" */
+/* ------------------------------------- set times (src/lib/plan.ts) and "Shield up" */
 
 export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
   const rows = await getDb().getAllAsync<{
@@ -303,7 +303,7 @@ export async function listDeepPauseSchedules(): Promise<DeepPauseSchedule[]> {
   }));
 }
 
-/** Every session running now; they can overlap ("Done for today" during "Quiet time"). */
+/** Every session running now; they can overlap ("Done for today" during "Shield up"). */
 export async function activeDeepPauseSessions(now = new Date()): Promise<DeepPauseSession[]> {
   const rows = await getDb().getAllAsync<{
     id: string;

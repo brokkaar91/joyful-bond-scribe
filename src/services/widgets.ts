@@ -1,5 +1,5 @@
 import { appName } from '@/lib/appName';
-import { dealDay } from '@/lib/deal';
+import { dealDay, isUsedUp, leftMs } from '@/lib/deal';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { activeApps } from '@/lib/premium';
 import { closings, momentOf } from '@/services/deal';
@@ -12,8 +12,8 @@ import { redrawTimeLeftWidget, saveTimeLeft } from '@/widgets/timeLeftState';
 
 /**
  * Keeps the all-in-one widget on the home screen the same as the app: every
- * app with an agreement that counts now (one in the free version), what was
- * used of it, and the set times. The widget itself reads none of the app's stores.
+ * app with an agreement that counts now (one in the free version), what is
+ * left of it, and the set times. The widget itself reads none of the app's stores.
  */
 export async function syncWidgets(now = new Date()): Promise<void> {
   const rows = useUsage.getState().apps;
@@ -33,9 +33,9 @@ export async function syncWidgets(now = new Date()): Promise<void> {
     .flatMap((a) => {
       const moment = momentOf(a.package, closed, now, deals);
       if (!moment) return [];
-      const { deal, record, state } = moment;
+      const { deal, state } = moment;
       const done = sessions.find((s) => isDoneForToday(s) && s.packages.includes(a.package));
-      return [{ pkg: a.package, label: appName(a.package, a.label), deal, used: record.used, ...(done ? { doneUntil: done.endsAt } : {}), ...(state.kind === 'open' ? { until: state.until } : {}) }];
+      return [{ pkg: a.package, label: appName(a.package, a.label), deal, left: leftMs(moment, now.getTime()), up: isUsedUp(state) || state.kind === 'extra', ...(done ? { doneUntil: done.endsAt } : {}) }];
     });
   await saveTimeLeft({ day: dealDay(now), apps, plans, skips }, useAppIcons.getState().icons);
   await redrawTimeLeftWidget();

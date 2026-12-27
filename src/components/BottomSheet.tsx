@@ -27,7 +27,8 @@ export default function BottomSheet({
   onClose: () => void;
   /** The screen under it went away while the question was open: not an answer. */
   onLeave?: () => void;
-  footer: React.ReactNode;
+  /** Undefined where the choices themselves are the buttons. */
+  footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { c, reducedMotion } = useTheme();

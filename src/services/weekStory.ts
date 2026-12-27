@@ -1,7 +1,7 @@
 import { getDb } from '@/db';
 import { getSetting, listApps, loadLabArms } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
-import { turnsOver, weeklyGain } from '@/lib/deal';
+import { minutesOver, weeklyGain } from '@/lib/deal';
 import { foregroundIntervals, fullDaysSince, sumPackages, type DayUsage } from '@/lib/usage';
 import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, type StoryInput, type WeekStory } from '@/lib/weekStory';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -77,19 +77,19 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const history = weekHistory(all.slice(0, -7), chosen, settings.startedAt);
   const { deals, log } = useDeal.getState();
   const goal = weeklyGain([...chosen].map((pkg) => ({ usual: settings.baseline?.perAppDailyMinutes[pkg] ?? 0, deal: dealOf({ deals }, pkg, now) })));
-  const turns = { used: 0, agreed: 0 };
+  const agreed = { used: 0, of: 0 };
   for (const pkg of chosen) {
-    const week = deals[pkg] && turnsOver(log, pkg, deals[pkg], thisWeek.map((d) => d.key));
+    const week = deals[pkg] && minutesOver(log, pkg, deals[pkg], thisWeek.map((d) => d.key));
     if (!week?.agreed) continue;
-    turns.used += week.used;
-    turns.agreed += week.agreed;
+    agreed.used += week.used;
+    agreed.of += week.agreed;
   }
 
   const input: StoryInput = {
     days: storyDays(thisWeek, chosen, settings.startedAt),
     previousDays: storyDays(previous, chosen, settings.startedAt),
     intervals,
-    turns: turns.agreed > 0 ? turns : null,
+    agreed: agreed.of > 0 ? agreed : null,
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },
@@ -125,7 +125,7 @@ export function exampleWeekStory(): WeekStory {
     days: keys.map((key, i) => ({ key, total: [102, 98, 71, 105, 98, 120, 64][i]! })),
     previousDays: keys.map((key, i) => ({ key, total: [130, 118, 125, 140, 110, 150, 102][i]! })),
     intervals,
-    turns: { used: 38, agreed: 56 },
+    agreed: { used: 402, of: 630 },
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
     ai: { thoughtFirst: 7, solvedAlone: 4 },

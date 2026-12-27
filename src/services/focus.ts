@@ -11,14 +11,14 @@ import { dealsChanged } from '@/services/deal';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 
 /**
- * "Quiet time", shared by Today and the home-screen widget: all your apps are
- * closed for as long as you picked, however many turns are left. In the code it
+ * "Shield up", shared by Today and the home-screen widget: all your apps are
+ * closed for as long as you picked, however many minutes are left. In the code it
  * is a Focus, as its link (screenlimit://focus) and its widget are.
  */
 
 /** Starts one now for `minutes`, and shows it on the widget. */
 export async function startFocus(minutes: number, packages: string[]): Promise<DeepPauseSession> {
-  const next = startSession({ label: tr('Quiet time'), minutes, packages, unbreakable: false, now: new Date() });
+  const next = startSession({ label: tr('Shield up'), minutes, packages, unbreakable: false, now: new Date() });
   await insertDeepPauseSession(next);
   await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
   await dealsChanged(next.packages);

@@ -6,7 +6,7 @@
   <string name="screenlimit_stopped_title">Je schild staat uit</string>
   <string name="screenlimit_stopped_text">Android heeft ScreenLimit uitgezet, dus je apps gaan open zonder schild. Tik om het weer aan te zetten.</string>
   <string name="screenlimit_widget_timeleft">Mijn afspraken</string>
-  <string name="screenlimit_widget_timeleft_desc">Hoe vaak elke app vandaag nog mag. Met één tik zijn ze allemaal even dicht.</string>
+  <string name="screenlimit_widget_timeleft_desc">Hoelang elke app vandaag nog mag. Met één tik zijn ze allemaal even dicht.</string>
   <string name="screenlimit_widget_screentime">Totale schermtijd</string>
   <string name="screenlimit_widget_screentime_desc">Je totale schermtijd van vandaag, alle apps samen, naast je gewone dag. Kies hoe hij eruitziet in ScreenLimit.</string>
 </resources>

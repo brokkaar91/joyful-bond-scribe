@@ -1,6 +1,7 @@
 package app.pauseloop8.nativemodule
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -10,6 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 
@@ -66,22 +68,31 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   /**
    * The screen going off ends time in an app just like switching away does, so
    * "1 more minute" never reaches a phone in a pocket.
-   * After unlocking, the app that is in front again is reported again.
+   * After unlocking, the app that is in front again is reported again: from
+   * there its minutes count. Woken before the phone was locked there is no
+   * unlocking, so the screen coming on is looked at too.
    */
   private val screenOffReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
       when (intent?.action) {
         Intent.ACTION_SCREEN_OFF -> ForegroundBus.publishScreenOff()
-        Intent.ACTION_USER_PRESENT -> handler.postDelayed({
-          try {
-            ForegroundBus.publishAfterUnlock(UsageReader(this@PauseLoopAccessibilityService).currentForegroundPackage())
-          } catch (t: Throwable) {
-            Log.w(ForegroundBus.TAG, "Could not look after unlocking: ${t.message}")
-          }
-        }, UNLOCK_LOOK_MS)
+        Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> handler.postDelayed({ lookAfterWaking() }, UNLOCK_LOOK_MS)
       }
     }
   }
+
+  private fun lookAfterWaking() {
+    try {
+      // Behind the lock screen nothing is open yet; ACTION_USER_PRESENT follows.
+      val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+      if (keyguard?.isKeyguardLocked == true) return
+      ForegroundBus.publishAfterUnlock(UsageReader(this).currentForegroundPackage())
+    } catch (t: Throwable) {
+      Log.w(ForegroundBus.TAG, "Could not look after waking: ${t.message}")
+    }
+  }
+
+  private fun screenIsOn(): Boolean = (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false
 
   private var screenOffRegistered = false
 
@@ -121,7 +132,10 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   private fun registerScreenOff() {
     if (screenOffRegistered) return
     try {
-      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_USER_PRESENT) }
+      val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
+        addAction(Intent.ACTION_SCREEN_ON)
+        addAction(Intent.ACTION_USER_PRESENT)
+      }
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         registerReceiver(screenOffReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
       } else {
@@ -168,6 +182,8 @@ class PauseLoopAccessibilityService : AccessibilityService() {
         // The home screen also reports its folders and menus, sometimes just
         // after another app opened from it. Only the screen itself counts.
         if (ForegroundBus.homePackages.contains(packageName) && !isActivityWindow(packageName, e.className?.toString())) return
+        // An app that stirs with the screen off is not open: its minutes would count all night.
+        if (!screenIsOn()) return
         ForegroundBus.publishForeground(packageName, "accessibility")
         if (ForegroundBus.mayReadContent(packageName)) {
           inspectContent(packageName)

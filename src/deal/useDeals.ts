@@ -81,7 +81,7 @@ export function useDeals() {
     /** Set times that were opened again: until when each one is skipped. */
     skips: closed.skips,
     quiet,
-    /** "Quiet time" itself, when that is what runs. */
+    /** "Shield up" itself, when that is what runs. */
     session: [...closed.sessions].reverse().find((s) => !isDoneForToday(s) && isSessionActive(s, now)) ?? null,
     next: comingUp(closed.plans, now),
   };

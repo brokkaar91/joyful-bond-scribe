@@ -9,7 +9,7 @@ import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /** The test app these lines are about. */
-const VERSION = 18;
+const VERSION = 19;
 const KEY = 'trial.seenNew';
 const HOUR = 3_600_000;
 
@@ -29,7 +29,10 @@ export default function NewHere() {
   }, [startedAt]);
   if (!show) return null;
   const news: [IconName, string][] = [
-    ['shield', tr('Your widget is smaller: one row, with a dot for every time you still have. Take the old one off and place it again from Settings.')],
+    ['clock', tr('You agree on minutes now, not on times. Only the time in the app counts: leave it, and it stands still.')],
+    ['plus', tr('With the + you add a rule to your agreement, like “at most 5 times a day”. The cross takes it out again.')],
+    ['lock', tr('“Used up is used up” is one of those rules now, so it is off until you add it.')],
+    ['shield', tr('Closing everything for a while is now called Shield up.')],
   ];
   return (
     <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>

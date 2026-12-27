@@ -10,7 +10,7 @@ function input(over: Partial<StoryInput> = {}): StoryInput {
     days: KEYS.map((key, i) => ({ key, total: [102, 98, 71, 105, 98, 120, 64][i]! })),
     previousDays: KEYS.map((key, i) => ({ key, total: [130, 118, 125, 140, 110, 150, 102][i]! })),
     intervals: [],
-    turns: { used: 38, agreed: 56 },
+    agreed: { used: 402, of: 630 },
     beforeDaily: 165,
     pauses: { total: 41, letGo: 27 },
     ai: { thoughtFirst: 7, solvedAlone: 4 },
@@ -36,7 +36,7 @@ describe('week story numbers', () => {
     expect(s.wonBack).toBe((165 - 94) * 7);
     expect(s.best).toBe(6);
     expect(s.hardest).toBe(5);
-    expect(s.turns).toEqual({ used: 38, agreed: 56 });
+    expect(s.agreed).toEqual({ used: 402, of: 630 });
   });
 
   it('knows the best week, the streaks and the years', () => {

@@ -10,10 +10,10 @@ import {
 import NewHere from '@/deal/NewHere';
 import WeekQuestionCard from '@/deal/WeekQuestionCard';
 import { useDeals, type DealRow } from '@/deal/useDeals';
-import { WORD_COLOR, leftText, minutesLeft, shortDeal, timesWord } from '@/deal/words';
+import { WORD_COLOR, allLeft, leftText, minutesWord, shortDeal, timeText } from '@/deal/words';
 import { tr, trCount } from '@/i18n';
-import { morningAfter, turnsLeft, turnsToday } from '@/lib/deal';
-import { formatClock, numberSize } from '@/lib/format';
+import { isUsedUp, leftMs } from '@/lib/deal';
+import { formatClock, formatMinutes, numberSize } from '@/lib/format';
 import { listed } from '@/lib/plan';
 import { restingApps } from '@/lib/premium';
 import { protectionStatus } from '@/lib/protection';
@@ -31,8 +31,6 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 const LENGTHS = [15, 30, 60, 120];
 const BLUE = WORD_COLOR.from;
-/** More dots than this say less than the number next to them. */
-const MAX_DOTS = 6;
 
 /**
  * Today (docs/AFSPRAAK.md): what is left of what you agreed with yourself, one
@@ -115,7 +113,7 @@ function TodayScreen() {
     <GlassCard style={[styles.quiet, { borderColor: 'rgba(125,211,252,0.45)', backgroundColor: 'rgba(56,189,248,0.10)' }]}>
       <View style={styles.kicker}>
         {quiet.strict ? <Icon name="lock" size={17} color={BLUE} strokeWidth={2.2} /> : null}
-        <Text accessibilityRole="header" style={[t.heading, { color: BLUE }]}>{quiet.plan ? quiet.plan.label : tr('Quiet time')}</Text>
+        <Text accessibilityRole="header" style={[t.heading, { color: BLUE }]}>{quiet.plan ? quiet.plan.label : tr('Shield up')}</Text>
       </View>
       <Text style={[t.title, { fontSize: 27, lineHeight: 33, color: c.textPrimary }]}>{tr('Closed until {time}', { time: until })}</Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
@@ -123,7 +121,7 @@ function TodayScreen() {
       </Text>
       {quiet.strict ? null : (
         <>
-          <GlassButton label={trCount(quiet.apps.length, 'Open my app again', 'Open my apps again')} onPress={() => void open()} />
+          <GlassButton label={quiet.plan ? trCount(quiet.apps.length, 'Open my app again', 'Open my apps again') : tr('Shield down')} onPress={() => void open()} />
           {session && !quiet.plan ? <TextButton label={tr('Put a lock on it')} onPress={() => setSure(true)} /> : null}
         </>
       )}
@@ -132,7 +130,7 @@ function TodayScreen() {
     <GlassCard padded={false} style={styles.card}>
       <View style={styles.quietHead}>
         <View style={{ gap: 2 }}>
-          <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, lineHeight: 24, color: c.textPrimary }]}>{tr('Quiet time')}</Text>
+          <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, lineHeight: 24, color: c.textPrimary }]}>{tr('Shield up')}</Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{trCount(deals.length, 'Tap how long your app stays closed.', 'Tap how long all your apps stay closed.')}</Text>
         </View>
         <View style={styles.lengths}>
@@ -140,7 +138,7 @@ function TodayScreen() {
             <Pressable
               key={m}
               accessibilityRole="button"
-              accessibilityLabel={tr('Quiet time, for {time}', { time: durationLabel(m) })}
+              accessibilityLabel={tr('Shield up, for {time}', { time: durationLabel(m) })}
               onPress={() => void close(m)}
               style={({ pressed }) => [styles.length, { borderColor: 'rgba(125,211,252,0.45)', backgroundColor: 'rgba(56,189,248,0.14)', opacity: pressed ? 0.7 : 1 }]}
             >
@@ -239,22 +237,24 @@ function TodayScreen() {
 /** The number of the day, with the shield that empties along with it (Geoff, 2026-12-25: "ik wil dat hij leegloopt"). */
 function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boolean }) {
   const { c, t } = useTheme();
-  const counted = deals.filter((d) => d.deal.times !== null && d.deal.times > 0);
-  const agreed = counted.reduce((n, d) => n + (d.deal.times ?? 0), 0);
-  const left = counted.reduce((n, d) => n + (turnsToday(d) ?? 0), 0);
+  const at = now.getTime();
+  const counted = deals.filter((d) => d.deal.day !== null && d.deal.day > 0);
+  const agreed = counted.reduce((n, d) => n + (d.deal.day ?? 0), 0);
+  const left = allLeft(counted, at);
   /** At night nothing is left to use, but this is what they did not need. */
-  const unused = counted.reduce((n, d) => n + (turnsLeft(d.deal, d.record) ?? 0), 0);
-  const night = deals.every((d) => d.state.kind === 'closed' && (d.state.why === 'late' || d.state.why === 'never')) && deals.some((d) => d.state.kind === 'closed' && d.state.why === 'late');
-  const morning = tr('Your apps are closed until {time}.', { time: formatClock(morningAfter(now)) });
+  const unused = counted.reduce((n, d) => n + (leftMs(d, at) ?? 0), 0);
+  const shut = deals.flatMap((d) => (d.state.kind === 'closed' && (d.state.why === 'late' || d.state.why === 'never') ? [d.state.until ?? 0] : []));
+  const night = shut.length === deals.length && Math.max(...shut) > 0;
+  const morning = tr('Your apps are closed until {time}.', { time: formatClock(new Date(Math.max(...shut))) });
 
   const { kicker, big, under } = night
-    ? { kicker: tr('Today'), big: tr('Done'), under: unused > 0 ? `${trCount(unused, 'You had {n} time left.', 'You had {n} times left.')} ${morning}` : morning }
+    ? { kicker: tr('Today'), big: tr('Done'), under: unused > 0 ? `${tr('You had {time} left.', { time: timeText(unused) })} ${morning}` : morning }
     : agreed === 0
       ? { kicker: tr('Today'), big: tr('No maximum'), under: tr('The shield asks every time.') }
       : {
           kicker: tr('Left for today'),
-          big: trCount(left, '{n} time', '{n} times'),
-          under: left === 0 ? tr('Tomorrow you start fresh.') : counted.length < deals.filter((d) => d.deal.times !== 0).length ? tr('in the apps with a maximum') : counted.length > 1 ? tr('together at most {time}', { time: minutesLeft(counted) }) : tr('at most {time}', { time: minutesLeft(counted) }),
+          big: timeText(left),
+          under: left === 0 ? tr('Tomorrow you start fresh.') : counted.length < deals.filter((d) => d.deal.day !== 0).length ? tr('in the apps with a maximum') : tr('of the {time} you agreed on', { time: formatMinutes(agreed) }),
         };
   const size = small ? 38 : 50;
   return (
@@ -264,9 +264,9 @@ function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boole
         <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: numberSize(big, size, 8), lineHeight: size + 6, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.body, { fontSize: 15, lineHeight: 20, color: c.textSecondary }]}>{under}</Text>
       </View>
-      {agreed > 0 && left === 0 && !night ? (
+      {agreed > 0 && left === 0 && !night && counted.every((d) => isUsedUp(d.state)) ? (
         <ClosedSign play={false} width={small ? 104 : 124} />
-      ) : agreed > 0 ? <DrainShield share={(night ? unused : left) / agreed} color={left === 0 ? c.textMuted : WORD_COLOR.times} height={small ? 76 : 98} /> : null}
+      ) : agreed > 0 ? <DrainShield share={Math.min(1, (night ? unused : left) / 60_000 / agreed)} color={left === 0 ? c.textMuted : WORD_COLOR.day} height={small ? 76 : 98} /> : null}
     </View>
   );
 }
@@ -274,15 +274,14 @@ function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boole
 /** One app: its sentence in a few words, and what is left of it. A tap opens the sentence. */
 function Row({ row, now }: { row: DealRow; now: number }) {
   const { c, t } = useTheme();
-  const { deal, record, state, saved } = row;
-  const left = turnsLeft(deal, record);
+  const { deal, state, saved } = row;
+  const left = leftMs(row, now);
   const text = leftText(row, now);
-  const running = state.kind === 'open' && state.why !== 'look';
-  const closed = state.kind === 'closed' && state.why !== 'used';
-  const color = running ? WORD_COLOR.minutes : closed ? (state.why === 'never' ? WORD_COLOR.times : BLUE) : left === 0 ? c.textSecondary : c.textPrimary;
+  const up = isUsedUp(state) || state.kind === 'extra';
+  const closed = state.kind === 'closed' && !up;
+  const color = closed ? (state.why === 'never' ? WORD_COLOR.day : BLUE) : up ? c.textSecondary : c.textPrimary;
   const waits = saved.next?.deal;
-  const under = waits && waits !== deal ? (waits.times !== deal.times ? tr('From tomorrow: {times}', { times: waits.times === null ? tr('no maximum') : waits.times === 0 ? tr('closed') : timesWord(waits.times) }) : tr('Changes tomorrow')) : shortDeal(deal);
-  const dots = deal.times !== null && deal.times > 0 && deal.times <= MAX_DOTS && !closed && !running;
+  const under = waits && waits !== deal ? (waits.day !== deal.day ? tr('From tomorrow: {time}', { time: waits.day === null ? tr('no maximum') : waits.day === 0 ? tr('closed') : minutesWord(waits.day) }) : tr('Changes tomorrow')) : shortDeal(deal);
   return (
     <Pressable
       accessibilityRole="button"
@@ -297,11 +296,9 @@ function Row({ row, now }: { row: DealRow; now: number }) {
         <Text style={[t.caption, { color: c.textSecondary }]}>{under}</Text>
       </View>
       <View style={{ alignItems: 'flex-end', gap: 5 }}>
-        {dots ? (
-          <View style={styles.dots}>
-            {Array.from({ length: deal.times! }, (_, i) => (
-              <View key={i} style={[styles.dot, { borderColor: i < left! ? WORD_COLOR.times : 'rgba(196,181,253,0.4)', backgroundColor: i < left! ? WORD_COLOR.times : 'transparent' }]} />
-            ))}
+        {deal.day && !closed ? (
+          <View style={[styles.track, { backgroundColor: 'rgba(196,181,253,0.22)' }]}>
+            <View style={[styles.fill, { width: `${up ? 0 : Math.min(100, ((left ?? 0) / 600) / deal.day)}%`, backgroundColor: WORD_COLOR.day }]} />
           </View>
         ) : null}
         <Text style={[t.bodyMedium, { fontSize: 14, lineHeight: 18, color }]}>{text}</Text>
@@ -330,8 +327,8 @@ const styles = StyleSheet.create({
   card: { borderRadius: 26, paddingHorizontal: space.base, paddingTop: space.md, paddingBottom: space.xs },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingBottom: space.md },
   row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, borderTopWidth: 1, paddingVertical: space.sm },
-  dots: { flexDirection: 'row', gap: 5 },
-  dot: { width: 12, height: 12, borderRadius: 6, borderWidth: 2 },
+  track: { width: 72, height: 8, borderRadius: 4, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 4 },
   quiet: { gap: space.md, borderRadius: 26 },
   quietHead: { gap: space.md, paddingBottom: space.md },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: space.sm },

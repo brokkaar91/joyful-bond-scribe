@@ -11,7 +11,7 @@ import { space, useTheme } from '@/theme';
 
 /**
  * screenlimit://focus?minutes=30 — a tap on the home-screen widget (W5). Starts
- * "Quiet time" of that length and shows it on Today. No apps chosen yet, or one
+ * "Shield up" of that length and shows it on Today. No apps chosen yet, or one
  * already running, simply opens Today.
  */
 export default function FocusLink() {

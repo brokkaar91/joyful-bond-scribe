@@ -22,7 +22,7 @@ import {
 import { dayKey } from '@/lib/day';
 import { isSuccess, updateArm } from '@/lib/lab';
 import { HOME_SCREEN, PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
-import { dealStateOf, firstDeal, lastMinute, stopDealWatch, watchDeal } from '@/services/deal';
+import { dealStateOf, firstDeal, lastMinute, settleVisit, stopDealWatch, timerCame, timerMissed, watchDeal } from '@/services/deal';
 import { useDeal } from '@/store/deal';
 import { useInstead } from '@/store/instead';
 import { graceKey, readPauseWindows, usePause } from '@/store/pause';
@@ -43,13 +43,12 @@ import { tickTimeLeftWidget } from '@/widgets/timeLeftState';
  *
  * One visit, from start to end (docs/AFSPRAAK.md):
  *
- *   an app opens → what does its sentence say now? A turn that runs: nothing.
- *   Else the shield: use a turn, or it is closed (the evening, a set time, used up)
- *   in a turn → the user is `inside` (enterApp); in and out as they like, a
- *            message a minute before the end, and then the shield is back
- *   another app, the home screen, the screen off, ScreenLimit itself → they left
- *            (leaveApp); the turn's own clock goes on, but out again within a
- *            minute of its start it was only a look and costs nothing
+ *   an app opens → what does its sentence say now? Back within a minute: nothing.
+ *   Else the shield: choose it, or it is closed (the evening, a set time, used up)
+ *   in the app → the user is `inside` (enterApp) and its time counts; a message
+ *            a minute before the minutes in one go are over, and then the shield is back
+ *   another app, the home screen, the screen off, ScreenLimit itself, a shield
+ *            over it → they left (leaveApp), and the time stands still
  *
  * Every app switch goes through one queue, in the order it happened, so two
  * quick ones can never decide against each other.
@@ -141,11 +140,11 @@ async function mayComeUp(): Promise<boolean> {
   return phone.accessibility || phone.overlay;
 }
 
-/** A pause or block screen of ours is up now, over this app. */
+/** A pause or block screen of ours is up now, over this app: whatever they were in stands still. */
 function shown(what: Over): void {
   pauseShownAt = Date.now();
   over = what;
-  // It is on screen, so the user is no longer simply in the app.
+  void stopDealWatch(inside ? { packageName: inside.packageName, at: pauseShownAt } : undefined);
   inside = null;
 }
 
@@ -178,6 +177,7 @@ export async function startForegroundWatcher(): Promise<void> {
 
   // What Android closing the app must not erase: the windows given before.
   await Promise.all([readPauseWindows(), useDeal.getState().load(), useInstead.getState().load()]);
+  await settleVisit();
   await syncNativeWatchLists();
   await PauseLoopNative.start();
 
@@ -252,7 +252,7 @@ function pausedApps(apps: { package: string; category: string; selected: boolean
   return activeApps(apps, isPremium(), baseline?.perAppDailyMinutes ?? {}, freeApp);
 }
 
-/** The chosen apps with an agreement. AI apps have no turns: they have Think first, while that is on. */
+/** The chosen apps with an agreement. AI apps have none: they have Think first, while that is on. */
 function split(apps: { package: string; category: string; selected: boolean }[]): { deals: string[]; thinkFirst: string[] } {
   const ai = new Set(apps.filter((a) => a.category === 'ai').map((a) => a.package));
   const all = [...pausedApps(apps)];
@@ -278,7 +278,7 @@ export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();
   const apps = useUsage.getState().apps;
 
-  // Every app with an agreement, at any hour: inside a turn it is quiet (setQuietUntil).
+  // Every app with an agreement, at any hour: while they are in it, it is quiet (setQuietUntil).
   const { deals, thinkFirst } = split(apps);
   await useDeal.getState().ensure(deals, firstDeal);
   await PauseLoopNative.setWatchedPackages([...deals, ...thinkFirst]);
@@ -307,6 +307,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   // The timer: the same app is still in front, and its time is (nearly) over.
   // Not an app switch, so nothing else below applies.
   if (event.source === 'timer') {
+    timerCame();
     await handleDue(packageName);
     return;
   }
@@ -326,8 +327,12 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
     return;
   }
 
-  // Moving around inside the app you are already in is not opening it again.
-  if (staysInApp(inside?.packageName ?? null, packageName)) return;
+  // Moving around inside the app you are already in is not opening it again, but
+  // its time may be over without the timer having come.
+  if (staysInApp(inside?.packageName ?? null, packageName)) {
+    if (timerMissed(timestamp)) await handleDue(packageName);
+    return;
+  }
 
   // The app underneath can still open a window of its own while our pause is
   // plainly in front (a slow start): that is not the user going back to it.
@@ -382,7 +387,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
   await beginPause(packageName, category, app?.label);
 }
 
-/** The user is in this app now, without a shield in the way: from here its turn is watched. */
+/** The user is in this app now, without a shield in the way: from here its time counts. */
 function enterApp(app: Inside): void {
   inside = app;
   void watchDeal(app);
@@ -419,13 +424,14 @@ export function ownAppOpened(now = Date.now()): Promise<void> {
 }
 
 /**
- * The turn is nearly over, or it is: the evening or a set time began, or the
- * emergency minutes are up, with the app still in front. Behind a pause of ours
+ * The minutes in one go are nearly over, or they are: or the day is used up, the
+ * evening or a set time began, or the emergency minutes are up, with the app still in front. Behind a pause of ours
  * (a website, say) it waits: going back to the app asks again.
  */
 async function handleDue(packageName: string): Promise<void> {
-  if (busy() || inside?.packageName !== packageName) return;
-  await beginPause(packageName, 'scroll', inside.label, { due: true });
+  // Nothing known: ScreenLimit started again while they were in it, and Android says they still are.
+  if (busy() || (inside !== null && inside.packageName !== packageName)) return;
+  await beginPause(packageName, 'scroll', inside?.label, { due: true });
 }
 
 /**
@@ -507,8 +513,8 @@ async function askFirst(packageName: string, category: 'scroll' | 'ai', label: s
 }
 
 /**
- * What the sentence says about this app now. Nothing in a turn that
- * runs; else the shield, which says itself which word of the sentence applies.
+ * What the sentence says about this app now. Nothing while the visit goes on;
+ * else the shield, which says itself which word of the sentence applies.
  * `due`: the app was open already and the timer went off, so it is no new opening.
  */
 async function decideDeal(packageName: string, label: string | undefined, due: boolean): Promise<void> {
@@ -525,7 +531,7 @@ async function decideDeal(packageName: string, label: string | undefined, due: b
   }
   if (moment.state.kind === 'open') {
     // The timer, and still open: this is the last minute.
-    if (due) void lastMinute(about.label);
+    if (due) void lastMinute(about.label, moment.state.until);
     enterApp(about);
     return;
   }
@@ -535,7 +541,7 @@ async function decideDeal(packageName: string, label: string | undefined, due: b
     if (!due) enterApp(about);
     return;
   }
-  // Only an opening is written down: the shield after a turn is the end of one.
+  // Only an opening is written down: the shield after the minutes in one go is about the same one.
   if (!due) {
     const night = settings.nightModeEnabled && isNightHour(new Date());
     await pause.begin({ packageName, appLabel: about.label, category: 'scroll', shape: pauseShape(settings.firmness.scroll, 0), isNight: night });
@@ -546,7 +552,6 @@ async function decideDeal(packageName: string, label: string | undefined, due: b
     return;
   }
   shown({ ...about, kind: 'pause', resume: null });
-  void stopDealWatch();
   router.push({ pathname: '/pause/deal', params: { package: packageName, label: about.label, over: due ? '1' : '0' } });
 }
 

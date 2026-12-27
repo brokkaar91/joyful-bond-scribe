@@ -43,8 +43,8 @@ export default function WidgetStep() {
   return (
     <OnboardingStep
       step={STEP.widget}
-      title={tr('Put your times on your home screen')}
-      subtitle={tr('See at a glance how often each app is still okay today. And close them all for a while with one tap.')}
+      title={tr('Put your minutes on your home screen')}
+      subtitle={tr('See at a glance how long each app is still okay today. And close them all for a while with one tap.')}
       ctaLabel={asked ? tr('Continue') : tr('Put it on my home screen')}
       onContinue={asked ? next : place}
       skipLabel={asked ? tr('Try again') : tr('Not now')}

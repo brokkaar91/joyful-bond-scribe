@@ -35,7 +35,7 @@ export async function deletePlan(id: string): Promise<void> {
 }
 
 /**
- * "Open my apps again": "Quiet time" ends, and a set time that runs leaves the
+ * "Open my apps again": "Shield up" ends, and a set time that runs leaves the
  * apps alone until its end; next time it is there again. What is locked stays.
  */
 export async function openAgain(now = new Date()): Promise<void> {

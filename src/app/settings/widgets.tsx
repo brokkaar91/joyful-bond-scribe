@@ -12,7 +12,7 @@ import { ScreenTimePicture, TimeLeftPicture } from '@/widgets/WidgetPicture';
 
 /**
  * Settings → Home-screen widgets. First the all-in-one widget (Geoff,
- * 2026-12-24): what is left per app, with "Quiet time" under it. Then the total screen
+ * 2026-12-24): what is left per app, with "Shield up" under it. Then the total screen
  * time (2026-12-13), in one of two looks. Each is shown as it really looks,
  * with a button that asks Android to put it on the home screen.
  */
@@ -42,7 +42,7 @@ export default function WidgetSettings() {
           {width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} /> : null}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('A dot is a time you still have. While your time runs, the minutes stand there in green. The blue button closes all your apps for half an hour.')}
+          {tr('Under each app is what you have left today, and the shield empties with all of them together. The blue button closes all your apps for half an hour.')}
         </Text>
         {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
         <View style={styles.picture}>{width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} height={164} /> : null}</View>

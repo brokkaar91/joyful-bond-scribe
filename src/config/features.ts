@@ -5,7 +5,7 @@
  * is false the module is not in the UI at all, so one that causes trouble in
  * Google Play review can be shipped disabled without blocking the launch.
  *
- * The agreement per app, set times and "Quiet time" have no flag: they are
+ * The agreement per app, set times and "Shield up" have no flag: they are
  * ScreenLimit (docs/AFSPRAAK.md).
  */
 export type ModuleKey = 'ai' | 'facts' | 'lab' | 'browserAi' | 'websites' | 'circle';

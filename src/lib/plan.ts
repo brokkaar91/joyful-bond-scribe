@@ -7,7 +7,7 @@ import { formatClock, weekdayName, weekdayShort } from './format';
 
 /**
  * Set times (Geoff, 2026-12-25; docs/AFSPRAAK.md): hours at which apps are
- * closed, however many turns are left. "Study: from 9:00 to 12:00 on weekdays
+ * closed, however many minutes are left. "Study: from 9:00 to 12:00 on weekdays
  * all my apps stay closed." It is a sentence of its own next to the agreement
  * per app, and what used to be an App block. Pure, so it is tested.
  */
@@ -19,11 +19,11 @@ export const ALL_APPS = '*';
 /** Set times that were ended early: until when each leaves the apps alone. */
 export type Skips = Record<string, number>;
 
-/** What can close an app next to its own agreement: "Quiet time", "Done for today" and the set times. */
+/** What can close an app next to its own agreement: "Shield up", "Done for today" and the set times. */
 export type Closings = { sessions: DeepPauseSession[]; plans: Plan[]; skips: Skips };
 export const NOTHING_CLOSED: Closings = { sessions: [], plans: [], skips: {} };
 
-/** Closed for a while. `plan`: the set time behind it, null for "Quiet time". `strict`: it cannot be ended early. */
+/** Closed for a while. `plan`: the set time behind it, null for "Shield up". `strict`: it cannot be ended early. */
 export type Quiet = { until: number; strict: boolean; plan: Plan | null };
 
 export const closes = (plan: Plan, packageName: string): boolean => plan.packages.includes(ALL_APPS) || plan.packages.includes(packageName);

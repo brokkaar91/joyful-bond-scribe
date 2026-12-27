@@ -1,14 +1,15 @@
 /**
  * A make-believe phone (the audit of 2026-12-21). The real detection code runs
- * against it: apps are opened and left, the screen goes off, turns end and set
- * times begin while time passes. Everything around the code (Android, the
+ * against it: apps are opened and left, the screen goes off, minutes run out and
+ * set times begin while time passes. Everything around the code (Android, the
  * database, the screens) is played by `phone` below, so whole evenings can be
  * tried in a second, with the blind spots between two moments in them.
  */
 import { dayKey } from '../day';
-import { choseInstead, type Deal, type DealLog } from '../deal';
+import { FIRST_DEAL, NOTHING_YET, choseInstead, newDayAt, type Deal, type DealLog } from '../deal';
 import type { DeepPauseSession } from '../deepPause';
 import type { Plan } from '../plan';
+import type { UsageEvent } from '../usage';
 
 const IG = 'com.instagram.android';
 const TT = 'com.zhiliaoapp.musically';
@@ -58,6 +59,11 @@ const mockPhone = {
   quiet: {} as Record<string, number>,
   /** What may wake ScreenLimit while it is not running. */
   wake: [] as string[],
+  /** The app it was woken for. */
+  pending: null as string | null,
+  /** Android's own log, and the app that is in front in it (null: the home screen, ScreenLimit, the screen off). */
+  log: [] as UsageEvent[],
+  seen: null as string | null,
   /** What the widget on the home screen got: numbers read again, or drawn with the ones it had. */
   widget: [] as ('read' | 'drawn')[],
   /** "1 more minute of …": when each came, and the one that is in view now. */
@@ -104,7 +110,12 @@ jest.mock('../../native/PauseLoopNative', () => ({
       mockPhone.urlListener = l;
       return { remove: () => (mockPhone.urlListener = null) };
     },
-    consumePendingPause: async () => null,
+    consumePendingPause: async () => {
+      const pkg = mockPhone.pending;
+      mockPhone.pending = null;
+      return pkg;
+    },
+    getUsageEvents: async (from: Date, to: Date) => ({ events: mockPhone.log.filter((e) => e.t >= from.getTime() && e.t <= to.getTime()), ignored: new Set<string>() }),
     setWatchedPackages: async (p: string[]) => {
       mockPhone.watched = new Set(p);
     },
@@ -118,16 +129,19 @@ jest.mock('../../native/PauseLoopNative', () => ({
     },
     showPause: async () => {
       mockPhone.ours = true;
+      mockSee(null);
       return true;
     },
     closePause: async () => {
       mockPhone.ours = false;
+      mockSee(mockPhone.under);
       // Android tells us the app underneath is in front again.
       if (mockPhone.under !== 'home.screen') mockTell(mockPhone.under);
     },
     goHome: async () => {
       mockPhone.ours = false;
       mockPhone.under = 'home.screen';
+      mockSee(null);
       mockTell('home.screen');
     },
     scheduleCheck: async (pkg: string, at: Date) => {
@@ -150,6 +164,17 @@ jest.mock('../../native/PauseLoopNative', () => ({
 
 function mockTell(pkg: string, source = pkg === 'home.screen' ? 'home' : pkg === 'screen.off' ? 'screen' : 'accessibility') {
   mockPhone.listener?.({ packageName: pkg, source, timestamp: Date.now(), watched: mockPhone.watched.has(pkg) });
+}
+
+/** What Android writes down itself, also while ScreenLimit is not running. */
+function mockSee(pkg: string | null) {
+  const now = pkg === 'home.screen' ? null : pkg;
+  if (mockPhone.seen === now) return;
+  if (mockPhone.seen) mockPhone.log.push({ pkg: mockPhone.seen, component: 1, kind: 'pause', t: Date.now() });
+  if (now) mockPhone.log.push({ pkg: now, component: 1, kind: 'resume', t: Date.now() });
+  mockPhone.seen = now;
+  // While ScreenLimit is closed, the native side takes the minutes away by itself (TurnClock.inFront).
+  if (!mockPhone.listener) Object.assign(mockPhone, { clock: null, message: null });
 }
 
 jest.mock('../../db/repositories', () => ({
@@ -250,7 +275,7 @@ type Watcher = typeof import('../../services/foregroundWatcher');
 type PauseStore = typeof import('../../store/pause');
 type Emergency = typeof import('../../services/emergency');
 type Done = typeof import('../../services/doneForToday');
-type Turns = typeof import('../../services/deal');
+type Service = typeof import('../../services/deal');
 type Focus = typeof import('../../services/focus');
 type Plans = typeof import('../../services/plans');
 type Deals = typeof import('../../store/deal');
@@ -258,18 +283,34 @@ let watcher: Watcher;
 let pause: PauseStore;
 let emergency: Emergency;
 let done: Done;
-let turns: Turns;
+let service: Service;
 let focus: Focus;
 let plans: Plans;
 let deals: Deals;
+
+/** ScreenLimit is closed: what the native side does by itself then (ForegroundBus.showWithoutListener). */
+async function androidAlone(pkg: string): Promise<void> {
+  if (!mockPhone.wake.includes(pkg)) return;
+  const until = mockPhone.quiet[pkg] ?? 0;
+  if (until > Date.now()) {
+    mockPhone.timer = { pkg, at: until + 500 };
+    return;
+  }
+  mockPhone.pending = pkg;
+  mockPhone.ours = true;
+  mockSee(null);
+  await screenLimitStarts();
+}
 
 /** What a person does with the phone. */
 const user = {
   async opens(pkg: string) {
     mockPhone.ours = false;
     mockPhone.under = pkg;
+    mockSee(pkg);
     mockTell(pkg);
     await settle();
+    if (!mockPhone.listener) await androidAlone(pkg);
   },
   /** A Reel, a profile, the comments: another window of the same app. */
   async tapsAround(pkg: string) {
@@ -279,21 +320,34 @@ const user = {
   async goesHome() {
     mockPhone.ours = false;
     mockPhone.under = 'home.screen';
+    mockSee(null);
     mockTell('home.screen');
     await settle();
   },
   async locks() {
     mockPhone.screenOn = false;
+    mockSee(null);
     mockTell('screen.off');
     await settle();
   },
   async unlocks() {
     mockPhone.screenOn = true;
-    if (!mockPhone.ours && mockPhone.under !== 'home.screen') mockTell(mockPhone.under);
+    if (!mockPhone.ours && mockPhone.under !== 'home.screen') {
+      mockSee(mockPhone.under);
+      mockTell(mockPhone.under);
+      await settle();
+      if (!mockPhone.listener) await androidAlone(mockPhone.under);
+    }
     await settle();
+  },
+  /** To free memory, say. What is on disk stays, and so does what the native side was told. */
+  androidClosesScreenLimit() {
+    mockPhone.listener = null;
+    mockPhone.urlListener = null;
   },
   async opensScreenLimit() {
     mockPhone.ours = true;
+    mockSee(null);
     void watcher.ownAppOpened();
     await settle();
   },
@@ -322,9 +376,9 @@ const user = {
     await settle();
     return opened;
   },
-  /** "Use turn 2" on the shield. */
-  async usesTurn(pkg: string) {
-    await turns.startTurn(pkg);
+  /** "Open for 10 min" on the shield, or "10 more min". */
+  async uses(pkg: string) {
+    await service.openFromShield(pkg);
     await pause.usePause.getState().resolve('opened', { timed: true });
     await watcher.leavePause('app');
     await settle();
@@ -338,7 +392,10 @@ const user = {
       if (t && t.at <= Date.now()) {
         mockPhone.timer = null;
         // As ScheduleReceiver.checkStillInFront does: screen on, same app in front.
-        if (mockPhone.screenOn && mockPhone.under === t.pkg) mockTell(t.pkg, 'timer');
+        if (mockPhone.screenOn && mockPhone.under === t.pkg) {
+          if (mockPhone.listener) mockTell(t.pkg, 'timer');
+          else await androidAlone(t.pkg);
+        }
         await settle();
       }
       if (tick) await tick();
@@ -377,7 +434,7 @@ async function screenLimitStarts(): Promise<void> {
   pause = jest.requireActual('../../store/pause');
   emergency = jest.requireActual('../../services/emergency');
   done = jest.requireActual('../../services/doneForToday');
-  turns = jest.requireActual('../../services/deal');
+  service = jest.requireActual('../../services/deal');
   deals = jest.requireActual('../../store/deal');
   focus = jest.requireActual('../../services/focus');
   plans = jest.requireActual('../../services/plans');
@@ -423,6 +480,9 @@ beforeEach(() => {
     messages: [],
     message: null,
     clock: null,
+    pending: null,
+    log: [],
+    seen: null,
   });
   mockReadOn = '';
 });
@@ -430,13 +490,17 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-/** "I open Instagram 3 times a day, 10 minutes at a time, not after 22:30. After that it stays closed." */
-const SENTENCE: Deal = { times: 3, minutes: 10, from: 22.5, lock: true };
+/** "I use Instagram 30 minutes a day, at most 10 in one go, not after 22:30." */
+const SENTENCE: Deal = FIRST_DEAL;
+const MIN = 60_000;
 const agree = (over: Partial<Deal> = {}) => {
   const saved = { deal: { ...SENTENCE, ...over }, started: '2026-12-01', changedAt: 0 };
   mockDb.settings.deals = { base: null, deals: { [IG]: saved, [TT]: saved, [YT]: saved } };
 };
-const state = async (pkg = IG) => (await turns.dealStateOf(pkg))?.state;
+const state = async (pkg = IG) => (await service.dealStateOf(pkg))?.state;
+/** What was written down about this app today: only what is over, not the visit that goes on. */
+const kept = (pkg = IG) => deals.recordOf(deals.useDeal.getState(), pkg, new Date());
+const ask = (left: number, more = false) => ({ kind: 'ask', left: left * MIN, more });
 beforeEach(() => agree());
 
 describe('one question per opening', () => {
@@ -444,7 +508,7 @@ describe('one question per opening', () => {
     await start(clock(14));
     await user.opens(IG);
     expect(onScreen()).toMatchObject({ route: 'deal', params: { package: IG, label: 'Instagram', over: '0' } });
-    await user.usesTurn(IG);
+    await user.uses(IG);
     expect(onScreen()).toBeNull();
     await user.waits(9.5, () => user.tapsAround(IG));
     expect(count()).toBe(1);
@@ -516,26 +580,44 @@ describe('one question per opening', () => {
 });
 
 describe('one agreement per app', () => {
-  it('leaves you alone for as long as a turn lasts, and is back on the minute', async () => {
+  it('counts only the time in the app, and is back after the minutes in one go', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    // In and out, a chat in between, the screen off: all inside the same turn.
-    await user.waits(3, () => user.tapsAround(IG));
+    await user.uses(IG);
+    await user.waits(4, () => user.tapsAround(IG));
+    // A chat in between and the screen off, both for less than a minute: the same visit, and the time stands still.
     await user.opens(CHAT);
-    await user.waits(2);
+    await user.waits(0.75);
     await user.opens(IG);
-    await user.locks();
     await user.waits(2);
+    await user.locks();
+    await user.waits(0.5);
     await user.unlocks();
     expect(count()).toBe(1);
-    await user.waits(3.2);
-    expect(time()).toBe('14:10');
-    expect(onScreen()).toMatchObject({ route: 'deal', params: { over: '1' }, at: clock(14, 10) });
-    expect(await state()).toEqual({ kind: 'ask', turn: 2, left: 1 });
+    await user.waits(4.1);
+    expect(onScreen()).toMatchObject({ route: 'deal', params: { over: '1' }, at: clock(14, 11) + 15_000 });
+    expect(await state()).toEqual(ask(20, true));
+    expect(kept()).toMatchObject({ spent: 10 * MIN, opens: 1 });
   });
 
-  it('costs no turn to look at the shield and do something else', async () => {
+  it('asks again after a minute somewhere else, with everything that was left', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(3);
+    await user.goesHome();
+    await user.waits(45);
+    await user.opens(IG);
+    expect(onScreen()?.params.over).toBe('0');
+    expect(await state()).toEqual(ask(27));
+    await user.uses(IG);
+    // Ten new minutes in one go: the three from before are another visit.
+    await user.waits(9.5);
+    expect(onScreen()).toBeNull();
+    expect(kept()).toMatchObject({ spent: 3 * MIN, opens: 2 });
+  });
+
+  it('costs nothing to look at the shield and do something else', async () => {
     await start(clock(14));
     for (let i = 0; i < 6; i++) {
       await user.opens(IG);
@@ -544,54 +626,56 @@ describe('one agreement per app', () => {
       else await user.goesHome();
       await user.waits(1);
     }
-    expect(await state()).toEqual({ kind: 'ask', turn: 1, left: 2 });
+    expect(await state()).toEqual(ask(30));
+    expect(kept()).toEqual(NOTHING_YET);
   });
 
-  it('is closed after the last turn, and full again the next morning, not at midnight', async () => {
-    agree({ from: null });
+  it('is used up after the minutes of today, and full again the next morning, not at midnight', async () => {
+    agree({ from: null, lock: true });
     await start(clock(20));
     for (let i = 0; i < 3; i++) {
       await user.opens(IG);
-      await user.usesTurn(IG);
+      await user.uses(IG);
       await user.waits(10);
       expect(onScreen()?.params.over).toBe('1');
       await user.doesSomethingElse();
       await user.waits(5);
     }
     await user.opens(IG);
-    expect(await state()).toEqual({ kind: 'closed', why: 'used', until: clock(6, 0, 15) });
-    expect(await turns.startTurn(IG)).toBe(false);
-    // The other apps have turns of their own.
+    expect(await state()).toEqual({ kind: 'closed', why: 'day', until: clock(6, 0, 15) });
+    expect(await service.openFromShield(IG)).toBe(false);
+    // The other apps have minutes of their own.
     await user.goesHome();
-    expect(await state(TT)).toEqual({ kind: 'ask', turn: 1, left: 2 });
+    expect(await state(TT)).toEqual(ask(30));
     jest.setSystemTime(clock(1, 0, 15));
     await user.opens(IG);
-    expect(await state()).toMatchObject({ kind: 'closed', why: 'used' });
+    expect(await state()).toMatchObject({ kind: 'closed', why: 'day' });
     await user.goesHome();
     jest.setSystemTime(clock(6, 1, 15));
     await user.opens(IG);
-    expect(await state()).toEqual({ kind: 'ask', turn: 1, left: 2 });
+    expect(await state()).toEqual(ask(30));
   });
 
-  it('goes on in the same app with the next turn', async () => {
+  it('goes on in the same app after the shield', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(10);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     expect(onScreen()).toBeNull();
     await user.waits(9.75);
     expect(count()).toBe(2);
     await user.waits(0.4);
     expect(onScreen()?.at).toBe(clock(14, 20));
-    // Opening the app was one time, however many turns it took.
+    // It was opened once, however often they went on.
     expect(mockDb.pauses).toHaveLength(1);
+    expect(kept()).toMatchObject({ opens: 1, passed: 2, spent: 20 * MIN });
   });
 
-  it('closes for the night, also halfway through a turn', async () => {
+  it('closes for the night, also halfway', async () => {
     await start(clock(22, 24));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(7);
     expect(onScreen()).toMatchObject({ params: { over: '1' }, at: clock(22, 30) });
     expect(await state()).toEqual({ kind: 'closed', why: 'late', until: clock(7, 0, 15) });
@@ -601,23 +685,63 @@ describe('one agreement per app', () => {
     expect(await state(TT)).toMatchObject({ kind: 'closed', why: 'late' });
   });
 
-  it('gives one more after the wait, when used up is not final', async () => {
-    agree({ times: 1, lock: false });
+  it('gives five more after a wait, longer every time, when used up is not final', async () => {
+    agree({ day: 10 });
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(10);
-    expect(await state()).toEqual({ kind: 'extra' });
-    await user.usesTurn(IG);
-    expect(await state()).toMatchObject({ kind: 'open', until: clock(14, 20) });
+    expect(await state()).toEqual({ kind: 'extra', of: 'day', wait: 30, more: true });
+    await user.uses(IG);
+    expect(await state()).toMatchObject({ kind: 'open', until: clock(14, 15) });
+    await user.waits(5);
+    expect(await state()).toEqual({ kind: 'extra', of: 'day', wait: 60, more: true });
+    await user.doesSomethingElse();
+    await user.waits(2);
+    await user.opens(IG);
+    expect(await state()).toEqual({ kind: 'extra', of: 'day', wait: 60, more: false });
+    expect(kept()).toMatchObject({ extras: 1, extra: 5 * MIN, spent: 15 * MIN });
+  });
+
+  it('opens a number of times, when that was agreed: going on is not opening again', async () => {
+    agree({ times: 2, lock: true });
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
     await user.waits(10);
-    expect(await state()).toMatchObject({ kind: 'closed', why: 'used' });
+    await user.uses(IG);
+    await user.waits(1);
+    await user.opens(CHAT);
+    await user.waits(0.5);
+    await user.opens(IG);
+    expect(onScreen()).toBeNull();
+    await user.goesHome();
+    await user.waits(3);
+    await user.opens(IG);
+    expect(await state()).toMatchObject({ kind: 'ask', more: false });
+    await user.uses(IG);
+    await user.waits(1);
+    await user.goesHome();
+    await user.waits(3);
+    await user.opens(IG);
+    expect(await state()).toEqual({ kind: 'closed', why: 'times', until: clock(6, 0, 15) });
+  });
+
+  it('stays closed in the morning, when that was agreed', async () => {
+    agree({ early: 9 });
+    await start(clock(8, 50));
+    await user.opens(IG);
+    expect(await state()).toEqual({ kind: 'closed', why: 'early', until: clock(9) });
+    await user.goesHome();
+    await user.waits(11);
+    await user.opens(IG);
+    expect(await state()).toEqual(ask(30));
   });
 
   it('asks again when you go back to the app past the shield', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(10);
     const before = count();
     await user.waits(0.2);
@@ -626,12 +750,12 @@ describe('one agreement per app', () => {
     expect(onScreen()?.route).toBe('deal');
   });
 
-  it('waits for the app you are in, however fast you switch', async () => {
+  it('counts for the app you are in, however fast you switch', async () => {
     await start(clock(14));
     for (const pkg of [IG, TT]) {
       await user.opens(pkg);
-      await user.usesTurn(pkg);
-      await user.waits(1);
+      await user.uses(pkg);
+      await user.waits(0.5);
     }
     // Back and forth without a breath in between: the last one counts.
     mockPhone.under = IG;
@@ -639,38 +763,23 @@ describe('one agreement per app', () => {
     mockPhone.under = TT;
     mockTell(TT);
     await settle();
-    expect(mockPhone.timer).toEqual({ pkg: TT, at: clock(14, 10) });
+    expect(mockPhone.timer).toEqual({ pkg: TT, at: clock(14, 9) + 30_000 });
     await user.goesHome();
     expect(mockPhone.timer).toBeNull();
+    expect([kept(IG).spent, kept(TT).spent]).toEqual([30_000, 30_000]);
   });
 
   it('gives an app you choose later the sentence you gave the others', async () => {
-    mockDb.settings.deals = { base: { ...SENTENCE, times: 5 }, deals: {} };
+    mockDb.settings.deals = { base: { ...SENTENCE, day: 60 }, deals: {} };
     await start(clock(14));
     mockDb.apps.push(app(GAME, 'Candy Crush'));
     await watcher.syncNativeWatchLists();
     await user.opens(GAME);
-    expect(await state(GAME)).toEqual({ kind: 'ask', turn: 1, left: 4 });
-  });
-
-  it('knows a turn that runs after Android closed ScreenLimit, and tells Android until when', async () => {
-    await start(clock(14));
-    await user.opens(IG);
-    await user.usesTurn(IG);
-    expect(mockPhone.quiet[IG]).toBe(clock(14, 10));
-    await user.waits(4);
-    await user.goesHome();
-    expect(mockPhone.quiet[IG]).toBe(clock(14, 10));
-    await screenLimitStarts();
-    await user.opens(IG);
-    expect(onScreen()).toBeNull();
-    await user.waits(6.1);
-    expect(onScreen()?.at).toBe(clock(14, 10));
-    expect(await state()).toEqual({ kind: 'ask', turn: 2, left: 1 });
+    expect(await state(GAME)).toEqual(ask(60));
   });
 
   it('a whole restless evening: never two shields right after each other without a choice in between', async () => {
-    agree({ times: 4, minutes: 5 });
+    agree({ day: 20, stretch: 5, lock: true });
     mockDb.schedules = [plan({ fromHour: 21, toHour: 21.5 })];
     await start(clock(20));
     const apps = [IG, TT, YT, CHAT];
@@ -682,128 +791,197 @@ describe('one agreement per app', () => {
       if (pkg === CHAT) expect(count()).toBe(before);
       const now = await state(pkg);
       if (onScreen() && now?.kind === 'ask' && i % 3) {
-        await user.usesTurn(pkg);
+        await user.uses(pkg);
         used += 1;
         expect(onScreen()).toBeNull();
       } else if (onScreen() && i % 2) await user.doesSomethingElse();
       await user.waits(1 + ((i * 5) % 7));
-      if (onScreen()) expect(['ask', 'extra', 'closed']).toContain((await state(pkg))?.kind);
+      if (onScreen()) expect(['ask', 'closed']).toContain((await state(pkg))?.kind);
       await user.goesHome();
       await user.waits(0.5);
     }
     expect(used).toBeGreaterThan(5);
     expect(new Set(mockPhone.screens.map((x) => x.route))).toEqual(new Set(['deal']));
-    for (const p of [IG, TT, YT]) expect(deals.recordOf(deals.useDeal.getState(), p, new Date()).used).toBeLessThanOrEqual(4);
+    for (const p of [IG, TT, YT]) expect(kept(p).spent).toBeLessThanOrEqual(20 * MIN);
     expect(await state(IG)).toMatchObject({ kind: 'closed', why: 'late' });
   });
 });
 
-describe('a look of less than a minute', () => {
-  const used = (pkg = IG) => deals.recordOf(deals.useDeal.getState(), pkg, new Date()).used;
-
-  it('costs nothing, and the shield asks again after those minutes', async () => {
+describe('time that counts, and time that does not', () => {
+  it('a look of half a minute costs half a minute', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    expect(used()).toBe(1);
-    await user.waits(0.6);
-    await user.goesHome();
-    expect(used()).toBe(0);
-    await user.waits(11);
-    await user.opens(IG);
-    expect(await state()).toEqual({ kind: 'ask', turn: 1, left: 2 });
-    expect(onScreen()?.route).toBe('deal');
-  });
-
-  it('is a turn after all when you come back in the same minutes, on the same clock', async () => {
-    await start(clock(14));
-    await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(0.5);
-    await user.opens(CHAT);
-    expect(used()).toBe(0);
-    expect(await state()).toMatchObject({ kind: 'open', why: 'look', until: clock(14, 10) });
-    await user.waits(4);
-    await user.opens(IG);
-    expect(onScreen()).toBeNull();
-    expect(used()).toBe(1);
-    await user.waits(3);
     await user.goesHome();
-    expect(used()).toBe(1);
+    await user.waits(12);
     await user.opens(IG);
-    await user.waits(3);
-    expect(onScreen()?.at).toBe(clock(14, 10));
+    expect(await state()).toEqual(ask(29.5));
   });
 
-  it('cannot be stretched: a minute of scrolling after another is one turn', async () => {
+  it('in one go cannot be stretched by going in and out', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    for (let i = 0; i < 12; i++) {
+    await user.uses(IG);
+    for (let i = 0; i < 30 && !onScreen(); i++) {
       await user.waits(0.75);
-      await user.goesHome();
-      await user.opens(IG);
       if (onScreen()) break;
+      await user.goesHome();
+      await user.waits(0.25);
+      await user.opens(IG);
     }
-    expect(time()).toBe('14:09');
-    expect(used()).toBe(1);
+    // Ten minutes in the app, with thirteen quarters of a minute outside it.
+    expect(onScreen()?.at).toBe(clock(14, 13) + 15_000);
+    expect(kept()).toMatchObject({ spent: 10 * MIN, opens: 1 });
   });
 
-  it('counts from a minute on', async () => {
+  it('stands still while the phone sleeps', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    await user.waits(1);
-    await user.goesHome();
-    expect(used()).toBe(1);
-  });
-
-  it('gives back the last turn, and the one extra, as what they were', async () => {
-    agree({ times: 1, lock: false });
-    await start(clock(14));
-    await user.opens(IG);
-    await user.usesTurn(IG);
-    await user.waits(0.5);
+    await user.uses(IG);
+    await user.waits(2);
     await user.locks();
-    await user.waits(12);
+    await user.waits(180);
     await user.unlocks();
-    expect(await state()).toEqual({ kind: 'ask', turn: 1, left: 0 });
-    await user.usesTurn(IG);
-    await user.waits(10);
-    expect(await state()).toEqual({ kind: 'extra' });
-    await user.usesTurn(IG);
-    await user.waits(0.5);
-    await user.goesHome();
-    await user.waits(12);
-    await user.opens(IG);
-    expect(await state()).toEqual({ kind: 'extra' });
+    expect(await state()).toEqual(ask(28));
   });
 
-  it('holds when Android closes ScreenLimit in between', async () => {
+  it('cannot use up the day when the phone fell asleep without a word, or the clock was changed', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    await user.waits(0.5);
-    await user.goesHome();
-    await screenLimitStarts();
-    expect(used()).toBe(0);
-    await user.opens(IG);
-    expect(used()).toBe(1);
+    await user.uses(IG);
+    // No "screen off" came, and the timer finds the screen off.
+    mockPhone.screenOn = false;
+    await user.waits(240);
+    mockPhone.screenOn = true;
+    // The first thing they touch in it brings the shield up: the timer did not.
+    await user.tapsAround(IG);
+    expect(onScreen()?.params.over).toBe('1');
+    expect(await state()).toEqual(ask(20, true));
   });
-});
 
-describe('a turn around six in the morning', () => {
-  it('runs on into the new day, and does not count for it', async () => {
+  it('comes back when a phone holds the timer back to save battery', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    mockPhone.timer = null;
+    await user.waits(8);
+    await user.tapsAround(IG);
+    expect(onScreen()).toBeNull();
+    await user.waits(1.2);
+    await user.tapsAround(IG); // the last minute was missed, so this says it
+    expect(mockPhone.messages).toHaveLength(1);
+    mockPhone.timer = null;
+    await user.waits(1);
+    await user.tapsAround(IG);
+    expect(onScreen()?.params.over).toBe('1');
+  });
+
+  it('begins again at six in the morning, also halfway', async () => {
     agree({ from: null });
     await start(clock(5, 55));
     await user.opens(YT);
-    await user.usesTurn(YT);
+    await user.uses(YT);
     await user.waits(6);
-    expect(await state(YT)).toMatchObject({ kind: 'open', why: 'turn' });
+    expect(await state(YT)).toMatchObject({ kind: 'open', why: 'visit' });
     expect(count()).toBe(1);
-    await user.waits(4.2);
-    expect(onScreen()?.params).toMatchObject({ package: YT, over: '1' });
-    expect(await state(YT)).toMatchObject({ kind: 'ask', turn: 1 });
+    await user.waits(9.2);
+    expect(onScreen()).toMatchObject({ at: clock(6, 10), params: { package: YT, over: '1' } });
+    expect(await state(YT)).toEqual(ask(20, true));
+    // "1 more minute" came once, and not where the old day would have ended.
+    expect(mockPhone.messages).toEqual([{ app: 'YouTube', at: clock(6, 9) }]);
+  });
+});
+
+describe('when Android closes ScreenLimit', () => {
+  it('halfway, someone who comes back within a minute goes on with the same minutes', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    expect(mockPhone.quiet[IG]).toBe(clock(14, 10));
+    await user.waits(4);
+    await user.goesHome();
+    expect(mockPhone.quiet[IG]).toBe(clock(14, 5));
+    await screenLimitStarts();
+    await user.opens(IG);
+    expect(onScreen()).toBeNull();
+    await user.waits(6.1);
+    expect(onScreen()?.at).toBe(clock(14, 10));
+    expect(await state()).toEqual(ask(20, true));
+  });
+
+  it('while they are in the app, Android wakes it for the shield, and its log says how long they were in it', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(3);
+    user.androidClosesScreenLimit();
+    await user.waits(4);
+    await user.goesHome();
+    await user.waits(0.5);
+    await user.opens(IG);
+    expect(onScreen()).toBeNull();
+    // Woken a little late (the time outside did not count, but nothing could know that), it lets them go on.
+    await user.waits(2.7);
+    expect(count()).toBe(1);
+    expect(mockPhone.listener).not.toBeNull();
+    expect(kept().spent).toBeGreaterThan(9.4 * MIN);
+    await user.waits(0.5);
+    expect(onScreen()?.route).toBe('deal');
+    expect(await state()).toMatchObject({ kind: 'ask', more: true });
+    expect(kept().spent).toBe(10 * MIN);
+  });
+
+  it('and starts again hours later, only the minutes in the app are gone', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(2);
+    user.androidClosesScreenLimit();
+    await user.waits(3);
+    await user.goesHome();
+    await user.waits(150);
+    await user.opens(IG);
+    expect(onScreen()?.params.over).toBe('0');
+    expect(await state()).toEqual(ask(25));
+  });
+
+  it('and a night went by, those minutes belong to the day they began on', async () => {
+    agree({ from: null });
+    await start(clock(23));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(2);
+    user.androidClosesScreenLimit();
+    await user.waits(3);
+    await user.locks();
+    jest.setSystemTime(clock(9, 0, 15));
+    await screenLimitStarts();
+    expect((mockDb.settings.dealLog as DealLog)['2026-12-14']![IG]).toMatchObject({ spent: 5 * MIN });
+    expect(await state()).toEqual(ask(30));
+  });
+
+  it('and cannot read the log, it counts no more than the minutes in one go', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    user.androidClosesScreenLimit();
+    mockPhone.log = [];
+    jest.setSystemTime(clock(18));
+    mockPhone.under = 'home.screen';
+    mockPhone.seen = null;
+    await screenLimitStarts();
+    expect(kept().spent).toBe(10 * MIN);
+  });
+
+  it('and starts again on its own while they are in it, the shield still comes', async () => {
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(3);
+    await screenLimitStarts();
+    await user.waits(7.1);
+    expect(onScreen()).toMatchObject({ route: 'deal', params: { package: IG } });
   });
 });
 
@@ -811,7 +989,7 @@ describe('the last minute', () => {
   it('says so a minute before the shield is back, and is gone when it is', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(8.75);
     expect(mockPhone.messages).toEqual([]);
     await user.waits(0.5);
@@ -827,12 +1005,12 @@ describe('the last minute', () => {
   it('goes away with the app, and does not come for one you are not in', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(9.2);
     await user.goesHome();
     expect(mockPhone.message).toBeNull();
     await user.opens(TT);
-    await user.usesTurn(TT);
+    await user.uses(TT);
     await user.goesHome();
     await user.waits(12);
     expect(mockPhone.messages).toHaveLength(1);
@@ -842,7 +1020,7 @@ describe('the last minute', () => {
     mockDb.schedules = [plan()];
     await start(clock(14, 53));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(6.25);
     expect(mockPhone.messages).toEqual([{ app: 'Instagram', at: clock(14, 59) }]);
     await user.waits(1);
@@ -853,17 +1031,28 @@ describe('the last minute', () => {
     mockDb.schedules = [plan()];
     await start(clock(14, 58, 14) + 30_000);
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(1.6);
     expect(mockPhone.messages).toEqual([]);
     expect(onScreen()?.at).toBe(clock(15));
+  });
+
+  it('comes before the last minutes of the day, too', async () => {
+    agree({ day: 5 });
+    await start(clock(14));
+    await user.opens(IG);
+    await user.uses(IG);
+    await user.waits(5.2);
+    expect(mockPhone.messages).toEqual([{ app: 'Instagram', at: clock(14, 4) }]);
+    expect(onScreen()?.at).toBe(clock(14, 5));
+    expect(await state()).toMatchObject({ kind: 'extra', of: 'day' });
   });
 
   it('stays away when it is switched off, and the shield still comes on time', async () => {
     mockState.headsUp = false;
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(10);
     expect(mockPhone.messages).toEqual([]);
     expect(onScreen()?.at).toBe(clock(14, 10));
@@ -871,35 +1060,36 @@ describe('the last minute', () => {
 });
 
 describe('the minutes next to the phone\'s clock', () => {
-  it('count down to the end of the turn for as long as they are in the app, and call nobody back', async () => {
+  it('count down for as long as they are in the app, stand still outside it, and call nobody back', async () => {
     agree({ from: null });
     await start(clock(15));
     await user.opens(IG);
     expect(mockPhone.clock).toBeNull();
-    await user.usesTurn(IG);
-    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(15, 10), title: 'Instagram, time 1 of 3' });
+    await user.uses(IG);
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(15, 10), title: 'Instagram, 30\u00a0min left today' });
 
     await user.waits(4);
     await user.opens(CHAT);
     expect(mockPhone.clock).toBeNull();
+    await user.waits(0.5);
     await user.opens(IG);
-    expect(mockPhone.clock?.until).toBe(clock(15, 10));
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(15, 10) + 30_000, title: 'Instagram, 26\u00a0min left today' });
     await user.locks();
     expect(mockPhone.clock).toBeNull();
     await user.unlocks();
-    expect(mockPhone.clock?.until).toBe(clock(15, 10));
+    expect(mockPhone.clock?.until).toBe(clock(15, 10) + 30_000);
 
     await user.waits(6.2);
     expect(onScreen()?.route).toBe('deal');
     expect(mockPhone.clock).toBeNull();
   });
 
-  it('stop where the evening begins, and say so for the emergency open too', async () => {
-    agree({ times: 2, minutes: 20 });
+  it('stop where the evening begins, or the day is used up, and say so for the emergency open too', async () => {
+    agree({ day: 60, stretch: 20 });
     await start(clock(22, 20));
     await user.opens(IG);
-    await user.usesTurn(IG);
-    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(22, 30), title: 'Instagram, time 1 of 2' });
+    await user.uses(IG);
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(22, 30), title: 'Instagram, 1h left today' });
     await user.waits(10.1);
     await user.needsItNow(IG);
     expect(mockPhone.clock?.title).toBe('Instagram');
@@ -911,7 +1101,7 @@ describe('the minutes next to the phone\'s clock', () => {
     agree({ from: null });
     await start(clock(15));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     expect(mockPhone.clock).toBeNull();
   });
 });
@@ -920,7 +1110,7 @@ describe('something that closes an app while it is open', () => {
   it('closes it at once, also next to ScreenLimit on a split screen', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(2);
     await focus.startFocus(30, [IG, TT, YT]);
     await user.waits(0.1);
@@ -930,11 +1120,11 @@ describe('something that closes an app while it is open', () => {
 });
 
 describe('a set time', () => {
-  it('closes every app at its hour, also halfway through a turn, and opens them after it', async () => {
+  it('closes every app at its hour, also halfway, and opens them after it', async () => {
     mockDb.schedules = [plan()];
     await start(clock(14, 55));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     expect(mockPhone.quiet[IG]).toBe(clock(15)); // not 15:05
     await user.waits(5.2);
     expect(onScreen()).toMatchObject({ route: 'deal', params: { over: '1' }, at: clock(15) });
@@ -945,8 +1135,8 @@ describe('a set time', () => {
     await user.goesHome();
     jest.setSystemTime(clock(17));
     await user.opens(IG);
-    // The five minutes that were left are over by then; the other turns are still there.
-    expect(await state()).toEqual({ kind: 'ask', turn: 2, left: 1 });
+    // Five minutes were used before it; the others are still there.
+    expect(await state()).toEqual(ask(25));
   });
 
   it('keeps to its days and its apps', async () => {
@@ -964,8 +1154,8 @@ describe('a set time', () => {
     await user.opens(IG);
     expect(await state()).toMatchObject({ why: 'quiet' });
     await plans.openAgain();
-    expect(await state()).toMatchObject({ kind: 'ask', turn: 1 });
-    await user.usesTurn(IG);
+    expect(await state()).toEqual(ask(30));
+    await user.uses(IG);
     // Not cut short by the set time that was ended.
     expect(await state()).toMatchObject({ kind: 'open', until: clock(15, 20) });
     await user.goesHome();
@@ -1013,7 +1203,7 @@ describe('a set time', () => {
   it('reaches Android at once, for while ScreenLimit is not running', async () => {
     await start(clock(14, 55));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     expect(mockPhone.quiet[IG]).toBe(clock(15, 5));
     await plans.savePlan(plan());
     expect(mockPhone.quiet[IG]).toBe(clock(15));
@@ -1030,11 +1220,11 @@ describe('a set time', () => {
   });
 });
 
-describe('"Quiet time" and "Done for today"', () => {
-  it('"Quiet time" closes every app at once, also in a turn, and gives the turn back after it', async () => {
+describe('"Shield up" and "Done for today"', () => {
+  it('"Shield up" closes every app at once, also halfway, and leaves the minutes as they were', async () => {
     await start(clock(14));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(1);
     await user.opensScreenLimit();
     await focus.startFocus(30, [IG, TT, YT]);
@@ -1048,8 +1238,7 @@ describe('"Quiet time" and "Done for today"', () => {
     await plans.openAgain();
     await user.waits(1);
     await user.opens(IG);
-    expect(onScreen()).toBeNull();
-    expect(await state()).toMatchObject({ kind: 'open', until: clock(14, 10) });
+    expect(await state()).toEqual(ask(29));
   });
 
   it('a lock on it holds until the end, next to a set time that can be stopped', async () => {
@@ -1070,12 +1259,12 @@ describe('"Quiet time" and "Done for today"', () => {
     await user.opens(IG);
     expect(await state()).toEqual({ kind: 'closed', why: 'done', until: clock(6, 0, 15) });
     expect(await state(TT)).toMatchObject({ kind: 'ask' });
-    // "Open my apps again" is about the quiet time, not about this one.
+    // "Shield down" is about the other one, not about this.
     await focus.startFocus(30, [IG, TT, YT]);
     await plans.openAgain();
     expect(await state()).toMatchObject({ why: 'done' });
     await done.openAgainToday(IG);
-    expect(await state()).toMatchObject({ kind: 'ask', turn: 1 });
+    expect(await state()).toEqual(ask(30));
   });
 
   it('pressed twice is still one, and it survives a restart', async () => {
@@ -1091,7 +1280,7 @@ describe('"Quiet time" and "Done for today"', () => {
 
 describe('the emergency button', () => {
   it('opens ten minutes, once a day for all apps, and then holds again', async () => {
-    agree({ times: 0 });
+    agree({ day: 0 });
     await start(clock(14));
     await user.opens(IG);
     expect(await user.needsItNow(IG)).toBe(true);
@@ -1114,33 +1303,40 @@ describe('the emergency button', () => {
     expect(onScreen()?.route).toBe('deal');
   });
 
-  it('costs no turn, also when they are out again at once', async () => {
+  it('costs none of the minutes, and they go on where they were', async () => {
     await start(clock(14));
     await user.opens(IG);
     await user.needsItNow(IG);
     await user.waits(0.5);
     await user.goesHome();
-    expect(deals.recordOf(deals.useDeal.getState(), IG, new Date()).used).toBe(0);
+    expect(kept()).toMatchObject({ spent: 0, opens: 0 });
+    await user.opens(IG);
+    await user.waits(9.75);
+    expect(onScreen()?.at).toBe(clock(14, 10));
+    expect(await state()).toEqual(ask(30));
+    await user.uses(IG);
+    await user.waits(9.75);
+    expect(onScreen()).toBeNull();
   });
 });
 
 describe('what is kept to look back at', () => {
   const today = () => (mockDb.settings.dealLog as DealLog)['2026-12-14']![IG]!;
-  it('says that the emergency button was used, with what was agreed that day, and does not count it as a turn', async () => {
-    agree();
+  it('says that the emergency button was used, with what was agreed that day', async () => {
     await start(clock(15));
     await user.opens(IG);
     await user.needsItNow(IG);
-    expect(today()).toMatchObject({ used: 0, emergency: true, times: 3, minutes: 10 });
+    expect(today()).toMatchObject({ spent: 0, emergency: true, day: 30 });
     await user.goesHome();
     await user.waits(11);
     await user.opens(IG);
-    await user.usesTurn(IG);
-    expect(today()).toMatchObject({ used: 1, emergency: true, times: 3 });
+    await user.uses(IG);
+    await user.waits(2);
+    await user.goesHome();
+    expect(today()).toMatchObject({ spent: 2 * MIN, opens: 1, emergency: true, day: 30 });
   });
 
-  it('counts what they chose instead, before and after a turn', async () => {
-    agree();
+  it('counts what they chose instead, at the start and after the minutes in one go', async () => {
     await start(clock(15));
     await user.opens(IG);
     const chooses = async () => {
@@ -1148,13 +1344,13 @@ describe('what is kept to look back at', () => {
       await user.doesSomethingElse();
     };
     await chooses();
-    expect(today()).toMatchObject({ used: 0, times: 3, did: { read: 1 } });
+    expect(today()).toMatchObject({ opens: 0, day: 30, did: { read: 1 } });
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(10.1);
     expect(onScreen()?.params.over).toBe('1');
     await chooses();
-    expect(today()).toMatchObject({ used: 1, did: { read: 2 } });
+    expect(today()).toMatchObject({ opens: 1, spent: 10 * MIN, did: { read: 2 } });
     // Nothing is kept about an app without an agreement.
     await deals.useDeal.getState().note(GAME, (r) => choseInstead(r, 'read'));
     expect((mockDb.settings.dealLog as DealLog)['2026-12-14']![GAME]).toBeUndefined();
@@ -1166,13 +1362,13 @@ describe('a sentence from the question on Sunday', () => {
     agree();
     await start(clock(20, 0, 20));
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.goesHome();
-    await deals.useDeal.getState().changeTomorrow(IG, { ...SENTENCE, times: 1 });
-    await turns.dealsChanged([IG]);
-    expect(await turns.dealStateOf(IG)).toMatchObject({ deal: { times: 3 } });
+    await deals.useDeal.getState().changeTomorrow(IG, { ...SENTENCE, day: 20 });
+    await service.dealsChanged([IG]);
+    expect(await service.dealStateOf(IG)).toMatchObject({ deal: { day: 30 } });
     jest.setSystemTime(clock(9, 0, 21));
-    expect(await turns.dealStateOf(IG)).toMatchObject({ deal: { times: 1 }, state: { kind: 'ask', turn: 1, left: 0 } });
+    expect(await service.dealStateOf(IG)).toMatchObject({ deal: { day: 20 }, state: ask(20) });
   });
 });
 
@@ -1224,9 +1420,9 @@ describe('coming from the version with separate limits', () => {
     deals.useDeal.getState().forget();
     delete mockDb.settings.deals;
     await moveIn();
-    expect(dealOf(IG)).toEqual({ times: 4, minutes: 10, from: 23, lock: true });
+    expect(dealOf(IG)).toEqual({ ...FIRST_DEAL, day: 40, stretch: 20, from: 23 });
     // No App limit: the shield asked every time, without a maximum.
-    expect(dealOf(TT)).toEqual({ times: null, minutes: 20, from: 23, lock: true });
+    expect(dealOf(TT)).toEqual({ ...FIRST_DEAL, day: null, stretch: 20, from: 23 });
     // The evening is in the sentences now; the other block goes on as a set time.
     expect(mockDb.schedules.map((p) => p.id)).toEqual(['study']);
   });
@@ -1238,7 +1434,7 @@ describe('coming from the version with separate limits', () => {
     deals.useDeal.getState().forget();
     delete mockDb.settings.deals;
     await moveIn();
-    expect(dealOf(YT)).toEqual({ times: 3, minutes: 10, from: null, lock: true });
+    expect(dealOf(YT)).toEqual({ ...FIRST_DEAL, day: 30, stretch: 15, from: null });
   });
 
   it('leaves the evening alone that someone makes after "Delete everything"', async () => {
@@ -1255,13 +1451,27 @@ describe('coming from the version with separate limits', () => {
   });
 
   it('happens once, and leaves an agreement that is there alone', async () => {
-    agree({ times: 2 });
+    agree({ day: 20 });
     await start(clock(14));
     await moveIn();
-    expect(dealOf(IG)).toMatchObject({ times: 2 });
+    expect(dealOf(IG)).toMatchObject({ day: 20 });
     mockDb.schedules = [plan({ id: 'late', fromHour: 22, toHour: 6 })];
     await moveIn();
     expect(mockDb.schedules).toHaveLength(1);
+  });
+});
+
+describe('coming from a test app that counted turns', () => {
+  it('makes minutes of them, for the sentence and for today', async () => {
+    const old = { times: 3, minutes: 10, from: 22.5, lock: true };
+    mockDb.settings.deals = { base: old, deals: { [IG]: { deal: old, started: '2026-12-10', changedAt: 0 }, [TT]: { deal: { ...old, times: null }, started: '2026-12-10', changedAt: 0 } } };
+    mockDb.settings.dealLog = { '2026-12-14': { [IG]: { used: 1, extra: false, until: 0, times: 3, minutes: 10 } } };
+    await start(clock(14));
+    expect(deals.useDeal.getState().deals[IG]?.deal).toEqual(FIRST_DEAL);
+    expect(deals.useDeal.getState().deals[TT]?.deal).toEqual({ ...FIRST_DEAL, day: null });
+    expect(await state()).toEqual(ask(20));
+    // An app chosen later gets the same.
+    expect(await state(YT)).toEqual(ask(30));
   });
 });
 
@@ -1272,7 +1482,7 @@ describe('the widget on the home screen', () => {
     mockPhone.widget = [];
     await user.waits(1);
     await user.opens(IG);
-    await user.usesTurn(IG);
+    await user.uses(IG);
     await user.waits(3);
     await user.goesHome();
     expect(mockPhone.widget).toContain('read');
@@ -1319,19 +1529,20 @@ describe('a website that stays closed', () => {
     expect(count()).toBe(2);
   });
 
-  it('leaves the turn of a browser with an agreement as it was', async () => {
+  it('stands on top of a browser with an agreement, whose time stands still meanwhile', async () => {
     mockDb.apps.push(app(CHROME, 'Chrome'));
     mockDb.settings.deals = { base: SENTENCE, deals: {} };
     await start(clock(14));
     await user.opens(CHROME);
-    await user.usesTurn(CHROME);
+    await user.uses(CHROME);
     await user.waits(2);
     await user.visits('www.reddit.com');
     expect(onScreen()?.route).toBe('site');
+    await user.waits(0.5);
     await user.opensAnyway();
     expect(onScreen()).toBeNull();
     await user.waits(8.1);
-    expect(onScreen()).toMatchObject({ route: 'deal', at: clock(14, 10) });
+    expect(onScreen()).toMatchObject({ route: 'deal', at: clock(14, 10) + 30_000 });
   });
 });
 
@@ -1365,7 +1576,7 @@ describe('when Android does not let our screen come up', () => {
 });
 
 /**
- * Days nobody thought of: someone opens apps, walks away from shields, locks the phone, starts "Quiet time", changes
+ * Days nobody thought of: someone opens apps, walks away from shields, locks the phone, puts the shield up, changes
  * their sentence, and Android closes ScreenLimit now and then. Whatever they do, these must hold. The dice are seeded:
  * a day that goes wrong can be played again (RANDOM_FROM=<seed> RANDOM_DAYS=1).
  */
@@ -1391,7 +1602,9 @@ describe('whole days, at random', () => {
     const roll = dice(seed);
     const pick = <T,>(list: readonly T[]): T => list[Math.floor(roll() * list.length)]!;
     const chance = (n: number) => roll() < n;
-    const wanted = (): Deal => ({ times: pick([0, 1, 2, 3, 4, null]), minutes: pick([5, 10, 20]), from: pick([21, 22.5, 0, null]), lock: chance(0.7) });
+    const wanted = (): Deal => ({
+      day: pick([0, 5, 15, 30, 30, 60, null]), stretch: pick([5, 10, 20]), from: pick([21, 22.5, 0, null]), early: pick([null, null, null, 9]), times: pick([null, null, 3, 6]), longer: chance(0.3), lock: chance(0.5),
+    });
     const story: string[] = [];
     const say = (what: string) => story.push(`${time()} ${what}`);
     const fail = (what: string): never => {
@@ -1408,60 +1621,106 @@ describe('whole days, at random', () => {
     for (const pkg of AGREED) say(`${pkg}: ${JSON.stringify(first[pkg]!.deal)}`);
     say(`set times: ${JSON.stringify(mockDb.schedules.map((x) => [x.fromHour, x.toHour, x.packages, x.unbreakable]))}`);
 
-    /** When the turn they took would end by itself. */
-    const ends: Record<string, number> = {};
-    /** Minutes in front, turns started and changes, per app since 06:00. */
-    let book: Record<string, { front: number; turns: number; free: boolean }> = {};
-    const page = (pkg: string) => (book[pkg] ??= { front: 0, turns: 0, free: false });
+    /** Per app since 06:00: in it (not in the emergency minutes), opened, shields after the minutes in one go, and what they took on top. */
+    type Page = { front: number; opened: number; overs: number; extras: number };
+    let book: Record<string, Page> = {};
+    const page = (pkg: string) => (book[pkg] ??= { front: 0, opened: 0, overs: 0, extras: 0 });
+    /** In it since they passed its shield, and when they were in it last. */
+    const run: Record<string, number> = {};
+    const lastIn: Record<string, number> = {};
+    /** The minutes of the emergency open do not count. */
+    const free: Record<string, number> = {};
+    /** Their sentence was changed today: then the numbers of this book say nothing. */
+    let changed = new Set<string>();
+    /** The app they were in at the last look. */
+    let before: string | null = null;
+    /** Whether ScreenLimit was running then, or else the app whose visit it had written down when it was closed. */
+    let knew: boolean | string = true;
     let openTooLong = 0;
+    /** In an app while ScreenLimit was closed, after what Android was told is over. */
+    let unseen = 0;
     let wrongClock = 0;
     let seen = count();
     let last = Date.now();
 
     async function look(): Promise<void> {
       const at = Date.now();
-      const passed = at - last;
+      let passed = at - last;
       const sixth = new Date(at).setHours(6, 0, 0, 0);
       if (last < sixth && at >= sixth) {
         book = {};
-        // A turn from before six runs on, on yesterday's account.
-        for (const pkg of AGREED) if ((ends[pkg] ?? 0) > at) page(pkg).front -= ends[pkg]! - at;
+        changed = new Set();
+        for (const pkg of AGREED) run[pkg] = 0;
+        passed = at - sixth;
       }
       last = at;
       const { under, ours, screenOn, open, message, clock: minutes } = mockPhone;
+      const running = mockPhone.listener !== null;
       if (open.length > 1) fail(`two shields at once: ${open.join(', ')}`);
-      if (seen < count()) {
+      const inApp = !ours && screenOn && AGREED.includes(under);
+      // Until the shield came up they were in it.
+      const about = seen < count() ? mockPhone.screens[count() - 1]!.params.package! : null;
+      const wasIn = inApp ? under : about !== null && about === before ? about : null;
+      before = inApp ? under : null;
+      // Closed while they were in it: Android's log says how long that went on. Back within a minute while it is
+      // closed, nothing knows: at most that minute is not counted.
+      const known = knew === true || knew === wasIn;
+      knew = running || ((mockDb.settings.dealVisit as { pkg: string } | null)?.pkg ?? false);
+      if (wasIn && known && at > (free[wasIn] ?? 0)) {
+        page(wasIn).front += passed;
+        run[wasIn] = (run[wasIn] ?? 0) + passed;
+        if (passed > 1000) lastIn[wasIn] = at;
+      }
+      unseen = inApp && !running && at > (mockPhone.quiet[under] ?? 0) ? unseen + passed : 0;
+      if (unseen > 10_000) fail(`in ${under} without anyone looking`);
+      if (about !== null) {
         seen = count();
         const shield = mockPhone.screens[seen - 1]!;
-        const about = shield.params.package!;
         if (!AGREED.includes(about)) fail(`a shield over ${about}`);
         if (about !== under) fail(`the shield of ${about} over ${under}`);
-        const st = await state(about);
-        say(`   shield over ${about}: ${JSON.stringify(st)}`);
-        const kind = shield.params.over === '1' ? 'after a turn' : st?.kind === 'closed' ? st.why : (st?.kind ?? 'none');
+        const moment = (await service.dealStateOf(about))!;
+        const st = moment.state;
+        const over = shield.params.over === '1';
+        if (over) page(about).overs += 1;
+        say(`   shield over ${about}${over ? ' (over)' : ''}: ${JSON.stringify(st)} ${JSON.stringify(moment.record)}`);
+        const kind = st.kind === 'closed' ? st.why : st.kind === 'ask' && st.more ? 'more' : st.kind;
         shields[kind] = (shields[kind] ?? 0) + 1;
-        const byRule = st?.kind === 'closed' && st.why !== 'used';
-        if ((ends[about] ?? 0) > at + 1000 && !byRule) fail(`a shield in the middle of a turn, ${Math.round((ends[about]! - at) / 1000)} s too early`);
+        if (!changed.has(about)) {
+          const { front, opened, extras, overs } = page(about);
+          const { deal } = moment;
+          const slack = 6000 * (1 + overs);
+          // The minutes of the emergency open are no visit: after them it asks as for the first time.
+          const justIn = at - (lastIn[about] ?? 0) < 59_000 && at > (free[about] ?? 0) + MIN;
+          if (kind === 'ask' && justIn) fail('asked again within a minute');
+          if (kind === 'more' && run[about]! < deal.stretch * MIN - 6000) fail(`a shield halfway: ${Math.round(run[about]! / 1000)} s of ${deal.stretch} min`);
+          const used = kind === 'day' || (st.kind === 'extra' && st.of === 'day');
+          if (used && front < deal.day! * MIN + extras * 5 * MIN - 30_000 - slack) fail(`"used up" after ${Math.round(front / 1000)} s, ${deal.day} min agreed`);
+          if ((kind === 'times' || (st.kind === 'extra' && st.of === 'times')) && opened < deal.times!) fail(`opened ${opened} times, ${deal.times} agreed`);
+        }
       }
-      const inApp = !ours && screenOn && AGREED.includes(under);
-      if (inApp) page(under).front += passed;
-      const st = inApp ? await state(under) : null;
+      const st = inApp && running ? await state(under) : null;
       openTooLong = st && st.kind !== 'open' ? openTooLong + passed : 0;
       if (openTooLong > 10_000) fail(`in ${under} without a shield: ${JSON.stringify(st)}`);
-      if (message !== null && (!screenOn || ours || !inApp)) fail(`"1 more minute of ${message}" while not in it`);
-      if (minutes && (!inApp || minutes.pkg !== under)) fail(`the minutes of ${minutes.pkg} next to the clock while not in it`);
+      if (running && message !== null && (!screenOn || ours || !inApp)) fail(`"1 more minute of ${message}" while not in it`);
+      if (running && minutes && (!inApp || minutes.pkg !== under)) fail(`the minutes of ${minutes.pkg} next to the clock while not in it`);
       wrongClock = st?.kind === 'open' && Math.abs((minutes?.until ?? 0) - st.until) > 1000 ? wrongClock + passed : 0;
       if (wrongClock > 10_000) fail(`the clock says ${minutes ? new Date(minutes.until).toTimeString().slice(0, 8) : 'nothing'}, it is ${JSON.stringify(st)}`);
     }
 
-    /** What they had can never be more than the sentence, the emergency open, and the looks that were free. */
-    function count24h(): void {
+    /** ScreenLimit counted what they really did, and that is never more than the sentence and what they took on top. */
+    function balance(): void {
+      if (!mockPhone.listener) return;
       for (const pkg of AGREED) {
-        const { deal } = first[pkg]!;
-        const { front, turns: started, free } = page(pkg);
-        if (deal.times === null || free) continue;
-        const most = deal.times * deal.minutes + (deal.lock ? 0 : deal.minutes) + 10 + started * 1.2 + 2;
-        if (front / 60_000 > most) fail(`${Math.round(front / 60_000)} minutes in ${pkg}, at most ${Math.round(most)}`);
+        if (changed.has(pkg)) continue;
+        const s = deals.useDeal.getState();
+        const deal = deals.dealOf(s, pkg, new Date())!;
+        const { front, overs, extras } = page(pkg);
+        const since = deals.sinceOf(s, pkg, new Date());
+        const counted = kept(pkg).spent + (since === null ? 0 : Date.now() - since);
+        // A shield can be five seconds late here, and those do not count.
+        const slack = 6000 * (1 + overs);
+        if (counted > front + 2000 || counted < front - slack) fail(`${Math.round(front / 1000)} s in ${pkg}, ${Math.round(counted / 1000)} s counted`);
+        if (deal.day !== null && front > (deal.day + extras * 5) * MIN + slack) fail(`${Math.round(front / MIN)} minutes in ${pkg}, at most ${deal.day + extras * 5}`);
       }
     }
 
@@ -1481,20 +1740,21 @@ describe('whole days, at random', () => {
           const other = pick([CHAT, GAME, ...AGREED.filter((x) => x !== pkg)]);
           say(`leaves the shield for ${other}`);
           await user.opens(other);
-        } else if (r < 0.32) {
+        } else if (r < 0.3) {
           say('needs it now');
-          if (await user.needsItNow(pkg)) ends[pkg] = 0;
+          if (await user.needsItNow(pkg)) free[pkg] = Date.now() + 10 * MIN;
           else await user.doesSomethingElse();
-        } else if (r < 0.36 && st?.kind === 'ask') {
+        } else if (r < 0.33 && st?.kind === 'ask') {
           say('done for today');
           await user.isDoneForToday(pkg);
         } else if (st?.kind === 'ask' || st?.kind === 'extra') {
-          if (r < 0.8) {
-            say(`uses a turn of ${pkg}`);
-            page(pkg).turns += 1;
-            const deal = (await turns.dealStateOf(pkg))!.deal;
-            ends[pkg] = Date.now() + deal.minutes * 60_000;
-            await user.usesTurn(pkg);
+          if (r < 0.85) {
+            say(st.kind === 'extra' ? `takes more of ${pkg} after all` : `uses ${pkg}`);
+            if (st.kind === 'extra' && st.of === 'day') page(pkg).extras += 1;
+            if (!st.more) page(pkg).opened += 1;
+            run[pkg] = 0;
+            await user.uses(pkg);
+            if (onScreen()) fail(`the shield did not open: ${JSON.stringify(await state(pkg))}`);
           } else {
             say('does something else');
             await user.doesSomethingElse();
@@ -1518,47 +1778,53 @@ describe('whole days, at random', () => {
           const pkg = pick([...AGREED, ...AGREED, CHAT, GAME]);
           say(`opens ${pkg}`);
           await user.opens(pkg);
-        } else if (r < 0.66) {
+        } else if (r < 0.68) {
           const min = chance(0.4) ? roll() * 0.9 : roll() * 16;
           say(`waits ${min.toFixed(1)} min in ${mockPhone.under}`);
           await user.waits(min, look);
         } else if (r < 0.8) {
           say('goes home');
           await user.goesHome();
-          await user.waits(roll() * 25, look);
+          await user.waits(chance(0.3) ? roll() * 0.9 : roll() * 25, look);
         } else if (r < 0.88) {
           say('locks the phone');
           await user.locks();
-          await user.waits(roll() * (chance(0.3) ? 180 : 12), look);
+          await user.waits(roll() * (chance(0.3) ? 180 : chance(0.3) ? 0.9 : 12), look);
           say('unlocks it');
           await user.unlocks();
-        } else if (r < 0.91) {
+        } else if (r < 0.905) {
           const min = pick([15, 30, 60]);
-          say(`quiet time, ${min} min`);
+          say(`shield up, ${min} min`);
           const session = await focus.startFocus(min, AGREED);
           if (chance(0.3)) await focus.lockFocus(session);
           await user.waits(0.1, look);
-        } else if (r < 0.94) {
+        } else if (r < 0.925) {
           const pkg = pick(AGREED);
           const to = wanted();
           const waits = await deals.useDeal.getState().change(pkg, to);
-          await turns.dealsChanged([pkg]);
+          await service.dealsChanged([pkg]);
           say(`changes ${pkg} to ${JSON.stringify(to)}${waits ? ', from tomorrow' : ''}`);
-          for (const x of AGREED) page(x).free = true;
+          changed.add(pkg);
           await user.waits(0.1, look);
-        } else if (r < 0.97) {
+        } else if (r < 0.945) {
           say('Android closes ScreenLimit, and starts it again');
           await user.goesHome();
           await screenLimitStarts();
+        } else if (r < 0.97) {
+          say(`Android closes ScreenLimit in ${mockPhone.under}`);
+          user.androidClosesScreenLimit();
         } else {
           say('opens ScreenLimit');
+          mockSee(null);
+          mockPhone.ours = true;
+          if (!mockPhone.listener) await screenLimitStarts();
           await user.opensScreenLimit();
           await user.waits(roll() * 2, look);
           await user.goesHome();
         }
       }
       await look();
-      count24h();
+      balance();
     }
   }
 
@@ -1566,11 +1832,11 @@ describe('whole days, at random', () => {
     for (let i = 0; i < DAYS; i++) {
       if (i > 0) {
         Object.assign(mockDb, { schedules: [], sessions: [], settings: {}, pauses: [] });
-        Object.assign(mockPhone, { under: 'home.screen', ours: false, screenOn: true, timer: null, screens: [], open: [], listener: null, watched: new Set(), quiet: {}, messages: [], message: null });
+        Object.assign(mockPhone, { under: 'home.screen', ours: false, screenOn: true, timer: null, screens: [], open: [], listener: null, watched: new Set(), quiet: {}, messages: [], message: null, clock: null, pending: null, log: [], seen: null });
       }
       await day(FROM + i);
     }
     if (process.env.RANDOM_DAYS) console.log(JSON.stringify(shields));
-    else for (const kind of ['ask', 'after a turn', 'extra', 'used', 'late', 'quiet', 'done', 'never']) expect(shields[kind] ?? 0).toBeGreaterThan(3);
+    else for (const kind of ['ask', 'more', 'extra', 'day', 'times', 'late', 'early', 'quiet', 'done', 'never']) expect(shields[kind] ?? 0).toBeGreaterThan(3);
   }, 600_000);
 });

@@ -434,7 +434,7 @@ object ForegroundBus {
    * the service while someone was scrolling. Not when an app reported meanwhile.
    */
   fun publishAlreadyOpen(current: String?) {
-    if (lastPackage != null || current == null) return
+    if ((lastPackage != null && lastPackage != SCREEN_OFF) || current == null) return
     publishForeground(current, "usage-stats")
   }
 
@@ -559,9 +559,12 @@ object ForegroundBus {
     }
   }
 
-  /** Clears the debounce, so the next event is always reported. */
+  /**
+   * Clears the debounce, so the next event is always reported. With the screen
+   * off there is none to clear, and that it is off must be known on waking.
+   */
   fun reset() {
-    lastPackage = null
+    if (lastPackage != SCREEN_OFF) lastPackage = null
     lastAt = 0L
   }
 }

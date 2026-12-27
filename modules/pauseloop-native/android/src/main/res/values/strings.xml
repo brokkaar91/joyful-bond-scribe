@@ -7,7 +7,7 @@
   <string name="screenlimit_stopped_title">Your shield is off</string>
   <string name="screenlimit_stopped_text">Android switched ScreenLimit off, so your apps open without a shield. Tap to switch it back on.</string>
   <string name="screenlimit_widget_timeleft">My agreements</string>
-  <string name="screenlimit_widget_timeleft_desc">How often each of your apps is still okay today. One tap closes them all for a while.</string>
+  <string name="screenlimit_widget_timeleft_desc">How long each of your apps is still okay today. One tap closes them all for a while.</string>
   <string name="screenlimit_widget_screentime">Total screen time</string>
   <string name="screenlimit_widget_screentime_desc">Your total screen time today, every app together, against your usual day. Choose its look in ScreenLimit.</string>
 </resources>

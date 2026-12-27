@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { addDays, dayKey } from '@/lib/day';
-import { dealDay, type DealLog, type DealRecord } from '@/lib/deal';
+import { NOTHING_YET, dealDay, type DealLog, type DealRecord } from '@/lib/deal';
 import type { AgreedApp } from '@/lib/month';
 import type { DayUsage } from '@/lib/usage';
 
@@ -24,10 +24,11 @@ export function exampleWeeks(apps: AgreedApp[], now: Date, instead: string[]): {
     const perPackage: Record<string, number> = {};
     log[day(ago)] = Object.fromEntries(
       apps.map(({ pkg, saved }, i): [string, DealRecord] => {
-        const { times, minutes } = saved.deal;
-        const some = Math.max(0, (times ?? 4) - 1 - ((ago + i) % 3 === 0 ? 1 : 0));
-        perPackage[pkg] = ago === 19 ? 240 : some * minutes;
-        return [pkg, { used: ago % 6 === 2 ? (times ?? 4) : some, extra: false, until: 0, times, minutes, emergency: i === 0 && (ago === 12 || ago === 25), did: ago % 2 === 0 ? { [chosen[ago % chosen.length]!]: 1 } : {} }];
+        const agreed = saved.deal.day;
+        // About two thirds of it, a little different every day, and once in a while all of it.
+        const some = Math.round((agreed ?? 40) * (ago % 6 === 2 ? 1 : 0.55 + ((ago * 7 + i * 5) % 4) * 0.05));
+        perPackage[pkg] = ago === 19 ? 240 : some;
+        return [pkg, { ...NOTHING_YET, spent: some * 60_000, opens: 4 + ((ago + i) % 5), day: agreed, emergency: i === 0 && (ago === 12 || ago === 25), did: ago % 2 === 0 ? { [chosen[ago % chosen.length]!]: 1 } : {} }];
       }),
     );
     usage.push({ key: day(ago), perPackage, total: 200 });

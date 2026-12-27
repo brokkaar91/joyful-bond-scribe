@@ -6,7 +6,7 @@ import type { DayUsage } from './usage';
 /**
  * The month in little shields (Geoff, 2026-12-27: "Een vol schildje voor elke
  * dag die lukte"). A full one is a day they kept to what they agreed, half is a
- * day with the emergency button or the one extra. There is no streak, so
+ * day with the emergency button or extra minutes. There is no streak, so
  * nothing can break. Pure, so it is tested.
  */
 export type DayMark = 'kept' | 'half' | 'empty';
@@ -20,13 +20,13 @@ export type AgreedApp = { pkg: string; saved: SavedDeal };
  */
 export function dayMark(saved: SavedDeal, record: DealRecord | undefined, minutes: number, day: string): DayMark {
   const deal = dealOn(saved, day);
-  const times = record ? record.times : deal.times;
-  if (times !== null) {
-    const room = (times + (record?.extra ? 1 : 0)) * (record?.minutes ?? deal.minutes) + (record?.emergency ? EMERGENCY_OPEN_MIN : 0);
+  const agreed = record ? record.day : deal.day;
+  if (agreed !== null) {
+    const room = agreed + (record?.extra ?? 0) / 60_000 + (record?.emergency ? EMERGENCY_OPEN_MIN : 0);
     // Open late too: a day of Android can hold the night of two of ours, which start at 06:00.
     if (minutes > room * (deal.from === null ? 2 : 1) * 1.25 + 10) return 'empty';
   }
-  return record?.extra || record?.emergency ? 'half' : 'kept';
+  return record?.extras || record?.emergency ? 'half' : 'kept';
 }
 
 const WORST: DayMark[] = ['empty', 'half', 'kept'];

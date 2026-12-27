@@ -1,5 +1,6 @@
 import { tr } from '@/i18n';
-import type { DealMoment } from '@/lib/deal';
+import { leftMs, type DealMoment } from '@/lib/deal';
+import { formatMinutes } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 /**
@@ -8,11 +9,12 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
  * words are for the backup without the accessibility service, where it is a
  * notification without a sound (TurnClock.kt). It never throws.
  */
-export async function showTurnClock(app: { packageName: string; label: string }, { deal, record, state }: DealMoment, now = new Date()): Promise<void> {
+export async function showTurnClock(app: { packageName: string; label: string }, moment: DealMoment, now = new Date()): Promise<void> {
+  const { state } = moment;
   if (state.kind !== 'open' || state.until <= now.getTime()) return;
-  const turn = state.why !== 'emergency' && deal.times !== null && record.used > 0;
+  const left = state.why === 'emergency' ? null : leftMs(moment, now.getTime());
   await PauseLoopNative.showTurnClock(app.packageName, new Date(state.until), {
-    title: turn ? tr('{app}, time {n} of {total}', { app: app.label, n: Math.min(record.used, deal.times!), total: deal.times! }) : app.label,
+    title: left === null ? app.label : tr('{app}, {time} left today', { app: app.label, time: formatMinutes(Math.ceil(left / 60_000)) }),
     text: tr('Then your shield is back.'),
     unit: tr('min'),
     channel: tr('Your time next to the clock'),

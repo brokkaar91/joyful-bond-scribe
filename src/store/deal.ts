@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 
 import { getSetting, setSetting } from '@/db/repositories';
-import { addDays } from '@/lib/day';
-import { NO_TURNS, changeDeal, dealDay, dealOn, fromTomorrow, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
+import { NOTHING_YET, changeDeal, dealDay, dealDayStart, dealOn, fromTomorrow, leaveApp, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
+import { baseInMinutes, dealsInMinutes, logInMinutes } from '@/lib/dealOld';
 
 /**
- * The agreements (src/lib/deal.ts): one per app, and the turns taken per day.
+ * The agreements (src/lib/deal.ts): one per app, and the time in it per day.
  * Read once at the start, then memory is what counts, like the pause windows;
  * every change is saved before it is used.
  */
@@ -15,6 +15,8 @@ export type DealState = {
   base: Deal | null;
   deals: Record<string, SavedDeal>;
   log: DealLog;
+  /** The app they are in now, without a shield over it, and since when. On disk too: Android may close ScreenLimit meanwhile. */
+  visit: Visit | null;
 
   load: () => Promise<void>;
   /** Apps without an agreement get one. */
@@ -26,7 +28,11 @@ export type DealState = {
   /** The setup: this sentence holds at once for these apps, whatever was there, also when it is late already. */
   begin: (packages: string[], deal: Deal, now?: Date) => Promise<void>;
   record: (packageName: string, record: DealRecord, now?: Date) => Promise<void>;
-  /** Something about this app today that is not a turn, like the emergency open. */
+  /** They are in this app from now on. Again for the same app: nothing changes. */
+  enter: (packageName: string, now?: Date) => Promise<void>;
+  /** They left it: the time since then is kept, or `ms` when Android's log says how long it was. */
+  leave: (packageName: string, at: number, ms?: number) => Promise<void>;
+  /** Something about this app today that is not time, like the emergency open. */
   note: (packageName: string, add: (record: DealRecord) => DealRecord, now?: Date) => Promise<void>;
   /** From tomorrow on this is the sentence; today stays as it is. */
   changeTomorrow: (packageName: string, wanted: Deal, now?: Date) => Promise<void>;
@@ -36,6 +42,7 @@ export type DealState = {
   forget: () => void;
 };
 
+export type Visit = { pkg: string; since: number };
 type Saved = { base: Deal | null; deals: Record<string, SavedDeal> };
 
 let reading: Promise<void> | null = null;
@@ -47,10 +54,11 @@ export const useDeal = create<DealState>((set, get) => {
     base: null,
     deals: {},
     log: {},
+    visit: null,
 
     load() {
-      reading ??= Promise.all([getSetting<Saved>('deals', { base: null, deals: {} }), getSetting<DealLog>('dealLog', {})])
-        .then(([saved, log]) => set({ loaded: true, base: saved.base, deals: saved.deals, log }))
+      reading ??= Promise.all([getSetting<Saved>('deals', { base: null, deals: {} }), getSetting<DealLog>('dealLog', {}), getSetting<Visit | null>('dealVisit', null)])
+        .then(([saved, log, visit]) => set({ loaded: true, base: baseInMinutes(saved.base), deals: dealsInMinutes(saved.deals), log: logInMinutes(log), visit }))
         .catch(() => {
           reading = null;
         });
@@ -98,13 +106,30 @@ export const useDeal = create<DealState>((set, get) => {
       await setSetting('dealLog', get().log);
     },
 
+    async enter(packageName, now = new Date()) {
+      const was = get().visit;
+      if (was?.pkg === packageName) return;
+      if (was) await get().leave(was.pkg, now.getTime());
+      const visit = { pkg: packageName, since: now.getTime() };
+      set({ visit });
+      await setSetting('dealVisit', visit);
+    },
+
+    async leave(packageName, at, ms) {
+      const now = new Date(at);
+      const since = sinceOf(get(), packageName, now);
+      if (since === null) return;
+      const deal = dealOf(get(), packageName, now);
+      // In memory first and in one go: the shield that comes up next counts on it.
+      const log = deal ? withRecord(get().log, dealDay(now), packageName, leaveApp(recordOf(get(), packageName, now), deal, since, at, ms)) : get().log;
+      set({ visit: null, log });
+      await Promise.all([setSetting('dealVisit', null), setSetting('dealLog', log)]);
+    },
+
     async note(packageName, add, now = new Date()) {
       await get().load();
       const deal = dealOf(get(), packageName, now);
-      if (!deal) return;
-      const kept = get().log[dealDay(now)]?.[packageName];
-      // A first line about today says what was agreed too, like the one a turn makes.
-      await get().record(packageName, add(kept ?? { ...recordOf(get(), packageName, now), times: deal.times, minutes: deal.minutes }), now);
+      if (deal) await get().record(packageName, add({ ...recordOf(get(), packageName, now), day: deal.day }), now);
     },
 
     async changeTomorrow(packageName, wanted, now = new Date()) {
@@ -121,23 +146,25 @@ export const useDeal = create<DealState>((set, get) => {
       const deals = Object.fromEntries(
         Object.entries(get().deals).map(([p, s]) => [p, { deal: s.next?.deal ?? s.deal, started: s.started, changedAt: s.changedAt }]),
       );
-      set({ log, deals });
-      await Promise.all([saveDeals(), setSetting('dealLog', log)]);
+      set({ log, deals, visit: null });
+      await Promise.all([saveDeals(), setSetting('dealLog', log), setSetting('dealVisit', null)]);
     },
 
     forget() {
       reading = null;
-      set({ loaded: false, base: null, deals: {}, log: {} });
+      set({ loaded: false, base: null, deals: {}, log: {}, visit: null });
     },
   };
 });
 
-/** This app's turns today. A turn taken just before 06:00 runs on into the new day, without counting for it. */
+/** This app today, without the visit that is going on (sinceOf). */
 export function recordOf(s: Pick<DealState, 'log'>, packageName: string, now: Date): DealRecord {
-  const today = s.log[dealDay(now)]?.[packageName];
-  if (today) return today;
-  const until = s.log[dealDay(addDays(now, -1))]?.[packageName]?.until ?? 0;
-  return until > now.getTime() ? { ...NO_TURNS, until } : NO_TURNS;
+  return s.log[dealDay(now)]?.[packageName] ?? NOTHING_YET;
+}
+
+/** Since when they are in this app now, or null. A visit from before 06:00 counts from there: that is where the new day began. */
+export function sinceOf(s: Pick<DealState, 'visit'>, packageName: string, now: Date): number | null {
+  return s.visit?.pkg === packageName ? Math.max(s.visit.since, dealDayStart(now).getTime()) : null;
 }
 
 /** This app's sentence today, or null when it has none. */

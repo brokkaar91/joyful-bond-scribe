@@ -6,7 +6,7 @@
   <string name="screenlimit_stopped_title">Dein Schild ist aus</string>
   <string name="screenlimit_stopped_text">Android hat ScreenLimit ausgeschaltet, deine Apps öffnen sich also ohne Schild. Tippe, um es wieder einzuschalten.</string>
   <string name="screenlimit_widget_timeleft">Meine Abmachungen</string>
-  <string name="screenlimit_widget_timeleft_desc">Wie oft jede App heute noch drin ist. Ein Tipp schließt alle für eine Weile.</string>
+  <string name="screenlimit_widget_timeleft_desc">Wie lange jede App heute noch drin ist. Ein Tipp schließt alle für eine Weile.</string>
   <string name="screenlimit_widget_screentime">Gesamte Bildschirmzeit</string>
   <string name="screenlimit_widget_screentime_desc">Deine gesamte Bildschirmzeit heute, alle Apps zusammen, neben deinem normalen Tag. Das Aussehen wählst du in ScreenLimit.</string>
 </resources>

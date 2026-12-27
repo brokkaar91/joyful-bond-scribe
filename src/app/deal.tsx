@@ -95,7 +95,7 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
                 ? tr('This starts tomorrow. Today it stays: {deal}.', { deal: wholeDeal(today) })
                 : !later
                 ? tr('This holds from now on. What was waiting for tomorrow is gone.')
-                : today.times === 0
+                : today.day === 0
                   ? tr('More room starts tomorrow. Today {app} stays closed.', { app: label })
                   : tr('More room starts tomorrow. Today it stays: {deal}.', { deal: wholeDeal(today) })}
             </Text>

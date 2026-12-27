@@ -1,7 +1,7 @@
 import { Alert } from 'react-native';
 
 import { tr } from '@/i18n';
-import { isHeld, newTurnsAt } from '@/lib/deal';
+import { dealDay, dealOn, isHeld, newDayAt } from '@/lib/deal';
 import { nextWindow } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
 import { quietOf, type Plan } from '@/lib/plan';
@@ -23,18 +23,20 @@ export function refuseLockedPlan(plan: Plan, now = new Date()): boolean {
 
 /**
  * True, after telling the user why, when taking this app off the list would be
- * the way around its agreement: used up is used up, and a lock is a lock.
+ * the way around its agreement: used up is used up (when they agreed on that),
+ * and a lock is a lock.
  */
 export async function refuseHeldDeal(packageName: string, now = new Date()): Promise<boolean> {
   const s = useDeal.getState();
   const saved = s.deals[packageName];
   const locked = quietOf(packageName, await closings(now), now)?.strict ?? false;
-  if (!locked && !(saved && isHeld(saved, recordOf(s, packageName, now), now))) return false;
+  const final = saved !== undefined && dealOn(saved, dealDay(now)).lock && isHeld(saved, recordOf(s, packageName, now), now);
+  if (!locked && !final) return false;
   Alert.alert(
     tr('Your agreement holds today'),
     locked
       ? tr('Your apps are locked for now. After that you can take this app off the list.')
-      : tr('You can take this app off the list tomorrow from {time}. That way it can’t be undone in a weak moment.', { time: formatClock(newTurnsAt(now)) }),
+      : tr('You can take this app off the list tomorrow from {time}. That way it can’t be undone in a weak moment.', { time: formatClock(newDayAt(now)) }),
   );
   return true;
 }

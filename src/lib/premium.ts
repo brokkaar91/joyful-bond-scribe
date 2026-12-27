@@ -9,7 +9,7 @@ import { ALL_APPS, type Plan } from './plan';
  * watcher only ask it questions.
  *
  * Free is one app of your choice, for good, with everything ScreenLimit does
- * for an app: its agreement, set times, "Quiet time", the lock and its full
+ * for an app: its agreement, set times, "Shield up", the lock and its full
  * week (Geoff, 2026-12-25). Websites are free too. Premium is all of that for
  * every app, nothing else. When Premium ends, that one app keeps its
  * agreement, and the others open without a shield.
