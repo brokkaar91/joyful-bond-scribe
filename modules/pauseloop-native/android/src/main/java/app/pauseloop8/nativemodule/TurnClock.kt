@@ -97,6 +97,17 @@ object TurnClock {
     main.post { shown?.let { begin(app, it) } }
   }
 
+  /** The green bar finds no place on this screen, so the minutes go on as a notification; or it found one after all. */
+  fun pillPlaced(context: Context, found: Boolean) {
+    val app = context.applicationContext
+    main.post {
+      val turn = shown ?: return@post
+      next?.let { main.removeCallbacks(it) }
+      next = null
+      if (found) clean(app) else draw(app, turn, first = true)
+    }
+  }
+
   /** Our process starts: what an earlier one left in the status bar no longer counts down. */
   fun clean(context: Context) {
     try {
@@ -109,7 +120,7 @@ object TurnClock {
   private fun begin(app: Context, turn: Turn) {
     next?.let { main.removeCallbacks(it) }
     next = null
-    val pill = PauseLoopAccessibilityService.pill?.takeIf { it.worksFor(turn.until) }
+    val pill = PauseLoopAccessibilityService.pill
     // The same turn again (in and out of the app): not swiped away, only taken away by us.
     shown = turn
     if (pill == null) return draw(app, turn, first = true)

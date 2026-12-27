@@ -89,7 +89,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     super.onServiceConnected()
     isRunning = true
     ForegroundBus.attach(this)
-    pill = ClockPill(this) { TurnClock.serviceChanged(this) }
+    pill = ClockPill(this) { found -> TurnClock.pillPlaced(this, found) }
     TurnClock.serviceChanged(this)
     ForegroundBus.reset()
     registerScreenOff()

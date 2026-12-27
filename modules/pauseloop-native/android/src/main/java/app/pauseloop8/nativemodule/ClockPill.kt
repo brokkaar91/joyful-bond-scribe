@@ -41,7 +41,11 @@ import kotlin.math.ceil
  *
  * Everything but `find` happens on the main thread.
  */
-internal class ClockPill(private val service: AccessibilityService, private val onStuck: () -> Unit) {
+internal class ClockPill(
+  private val service: AccessibilityService,
+  /** False: it finds no place, so the time has to be shown in another way. True: it found one after all. */
+  private val onPlace: (found: Boolean) -> Unit,
+) {
 
   /** The left edge and the middle of the bar, how high it may be, and the room to its right. */
   private data class Spot(val left: Int, val middle: Int, val height: Int, val room: Int)
@@ -58,8 +62,10 @@ internal class ClockPill(private val service: AccessibilityService, private val 
   /** The clock was found on this phone before. Then not finding it means it is out of sight, not that it is unknown. */
   private var known = false
   private var misses = 0
-  /** The turn it gave up on. */
-  private var stuckOn = 0L
+  /** `onPlace(false)` was said for this turn. */
+  private var lost = false
+  /** The turn in which Android would not let it be drawn. */
+  private var refused = 0L
 
   private val tick = object : Runnable {
     override fun run() {
@@ -73,13 +79,12 @@ internal class ClockPill(private val service: AccessibilityService, private val 
     }
   }
 
-  /** False for a turn in which it could not be drawn, or no clock was found: then the minutes are a notification. */
-  fun worksFor(until: Long) = until != stuckOn
-
   fun show(until: Long) {
+    if (until == refused) return onPlace(false)
     this.until = until
     shownAt = System.currentTimeMillis()
     misses = 0
+    lost = false
     main.removeCallbacks(tick)
     listen(true)
     look()
@@ -229,12 +234,20 @@ internal class ClockPill(private val service: AccessibilityService, private val 
     if (spot == null || spot == UNKNOWN) {
       // No answer: it stays where it was, or it would blink whenever the phone is busy.
       if (spot == null) view?.visibility = View.INVISIBLE
-      // Never seen on this phone, and looked for it long enough: another way then.
+      // Never seen on this phone, and looked for it long enough: another way then. It goes on looking.
       misses += 1
-      if (!known && misses >= GIVE_UP_LOOKS && System.currentTimeMillis() - shownAt > GIVE_UP_MS) stuck("no clock in the status bar")
+      if (!known && !lost && misses >= PATIENCE_LOOKS && System.currentTimeMillis() - shownAt > PATIENCE_MS) {
+        Log.w(ForegroundBus.TAG, "No clock in the status bar to stand next to")
+        lost = true
+        onPlace(false)
+      }
       return
     }
     known = true
+    if (lost) {
+      lost = false
+      onPlace(true)
+    }
     try {
       val now = view ?: PillView(service)
       now.show(secondsLeft())
@@ -252,15 +265,11 @@ internal class ClockPill(private val service: AccessibilityService, private val 
         windows?.updateViewLayout(now, at)
       }
     } catch (t: Throwable) {
-      stuck(t.message)
+      Log.w(ForegroundBus.TAG, "The time cannot stand next to the clock: ${t.message}")
+      refused = until
+      hide()
+      onPlace(false)
     }
-  }
-
-  private fun stuck(why: String?) {
-    Log.w(ForegroundBus.TAG, "The time cannot stand next to the clock: $why")
-    stuckOn = until
-    hide()
-    onStuck()
   }
 
   private fun params() = WindowManager.LayoutParams(
@@ -297,8 +306,8 @@ internal class ClockPill(private val service: AccessibilityService, private val 
     const val NEEDS = 2.6f
     const val SMALLEST = 0.75f
     val UNKNOWN = Spot(-1, -1, -1, -1)
-    const val GIVE_UP_LOOKS = 4
-    const val GIVE_UP_MS = 6_000L
+    const val PATIENCE_LOOKS = 4
+    const val PATIENCE_MS = 6_000L
   }
 }
 
