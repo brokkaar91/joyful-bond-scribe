@@ -22,8 +22,8 @@ type InsteadKey = (typeof INSTEAD_KEYS)[number];
 const OWN = 'own:';
 /** So the button stays one line on a small phone. */
 export const OWN_MAX = 26;
-/** More than this is no plan any more. */
-export const MOST_INSTEAD = 8;
+/** All of ours and a few of their own. */
+export const MOST_INSTEAD = 12;
 
 const ICONS: Record<InsteadKey, IconName> = { read: 'book', walk: 'walk', sport: 'ball', music: 'music', call: 'phone', tea: 'cup', tidy: 'home', sleep: 'moon' };
 

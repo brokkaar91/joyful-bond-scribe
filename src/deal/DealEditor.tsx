@@ -50,6 +50,8 @@ export default function DealEditor({
   const [picked, setPicked] = useState<Word>('times');
   /** Their own words, until they add them. */
   const [typed, setTyped] = useState('');
+  /** Their own ones that were just unticked: still there to tick again, until they leave. */
+  const [off, setOff] = useState<string[]>([]);
   // "Not at all" and "as often as I like" have fewer words to choose from.
   const word: Word = (deal.times === 0 && picked !== 'instead') || (deal.times === null && picked === 'lock') ? 'times' : picked;
   const color = WORD_COLOR[word];
@@ -131,14 +133,17 @@ export default function DealEditor({
             {note(tr('Tick a few. Your shield shows one at a time, one that suits the moment.'))}
             <View style={styles.chips}>
               {/* Their own first: those say most about them. */}
-              {[...instead.filter((id) => ownWords(id) !== null), ...INSTEAD_KEYS].map((id) => {
+              {[...instead.filter((id) => ownWords(id) !== null), ...off.filter((id) => !instead.includes(id)), ...INSTEAD_KEYS].map((id) => {
                 const on = instead.includes(id);
                 return (
                   <Pressable
                     key={id}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}
-                    onPress={() => onInstead(on ? instead.filter((x) => x !== id) : [...instead, id].slice(-MOST_INSTEAD))}
+                    onPress={() => {
+                      if (on && ownWords(id) !== null) setOff([...off.filter((x) => x !== id), id]);
+                      onInstead(on ? instead.filter((x) => x !== id) : [...instead, id].slice(-MOST_INSTEAD));
+                    }}
                     style={[styles.chip, styles.idea, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
                   >
                     <Icon name={on ? 'check' : insteadIcon(id)} size={17} color={on ? color : c.textMuted} strokeWidth={on ? 2.8 : 1.9} />
