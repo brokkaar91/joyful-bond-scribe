@@ -11,7 +11,7 @@ import android.util.Log
 
 /**
  * Alarms for set times ("Deep Pause" in the code), which start and end at a
- * wall-clock time, and the timer for the end of a turn.
+ * wall-clock time, and the timer for the end of a visit.
  *
  * Exact alarms are used only where Android allows them without the special
  * permission; otherwise we set an inexact window, which is fine because a Deep
@@ -48,8 +48,8 @@ class Scheduler(private val context: Context) {
   }
 
   /**
-   * At `atMs`, check whether `packageName` is still in front (the minutes of a
-   * turn are up, or a set time begins).
+   * At `atMs`, check whether `packageName` is still in front (the minutes in
+   * one go are over, or a set time begins).
    *
    * The clock is a timer in our own process: the detector that keeps it alive
    * is running anyway while someone uses an app. An alarm alone is not enough:

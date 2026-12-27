@@ -249,7 +249,7 @@ class PauseLoopNativeModule : Module() {
 
     AsyncFunction("cancelCheck") { scheduler.cancelCheck() }
 
-    /** The minutes left of the turn that runs, next to the phone's clock, for as long as `packageName` is in front. */
+    /** The minutes left of the visit that goes on, next to the phone's clock, for as long as `packageName` is in front. */
     AsyncFunction("showTurnClock") { packageName: String, untilMs: Double, words: Map<String, String> ->
       TurnClock.show(context, TurnClock.Turn(packageName, untilMs.toLong(), words))
     }

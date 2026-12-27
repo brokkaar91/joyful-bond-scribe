@@ -416,7 +416,7 @@ object ForegroundBus {
   /**
    * The check came due and `packageName` is still in front: tell JavaScript,
    * which decides whether the shield is due. When Android closed ScreenLimit
-   * halfway a turn there is no JavaScript, and the end still counts: then the
+   * halfway there is no JavaScript, and the end still counts: then the
    * app is brought up to decide.
    */
   fun publishStillInFront(packageName: String, now: Long = System.currentTimeMillis()) {
@@ -522,7 +522,7 @@ object ForegroundBus {
     if (!mayWake(packageName, now)) return
     val until = quietUntil[packageName] ?: 0L
     if (until > now) {
-      // A turn that still runs, while the clock for its end may be gone (the phone started again halfway).
+      // A visit that still goes on, while the clock for its end may be gone (the phone started again halfway).
       Scheduler(ctx).scheduleCheck(packageName, until + 500L)
       TurnClock.showAgain(ctx, packageName, until)
       return

@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ceil
 
 /**
- * The time that is left of a turn, in a green bar next to the phone's own clock
+ * The time that is left of a visit, in a green bar next to the phone's own clock
  * (Geoff, 2026-12-27, with a picture of it). Android gives an app no say in the
  * color of the chip it makes of a notification, so the accessibility service
  * draws this bar itself, over the status bar. That needs no permission of its
@@ -62,9 +62,9 @@ internal class ClockPill(
   /** The clock was found on this phone before. Then not finding it means it is out of sight, not that it is unknown. */
   private var known = false
   private var misses = 0
-  /** `onPlace(false)` was said for this turn. */
+  /** `onPlace(false)` was said for this visit. */
   private var lost = false
-  /** The turn in which Android would not let it be drawn. */
+  /** The visit in which Android would not let it be drawn. */
   private var refused = 0L
 
   private val tick = object : Runnable {

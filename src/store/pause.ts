@@ -44,7 +44,7 @@ export type PauseState = {
   active: ActivePause | null;
   /**
    * When each window ends, per key (`graceKey`): an AI app after Think first,
-   * a blocked site you opened anyway. An app with an agreement has its turn.
+   * a blocked site you opened anyway. An app with an agreement has its minutes.
    */
   grace: Record<string, number>;
   /** Per package: when the ten minutes of the emergency open run out. */
@@ -62,7 +62,7 @@ export type PauseState = {
   /** Record what the user did and, if the lab is on, teach the arm. */
   resolve: (
     outcome: PauseOutcome,
-    extra?: { need?: NeedKey; alternative?: string; intentionMin?: number; /** Its own clock runs already (a turn, src/services/deal.ts): no window next to it. */ timed?: boolean },
+    extra?: { need?: NeedKey; alternative?: string; intentionMin?: number; /** Its own clock runs already (src/services/deal.ts): no window next to it. */ timed?: boolean },
   ) => Promise<void>;
 
   graceUntilFor: (key: string) => Date | null;

@@ -17,7 +17,7 @@ import { useDeals } from './useDeals';
 /** Further back than this month and the one before there is nothing to show. */
 const MOST_DAYS = 62;
 
-/** What went before, for the month in shields and the question of Sunday: the agreements, the turns, and Android's minutes. */
+/** What went before, for the month in shields and the question of Sunday: the agreements, the minutes ScreenLimit counted, and Android's own. */
 export function useLookBack(wanted = true) {
   const { deals, now, ready } = useDeals();
   const log = useDeal((s) => s.log);

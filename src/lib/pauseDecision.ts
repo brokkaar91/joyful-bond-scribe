@@ -5,7 +5,7 @@ export type AppCategory = 'scroll' | 'ai' | 'other';
 /**
  * One question per opening (Geoff, 2026-12-19): still in the same app, without
  * leaving it, means nothing new. Moving inside it (a new Reel, a profile) is
- * not opening it again; the turn's own clock takes over.
+ * not opening it again; the clock of that visit takes over.
  */
 export function staysInApp(insidePackage: string | null, packageName: string): boolean {
   return insidePackage !== null && insidePackage === packageName;

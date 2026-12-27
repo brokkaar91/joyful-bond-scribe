@@ -313,7 +313,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     return super.onUnbind(intent)
   }
 
-  /** Halfway a turn the minutes go on as a notification, if those are allowed. */
+  /** Halfway a visit the minutes go on as a notification, if those are allowed. */
   private fun dropPill() {
     val old = pill ?: return
     pill = null
