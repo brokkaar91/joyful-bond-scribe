@@ -44,9 +44,9 @@ export default function WidgetSettings() {
         <Text style={[t.caption, { color: c.textSecondary }]}>
           {tr('A dot is a time you still have. While your time runs, the minutes stand there in green. The blue button closes all your apps for half an hour.')}
         </Text>
+        {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
         <View style={styles.picture}>{width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} height={164} /> : null}</View>
         <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Make it higher on your home screen, and you choose how long.')}</Text>
-        {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
       </GlassCard>
 
       <GlassCard style={styles.card}>
