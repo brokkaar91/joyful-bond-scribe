@@ -34,11 +34,11 @@ object ForegroundBus {
   private const val FALLBACK_REPEAT_MS = 10_000L
 
   /**
-   * How long an app opened without JavaScript is remembered. Going to another app
-   * clears it at once; this is only for a phone that is slow right after it has
-   * started. With one minute, ScreenLimit came forward there without the shield.
+   * How long an app opened without JavaScript is remembered. Right after a phone
+   * has started, bringing ScreenLimit up can take a while; with one minute it
+   * came forward there with Today instead of the shield.
    */
-  private const val PENDING_TTL_MS = 5 * 60_000L
+  private const val PENDING_TTL_MS = 3 * 60_000L
 
   data class Foreground(
     val packageName: String,
@@ -362,8 +362,6 @@ object ForegroundBus {
       return false
     }
     if (ignoredPackages.contains(packageName)) return false
-    // Someone went on to another app (a site is remembered as "site|category|browser").
-    if (packageName != pendingPackage?.substringAfterLast('|')) pendingPackage = null
 
     // Both detectors can see the same switch; only the first one counts.
     if (packageName == lastPackage && now - lastAt < DEBOUNCE_MS) return false
