@@ -118,7 +118,8 @@ function ClockExample() {
         <View style={[styles.minutes, chip && { backgroundColor: c.violetButton }]}>
           <Text style={[t.button, { fontSize: 16, lineHeight: 22, color: '#FFFFFF' }]}>{chip ? tr('{m} min', { m: 8 }) : '8'}</Text>
         </View>
-        <View style={{ flex: 1 }} />
+        {/* A lone "8" says little to who sees it for the first time. */}
+        <Text numberOfLines={1} style={[t.caption, { flex: 1, fontSize: 14, color: c.violetText }]}>{`←  ${tr('{n} minutes left', { n: 8 })}`}</Text>
         <View style={[styles.battery, { borderColor: c.textSecondary }]}>
           <View style={{ flex: 1, borderRadius: 2, backgroundColor: c.textSecondary }} />
         </View>
