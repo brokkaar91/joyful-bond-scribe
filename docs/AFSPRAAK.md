@@ -8,18 +8,25 @@ De vorige testversie (`docs/EENVOUDIG.md`, branch `eenvoudig`) blijft als reserv
 
 Eén zin per app:
 
-> Ik open Instagram **3 keer** per dag, **10 minuten** per keer, niet na **22:30**. En **op is op**. Dan ga ik **lezen**.
+> Ik gebruik Instagram **30 minuten** per dag, hooguit **10** achter elkaar.
 
-Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlicht dat op dat moment geldt.
+Die twee regels heeft iedereen. Met een **+** zet je er regels bij, met een kruisje gaan ze weer weg:
+
+> niet na **22:30** · niet voor **09:00** · hooguit **5 keer** · het schild **duurt steeds langer** · en **op is op** · dan ga ik **lezen**
+
+Een nieuwe zin begint met "niet na 22:30" erbij; de andere staan uit. Elk woord is een knop. Het schild laat steeds de zin zien, met het woord
+verlicht dat op dat moment geldt.
 
 | Moment | Schild | Woord |
 |---|---|---|
-| Je opent de app | paars, "Keer 2 van 3" | 3 keer |
-| Je minuten zijn om | groen, "Je 10 minuten zijn om" | 10 minuten |
-| Het is laat | blauw met maan, "Na 22:30 is het dicht" | 22:30 |
-| Je keren zijn op | het bordje "Gesloten, tot 06:00" | op is op |
+| Je opent de app | paars, "Nog 18 minuten vandaag" | 30 minuten |
+| Je bent er zo lang in als je afsprak | groen, "10 minuten achter elkaar" | 10 |
+| Je minuten zijn op | groen, "Je 30 minuten zijn op": toch nog 5, na even wachten | 30 minuten |
+| Op, met "op is op" erbij | het bordje "Gesloten, tot 06:00" | op is op |
+| Zo vaak geopend als je afsprak | groen of het bordje, net zo | 5 keer |
+| Het is laat, of nog vroeg | blauw met maan, "Na 22:30 is het dicht" | 22:30 of 09:00 |
 | Een vaste tijd | blauw, met de naam ervan: "Studeren" | de zin van die vaste tijd |
-| Nu even niet | blauw | geen: dat koos je los van de zin |
+| Schild omhoog | blauw | geen: dat koos je los van de zin |
 | Vandaag niet meer | een blauw bordje "Gesloten" | geen |
 
 ## Wat waar bleef
@@ -27,12 +34,12 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 | In de vorige testversie | In deze versie |
 |---|---|
 | Pauze bij het openen | Het paarse schild |
-| App limit (minuten per dag) | Keren per dag × minuten per keer |
-| Scroll limit | Het groene schild na je minuten |
+| App limit (minuten per dag) | "30 minuten per dag" |
+| Scroll limit | "hooguit 10 achter elkaar": het groene schild |
 | Bedtijd | "niet na 22:30" in de zin van elke app |
 | Andere blokken | **Vaste tijden**: ook een zin, met dagen, uren, apps en een slot |
-| Focus | **Nu even niet**: 15 minuten tot 2 uur, met een slot als je wilt |
-| Op slot | "op is op", of het slot op een vaste tijd of Nu even niet |
+| Focus | **Schild omhoog**: 15 minuten tot 2 uur, met een slot als je wilt |
+| Op slot | "op is op", of het slot op een vaste tijd of Schild omhoog |
 | Seintje bij 80% | "Nog 1 minuut", vlak voordat het schild terugkomt |
 | Tabblad Regels | Weg: tik op Vandaag op een app |
 | Handleiding in de app | Eén pagina: "Zo werkt ScreenLimit" |
@@ -40,19 +47,25 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## De regels
 
-- **Een keer** begint met "Gebruik keer 2" en is kloktijd. In die minuten ga je vrij in en uit de app. Kijken naar het
-  schild en iets anders doen kost niets.
-- **Kort kijken is gratis:** ben je binnen een minuut na het begin weer weg, dan telt die keer niet. Kom je terug in
-  dezelfde minuten, dan telt hij wel, en de klok liep door. Zo is er geen achterdeur.
+- **Alleen tijd in de app telt.** Ga je eruit, komt er een schild overheen of gaat je scherm uit, dan staat de teller stil. Vroeg stoppen kost
+  dus nooit iets.
+- **Het schild vraagt het bij elke opening**, en weer als je er zo lang achter elkaar in zit als je afsprak. Ben je binnen een minuut terug, dan
+  is het hetzelfde bezoek: geen schild, en "achter elkaar" loopt door. In- en uitgaan levert dus niets op.
+- **Op is op is een keuze.** Zonder die regel zijn er steeds 5 minuten extra, na 30 tellen wachten; de volgende keer die dag 1, 2 en dan 4 minuten.
+- **Een telefoon die slaapt maakt je dag nooit op.** Een bezoek telt nooit langer dan "achter elkaar", want dan had het schild er moeten zijn. Sloot
+  Android ScreenLimit halverwege, dan zegt het logboek van Android hoelang het echt was (`settleVisit`). Houdt een telefoon de wekker tegen om
+  batterij te sparen, dan komt het schild bij de eerste tik in de app (`timerMissed`).
 - **Nog 1 minuut:** een melding zonder geluid, een minuut voordat het schild terugkomt. Uit te zetten bij Instellingen.
-- **Een dag** begint om 06:00, niet om middernacht. De nacht duurt van het gekozen uur tot 07:00 en gaat vóór een keer die nog loopt.
-- **Een vaste tijd** gaat overal vóór, behalve vóór de noodknop. Je keren blijven staan. Zonder slot kun je je apps op het schild en op
+- **Een dag** begint om 06:00, niet om middernacht. De nacht duurt van het gekozen uur tot 07:00, en begint ook halverwege een bezoek.
+- **Een vaste tijd** gaat overal vóór, behalve vóór de noodknop. Je minuten blijven staan. Zonder slot kun je je apps op het schild en op
   Vandaag weer openen; dat geldt tot die keer voorbij is, de volgende dag is hij er gewoon weer. Op slot kan er niets meer aan veranderen tot hij stopt.
 - **"Nog over vandaag"** telt wat je vandaag echt nog kunt gebruiken. Een app die dicht is tot morgen telt niet mee, een app in een vaste tijd wel.
-- **Strenger geldt meteen.** Meer ruimte geldt vanaf morgen als op is op aan staat en je die dag al een keer gebruikte, of het al laat is.
-  Ook een app van de lijst halen wacht dan tot morgen. Mag er 1 bij, dan verandert alles meteen.
-- **0 keer** is altijd dicht, **zo vaak ik wil** vraagt het wel elke keer. Na de laatste keer mag er (zonder op is op) één bij, na 30 seconden.
-- **Noodgeval** blijft: 1 keer per dag, 10 minuten, op elk schild, en het kost geen keer.
+- **Strenger geldt meteen.** Meer ruimte geldt vanaf morgen als je de app vandaag al opende, of als het al laat of nog vroeg is. Een app van de lijst
+  halen wacht alleen bij "op is op", of zolang er een slot loopt.
+- **0 minuten** is altijd dicht. **Zo lang ik wil** kan ook: dan vraagt het schild het wel elke keer.
+- **Noodgeval** blijft: 1 keer per dag, 10 minuten, op elk schild. Die minuten tellen niet mee.
+- **Wie van testapp 13 tot 18 komt:** 3 keer 10 minuten wordt 30 minuten per dag, hooguit 10 achter elkaar (`src/lib/dealOld.ts`). "Op is op" stond
+  daar altijd aan, dus niemand koos het; het gaat uit.
 - **De eerste zin** is al ingevuld op ongeveer de helft van nu. Wie van de vorige versie komt, krijgt één keer een zin die lijkt op zijn
   App limit, Scroll limit en Bedtijd; zijn andere blokken worden vaste tijden (`src/services/settleIn.ts`).
 - **Gratis** is één app, met alles erin.
@@ -65,7 +78,7 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   nog hebt: "7:42", en dat loopt per seconde af. In de laatste minuut is het oranje, net als op Vandaag en de widget. Android laat een app
   de kleur van zijn eigen blokje niet kiezen, dus de toegankelijkheidsdienst tekent het zelf over de statusbalk (`ClockPill.kt`). Daar is
   geen extra toestemming voor nodig, elke telefoon krijgt hetzelfde balkje, en een tik gaat er dwars doorheen. Om ernaast te staan kijkt de
-  dienst waar de klok staat: alleen in de statusbalk, en alleen zolang er een keer loopt. Is de klok uit beeld (een film op volledig
+  dienst waar de klok staat: alleen in de statusbalk, en alleen zolang je in een van je apps zit. Is de klok uit beeld (een film op volledig
   scherm, de meldingen naar beneden, een bericht dat binnenvalt), dan is het balkje dat ook. Staat de klok rechts, dan komt het balkje
   links. Zonder de dienst (de tragere reserve), of op een telefoon waar geen klok te vinden is, staat er een getal als melding, zoals in
   testapp 16 (`TurnClock.kt`). Uit te zetten bij Instellingen.
@@ -73,39 +86,43 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   want daar gebeurde net niets. Wel op het schild dat terugkomt als je tijd om is: "Volgende keer een seintje?" Eén tik op "Ja, graag", en
   dan het venster van Android zelf. Hooguit op drie schilden, en na een antwoord nooit meer. Nog één moment: als je je schild net weer hebt
   aangezet, want ook daar had een seintje geholpen (`health.tsx`).
-- **Het bordje "Gesloten"** (`ClosedSign.tsx`) hangt er als er voor vandaag niets meer over is: je keren zijn op, of "Vandaag niet
+- **Het bordje "Gesloten"** (`ClosedSign.tsx`) hangt er als er voor vandaag niets meer over is: je minuten of je keren zijn op met "op is op", of "Vandaag niet
   meer". Ook op Vandaag. De avond en een vaste tijd houden hun schild, want die gaan vanzelf weer open.
 - **"Dan ga ik…"** (`src/lib/instead.ts`) is één lijst voor al je apps, aan te vinken achter het laatste woord van de zin. Je schild laat
   er **één** zien: een die bij het uur past en die je het langst niet zag, met elke keer een ander klein begin ("Drie bladzijden is
   genoeg"). Eén tik op de pijltjes geeft altijd een ander idee. Eén en niet alle: met drie plannen tegelijk
   [hielp het niet meer](https://www.bps.org.uk/research-digest/less-more-when-it-comes-beating-bad-habits). Bij een vaste tijd staat er
   gewoon "Iets anders doen": die is zelf al een plan.
-- **Je maand in schildjes** (`src/lib/month.ts`, bij Inzichten): vol is gelukt, half is een dag met de noodknop of één extra, leeg is een
+- **Je maand in schildjes** (`src/lib/month.ts`, bij Inzichten): vol is gelukt, half is een dag met de noodknop of extra minuten, leeg is een
   dag waarop Android veel meer mat dan je afsprak, want dan stond je schild uit. De eerste dag telt niet mee. Er is geen reeks die kan breken.
 - **Elke zondag één vraag** (`src/lib/checkIn.ts`, op Vandaag en bij Inzichten, ook maandag nog). Was minder genoeg op alle dagen op één
-  na, dan stelt hij er minder voor; had je op drie dagen iets extra nodig, dan juist één meer; anders of het zo goed is. Eén app per
+  na, dan stelt hij er minder voor; werd het op drie dagen meer, dan juist wat meer, of "op is op" als het de extra minuten waren; anders of het zo goed is. Eén app per
   keer, vanaf vijf dagen. Een ja geldt vanaf morgen, een nee wordt vier weken met rust gelaten.
 - **Zien zonder te wachten:** Instellingen → "Test: vijf weken later" laat je maand en de vraag zien met verzonnen dagen. Er wordt niets bewaard.
 
-## Open: nog te kiezen (2026-12-27)
+## Gekozen en open (2026-12-27)
 
-De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat Geoff aantikt in `keuzes/lijst`. Mijn advies per punt:
+Gekozen: **minuten in plaats van keren** ("Zit te denken om keren eruit te halen want in principe is tijd genoeg toch"), **regels met een +**, **op is op
+als regel**, en **Schild omhoog** voor "Nu even niet" ("Oke bouw dit maar"). De naam staat op één plek per taal en is makkelijk te veranderen.
 
-1. **Keren of minuten.** Geoff zag dat de tijd van een keer doorloopt als je eerder stopt. Wie netjes stopt, raakt de rest kwijt. Advies: "30 minuten per
-   dag, hooguit 10 achter elkaar", alleen tijd in de app telt, en het schild vraagt het bij elke opening. Niet alleen een totaal: dat heeft Android al, en
-   dan scrol je alles in een keer op. "Kort kijken is gratis" vervalt dan. Zo komen App limit en Scroll limit terug in een zin.
-2. **Regels met een +.** De basis blijft twee regels; hooguit acht plusregels, de app stelt er een tegelijk voor, de strengste wint. Beginnen met: niet na
-   22:30, niet voor 9:00, hooguit 5 keer per dag, schild steeds langer, op is op, dan ga ik... Later: weekend anders, elke week minder.
-3. **Op is op** wordt zo'n plusregel, standaard uit. Zonder: eerst 30 tellen wachten, elke volgende keer langer.
-4. **Uit de echte app.** Meenemen: zelf kiezen hoelang (ook tot morgenochtend), elke app op een vaste tijd, hoeveel je nog slaapt, wachten en dan toch open,
-   een korte handleiding, Duits en Frans. Met een +: schild steeds langer. Weglaten: seintjes instellen, dagbalk, lange scrolsessies, scherm donkerder.
-5. **Naam voor Focus** ("Nu even niet"): Schild omhoog (advies), Even dicht, Appvrij.
+Nog open:
+
+1. **Eén totaal voor meerdere apps samen.** Geoff: "is het niet handiger dat er een totale screentime is waar bepaalde apps inzitten". Advies: ja, als de
+   gewone vorm voor wie meer dan één app heeft: "Ik gebruik Instagram, TikTok en YouTube samen 60 minuten per dag, hooguit 10 achter elkaar". Eén getal in
+   plaats van drie. Het zwakke punt is dat één app alles opmaakt; daarvoor een plusregel: "TikTok hooguit 20 daarvan". Opal doet het ook
+   [samen](https://www.opal.so/help/what-are-app-limits-in-opal), Android alleen [per app](https://support.google.com/android/answer/9346420). Dat mensen
+   van de ene app naar de andere vluchten valt trouwens mee ([Stanford, 2019](https://hci.stanford.edu/publications/2019/conservation/conservation-chi2019.pdf)):
+   het is dus om de eenvoud, niet om een gat te dichten. Voor de gratis versie verandert er niets, dat is één app.
+2. **Uit de echte app.** Advies om mee te nemen: zelf kiezen hoelang (ook tot morgenochtend), elke app op een vaste tijd, hoeveel je nog slaapt, een korte
+   handleiding, Duits en Frans. Weglaten: seintjes instellen, dagbalk, lange scrolsessies, scherm donkerder.
+3. **Plusregels voor later:** weekend anders, elke week minder. De app stelt er hooguit één tegelijk voor.
+
+De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat Geoff aantikt in `keuzes/lijst`.
 
 ## Testen
 
-- **Testapp 18** (2026-12-27, commit 0c32af1): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met een stip voor
-  elke keer die je nog hebt, en een blauwe knop die alles een half uur sluit. Loopt je tijd, dan staan de minuten er in het groen. Zijn je apps
-  dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
+- **Testapp 18** (2026-12-27, commit 0c32af1): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met wat je
+  nog hebt, en een blauwe knop die alles een half uur sluit. Zijn je apps dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
 - **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
   vijf weken later (de maand en de zondagvraag), gratis versie. De vraag om meldingen zie je bij "Je minuten zijn om, de eerste keer"; echt komt hij
   alleen als meldingen voor ScreenLimit Test in Android uit staan.
@@ -116,7 +133,8 @@ De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat G
   ook het plaatje dat Android laat zien bij het neerzetten.
 - `tools/preview/fits.js`: opent elk scherm op drie telefoonmaten, met de klok bovenin en de drie knoppen van Android onderin, en zegt waar de
   hoofdknop uit beeld valt. Een browser heeft die knoppen niet, dus gewone plaatjes laten dit nooit zien.
-- `phone.test.ts` speelt ook dagen na die niemand bedacht: `RANDOM_FROM=1 RANDOM_DAYS=200 npx jest src/lib/__tests__/phone.test.ts -t "whole days"`.
+- `phone.test.ts` speelt ook dagen na die niemand bedacht: `RANDOM_FROM=1 RANDOM_DAYS=200 npx jest src/lib/__tests__/phone.test.ts -t "whole days"`. Het telt
+  zelf mee hoelang iemand in een app zat, en vergelijkt dat met wat ScreenLimit telde. Android sluit ScreenLimit daarbij ook midden in een bezoek af.
 - **Echt Android 14 zonder telefoon** (2026-12-27): de emulator draait hier volledig in software, dus traag, maar het is echt Android. Bouwen met
   `SCREENLIMIT_ARCHS=x86_64 bash scripts/build-local.sh --proef <bestand>`, starten met `ANDROID_I_WANT_MY_TCG=yes emulator … -accel off`. Bezig met
   `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app. Zet na het opstarten
@@ -135,7 +153,7 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - **Vals alarm:** na een update of herstart verbindt Android de dienst een paar tellen later dan de app opengaat. Het lampje keek één keer
   en bleef rood. Het krijgt nu bericht van de dienst zelf, en wacht vijf tellen voor het slecht nieuws gelooft (`src/store/permissions.ts`).
 - **Na een herstart:** een app die al open stond voordat de dienst er was, meldde zich nooit. De dienst kijkt nu één keer wat er open staat.
-- **Een keer die nog liep bij een herstart**, of waarin Android ScreenLimit had afgesloten: het einde kwam niet meer. Nu wel, zonder JavaScript
+- **Een bezoek dat nog liep bij een herstart**, of waarin Android ScreenLimit had afgesloten: het einde kwam niet meer. Nu wel, zonder JavaScript
   (`ForegroundBus.showWithoutListener`, `publishStillInFront`).
 - **Trage start:** ScreenLimit kwam naar voren met Vandaag in plaats van het schild, omdat het maar een minuut onthield welke app openging.
   Testapp 15 onthoudt het drie minuten; daarna is er `holdPendingPause` bij gekomen. Geprobeerd op Android 14 terwijl de app nog laadde: het
@@ -161,7 +179,7 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - `src/services/deal.ts`, `plans.ts`, `focus.ts`, `doneForToday.ts`, `emergency.ts`, `locks.ts`: bewaren en uitvoeren.
 - `src/services/foregroundWatcher.ts`: één weg van "app geopend" naar "schild of niet".
 - `src/deal/`: de zinnen en hun woorden. Schermen: `src/app/(tabs)/today.tsx`, `deal.tsx`, `plans.tsx`, `plan.tsx`, `pause/deal.tsx`, `how.tsx`.
-- `src/lib/timeLeft.ts` en `src/widgets/TimeLeftWidget.tsx`: de widget telt keren, ook als ScreenLimit niet draait. Vanaf 132 dp hoog krijgt hij een tweede rij.
+- `src/lib/timeLeft.ts` en `src/widgets/TimeLeftWidget.tsx`: de widget laat minuten zien, ook als ScreenLimit niet draait. Vanaf 132 dp hoog krijgt hij een tweede rij.
 
 ## Als deze versie de echte app wordt
 
