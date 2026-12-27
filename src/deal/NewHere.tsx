@@ -9,7 +9,7 @@ import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /** The test app these lines are about. */
-const VERSION = 17;
+const VERSION = 18;
 const KEY = 'trial.seenNew';
 const HOUR = 3_600_000;
 
@@ -29,8 +29,7 @@ export default function NewHere() {
   }, [startedAt]);
   if (!show) return null;
   const news: [IconName, string][] = [
-    ['clock', tr('Next to the clock your time now runs down in a green bar.')],
-    ['msg', tr('Is your time up without a message before it? Then your shield asks whether you want one.')],
+    ['shield', tr('Your widget is smaller: one row, with a dot for every time you still have. Take the old one off and place it again from Settings.')],
   ];
   return (
     <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>

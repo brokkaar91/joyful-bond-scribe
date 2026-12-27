@@ -7,15 +7,19 @@ import { sizeToFit } from '@/lib/format';
 import { fits } from '@/lib/screenTimeWidget';
 import { mostUrgent, type AppLeft, type Bar as ClosedBar, type TurnsView } from '@/lib/timeLeft';
 
-import { MINT, SHIELD_SVG, TONES, brandSvg, ringSvg, shieldSvg } from './drawings';
+import { SHIELD_SVG, SHIELD_UP_SVG, TONES, brandSvg, shieldSvg } from './drawings';
 import { T, textScale } from './text';
 
 /**
- * The all-in-one widget (Geoff, 2026-12-24: "Alles in één"). Above: a ring per
- * app with how often it is still okay today, and the shield emptying with all
- * of them together. Below: "Quiet" with one tap, and while everything is
- * closed a green bar with how long it still takes. Everything comes in as
- * props: the widget never reads the app's stores.
+ * The agreements on the home screen, in one row (Geoff, 2026-12-27: "De widget
+ * mag wat kleiner, en passend hoe onze app nu werkt"): the shield that empties
+ * with everything together, each app with a dot per turn as on Today, and one
+ * button that closes them all for half an hour. While a turn runs its minutes
+ * stand under the app, green like next to the phone's clock; while everything is
+ * closed there is a blue bar instead, with how long it still takes.
+ *
+ * Made higher on the home screen it gets a second row, with four lengths to
+ * choose from. Everything comes in as props: the widget never reads the app's stores.
  */
 export type TimeLeftWidgetProps = {
   /** Null: no app has an agreement yet. */
@@ -29,17 +33,27 @@ export type TimeLeftWidgetProps = {
 };
 
 export const QUIET_OPTIONS = [15, 30, 60, 120] as const;
+/** What the one button of the small widget does. */
+const ONE_TAP = 30;
 
 const WHITE = '#F3F6FF';
 const SOFT = '#A7B0C8';
-/** The most rings side by side: more and they are too small to read. */
-const MAX_RINGS = 4;
-const MIN_RING = 32;
-/** A ring may be this small when what is left stands under it. */
-const LABELED_RING = 28;
+const NIGHT = '#0A1120';
+const BLUE = TONES.closed;
+/** Behind and around everything that closes. */
+const BLUE_FILL = '#10283B';
+const BLUE_LINE = '#2F6484';
+const EMPTY = '#20263A';
+/** The most apps side by side: more and they are too small to read. */
+const MAX_APPS = 4;
+/** More turns than this are a number: that many dots say less. */
+const MAX_DOTS = 5;
 const MIN_TOUCH = 46;
+/** From this height on there is a second row. */
+const TWO_ROWS = 132;
 
-type Room = { /** Text scale. */ k: number; /** Inside, in dp. */ room: number; height: number };
+/** Text scale, and the room inside in dp. */
+type Room = { k: number; room: number; height: number };
 
 /** About how wide a text is, in dp, with a little to spare. */
 const textWidth = (text: string, size: number) => Math.ceil(text.length * size * 0.56) + 2;
@@ -56,7 +70,7 @@ function Bar({ share, color, track, height }: { share: number; color: `#${string
   );
 }
 
-function AppPicture({ app, icon, size, used }: { app: { pkg: string; label: string }; icon?: string; size: number; used: boolean }) {
+function AppPicture({ app, icon, size }: { app: AppLeft; icon?: string; size: number }) {
   const known = icon ? null : brandSvg(app.pkg);
   return (
     <OverlapWidget style={{ width: size, height: size }}>
@@ -69,128 +83,140 @@ function AppPicture({ app, icon, size, used }: { app: { pkg: string; label: stri
           <T text={app.label.charAt(0).toUpperCase()} size={size * 0.5} weight="700" color={WHITE} />
         </FlexWidget>
       )}
-      {/* Used up for today: the icon steps back. */}
-      {used ? <FlexWidget style={{ width: size, height: size, borderRadius: size * 0.26, backgroundColor: 'rgba(11, 15, 28, 0.62)' }} /> : null}
+      {/* Used up for today, or closed: the icon steps back. */}
+      {app.tone === 'out' ? <FlexWidget style={{ width: size, height: size, borderRadius: size * 0.26, backgroundColor: 'rgba(11, 15, 28, 0.66)' }} /> : null}
     </OverlapWidget>
   );
 }
 
-function Ring({ app, icon, size }: { app: AppLeft; icon?: string; size: number }) {
+/** The minutes of a turn that runs: the green bar that also stands next to the phone's clock. */
+function Running({ text, k, height }: { text: string; k: number; height: number }) {
   return (
-    <OverlapWidget style={{ width: size, height: size }}>
-      <SvgWidget svg={ringSvg(app.share, app.tone)} style={{ width: size, height: size }} />
-      <FlexWidget style={{ width: size, height: size, justifyContent: 'center', alignItems: 'center' }}>
-        <AppPicture app={app} icon={icon} size={Math.round(size * 0.57)} used={app.tone === 'out'} />
-      </FlexWidget>
-    </OverlapWidget>
-  );
-}
-
-/** Turns are counted, not poured: one piece of the bar per turn. */
-function Pieces({ left, of, color, height }: { left: number; of: number; color: `#${string}`; height: number }) {
-  return (
-    <FlexWidget style={{ width: 'match_parent', height, flexDirection: 'row', flexGap: 5 }}>
-      {Array.from({ length: of }, (_, i) => (
-        <FlexWidget key={i} style={{ flex: 1, height, borderRadius: height / 2, backgroundColor: i < left ? color : '#20263A' }} />
-      ))}
+    <FlexWidget style={{ height, borderRadius: height / 2, backgroundColor: TONES.runs, paddingHorizontal: 6 * k, justifyContent: 'center', alignItems: 'center' }}>
+      <T text={text} size={10.5 * k} weight="800" color={NIGHT} />
     </FlexWidget>
   );
 }
 
-/** One app: the emptying shield, its name, what is left and a bar over the full width. */
-function One({ app, picture, icon, large = false, k, room }: { app: AppLeft; picture: React.JSX.Element; icon: React.JSX.Element; large?: boolean; k: number; room: number }) {
-  // The name next to it goes first: what is left steps down a size when both don't fit.
-  const nameSize = (large ? 15 : 13) * k;
-  const sizes = [...(large ? [22, 19] : []), 16, 14, 12];
-  const largest = (spare: number) => sizes.find((s) => fits(app.label, nameSize, spare - textWidth(app.long, s * k) * 0.92));
-  // Too narrow for all three: the picture gives way to the name.
-  const withIcon = largest(room - 40);
-  const size = withIcon ?? largest(room - 8) ?? 12;
-  const height = large ? 12 : 10;
+/** What is left of one app, under its icon: a dot per turn, or a word when there is nothing to count. */
+function Under({ app, k, width, height }: { app: AppLeft; k: number; width: number; height: number }) {
+  if (app.tone === 'runs') return <Running text={app.short} k={k} height={height} />;
+  const dots = app.tone === 'turns' && app.of > 0 && app.of <= MAX_DOTS;
   return (
-    <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 12 }}>
-      {picture}
-      <FlexWidget style={{ flex: 1, flexDirection: 'column', flexGap: 7 }}>
-        <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-          {withIcon ? icon : null}
-          <FlexWidget style={{ flex: 1 }}>
-            <T text={app.label} size={nameSize} weight="700" color="#E2E7F5" />
-          </FlexWidget>
-          <T text={app.long} size={size * k} weight="800" color={app.tone === 'out' ? SOFT : WHITE} />
-        </FlexWidget>
-        {app.of > 0 ? <Pieces left={app.left} of={app.of} color={TONES[app.tone]} height={height} /> : <Bar share={app.share} color={TONES[app.tone]} track="#20263A" height={height} />}
-      </FlexWidget>
+    <FlexWidget style={{ width, height, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexGap: app.of > 4 ? 2 : 3 }}>
+      {dots
+        ? Array.from({ length: app.of }, (_, i) => <FlexWidget key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: i < app.left ? TONES.turns : '#3A4159' }} />)
+        : <T text={app.short} size={sizeToFit(app.short, 11 * k, width)} weight="700" color={app.tone === 'out' ? TONES.out : '#E2E7F5'} />}
     </FlexWidget>
   );
 }
 
-/** The shield with two lines next to it: nothing chosen yet. */
-function Message({ title, text, k, room, height }: { title: string; text: string } & Room) {
-  // Large text on a small widget: the first line says enough, so the buttons below keep their place.
-  const words = room - 46;
-  const lines = (s: string, size: number) => (fits(s, size, words) ? 1 : 2) * size * 1.35;
-  const both = lines(title, 14 * k) + lines(text, 11 * k) <= height;
+/** The apps next to each other, as many as there is room for, and those as large as fits. */
+function Apps({ turns, icons, k, room, height }: { turns: TurnsView; icons: Record<string, string> } & Room) {
+  // Everything closed until tomorrow: the words next to them say so.
+  const under = turns.shut ? 0 : Math.ceil(14 * k);
+  const gap = turns.shut ? 0 : 4;
+  const column = 38 * Math.min(k, 1.1);
+  const count = Math.max(1, Math.min(MAX_APPS, turns.apps.length, Math.floor((room + 4) / (column + 4))));
+  const size = Math.round(Math.max(22, Math.min(36, height - under - gap)));
   return (
-    <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 12 }}>
-      <SvgWidget svg={SHIELD_SVG} style={{ width: 34, height: 41 }} />
-      <FlexWidget style={{ flex: 1, flexDirection: 'column', flexGap: 1 }}>
-        <T text={title} size={14 * k} weight="700" color={WHITE} lines={2} />
-        {both ? <T text={text} size={11 * k} color={SOFT} lines={2} /> : null}
-      </FlexWidget>
-    </FlexWidget>
-  );
-}
-
-function Rings({ turns, icons, k, room, height }: { turns: TurnsView; icons: Record<string, string> } & Room) {
-  const { total, unit: small } = turns;
-  const totalSize = sizeToFit(total, 16 * k, 74);
-  const words = Math.max(textWidth(total, totalSize), textWidth(small, 10 * k) * 0.92);
-  const space = room - (30 + 8 + words) - 10;
-  // As many rings as there is room for, and those as large as fits.
-  let count = Math.min(MAX_RINGS, turns.apps.length);
-  const across = (n: number) => Math.floor((space - (n - 1) * 8) / n);
-  while (count > 2 && across(count) < MIN_RING) count -= 1;
-  const labels = height >= LABELED_RING + 3 + 15 * k;
-  const size = Math.max(26, Math.min(52, across(count), Math.floor(height - (labels ? 3 + 15 * k : 0))));
-  return (
-    <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-        <SvgWidget svg={shieldSvg(turns)} style={{ width: 30, height: 36 }} />
-        <FlexWidget style={{ width: words, flexDirection: 'column' }}>
-          <T text={total} size={totalSize} weight="800" color={turns.tone === 'out' ? SOFT : WHITE} />
-          <T text={small} size={10 * k} color={SOFT} />
-        </FlexWidget>
-      </FlexWidget>
+    <FlexWidget style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' }}>
       {mostUrgent(turns.apps, count).map((app) => (
-        <FlexWidget key={app.pkg} style={{ width: size + 6, flexDirection: 'column', alignItems: 'center', flexGap: 3 }}>
-          <Ring app={app} icon={icons[app.pkg]} size={size} />
-          {labels ? <T text={app.short} size={sizeToFit(app.short, 11 * k, size + 8)} weight="700" color={app.tone === 'out' ? '#8E97AE' : '#E2E7F5'} /> : null}
+        <FlexWidget key={app.pkg} style={{ width: column, flexDirection: 'column', alignItems: 'center', flexGap: gap }}>
+          <AppPicture app={app} icon={icons[app.pkg]} size={size} />
+          {under > 0 ? <Under app={app} k={k} width={column} height={under} /> : null}
         </FlexWidget>
       ))}
     </FlexWidget>
   );
 }
 
-/** The top half: what is left, or what to do first. */
-function topHalf({ turns, icons, ...space }: Pick<TimeLeftWidgetProps, 'turns' | 'icons'> & Room): { uri: string; picture: React.JSX.Element } {
-  const { k, room } = space;
-  const only = turns?.apps[0];
-  if (!turns || !only) {
-    return { uri: appLink('settings/apps'), picture: <Message {...space} title={tr('Choose your apps')} text={tr('Then you see here what you have left.')} /> };
-  }
-  const uri = appLink('today');
-  if (turns.apps.length > 1) return { uri, picture: <Rings turns={turns} icons={icons} {...space} /> };
-  // One app: no ring in a corner with a hole next to it, but the whole width for that app (Geoff, 2026-12-25).
-  const large = space.height >= 48 * k;
-  const high = large ? 48 : 41;
-  const wide = Math.round((high * 34) / 41);
-  const picture = <SvgWidget svg={shieldSvg(turns)} style={{ width: wide, height: high }} />;
-  const icon = <AppPicture app={only} icon={icons[only.pkg]} size={24} used={only.tone === 'out'} />;
-  return { uri, picture: <One app={only} k={k} room={room - wide - 12} picture={picture} icon={icon} large={large} /> };
+/** One app has the whole width: its name, what is left, and a piece of the bar per turn. */
+function One({ app, icon, k, room, height }: { app: AppLeft; icon?: string } & Room) {
+  const size = Math.round(Math.max(26, Math.min(38, height - 4)));
+  const words = room - size - 10;
+  // What is left steps down a size when it and the name don't fit next to each other. Then the name goes: the icon says it too.
+  const beside = [17, 15, 13].find((s) => fits(app.label, 13 * k, words - textWidth(app.long, s * k) - 6));
+  const long = beside ?? sizeToFit(app.long, 17 * k, words) / k;
+  const color = TONES[app.tone];
+  const bar = height >= 40 * k ? 8 : 6;
+  return (
+    <FlexWidget style={{ flex: 1, flexDirection: 'row', alignItems: 'center', flexGap: 10 }}>
+      <AppPicture app={app} icon={icon} size={size} />
+      <FlexWidget style={{ flex: 1, flexDirection: 'column', flexGap: 5 }}>
+        <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center' }}>
+          {beside ? (
+            <FlexWidget style={{ flex: 1 }}>
+              <T text={app.label} size={13 * k} weight="700" color="#E2E7F5" />
+            </FlexWidget>
+          ) : null}
+          <T text={app.long} size={long * k} weight="800" color={app.tone === 'out' ? SOFT : app.tone === 'runs' ? TONES.runs : WHITE} />
+        </FlexWidget>
+        {app.tone !== 'runs' && app.of > 0 ? (
+          <FlexWidget style={{ width: 'match_parent', height: bar, flexDirection: 'row', flexGap: 4 }}>
+            {Array.from({ length: app.of }, (_, i) => (
+              <FlexWidget key={i} style={{ flex: 1, height: bar, borderRadius: bar / 2, backgroundColor: i < app.left ? color : EMPTY }} />
+            ))}
+          </FlexWidget>
+        ) : (
+          <Bar share={app.share} color={color} track={EMPTY} height={bar} />
+        )}
+      </FlexWidget>
+    </FlexWidget>
+  );
 }
 
-/** "Quiet time" with one tap: as many of the four times as keep a button you can hit. */
-function QuietButtons({ k, room, height }: Room) {
+/** Two lines of words next to the shield. */
+function Words({ title, text, k, room, height }: { title: string; text: string } & Room) {
+  const lines = fits(text, 11 * k, room) ? 1 : 2;
+  const both = height >= (17 + 14 * lines) * k;
+  return (
+    <FlexWidget style={{ width: room, flexDirection: 'column' }}>
+      <T text={title} size={sizeToFit(title, 15 * k, room)} weight="800" color={WHITE} />
+      {both && text ? <T text={text} size={11 * k} color={SOFT} lines={lines} /> : null}
+    </FlexWidget>
+  );
+}
+
+/** Closed for a while: until when, how long that still takes, and a bar that empties. A tap opens ScreenLimit. */
+function Closed({ bar, k, room, height, boxed = false }: { bar: ClosedBar; boxed?: boolean } & Room) {
+  const inside = room - (boxed ? 26 : 0);
+  // Narrow and large text: how long it still takes matters most, so the words next to it go first.
+  const until = [bar.until, tr('Closed')].find((words) => fits(words, 13 * k, inside - textWidth(bar.left, 15 * k) - 8)) ?? '';
+  return (
+    <FlexWidget
+      {...open(appLink('focus?stop=1'))}
+      style={{
+        height, justifyContent: 'center', flexDirection: 'column', flexGap: 6,
+        ...(boxed ? { width: 'match_parent', borderRadius: 16, backgroundColor: BLUE_FILL, borderWidth: 1, borderColor: BLUE_LINE, paddingHorizontal: 12 } : { flex: 1 }),
+      }}
+    >
+      <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center' }}>
+        <FlexWidget style={{ flex: 1 }}>
+          <T text={until} size={13 * k} weight="700" color={BLUE} />
+        </FlexWidget>
+        <T text={bar.left} size={15 * k} weight="800" color={WHITE} />
+      </FlexWidget>
+      <Bar share={bar.share} color={BLUE} track="#1D415A" height={8} />
+    </FlexWidget>
+  );
+}
+
+const button = { borderRadius: 16, backgroundColor: BLUE_FILL, borderWidth: 1, borderColor: BLUE_LINE, justifyContent: 'center', alignItems: 'center', flexDirection: 'column' } as const;
+
+/** Everything closed for half an hour, with one tap. */
+function CloseAll({ k, width, height }: { k: number; width: number; height: number }) {
+  const high = Math.min(26, height - 18 * k);
+  return (
+    <FlexWidget {...open(appLink(`focus?minutes=${ONE_TAP}`))} style={{ ...button, width, height, flexGap: 2 }}>
+      <SvgWidget svg={SHIELD_UP_SVG} style={{ width: Math.round((high * 272) / 326), height: Math.round(high) }} />
+      <T text={tr('{m} min', { m: ONE_TAP })} size={11 * k} weight="700" color={WHITE} />
+    </FlexWidget>
+  );
+}
+
+/** The second row: as many of the four lengths as keep a button you can hit. */
+function Lengths({ k, room, height }: Room) {
   const label = tr('Quiet');
   const words = textWidth(label, 13 * k);
   const big = { 15: '15', 30: '30', 60: '60', 120: '2' };
@@ -198,44 +224,17 @@ function QuietButtons({ k, room, height }: Room) {
   const across = (n: number) => (room - words - n * 7) / n;
   const options = across(4) >= MIN_TOUCH ? QUIET_OPTIONS : QUIET_OPTIONS.slice(0, 3);
   const inside = across(options.length) - 4;
-  const twoLines = height >= 40 * k;
   return (
     <FlexWidget style={{ width: 'match_parent', height, flexDirection: 'row', alignItems: 'center', flexGap: 7 }}>
       <FlexWidget style={{ width: words }}>
         <T text={label} size={13 * k} weight="700" color="#E2E7F5" />
       </FlexWidget>
       {options.map((m) => (
-        <FlexWidget
-          key={m}
-          {...open(appLink(`focus?minutes=${m}`))}
-          style={{ flex: 1, height, borderRadius: 16, backgroundColor: '#161C2B', borderWidth: 1, borderColor: '#2A3147', justifyContent: 'center', alignItems: 'center', flexDirection: 'column' }}
-        >
+        <FlexWidget key={m} {...open(appLink(`focus?minutes=${m}`))} style={{ ...button, flex: 1, height }}>
           <T text={big[m]} size={sizeToFit(big[m], 17 * k, inside)} weight="800" color={WHITE} />
-          {twoLines ? <T text={small[m]} size={sizeToFit(small[m], 10 * k, inside)} color={SOFT} /> : null}
+          {height >= 40 * k ? <T text={small[m]} size={sizeToFit(small[m], 10 * k, inside)} color="#B9CBDD" /> : null}
         </FlexWidget>
       ))}
-    </FlexWidget>
-  );
-}
-
-/** Closed for a while: a green bar that empties, with how long it still takes. A tap opens ScreenLimit. */
-function QuietBar({ bar, k, room, height }: { bar: ClosedBar } & Room) {
-  const inside = room - 26;
-  const spare = inside - textWidth(bar.left, 15 * k) - 8;
-  // Narrow and large text: how long it still takes matters most, so the words next to it go first.
-  const until = [bar.until, tr('Closed')].find((words) => fits(words, 12 * k, spare)) ?? '';
-  return (
-    <FlexWidget
-      {...open(appLink('focus?stop=1'))}
-      style={{ width: 'match_parent', height, borderRadius: 16, backgroundColor: '#0D2B23', borderWidth: 1, borderColor: '#2F8F6E', paddingHorizontal: 12, justifyContent: 'center', flexDirection: 'column', flexGap: height >= 46 ? 6 : 3 }}
-    >
-      <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-        <FlexWidget style={{ flex: 1 }}>
-          <T text={until} size={12 * k} weight="700" color={MINT} />
-        </FlexWidget>
-        <T text={bar.left} size={15 * k} weight="800" color={WHITE} />
-      </FlexWidget>
-      <Bar share={bar.share} color={MINT} track="#1C4A3B" height={height >= 46 ? 9 : 7} />
     </FlexWidget>
   );
 }
@@ -253,36 +252,60 @@ function Name({ size }: { size: number }) {
   );
 }
 
+/** The row with the shield: what is left, or what to do first. `alone`: there is no second row, so the button stands here. */
+function Row({ turns, icons, bar, alone, k, room, height }: Omit<TimeLeftWidgetProps, 'widthDp' | 'heightDp'> & { alone: boolean } & Room) {
+  const high = Math.min(alone ? 44 : 42, height);
+  const wide = Math.round((high * 34) / 41);
+  const beside = room - wide - 12;
+  const only = turns?.apps.length === 1 ? turns.apps[0]! : null;
+  const closed = alone ? bar : null;
+  const words = turns ? Math.min(74 * k, Math.max(textWidth(turns.total, 15 * k), textWidth(turns.unit, 11 * k) * 0.92)) : 0;
+  // Everything is closed until tomorrow, or for a while: then there is nothing to close.
+  const push = alone && turns && !closed && !turns.shut && beside >= 160 ? 58 * Math.min(k, 1.1) : 0;
+  const total = turns && !only && !push && !closed && beside - words - 10 >= 2 * 42 * k;
+  const left = beside - (push ? push + 10 : 0) - (total ? words + 10 : 0);
+  return (
+    <FlexWidget style={{ width: 'match_parent', flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+      <FlexWidget {...open(appLink(turns ? 'today' : 'settings/apps'))} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', flexGap: 12 }}>
+        <SvgWidget svg={turns ? shieldSvg(closed ? { share: closed.share, tone: 'closed' } : turns) : SHIELD_SVG} style={{ width: wide, height: high }} />
+        {turns ? null : <Words title={tr('Choose your apps')} text={tr('Then you see here what you have left.')} k={k} room={beside} height={height} />}
+        {closed ? <Closed bar={closed} k={k} room={beside} height={height} /> : null}
+        {turns && total ? <Words title={turns.total} text={turns.unit} k={k} room={words} height={height} /> : null}
+        {turns && only && !closed ? <One app={only} icon={icons[only.pkg]} k={k} room={left} height={height} /> : null}
+        {turns && !only && !closed ? <Apps turns={turns} icons={icons} k={k} room={left} height={height} /> : null}
+      </FlexWidget>
+      {push ? <FlexWidget style={{ width: 10, height: 1 }} /> : null}
+      {push ? <CloseAll k={k} width={push} height={Math.min(height, 58)} /> : null}
+    </FlexWidget>
+  );
+}
+
 export function TimeLeftWidget({ turns, icons, bar, widthDp, heightDp }: TimeLeftWidgetProps) {
   const k = textScale();
-  // A launcher that doesn't know the size yet says 0: draw for four by two ordinary cells.
+  // A launcher that doesn't know the size yet says 0: draw for four by one ordinary cells.
   const width = widthDp > 0 ? widthDp : 320;
-  const height = heightDp > 0 ? heightDp : 164;
-  const low = height < 150;
-  const padding = low ? 10 : 14;
-  const gap = low ? 6 : 9;
-  const room = width - 2 * (padding + 1);
-  const inside = height - 2 * (padding + 1);
-  const below = Math.max(low ? 34 : MIN_TOUCH, Math.min(62, Math.round(inside * 0.36)));
-  // The name sits closer to the top edge than the rest.
+  const height = heightDp > 0 ? heightDp : 84;
+  const two = height >= TWO_ROWS;
+  const side = two ? 14 : 13;
+  const edge = two ? 14 : height >= 72 ? 10 : 7;
+  const room = width - 2 * (side + 1);
+  // The name takes a line of its own where that leaves enough for the rest; it sits closer to the edge.
   const NAME_TOP = 7;
-  const all = inside - below - 2 * gap - 1 + padding - NAME_TOP;
-  // The name takes a line of its own, unless the widget is made so low that the rings would suffer.
-  const nameSize = (all >= 74 * k ? 14 : 12) * k;
+  const nameSize = (two ? 14 : 12) * k;
   const nameLine = Math.ceil(nameSize * 1.35) + 3;
-  const named = all - nameLine >= LABELED_RING + 3 + 15 * k;
-  const above = named ? all - nameLine : all - padding + NAME_TOP;
-  const top = topHalf({ turns, icons, k, room, height: above });
+  const below = two ? Math.max(MIN_TOUCH, Math.min(62, Math.round((height - 2 * edge) * 0.34))) : 0;
+  const gap = two ? 9 : 0;
+  const all = height - 2 - 2 * edge - below - gap;
+  const named = all + edge - NAME_TOP - nameLine >= 50 * k;
+  const row = named ? all + edge - NAME_TOP - nameLine : all;
   return (
     <FlexWidget
-      style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', paddingHorizontal: padding, paddingBottom: padding, paddingTop: named ? NAME_TOP : padding, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
+      style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', paddingHorizontal: side, paddingBottom: edge, paddingTop: named ? NAME_TOP : edge, borderRadius: 26, backgroundColor: '#0B0F1C', borderWidth: 1, borderColor: '#262C3D' }}
     >
       {named ? <Name size={nameSize} /> : null}
-      <FlexWidget {...open(top.uri)} style={{ width: 'match_parent', flex: 1, flexDirection: 'column', justifyContent: 'center' }}>
-        {top.picture}
-      </FlexWidget>
-      <FlexWidget style={{ width: 'match_parent', height: 1, marginVertical: gap, backgroundColor: '#22293B' }} />
-      {bar ? <QuietBar bar={bar} k={k} room={room} height={below} /> : <QuietButtons k={k} room={room} height={below} />}
+      <Row turns={turns} icons={icons} bar={bar} alone={!two} k={k} room={room} height={row} />
+      {two ? <FlexWidget style={{ width: 1, height: gap }} /> : null}
+      {two ? bar ? <Closed bar={bar} k={k} room={room} height={below} boxed /> : <Lengths k={k} room={room} height={below} /> : null}
     </FlexWidget>
   );
 }

@@ -2,8 +2,8 @@ import { appName } from '@/lib/appName';
 import { dealDay } from '@/lib/deal';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { activeApps } from '@/lib/premium';
-import { closings } from '@/services/deal';
-import { dealOf, recordOf, useDeal } from '@/store/deal';
+import { closings, momentOf } from '@/services/deal';
+import { useDeal } from '@/store/deal';
 import { useAppIcons } from '@/store/icons';
 import { isPremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -21,7 +21,8 @@ export async function syncWidgets(now = new Date()): Promise<void> {
   // Nothing read yet: keep what the widget shows.
   if (rows.length === 0 || !deals.loaded) return;
   await useAppIcons.getState().load().catch(() => undefined);
-  const { sessions, plans, skips } = await closings(now);
+  const closed = await closings(now);
+  const { sessions, plans, skips } = closed;
   const { baseline, freeApp } = useSettings.getState();
   const usual = baseline?.perAppDailyMinutes ?? {};
   const active = activeApps(rows, isPremium(), usual, freeApp);
@@ -30,9 +31,11 @@ export async function syncWidgets(now = new Date()): Promise<void> {
     // What took most before ScreenLimit first, as on Today.
     .sort((a, b) => (usual[b.package] ?? 0) - (usual[a.package] ?? 0))
     .flatMap((a) => {
-      const deal = dealOf(deals, a.package, now);
+      const moment = momentOf(a.package, closed, now, deals);
+      if (!moment) return [];
+      const { deal, record, state } = moment;
       const done = sessions.find((s) => isDoneForToday(s) && s.packages.includes(a.package));
-      return deal ? [{ pkg: a.package, label: appName(a.package, a.label), deal, used: recordOf(deals, a.package, now).used, ...(done ? { doneUntil: done.endsAt } : {}) }] : [];
+      return [{ pkg: a.package, label: appName(a.package, a.label), deal, used: record.used, ...(done ? { doneUntil: done.endsAt } : {}), ...(state.kind === 'open' ? { until: state.until } : {}) }];
     });
   await saveTimeLeft({ day: dealDay(now), apps, plans, skips }, useAppIcons.getState().icons);
   await redrawTimeLeftWidget();

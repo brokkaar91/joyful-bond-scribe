@@ -1,7 +1,7 @@
 // Draws both home-screen widgets from their real code, in four languages, several sizes, and with
 // normal and large system text, and lists every text that gets cut off. No phone needed.
 //
-//   NODE_PATH=$(npm root -g) node tools/preview/widgets.js <outdir>     → <outdir>/timeleft.png, states.png, screentime.png
+//   NODE_PATH=$(npm root -g) node tools/preview/widgets.js <outdir>     → <outdir>/timeleft.png, states.png, large.png, screentime.png
 //   … node tools/preview/widgets.js <outdir> assets                     → also the pictures Android shows when you add a widget
 //
 // Uses esbuild from website/node_modules and Android's own font (Roboto, downloaded once to <outdir>).
@@ -36,7 +36,7 @@ import { widgetTree as tree } from './tools/preview/shims/widget-html';
 const day = (key, total) => ({ key, perPackage: {}, total });
 const WEEK = [171, 155, 118, 131, 96, 102, 108].map((m, i) => day('2026-12-' + (18 + i), m));
 const LONG = [...WEEK.slice(0, 6), day('2026-12-24', 643)];
-const screentime = [], timeleft = [], states = [];
+const screentime = [], timeleft = [], states = [], large = [];
 // Without the phone's own icons: the built-in ones stand in.
 const icons = {};
 const NOW = new Date(2026, 11, 24, 20, 6);
@@ -56,22 +56,40 @@ for (const scale of [1, 1.3]) {
     for (const [style, width, week] of [['number', 130, WEEK], ['number', 150, WEEK], ['number', 172, WEEK], ['number', 150, LONG], ['week', 300, WEEK], ['week', 338, WEEK]])
       screentime.push({ name: [lang, style, width, 'text x' + scale].join(' '), row: lang + scale, width, height: style === 'week' ? 164 : 192, tree: tree(ScreenTimeWidget({ view: screenTimeView(week, 142), style, widthDp: width })) });
     const add = (list, what, width, height, s, ...more) => list.push({ name: [lang, what, width + 'x' + height, 'text x' + scale].join(' '), row: lang + scale, width, height, tree: main(s, width, height, ...more) });
-    add(timeleft, 'evening', 320, 164, state(APPS));
-    add(timeleft, 'quiet runs', 320, 164, state(APPS), quiet(24));
-    add(timeleft, 'three, narrow', 250, 160, state(APPS.slice(0, 3)));
-    add(timeleft, 'low', 300, 118, state(APPS));
-    add(timeleft, 'set time for all', 320, 164, state(APPS, [plan(['*'])]));
-    add(timeleft, 'set time for all, narrow', 250, 160, state(APPS, [plan(['*'])]));
-    add(timeleft, 'set time for two', 320, 164, state(APPS, [plan([APPS[0][0], APPS[2][0]])]));
-    add(states, 'one app', 333, 179, state(APPS.slice(0, 1)));
-    add(states, 'one app, narrow', 250, 160, state(APPS.slice(0, 1)), quiet(114));
-    add(states, 'one app, no maximum', 320, 164, state(APPS.slice(3)));
-    add(states, 'one app, used up', 320, 164, state(APPS.slice(1, 2)));
-    add(states, 'at night', 320, 164, state(APPS), null, LATE);
-    add(states, 'no apps', 250, 160, state([]));
+    // The size it is placed in: one row.
+    const running = (n) => state(APPS.slice(0, n)).apps.map((a, i) => (i ? a : { ...a, until: NOW.getTime() + 6.4 * 60000 }));
+    const runs = (n) => ({ ...state([]), apps: running(n) });
+    add(timeleft, 'evening', 320, 84, state(APPS));
+    add(timeleft, 'a turn runs', 320, 84, runs(4));
+    add(timeleft, 'quiet runs', 320, 84, state(APPS), quiet(24));
+    add(timeleft, 'set time for all', 320, 84, state(APPS, [plan(['*'])]));
+    add(timeleft, 'set time for two', 320, 84, state(APPS, [plan([APPS[0][0], APPS[2][0]])]));
+    add(timeleft, 'at night', 320, 84, state(APPS), null, LATE);
+    add(timeleft, 'no apps', 320, 84, state([]));
+    add(timeleft, 'high row', 344, 104, state(APPS));
+    add(timeleft, 'high row, quiet', 344, 104, state(APPS), quiet(114));
+    add(states, 'one app', 320, 84, state(APPS.slice(0, 1)));
+    add(states, 'one app runs', 320, 84, runs(1));
+    add(states, 'one app, used up', 320, 84, state(APPS.slice(1, 2)));
+    add(states, 'one app, no maximum', 344, 104, state(APPS.slice(3)));
+    add(states, 'one app, night', 320, 84, state(APPS.slice(0, 1)), null, LATE);
+    add(states, 'low', 300, 58, state(APPS));
+    add(states, 'low, quiet', 300, 58, state(APPS), quiet(24));
+    add(states, 'three wide', 236, 84, state(APPS));
+    add(states, 'three wide, quiet', 236, 84, state(APPS), quiet(114));
+    add(states, 'two wide', 160, 84, state(APPS));
+    // Made higher: two rows.
+    add(large, 'evening', 320, 164, state(APPS));
+    add(large, 'a turn runs', 320, 164, runs(4));
+    add(large, 'quiet runs', 320, 164, state(APPS), quiet(24));
+    add(large, 'one app', 333, 179, state(APPS.slice(0, 1)));
+    add(large, 'one app, narrow', 250, 160, state(APPS.slice(0, 1)), quiet(114));
+    add(large, 'narrow', 250, 160, state(APPS.slice(0, 3)));
+    add(large, 'at night', 320, 164, state(APPS), null, LATE);
+    add(large, 'no apps', 250, 160, state([]));
   }
 }
-globalThis.RESULT = { timeleft, states, screentime };
+globalThis.RESULT = { timeleft, states, large, screentime };
 `;
 
 async function trees() {
@@ -112,7 +130,7 @@ function fonts() {
   const browser = await chromium.launch();
   let cut = 0;
   for (const [name, widgets] of Object.entries(all)) {
-    const page = await browser.newPage({ viewport: { width: 2000, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 3100, height: 900 } });
     const rows = [...new Set(widgets.map((w) => w.row))].map((r) => `<div style="display:flex;gap:10px;margin:8px;align-items:flex-start">${widgets.filter((w) => w.row === r).map((w) => `<div class="widget" title="${esc(w.name)}" style="width:${w.width}px;height:${w.height}px;flex-shrink:0">${html(w.tree, w.row.endsWith('1.3') ? 1.3 : 1)}</div>`).join('')}</div>`);
     await page.setContent(`<style>${face}body{margin:0;background:#5b6472}</style>${rows.join('')}`);
     await page.evaluate(() => document.fonts.ready);
@@ -120,7 +138,7 @@ function fonts() {
       const box = w.getBoundingClientRect();
       return [...w.querySelectorAll('.text')].filter((t) => {
         const r = t.getBoundingClientRect();
-        return t.scrollHeight > t.clientHeight + 3 || t.scrollWidth > t.clientWidth + 1 || r.right > box.right - 13 || r.bottom > box.bottom - 10;
+        return t.scrollHeight > t.clientHeight + 3 || t.scrollWidth > t.clientWidth + 1 || r.right > box.right - 13 || r.bottom > box.bottom - (box.height < 70 ? 5 : 10);
       }).map((t) => `${w.title}: ${t.title}`);
     }));
     await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });

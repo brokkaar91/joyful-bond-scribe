@@ -46,7 +46,7 @@ export default function HomeScreenPicture({ apps, children }: { apps: { pkg: str
           <Ellipse cx="30%" cy="105%" rx="80%" ry="50%" fill="url(#wall-emerald)" />
         </Svg>
       </View>
-      {width > 0 ? children(width - 2 * EDGE - 2) : <View style={{ height: 164 }} />}
+      {width > 0 ? children(width - 2 * EDGE - 2) : <View style={{ height: 84 }} />}
       <View style={styles.apps}>
         {apps.slice(0, 4).map((a) => (
           <View key={a.pkg} style={styles.app}>

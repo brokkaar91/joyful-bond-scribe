@@ -39,8 +39,8 @@ function Picture({ draw, width, height }: { draw: () => Promise<React.JSX.Elemen
   );
 }
 
-/** What is left per app, with Focus under it. */
-export function TimeLeftPicture({ width, height = 164 }: { width: number; height?: number }) {
+/** The agreements: one row, as it is placed. With a `height` for two rows it shows what it looks like made higher. */
+export function TimeLeftPicture({ width, height = 84 }: { width: number; height?: number }) {
   const draw = useCallback(() => renderTimeLeftWidget(width, height), [width, height]);
   return <Picture draw={draw} width={width} height={height} />;
 }

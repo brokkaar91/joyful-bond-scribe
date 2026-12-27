@@ -15,13 +15,17 @@ import { quietOf, type Closings, type Plan, type Quiet, type Skips } from './pla
 export type WidgetState = {
   /** The day `used` is about. It starts at 06:00 (./deal). */
   day: string;
-  apps: { pkg: string; label: string; deal: Deal; used: number; /** "Done for today", in ms. */ doneUntil?: number }[];
+  apps: { pkg: string; label: string; deal: Deal; used: number; /** "Done for today", in ms. */ doneUntil?: number; /** A turn runs, until then, in ms. */ until?: number }[];
   plans: Plan[];
   skips: Skips;
 };
 
-/** Violet, like the shield that asks for them; gray when they are used up or the app is closed. */
-export type Tone = 'turns' | 'out';
+/**
+ * The colors of the shield (src/deal/words.ts): violet for turns, green for the
+ * time that runs, as next to the phone's clock, and blue for closed for a while.
+ * Gray: used up, or closed until tomorrow.
+ */
+export type Tone = 'turns' | 'runs' | 'closed' | 'out';
 
 export type AppLeft = {
   pkg: string;
@@ -31,7 +35,7 @@ export type AppLeft = {
   left: number;
   share: number;
   tone: Tone;
-  /** Under its ring, and next to its name. */
+  /** Under its icon, and next to its name. */
   short: string;
   long: string;
 };
@@ -44,6 +48,10 @@ export type TurnsView = {
   /** All of them together: "6 times" "left today", or "Closed" "until 07:00". */
   total: string;
   unit: string;
+  /** Every app is closed until tomorrow. */
+  shut: boolean;
+  /** The last running turn ends here: until then the widget changes every minute. */
+  runsUntil: number | null;
 };
 
 const closingsOf = ({ plans, skips }: WidgetState): Closings => ({ sessions: [], plans, skips });
@@ -69,9 +77,15 @@ export function turnsView(state: WidgetState, now = new Date()): TurnsView | nul
   const over = state.apps.map((a) => overUntil(a));
   /** The same, or closed by a set time for now; null when it is open. */
   const until = state.apps.map((a, i) => Math.max(over[i]!, bar ? 0 : (quietOf(a.pkg, closingsOf(state), now)?.until ?? 0)) || null);
+  /** The end of the turn that runs in it, 0 without one. A closed hour goes first. */
+  const runs = state.apps.map((a, i) => (until[i] === null && !bar && (a.until ?? 0) > now.getTime() ? a.until! : 0));
   const rows = state.apps.map(({ pkg, label, deal, used }, i): AppLeft => {
     const closed = until[i] !== null;
     const left = turnsLeft(deal, { ...NO_TURNS, used: same ? used : 0 });
+    if (runs[i]! > 0) {
+      const minutes = tr('{m} min', { m: Math.ceil((runs[i]! - now.getTime()) / 60_000) });
+      return { pkg, label, short: minutes, long: tr('{time} left', { time: minutes }), of: deal.times ?? 0, left: left ?? 0, share: Math.min(1, (runs[i]! - now.getTime()) / (deal.minutes * 60_000)), tone: 'runs' };
+    }
     const long = closed ? tr('closed') : left === null ? tr('no maximum') : left === 0 ? tr('Used up') : trCount(left, '{n} time left', '{n} times left');
     const short = closed ? tr('closed') : left === null ? '∞' : left === 0 ? tr('up') : tr('{n}×', { n: left });
     return {
@@ -86,13 +100,15 @@ export function turnsView(state: WidgetState, now = new Date()): TurnsView | nul
   const of = rows.reduce((sum, a) => sum + a.of, 0);
   const left = rows.reduce((sum, a) => sum + a.left, 0);
   // Only apps without a maximum: there is nothing to add up, so the shield stays full.
-  const free = of === 0 && rows.some((a) => a.tone === 'turns');
+  const free = of === 0 && rows.some((a) => a.tone !== 'out');
   const shut = until.every((u) => u !== null);
   const opens = Math.min(...until.map((u) => u ?? Infinity));
   return {
     apps: rows,
     share: free ? 1 : of === 0 ? 0 : left / of,
     tone: free || left > 0 ? 'turns' : 'out',
+    shut,
+    runsUntil: Math.max(...runs) || null,
     // The night, say: everything is closed, whatever is left.
     ...(shut
       ? { total: tr('Closed'), unit: Number.isFinite(opens) ? tr('until {time}', { time: formatClock(new Date(opens)) }) : '' }
@@ -101,14 +117,14 @@ export function turnsView(state: WidgetState, now = new Date()): TurnsView | nul
 }
 
 /**
- * The apps there is room for: the ones that run out first, and the used-up
- * ones only when there is room left. They keep their own order, so a ring
- * doesn't change places during the day.
+ * The apps there is room for: one with a turn that runs, then the ones that run
+ * out first, and the used-up ones only when there is room left. They keep their
+ * own order, so an app doesn't change places during the day.
  */
 export function mostUrgent(apps: AppLeft[], room: number): AppLeft[] {
   if (apps.length <= room) return apps;
   const chosen = new Set(
-    [...apps].sort((a, b) => Number(a.left === 0) - Number(b.left === 0) || a.left - b.left).slice(0, Math.max(0, room)),
+    [...apps].sort((a, b) => Number(b.tone === 'runs') - Number(a.tone === 'runs') || Number(a.left === 0) - Number(b.left === 0) || a.left - b.left).slice(0, Math.max(0, room)),
   );
   return apps.filter((a) => chosen.has(a));
 }
@@ -136,13 +152,4 @@ export function barOf(state: WidgetState | null, span: FocusSpan | null, now: nu
     share: Math.min(1, (running.to - now) / Math.max(1, running.to - running.from)),
     endsAt: running.to,
   };
-}
-
-/** The ring of an app: what is left, from the top, clockwise. `r` is its radius around (c, c). */
-export function ringPath(share: number, c: number, r: number): string {
-  // A full circle can't be one arc: stop just before the start.
-  const angle = Math.min(0.9999, Math.max(0, share)) * 2 * Math.PI;
-  const x = c + r * Math.sin(angle);
-  const y = c - r * Math.cos(angle);
-  return `M${c} ${c - r}A${r} ${r} 0 ${angle > Math.PI ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}`;
 }

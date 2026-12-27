@@ -1980,8 +1980,6 @@
  "Your first shield comes after your first full day.": "Je eerste schildje komt na je eerste hele dag.",
  "Which app you open, and when. And where the clock of your phone stands, to put your time next to it.": "Welke app je opent, en wanneer. En waar de klok van je telefoon staat, om je tijd ernaast te zetten.",
  "Read your messages or what you type, tap or type for you, or send anything anywhere. It only puts your shield on screen, and your time next to the clock.": "Je berichten lezen of wat je typt, voor je tikken of typen, of iets versturen. Het zet alleen je schild op je scherm, en je tijd naast de klok.",
- "Next to the clock your time now runs down in a green bar.": "Naast de klok loopt je tijd nu af in een groen balkje.",
- "Is your time up without a message before it? Then your shield asks whether you want one.": "Is je tijd om en kreeg je vooraf geen seintje? Dan vraagt je schild of je er een wilt.",
  "A message next time?": "Volgende keer een seintje?",
  "1 minute before your shield is back.": "1 minuut voordat je schild terugkomt.",
  "Yes, please": "Ja, graag",
@@ -1991,5 +1989,8 @@
  "Done. You hear it if your shield goes off.": "Geregeld. Je hoort het als je schild uitvalt.",
  "Your minutes are up, the first time": "Je minuten zijn om, de eerste keer",
  "It sees which app is open. Never your messages, never what you type.": "Het ziet welke app open is. Nooit je berichten, nooit wat je typt.",
- "Accessibility. The name of the app in front, never what you read or type in it.": "Toegankelijkheid. De naam van de app die open is, nooit wat je daarin leest of typt."
+ "Accessibility. The name of the app in front, never what you read or type in it.": "Toegankelijkheid. De naam van de app die open is, nooit wat je daarin leest of typt.",
+ "A dot is a time you still have. While your time runs, the minutes stand there in green. The blue button closes all your apps for half an hour.": "Elke stip is een keer die je nog hebt. Loopt je tijd, dan staan de minuten er in het groen. De blauwe knop sluit al je apps een half uur.",
+ "Make it higher on your home screen, and you choose how long.": "Maak hem hoger op je beginscherm, en je kiest zelf hoelang.",
+ "Your widget is smaller: one row, with a dot for every time you still have. Take the old one off and place it again from Settings.": "Je widget is kleiner: één rij, met een stip voor elke keer die je nog hebt. Haal de oude weg en zet hem opnieuw neer via Instellingen."
 }

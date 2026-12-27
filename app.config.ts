@@ -69,8 +69,8 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     './modules/pauseloop-native/plugin/withPauseLoopNative',
-    // The widgets on the home screen (src/widgets): first the all-in-one with the time left per app
-    // and Focus (Geoff, 2026-12-24), then the total screen time (2026-12-13).
+    // The widgets on the home screen (src/widgets): first the agreements, in one row (Geoff, 2026-12-27),
+    // then the total screen time (2026-12-13).
     [
       'react-native-android-widget',
       {
@@ -81,10 +81,11 @@ const config: ExpoConfig = {
             label: '@string/screenlimit_widget_timeleft',
             // A reference, so Android shows it in the phone's language (res/values*/strings.xml).
             description: '@string/screenlimit_widget_timeleft_desc',
-            minWidth: '250dp',
-            minHeight: '110dp',
+            // One cell high; higher shows a second row, narrower fewer apps.
+            minWidth: '180dp',
+            minHeight: '40dp',
             targetCellWidth: 4,
-            targetCellHeight: 2,
+            targetCellHeight: 1,
             resizeMode: 'horizontal|vertical',
             previewImage: './assets/widget-timeleft-preview.png',
             updatePeriodMillis: 1800000,

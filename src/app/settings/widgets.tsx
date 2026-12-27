@@ -42,8 +42,10 @@ export default function WidgetSettings() {
           {width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} /> : null}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('How often each app is still okay today, and the shield empties with all of them together. Tap a time below to close them all for a while.')}
+          {tr('A dot is a time you still have. While your time runs, the minutes stand there in green. The blue button closes all your apps for half an hour.')}
         </Text>
+        <View style={styles.picture}>{width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} height={164} /> : null}</View>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Make it higher on your home screen, and you choose how long.')}</Text>
         {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
       </GlassCard>
 

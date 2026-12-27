@@ -23,8 +23,8 @@ type Stored = WidgetState & { icons: Record<string, string> };
 /** In memory while this JavaScript runs; undefined until read back. */
 let state: Stored | null | undefined;
 let focus: FocusSpan | null | undefined;
-/** The last drawing had the bar: everything is closed for a while. */
-let barShown = false;
+/** The last drawing had something on it that counts minutes: a turn that runs, or the bar while everything is closed. */
+let counting = false;
 /** The picture of the widget in ScreenLimit itself (WidgetPicture.tsx). */
 const listeners = new Set<() => void>();
 
@@ -72,10 +72,12 @@ async function currentFocus(): Promise<FocusSpan | null> {
 export async function renderTimeLeftWidget(widthDp: number, heightDp: number): Promise<React.JSX.Element> {
   const [s, span] = [await currentState(), await currentFocus()];
   const bar = barOf(s, span, Date.now());
-  barShown = bar !== null;
-  // While it is there, the phone's clock redraws it every minute (WidgetClock.kt).
-  if (bar) void PauseLoopNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
-  return <TimeLeftWidget turns={s ? turnsView(s) : null} icons={s?.icons ?? {}} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
+  const turns = s ? turnsView(s) : null;
+  const until = Math.max(bar?.endsAt ?? 0, turns?.runsUntil ?? 0);
+  counting = until > 0;
+  // While it does, the phone's clock redraws it every minute (WidgetClock.kt).
+  if (counting) void PauseLoopNative.setWidgetClock(new Date(until)).catch(() => undefined);
+  return <TimeLeftWidget turns={turns} icons={s?.icons ?? {}} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
 }
 
 /** Draws the widget again from what is known. Never throws. */
@@ -90,11 +92,12 @@ export async function redrawTimeLeftWidget(): Promise<void> {
 }
 
 /**
- * The home screen came up, or a minute passed there. Nothing was used, so only
- * the bar moves: one that runs, just ended, or belongs to a set time that began.
+ * The home screen came up, or a minute passed there. Only what counts minutes
+ * moves: a turn or a bar that runs or just ended, or a set time that began.
  */
 export async function tickTimeLeftWidget(): Promise<void> {
-  if (barShown || barOf(await currentState(), await currentFocus(), Date.now())) await redrawTimeLeftWidget();
+  const s = await currentState();
+  if (counting || (s && turnsView(s)?.runsUntil) || barOf(s, await currentFocus(), Date.now())) await redrawTimeLeftWidget();
 }
 
 /** What ScreenLimit knows now, kept for the next time Android asks for the widget; the caller draws it. */

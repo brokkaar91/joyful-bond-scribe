@@ -89,7 +89,11 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## Testen
 
-- **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
+- **Testapp 18** (2026-12-27): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met een stip voor
+elke keer die je nog hebt, en een blauwe knop die alles een half uur sluit. Loopt je tijd, dan staan de minuten er in het groen. Zijn je apps
+dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
+
+**Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
   vijf weken later (de maand en de zondagvraag), gratis versie. De vraag om meldingen zie je bij "Je minuten zijn om, de eerste keer"; echt komt hij
   alleen als meldingen voor ScreenLimit Test in Android uit staan.
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
@@ -144,7 +148,7 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - `src/services/deal.ts`, `plans.ts`, `focus.ts`, `doneForToday.ts`, `emergency.ts`, `locks.ts`: bewaren en uitvoeren.
 - `src/services/foregroundWatcher.ts`: één weg van "app geopend" naar "schild of niet".
 - `src/deal/`: de zinnen en hun woorden. Schermen: `src/app/(tabs)/today.tsx`, `deal.tsx`, `plans.tsx`, `plan.tsx`, `pause/deal.tsx`, `how.tsx`.
-- `src/lib/timeLeft.ts` en `src/widgets/TimeLeftWidget.tsx`: de widget telt keren, ook als ScreenLimit niet draait.
+- `src/lib/timeLeft.ts` en `src/widgets/TimeLeftWidget.tsx`: de widget telt keren, ook als ScreenLimit niet draait. Vanaf 132 dp hoog krijgt hij een tweede rij.
 
 ## Als deze versie de echte app wordt
 
