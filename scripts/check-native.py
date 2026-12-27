@@ -29,6 +29,9 @@ NEWER_API = {
     'ResolveInfoFlags': 'TIRAMISU',
     'unsafeCheckOpNoThrow': 'Q',
     'setShortCriticalText': 'BAKLAVA',
+    'LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS': 'R',
+    'fitInsetsTypes': 'R',
+    'boundingRects': 'Q',
 }
 
 FORBIDDEN_PERMISSIONS = [

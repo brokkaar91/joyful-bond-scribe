@@ -89,8 +89,9 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## Testen
 
-- **Testapp 16** (2026-12-27, commit 8c8f6b8), over testapp 15 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
-  vijf weken later (de maand en de zondagvraag), gratis versie.
+- **Testapp 17** (2026-12-27, commit d2a84b3), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
+  vijf weken later (de maand en de zondagvraag), gratis versie. De vraag om meldingen zie je bij "Je minuten zijn om, de eerste keer"; echt komt hij
+  alleen als meldingen voor ScreenLimit Test in Android uit staan.
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
 - `tools/preview/walk.js`: loopt in een browser door de hele app. Het opent apps, wacht, tikt op het schild en leest wat er staat, met de echte
   detectie, regels en schermen achter elkaar: `python3 tools/preview/build.py`, daarna `node tools/preview/walk.js "$PREVIEW_DIR/dist"`.
