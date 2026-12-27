@@ -11,7 +11,10 @@ export async function seed(h) {
   if (cfg.free) await set('trial.asFree', true);
   // Someone who had the version with separate limits still has to be moved in (src/services/settleIn.ts).
   if (!cfg.old) await set('oneAgreement', true);
-  if (!cfg.onboarded) return;
+  if (!cfg.onboarded) {
+    for (const a of cfg.chosen ? APPS.slice(0, cfg.apps) : []) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', 1]);
+    return;
+  }
   const now = Date.now();
   const started = now - cfg.days * DAY;
   const chosen = APPS.slice(0, cfg.apps);

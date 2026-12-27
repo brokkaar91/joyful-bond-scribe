@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -27,6 +27,7 @@ export default function OnboardingStep({
   footnote,
   skipLabel,
   onSkip,
+  toEnd,
   cta,
   backdrop,
 }: {
@@ -41,6 +42,8 @@ export default function OnboardingStep({
   footnote?: string;
   skipLabel?: string;
   onSkip?: () => void;
+  /** Goes up when the last thing on the step has to come into view, on a small phone. */
+  toEnd?: number;
   /** Shown instead of the Continue button, e.g. a hold-to-sign button. */
   cta?: React.ReactNode;
   /** Drawn behind the whole screen, e.g. the breathing aurora of the pause. */
@@ -48,18 +51,23 @@ export default function OnboardingStep({
 }) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const scroll = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (toEnd) scroll.current?.scrollToEnd({ animated: true });
+  }, [toEnd]);
 
   return (
     <ScreenBackground>
       {backdrop}
       <ScrollView
+        ref={scroll}
         // Starts under the status bar, so nothing slides behind the clock.
         style={{ marginTop: insets.top }}
         contentContainerStyle={[
           styles.content,
           {
             paddingTop: space.lg,
-            paddingBottom: insets.bottom + space.lg,
+            paddingBottom: space.lg,
           },
         ]}
       >
@@ -132,7 +140,10 @@ export default function OnboardingStep({
         ) : null}
 
         <View style={styles.body}>{children}</View>
+      </ScrollView>
 
+      {/* Outside the part that scrolls: the next step is always in sight, above Android's own buttons. */}
+      <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
         {cta ?? <PrimaryButton label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} />}
         {footnote ? (
           <Text style={[t.caption, styles.centered, { color: c.textMuted }]}>
@@ -142,7 +153,7 @@ export default function OnboardingStep({
         {skipLabel && onSkip ? (
           <TextButton label={skipLabel} onPress={onSkip} />
         ) : null}
-      </ScrollView>
+      </View>
     </ScreenBackground>
   );
 }
@@ -166,5 +177,6 @@ const styles = StyleSheet.create({
   track: { height: 6, borderRadius: 3, overflow: "hidden" },
   content: { paddingHorizontal: space.lg, gap: space.md, flexGrow: 1 },
   body: { gap: space.base, flex: 1, marginVertical: space.sm },
+  footer: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
   centered: { textAlign: "center" },
 });

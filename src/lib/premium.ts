@@ -1,4 +1,5 @@
 import { PREMIUM_MODULES, type ModuleKey } from '@/config/features';
+import { SCROLL_PACKAGES } from '@/data/apps';
 import { tr } from '@/i18n';
 import { ALL_APPS, type Plan } from './plan';
 
@@ -98,13 +99,19 @@ export function entitlementValid(e: Entitlement, now: number): boolean {
 
 type AppLike = { package: string; category: string; selected: boolean };
 
+const KNOWN = Object.keys(SCROLL_PACKAGES);
+/** The place in our own list of pull apps, which starts with the best-known one; unknown apps come last. */
+const fame = (pkg: string) => (KNOWN.indexOf(pkg) + KNOWN.length + 1) % (KNOWN.length + 1);
+
 /** The free app was switched off on purpose: none of the resting apps takes its place. */
 export const NO_FREE_APP = '';
 
 /**
  * The chosen apps that are actually paused. With Premium, all of them. Free,
  * every chosen AI app (Think first stays free) plus one other app: the one the
- * person picked (`freeApp`), or else the one used most before ScreenLimit.
+ * person picked (`freeApp`), or else the one used most before ScreenLimit. With
+ * nothing measured (a new phone, or no usage access): the best-known one, so
+ * Instagram before YouTube.
  */
 export function activeApps(
   apps: AppLike[],
@@ -121,6 +128,7 @@ export function activeApps(
       (a, b) =>
         Number(b.package === freeApp) - Number(a.package === freeApp) ||
         (usageBefore[b.package] ?? 0) - (usageBefore[a.package] ?? 0) ||
+        fame(a.package) - fame(b.package) ||
         a.package.localeCompare(b.package),
     )
     .slice(0, FREE_APPS);

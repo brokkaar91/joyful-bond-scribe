@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -22,6 +22,7 @@ const FALLBACK = ['com.instagram.android', 'com.zhiliaoapp.musically', 'com.goog
 export default function Welcome() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const setLanguage = useSettings((s) => s.setLanguage);
   const play = useIntro();
   // The phone's language first; the others are one tap away, each in its own name.
@@ -40,7 +41,7 @@ export default function Welcome() {
 
   return (
     <ScreenBackground>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: space.base }]}>
         <View style={styles.top}>
           <LogoLockup height={30} fontSize={19} />
           <Pressable
@@ -74,7 +75,9 @@ export default function Welcome() {
           </View>
         ) : null}
 
-        <AppOrbit apps={apps} />
+        <View style={styles.orbit}>
+          <AppOrbit apps={apps} size={height - insets.top - insets.bottom < 740 ? 230 : 300} />
+        </View>
 
         <Reveal play={play} delay={2300} style={styles.text}>
           <Text accessibilityRole="header" style={[t.display, { fontSize: 34, lineHeight: 38, color: c.textPrimary }]}>
@@ -91,16 +94,15 @@ export default function Welcome() {
           </Text>
         </Reveal>
 
-        <View style={styles.spacer} />
-
-        <Reveal play={play} delay={2700} style={styles.text}>
-          <PrimaryButton label={tr('See what my phone takes')} onPress={() => router.push('/onboarding/access')} />
-          <View style={styles.trust}>
-            <Icon name="lock" size={16} color={c.textSecondary} />
-            <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Your screen time stays on your phone.')}</Text>
-          </View>
-        </Reveal>
       </ScrollView>
+      {/* Outside the part that scrolls: on a small phone the button would start under Android's own buttons. */}
+      <Reveal play={play} delay={2700} style={[styles.footer, { paddingBottom: insets.bottom + space.lg }]}>
+        <PrimaryButton label={tr('See what my phone takes')} onPress={() => router.push('/onboarding/access')} />
+        <View style={styles.trust}>
+          <Icon name="lock" size={16} color={c.textSecondary} />
+          <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Your screen time stays on your phone.')}</Text>
+        </View>
+      </Reveal>
     </ScreenBackground>
   );
 }
@@ -111,7 +113,8 @@ const styles = StyleSheet.create({
   langs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: space.sm },
   langButton: { flexDirection: 'row', gap: 6 },
   lang: { minHeight: MIN_TOUCH, borderRadius: 999, borderWidth: 1, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
+  orbit: { flexGrow: 1, justifyContent: 'center' },
   text: { gap: space.md },
-  spacer: { flexGrow: 1 },
+  footer: { paddingHorizontal: space.xl, paddingTop: space.sm, gap: space.md },
   trust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

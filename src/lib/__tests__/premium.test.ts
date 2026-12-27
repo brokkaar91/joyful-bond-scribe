@@ -82,6 +82,13 @@ describe('activeApps', () => {
     expect([...activeApps(apps, false)].sort()).toEqual(['a', 'chatgpt', 'gemini']);
   });
 
+  it('picks the best-known one when nothing was measured, as on a new phone', () => {
+    const three = [app('com.google.android.youtube'), app('com.zhiliaoapp.musically'), app('com.instagram.android'), app('aaa.unknown')];
+    expect([...activeApps(three, false)]).toEqual(['com.instagram.android']);
+    expect([...activeApps(three.filter((a) => a.package !== 'com.instagram.android'), false)]).toEqual(['com.zhiliaoapp.musically']);
+    expect([...activeApps(three, false, { 'aaa.unknown': 3 })]).toEqual(['aaa.unknown']);
+  });
+
   it('pauses the app someone picked instead, as long as it is chosen', () => {
     const before = { a: 5, b: 50, c: 20, d: 40 };
     expect(activeApps(apps, false, before, 'c').has('c')).toBe(true);

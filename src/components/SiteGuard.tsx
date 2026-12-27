@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Linking, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { helpLinesFor } from '@/data/help';
@@ -12,11 +12,11 @@ import { useSiteGuard } from '@/store/siteGuard';
 import { space, useTheme } from '@/theme';
 
 import AccessibilityNotice, { useNeedsAccessibility } from './AccessibilityNotice';
+import BottomSheet from './BottomSheet';
 import { PrimaryButton, TextButton } from './Buttons';
 import GlassCard from './GlassCard';
 import Icon, { type IconName } from './Icon';
 import { Toggle } from './Primitives';
-import useCloseWhenLeft from './useCloseWhenLeft';
 
 /** "3 November", or "Monday 5 October, 12:00" with the time. */
 export function guardDate(ms: number, withTime = false): string {
@@ -28,34 +28,28 @@ export function guardDate(ms: number, withTime = false): string {
 /** "Talk to someone": real, free, anonymous places, the ones about this category first. */
 export function TalkSheet({ visible, onClose, category }: { visible: boolean; onClose: () => void; category: SiteCategory | null }) {
   const { c, t } = useTheme();
-  useCloseWhenLeft(onClose);
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} style={styles.scrim} onPress={onClose} />
-      <View style={[styles.sheet, { backgroundColor: '#121629' }]}>
-        <View style={styles.handle} />
-        <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Free and anonymous. You don’t have to have it all figured out.')}</Text>
-        {helpLinesFor(category, language(), phoneRegion()).map((line) => (
-          <Pressable
-            key={line.id}
-            accessibilityRole="link"
-            accessibilityLabel={`${line.name}, ${line.what()}`}
-            onPress={() => void Linking.openURL(line.url)}
-            style={({ pressed }) => [styles.line, { borderColor: c.glassBorder, opacity: pressed ? 0.8 : 1 }]}
-          >
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
-                {line.name} <Text style={[t.caption, { color: c.textMuted }]}>· {line.country}</Text>
-              </Text>
-              <Text style={[t.caption, { color: c.textSecondary }]}>{line.what()}</Text>
-            </View>
-            <Icon name="chev" size={16} color={c.textMuted} />
-          </Pressable>
-        ))}
-        <TextButton label={tr('Close')} onPress={onClose} />
-      </View>
-    </Modal>
+    <BottomSheet visible={visible} onClose={onClose} footer={<TextButton label={tr('Close')} onPress={onClose} />}>
+      <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
+      <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Free and anonymous. You don’t have to have it all figured out.')}</Text>
+      {helpLinesFor(category, language(), phoneRegion()).map((line) => (
+        <Pressable
+          key={line.id}
+          accessibilityRole="link"
+          accessibilityLabel={`${line.name}, ${line.what()}`}
+          onPress={() => void Linking.openURL(line.url)}
+          style={({ pressed }) => [styles.line, { borderColor: c.glassBorder, opacity: pressed ? 0.8 : 1 }]}
+        >
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
+              {line.name} <Text style={[t.caption, { color: c.textMuted }]}>· {line.country}</Text>
+            </Text>
+            <Text style={[t.caption, { color: c.textSecondary }]}>{line.what()}</Text>
+          </View>
+          <Icon name="chev" size={16} color={c.textMuted} />
+        </Pressable>
+      ))}
+    </BottomSheet>
   );
 }
 
@@ -240,8 +234,5 @@ const styles = StyleSheet.create({
   divider: { height: StyleSheet.hairlineWidth },
   chips: { flexDirection: 'row', gap: 6 },
   chip: { flex: 1, minHeight: 48, borderRadius: 24, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  scrim: { flex: 1, backgroundColor: 'rgba(3,5,10,0.6)' },
-  sheet: { gap: space.md, padding: space.lg, paddingBottom: space.xl, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
-  handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.25)' },
   line: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingVertical: space.sm, borderBottomWidth: StyleSheet.hairlineWidth },
 });

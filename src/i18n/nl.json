@@ -1459,7 +1459,7 @@
  "Turn the switch on": "Zet de schakelaar aan",
  "Tap “{name}”": "Tik op “{name}”",
  "In Android’s settings, tap: {steps}": "Tik in de instellingen van Android op: {steps}",
- "Then ScreenLimit comes back by itself.": "Daarna komt ScreenLimit vanzelf terug.",
+ "Android shows its own warning here, the same one for every app with this switch. After Allow, ScreenLimit comes back by itself.": "Android laat hier zijn eigen waarschuwing zien. Die is hetzelfde voor elke app met deze schakelaar. Na Toestaan komt ScreenLimit vanzelf terug.",
  "Then ScreenLimit comes back. If not, just tap back.": "Daarna komt ScreenLimit terug. Zo niet, tik dan op terug.",
  "This is what you tap": "Hier tik je op",
  "Focus is locked": "Focus zit op slot",

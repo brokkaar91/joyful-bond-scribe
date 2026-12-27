@@ -21,6 +21,7 @@ export default function DealEditor({
   opens,
   count = 1,
   before = false,
+  onPick,
 }: {
   /** "Instagram", or "each app" in the setup. */
   app: string;
@@ -34,6 +35,8 @@ export default function DealEditor({
   count?: number;
   /** ScreenLimit works already, so `usual` is what it was before. */
   before?: boolean;
+  /** A word was tapped: what to choose from is right under the sentence. */
+  onPick?: () => void;
 }) {
   const { c, t } = useTheme();
   const small = useWindowDimensions().height < 700;
@@ -71,7 +74,7 @@ export default function DealEditor({
 
   return (
     <View style={{ gap: small ? space.md : space.base }}>
-      <SentenceEditor lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} open={word} onOpen={setPicked} small={small} />
+      <SentenceEditor lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} open={word} onOpen={(w) => { setPicked(w); onPick?.(); }} small={small} />
 
       <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
         {word === 'times' ? (

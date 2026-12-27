@@ -9,6 +9,8 @@ export const cfg = {
   // In the free month (with premium=1).
   trial: get('trial', '0') === '1',
   onboarded: get('onboarded', '1') === '1',
+  // With onboarded=0: the apps are already chosen, for the steps after that one.
+  chosen: get('chosen', '0') === '1',
   detect: get('detect', '1') === '1',
   usage: get('usage', '1') === '1',
   days: Number(get('days', '40')),

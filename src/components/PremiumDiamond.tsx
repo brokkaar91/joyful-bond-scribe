@@ -85,15 +85,17 @@ export default function PremiumDiamond() {
       >
         <Diamond size={22} colors={state.kind === 'premium' ? GOLD : VIOLET} />
         {tag ? (
-          <View style={styles.tag} importantForAccessibility="no-hide-descendants">
-            <Text numberOfLines={1} style={[t.caption, styles.tagText]}>
-              {tag}
-            </Text>
+          <View pointerEvents="none" style={styles.under} importantForAccessibility="no-hide-descendants">
+            <View style={styles.tag}>
+              <Text numberOfLines={1} style={[t.caption, styles.tagText]}>
+                {tag}
+              </Text>
+            </View>
           </View>
         ) : null}
       </Pressable>
 
-      <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
+      <Modal visible={open} transparent statusBarTranslucent navigationBarTranslucent animationType="slide" onRequestClose={() => setOpen(false)}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} style={styles.scrim} onPress={() => setOpen(false)} />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: insets.bottom + space.lg }]}>
           <View style={styles.handle} />
@@ -147,10 +149,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // Wider than the button on purpose: on a phone (not in a browser) a label in it
+  // gets no more room than the button has, and "1 month free" became "1 mo…".
+  under: { position: 'absolute', bottom: -12, left: -32, right: -32, alignItems: 'center' },
   tag: {
-    position: 'absolute',
-    bottom: -12,
-    alignSelf: 'center',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 8,

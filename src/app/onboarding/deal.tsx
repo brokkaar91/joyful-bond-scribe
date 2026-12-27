@@ -43,6 +43,7 @@ export default function DealStep() {
   const [edited, setEdited] = useState<Deal | null>(null);
   const deal = edited ?? base ?? suggestDeal(measured && apps.length > 0 ? total / apps.length : null);
   const [opens, setOpens] = useState<number | null>(null);
+  const [picks, setPicks] = useState(0);
   const only = apps.length === 1 ? apps[0]! : null;
   useEffect(() => {
     if (only) void systemUsage.completeDays(7).then((days) => setOpens(averageOpens(days, only.pkg))).catch(() => undefined);
@@ -56,6 +57,7 @@ export default function DealStep() {
   return (
     <OnboardingStep
       step={STEP.deal}
+      toEnd={picks}
       title={tr('Make one agreement with yourself')}
       subtitle={apps.length === 0 ? tr('No apps chosen, so there is nothing to agree on yet. You can do this any time on Today.') : tr('Tap a word to change it.')}
       ctaLabel={apps.length === 0 ? tr('Continue') : tr('That’s the deal')}
@@ -72,7 +74,7 @@ export default function DealStep() {
               {apps.length > MAX_ICONS ? <Text style={[t.bodyMedium, { fontSize: 15, color: c.textSecondary }]}>{trCount(apps.length - MAX_ICONS, '+{n}', '+{n}')}</Text> : null}
             </View>
           ) : null}
-          <DealEditor app={only ? only.label : tr('each app')} deal={deal} onChange={setEdited} usual={measured ? total : null} opens={only ? opens : null} count={apps.length} />
+          <DealEditor app={only ? only.label : tr('each app')} deal={deal} onChange={setEdited} usual={measured ? total : null} opens={only ? opens : null} count={apps.length} onPick={() => setPicks((n) => n + 1)} />
         </>
       ) : null}
     </OnboardingStep>

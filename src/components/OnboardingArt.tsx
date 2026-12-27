@@ -32,11 +32,13 @@ import StrictShield from './StrictShield';
 
 const AMBER = '#F3B37A';
 const MINT = '#6EE7B7';
+const ORBIT = 300;
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 // ------------------------------------------------------------------ NO1 · your apps pulled in, the shield pushes them back
 
-export function AppOrbit({ apps }: { apps: { pkg: string; label: string }[] }) {
+/** `size` is its height; on a small phone it is drawn smaller, so the words and the button fit. */
+export function AppOrbit({ apps, size = ORBIT }: { apps: { pkg: string; label: string }[]; size?: number }) {
   const motion = useMotionOn();
   const p = useSharedValue(motion ? 0 : 1);
   useEffect(() => {
@@ -56,14 +58,16 @@ export function AppOrbit({ apps }: { apps: { pkg: string; label: string }[] }) {
   });
   const shown = apps.slice(0, 6);
   return (
-    <View style={styles.orbit} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {shown.map((a, i) => (
-        <OrbitIcon key={a.pkg} p={p} angle={(i / shown.length) * Math.PI * 2 - Math.PI / 2} pkg={a.pkg} label={a.label} />
-      ))}
-      <Animated.View style={[styles.orbitRing, ring]} />
-      <Animated.View style={shield}>
-        <BreathShield size={104} />
-      </Animated.View>
+    <View style={{ height: size, justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.orbit, { transform: [{ scale: size / ORBIT }] }]}>
+        {shown.map((a, i) => (
+          <OrbitIcon key={a.pkg} p={p} angle={(i / shown.length) * Math.PI * 2 - Math.PI / 2} pkg={a.pkg} label={a.label} />
+        ))}
+        <Animated.View style={[styles.orbitRing, ring]} />
+        <Animated.View style={shield}>
+          <BreathShield size={104} />
+        </Animated.View>
+      </View>
     </View>
   );
 }
@@ -353,7 +357,7 @@ export function CountUpText({ to, format, play, delay = 0, style }: { to: number
 }
 
 const styles = StyleSheet.create({
-  orbit: { height: 300, alignItems: 'center', justifyContent: 'center' },
+  orbit: { height: ORBIT, alignItems: 'center', justifyContent: 'center' },
   orbitIcon: { position: 'absolute' },
   orbitRing: { position: 'absolute', width: 260, height: 260, borderRadius: 130, borderWidth: 2, borderColor: 'rgba(167,139,250,0.5)' },
   hiddenWeek: { borderWidth: 1, borderRadius: 22, padding: 16, height: 170, justifyContent: 'center' },

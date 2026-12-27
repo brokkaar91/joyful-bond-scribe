@@ -45,7 +45,7 @@ export default function BottomSheet({
   const rise = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={visible} transparent statusBarTranslucent navigationBarTranslucent animationType="fade" onRequestClose={onClose}>
       <View style={styles.scrim} accessibilityViewIsModal>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} onPress={onClose} style={StyleSheet.absoluteFill} />
         <Animated.View style={[styles.sheet, { backgroundColor: c.sheet, borderColor: c.glassBorder, paddingBottom: insets.bottom + space.lg }, rise]}>
