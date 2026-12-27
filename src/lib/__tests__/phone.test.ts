@@ -1132,6 +1132,20 @@ describe('coming from the version with separate limits', () => {
     expect(dealOf(YT)).toEqual({ times: 3, minutes: 10, from: null, lock: true });
   });
 
+  it('leaves the evening alone that someone makes after "Delete everything"', async () => {
+    await start(clock(14));
+    // As src/services/reset.ts does: everything is gone, and that counts as settled.
+    Object.assign(mockDb, { settings: {}, schedules: [], apps: [] });
+    deals.useDeal.getState().forget();
+    await moveIn();
+    mockDb.apps = [app(IG, 'Instagram')];
+    mockDb.settings.onboardingDone = true;
+    mockDb.schedules = [plan({ id: 'mine', label: 'Night', fromHour: 22, toHour: 6 })];
+    await moveIn();
+    expect(mockDb.schedules.map((x) => x.id)).toEqual(['mine']);
+    expect(mockDb.settings['trial.newInThis']).toBe(false);
+  });
+
   it('happens once, and leaves an agreement that is there alone', async () => {
     agree({ times: 2 });
     await start(clock(14));

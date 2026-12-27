@@ -4,6 +4,7 @@ import { activeDeepPauseSessions, deleteAllData } from '@/db';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { stopDealWatch } from '@/services/deal';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
+import { settleIn } from '@/services/settleIn';
 import { clearUsageCache } from '@/services/usage';
 import { useAccount } from '@/store/account';
 import { useDeal } from '@/store/deal';
@@ -38,6 +39,9 @@ export async function deleteEverything(): Promise<void> {
 
   useDeal.getState().forget();
   await Promise.all([useSettings.getState().load(), useDeal.getState().load()]);
+  // There is nothing from an older version to move. Left open, the next start would
+  // take a set time in the evening for an old Bedtime, and remove it.
+  await settleIn();
   await useUsage.getState().refresh();
   // Nothing is chosen any more, so detection stops watching and reading.
   await syncNativeWatchLists();
