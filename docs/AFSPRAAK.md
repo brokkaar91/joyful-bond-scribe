@@ -70,7 +70,7 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   meer". Ook op Vandaag. De avond en een vaste tijd houden hun schild, want die gaan vanzelf weer open.
 - **"Dan ga ik…"** (`src/lib/instead.ts`) is één lijst voor al je apps, aan te vinken achter het laatste woord van de zin. Je schild laat
   er **één** zien: een die bij het uur past en die je het langst niet zag, met elke keer een ander klein begin ("Drie bladzijden is
-  genoeg"). Eén tik op de pijltjes geeft een ander idee. Eén en niet alle: met drie plannen tegelijk
+  genoeg"). Eén tik op de pijltjes geeft altijd een ander idee. Eén en niet alle: met drie plannen tegelijk
   [hielp het niet meer](https://www.bps.org.uk/research-digest/less-more-when-it-comes-beating-bad-habits). Bij een vaste tijd staat er
   gewoon "Iets anders doen": die is zelf al een plan.
 - **Je maand in schildjes** (`src/lib/month.ts`, bij Inzichten): vol is gelukt, half is een dag met de noodknop of één extra, leeg is een
@@ -93,7 +93,9 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 - `phone.test.ts` speelt ook dagen na die niemand bedacht: `RANDOM_FROM=1 RANDOM_DAYS=200 npx jest src/lib/__tests__/phone.test.ts -t "whole days"`.
 - **Echt Android 14 zonder telefoon** (2026-12-27): de emulator draait hier volledig in software, dus traag, maar het is echt Android. Bouwen met
   `SCREENLIMIT_ARCHS=x86_64 bash scripts/build-local.sh --proef <bestand>`, starten met `ANDROID_I_WANT_MY_TCG=yes emulator … -accel off`. Bezig met
-  `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app.
+  `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app. Zet na het opstarten
+  meteen `adb root` en `setprop ro.hw_timeout_multiplier 30`, en start `zygote` opnieuw: anders sluit de waakhond van Android het
+  systeem steeds af omdat het zo traag is. Met Android 16 komt het zonder dat nooit klaar met opstarten.
 
 ## Gevonden op het echte Android (2026-12-27), en gemaakt
 

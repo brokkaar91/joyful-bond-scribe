@@ -92,6 +92,7 @@ type NativeModuleShape = {
   goHome(): Promise<void>;
   closePause(): Promise<void>;
   consumePendingPause(): Promise<string | null>;
+  hasPendingPause?(): Promise<boolean>;
   setWatchedPackages(packages: string[]): Promise<void>;
   // Optional: a build from before them has none.
   setWakeRules?(rules: string[]): Promise<void>;
@@ -230,6 +231,10 @@ export const PauseLoopNative = {
   },
   async consumePendingPause(): Promise<string | null> {
     return (await native?.consumePendingPause()) ?? null;
+  },
+  /** Android started ScreenLimit for an app that was opened, and it is waiting for its shield. */
+  async hasPendingPause(): Promise<boolean> {
+    return (await native?.hasPendingPause?.()) ?? false;
   },
   /** The packages the service should react to at all. */
   async setWatchedPackages(packages: string[]): Promise<void> {

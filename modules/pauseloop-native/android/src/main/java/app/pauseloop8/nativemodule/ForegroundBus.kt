@@ -299,6 +299,10 @@ object ForegroundBus {
     if (pendingPackage != null && now - pendingAt <= PENDING_TTL_MS) pendingAt = Long.MAX_VALUE
   }
 
+  /** Whether an app is waiting for its shield. Asking changes nothing. */
+  fun hasPendingPause(now: Long = System.currentTimeMillis()): Boolean =
+    pendingPackage != null && now - pendingAt <= PENDING_TTL_MS
+
   fun setListener(block: ((Foreground) -> Unit)?) {
     listener = block
   }

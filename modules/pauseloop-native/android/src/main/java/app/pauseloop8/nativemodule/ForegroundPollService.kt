@@ -166,6 +166,8 @@ class ForegroundPollService : Service() {
       .setContentTitle(getString(R.string.pauseloop_service_channel))
       .setContentText(getString(R.string.pauseloop_service_notification))
       .setSmallIcon(android.R.drawable.ic_menu_recent_history)
+      // Never bundled with the minutes next to the clock (see TurnClock).
+      .setGroup(CHANNEL_ID)
       .setOngoing(true)
       // The ongoing notification is required by Android and should be as quiet
       // as possible: it is not a nudge. The IMPORTANCE_MIN channel is what makes

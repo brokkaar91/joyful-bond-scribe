@@ -28,10 +28,18 @@ import { runningFocus } from '@/services/focus';
 import { settleIn } from '@/services/settleIn';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
+import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { ThemeProvider } from '@/theme';
+
+/** However slow the phone: after this the screens are there, shield or not. */
+const COVER_MS = 8_000;
+/** The shield fades in; until then Today is under it. */
+const FADE_MS = 400;
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  /** Started by Android for an app that was opened: no glimpse of Today before its shield. */
+  const [covered, setCovered] = useState(false);
   // Only the weights the app uses, imported one by one so the others are not
   // bundled. Fonts ship inside the app; nothing is fetched at runtime.
   const [fontsLoaded] = useFonts({
@@ -76,7 +84,10 @@ export default function RootLayout() {
       await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load()]);
       await settleIn();
-      if (!cancelled) setReady(true);
+      const waiting = await PauseLoopNative.hasPendingPause().catch(() => false);
+      if (cancelled) return;
+      setCovered(waiting);
+      setReady(true);
     })().catch((e: unknown) => {
       console.error('ScreenLimit failed to start', e);
       // The app must still open, even without detection, so the user can read
@@ -102,7 +113,13 @@ export default function RootLayout() {
   // was closed), so it starts only once the screens below are mounted.
   useEffect(() => {
     if (!ready) return;
-    void startForegroundWatcher().catch((e: unknown) => console.error('Detection failed to start', e));
+    let uncover = setTimeout(() => setCovered(false), COVER_MS);
+    void startForegroundWatcher()
+      .catch((e: unknown) => console.error('Detection failed to start', e))
+      .finally(() => {
+        clearTimeout(uncover);
+        uncover = setTimeout(() => setCovered(false), FADE_MS);
+      });
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
     // What is left per app, on the home-screen widget.
@@ -141,6 +158,7 @@ export default function RootLayout() {
     void trackInvite().catch(() => undefined);
 
     return () => {
+      clearTimeout(uncover);
       stopForegroundWatcher();
       stopWidgets();
       stopNotifications();
@@ -185,6 +203,7 @@ export default function RootLayout() {
         ) : (
           <View style={styles.boot} />
         )}
+        {covered ? <View style={[StyleSheet.absoluteFill, styles.boot]} /> : null}
       </ThemeProvider>
     </SafeAreaProvider>
   );

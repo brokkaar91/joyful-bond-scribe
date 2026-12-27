@@ -148,6 +148,9 @@ object TurnClock {
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setLocalOnly(true)
+      // On its own: Android bundles what an app shows, and the icon of a bundle is the
+      // first one it had. The number stood still at 5 that way (Android 14, 2026-12-27).
+      .setGroup(CHANNEL_ID)
       // In the drawer it counts the seconds too, drawn by Android itself.
       .setWhen(turn.until)
       .setShowWhen(true)

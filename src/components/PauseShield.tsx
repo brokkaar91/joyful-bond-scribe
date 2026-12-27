@@ -179,5 +179,5 @@ const styles = StyleSheet.create({
   row: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute' },
   still: { opacity: 0.5 },
-  caption: { fontSize: 20, textAlign: 'center' },
+  caption: { fontSize: 20, lineHeight: 26, textAlign: 'center' },
 });

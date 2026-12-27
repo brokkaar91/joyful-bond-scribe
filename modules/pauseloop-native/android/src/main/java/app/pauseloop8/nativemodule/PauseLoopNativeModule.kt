@@ -200,6 +200,8 @@ class PauseLoopNativeModule : Module() {
 
     AsyncFunction("consumePendingPause") { ForegroundBus.consumePendingPause() }
 
+    AsyncFunction("hasPendingPause") { ForegroundBus.hasPendingPause() }
+
     /**
      * The packages the user selected. Anything else is not reported at all, so
      * an app the user never chose never reaches JavaScript.

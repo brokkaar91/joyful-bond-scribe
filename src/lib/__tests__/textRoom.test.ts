@@ -34,12 +34,15 @@ it('gives every text a line that is high enough for its letters', () => {
   const tight: string[] = [];
   for (const file of files(SRC)) {
     const source = readFileSync(file, 'utf8');
+    // `styles.caption` counts as if it was written on the spot: "Goed gedaan" lost its g that way.
+    const named = Object.fromEntries([...source.matchAll(/^ {2}(\w+): \{([^{}]*)\}/gm)].map(([, name, body]) => [name!, body!]));
     for (const m of source.matchAll(/\bt\.(\w+),((?:[^[\]]|\[[^\]]*\])*)\]/g)) {
       const style = base[m[1]!];
       if (!style) continue;
-      const size = /fontSize: ([\d.]+)\b/.exec(m[2]!)?.[1];
+      const all = m[2]!.replace(/styles\.(\w+)/g, (_, name: string) => named[name] ?? '');
+      const size = /fontSize: ([\d.]+)\b/.exec(all)?.[1];
       if (!size) continue;
-      const line = /lineHeight: ([^,}]+)/.exec(m[2]!)?.[1];
+      const line = /lineHeight: ([^,}]+)/.exec(all)?.[1];
       // A line that is worked out ("size + 6") is left alone.
       const high = line === undefined ? style.line : Number(line);
       if (Number.isNaN(high)) continue;
