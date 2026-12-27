@@ -36,6 +36,7 @@ class PauseLoopNativeModule : Module() {
       context.deleteSharedPreferences("pauseloop_scroll")
       // Never react to ourselves, the launcher, system UI or a keyboard.
       rememberIgnoredPackages()
+      ForegroundBus.holdPendingPause()
     }
 
     // The JavaScript runtime is going away while the detectors keep running:

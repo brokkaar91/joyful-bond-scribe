@@ -84,6 +84,7 @@ Wat geen browser en geen test liet zien. Een deel zit ook in de echte app op `ma
 - **Een keer die nog liep bij een herstart**, of waarin Android ScreenLimit had afgesloten: het einde kwam niet meer. Nu wel, zonder JavaScript
   (`ForegroundBus.showWithoutListener`, `publishStillInFront`).
 - **Trage start:** ScreenLimit kwam naar voren met Vandaag in plaats van het schild, omdat het maar een minuut onthield welke app openging.
+  Testapp 15 onthoudt het drie minuten; daarna is er `holdPendingPause` bij gekomen (nog niet op Android geprobeerd: doen bij de volgende bouw).
 - **Drie tellen indrukken** telde tikken in plaats van tijd; op een trage telefoon duurde dat tien tellen.
 - **Afgesneden letters** waar de letter groter was gemaakt en de regel niet. `textRoom.test.ts` let daar nu op.
 - **Widget:** het logo miste zijn paarse rand (AndroidSVG geeft een rand met verloop de doorzichtigheid van de binnenkant), en het plaatje

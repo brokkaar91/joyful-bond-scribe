@@ -289,6 +289,15 @@ object ForegroundBus {
     return if (now - pendingAt <= PENDING_TTL_MS) pkg else null
   }
 
+  /**
+   * JavaScript is on its way for the app that was opened: from here it is kept
+   * until it is asked for. Right after a restart that took a very slow Android
+   * more than three minutes, and the shield was forgotten.
+   */
+  fun holdPendingPause(now: Long = System.currentTimeMillis()) {
+    if (pendingPackage != null && now - pendingAt <= PENDING_TTL_MS) pendingAt = Long.MAX_VALUE
+  }
+
   fun setListener(block: ((Foreground) -> Unit)?) {
     listener = block
   }
