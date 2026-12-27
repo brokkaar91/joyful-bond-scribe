@@ -42,9 +42,8 @@ export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6
 
 /** `whole`: with "Then I'll do something else" too, to tap and change; on a shield only a plan they made says something. */
 export function sentence(app: string, deal: Deal, whole = false): Line<Word>[] {
-  const words = { instead: insteadWord(deal.instead) };
-  const then = (text: string): Line<Word>[] => (whole || deal.instead ? [line<Word>(text, words)] : []);
-  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') }), ...then(tr('I’d rather {instead}.'))];
+  const then = (plan: string, none: string): Line<Word>[] => (whole || deal.instead ? [line<Word>(deal.instead ? plan : none, { instead: insteadWord(deal.instead) })] : []);
+  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') }), ...then(tr('I’d rather {instead}.'), tr('I’d rather do {instead}.'))];
   const often = deal.times === null;
   return [
     line(tr('I open {app}', { app }), {}),
@@ -52,7 +51,7 @@ export function sentence(app: string, deal: Deal, whole = false): Line<Word>[] {
     line(tr('{minutes} at a time,'), { minutes: trCount(deal.minutes, '{n} minute', '{n} minutes') }),
     deal.from === null ? line(tr('also {from}.'), { from: tr('late at night') }) : line(tr('not after {from}.'), { from: formatHour(deal.from) }),
     ...(often ? [] : [deal.lock ? line<Word>(tr('After that, {lock}.'), { lock: tr('it stays closed') }) : line<Word>(tr('Then {lock}.'), { lock: tr('one more is okay') })]),
-    ...then(often ? tr('After that I’ll {instead}.') : tr('Then I’ll {instead}.')),
+    ...(often ? then(tr('After that I’ll {instead}.'), tr('After that I’ll do {instead}.')) : then(tr('Then I’ll {instead}.'), tr('Then I’ll do {instead}.'))),
   ];
 }
 

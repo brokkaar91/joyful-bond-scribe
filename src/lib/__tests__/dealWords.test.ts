@@ -29,7 +29,7 @@ describe('the sentence', () => {
     expect(sentenceText('Instagram', read)).toBe('Ik open Instagram 3 keer per dag, 10 minuten per keer, niet na 22:30. En op is op. Dan ga ik lezen.');
     expect(sentenceText('Instagram', { ...read, times: null })).toBe('Ik open Instagram zo vaak ik wil, 10 minuten per keer, niet na 22:30. Daarna ga ik lezen.');
     expect(sentenceText('Instagram', { ...read, times: 0 })).toBe('Ik open Instagram niet meer. Ik ga liever lezen.');
-    expect(lineText(sentence('Instagram', deal, true))).toMatch(/En op is op\. Dan ga ik iets anders doen\.$/);
+    expect(lineText(sentence('Instagram', deal, true))).toMatch(/En op is op\. Dan doe ik iets anders\.$/);
     setLanguage('en');
     expect(sentenceText('Instagram', { ...deal, instead: 'own:play the guitar' })).toMatch(/After that, it stays closed\. Then I’ll play the guitar\.$/);
   });

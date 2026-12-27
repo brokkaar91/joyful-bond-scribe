@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -49,6 +49,9 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
   /** What starts tomorrow is on screen, as it was left. */
   const untouched = waiting !== null && draft === waiting;
   const typing = useTyping();
+  const scroll = useRef<ScrollView>(null);
+  /** What there is to choose stands under the sentence, on most phones partly out of sight. */
+  const showChoices = () => void setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 60);
 
   async function save(packages: string[]) {
     const store = useDeal.getState();
@@ -71,14 +74,14 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
           {tr('My agreement')}
         </Text>
       </View>
-      <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={[styles.content, small && { gap: space.md }]} keyboardShouldPersistTaps="handled">
         {state.kind === 'closed' && state.why === 'done' && state.until !== null ? (
           <GlassCard style={[styles.done, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
             <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Done for today · until {time}', { time: formatClock(new Date(state.until)) })}</Text>
             <TextButton label={tr('Open again')} onPress={() => void openAgainToday(pkg).then(() => dealsChanged([pkg])).then(reload)} />
           </GlassCard>
         ) : null}
-        <DealEditor app={label} deal={draft} onChange={setDraft} usual={usual} opens={opens} before />
+        <DealEditor app={label} deal={draft} onChange={setDraft} usual={usual} opens={opens} before onPick={showChoices} />
         {later || waiting ? (
           <View style={[styles.later, { backgroundColor: 'rgba(56,189,248,0.10)', borderColor: 'rgba(125,211,252,0.45)' }]}>
             <Icon name="moon" size={18} color={c.link} />

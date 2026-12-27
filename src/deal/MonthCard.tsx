@@ -46,17 +46,13 @@ export default function MonthCard() {
   const did = month.did;
   return (
     <GlassCard style={styles.card}>
-      <View style={styles.head}>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[t.caption, { fontWeight: '600', color: c.textSecondary }]}>{name}</Text>
-          <Text accessibilityRole="header" style={[t.heading, { fontSize: 18, lineHeight: 24, color: c.textPrimary }]}>{title}</Text>
+      <View>
+        <View style={[styles.head, before && styles.withSteps]}>
+          <Text style={[t.caption, { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '600', color: c.textSecondary }]}>{name}</Text>
+          {before ? step(1, 'back', tr('The month before'), back === 1) : null}
+          {before ? step(0, 'chev', tr('This month'), back === 0) : null}
         </View>
-        {before ? (
-          <View style={{ flexDirection: 'row' }}>
-            {step(1, 'back', tr('The month before'), back === 1)}
-            {step(0, 'chev', tr('This month'), back === 0)}
-          </View>
-        ) : null}
+        <Text accessibilityRole="header" style={[t.heading, { fontSize: 19, lineHeight: 25, color: c.textPrimary }]}>{title}</Text>
       </View>
 
       <View accessible accessibilityLabel={`${name}. ${title}`} style={styles.grid}>
@@ -138,8 +134,10 @@ function Meaning({ mark, text }: { mark: DayMark; text: string }) {
 
 const styles = StyleSheet.create({
   card: { gap: space.md, borderRadius: 24 },
-  head: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  step: { width: MIN_TOUCH - 8, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+  head: { flexDirection: 'row', alignItems: 'center' },
+  // The arrows are as high as a thumb; the card does not grow for it.
+  withSteps: { marginTop: -14, marginBottom: -10, marginRight: -12 },
+  step: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 6 },
   cell: { width: `${100 / 7}%`, alignItems: 'center' },
   weekday: { textAlign: 'center', fontWeight: '600' },

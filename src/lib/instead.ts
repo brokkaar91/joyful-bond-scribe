@@ -28,7 +28,7 @@ export function ownInstead(typed: string): string | null {
 /** Their own words, or null when it is one of ours (or none). */
 export const ownWords = (instead: string | undefined): string | null => (instead?.startsWith(OWN) ? instead.slice(OWN.length) : null);
 
-/** In the sentence: "Then I'll {read a book}". */
+/** In the sentence: "Then I'll {read a book}". Without a plan it is "something else", in a sentence of its own ("Then I'll do …"). */
 export function insteadWord(instead: string | undefined): string {
   const own = ownWords(instead);
   if (own !== null) return own;
@@ -41,7 +41,7 @@ export function insteadWord(instead: string | undefined): string {
     case 'tea': return tr('make some tea');
     case 'tidy': return tr('tidy up');
     case 'sleep': return tr('go to sleep');
-    default: return tr('do something else');
+    default: return tr('something else');
   }
 }
 

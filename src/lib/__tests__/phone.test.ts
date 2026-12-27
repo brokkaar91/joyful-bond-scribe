@@ -6,7 +6,7 @@
  * tried in a second, with the blind spots between two moments in them.
  */
 import { dayKey } from '../day';
-import type { Deal } from '../deal';
+import { choseInstead, type Deal, type DealLog } from '../deal';
 import type { DeepPauseSession } from '../deepPause';
 import type { Plan } from '../plan';
 
@@ -1124,6 +1124,58 @@ describe('the emergency button', () => {
   });
 });
 
+describe('what is kept to look back at', () => {
+  const today = () => (mockDb.settings.dealLog as DealLog)['2026-12-14']![IG]!;
+  it('says that the emergency button was used, with what was agreed that day, and does not count it as a turn', async () => {
+    agree();
+    await start(clock(15));
+    await user.opens(IG);
+    await user.needsItNow(IG);
+    expect(today()).toMatchObject({ used: 0, emergency: true, times: 3, minutes: 10 });
+    await user.goesHome();
+    await user.waits(11);
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    expect(today()).toMatchObject({ used: 1, emergency: true, times: 3 });
+  });
+
+  it('counts what they chose instead, before and after a turn', async () => {
+    agree({ instead: 'read' });
+    await start(clock(15));
+    await user.opens(IG);
+    const chooses = async () => {
+      await deals.useDeal.getState().note(IG, (r) => choseInstead(r, 'read'));
+      await user.doesSomethingElse();
+    };
+    await chooses();
+    expect(today()).toMatchObject({ used: 0, times: 3, did: { read: 1 } });
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    await user.waits(10.1);
+    expect(onScreen()?.params.over).toBe('1');
+    await chooses();
+    expect(today()).toMatchObject({ used: 1, did: { read: 2 } });
+    // Nothing is kept about an app without an agreement.
+    await deals.useDeal.getState().note(GAME, (r) => choseInstead(r, 'read'));
+    expect((mockDb.settings.dealLog as DealLog)['2026-12-14']![GAME]).toBeUndefined();
+  });
+});
+
+describe('a sentence from the question on Sunday', () => {
+  it('starts the next morning, also when it is stricter and today is not used up', async () => {
+    agree();
+    await start(clock(20, 0, 20));
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    await user.goesHome();
+    await deals.useDeal.getState().changeTomorrow(IG, { ...SENTENCE, times: 1 });
+    await turns.dealsChanged([IG]);
+    expect(await turns.dealStateOf(IG)).toMatchObject({ deal: { times: 3 } });
+    jest.setSystemTime(clock(9, 0, 21));
+    expect(await turns.dealStateOf(IG)).toMatchObject({ deal: { times: 1 }, state: { kind: 'ask', turn: 1, left: 0 } });
+  });
+});
+
 describe('the free version', () => {
   it('has an agreement for one app, the one picked, and leaves the others alone', async () => {
     mockState.premium = false;
@@ -1200,7 +1252,6 @@ describe('coming from the version with separate limits', () => {
     mockDb.schedules = [plan({ id: 'mine', label: 'Night', fromHour: 22, toHour: 6 })];
     await moveIn();
     expect(mockDb.schedules.map((x) => x.id)).toEqual(['mine']);
-    expect(mockDb.settings['trial.newInThis']).toBe(false);
   });
 
   it('happens once, and leaves an agreement that is there alone', async () => {

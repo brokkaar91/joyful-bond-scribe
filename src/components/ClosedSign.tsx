@@ -46,7 +46,8 @@ export default function ClosedSign({ tone = 'violet', caption, width, play }: { 
     opacity: Math.min(1, drop.value * 2),
     transform: [{ translateY: -36 * k * (1 - drop.value) }, { rotate: `${swing.value}deg` }],
   }));
-  const word = tr('Closed');
+  // As on the door of a shop, so in capitals in English.
+  const word = tr('CLOSED');
   return (
     <Animated.View accessible accessibilityLabel={caption ? `${word}, ${caption}` : word} style={[{ width, height: H * k, transformOrigin: [width / 2, 12 * k, 0] }, hang]}>
       <Svg width={width} height={H * k} viewBox={`0 0 ${W} ${H}`} style={StyleSheet.absoluteFill}>

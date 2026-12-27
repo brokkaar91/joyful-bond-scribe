@@ -1,29 +1,50 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { GlassCard, TextButton } from '@/components';
+import { GlassCard, Icon, TextButton, type IconName } from '@/components';
 import { PROEF } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
+import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+
+/** The test app these lines are about. */
+const VERSION = 16;
+const KEY = 'trial.seenNew';
+const HOUR = 3_600_000;
 
 /** Only in the test app, for whoever had a version before: what is new in this one. Once. */
 export default function NewHere() {
   const { c, t } = useTheme();
+  const startedAt = useSettings((s) => s.startedAt);
   const [show, setShow] = useState(false);
   useEffect(() => {
-    if (PROEF) void getSetting('trial.newInThis', false).then(setShow);
-  }, []);
+    if (!PROEF) return;
+    void getSetting(KEY, 0).then((seen) => {
+      if (seen >= VERSION) return;
+      // Just installed: everything is new, and the setup told it already.
+      if (Date.now() - startedAt < HOUR) void setSetting(KEY, VERSION);
+      else setShow(true);
+    });
+  }, [startedAt]);
   if (!show) return null;
+  const news: [IconName, string][] = [
+    ['clock', tr('Your minutes stand next to the clock while you are in an app.')],
+    ['star', tr('Say what you do instead: tap an app below, and then “something else”.')],
+    ['shield', tr('Insights has your month in shields. And on Sunday you get one question.')],
+  ];
   return (
     <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>
-      <Text style={[t.heading, { color: c.textPrimary }]}>{tr('New: everything in one version')}</Text>
-      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
-        {tr('Your agreement per app is the core. Set times are back, a look of less than a minute is free, and you get a message a minute before your shield is back.')}
-      </Text>
-      <TextButton label={tr('Got it')} onPress={() => { setShow(false); void setSetting('trial.newInThis', false); }} />
+      <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('New in this version')}</Text>
+      {news.map(([icon, text]) => (
+        <View key={icon} style={styles.row}>
+          <Icon name={icon} size={20} color="#C4B5FD" />
+          <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{text}</Text>
+        </View>
+      ))}
+      <TextButton label={tr('Got it')} onPress={() => { setShow(false); void setSetting(KEY, VERSION); }} />
     </GlassCard>
   );
 }
 
-const styles = StyleSheet.create({ card: { gap: space.sm, borderRadius: 22 } });
+const styles = StyleSheet.create({ card: { gap: space.sm, borderRadius: 22 }, row: { flexDirection: 'row', gap: space.md } });

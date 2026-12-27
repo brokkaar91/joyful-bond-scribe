@@ -21,7 +21,12 @@ export const cfg = {
   // The test app as a free customer.
   free: get('free', '0') === '1',
   // used=0 for a fresh day. plans: 0 for none, now for one that runs (nowlocked: locked). quiet: minutes of "Quiet time" that runs.
-  used: get('used', '1') === '1',
+  used: get('used', '1') !== '0',
+  // used=all: every time of today is used up.
+  allUsed: get('used', '1') === 'all',
+  // instead=read: what they do instead, in every agreement. weeks=1: weeks behind them that went as agreed, with a few hard days.
+  instead: get('instead', ''),
+  weeks: get('weeks', '0') === '1',
   plans: get('plans', '1'),
   quiet: Number(get('quiet', '0')),
   // old=1: someone who had the version before, with limits and a Bedtime but no agreements yet.

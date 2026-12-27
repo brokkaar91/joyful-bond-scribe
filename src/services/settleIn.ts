@@ -27,7 +27,5 @@ export async function settleIn(now = new Date()): Promise<void> {
   const each = Object.keys(timers).length > 0 ? 0 : together / Math.max(1, chosen.length);
   await useDeal.getState().ensure(chosen, (p) => dealFromLimits({ limitMin: timers[p] ?? each, turnMin: scroll?.afterMin ?? 15, from }), now);
   for (const p of evenings) await deleteDeepPauseSchedule(p.id);
-  // The test app says once what is new to whoever had a version before.
-  await setSetting('trial.newInThis', await getSetting('onboardingDone', false));
   await setSetting(KEY, true);
 }

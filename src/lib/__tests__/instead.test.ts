@@ -9,7 +9,7 @@ describe('what they do instead', () => {
     setLanguage('nl');
     expect([insteadWord('read'), insteadButton('read')]).toEqual(['lezen', 'Ga lezen']);
     expect([insteadWord('own:gitaar spelen'), insteadButton('own:gitaar spelen')]).toEqual(['gitaar spelen', 'Ga gitaar spelen']);
-    expect([insteadWord(undefined), insteadButton(undefined)]).toEqual(['iets anders doen', 'Iets anders doen']);
+    expect([insteadWord(undefined), insteadButton(undefined)]).toEqual(['iets anders', 'Iets anders doen']);
     setLanguage('en');
     expect([insteadWord('walk'), insteadButton('walk')]).toEqual(['go for a walk', 'Go for a walk now']);
     expect(insteadButton('own:play the guitar')).toBe('Play the guitar now');

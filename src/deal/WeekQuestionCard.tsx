@@ -30,10 +30,10 @@ function words(q: WeekQuestion, app: string): { ask: string; yes: string; no: st
       };
     case 'more':
       return {
-        ask: tr('This past week {now} of {app} was tight: on {hard} days you needed something extra. Shall we make it {times}? An agreement you keep helps more than one you break.', { now: timesWord(now), app, hard: q.hard, times: q.times }),
+        ask: tr('This past week {now} of {app} was tight: on {hard} days you needed something extra. Shall we make it {times}?', { now: timesWord(now), app, hard: q.hard, times: q.times }),
         yes: trCount(q.times, 'Yes, once', 'Yes, {n} times'),
         no,
-        after: tr('From tomorrow {times} a day. A fresh start.', { times: timesWord(q.times) }),
+        after: tr('From tomorrow {times} a day. An agreement you keep helps more than one you break.', { times: timesWord(q.times) }),
       };
     case 'fits':
       return {
