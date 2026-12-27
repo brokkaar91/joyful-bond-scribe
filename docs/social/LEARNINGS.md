@@ -4,6 +4,31 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-27 — daily review: Instagram carousels stopped; native video gets motion and sound
+
+- **Error:** the 26 Dec Instagram carousel ("10 minutes a day") was flagged "potential spam" again (19:41) and
+  appeared via the network anyway (reach 0). Spam test 2 removed every caption cause (no waitlist line, new hashtag
+  set, random minute, new look), so the cause is the account or API carousels themselves. Fifth flag in a row.
+- **Fact error (26 Dec):** "143 students tried it / did it" counted the control group; only one group got the
+  limit. The fix on TikTok/Instagram is in Geoff's browser task (`docs/company/BROWSER-OPDRACHT.md`, point 12).
+  Never reuse that line. For every study: does the number cover all participants or only the group that did it?
+- **26 Dec posts (video + TikTok photo carousel):** not judgeable. Buffer's TikTok numbers were last refreshed
+  26 Dec 06:51 (before posting), Instagram's 21:36 (reach 0, views 0 a few hours after the Reel).
+- **Native video of 25 Dec (8.2 s, hook-relatable):** TikTok 52 views, 2.43 s average watch (30%), 1 like;
+  Instagram 2 views, reach 1, 9.3 s average (one person looping, noise). Strike 1 of 3 for the native format
+  (under 3 s). Views fell from ~200–285 for earlier videos to 52 (Christmas Day, one measurement: keep watching).
+- **TikTok photo carousel of 24 Dec:** 196 views, reach 105, 3.0 s average. Still the best hold.
+- **Scale:** nothing qualifies (no ≥5 s average with real views, no share, save or follow).
+- **Followers:** Buffer still exposes no follower count; 0 follows from any post since 15 Dec.
+- **Changed today:**
+  1. Instagram carousels stopped (CEO order of 27 Dec and our own rule of 25 Dec). Carousels continue as TikTok
+     photo posts on Tue/Thu/Sat. PLAYBOOK "Current strategy" rules 4, 6 and 7 updated.
+  2. The native video was silent and a fully still image: two likely reasons people swipe in the first 2 s.
+     `reel.py --native` now pushes each slide in slowly (about 4%) and adds an original, quiet ambient pad
+     (synthesized with ffmpeg, about −19 LUFS, no licensed music). First video with it today. Judge after three.
+  3. Hook: contrarian with the New Year moment ("Don’t make “less phone” your resolution."), an open loop that
+     pays off on the next slide; no fact to get wrong. 8.6 s.
+
 ## 2026-12-26 — daily review: native video not judgeable yet; TikTok photo carousel holds best
 
 - **Errors:** none new. The 24 Dec Instagram carousel spam flag was logged yesterday.

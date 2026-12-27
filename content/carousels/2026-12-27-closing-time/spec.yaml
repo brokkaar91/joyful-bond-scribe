@@ -1,0 +1,35 @@
+title: Closing time
+hook_type: hook-contrarian
+format_family: "A, short native text video; video only (Sunday, no carousel)"
+# Daily native video (PLAYBOOK "Current strategy"). New Year moment, no facts (an opinion and a tip need no
+# source). First cut with the slow push-in and the original ambient pad (LEARNINGS 2026-12-27).
+video_keep: "2,3"
+slides:
+  - type: hook
+    title: "Don’t make *“less phone”* your resolution."
+  - type: statement
+    title: "“Less phone” is a wish. *“No TikTok after 10 PM”* is a plan."
+  - type: statement
+    title: "One app. One time. *Starting tonight.*"
+  - type: cta
+    title: "*ScreenLimit:* Screen Time Guard"
+    sub: "Block apps, Scroll limit & Focus"
+    slogan: Take back your life.
+    button: "Join the waitlist: link in bio"
+alt:
+  - "Don’t make “less phone” your resolution."
+  - "“Less phone” is a wish. “No TikTok after 10 PM” is a plan."
+  - "One app. One time. Starting tonight."
+  - "ScreenLimit: Screen Time Guard. Block apps, Scroll limit and Focus. Take back your life. Join the waitlist: link in bio."
+caption: |
+  New Year's resolution for less screen time? Make it something you can check.
+
+  “Use my phone less” is easy to say and just as easy to forget. “No TikTok after 10 PM” tells you exactly when you're done for the day.
+
+  Which app gets a closing time first?
+
+  #newyearsresolution #digitaldetox #unplug #productivitytips
+tiktok_caption: |
+  Less screen time in 2027? Give one app a closing time instead of a vague goal. Which app goes first? #newyearsresolution #digitaldetox #unplug #productivitytips
+# Planned in Buffer (Europe/Amsterdam): IG Reel 16:51, TikTok video 17:34. No carousel (Sunday; Instagram
+# carousels stopped 2026-12-27).

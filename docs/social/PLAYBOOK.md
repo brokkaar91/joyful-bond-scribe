@@ -32,14 +32,21 @@ hook labels inside a format that was failing as a whole. New rules:
    one yet). Instagram gets what proved itself on TikTok.
    Since 2026-12-26 TikTok also gets each carousel as a photo post (Tue/Thu/Sat, 18:30–20:30): the
    24 Dec photo carousel held 3.1 s on average, better than any slide video (1.9–2.7 s).
+   **Since 2026-12-27 carousels go to TikTok only** (photo post): Instagram flagged five carousels in a
+   row as spam (21–24 and 26 Dec), also after spam test 2 removed every caption cause. Instagram gets
+   Reels only until the account has real reach; then one carousel may be tried again, new look, by hand.
 5. **Video is short and native:** 7–12 s, `reel.py --native --keep <1–2 slides>`: no logo bar, no
    slide counter, the payoff starts in the first second, the brand only at the end. Instagram Reels
    get a sound via Buffer's `search_instagram_audio` (low-key, no lyrics).
+   Since 2026-12-27 `--native` also gives every slide a slow push-in and an original, quiet ambient pad
+   (the first native video was silent and completely still, and TikTok held people only 2.4 s of 8.2 s).
+   Judge after three videos with motion and sound whether average watch rises above 3 s.
 6. **Less volume on Instagram:** at most one feed post a day; Stories paused until 100 followers
-   (they had 0–1 views); carousels only Tue/Thu/Sat as save-worthy posts; the waitlist line moves out
+   (they had 0–1 views); no carousels on Instagram since 2026-12-27 (rule 4); the waitlist line moves out
    of the caption (link in bio stays) to rule out the spam flag; 3–5 hashtags.
 7. **Format families to rotate:** A) short native text video (daily); B) Geoff on camera (scripts
-   every day, he films when he can: this is what usually grows a small account); C) carousel, IG only.
+   every day, he films when he can: this is what usually grows a small account); C) carousel, TikTok
+   photo post only (Tue/Thu/Sat; Instagram stopped 2026-12-27 after five spam flags).
 8. **A new account needs activity:** 10–15 minutes a day of real engagement from the account
    (following and commenting on niche accounts) by Geoff. Claude can't do this.
 
