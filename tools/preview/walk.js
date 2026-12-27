@@ -145,7 +145,7 @@ let bad = 0, n = 0;
       await m.wait(24 * 60); await m.go('/today'); await m.see('maandag: 3 keer, en geen nieuwe vraag', /YouTube/, [/Eén vraag/i, /Vanaf morgen/]); await m.open(YT); await m.see('en het schild telt er 3', /Keer 1 van 3/);
     }),
     walk('Vijf weken later, in de testapp', `${day}14:30:00+01:00`, '&days=0&used=0', async (m) => {
-      await m.go('/week'); await m.see('op dag één nog geen schildje', /Je eerste schildje komt morgen/);
+      await m.go('/week'); await m.see('op dag één nog geen schildje', /Je eerste schildje komt na je eerste hele dag/);
       await m.go('/more'); await m.tap(/Test: vijf weken later/, 'switch'); await m.go('/week'); await m.see('met de schakelaar een volle maand', [/dagen gelukt/, /Eén vraag/i, /koos je voor iets anders/]);
     }),
     walk('Een website', `${day}14:30:00+01:00`, '', async (m) => {

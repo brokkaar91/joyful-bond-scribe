@@ -38,7 +38,7 @@ export default function MonthCard() {
   const seen = (mark: DayMark) => month.days.some((d) => d.mark === mark);
   const title =
     month.counted === 0
-      ? tr('Your first shield comes tomorrow.')
+      ? tr('Your first shield comes after your first full day.')
       : trCount(month.counted, 'You kept to it on {kept} of {n} day.', 'You kept to it on {kept} of {n} days.', { kept: month.kept });
   const step = (to: number, icon: 'back' | 'chev', label: string, off: boolean) => (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: off }} disabled={off} onPress={() => setBack(to)} style={[styles.step, { opacity: off ? 0 : 1 }]}>

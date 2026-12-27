@@ -1889,7 +1889,6 @@
  "While you are in an app, your minutes stand next to the clock. You also get a message just before your shield is back, when your week is ready, and if Android switches ScreenLimit off.": "Zolang je in een app bent, staan je minuten naast de klok. Je krijgt ook een seintje vlak voordat je schild terugkomt, als je week klaar is, en als Android ScreenLimit uitzet.",
  "In {app}, {n} minutes left next to the clock": "In {app} staat naast de klok dat je nog {n} minuten hebt",
  "Your own words": "Je eigen woorden",
- "Your first shield comes tomorrow.": "Je eerste schildje komt morgen.",
  "The month before": "De maand ervoor",
  "This month": "Deze maand",
  "a time extra, or the emergency button": "een keer extra, of de noodknop",
@@ -1977,5 +1976,6 @@
  "Brush your teeth first.": "Eerst je tanden poetsen.",
  "Put out your clothes for tomorrow.": "Leg je kleren voor morgen klaar.",
  "Tomorrow you’ll be glad you did.": "Morgen ben je er blij mee.",
- "{n} minutes left": "nog {n} minuten"
+ "{n} minutes left": "nog {n} minuten",
+ "Your first shield comes after your first full day.": "Je eerste schildje komt na je eerste hele dag."
 }
