@@ -32,6 +32,10 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     var isRunning: Boolean = false
       private set
 
+    /** The time next to the phone's clock: only a connected service can draw it. For the main thread. */
+    internal var pill: ClockPill? = null
+      private set
+
     /**
      * Content changes arrive many times a second while a feed scrolls; the
      * screen is looked at no more often than this.
@@ -85,6 +89,8 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     super.onServiceConnected()
     isRunning = true
     ForegroundBus.attach(this)
+    pill = ClockPill(this) { TurnClock.serviceChanged(this) }
+    TurnClock.serviceChanged(this)
     ForegroundBus.reset()
     registerScreenOff()
     StoppedNotice.clear(this)
@@ -148,6 +154,11 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   private fun handleEvent(event: AccessibilityEvent?) {
     val e = event ?: return
+    // Only asked for while the time stands next to the clock (ClockPill.listen).
+    if (e.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      pill?.look()
+      return
+    }
     val packageName = e.packageName?.toString() ?: return
 
     when (e.eventType) {
@@ -266,6 +277,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
 
   override fun onUnbind(intent: android.content.Intent?): Boolean {
     isRunning = false
+    dropPill()
     unregisterScreenOff()
     ForegroundBus.publishServiceChange()
     Log.i(ForegroundBus.TAG, "Accessibility service unbound")
@@ -285,7 +297,16 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     return super.onUnbind(intent)
   }
 
+  /** Halfway a turn the minutes go on as a notification, if those are allowed. */
+  private fun dropPill() {
+    val old = pill ?: return
+    pill = null
+    old.close()
+    TurnClock.serviceChanged(this)
+  }
+
   override fun onDestroy() {
+    dropPill()
     handler.removeCallbacksAndMessages(null)
     unregisterScreenOff()
     isRunning = false

@@ -34,10 +34,10 @@ export default function More() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Both are notifications: a switch that is on while Android shows none would not be true.
+  // A switch that is on while Android shows no notifications would not be true.
   const allowed = usePermissions((s) => s.notifications);
-  function notify(on: boolean, save: (on: boolean) => Promise<void>) {
-    void save(on);
+  function setHeadsUp(on: boolean) {
+    void settings.setHeadsUp(on);
     if (on && !allowed) void allowNotifications().catch(() => undefined);
   }
 
@@ -69,12 +69,12 @@ export default function More() {
       label: tr('Your phone'),
       rows: [
         {
-          icon: 'clock' as IconName, title: tr('Your time next to the clock'), value: allowed ? tr('While you are in an app') : tr('Needs notifications, and those are off'),
-          toggle: { value: settings.turnClock && allowed, onChange: (on) => notify(on, settings.setTurnClock) },
+          icon: 'clock' as IconName, title: tr('Your time next to the clock'), value: tr('While you are in an app'),
+          toggle: { value: settings.turnClock, onChange: (on) => void settings.setTurnClock(on) },
         },
         {
           icon: 'msg' as IconName, title: tr('1 minute left'), value: allowed ? tr('A message before your shield is back') : tr('Needs notifications, and those are off'),
-          toggle: { value: settings.headsUp && allowed, onChange: (on) => notify(on, settings.setHeadsUp) },
+          toggle: { value: settings.headsUp && allowed, onChange: setHeadsUp },
         },
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('What ScreenLimit may do on your phone'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },

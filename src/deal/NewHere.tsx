@@ -9,7 +9,7 @@ import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /** The test app these lines are about. */
-const VERSION = 16;
+const VERSION = 17;
 const KEY = 'trial.seenNew';
 const HOUR = 3_600_000;
 
@@ -29,9 +29,8 @@ export default function NewHere() {
   }, [startedAt]);
   if (!show) return null;
   const news: [IconName, string][] = [
-    ['clock', tr('Your minutes stand next to the clock while you are in an app.')],
-    ['star', tr('Say what you do instead: tap an app below, and then “something else”.')],
-    ['shield', tr('Insights has your month in shields. And on Sunday you get one question.')],
+    ['clock', tr('Next to the clock your time now runs down in a green bar.')],
+    ['msg', tr('Is your time up without a message before it? Then your shield asks whether you want one.')],
   ];
   return (
     <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>

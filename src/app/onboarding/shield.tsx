@@ -34,8 +34,8 @@ type Sheet = 'why' | 'how' | 'backup' | null;
  * 2026-12-24): usage access, which most people gave at the start, and the
  * Accessibility Service. With that one on Android lets the pause come up
  * without "display over other apps", so that is asked only from whoever says
- * no to it (CLAUDE.md rule 3), and notifications are asked later, on Today
- * (NotificationsSheet). Accessibility first shows Google Play's prominent
+ * no to it (CLAUDE.md rule 3), and notifications are asked when a turn first ends
+ * (src/lib/askNotifications.ts). Accessibility first shows Google Play's prominent
  * disclosure in full, with consent, before Android's page (NO12b). "Not now"
  * always works, and Today shows later what is still off. We never ask for
  * battery-optimization exemptions (CLAUDE.md rule 4).

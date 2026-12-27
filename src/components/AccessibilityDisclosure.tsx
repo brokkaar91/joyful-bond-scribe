@@ -20,7 +20,7 @@ const ROWS = [
   {
     icon: 'eye' as IconName,
     get label() { return tr('WHAT SCREENLIMIT SEES'); },
-    get body() { return tr('Which app you open, and when.'); },
+    get body() { return tr('Which app you open, and when. And where the clock of your phone stands, to put your time next to it.'); },
   },
   {
     icon: 'filter' as IconName,
@@ -34,7 +34,7 @@ const ROWS = [
   {
     icon: 'lock' as IconName,
     get label() { return tr('WHAT SCREENLIMIT NEVER DOES'); },
-    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere. The only thing it puts on screen is your shield.'); },
+    get body() { return tr('Read your messages or what you type, tap or type for you, or send anything anywhere. It only puts your shield on screen, and your time next to the clock.'); },
   },
   {
     icon: 'bulb' as IconName,

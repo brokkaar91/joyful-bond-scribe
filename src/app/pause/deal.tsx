@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, BreathingShield, ClosedShield, ClosedSignStage, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
+import { AppIcon, BreathingShield, ClosedShield, ClosedSignStage, EmergencyOpen, GlassButton, Icon, NotificationsAsk, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
 import { PlanWhy, SentenceWhy } from '@/deal/Sentence';
 import { DEMOS, demoMoment, type DemoShield } from '@/deal/demo';
 import { shieldFor } from '@/deal/words';
@@ -15,6 +15,7 @@ import { firstStep, insteadButton, insteadIcon, insteadWord } from '@/lib/instea
 import { dealStateOf, doneSince, startTurn } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
+import { acceptNotifications, offerNotifications } from '@/services/notifications';
 import { agreedPackages, openAgain } from '@/services/plans';
 import { useDeal } from '@/store/deal';
 import { useInstead } from '@/store/instead';
@@ -57,6 +58,8 @@ export default function DealShield() {
   const [waited, setWaited] = useState(false);
   /** "Done for today" was tapped only just now: a slip can be taken back here. */
   const [since, setSince] = useState<number | undefined>(undefined);
+  /** Their minutes ran out without a word before it: then this shield asks whether they want one next time. */
+  const [offer, setOffer] = useState(demo === 'overFirst');
 
   /** One thing of their list, for this moment (src/lib/instead.ts). It stays until they ask for another. Undefined until it is known. */
   const [idea, setIdea] = useState<{ id: string; step: string | null } | null | undefined>(undefined);
@@ -76,6 +79,8 @@ export default function DealShield() {
   const look = useCallback(async () => {
     if (demo) return;
     const [moment, tapped, agreed] = await Promise.all([dealStateOf(pkg), doneSince(pkg), agreedPackages()]);
+    // Before it is drawn: a card that changes under a thumb is no good.
+    if (over && moment && moment.state.kind !== 'open') setOffer(await offerNotifications().catch(() => false));
     setWaited(false);
     setSince(tapped);
     // Meanwhile it may be open ("Quiet time" that was ended): then there is nothing to ask.
@@ -83,7 +88,7 @@ export default function DealShield() {
       await usePause.getState().resolve('opened', { timed: true });
       await leavePause('app');
     } else setShown({ moment, at: Date.now(), agreed });
-  }, [demo, pkg]);
+  }, [demo, over, pkg]);
   useEffect(() => void look(), [look]);
 
   const close = useCallback(async () => {
@@ -206,8 +211,18 @@ export default function DealShield() {
         </>
       }
     >
-      {/* Not where something else closes it: then the sentence has nothing to explain. */}
-      {text.word ? <SentenceWhy app={app} deal={deal} word={text.word} instead={instead ? { text: insteadWord(instead.id), does: false } : null} /> : null}
+      {offer ? (
+        <NotificationsAsk
+          title={tr('A message next time?')}
+          why={tr('1 minute before your shield is back.')}
+          yes={tr('Yes, please')}
+          thanks={tr('Done. Next time you get a message 1 minute before.')}
+          ask={demo ? async () => true : acceptNotifications}
+          onNo={() => setOffer(false)}
+        />
+      ) : null}
+      {/* One card at a time. And not where something else closes it: then the sentence has nothing to explain. */}
+      {text.word && !offer ? <SentenceWhy app={app} deal={deal} word={text.word} instead={instead ? { text: insteadWord(instead.id), does: false } : null} /> : null}
       {text.plan ? <PlanWhy plan={text.plan} labels={Object.fromEntries(agreed.map((p) => [p, p === pkg ? app : appName(p, labels[p])]))} /> : null}
     </PauseLayout>
   );

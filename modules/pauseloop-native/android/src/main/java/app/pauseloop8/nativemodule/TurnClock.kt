@@ -21,14 +21,17 @@ import android.util.Log
 import org.json.JSONObject
 
 /**
- * The minutes left of a turn, next to the phone's own clock (Geoff, 2026-12-27:
+ * What is left of a turn, next to the phone's own clock (Geoff, 2026-12-27:
  * "De klok gaat mee naast de normale klok is heel goed. Doe dit").
  *
- * An app cannot draw in the status bar, but the icon of a notification stands
- * there, so that icon is the number: "8", a minute later "7". Android 16 makes
- * a chip of it with a word behind it, "8 min" (a Live Update; on a Samsung from
- * One UI 8.5). It makes no sound, and it is only there while the app with the
- * running turn is in front: left, and it is gone, so it never calls anyone back.
+ * With the accessibility service on, that is the green bar of ClockPill. Without
+ * it (the slower backup) an app cannot draw in the status bar, but the icon of a
+ * notification stands there, so then that icon is the number: "8", a minute
+ * later "7". Android 16 makes a chip of it with a word behind it, "8 min" (a
+ * Live Update; on a Samsung from One UI 8.5). It makes no sound.
+ *
+ * Either way it is only there while the app with the running turn is in front:
+ * left, and it is gone, so it never calls anyone back.
  */
 object TurnClock {
 
@@ -88,6 +91,12 @@ object TurnClock {
     }
   }
 
+  /** The service came or went halfway a turn: the time goes on in the other way. */
+  fun serviceChanged(context: Context) {
+    val app = context.applicationContext
+    main.post { shown?.let { begin(app, it) } }
+  }
+
   /** Our process starts: what an earlier one left in the status bar no longer counts down. */
   fun clean(context: Context) {
     try {
@@ -99,9 +108,13 @@ object TurnClock {
 
   private fun begin(app: Context, turn: Turn) {
     next?.let { main.removeCallbacks(it) }
+    next = null
+    val pill = PauseLoopAccessibilityService.pill?.takeIf { it.worksFor(turn.until) }
     // The same turn again (in and out of the app): not swiped away, only taken away by us.
     shown = turn
-    draw(app, turn, first = true)
+    if (pill == null) return draw(app, turn, first = true)
+    clean(app)
+    pill.show(turn.until)
   }
 
   private fun end(app: Context) {
@@ -109,6 +122,7 @@ object TurnClock {
     next = null
     if (shown == null) return
     shown = null
+    PauseLoopAccessibilityService.pill?.hide()
     clean(app)
   }
 

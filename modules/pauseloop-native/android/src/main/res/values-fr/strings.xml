@@ -1,5 +1,5 @@
 <resources>
-  <string name="pauseloop_accessibility_description">ScreenLimit a besoin de savoir quelle app tu ouvres, pour que ton bouclier arrive au bon moment. Il voit le nom de l\'app au premier plan. Seulement si tu bloques des sites (ta propre liste, ou les jeux d\'argent et les sites pour adultes), il regarde aussi l\'adresse dans ton navigateur, jamais la page. Il ne lit jamais tes messages ni ce que tu tapes, ne tape ni ne touche jamais rien à ta place, et rien ne quitte ton téléphone.</string>
+  <string name="pauseloop_accessibility_description">ScreenLimit a besoin de savoir quelle app tu ouvres, pour que ton bouclier arrive au bon moment. Il voit le nom de l\'app au premier plan, et affiche le temps qu\'il te reste à côté de l\'heure de ton téléphone. Seulement si tu bloques des sites (ta propre liste, ou les jeux d\'argent et les sites pour adultes), il regarde aussi l\'adresse dans ton navigateur, jamais la page. Il ne lit jamais tes messages ni ce que tu tapes, ne tape ni ne touche jamais rien à ta place, et rien ne quitte ton téléphone.</string>
   <string name="pauseloop_service_channel">Ton bouclier</string>
   <string name="pauseloop_service_notification">Ton bouclier veille sur tes apps.</string>
   <string name="screenlimit_stopped_channel">ScreenLimit est désactivé</string>

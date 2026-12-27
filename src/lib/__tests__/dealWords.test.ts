@@ -82,6 +82,7 @@ describe('the shield', () => {
     expect(DEMOS.map(({ key }) => [key, at(key).tone, at(key).mark, at(key).word])).toEqual([
       ['ask', 'violet', 'breathe', 'times'],
       ['last', 'violet', 'breathe', 'times'],
+      ['overFirst', 'green', 'breathe', 'minutes'],
       ['over', 'green', 'breathe', 'minutes'],
       ['overLast', 'green', 'sign', 'times'],
       ['used', 'violet', 'sign', 'lock'],

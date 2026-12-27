@@ -1,12 +1,13 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon, PrimaryButton, TextButton, useOnShow } from '@/components';
+import { Icon, NotificationsAsk, PrimaryButton, TextButton, useOnShow } from '@/components';
 import { protectionStatus } from '@/lib/protection';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { turnAccessibilityOn } from '@/services/accessibility';
+import { allowNotifications, canAskNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
@@ -31,6 +32,12 @@ export default function Health() {
   );
 
   const fixed = startedBroken.current && status === 'protected';
+
+  // It was off and nothing told them: right now a message about that is worth something.
+  const [offer, setOffer] = useState(false);
+  useEffect(() => {
+    if (fixed) void canAskNotifications().then(setOffer);
+  }, [fixed]);
 
   return (
     <View style={styles.root}>
@@ -58,6 +65,15 @@ export default function Health() {
             <Text style={[t.body, { color: c.textSecondary }]}>
               {tr('ScreenLimit notices which app you open and steps in right away.')}
             </Text>
+            {offer ? (
+              <NotificationsAsk
+                title={tr('A message if this happens again?')}
+                why={tr('Then you know it right away.')}
+                yes={tr('Yes, please')}
+                thanks={tr('Done. You hear it if your shield goes off.')}
+                ask={allowNotifications}
+              />
+            ) : null}
             <Privacy />
             <PrimaryButton label={fixed ? tr('Back to Today') : tr('Close')} onPress={() => router.back()} />
           </>

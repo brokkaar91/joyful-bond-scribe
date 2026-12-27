@@ -61,6 +61,30 @@ let bad = 0, n = 0, turn = 0;
       await m.tap(/^(Klaar|Iets anders doen)$/); await m.open(IG); await m.see('opnieuw openen: op is op', [/Op is op/, /Morgen heb je weer 3 keer/]);
       await m.tap(/Iets anders doen/); await m.go('/today'); await m.see('Vandaag klopt', [/4 keer/, /op/]);
     }),
+    walk('Het moment voor meldingen', `${day}14:30:00+01:00`, '&notif=0', async (m) => {
+      await m.see('Vandaag vraagt er niet om', /Nog over vandaag/, /Ja, graag/);
+      await m.open(IG); await m.see('het schild vooraf ook niet', /Keer 2 van 3/, /Volgende keer een seintje/); await m.wait(0.15); await m.tap(/Gebruik keer 2/); await m.wait(10.2);
+      await m.see('de eerste keer dat de tijd om is: een seintje de volgende keer?', [/Je 10 minuten zijn om/, /Volgende keer een seintje\?/, /1 minuut voordat je schild terugkomt/, /Gebruik keer 3/], /op is op/);
+      await m.tap(/Ja, graag/); await m.see('Android vraagt het, en het is geregeld', [/Geregeld/, /Gebruik keer 3/], /Ja, graag/);
+      await m.tap(/Gebruik keer 3/); await m.wait(9.1); const say = await m.messages(); m.ok('en de volgende keer komt het', /Nog 1 minuut Instagram/.test(say), say);
+      await m.wait(1.1); await m.see('daarna vraagt het nooit meer', /Je 10 minuten zijn om/, /Volgende keer een seintje/);
+    }),
+    walk('Geen meldingen willen', `${day}14:30:00+01:00`, '&notif=0&asked=no', async (m) => {
+      await m.open(IG); await m.wait(0.15); await m.tap(/Gebruik keer 2/); await m.wait(10.2); await m.tap(/Ja, graag/);
+      await m.see('nee bij Android: de zin staat er weer', [/Je 10 minuten zijn om/, /op is op/, /Gebruik keer 3/], /Volgende keer een seintje|Geregeld/);
+      await m.tap(/Gebruik keer 3/); await m.wait(10.2); await m.see('en het begint er niet meer over', /Je 10 minuten zijn om/, /Volgende keer een seintje/);
+    }),
+    walk('Drie keer langs de vraag', `${day}14:30:00+01:00`, '&notif=0&used=0', async (m) => {
+      const seen = []; for (const pkg of [IG, TT, IG, TT]) { await m.open(pkg); await m.wait(0.15); await m.tap(/Gebruik keer \d/); await m.wait(10.2); seen.push(/Volgende keer een seintje/.test(await m.text())); await m.tap(/^(Klaar|Iets anders doen)$/); await m.home(); }
+      m.ok('drie keer gevraagd, en dan is het goed zo', seen.join() === 'true,true,true,false', seen.join());
+    }),
+    walk('Android toont de vraag niet meer', `${day}14:30:00+01:00`, '&notif=0&asked=never', async (m) => {
+      await m.open(IG); await m.wait(0.15); await m.tap(/Gebruik keer 2/); await m.wait(10.2); await m.see('dan vraagt het schild het ook niet', [/Je 10 minuten zijn om/, /op is op/], /Volgende keer een seintje/);
+    }),
+    walk('Het schild gaat weer aan', `${day}14:30:00+01:00`, '&notif=0&detect=0&grant=1&consent=1', async (m) => {
+      await m.see('het lampje zegt dat het uit staat', /staat uit/); await m.go('/health'); await m.tap(/Weer aanzetten/); await m.see('weer aan: een seintje als dit nog eens gebeurt?', [/weer beschermd/i, /Een seintje als dit weer gebeurt\?/]);
+      await m.tap(/Ja, graag/); await m.see('geregeld', /Geregeld/, /Ja, graag/);
+    }),
     walk('Vandaag niet meer en de noodknop', `${day}14:30:00+01:00`, '', async (m) => {
       await m.open(IG); await m.tap(/Vandaag niet meer/); await m.go('/today'); await m.see('dicht tot 06:00', /tot 06:00/);
       await m.open(IG); await m.see('het schild zegt het ook', [/Vandaag niet meer/, /Per ongeluk/]);

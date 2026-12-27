@@ -44,7 +44,7 @@ export default function Done() {
 
   async function finish() {
     await settings.completeOnboarding();
-    // Notifications are asked later, on Today (NotificationsSheet); until then this may fail.
+    // Notifications are asked when a turn first ends (src/lib/askNotifications.ts); until then this may fail.
     await scheduleWeeklyReport().catch(() => undefined);
     await syncNativeWatchLists().catch(() => undefined);
     // Before the paywall: an optional account (Google or an e-mail code), when

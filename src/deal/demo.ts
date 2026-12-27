@@ -6,11 +6,12 @@ import { ALL_APPS, planIdeas, type Plan } from '@/lib/plan';
  * Every shield of the agreement with made-up numbers, to look at without
  * waiting for half past ten: Settings in the test app, and the pictures.
  */
-export type DemoShield = 'ask' | 'last' | 'over' | 'overLast' | 'used' | 'extra' | 'late' | 'plan' | 'quiet' | 'done' | 'never' | 'often';
+export type DemoShield = 'ask' | 'last' | 'overFirst' | 'over' | 'overLast' | 'used' | 'extra' | 'late' | 'plan' | 'quiet' | 'done' | 'never' | 'often';
 
 export const DEMOS: { key: DemoShield; over?: boolean }[] = [
   { key: 'ask' },
   { key: 'last' },
+  { key: 'overFirst', over: true },
   { key: 'over', over: true },
   { key: 'overLast', over: true },
   { key: 'used' },
@@ -27,6 +28,7 @@ export function demoName(key: DemoShield): string {
   return {
     ask: tr('You open an app'),
     last: tr('Your last time'),
+    overFirst: tr('Your minutes are up, the first time'),
     over: tr('Your minutes are up'),
     overLast: tr('Your minutes are up, the last time'),
     used: tr('All your times are used up'),
@@ -45,10 +47,11 @@ export function demoMoment(key: DemoShield, now: Date): DealMoment {
   const plan: Plan = { ...planIdeas()[0]!, id: 'demo', packages: [ALL_APPS], unbreakable: false, enabled: true };
   const noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), plan.toHour).getTime();
   const deal = { ...FIRST_DEAL, ...(key === 'never' ? { times: 0 } : key === 'often' ? { times: null } : key === 'extra' ? { lock: false } : {}) };
-  const used = key === 'ask' || key === 'over' ? 1 : key === 'last' ? 2 : key === 'used' || key === 'extra' || key === 'overLast' ? 3 : 0;
+  const used = key === 'ask' || key === 'over' || key === 'overFirst' ? 1 : key === 'last' ? 2 : key === 'used' || key === 'extra' || key === 'overLast' ? 3 : 0;
   const state: DealNow = {
     ask: { kind: 'ask', turn: 2, left: 1 },
     last: { kind: 'ask', turn: 3, left: 0 },
+    overFirst: { kind: 'ask', turn: 2, left: 1 },
     over: { kind: 'ask', turn: 2, left: 1 },
     overLast: { kind: 'closed', why: 'used', until: newTurnsAt(now).getTime() },
     used: { kind: 'closed', why: 'used', until: newTurnsAt(now).getTime() },

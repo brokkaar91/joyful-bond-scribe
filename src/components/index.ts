@@ -19,7 +19,7 @@ export { Chip, SelectPill, Tile, Segmented, Toggle, ProgressRing } from './Primi
 export { AccessibilityFacts, ConsentCheck, RestrictedSettingsHelp } from './AccessibilityDisclosure';
 export { default as AccessibilityNotice, NotificationsNotice, useNeedsAccessibility } from './AccessibilityNotice';
 export { default as BottomSheet } from './BottomSheet';
-export { default as NotificationsSheet } from './NotificationsSheet';
+export { default as NotificationsAsk } from './NotificationsAsk';
 export { default as LifeProjection } from './LifeProjection';
 export { default as TodayDashboard } from './TodayDashboard';
 export { default as PremiumDiamond } from './PremiumDiamond';

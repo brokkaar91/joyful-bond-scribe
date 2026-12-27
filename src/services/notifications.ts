@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 import { FALLBACK_PRICES } from '@/config/billing';
 import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import type { Entitlement } from '@/lib/premium';
+import { NEVER_ASKED, timeToAskNotifications, type NotificationsAsked } from '@/lib/askNotifications';
 import { trialReminder } from '@/lib/trial';
 import { planKindOf } from '@/lib/value';
 import { getSetting, setSetting } from '@/db/repositories';
@@ -11,6 +12,7 @@ import { tr } from '@/i18n';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
+import { useSettings } from '@/store/settings';
 
 /**
  * Notifications: "1 minute left" while you are in an app, the Sunday weekly
@@ -76,6 +78,32 @@ export async function allowNotifications(): Promise<boolean> {
   if (on) await scheduleWeeklyReport().catch(() => undefined);
   await usePermissions.getState().refresh();
   return on;
+}
+
+/** They are off, and Android's own question would still come up. Never throws. */
+export async function canAskNotifications(): Promise<boolean> {
+  try {
+    const now = await Notifications.getPermissionsAsync();
+    return !now.granted && now.canAskAgain;
+  } catch {
+    return false;
+  }
+}
+
+const ASKED = 'notificationsOffer';
+
+/** Their minutes just ran out: whether that shield asks "a message next time?" (src/lib/askNotifications.ts). A yes here counts as asked. */
+export async function offerNotifications(): Promise<boolean> {
+  const [canAsk, asked] = await Promise.all([canAskNotifications(), getSetting<NotificationsAsked>(ASKED, NEVER_ASKED)]);
+  if (!timeToAskNotifications({ canAsk, headsUp: useSettings.getState().headsUp, asked })) return false;
+  await setSetting(ASKED, { ...asked, shown: asked.shown + 1 });
+  return true;
+}
+
+/** "Yes, please" on that shield: Android's own question comes up, and ours never does again. True when they are on. */
+export async function acceptNotifications(): Promise<boolean> {
+  await setSetting(ASKED, { shown: 1, answered: true } satisfies NotificationsAsked);
+  return allowNotifications();
 }
 
 const LAST_MINUTE_ID = 'last-minute';

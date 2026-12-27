@@ -20,6 +20,8 @@ export async function seed(h) {
   const chosen = APPS.slice(0, cfg.apps);
   const usual = Object.fromEntries(APPS.map((a, i) => [a[0], Math.round([62, 48, 40, 14, 38, 16, 9, 12, 22, 6, 5, 20][i] * 1.35)]));
   await set('onboardingDone', true);
+  // consent=1: they said yes to the explanation before the accessibility switch, long ago.
+  if (new URLSearchParams(window.location.search).get('consent') === '1') await set('accessibilityConsentAt', 1);
   await set('startedAt', started);
   await set('age', 22);
   await set('baseline', { capturedAt: started, phoneDailyMinutes: 318, perAppDailyMinutes: usual, daysMeasured: 7 });
