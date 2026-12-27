@@ -1,5 +1,13 @@
 # Geleerd (nieuwste boven)
 
+## 2026-12-27
+- Een juist onderzoek kan toch fout worden in de korte versie: "143 students tried it" (26 dec) telde de
+  controlegroep mee. De lange caption was goed, de hook en drie korte captions niet. Korte regels apart nalezen.
+- WebFetch vraagt in geplande runs soms om toestemming die niemand beantwoordt; de Play-pagina en de eigen site
+  zijn daardoor twee ochtenden niet gecontroleerd.
+- Cloudflare-build op de `ceo/`-branches staat rood terwijl tests en build lokaal groen zijn; oorzaak onbekend
+  (logboek alleen in Cloudflare). Main is groen.
+
 ## 2026-12-26
 - Google's [testeis](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en): 12 testers,
   14 dagen aaneengesloten aangemeld, ook op het moment van aanvragen. De aanvraag vraagt naar gebruik en feedback

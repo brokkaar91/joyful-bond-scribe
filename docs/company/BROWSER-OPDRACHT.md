@@ -1,12 +1,13 @@
-# Browseropdracht, 26 december 2026
+# Browseropdracht, 27 december 2026
 
-Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner) en Google Search Console (getscreenlimit.com). Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 zoekvolumes en indexering (punt 8 en 9).
+Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner), Google Search Console (getscreenlimit.com), Brevo, Instagram en TikTok. Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 Google (8 t/m 10), deel 3 (11 en 12) kan alleen in mijn eigen Chrome.
 
 VASTE REGELS
 - Kijk eerst wat al is ingevuld; doe alleen wat ontbreekt of anders is.
 - Neem teksten en ID's precies over.
 - Stop en vraag mij eerst bij: betalen, iets accepteren of ondertekenen, mijn identiteit, iets verwijderen, iets ter beoordeling indienen of publiceren, en elke keuze die hier niet staat.
 - Upload nu GEEN nieuwe app-versie en vervang de winkelteksten en screenshots niet.
+- Verstuur geen enkele e-mail of bericht.
 
 1. TESTERS (alleen kijken)
 Testen en releasen > Testen > Gesloten testen > Track beheren > tabblad Testers. Vertel mij: hoeveel testers zijn aangemeld, welke versiecode live staat, en de opt-in-link ("Link kopiëren"). Noem geen e-mailadressen.
@@ -44,6 +45,20 @@ Noteer per woord het gemiddelde aantal zoekopdrachten per maand. Zet de uitkomst
 search.google.com/search-console > property getscreenlimit.com > bovenin "URL-inspectie". Doe dit voor:
 https://getscreenlimit.com/blog/tiktok-screen-time-limit/
 https://getscreenlimit.com/nl/blog/tiktok-screen-time-limit/
+https://getscreenlimit.com/blog/healthy-screen-time-adults/
+https://getscreenlimit.com/nl/blog/healthy-screen-time-adults/
 Staat er dat de URL nog niet in Google staat, klik "Indexering aanvragen". Verander verder niets.
+
+10. SEARCH CONSOLE-CIJFERS (alleen kijken)
+search.google.com/search-console > getscreenlimit.com. Noteer: Prestaties, laatste 28 dagen (klikken, vertoningen, CTR, gemiddelde positie, top 25 zoekopdrachten en top 25 pagina's); Indexering > Pagina's (aantallen en redenen); Beveiliging en handmatige acties > Handmatige acties. Zet de uitkomst als nieuw blok met datum bovenaan de metingen in docs/company/SEARCH-CONSOLE.md (zelfde opbouw als het blok eronder) en push naar main. De repo is openbaar: zoekopdrachten met een persoonsnaam of e-mailadres laat je weg.
+
+11. BETA-AANMELDINGEN TELLEN (alleen kijken)
+app.brevo.com > Contacts. Filter de lijst Waitlist op het veld BETA (aangevinkt). Vertel mij alleen het aantal, en hoeveel daarvan PLATFORM Android hebben. Zet geen namen, adressen of aantallen in de repo. Verstuur niets.
+
+12. FEITFOUT IN ONZE POSTS VAN 26 DECEMBER (vraag mij eerst)
+Het onderzoek had 143 deelnemers in twee groepen; niet alle 143 kregen de limiet. Laat mij per post de oude en nieuwe tekst zien en pas pas aan na mijn ja. Alleen de eerste zin(nen) veranderen, hashtags en de rest blijven staan. Is er geen knop om te bewerken, sla de post over en meld het. Niets verwijderen of opnieuw plaatsen.
+a. TikTok @getscreenlimit, fotopost van 26 dec, begint met "143 students gave Instagram". Nieuw begin: "Students who kept Instagram, Snapchat and Facebook to 10 minutes a day each felt less lonely after three weeks than those who scrolled as usual (UPenn, 2018, 143 students in two groups)."
+b. TikTok, video van 26 dec, begint met "10 minutes per app, per day. 143 students did it". Nieuw begin: "10 minutes per app, per day. In a 3-week study, the students who tried it felt less lonely than those who didn't. Which app would you limit first?"
+c. Instagram @screenlimit_appblocker, Reel van 26 dec, begint met "Screen time limit idea". Nieuw begin: "Screen time limit idea: 10 minutes per app, per day. Researchers tested it for 3 weeks."
 
 KLAAR? Geef een lijstje: wat gelukt is, wat al goed stond, wat niet lukte.

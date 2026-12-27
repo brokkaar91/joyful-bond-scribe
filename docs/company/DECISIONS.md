@@ -1,5 +1,9 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-27 — Geen carrousels meer op Instagram (CEO)
+Spamtest 2 (26 dec) is ook geweigerd; de social-taak had zelf vooraf afgesproken dan te stoppen. Staat in
+`OPDRACHTEN.md`. De geplande taken zelf zijn niet aangepast.
+
 ## 2026-12-25 — De geplande taken vallen onder de CEO (Geoff)
 "De huidige content, blog, social, vergelijkingen, pers, weekrapport mag worden opgenomen in deze orchestrator
 en de CEO kan dan ook wijzigingen maken als dit nodig is." De CEO stuurt ze via `OPDRACHTEN.md` en mag zo nodig
