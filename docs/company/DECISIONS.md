@@ -1,5 +1,10 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-27 — Weekrapport noemt wachtlijst en SEO (Geoff)
+De opdracht van de taak "weekrapport maandag" is aangevuld: aantal op de wachtlijst (uit Brevo als die koppeling
+er is, anders "onbekend"; alleen lezen) en de nieuwste Search Console-cijfers. Verder ongewijzigd, op een verwijzing
+naar `OPDRACHTEN.md` na.
+
 ## 2026-12-27 — Geen carrousels meer op Instagram (CEO)
 Spamtest 2 (26 dec) is ook geweigerd; de social-taak had zelf vooraf afgesproken dan te stoppen. Staat in
 `OPDRACHTEN.md`. De geplande taken zelf zijn niet aangepast.

@@ -41,6 +41,8 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
 - Namen en contactgegevens komen nooit in de repo.
 
 ## Weekrapport (maandag)
+- Altijd in het rapport (Geoff, 27 dec): het aantal mensen op de wachtlijst en de SEO-cijfers uit
+  `SEARCH-CONSOLE.md`. Aantallen van de wachtlijst komen alleen in je bericht, niet in de repo.
 - Zet bovenaan: stand van de testers (vraag Geoff het getal) en wat er nog open staat uit `PRIORITIES.md`.
 - Instagram-carrousels zijn gestopt (spam, zie "Social"); adviseer ze niet opnieuw.
 
