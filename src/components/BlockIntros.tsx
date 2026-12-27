@@ -170,7 +170,7 @@ export function KeyToFriend({ play, name }: { play: boolean; name: string }) {
         <View>
           <Animated.View style={[styles.halo, halo]} />
           <View style={styles.avatar}>
-            <Text style={[t.heading, { fontSize: 20, color: '#06231A' }]}>{name.trim().charAt(0).toUpperCase() || '?'}</Text>
+            <Text style={[t.heading, { fontSize: 20, lineHeight: 26, color: '#06231A' }]}>{name.trim().charAt(0).toUpperCase() || '?'}</Text>
           </View>
         </View>
         <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary, maxWidth: FRIEND_W }]}>

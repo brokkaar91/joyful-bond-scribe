@@ -182,7 +182,7 @@ function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'
       {sign === 'plus' ? (
         <Icon name="plus" size={20} color={c.textPrimary} />
       ) : (
-        <Text style={[t.button, { fontSize: 22, lineHeight: 24, color: c.textPrimary }]}>−</Text>
+        <Text style={[t.button, { fontSize: 22, lineHeight: 28, color: c.textPrimary }]}>−</Text>
       )}
     </Pressable>
   );

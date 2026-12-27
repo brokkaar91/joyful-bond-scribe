@@ -246,7 +246,9 @@ export default function Paywall() {
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: insets.top + space.md, paddingBottom: insets.bottom + space.xl }]}
       >
+        {/* The label next to the cross, not under it: that is what brings the button into view on a normal phone. */}
         <View style={styles.topBar}>
+          <Text style={[t.label, { flex: 1, color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Close')}
@@ -258,8 +260,7 @@ export default function Paywall() {
           </Pressable>
         </View>
 
-        <View style={styles.head}>
-          <Text style={[t.label, { color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
+        <View style={[styles.head, { marginTop: -space.base }]}>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
             {tr('Protect all your apps?')}
           </Text>
@@ -441,7 +442,7 @@ function OnPremium(props: {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
-  topBar: { flexDirection: 'row', justifyContent: 'flex-end' },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space.md },
   close: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   head: { gap: space.sm },
   steps: { gap: space.md },

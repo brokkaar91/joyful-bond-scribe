@@ -141,17 +141,17 @@ export function HoldButton({
     if (disabled) return;
     // A second press-in before the first press-out must not leave a timer behind.
     if (timer.current) clearInterval(timer.current);
-    const step = 50;
     const total = seconds * 1000;
-    let elapsed = 0;
+    // The clock, not the number of ticks: on a slow phone those come late, and three seconds took ten.
+    const from = Date.now();
     timer.current = setInterval(() => {
-      elapsed += step;
+      const elapsed = Date.now() - from;
       setHeld(Math.min(1, elapsed / total));
       if (elapsed >= total) {
         stop();
         onConfirm();
       }
-    }, step);
+    }, 50);
   };
 
   const isPrimary = variant === 'primary';

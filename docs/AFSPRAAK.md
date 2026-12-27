@@ -64,7 +64,14 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
 - `tools/preview/walk.js`: loopt in een browser door de hele app. Het opent apps, wacht, tikt op het schild en leest wat er staat, met de echte
   detectie, regels en schermen achter elkaar: `python3 tools/preview/build.py`, daarna `node tools/preview/walk.js "$PREVIEW_DIR/dist"`.
-- `tools/preview/widgets.js`: tekent de widgets in elke stand, taal en maat.
+- `tools/preview/widgets.js`: tekent de widgets in elke stand, taal en maat. Verandert de widget, draai hem dan met `assets` erachter: dat maakt
+  ook het plaatje dat Android laat zien bij het neerzetten.
+- `tools/preview/fits.js`: opent elk scherm op drie telefoonmaten, met de klok bovenin en de drie knoppen van Android onderin, en zegt waar de
+  hoofdknop uit beeld valt. Een browser heeft die knoppen niet, dus gewone plaatjes laten dit nooit zien.
+- `phone.test.ts` speelt ook dagen na die niemand bedacht: `RANDOM_FROM=1 RANDOM_DAYS=200 npx jest src/lib/__tests__/phone.test.ts -t "whole days"`.
+- **Echt Android 14 zonder telefoon** (2026-12-27): de emulator draait hier volledig in software, dus traag, maar het is echt Android. Bouwen met
+  `SCREENLIMIT_ARCHS=x86_64 bash scripts/build-local.sh --proef <bestand>`, starten met `ANDROID_I_WANT_MY_TCG=yes emulator … -accel off`. Bezig met
+  `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app.
 
 ## Waar het staat
 
@@ -82,4 +89,5 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 3. Play Console: de tekst bij de toegankelijkheidsverklaring en de video (er staat nu "hoever je scrolt" en "Scroll limit" in).
 4. Testknoppen eruit (`src/simple/`, `src/deal/TestCard.tsx`, `src/deal/NewHere.tsx`).
 5. **Fout in de echte app die hier al gemaakt is:** meldingen komen in een verkeerd Android-kanaal, omdat `channelId` op de inhoud stond in
-   plaats van op de trigger. Ook de grote knoppen met een te smalle kleur zijn alleen hier gemaakt.
+   plaats van op de trigger. Ook alleen hier gemaakt: de grote knoppen met een te smalle kleur, de hoofdknop die op kleinere telefoons half achter
+   de knoppen van Android viel (`OnboardingStep.tsx`, `welcome.tsx`), en vellen die de strook onder de klok niet donker maakten.

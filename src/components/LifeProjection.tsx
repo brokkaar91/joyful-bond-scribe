@@ -54,7 +54,7 @@ export default function LifeProjection({ dailyMinutes, age }: { dailyMinutes: nu
       })}
     >
       <Text style={[t.label, { color: c.textSecondary }]}>{tr('By the time you’re 80')}</Text>
-      <Text style={[t.display, { fontSize: 48, lineHeight: 52, color: c.accent, fontVariant: ['tabular-nums'] }]}>
+      <Text style={[t.display, { fontSize: 48, lineHeight: 56, color: c.accent, fontVariant: ['tabular-nums'] }]}>
         {tr('{years} years', { years: formatYears(shown) })}
       </Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>

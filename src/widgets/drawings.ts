@@ -21,7 +21,9 @@ export function shieldSvg(level?: { share: number; tone: Tone }): string {
   const fill = level
     ? `<linearGradient id="l" x1="0" y1="${TOP}" x2="0" y2="${BOTTOM}" gradientUnits="userSpaceOnUse"><stop offset="${edge.toFixed(3)}" stop-color="${color}" stop-opacity="0.08"/><stop offset="${edge.toFixed(3)}" stop-color="${color}" stop-opacity="0.85"/></linearGradient>`
     : '';
-  const inside = level ? 'fill="url(#l)"' : 'fill="#7C6CFF" fill-opacity="0.12"';
+  // A plain color, not a see-through one: Android's drawing library (AndroidSVG 1.4) gives an outline with a
+  // gradient the opacity of the inside, so the logo lost its violet edge on a real phone.
+  const inside = level ? 'fill="url(#l)"' : 'fill="#191A37"';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 326"><defs><linearGradient id="g" x1="20" y1="20" x2="252" y2="306" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6F6BFF"/><stop offset="1" stop-color="#C77DFF"/></linearGradient>${fill}</defs>` +
     `<path d="${SHIELD}" ${inside} stroke="url(#g)" stroke-width="${level ? 24 : 30}" stroke-linejoin="round"/>` +

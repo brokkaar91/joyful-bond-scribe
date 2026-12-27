@@ -65,7 +65,7 @@ export default function EmergencyOpen({
           </>
         }
       >
-        <Text accessibilityRole="header" style={[t.heading, { fontSize: 22, color: c.textPrimary }]}>
+        <Text accessibilityRole="header" style={[t.heading, { fontSize: 22, lineHeight: 29, color: c.textPrimary }]}>
           {tr('Emergency open')}
         </Text>
         <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>

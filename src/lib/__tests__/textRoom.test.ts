@@ -1,0 +1,51 @@
+import { readFileSync, readdirSync, statSync } from 'fs';
+import { join } from 'path';
+
+/**
+ * Android cuts letters off at the edge of their line; a browser lets them stick
+ * out. "Emergency open" lost the tails of its g, y and p that way (seen on a real
+ * Android 14, 2026-12-27), because the size was changed and the line was not.
+ */
+const SRC = join(__dirname, '..', '..');
+/** Below this the tails of g, p and y are cut: DM Sans needs more room than our display font. */
+const ROOM = { display: 1.06, text: 1.14 };
+
+const files = (dir: string): string[] =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return name === '__tests__' ? [] : files(path);
+    return path.endsWith('.tsx') ? [path] : [];
+  });
+
+const typography = readFileSync(join(SRC, 'theme', 'typography.ts'), 'utf8');
+const base = Object.fromEntries(
+  [...typography.matchAll(/(\w+): \{([^}]*fontSize[^}]*)\}/g)].map(([, name, body]) => [
+    name!,
+    { size: Number(/fontSize: ([\d.]+)/.exec(body!)![1]), line: Number(/lineHeight: ([\d.]+)/.exec(body!)?.[1] ?? NaN), display: /font\('display'/.test(body!) },
+  ]),
+);
+
+it('knows the text styles', () => {
+  expect(base.heading).toEqual({ size: 16, line: 21, display: false });
+  expect(base.title!.display).toBe(true);
+});
+
+it('gives every text a line that is high enough for its letters', () => {
+  const tight: string[] = [];
+  for (const file of files(SRC)) {
+    const source = readFileSync(file, 'utf8');
+    for (const m of source.matchAll(/\bt\.(\w+),((?:[^[\]]|\[[^\]]*\])*)\]/g)) {
+      const style = base[m[1]!];
+      if (!style) continue;
+      const size = /fontSize: ([\d.]+)\b/.exec(m[2]!)?.[1];
+      if (!size) continue;
+      const line = /lineHeight: ([^,}]+)/.exec(m[2]!)?.[1];
+      // A line that is worked out ("size + 6") is left alone.
+      const high = line === undefined ? style.line : Number(line);
+      if (Number.isNaN(high)) continue;
+      const room = high / Number(size);
+      if (room < (style.display ? ROOM.display : ROOM.text)) tight.push(`${file.slice(SRC.length + 1)}: t.${m[1]} ${size}/${high}`);
+    }
+  }
+  expect(tight).toEqual([]);
+});
