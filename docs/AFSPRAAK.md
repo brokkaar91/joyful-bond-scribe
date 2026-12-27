@@ -8,7 +8,7 @@ De vorige testversie (`docs/EENVOUDIG.md`, branch `eenvoudig`) blijft als reserv
 
 Eén zin per app:
 
-> Ik open Instagram **3 keer** per dag, **10 minuten** per keer, niet na **22:30**. En **op is op**.
+> Ik open Instagram **3 keer** per dag, **10 minuten** per keer, niet na **22:30**. En **op is op**. Dan ga ik **lezen**.
 
 Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlicht dat op dat moment geldt.
 
@@ -17,9 +17,10 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 | Je opent de app | paars, "Keer 2 van 3" | 3 keer |
 | Je minuten zijn om | groen, "Je 10 minuten zijn om" | 10 minuten |
 | Het is laat | blauw met maan, "Na 22:30 is het dicht" | 22:30 |
-| Je keren zijn op | paars met slot, "Op is op" | op is op |
+| Je keren zijn op | het bordje "Gesloten, tot 06:00" | op is op |
 | Een vaste tijd | blauw, met de naam ervan: "Studeren" | de zin van die vaste tijd |
-| Nu even niet, Vandaag niet meer | blauw | geen: dat koos je los van de zin |
+| Nu even niet | blauw | geen: dat koos je los van de zin |
+| Vandaag niet meer | een blauw bordje "Gesloten" | geen |
 
 ## Wat waar bleef
 
@@ -57,6 +58,27 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 - **Gratis** is één app, met alles erin.
 - **ScreenLimit meet niet meer hoever je scrolt.** Dat was voor de Scroll limit. De toegankelijkheidsdienst vraagt er niet meer om,
   het dimmen van het scherm is weg, en wat er geteld was wordt gewist. In de uitleg vóór die toestemming staat het dus ook niet meer.
+
+## Rijker: wat er op 2026-12-27 bij kwam
+
+- **De klok loopt mee.** Zolang je in een app bent, staat naast de klok van je telefoon hoeveel minuten je nog hebt
+  (`TurnClock.kt`, `src/services/turnClock.ts`). Een app kan niet in die balk tekenen, maar het icoon van een melding staat er wel.
+  Dat icoon is dus het getal: "8", een minuut later "7". Android 16 maakt er een blokje van met "min" erachter (een Live Update; op
+  Samsung vanaf One UI 8.5, met het veld `android.ongoingActivityNoti.automation`). Hij maakt geen geluid, is weg zodra je de app
+  verlaat, en blijft weg als je hem wegveegt. Zonder meldingen is er niets te zien. Uit te zetten bij Instellingen.
+- **Het bordje "Gesloten"** (`ClosedSign.tsx`) hangt er als er voor vandaag niets meer over is: je keren zijn op, of "Vandaag niet
+  meer". Ook op Vandaag. De avond en een vaste tijd houden hun schild, want die gaan vanzelf weer open.
+- **"Dan ga ik…"** (`src/lib/instead.ts`) is één lijst voor al je apps, aan te vinken achter het laatste woord van de zin. Je schild laat
+  er **één** zien: een die bij het uur past en die je het langst niet zag, met elke keer een ander klein begin ("Drie bladzijden is
+  genoeg"). Eén tik op de pijltjes geeft een ander idee. Eén en niet alle: met drie plannen tegelijk
+  [hielp het niet meer](https://www.bps.org.uk/research-digest/less-more-when-it-comes-beating-bad-habits). Bij een vaste tijd staat er
+  gewoon "Iets anders doen": die is zelf al een plan.
+- **Je maand in schildjes** (`src/lib/month.ts`, bij Inzichten): vol is gelukt, half is een dag met de noodknop of één extra, leeg is een
+  dag waarop Android veel meer mat dan je afsprak, want dan stond je schild uit. De eerste dag telt niet mee. Er is geen reeks die kan breken.
+- **Elke zondag één vraag** (`src/lib/checkIn.ts`, op Vandaag en bij Inzichten, ook maandag nog). Was minder genoeg op alle dagen op één
+  na, dan stelt hij er minder voor; had je op drie dagen iets extra nodig, dan juist één meer; anders of het zo goed is. Eén app per
+  keer, vanaf vijf dagen. Een ja geldt vanaf morgen, een nee wordt vier weken met rust gelaten.
+- **Zien zonder te wachten:** Instellingen → "Test: vijf weken later" laat je maand en de vraag zien met verzonnen dagen. Er wordt niets bewaard.
 
 ## Testen
 

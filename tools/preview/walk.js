@@ -128,6 +128,26 @@ let bad = 0, n = 0;
       await m.see('daarna gratis of Premium', [/Al je apps beschermen/, /1 app/, /Bespaar 52%/]); await m.tap(/Doorgaan met de gratis versie/);
       await m.see('en dan Vandaag, met één app', [/2 keer/, /Instagram is je gratis app/]); await m.open(IG); await m.see('het eerste schild', /Keer 1 van 2/);
     }, '/onboarding/welcome'),
+    walk('Dan ga ik lezen', `${day}14:30:00+01:00`, '&instead=read,walk', async (m) => {
+      await m.open(IG); await m.see('één idee, met een klein begin', [/Dan \| ga \| ik \| lezen/, /Ga lezen \| Drie bladzijden is genoeg/], /Ga wandelen/);
+      await m.tap(/Een ander idee/); await m.see('de pijltjes geven een ander', /Ga wandelen \| Eén blokje om/, /Ga lezen/); await m.tap(/Ga wandelen/);
+      await m.wait(2); await m.open(IG); await m.see('de volgende keer weer een ander, met een ander begin', /Ga lezen \| Tot het einde van je hoofdstuk/); await m.tap(/Ga lezen/);
+      await m.go('/week'); await m.see('je maand telt mee', [/2 keer koos je voor iets anders/, /wandelen 1×/, /lezen 1×/]);
+      await m.go(`/deal?pkg=${IG}`); await m.tap(/lezen of wandelen/); await m.tap(/thee zetten/, 'checkbox'); await m.p.getByPlaceholder(/Zelf iets/).fill('Gitaar spelen.'); await m.settle(); await m.tap(/^Toevoegen$/);
+      await m.see('er een paar aanvinken, en zelf iets erbij', [/een van mijn 4 dingen/, /gitaar spelen/]); await m.tap(/Zo doen we het/);
+      await m.go(`/deal?pkg=${TT}`); await m.see('het lijstje geldt voor al je apps', /een van mijn 4 dingen/);
+      await m.wait(60 * 9); await m.open(IG); await m.see('om half twaalf geen wandeling', /Ga (lezen|thee zetten|gitaar spelen)/, /Ga wandelen/);
+    }),
+    walk('De vraag op zondag', '2026-12-20T11:00:00+01:00', '&weeks=1&plans=0', async (m) => {
+      await m.see('één vraag, over één app', [/Eén vraag over je week/i, /YouTube genoeg aan 3 van je 4 keer/, /Nee, 4 is goed/]);
+      await m.tap(/Ja, 3 keer/); await m.see('een ja geldt vanaf morgen', [/Vanaf morgen 3 keer per dag/, /Vanaf morgen: 3 keer/, /nog 3 keer/]);
+      await m.go('/week'); await m.see('bij Inzichten is hij ook weg, en staat je maand', [/dagen gelukt/, /noodknop/], /Eén vraag/i);
+      await m.wait(24 * 60); await m.go('/today'); await m.see('maandag: 3 keer, en geen nieuwe vraag', /YouTube/, [/Eén vraag/i, /Vanaf morgen/]); await m.open(YT); await m.see('en het schild telt er 3', /Keer 1 van 3/);
+    }),
+    walk('Vijf weken later, in de testapp', `${day}14:30:00+01:00`, '&days=0&used=0', async (m) => {
+      await m.go('/week'); await m.see('op dag één nog geen schildje', /Je eerste schildje komt morgen/);
+      await m.go('/more'); await m.tap(/Test: vijf weken later/, 'switch'); await m.go('/week'); await m.see('met de schakelaar een volle maand', [/dagen gelukt/, /Eén vraag/i, /koos je voor iets anders/]);
+    }),
     walk('Een website', `${day}14:30:00+01:00`, '', async (m) => {
       await m.go('/settings/sites'); await m.p.getByPlaceholder('reddit.com').fill('reddit.com'); await m.tap(/Website toevoegen/); await m.see('hij staat op de lijst', /reddit\.com \| Altijd/);
       await m.open('com.android.chrome'); await m.p.evaluate(() => window.phone.browse('www.reddit.com')); await m.settle(); await m.see('blauw schild voor de site', [/reddit\.com blijft dicht/, /Noodgeval/]);
