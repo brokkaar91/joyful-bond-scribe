@@ -143,7 +143,7 @@ Dit is een zelfcheck, geen test of diagnose. Herken je er regelmatig twee of dri
 3. **Je bent de tijd kwijt.** Je wilde één ding checken en er is een halfuur voorbij.
 4. **Je weet niet wat je hebt geleerd.** Wat zou je een vriend vertellen over de laatste tien minuten? Is het antwoord "niks nieuws", dan was het doomscrollen.
 5. **Je leest de reacties, niet alleen het nieuws.** De boosheid van anderen is een tweede eindeloze feed bovenop de eerste.
-6. **Het gebeurt in bed.** Laat op de avond, of de eerste minuten na het wakker worden.
+6. **Het gebeurt in bed.** Laat op de avond, of de eerste minuten na het wakker worden. Blijf je vooral op om nog wat tijd voor jezelf te pakken, dan heeft dat een eigen naam: [wraakuitstelgedrag voor het slapen](/nl/blog/revenge-bedtime-procrastination).
 7. **Stoppen voelt onveilig.** Een deel van je denkt dat je iets belangrijks mist als je wegkijkt.
 
 ## Wat helpt als je het merkt

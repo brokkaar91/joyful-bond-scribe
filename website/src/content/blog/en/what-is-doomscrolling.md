@@ -131,7 +131,7 @@ This is a self-check, not a test or a diagnosis. Two or three of these, on a reg
 3. **You lose track of time.** You meant to check one thing, and forty minutes are gone.
 4. **You can't name what you learned.** Ask yourself what you'd tell a friend about the last ten minutes. If the answer is "nothing new", that was doomscrolling.
 5. **You read the comments and reactions, not just the news.** Other people's outrage is a second, endless feed on top of the first.
-6. **It happens in bed.** Late at night or in the first minutes after waking, before your day has even started.
+6. **It happens in bed.** Late at night or in the first minutes after waking, before your day has even started. Staying up to claim time for yourself has a name of its own: [revenge bedtime procrastination](/blog/revenge-bedtime-procrastination).
 7. **Stopping feels unsafe.** Part of you believes that if you look away, you'll miss something you need to know.
 
 ## What to do when you notice it

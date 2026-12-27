@@ -105,7 +105,7 @@ You often open a feed because you are bored. It seems logical that the quick swi
 
 So the feed creates the feeling it promises to solve. The more you swipe, the less each clip satisfies you, and the more the next swipe seems like the answer.
 
-Tiredness makes all of this worse. In the evening the thinking part of you that normally says "enough" has less energy, the day's tasks no longer pull you away, and bed is one of the strongest cues there is. That is why scrolling so often goes wrong at night.
+Tiredness makes all of this worse. In the evening the thinking part of you that normally says "enough" has less energy, the day's tasks no longer pull you away, and bed is one of the strongest cues there is. That is why scrolling so often goes wrong at night, and why so many people end up [putting off bedtime just to get some time of their own](/blog/revenge-bedtime-procrastination).
 
 **What helps:** when you notice boredom, choose [something with more depth instead of more speed](/blog/things-to-do-instead-of-scrolling): one full video, a chapter, a phone call, a walk around the block. And give the evening a fixed exit: a time after which the phone charges outside your bedroom. The [screen time calculator](/screen-time-calculator) shows what those evening hours add up to over the years.
 

@@ -109,7 +109,7 @@ Vaak open je een feed omdat je je verveelt. Logisch dus dat snel van filmpje naa
 
 De feed maakt dus het gevoel dat hij belooft op te lossen. Hoe meer je swipet, hoe minder elk filmpje je oplevert, en hoe meer de volgende swipe het antwoord lijkt.
 
-Moeheid maakt het allemaal erger. 's Avonds heeft het deel van je dat normaal "genoeg" zegt minder energie, trekken je taken je niet meer weg, en is je bed een van de sterkste aanleidingen die er zijn.
+Moeheid maakt het allemaal erger. 's Avonds heeft het deel van je dat normaal "genoeg" zegt minder energie, trekken je taken je niet meer weg, en is je bed een van de sterkste aanleidingen die er zijn. Daarom stellen zoveel mensen [hun bedtijd uit om nog wat tijd voor zichzelf te hebben](/nl/blog/revenge-bedtime-procrastination).
 
 **Wat helpt:** kies bij verveling voor [diepte in plaats van snelheid](/nl/blog/things-to-do-instead-of-scrolling): één hele video, een hoofdstuk, iemand bellen, een rondje om het blok. En geef je avond een vaste uitgang: een tijd waarna je telefoon buiten je slaapkamer ligt te laden. Met de [schermtijd-calculator](/nl/screen-time-calculator) zie je wat die avonduurtjes over de jaren optellen.
 
