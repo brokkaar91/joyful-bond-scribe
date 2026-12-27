@@ -293,10 +293,29 @@ object ForegroundBus {
     urlListener = block
   }
 
+  /** Told when the accessibility service connects or stops, so the light on Today is right at once. */
+  @Volatile
+  private var serviceListener: (() -> Unit)? = null
+
+  fun setServiceListener(block: (() -> Unit)?) {
+    serviceListener = block
+  }
+
+  /**
+   * After a start, an update or a restart of the phone, Android connects the
+   * service a moment later than the app opens. The app then looked too early,
+   * and went on saying "Switched off" while everything worked.
+   */
+  fun publishServiceChange() {
+    val tell = serviceListener ?: return
+    deliver("onPermissionChange", tell) { serviceListener = null }
+  }
+
   /** Drop every listener: the module that set them is gone. */
   fun clearListeners() {
     listener = null
     urlListener = null
+    serviceListener = null
   }
 
   /**

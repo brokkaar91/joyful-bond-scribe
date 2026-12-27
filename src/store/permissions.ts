@@ -15,37 +15,58 @@ export type PermissionsState = PermissionStatus & {
   isDegraded: () => boolean;
 };
 
-export const usePermissions = create<PermissionsState>((set, get) => ({
-  accessibility: false,
-  usageStats: false,
-  overlay: false,
-  notifications: false,
-  serviceHealthy: false,
-  nativeAvailable: PauseLoopNative.available,
-  checked: false,
+/** Android needs a moment to connect the service after a start or an update. */
+const CONNECT_MS = 5_000;
+let secondLook: ReturnType<typeof setTimeout> | null = null;
 
-  async refresh() {
-    const status = await PauseLoopNative.getPermissionStatus();
+export const usePermissions = create<PermissionsState>((set, get) => {
+  /**
+   * What Android just said. "Switched on, but not connected" is bad news that is
+   * often over in a second, so it waits for a second look; until then the light
+   * stays as it was. Everything else counts at once.
+   */
+  function take(status: PermissionStatus) {
     // Usage access just given: what was read before it came back empty.
     if (status.usageStats && !get().usageStats) clearUsageCache();
-    set({ ...status, checked: true });
-  },
+    const connecting = status.accessibility && !status.serviceHealthy;
+    if (!connecting && secondLook) {
+      clearTimeout(secondLook);
+      secondLook = null;
+    }
+    if (!connecting) return set({ ...status, checked: true });
+    set({ ...status, serviceHealthy: get().accessibility && get().serviceHealthy });
+    secondLook ??= setTimeout(() => {
+      secondLook = null;
+      void PauseLoopNative.getPermissionStatus().then((s) => set({ ...s, checked: true })).catch(() => undefined);
+    }, CONNECT_MS);
+  }
 
-  watch() {
-    const sub = PauseLoopNative.onPermissionChange((status) => {
-      if (status.usageStats && !get().usageStats) clearUsageCache();
-      set({ ...status, checked: true });
-    });
-    return () => sub?.remove();
-  },
+  return {
+    accessibility: false,
+    usageStats: false,
+    overlay: false,
+    notifications: false,
+    serviceHealthy: false,
+    nativeAvailable: PauseLoopNative.available,
+    checked: false,
 
-  canDetect() {
-    const s = get();
-    return (s.accessibility && s.serviceHealthy) || s.usageStats;
-  },
+    async refresh() {
+      take(await PauseLoopNative.getPermissionStatus());
+    },
 
-  isDegraded() {
-    const s = get();
-    return !(s.accessibility && s.serviceHealthy) && s.usageStats;
-  },
-}));
+    watch() {
+      const sub = PauseLoopNative.onPermissionChange(take);
+      return () => sub?.remove();
+    },
+
+    canDetect() {
+      const s = get();
+      return (s.accessibility && s.serviceHealthy) || s.usageStats;
+    },
+
+    isDegraded() {
+      const s = get();
+      return !(s.accessibility && s.serviceHealthy) && s.usageStats;
+    },
+  };
+});

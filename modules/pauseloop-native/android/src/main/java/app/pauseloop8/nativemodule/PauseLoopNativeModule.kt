@@ -75,6 +75,9 @@ class PauseLoopNativeModule : Module() {
 
     OnStopObserving("onBrowserUrl") { ForegroundBus.setUrlListener(null) }
 
+    OnStartObserving("onPermissionChange") { ForegroundBus.setServiceListener { emitPermissions() } }
+    OnStopObserving("onPermissionChange") { ForegroundBus.setServiceListener(null) }
+
     /**
      * Start detecting. The fallback poll service only runs when the fast path is
      * unavailable, so a healthy install carries no extra battery cost.

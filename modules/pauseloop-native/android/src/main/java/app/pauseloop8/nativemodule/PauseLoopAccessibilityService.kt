@@ -85,6 +85,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
     registerScreenOff()
     StoppedNotice.clear(this)
     if (SettingsLauncher.shouldComeBack()) comeBack()
+    ForegroundBus.publishServiceChange()
     Log.i(ForegroundBus.TAG, "Accessibility service connected")
   }
 
@@ -250,6 +251,7 @@ class PauseLoopAccessibilityService : AccessibilityService() {
   override fun onUnbind(intent: android.content.Intent?): Boolean {
     isRunning = false
     unregisterScreenOff()
+    ForegroundBus.publishServiceChange()
     Log.i(ForegroundBus.TAG, "Accessibility service unbound")
     // Switched off (by the user, an update or the OEM): hand over to the
     // fallback right away (CLAUDE.md rule 3). Android may refuse to start a

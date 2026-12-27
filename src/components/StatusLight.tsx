@@ -39,7 +39,7 @@ export default function StatusLight({ status }: { status: Protection }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={tr('Blocking: {label}. See status', { label: look.label })}
+      accessibilityLabel={tr('ScreenLimit: {label}. See status', { label: look.label })}
       onPress={() => router.push('/health')}
       style={[styles.pill, { backgroundColor: look.back, borderColor: look.edge }]}
     >

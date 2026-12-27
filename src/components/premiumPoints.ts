@@ -8,7 +8,7 @@ import type { IconName } from './Icon';
  */
 export const PREMIUM_POINTS: { icon: IconName; text: () => string }[] = [
   { icon: 'shield', text: () => tr('All your apps, with everything ScreenLimit does') },
-  { icon: 'lock', text: () => tr('Lock them all at once with Focus') },
+  { icon: 'lock', text: () => tr('Close them all at once with Quiet time') },
   ...(FEATURES.ai ? [{ icon: 'globe' as IconName, text: () => tr('Think first on AI sites as well') }] : []),
   { icon: 'bars', text: () => tr('Your week and time back for all your apps together') },
 ];
