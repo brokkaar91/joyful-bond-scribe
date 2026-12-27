@@ -87,13 +87,26 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   keer, vanaf vijf dagen. Een ja geldt vanaf morgen, een nee wordt vier weken met rust gelaten.
 - **Zien zonder te wachten:** Instellingen → "Test: vijf weken later" laat je maand en de vraag zien met verzonnen dagen. Er wordt niets bewaard.
 
+## Open: nog te kiezen (2026-12-27)
+
+De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat Geoff aantikt in `keuzes/lijst`. Mijn advies per punt:
+
+1. **Keren of minuten.** Geoff zag dat de tijd van een keer doorloopt als je eerder stopt. Wie netjes stopt, raakt de rest kwijt. Advies: "30 minuten per
+   dag, hooguit 10 achter elkaar", alleen tijd in de app telt, en het schild vraagt het bij elke opening. Niet alleen een totaal: dat heeft Android al, en
+   dan scrol je alles in een keer op. "Kort kijken is gratis" vervalt dan. Zo komen App limit en Scroll limit terug in een zin.
+2. **Regels met een +.** De basis blijft twee regels; hooguit acht plusregels, de app stelt er een tegelijk voor, de strengste wint. Beginnen met: niet na
+   22:30, niet voor 9:00, hooguit 5 keer per dag, schild steeds langer, op is op, dan ga ik... Later: weekend anders, elke week minder.
+3. **Op is op** wordt zo'n plusregel, standaard uit. Zonder: eerst 30 tellen wachten, elke volgende keer langer.
+4. **Uit de echte app.** Meenemen: zelf kiezen hoelang (ook tot morgenochtend), elke app op een vaste tijd, hoeveel je nog slaapt, wachten en dan toch open,
+   een korte handleiding, Duits en Frans. Met een +: schild steeds langer. Weglaten: seintjes instellen, dagbalk, lange scrolsessies, scherm donkerder.
+5. **Naam voor Focus** ("Nu even niet"): Schild omhoog (advies), Even dicht, Appvrij.
+
 ## Testen
 
-- **Testapp 18** (2026-12-27): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met een stip voor
-elke keer die je nog hebt, en een blauwe knop die alles een half uur sluit. Loopt je tijd, dan staan de minuten er in het groen. Zijn je apps
-dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
-
-**Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
+- **Testapp 18** (2026-12-27, commit 0c32af1): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met een stip voor
+  elke keer die je nog hebt, en een blauwe knop die alles een half uur sluit. Loopt je tijd, dan staan de minuten er in het groen. Zijn je apps
+  dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
+- **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
   vijf weken later (de maand en de zondagvraag), gratis versie. De vraag om meldingen zie je bij "Je minuten zijn om, de eerste keer"; echt komt hij
   alleen als meldingen voor ScreenLimit Test in Android uit staan.
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
