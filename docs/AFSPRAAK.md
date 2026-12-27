@@ -124,6 +124,8 @@ De keuzepagina (https://claude.ai/artifact/QHAiWoAJDhbv8pgdNZ8rpo) bewaart wat G
 - **Testapp 19** (2026-12-27, commit 54f00f4): minuten in plaats van keren, regels met een +, op is op als regel, en Schild omhoog. Over testapp 18
   heen te installeren: 3 keer 10 minuten wordt vanzelf 30 minuten per dag, hooguit 10 achter elkaar. Snel proberen: zet een app op 10 minuten per dag,
   hooguit 5 achter elkaar.
+  Op het echte Android 14 in de emulator nageteld: op het beginscherm en met het scherm 100 tellen uit kwam er niets bij, na 180,0 s kwam het groene schild,
+  en toen Android ScreenLimit halverwege afsloot, kwam het op tijd terug met 182 s. Bekend: een filmpje dat klein doorspeelt (beeld in beeld) telt niet mee.
 - **Testapp 18** (2026-12-27, commit 0c32af1): de widget is half zo hoog en past bij de afspraken. Eén rij: het schild dat leegloopt, je apps met wat je
   nog hebt, en een blauwe knop die alles een half uur sluit. Zijn je apps dicht, dan zie je tot hoe laat. Wie hem hoger maakt, kiest ook 15 of 60 minuten of 2 uur, en ziet de naam ScreenLimit weer bovenin.
 - **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
