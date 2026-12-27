@@ -3,11 +3,14 @@ import { Keyboard, KeyboardAvoidingView, StyleSheet } from 'react-native';
 
 /**
  * Keeps what is typed in above the keyboard. The app draws from edge to edge,
- * so Android no longer makes room for a keyboard by itself.
+ * so Android no longer makes room for a keyboard by itself. Only while it is up:
+ * once it was put away React Native left a strip as high as the bars of the phone
+ * empty, with the button floating above it (a real Android 14, 2026-12-27).
  */
 export default function KeyboardRoom({ children }: { children: React.ReactNode }) {
+  const typing = useTyping();
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+    <KeyboardAvoidingView behavior="padding" enabled={typing} style={styles.fill}>
       {children}
     </KeyboardAvoidingView>
   );

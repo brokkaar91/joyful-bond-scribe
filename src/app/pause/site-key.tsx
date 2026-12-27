@@ -97,7 +97,7 @@ export default function SiteKeyScreen() {
 
   return (
     <ScreenBackground>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl }]}>
+      <ScrollView style={{ marginTop: insets.top }} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingTop: space.lg, paddingBottom: insets.bottom + space.xl }]}>
         <View style={styles.top}>
           <TextButton label={tr('‹ Back')} onPress={() => router.back()} style={{ alignSelf: 'flex-start' }} />
           <Text accessibilityRole="header" style={[t.display, styles.title, { color: c.textPrimary }]}>{tr('Really need it?')}</Text>

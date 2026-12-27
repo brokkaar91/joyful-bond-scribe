@@ -86,7 +86,7 @@ export default function Week() {
   if (needsUsage) {
     return (
       <ScreenBackground>
-        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+        <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={[styles.content, { paddingTop: space.lg }]}>
           <Text style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <UsageAccessNotice what={tr('your week')} />
         </ScrollView>
@@ -113,7 +113,7 @@ export default function Week() {
   if (usage.apps.length > 0 && chosen.size === 0) {
     return (
       <ScreenBackground>
-        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg }]}>
+        <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={[styles.content, { paddingTop: space.lg }]}>
           <Text accessibilityRole="header" style={[t.title, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{tr('Your week')}</Text>
           <GlassCard style={styles.card}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No apps chosen yet')}</Text>
@@ -145,9 +145,10 @@ export default function Week() {
   return (
     <ScreenBackground>
       <ScrollView
+        style={{ marginTop: insets.top }}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
+          { paddingTop: space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
         <View style={styles.titleRow}>

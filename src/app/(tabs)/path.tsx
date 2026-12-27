@@ -79,9 +79,10 @@ export default function Path() {
   return (
     <ScreenBackground>
       <ScrollView
+        style={{ marginTop: insets.top }}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
+          { paddingTop: space.lg, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl },
         ]}
       >
         <Text style={[t.title, { color: c.textPrimary }]}>{tr('Your path')}</Text>

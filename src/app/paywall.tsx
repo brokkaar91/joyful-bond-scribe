@@ -244,7 +244,8 @@ export default function Paywall() {
   return (
     <ScreenBackground>
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.md, paddingBottom: insets.bottom + space.xl }]}
+        style={{ marginTop: insets.top }}
+        contentContainerStyle={[styles.content, { paddingTop: space.md, paddingBottom: insets.bottom + space.xl }]}
       >
         {/* The label next to the cross, not under it: that is what brings the button into view on a normal phone. */}
         <View style={styles.topBar}>
@@ -412,7 +413,7 @@ function OnPremium(props: {
   }[owned];
   return (
     <ScreenBackground>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xl }]}>
+      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={[styles.content, { paddingTop: space.xl, paddingBottom: insets.bottom + space.xl }]}>
         <View style={styles.head}>
           <Text style={[t.label, { color: c.accent }]}>{tr('Premium')}</Text>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{tr('You’re on Premium')}</Text>

@@ -150,9 +150,10 @@ export default function ThinkFirstScreen() {
   return (
     <ScreenBackground>
       <ScrollView
+        style={{ marginTop: insets.top }}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.xl },
+          { paddingTop: space.lg, paddingBottom: insets.bottom + space.xl },
         ]}
       >
         <View style={styles.top}>

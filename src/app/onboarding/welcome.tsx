@@ -41,7 +41,7 @@ export default function Welcome() {
 
   return (
     <ScreenBackground>
-      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.lg, paddingBottom: space.base }]}>
+      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={[styles.content, { paddingTop: space.lg, paddingBottom: space.base }]}>
         <View style={styles.top}>
           <LogoLockup height={30} fontSize={19} />
           <Pressable
