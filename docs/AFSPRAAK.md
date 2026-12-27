@@ -98,7 +98,7 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   meteen `adb root` en `setprop ro.hw_timeout_multiplier 30`, en start `zygote` opnieuw: anders sluit de waakhond van Android het
   systeem steeds af omdat het zo traag is. Met Android 16 komt het zonder dat nooit klaar met opstarten.
   Android 16 blijft in software te traag voor de hele app. Wat het van de klokmelding maakt, is bekeken met een klein proefappje dat alleen
-  die melding plaatst.
+  die melding plaatst: een blokje naast de klok, "50 min", dat elke minuut meetelt (`PROMOTED_ONGOING`). Op een Samsung is het nog niet gezien.
 
 ## Gevonden op het echte Android (2026-12-27), en gemaakt
 
