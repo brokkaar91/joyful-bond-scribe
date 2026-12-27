@@ -89,7 +89,7 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
 
 ## Testen
 
-- **Testapp 17** (2026-12-27, commit d2a84b3), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
+- **Testapp 17** (2026-12-27, commit 78b2c6a), over testapp 16 heen te installeren. Bovenaan Instellingen: alle schilden bekijken, een nieuwe dag,
   vijf weken later (de maand en de zondagvraag), gratis versie. De vraag om meldingen zie je bij "Je minuten zijn om, de eerste keer"; echt komt hij
   alleen als meldingen voor ScreenLimit Test in Android uit staan.
 - `npm test`: de regels en de nagespeelde telefoon (`phone.test.ts`).
@@ -105,8 +105,10 @@ Elk woord is een knop. Het schild laat steeds de zin zien, met het woord verlich
   `uiautomator` valt de toegankelijkheidsdienst steeds even weg; dat komt door het gereedschap, niet door de app. Zet na het opstarten
   meteen `adb root` en `setprop ro.hw_timeout_multiplier 30`, en start `zygote` opnieuw: anders sluit de waakhond van Android het
   systeem steeds af omdat het zo traag is. Met Android 16 komt het zonder dat nooit klaar met opstarten.
-  Android 16 blijft in software te traag voor de hele app. Wat het van de klokmelding maakt, is bekeken met een klein proefappje dat alleen
-  die melding plaatst: een blokje naast de klok, "50 min", dat elke minuut meetelt (`PROMOTED_ONGOING`). Op een Samsung is het nog niet gezien.
+  Android 16 blijft in software te traag voor de hele app. Het groene balkje is er bekeken met een klein proefappje dat alleen `ClockPill.kt` draait:
+  het staat goed naast de klok, ook in een lage statusbalk, en gaat weg als de meldingen naar beneden komen. Op Android 14 is alles bekeken in de app
+  zelf: aftellen, oranje, het beginscherm, een film op volledig scherm, een gedraaide telefoon, het seintje dat binnenvalt, en de vraag om meldingen
+  met het venster van Android. **Op een Samsung is het nog niet gezien.** Staat het balkje daar niet goed, dan heet de klok er waarschijnlijk anders.
 
 ## Gevonden op het echte Android (2026-12-27), en gemaakt
 
