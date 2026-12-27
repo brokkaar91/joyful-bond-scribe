@@ -43,7 +43,11 @@ export type IconName =
   | 'code'
   | 'pen'
   | 'copy'
-  | 'share';
+  | 'share'
+  | 'clock'
+  | 'cup'
+  | 'music'
+  | 'phone';
 
 export default function Icon({
   name,
@@ -72,6 +76,25 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />;
     case 'play':
       return <Path {...p} d="M8 5l11 7-11 7z" />;
+    case 'clock':
+      return (
+        <>
+          <Circle {...p} cx="12" cy="12" r="9" />
+          <Path {...p} d="M12 7v5l3.2 2" />
+        </>
+      );
+    case 'cup':
+      return <Path {...p} d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10.5h1.5a2.2 2.2 0 0 1 0 4.5H17M9 3.5v2M13 3.5v2" />;
+    case 'music':
+      return (
+        <>
+          <Path {...p} d="M9.5 17.5V5.5L20 3.5v12" />
+          <Circle {...p} cx="7" cy="17.5" r="2.5" />
+          <Circle {...p} cx="17.5" cy="15.5" r="2.5" />
+        </>
+      );
+    case 'phone':
+      return <Path {...p} d="M21 16.4v2.7a1.9 1.9 0 0 1-2 1.9A17 17 0 0 1 3 5a1.9 1.9 0 0 1 1.9-2h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14 14 0 0 0 5.5 5.5l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.5 1.8z" />;
     case 'key':
       return <Path {...p} d="M14 10a5 5 0 1 1-1.5-3.5L21 15v4h-4v-2h-2v-2h-2zM8 10h.01" />;
     case 'dice':

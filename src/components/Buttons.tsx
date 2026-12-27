@@ -7,9 +7,9 @@ import {
   type PressableProps,
   type ViewStyle,
 } from 'react-native';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import ButtonFill from './ButtonFill';
 import Icon, { type IconName } from './Icon';
 import { tr } from '@/i18n';
 
@@ -34,19 +34,7 @@ export function PrimaryButton({ label, style, disabled, icon, ...rest }: Base & 
       ]}
       {...rest}
     >
-      {/* In a layer of its own: Android takes a percentage of the button without its padding, so the
-          gradient ended 48 dp early and the label looked off centre (Geoff, 2026-12-25). */}
-      <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <Svg width="100%" height="100%">
-          <Defs>
-            <LinearGradient id="btn-primary" x1="0" y1="0" x2="1" y2="1">
-              <Stop offset="0" stopColor={c.gradientFrom} />
-              <Stop offset="1" stopColor={c.gradientTo} />
-            </LinearGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" rx={18} fill="url(#btn-primary)" />
-        </Svg>
-      </View>
+      <ButtonFill radius={18} />
       {/* Wrapped so the icon always paints above the gradient, on every platform. */}
       {icon ? (
         <View style={styles.icon}>

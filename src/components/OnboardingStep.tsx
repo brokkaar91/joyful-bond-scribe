@@ -7,6 +7,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { MIN_TOUCH, space, useTheme } from "@/theme";
 import { PrimaryButton, TextButton } from "./Buttons";
 import Icon from "./Icon";
+import KeyboardRoom from "./KeyboardRoom";
 import ScreenBackground from "./ScreenBackground";
 import { tr } from '@/i18n';
 import { ONBOARDING_STEPS } from '@/lib/onboardingSteps';
@@ -59,8 +60,10 @@ export default function OnboardingStep({
   return (
     <ScreenBackground>
       {backdrop}
+      <KeyboardRoom>
       <ScrollView
         ref={scroll}
+        keyboardShouldPersistTaps="handled"
         // Starts under the status bar, so nothing slides behind the clock.
         style={{ marginTop: insets.top }}
         contentContainerStyle={[
@@ -154,6 +157,7 @@ export default function OnboardingStep({
           <TextButton label={skipLabel} onPress={onSkip} />
         ) : null}
       </View>
+      </KeyboardRoom>
     </ScreenBackground>
   );
 }

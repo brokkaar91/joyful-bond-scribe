@@ -32,6 +32,8 @@ import * as systemUsage from '@/services/usage';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import DealWeekCard from '@/deal/DealWeekCard';
+import MonthCard from '@/deal/MonthCard';
+import WeekQuestionCard from '@/deal/WeekQuestionCard';
 import { useCounted } from '@/simple/useCounted';
 import { usePremium } from '@/store/premium';
 import { space, useTheme } from '@/theme';
@@ -189,6 +191,9 @@ export default function Week() {
             ) : null}
           </View>
         </GlassCard>
+
+        <WeekQuestionCard />
+        <MonthCard />
 
         <Pressable
           accessibilityRole="button"

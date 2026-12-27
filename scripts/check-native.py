@@ -28,6 +28,7 @@ NEWER_API = {
     'RECEIVER_NOT_EXPORTED': 'TIRAMISU',
     'ResolveInfoFlags': 'TIRAMISU',
     'unsafeCheckOpNoThrow': 'Q',
+    'setShortCriticalText': 'BAKLAVA',
 }
 
 FORBIDDEN_PERMISSIONS = [

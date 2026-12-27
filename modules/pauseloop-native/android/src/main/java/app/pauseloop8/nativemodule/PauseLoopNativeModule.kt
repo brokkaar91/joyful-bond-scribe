@@ -247,6 +247,13 @@ class PauseLoopNativeModule : Module() {
 
     AsyncFunction("cancelCheck") { scheduler.cancelCheck() }
 
+    /** The minutes left of the turn that runs, next to the phone's clock, for as long as `packageName` is in front. */
+    AsyncFunction("showTurnClock") { packageName: String, untilMs: Double, words: Map<String, String> ->
+      TurnClock.show(context, TurnClock.Turn(packageName, untilMs.toLong(), words))
+    }
+
+    AsyncFunction("hideTurnClock") { TurnClock.hide(context) }
+
     /**
      * HealthCheck: an OS update or an OEM can switch the accessibility service
      * off silently. Re-reading on resume is what lets the app say so rather than

@@ -1,5 +1,6 @@
 import { tr, trCount } from '@/i18n';
 import type { Deal, DealMoment, DealNow } from '@/lib/deal';
+import { insteadWord } from '@/lib/instead';
 import { turnsLeft, turnsToday } from '@/lib/deal';
 import { formatClock, formatDuration, formatHour, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
@@ -34,12 +35,16 @@ export function lineText(lines: Line[]): string {
 
 // ------------------------------------------------------------------ the agreement of one app
 
-export type Word = 'times' | 'minutes' | 'from' | 'lock';
+export type Word = 'times' | 'minutes' | 'from' | 'lock' | 'instead';
 
-export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6EE7B7', from: '#7DD3FC', lock: '#F3F6FF' };
+/** What they do instead is no shield but the first button on it, so it looks like that button (./Sentence). */
+export const WORD_COLOR: Record<Word, string> = { times: '#C4B5FD', minutes: '#6EE7B7', from: '#7DD3FC', lock: '#F3F6FF', instead: '#36C9C3' };
 
-export function sentence(app: string, deal: Deal): Line<Word>[] {
-  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') })];
+/** `whole`: with "Then I'll do something else" too, to tap and change; on a shield only a plan they made says something. */
+export function sentence(app: string, deal: Deal, whole = false): Line<Word>[] {
+  const words = { instead: insteadWord(deal.instead) };
+  const then = (text: string): Line<Word>[] => (whole || deal.instead ? [line<Word>(text, words)] : []);
+  if (deal.times === 0) return [line(tr('I don’t open {app}', { app }), {}), line(tr('{times}.'), { times: tr('anymore') }), ...then(tr('I’d rather {instead}.'))];
   const often = deal.times === null;
   return [
     line(tr('I open {app}', { app }), {}),
@@ -47,6 +52,7 @@ export function sentence(app: string, deal: Deal): Line<Word>[] {
     line(tr('{minutes} at a time,'), { minutes: trCount(deal.minutes, '{n} minute', '{n} minutes') }),
     deal.from === null ? line(tr('also {from}.'), { from: tr('late at night') }) : line(tr('not after {from}.'), { from: formatHour(deal.from) }),
     ...(often ? [] : [deal.lock ? line<Word>(tr('After that, {lock}.'), { lock: tr('it stays closed') }) : line<Word>(tr('Then {lock}.'), { lock: tr('one more is okay') })]),
+    ...then(often ? tr('After that I’ll {instead}.') : tr('Then I’ll {instead}.')),
   ];
 }
 
@@ -114,11 +120,11 @@ export const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slic
 
 export type Shield = {
   tone: 'violet' | 'green' | 'blue';
-  /** Breathe along before a choice, or shut with a sign in it. */
-  mark: 'breathe' | 'lock' | 'moon' | 'pause';
+  /** Breathe along before a choice, shut with something in it, or the sign on the door: closed for today. */
+  mark: 'breathe' | 'lock' | 'moon' | 'pause' | 'sign';
   title: string;
   sub: string;
-  /** Under a shut shield; a breathing one says to breathe. */
+  /** Under a shut shield, or on the sign; a breathing one says to breathe. */
   caption: string;
   /** The word of the sentence this is about; null when it is not the sentence that closes it. */
   word: Word | null;
@@ -128,8 +134,8 @@ export type Shield = {
 
 /**
  * What the shield says. Violet asks before a turn, green comes when one is over,
- * blue is a closed hour, and a lock means it stays closed. `over`: the app was
- * open until now.
+ * blue is a closed hour, a lock means it stays closed, and when nothing is left
+ * for today the sign on the door says so. `over`: the app was open until now.
  */
 export function shieldFor(app: string, moment: { deal: Deal; record: { until: number }; state: DealNow }, over: boolean, now: number): Shield {
   const { deal, record, state } = moment;
@@ -159,6 +165,8 @@ export function shieldFor(app: string, moment: { deal: Deal; record: { until: nu
     };
   }
   const until = state.until === null ? tr('Closed') : tr('Closed until {time}', { time: formatClock(new Date(state.until)) });
+  // On the sign, under "Closed".
+  const tomorrow = state.until === null ? '' : tr('until {time}', { time: formatClock(new Date(state.until)) });
   const agreed = tr('That is what you agreed with yourself.');
   const again = trCount(deal.times ?? 1, 'Tomorrow you have your one time again.', 'Tomorrow you have your {n} times again.');
   switch (state.why) {
@@ -169,12 +177,12 @@ export function shieldFor(app: string, moment: { deal: Deal; record: { until: nu
         ? { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: state.quiet.plan.label, sub: tr('{app} is closed now. That is what you agreed with yourself.', { app }), caption: until, word: null, plan: state.quiet.plan }
         : { tone: 'blue', mark: state.quiet.strict ? 'lock' : 'pause', title: tr('Quiet time'), sub: tr('All your apps are closed for a while. You chose that yourself.'), caption: until, word: null };
     case 'done':
-      return { tone: 'blue', mark: 'pause', title: tr('Done for today'), sub: tr('You chose that yourself. Tomorrow you start fresh.'), caption: until, word: null };
+      return { tone: 'blue', mark: 'sign', title: tr('Done for today'), sub: tr('You chose that yourself. Tomorrow you start fresh.'), caption: tomorrow, word: null };
     case 'late':
       return { tone: 'blue', mark: 'moon', title: tr('Closed after {time}', { time: deal.from === null ? '' : formatHour(deal.from) }), sub: agreed, caption: until, word: 'from' };
     case 'used':
       return over
-        ? { tone: 'green', mark: 'lock', title: up, sub: tr('That was your last time today.'), caption: tr('Closed until tomorrow'), word: 'times' }
-        : { tone: 'violet', mark: 'lock', title: deal.lock ? tr('That’s it for today') : tr('Your times are used up'), sub: again, caption: tr('Closed until tomorrow'), word: 'lock' };
+        ? { tone: 'green', mark: 'sign', title: up, sub: tr('That was your last time today.'), caption: tomorrow, word: 'times' }
+        : { tone: 'violet', mark: 'sign', title: deal.lock ? tr('That’s it for today') : tr('Your times are used up'), sub: again, caption: tomorrow, word: 'lock' };
   }
 }

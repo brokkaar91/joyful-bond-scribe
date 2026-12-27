@@ -4,10 +4,11 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  AppIcon, BottomSheet, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
+  AppIcon, BottomSheet, ClosedSign, DrainShield, FreeAppCard, GlassButton, GlassCard, Icon, Logo, NotificationsSheet, PremiumDiamond, PrimaryButton,
   ScreenBackground, StatusLight, TAB_BAR_HEIGHT, TextButton, type IconName,
 } from '@/components';
 import NewHere from '@/deal/NewHere';
+import WeekQuestionCard from '@/deal/WeekQuestionCard';
 import { useDeals, type DealRow } from '@/deal/useDeals';
 import { WORD_COLOR, leftText, minutesLeft, shortDeal, timesWord } from '@/deal/words';
 import { tr, trCount } from '@/i18n';
@@ -199,6 +200,7 @@ export default function Today() {
           <>
             {quiet ? quietCard : null}
             {deals.length > 0 ? <NewHere /> : null}
+            <WeekQuestionCard />
             {deals.length > 0 ? agreements : null}
             {!apps.entitled && freeApp === null && free && resting.length > 0 ? <FreeAppCard active={free} resting={restingApps(all, active, apps.usual)} /> : null}
             {!quiet && deals.length > 0 ? quietCard : null}
@@ -258,7 +260,9 @@ function Left({ deals, now, small }: { deals: DealRow[]; now: Date; small: boole
         <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: numberSize(big, size, 8), lineHeight: size + 6, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.body, { fontSize: 15, lineHeight: 20, color: c.textSecondary }]}>{under}</Text>
       </View>
-      {agreed > 0 ? <DrainShield share={(night ? unused : left) / agreed} color={left === 0 ? c.textMuted : WORD_COLOR.times} height={small ? 76 : 98} /> : null}
+      {agreed > 0 && left === 0 && !night ? (
+        <ClosedSign play={false} width={small ? 104 : 124} />
+      ) : agreed > 0 ? <DrainShield share={(night ? unused : left) / agreed} color={left === 0 ? c.textMuted : WORD_COLOR.times} height={small ? 76 : 98} /> : null}
     </View>
   );
 }

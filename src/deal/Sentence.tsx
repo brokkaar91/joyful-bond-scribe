@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import ButtonFill from '@/components/ButtonFill';
 import { tr } from '@/i18n';
 import type { Deal } from '@/lib/deal';
 import type { Plan } from '@/lib/plan';
@@ -34,7 +35,8 @@ export function SentenceEditor<W extends string>({ lines, color, open, onOpen, s
                 onPress={() => onOpen(word)}
                 style={({ pressed }) => [styles.outline, { borderColor: on ? '#FFFFFF' : 'transparent', opacity: pressed ? 0.8 : 1 }]}
               >
-                <View style={[styles.word, { backgroundColor: color(word) }]}>
+                <View style={[styles.word, word === 'instead' ? null : { backgroundColor: color(word) }]}>
+                  {word === 'instead' ? <ButtonFill radius={11} /> : null}
                   <Text style={[t.title, size, { color: DARK }]}>{text}</Text>
                 </View>
               </Pressable>
@@ -61,7 +63,8 @@ function SentenceSmall<W extends string>({ lines, color, lit, large = false, own
         const on = lit(word);
         return [
           <View key={`${l}-${i}`} style={styles.pair}>
-            <View style={on ? [styles.lit, { backgroundColor: color(word) }] : null}>
+            <View style={on ? [styles.lit, word === 'instead' ? null : { backgroundColor: color(word) }] : null}>
+              {on && word === 'instead' ? <ButtonFill radius={8} /> : null}
               <Text style={on ? [t.button, { fontSize: large ? 17 : 15, lineHeight: large ? 23 : 20, color: DARK }] : [plain, { color: c.textSecondary }]}>{text}</Text>
             </View>
             {stop ? <Text style={plain}>{stop}</Text> : null}
@@ -79,9 +82,12 @@ function SentenceSmall<W extends string>({ lines, color, lit, large = false, own
   );
 }
 
-/** The agreement of an app on its shield, with the word that applies now; or in the setup, whole. */
+/**
+ * The agreement of an app on its shield, with the word that applies now; or in
+ * the setup, whole. What they do instead always looks like the button it is.
+ */
 export function SentenceWhy({ app, deal, word }: { app: string; deal: Deal; word: Word | 'all' }) {
-  return <SentenceSmall lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word} large={word === 'all'} ownLine="lock" />;
+  return <SentenceSmall lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine="lock" />;
 }
 
 /** The set time on the shield it brings up. */

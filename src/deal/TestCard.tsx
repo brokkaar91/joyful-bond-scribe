@@ -8,14 +8,17 @@ import { startDayOver } from '@/services/deal';
 import { setTryFree, usePremium } from '@/store/premium';
 import { space } from '@/theme';
 
+import { useExample } from './example';
+
 /**
  * Only in the test app, never in a store file (scripts/check-premium-flag.py):
- * the free version, and what would otherwise mean waiting for tomorrow or for
- * half past ten.
+ * the free version, and what would otherwise mean waiting for tomorrow, for
+ * half past ten or for weeks.
  */
 export default function TestCard() {
   const entitled = usePremium((s) => s.entitled);
   const [fresh, setFresh] = useState(false);
+  const example = useExample();
   return (
     <GlassCard padded={false} style={styles.card}>
       <ListRow first icon="shield" title={tr('Test: see every shield')} detail={tr('Without waiting until it is late')} onPress={() => router.push('/shields')} />
@@ -24,6 +27,12 @@ export default function TestCard() {
         title={tr('Test: a new day')}
         detail={fresh ? tr('Done: all your times are back') : tr('Your times and the emergency button are back')}
         onPress={() => void startDayOver().then(() => setFresh(true))}
+      />
+      <ListRow
+        icon="bars"
+        title={tr('Test: five weeks later')}
+        detail={example.on ? tr('On: look at Today and Insights. Nothing is saved') : tr('See your month in shields and the question of Sunday')}
+        toggle={{ value: example.on, onChange: example.turn }}
       />
       <ListRow
         icon="gear"

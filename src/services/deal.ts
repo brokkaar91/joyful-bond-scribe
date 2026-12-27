@@ -6,6 +6,7 @@ import { closesNext, quietOf, type Closings, type Skips } from '@/lib/plan';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { emergencyBack } from '@/services/emergency';
 import { hideLastMinute, showLastMinute } from '@/services/notifications';
+import { hideTurnClock, showTurnClock } from '@/services/turnClock';
 import { dealOf, recordOf, useDeal } from '@/store/deal';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
@@ -66,17 +67,19 @@ const TOO_SOON_MS = 2 * 60_000;
 /** Which app the timer is for: raised with every app that is opened or left. */
 let watch = 0;
 /** The app they are in now, without a shield over it. */
-let inFront: string | null = null;
+let inFront: { packageName: string; label: string } | null = null;
 
 /**
  * The user is in this app now. The timer goes off a minute before the turn (or
  * the emergency open) ends or a closed hour begins, for the message, and then
- * at that moment itself, for the shield. Anything that closed it meanwhile, a
- * "Quiet time" from the widget say, comes at once.
+ * at that moment itself, for the shield. Until then the minutes that are left
+ * stand next to the phone's clock. Anything that closed it meanwhile, a "Quiet
+ * time" from the widget say, comes at once.
  */
-export async function watchDeal(packageName: string, now = new Date()): Promise<void> {
+export async function watchDeal(app: { packageName: string; label: string }, now = new Date()): Promise<void> {
+  const { packageName } = app;
   const mine = ++watch;
-  inFront = packageName;
+  inFront = app;
   // Back inside the minutes of a turn that was only a look: it counts after all.
   const back = resumeTurn(recordOf(useDeal.getState(), packageName, now), now.getTime());
   if (back) await useDeal.getState().record(packageName, back, now);
@@ -86,8 +89,12 @@ export async function watchDeal(packageName: string, now = new Date()): Promise<
   if (!moment || mine !== watch) return;
   const at = now.getTime();
   const end = moment.state.kind === 'open' ? moment.state.until : at + 1000;
-  const first = useSettings.getState().headsUp && end - at > TOO_SOON_MS ? end - LAST_MINUTE_MS : end;
-  await PauseLoopNative.scheduleCheck(packageName, new Date(Math.max(first, at + 1000))).catch(() => undefined);
+  const { headsUp, turnClock } = useSettings.getState();
+  const first = headsUp && end - at > TOO_SOON_MS ? end - LAST_MINUTE_MS : end;
+  await Promise.all([
+    PauseLoopNative.scheduleCheck(packageName, new Date(Math.max(first, at + 1000))).catch(() => undefined),
+    turnClock && moment.state.kind === 'open' ? showTurnClock(app, moment, now) : hideTurnClock(),
+  ]);
 }
 
 /** The timer went off and the app is still open: a minute to round off. */
@@ -104,7 +111,7 @@ export async function stopDealWatch(left?: { packageName: string; at: number }):
     const look = leaveTurn(recordOf(useDeal.getState(), left.packageName, day), left.at);
     if (look) await useDeal.getState().record(left.packageName, look, day);
   }
-  await Promise.all([PauseLoopNative.cancelCheck().catch(() => undefined), hideLastMinute()]);
+  await Promise.all([PauseLoopNative.cancelCheck().catch(() => undefined), hideLastMinute(), hideTurnClock()]);
 }
 
 /**
@@ -127,7 +134,7 @@ export async function startTurn(packageName: string, now = new Date()): Promise<
  */
 export async function dealsChanged(packages = Object.keys(useDeal.getState().deals)): Promise<void> {
   for (const p of packages) await tellNative(p, await dealStateOf(p));
-  if (inFront && packages.includes(inFront)) await watchDeal(inFront);
+  if (inFront && packages.includes(inFront.packageName)) await watchDeal(inFront);
 }
 
 /** What an app chosen later starts with: the last sentence given to all of them, or half of what they do now. */

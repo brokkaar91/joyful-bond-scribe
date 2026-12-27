@@ -24,6 +24,16 @@ describe('the sentence', () => {
     expect(sentenceText('Instagram', { ...deal, times: 0 })).toBe('I don’t open Instagram anymore.');
   });
 
+  it('ends with what they do instead, once they said so; to change it, always', () => {
+    const read = { ...deal, instead: 'read' };
+    expect(sentenceText('Instagram', read)).toBe('Ik open Instagram 3 keer per dag, 10 minuten per keer, niet na 22:30. En op is op. Dan ga ik lezen.');
+    expect(sentenceText('Instagram', { ...read, times: null })).toBe('Ik open Instagram zo vaak ik wil, 10 minuten per keer, niet na 22:30. Daarna ga ik lezen.');
+    expect(sentenceText('Instagram', { ...read, times: 0 })).toBe('Ik open Instagram niet meer. Ik ga liever lezen.');
+    expect(lineText(sentence('Instagram', deal, true))).toMatch(/En op is op\. Dan ga ik iets anders doen\.$/);
+    setLanguage('en');
+    expect(sentenceText('Instagram', { ...deal, instead: 'own:play the guitar' })).toMatch(/After that, it stays closed\. Then I’ll play the guitar\.$/);
+  });
+
   it('has one word per line to tap, and a full stop right behind it', () => {
     const lines = sentence('Instagram', deal);
     expect(lines.map((parts) => parts.map((x) => (x.word ? `[${x.word}: ${x.text}]` : x.text)).join(' '))).toEqual([
@@ -70,13 +80,13 @@ describe('the shield', () => {
       ['ask', 'violet', 'breathe', 'times'],
       ['last', 'violet', 'breathe', 'times'],
       ['over', 'green', 'breathe', 'minutes'],
-      ['overLast', 'green', 'lock', 'times'],
-      ['used', 'violet', 'lock', 'lock'],
+      ['overLast', 'green', 'sign', 'times'],
+      ['used', 'violet', 'sign', 'lock'],
       ['extra', 'violet', 'breathe', 'lock'],
       ['late', 'blue', 'moon', 'from'],
       ['plan', 'blue', 'pause', null],
       ['quiet', 'blue', 'pause', null],
-      ['done', 'blue', 'pause', null],
+      ['done', 'blue', 'sign', null],
       ['never', 'violet', 'lock', 'times'],
       ['often', 'violet', 'breathe', 'times'],
     ]);

@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 import { getSetting, setSetting } from '@/db/repositories';
 import { addDays } from '@/lib/day';
-import { NO_TURNS, changeDeal, dealDay, dealOn, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
+import { NO_TURNS, changeDeal, dealDay, dealOn, fromTomorrow, withRecord, type Deal, type DealLog, type DealRecord, type SavedDeal } from '@/lib/deal';
 
 /**
  * The agreements (src/lib/deal.ts): one per app, and the turns taken per day.
@@ -26,6 +26,10 @@ export type DealState = {
   /** The setup: this sentence holds at once for these apps, whatever was there, also when it is late already. */
   begin: (packages: string[], deal: Deal, now?: Date) => Promise<void>;
   record: (packageName: string, record: DealRecord, now?: Date) => Promise<void>;
+  /** Something about this app today that is not a turn, like the emergency open. */
+  note: (packageName: string, add: (record: DealRecord) => DealRecord, now?: Date) => Promise<void>;
+  /** From tomorrow on this is the sentence; today stays as it is. */
+  changeTomorrow: (packageName: string, wanted: Deal, now?: Date) => Promise<void>;
   /** Only the test app: today starts over, and what waited for tomorrow holds now. */
   startDayOver: (now?: Date) => Promise<void>;
   /** "Delete everything": what is in memory goes with what is on disk. */
@@ -92,6 +96,23 @@ export const useDeal = create<DealState>((set, get) => {
       if (!get().loaded) await get().load();
       set({ log: withRecord(get().log, dealDay(now), packageName, record) });
       await setSetting('dealLog', get().log);
+    },
+
+    async note(packageName, add, now = new Date()) {
+      await get().load();
+      const deal = dealOf(get(), packageName, now);
+      if (!deal) return;
+      const kept = get().log[dealDay(now)]?.[packageName];
+      // A first line about today says what was agreed too, like the one a turn makes.
+      await get().record(packageName, add(kept ?? { ...recordOf(get(), packageName, now), times: deal.times, minutes: deal.minutes }), now);
+    },
+
+    async changeTomorrow(packageName, wanted, now = new Date()) {
+      await get().load();
+      const saved = get().deals[packageName];
+      if (!saved) return;
+      set({ deals: { ...get().deals, [packageName]: fromTomorrow(saved, wanted, now) } });
+      await saveDeals();
     },
 
     async startDayOver(now = new Date()) {

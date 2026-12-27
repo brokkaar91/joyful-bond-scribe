@@ -51,6 +51,9 @@ export type PermissionStatus = {
   serviceHealthy: boolean;
 };
 
+/** What the notification behind the number says, and the name of its channel in Android's settings. */
+export type TurnClockWords = { title: string; text: string; /** Behind the number, where Android makes a chip of it. */ unit: string; channel: string };
+
 export type InstalledApp = {
   packageName: string;
   label: string;
@@ -99,6 +102,9 @@ type NativeModuleShape = {
   cancelDeepPause(id: string): Promise<void>;
   scheduleCheck(packageName: string, atMs: number): Promise<void>;
   cancelCheck(): Promise<void>;
+  // Optional: a build from before it has none.
+  showTurnClock?(packageName: string, untilMs: number, words: TurnClockWords): Promise<void>;
+  hideTurnClock?(): Promise<void>;
   getOemName(): Promise<string>;
   isSystemDark?(): Promise<boolean>;
   // Optional: a build from before it has none.
@@ -249,6 +255,13 @@ export const PauseLoopNative = {
   },
   async cancelCheck(): Promise<void> {
     await native?.cancelCheck();
+  },
+  /** The minutes left, next to the phone's clock, while `packageName` is in front (TurnClock.kt). */
+  async showTurnClock(packageName: string, until: Date, words: TurnClockWords): Promise<void> {
+    await native?.showTurnClock?.(packageName, until.getTime(), words);
+  },
+  async hideTurnClock(): Promise<void> {
+    await native?.hideTurnClock?.();
   },
   /** The phone's own dark mode; the app itself is always dark. */
   async isSystemDark(): Promise<boolean> {

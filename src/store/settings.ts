@@ -38,6 +38,8 @@ export type SettingsState = {
   age: number;
   /** "1 minute left", before the shield comes back (src/services/deal.ts). */
   headsUp: boolean;
+  /** The minutes left next to the phone's clock, while in an app (src/services/turnClock.ts). */
+  turnClock: boolean;
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
   /** The app's language: the phone's, or one picked in Settings. */
@@ -52,6 +54,7 @@ export type SettingsState = {
   setReaches: (keys: string[]) => Promise<void>;
   setAge: (age: number) => Promise<void>;
   setHeadsUp: (on: boolean) => Promise<void>;
+  setTurnClock: (on: boolean) => Promise<void>;
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
   setLanguage: (choice: LanguageChoice) => Promise<void>;
@@ -73,6 +76,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   reaches: [],
   age: 24,
   headsUp: true,
+  turnClock: true,
   nightModeEnabled: true,
   hapticsEnabled: true,
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
@@ -81,7 +85,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, reaches, age, headsUp, night, haptics, startedAt, baseline, language, freeApp] =
+    const [onboardingDone, modules, firmness, reaches, age, headsUp, turnClock, night, haptics, startedAt, baseline, language, freeApp] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -89,6 +93,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting<string[]>('reaches', []),
         getSetting('age', 24),
         getSetting('headsUp', true),
+        getSetting('turnClock', true),
         getSetting('nightModeEnabled', true),
         getSetting('hapticsEnabled', true),
         getSetting('startedAt', Date.now()),
@@ -111,6 +116,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
       reaches,
       age,
       headsUp,
+      turnClock,
       nightModeEnabled: night,
       hapticsEnabled: haptics,
       language,
@@ -155,6 +161,11 @@ export const useSettings = create<SettingsState>((set, get) => ({
   async setHeadsUp(on) {
     set({ headsUp: on });
     await setSetting('headsUp', on);
+  },
+
+  async setTurnClock(on) {
+    set({ turnClock: on });
+    await setSetting('turnClock', on);
   },
 
   async setNightMode(on) {

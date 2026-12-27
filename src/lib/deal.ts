@@ -24,6 +24,8 @@ export type Deal = {
   from: number | null;
   /** Used up is used up. Without it one more may be taken, after a wait. */
   lock: boolean;
+  /** "Then I'll read": what they do instead (./instead), also the first button on the shield. None: "something else". */
+  instead?: string;
 };
 
 export const MAX_TIMES = 9;
@@ -88,6 +90,12 @@ export type DealRecord = {
   until: number;
   started?: number;
   times: number | null;
+  /** How long a turn was that day. */
+  minutes?: number;
+  /** The emergency open was used for this app. */
+  emergency?: boolean;
+  /** How often they chose what they do instead, by what that was. */
+  did?: Record<string, number>;
   /** Its turn was only a look so far, so it is not in `used`: whether it was a turn of the day or the one extra. */
   look?: 'turn' | 'extra';
 };
@@ -158,7 +166,13 @@ export function dealMinutes(deal: Deal): number | null {
 
 export function takeTurn(record: DealRecord, deal: Deal, now: Date, extra = false): DealRecord {
   const at = now.getTime();
-  return { used: record.used + 1, extra: record.extra || extra, until: at + deal.minutes * 60_000, started: at, times: deal.times };
+  const { look: _over, ...today } = record;
+  return { ...today, used: record.used + 1, extra: record.extra || extra, until: at + deal.minutes * 60_000, started: at, times: deal.times, minutes: deal.minutes };
+}
+
+/** They chose what they do instead ("Go for a walk") over the app. */
+export function choseInstead(record: DealRecord, instead: string): DealRecord {
+  return { ...record, did: { ...record.did, [instead]: (record.did?.[instead] ?? 0) + 1 } };
 }
 
 /**
@@ -214,6 +228,8 @@ function strictest(a: Deal, b: Deal): Deal {
     minutes: Math.min(a.minutes, b.minutes),
     from: eveningOrder(a.from) <= eveningOrder(b.from) ? a.from : b.from,
     lock: a.lock || b.lock,
+    // Not a matter of more or less room: what they want now holds now.
+    ...(b.instead ? { instead: b.instead } : {}),
   };
 }
 
@@ -222,6 +238,11 @@ export function isHeld(saved: SavedDeal, record: DealRecord, now: Date): boolean
   const deal = dealOn(saved, dealDay(now));
   if (deal.times === 0) return now.getTime() - saved.changedAt > SLIP_MS;
   return deal.lock && (record.used > 0 || isLate(deal, now));
+}
+
+/** The same sentence for the rest of today, and `wanted` from tomorrow: what the question on Sunday agrees on (./checkIn). */
+export function fromTomorrow(saved: SavedDeal, wanted: Deal, now: Date): SavedDeal {
+  return { deal: dealOn(saved, dealDay(now)), started: saved.started, changedAt: saved.changedAt, next: { deal: wanted, day: nextDealDay(now) } };
 }
 
 /**

@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { getSetting, pausedBefore, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { appName } from '@/lib/appName';
 import { timeToAskNotifications } from '@/lib/askNotifications';
+import { formatClock } from '@/lib/format';
 import { activeApps } from '@/lib/premium';
 import { allowNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
@@ -13,9 +14,9 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
 
+import AppIcon from './AppIcon';
 import BottomSheet from './BottomSheet';
 import { PrimaryButton, TextButton } from './Buttons';
-import Logo from './Logo';
 import useOnShow from './useOnShow';
 
 const KEY = 'notificationsAsked';
@@ -24,8 +25,8 @@ const SETTLE_MS = 900;
 
 /**
  * Notifications, asked at the moment they make sense (src/lib/askNotifications.ts):
- * on Today, once, after the first pause. It shows the very message people would
- * get, about their own app. "Allow" brings up Android's own small question.
+ * on Today, once, after the first pause. It shows what people get to see: the
+ * minutes next to the clock, in their own app. "Allow" brings up Android's own small question.
  */
 export default function NotificationsSheet() {
   const allowed = usePermissions((s) => s.notifications);
@@ -85,19 +86,19 @@ function NotificationsQuestion({ visible, onYes, onNo, onLeave }: { visible: boo
         </>
       }
     >
-      <Example />
+      <ClockExample />
       <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Want a heads-up in time?')}</Text>
+        <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('See how long you have left?')}</Text>
         <Text style={[t.body, { color: c.textSecondary }]}>
-          {tr('A minute before your shield is back, so you can round off. When your week is ready. And if Android switches ScreenLimit off.')}
+          {tr('While you are in an app, your minutes stand next to the clock. You also get a message just before your shield is back, when your week is ready, and if Android switches ScreenLimit off.')}
         </Text>
       </View>
     </BottomSheet>
   );
 }
 
-/** The real message of the last minute (src/services/notifications.ts), about the person's own app. */
-function Example() {
+/** The top of their phone in one of their own apps, with the minutes next to the clock (TurnClock.kt), as their Android shows it. */
+function ClockExample() {
   const { c, t } = useTheme();
   const { baseline, freeApp } = useSettings();
   const entitled = usePremium((s) => s.entitled);
@@ -107,22 +108,35 @@ function Example() {
   const first = apps
     .filter((a) => active.has(a.package) && a.category !== 'ai')
     .sort((a, b) => (usual[b.package] ?? 0) - (usual[a.package] ?? 0))[0];
-  const title = tr('1 more minute of {app}', { app: first ? appName(first.package, first.label) : 'Instagram' });
+  const app = first ? appName(first.package, first.label) : 'Instagram';
+  const chip = Platform.OS !== 'android' || Number(Platform.Version) >= 36;
+  const time = formatClock(new Date());
   return (
-    <View accessible accessibilityLabel={title} style={[styles.note, { borderColor: c.glassBorder }]}>
-      <View style={styles.icon}>
-        <Logo height={24} />
+    <View accessible accessibilityLabel={tr('In {app}, {n} minutes left next to the clock', { app, n: 8 })} style={[styles.phone, { borderColor: c.glassBorder }]}>
+      <View style={styles.bar}>
+        <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 22, color: c.textPrimary }]}>{time}</Text>
+        <View style={[styles.minutes, chip && { backgroundColor: c.violetButton }]}>
+          <Text style={[t.button, { fontSize: 16, lineHeight: 22, color: '#FFFFFF' }]}>{chip ? tr('{m} min', { m: 8 }) : '8'}</Text>
+        </View>
+        <View style={{ flex: 1 }} />
+        <View style={[styles.battery, { borderColor: c.textSecondary }]}>
+          <View style={{ flex: 1, borderRadius: 2, backgroundColor: c.textSecondary }} />
+        </View>
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[t.caption, { fontSize: 12, color: c.textMuted }]}>{`ScreenLimit · ${tr('just now')}`}</Text>
-        <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{title}</Text>
-        <Text style={[t.body, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{tr('Round off in peace. Then your shield is back.')}</Text>
+      <View style={styles.app}>
+        <AppIcon packageName={first?.package ?? 'com.instagram.android'} label={app} size={34} />
+        <Text numberOfLines={1} style={[t.heading, { flex: 1, color: c.textPrimary }]}>{app}</Text>
       </View>
+      <View style={[styles.line, { backgroundColor: c.track }]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  note: { flexDirection: 'row', gap: space.md, padding: 14, borderRadius: 22, borderWidth: 1, backgroundColor: 'rgba(255,255,255,0.08)' },
-  icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(168,85,247,0.22)' },
+  phone: { borderWidth: 1, borderBottomWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingHorizontal: 18, paddingTop: 12, gap: space.md, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.05)' },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  minutes: { borderRadius: 12, paddingHorizontal: 9 },
+  battery: { width: 24, height: 13, borderWidth: 1.5, borderRadius: 4, padding: 1.5 },
+  app: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  line: { height: 54, borderTopLeftRadius: 14, borderTopRightRadius: 14 },
 });

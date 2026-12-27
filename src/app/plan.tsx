@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDim
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, Icon, PrimaryButton, ScreenBackground, TextButton, TimeWheels } from '@/components';
+import { AppIcon, Icon, KeyboardRoom, PrimaryButton, ScreenBackground, TextButton, TimeWheels, useTyping } from '@/components';
 import { SentenceEditor } from '@/deal/Sentence';
 import { useDeals } from '@/deal/useDeals';
 import { capital, planColor, planSentence, type PlanWord } from '@/deal/words';
@@ -66,6 +66,7 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
     ], { cancelable: true });
   }
 
+  const typing = useTyping();
   const chip = (key: string, text: string, on: boolean, onPress: () => void, third = false) => (
     <Pressable
       key={key}
@@ -89,6 +90,7 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
 
   return (
     <ScreenBackground>
+      <KeyboardRoom>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Back')} onPress={leave} style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
           <Icon name="back" size={20} color={c.textPrimary} />
@@ -209,12 +211,13 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
               : '')}
         </Text>
       </ScrollView>
-      {held ? null : (
+      {held || typing ? null : (
         <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
           <PrimaryButton label={tr('That’s the deal')} disabled={problem !== null} onPress={() => void save()} />
           {stored ? <TextButton label={tr('Delete')} onPress={remove} /> : null}
         </View>
       )}
+      </KeyboardRoom>
     </ScreenBackground>
   );
 }

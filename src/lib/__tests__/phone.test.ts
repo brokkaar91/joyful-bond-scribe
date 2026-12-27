@@ -34,6 +34,7 @@ let mockReadOn = '';
 const mockState = {
   premium: true,
   headsUp: true,
+  turnClock: true,
   freeApp: null as string | null,
   accessibility: true,
   /** "Display over other apps": only the backup needs it. */
@@ -62,6 +63,8 @@ const mockPhone = {
   /** "1 more minute of …": when each came, and the one that is in view now. */
   messages: [] as { app: string; at: number }[],
   message: null as string | null,
+  /** The minutes left, next to the phone's own clock. */
+  clock: null as { pkg: string; until: number; title: string } | null,
 };
 
 jest.mock('react-native', () => ({
@@ -132,6 +135,12 @@ jest.mock('../../native/PauseLoopNative', () => ({
     },
     cancelCheck: async () => {
       mockPhone.timer = null;
+    },
+    showTurnClock: async (pkg: string, until: Date, words: { title: string }) => {
+      mockPhone.clock = { pkg, until: until.getTime(), title: words.title };
+    },
+    hideTurnClock: async () => {
+      mockPhone.clock = null;
     },
     scheduleDeepPause: async () => undefined,
     cancelDeepPause: async () => undefined,
@@ -223,6 +232,7 @@ jest.mock('../../store/settings', () => ({
       nightModeEnabled: true,
       startedAt: 0,
       headsUp: mockState.headsUp,
+      turnClock: mockState.turnClock,
       isModuleOn: (k: string) => k === 'websites',
     }),
   },
@@ -396,7 +406,7 @@ beforeEach(() => {
     settings: {},
     pauses: [],
   });
-  Object.assign(mockState, { premium: true, headsUp: true, freeApp: null, accessibility: true, overlay: true });
+  Object.assign(mockState, { premium: true, headsUp: true, turnClock: true, freeApp: null, accessibility: true, overlay: true });
   Object.assign(mockPhone, {
     under: 'home.screen',
     ours: false,
@@ -412,6 +422,7 @@ beforeEach(() => {
     widget: [],
     messages: [],
     message: null,
+    clock: null,
   });
   mockReadOn = '';
 });
@@ -856,6 +867,52 @@ describe('the last minute', () => {
     await user.waits(10);
     expect(mockPhone.messages).toEqual([]);
     expect(onScreen()?.at).toBe(clock(14, 10));
+  });
+});
+
+describe('the minutes next to the phone\'s clock', () => {
+  it('count down to the end of the turn for as long as they are in the app, and call nobody back', async () => {
+    agree({ from: null });
+    await start(clock(15));
+    await user.opens(IG);
+    expect(mockPhone.clock).toBeNull();
+    await user.usesTurn(IG);
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(15, 10), title: 'Instagram, time 1 of 3' });
+
+    await user.waits(4);
+    await user.opens(CHAT);
+    expect(mockPhone.clock).toBeNull();
+    await user.opens(IG);
+    expect(mockPhone.clock?.until).toBe(clock(15, 10));
+    await user.locks();
+    expect(mockPhone.clock).toBeNull();
+    await user.unlocks();
+    expect(mockPhone.clock?.until).toBe(clock(15, 10));
+
+    await user.waits(6.2);
+    expect(onScreen()?.route).toBe('deal');
+    expect(mockPhone.clock).toBeNull();
+  });
+
+  it('stop where the evening begins, and say so for the emergency open too', async () => {
+    agree({ times: 2, minutes: 20 });
+    await start(clock(22, 20));
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(22, 30), title: 'Instagram, time 1 of 2' });
+    await user.waits(10.1);
+    await user.needsItNow(IG);
+    expect(mockPhone.clock?.title).toBe('Instagram');
+    expect(Math.round((mockPhone.clock!.until - Date.now()) / 60_000)).toBe(10);
+  });
+
+  it('stay away when they are switched off', async () => {
+    mockState.turnClock = false;
+    agree({ from: null });
+    await start(clock(15));
+    await user.opens(IG);
+    await user.usesTurn(IG);
+    expect(mockPhone.clock).toBeNull();
   });
 });
 
@@ -1306,6 +1363,7 @@ describe('whole days, at random', () => {
     let book: Record<string, { front: number; turns: number; free: boolean }> = {};
     const page = (pkg: string) => (book[pkg] ??= { front: 0, turns: 0, free: false });
     let openTooLong = 0;
+    let wrongClock = 0;
     let seen = count();
     let last = Date.now();
 
@@ -1319,7 +1377,7 @@ describe('whole days, at random', () => {
         for (const pkg of AGREED) if ((ends[pkg] ?? 0) > at) page(pkg).front -= ends[pkg]! - at;
       }
       last = at;
-      const { under, ours, screenOn, open, message } = mockPhone;
+      const { under, ours, screenOn, open, message, clock: minutes } = mockPhone;
       if (open.length > 1) fail(`two shields at once: ${open.join(', ')}`);
       if (seen < count()) {
         seen = count();
@@ -1340,6 +1398,9 @@ describe('whole days, at random', () => {
       openTooLong = st && st.kind !== 'open' ? openTooLong + passed : 0;
       if (openTooLong > 10_000) fail(`in ${under} without a shield: ${JSON.stringify(st)}`);
       if (message !== null && (!screenOn || ours || !inApp)) fail(`"1 more minute of ${message}" while not in it`);
+      if (minutes && (!inApp || minutes.pkg !== under)) fail(`the minutes of ${minutes.pkg} next to the clock while not in it`);
+      wrongClock = st?.kind === 'open' && Math.abs((minutes?.until ?? 0) - st.until) > 1000 ? wrongClock + passed : 0;
+      if (wrongClock > 10_000) fail(`the clock says ${minutes ? new Date(minutes.until).toTimeString().slice(0, 8) : 'nothing'}, it is ${JSON.stringify(st)}`);
     }
 
     /** What they had can never be more than the sentence, the emergency open, and the looks that were free. */

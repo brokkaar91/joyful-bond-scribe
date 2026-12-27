@@ -11,6 +11,8 @@
   <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- The minutes of a turn as a chip next to the clock, from Android 16 (TurnClock). -->
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
   <uses-permission android:name="android.permission.VIBRATE" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

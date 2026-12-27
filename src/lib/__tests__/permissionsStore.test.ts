@@ -1,5 +1,7 @@
 import type { PermissionStatus } from '@/native/PauseLoopNative';
 
+import { usePermissions } from '@/store/permissions';
+
 let mockStatus: PermissionStatus;
 let mockTell: (s: PermissionStatus) => void = () => undefined;
 jest.mock('@/native/PauseLoopNative', () => ({
@@ -13,8 +15,6 @@ jest.mock('@/native/PauseLoopNative', () => ({
   },
 }));
 jest.mock('@/services/usage', () => ({ clearUsageCache: () => undefined }));
-
-import { usePermissions } from '@/store/permissions';
 
 const on: PermissionStatus = { accessibility: true, serviceHealthy: true, usageStats: true, overlay: false, notifications: true };
 const connecting: PermissionStatus = { ...on, serviceHealthy: false };

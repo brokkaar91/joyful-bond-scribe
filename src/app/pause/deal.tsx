@@ -2,19 +2,21 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, BreathingShield, ClosedShield, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
+import { AppIcon, BreathingShield, ClosedShield, ClosedSignStage, EmergencyOpen, GlassButton, Icon, PauseLayout, PrimaryButton, ScreenBackground, TextButton, VioletButton, useMotionOn } from '@/components';
 import { PlanWhy, SentenceWhy } from '@/deal/Sentence';
 import { DEMOS, demoMoment, type DemoShield } from '@/deal/demo';
 import { shieldFor } from '@/deal/words';
 import { tr } from '@/i18n';
-import { EXTRA_WAIT_S, type DealMoment } from '@/lib/deal';
+import { EXTRA_WAIT_S, choseInstead, type DealMoment } from '@/lib/deal';
 import { appName } from '@/lib/appName';
 import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock } from '@/lib/format';
+import { insteadButton, insteadIcon } from '@/lib/instead';
 import { dealStateOf, doneSince, startTurn } from '@/services/deal';
 import { closeForToday, openAgainToday } from '@/services/doneForToday';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { agreedPackages, openAgain } from '@/services/plans';
+import { useDeal } from '@/store/deal';
 import { useAppIcons } from '@/store/icons';
 import { usePause } from '@/store/pause';
 
@@ -118,6 +120,14 @@ export default function DealShield() {
     await look();
   }
 
+  /** What they do instead, as agreed. A set time or "Quiet time" is about something else, so there it says nothing. */
+  const instead = state.kind === 'closed' && state.why === 'quiet' ? undefined : deal.instead;
+  async function away() {
+    // Counted for looking back: "14 times you chose to read".
+    if (instead && !demo) await useDeal.getState().note(pkg, (r) => choseInstead(r, instead));
+    await close();
+  }
+
   const asks = state.kind === 'ask' || state.kind === 'extra';
   return (
     <PauseLayout
@@ -129,7 +139,9 @@ export default function DealShield() {
       title={text.title}
       sub={text.sub}
       shield={
-        text.mark === 'breathe' ? (
+        text.mark === 'sign' ? (
+          <ClosedSignStage key={at} play={motion} tone={text.tone} caption={text.caption} />
+        ) : text.mark === 'breathe' ? (
           <BreathingShield key={at} seconds={state.kind === 'extra' ? EXTRA_WAIT_S : BREATH_S} onDone={() => setWaited(true)} {...about} />
         ) : (
           <ClosedShield key={at} play={motion} caption={text.caption} {...about}>
@@ -139,7 +151,7 @@ export default function DealShield() {
       }
       actions={
         <>
-          <PrimaryButton label={over ? tr('I’m done') : tr('Do something else')} onPress={() => void close()} />
+          <PrimaryButton {...(instead ? { icon: insteadIcon(instead)! } : {})} label={instead ? insteadButton(instead) : over ? tr('I’m done') : tr('Do something else')} onPress={() => void away()} />
           {asks ? (
             <GlassButton
               disabled={!waited}

@@ -1,5 +1,6 @@
 import { getSetting, setSetting } from '@/db/repositories';
 import { EMERGENCY_OPEN_MIN, emergencyLeft } from '@/lib/emergency';
+import { useDeal } from '@/store/deal';
 import { usePause } from '@/store/pause';
 
 /** When it was used, on disk: what is stored decides, never the screen's own parameters. */
@@ -19,7 +20,10 @@ export async function openInEmergency(packageName: string, now = new Date(), sit
   if (!(await emergencyAvailable(now))) return false;
   // Saved first: Android closing ScreenLimit must not cost the user an open they already used.
   await setSetting(KEY, [now.getTime()]);
-  if (!site) await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));
+  if (site) return true;
+  await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));
+  // For looking back: a day with one is half a shield in Insights.
+  await useDeal.getState().note(packageName, (r) => ({ ...r, emergency: true }), now);
   return true;
 }
 

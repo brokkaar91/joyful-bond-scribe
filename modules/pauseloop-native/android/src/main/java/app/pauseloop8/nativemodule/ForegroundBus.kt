@@ -235,6 +235,7 @@ object ForegroundBus {
       guardRules = prefs.getStringSet(KEY_GUARD, null)?.mapNotNull { GuardRule.parse(it) } ?: emptyList()
     }
     WidgetClock.restore(app)
+    TurnClock.clean(app)
   }
 
   /** Set, and keep on disk, when a watched app may bring the app up without JavaScript. */
@@ -371,6 +372,7 @@ object ForegroundBus {
       return false
     }
     if (ignoredPackages.contains(packageName)) return false
+    TurnClock.inFront(appContext, packageName)
 
     // Both detectors can see the same switch; only the first one counts.
     if (packageName == lastPackage && now - lastAt < DEBOUNCE_MS) return false
@@ -440,6 +442,7 @@ object ForegroundBus {
   fun publishScreenOff(now: Long = System.currentTimeMillis()) {
     lastPackage = SCREEN_OFF
     lastAt = now
+    TurnClock.inFront(appContext, SCREEN_OFF)
     val target = listener ?: return
     deliver("screen off", { target(Foreground(SCREEN_OFF, "screen", now, false)) }) {
       if (listener === target) listener = null
@@ -456,6 +459,7 @@ object ForegroundBus {
     if (lastPackage == HOME_SCREEN) return
     lastPackage = HOME_SCREEN
     lastAt = now
+    TurnClock.inFront(appContext, HOME_SCREEN)
     val target = listener
     if (target == null) {
       appContext?.let { WidgetClock.homeShown(it) }
@@ -516,6 +520,7 @@ object ForegroundBus {
     if (until > now) {
       // A turn that still runs, while the clock for its end may be gone (the phone started again halfway).
       Scheduler(ctx).scheduleCheck(packageName, until + 500L)
+      TurnClock.showAgain(ctx, packageName, until)
       return
     }
     if (packageName == lastFallbackPackage && now - lastFallbackAt < FALLBACK_REPEAT_MS) return

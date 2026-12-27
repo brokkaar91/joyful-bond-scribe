@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chip, GlassCard, Icon, ListRow, ScreenBackground, TAB_BAR_HEIGHT, type IconName } from '@/components';
 import { shareMyData } from '@/services/exportData';
+import { allowNotifications } from '@/services/notifications';
 import { deleteEverything } from '@/services/reset';
 import { CONTACT_EMAIL } from '@/config/contact';
 import { FEATURES } from '@/config/features';
@@ -14,6 +15,7 @@ import { AGE_RANGES } from '@/lib/years';
 import { accountsAvailable } from '@/config/accounts';
 import { useAccount } from '@/store/account';
 import { formatDay } from '@/lib/format';
+import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -31,6 +33,13 @@ export default function More() {
     if (accountsAvailable() && !account.loaded) void account.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Both are notifications: a switch that is on while Android shows none would not be true.
+  const allowed = usePermissions((s) => s.notifications);
+  function notify(on: boolean, save: (on: boolean) => Promise<void>) {
+    void save(on);
+    if (on && !allowed) void allowNotifications().catch(() => undefined);
+  }
 
   const premium = usePremium((s) => s.entitlement);
   const entitled = usePremium((s) => s.entitled);
@@ -60,8 +69,12 @@ export default function More() {
       label: tr('Your phone'),
       rows: [
         {
-          icon: 'msg' as IconName, title: tr('1 minute left'), value: tr('A message before your shield is back'),
-          toggle: { value: settings.headsUp, onChange: (on) => void settings.setHeadsUp(on) },
+          icon: 'clock' as IconName, title: tr('Your time next to the clock'), value: allowed ? tr('While you are in an app') : tr('Needs notifications, and those are off'),
+          toggle: { value: settings.turnClock && allowed, onChange: (on) => notify(on, settings.setTurnClock) },
+        },
+        {
+          icon: 'msg' as IconName, title: tr('1 minute left'), value: allowed ? tr('A message before your shield is back') : tr('Needs notifications, and those are off'),
+          toggle: { value: settings.headsUp && allowed, onChange: (on) => notify(on, settings.setHeadsUp) },
         },
         { icon: 'eye' as IconName, title: tr('Permissions'), value: tr('What ScreenLimit may do on your phone'), href: '/settings/permissions' },
         { icon: 'alert' as IconName, title: tr('Keep it running'), value: tr('Battery settings per phone brand'), href: '/settings/oem' },

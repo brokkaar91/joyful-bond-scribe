@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { tr, trCount } from '@/i18n';
 import { LATE_FROM, MAX_TIMES, TURN_MINUTES, dealMinutes, isLate, morningAfter, type Deal } from '@/lib/deal';
 import { formatClock, formatHour, formatMinutes } from '@/lib/format';
+import { INSTEAD_KEYS, OWN_MAX, insteadWord, ownInstead, ownWords } from '@/lib/instead';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 import { SentenceEditor } from './Sentence';
@@ -41,8 +42,10 @@ export default function DealEditor({
   const { c, t } = useTheme();
   const small = useWindowDimensions().height < 700;
   const [picked, setPicked] = useState<Word>('times');
+  /** As typed; in the sentence it goes without the capital and the full stop. */
+  const [typed, setTyped] = useState(ownWords(deal.instead) ?? '');
   // "Not at all" and "as often as I like" have fewer words to choose from.
-  const word: Word = deal.times === 0 || (deal.times === null && picked === 'lock') ? 'times' : picked;
+  const word: Word = (deal.times === 0 && picked !== 'instead') || (deal.times === null && picked === 'lock') ? 'times' : picked;
   const color = WORD_COLOR[word];
   const set = (patch: Partial<Deal>) => onChange({ ...deal, ...patch });
 
@@ -51,7 +54,10 @@ export default function DealEditor({
       key={key}
       accessibilityRole="radio"
       accessibilityState={{ checked: on }}
-      onPress={() => set(patch)}
+      onPress={() => {
+        set(patch);
+        if ('instead' in patch) setTyped('');
+      }}
       style={[styles.chip, third && styles.third, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
     >
       <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: on ? c.textPrimary : c.textSecondary }]}>{text}</Text>
@@ -74,7 +80,7 @@ export default function DealEditor({
 
   return (
     <View style={{ gap: small ? space.md : space.base }}>
-      <SentenceEditor lines={sentence(app, deal)} color={(w) => WORD_COLOR[w]} open={word} onOpen={(w) => { setPicked(w); onPick?.(); }} small={small} />
+      <SentenceEditor lines={sentence(app, deal, true)} color={(w) => WORD_COLOR[w]} open={word} onOpen={(w) => { setPicked(w); onPick?.(); }} small={small} />
 
       <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
         {word === 'times' ? (
@@ -112,6 +118,28 @@ export default function DealEditor({
                 : tr('From then on {app} is closed, until {time}.', { app, time: formatClock(morningAfter(new Date())) }),
             )}
           </>
+        ) : word === 'instead' ? (
+          <>
+            <View style={styles.chips}>
+              {chip('else', insteadWord(undefined), !deal.instead, { instead: undefined }, true)}
+              {INSTEAD_KEYS.map((key) => chip(key, insteadWord(key), deal.instead === key, { instead: key }, true))}
+            </View>
+            <TextInput
+              accessibilityLabel={tr('Your own words')}
+              placeholder={tr('Or your own words: play the guitar')}
+              placeholderTextColor={c.textMuted}
+              value={typed}
+              onChangeText={(text) => {
+                setTyped(text);
+                set({ instead: ownInstead(text) ?? undefined });
+              }}
+              maxLength={OWN_MAX}
+              autoCapitalize="none"
+              returnKeyType="done"
+              style={[t.body, styles.input, { color: c.textPrimary, borderColor: typed ? color : c.glassBorder }]}
+            />
+            {note(tr('This is the first button on your shield.'))}
+          </>
         ) : (
           <>
             <View style={styles.chips}>
@@ -128,7 +156,8 @@ export default function DealEditor({
           {tr('It is {now} now, so {app} is closed until {time}.', { now: formatClock(new Date()), app, time: formatClock(morningAfter(new Date())) })}
         </Text>
       ) : null}
-      <Gain total={dealMinutes(deal)} usual={usual} count={count} before={before} />
+      {/* What they do instead changes nothing about the minutes, and typing needs the room. */}
+      {word === 'instead' ? null : <Gain total={dealMinutes(deal)} usual={usual} count={count} before={before} />}
     </View>
   );
 }
@@ -170,6 +199,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: { flexGrow: 1, flexBasis: 0, minHeight: MIN_TOUCH, borderRadius: 15, borderWidth: 1.5, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
   third: { flexBasis: '30%' },
+  input: { minHeight: MIN_TOUCH, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: space.md, fontSize: 16 },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   barLabel: { width: 62 },
   barValue: { minWidth: 62, textAlign: 'right' },

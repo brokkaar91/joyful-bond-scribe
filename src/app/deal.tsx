@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, GlassButton, GlassCard, Icon, PrimaryButton, ScreenBackground, TextButton } from '@/components';
+import { AppIcon, GlassButton, GlassCard, Icon, KeyboardRoom, PrimaryButton, ScreenBackground, TextButton, useTyping } from '@/components';
 import DealEditor from '@/deal/DealEditor';
 import { useDeals, type DealRow } from '@/deal/useDeals';
 import { WORD_COLOR, planWhen, wholeDeal } from '@/deal/words';
@@ -46,9 +46,13 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
     void systemUsage.completeDays(7).then((days) => setOpens(averageOpens(days, pkg))).catch(() => undefined);
   }, [pkg]);
   const later = isLooser(draft, today) && isHeld(saved, record, now);
+  /** What starts tomorrow is on screen, as it was left. */
+  const untouched = waiting !== null && draft === waiting;
+  const typing = useTyping();
 
   async function save(packages: string[]) {
     const store = useDeal.getState();
+    if (untouched && packages.length === 1) return leave();
     if (packages.length > 1) await store.changeAll(packages, draft);
     else await store.change(pkg, draft);
     await dealsChanged(packages);
@@ -57,6 +61,7 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
 
   return (
     <ScreenBackground>
+      <KeyboardRoom>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Back')} onPress={leave} style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
           <Icon name="back" size={20} color={c.textPrimary} />
@@ -66,7 +71,7 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
           {tr('My agreement')}
         </Text>
       </View>
-      <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]}>
+      <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]} keyboardShouldPersistTaps="handled">
         {state.kind === 'closed' && state.why === 'done' && state.until !== null ? (
           <GlassCard style={[styles.done, { backgroundColor: c.violetTint, borderColor: c.violetBorder }]}>
             <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Done for today · until {time}', { time: formatClock(new Date(state.until)) })}</Text>
@@ -78,7 +83,9 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
           <View style={[styles.later, { backgroundColor: 'rgba(56,189,248,0.10)', borderColor: 'rgba(125,211,252,0.45)' }]}>
             <Icon name="moon" size={18} color={c.link} />
             <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>
-              {!later
+              {untouched && !later
+                ? tr('This starts tomorrow. Today it stays: {deal}.', { deal: wholeDeal(today) })
+                : !later
                 ? tr('This holds from now on. What was waiting for tomorrow is gone.')
                 : today.times === 0
                   ? tr('More room starts tomorrow. Today {app} stays closed.', { app: label })
@@ -102,10 +109,11 @@ function Agreement({ row, all, plans, usual, now, reload }: { row: DealRow; all:
           </Pressable>
         ))}
       </ScrollView>
-      <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
+      {typing ? null : <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
         <PrimaryButton label={later ? tr('That’s the deal, from tomorrow') : tr('That’s the deal')} onPress={() => void save([pkg])} />
         {all.length > 1 ? <GlassButton label={tr('The same for all my apps')} onPress={() => void save([pkg, ...all.filter((p) => p !== pkg)])} /> : null}
-      </View>
+      </View>}
+      </KeyboardRoom>
     </ScreenBackground>
   );
 }

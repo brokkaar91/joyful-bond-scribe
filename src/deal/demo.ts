@@ -44,7 +44,7 @@ export function demoMoment(key: DemoShield, now: Date): DealMoment {
   const at = now.getTime();
   const plan: Plan = { ...planIdeas()[0]!, id: 'demo', packages: [ALL_APPS], unbreakable: false, enabled: true };
   const noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), plan.toHour).getTime();
-  const deal = { ...FIRST_DEAL, ...(key === 'never' ? { times: 0 } : key === 'often' ? { times: null } : key === 'extra' ? { lock: false } : {}) };
+  const deal = { ...FIRST_DEAL, instead: 'read', ...(key === 'never' ? { times: 0 } : key === 'often' ? { times: null } : key === 'extra' ? { lock: false } : {}) };
   const used = key === 'ask' || key === 'over' ? 1 : key === 'last' ? 2 : key === 'used' || key === 'extra' || key === 'overLast' ? 3 : 0;
   const state: DealNow = {
     ask: { kind: 'ask', turn: 2, left: 1 },

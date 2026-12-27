@@ -384,7 +384,7 @@ async function handleForeground(event: ForegroundEvent): Promise<void> {
 /** The user is in this app now, without a shield in the way: from here its turn is watched. */
 function enterApp(app: Inside): void {
   inside = app;
-  void watchDeal(app.packageName);
+  void watchDeal(app);
 }
 
 /** The app that was open is not in front any more; `to` is what is, or null (home, screen off, ScreenLimit). */
