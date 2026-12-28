@@ -1,5 +1,7 @@
 # Format test, 29 December 2026 – 11 January 2027
 
+**ON HOLD since 2026-12-28 (Geoff). Post nothing. When he restarts it, move all dates.**
+
 Geoff (2026-12-28): "Oke de content creatie gaat nergens over er moet duidelijk getest worden met verschillende soorten
 content om te kijken wat aanslaat." **While this test runs, this file wins** over the format, rhythm, kill/scale and
 carousel rules in `PLAYBOOK.md`, over the task prompt ("reel.py --native every day") and over older notes.

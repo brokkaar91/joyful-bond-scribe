@@ -6,6 +6,8 @@ Lees dit bestand vóór je begint. Wijkt het af van de tekst van je taak, dan ge
 (niets versturen, niets uitgeven, geen prijzen of voorwaarden veranderen) blijven staan.
 Alleen de CEO-taak en Geoff passen dit bestand aan.
 
+**28 dec: social en contentpakket liggen stil (Geoff). Zie `DECISIONS.md`.**
+
 ## Voor iedereen (bijgewerkt 28 december)
 - Doel tot de lancering: **Android-testers** (12 die 14 dagen blijven) en de wachtlijst.
 - Lifetime: schrijf in nieuwe teksten niet "50% off", "50% korting", "instead of" of "normaal €119,99".

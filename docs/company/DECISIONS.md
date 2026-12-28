@@ -1,5 +1,10 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-28 — Social media ligt stil (Geoff)
+Geoff: "Laat de social media content voor nu." De taken "dagelijks social" en "dagelijks contentpakket" staan uit.
+**De CEO zet ze niet zelf weer aan** en maakt er geen prioriteit of vraag van, tot Geoff erom vraagt. De formattest
+(`docs/social/FORMAT-TEST.md`) en de eerste vijf video's blijven klaarstaan; de datums schuiven dan op.
+
 ## 2026-12-28 — Echte formattest op social (Geoff)
 Geoff: er moet duidelijk getest worden met verschillende soorten content. Zes soorten, elk twee video's, 29 dec t/m
 9 jan, oordeel op 11 jan: `docs/social/FORMAT-TEST.md`. Tekstvideo's en carrousels liggen zolang stil.
