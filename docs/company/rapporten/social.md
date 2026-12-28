@@ -1,5 +1,5 @@
-# Social: 2026-12-27
-- Gedaan: native video "Closing time" (8,6 s, hook-contrarian, oud-en-nieuw), gepland 16:51 Instagram en 17:34 TikTok. Eerste video met beweging en eigen achtergrondgeluid.
-- Beoordeeld: carrousel 26 dec weer spam op Instagram (5e keer) → Instagram-carrousels gestopt, alleen nog als TikTok-fotopost. Video 25 dec: 52 weergaven, 2,4 s gemiddeld (strike 1). Posts 26 dec nog zonder cijfers.
-- Feitfout 26 dec ("143 students tried it") staat in de browseropdracht voor Geoff; niet hergebruikt.
-- Mislukt: volgersaantal niet via Buffer te zien.
+# Social: 2026-12-28
+- Gedaan: nieuwe soort video (D, echt app-scherm in beeld): "My phone, 15 minutes into TikTok:" (8,5 s), gepland 17:12 Instagram en 17:53 TikTok.
+- Beoordeeld: TikTok zakte van 196–286 naar 49–69 weergaven; alle tekstvideo's houden mensen onder 2,7 s. Oorzaken aangepakt: ander beeld, één onderwerp per dag, andere tijd en hashtags (LEARNINGS 28 dec).
+- Tekstvideo (A) heeft 2 van 3 strikes; video 27 dec had nog geen TikTok-cijfers.
+- Mislukt: volgersaantal en Instagram-geluid niet via Buffer (Facebook Login nodig).

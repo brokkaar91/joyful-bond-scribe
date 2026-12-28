@@ -16,6 +16,9 @@ and completely still native video): every slide slowly pushes in (about 4%), and
 original, quiet ambient pad made here with ffmpeg (no licensed music, so no rights issue). --silent
 turns the pad off; Instagram can still get a Buffer sound on top.
 
+A hook with a real app screen ("screen:" in the spec, see carousel.py) is held 3.2 s in a native cut, so
+people can take the screen in.
+
 --hook (and --hook-sub) replace the title (and sub line) of slide 1, for an A/B test of two hooks on the same content.
 """
 from __future__ import annotations
@@ -60,6 +63,8 @@ def words(s) -> int:
 
 def hold(s: dict, native: bool = False) -> float:
     if native:
+        if s.get("screen"):
+            return 3.2  # a real app screen needs a moment to be seen
         if s.get("type") == "hook":
             return 1.5
         if s.get("type") == "cta":

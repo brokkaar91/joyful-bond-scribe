@@ -39,6 +39,12 @@ Spec (YAML):
         badge: Sterk · gerandomiseerd onderzoek
         source: PNAS Nexus, 2025
 
+A hook can show a real app screen instead of the drawn phone (product demo, since 2026-12-28):
+"screen: website/src/assets/screens/en/doomscroll.jpg" (path from the repo root; the shots come from
+tools/preview/site-shots.js, so they are the app itself). The headline then sits above the phone,
+at most two lines. A no-break space ("15\u00a0minutes" in a double-quoted YAML string) keeps two
+words together on one line.
+
 A statement can have a source line too. Add "format: story" at the top of a spec for an
 Instagram Story (1080x1920): the logo and the card then stay out of the top and bottom 250 px
 that Instagram covers with its own buttons.
@@ -96,13 +102,16 @@ def runs(text: str) -> list[tuple[str, bool]]:
     """Split "a *b* c" into words, each marked as highlighted (emerald) or not."""
     out = []
     for i, part in enumerate(re.split(r"\*", clean(text))):
-        for word in part.split():
+        # Split on plain spaces only, so a no-break space ("15\u00a0minutes") keeps two words on one line.
+        for word in re.split(r"[ \t\n]+", part.strip()):
+            if not word:
+                continue
             if out and all(ch in ".,;:!?…)”’»" for ch in word):
                 # Punctuation right after a highlighted word ("*ademen*.") sticks to that word.
                 # A standalone "&" or "–" keeps its spaces ("Scroll limit & Focus").
                 out[-1] = (out[-1][0] + word, out[-1][1])
                 continue
-            out.append((word, i % 2 == 1))
+            out.append((word.replace("\u00a0", " "), i % 2 == 1))
     return out
 
 
@@ -175,6 +184,22 @@ def phone(img, caption: str):
         d.rounded_rectangle((cx + dx - 7, cy - 20, cx + dx + 7, cy + 20), radius=7, fill=ON_ACCENT)
     f, lines = fit(d, caption, "body", 600, w - 120, 34, 24, 2)
     draw_lines(d, lines, f, x0 + 60, cy + 76, align="center", box_width=w - 120, leading=1.2)
+
+
+def screen(img, path: str, top: int):
+    """A real app screen (from tools/preview/site-shots.js) in a simple phone frame, centered from top down."""
+    shot = Image.open(ROOT.parent / path).convert("RGBA")
+    room = H - top - BOTTOM + 40
+    sh = min(room - 40, 1300)
+    sw = round(shot.width * sh / shot.height)
+    shot = shot.resize((sw, sh), Image.LANCZOS)
+    mask = Image.new("L", (sw, sh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw, sh), radius=44, fill=255)
+    x = (W - sw) // 2
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((x - 18, top - 18, x + sw + 18, top + sh + 18), radius=60, fill=(20, 26, 42),
+                        outline=(52, 64, 90), width=4)
+    img.paste(shot, (x, top), mask)
 
 
 def card_content(d, img, spec: dict, kind: str, y: int) -> int:
@@ -258,6 +283,13 @@ def slide(spec: dict, index: int, total: int) -> Image.Image:
     img = base(index, total)
     d = ImageDraw.Draw(img)
     kind = spec.get("type", "statement")
+
+    if kind == "hook" and spec.get("screen"):
+        # Hook over a real app screen: a short headline, the phone right under it.
+        f, lines = fit(d, spec["title"], "head", 800, W - 2 * PAD, 112, 72, 2)
+        y = draw_lines(d, lines, f, PAD, TOP - 60, leading=1.0)
+        screen(img, spec["screen"], y + 50)
+        return img.convert("RGB")
 
     if kind == "hook":
         f, lines = fit(d, spec["title"], "head", 800, W - 2 * PAD, 210, 110, 3)

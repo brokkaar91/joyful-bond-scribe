@@ -46,7 +46,12 @@ hook labels inside a format that was failing as a whole. New rules:
    of the caption (link in bio stays) to rule out the spam flag; 3–5 hashtags.
 7. **Format families to rotate:** A) short native text video (daily); B) Geoff on camera (scripts
    every day, he films when he can: this is what usually grows a small account); C) carousel, TikTok
-   photo post only (Tue/Thu/Sat; Instagram stopped 2026-12-27 after five spam flags).
+   photo post only (Tue/Thu/Sat; Instagram stopped 2026-12-27 after five spam flags); D) product demo
+   (since 2026-12-28): the first frame is a real app screen from `website/src/assets/screens/en/`
+   (`screen:` on the hook slide, see `carousel.py`), a 7–10 s native cut. Daily video alternates A and D
+   (D on Mon/Wed/Fri/Sun, A on Tue/Thu/Sat next to the photo carousel) until one of them proves itself.
+   **2026-12-28: text-only native video (A) has two strikes under 3 s** (25 Dec 2.43 s, 26 Dec 1.81 s);
+   if the 27 Dec cut with motion and sound is also under 3 s, A stops and D takes every day.
 8. **A new account needs activity:** 10–15 minutes a day of real engagement from the account
    (following and commenting on niche accounts) by Geoff. Claude can't do this.
 
@@ -69,6 +74,10 @@ hook labels inside a format that was failing as a whole. New rules:
     deliberate variation of a post that scaled), never the same hook type two days in a row, and
     rotate the look: alternate dark slides with the other format families (Geoff's own videos,
     screen recordings of the app). If today's idea resembles one of the last 7 posts, pick another.
+11. **One topic per day per channel (2026-12-28).** Never two posts on the same study, claim or number
+    on one day on TikTok (26 Dec had a video and a photo post on the same study, and both got under 70
+    views). On carousel days the video and the photo post have different topics.
+12. **Alt text copies the fixed lines too:** "Block apps, Scroll limit & Focus" with "&", never "and".
 
 ## What we optimize for
 

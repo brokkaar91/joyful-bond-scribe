@@ -4,6 +4,33 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-28 — daily review: TikTok reach fell, new format family D (real app screen)
+
+- **Errors:** none new in Buffer. Instagram sound still refused ("Connect this Instagram channel through
+  Facebook Login"). Followers: Buffer still gives no follower count on either channel; 0 follows from any post.
+- **TikTok reach fell** from 196–286 views (19–24 Dec) to 52, 49 and 69 (25–26 Dec):
+  25 Dec native video 8.2 s: 52 views, 2.43 s average, 1 like · 26 Dec native video "10 minutes" 9.8 s: 49 views,
+  1.81 s average · 26 Dec photo carousel: 69 views, 3.19 s average · 24 Dec photo carousel: 196 views, 3.0 s.
+- **27 Dec video (first with motion and sound):** not judgeable. Buffer's TikTok numbers were refreshed 27 Dec
+  06:59, before it went out; Instagram (refreshed 21:41) reach 0, views 0.
+- **Instagram:** every post since 21 Dec has reach 0–1, 0 shares, 0 saves, 0 follows. The account itself is barely
+  distributed; Geoff checks Account Status in the app (PRIORITIES 28 Dec).
+- **Kill/scale:** native text video (A) has strike 2 of 3 (25 and 26 Dec under 3 s); the 27 Dec cut decides it.
+  Nothing qualifies to scale (no ≥5 s average with real views, no share, save or follow).
+- **Likely causes of the TikTok drop, all handled today:**
+  1. Retention: every video since 19 Dec held people under 2.7 s, so TikTok tests each new one on fewer people.
+     → New format family D: the first frame is the real Scroll limit screen from the app, not a text slide.
+  2. The same look nine days running (dark text on the glow background), which reads as templated content.
+     → Different look today (a phone with the app screen); A and D alternate from now on (PLAYBOOK rule 7).
+  3. Two TikTok posts on the same study on 26 Dec. → New rule 11: one topic per day per channel.
+  4. Christmas days (25–27 Dec): possible, can't be changed; we see it in tomorrow's numbers.
+  5. The "Promotional content" label (`isBrandOrganic`) is not the cause: the 23 Dec video had it too and got
+     206 views. It stays (it is the honest label for our own app).
+  Also: posted later in the window (TikTok 17:53) and a hashtag set not used in 7 days.
+- **Today:** "My phone, 15 minutes into TikTok:" (hook-relatable, family D, 8.5 s), no study and no number to
+  check (15 minutes is where the Scroll limit starts). `carousel.py` got `screen:` for a hook slide.
+- **Fixed rule:** the 27 Dec alt text had "Scroll limit and Focus"; alt text uses "&" too (PLAYBOOK rule 12).
+
 ## 2026-12-27 — daily review: Instagram carousels stopped; native video gets motion and sound
 
 - **Error:** the 26 Dec Instagram carousel ("10 minutes a day") was flagged "potential spam" again (19:41) and
