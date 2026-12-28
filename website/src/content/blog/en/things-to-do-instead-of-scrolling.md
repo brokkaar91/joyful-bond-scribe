@@ -109,7 +109,7 @@ For the gap before you leave, a slow afternoon dip, or the moment you finish wor
 28. Sketch whatever is in front of you. It doesn't need to be good.
 29. Practice an instrument, even just one song.
 30. Do a crossword or sudoku on paper.
-31. Plan something to look forward to: a day trip, a dinner, a weekend visit.
+31. Plan something to look forward to: a day trip, a dinner, a weekend visit, or a whole [weekend without your phone](/blog/digital-detox-weekend).
 32. Finish one small chore you keep putting off: the loose button, the return package, the plant pot.
 33. Lie on the floor, close your eyes and listen to three songs.
 34. Prepare tomorrow's lunch.

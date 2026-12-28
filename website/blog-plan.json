@@ -199,7 +199,8 @@
         "nl": "digitale detox"
       },
       "angle": "A 48-hour plan with a printable checklist",
-      "status": "todo"
+      "status": "published",
+      "published": "2026-12-28"
     },
     {
       "slug": "cognitive-offloading",

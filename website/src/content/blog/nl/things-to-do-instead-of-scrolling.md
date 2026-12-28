@@ -117,7 +117,7 @@ Voor het kwartiertje voordat je weg moet, de middagdip of het moment dat je klaa
 28. Teken wat er voor je ligt. Het hoeft niet mooi te worden.
 29. Speel op een instrument, al is het maar één nummer.
 30. Maak de puzzel of de sudoku uit de krant, op papier.
-31. Plan iets om naar uit te kijken: een dagje weg, een etentje, een weekend bij vrienden.
+31. Plan iets om naar uit te kijken: een dagje weg, een etentje, een weekend bij vrienden, of een heel [weekend zonder telefoon](/nl/blog/digital-detox-weekend).
 32. Doe dat ene klusje waar je al weken omheen loopt: de losse knoop, het retourpakketje, de plant die verpot moet.
 33. Ga op de grond liggen, ogen dicht, en luister drie nummers.
 34. Smeer je lunch voor morgen.

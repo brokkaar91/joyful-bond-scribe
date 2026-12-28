@@ -113,7 +113,7 @@ When you take away a habit, a gap remains, and an empty gap fills itself with th
 
 - **Guilt.** Telling yourself off after an hour in the feed feels like taking responsibility, but it mostly makes the next scroll a way to escape that feeling. Treat a lost evening as information about your cues, not as proof of anything about you.
 - **Limits you can wave away.** A limit that disappears with one tap on "ignore" trains you to tap "ignore". A pause that asks you to wait or breathe for a few seconds works better, because it gives the reflective part of your brain time to catch up.
-- **An all-or-nothing detox.** A week without any phone can be refreshing, but if nothing about your setup changes, the old habits are waiting when you come back. Small permanent changes beat big temporary ones.
+- **An all-or-nothing detox.** A week without any phone can be refreshing, but if nothing about your setup changes, the old habits are waiting when you come back. Small permanent changes beat big temporary ones. If you do want a break, a [digital detox weekend](/blog/digital-detox-weekend) that ends with two lasting changes is a better start.
 
 If scrolling is one way you cope with feeling low or anxious, the steps above can still help, but they are not a replacement for support. Talking to someone you trust, your GP or a professional is a strong move, not a weak one.
 

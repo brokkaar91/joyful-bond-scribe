@@ -117,7 +117,7 @@ Haal je een gewoonte weg, dan blijft er een gat over, en een leeg gat vult zich 
 
 - **Schuldgevoel.** Jezelf na een uur scrollen op je kop geven voelt als verantwoordelijkheid nemen, maar maakt de volgende scroll vooral een vlucht voor dat gevoel. Zie een verloren avond als informatie over je aanleidingen, niet als bewijs van iets over jou.
 - **Limieten die je wegtikt.** Een limiet die verdwijnt met één tik op "negeren" leert je vooral op "negeren" tikken. Een pauze waarin je een paar seconden wacht of ademhaalt werkt beter, omdat je nadenkende kant dan tijd krijgt om in te haken.
-- **Alles-of-niets-detox.** Een week zonder telefoon kan heerlijk zijn, maar als je inrichting niet verandert, wachten de oude gewoontes op je als je terugkomt. Kleine blijvende aanpassingen winnen van grote tijdelijke.
+- **Alles-of-niets-detox.** Een week zonder telefoon kan heerlijk zijn, maar als je inrichting niet verandert, wachten de oude gewoontes op je als je terugkomt. Kleine blijvende aanpassingen winnen van grote tijdelijke. Wil je toch een pauze? Een [digitale detox van een weekend](/nl/blog/digital-detox-weekend) die eindigt met twee blijvende veranderingen is een beter begin.
 
 Is scrollen voor jou een manier om met somberheid of spanning om te gaan, dan helpen de stappen hierboven nog steeds, maar ze vervangen geen steun. Praten met iemand die je vertrouwt, je huisarts of een professional is een sterke stap, geen zwakke.
 
