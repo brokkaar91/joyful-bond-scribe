@@ -1,14 +1,15 @@
-# Prioriteiten: 2026-12-27
+# Prioriteiten: 2026-12-28
 
-1. **Testers (Geoff):** laatst bekend 4 van 12; mik op 20. Eerst wie op de wachtlijst het bèta-vakje aanvinkte
-   (`concepten/testers-uitnodiging.md`), dan eigen kring. 12 binnen op 10 januari = aanvraag op 24 januari,
-   live op zijn vroegst eind januari.
-2. **Testers krijgen de goede versie:** de testergids noemt dingen die niet in versiecode 18 zitten
-   ("Done for today"). Geoff test de APK van 25 december en vraagt dan versiecode 19.
-3. **Feiten kloppen vóór ze online gaan:** de posts van 26 december zeggen dat 143 studenten de limiet
-   probeerden; het waren 143 deelnemers in twee groepen. Herstel via de browseropdracht.
+1. **Testers (Geoff):** laatst bekend 4 van 12; mik op 20. Vandaag eerst de open bèta-aanmeldingen op de wachtlijst
+   uitnodigen (Brevo, lijst Waitlist; tekst in `concepten/testers-uitnodiging.md`), dan eigen kring.
+   12 binnen op 10 januari = aanvraag op 24 januari.
+2. **Bereik:** TikTok zakte sinds 25 dec van ongeveer 200–285 naar 50–70 weergaven per post; Instagram blijft rond 0.
+   Geoff controleert de accountstatus; social past vandaag aan (zie `OPDRACHTEN.md`).
+3. **Feiten en open browserwerk:** de posts van 26 dec ("143 students tried it") staan nog niet hersteld; het
+   Californië-videoscript van 27 dec klopte niet en is aangepast. Browseropdracht van 28 dec staat klaar.
 
-Wacht op Geoffs ja: branches `ceo/2026-12-25` (4 regels app-tekst) en `ceo/2026-12-26` (titels voor Google;
-tests en build vandaag opnieuw groen op de huidige main). Nog open: bedrijfsgegevens op de site, lifetime-prijs.
+Wacht op Geoffs ja: branches `ceo/2026-12-25` (4 regels app-tekst) en `ceo/2026-12-26` (titels voor Google).
+Nog open: APK testen en dan versiecode 19 (de testergids noemt "Done for today", dat niet in versiecode 18 zit),
+bedrijfsgegevens op de site, lifetime-prijs.
 
 Taken onder de CEO: zie `OPDRACHTEN.md`.

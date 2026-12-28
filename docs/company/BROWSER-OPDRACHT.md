@@ -1,6 +1,6 @@
-# Browseropdracht, 27 december 2026
+# Browseropdracht, 28 december 2026
 
-Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner), Google Search Console (getscreenlimit.com), Brevo, Instagram en TikTok. Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 Google (8 t/m 10), deel 3 (11 en 12) kan alleen in mijn eigen Chrome.
+Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner), Google Search Console (getscreenlimit.com), Instagram en TikTok. Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 Google (8 t/m 10), deel 3 (11) kan alleen in mijn eigen Chrome. Begin met punt 1 en 11 (die hebben haast), daarna de rest.
 
 VASTE REGELS
 - Kijk eerst wat al is ingevuld; doe alleen wat ontbreekt of anders is.
@@ -47,15 +47,14 @@ https://getscreenlimit.com/blog/tiktok-screen-time-limit/
 https://getscreenlimit.com/nl/blog/tiktok-screen-time-limit/
 https://getscreenlimit.com/blog/healthy-screen-time-adults/
 https://getscreenlimit.com/nl/blog/healthy-screen-time-adults/
+https://getscreenlimit.com/blog/revenge-bedtime-procrastination/
+https://getscreenlimit.com/nl/blog/revenge-bedtime-procrastination/
 Staat er dat de URL nog niet in Google staat, klik "Indexering aanvragen". Verander verder niets.
 
 10. SEARCH CONSOLE-CIJFERS (alleen kijken)
 search.google.com/search-console > getscreenlimit.com. Noteer: Prestaties, laatste 28 dagen (klikken, vertoningen, CTR, gemiddelde positie, top 25 zoekopdrachten en top 25 pagina's); Indexering > Pagina's (aantallen en redenen; klik op "Uitgesloten door tag noindex" en noteer alle URL's: verwacht zijn alleen adressen met /key, /404 of /waitlist/, meld elk ander adres aan mij); Beveiliging en handmatige acties > Handmatige acties. Zet de uitkomst als nieuw blok met datum bovenaan de metingen in docs/company/SEARCH-CONSOLE.md (zelfde opbouw als het blok eronder) en push naar main. De repo is openbaar: zoekopdrachten met een persoonsnaam of e-mailadres laat je weg.
 
-11. BETA-AANMELDINGEN TELLEN (alleen kijken)
-app.brevo.com > Contacts. Filter de lijst Waitlist op het veld BETA (aangevinkt). Vertel mij alleen het aantal, en hoeveel daarvan PLATFORM Android hebben. Zet geen namen, adressen of aantallen in de repo. Verstuur niets.
-
-12. FEITFOUT IN ONZE POSTS VAN 26 DECEMBER (vraag mij eerst)
+11. FEITFOUT IN ONZE POSTS VAN 26 DECEMBER (vraag mij eerst)
 Het onderzoek had 143 deelnemers in twee groepen; niet alle 143 kregen de limiet. Laat mij per post de oude en nieuwe tekst zien en pas pas aan na mijn ja. Alleen de eerste zin(nen) veranderen, hashtags en de rest blijven staan. Is er geen knop om te bewerken, sla de post over en meld het. Niets verwijderen of opnieuw plaatsen.
 a. TikTok @getscreenlimit, fotopost van 26 dec, begint met "143 students gave Instagram". Nieuw begin: "Students who kept Instagram, Snapchat and Facebook to 10 minutes a day each felt less lonely after three weeks than those who scrolled as usual (UPenn, 2018, 143 students in two groups)."
 b. TikTok, video van 26 dec, begint met "10 minutes per app, per day. 143 students did it". Nieuw begin: "10 minutes per app, per day. In a 3-week study, the students who tried it felt less lonely than those who didn't. Which app would you limit first?"

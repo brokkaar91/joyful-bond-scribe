@@ -1,5 +1,9 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-28 — Bijsturen social en contentpakket (CEO)
+Via `OPDRACHTEN.md`: TikTok-bereik vandaag behandelen, AB 56 juist weergeven. Video-idee 2 in
+`content/videos/2026-12-27-ideas/drafts-geoff.md` gecorrigeerd (niet gepubliceerd). Geen geplande taak aangepast.
+
 ## 2026-12-27 — Weekrapport noemt wachtlijst en SEO (Geoff)
 De opdracht van de taak "weekrapport maandag" is aangevuld: aantal op de wachtlijst (uit Brevo als die koppeling
 er is, anders "onbekend"; alleen lezen) en de nieuwste Search Console-cijfers. Verder ongewijzigd, op een verwijzing

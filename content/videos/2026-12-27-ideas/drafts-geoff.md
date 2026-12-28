@@ -77,37 +77,32 @@ shapes what ships. The waitlist is in my bio, check the beta box there. What's t
 
 **Hashtags:** #doomscrolling #digitaldetox #offline #productivitytips #jomo
 
-### Video-idee 2: "California: a warning after 3 hours" (hook-number, ~15 s)
+### Video-idee 2: "California: a warning every day" (hook-number, ~15 s)
 
-**Hook (0–2 s, jij in de camera met een verbaasd gezicht, tekst groot vanaf frame 1):**
-On screen: "California: a warning after 3 hours on an app."
+*Aangepast door de CEO op 28 december: de eerste versie zei dat de waarschuwing pas na 3 uur komt. Dat klopt niet.
+Volgens de [wettekst](https://california.public.law/codes/health_and_safety_code_section_28002) komt hij bij de eerste
+keer openen per dag, opnieuw na 3 uur actief gebruik en daarna elk uur. De wet gaat in op 1 januari 2027. De techsector vecht hem aan; op 14 december wilde de rechter hem
+voorlopig niet tegenhouden ([Courthouse News](https://www.courthousenews.com/california-social-media-warning-label-challenge-suffers-early-setback)). Kijk vlak voor plaatsen of dat nog zo is.*
+
+**Hook (0–2 s, jij in de camera, tekst groot vanaf frame 1):**
+On screen: "California is adding warnings to social apps."
 
 **Script:**
-"California passed a law: starting in 2027, apps have to warn anyone under eighteen after three hours on them in one day.
-A tech industry group is already fighting it in court.
-But three hours is a lot of your day to wait for a warning.
-Pick your own number. Fifteen minutes. Thirty. An hour.
+"Starting January 1, California makes social apps warn teens: the first time they open one each day,
+again after three hours, then every hour.
+A warning tells you there's a risk. It doesn't pick your limit.
+So pick your own number. Fifteen minutes. Thirty. An hour.
 What's yours?
 ScreenLimit: Screen Time Guard. Block apps, Scroll limit & Focus. Take back your life."
 
-**Wat filmen:**
-- 0–2 s: jij in de camera. Tekst vanaf frame 1.
-- 2–5 s: jij, met in beeld een simpele tekstkaart "AB 56 · under 18 · after 3 hours/day" (geen nieuwslogo's of
-  screenshots van nieuwssites).
-- 5–8 s: jij houdt drie vingers op en draait ze naar de camera bij "a lot of your day".
-- 8–12 s: schermopname van de testversie: de Scroll limit instellen op je eigen tijd (hij begint op 15 minuten).
-- 12–15 s: jij bij "What's yours?", dan de eindkaart.
-Ondertitels aan; "Pick your own number" groot in beeld.
+**Wat filmen:** jij in de camera, de drie momenten als tekst in beeld (first open · 3 hours · every hour), daarna je
+eigen getal opsteken met je vingers, dan de eindkaart.
 
 **Caption:**
-Starting in 2027, California wants apps to show teens a warning after 3 hours on them in one day, and an industry group
-is suing to stop it. Whatever happens in court, you don't need a law to set a limit. Three hours is a long time to wait
-for a nudge. What would your daily number be for your most-used app? Drop it below.
+From January 1, California requires a warning on social apps for teens: at the first open each day, after three hours,
+then hourly. Would a warning change how you scroll, or do you need your own number? What's yours?
 
-**Hashtags:** #screentime #socialmediadetox #unplug #disconnecttoreconnect #digitalwellbeing
-(Stond #screentime al op de laatste 3 posts, gebruik dan #switchoff.)
-
-Beste postdag: binnen een paar dagen, zolang het nieuws vers is.
+**Hashtags:** #screentime #socialmedia #digitalwellbeing #phonehabits
 
 ---
 

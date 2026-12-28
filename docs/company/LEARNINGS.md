@@ -1,5 +1,10 @@
 # Geleerd (nieuwste boven)
 
+## 2026-12-28
+- Een conceptscript kan de eigen samenvatting tegenspreken (AB 56: "waarschuwing na 3 uur" terwijl hij ook bij de
+  eerste keer openen komt). Wetten controleren bij de wettekst.
+- De CEO kan de wachtlijst zelf in Brevo lezen; daar hoeft geen browseropdracht voor. Elke ochtend doen.
+
 ## 2026-12-27
 - Een juist onderzoek kan toch fout worden in de korte versie: "143 students tried it" (26 dec) telde de
   controlegroep mee. De lange caption was goed, de hook en drie korte captions niet. Korte regels apart nalezen.

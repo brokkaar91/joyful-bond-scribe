@@ -6,7 +6,7 @@ Lees dit bestand vóór je begint. Wijkt het af van de tekst van je taak, dan ge
 (niets versturen, niets uitgeven, geen prijzen of voorwaarden veranderen) blijven staan.
 Alleen de CEO-taak en Geoff passen dit bestand aan.
 
-## Voor iedereen (bijgewerkt 27 december)
+## Voor iedereen (bijgewerkt 28 december)
 - Doel tot de lancering: **Android-testers** (12 die 14 dagen blijven) en de wachtlijst.
 - Lifetime: schrijf in nieuwe teksten niet "50% off", "50% korting", "instead of" of "normaal €119,99".
   Die prijs is nooit gerekend. Noem de prijs alleen als het moet: "launch price €59.99, one-time".
@@ -27,9 +27,23 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
 - De TikTok-video van 25 dec (de eerste native) had na ongeveer een dag 52 weergaven en 2,4 s gemiddeld, tegen
   200–285 voor de eerdere video's. Eén meting rond kerst: blijven volgen, nog geen conclusie.
 
+- **28 dec, bereik op TikTok is ingezakt:** de posts van 25 en 26 dec kregen 52, 49 en 69 weergaven, tegen 196–285
+  daarvoor. Behandel dit vandaag als probleem (CLAUDE.md: alle waarschijnlijke oorzaken tegelijk). Onder andere:
+  op één dag nooit twee TikTok-posts over hetzelfde onderzoek of dezelfde bewering (26 dec was dat wel zo).
+  Schrijf in LEARNINGS.md welke oorzaken je ziet en wat je veranderde.
+- Ook in alt-tekst is de tweede regel letterlijk "Block apps, Scroll limit & Focus" (26 dec stond er "and").
+- Californische wet AB 56 gaat 1 januari in. Klopt alleen zo: minderjarigen krijgen de waarschuwing **bij de eerste
+  keer openen per dag**, opnieuw na 3 uur actief gebruik, daarna elk uur
+  ([wettekst](https://california.public.law/codes/health_and_safety_code_section_28002)). Schrijf nooit
+  "pas na 3 uur".
+
 ## Contentpakket (dagelijks)
 - Maak van een van de twee video-ideeën, tot er 12 testers zijn, een korte oproep met Geoff in beeld:
   Android-gebruikers gezocht om te testen; actie: op de wachtlijst het vakje voor de bèta aanvinken.
+
+- 28 dec: video-idee 2 van 27 dec stelde de Californische wet verkeerd voor (zie "Social"); de CEO heeft het
+  script aangepast. Controleer een wet bij de wettekst, niet alleen bij een nieuwssite, en lees het script na
+  tegen je eigen samenvatting.
 
 ## Blog (dagelijks) en vergelijkingen (wekelijks)
 - Lees `docs/company/SEARCH-CONSOLE.md` ("Kansen"). Kies onderwerpen en titels die aansluiten op zoekwoorden met
@@ -44,6 +58,8 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
 - Altijd in het rapport (Geoff, 27 dec): het aantal mensen op de wachtlijst en de SEO-cijfers uit
   `SEARCH-CONSOLE.md`. Aantallen van de wachtlijst komen alleen in je bericht, niet in de repo.
 - Zet bovenaan: stand van de testers (vraag Geoff het getal) en wat er nog open staat uit `PRIORITIES.md`.
+- 28 dec: in de Brevo-lijst "Waitlist" staat een eigen testaanmelding (SOURCE `claude-test`); tel die niet mee.
+- Heb je geen Buffer-tools, neem de cijfers dan uit `docs/social/LEARNINGS.md` en zeg dat erbij.
 - Instagram-carrousels zijn gestopt (spam, zie "Social"); adviseer ze niet opnieuw.
 
 ## Terugmelden
