@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<!-- Format 4, "useful tip": the color drains out of the feed, then the Android steps (support.google.com/pixelphone/answer/7169926). -->
+<div class="full" id="feed"></div>
+<div class="abs" style="left:24px;right:24px;top:120px;text-align:center"><h1 style="font-size:47px;background:#fff;color:#070A12;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 14px;line-height:1.42;border-radius:10px" id="h"></h1></div>
+<div class="abs" id="steps" style="left:30px;right:30px;top:330px;background:#fff;color:#070A12;border-radius:28px;padding:28px 28px 24px;font:600 27px/1.3 DM"></div>
+<script>
+feed($('#feed')); endCard();
+const ST = ['Settings', 'Digital Wellbeing', 'Bedtime mode', 'Customize → Screen options', 'Grayscale: on'], GO = 5.0;
+$('#steps').innerHTML = ST.map((s, i) => `<div class="st" style="display:flex;gap:16px;padding:9px 0"><b style="color:#6F6BFF;width:22px">${i + 1}</b>${s}</div>`).join('') + '<div style="font:500 18px DM;color:#555;margin-top:12px">Android. Names can differ per phone.</div>';
+window.DUR = 13.2; const END = 11.4;
+window.SOUNDS = [[2.2, 'whoosh'], ...ST.map((_, i) => [GO + i * .55, 'pop']), [END, 'ding']];
+window.frame = t => {
+  const g = prog(t, 2.2, 1.0);
+  $('#feed').style.filter = `grayscale(${g}) brightness(${1 - .12 * g})`;
+  $('#feed').style.transform = `translateY(${-swipeY(1.15 * Math.min(t, 4.8))}px)`;
+  $('#h').textContent = t < 2.2 ? 'Your feed now' : t < GO - .3 ? 'Your feed in gray. Still want it?' : 'Turn it gray at night';
+  show($('#steps'), prog(t, GO - .3, .25));
+  $$('.st').forEach((e, i) => { const q = prog(t, GO + i * .55, .2); show(e, q); e.style.transform = `translateX(${(1 - out(q)) * -20}px)`; });
+  show($('#end'), prog(t, END, .25));
+};
+</script>

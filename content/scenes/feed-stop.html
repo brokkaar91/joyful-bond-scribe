@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<!-- Format 1, "app in action": the feed runs, then the real Scroll limit screen from the app comes in. -->
+<div class="full" id="feed"></div>
+<div class="abs" id="top" style="left:24px;right:24px;top:120px;text-align:center"><h1 style="font-size:45px;background:#070A12;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 14px;line-height:1.42;border-radius:10px">POV: “just one video”</h1></div>
+<div class="abs" id="clock" style="left:50%;top:590px;transform:translateX(-50%);background:#070A12E6;border-radius:40px;padding:8px 26px;font:700 42px DM;font-variant-numeric:tabular-nums"></div>
+<div class="full glow" id="stop"><img src="../../website/src/assets/screens/en/doomscroll.jpg" style="position:absolute;width:444px;left:48px;top:0;height:960px;object-fit:cover;object-position:top">
+<div class="abs" id="tap" style="width:64px;height:64px;border-radius:50%;background:#fff9;border:3px solid #fff"></div></div>
+<div class="full glow" id="after"><div class="abs" style="left:46px;right:46px;top:340px"><h1 style="font-size:66px" id="a1">You didn’t need willpower.</h1><h1 class="em" style="font-size:66px;margin-top:26px" id="a2">You needed a tap on the shoulder.</h1></div></div>
+<script>
+feed($('#feed')); endCard();
+window.DUR = 12; const HIT = 4.4, TAP = 7.0, AFTER = 7.4, END = 10.2;
+const k = t => 0.6 * t + 0.42 * t * t;                       // swipes speed up
+const sw = []; for (let t = 0, n = 1; t < HIT; t += 1 / 60) if (k(t) >= n) { sw.push([t, 'tick']); n++; }
+window.SOUNDS = [...sw, [HIT, 'thud'], [TAP, 'pop'], [AFTER, 'whoosh'], [END, 'ding']];
+window.PAD = true;
+window.frame = t => {
+  $('#feed').style.transform = `translateY(${-swipeY(k(Math.min(t, HIT)))}px)`;
+  const sec = Math.floor(900 * Math.pow(prog(t, 0, HIT), 1.7));
+  $('#clock').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  $('#clock').style.color = sec > 700 ? '#F3B37A' : '#F3F6FF';
+  const s = $('#stop'); show(s, t >= HIT ? 1 : 0); s.style.transform = `translateY(${(1 - out(prog(t, HIT, .28))) * 960}px)`;
+  const p = $('#tap'), q = prog(t, 6.3, .6); show(p, t > 6.3 ? 1 : 0);
+  p.style.left = 420 - 180 * out(q) + 'px'; p.style.top = 860 - 150 * out(q) + 'px';
+  p.style.transform = `scale(${t > TAP ? .75 : 1})`;
+  show($('#after'), prog(t, AFTER, .2)); show($('#a1'), prog(t, AFTER + .1, .2)); show($('#a2'), prog(t, AFTER + 1.0, .25));
+  show($('#end'), prog(t, END, .25));
+};
+</script>

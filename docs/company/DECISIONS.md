@@ -1,5 +1,9 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-28 — Echte formattest op social (Geoff)
+Geoff: er moet duidelijk getest worden met verschillende soorten content. Zes soorten, elk twee video's, 29 dec t/m
+9 jan, oordeel op 11 jan: `docs/social/FORMAT-TEST.md`. Tekstvideo's en carrousels liggen zolang stil.
+
 ## 2026-12-28 — Bijsturen social en contentpakket (CEO)
 Via `OPDRACHTEN.md`: TikTok-bereik vandaag behandelen, AB 56 juist weergeven. Video-idee 2 in
 `content/videos/2026-12-27-ideas/drafts-geoff.md` gecorrigeerd (niet gepubliceerd). Geen geplande taak aangepast.

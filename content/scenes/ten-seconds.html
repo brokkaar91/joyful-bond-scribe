@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<!-- Format 3, "challenge": the viewer plays along. Fake notifications try to pull you away. -->
+<style>.n{left:26px;right:26px;background:#1B2136F2;border:1px solid #fff3;border-radius:24px;padding:16px 20px;display:flex;gap:16px;align-items:center;font:600 24px/1.25 DM,'Noto Color Emoji'}.n i{font-style:normal;font-size:40px}.n small{display:block;font:500 19px DM;color:#A7B0C8}</style>
+<div class="full" id="bg"></div>
+<div class="abs" style="left:36px;right:36px;top:128px;text-align:center"><h1 id="h" style="font-size:57px"></h1></div>
+<svg class="abs" style="left:100px;top:330px" width="340" height="340" viewBox="0 0 340 340"><circle cx="170" cy="170" r="150" fill="#070A1288" stroke="#ffffff30" stroke-width="20"/><circle id="ring" cx="170" cy="170" r="150" fill="none" stroke="#FFD166" stroke-width="20" stroke-linecap="round" transform="rotate(-90 170 170)" stroke-dasharray="942.5"/></svg>
+<div class="abs" id="num" style="left:100px;width:340px;top:330px;line-height:340px;text-align:center;font:800 170px/340px Bricolage"></div>
+<div id="ns"></div>
+<script>
+endCard();
+const S = 1.2, WIN = S + 10, END = WIN + 2.4; window.DUR = END + 1.8;
+const N = [[3.0, 5.2, 700, '🍕', 'Free pizza near you', '0.3 miles away'], [5.4, 7.6, 720, '👀', 'Someone from school posted', 'Just now'], [7.8, 10.6, 700, '🐸', 'Frog update', 'You will want to see this one']];
+$('#ns').innerHTML = N.map(n => `<div class="abs n" style="top:${n[2]}px"><i>${n[3]}</i><div>${n[4]}<small>${n[5]}</small></div></div>`).join('');
+window.SOUNDS = [...Array(10).keys()].map(i => [S + i, 'tick']).concat(N.map(n => [n[0], 'pop']), [[WIN, 'ding'], [END, 'whoosh']]);
+window.frame = t => {
+  const left = clamp(10 - (t - S), 0, 10), win = t >= WIN;
+  $('#bg').style.background = win ? 'linear-gradient(160deg,#0B6B4F,#0A2E4A)' : `linear-gradient(160deg,hsl(${345 - 25 * (10 - left) / 10} 75% 42%),hsl(265 65% 30%))`;
+  $('#h').innerHTML = win ? 'You just beat your thumb.' : 'Bet you can’t<br>not scroll for<br>10 seconds';
+  $('#num').textContent = win ? '✓' : Math.ceil(left); $('#num').style.transform = `scale(${win ? 1 : 1 + .10 * Math.pow(1 - ((t - S + 10) % 1), 4) * (t > S)})`;
+  $('#ring').style.strokeDashoffset = win ? 0 : 942.5 * (1 - left / 10); $('#ring').style.stroke = win ? '#34D399' : '#FFD166';
+  $$('.n').forEach((e, i) => { const a = out(prog(t, N[i][0], .25)) * (1 - prog(t, N[i][1], .2)); show(e, a);
+    e.style.transform = `translateX(${a > 0 ? Math.sin(t * 46) * 5 * (1 - prog(t, N[i][0], .5)) : 0}px) scale(${.92 + .08 * a})`; });
+  show($('#end'), prog(t, END, .25));
+};
+</script>

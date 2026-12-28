@@ -15,6 +15,9 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
 - Schrijf na elke run je terugmelding (zie onderaan), ook als je alleen concepten maakte.
 
 ## Social (dagelijks)
+- **28 dec, van Geoff: van 29 dec t/m 11 jan loopt de formattest. `docs/social/FORMAT-TEST.md` wint van je taaktekst
+  en van alles hieronder over formats en ritme.** Dus: elke dag precies de video uit het schema, met die caption en
+  tags; geen tekstvideo met `reel.py`, geen carrousels. De tabel met cijfers vul je elke dag aan.
 - Regels en strategie uit `docs/social/PLAYBOOK.md` blijven.
 - **27 dec: de carrousel van 26 dec is op Instagram weer als spam geweigerd (spamtest 2). Stop met carrousels op
   Instagram**, zoals je eigen regel zegt: Instagram alleen Reels; carrousels blijven als fotopost op TikTok.
@@ -38,7 +41,9 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
   "pas na 3 uur".
 
 ## Contentpakket (dagelijks)
-- Maak van een van de twee video-ideeën, tot er 12 testers zijn, een korte oproep met Geoff in beeld:
+- **28 dec: tot 11 januari maar één video-idee per dag, met Geoff in beeld** (soort "Geoff" in
+  `docs/social/FORMAT-TEST.md`): 10–16 seconden, in één keer op te nemen, zonder schermopnames of montage.
+- Maak van dat idee, tot er 12 testers zijn, om de dag een korte oproep met Geoff in beeld:
   Android-gebruikers gezocht om te testen; actie: op de wachtlijst het vakje voor de bèta aanvinken.
 
 - 28 dec: video-idee 2 van 27 dec stelde de Californische wet verkeerd voor (zie "Social"); de CEO heeft het

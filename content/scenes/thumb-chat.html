@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<!-- Format 2, "humor": a text conversation with your own thumb. Own design, no messaging app copied. -->
+<style>body{background:#0D1017}.m{max-width:410px;padding:14px 22px;border-radius:28px;font:500 31px/1.28 DM,'Noto Color Emoji';margin-top:12px;width:fit-content}
+.me{background:#2F6BFF;color:#fff;margin-left:auto;border-bottom-right-radius:8px}.th{background:#262B38;border-bottom-left-radius:8px;}
+.tm{text-align:center;color:#8E97AE;font:600 19px DM;margin:22px 0 6px}</style>
+<div class="abs" id="log" style="left:28px;right:36px;top:250px"></div>
+<div class="abs" style="left:0;right:0;top:0;height:236px;background:#151A25;border-bottom:1px solid #fff1;padding-top:112px;text-align:center"><div style="font-size:54px;line-height:1">👍</div><div style="font:700 29px DM;margin-top:8px">My thumb</div></div>
+<script>
+endCard();
+const L = [[0, 'me', 'going to bed early tonight'], [.0, 'th', 'one video'], [1.5, 'me', 'ONE.'], [2.4, 'tm', '1:14 AM'],
+  [2.9, 'me', 'why do I know how to restore a 1950s tractor'], [4.6, 'th', 'there’s a part 2'], [5.9, 'me', 'no'], [6.7, 'th', 'he paints it 🚜'], [8.0, 'me', '…what color']];
+window.DUR = 12; window.PAD = false;
+window.SOUNDS = [...L.filter(l => l[0] > 0 && l[1] !== 'tm').map(l => [l[0], 'pop']), [2.4, 'tick'], [10.1, 'ding']];
+$('#log').innerHTML = L.map(l => `<div class="${l[1] === 'tm' ? 'tm' : 'm ' + l[1]}">${l[2]}</div>`).join('');
+const els = [...$('#log').children]; let H = null;
+window.frame = t => {
+  H ??= els.map(e => e.offsetTop + e.offsetHeight);
+  let bottom = 0;
+  els.forEach((e, i) => { const q = L[i][0] === 0 ? 1 : prog(t, L[i][0], .22); show(e, q > 0 ? Math.min(1, q * 2) : 0);
+    e.style.transform = `translateY(${(1 - out(q)) * 24}px) scale(${.9 + .1 * out(q)})`; e.style.transformOrigin = L[i][1] === 'me' ? '100% 100%' : '0 100%';
+    bottom = Math.max(bottom, H[i] * out(q)); });
+  $('#log').style.transform = `translateY(${-Math.max(0, bottom - 530)}px)`;
+  show($('#end'), prog(t, 10.1, .25));
+};
+</script>

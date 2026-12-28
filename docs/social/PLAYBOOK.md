@@ -13,6 +13,12 @@ Geoff should never have to tell us what's wrong. Every run starts by looking for
 the same day. No rule in this file is a reason to keep doing something the numbers show isn't
 working: change the rule and log why.
 
+## NOW RUNNING: format test, 29 Dec – 11 Jan (wins over everything below about formats and rhythm)
+
+Six clearly different kinds of video, two each, one a day. Schedule, files, captions, tags and how we decide:
+**`docs/social/FORMAT-TEST.md`**. Read it before making or posting anything. No text-slide videos and no carousels
+until 11 January; the kill and scale rules below pause until then.
+
 ## Current strategy: reset of 2026-12-24 (wins over anything below that differs)
 
 Geoff, 2026-12-24: "the content doesn't create followers; you should change the strategy, and you

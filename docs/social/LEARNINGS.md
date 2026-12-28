@@ -4,6 +4,11 @@ Newest on top. Every Monday the daily task adds a short entry: the numbers (reac
 saves/reach, watch time, follows), what won, what lost, and what changes. "Too early" is a fine
 conclusion. Rules for deciding are in `PLAYBOOK.md`.
 
+## 2026-12-28 (later) — Geoff: test really different kinds of content
+
+He is right. What we called testing was the same video (text on a dark glow) with other words, so no result could tell
+us which *kind* works. The one video with a person in it (24 Dec) was never posted. From 29 Dec: `FORMAT-TEST.md`.
+
 ## 2026-12-28 — daily review: TikTok reach fell, new format family D (real app screen)
 
 - **Errors:** none new in Buffer. Instagram sound still refused ("Connect this Instagram channel through
