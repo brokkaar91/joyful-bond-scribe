@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 
-import { ThemeProvider } from '@/theme';
+import { Bars, ThemeProvider } from '@/theme';
 import { useSettings } from '@/store/settings';
 import { isNightHour } from '@/theme/night';
 
@@ -15,6 +15,7 @@ export default function PauseLayout() {
 
   return (
     <ThemeProvider {...(night ? { forceNight: true } : {})}>
+      <Bars />
       <Stack
         screenOptions={{
           headerShown: false,

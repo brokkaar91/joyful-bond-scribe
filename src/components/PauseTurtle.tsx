@@ -8,6 +8,7 @@ import { useTheme } from '@/theme';
 import { toneOf, type Tone } from '@/theme/colors';
 import { Thing, Turtle, type Pose, type ThingName } from '@/turtle';
 
+import Icon from './Icon';
 import { useMotionOn } from './Motion';
 
 /**
@@ -107,7 +108,11 @@ export function BreathingTurtle({ seconds, onDone, pose = 'breathe', tone = 'min
         <Him pose={pose} size={size} breathes />
       </Round>
       <View style={styles.count}>
-        <Text style={[t.numeric, { fontSize: 32, lineHeight: 38, minWidth: 66, textAlign: 'right', color: c.textPrimary }]}>{left === 0 ? '✓' : left < 100 ? tr('{n}s', { n: left }) : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}</Text>
+        {left === 0 ? (
+          <Icon name="check" size={32} color={c.accent} strokeWidth={3.4} />
+        ) : (
+          <Text style={[t.numeric, { fontSize: 32, lineHeight: 38, minWidth: 66, textAlign: 'right', color: c.textPrimary }]}>{left < 100 ? tr('{n}s', { n: left }) : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}</Text>
+        )}
         <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 23, color: c.textSecondary }]}>{left === 0 ? tr('Well done.') : breathingIn ? tr('Breathe in…') : tr('Breathe out…')}</Text>
       </View>
       <View style={styles.blocks}>
@@ -163,7 +168,7 @@ function Sign({ title, text, width }: { title: string; text: string; width: numb
 
 const styles = StyleSheet.create({
   stage: { alignItems: 'center', gap: 6 },
-  count: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
+  count: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 38, marginTop: 4 },
   blocks: { flexDirection: 'row', gap: 5 },
   board: { backgroundColor: '#A66B33', borderColor: '#10243E', borderWidth: 3, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 6 },
 });

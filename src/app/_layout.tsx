@@ -10,7 +10,6 @@ import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
-import { SystemBars } from 'react-native-edge-to-edge';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
@@ -30,7 +29,7 @@ import { settleIn } from '@/services/settleIn';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { ThemeProvider, useTheme } from '@/theme';
+import { Bars, ThemeProvider, useTheme } from '@/theme';
 import { useGame } from '@/game/store';
 
 /** However slow the phone: after this the screens are there, shield or not. */
@@ -184,7 +183,7 @@ export default function RootLayout() {
 
 /** Inside the theme, so that what is behind and around the screens has its colors too. */
 function Screens({ ready, covered, language }: { ready: boolean; covered: boolean; language: string }) {
-  const { c, isNight } = useTheme();
+  const { c } = useTheme();
   const boot = { flex: 1, backgroundColor: c.bg };
   // Behind the screens too: otherwise a night look flashes light while one opens.
   useEffect(() => {
@@ -192,8 +191,7 @@ function Screens({ ready, covered, language }: { ready: boolean; covered: boolea
   }, [c.bg]);
   return (
       <>
-        {/* The clock at the top and the buttons at the bottom: dark by day, light at night. */}
-        <SystemBars style={isNight ? 'light' : 'dark'} />
+        <Bars />
         {/* No screen renders before the database is open: every screen reads it,
             and a cold start can land on any of them (a pause, a notification). */}
         {ready ? (

@@ -1148,7 +1148,7 @@ describe('the minutes next to the phone\'s clock', () => {
     await start(clock(22, 20));
     await user.opens(IG);
     await user.uses(IG);
-    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(22, 30), title: 'Instagram, 1h left today' });
+    expect(mockPhone.clock).toEqual({ pkg: IG, until: clock(22, 30), title: 'Instagram, 60 min left today' });
     await user.waits(10.1);
     await user.needsItNow(IG);
     expect(mockPhone.clock?.title).toBe('Instagram');
