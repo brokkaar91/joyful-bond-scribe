@@ -124,7 +124,7 @@ export default function SiteKeyScreen() {
           ].map(([title, sub], i) => (
             <View key={title} style={styles.step}>
               <View style={[styles.dot, { backgroundColor: 'rgba(52,211,153,0.18)' }]}>
-                <Text style={[t.caption, { fontWeight: '800', color: c.accent }]}>{i + 1}</Text>
+                <Text style={[t.caption, { fontFamily: t.label?.fontFamily, color: c.accent }]}>{i + 1}</Text>
               </View>
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{title}</Text>

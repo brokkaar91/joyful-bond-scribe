@@ -53,7 +53,7 @@ export default function ListRow({
         <Text style={[t.heading, { color }]}>{title}</Text>
         {detail ? <Text style={[t.caption, { color: c.textSecondary }]}>{detail}</Text> : null}
       </View>
-      {value ? <Text style={[t.caption, { fontWeight: '700', color: c.link }]}>{value}</Text> : null}
+      {value ? <Text style={[t.caption, { fontFamily: t.label?.fontFamily, color: c.link }]}>{value}</Text> : null}
       {toggle ? <Toggle value={toggle.value} onChange={toggle.onChange} label={title} /> : null}
       {onPress && !toggle && !switchOn ? <Icon name="chev" size={18} color={c.textSecondary} /> : null}
     </>

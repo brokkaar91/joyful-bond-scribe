@@ -7,7 +7,7 @@ import { join } from 'path';
  * Android 14, 2026-12-27), because the size was changed and the line was not.
  */
 const SRC = join(__dirname, '..', '..');
-/** Below this the tails of g, p and y are cut: DM Sans needs more room than our display font. */
+/** Below this the tails of g, p and y are cut: Nunito needs more room than our display font. */
 const ROOM = { display: 1.06, text: 1.14 };
 
 const files = (dir: string): string[] =>
@@ -51,4 +51,14 @@ it('gives every text a line that is high enough for its letters', () => {
     }
   }
   expect(tight).toEqual([]);
+});
+
+/**
+ * Every weight is a letter file of its own. Asked for a weight next to one of them,
+ * Android finds no such file and quietly draws the words in its own letters.
+ */
+it('never asks for a weight next to our own letters', () => {
+  // The drawing of Android's own settings screen is meant to look like Android.
+  const own = files(SRC).filter((f) => !f.endsWith('SettingsPhone.tsx') && /fontWeight/.test(readFileSync(f, 'utf8')));
+  expect(own.map((f) => f.slice(SRC.length + 1))).toEqual([]);
 });

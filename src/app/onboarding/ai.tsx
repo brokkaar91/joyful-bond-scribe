@@ -109,7 +109,7 @@ export default function AiStep() {
       >
         <View style={styles.row}>
           <AppIcon packageName="com.openai.chatgpt" label="ChatGPT" size={34} />
-          <Text style={[t.caption, { fontSize: 14, fontWeight: '600', color: c.textSecondary }]}>{tr('Opening ChatGPT')}</Text>
+          <Text style={[t.caption, { fontSize: 14, fontFamily: t.label?.fontFamily, color: c.textSecondary }]}>{tr('Opening ChatGPT')}</Text>
         </View>
         <Text style={[t.stat, { fontSize: 24, lineHeight: 28, color: c.textPrimary }]}>{tr('Can you do this without AI?')}</Text>
         <View style={[styles.fakeBtn, { backgroundColor: c.accent }]}>

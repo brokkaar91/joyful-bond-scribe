@@ -5,6 +5,8 @@ import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { MIN_TOUCH, radius, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
+import Icon from './Icon';
+
 /** Small rounded label: activity, need, warning. */
 export function Chip({
   label,
@@ -116,7 +118,7 @@ export function Tile({
           { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : c.glassBorder },
         ]}
       >
-        {selected ? <Text style={[styles.tick, { color: c.glass }]}>✓</Text> : null}
+        {selected ? <Icon name="check" size={15} color={c.glass} strokeWidth={3.4} /> : null}
       </View>
     </Pressable>
   );
@@ -282,7 +284,6 @@ const styles = StyleSheet.create({
   tileCompact: { paddingHorizontal: space.md, gap: space.sm },
   checkCompact: { width: 22, height: 22, borderRadius: 11 },
   check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  tick: { fontSize: 15, fontWeight: '800', lineHeight: 18 },
   segmented: {
     flexDirection: 'row',
     borderRadius: 18,

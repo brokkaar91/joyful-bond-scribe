@@ -31,7 +31,7 @@ export default function FactCard({ fact, compact = false }: { fact: Fact; compac
       <Text style={[t.body, { color: c.textPrimary }]}>
         {before}
         {fact.highlight ? (
-          <Text style={{ fontWeight: '700', color: c.textPrimary }}>{fact.highlight}</Text>
+          <Text style={{ fontFamily: t.label?.fontFamily, color: c.textPrimary }}>{fact.highlight}</Text>
         ) : null}
         {after}
       </Text>

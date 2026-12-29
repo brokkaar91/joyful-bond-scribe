@@ -45,7 +45,7 @@ export default function StatusLight({ status }: { status: Protection }) {
       style={[styles.pill, { backgroundColor: look.back, borderColor: look.edge }]}
     >
       <Animated.View style={[styles.dot, { backgroundColor: look.color }, blink]} />
-      <Text numberOfLines={1} style={[t.caption, { flexShrink: 1, fontWeight: '700', color: look.text }]}>{look.label}</Text>
+      <Text numberOfLines={1} style={[t.caption, { flexShrink: 1, fontFamily: t.label?.fontFamily, color: look.text }]}>{look.label}</Text>
     </Pressable>
   );
 }

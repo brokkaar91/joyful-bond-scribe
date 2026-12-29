@@ -94,7 +94,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           {p.onPeriod ? (
             <PeriodToggle value={p.period} onChange={p.onPeriod} />
           ) : (
-            <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: c.textSecondary }]}>{tr('Today')}</Text>
+            <Text style={[t.caption, { fontSize: 12, fontFamily: t.label?.fontFamily, color: c.textSecondary }]}>{tr('Today')}</Text>
           )}
         </View>
         <View style={styles.totalRow}>

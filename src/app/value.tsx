@@ -307,9 +307,9 @@ function Scale({ paid, got, tilt }: { paid: string; got: string; tilt: -1 | 0 | 
         <Path d="M43 40h260" stroke={c.textMuted} strokeWidth={4} strokeLinecap="round" />
         <Path d="M63 40l-28 58h56zM283 40l-28 58h56z" fill="none" stroke={c.glassBorder} strokeWidth={2} />
         <Rect x={14} y={98} width={98} height={40} rx={12} fill={c.coralTint} stroke={c.coralBorder} strokeWidth={2} />
-        <SvgText x={63} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={c.textPrimary}>{paid}</SvgText>
+        <SvgText x={63} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontSize={17} fill={c.textPrimary}>{paid}</SvgText>
         <Rect x={228} y={98} width={110} height={40} rx={12} fill={c.accentTint} stroke={c.accentBorder} strokeWidth={2} />
-        <SvgText x={283} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={c.textPrimary}>{got}</SvgText>
+        <SvgText x={283} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontSize={17} fill={c.textPrimary}>{got}</SvgText>
       </G>
       <Circle cx={173} cy={40} r={7} fill={c.textMuted} />
     </Svg>
