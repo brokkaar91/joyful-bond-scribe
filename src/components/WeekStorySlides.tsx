@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { APP_WORDS } from '@/config/brand';
+import { APP_DOWNLOAD_URL } from '@/config/contact';
 import { space, useTheme } from '@/theme';
 import { day as DAY } from '@/theme/colors';
 import { tr } from '@/i18n';
@@ -9,7 +10,7 @@ import { tr } from '@/i18n';
 import GooglePlayBadge from './GooglePlayBadge';
 import Logo from './Logo';
 
-/** The top and bottom of every shared image (the week report). Always by day. */
+/** The top and bottom of every shared image (your week, your race). Always by day. */
 
 const BADGE_HEIGHT = 40;
 
@@ -29,24 +30,19 @@ export function ShareHeader({ range }: { range: string }) {
   );
 }
 
-/** The line we stand for, and Google's official Play badge. Only on the shared image. */
+/** The line we stand for, and Google's official Play badge once the app is there. Only on a shared image. */
 export function ShareFooter() {
   const { t } = useTheme();
   return (
     <View style={styles.footer}>
-      <View style={{ flex: 1 }}>
-        <Text style={[t.heading, { fontSize: 16, lineHeight: 20, color: DAY.textPrimary }]}>{tr('Less scrolling.')}</Text>
-        <Text style={[t.heading, { fontSize: 16, lineHeight: 20, color: DAY.link }]}>{tr('More living.')}</Text>
-      </View>
+      <Text style={[t.heading, { flex: 1, fontSize: 20, lineHeight: 26, color: DAY.link }]}>{tr('Slow wins.')}</Text>
       {/* Clear space of a quarter of the badge height on every side (Google's badge guidelines). */}
-      <View style={{ padding: BADGE_HEIGHT / 4, paddingRight: 0 }}>
-        <GooglePlayBadge height={BADGE_HEIGHT} />
-      </View>
+      {APP_DOWNLOAD_URL ? <View style={{ padding: BADGE_HEIGHT / 4, paddingRight: 0 }}><GooglePlayBadge height={BADGE_HEIGHT} /></View> : <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: DAY.textSecondary }]}>{tr('Go turtle mode')}</Text>}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  footer: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderTopWidth: 2, borderTopColor: DAY.hairline },
+  footer: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.sm, borderTopWidth: 2, borderTopColor: DAY.hairline },
   shareHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
 });

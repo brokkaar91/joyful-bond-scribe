@@ -118,7 +118,7 @@ export function SiteGuardCard() {
 
   return (
     <>
-      {needsAccessibility && anyOn ? <AccessibilityNotice feature={tr('Closing gambling and adult sites')} /> : null}
+      {needsAccessibility && anyOn ? <AccessibilityNotice feature={tr('Closing gambling and 18+ sites')} /> : null}
       <GlassCard style={styles.card}>
         <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('A whole kind at once')}</Text>
         <Row icon="dice" tone="gold" title={tr('Gambling sites')} sub={tr('Casinos, sports betting, poker, lotteries')}>
@@ -126,9 +126,9 @@ export function SiteGuardCard() {
           <Toggle value={guard.gambling} onChange={(v) => toggle('gambling', v)} label={tr('Gambling sites')} />
         </Row>
         <View style={[styles.divider, { backgroundColor: c.hairline }]} />
-        <Row icon="18+" tone="coral" title={tr('Adult sites')} sub={tr('Porn, cams and escort sites')}>
+        <Row icon="18+" tone="coral" title={tr('18+ sites')} sub={tr('Sites for adults, cams and escorts')}>
           {locked && guard.adult ? <Icon name="lock" size={16} color={c.textMuted} /> : null}
-          <Toggle value={guard.adult} onChange={(v) => toggle('adult', v)} label={tr('Adult sites')} />
+          <Toggle value={guard.adult} onChange={(v) => toggle('adult', v)} label={tr('18+ sites')} />
         </Row>
         <Text style={[t.caption, { color: c.textMuted }]}>{tr('In Chrome, Samsung Internet, Firefox, Brave and Edge. Only the web address is read, never the page.')}</Text>
       </GlassCard>

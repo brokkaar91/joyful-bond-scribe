@@ -3,13 +3,16 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bar, BottomSheet, GlassCard, Icon, KeyboardRoom, Part, PrimaryButton, ScreenBackground, TAB_BAR_HEIGHT, thud } from '@/components';
+import { useShareCard } from '@/components/ShareCard';
+import RaceCard, { raceLine, type SharedRace } from '@/game/RaceCard';
 import Track from '@/game/Track';
 import { Avatar, GameHeader } from '@/game/parts';
-import { BADGES, BADGE_SHELLS, RANKS, badgeCount, tierOf, type BadgeId, type Race, type Tier } from '@/game/rules';
+import { BADGES, BADGE_SHELLS, RANKS, badgeCount, raceFrom, standings, tierOf, type BadgeId, type Race, type Tier } from '@/game/rules';
 import { NAME_MAX, useGame } from '@/game/store';
 import { usePlay, type PlayNow } from '@/game/usePlay';
 import { BADGE_LOOK, badgeGoal, badgeName, placeWord, rankName, rivalLine, runnerName, shellsWord, skinName } from '@/game/words';
 import { dateLocale, tr, trCount } from '@/i18n';
+import { shareUrl } from '@/lib/feedback';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { toneOf } from '@/theme/colors';
 import { Thing, Turtle, useSkin, type SkinId } from '@/turtle';
@@ -24,6 +27,13 @@ export default function RaceTab() {
   const insets = useSafeAreaInsets();
   const play = usePlay();
   const [badge, setBadge] = useState<BadgeId | null>(null);
+  const { share, making, layer } = useShareCard();
+  /** Animals and shells only: never an app, never a minute. */
+  const send = (what: SharedRace) => {
+    thud();
+    const text = tr('{line} My turtle and I play Turtle Mode: you win by putting your phone away.', { line: raceLine(what) });
+    void share(<RaceCard {...what} />, [text, shareUrl()].filter(Boolean).join('\n'), tr('Share my race'));
+  };
   if (!play) {
     return (
       <ScreenBackground>
@@ -44,9 +54,21 @@ export default function RaceTab() {
       <KeyboardRoom>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingTop: insets.top + space.sm, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl }]}>
           <GameHeader play={play} />
-          <View>
-            <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{tr('The race')}</Text>
-            <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{left === 0 ? tr('The last day. Tomorrow morning you get your prize.') : trCount(left, 'Until Sunday. {n} more day after today.', 'Until Sunday. {n} more days after today.')}</Text>
+          <View style={styles.top}>
+            <View style={{ flex: 1 }}>
+              <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{tr('The race')}</Text>
+              <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{left === 0 ? tr('The last day. Tomorrow morning you get your prize.') : trCount(left, 'Until Sunday. {n} more day after today.', 'Until Sunday. {n} more days after today.')}</Text>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('Share my race')}
+              disabled={making}
+              onPress={() => send({ race: play.race, name: play.name, when: tr('This week'), over: false })}
+              style={({ pressed }) => [styles.share, { backgroundColor: c.lime, borderColor: c.ink, borderBottomColor: c.limeEdge, opacity: pressed ? 0.8 : 1 }]}
+            >
+              <Icon name="share" size={18} color={c.textOnAccent} strokeWidth={2.4} />
+              <Text style={[t.button, { fontSize: 16, lineHeight: 21, color: c.textOnAccent }]}>{tr('Share')}</Text>
+            </Pressable>
           </View>
           <Track play={play} />
           <Standings play={play} />
@@ -56,11 +78,12 @@ export default function RaceTab() {
           <View style={styles.badges}>
             {BADGES.map(({ id }) => <Badge key={id} id={id} count={badgeCount(id, play.game)} onPress={() => setBadge(id)} />)}
           </View>
-          {play.game.races.length > 0 ? <PastRaces races={play.game.races} /> : null}
+          {play.game.races.length > 0 ? <PastRaces races={play.game.races} onShare={(r) => send({ race: standings({ mine: r.mine, hare: r.hare, weekday: 6, hour: 24, from: raceFrom(play.game, r.week) }), name: play.name, when: tr('Week of {day}', { day: weekDay(r.week) }), over: true })} /> : null}
           <Text style={[t.caption, styles.note, { color: c.textMuted }]}>{tr('Everything here stays on your phone. The others are animals, not people.')}</Text>
         </ScrollView>
       </KeyboardRoom>
       <BadgeSheet id={badge} play={play} onClose={() => setBadge(null)} />
+      {layer}
     </ScreenBackground>
   );
 }
@@ -247,20 +270,22 @@ function BadgeSheet({ id, play, onClose }: { id: BadgeId | null; play: PlayNow; 
 }
 
 /** The last races, newest first. */
-function PastRaces({ races }: { races: Race[] }) {
+const weekDay = (key: string) => new Date(`${key}T12:00:00`).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
+
+function PastRaces({ races, onShare }: { races: Race[]; onShare: (race: Race) => void }) {
   const { c, t } = useTheme();
-  const day = (key: string) => new Date(`${key}T12:00:00`).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
   return (
     <View style={{ gap: space.md }}>
       <Part title={tr('Earlier races')} />
       <GlassCard padded={false} style={styles.list}>
         {[...races].reverse().slice(0, 5).map((r, i) => (
-          <View key={r.week} accessible style={[styles.runner, i > 0 && { borderTopWidth: 2, borderTopColor: c.hairline }]}>
+          <Pressable key={r.week} accessibilityRole="button" accessibilityHint={tr('Share my race')} onPress={() => onShare(r)} style={[styles.runner, i > 0 && { borderTopWidth: 2, borderTopColor: c.hairline }]}>
             <View style={styles.place}>{r.place <= 3 ? <Thing name={r.place === 1 ? 'gold' : r.place === 2 ? 'silver' : 'bronze'} size={32} /> : <Text style={[t.heading, { color: c.textSecondary }]}>{r.place}</Text>}</View>
-            <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Week of {day}', { day: day(r.week) })}</Text>
+            <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('Week of {day}', { day: weekDay(r.week) })}</Text>
             <Text style={[t.button, { fontSize: 16, color: c.textPrimary }]}>{r.mine}</Text>
             <Thing name="shell" size={20} />
-          </View>
+            <Icon name="share" size={18} color={c.textSecondary} strokeWidth={2.2} />
+          </Pressable>
         ))}
       </GlassCard>
     </View>
@@ -269,6 +294,8 @@ function PastRaces({ races }: { races: Race[] }) {
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: space.lg, gap: space.md },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  share: { minHeight: 50, paddingHorizontal: space.base, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, flexDirection: 'row', alignItems: 'center', gap: 6 },
   list: { paddingHorizontal: space.md, paddingVertical: 4 },
   runner: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: 8 },
   place: { width: 34, alignItems: 'center' },

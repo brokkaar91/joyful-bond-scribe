@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { Bar, BottomSheet, GlassCard, LogoLockup, Part, Pill, PrimaryButton, ThingTile } from '@/components';
 import { tr, trCount } from '@/i18n';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { day as DAY } from '@/theme/colors';
 import { Thing, Turtle, type ThingName } from '@/turtle';
 
 import { DAYS_A_SPARE, MOST_SPARE, SHELLS, type QuestNow, type RivalId, type Runner } from './rules';
@@ -126,8 +127,9 @@ export function Reward({ shells, off = false, size = 15 }: { shells: number; off
 // ------------------------------------------------------------------ the race
 
 /** The face of someone in the race. */
-export function Avatar({ id, size = 44 }: { id: Runner['id']; size?: number }) {
-  const { c } = useTheme();
+export function Avatar({ id, size = 44, byDay = false }: { id: Runner['id']; size?: number; /** On a shared picture, which is always by day. */ byDay?: boolean }) {
+  const { c: now } = useTheme();
+  const c = byDay ? DAY : now;
   const rival: Record<RivalId, ThingName | null> = { whale: 'whale', hare: null, puffer: 'puffer', crab: 'crab', snail: 'snail', octopus: 'octopus' };
   const mine = id === 'me' || id === 'ghost';
   return (

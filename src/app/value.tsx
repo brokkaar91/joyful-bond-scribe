@@ -13,7 +13,7 @@ import {
 } from '@/components';
 import { PLAN_AMOUNTS, PREMIUM_PREVIEW, euro } from '@/config/billing';
 import { getSetting, setSetting } from '@/db/repositories';
-import { language, tr, trCount } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 import { phoneRegion } from '@/i18n/detect';
 import { formatDecimal, formatDuration } from '@/lib/format';
 import { sumPackages } from '@/lib/usage';

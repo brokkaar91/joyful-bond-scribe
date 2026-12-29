@@ -28,8 +28,8 @@ const ROWS = [
     get label() { return tr('Only if you switch it on'); },
     get body() {
       return FEATURES.browserAi
-        ? tr('Websites you close (your own list, or gambling and adult sites) and AI sites: only the address in your browser, never the page.')
-        : tr('Websites you close (your own list, or gambling and adult sites): only the address in your browser, never the page.');
+        ? tr('Websites you close (your own list, or gambling and 18+ sites) and AI sites: only the address in your browser, never the page.')
+        : tr('Websites you close (your own list, or gambling and 18+ sites): only the address in your browser, never the page.');
     },
   },
   {

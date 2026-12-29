@@ -1,9 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, ScrollView, Share, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Sharing from 'expo-sharing';
-import { captureRef } from 'react-native-view-shot';
 
 import {
   Icon,
@@ -13,6 +11,7 @@ import {
   UsageAccessNotice,
   useNeedsUsageAccess,
 } from '@/components';
+import { useShareCard } from '@/components/ShareCard';
 import { WeekReportCard, WeekReportTiles, type ShareGame } from '@/components/WeekReport';
 import { APP_NAME } from '@/config/brand';
 import { placeWord, rankName, shellsWord } from '@/game/words';
@@ -26,27 +25,6 @@ import { useAppIcons } from '@/store/icons';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 import { Turtle } from '@/turtle';
-
-/** The shared image: 9:16, drawn at this size and saved at 1080 × 1920. */
-const CARD_W = 360;
-const CARD_H = 640;
-
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
-
-/** A share image that fails to draw must not take the app down: the text is shared instead. */
-class ShareBoundary extends React.Component<{ onError: () => void; children: React.ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override componentDidCatch() {
-    this.props.onError();
-  }
-  override render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 
 /**
  * Your week on one screen (Geoff, 2026-12-07: WR2A, in place of the ten-screen
@@ -68,10 +46,6 @@ export default function WeekReportScreen() {
   // instead of "Reading your week…" for ever. `attempt` reads it again.
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [making, setMaking] = useState(false);
-  const cardFailed = useRef(false);
-  const cardRef = useRef<View>(null);
-  const { width: winW, height: winH } = useWindowDimensions();
 
   useEffect(() => {
     if (demo) return;
@@ -85,37 +59,7 @@ export default function WeekReportScreen() {
       });
   }, [demo, needsUsage, attempt]);
 
-  /**
-   * Draw the image on screen, save it and open Android's share sheet. It is
-   * drawn in view, not off screen: capturing a view off screen closed the app
-   * on Android (Geoff, 2026-10-04).
-   */
-  async function share(): Promise<void> {
-    if (!story || making) return;
-    if (Platform.OS === 'web') {
-      await shareText(story);
-      return;
-    }
-    cardFailed.current = false;
-    setMaking(true);
-    try {
-      // Two frames and a little more: laid out and painted before the capture.
-      await nextFrame();
-      await nextFrame();
-      await wait(150);
-      if (cardFailed.current || !cardRef.current) throw new Error('image not drawn');
-      const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile', width: 1080, height: 1920 });
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: tr('Share your week') });
-      } else {
-        await shareText(story);
-      }
-    } catch {
-      await shareText(story);
-    } finally {
-      setMaking(false);
-    }
-  }
+  const { share, making, layer } = useShareCard();
 
   if (needsUsage && !demo) {
     return (
@@ -162,7 +106,6 @@ export default function WeekReportScreen() {
   }
 
   const range = formatWeekRange(new Date(keyStart(story.range.first)));
-  const scale = Math.min(1, (winW - 32) / CARD_W, (winH - insets.top - insets.bottom - 96) / CARD_H);
 
   return (
     <ScreenBackground>
@@ -183,7 +126,7 @@ export default function WeekReportScreen() {
           accessibilityRole="button"
           accessibilityHint={tr('Only totals are shared: never which apps.')}
           disabled={making}
-          onPress={() => void share()}
+          onPress={() => void share(<WeekReportCard story={story} game={game} />, summaryText(story), tr('Share your week'))}
           style={({ pressed }) => [styles.share, { backgroundColor: c.lime, borderColor: c.ink, borderBottomColor: c.limeEdge, opacity: pressed || making ? 0.8 : 1 }]}
         >
           <Icon name="share" size={18} color={c.textOnAccent} strokeWidth={2.4} />
@@ -199,28 +142,12 @@ export default function WeekReportScreen() {
         </Text>
       </ScrollView>
 
-      {/* The image being shared, in view at a fixed 9:16 (scaled down to fit; the image is not). */}
-      {making ? (
-        <View style={[StyleSheet.absoluteFill, styles.center, styles.making]} pointerEvents="none">
-          <View style={{ transform: [{ scale }] }}>
-            <View ref={cardRef} collapsable={false}>
-              <ShareBoundary onError={() => (cardFailed.current = true)}>
-                <WeekReportCard story={story} game={game} />
-              </ShareBoundary>
-            </View>
-          </View>
-          <Text style={[t.caption, { color: '#DCE8F0' }]}>{tr('Making your image…')}</Text>
-        </View>
-      ) : null}
+      {layer}
     </ScreenBackground>
   );
 }
 
-/** The week as text, when an image cannot be made. Never throws: sharing is optional. */
-async function shareText(story: WeekStory): Promise<void> {
-  await Share.share({ message: summaryText(story) }).catch(() => undefined);
-}
-
+/** The week as text, when an image cannot be made. */
 function summaryText(story: WeekStory): string {
   const lines = [
     story.wonBack > 0
@@ -239,5 +166,4 @@ const styles = StyleSheet.create({
   round: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
   share: { minHeight: 50, paddingHorizontal: space.base, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, flexDirection: 'row', alignItems: 'center', gap: 6 },
   content: { paddingHorizontal: space.base, gap: space.md },
-  making: { gap: space.md, backgroundColor: '#0A1C30' },
 });

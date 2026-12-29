@@ -6,7 +6,6 @@ import { WEEKLY_REPORT_HOUR, WEEKLY_REPORT_WEEKDAY } from '@/config/constants';
 import type { Entitlement } from '@/lib/premium';
 import { NEVER_ASKED, timeToAskNotifications, type NotificationsAsked } from '@/lib/askNotifications';
 import { trialReminder } from '@/lib/trial';
-import { planKindOf } from '@/lib/value';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { PauseLoopNative } from '@/native/PauseLoopNative';

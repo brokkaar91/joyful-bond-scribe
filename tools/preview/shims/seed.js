@@ -14,7 +14,6 @@ export async function seed(h) {
   if (cfg.seen) await set('trial.seenNew', 999);
   if (cfg.free) await set('trial.asFree', true);
   // Someone who had an earlier version still has to be moved in (src/services/settleIn.ts).
-  if (!cfg.old && !cfg.each) await set('oneTotal', true);
   if (!cfg.onboarded) {
     for (const a of cfg.chosen ? APPS.slice(0, cfg.apps) : []) await h.runAsync('INSERT INTO apps (package, label, category, selected) VALUES (?, ?, ?, ?)', [a[0], a[1], 'scroll', 1]);
     return;
@@ -36,13 +35,7 @@ export async function seed(h) {
   if (instead.length > 0) await set('instead', instead);
   const first = key(new Date(started));
   const deal = { day: cfg.agree, stretch: 10, from: 22.5, till: 7, times: cfg.rules ? 8 : null, lock: cfg.rules || cfg.own > 0, own: (cfg.rules || cfg.own > 0) && chosen[1] ? { [chosen[1][0]]: cfg.own || 20 } : {} };
-  if (!cfg.old && !cfg.each) await set('agreement', { saved: { deal, started: first, changedAt: started }, apps: Object.fromEntries(chosen.map((a) => [a[0], first])) });
-  // An agreement for each app, as it was before 2026-12-28.
-  if (cfg.each) {
-    const sentence = (more) => ({ day: 30, stretch: 10, from: 22.5, early: null, times: null, longer: false, lock: false, ...more });
-    const words = [sentence({}), sentence({ day: 20, lock: true }), sentence({ day: 60, stretch: 15, from: null }), sentence({ day: null, stretch: 15, from: 22 })];
-    await set('deals', { base: words[0], deals: Object.fromEntries(chosen.map((a, i) => [a[0], { deal: words[i % words.length], started: first, changedAt: started }])) });
-  }
+  await set('agreement', { saved: { deal, started: first, changedAt: started }, apps: Object.fromEntries(chosen.map((a) => [a[0], first])) });
   /** Minutes in each app today, and how much of the day an app takes on other days. */
   const used = [28, 16, 9, 6, 0, 4];
   const share = [0.42, 0.3, 0.18, 0.1, 0, 0];
@@ -50,7 +43,7 @@ export async function seed(h) {
   for (let ago = Math.min(40, cfg.days); ago >= (cfg.used ? 0 : 1); ago--) {
     const all = cfg.agree ?? 90;
     log[key(new Date(now - ago * DAY))] = Object.fromEntries(chosen.map((a, i) => {
-      const min = (minutes, more = {}) => [a[0], { spent: Math.round(minutes) * 60000, run: 0, left: 0, opens: Math.ceil(minutes / 9), passed: Math.ceil(minutes / 7), extras: 0, ...(cfg.broken ? {} : { extra: 0 }), day: cfg.each ? [30, 20, 60, null][i % 4] : cfg.agree, ...more }];
+      const min = (minutes, more = {}) => [a[0], { spent: Math.round(minutes) * 60000, run: 0, left: 0, opens: Math.ceil(minutes / 9), passed: Math.ceil(minutes / 7), extras: 0, ...(cfg.broken ? {} : { extra: 0 }), day: cfg.agree, ...more }];
       if (ago > 0) return min(all * share[i] * (0.6 + rnd(ago, i) * 0.35), { emergency: i === 0 && (ago === 12 || ago === 25), did: instead.length > 0 && ago % 2 === 0 ? { [instead[(ago / 2 + i) % instead.length]]: 1 } : {} });
       const together = chosen.reduce((sum, _, k) => sum + (used[k] ?? 0), 0);
       // `&left=3`: so many minutes left today; used=all: none.
@@ -58,17 +51,12 @@ export async function seed(h) {
       return min(Math.max(0, (used[i] ?? 0) + (i === 0 ? more : 0)));
     }));
   }
-  if (!cfg.old) await set('dealLog', log);
-  if (cfg.game && !cfg.old && !cfg.each) {
+  await set('dealLog', log);
+  if (cfg.game) {
     const { game, news } = exampleGame(new Date(now));
     await set('game', { game: { ...game, quests: null }, news: cfg.news ? news : null });
   }
   await set('turtle', { skin: cfg.skin, name: cfg.name });
-  if (cfg.old) {
-    const timers = Object.fromEntries(chosen.map((a) => [a[0], Math.max(5, Math.round((usual[a[0]] * 0.7) / 5) * 5)]));
-    await set('appTimers', timers);
-    await set('budgetMin', Object.values(timers).reduce((x, y) => x + y, 0));
-  }
   if (cfg.premium) {
     await set('entitlement', { active: true, kind: cfg.trial ? 'trial' : 'subscription', productId: 'screenlimit_premium:yearly', expiresAt: now + (cfg.trial ? 29 : 200) * DAY, willRenew: true, purchasedAt: started, managementUrl: null });
     await set('blockedSites', ['reddit.com', '9gag.com']);
@@ -97,7 +85,6 @@ export async function seed(h) {
   const running = cfg.plans.startsWith('now');
   const word = { nl: 'Studeren', de: 'Lernen', fr: 'Révisions' }[cfg.lang] ?? 'Study';
   const plans = [
-    ...(cfg.old ? [['evening', { nl: 'Bedtijd' }[cfg.lang] ?? 'Bedtime', [0, 1, 2, 3, 4, 5, 6], 22.5, 7, chosen.map((a) => a[0]), 0]] : []),
     ...(cfg.plans === '0' ? [] : [['study', word, running ? [0, 1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], running ? Math.max(0, half - 1) : 9, running ? Math.min(23.5, half + 1.5) : 12, ['*'], cfg.plans === 'nowlocked' ? 1 : 0]]),
     ...(cfg.plans === '2' ? [['dinner', { nl: 'Eten' }[cfg.lang] ?? 'Dinner', [0, 1, 2, 3, 4, 5, 6], 18, 19, chosen.slice(0, 2).map((a) => a[0]), 1]] : []),
   ];

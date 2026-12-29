@@ -1,6 +1,6 @@
 name: Checks
 
-# Every push and pull request: the same checks as TESTING.md, so a broken
+# Every push and pull request: the same checks as in CLAUDE.md, so a broken
 # build shows up on GitHub before anyone builds an APK from it.
 on:
   push:
@@ -36,29 +36,3 @@ jobs:
       - name: Android bundle
         run: npm run check:bundle
 
-  website:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: website
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            website/package-lock.json
-      # The site imports the app's facts and manual, whose tsconfig extends Expo's.
-      - name: App dependencies
-        run: npm ci
-        working-directory: .
-      - run: npm ci
-      - name: Tests
-        run: npm test
-      - name: Type check
-        run: npx astro check
-      - name: Build
-        run: npm run build

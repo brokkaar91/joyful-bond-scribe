@@ -60,7 +60,7 @@ export default function SiteBlockedScreen() {
     return () => sub.remove();
   }, [leave]);
 
-  const what = category === 'adult' ? tr('adult sites') : tr('gambling sites');
+  const what = category === 'adult' ? tr('18+ sites') : tr('gambling sites');
   const sub = lock
     ? lock.until
       ? friend

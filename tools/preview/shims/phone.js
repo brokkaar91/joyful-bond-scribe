@@ -35,9 +35,6 @@ export const cfg = {
   left: get('left', '') === '' ? null : Number(get('left', '')),
   plans: get('plans', '1'),
   quiet: Number(get('quiet', '0')),
-  // old=1: someone who had separate limits and a Bedtime. old=2: an agreement for each app.
-  old: get('old', '0') === '1',
-  each: get('old', '0') === '2',
   // broken=1: a number is missing from every kept day (found on a real Android, 2026-12-29).
   broken: get('broken', '0') === '1',
   // game=0: it begins today. news=1: this morning's news is still to be seen. skin=coral, name=Flash.
