@@ -30,6 +30,8 @@ export const cfg = {
   // agree=90: minutes a day together. rules=1: every rule behind the +. left=3: so many minutes left today.
   agree: get('agree', '90') === 'none' ? null : Number(get('agree', '90')),
   rules: get('rules', '0') === '1',
+  // own=20: only TikTok has a limit of its own, and used up is used up.
+  own: Number(get('own', '0')),
   left: get('left', '') === '' ? null : Number(get('left', '')),
   plans: get('plans', '1'),
   quiet: Number(get('quiet', '0')),

@@ -34,7 +34,7 @@ export async function seed(h) {
   const instead = cfg.instead ? cfg.instead.split(',') : [];
   if (instead.length > 0) await set('instead', instead);
   const first = key(new Date(started));
-  const deal = { day: cfg.agree, stretch: 10, from: 22.5, till: 7, times: cfg.rules ? 8 : null, lock: cfg.rules, own: cfg.rules && chosen[1] ? { [chosen[1][0]]: 20 } : {} };
+  const deal = { day: cfg.agree, stretch: 10, from: 22.5, till: 7, times: cfg.rules ? 8 : null, lock: cfg.rules || cfg.own > 0, own: (cfg.rules || cfg.own > 0) && chosen[1] ? { [chosen[1][0]]: cfg.own || 20 } : {} };
   if (!cfg.old && !cfg.each) await set('agreement', { saved: { deal, started: first, changedAt: started }, apps: Object.fromEntries(chosen.map((a) => [a[0], first])) });
   // An agreement for each app, as it was before 2026-12-28.
   if (cfg.each) {

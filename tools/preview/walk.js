@@ -24,7 +24,7 @@ let bad = 0, n = 0, turn = 0;
   }
   async function once(name, at, query, f, start) {
     const ctx = await b.newContext({ viewport: { width: 380, height: 900 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', reducedMotion: 'reduce' });
-    const p = await ctx.newPage(); p.setDefaultTimeout(2500); const errs = [], log = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());
+    const p = await ctx.newPage(); p.setDefaultTimeout(Number(process.env.PATIENCE ?? 2500)); const errs = [], log = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => d.accept());
     await p.clock.install({ time: new Date(at) });
     await p.goto(`${base}${start}?lang=nl&apps=3${query}`, { timeout: 40000 }); await p.clock.runFor(2500); await p.waitForTimeout(900); await p.clock.runFor(500);
     const settle = async () => { await p.waitForTimeout(170); await p.clock.runFor(700); await p.waitForTimeout(170); await p.clock.runFor(300); await p.waitForTimeout(60); };
@@ -72,9 +72,9 @@ let bad = 0, n = 0, turn = 0;
       await m.wait(9); const say = await m.messages(); m.ok('een minuut voor het einde: het seintje', /Nog 1 minuut/.test(say), say);
       await m.wait(1); await m.see('dan staat hij er vanzelf voor', [/10 minuten achter elkaar/, /Nog 24 minuten vandaag/, /Kijk even op/]);
       const gone = await m.messages(); m.ok('en het seintje is weg', !/Nog 1 minuut/.test(gone), gone);
-      await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 4 min/); await m.wait(4.2);
-      await m.see('alles op: toch nog vijf, maar eerst wachten', [/Je 90 minuten zijn op/, /Toch nog 5 minuten\? Wacht dan eerst een halve minuut/]);
+      await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 4 min/); await m.wait(4.02);
       m.ok('de knop wacht mee', await m.p.getByRole('button', { name: /Toch nog 5 minuten/ }).last().isDisabled(), 'al te tikken');
+      await m.see('alles op: toch nog vijf, maar eerst wachten', [/Je 90 minuten zijn op/, /Toch nog 5 minuten\? Wacht dan eerst een halve minuut/]);
       await m.wait(0.6); await m.tap(/Toch nog 5 minuten/); await m.wait(5.1); await m.see('de volgende keer duurt het langer', /Wacht dan eerst 1 minuut/);
       await m.leave(/^Klaar$/); await m.open(YT); await m.see('en YouTube is ook op', /Je 90 minuten zijn op/); await m.leave(/Iets anders doen/);
       await m.go('/today'); await m.see('Vandaag klopt', /Op voor vandaag|Voor vandaag op|Klaar!/);
@@ -90,9 +90,9 @@ let bad = 0, n = 0, turn = 0;
       await m.go('/week'); await m.see('je maand telt mee', /\d+ keer koos je voor iets anders/);
       await m.wait(3); await m.open(IG); await m.see('de volgende keer weer een ander', new RegExp(`Ga ${first}`)); await m.leave(new RegExp(`Ga ${first}`));
     }),
-    walk('Op is op, en één app krijgt minder', `${day}14:30:00+01:00`, '&rules=1&plans=0', async (m) => {
+    walk('Op is op, en één app krijgt minder', `${day}14:30:00+01:00`, '&own=20&plans=0', async (m) => {
       await m.see('TikTok heeft een eigen limiet', /TikTok \| 16 van 20 min/);
-      await m.open(TT); await m.see('nog 4 van zijn 20', [/Haal even adem/, /Nog 4 minuten vandaag/, /Keer \d+ van 8 vandaag/]); await m.wait(0.15); await m.tap(/Open voor 4 min/); await m.wait(4.2);
+      await m.open(TT); await m.see('nog 4 van zijn 20', [/Haal even adem/, /Nog 4 minuten vandaag/]); await m.wait(0.15); await m.tap(/Open voor 4 min/); await m.wait(4.2);
       await m.see('zijn eigen minuten zijn op: het bordje', [/Je 20 minuten TikTok zijn op/, /Dicht \| tot 06:00/], /Toch nog/); await m.leave(/^Klaar$/);
       await m.wait(2); await m.open(IG); await m.see('Instagram mag nog', /Haal even adem/); await m.leave(/Iets anders doen/);
       await m.open(TT); await m.see('TikTok blijft dicht', /Je 20 minuten TikTok zijn op/, /Open voor/); await m.leave(/Iets anders doen/);
@@ -112,7 +112,7 @@ let bad = 0, n = 0, turn = 0;
     }),
     walk('Meer ruimte wacht tot morgen', `${day}14:30:00+01:00`, '&plans=0', async (m) => {
       await m.go('/deal'); await m.tap(/90 minuten\. Tik/); await m.tap(/^Meer$/); await m.see('meer begint morgen', [/2u/, /meer ruimte begint morgen/i]); await m.tap(/Afgesproken, vanaf morgen/);
-      await m.see('de zin is nieuw', [/samen 2u per dag/, /Afgesproken, vanaf morgen!/]); await m.wait(0.05); await m.see('en vandaag blijft het oude', /Dit geldt vanaf morgen\. Vandaag blijft het: 90 minuten/);
+      await m.see('de zin is nieuw', [/samen 2u per dag/, /Afgesproken, vanaf morgen!/]); await m.wait(0.05); await m.see('en vandaag blijft het oude', /Dit geldt vanaf morgen\. Vandaag blijft het: samen 90 minuten/);
       await m.go('/today'); await m.see('vandaag nog 37', /37 min/); await m.wait(60 * 16.6); await m.open(IG); await m.see('morgen twee uur', /Nog 2u vandaag|Nog 120 minuten vandaag/);
     }),
     walk('Het moment voor meldingen', `${day}14:30:00+01:00`, '&notif=0', async (m) => {
@@ -174,11 +174,16 @@ let bad = 0, n = 0, turn = 0;
       await m.wait(61); await m.open(TT); await m.see('na een uur weer gewoon', /Nog 37 minuten vandaag/); await m.leave(/Iets anders doen/);
       await m.go('/today'); await m.see('en de opdracht is gelukt', /Schild (15|30) minuten omhoog/);
     }),
-    walk('De volgende ochtend', `${day}14:30:00+01:00`, '&plans=0&instead=read', async (m) => {
+    // The made-up phone is on these apps for two hours every day: that fits in three.
+    walk('De volgende ochtend', `${day}14:30:00+01:00`, '&plans=0&instead=read&agree=180', async (m) => {
       await m.see('33 dagen op rij', /33 dagen/); await m.open(IG); await m.leave(/Ga lezen/); await m.home();
       await m.wait(60 * 17.5); await m.go('/deal'); await m.go('/today'); await m.wait(0.05);
       await m.see('hij vertelt hoe het ging', [/Gisteren is gelukt!/, /Aan je afspraak gehouden \| \+50/, /Iets anders gedaan \| \+5/, /34 dagen op rij/]);
-      await m.tap(/^(Op naar vandaag|Nieuw schild aandoen|Naar vandaag)/); await m.see('en dan de nieuwe dag', [/34 dagen/, /90 min|1u 30m/], /Gisteren is gelukt/);
+      await m.tap(/^(Op naar vandaag|Nieuw schild aandoen|Naar vandaag)/); await m.see('en dan de nieuwe dag', [/34 dagen/, /3u|180 min/], /Gisteren is gelukt/);
+    }),
+    walk('Een dag die uit de hand liep', `${day}14:30:00+01:00`, '&plans=0&agree=60&used=0', async (m) => {
+      await m.wait(60 * 17.5); await m.go('/deal'); await m.go('/today'); await m.wait(0.05);
+      await m.see('een reserveschild vangt het op, zonder verwijt', /Je reserveschild ving het op/); await m.tap(/^Op naar vandaag/); await m.see('en de rij blijft staan', /33 dagen/, /Je reserveschild/);
     }),
     walk('Iemand met losse limieten', `${day}14:30:00+01:00`, '&old=1&used=0', async (m) => {
       await m.see('ziet één keer wat er nieuw is', [/Hoi! Ik ben je schildpad/, /Nog over vandaag/]); await m.tap(/^Kom op$/); await m.see('en dan niet meer', /Nog over vandaag/, /Hoi! Ik ben je schildpad/);
