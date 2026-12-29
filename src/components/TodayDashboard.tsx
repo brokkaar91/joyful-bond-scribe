@@ -6,7 +6,7 @@ import { FEATURES } from '@/config/features';
 import { formatDuration, numberSize, weekdayLetter } from '@/lib/format';
 import type { Period, WeekBar, WhereItWent } from '@/lib/todayDashboard';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { tr, trCount } from '@/i18n';
 
 import AppIcon from './AppIcon';
 import GlassCard from './GlassCard';
@@ -14,7 +14,7 @@ import Icon from './Icon';
 import { ProgressRing } from './Primitives';
 
 /** One color per app, in the order of the list. */
-const APP_COLORS = ['#13A894', '#3FA7E8', '#F2A81D', '#EF6A76'];
+const APP_COLORS = ['#13A894', '#3FA7E8', '#F2A81D', '#9B8AE6'];
 
 export type TodayDashboardProps = {
   period: Period;
@@ -22,7 +22,7 @@ export type TodayDashboardProps = {
   onPeriod?: (p: Period) => void;
   where: WhereItWent;
   label: (pkg: string) => string;
-  /** Today's answered pauses per app (dots: green = not opened). */
+  /** Today's shields per app, and how many times they walked away. */
   pauses: Record<string, { pauses: number; letGo: number }>;
   insight: string | null;
   onSeeAll: () => void;
@@ -101,9 +101,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{formatDuration(p.where.total)}</Text>
           {p.where.deltaPct !== null ? (
             <Text style={[t.caption, { fontSize: 13, color: p.where.deltaPct <= 0 ? c.link : c.amber }]}>
-              {p.where.deltaPct <= 0
-                ? tr('▼ {pct}% against your usual by now', { pct: Math.abs(p.where.deltaPct) })
-                : tr('▲ {pct}% against your usual by now', { pct: p.where.deltaPct })}
+              {asUsual(p.where.deltaPct, p.period === 'day')}
             </Text>
           ) : null}
         </View>
@@ -131,23 +129,16 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                 >
                   <AppIcon packageName={r.packageName} label={name} size={36} />
                   <View style={styles.appMid}>
-                    <View style={styles.nameRow}>
-                      <Text numberOfLines={1} style={[t.heading, { flexShrink: 1, fontSize: 15, color: c.textPrimary }]}>
-                        {name}
+                    <Text numberOfLines={1} style={[t.heading, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>{name}</Text>
+                    {r.deltaPct !== null ? (
+                      <Text style={[t.caption, { fontSize: 13, lineHeight: 17, color: r.deltaPct <= 0 ? c.link : c.amber }]}>
+                        {asUsual(r.deltaPct)}
                       </Text>
-                      {r.deltaPct !== null ? <DeltaChip pct={r.deltaPct} /> : null}
-                    </View>
+                    ) : null}
                     {p.period === 'day' && counts && counts.pauses > 0 ? (
-                      <View style={styles.dotsRow}>
-                        <View style={styles.dots}>
-                          {Array.from({ length: Math.min(8, counts.pauses) }, (_, k) => (
-                            <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? c.bar : c.track }]} />
-                          ))}
-                        </View>
-                        <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>
-                          {tr('{n}× · {m} not opened', { n: counts.pauses, m: counts.letGo })}
-                        </Text>
-                      </View>
+                      <Text style={[t.caption, { fontSize: 13, lineHeight: 17, color: c.textMuted }]}>
+                        {trCount(counts.pauses, 'walked away {m} of 1 time', 'walked away {m} of {n} times', { m: counts.letGo })}
+                      </Text>
                     ) : null}
                   </View>
                   <View style={styles.appRight}>
@@ -175,25 +166,25 @@ export default function TodayDashboard(p: TodayDashboardProps) {
 
       <Tile>
         <Label text={tr('Opened')} />
-        <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.opens}×`}</Text>
+        <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{trCount(p.opens, 'once', '{n} times')}</Text>
         {p.opensYesterday !== null ? (
           <Text style={[t.caption, { fontSize: 12, color: p.opens <= p.opensYesterday ? c.link : c.textSecondary }]}>
             {p.opens <= p.opensYesterday
-              ? tr('▼ {n} fewer than yesterday by now', { n: p.opensYesterday - p.opens })
+              ? p.opens === p.opensYesterday ? tr('The same as yesterday by now') : tr('{n} fewer than yesterday by now', { n: p.opensYesterday - p.opens })
               : tr('{n} more than yesterday by now', { n: p.opens - p.opensYesterday })}
           </Text>
         ) : null}
       </Tile>
 
       <Tile>
-        <Label text={tr('At your shield')} />
+        <Label text={tr('Walked away')} />
         <View style={styles.ringRow}>
           <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={c.bar} id="letgo">
             <View />
           </ProgressRing>
-          <Text style={[t.numeric, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{`${p.letGo}/${p.pausesTotal}`}</Text>
+          <Text style={[t.numeric, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{tr('{n} of {total}', { n: p.letGo, total: p.pausesTotal })}</Text>
         </View>
-        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('app not opened')}</Text>
+        <Text style={[t.caption, { fontSize: 12, color: c.textSecondary }]}>{tr('times at your shield')}</Text>
       </Tile>
 
       {FEATURES.ai ? (
@@ -232,16 +223,11 @@ function Tile({ wide = false, children }: { wide?: boolean; children: React.Reac
   return <GlassCard style={[styles.tile, wide ? styles.wide : styles.half]}>{children}</GlassCard>;
 }
 
-function DeltaChip({ pct }: { pct: number }) {
-  const { c, t } = useTheme();
-  const good = pct <= 0;
-  return (
-    <View style={[styles.chip, { backgroundColor: good ? c.accentTint : c.amberTint }]}>
-      <Text style={[t.caption, { fontSize: 11, color: good ? c.link : c.amber }]}>
-        {good ? `▼ ${Math.abs(pct)}%` : `▲ ${pct}%`}
-      </Text>
-    </View>
-  );
+/** In words, not with an arrow. `byNow`: a day that is not over is compared with the same part of a usual one. */
+function asUsual(pct: number, byNow = false): string {
+  if (pct === 0) return tr('The same as usual');
+  if (byNow) return pct < 0 ? tr('{pct}% less than usual by now', { pct: -pct }) : tr('{pct}% more than usual by now', { pct });
+  return pct < 0 ? tr('{pct}% less than usual', { pct: -pct }) : tr('{pct}% more than usual', { pct });
 }
 
 function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period) => void }) {
@@ -337,13 +323,7 @@ const styles = StyleSheet.create({
   stack: { flexDirection: 'row', gap: 2, borderRadius: 6, overflow: 'hidden' },
   appRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 10, borderTopWidth: 2, minHeight: MIN_TOUCH },
   appMid: { flex: 1, gap: 5 },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   appRight: { alignItems: 'flex-end', gap: 2 },
-  chip: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8 },
-  // On a small phone the count goes under the dots, instead of breaking in two.
-  dotsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
-  dots: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
   insight: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 14 },
   seeAll: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   toggle: { flexDirection: 'row', padding: 3, borderRadius: 12, gap: 2 },

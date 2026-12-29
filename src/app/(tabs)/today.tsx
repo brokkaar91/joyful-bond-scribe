@@ -15,7 +15,7 @@ import { GameHeader, QuestCard, RaceStrip, Reward } from '@/game/parts';
 import { usePlay } from '@/game/usePlay';
 import { tr, trCount } from '@/i18n';
 import { isNight, isUsedUp, opensAt, ownMax } from '@/lib/deal';
-import { formatClock, numberSize, sizeToFit } from '@/lib/format';
+import { formatClock, sizeToFit } from '@/lib/format';
 import { restingApps } from '@/lib/premium';
 import { protectionStatus, type Protection } from '@/lib/protection';
 import { openAgain } from '@/services/plans';
@@ -175,10 +175,13 @@ function lookOf({ deal, total, quiet, session, now, mine }: PactNow, status: Pro
 /** The number of the day, and the turtle with what is left of it in his shield (Geoff, 2026-12-25: "ik wil dat hij leegloopt"). */
 function Now({ pact, status, small }: { pact: PactNow; status: Protection; small: boolean }) {
   const { c, t } = useTheme();
+  const { width } = useWindowDimensions();
   const look = lookOf(pact, status);
   if (!look) return null;
   const { tone, label, big, sub, pose, drain, move } = look;
-  const size = small ? 40 : 48;
+  // On a narrow phone he is a bit smaller, and the number takes what is left.
+  const k = width < 350 ? 0.82 : 1;
+  const size = sizeToFit(big, small ? 40 : 48, width - 2 * space.lg - 44 - 128 * k);
   const lying = pose === 'sleep';
   return (
     <Pressable
@@ -188,9 +191,9 @@ function Now({ pact, status, small }: { pact: PactNow; status: Protection; small
       onPress={() => (status === 'off' ? router.push('/health') : router.navigate('/deal'))}
       style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
     >
-      <Hero tone={tone} art={<Turtle pose={pose} height={lying ? 104 : pose === 'hidden' ? 126 : 142} move={move} {...(drain === undefined ? {} : { drain })} style={{ marginBottom: lying ? 14 : pose === 'hidden' ? 8 : -8, marginRight: 4 }} />}>
+      <Hero tone={tone} art={<Turtle pose={pose} height={k * (lying ? 104 : pose === 'hidden' ? 126 : 142)} move={move} {...(drain === undefined ? {} : { drain })} style={{ marginBottom: lying ? 14 : pose === 'hidden' ? 8 : -8, marginRight: 4 }} />}>
         <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>{label}</Text>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: numberSize(big, size, 7), lineHeight: size + 8, color: c.textPrimary }]}>{big}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: size, lineHeight: size + 8, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.caption, { fontSize: 14, lineHeight: 18, color: c.textSecondary }]}>{sub}</Text>
       </Hero>
     </Pressable>

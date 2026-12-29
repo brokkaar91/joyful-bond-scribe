@@ -30,7 +30,7 @@ export default function Library() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Awareness library')}
-      subtitle={tr('What too much phone can do, and what helps. A new one every day in Insights.')}
+      subtitle={tr('What too much phone can do, and what helps.')}
     >
       <View style={styles.filters}>
         <Pressable

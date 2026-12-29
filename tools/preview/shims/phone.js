@@ -41,6 +41,8 @@ export const cfg = {
   news: get('news', '0') === '1',
   skin: get('skin', 'classic'),
   name: get('name', 'Turbo'),
+  // look=night or look=day; as the phone (and so by day here) by default.
+  look: get('look', 'auto'),
 };
 
 export const APPS = [

@@ -15,7 +15,7 @@ import { Turtle } from '@/turtle';
 
 /**
  * Your life in years: one square per year until 80, and the ones your phone gets
- * at this pace turn coral, one by one. The key formula
+ * at this pace turn gold, one by one. The key formula
  * (CLAUDE.md): hours a day × (80 − age) ÷ 16 waking hours. Never to shame:
  * to show what is worth winning back.
  */

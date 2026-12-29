@@ -53,7 +53,7 @@ export default function About() {
     <SettingsScreen backLabel={tr('Settings')} title={tr('About & privacy')}>
       <LogoLockup height={56} fontSize={28} />
       <Text style={[t.body, { color: c.textSecondary }]}>
-        {tr('One agreement per app, and a shield that keeps an eye on it.')}
+        {tr('One agreement with yourself, and a turtle that keeps an eye on it.')}
       </Text>
 
       {promises.map((p) => (

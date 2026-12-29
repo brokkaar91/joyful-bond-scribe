@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,10 +9,10 @@ import MonthCard from '@/deal/MonthCard';
 import WeekQuestionCard from '@/deal/WeekQuestionCard';
 import { GameHeader } from '@/game/parts';
 import { usePlay } from '@/game/usePlay';
-import { tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 import { insightsDays, lastCompleteDays } from '@/lib/day';
 import { minutesOver } from '@/lib/deal';
-import { formatDuration, formatHour, formatMinutes, numberSize } from '@/lib/format';
+import { formatDuration, formatHour, formatMinutes, sizeToFit } from '@/lib/format';
 import { resistRate } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import { dayInitials, formatWeekRange } from '@/lib/week';
@@ -45,6 +45,7 @@ function against(now: number, before: number): string {
 export default function Week() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const needsUsage = useNeedsUsageAccess();
   const play = usePlay();
   const usage = useUsage();
@@ -117,15 +118,15 @@ export default function Week() {
 
   const facts: { thing: ThingName; tone: Tone; title: string; value: string }[] = [
     { thing: 'footsteps', tone: 'mint', title: tr('Times you walked away'), value: String(resist.resisted) },
-    ...(hardest === null ? [] : [{ thing: 'clock' as const, tone: 'coral' as const, title: tr('Hardest hour'), value: tr('{from} – {to}', { from: formatHour(hardest), to: formatHour((hardest + 1) % 24) }) }]),
+    ...(hardest === null ? [] : [{ thing: 'clock' as const, tone: 'gold' as const, title: tr('Hardest hour'), value: tr('{from} – {to}', { from: formatHour(hardest), to: formatHour((hardest + 1) % 24) }) }]),
     ...(agreed && agreed.agreed !== null && agreed.days > 0 ? [{ thing: 'deal' as const, tone: 'gold' as const, title: tr('Used of your agreement'), value: tr('{used} of {agreed}', { used: formatMinutes(agreed.used), agreed: formatMinutes(agreed.agreed) }) }] : []),
-    ...(earlier.days >= 4 && earlier.minutes > 0 ? [{ thing: 'week' as const, tone: 'sky' as const, title: tr('Against the week before'), value: against(now.minutes, earlier.minutes) }] : []),
+    ...(earlier.days >= 4 && earlier.minutes > 0 ? [{ thing: 'week' as const, tone: 'sky' as const, title: tr('In your apps, against the week before'), value: against(now.minutes, earlier.minutes) }] : []),
   ];
 
   return frame(
     <>
-      <Hero tone="gold" art={<Turtle pose={won ? 'trophy' : 'read'} height={138} move="idle" style={{ marginBottom: -6 }} />}>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: numberSize(big, 46, 7), lineHeight: 52, color: c.textPrimary }]}>{big}</Text>
+      <Hero tone="gold" art={<Turtle pose={won ? 'trophy' : 'read'} height={width < 350 ? 112 : 138} move="idle" style={{ marginBottom: -6 }} />}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: sizeToFit(big, 46, width - 2 * space.lg - 44 - (width < 350 ? 108 : 132)), lineHeight: 52, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>{won ? tr('Time back') : before > 0 ? tr('Your time back shows up tomorrow') : tr('In your apps this week')}</Text>
         {won ? <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Before, it was {before} a day', { before: formatMinutes(before) })}</Text> : null}
       </Hero>
@@ -187,7 +188,7 @@ function Days({ days, before }: { days: { key: string; initial: string; minutes:
       <View style={styles.chart}>
         {days.map((d) => <Text key={d.key} style={[t.button, styles.column, { fontSize: 14, lineHeight: 19, textAlign: 'center', color: c.textSecondary }]}>{d.initial}</Text>)}
       </View>
-      <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{before > 0 ? tr('Time back per day') : trCount(days.length, 'Used per day', 'Used per day')}</Text>
+      <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{before > 0 ? tr('Time back per day') : tr('Used per day')}</Text>
     </View>
   );
 }

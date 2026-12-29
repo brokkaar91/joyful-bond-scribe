@@ -14,9 +14,9 @@ import { tr } from '@/i18n';
 
 import Icon from './Icon';
 
-const TRACK_H = 4;
-const THUMB_W = 14;
-const THUMB_H = 30;
+const TRACK_H = 12;
+const THUMB_W = 28;
+const THUMB_H = 28;
 
 /** Wide enough for "1 h 30", so a number never breaks in two. */
 const TICK_WIDTH = 56;
@@ -130,9 +130,9 @@ export function DurationSlider({
           style={styles.track}
           {...pan.panHandlers}
         >
-          <View pointerEvents="none" style={[styles.rail, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
-          <View pointerEvents="none" style={[styles.rail, { width: `${pos * 100}%`, backgroundColor: c.accent }]} />
-          <View pointerEvents="none" style={[styles.thumb, { left: `${pos * 100}%`, backgroundColor: c.textPrimary }]} />
+          <View pointerEvents="none" style={[styles.rail, { backgroundColor: c.track }]} />
+          <View pointerEvents="none" style={[styles.rail, { width: `${pos * 100}%`, backgroundColor: c.bar }]} />
+          <View pointerEvents="none" style={[styles.thumb, { left: `${pos * 100}%`, backgroundColor: c.lime, borderColor: c.ink }]} />
         </View>
         <StepButton sign="plus" label={stepLabels?.[1] ?? tr('Longer')} disabled={index >= count - 1} onPress={() => step(1)} />
       </View>
@@ -166,7 +166,7 @@ export function DurationSlider({
 }
 
 function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'; label: string; disabled: boolean; onPress: () => void }) {
-  const { c, t } = useTheme();
+  const { c } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -176,13 +176,13 @@ function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'
       onPress={onPress}
       style={({ pressed }) => [
         styles.step,
-        { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: disabled ? 0.4 : pressed ? 0.7 : 1 },
+        { backgroundColor: disabled ? c.tint : c.lime, borderColor: disabled ? c.glassBorder : c.ink, borderBottomColor: disabled ? c.glassBorder : c.limeEdge, opacity: disabled ? 0.5 : pressed ? 0.7 : 1 },
       ]}
     >
       {sign === 'plus' ? (
-        <Icon name="plus" size={20} color={c.textPrimary} />
+        <Icon name="plus" size={20} color={c.textOnAccent} strokeWidth={3} />
       ) : (
-        <Text style={[t.button, { fontSize: 22, lineHeight: 28, color: c.textPrimary }]}>−</Text>
+        <Icon name="minus" size={20} color={c.textOnAccent} strokeWidth={3} />
       )}
     </Pressable>
   );
@@ -200,18 +200,14 @@ const styles = StyleSheet.create({
     height: THUMB_H,
     marginLeft: -THUMB_W / 2,
     borderRadius: THUMB_W / 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
+    borderWidth: 2.5,
   },
   step: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
+    borderRadius: 16,
     borderWidth: 2,
-    borderBottomWidth: 4,
+    borderBottomWidth: 5,
     alignItems: 'center',
     justifyContent: 'center',
   },

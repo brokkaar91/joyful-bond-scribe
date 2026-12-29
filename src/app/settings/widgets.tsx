@@ -37,12 +37,12 @@ export default function WidgetSettings() {
       subtitle={tr('What you have left on your home screen, without opening Turtle Mode.')}
     >
       <GlassCard style={styles.card}>
-        <Text style={[t.label, { color: c.textPrimary }]}>{tr('My agreements')}</Text>
+        <Text style={[t.label, { color: c.textPrimary }]}>{tr('My turtle')}</Text>
         <View onLayout={(e) => setWidth(Math.floor(e.nativeEvent.layout.width))} style={styles.picture}>
           {width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} /> : null}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('Under each app is what you have left today, and the shield empties with all of them together. The blue button closes all your apps for half an hour.')}
+          {tr('Your turtle shows what you have left today, for all your apps together. One tap on the green button, and they are closed for half an hour.')}
         </Text>
         {Platform.OS === 'android' ? <GlassButton label={tr('Put it on my home screen')} onPress={() => void addWidget(MAIN_WIDGET)} /> : null}
         <View style={styles.picture}>{width > 0 ? <TimeLeftPicture width={Math.min(width, 340)} height={164} /> : null}</View>

@@ -154,7 +154,7 @@ function Row({
         <Text numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]}>{app.label}</Text>
         {measured ? (
         <View style={styles.usage}>
-          {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: on ? c.coral : c.track }]} /> : null}
+          {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: on ? c.gold : c.track }]} /> : null}
           <Text numberOfLines={1} style={[t.caption, { flexShrink: 0, color: c.textSecondary }]}>
             {m > 0 ? formatMinutes(m) : tr('hardly used')}
           </Text>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bar, BottomSheet, GlassCard, Icon, KeyboardRoom, Part, PrimaryButton, ScreenBackground, TAB_BAR_HEIGHT, thud } from '@/components';
@@ -68,6 +68,8 @@ export default function RaceTab() {
 /** Everyone, with the first three on a medal. */
 function Standings({ play }: { play: PlayNow }) {
   const { c, t } = useTheme();
+  // On a narrow phone the pictures give way to the names.
+  const narrow = useWindowDimensions().width < 350;
   return (
     <GlassCard padded={false} style={styles.list}>
       {play.race.map((r, i) => {
@@ -78,12 +80,12 @@ function Standings({ play }: { play: PlayNow }) {
             key={r.id}
             accessible
             accessibilityLabel={`${placeWord(r.place)}. ${runnerName(r.id, play.name)}, ${shellsWord(r.shells)}. ${line}`}
-            style={[styles.runner, i > 0 && !mine && play.race[i - 1]!.id !== 'me' && { borderTopWidth: 2, borderTopColor: c.hairline }, mine && { backgroundColor: c.accentTint, borderColor: c.accentBorder, borderWidth: 2, borderRadius: 18, marginHorizontal: -6, paddingHorizontal: 6 }]}
+            style={[styles.runner, narrow && { gap: 6 }, i > 0 && !mine && play.race[i - 1]!.id !== 'me' && { borderTopWidth: 2, borderTopColor: c.hairline }, mine && { backgroundColor: c.accentTint, borderColor: c.accentBorder, borderWidth: 2, borderRadius: 18, marginHorizontal: -6, paddingHorizontal: 6 }]}
           >
-            <View style={styles.place}>
-              {r.place <= 3 ? <Thing name={r.place === 1 ? 'gold' : r.place === 2 ? 'silver' : 'bronze'} size={32} /> : <Text style={[t.heading, { color: c.textSecondary }]}>{r.place}</Text>}
+            <View style={[styles.place, narrow && { width: 26 }]}>
+              {r.place <= 3 ? <Thing name={r.place === 1 ? 'gold' : r.place === 2 ? 'silver' : 'bronze'} size={narrow ? 26 : 32} /> : <Text style={[t.heading, { color: c.textSecondary }]}>{r.place}</Text>}
             </View>
-            <Avatar id={r.id} size={42} />
+            <Avatar id={r.id} size={narrow ? 34 : 42} />
             <View style={{ flex: 1 }}>
               <Text numberOfLines={1} style={[t.bodyMedium, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>{runnerName(r.id, play.name)}</Text>
               <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary }]}>{line}</Text>

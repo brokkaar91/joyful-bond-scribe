@@ -6,7 +6,8 @@ import { useTheme } from '@/theme';
 
 /** One cloud, 120 wide and 44 high. */
 const CLOUD = 'M14 44C4 44 0 38 0 32C0 24 7 19 15 20C17 9 27 2 38 4C44 5 49 8 52 13C57 8 66 7 73 11C78 14 81 18 82 23C92 20 104 24 108 32C116 33 120 37 120 40C120 43 117 44 113 44Z';
-const STARS = [[34, 70, 1.6], [92, 28, 1.2], [150, 96, 1.4], [214, 40, 1.8], [268, 84, 1.2], [322, 30, 1.5], [360, 112, 1.6], [120, 150, 1.1], [300, 168, 1.2]] as const;
+/** High up, and at the edges further down: behind small words a star looks like an accent on a letter. */
+const STARS = [[8, 74, 1.6], [204, 16, 1.2], [226, 56, 1.8], [262, 24, 1.2], [180, 60, 1.3], [383, 62, 1.5], [6, 128, 1.3], [384, 118, 1.6], [383, 176, 1.2]] as const;
 
 /**
  * Behind every screen (docs/TURTLE.md): the beach by day, with two clouds at the

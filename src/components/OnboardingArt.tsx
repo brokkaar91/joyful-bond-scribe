@@ -108,7 +108,7 @@ function YearCell({ size, order, share, delay }: { size: number; /** Which of th
   const look = useAnimatedStyle(() => ({ opacity: Math.min(1, fill.value * 2), transform: [{ scale: 0.4 + 0.6 * fill.value }] }));
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: c.track, overflow: 'hidden' }}>
-      {share > 0 ? <Animated.View style={[{ position: 'absolute', right: 0, top: 0, bottom: 0, width: Math.round(share * size), backgroundColor: c.coral }, look]} /> : null}
+      {share > 0 ? <Animated.View style={[{ position: 'absolute', right: 0, top: 0, bottom: 0, width: Math.round(share * size), backgroundColor: c.gold }, look]} /> : null}
     </View>
   );
 }

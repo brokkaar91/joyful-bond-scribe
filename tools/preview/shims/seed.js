@@ -10,6 +10,7 @@ const rnd = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.545
 export async function seed(h) {
   const set = (k, v) => h.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [k, JSON.stringify(v)]);
   await set('language', cfg.lang);
+  if (cfg.look !== 'auto') await set('look', cfg.look);
   if (cfg.free) await set('trial.asFree', true);
   // Someone who had an earlier version still has to be moved in (src/services/settleIn.ts).
   if (!cfg.old && !cfg.each) await set('oneTotal', true);

@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   face: { minHeight: BUTTON_HEIGHT - EDGE, borderRadius: 20, borderWidth: 2.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg, paddingVertical: 5 },
   shine: { position: 'absolute', top: 4, left: 14, right: 14, height: 4, borderRadius: 2 },
   holding: { overflow: 'hidden', borderRadius: 17 },
-  twoLines: { minHeight: BUTTON_HEIGHT + 4, justifyContent: 'flex-start', paddingHorizontal: space.base },
+  twoLines: { minHeight: BUTTON_HEIGHT + 4, justifyContent: 'flex-start', paddingHorizontal: space.base, paddingTop: 9, paddingBottom: 7 },
   lines: { flex: 1, marginLeft: 4 },
   icon: { marginRight: space.sm },
   badge: { marginLeft: space.sm },

@@ -97,9 +97,9 @@ export default function Sites() {
             accessibilityRole="button"
             accessibilityLabel={tr('Add website')}
             onPress={() => add(draft)}
-            style={[styles.addBtn, { backgroundColor: c.accent }]}
+            style={({ pressed }) => [styles.addBtn, { backgroundColor: c.lime, borderColor: c.ink, borderBottomColor: c.limeEdge, opacity: pressed ? 0.7 : 1 }]}
           >
-            <Icon name="plus" size={20} color={c.textOnAccent} strokeWidth={2.4} />
+            <Icon name="plus" size={22} color={c.textOnAccent} strokeWidth={3} />
           </Pressable>
         </View>
         {error ? (
@@ -126,11 +126,11 @@ export default function Sites() {
       {sites.length > 0 ? (
         <GlassCard padded={false} style={styles.siteList}>
           {sites.map((site, i) => (
-            <View key={site} style={[styles.siteRow, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}>
+            <View key={site} style={[styles.siteRow, i > 0 && { borderTopWidth: 2, borderTopColor: c.hairline }]}>
               <AppIcon packageName="" label={site} size={36} site />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[t.heading, { color: c.textPrimary }]}>{site}</Text>
-                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Always · every browser listed below')}</Text>
+                <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Closed all day')}</Text>
               </View>
               <Pressable
                 accessibilityRole="button"
@@ -183,14 +183,14 @@ const styles = StyleSheet.create({
     minHeight: MIN_TOUCH,
     paddingHorizontal: 14,
     borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1,
+    borderWidth: 2,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
-  input: { flex: 1, minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: 14, paddingHorizontal: space.md },
-  addBtn: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  input: { flex: 1, minHeight: 52, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.md },
+  addBtn: { width: 52, height: 52, borderRadius: 16, borderWidth: 2.5, borderBottomWidth: 5, alignItems: 'center', justifyContent: 'center' },
   siteList: { paddingHorizontal: space.base, borderRadius: 22 },
-  siteRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64 },
+  siteRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingVertical: space.sm },
   remove: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
 });

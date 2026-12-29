@@ -50,7 +50,8 @@ export default function Track({ play }: { play: PlayNow }) {
             })}
             <Ellipse cx={20} cy={194} rx={9} ry={3} fill={wet} />
             <Ellipse cx={338} cy={150} rx={8} ry={2.6} fill={wet} />
-            <Path d="M314 60V192" stroke="#10243E" strokeWidth={4} strokeLinecap="round" />
+            <Path d="M314 60V192" stroke="#10243E" strokeWidth={6.5} strokeLinecap="round" />
+            <Path d="M314 60V192" stroke="#C98A4B" strokeWidth={3} strokeLinecap="round" />
             {Array.from({ length: 12 }, (_, i) => <Rect key={i} x={318 + (i % 2) * 7} y={62 + Math.floor(i / 2) * 7} width={7} height={7} fill={(Math.floor(i / 2) + i) % 2 ? '#FFFFFF' : '#10243E'} />)}
           </Svg>
           {Array.from({ length: 7 }, (_, i) => (

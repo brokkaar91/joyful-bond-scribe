@@ -51,7 +51,7 @@ function Spark({ x, y, size, delay }: { x: number; y: number; size: number; dela
 }
 
 /** His round, with the ground he is on. `swell`: it grows and shrinks with a breath. */
-function Round({ size, tone, swell = false, sparks = false, children }: { size: number; tone: Tone; swell?: boolean; sparks?: boolean; children: React.ReactNode }) {
+function Round({ size, tone, swell = false, sparks = false, children }: { size: number; tone: Tone; swell?: boolean; /** 'left': something hangs on the right already. */ sparks?: boolean | 'left'; children: React.ReactNode }) {
   const { c } = useTheme();
   const motion = useMotionOn();
   const breath = useSharedValue(0);
@@ -71,7 +71,7 @@ function Round({ size, tone, swell = false, sparks = false, children }: { size: 
         <>
           <Spark x={size * 0.02} y={size * 0.1} size={size * 0.1} delay={0} />
           <Spark x={size * 0.12} y={size * -0.02} size={size * 0.06} delay={500} />
-          <Spark x={size * 0.9} y={size * 0.2} size={size * 0.085} delay={900} />
+          {sparks === 'left' ? null : <Spark x={size * 0.9} y={size * 0.2} size={size * 0.085} delay={900} />}
         </>
       ) : null}
     </View>
@@ -130,7 +130,7 @@ export function StandingTurtle({ pose, tone, thing = null, drain, sign, beside }
   const size = useRound();
   return (
     <View style={styles.stage}>
-      <Round size={size} tone={tone} sparks={pose === 'sleep'}>
+      <Round size={size} tone={tone} sparks={pose !== 'sleep' ? false : thing ? 'left' : true}>
         <Him pose={pose} size={size} {...(drain === undefined ? {} : { drain })} />
         {thing ? <Thing name={thing} size={size * 0.27} style={{ position: 'absolute', right: size * 0.02, top: size * 0.06 }} /> : null}
         {sign ? <Sign {...sign} width={size * 0.62} /> : null}

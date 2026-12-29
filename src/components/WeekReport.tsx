@@ -161,11 +161,11 @@ export function WeekReportTiles({ story, labels, teaser = false }: { story: Week
         <Text style={[t.bodyMedium, styles.tileLabel, { color: c.textSecondary }]}>{tr('Your day')}</Text>
         <View style={styles.hours}>
           {story.hours.map((m, h) => (
-            <View key={h} style={{ flex: 1, height: Math.max(2, (m / top) * 34), borderRadius: 2.5, backgroundColor: h === peak ? c.coral : c.track }} />
+            <View key={h} style={{ flex: 1, height: Math.max(2, (m / top) * 34), borderRadius: 2.5, backgroundColor: h === peak ? c.gold : c.track }} />
           ))}
         </View>
         <Text style={[t.caption, styles.note, { color: c.textSecondary }]}>
-          {tr('Hardest hour')} <Text style={{ color: c.coralText }}>{formatHour(peak)}</Text>
+          {tr('Hardest hour')} <Text style={{ color: c.goldText }}>{formatHour(peak)}</Text>
         </Text>
       </Tile>
     ));

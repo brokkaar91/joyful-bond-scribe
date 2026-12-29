@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -36,12 +36,13 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * The paywall (docs/DECISIONS.md, 2026-09-24). After onboarding it offers the
  * first month of the yearly plan for free; from a locked feature it names
  * that feature. It never hides the way out: "Continue with the free version"
- * is always on screen, and the price and first charge date sit right under
- * the button that starts it.
+ * is always on screen, and what is paid, and when, sits right above the button
+ * that starts it.
  */
 export default function Paywall() {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
+  const narrow = useWindowDimensions().width < 350;
   const params = useLocalSearchParams<{ source?: string; feature?: string }>();
   const onboarding = params.source === 'onboarding';
   const feature = (params.feature ?? '') as PremiumFeature;
@@ -268,7 +269,7 @@ export default function Paywall() {
 
         <View style={styles.hero}>
           <View style={[styles.head, { flex: 1 }]}>
-          <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
+          <Text accessibilityRole="header" style={[t.display, narrow && { fontSize: 27, lineHeight: 33 }, { color: c.textPrimary }]}>
             {tr('A guard for all your apps?')}
           </Text>
           <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
@@ -279,7 +280,7 @@ export default function Paywall() {
               : tr('One app is free, for good. With Premium he guards them all.')}
           </Text>
           </View>
-          <Turtle pose="guard" height={136} skin="gold" move="idle" />
+          <Turtle pose="guard" height={narrow ? 104 : 136} skin="gold" move="idle" />
         </View>
 
         <View style={styles.steps}>
@@ -300,18 +301,6 @@ export default function Paywall() {
                 <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
               ))}
             </View>
-
-            {payments.length > 0 ? (
-              <View style={[styles.pay, { borderColor: c.hairline }]}>
-                <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('What you pay')}</Text>
-                {payments.map((x) => (
-                  <View key={x.when} accessible style={styles.payRow}>
-                    <Text style={[t.body, { color: c.textPrimary }]}>{x.when}</Text>
-                    <Text style={[t.heading, { color: c.textPrimary }]}>{x.what}</Text>
-                  </View>
-                ))}
-              </View>
-            ) : null}
 
             {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
           </>
@@ -343,6 +332,14 @@ export default function Paywall() {
           <PrimaryButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
         ) : (
           <>
+            <View>
+              {payments.map((x) => (
+                <View key={x.when} accessible style={styles.payRow}>
+                  <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>{x.when}</Text>
+                  <Text style={[t.heading, { fontSize: 16, lineHeight: 22, color: c.textPrimary }]}>{x.what}</Text>
+                </View>
+              ))}
+            </View>
             <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
             {fine ? <Text style={[t.caption, styles.center, { color: c.textSecondary }]}>{fine}</Text> : null}
             <TextButton label={tr('Continue with the free version')} onPress={() => void stayFree()} style={styles.free} />
@@ -466,7 +463,6 @@ const styles = StyleSheet.create({
   plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4 },
   amount: { alignItems: 'flex-end' },
   price: { fontSize: 22, lineHeight: 28 },
-  pay: { gap: space.sm, borderTopWidth: 2, borderBottomWidth: 2, paddingVertical: space.md },
   payRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: space.md },
   planName: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   radio: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },

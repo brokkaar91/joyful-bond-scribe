@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon, BottomSheet, Icon, PrimaryButton, SelectPill, TextButton, ThingTile } from '@/components';
-import { tr, trCount } from '@/i18n';
+import { tr } from '@/i18n';
 import {
   DAY_STEPS, EXTRA_MIN, FIRST_TIMES, LATE_FROM, NIGHT, OPEN_FROM, STRETCHES, TIMES, firstOwn, hasRule, isLooser, ownMax, stepDay, stepThrough, stretchFor, withOwn, withRule,
   type Deal, type Rule,
@@ -200,7 +200,7 @@ export function AddRuleSheet({ visible, rules, onPick, onClose }: { visible: boo
   return (
     <BottomSheet visible={visible} onClose={onClose} footer={undefined}>
       <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Add a rule')}</Text>
-      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{trCount(rules.length, 'It answers a question of its own.', 'Each one answers a question of its own.')}</Text>
+      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('Pick what fits you. You can always take it out again.')}</Text>
       {rules.map((rule) => {
         const { question, title } = ruleWords(rule);
         const { thing, tone } = WORD_THING[rule];

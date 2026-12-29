@@ -95,7 +95,7 @@ export default function RevealStep() {
                   </View>
                   <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{formatDuration(a.minutes)}</Text>
                 </View>
-                <Bar share={a.minutes / max} height={13} color={c.coral} delay={1100 + i * 250} />
+                <Bar share={a.minutes / max} height={13} color={c.gold} delay={1100 + i * 250} />
               </Reveal>
             );
           })}
