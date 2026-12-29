@@ -11,7 +11,7 @@ import { GameHeader } from '@/game/parts';
 import { usePlay } from '@/game/usePlay';
 import { tr } from '@/i18n';
 import { insightsDays, lastCompleteDays } from '@/lib/day';
-import { minutesOver } from '@/lib/deal';
+import { minutesOver, stopsOn } from '@/lib/deal';
 import { formatDuration, formatHour, formatMinutes, sizeToFit } from '@/lib/format';
 import { resistRate } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
@@ -117,7 +117,7 @@ export default function Week() {
   const big = won ? formatDuration(back.totalMinutes) : before > 0 ? tr('Almost') : formatDuration(days.reduce((sum, d) => sum + d.minutes, 0));
 
   const facts: { thing: ThingName; tone: Tone; title: string; value: string }[] = [
-    { thing: 'footsteps', tone: 'mint', title: tr('Times you walked away'), value: String(resist.resisted) },
+    { thing: 'footsteps', tone: 'mint', title: tr('Times you walked away'), value: String(resist.resisted + stopsOn(log, shown.map((d) => d.key))) },
     ...(hardest === null ? [] : [{ thing: 'clock' as const, tone: 'gold' as const, title: tr('Hardest hour'), value: tr('{from} – {to}', { from: formatHour(hardest), to: formatHour((hardest + 1) % 24) }) }]),
     ...(agreed && agreed.agreed !== null && agreed.days > 0 ? [{ thing: 'deal' as const, tone: 'gold' as const, title: tr('Used of your agreement'), value: tr('{used} of {agreed}', { used: formatMinutes(agreed.used), agreed: formatMinutes(agreed.agreed) }) }] : []),
     ...(earlier.days >= 4 && earlier.minutes > 0 ? [{ thing: 'week' as const, tone: 'sky' as const, title: tr('In your apps, against the week before'), value: against(now.minutes, earlier.minutes) }] : []),

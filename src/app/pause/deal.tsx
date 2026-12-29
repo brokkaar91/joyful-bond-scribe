@@ -10,7 +10,7 @@ import WalkedAway from '@/game/WalkedAway';
 import { SHELLS } from '@/game/rules';
 import { useGame } from '@/game/store';
 import { tr } from '@/i18n';
-import { EXTRA_MIN, breathSeconds, choseInstead, type DealMoment } from '@/lib/deal';
+import { EXTRA_MIN, breathSeconds, choseInstead, stopped, type DealMoment } from '@/lib/deal';
 import { appName } from '@/lib/appName';
 import { canUndo, doneUntil } from '@/lib/doneForToday';
 import { formatClock } from '@/lib/format';
@@ -83,8 +83,10 @@ export default function DealShield() {
   const close = useCallback(async () => {
     if (demo) return router.back();
     await usePause.getState().resolve('let-go');
+    // Only an opening is an answer of its own: stopping halfway is counted here.
+    if (over) await useDeal.getState().note(pkg, stopped).catch(() => undefined);
     await leavePause('home');
-  }, [demo]);
+  }, [demo, over, pkg]);
   // Back never opens the app: it does the same as closing it.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {

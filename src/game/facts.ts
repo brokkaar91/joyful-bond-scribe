@@ -1,6 +1,6 @@
 import { answersBetween, getSetting, sessionsBetween, setSetting } from '@/db/repositories';
 import { atHour } from '@/lib/day';
-import { dealDay, dealOn, usedOn } from '@/lib/deal';
+import { dealDay, dealOn, stopsOn, usedOn } from '@/lib/deal';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { markOfDay } from '@/lib/month';
 import type { DayUsage } from '@/lib/usage';
@@ -55,7 +55,8 @@ export async function factsOf(day: string, usage: DayUsage | undefined, now = ne
     agreed: used.agreed ?? (saved ? dealOn(saved, day).day : null),
     used: used.used + visit,
     usual: mine.reduce((sum, p) => sum + (usual[p] ?? 0), 0),
-    walked: answers.filter((a) => a.outcome === 'let-go' || a.outcome === 'alternative').length,
+    // Not opened after all, or stopped when the shield came.
+    walked: answers.filter((a) => a.outcome === 'let-go' || a.outcome === 'alternative').length + stopsOn(log, [day]),
     ideas: mine.reduce((sum, p) => sum + Object.values(log[day]?.[p]?.did ?? {}).reduce((a, b) => a + b, 0), 0),
     shield: minutesTogether(spans),
     first: opened[0] ?? null,

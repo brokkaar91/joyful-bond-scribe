@@ -94,6 +94,11 @@ let bad = 0, n = 0, turn = 0;
       await m.go('/week'); await m.see('je maand telt mee', /\d+ keer koos je voor iets anders/);
       await m.wait(3); await m.open(IG); await m.see('de volgende keer weer een ander', new RegExp(`Ga ${first}`)); await m.leave(new RegExp(`Ga ${first}`));
     }),
+    walk('Stoppen als de tijd om is telt ook', `${day}14:30:00+01:00`, '&plans=0', async (m) => {
+      await m.go('/race'); const before = await m.mine(); await m.open(IG); await m.wait(0.15); await m.tap(/Open voor 10 min/); await m.wait(10.1);
+      await m.see('na tien minuten staat hij ervoor', /10 minuten achter elkaar/); await m.p.getByRole('button', { name: /^Klaar$/ }).last().click(); await m.p.waitForTimeout(120); await m.p.clock.runFor(500); await m.see('stoppen: vijf schelpen', /\+5/);
+      await m.p.clock.runFor(1500); await m.settle(); await m.go('/race'); const after = await m.mine(); m.ok('en ze staan ook in de race', after === before + 5, `${before} → ${after}`);
+    }),
     walk('Op is op, en één app krijgt minder', `${day}14:30:00+01:00`, '&own=20&plans=0', async (m) => {
       await m.see('TikTok heeft een eigen limiet', /TikTok \| 16 van 20 min/);
       await m.open(TT); await m.see('nog 4 van zijn 20', [/Haal even adem/, /Nog 4 minuten vandaag/]); await m.wait(0.15); await m.tap(/Open voor 4 min/); await m.wait(4.2);

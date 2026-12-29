@@ -183,6 +183,8 @@ export type DealRecord = {
   emergency?: boolean;
   /** How often they chose something of their own list instead (./instead), by what that was. */
   did?: Record<string, number>;
+  /** How often they stopped at a shield that came while they were in it. That is no opening, so nothing else writes it down. */
+  stops?: number;
 };
 export const NOTHING_YET: DealRecord = { spent: 0, run: 0, left: 0, opens: 0, passed: 0, extras: 0, extra: 0, day: null };
 
@@ -339,6 +341,16 @@ export function leaveApp(record: DealRecord, deal: Deal, since: number, at: numb
 /** They chose what they do instead ("Go for a walk") over the app. */
 export function choseInstead(record: DealRecord, instead: string): DealRecord {
   return { ...record, did: { ...record.did, [instead]: (record.did?.[instead] ?? 0) + 1 } };
+}
+
+/** The shield came while they were in it, and they stopped. */
+export function stopped(record: DealRecord): DealRecord {
+  return { ...record, stops: (record.stops ?? 0) + 1 };
+}
+
+/** How often they stopped on these days, all apps together. */
+export function stopsOn(log: DealLog, days: readonly string[]): number {
+  return days.reduce((sum, d) => sum + Object.values(log[d] ?? {}).reduce((s, r) => s + (r.stops ?? 0), 0), 0);
 }
 
 // ------------------------------------------------------------------ changing the sentence
