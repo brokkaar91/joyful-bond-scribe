@@ -93,5 +93,26 @@ def front(n,full,half,top,bottom):
     out[n]['p']=[[{full:'front',half:'frontLight'}.get(i,q[0]),*q[1:]] for i,q in enumerate(out[n]['p'])]; out[n]['drain']=[top,bottom]
 front('guard',2,3,674,1437); front('hidden',0,2,159,1254)
 i=next(i for i,q in enumerate(out['peek']['p']) if q[0]=='shell'); front('peek',i,i+1,706,1384)
+# Only for the store page, the website and the clips (marketing/poses.json): the app does not carry these.
+def scaled(d,k,dx,dy):
+    """Makes a path of capitals bigger and moves it; of an arc only its radii and its end."""
+    res=[]; cmd=''; n=0
+    for t in re.findall(r'[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?',d):
+        if t.isalpha(): cmd=t; n=0; res.append(t); continue
+        v=float(t)
+        if cmd in 'MLCSQT': v=v*k+(dx if n%2==0 else dy)
+        elif cmd=='A' and n%7<2: v*=k
+        elif cmd=='A' and n%7>4: v=v*k+(dx if n%7==5 else dy)
+        n+=1; res.append(f'{v:.1f}'.rstrip('0').rstrip('.'))
+    return re.sub(r' ?([A-Za-z]) ?',r'\1',' '.join(res))
+def heavy(xl,xr,y,color='skinShade'): return [[color,f'M{x-88} {y+2}C{x-92} {y-146} {x+92} {y-146} {x+88} {y+2}Z',22] for x in (xl,xr)]
+more={}
+# Not impressed: heavy lids and a flat mouth. How Nitro looks at you at two in the morning.
+flat=[['none','M738 512L876 512',30]]
+body=[s for i,s in enumerate(P['breathe']['p']) if i not in (7,9,10,11,12,19)]
+more['meh']=pose(body+eyes(606,1008,384,(0,40),.92)+heavy(606,1008,384)+flat)
+nightcap=[[c,scaled(q,1.42,150,-230),*r] for c,q,*r in cap]
+more['mehNight']=pose(moved(body+eyes(606,1008,384,(0,40),.92)+heavy(606,1008,384)+flat,0,240)+moved(nightcap,0,240),1533,1422+240)
+json.dump(more,open(HERE+'/../../marketing/poses.json','w'),separators=(',',':'))
 json.dump(out,open(HERE+'/../../src/turtle/poses.json','w'),separators=(',',':'))
 print({n:(v['w'],v['h'],len(v['p'])) for n,v in out.items()})
