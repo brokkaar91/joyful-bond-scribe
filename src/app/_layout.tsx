@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useFonts } from 'expo-font';
 import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
 import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
@@ -185,6 +186,10 @@ export default function RootLayout() {
 function Screens({ ready, covered, language }: { ready: boolean; covered: boolean; language: string }) {
   const { c, isNight } = useTheme();
   const boot = { flex: 1, backgroundColor: c.bg };
+  // Behind the screens too: otherwise a night look flashes light while one opens.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(c.bg).catch(() => undefined);
+  }, [c.bg]);
   return (
       <>
         <StatusBar style={isNight ? 'light' : 'dark'} />
