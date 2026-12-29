@@ -1,5 +1,11 @@
 # Geleerd (nieuwste boven)
 
+## 2026-12-29
+- Een aanmelding met bètavakje kan uit een SEO-functiepagina komen: elke ochtend in Brevo kijken of er een nieuwe
+  bèta-aanmelding is en die bij Geoff melden.
+- WebFetch liet ook vandaag de Play-pagina, de eigen site en Googles eigen hulppagina's niet ophalen (toestemming
+  niet beantwoord). Wat alleen op blogs van derden staat (eisen voor 2027) laten controleren in Play Console.
+
 ## 2026-12-28
 - Een conceptscript kan de eigen samenvatting tegenspreken (AB 56: "waarschuwing na 3 uur" terwijl hij ook bij de
   eerste keer openen komt). Wetten controleren bij de wettekst.

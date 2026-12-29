@@ -1,9 +1,9 @@
-# Browseropdracht, 28 december 2026
+# Browseropdracht, 29 december 2026
 
-Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner), Google Search Console (getscreenlimit.com), Instagram en TikTok. Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 Google (8 t/m 10), deel 3 (11) kan alleen in mijn eigen Chrome. Begin met punt 1 en 11 (die hebben haast), daarna de rest.
+Je helpt mij (Geoff) in Google Play Console (app ScreenLimit, com.getscreenlimit.app), Google Ads (alleen de Zoekwoordplanner), Google Search Console (getscreenlimit.com), Instagram en TikTok. Ik ben al ingelogd. Werk in het Nederlands, stap voor stap. Deel 1 is Play Console (punt 1 t/m 7), deel 2 Google (8 t/m 10), deel 3 (11) kan alleen in mijn eigen Chrome, punt 12 is weer Play Console. Begin met punt 1, 12 en 11 (die hebben haast), daarna de rest.
 
 VASTE REGELS
-- Kijk eerst wat al is ingevuld; doe alleen wat ontbreekt of anders is.
+- Kijk eerst wat al is ingevuld (deze opdracht vervangt die van 28 december; een deel kan al gedaan zijn); doe alleen wat ontbreekt of anders is.
 - Neem teksten en ID's precies over.
 - Stop en vraag mij eerst bij: betalen, iets accepteren of ondertekenen, mijn identiteit, iets verwijderen, iets ter beoordeling indienen of publiceren, en elke keuze die hier niet staat.
 - Upload nu GEEN nieuwe app-versie en vervang de winkelteksten en screenshots niet.
@@ -49,6 +49,8 @@ https://getscreenlimit.com/blog/healthy-screen-time-adults/
 https://getscreenlimit.com/nl/blog/healthy-screen-time-adults/
 https://getscreenlimit.com/blog/revenge-bedtime-procrastination/
 https://getscreenlimit.com/nl/blog/revenge-bedtime-procrastination/
+https://getscreenlimit.com/blog/digital-detox-weekend/
+https://getscreenlimit.com/nl/blog/digital-detox-weekend/
 Staat er dat de URL nog niet in Google staat, klik "Indexering aanvragen". Verander verder niets.
 
 10. SEARCH CONSOLE-CIJFERS (alleen kijken)
@@ -59,5 +61,8 @@ Het onderzoek had 143 deelnemers in twee groepen; niet alle 143 kregen de limiet
 a. TikTok @getscreenlimit, fotopost van 26 dec, begint met "143 students gave Instagram". Nieuw begin: "Students who kept Instagram, Snapchat and Facebook to 10 minutes a day each felt less lonely after three weeks than those who scrolled as usual (UPenn, 2018, 143 students in two groups)."
 b. TikTok, video van 26 dec, begint met "10 minutes per app, per day. 143 students did it". Nieuw begin: "10 minutes per app, per day. In a 3-week study, the students who tried it felt less lonely than those who didn't. Which app would you limit first?"
 c. Instagram @screenlimit_appblocker, Reel van 26 dec, begint met "Screen time limit idea". Nieuw begin: "Screen time limit idea: 10 minutes per app, per day. Researchers tested it for 3 weeks."
+
+12. ACCOUNTEISEN VOOR 2027 (alleen kijken, niets invullen of indienen)
+Play Console. Kijk op het startscherm (meldingen/taken), in Ontwikkelaarsaccount (Accountgegevens en, als het er staat, verificatie van ontwikkelaar/pakketnaam) en bij Beleidsstatus. Vertel mij: staat er iets open over verificatie, "handelaar" (trader status) of de pakketnaam com.getscreenlimit.app, met welke datum? Is het account persoonlijk of zakelijk? Noem geen adressen of nummers, en zet hiervan niets in de repo.
 
 KLAAR? Geef een lijstje: wat gelukt is, wat al goed stond, wat niet lukte.
