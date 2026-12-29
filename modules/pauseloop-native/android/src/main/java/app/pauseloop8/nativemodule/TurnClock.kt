@@ -169,7 +169,7 @@ object TurnClock {
       .setSmallIcon(number(app, minutes))
       .setContentTitle(turn.words["title"])
       .setContentText(turn.words["text"])
-      .setColor(0xFF7C6CFF.toInt())
+      .setColor(0xFF107E77.toInt())
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setLocalOnly(true)

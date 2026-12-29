@@ -165,7 +165,7 @@ class ForegroundPollService : Service() {
     Notification.Builder(this, CHANNEL_ID)
       .setContentTitle(getString(R.string.pauseloop_service_channel))
       .setContentText(getString(R.string.pauseloop_service_notification))
-      .setSmallIcon(android.R.drawable.ic_menu_recent_history)
+      .setSmallIcon(noticeIcon(this))
       // Never bundled with the minutes next to the clock (see TurnClock).
       .setGroup(CHANNEL_ID)
       .setOngoing(true)

@@ -5,6 +5,7 @@ Android gives every line the full height the font asks for, and Baloo asks for 1
 row nothing else would fit. Same shapes (SIL Open Font License, see assets/fonts/OFL.txt), under a name of their own.
 
     python3 tools/turtle/fonts.py      → assets/fonts/TurtleRound.ttf, TurtleText.ttf    (needs fonttools)
+                                       → clock-digits.ttf in the native module: only the digits
 """
 import pathlib
 
@@ -45,3 +46,13 @@ for source, name, up, down in [
     out = HERE / 'assets/fonts' / f'{name}.ttf'
     font.save(out)
     print(name, f'{out.stat().st_size // 1024} kB, line {(up + down) / em:.2f}, highest {highest[0] / em:.2f} ({highest[1]}), lowest {lowest[0] / em:.2f} ({lowest[1]})')
+
+digits = TTFont(HERE / 'assets/fonts/TurtleRound.ttf')
+options = subset.Options()
+options.layout_features = []
+options.name_IDs = ['*']
+s = subset.Subsetter(options)
+s.populate(text='0123456789:')
+s.subset(digits)
+digits.recalcBBoxes = False
+digits.save(HERE / 'modules/pauseloop-native/android/src/main/assets/clock-digits.ttf')

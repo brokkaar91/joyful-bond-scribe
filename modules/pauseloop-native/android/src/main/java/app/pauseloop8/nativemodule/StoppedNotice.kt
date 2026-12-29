@@ -37,7 +37,7 @@ object StoppedNotice {
         .setContentTitle(context.getString(R.string.screenlimit_stopped_title))
         .setContentText(text)
         .setStyle(Notification.BigTextStyle().bigText(text))
-        .setSmallIcon(android.R.drawable.ic_menu_recent_history)
+        .setSmallIcon(noticeIcon(context))
         .setAutoCancel(true)
       context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { open ->
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -59,3 +59,11 @@ object StoppedNotice {
     }
   }
 }
+
+/**
+ * The turtle in one color, on every message of ours. expo-notifications puts it
+ * into the app (app.config.ts); without it, Android's own clock.
+ */
+internal fun noticeIcon(context: Context): Int =
+  context.resources.getIdentifier("notification_icon", "drawable", context.packageName).takeIf { it != 0 }
+    ?: android.R.drawable.ic_menu_recent_history

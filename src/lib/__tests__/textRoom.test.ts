@@ -26,7 +26,7 @@ const base = Object.fromEntries(
 );
 
 it('knows the text styles', () => {
-  expect(base.heading).toEqual({ size: 16, line: 21, display: false });
+  expect(base.heading).toEqual({ size: 18, line: 23, display: false });
   expect(base.title!.display).toBe(true);
 });
 

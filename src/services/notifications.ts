@@ -133,7 +133,7 @@ export async function scheduleWeeklyReport(): Promise<void> {
     identifier: 'weekly-report',
     content: {
       title: tr('Your week is ready.'),
-      body: tr('See how your week went, day by day.'),
+      body: tr('See who won the race, and what you won back.'),
       data: { url: '/week' },
     },
     trigger: {

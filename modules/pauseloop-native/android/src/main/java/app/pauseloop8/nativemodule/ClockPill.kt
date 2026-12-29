@@ -8,6 +8,7 @@ import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.Rect
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -19,7 +20,6 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
-import androidx.core.graphics.PathParser
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -311,7 +311,7 @@ internal class ClockPill(
   }
 }
 
-/** The shield of the logo and the time, dark on green; amber in the last minute, as everywhere in Turtle Mode. */
+/** The turtle and the time, dark on lime; gold in the last minute, as everywhere in Turtle Mode. */
 private class PillView(context: Context) : View(context) {
 
   /** Its height, which everything in it follows. */
@@ -329,21 +329,21 @@ private class PillView(context: Context) : View(context) {
   private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = DARK
     typeface = try {
-      // DM Sans Bold, as in the app; only the digits (SIL Open Font License).
+      // The letters of the app; only the digits (tools/turtle/fonts.py).
       Typeface.createFromAsset(context.assets, "clock-digits.ttf")
     } catch (_: Throwable) {
       Typeface.create("sans-serif", Typeface.BOLD)
     }
   }
-  private val inside = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x260A1120 }
   private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = DARK
     style = Paint.Style.STROKE
-    strokeWidth = 20f
-    strokeJoin = Paint.Join.ROUND
   }
-  private val bars = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFF1EDFF.toInt() }
-  private val shield = PathParser.createPathFromPathData(SHIELD)
+  private val turtle: Drawable? = try {
+    context.getDrawable(R.drawable.turtle_peek)
+  } catch (_: Throwable) {
+    null
+  }
 
   init {
     // The seconds are to look at, not to be read out loud one by one.
@@ -362,12 +362,11 @@ private class PillView(context: Context) : View(context) {
     invalidate()
   }
 
-  // Measured from the picture: 28 high, the shield 18, the letters 15.
-  private val iconHigh get() = tall * 18f / 28f
-  private val iconWide get() = iconHigh * 272f / 326f
-  private val before get() = tall * 8f / 28f
-  private val between get() = tall * 6f / 28f
-  private val letters get() = tall * 15f / 28f
+  // Measured from the picture: 28 high, the turtle 21, the letters 17.
+  private val him get() = tall * 21f / 28f
+  private val before get() = tall * 5f / 28f
+  private val between get() = tall * 2f / 28f
+  private val letters get() = tall * 17f / 28f
 
   /**
    * How wide it is for its height, with the time that is on it now. The seconds
@@ -377,7 +376,7 @@ private class PillView(context: Context) : View(context) {
     get() {
       ink.textSize = 100f
       val minutes = ink.measureText(time, 0, time.indexOf(':') + 1) / 100f
-      return (8f + 18f * 272f / 326f + 6f + 15f * (minutes + SECONDS) + 11f) / 28f
+      return (5f + 21f + 2f + 17f * (minutes + SECONDS) + 10f) / 28f
     }
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -385,33 +384,30 @@ private class PillView(context: Context) : View(context) {
   }
 
   override fun onDraw(canvas: Canvas) {
-    fill.color = if (low) AMBER else GREEN
-    canvas.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), height / 2f, height / 2f, fill)
+    val edge = tall * 1.7f / 28f
+    val round = height / 2f
+    fill.color = if (low) GOLD else LIME
+    canvas.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), round, round, fill)
+    // A dark line around it, so it stands out on a light bar and on a dark one.
+    line.strokeWidth = edge
+    canvas.drawRoundRect(edge / 2f, edge / 2f, width - edge / 2f, height - edge / 2f, round, round, line)
 
-    canvas.save()
-    canvas.translate(before, (height - iconHigh) / 2f)
-    canvas.scale(iconHigh / 326f, iconHigh / 326f)
-    canvas.drawPath(shield, inside)
-    canvas.drawPath(shield, line)
-    canvas.drawRoundRect(95f, 112f, 125f, 208f, 15f, 15f, bars)
-    canvas.drawRoundRect(147f, 112f, 177f, 208f, 15f, 15f, bars)
-    canvas.restore()
+    turtle?.let {
+      val top = (height - him) / 2f
+      it.setBounds(before.toInt(), top.toInt(), (before + him).toInt(), (top + him).toInt())
+      it.draw(canvas)
+    }
 
-    // DM Sans: a digit is 0.7 of the letter size high.
+    // Baloo: a digit is 0.62 of the letter size high.
     ink.textSize = letters
-    canvas.drawText(time, before + iconWide + between, height / 2f + letters * 0.35f, ink)
+    canvas.drawText(time, before + him + between, height / 2f + letters * 0.305f, ink)
   }
 
   private companion object {
-    const val GREEN = 0xFF6EE7B7.toInt()
-    const val AMBER = 0xFFF3B37A.toInt()
-    const val DARK = 0xFF0A1120.toInt()
+    const val LIME = 0xFFB2F21E.toInt()
+    const val GOLD = 0xFFF8CB3A.toInt()
+    const val DARK = 0xFF10243E.toInt()
     /** For two digits of an ordinary width, for letters of size 1. */
-    const val SECONDS = 1.3f
-
-    /** src/components/shieldShape.ts, 272 × 326. */
-    const val SHIELD =
-      "M136 20 C172 42 210 54 246 56 C250 56 252 58 252 62 L252 160 C252 226 208 274 136 306 " +
-        "C64 274 20 226 20 160 L20 62 C20 58 22 56 26 56 C62 54 100 42 136 20 Z"
+    const val SECONDS = 1.22f
   }
 }

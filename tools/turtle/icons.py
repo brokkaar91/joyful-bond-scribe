@@ -88,3 +88,27 @@ brand.mkdir(exist_ok=True)
 (brand / 'icon.svg').write_text(svg(S, sun(S) + turtle(S, 0.76, 0.02) + shapes(PAINT) + '</g>') + '\n')
 mono(S, 0.92).save(brand / 'mono.png')
 print('icon, start screen, message and brand pictures made')
+
+
+# ---- for the pill next to the clock (ClockPill.kt): the same turtle as an Android drawing, on a square
+def vector():
+    side = max(W, H)
+    dx, dy = (side - W) / 2, (side - H) / 2
+    rows = []
+    for color, path, *rest in PEEK['p']:
+        ink = rest[0] if rest else 0
+        only_line = len(rest) > 1 or (color == 'none' and ink)
+        fill = '' if only_line or color == 'none' else f' android:fillColor="{PAINT[color]}"'
+        stroke = f' android:strokeColor="{INK if color == "none" or not only_line else PAINT[color]}" android:strokeWidth="{ink}" android:strokeLineCap="round" android:strokeLineJoin="round"' if ink else ''
+        rows.append(f'    <path android:pathData="{path}"{fill}{stroke} />')
+    return (
+        '<!-- Made by tools/turtle/icons.py -->\n'
+        f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="{side}" android:viewportHeight="{side}">\n'
+        f'  <group android:translateX="{dx:g}" android:translateY="{dy:g}">\n' + '\n'.join(rows) + '\n  </group>\n</vector>\n'
+    )
+
+
+drawable = HERE / 'modules/pauseloop-native/android/src/main/res/drawable'
+drawable.mkdir(parents=True, exist_ok=True)
+(drawable / 'turtle_peek.xml').write_text(vector())
+print('drawing for the pill made')
