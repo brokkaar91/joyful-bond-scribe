@@ -11,7 +11,7 @@ import { MIN_TOUCH, space, useTheme } from '@/theme';
  * Red only here: ScreenLimit itself is off. Geoff asked for a red light when
  * something is wrong (2026-12-25). Everything about someone's use stays amber.
  */
-const RED = '#F87171';
+const RED = '#E5484D';
 
 /** The light at the top of Today: green when ScreenLimit works, amber when it is slower, red when it is off. */
 export default function StatusLight({ status }: { status: Protection }) {
@@ -32,15 +32,16 @@ export default function StatusLight({ status }: { status: Protection }) {
 
   if (status === 'unavailable') return null;
   const look = {
-    protected: { color: c.accent, text: c.textPrimary, back: c.glass, edge: c.glassBorder, label: tr('Protected') },
-    backup: { color: c.amber, text: c.amber, back: c.amberTint, edge: 'rgba(243,179,122,0.4)', label: tr('Slower') },
-    off: { color: RED, text: RED, back: 'rgba(248,113,113,0.14)', edge: 'rgba(248,113,113,0.45)', label: tr('Switched off') },
+    protected: { color: '#22B573', text: c.textPrimary, back: c.glass, edge: c.glassBorder, label: tr('On guard') },
+    backup: { color: c.amber, text: c.amber, back: c.amberTint, edge: c.amberBorder, label: tr('Slower') },
+    off: { color: RED, text: c.coralText, back: c.coralTint, edge: c.coralBorder, label: tr('Switched off') },
   }[status];
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={tr('ScreenLimit: {label}. See status', { label: look.label })}
       onPress={() => router.push('/health')}
+      hitSlop={(MIN_TOUCH - 36) / 2}
       style={[styles.pill, { backgroundColor: look.back, borderColor: look.edge }]}
     >
       <Animated.View style={[styles.dot, { backgroundColor: look.color }, blink]} />
@@ -50,6 +51,6 @@ export default function StatusLight({ status }: { status: Protection }) {
 }
 
 const styles = StyleSheet.create({
-  pill: { minHeight: MIN_TOUCH, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, borderRadius: MIN_TOUCH / 2, borderWidth: 1 },
+  pill: { minHeight: 36, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, borderRadius: 18, borderWidth: 2 },
   dot: { width: 9, height: 9, borderRadius: 5 },
 });

@@ -50,7 +50,7 @@ export default function BottomSheet({
       <View style={styles.scrim} accessibilityViewIsModal>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Close')} onPress={onClose} style={StyleSheet.absoluteFill} />
         <Animated.View style={[styles.sheet, { backgroundColor: c.sheet, borderColor: c.glassBorder, paddingBottom: insets.bottom + space.lg }, rise]}>
-          <View style={styles.grip} />
+          <View style={[styles.grip, { backgroundColor: c.track }]} />
           <ScrollView bounces={false} style={styles.scroll} contentContainerStyle={styles.content}>
             {children}
           </ScrollView>
@@ -62,9 +62,9 @@ export default function BottomSheet({
 }
 
 const styles = StyleSheet.create({
-  scrim: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(3,5,10,0.62)' },
-  sheet: { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, borderBottomWidth: 0, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.sm },
-  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.25)', marginBottom: space.xs },
+  scrim: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(8,24,42,0.55)' },
+  sheet: { maxHeight: '92%', borderTopLeftRadius: 30, borderTopRightRadius: 30, borderWidth: 2, borderBottomWidth: 0, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.sm },
+  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: space.xs },
   scroll: { flexGrow: 0 },
   content: { gap: space.md, paddingBottom: space.md },
 });

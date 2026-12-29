@@ -1,110 +1,89 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type PressableProps,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, View, type PressableProps, type ViewStyle } from 'react-native';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import ButtonFill from './ButtonFill';
 import Icon, { type IconName } from './Icon';
 import { tr } from '@/i18n';
 
 /** Every button; the pause screen keeps this much room for each choice. */
-export const BUTTON_HEIGHT = 56;
+export const BUTTON_HEIGHT = 58;
+/** How far a button stands up, and goes down under a thumb. */
+const EDGE = 5;
 
-type Base = Omit<PressableProps, 'style'> & { label: string; style?: ViewStyle };
+type Base = Omit<PressableProps, 'style' | 'children'> & { label: string; style?: ViewStyle };
+type Look = { fill: string; line: string; edge: string; text: string; shine?: string };
 
-/** Primary button: the 135° emerald → sky gradient, dark label. */
-export function PrimaryButton({ label, style, disabled, icon, detail, ...rest }: Base & { icon?: IconName; /** A second, smaller line in it. */ detail?: string }) {
-  const { c, t } = useTheme();
+/**
+ * A button you can push in: it stands on an edge, and goes down with your thumb.
+ * `style` places it; what is inside keeps its own room.
+ */
+function Raised({ look, style, disabled, children, a11y, twoLines = false, ...rest }: Omit<PressableProps, 'style' | 'children'> & { look: Look; style?: ViewStyle; children: React.ReactNode; a11y: string; twoLines?: boolean }) {
+  const { paddingHorizontal, ...place } = (StyleSheet.flatten(style) ?? {}) as ViewStyle;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={detail ? `${label}. ${detail}` : label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      style={({ pressed }) => [
-        styles.btn,
-        detail ? styles.twoLines : null,
-        style,
-        { opacity: disabled ? 0.45 : pressed ? 0.88 : 1 },
-      ]}
-      {...rest}
-    >
-      <ButtonFill radius={18} />
-      {/* Wrapped so the icon always paints above the gradient, on every platform. */}
-      {icon ? (
-        <View style={styles.icon}>
-          <Icon name={icon} size={20} color={c.textOnAccent} strokeWidth={2.2} />
+    <Pressable accessibilityRole="button" accessibilityLabel={a11y} accessibilityState={{ disabled: !!disabled }} disabled={disabled} style={[styles.raised, { backgroundColor: look.edge, opacity: disabled ? 0.45 : 1 }, place]} {...rest}>
+      {({ pressed }) => (
+        <View
+          style={[
+            styles.face,
+            twoLines && styles.twoLines,
+            paddingHorizontal === undefined ? null : { paddingHorizontal },
+            { backgroundColor: look.fill, borderColor: look.line, transform: [{ translateY: pressed ? EDGE - 1 : 0 }] },
+          ]}
+        >
+          {look.shine ? <View pointerEvents="none" style={[styles.shine, { backgroundColor: look.shine }]} /> : null}
+          {children}
         </View>
-      ) : null}
-      {detail ? (
-        <View style={styles.lines}>
-          <Text style={[t.button, { fontSize: 17, lineHeight: 22, color: c.textOnAccent }]}>{label}</Text>
-          <Text numberOfLines={2} style={[t.bodyMedium, { fontSize: 14, lineHeight: 18, color: c.textOnAccent }]}>{detail}</Text>
-        </View>
-      ) : (
-        <Text style={[t.button, styles.label, { fontSize: 17, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
       )}
     </Pressable>
   );
 }
 
-/** Secondary button: glass fill, light label. */
-export function GlassButton({ label, style, disabled, ...rest }: Base) {
+/** The first choice on a screen: lime, with the outline of the turtle. */
+export function PrimaryButton({ label, style, icon, detail, badge, ...rest }: Base & { icon?: IconName; /** A second, smaller line in it. */ detail?: string; /** Small, on the right: what it earns. */ badge?: React.ReactNode }) {
   const { c, t } = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      style={({ pressed }) => [
-        styles.btn,
-        {
-          backgroundColor: c.glass,
-          borderWidth: 1,
-          borderColor: c.glassBorder,
-          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
-        },
-        style,
-      ]}
-      {...rest}
-    >
-      <Text style={[t.button, styles.label, { color: c.textPrimary }]}>{label}</Text>
-    </Pressable>
+    <Raised look={{ fill: c.lime, line: c.ink, edge: c.limeEdge, text: c.textOnAccent, shine: 'rgba(255,255,255,0.55)' }} style={style} a11y={detail ? `${label}. ${detail}` : label} twoLines={!!detail} {...rest}>
+      {icon ? (
+        <View style={styles.icon}>
+          <Icon name={icon} size={21} color={c.textOnAccent} strokeWidth={2.4} />
+        </View>
+      ) : null}
+      {detail ? (
+        <View style={styles.lines}>
+          <Text style={[t.button, { fontSize: 18, lineHeight: 23, color: c.textOnAccent }]}>{label}</Text>
+          <Text numberOfLines={2} style={[t.bodyMedium, { fontSize: 14, lineHeight: 18, color: c.textOnAccent }]}>{detail}</Text>
+        </View>
+      ) : (
+        <Text style={[t.button, styles.label, { fontSize: 19, lineHeight: 25, color: c.textOnAccent }]}>{label}</Text>
+      )}
+      {badge ? <View style={styles.badge}>{badge}</View> : null}
+    </Raised>
   );
 }
 
-/** The purple button: "Done for today", the third choice on a pause (Geoff, 2026-12-24). */
-export function VioletButton({ label, style, disabled, ...rest }: Base) {
+/** The second choice: a white one. */
+export function GlassButton({ label, style, ...rest }: Base) {
   const { c, t } = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      style={({ pressed }) => [
-        styles.btn,
-        { backgroundColor: c.violetButton, borderWidth: 1, borderColor: c.violetButtonBorder, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
-        style,
-      ]}
-      {...rest}
-    >
+    <Raised look={{ fill: c.glass, line: c.glassBorder, edge: c.edge, text: c.textPrimary }} style={style} a11y={label} {...rest}>
       <Text style={[t.button, styles.label, { color: c.textPrimary }]}>{label}</Text>
-    </Pressable>
+    </Raised>
+  );
+}
+
+/** "Done for today", the third choice on a pause (Geoff, 2026-12-24): the color of the evening. */
+export function VioletButton({ label, style, ...rest }: Base) {
+  const { c, t } = useTheme();
+  return (
+    <Raised look={{ fill: c.violetButton, line: c.violetButtonBorder, edge: c.violetButtonBorder, text: c.skyText }} style={style} a11y={label} {...rest}>
+      <Text style={[t.button, styles.label, { color: c.skyText }]}>{label}</Text>
+    </Raised>
   );
 }
 
 /**
- * Hold-to-confirm button. Used where opening should cost a deliberate moment:
- * "Open anyway · hold 3 s" (P2) and the intention confirm (P5). Releasing
- * early cancels; nothing is ever locked shut.
+ * Hold-to-confirm button. Used where opening should cost a deliberate moment.
+ * Releasing early cancels; nothing is ever locked shut.
  */
 export function HoldButton({
   label,
@@ -152,31 +131,19 @@ export function HoldButton({
 
   const isPrimary = variant === 'primary';
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={tr('{label}. Hold for {seconds} seconds.', { label, seconds })}
-      accessibilityState={{ disabled: !!disabled }}
+    <Raised
+      look={isPrimary ? { fill: c.lime, line: c.ink, edge: c.limeEdge, text: c.textOnAccent } : { fill: c.glass, line: c.glassBorder, edge: c.edge, text: c.textPrimary }}
+      style={style}
       disabled={disabled}
+      a11y={tr('{label}. Hold for {seconds} seconds.', { label, seconds })}
       onPressIn={start}
       onPressOut={stop}
-      style={[
-        styles.btn,
-        {
-          overflow: 'hidden',
-          backgroundColor: isPrimary ? c.gradientFrom : c.glass,
-          borderWidth: 1,
-          borderColor: isPrimary ? 'transparent' : c.glassBorder,
-          opacity: disabled ? 0.45 : 1,
-        },
-        style,
-      ]}
     >
-      {/* A layer of its own, for the same reason as in PrimaryButton: else it stops before the end. */}
-      <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <View style={{ height: '100%', backgroundColor: c.tint, width: `${held * 100}%` }} />
+      <View style={[StyleSheet.absoluteFill, styles.holding]} pointerEvents="none">
+        <View style={{ height: '100%', backgroundColor: isPrimary ? 'rgba(255,255,255,0.55)' : c.accentTint, width: `${held * 100}%` }} />
       </View>
       <Text style={[t.button, styles.label, { color: isPrimary ? c.textOnAccent : c.textPrimary }]}>{label}</Text>
-    </Pressable>
+    </Raised>
   );
 }
 
@@ -184,39 +151,22 @@ export function HoldButton({
 export function TextButton({ label, style, ...rest }: Base) {
   const { c, t } = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={[styles.textBtn, style]}
-      {...rest}
-    >
-      <Text style={[t.bodyMedium, styles.label, { color: c.textSecondary }]}>{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.textBtn, style, { opacity: pressed ? 0.6 : 1 }]} {...rest}>
+      <Text style={[t.bodyMedium, styles.label, { color: c.link }]}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: {
-    minHeight: BUTTON_HEIGHT,
-    borderRadius: 18,
-    flexDirection: 'row',
-    // No \`gap\` here: Android's layout engine counts the absolutely placed
-    // gradient behind the label as a child and adds the gap for it too, which
-    // pushed every label a few pixels off centre. The icon gets a margin.
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: space.xl,
-  },
-  twoLines: { minHeight: BUTTON_HEIGHT + 8, justifyContent: 'flex-start', paddingHorizontal: space.lg, paddingVertical: 8 },
+  raised: { borderRadius: 20, paddingBottom: EDGE },
+  face: { minHeight: BUTTON_HEIGHT - EDGE, borderRadius: 20, borderWidth: 2.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg, paddingVertical: 5 },
+  shine: { position: 'absolute', top: 4, left: 14, right: 14, height: 4, borderRadius: 2 },
+  holding: { overflow: 'hidden', borderRadius: 17 },
+  twoLines: { minHeight: BUTTON_HEIGHT + 4, justifyContent: 'flex-start', paddingHorizontal: space.base },
   lines: { flex: 1, marginLeft: 4 },
-  // Centred on both axes, also when a long (Dutch) label wraps to two lines.
   icon: { marginRight: space.sm },
+  badge: { marginLeft: space.sm },
+  // Centred on both axes, also when a long (Dutch) label wraps to two lines.
   label: { flexShrink: 1, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
-  textBtn: {
-    minHeight: MIN_TOUCH,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: space.base,
-  },
+  textBtn: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.base },
 });

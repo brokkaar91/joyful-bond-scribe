@@ -3,11 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from
 
 import { radius, space, useTheme } from '@/theme';
 
-/**
- * The glass card from the design system: white 72 %, 1px white-90 % border,
- * soft plum shadow. React Native has no backdrop blur on Android, so the fill
- * is opaque enough to keep text at WCAG AA over the gradient background.
- */
+/** A card: a round line around it and a thicker edge it stands on, like everything in the game. */
 export default function GlassCard({
   children,
   style,
@@ -20,11 +16,7 @@ export default function GlassCard({
       {...rest}
       style={[
         styles.card,
-        {
-          backgroundColor: c.glass,
-          borderColor: c.glassBorder,
-          shadowColor: c.shadow,
-        },
+        { backgroundColor: c.glass, borderColor: c.glassBorder },
         // Unpadded cards set their own edges; a padding of 0 here would win
         // over their paddingHorizontal on some renderers.
         padded && { padding: space.lg },
@@ -37,12 +29,5 @@ export default function GlassCard({
 }
 
 const styles = StyleSheet.create({
-  card: {
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    shadowOpacity: 1,
-    shadowRadius: 30,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 3,
-  },
+  card: { borderRadius: radius.lg, borderWidth: 2, borderBottomWidth: 5 },
 });

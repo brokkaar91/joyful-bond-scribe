@@ -49,17 +49,17 @@ export function SelectPill({
       style={[
         styles.selectPill,
         {
-          backgroundColor: selected ? c.textPrimary : c.glass,
-          borderColor: selected ? 'transparent' : c.glassBorder,
+          backgroundColor: selected ? c.accentTint : c.glass,
+          borderColor: selected ? c.accent : c.glassBorder,
         },
         style,
       ]}
     >
-      <Text style={[t.bodyMedium, { color: selected ? c.textOnAccent : c.textPrimary }]}>
+      <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
         {label}
       </Text>
       {tag ? (
-        <Text style={[t.caption, { color: selected ? 'rgba(4,18,26,0.7)' : c.textMuted }]}>
+        <Text style={[t.caption, { color: c.textMuted }]}>
           {tag}
         </Text>
       ) : null}
@@ -113,10 +113,10 @@ export function Tile({
         style={[
           styles.check,
           compact && styles.checkCompact,
-          { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : 'rgba(255,255,255,0.3)' },
+          { backgroundColor: selected ? c.accent : 'transparent', borderColor: selected ? c.accent : c.glassBorder },
         ]}
       >
-        {selected ? <Text style={[styles.tick, { color: c.textOnAccent }]}>✓</Text> : null}
+        {selected ? <Text style={[styles.tick, { color: c.glass }]}>✓</Text> : null}
       </View>
     </Pressable>
   );
@@ -136,7 +136,7 @@ export function Segmented<T extends string>({
 }) {
   const { c, t } = useTheme();
   return (
-    <View style={[styles.segmented, { backgroundColor: c.glass, borderColor: c.glassBorder }, style]}>
+    <View style={[styles.segmented, { backgroundColor: c.track, borderColor: c.track }, style]}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -146,9 +146,9 @@ export function Segmented<T extends string>({
             accessibilityState={{ selected: on }}
             accessibilityLabel={o.label}
             onPress={() => onChange(o.value)}
-            style={[styles.segment, on && { backgroundColor: c.textPrimary }]}
+            style={[styles.segment, on && { backgroundColor: c.glass }]}
           >
-            <Text style={[t.button, { fontSize: 15, color: on ? c.textOnAccent : c.textSecondary }]}>
+            <Text style={[t.button, { fontSize: 15, color: on ? c.textPrimary : c.textSecondary }]}>
               {o.label}
             </Text>
           </Pressable>
@@ -182,13 +182,14 @@ export function Toggle({
       style={[
         styles.toggle,
         {
-          backgroundColor: value ? c.accent : 'rgba(255,255,255,0.18)',
+          backgroundColor: value ? c.bar : c.track,
+          borderColor: value ? c.ink : c.glassBorder,
           alignItems: value ? 'flex-end' : 'flex-start',
           opacity: disabled ? 0.4 : 1,
         },
       ]}
     >
-      <View style={styles.knob} />
+      <View style={[styles.knob, { borderColor: value ? c.ink : c.glassBorder }]} />
     </Pressable>
   );
 }
@@ -263,7 +264,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -272,14 +273,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.base,
     paddingVertical: space.sm,
     borderRadius: 18,
-    borderWidth: 1.5,
+    borderWidth: 2,
+    borderBottomWidth: 4,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
   },
   tileCompact: { paddingHorizontal: space.md, gap: space.sm },
   checkCompact: { width: 22, height: 22, borderRadius: 11 },
-  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   tick: { fontSize: 15, fontWeight: '800', lineHeight: 18 },
   segmented: {
     flexDirection: 'row',
@@ -295,11 +297,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   toggle: {
-    width: 52,
-    height: 32,
+    width: 56,
+    height: 34,
     borderRadius: radius.pill,
-    padding: 3,
+    borderWidth: 2,
+    padding: 2,
     justifyContent: 'center',
   },
-  knob: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFFFFF' },
+  knob: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, backgroundColor: '#FFFFFF' },
 });

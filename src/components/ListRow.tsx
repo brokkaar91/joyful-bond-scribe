@@ -45,8 +45,8 @@ export default function ListRow({
     <>
       {leading ??
         (icon ? (
-          <View style={[styles.tile, { backgroundColor: danger ? c.amberTint : 'rgba(255,255,255,0.08)' }]}>
-            <Icon name={icon} size={20} color={iconColor ?? color} />
+          <View style={[styles.tile, { backgroundColor: danger ? c.amberTint : c.accentTint }]}>
+            <Icon name={icon} size={20} color={iconColor ?? (danger ? c.amber : c.link)} />
           </View>
         ) : null)}
       <View style={styles.text}>
@@ -59,7 +59,7 @@ export default function ListRow({
     </>
   );
 
-  const style = [styles.row, !first && { borderTopWidth: 1, borderTopColor: c.hairline }];
+  const style = [styles.row, !first && { borderTopWidth: 2, borderTopColor: c.hairline }];
   if (onPress && switchOn) {
     return (
       <View style={[...style, { gap: space.md }]}>
@@ -93,6 +93,6 @@ export default function ListRow({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 68, paddingVertical: space.sm },
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 52 },
-  tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tile: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
 });

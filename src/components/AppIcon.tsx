@@ -80,7 +80,7 @@ export default function AppIcon({
       importantForAccessibility="no-hide-descendants"
       style={[
         styles.fallback,
-        { width: size, height: size, borderRadius: radius, backgroundColor: 'rgba(255,255,255,0.1)', borderColor: c.glassBorder },
+        { width: size, height: size, borderRadius: radius, backgroundColor: c.accentTint, borderColor: c.glassBorder },
       ]}
     >
       {site ? (

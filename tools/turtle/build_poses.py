@@ -88,5 +88,10 @@ out['hareSleep']['p']=moved(body,0,160)+ear(600,410,60,250)+ear(730,520,80,250)+
 hl=[s for i,s in enumerate(P['hello']['p']) if i not in (4,8,9,12,13,17,19,20,26,27)]
 hb=[['fur','M1060 730C1230 800 1290 960 1270 1120C1250 1280 1170 1350 1080 1370L960 1100Z',L],['white',ell(1236,1250,96,92),L]]
 out['hareOops']=pose(ear(480,290,-24,290)+ear(890,270,38,290)+moved([hb[1],hl[0],hb[0]]+fur(hl[1:]),0,330)+moved(snout(676,470,'M610 590C640 556 700 556 744 590',False)+[['sky','M1120 130C1172 206 1188 242 1172 280C1154 320 1096 320 1078 280C1064 242 1078 206 1120 130Z',24]],0,330),1400,1617+330)
+# The shield he holds in front of him can drain: its two halves have a name of their own, and from where to where it is full.
+def front(n,full,half,top,bottom):
+    out[n]['p']=[[{full:'front',half:'frontLight'}.get(i,q[0]),*q[1:]] for i,q in enumerate(out[n]['p'])]; out[n]['drain']=[top,bottom]
+front('guard',2,3,674,1437); front('hidden',0,2,159,1254)
+i=next(i for i,q in enumerate(out['peek']['p']) if q[0]=='shell'); front('peek',i,i+1,706,1384)
 json.dump(out,open(HERE+'/../../src/turtle/poses.json','w'),separators=(',',':'))
 print({n:(v['w'],v['h'],len(v['p'])) for n,v in out.items()})
