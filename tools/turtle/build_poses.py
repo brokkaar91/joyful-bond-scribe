@@ -1,0 +1,61 @@
+"""Makes src/turtle/poses.json: the traced poses (trace.py) with the parts that are drawn by hand.
+
+A shape is [color name, path] or [color name, path, line], where line is the width of an ink outline
+around it. Colors are names, so the app paints the shell in the color someone chose.
+"""
+import json, math, os
+HERE=os.path.dirname(os.path.abspath(__file__)); P=json.load(open(HERE+'/traced.json')); L=34
+def ell(cx,cy,rx,ry,r=0):
+    a=math.radians(r); f=lambda x,y:f'{cx+x*math.cos(a)-y*math.sin(a):.0f} {cy+x*math.sin(a)+y*math.cos(a):.0f}'
+    return f'M{f(-rx,0)}A{rx} {ry} {r} 1 0 {f(rx,0)}A{rx} {ry} {r} 1 0 {f(-rx,0)}Z'
+def drop(n,*idx): return [s for i,s in enumerate(P[n]['p']) if i not in idx]
+def eyes(xl,xr,y,look=(0,0),s=1.0):
+    out=[]
+    for x in (xl,xr): out+= [['ink',ell(x,y,round(72*s),round(108*s))],['white',ell(x+16*s+look[0],y-44*s+look[1],round(27*s),round(34*s))]]
+    return out
+out={n:dict(P[n]) for n in P}
+
+# In his shell: clear round eyes that look at you.
+out['hidden']['p']=drop('hidden',5,6,7,8)+[['white',ell(465,382,62,80)],['white',ell(727,382,62,80)],['ink',ell(478,388,36,52)],['ink',ell(714,388,36,52)],['white',ell(490,366,13,16)],['white',ell(726,366,13,16)]]
+
+# The nightcap, drawn again: the folds came out ragged.
+cap=[['cap','M200 300C250 130 400 28 545 26C690 26 790 120 842 200C800 236 762 246 716 232C738 262 742 284 738 312Z',L],
+     ['capLight','M150 356C136 300 164 262 214 254C380 222 560 226 706 256C756 268 768 330 740 372C556 322 332 324 158 380Z',L],
+     ['capLight',ell(852,214,58,58),L]]
+out['sleep']['p']=drop('sleep',4,8,24,30,29,31)+cap+[['ink','M210 540C226 512 262 500 286 508C296 512 296 526 284 530C262 534 246 542 230 556C216 566 200 556 210 540Z'],['ink','M486 478C520 468 556 476 578 494C588 506 576 520 562 514C540 500 516 496 492 500C474 502 470 484 486 478Z']]
+
+base=drop('breathe',7,9,10)              # sitting, without the puffs of breath
+awake=[s for i,s in enumerate(P['breathe']['p']) if i not in (7,9,10,11,12)]
+def pose(shapes,w=1533,h=1422): return {'w':w,'h':h,'p':shapes}
+# Reading: the book in his lap, eyes on the page.
+book=[['tongue','M430 1010C560 960 720 972 816 1040C912 972 1072 960 1202 1010L1202 1330C1072 1284 912 1292 816 1360C720 1292 560 1284 430 1330Z',L],
+      ['white','M470 990C590 948 730 962 816 1026L816 1316C730 1254 590 1244 470 1284Z',22],['white','M1162 990C1042 948 902 962 816 1026L816 1316C902 1254 1042 1244 1162 1284Z',22],
+      ['bellyShade','M540 1050C610 1034 690 1044 754 1078L754 1100C690 1066 610 1056 540 1072Z'],['bellyShade','M540 1130C610 1114 690 1124 754 1158L754 1180C690 1146 610 1136 540 1152Z'],
+      ['bellyShade','M1092 1050C1022 1034 942 1044 878 1078L878 1100C942 1066 1022 1056 1092 1072Z'],['bellyShade','M1092 1130C1022 1114 942 1124 878 1158L878 1180C942 1146 1022 1136 1092 1152Z'],
+      ['skin',ell(420,1180,70,92,-14),L],['skin',ell(1212,1180,70,92,14),L]]
+out['read']=pose([s for i,s in enumerate(P['breathe']['p']) if i not in (7,9,10,11,12,28,29)]+eyes(606,1008,372,(-6,58),.92)+book)
+# Headphones on, eyes closed.
+phones=[['none','M352 430C330 180 540 26 802 26C1064 26 1272 180 1250 430',96],['cap','M352 430C330 180 540 26 802 26C1064 26 1272 180 1250 430',40,'line'],['cap',ell(338,470,84,128),L],['cap',ell(1264,470,84,128),L],['capLight',ell(326,452,30,62)],['capLight',ell(1252,452,30,62)]]
+note=lambda x,y,s:[['lime',f'M{x} {y}l{12*s} {-150*s}l{120*s} {-26*s}l{-12*s} {150*s}a{40*s} {30*s} 0 1 1 {-26*s} {-28*s}l{7*s} {-78*s}l{-66*s} {14*s}l{-9*s} {116*s}a{40*s} {30*s} 0 1 1 {-26*s} {-28*s}Z',16]]
+out['music']=pose(base+phones+note(1395,330,1.0)+note(60,250,.8),1560)
+# Tea, with steam.
+tea=[['white','M600 1040L1010 1040C1016 1190 960 1300 806 1300C650 1300 594 1190 600 1040Z',L],['white','M1006 1080C1100 1060 1130 1200 980 1212',L+20,'line'],['bellyShade','M640 1066L970 1066L968 1100L642 1100Z'],
+     ['skin',ell(566,1170,84,74,-20),L],['skin',ell(1052,1180,70,66,20),L],['lime','M760 1140L786 1140L786 1230L760 1230ZM824 1140L850 1140L850 1230L824 1230Z']]
+steam=[['sky','M700 960C660 900 740 860 700 790C770 840 750 900 740 960Z'],['sky','M860 960C820 900 900 860 860 790C930 840 910 900 900 960Z']]
+out['tea']=pose([s for i,s in enumerate(base) if s[0]!='bar']+steam+tea)
+# "Oops, that happens": the same friendly wave, a small smile and a drop.
+hello=[s for i,s in enumerate(P['hello']['p']) if i not in (8,17,19)]
+out['oops']=pose(hello+[['none','M592 566C630 536 668 604 742 556',30],['sky','M1098 150C1150 226 1166 262 1150 300C1132 340 1074 340 1056 300C1042 262 1056 226 1098 150Z',24]],1314,1617)
+# He looks at you over his shield: the picture of the app (icon, start screen).
+shield='M766 600C880 672 1010 712 1150 724C1176 728 1184 742 1184 768L1180 1010C1160 1220 1010 1380 766 1500C522 1380 372 1220 352 1010L348 768C348 742 356 728 382 724C522 712 652 672 766 600Z'
+inner='M766 706C872 764 970 794 1076 808L1074 1004C1056 1172 944 1292 766 1384C588 1292 476 1172 458 1004L456 808C562 794 660 764 766 706Z'
+half='M766 706C660 764 562 794 456 808L458 1004C476 1172 588 1292 766 1384Z'
+head=[s for i,s in enumerate(P['breathe']['p']) if i in (13,14,25,26)]
+face=[['skin',P['breathe']['p'][1][1],L+24]]
+dx=-36
+def move(shapes,x,y): return [[s[0],('T',x,y,s[1]),*s[2:]] for s in shapes]
+front=[['belly',shield,L+6],['shell',inner,26],['shellLight',half],['lime','M650 912a40 40 0 0 1 80 0L730 1148a40 40 0 0 1 -80 0ZM802 912a40 40 0 0 1 80 0L882 1148a40 40 0 0 1 -80 0Z']]
+hands=[['skin',ell(392,770,96,78,-24),L],['skin',ell(1140,770,96,78,24),L]]
+out['peek']=pose(move(face+head,dx,0)+eyes(570,962,356)+[['none','M694 486C722 536 812 536 838 486',30]]+front+hands,1533,1530)
+json.dump(out,open(HERE+'/../../src/turtle/poses.json','w'),separators=(',',':'))
+print({n:(v['w'],v['h'],len(v['p'])) for n,v in out.items()})
