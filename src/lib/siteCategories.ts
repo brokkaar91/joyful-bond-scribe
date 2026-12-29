@@ -6,7 +6,7 @@
  * word inside an innocent name (alphabet.com, essex.ac.uk) never blocks.
  *
  * The native side gets the same rules (`encodeCategoryRules`) and checks them
- * with the same steps (ForegroundBus.kt), for when ScreenLimit is not running.
+ * with the same steps (ForegroundBus.kt), for when Turtle Mode is not running.
  */
 export type SiteCategory = 'gambling' | 'adult';
 

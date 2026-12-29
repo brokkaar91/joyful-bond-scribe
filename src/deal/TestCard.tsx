@@ -9,8 +9,6 @@ import { startDayOver } from '@/services/deal';
 import { setTryFree, usePremium } from '@/store/premium';
 import { space } from '@/theme';
 
-
-
 /**
  * Only in the test app, never in a store file (scripts/check-premium-flag.py):
  * the free version, and what would otherwise mean waiting for tomorrow, for
@@ -26,13 +24,13 @@ export default function TestCard() {
       <ListRow
         icon="cal"
         title={tr('Test: a new day')}
-        detail={fresh ? tr('Done: all your minutes are back') : tr('Your minutes and the emergency button are back')}
+        detail={fresh ? tr('Done: all your minutes are back') : tr('Your minutes and the emergency button come back')}
         onPress={() => void startDayOver().then(() => setFresh(true))}
       />
       <ListRow
         icon="bars"
         title={tr('Test: five weeks later')}
-        detail={example.on ? tr('On: look at Today and Insights. Nothing is saved') : tr('See your month in shields and the question of Sunday')}
+        detail={example.on ? tr('On: look at Today, Race and Week. Nothing is saved') : tr('See your race, your prizes and your month')}
         toggle={{ value: example.on, onChange: example.turn }}
       />
       <ListRow
@@ -45,4 +43,4 @@ export default function TestCard() {
   );
 }
 
-const styles = StyleSheet.create({ card: { paddingHorizontal: space.base, borderRadius: 24 } });
+const styles = StyleSheet.create({ card: { paddingHorizontal: space.md } });

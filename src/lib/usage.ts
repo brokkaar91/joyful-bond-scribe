@@ -132,7 +132,7 @@ export const SAME_VISIT_GAP_MS = SAME_VISIT_MS;
  * When each app was opened: the start of every visit, where a visit is one or
  * more intervals of the same app with no other app in between and gaps under
  * SAME_VISIT_GAP_MS. Like Opal's "pickups" or Android's "times opened", but
- * per chosen app and without counting ScreenLimit's own pause as a second open.
+ * per chosen app and without counting Turtle Mode's own pause as a second open.
  */
 export function countOpens(intervals: Interval[]): { pkg: string; at: number }[] {
   const sorted = [...intervals].sort((a, b) => a.start - b.start);
@@ -188,7 +188,7 @@ export function dailyUsage(
 }
 
 /**
- * The days that count for ScreenLimit: from the first full day after `since`
+ * The days that count for Turtle Mode: from the first full day after `since`
  * (the day of setting up is partial). Only these can win time back.
  */
 export function fullDaysSince<T extends { key: string }>(days: T[], since: number): T[] {

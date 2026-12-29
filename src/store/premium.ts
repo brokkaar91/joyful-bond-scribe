@@ -76,7 +76,7 @@ let lastExpiryRefresh = 0;
  * For code outside React: is Premium active right now? Checked against the
  * clock too, because the detection runs for days in the background without the
  * app being opened: a cancelled subscription must end when it expires, not
- * the next time someone opens ScreenLimit.
+ * the next time someone opens Turtle Mode.
  */
 export function isPremium(now = Date.now()): boolean {
   const state = usePremium.getState();

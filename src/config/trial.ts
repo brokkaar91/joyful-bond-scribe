@@ -1,20 +1,21 @@
+import { APP_NAME } from './brand';
+
 /**
- * The trial app (docs/EENVOUDIG.md): "ScreenLimit Test", installed next to the real
- * one, with the simpler version in it. Everything of the trial hangs on this
- * one switch; without EXPO_PUBLIC_PROEF the app is the real ScreenLimit.
+ * The trial app (docs/TURTLE.md): "Turtle Mode Test", installed next to the real
+ * one. Everything of the trial hangs on this one switch.
  */
 export const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
 
 export const REAL_PACKAGE = 'com.getscreenlimit.app';
 export const TRIAL_PACKAGE = 'com.getscreenlimit.app.proef';
 
-/** As the phone's settings show it. */
-export const APP_NAME = PROEF ? 'ScreenLimit Test' : 'ScreenLimit';
+/** As the phone's settings show it, and the name under the icon. */
+export const LISTED_NAME = PROEF ? `${APP_NAME} Test` : APP_NAME;
 
 /** This app's own package name, as in app.config.ts. */
 export const OWN_PACKAGE = PROEF ? TRIAL_PACKAGE : REAL_PACKAGE;
 
-/** ScreenLimit itself: never in a list of apps, never paused. In the trial that goes for both apps. */
+/** Turtle Mode itself: never in a list of apps, never paused. In the trial that goes for both apps. */
 export function isScreenLimit(packageName: string): boolean {
   return packageName === OWN_PACKAGE || (PROEF && packageName === REAL_PACKAGE);
 }

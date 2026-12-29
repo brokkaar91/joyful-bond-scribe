@@ -34,7 +34,7 @@ describe('the minutes on the widget', () => {
     ]);
   });
 
-  it('gives every minute back on a new day, also when ScreenLimit did not run', () => {
+  it('gives every minute back on a new day, also when Turtle Mode did not run', () => {
     expect(plain(leftView(state(), at(8, 0, 15))!.total)).toBe('50 min');
     // Not at midnight: the day starts at 06:00.
     const late = state({ apps: [{ pkg: 'ig', label: 'Instagram', deal: { ...deal, from: null }, left: 0, up: true }] });
@@ -68,7 +68,7 @@ describe('the minutes on the widget', () => {
     expect(leftView(state({ apps: [{ ...ig, left: 35 * MIN }] }), at(14))).toMatchObject({ share: 1 });
   });
 
-  it('closes the apps of a set time, by the clock, without ScreenLimit', () => {
+  it('closes the apps of a set time, by the clock, without Turtle Mode', () => {
     const some = state({ plans: [{ ...study, packages: ['ig'] }] });
     const first = (s: WidgetState, h: number, m = 0) => plain(leftView(s, at(h, m))!.apps[0]!.short);
     expect(first(some, 8, 59)).toBe('18 min');

@@ -15,7 +15,7 @@ import { GameHeader, QuestCard, RaceStrip, Reward } from '@/game/parts';
 import { usePlay } from '@/game/usePlay';
 import { tr, trCount } from '@/i18n';
 import { isNight, isUsedUp, opensAt, ownMax } from '@/lib/deal';
-import { formatClock, numberSize } from '@/lib/format';
+import { formatClock, numberSize, sizeToFit } from '@/lib/format';
 import { restingApps } from '@/lib/premium';
 import { protectionStatus, type Protection } from '@/lib/protection';
 import { openAgain } from '@/services/plans';
@@ -57,8 +57,10 @@ function TodayScreen() {
   const [app, setApp] = useState<string | null>(null);
   const [more, setMore] = useState(false);
   const status = protectionStatus(perms);
-  const small = useWindowDimensions().height < 700;
+  const { height, width } = useWindowDimensions();
+  const small = height < 700;
   const { deals, quiet, resting, now } = pact;
+  const hello = greeting(now.getHours());
   const room = small ? 3 : 4;
   const shown = more || deals.length <= room ? deals : deals.slice(0, room - 1);
 
@@ -81,7 +83,7 @@ function TodayScreen() {
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.sm, paddingBottom: insets.bottom + TAB_BAR_HEIGHT + space.xl }]}>
         <GameHeader play={play} />
         <View style={styles.hello}>
-          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={[t.display, { flex: 1, fontSize: small ? 28 : 33, lineHeight: small ? 34 : 40, color: c.textPrimary }]}>{greeting(now.getHours())}</Text>
+          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={[t.display, { flex: 1, fontSize: sizeToFit(hello, small ? 28 : 33, width - 2 * space.lg - 118), lineHeight: small ? 34 : 40, color: c.textPrimary }]}>{hello}</Text>
           {perms.checked ? <StatusLight status={status} /> : null}
         </View>
         <RealAppCard />

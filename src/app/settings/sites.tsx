@@ -168,7 +168,7 @@ export default function Sites() {
       <View style={[styles.row, { alignItems: 'flex-start' }]}>
         <Icon name="eye" size={16} color={c.textSecondary} />
         <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
-          {tr('To do this, ScreenLimit reads only the address in Chrome, Samsung Internet, Firefox, Brave and Edge — never the page — and only while something is on this list. It never leaves your phone.')}
+          {tr('To do this, Turtle Mode reads only the address in Chrome, Samsung Internet, Firefox, Brave and Edge — never the page — and only while something is on this list. It never leaves your phone.')}
         </Text>
       </View>
     </SettingsScreen>

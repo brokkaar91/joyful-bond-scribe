@@ -18,7 +18,7 @@ export type DealState = {
   /** The apps it holds for now, and the first day of each in it. On the free version that is one. */
   apps: Covered;
   log: DealLog;
-  /** The app they are in now, without a shield over it, and since when. On disk too: Android may close ScreenLimit meanwhile. */
+  /** The app they are in now, without a shield over it, and since when. On disk too: Android may close Turtle Mode meanwhile. */
   visit: Visit | null;
 
   load: () => Promise<void>;

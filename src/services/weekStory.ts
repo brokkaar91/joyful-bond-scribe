@@ -7,13 +7,13 @@ import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, typ
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import * as systemUsage from '@/services/usage';
 import { activeApps } from '@/lib/premium';
-import { dealOf, useDeal } from '@/store/deal';
+import { dealToday, useDeal } from '@/store/deal';
 import { isPremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 
 /**
  * Gathers the week for the story (src/lib/weekStory.ts) from Android's usage
- * log and ScreenLimit's own tables. The chosen apps only, the same seven
+ * log and Turtle Mode's own tables. The chosen apps only, the same seven
  * complete days as the weekly report. Nothing leaves the phone.
  */
 
@@ -75,21 +75,15 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
     ? [...chosen].reduce((sum, pkg) => sum + (settings.baseline!.perAppDailyMinutes[pkg] ?? 0), 0)
     : 0;
   const history = weekHistory(all.slice(0, -7), chosen, settings.startedAt);
-  const { deals, log } = useDeal.getState();
-  const goal = weeklyGain([...chosen].map((pkg) => ({ usual: settings.baseline?.perAppDailyMinutes[pkg] ?? 0, deal: dealOf({ deals }, pkg, now) })));
-  const agreed = { used: 0, of: 0 };
-  for (const pkg of chosen) {
-    const week = deals[pkg] && minutesOver(log, pkg, deals[pkg], thisWeek.map((d) => d.key));
-    if (!week?.agreed) continue;
-    agreed.used += week.used;
-    agreed.of += week.agreed;
-  }
+  const pact = useDeal.getState();
+  const goal = weeklyGain(before, dealToday(pact, now));
+  const kept = pact.saved && minutesOver(pact.log, pact.saved, pact.apps, thisWeek.map((d) => d.key));
 
   const input: StoryInput = {
     days: storyDays(thisWeek, chosen, settings.startedAt),
     previousDays: storyDays(previous, chosen, settings.startedAt),
     intervals,
-    agreed: agreed.of > 0 ? agreed : null,
+    agreed: kept?.agreed ? { used: kept.used, of: kept.agreed } : null,
     beforeDaily: before,
     pauses: { total: pauses?.total ?? 0, letGo: pauses?.letGo ?? 0 },
     ai: { thoughtFirst: ai?.thoughtFirst ?? 0, solvedAlone: ai?.solved ?? 0 },

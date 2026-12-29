@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, NotificationsAsk, PrimaryButton, TextButton, useOnShow } from '@/components';
+import { APP_NAME } from '@/config/brand';
 import { protectionStatus } from '@/lib/protection';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { turnAccessibilityOn } from '@/services/accessibility';
@@ -11,6 +12,7 @@ import { allowNotifications, canAskNotifications } from '@/services/notification
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 /**
  * Is blocking working? (v2). Android can switch the app's detector off after
@@ -45,25 +47,25 @@ export default function Health() {
         accessibilityRole="button"
         accessibilityLabel={tr('Close')}
         onPress={() => router.back()}
-        style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(3,5,10,0.6)' }]}
+        style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8,24,42,0.55)' }]}
       />
       <View
         accessibilityViewIsModal
         style={[
           styles.sheet,
-          { backgroundColor: c.sheet, borderColor: c.hairline, paddingBottom: insets.bottom + space.xl },
+          { backgroundColor: c.sheet, borderColor: c.glassBorder, paddingBottom: insets.bottom + space.xl },
         ]}
       >
-        <View style={[styles.handle, { backgroundColor: 'rgba(255,255,255,0.25)' }]} />
+        <View style={[styles.handle, { backgroundColor: c.track }]} />
 
         {status === 'protected' ? (
           <>
-            <Badge icon="check" tone="ok" />
+            <Turtle pose={fixed ? 'joy' : 'guard'} height={132} move={fixed ? 'hop' : 'idle'} style={styles.him} />
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {fixed ? tr('You’re protected again') : tr('You’re protected')}
+              {fixed ? tr('He’s back on guard') : tr('Your turtle is on guard')}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
-              {tr('ScreenLimit notices which app you open and steps in right away.')}
+              {tr('He sees which app you open, and steps in right away.')}
             </Text>
             {offer ? (
               <NotificationsAsk
@@ -79,21 +81,21 @@ export default function Health() {
           </>
         ) : (
           <>
-            <Badge icon="alert" tone="warn" />
+            <Turtle pose="oops" height={132} move="idle" style={styles.him} />
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {status === 'backup' ? tr('ScreenLimit is a bit slower now') : tr('ScreenLimit is off')}
+              {status === 'backup' ? tr('Your turtle is a bit slow today') : tr('Your turtle can’t see your apps')}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>
               {status === 'backup'
                 ? tr('The fast detector is off, so your shield can come a second or two late. That often happens after an Android update.')
                 : status === 'unavailable'
                   ? tr('This build has no app detection, so your shield cannot come up here.')
-                  : tr('ScreenLimit can’t see which app is open, so your apps open without a shield. That often happens after an Android update.')}
+                  : tr('So they open without a shield. That often happens after an Android update, and it’s quickly fixed.')}
             </Text>
             {status !== 'unavailable' ? (
               <>
-                <Step n={1} text={tr('Tap Turn back on, then ScreenLimit')} />
-                <Step n={2} text={tr('Switch it on; ScreenLimit comes back by itself')} />
+                <Step n={1} text={tr('Tap Turn back on, then {app}', { app: APP_NAME })} />
+                <Step n={2} text={tr('Switch it on; you come back here by yourself')} />
                 <Privacy />
                 <PrimaryButton
                   label={tr('Turn back on')}
@@ -120,26 +122,12 @@ export default function Health() {
   );
 }
 
-function Badge({ icon, tone }: { icon: 'check' | 'alert'; tone: 'ok' | 'warn' }) {
-  const { c } = useTheme();
-  return (
-    <View
-      style={[
-        styles.badge,
-        { backgroundColor: tone === 'ok' ? 'rgba(52,211,153,0.18)' : c.amberTint },
-      ]}
-    >
-      <Icon name={icon} size={26} color={tone === 'ok' ? c.accent : c.amber} strokeWidth={2.2} />
-    </View>
-  );
-}
-
 function Step({ n, text }: { n: number; text: string }) {
   const { c, t } = useTheme();
   return (
     <View style={styles.step}>
-      <View style={[styles.stepNum, { backgroundColor: c.textPrimary }]}>
-        <Text style={[t.caption, { fontWeight: '700', color: c.textOnAccent }]}>{n}</Text>
+      <View style={[styles.stepNum, { backgroundColor: c.lime, borderColor: c.ink }]}>
+        <Text style={[t.button, { fontSize: 15, lineHeight: 20, color: c.textOnAccent }]}>{n}</Text>
       </View>
       <Text style={[t.body, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{text}</Text>
     </View>
@@ -150,7 +138,7 @@ function Privacy() {
   const { c, t } = useTheme();
   return (
     <View style={styles.step}>
-      <Icon name="eye" size={16} color={c.textSecondary} />
+      <Icon name="eye" size={18} color={c.textSecondary} strokeWidth={2.2} />
       <Text style={[t.caption, { flex: 1, color: c.textSecondary }]}>
         {tr('It sees which app is open. Never your messages, never what you type.')}
       </Text>
@@ -163,13 +151,14 @@ const styles = StyleSheet.create({
   sheet: {
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
-    borderTopWidth: 1,
+    borderWidth: 2,
+    borderBottomWidth: 0,
     paddingHorizontal: 22,
     paddingTop: space.md,
     gap: space.base,
   },
   handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3 },
-  badge: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  him: { alignSelf: 'center' },
   step: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  stepNum: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  stepNum: { width: 30, height: 30, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
 });

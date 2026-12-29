@@ -14,7 +14,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const size = (v) => (v === 'match_parent' ? '100%' : `${v}px`);
 let drawn = 0;
 
-/** Android's rules in CSS: children take their own width unless told otherwise, and text has Android's font padding. */
+/** Android's rules in CSS: children take their own width unless told otherwise, and a line is as high as its font asks for. */
 function html(e, scale) {
   if (!e) return '';
   if (Array.isArray(e)) return e.map((x) => html(x, scale)).join('');
@@ -22,7 +22,7 @@ function html(e, scale) {
   if (e.type === 'SvgWidget') {
     // Each picture its own gradient names: they share one page here.
     drawn += 1;
-    return e.props.svg.replace(/id="(\w)"/g, `id="$1${drawn}"`).replace(/url\(#(\w)\)/g, `url(#$1${drawn})`).replace('<svg ', `<svg style="flex-shrink:0;display:block" width="${s.width}" height="${s.height}" `);
+    return e.props.svg.replace(/id="(\w+)"/g, `id="$1x${drawn}"`).replace(/url\(#(\w+)\)/g, `url(#$1x${drawn})`).replace('<svg ', `<svg style="flex-shrink:0;display:block" width="${s.width}" height="${s.height}" `);
   }
   if (e.type === 'ImageWidget') {
     return `<img src="${e.props.image}" alt="" style="width:${e.props.imageWidth}px;height:${e.props.imageHeight}px;border-radius:${e.props.radius || 0}px;flex-shrink:0;display:block">`;
@@ -32,7 +32,7 @@ function html(e, scale) {
   }
   if (e.type === 'TextWidget') {
     const px = s.fontSize * (e.props.allowFontScaling === false ? 1 : scale);
-    return `<div class="text" title="${esc(e.props.text)}" style="font:${s.fontWeight || 400} ${px}px/1.172 Roboto,Arimo,Arial,sans-serif;color:${s.color};padding:.129em 0 .027em;max-width:100%;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${e.props.maxLines || 9};overflow:hidden">${esc(e.props.text)}</div>`;
+    return `<div class="text" title="${esc(e.props.text)}" style="font:400 ${px}px/normal ${s.fontFamily},sans-serif;color:${s.color};max-width:100%;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${e.props.maxLines || 9};overflow:hidden">${esc(e.props.text)}</div>`;
   }
   const css = { display: 'flex', 'box-sizing': 'border-box', 'min-width': 0, 'flex-direction': s.flexDirection || 'column', 'align-items': s.alignItems || 'flex-start', 'justify-content': s.justifyContent || 'flex-start' };
   if (s.width !== undefined) css.width = size(s.width);
@@ -42,12 +42,14 @@ function html(e, scale) {
   if (s.flexGap) css.gap = `${s.flexGap}px`;
   if (s.padding) css.padding = `${s.padding}px`;
   if (s.paddingHorizontal) css['padding-inline'] = `${s.paddingHorizontal}px`;
+  if (s.paddingVertical) css['padding-block'] = `${s.paddingVertical}px`;
   if (s.paddingTop) css['padding-top'] = `${s.paddingTop}px`;
   if (s.paddingBottom) css['padding-bottom'] = `${s.paddingBottom}px`;
   if (s.marginVertical) css['margin-block'] = `${s.marginVertical}px`;
   if (s.marginTop) css['margin-top'] = `${s.marginTop}px`;
   if (s.borderRadius) css['border-radius'] = `${s.borderRadius}px`;
   if (s.backgroundColor) css.background = s.backgroundColor;
+  if (s.backgroundGradient) css.background = `linear-gradient(${s.backgroundGradient.orientation === 'TOP_BOTTOM' ? 180 : 90}deg,${s.backgroundGradient.from},${s.backgroundGradient.to})`;
   if (s.borderWidth) css.border = `${s.borderWidth}px solid ${s.borderColor}`;
   return `<div style="${Object.entries(css).map(([k, v]) => `${k}:${v}`).join(';')}">${html(e.children, scale)}</div>`;
 }

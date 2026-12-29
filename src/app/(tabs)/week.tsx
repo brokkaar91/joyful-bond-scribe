@@ -12,7 +12,7 @@ import { usePlay } from '@/game/usePlay';
 import { tr, trCount } from '@/i18n';
 import { insightsDays, lastCompleteDays } from '@/lib/day';
 import { minutesOver } from '@/lib/deal';
-import { formatDelta, formatDuration, formatHour, formatMinutes, numberSize } from '@/lib/format';
+import { formatDuration, formatHour, formatMinutes, numberSize } from '@/lib/format';
 import { resistRate } from '@/lib/insights';
 import { averageDaily, fullDaysSince, sumPackages, timeBack, type DayUsage } from '@/lib/usage';
 import { dayInitials, formatWeekRange } from '@/lib/week';
@@ -30,6 +30,12 @@ import { Turtle, type ThingName } from '@/turtle';
 type Row = { ts: number; package: string; outcome: string | null; alternative: string | null };
 
 const CHART_H = 150;
+
+/** "20% less": which way is good needs no thinking about. */
+function against(now: number, before: number): string {
+  const pct = Math.round(((now - before) / before) * 100);
+  return pct === 0 ? tr('The same') : pct < 0 ? tr('{n}% less', { n: -pct }) : tr('{n}% more', { n: pct });
+}
 
 /**
  * The week (docs/TURTLE.md): the time that came back, day by day, and the month in
@@ -113,7 +119,7 @@ export default function Week() {
     { thing: 'footsteps', tone: 'mint', title: tr('Times you walked away'), value: String(resist.resisted) },
     ...(hardest === null ? [] : [{ thing: 'clock' as const, tone: 'coral' as const, title: tr('Hardest hour'), value: tr('{from} – {to}', { from: formatHour(hardest), to: formatHour((hardest + 1) % 24) }) }]),
     ...(agreed && agreed.agreed !== null && agreed.days > 0 ? [{ thing: 'deal' as const, tone: 'gold' as const, title: tr('Used of your agreement'), value: tr('{used} of {agreed}', { used: formatMinutes(agreed.used), agreed: formatMinutes(agreed.agreed) }) }] : []),
-    ...(earlier.days >= 4 && earlier.minutes > 0 ? [{ thing: 'week' as const, tone: 'sky' as const, title: tr('Against the week before'), value: formatDelta(now.minutes, earlier.minutes) }] : []),
+    ...(earlier.days >= 4 && earlier.minutes > 0 ? [{ thing: 'week' as const, tone: 'sky' as const, title: tr('Against the week before'), value: against(now.minutes, earlier.minutes) }] : []),
   ];
 
   return frame(

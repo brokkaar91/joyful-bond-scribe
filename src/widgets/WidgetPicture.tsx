@@ -7,7 +7,7 @@ import { renderScreenTimeWidget } from './screenTimeState';
 import { onTimeLeftChange, renderTimeLeftWidget } from './timeLeftState';
 
 /**
- * The widgets inside ScreenLimit itself, drawn by the same code and with the
+ * The widgets inside Turtle Mode itself, drawn by the same code and with the
  * same numbers as on the home screen, so they are never a promise that looks
  * different. Only to look at: the texts around it say what it does.
  */

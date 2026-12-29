@@ -1,17 +1,14 @@
-# ScreenLimit brand
+# Turtle Mode brand
 
-Approved by Geoff on 2026-09-25: the shield with a pause in purple, the name
-with "Screen" in white and "Limit" in purple.
+The turtle who looks over the shield he carries on his back. The shield is his
+shell, and it guards your apps; the two bars on it are a pause sign.
 
-- `icon.svg` — the app icon: the shield on the dark violet tile (512 × 512).
-- `mark.svg` — the shield alone, for dark backgrounds.
-- `mono.svg` — one colour (white), for the notification icon and Android's
-  themed (monochrome) icon.
+- `mark.svg`: the turtle alone, for any background.
+- `icon.svg`: the app icon, on the yellow of the sun, so he stands out between other apps.
+- `mono.png`: one color, for the icon of a message and Android's themed icon.
 
-Colours: tile `#2A2170 → #1A1648 → #110E30`; shield gradient
-`#6F6BFF → #9A5CF6 → #C77DFF`; pause bars `#F1EDFF`. Wordmark: Bricolage
-Grotesque ExtraBold, "Screen" `#F3F6FF` (or `#15122E` on light), "Limit"
-`#7B6CFF → #B57BFF` (solid `#A98BFF` where a gradient is not possible).
+Everything is made by `python3 tools/turtle/icons.py` from the same drawing the
+app uses (`src/turtle/poses.json`). Change the drawing there, never here.
 
-The PNGs in `assets/`, `docs/store/` and `website/public/` are rendered from
-these files.
+The name: "Turtle" in ink (`#10243E`) and "Mode" in sea green (`#0B7A6E`), in
+Baloo 2 ExtraBold. Colors of the app: `src/theme/colors.ts`.

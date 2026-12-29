@@ -13,6 +13,6 @@ export async function addWidget(name: string): Promise<void> {
   if (asked) return;
   Alert.alert(
     tr('Add a widget'),
-    tr('Touch and hold an empty spot on your home screen, tap Widgets, find ScreenLimit and drag the widget to where you want it.'),
+    tr('Touch and hold an empty spot on your home screen, tap Widgets, find Turtle Mode and drag the widget to where you want it.'),
   );
 }

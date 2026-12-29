@@ -22,8 +22,8 @@ export const OEM_GUIDES: OemGuide[] = [
     get steps() {
       return [
         tr('Settings → Battery → Background usage limits'),
-        tr('Make sure ScreenLimit is NOT in "Sleeping apps" or "Deep sleeping apps"'),
-        tr('Settings → Apps → ScreenLimit → Battery → Unrestricted'),
+        tr('Make sure Turtle Mode is NOT in "Sleeping apps" or "Deep sleeping apps"'),
+        tr('Settings → Apps → Turtle Mode → Battery → Unrestricted'),
       ];
     },
   },
@@ -32,9 +32,9 @@ export const OEM_GUIDES: OemGuide[] = [
     name: 'Xiaomi / Redmi / POCO',
     get steps() {
       return [
-        tr('Settings → Apps → Manage apps → ScreenLimit → Autostart: on'),
+        tr('Settings → Apps → Manage apps → Turtle Mode → Autostart: on'),
         tr('Same screen → Battery saver → No restrictions'),
-        tr('Recent apps → hold ScreenLimit → the padlock, so it is not swiped away'),
+        tr('Recent apps → hold Turtle Mode → the padlock, so it is not swiped away'),
       ];
     },
   },
@@ -43,8 +43,8 @@ export const OEM_GUIDES: OemGuide[] = [
     name: 'OPPO / OnePlus / realme',
     get steps() {
       return [
-        tr('Settings → Battery → Battery optimization → ScreenLimit → Don’t optimize'),
-        tr('Settings → Apps → ScreenLimit → Allow auto-launch'),
+        tr('Settings → Battery → Battery optimization → Turtle Mode → Don’t optimize'),
+        tr('Settings → Apps → Turtle Mode → Allow auto-launch'),
         tr('Settings → Battery → More → Sleep standby optimization: off'),
       ];
     },
@@ -54,7 +54,7 @@ export const OEM_GUIDES: OemGuide[] = [
     name: 'Huawei / HONOR',
     get steps() {
       return [
-        tr('Settings → Battery → App launch → ScreenLimit → Manage manually'),
+        tr('Settings → Battery → App launch → Turtle Mode → Manage manually'),
         tr('Switch on Auto-launch, Secondary launch and Run in background'),
       ];
     },

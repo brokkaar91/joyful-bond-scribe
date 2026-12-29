@@ -3,7 +3,7 @@ import type { PlanKind } from '@/config/billing';
 import type { Entitlement } from './premium';
 
 /**
- * "What ScreenLimit brings you" (Geoff, 2026-10-04: VV1). What the plan costs
+ * "What Turtle Mode brings you" (Geoff, 2026-10-04: VV1). What the plan costs
  * against the time that came back, told in a few ways. Pure, so every number
  * on the screen is tested. Honest by construction: the hours are the measured
  * time back (src/lib/usage.ts timeBack), the price is the listed price of the

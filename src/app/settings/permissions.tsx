@@ -45,7 +45,7 @@ export default function PermissionsSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Permissions')}
-      subtitle={tr('What ScreenLimit needs, and what each one does for you. You can switch any of them off in Android’s settings.')}
+      subtitle={tr('What Turtle Mode needs, and what each one does for you. You can switch any of them off in Android’s settings.')}
     >
       {!perms.nativeAvailable ? (
         <Text style={[t.body, { color: c.textSecondary }]}>
@@ -103,7 +103,7 @@ export default function PermissionsSettings() {
 
       <Item
         title={tr('Notifications')}
-        body={tr('“1 more minute” before your shield is back, your weekly report, and a heads-up if Android switches ScreenLimit off.')}
+        body={tr('“1 more minute” before your shield is back, your weekly report, and a heads-up if Android switches Turtle Mode off.')}
         on={perms.notifications}
       >
         {perms.notifications ? null : (
@@ -114,12 +114,12 @@ export default function PermissionsSettings() {
         )}
       </Item>
 
-      <TextButton label={tr('Keep ScreenLimit running')} onPress={() => router.push('/settings/oem')} />
+      <TextButton label={tr('Keep Turtle Mode running')} onPress={() => router.push('/settings/oem')} />
     </SettingsScreen>
   );
 }
 
-/** `optional`: off is fine, ScreenLimit works without it. */
+/** `optional`: off is fine, Turtle Mode works without it. */
 function Item({ title, body, on, optional = false, children }: { title: string; body: string; on: boolean; optional?: boolean; children?: React.ReactNode }) {
   const { c, t } = useTheme();
   return (

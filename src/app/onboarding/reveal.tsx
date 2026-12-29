@@ -2,7 +2,8 @@ import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, GlassCard, Icon, OnboardingStep, Reveal, useCountUp, useIntro } from '@/components';
+import { AppIcon, Bar, GlassCard, OnboardingStep, Reveal, useCountUp, useIntro } from '@/components';
+import { APP_NAME } from '@/config/brand';
 import { appName } from '@/lib/appName';
 import { formatClock, formatDuration } from '@/lib/format';
 import { STEP } from '@/lib/onboardingSteps';
@@ -10,9 +11,10 @@ import { useAppIcons } from '@/store/icons';
 import { useMeasured } from '@/store/onboarding';
 import { space, useTheme } from '@/theme';
 import { tr, trCount } from '@/i18n';
+import { Thing, Turtle } from '@/turtle';
 
 /**
- * NO3 — the reveal: what the phone itself says. A day's average counting up,
+ * The reveal: what the phone itself says. A day's average counting up,
  * the three apps that take most with how often they were opened yesterday,
  * and how late one was still open last night. All read from Android's own log
  * on this phone; nothing estimated.
@@ -33,7 +35,10 @@ export default function RevealStep() {
   if (!measured) {
     return (
       <OnboardingStep step={STEP.reveal} title={tr('Reading your phone…')} subtitle={tr('From Android’s own screen-time log, on this phone.')} onContinue={() => undefined} ctaDisabled>
-        <ActivityIndicator color={c.accent} />
+        <View style={styles.center}>
+          <Turtle pose="read" height={170} move="idle" />
+          <ActivityIndicator color={c.accent} />
+        </View>
       </OnboardingStep>
     );
   }
@@ -43,9 +48,13 @@ export default function RevealStep() {
       <OnboardingStep
         step={STEP.reveal}
         title={tr('Nothing to measure yet')}
-        subtitle={tr('This phone has no screen-time history yet. ScreenLimit measures from today, so your numbers will be real ones.')}
+        subtitle={tr('This phone has no screen-time history yet. {app} measures from today, so your numbers will be real ones.', { app: APP_NAME })}
         onContinue={() => router.push('/onboarding/moves')}
-      />
+      >
+        <View style={styles.center}>
+          <Turtle pose="hello" height={190} move="hop" />
+        </View>
+      </OnboardingStep>
     );
   }
 
@@ -56,12 +65,17 @@ export default function RevealStep() {
       ctaLabel={tr('What does that add up to?')}
       onContinue={() => router.push('/onboarding/years')}
     >
-      <Text accessibilityLabel={tr('{time} a day', { time: formatDuration(daily) })} style={[t.display, { fontSize: 58, lineHeight: 62, color: c.textPrimary }]}>
-        {formatDuration(shown)}
-      </Text>
-      <Text style={[t.body, { color: c.textSecondary, marginTop: -space.sm }]}>
-        {top.length > 0 ? tr('a day on your phone. Most of it here:') : tr('a day on your phone.')}
-      </Text>
+      <View style={styles.hero}>
+        <View style={{ flex: 1 }}>
+          <Text accessibilityLabel={tr('{time} a day', { time: formatDuration(daily) })} numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: 54, lineHeight: 60, color: c.textPrimary }]}>
+            {formatDuration(shown)}
+          </Text>
+          <Text style={[t.bodyMedium, { color: c.textSecondary }]}>
+            {top.length > 0 ? tr('a day on your phone. Most of it here:') : tr('a day on your phone.')}
+          </Text>
+        </View>
+        <Turtle pose="oops" height={112} move="hop" delay={900} />
+      </View>
 
       {top.length > 0 ? (
         <GlassCard style={styles.card}>
@@ -70,7 +84,7 @@ export default function RevealStep() {
             return (
               <Reveal key={a.pkg} play={play} delay={900 + i * 250} style={styles.app}>
                 <View style={styles.row}>
-                  <AppIcon packageName={a.pkg} label={label} size={30} />
+                  <AppIcon packageName={a.pkg} label={label} size={36} />
                   <View style={{ flex: 1 }}>
                     <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{label}</Text>
                     {a.opensYesterday > 0 ? (
@@ -81,9 +95,7 @@ export default function RevealStep() {
                   </View>
                   <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{formatDuration(a.minutes)}</Text>
                 </View>
-                <View style={[styles.track, { backgroundColor: c.track }]}>
-                  <Reveal play={play} delay={1100 + i * 250} duration={900} kind="growX" style={[styles.fill, { width: `${Math.round((a.minutes / max) * 100)}%` }]} />
-                </View>
+                <Bar share={a.minutes / max} height={13} color={c.coral} delay={1100 + i * 250} />
               </Reveal>
             );
           })}
@@ -92,9 +104,9 @@ export default function RevealStep() {
 
       {late ? (
         <Reveal play={play} delay={2000}>
-          <GlassCard style={[styles.row, { borderColor: 'rgba(243,179,122,0.35)' }]}>
-            <Icon name="moon" size={22} color={c.amber} />
-            <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>
+          <GlassCard style={[styles.row, { padding: space.md, backgroundColor: c.skyTint, borderColor: c.skyBorder }]}>
+            <Thing name="moon" size={38} />
+            <Text style={[t.bodyMedium, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>
               {tr('Last night you were on {app} until {time}.', { app: appName(late.pkg, labels[late.pkg]), time: formatClock(new Date(late.end)) })}
             </Text>
           </GlassCard>
@@ -105,9 +117,9 @@ export default function RevealStep() {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.md, borderRadius: 24 },
-  app: { gap: 6 },
+  center: { alignItems: 'center', gap: space.lg, paddingVertical: space.lg },
+  hero: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm },
+  card: { gap: space.md, padding: space.base },
+  app: { gap: 7 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: 6, borderRadius: 3, backgroundColor: '#A78BFA' },
 });

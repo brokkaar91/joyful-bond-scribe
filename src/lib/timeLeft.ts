@@ -4,6 +4,7 @@ import { dealDay, isNight, opensAt, type Deal } from './deal';
 import { nextWindow } from './deepPause';
 import { formatClock, formatDuration, formatMinutes } from './format';
 import { quietOf, type Closings, type Plan, type Quiet, type Skips } from './plan';
+import type { SkinId } from '@/turtle/skins';
 
 /**
  * What the widget says (docs/TURTLE.md): the turtle with what is left of the day
@@ -11,7 +12,7 @@ import { quietOf, type Closings, type Plan, type Quiet, type Skips } from './pla
  * while. Pure, so it is tested without a phone.
  */
 
-/** Kept on the phone, so the widget can draw while ScreenLimit is closed. */
+/** Kept on the phone, so the widget can draw while Turtle Mode is closed. */
 export type WidgetState = {
   /** The day this is about. It starts at 06:00 (./deal). */
   day: string;
@@ -24,8 +25,9 @@ export type WidgetState = {
   up: boolean;
   plans: Plan[];
   skips: Skips;
-  /** Days in a row (./game). */
+  /** Days in a row, and the shell he wears (src/game). */
   streak: number;
+  skin: SkinId;
 };
 
 export type LeftView = {

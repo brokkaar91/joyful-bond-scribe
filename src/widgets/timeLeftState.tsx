@@ -23,7 +23,7 @@ let state: WidgetState | null | undefined;
 let focus: FocusSpan | null | undefined;
 /** The last drawing had the bar on it, so the minutes move. */
 let barShown = false;
-/** The picture of the widget in ScreenLimit itself (WidgetPicture.tsx). */
+/** The picture of the widget in Turtle Mode itself (WidgetPicture.tsx). */
 const listeners = new Set<() => void>();
 
 export function onTimeLeftChange(listener: () => void): () => void {
@@ -45,7 +45,7 @@ async function write(key: string, value: unknown): Promise<void> {
     if (value === null) await AsyncStorage.removeItem(key);
     else await AsyncStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Not saved: right until ScreenLimit starts again, and then read anew.
+    // Not saved: right until Turtle Mode starts again, and then read anew.
   }
 }
 
@@ -73,7 +73,7 @@ export async function renderTimeLeftWidget(widthDp: number, heightDp: number): P
   barShown = bar !== null;
   // While it is there, the phone's clock redraws it every minute (WidgetClock.kt).
   if (bar) void PauseLoopNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
-  return <TimeLeftWidget left={s ? leftView(s) : null} streak={s?.streak ?? 0} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
+  return <TimeLeftWidget left={s ? leftView(s) : null} streak={s?.streak ?? 0} skin={s?.skin ?? 'classic'} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
 }
 
 /** Draws the widget again from what is known. Never throws. */
@@ -96,7 +96,7 @@ export async function tickTimeLeftWidget(): Promise<void> {
   if (barShown || barOf(await currentState(), await currentFocus(), Date.now())) await redrawTimeLeftWidget();
 }
 
-/** What ScreenLimit knows now, kept for the next time Android asks for the widget; the caller draws it. */
+/** What Turtle Mode knows now, kept for the next time Android asks for the widget; the caller draws it. */
 export async function saveTimeLeft(next: WidgetState): Promise<void> {
   state = next;
   await write(STATE_KEY, state);

@@ -12,7 +12,7 @@ export type RankedApp = {
   dailyMinutes: number;
   /** Social, video, games, shopping, news, browsers: not chat, mail or tools. */
   pulls: boolean;
-  /** One of the scrollers ScreenLimit knows by name. */
+  /** One of the scrollers Turtle Mode knows by name. */
   known: boolean;
 };
 
@@ -41,7 +41,7 @@ export function preselect(apps: RankedApp[], count = PRESELECT_COUNT): Set<strin
 
 /**
  * Most relevant first: apps that pull before chat, mail and tools, the
- * scrollers ScreenLimit knows before other apps, then by time (Geoff,
+ * scrollers Turtle Mode knows before other apps, then by time (Geoff,
  * 2026-10-13: "op relevantie gesorteerd", so a busy Gmail never leads).
  */
 export function byRelevance<T extends RankedApp>(apps: T[]): T[] {

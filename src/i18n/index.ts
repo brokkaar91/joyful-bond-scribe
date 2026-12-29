@@ -33,7 +33,7 @@ export function language(): Language {
 /**
  * Countries that write the time with AM/PM (CLDR's 12-hour regions we expect
  * to see). Only there, and only when the phone itself is on a 12-hour clock,
- * does ScreenLimit write "9:30 PM" (Geoff, 2026-12-13: by country, not by
+ * does Turtle Mode write "9:30 PM" (Geoff, 2026-12-13: by country, not by
  * language). Dutch, German and French text keeps 24 hours everywhere.
  */
 const TWELVE_HOUR = new Set(['US', 'CA', 'AU', 'NZ', 'IN', 'PH', 'PK', 'BD', 'EG', 'SA', 'MY', 'MX', 'CO']);

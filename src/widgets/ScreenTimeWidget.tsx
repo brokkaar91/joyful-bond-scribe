@@ -5,7 +5,8 @@ import { appLink } from '@/config/trial';
 import { sizeToFit } from '@/lib/format';
 import { fits } from '@/lib/screenTimeWidget';
 
-import { SHIELD_SVG } from './drawings';
+import { Bar, Card } from './Card';
+import { LOOK, turtle } from './drawings';
 import { T, textScale } from './text';
 
 /**
@@ -41,17 +42,12 @@ export type ScreenTimeView = {
   weekLabel: string;
 };
 
-const MINT = '#34D399';
-const AMBER = '#F3B37A';
-const WHITE = '#F3F6FF';
-const SOFT = '#A7B0C8';
-const MUTED = '#8E97AE';
-
-const PADDING = 14;
+const PADDING = 13;
 /** The padding and the border, on both sides. */
-const EDGES = 2 * (PADDING + 1);
-/** The shield (20) and the gap next to it (8). */
-const SHIELD = 28;
+const EDGES = 2 * (PADDING + 2);
+/** The turtle and the gap next to him. */
+const HIM = turtle('peek', 32);
+const SHIELD = HIM.style.width + 6;
 /** The week layout: its left column, the gap to the bars, and the gaps between them. */
 const COLUMN = 132;
 const GAP = 14;
@@ -63,17 +59,17 @@ type LayoutProps = { v: ScreenTimeView; k: number; room: number };
 const nameFits = ({ v, k, room }: LayoutProps) => fits(v.label, 12 * k, room - SHIELD);
 
 /**
- * The shield with "Total screen time" and "Today" next to it. Without room for
+ * The turtle with "Total screen time" and "Today" next to him. Without room for
  * the name (a narrow widget, German) it goes above the number, see Numbers.
  */
 function Head(p: LayoutProps) {
   const named = nameFits(p);
   return (
-    <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 8 }}>
-      <SvgWidget svg={SHIELD_SVG} style={{ width: 20, height: 24 }} />
+    <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', flexGap: 6 }}>
+      <SvgWidget svg={HIM.svg} style={HIM.style} />
       <FlexWidget style={{ flexDirection: 'column' }}>
-        {named ? <T text={p.v.label} size={12 * p.k} weight="700" color="#E2E7F5" /> : null}
-        <T text={p.v.scope} size={(named ? 10 : 12) * p.k} color={SOFT} />
+        {named ? <T text={p.v.label} size={12 * p.k} font="round" color={LOOK.link} /> : null}
+        <T text={p.v.scope} size={sizeToFit(p.v.scope, (named ? 11 : 13) * p.k, p.room - SHIELD)} color={LOOK.soft} />
       </FlexWidget>
     </FlexWidget>
   );
@@ -83,9 +79,9 @@ function Head(p: LayoutProps) {
 function Numbers({ size, delta, ...p }: LayoutProps & { size: number; delta: string }) {
   return (
     <FlexWidget style={{ flexDirection: 'column' }}>
-      {nameFits(p) ? null : <T text={p.v.label} size={12 * p.k} weight="700" color="#E2E7F5" lines={2} />}
-      <T text={p.v.big} size={sizeToFit(p.v.big, size * p.k, p.room)} weight="800" color={WHITE} />
-      {delta ? <T text={delta} size={12 * p.k} weight="700" color={p.v.under ? MINT : AMBER} lines={3} /> : null}
+      {nameFits(p) ? null : <T text={p.v.label} size={12 * p.k} font="round" color={LOOK.link} lines={2} />}
+      <T text={p.v.big} size={sizeToFit(p.v.big, size * p.k, p.room)} font="round" color={LOOK.ink} />
+      {delta ? <T text={delta} size={12 * p.k} color={p.v.under ? LOOK.link : LOOK.goldText} lines={3} /> : null}
     </FlexWidget>
   );
 }
@@ -95,14 +91,11 @@ function NumberLayout(p: LayoutProps) {
   return (
     <FlexWidget style={{ height: 'match_parent', width: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
       <Head {...p} />
-      <Numbers {...p} size={32} delta={fits(v.delta, 12 * k, room, 2) ? v.delta : v.deltaShort} />
+      <Numbers {...p} size={30} delta={fits(v.delta, 12 * k, room, 2) ? v.delta : v.deltaShort} />
       {v.usualLabel ? (
         <FlexWidget style={{ flexDirection: 'column', flexGap: 4, width: 'match_parent' }}>
-          <FlexWidget style={{ width: 'match_parent', height: 8, borderRadius: 4, backgroundColor: '#20263A', flexDirection: 'row' }}>
-            <FlexWidget style={{ flex: Math.max(1, Math.round(v.fill * 100)), height: 8, borderRadius: 4, backgroundColor: v.under ? MINT : AMBER }} />
-            {v.fill < 1 ? <FlexWidget style={{ flex: Math.max(1, Math.round((1 - v.fill) * 100)), height: 8 }} /> : null}
-          </FlexWidget>
-          <T text={v.usualLabel} size={10 * k} color={MUTED} lines={2} />
+          <Bar share={v.fill} height={10} color={v.under ? LOOK.bar : LOOK.gold} />
+          <T text={v.usualLabel} size={fits(v.usualLabel, 11 * k, room) ? 11 * k : 10} color={LOOK.soft} lines={2} />
         </FlexWidget>
       ) : null}
     </FlexWidget>
@@ -121,7 +114,7 @@ function WeekLayout({ v, k, room }: LayoutProps) {
       <FlexWidget style={{ width: COLUMN, height: 'match_parent', flexDirection: 'column', justifyContent: 'space-between' }}>
         <Head {...left} />
         <Numbers {...left} size={28} delta={v.deltaShort} />
-        <T text={v.weekLabel} size={fits(v.weekLabel, 11 * k, COLUMN) ? 11 * k : 10} color={MUTED} lines={2} />
+        <T text={v.weekLabel} size={fits(v.weekLabel, 11 * k, COLUMN) ? 11 * k : 10} color={LOOK.soft} lines={2} />
       </FlexWidget>
       <FlexWidget style={{ flex: 1, height: 'match_parent', flexDirection: 'column', justifyContent: 'flex-end', flexGap: 4 }}>
         <FlexWidget style={{ width: 'match_parent', height: BAR, flexDirection: 'row', alignItems: 'flex-end', flexGap: BAR_GAP }}>
@@ -131,8 +124,8 @@ function WeekLayout({ v, k, room }: LayoutProps) {
               style={{
                 flex: 1,
                 height: Math.max(4, Math.round((d.minutes / top) * BAR)),
-                borderRadius: 5,
-                backgroundColor: v.usual > 0 && d.minutes > v.usual ? '#C9936A' : d.today ? MINT : '#1F6B55',
+                borderRadius: 7,
+                backgroundColor: v.usual > 0 && d.minutes > v.usual ? LOOK.gold : d.today ? LOOK.bar : '#8CE3D2',
               }}
             />
           ))}
@@ -140,7 +133,7 @@ function WeekLayout({ v, k, room }: LayoutProps) {
         <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', flexGap: BAR_GAP }}>
           {v.days.map((d, i) => (
             <FlexWidget key={i} style={{ flex: 1, alignItems: 'center' }}>
-              <T text={short ? d.letter.slice(0, 1) : d.letter} size={10 * k} color={d.today ? WHITE : MUTED} />
+              <T text={short ? d.letter.slice(0, 1) : d.letter} size={10 * k} color={d.today ? LOOK.ink : LOOK.soft} />
             </FlexWidget>
           ))}
         </FlexWidget>
@@ -156,20 +149,8 @@ export function ScreenTimeWidget({ view, style, widthDp }: { view: ScreenTimeVie
   // "Your week" needs the width of four cells; narrower, it shows the number.
   const week = style === 'week' && width >= 250;
   return (
-    <FlexWidget
-      clickAction="OPEN_URI"
-      clickActionData={{ uri: appLink('today') }}
-      style={{
-        height: 'match_parent',
-        width: 'match_parent',
-        padding: PADDING,
-        borderRadius: 26,
-        backgroundColor: '#0B0F1C',
-        borderWidth: 1,
-        borderColor: '#262C3D',
-      }}
-    >
+    <Card padding={{ x: PADDING, y: PADDING }} uri={appLink('today')}>
       {week ? <WeekLayout {...layout} /> : <NumberLayout {...layout} />}
-    </FlexWidget>
+    </Card>
   );
 }

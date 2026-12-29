@@ -21,7 +21,7 @@ export type Pact = { saved: SavedDeal; apps: Covered };
  */
 export function markOfDay({ saved, apps }: Pact, log: DealLog, usage: DayUsage | undefined, day: string): DayMark | null {
   if (day < saved.started) return null;
-  // The day an app came in had begun without it: only what ScreenLimit counted itself says something then.
+  // The day an app came in had begun without it: only what Turtle Mode counted itself says something then.
   const whole = Object.keys(apps).filter((p) => apps[p]! < day);
   const records = Object.keys(apps).flatMap((p) => log[day]?.[p] ?? []);
   const measured = usage !== undefined && usage.total > 0;

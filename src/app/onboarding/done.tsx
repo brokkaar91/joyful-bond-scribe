@@ -1,103 +1,94 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { DoorsShield, Icon, OnboardingStep, Reveal, StrictShield, useIntro } from '@/components';
+import { OnboardingStep, Reveal, thud, useIntro } from '@/components';
 import { accountsAvailable } from '@/config/accounts';
-import { SentenceWhy } from '@/deal/Sentence';
-import { insteadInSentence } from '@/lib/instead';
+import { APP_NAME } from '@/config/brand';
+import { FIRST_NAME, NAME_MAX, useGame } from '@/game/store';
+import { tr } from '@/i18n';
 import { STEP } from '@/lib/onboardingSteps';
 import { protectionStatus } from '@/lib/protection';
-import { scheduleWeeklyReport } from '@/services/notifications';
 import { syncNativeWatchLists } from '@/services/foregroundWatcher';
-import { firstWithPicture, useAppIcons } from '@/store/icons';
-import { useDeal } from '@/store/deal';
-import { useInstead } from '@/store/instead';
+import { scheduleWeeklyReport } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
-import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
-/**
- * NO13 — you're protected: the shield closes over the person's own top app
- * like doors (SP4), then the agreement they just made. It only says
- * "protected" when detection really runs.
- */
+/** To begin with; a name is easier to choose than to think up. */
+const NAMES = [FIRST_NAME, 'Flash', 'Sushi', 'Shelly'] as const;
+
+/** The last step: he gets a name, and from then on he is theirs. It only says that he is on guard when he really is. */
 export default function Done() {
   const { c, t } = useTheme();
   const settings = useSettings();
-  const usage = useUsage();
+  const apps = useUsage((s) => s.apps);
   const perms = usePermissions();
-  const icons = useAppIcons((s) => s.icons);
   const play = useIntro();
-  const base = useDeal((s) => s.base);
-  const instead = useInstead((s) => s.chosen);
-
-  const selected = usage.apps.filter((a) => a.selected);
-  const scrollApps = selected.filter((a) => a.category === 'scroll');
+  const [name, setName] = useState(() => useGame.getState().name);
   const status = protectionStatus(perms);
   const detecting = status === 'protected' || status === 'backup';
-  const agreed = scrollApps.length > 0 ? base : null;
-  // "Protected" only when detection runs AND there is something to protect.
-  const ready = detecting && selected.length > 0;
+  const ready = detecting && apps.some((a) => a.selected);
 
   async function finish() {
+    await useGame.getState().rename(name).catch(() => undefined);
     await settings.completeOnboarding();
-    // Notifications are asked when their time in an app is first over (src/lib/askNotifications.ts); until then this may fail.
+    // Notifications are asked when their time is up for the first time (src/lib/askNotifications.ts); until then this may fail.
     await scheduleWeeklyReport().catch(() => undefined);
     await syncNativeWatchLists().catch(() => undefined);
-    // Before the paywall: an optional account (Google or an e-mail code), when
-    // this build has one. Then Premium; "Continue with the free version" is
-    // always on that screen.
+    await useGame.getState().refresh().catch(() => undefined);
+    // An optional account first, when this build has one. Then Premium; the free version is always a choice on that screen.
     if (accountsAvailable()) router.replace('/onboarding/account');
     else router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
-  // The app the shield closes over: the one used most, and one with a picture people know.
-  const usual = settings.baseline?.perAppDailyMinutes ?? {};
-  const first = firstWithPicture(
-    scrollApps.map((a) => ({ pkg: a.package, label: a.label })).sort((a, b) => (usual[b.pkg] ?? 0) - (usual[a.pkg] ?? 0)),
-    icons,
-  );
-
+  const text = ready
+    ? tr('Your deal starts now. Open one of your apps and see what happens.')
+    : detecting
+      ? tr('No apps are chosen yet. Pick them on Today whenever you are ready.')
+      : tr('Everything is set, but {app} can’t see yet which app opens. Switch your shield on from Today whenever you are ready.', { app: APP_NAME });
   return (
-    <OnboardingStep
-      step={STEP.done}
-      title={ready ? tr('You’re protected') : tr('Almost ready')}
-      subtitle={
-        ready
-          ? tr('Your agreement holds from now on. Open one of your apps and see what happens.')
-          : detecting
-            ? tr('No apps are chosen yet. Pick them on Today whenever you are ready.')
-            : tr('Everything is set, but ScreenLimit cannot see which app opens yet. Turn detection on from Today whenever you are ready.')
-      }
-      ctaLabel={tr('Continue')}
-      onContinue={() => void finish()}
-    >
-      <View style={styles.badge}>
-        {ready && first ? (
-          <DoorsShield play={play} size={150} packageName={first.pkg} label={first.label}>
-            <Icon name="lock" size={46} color="#F1EDFF" strokeWidth={2.4} />
-          </DoorsShield>
-        ) : (
-          <StrictShield size={110} tone={ready ? 'mint' : 'amber'}>
-            <Icon name={ready ? 'check' : 'alert'} size={36} color="#F1EDFF" strokeWidth={2.6} />
-          </StrictShield>
-        )}
+    <OnboardingStep step={STEP.done} title={tr('This is your turtle. What’s his name?')} ctaLabel={tr('Let’s start!')} onContinue={() => void finish()}>
+      <View style={styles.him}>
+        <View style={[styles.round, { backgroundColor: c.halo }]} />
+        <Turtle key={name ? 'named' : 'none'} pose={name ? 'joy' : 'hello'} height={220} move={play || name ? 'hop' : 'idle'} delay={play ? 250 : 0} />
       </View>
-
-      <Reveal play={play && ready} delay={1800} style={styles.rest}>
-        {agreed ? <SentenceWhy app={scrollApps.length === 1 ? scrollApps[0]!.label : tr('each app')} deal={agreed} word="all" instead={instead.length > 0 ? insteadInSentence(instead) : null} /> : null}
-        <Text style={[t.caption, { fontSize: 14, lineHeight: 20, color: c.textSecondary }]}>
-          {tr('You can always change your agreement. Stricter holds at once, more room from tomorrow. And once a day there is an emergency button.')}
-        </Text>
+      <View style={[styles.field, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          maxLength={NAME_MAX}
+          placeholder={FIRST_NAME}
+          placeholderTextColor={c.textMuted}
+          accessibilityLabel={tr('The name of your turtle')}
+          returnKeyType="done"
+          style={[t.title, styles.input, { color: c.textPrimary }]}
+        />
+      </View>
+      <View style={styles.names}>
+        {NAMES.map((n) => {
+          const on = n === name;
+          return (
+            <Pressable key={n} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => { thud(); setName(n); }} style={[styles.name, { backgroundColor: on ? c.lime : c.glass, borderColor: on ? c.ink : c.glassBorder }]}>
+              <Text style={[t.bodyMedium, { color: on ? c.textOnAccent : c.textPrimary }]}>{n}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Reveal play={play} delay={700}>
+        <Text style={[t.bodyMedium, { textAlign: 'center', color: ready ? c.textSecondary : c.amber }]}>{text}</Text>
       </Reveal>
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
-  badge: { alignItems: 'center', justifyContent: 'center', paddingVertical: space.sm },
-  rest: { gap: space.base },
+  him: { alignItems: 'center', justifyContent: 'flex-end', height: 248 },
+  round: { position: 'absolute', bottom: 0, width: 232, height: 232, borderRadius: 116 },
+  field: { borderRadius: 22, borderWidth: 2, borderBottomWidth: 4 },
+  input: { minHeight: 60, textAlign: 'center', paddingVertical: 0, paddingHorizontal: space.base },
+  names: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm },
+  name: { minHeight: 48, borderRadius: 18, borderWidth: 2, borderBottomWidth: 4, paddingHorizontal: space.base, alignItems: 'center', justifyContent: 'center' },
 });

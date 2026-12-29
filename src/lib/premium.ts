@@ -8,7 +8,7 @@ import { ALL_APPS, type Plan } from './plan';
  * not (or no longer) active. Everything here is pure; the store and the
  * watcher only ask it questions.
  *
- * Free is one app of your choice, for good, with everything ScreenLimit does
+ * Free is one app of your choice, for good, with everything Turtle Mode does
  * for an app: its agreement, set times, "Shield up", the lock and its full
  * week (Geoff, 2026-12-25). Websites are free too. Premium is all of that for
  * every app, nothing else. When Premium ends, that one app keeps its
@@ -109,7 +109,7 @@ export const NO_FREE_APP = '';
 /**
  * The chosen apps that are actually paused. With Premium, all of them. Free,
  * every chosen AI app (Think first stays free) plus one other app: the one the
- * person picked (`freeApp`), or else the one used most before ScreenLimit. With
+ * person picked (`freeApp`), or else the one used most before Turtle Mode. With
  * nothing measured (a new phone, or no usage access): the best-known one, so
  * Instagram before YouTube.
  */

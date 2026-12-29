@@ -3,18 +3,19 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassButton, GlassCard, Icon, PrimaryButton, SettingsScreen, Toggle } from '@/components';
-import { useDeals } from '@/deal/useDeals';
-import { WORD_COLOR, capital, planWhen } from '@/deal/words';
+import { usePact } from '@/deal/usePact';
+import { capital, planWhen } from '@/deal/words';
 import { tr } from '@/i18n';
 import { appsWord, type Plan } from '@/lib/plan';
 import { refuseLockedPlan } from '@/services/locks';
 import { savePlan } from '@/services/plans';
 import { space, useTheme } from '@/theme';
+import { Turtle } from '@/turtle';
 
-/** Set times: the hours your apps are closed by themselves (docs/AFSPRAAK.md). A tap opens the sentence. */
+/** Set times: the hours your apps are closed by themselves (docs/TURTLE.md). A tap opens the sentence. */
 export default function Plans() {
   const { c, t } = useTheme();
-  const { plans, names, ready, reload } = useDeals();
+  const { plans, names, ready, reload } = usePact();
 
   async function turn(plan: Plan, enabled: boolean) {
     if (refuseLockedPlan(plan)) return;
@@ -24,7 +25,12 @@ export default function Plans() {
 
   return (
     <SettingsScreen backLabel={tr('Today')} title={tr('Your set times')} subtitle={tr('Then your apps are closed, however many minutes you have left.')}>
-      {ready && plans.length === 0 ? <Text style={[t.body, { color: c.textSecondary }]}>{tr('You have none yet.')}</Text> : null}
+      {ready && plans.length === 0 ? (
+        <GlassCard style={styles.empty}>
+          <Turtle pose="read" height={124} move="idle" />
+          <Text style={[t.bodyMedium, { textAlign: 'center', color: c.textSecondary }]}>{tr('You have none yet. Handy for studying, dinner or work.')}</Text>
+        </GlassCard>
+      ) : null}
       {plans.map((plan) => (
         <GlassCard key={plan.id} padded={false} style={styles.card}>
           <Pressable
@@ -34,8 +40,8 @@ export default function Plans() {
             style={({ pressed }) => [styles.words, { opacity: pressed ? 0.7 : plan.enabled ? 1 : 0.55 }]}
           >
             <View style={styles.name}>
-              <Text numberOfLines={1} style={[t.heading, { flexShrink: 1, fontSize: 18, lineHeight: 24, color: c.textPrimary }]}>{plan.label}</Text>
-              {plan.unbreakable ? <Icon name="lock" size={15} color={WORD_COLOR.from} strokeWidth={2.2} /> : null}
+              <Text numberOfLines={1} style={[t.heading, { flexShrink: 1, fontSize: 19, lineHeight: 25, color: c.textPrimary }]}>{plan.label}</Text>
+              {plan.unbreakable ? <Icon name="lock" size={15} color={c.coralText} strokeWidth={2.4} /> : null}
             </View>
             <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{planWhen(plan)}</Text>
             <Text style={[t.caption, { fontSize: 14, color: c.textSecondary }]}>{capital(appsWord(plan, names))}</Text>
@@ -45,13 +51,14 @@ export default function Plans() {
       ))}
       {ready && plans.length === 0 ? <PrimaryButton label={tr('Add a set time')} onPress={() => router.push('/plan')} /> : <GlassButton label={tr('Add a set time')} onPress={() => router.push('/plan')} />}
       {/* Two ways to say the same thing would be one too many. */}
-      <Text style={[t.caption, { color: c.textMuted }]}>{tr('The evening is in the agreement of each app: tap an app on Today for that.')}</Text>
+      <Text style={[t.caption, { color: c.textMuted }]}>{tr('The night is a rule of your agreement. These are for the hours in between.')}</Text>
     </SettingsScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderRadius: 22, paddingRight: space.base },
+  empty: { alignItems: 'center', gap: space.md },
+  card: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingRight: space.base },
   words: { flex: 1, gap: 2, paddingLeft: space.base, paddingVertical: space.md },
   name: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

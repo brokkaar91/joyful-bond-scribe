@@ -62,7 +62,7 @@ export default function SettingsScreen({
   );
 
   return (
-    <ScreenBackground>
+    <ScreenBackground high>
       <ScrollView
         contentContainerStyle={[
           styles.content,

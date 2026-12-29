@@ -5,7 +5,7 @@ import { sumPackages, type DayUsage } from './usage';
 /**
  * The numbers behind Today's tiles (Geoff, 2026-09-29: design K1a). Where the
  * time went, per app, for today, the week or the month, each next to what the
- * user did before ScreenLimit; the week as bars against that "before"; and the
+ * user did before Turtle Mode; the week as bars against that "before"; and the
  * time won back day by day. Pure, so every figure is tested; the screen only
  * draws it.
  */
@@ -40,7 +40,7 @@ function pct(now: number, usual: number): number | null {
 /**
  * Where the time went over `days` (today alone, or more), for the chosen
  * apps — or every app when none are chosen. `usualPerApp` is the daily
- * average per app in the week before ScreenLimit.
+ * average per app in the week before Turtle Mode.
  */
 export function whereItWent(params: {
   days: DayUsage[];

@@ -46,7 +46,7 @@ const mockState = {
 const mockPhone = {
   /** The app (or home screen) the user is in, under any pause of ours. */
   under: 'home.screen' as string,
-  /** A pause of ours, or ScreenLimit itself, is in front. */
+  /** A pause of ours, or Turtle Mode itself, is in front. */
   ours: false,
   screenOn: true,
   timer: null as { pkg: string; at: number } | null,
@@ -57,11 +57,11 @@ const mockPhone = {
   urlListener: null as null | ((e: object) => void),
   watched: new Set<string>(),
   quiet: {} as Record<string, number>,
-  /** What may wake ScreenLimit while it is not running. */
+  /** What may wake Turtle Mode while it is not running. */
   wake: [] as string[],
   /** The app it was woken for. */
   pending: null as string | null,
-  /** Android's own log, and the app that is in front in it (null: the home screen, ScreenLimit, the screen off). */
+  /** Android's own log, and the app that is in front in it (null: the home screen, Turtle Mode, the screen off). */
   log: [] as UsageEvent[],
   seen: null as string | null,
   /** What the widget on the home screen got: numbers read again, or drawn with the ones it had. */
@@ -166,14 +166,14 @@ function mockTell(pkg: string, source = pkg === 'home.screen' ? 'home' : pkg ===
   mockPhone.listener?.({ packageName: pkg, source, timestamp: Date.now(), watched: mockPhone.watched.has(pkg) });
 }
 
-/** What Android writes down itself, also while ScreenLimit is not running. */
+/** What Android writes down itself, also while Turtle Mode is not running. */
 function mockSee(pkg: string | null) {
   const now = pkg === 'home.screen' ? null : pkg;
   if (mockPhone.seen === now) return;
   if (mockPhone.seen) mockPhone.log.push({ pkg: mockPhone.seen, component: 1, kind: 'pause', t: Date.now() });
   if (now) mockPhone.log.push({ pkg: now, component: 1, kind: 'resume', t: Date.now() });
   mockPhone.seen = now;
-  // While ScreenLimit is closed, the native side takes the minutes away by itself (TurnClock.inFront).
+  // While Turtle Mode is closed, the native side takes the minutes away by itself (TurnClock.inFront).
   if (!mockPhone.listener) Object.assign(mockPhone, { clock: null, message: null });
 }
 
@@ -289,7 +289,7 @@ let focus: Focus;
 let plans: Plans;
 let deals: Deals;
 
-/** ScreenLimit is closed: what the native side does by itself then (ForegroundBus.showWithoutListener). */
+/** Turtle Mode is closed: what the native side does by itself then (ForegroundBus.showWithoutListener). */
 async function androidAlone(pkg: string): Promise<void> {
   if (!mockPhone.wake.includes(pkg)) return;
   const until = mockPhone.quiet[pkg] ?? 0;
@@ -428,7 +428,7 @@ function plan(over: Partial<Plan> = {}): Plan {
   return { id: 'study', label: 'Study', days: [1, 2, 3, 4, 5], fromHour: 15, toHour: 17, packages: ['*'], unbreakable: false, enabled: true, ...over };
 }
 
-/** ScreenLimit starts, or starts again after Android closed it: only what is on disk is left. */
+/** Turtle Mode starts, or starts again after Android closed it: only what is on disk is left. */
 async function screenLimitStarts(): Promise<void> {
   jest.resetModules();
   watcher = jest.requireActual('../../services/foregroundWatcher');
@@ -952,7 +952,7 @@ describe('time that counts, and time that does not', () => {
   });
 });
 
-describe('when Android closes ScreenLimit', () => {
+describe('when Android closes Turtle Mode', () => {
   it('halfway, someone who comes back within a minute goes on with the same minutes', async () => {
     await start(clock(14));
     await user.opens(IG);
@@ -1166,7 +1166,7 @@ describe('the minutes next to the phone\'s clock', () => {
 });
 
 describe('something that closes an app while it is open', () => {
-  it('closes it at once, also next to ScreenLimit on a split screen', async () => {
+  it('closes it at once, also next to Turtle Mode on a split screen', async () => {
     await start(clock(14));
     await user.opens(IG);
     await user.uses(IG);
@@ -1259,7 +1259,7 @@ describe('a set time', () => {
     expect(await state()).toMatchObject({ kind: 'ask' });
   });
 
-  it('reaches Android at once, for while ScreenLimit is not running', async () => {
+  it('reaches Android at once, for while Turtle Mode is not running', async () => {
     await start(clock(14, 55));
     await user.opens(IG);
     await user.uses(IG);
@@ -1351,7 +1351,7 @@ describe('the emergency button', () => {
     expect(await user.needsItNow(TT)).toBe(false);
   });
 
-  it('is not lost when Android closes ScreenLimit right after it', async () => {
+  it('is not lost when Android closes Turtle Mode right after it', async () => {
     await start(clock(23, 30));
     await user.opens(IG);
     await user.needsItNow(IG);
@@ -1614,7 +1614,7 @@ describe('when Android does not let our screen come up', () => {
     mockState.overlay = false;
   });
 
-  it('leaves no shield behind for when you open ScreenLimit, and counts nothing', async () => {
+  it('leaves no shield behind for when you open Turtle Mode, and counts nothing', async () => {
     await start(clock(14));
     await user.opens(IG);
     await user.waits(20);
@@ -1637,7 +1637,7 @@ describe('when Android does not let our screen come up', () => {
 
 /**
  * Days nobody thought of: someone opens apps, walks away from shields, locks the phone, puts the shield up, changes
- * their sentence, and Android closes ScreenLimit now and then. Whatever they do, these must hold. The dice are seeded:
+ * their sentence, and Android closes Turtle Mode now and then. Whatever they do, these must hold. The dice are seeded:
  * a day that goes wrong can be played again (RANDOM_FROM=<seed> RANDOM_DAYS=1).
  */
 describe('whole days, at random', () => {
@@ -1698,10 +1698,10 @@ describe('whole days, at random', () => {
     let changed = false;
     /** The app they were in at the last look. */
     let before: string | null = null;
-    /** Whether ScreenLimit was running then, or else the app whose visit it had written down when it was closed. */
+    /** Whether Turtle Mode was running then, or else the app whose visit it had written down when it was closed. */
     let knew: boolean | string = true;
     let openTooLong = 0;
-    /** In an app while ScreenLimit was closed, after what Android was told is over. */
+    /** In an app while Turtle Mode was closed, after what Android was told is over. */
     let unseen = 0;
     let wrongClock = 0;
     let seen = count();
@@ -1783,7 +1783,7 @@ describe('whole days, at random', () => {
       if (own !== undefined) page(pkg).extra += up(own * MIN + page(pkg).extra - page(pkg).front);
     }
 
-    /** ScreenLimit counted what they really did, and that is never more than the sentence and what they took on top. */
+    /** Turtle Mode counted what they really did, and that is never more than the sentence and what they took on top. */
     function balance(): void {
       if (!mockPhone.listener) return;
       for (const pkg of AGREED) {
@@ -1875,7 +1875,7 @@ describe('whole days, at random', () => {
           if (chance(0.3)) await focus.lockFocus(session);
           await user.waits(0.1, look);
         } else if (r < 0.925) {
-          // To change it, ScreenLimit has to be open.
+          // To change it, Turtle Mode has to be open.
           if (!mockPhone.listener) {
             await user.goesHome();
             await screenLimitStarts();
@@ -1887,14 +1887,14 @@ describe('whole days, at random', () => {
           changed = true;
           await user.waits(0.1, look);
         } else if (r < 0.945) {
-          say('Android closes ScreenLimit, and starts it again');
+          say('Android closes Turtle Mode, and starts it again');
           await user.goesHome();
           await screenLimitStarts();
         } else if (r < 0.97) {
-          say(`Android closes ScreenLimit in ${mockPhone.under}`);
+          say(`Android closes Turtle Mode in ${mockPhone.under}`);
           user.androidClosesScreenLimit();
         } else {
-          say('opens ScreenLimit');
+          say('opens Turtle Mode');
           mockSee(null);
           mockPhone.ours = true;
           if (!mockPhone.listener) await screenLimitStarts();

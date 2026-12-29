@@ -20,7 +20,7 @@ export default function RealAppCard() {
   }, []);
   if (!show) return null;
   return (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+    <GlassCard style={[styles.card, { backgroundColor: c.amberTint, borderColor: c.amberBorder }]}>
       <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Put the real ScreenLimit to rest')}</Text>
       <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
         {tr('It is on this phone too, so you would get two shields. Tap the button, then “Force stop”. Nothing is deleted.')}

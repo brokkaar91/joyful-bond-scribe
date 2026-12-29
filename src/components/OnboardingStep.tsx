@@ -58,7 +58,7 @@ export default function OnboardingStep({
   }, [toEnd]);
 
   return (
-    <ScreenBackground>
+    <ScreenBackground high>
       {backdrop}
       <KeyboardRoom>
       <ScrollView

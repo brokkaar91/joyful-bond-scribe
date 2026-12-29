@@ -11,17 +11,17 @@ import { buildTodaySummary } from '@/lib/todaySummary';
 import { fullDaysSince, timeBack, type DayUsage } from '@/lib/usage';
 import * as systemUsage from '@/services/usage';
 import { useCounted } from '@/simple/useCounted';
-import { dealOf, useDeal } from '@/store/deal';
+import { dealToday, useDeal } from '@/store/deal';
 import { useAppIcons } from '@/store/icons';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 
-/** Today in numbers: the figures that used to fill the Today tab, one tap away in Insights (docs/EENVOUDIG.md). */
+/** Today in numbers, for who likes them: one tap away on the Week tab. */
 export default function Day() {
   const usage = useUsage();
   const settings = useSettings();
   const labels = useAppIcons((s) => s.labels);
-  const deals = useDeal();
+  const agreement = useDeal();
   const needsUsage = useNeedsUsageAccess();
   const [period, setPeriod] = useState<Period>('day');
   const [weekDays, setWeekDays] = useState<DayUsage[]>([]);
@@ -63,7 +63,7 @@ export default function Day() {
   const summary = buildTodaySummary({ today: usage.today, chosen, letGo: usage.pauseStats.letGo + usage.pauseStats.alternatives });
 
   return (
-    <SettingsScreen backLabel={tr('Insights')} title={tr('Today in numbers')}>
+    <SettingsScreen backLabel={tr('Your week')} title={tr('Today in numbers')}>
       {needsUsage ? (
         <UsageAccessNotice what={tr('your usual time per app')} />
       ) : (
@@ -79,7 +79,7 @@ export default function Day() {
           wholePhone={summary.scope === 'phone'}
           wonBackWeek={back && back.days > 0 ? back.totalMinutes : null}
           wonBackSeries={wonBackSeries(complete, chosen, before)}
-          wonBackGoal={weeklyGain([...chosen].map((pkg) => ({ usual: usual[pkg] ?? 0, deal: dealOf(deals, pkg, new Date()) })))}
+          wonBackGoal={weeklyGain(before, dealToday(agreement, new Date()))}
           opens={summary.opens}
           opensYesterday={yesterday && yesterday.total > 0 ? [...chosen].reduce((n, pkg) => n + (yesterday.opens?.[pkg] ?? 0), 0) : null}
           letGo={summary.letGo}

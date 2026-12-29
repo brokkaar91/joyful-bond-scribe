@@ -34,7 +34,7 @@ export default function WidgetSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Home-screen widgets')}
-      subtitle={tr('What you have left on your home screen, without opening ScreenLimit.')}
+      subtitle={tr('What you have left on your home screen, without opening Turtle Mode.')}
     >
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textPrimary }]}>{tr('My agreements')}</Text>

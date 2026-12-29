@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
-import { APP_NAME } from '@/config/trial';
+import { LISTED_NAME } from '@/config/trial';
 import { tr } from '@/i18n';
 import { switchSteps, type SwitchKind, type TapStep } from '@/lib/switchSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -55,7 +55,7 @@ export default function SettingsPhone({ kind }: { kind: SwitchKind }) {
     <View style={{ gap: space.sm }} accessible accessibilityLabel={tr('In Android’s settings, tap: {steps}', { steps: steps.map((s) => s.text).join(', ') })}>
       {reducedMotion ? <Still steps={steps} look={look} /> : <Movie kind={kind} steps={steps} look={look} />}
       <Text style={[t.body, { fontSize: 14, lineHeight: 20, textAlign: 'center', color: c.textSecondary }]}>
-        {kind === 'accessibility' ? tr('Android shows its own warning here, the same one for every app with this switch. After Allow, ScreenLimit comes back by itself.') : tr('Then ScreenLimit comes back. If not, just tap back.')}
+        {kind === 'accessibility' ? tr('Android shows its own warning here, the same one for every app with this switch. After Allow, Turtle Mode comes back by itself.') : tr('Then Turtle Mode comes back. If not, just tap back.')}
       </Text>
     </View>
   );
@@ -109,7 +109,7 @@ function Movie({ kind, steps, look }: { kind: SwitchKind; steps: TapStep[]; look
 
   const first = kind === 'usage' ? tr('Usage access') : kind === 'overlay' ? tr('Show on top of other apps') : tr('Accessibility');
   const list = step?.type === 'row' || step?.type === 'app';
-  const title = list ? (step.type === 'app' && steps[0]!.type === 'row' ? steps[0]!.text : first) : APP_NAME;
+  const title = list ? (step.type === 'app' && steps[0]!.type === 'row' ? steps[0]!.text : first) : LISTED_NAME;
   const on = !step || step.type === 'button' ? step === undefined || tapped : tapped && step.type === 'switch';
   const caption = !step ? tr('Done!') : step.type === 'switch' ? tr('Turn the switch on') : tr('Tap “{name}”', { name: step.text });
   const switchText = steps.find((s) => s.type === 'switch')?.text;

@@ -4,6 +4,7 @@ import { closings } from '@/services/deal';
 import { dealToday, recordsToday, useDeal } from '@/store/deal';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
+import { useLook } from '@/turtle/useSkin';
 import { redrawTimeLeftWidget, saveTimeLeft } from '@/widgets/timeLeftState';
 
 /**
@@ -19,14 +20,14 @@ export async function syncWidgets(now = new Date()): Promise<void> {
   const { plans, skips } = await closings(now);
   const today = allToday(deal, recordsToday(s, now), null, now.getTime());
   const up = (today.left !== null && today.left < 30_000) || (deal.times !== null && today.opens >= deal.times);
-  await saveTimeLeft({ day: dealDay(now), deal, apps: Object.keys(s.apps), left: today.left, up, plans, skips, streak: useGame.getState().game?.streak.now ?? 0 });
+  await saveTimeLeft({ day: dealDay(now), deal, apps: Object.keys(s.apps), left: today.left, up, plans, skips, streak: useGame.getState().game?.streak.now ?? 0, skin: useLook.getState().skin });
   await redrawTimeLeftWidget();
 }
 
 /**
  * From the start of the app: every change that shows on the widget is drawn at
  * once. One drawing at a time, without a timer: those stand still while
- * ScreenLimit is in the background, which is when the widget is seen.
+ * Turtle Mode is in the background, which is when the widget is seen.
  */
 export function watchWidgets(): () => void {
   let busy = false;
@@ -48,6 +49,7 @@ export function watchWidgets(): () => void {
     useSettings.subscribe((s, p) => void (s.freeApp !== p.freeApp && soon())),
     useDeal.subscribe((s, p) => void ((s.log !== p.log || s.saved !== p.saved || s.apps !== p.apps) && soon())),
     useGame.subscribe((s, p) => void (s.game?.streak.now !== p.game?.streak.now && soon())),
+    useLook.subscribe(() => void soon()),
   ];
   return () => stops.forEach((stop) => stop());
 }

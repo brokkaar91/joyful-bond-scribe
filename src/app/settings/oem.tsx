@@ -25,7 +25,7 @@ export default function Oem() {
   return (
     <SettingsScreen
       backLabel={tr('Settings')}
-      title={tr('Keep ScreenLimit running')}
+      title={tr('Keep Turtle Mode running')}
       subtitle={tr('Some phones switch background apps off to save battery. Then your shield stops coming up.')}
     >
       {guide ? (
@@ -42,7 +42,7 @@ export default function Oem() {
             onPress={() => {
               void (async () => {
                 const opened = await PauseLoopNative.openOemAutostartSettings();
-                // ScreenLimit's own page in Android's settings: Battery is on it.
+                // Turtle Mode's own page in Android's settings: Battery is on it.
                 if (!opened) await Linking.openSettings();
               })();
             }}
@@ -54,7 +54,7 @@ export default function Oem() {
             {manufacturer ? tr('We have no guide for {manufacturer} yet', { manufacturer }) : tr('Checking your phone…')}
           </Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {tr('Look for "Battery", "Autostart" or "Background usage" in Settings, and allow ScreenLimit to keep running.')}
+            {tr('Look for "Battery", "Autostart" or "Background usage" in Settings, and allow Turtle Mode to keep running.')}
           </Text>
         </GlassCard>
       )}
@@ -71,7 +71,7 @@ export default function Oem() {
       ))}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('ScreenLimit will never ask to be exempt from battery optimization, and never uses Device Admin. Your phone stays yours.')}
+        {tr('Turtle Mode will never ask to be exempt from battery optimization, and never uses Device Admin. Your phone stays yours.')}
       </Text>
     </SettingsScreen>
   );

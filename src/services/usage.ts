@@ -84,7 +84,7 @@ export async function completeDays(n: number, now = new Date()): Promise<DayUsag
 }
 
 /**
- * The `n` complete days before `until` (the day ScreenLimit was set up),
+ * The `n` complete days before `until` (the day Turtle Mode was set up),
  * oldest first — the "before" week. Not cached: it is read once.
  */
 export async function completeDaysBefore(n: number, until: number): Promise<DayUsage[]> {

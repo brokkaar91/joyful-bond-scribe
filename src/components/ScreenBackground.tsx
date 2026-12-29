@@ -12,7 +12,7 @@ const STARS = [[34, 70, 1.6], [92, 28, 1.2], [150, 96, 1.4], [214, 40, 1.8], [26
  * Behind every screen (docs/TURTLE.md): the beach by day, with two clouds at the
  * top, and the sea at night, with the light from far above.
  */
-export default function ScreenBackground({ children, plain = false }: { children: React.ReactNode; /** Without the clouds, where a scene of its own is drawn. */ plain?: boolean }) {
+export default function ScreenBackground({ children, plain = false, high = false }: { children: React.ReactNode; /** Without the clouds, where a scene of its own is drawn. */ plain?: boolean; /** The clouds behind the top row, where words begin right under it. */ high?: boolean }) {
   const { c, isNight } = useTheme();
   return (
     <View style={[styles.root, { backgroundColor: c.bg }]}>
@@ -22,8 +22,8 @@ export default function ScreenBackground({ children, plain = false }: { children
             STARS.map(([x, y, r]) => <Circle key={x} cx={x} cy={y} r={r} fill={c.textMuted} opacity={0.6} />)
           ) : (
             <>
-              <Path d={CLOUD} transform="translate(-34 92) scale(1.05)" fill={c.cloud} />
-              <Path d={CLOUD} transform="translate(300 104) scale(1.1)" fill={c.cloud} />
+              <Path d={CLOUD} transform={high ? 'translate(-30 26) scale(1.05)' : 'translate(-34 92) scale(1.05)'} fill={c.cloud} />
+              <Path d={CLOUD} transform={high ? 'translate(286 34) scale(1.1)' : 'translate(300 104) scale(1.1)'} fill={c.cloud} />
             </>
           )}
         </Svg>

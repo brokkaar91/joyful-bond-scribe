@@ -12,11 +12,11 @@ import {
   PrimaryButton,
   RestrictedSettingsHelp,
   SettingsPhone,
-  ShieldSegments,
   TextButton,
   useOnShow,
   type IconName,
 } from '@/components';
+import { APP_NAME } from '@/config/brand';
 import { STEP } from '@/lib/onboardingSteps';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
@@ -24,13 +24,14 @@ import { usePermissions } from '@/store/permissions';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 type Row = { key: 'usage' | 'accessibility'; icon: IconName; title: string; body: string; on: boolean };
 /** why: Google's explanation and a yes. how: what to tap on Android's pages. backup: the way without the Accessibility Service. */
 type Sheet = 'why' | 'how' | 'backup' | null;
 
 /**
- * NO12 — switch your shield on. Two switches in the whole setup (Geoff,
+ * Switch the shield on: it fills with every switch. Two in the whole setup (Geoff,
  * 2026-12-24): usage access, which most people gave at the start, and the
  * Accessibility Service. With that one on Android lets the pause come up
  * without "display over other apps", so that is asked only from whoever says
@@ -97,20 +98,23 @@ export default function ShieldStep() {
   return (
     <OnboardingStep
       step={STEP.shield}
-      title={allOn ? tr('Your shield is on') : tr('Switch your shield on')}
+      title={allOn ? tr('His shield is full!') : tr('Fill his shield')}
       subtitle={
         allOn
-          ? tr('That was all. ScreenLimit now steps in the moment you open one of your apps.')
+          ? tr('That was all. Your turtle now steps in the moment you open one of your apps.')
           : perms.usageStats
-            ? tr('One more switch, and ScreenLimit steps in the moment you open one of your apps.')
-            : tr('Two switches, and ScreenLimit steps in the moment you open one of your apps.')
+            ? tr('One more switch, and your turtle steps in the moment you open one of your apps.')
+            : tr('Two switches, and your turtle steps in the moment you open one of your apps.')
       }
       ctaLabel={firstOff ? tr('Switch on') : tr('Continue')}
       onContinue={() => (firstOff ? ask(firstOff.key) : next())}
       skipLabel={allOn ? undefined : tr('Not now')}
       onSkip={notNow}
     >
-      <ShieldSegments done={rows.map((r) => r.on)} />
+      <View style={styles.him} accessible accessibilityLabel={tr('{n} of {total} switched on', { n: rows.filter((r) => r.on).length, total: rows.length })}>
+        <View style={[styles.round, { backgroundColor: c.halo }]} />
+        <Turtle key={allOn ? 'full' : 'filling'} pose={allOn ? 'joy' : 'guard'} height={allOn ? 196 : 176} move={allOn ? 'hop' : 'idle'} {...(allOn ? {} : { drain: rows.filter((r) => r.on).length / rows.length })} />
+      </View>
 
       <GlassCard padded={false} style={styles.list}>
         {rows.map((r, i) => (
@@ -121,16 +125,16 @@ export default function ShieldStep() {
             accessibilityLabel={`${r.title}. ${r.on ? tr('Allowed') : r.body}`}
             disabled={r.on}
             onPress={() => ask(r.key)}
-            style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: c.hairline }]}
+            style={[styles.row, i > 0 && { borderTopWidth: 2, borderTopColor: c.hairline }]}
           >
-            <View style={[styles.tile, { backgroundColor: r.on ? 'rgba(52,211,153,0.18)' : 'rgba(255,255,255,0.08)' }]}>
-              <Icon name={r.on ? 'check' : r.icon} size={20} color={r.on ? c.accent : c.textPrimary} strokeWidth={2} />
+            <View style={[styles.tile, { backgroundColor: r.on ? c.lime : c.accentTint }]}>
+              <Icon name={r.on ? 'check' : r.icon} size={22} color={r.on ? c.textOnAccent : c.link} strokeWidth={r.on ? 3 : 2.2} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.heading, { fontSize: 15, color: c.textPrimary }]}>{r.title}</Text>
-              <Text style={[t.caption, { fontSize: 13, lineHeight: 18, color: c.textSecondary }]}>{r.on ? tr('Allowed') : r.body}</Text>
+              <Text style={[t.heading, { color: c.textPrimary }]}>{r.title}</Text>
+              <Text style={[t.caption, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{r.on ? tr('Allowed') : r.body}</Text>
             </View>
-            {r.on ? null : <Icon name="chev" size={16} color={c.textMuted} />}
+            {r.on ? null : <Icon name="chev" size={18} color={c.textMuted} strokeWidth={2.4} />}
           </Pressable>
         ))}
       </GlassCard>
@@ -199,7 +203,7 @@ export default function ShieldStep() {
         ) : (
           <>
             <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>
-              {tr('How ScreenLimit knows when you open an app')}
+              {tr('How {app} knows when you open an app', { app: APP_NAME })}
             </Text>
             <Text style={[t.body, { color: c.textSecondary }]}>{tr("For this we use Android's Accessibility Service. Here's what that means:")}</Text>
             <AccessibilityFacts compact />
@@ -211,7 +215,9 @@ export default function ShieldStep() {
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: space.base, borderRadius: 24 },
+  him: { alignItems: 'center', justifyContent: 'flex-end', height: 204 },
+  round: { position: 'absolute', bottom: 0, width: 190, height: 190, borderRadius: 95 },
+  list: { paddingHorizontal: space.base },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: MIN_TOUCH + 24, paddingVertical: space.md },
-  tile: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tile: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
 });

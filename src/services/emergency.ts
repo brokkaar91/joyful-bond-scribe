@@ -18,7 +18,7 @@ export async function emergencyAvailable(now = new Date()): Promise<boolean> {
  */
 export async function openInEmergency(packageName: string, now = new Date(), site = false): Promise<boolean> {
   if (!(await emergencyAvailable(now))) return false;
-  // Saved first: Android closing ScreenLimit must not cost the user an open they already used.
+  // Saved first: Android closing Turtle Mode must not cost the user an open they already used.
   await setSetting(KEY, [now.getTime()]);
   if (site) return true;
   await usePause.getState().grantUnlock(packageName, new Date(now.getTime() + EMERGENCY_OPEN_MIN * 60_000));

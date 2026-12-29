@@ -290,7 +290,7 @@ internal class ClockPill(
       layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
       fitInsetsTypes = 0
     }
-    title = "ScreenLimit"
+    title = "Turtle Mode"
   }
 
   private fun dp(n: Float) = n * service.resources.displayMetrics.density
@@ -311,7 +311,7 @@ internal class ClockPill(
   }
 }
 
-/** The shield of the logo and the time, dark on green; amber in the last minute, as everywhere in ScreenLimit. */
+/** The shield of the logo and the time, dark on green; amber in the last minute, as everywhere in Turtle Mode. */
 private class PillView(context: Context) : View(context) {
 
   /** Its height, which everything in it follows. */

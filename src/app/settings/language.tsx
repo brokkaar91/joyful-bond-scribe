@@ -17,7 +17,7 @@ export default function LanguageSettings() {
     <SettingsScreen
       backLabel={tr('Settings')}
       title={tr('Language')}
-      subtitle={tr('ScreenLimit speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.')}
+      subtitle={tr('Turtle Mode speaks English, Dutch, German and French. English unless you pick another, or let it follow your phone.')}
     >
       <GlassCard style={styles.card}>
         <View style={styles.pills}>

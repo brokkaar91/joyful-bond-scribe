@@ -38,7 +38,7 @@ export default function FreeAppCard({ active, resting }: { active: AppRow; resti
           </Text>
         </View>
       </View>
-      <PrimaryButton label={tr('A shield for all my apps')} onPress={() => requirePremium('apps')} />
+      <PrimaryButton label={tr('Guard all my apps')} onPress={() => requirePremium('apps')} />
       <GlassButton label={tr('Choose another app')} onPress={() => router.push('/settings/apps')} />
       <TextButton label={tr('Fine by me')} onPress={() => void setFreeApp(active.package)} />
     </GlassCard>
@@ -46,6 +46,6 @@ export default function FreeAppCard({ active, resting }: { active: AppRow; resti
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.sm, borderRadius: 24 },
+  card: { gap: space.sm },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.xs },
 });

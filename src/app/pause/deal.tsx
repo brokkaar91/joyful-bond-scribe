@@ -149,7 +149,8 @@ export default function DealShield() {
       icon={<AppIcon packageName={pkg} label={app} size={40} />}
       name={app}
       emergency={<EmergencyOpen label={app} preview={demo !== undefined} onConfirm={() => void openNow()} />}
-      tag={text.tag}
+      // The sign on the door says until when, too.
+      tag={text.pose === 'hidden' && text.thing === null ? null : text.tag}
       tone={text.tone}
       title={text.title}
       sub={text.sub}

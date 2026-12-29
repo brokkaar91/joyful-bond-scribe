@@ -145,7 +145,7 @@ object TurnClock {
       // Swiped away: then they do not want to see it this time.
       if (!first && manager.activeNotifications.none { it.id == NOTIFICATION_ID }) return end(app)
       manager.createNotificationChannel(
-        NotificationChannel(CHANNEL_ID, turn.words["channel"] ?: "ScreenLimit", NotificationManager.IMPORTANCE_DEFAULT).apply {
+        NotificationChannel(CHANNEL_ID, turn.words["channel"] ?: "Turtle Mode", NotificationManager.IMPORTANCE_DEFAULT).apply {
           // Not "silent" for Android: some phones leave the icons of those out of the status bar.
           setSound(null, null)
           enableVibration(false)

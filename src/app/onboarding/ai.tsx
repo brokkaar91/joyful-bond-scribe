@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, FactCard, GlassCard, Icon, OnboardingStep, Segmented, SparkToBulb, Tile, useIntro } from '@/components';
+import { AppIcon, FactCard, GlassCard, Icon, OnboardingStep, Segmented, Tile, useIntro } from '@/components';
 import { AI_PACKAGES } from '@/data/apps';
 import { factById } from '@/data/facts';
 import { upsertApp } from '@/db/repositories';
@@ -14,6 +14,7 @@ import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 /** The AI strictness choice, phrased the way O2b does. */
 const LEVELS: { value: 'off' | Firmness; label: string; description: string }[] = [
@@ -89,16 +90,16 @@ export default function AiStep() {
           ? tr('You asked {app} {n} times yesterday', { app: appName(asked.pkg, AI_PACKAGES[asked.pkg]), n: asked.opens })
           : tr('AI is great. Autopilot isn’t.')
       }
-      subtitle={tr('When you open ChatGPT, Gemini or another AI app, ScreenLimit asks one question first: can you do this without AI?')}
+      subtitle={tr('When you open ChatGPT, Gemini or another AI app, Turtle Mode asks one question first: can you do this without AI?')}
       onContinue={() => void save()}
       footnote={tr('You can change or switch this off anytime in Settings.')}
     >
       <View style={styles.spark}>
-        <SparkToBulb play={play} />
+        <Turtle pose="read" height={150} move={play ? 'hop' : 'idle'} />
       </View>
-      <View style={[styles.badge, { backgroundColor: c.violetTint }]}>
+      <View style={[styles.badge, { backgroundColor: c.goldTint }]}>
         <Icon name="bulb" size={16} color={c.link} />
-        <Text style={[t.caption, { fontWeight: '700', color: c.violetText }]}>{tr('Only in ScreenLimit')}</Text>
+        <Text style={[t.caption, { color: c.goldText }]}>{tr('Only in Turtle Mode')}</Text>
       </View>
 
       <GlassCard

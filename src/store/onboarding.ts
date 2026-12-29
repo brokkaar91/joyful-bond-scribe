@@ -87,7 +87,7 @@ export const useOnboarding = create<OnboardingState>((set, get) => ({
         aiYesterday: ai && ai.opens > 0 ? ai : null,
         withAccess,
       };
-      // "Before ScreenLimit": kept once measured; only replaced if the first
+      // "Before Turtle Mode": kept once measured; only replaced if the first
       // attempt had nothing (usage access came later).
       const settings = useSettings.getState();
       if (!settings.baseline || settings.baseline.daysMeasured === 0) {

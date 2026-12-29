@@ -35,7 +35,7 @@ export default function SiteKeyScreen() {
     const link = keyLink(WEBSITE, salt, language());
     await Share.share({
       message: tr(
-        'Hi {name}, can you hold a key for me? I locked some websites with ScreenLimit. Open this link: it gives you a key to keep, and a lock code to send back to me. Only give me the key if I really need it, and ask me why first. {link}',
+        'Hi {name}, can you hold a key for me? I locked some websites with Turtle Mode. Open this link: it gives you a key to keep, and a lock code to send back to me. Only give me the key if I really need it, and ask me why first. {link}',
         { name: friend, link },
       ),
     }).catch(() => undefined);

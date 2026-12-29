@@ -1,14 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useOnShow } from '@/components';
 import { dealDay } from '@/lib/deal';
 
+import { exampleGame, useExample } from './example';
 import { ghostAt, hareMood, hourOf, questNow, raceFrom, rankOf, scoreOf, standings, weekOf, weekShells, weekdayOf } from './rules';
 import { useGame } from './store';
 
 /** The game as it stands this minute, for every screen that shows something of it. Null before the agreement. */
 export function usePlay() {
-  const { game, today, news, name } = useGame();
+  const real = useGame();
+  // The test app can look five weeks ahead.
+  const ahead = useExample((s) => s.on);
+  const made = useMemo(() => (ahead ? exampleGame(new Date()) : null), [ahead]);
+  const { game, today } = made ?? real;
+  const { news, name } = real;
   const [now, setNow] = useState(() => new Date());
   useOnShow(
     useCallback(() => {

@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { Thing } from '@/turtle';
 
 import Icon from './Icon';
-
-const MINT = '#6EE7B7';
 
 /**
  * Notifications, asked where one would just have helped
@@ -45,8 +44,8 @@ export default function NotificationsAsk({
   if (state === 'no') return null;
   const on = state === 'on';
   return (
-    <View accessibilityLiveRegion="polite" style={[styles.card, { borderColor: on ? 'rgba(110,231,183,0.5)' : c.glassBorder }]}>
-      {on ? <Icon name="check" size={22} color={MINT} strokeWidth={2.2} /> : null}
+    <View accessibilityLiveRegion="polite" style={[styles.card, { backgroundColor: on ? c.accentTint : c.glass, borderColor: on ? c.accentBorder : c.glassBorder }]}>
+      {on ? <Icon name="check" size={24} color={c.link} strokeWidth={3} /> : <Thing name="bell" size={36} />}
       <View style={styles.words}>
         <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 22, color: c.textPrimary }]}>{on ? thanks : title}</Text>
         {on ? null : <Text style={[t.body, { fontSize: 14, lineHeight: 19, color: c.textSecondary }]}>{why}</Text>}
@@ -57,9 +56,9 @@ export default function NotificationsAsk({
           accessibilityLabel={yes}
           disabled={state === 'asking'}
           onPress={() => void answer()}
-          style={({ pressed }) => [styles.yes, { opacity: pressed || state === 'asking' ? 0.6 : 1 }]}
+          style={({ pressed }) => [styles.yes, { backgroundColor: c.lime, borderColor: c.ink, opacity: pressed || state === 'asking' ? 0.6 : 1 }]}
         >
-          <Text style={[t.button, { fontSize: 15, lineHeight: 20, color: '#0A1120' }]}>{yes}</Text>
+          <Text style={[t.button, { fontSize: 15, lineHeight: 20, color: c.textOnAccent }]}>{yes}</Text>
         </Pressable>
       )}
     </View>
@@ -67,7 +66,7 @@ export default function NotificationsAsk({
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, borderRadius: 18, backgroundColor: 'rgba(10,15,30,0.8)', paddingHorizontal: space.base, paddingVertical: space.md },
+  card: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 2, borderRadius: 22, paddingHorizontal: space.md, paddingVertical: space.md },
   words: { flex: 1, gap: 2 },
-  yes: { minHeight: MIN_TOUCH, borderRadius: 14, backgroundColor: MINT, paddingHorizontal: 14, justifyContent: 'center' },
+  yes: { minHeight: MIN_TOUCH, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, paddingHorizontal: 14, justifyContent: 'center' },
 });

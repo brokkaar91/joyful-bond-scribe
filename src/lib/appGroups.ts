@@ -78,7 +78,7 @@ export type PickerApp = { packageName: string; label: string };
 /**
  * Any list of apps as the ranked list wants it: how long each is used, whether
  * it pulls (social, video, games…, not chat, mail or tools) and whether
- * ScreenLimit knows it as a scroller.
+ * Turtle Mode knows it as a scroller.
  */
 export function toRanked(
   apps: PickerApp[],

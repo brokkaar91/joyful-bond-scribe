@@ -48,9 +48,9 @@ export default function RankedAppList({
   return (
     <View style={styles.wrap}>
       <View style={styles.summary}>
-        <Text style={[t.heading, { flex: 1, fontSize: 15, color: c.textPrimary }]}>{tr('{n} on', { n: selected.size })}</Text>
+        <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('{n} on', { n: selected.size })}</Text>
         {total > 0 ? (
-          <Text style={[t.heading, { fontSize: 15, color: c.accent }]}>{tr('{time} a day', { time: formatMinutes(total) })}</Text>
+          <Text style={[t.heading, { color: c.link }]}>{tr('{time} a day', { time: formatMinutes(total) })}</Text>
         ) : null}
         <Pressable
           accessibilityRole="button"
@@ -62,7 +62,7 @@ export default function RankedAppList({
           }}
           style={[styles.searchButton, { borderColor: c.glassBorder, backgroundColor: c.glassSoft }]}
         >
-          <Icon name={searching ? 'close' : 'search'} size={18} color={c.textPrimary} />
+          <Icon name={searching ? 'close' : 'search'} size={20} color={c.textPrimary} strokeWidth={2.4} />
         </Pressable>
       </View>
 
@@ -149,12 +149,12 @@ function Row({
       style={[styles.row, { borderTopColor: c.hairline }]}
     >
       {rank !== null ? <Text style={[t.caption, styles.rank, { color: c.textMuted }]}>{rank}</Text> : null}
-      <AppIcon packageName={app.packageName} label={app.label} size={40} />
+      <AppIcon packageName={app.packageName} label={app.label} size={42} />
       <View style={{ flex: 1, gap: 5 }}>
         <Text numberOfLines={1} style={[t.heading, { fontSize: 16, color: c.textPrimary }]}>{app.label}</Text>
         {measured ? (
         <View style={styles.usage}>
-          {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: c.violet, opacity: on ? 1 : 0.6 }]} /> : null}
+          {m > 0 ? <View style={[styles.bar, { width: `${Math.max(3, (m / most) * 50)}%`, backgroundColor: on ? c.coral : c.track }]} /> : null}
           <Text numberOfLines={1} style={[t.caption, { flexShrink: 0, color: c.textSecondary }]}>
             {m > 0 ? formatMinutes(m) : tr('hardly used')}
           </Text>
@@ -173,13 +173,13 @@ function Row({
 const styles = StyleSheet.create({
   wrap: { gap: space.md },
   summary: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  searchButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  search: { minHeight: MIN_TOUCH, borderWidth: 1, borderRadius: MIN_TOUCH / 2, paddingHorizontal: space.base, paddingVertical: 10 },
-  card: { borderRadius: 22, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingHorizontal: space.base, paddingVertical: space.sm, borderTopWidth: StyleSheet.hairlineWidth },
+  searchButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
+  search: { minHeight: MIN_TOUCH, borderWidth: 2, borderRadius: MIN_TOUCH / 2, paddingHorizontal: space.base, paddingVertical: 10 },
+  card: { overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 68, paddingHorizontal: space.md, paddingVertical: space.sm, borderTopWidth: 2, marginTop: -2 },
   rank: { width: 16, textAlign: 'center' },
   usage: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  bar: { height: 5, borderRadius: 3 },
-  more: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 52, borderTopWidth: StyleSheet.hairlineWidth },
+  bar: { height: 10, borderRadius: 5 },
+  more: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 54, borderTopWidth: 2 },
   empty: { padding: space.base },
 });

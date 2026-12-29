@@ -47,7 +47,7 @@ import { tickTimeLeftWidget } from '@/widgets/timeLeftState';
  *   Else the shield: choose it, or it is closed (the evening, a set time, used up)
  *   in the app → the user is `inside` (enterApp) and its time counts; a message
  *            a minute before the minutes in one go are over, and then the shield is back
- *   another app, the home screen, the screen off, ScreenLimit itself, a shield
+ *   another app, the home screen, the screen off, Turtle Mode itself, a shield
  *            over it → they left (leaveApp), and the time stands still
  *
  * Every app switch goes through one queue, in the order it happened, so two
@@ -132,7 +132,7 @@ function busy(): boolean {
  * a screen from the background is refused, silently, unless the accessibility
  * service is on or "Display over other apps" is allowed (only the backup needs
  * that one, so the setup does not ask for it). Without this the pause counted
- * as shown, and stood waiting for the next time ScreenLimit was opened.
+ * as shown, and stood waiting for the next time Turtle Mode was opened.
  */
 async function mayComeUp(): Promise<boolean> {
   if (!PauseLoopNative.available || (Platform.OS === 'android' && Number(Platform.Version) < 29)) return true;
@@ -282,7 +282,7 @@ export async function syncNativeWatchLists(): Promise<void> {
   const { deals, thinkFirst } = split(apps);
   await useDeal.getState().cover(deals, () => firstDeal(deals));
   await PauseLoopNative.setWatchedPackages([...deals, ...thinkFirst]);
-  // While ScreenLimit is not running, the native side may bring it forward only for these.
+  // While Turtle Mode is not running, the native side may bring it forward only for these.
   await PauseLoopNative.setWakeRules([...deals, ...thinkFirst]);
 
   // Only the browsers' address bar is ever read; no other app is looked into.
@@ -393,7 +393,7 @@ function enterApp(app: Inside): void {
   void watchDeal(app);
 }
 
-/** The app that was open is not in front any more; `to` is what is, or null (home, screen off, ScreenLimit). */
+/** The app that was open is not in front any more; `to` is what is, or null (home, screen off, Turtle Mode). */
 async function leaveApp(at: number, to: string | null): Promise<void> {
   const was = inside;
   inside = null;
@@ -409,7 +409,7 @@ async function leaveApp(at: number, to: string | null): Promise<void> {
 }
 
 /**
- * ScreenLimit itself came to the front. Our own app is never reported as an app
+ * Turtle Mode itself came to the front. Our own app is never reported as an app
  * switch, so the root layout says so; a pause of ours coming up is not it.
  */
 export function ownAppOpened(now = Date.now()): Promise<void> {
@@ -429,7 +429,7 @@ export function ownAppOpened(now = Date.now()): Promise<void> {
  * (a website, say) it waits: going back to the app asks again.
  */
 async function handleDue(packageName: string): Promise<void> {
-  // Nothing known: ScreenLimit started again while they were in it, and Android says they still are.
+  // Nothing known: Turtle Mode started again while they were in it, and Android says they still are.
   if (busy() || (inside !== null && inside.packageName !== packageName)) return;
   await beginPause(packageName, 'scroll', inside?.label, { due: true });
 }
@@ -585,7 +585,7 @@ async function closeCurrent(at: number): Promise<void> {
     await saveLabArms(next);
   }
 
-  // The numbers for the widgets, and for when ScreenLimit is opened next. Reading
+  // The numbers for the widgets, and for when Turtle Mode is opened next. Reading
   // Android's log on every app switch of the whole phone would cost battery
   // for nothing: only after a watched app, and not every few seconds.
   if (!watched) return;
@@ -621,7 +621,7 @@ function pauseScreenClosed(): void {
  * `router.dismissAll()` is not enough here: the pause screens are a stack of
  * their own, and from a later step (need → alternative, the think timer) it
  * only goes back to the first pause screen, which then stays behind, empty,
- * for the next time the user opens ScreenLimit.
+ * for the next time the user opens Turtle Mode.
  */
 export async function leavePause(to: 'home' | 'app'): Promise<void> {
   const was = over;
@@ -637,7 +637,7 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
   closePauseRoutes();
 }
 
-/** Close the pause screens and go somewhere in ScreenLimit itself (Websites, say). */
+/** Close the pause screens and go somewhere in Turtle Mode itself (Websites, say). */
 export function leavePauseTo(path: '/settings/sites'): void {
   pauseScreenClosed();
   closePauseRoutes();

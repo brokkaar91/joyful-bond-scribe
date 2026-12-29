@@ -35,7 +35,7 @@ object ForegroundBus {
 
   /**
    * How long an app opened without JavaScript is remembered. Right after a phone
-   * has started, bringing ScreenLimit up can take a while; with one minute it
+   * has started, bringing Turtle Mode up can take a while; with one minute it
    * came forward there with Today instead of the shield.
    */
   private const val PENDING_TTL_MS = 3 * 60_000L
@@ -83,7 +83,7 @@ object ForegroundBus {
    * running: only those a pause or block is switched on for. Null until
    * JavaScript has set it (an older build), then the watched packages count.
    * Without this, a chosen app with pauses switched off still brought
-   * ScreenLimit to the front, which looked like a block (Geoff, 2026-10-04).
+   * Turtle Mode to the front, which looked like a block (Geoff, 2026-10-04).
    */
   @Volatile
   var wakeRules: List<WakeRule>? = null
@@ -139,7 +139,7 @@ object ForegroundBus {
   }
 
   /**
-   * Per package, until when it may open without ScreenLimit coming forward:
+   * Per package, until when it may open without Turtle Mode coming forward:
    * "Open anyway", an early open. JavaScript knows these windows, but it is
    * not running when this is needed.
    */
@@ -150,7 +150,7 @@ object ForegroundBus {
    * Gambling and adult sites (src/lib/siteCategories.ts): the rules for the
    * categories the user switched on, kept on disk. While there are any, the
    * browsers' address bar may be read even before JavaScript has started, so
-   * these sites stay blocked when Android has closed ScreenLimit.
+   * these sites stay blocked when Android has closed Turtle Mode.
    */
   @Volatile
   var guardRules: List<GuardRule> = emptyList()
@@ -253,7 +253,7 @@ object ForegroundBus {
     return rules.any { it.pkg == packageName && it.activeAt(now) }
   }
 
-  /** `packageName` may open without ScreenLimit coming forward until `untilMs`. */
+  /** `packageName` may open without Turtle Mode coming forward until `untilMs`. */
   fun setQuietUntil(context: Context, packageName: String, untilMs: Long, now: Long = System.currentTimeMillis()) {
     val next = quietUntil.filterValues { it > now }.toMutableMap()
     if (untilMs > now) next[packageName] = untilMs else next.remove(packageName)
@@ -341,7 +341,7 @@ object ForegroundBus {
    * and the poll service, which outlive the app's JavaScript: when Android
    * closes the app's screen, a listener can be left pointing at a module that
    * no longer exists, and sending to it throws. Uncaught, that crashed the whole
-   * app on every app switch ("ScreenLimit keeps stopping"). A listener that
+   * app on every app switch ("Turtle Mode keeps stopping"). A listener that
    * fails is dropped, so the no-JavaScript path below takes over.
    */
   private fun deliver(name: String, send: () -> Unit, drop: () -> Unit): Boolean =
@@ -415,7 +415,7 @@ object ForegroundBus {
 
   /**
    * The check came due and `packageName` is still in front: tell JavaScript,
-   * which decides whether the shield is due. When Android closed ScreenLimit
+   * which decides whether the shield is due. When Android closed Turtle Mode
    * halfway there is no JavaScript, and the end still counts: then the
    * app is brought up to decide.
    */

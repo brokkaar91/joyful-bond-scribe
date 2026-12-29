@@ -13,9 +13,8 @@ import GlassCard from './GlassCard';
 import Icon from './Icon';
 import { ProgressRing } from './Primitives';
 
-/** One colour per app, in the order of the list. */
-const APP_COLORS = ['#A78BFA', '#38BDF8', '#34D399', '#F3B37A'];
-const MINT = '#34D399';
+/** One color per app, in the order of the list. */
+const APP_COLORS = ['#13A894', '#3FA7E8', '#F2A81D', '#EF6A76'];
 
 export type TodayDashboardProps = {
   period: Period;
@@ -62,13 +61,13 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <>
             <Label text={tr('Time back this week')} />
             <View style={styles.heroRow}>
-              <Text numberOfLines={1} style={[t.numeric, styles.heroNumber, { fontSize: numberSize(formatDuration(p.wonBackWeek), 38), color: '#6EE7B7' }]}>
+              <Text numberOfLines={1} style={[t.numeric, styles.heroNumber, { fontSize: numberSize(formatDuration(p.wonBackWeek), 38), color: c.textPrimary }]}>
                 {formatDuration(p.wonBackWeek)}
               </Text>
-              {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={MINT} width={120} height={44} fill /> : null}
+              {p.wonBackSeries.length > 1 ? <Sparkline values={p.wonBackSeries} color={c.bar} width={120} height={44} fill /> : null}
             </View>
             {p.wonBackGoal ? (
-              <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: '#6EE7B7' }]}>
+              <Text style={[t.caption, { fontSize: 13, color: c.link }]}>
                 {tr('Goal: {goal} a week', { goal: formatDuration(p.wonBackGoal) })}
               </Text>
             ) : null}
@@ -101,7 +100,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         <View style={styles.totalRow}>
           <Text style={[t.numeric, { fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>{formatDuration(p.where.total)}</Text>
           {p.where.deltaPct !== null ? (
-            <Text style={[t.caption, { fontSize: 13, fontWeight: '700', color: p.where.deltaPct <= 0 ? '#6EE7B7' : c.amber }]}>
+            <Text style={[t.caption, { fontSize: 13, color: p.where.deltaPct <= 0 ? c.link : c.amber }]}>
               {p.where.deltaPct <= 0
                 ? tr('▼ {pct}% against your usual by now', { pct: Math.abs(p.where.deltaPct) })
                 : tr('▲ {pct}% against your usual by now', { pct: p.where.deltaPct })}
@@ -117,7 +116,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
               {p.where.rows.map((r, i) => (
                 <View key={r.packageName} style={{ flex: Math.max(0.02, r.share), height: 12, backgroundColor: APP_COLORS[i % APP_COLORS.length] }} />
               ))}
-              {p.where.appCount > p.where.rows.length ? <View style={{ flex: 0.04, height: 12, backgroundColor: 'rgba(255,255,255,0.18)' }} /> : null}
+              {p.where.appCount > p.where.rows.length ? <View style={{ flex: 0.04, height: 12, backgroundColor: c.track }} /> : null}
             </View>
             {p.where.rows.map((r, i) => {
               const color = APP_COLORS[i % APP_COLORS.length]!;
@@ -142,7 +141,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
                       <View style={styles.dotsRow}>
                         <View style={styles.dots}>
                           {Array.from({ length: Math.min(8, counts.pauses) }, (_, k) => (
-                            <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? MINT : 'rgba(255,255,255,0.25)' }]} />
+                            <View key={k} style={[styles.dot, { backgroundColor: k < counts.letGo ? c.bar : c.track }]} />
                           ))}
                         </View>
                         <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>
@@ -178,7 +177,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
         <Label text={tr('Opened')} />
         <Text style={[t.numeric, styles.small, { color: c.textPrimary }]}>{`${p.opens}×`}</Text>
         {p.opensYesterday !== null ? (
-          <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: p.opens <= p.opensYesterday ? '#6EE7B7' : c.textSecondary }]}>
+          <Text style={[t.caption, { fontSize: 12, color: p.opens <= p.opensYesterday ? c.link : c.textSecondary }]}>
             {p.opens <= p.opensYesterday
               ? tr('▼ {n} fewer than yesterday by now', { n: p.opensYesterday - p.opens })
               : tr('{n} more than yesterday by now', { n: p.opens - p.opensYesterday })}
@@ -189,7 +188,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
       <Tile>
         <Label text={tr('At your shield')} />
         <View style={styles.ringRow}>
-          <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={MINT} id="letgo">
+          <ProgressRing size={46} stroke={6} progress={p.pausesTotal > 0 ? p.letGo / p.pausesTotal : 0} color={c.bar} id="letgo">
             <View />
           </ProgressRing>
           <Text style={[t.numeric, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{`${p.letGo}/${p.pausesTotal}`}</Text>
@@ -210,7 +209,7 @@ export default function TodayDashboard(p: TodayDashboardProps) {
           <View style={styles.between}>
             <Label text={tr('Your week')} />
             {p.week.some((d) => d.before > 0) ? (
-              <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{tr('gray = before ScreenLimit')}</Text>
+              <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{tr('light = before your turtle')}</Text>
             ) : null}
           </View>
           <WeekChart days={p.week} />
@@ -222,8 +221,8 @@ export default function TodayDashboard(p: TodayDashboardProps) {
 
   function Label({ text }: { text: string }) {
     return (
-      <Text accessibilityRole="header" style={[t.label, { fontSize: 11, color: c.textSecondary }]}>
-        {text.toUpperCase()}
+      <Text accessibilityRole="header" style={[t.heading, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>
+        {text}
       </Text>
     );
   }
@@ -237,8 +236,8 @@ function DeltaChip({ pct }: { pct: number }) {
   const { c, t } = useTheme();
   const good = pct <= 0;
   return (
-    <View style={[styles.chip, { backgroundColor: good ? 'rgba(52,211,153,0.14)' : c.amberTint }]}>
-      <Text style={[t.caption, { fontSize: 11, fontWeight: '800', color: good ? '#6EE7B7' : c.amber }]}>
+    <View style={[styles.chip, { backgroundColor: good ? c.accentTint : c.amberTint }]}>
+      <Text style={[t.caption, { fontSize: 11, color: good ? c.link : c.amber }]}>
         {good ? `▼ ${Math.abs(pct)}%` : `▲ ${pct}%`}
       </Text>
     </View>
@@ -253,7 +252,7 @@ function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period
     { id: 'month', label: tr('Month') },
   ];
   return (
-    <View accessibilityRole="radiogroup" style={[styles.toggle, { backgroundColor: 'rgba(255,255,255,0.07)' }]}>
+    <View accessibilityRole="radiogroup" style={[styles.toggle, { backgroundColor: c.track }]}>
       {options.map((o) => {
         const on = o.id === value;
         return (
@@ -264,9 +263,9 @@ function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period
             onPress={() => onChange(o.id)}
             // 30 dp tall; above and below it reaches 48 dp without overlapping its neighbours.
             hitSlop={{ top: 9, bottom: 9, left: 2, right: 2 }}
-            style={[styles.toggleItem, { backgroundColor: on ? c.textPrimary : 'transparent' }]}
+            style={[styles.toggleItem, { backgroundColor: on ? c.glass : 'transparent' }]}
           >
-            <Text style={[t.caption, { fontSize: 12, fontWeight: '700', color: on ? c.textOnAccent : c.textSecondary }]}>{o.label}</Text>
+            <Text style={[t.caption, { fontSize: 13, color: on ? c.textPrimary : c.textSecondary }]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -315,8 +314,8 @@ function WeekChart({ days }: { days: WeekBar[] }) {
             style={styles.weekCol}
           >
             <View style={styles.weekBars}>
-              {d.before > 0 ? <View style={[styles.bar, { height: `${(d.before / max) * 100}%`, backgroundColor: 'rgba(255,255,255,0.16)' }]} /> : null}
-              <View style={[styles.bar, { height: `${Math.max(2, (d.minutes / max) * 100)}%`, backgroundColor: d.under ? MINT : c.amber }]} />
+              {d.before > 0 ? <View style={[styles.bar, { height: `${(d.before / max) * 100}%`, backgroundColor: c.track }]} /> : null}
+              <View style={[styles.bar, { height: `${Math.max(2, (d.minutes / max) * 100)}%`, backgroundColor: d.under ? c.bar : c.gold }]} />
             </View>
             <Text style={[t.caption, { fontSize: 11, color: c.textMuted }]}>{weekdayLetter(weekday)}</Text>
           </View>
@@ -328,7 +327,7 @@ function WeekChart({ days }: { days: WeekBar[] }) {
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  tile: { gap: 8, borderRadius: 22, padding: space.base },
+  tile: { gap: 8, padding: space.base },
   wide: { width: '100%' },
   half: { flexGrow: 1, flexBasis: '45%' },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.sm },
@@ -336,7 +335,7 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   stack: { flexDirection: 'row', gap: 2, borderRadius: 6, overflow: 'hidden' },
-  appRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 10, borderTopWidth: 1, minHeight: MIN_TOUCH },
+  appRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 10, borderTopWidth: 2, minHeight: MIN_TOUCH },
   appMid: { flex: 1, gap: 5 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   appRight: { alignItems: 'flex-end', gap: 2 },
@@ -354,5 +353,5 @@ const styles = StyleSheet.create({
   week: { flexDirection: 'row', gap: 4 },
   weekCol: { flex: 1, alignItems: 'center', gap: 4 },
   weekBars: { height: 70, width: '100%', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 2 },
-  bar: { width: 7, borderRadius: 3 },
+  bar: { width: 9, borderRadius: 4.5 },
 });

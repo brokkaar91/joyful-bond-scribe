@@ -22,11 +22,11 @@ type Candidate = InstalledApp & RankedApp;
 
 
 /**
- * O2 — Apps (Geoff, 2026-10-13: design AK4). One list by time, from the
+ * The apps (Geoff, 2026-10-13). One list by time, from the
  * launcher-intent <queries> block with real icons and the phone's own 7-day
  * average: the apps that pull most on top, the three biggest switched on, the
- * rest folded away (src/lib/appRanking.ts). AI apps are not here. Each chosen
- * app gets a timer on the next step (GM1).
+ * rest folded away (src/lib/appRanking.ts). The next step makes one agreement for
+ * all of them.
  */
 export default function Apps() {
   const { c, t } = useTheme();
@@ -60,7 +60,7 @@ export default function Apps() {
       });
 
       // Every app on the phone that can pull someone in: not AI (next step),
-      // not ScreenLimit, not the phone's own dialer, messages or maps.
+      // not Turtle Mode, not the phone's own dialer, messages or maps.
       const rows: Candidate[] = installed
         .filter((a) => categoryFor(a.packageName) !== 'ai')
         .filter((a) => !isNeverPaused(a.packageName))
@@ -112,7 +112,7 @@ export default function Apps() {
         selected: selected.has(a.packageName),
       });
     }
-    // The baseline is "before ScreenLimit". It is kept once measured; it is only
+    // The baseline is "before Turtle Mode". It is kept once measured; it is only
     // replaced if the first attempt had nothing to measure (usage access was
     // not granted yet), so a later return to this screen cannot move it.
     if (measured && (!existingBaseline || existingBaseline.daysMeasured === 0)) {
@@ -126,7 +126,7 @@ export default function Apps() {
   return (
     <OnboardingStep
       step={STEP.apps}
-      title={tr('Your apps, by time')}
+      title={tr('Which apps does he guard?')}
       subtitle={
         loading
           ? tr('Reading your own screen-time data…')
@@ -136,7 +136,7 @@ export default function Apps() {
                 'Your last day. The biggest ones are switched on; switch any of them.',
                 'Your last {n} days. The biggest ones are switched on; switch any of them.',
               )
-            : tr('Switch on the apps that pull you in. ScreenLimit measures from today.')
+            : tr('Switch on the apps that pull you in. Your time is measured from today.')
       }
       onContinue={() => void save()}
       ctaDisabled={loading}

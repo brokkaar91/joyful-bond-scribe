@@ -35,11 +35,11 @@ export default function OneOrAll({ apps, free: chosen, onChoose }: { apps: Premi
       ) : null}
     </View>
   );
-  const look = (on: boolean) => ({ borderColor: on ? c.accent : c.glassBorder, backgroundColor: on ? c.accentTint : c.glass });
+  const look = (on: boolean) => ({ borderColor: on ? c.ink : c.glassBorder, backgroundColor: on ? c.accentTint : c.glass });
   const name = (label: string, on: boolean) => (
     <View style={styles.name}>
-      <Text style={[t.bodyMedium, { color: on ? c.accent : c.textSecondary }]}>{label}</Text>
-      {on ? <Icon name="check" size={16} color={c.accent} strokeWidth={2.8} /> : null}
+      <Text style={[t.bodyMedium, { color: on ? c.link : c.textSecondary }]}>{label}</Text>
+      {on ? <Icon name="check" size={16} color={c.link} strokeWidth={3} /> : null}
     </View>
   );
   return (
@@ -60,15 +60,15 @@ export default function OneOrAll({ apps, free: chosen, onChoose }: { apps: Premi
         {icons(all, more > 0 ? `+${more}` : apps.length < 2 ? '+' : undefined)}
       </Pressable>
       <View style={styles.both}>
-        <Icon name="check" size={18} color={c.accent} strokeWidth={2.4} />
-        <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('All functions are in both.')}</Text>
+        <Icon name="check" size={18} color={c.link} strokeWidth={3} />
+        <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('Everything else is in both: every rule, the race and all prizes.')}</Text>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, borderRadius: 24, borderWidth: 2, paddingHorizontal: space.base, paddingVertical: space.md },
+  card: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, borderRadius: 24, borderWidth: 2, borderBottomWidth: 5, paddingHorizontal: space.base, paddingVertical: space.md },
   name: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   big: { fontSize: 24, lineHeight: 30 },
   icons: { flexDirection: 'row', gap: 6 },

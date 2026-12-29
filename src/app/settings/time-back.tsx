@@ -20,7 +20,7 @@ const PERIOD_DAYS: Record<Period, number> = { week: 7, month: 30, all: 90 };
  * A6 — Time back.
  *
  * Measured against the baseline taken from Android's own log during onboarding:
- * the chosen apps' daily average in the 7 full days BEFORE ScreenLimit. Each full
+ * the chosen apps' daily average in the 7 full days BEFORE Turtle Mode. Each full
  * day since install counts how far those apps stayed under it. Nothing here is
  * estimated, and without a full day since install the screen says so.
  */
@@ -87,14 +87,14 @@ export default function TimeBack() {
         <GlassCard style={styles.card}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('No “before” to compare with')}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {tr('When you set up ScreenLimit there was no screen-time history on this phone to measure, so there is no honest baseline. Grant usage access and your chosen apps will be compared from here on.')}
+            {tr('When you set up Turtle Mode there was no screen-time history on this phone to measure, so there is no honest baseline. Grant usage access and your chosen apps will be compared from here on.')}
           </Text>
         </GlassCard>
       ) : !result || result.days === 0 ? (
         <GlassCard style={styles.card}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{tr('Measuring your first full day')}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>
-            {tr('Before ScreenLimit, the apps you chose took {baselineDaily} a day. From tomorrow, this page shows how far under that you stay.', { baselineDaily: formatDuration(baselineDaily) })}
+            {tr('Before Turtle Mode, the apps you chose took {baselineDaily} a day. From tomorrow, this page shows how far under that you stay.', { baselineDaily: formatDuration(baselineDaily) })}
           </Text>
         </GlassCard>
       ) : (
@@ -126,7 +126,7 @@ export default function TimeBack() {
           <GlassCard style={styles.card}>
             <Text style={[t.label, { color: c.textMuted }]}>{tr('Before and now')}</Text>
             <View style={styles.row}>
-              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('Before ScreenLimit')}</Text>
+              <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('Before Turtle Mode')}</Text>
               <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
                 {tr('{time} a day', { time: formatDuration(baselineDaily) })}
               </Text>

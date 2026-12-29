@@ -33,7 +33,7 @@ export default function AccountSettings() {
   function confirmDelete() {
     Alert.alert(
       tr('Delete your account?'),
-      tr('Your e-mail address and your e-mail choice are deleted at once. ScreenLimit keeps working on this phone, and your Premium stays with Google Play.'),
+      tr('Your e-mail address and your e-mail choice are deleted at once. Turtle Mode keeps working on this phone, and your Premium stays with Google Play.'),
       [
         { text: tr('Cancel'), style: 'cancel' },
         {

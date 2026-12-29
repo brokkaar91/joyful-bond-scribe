@@ -32,8 +32,8 @@ export default function Subscription() {
         ? {
             title: tr('Free'),
             text: FEATURES.ai
-              ? tr('Everything ScreenLimit does, for one app, and Think first. Free for good.')
-              : tr('Everything ScreenLimit does, for one app. Free for good.'),
+              ? tr('Everything Turtle Mode does, for one app, and Think first. Free for good.')
+              : tr('Everything Turtle Mode does, for one app. Free for good.'),
           }
         : entitlement.kind === 'lifetime'
           ? { title: tr('Premium for life'), text: tr('Paid once. Nothing renews.') }
@@ -61,9 +61,9 @@ export default function Subscription() {
   const subscribed = entitlement.active && entitlement.kind !== 'lifetime' && !PREMIUM_PREVIEW;
 
   return (
-    <SettingsScreen backLabel={tr('Settings')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
-      <GlassCard style={[styles.card, entitled ? { borderColor: c.accentBorder } : null]}>
-        <Text style={[t.label, { color: entitled ? c.accent : c.textSecondary }]}>{tr('Your plan')}</Text>
+    <SettingsScreen backLabel={tr('More')} title={tr('Premium')} subtitle={tr('Payments go through Google Play. Your usage data never leaves your phone.')}>
+      <GlassCard style={[styles.card, entitled ? { backgroundColor: c.goldTint, borderColor: c.goldBorder } : null]}>
+        <Text style={[t.bodyMedium, { fontSize: 15, color: entitled ? c.goldText : c.textSecondary }]}>{tr('Your plan')}</Text>
         <Text style={[t.title, { color: c.textPrimary }]}>{status.title}</Text>
         <Text style={[t.body, { fontSize: 15, color: c.textSecondary }]}>{status.text}</Text>
       </GlassCard>
@@ -77,17 +77,17 @@ export default function Subscription() {
       {subscribed ? (
         <GlassButton label={tr('Manage or cancel in Google Play')} onPress={() => void Linking.openURL(PLAY_SUBSCRIPTIONS_URL)} />
       ) : null}
-      <GlassButton label={tr('What ScreenLimit brings you')} onPress={() => router.push('/value')} />
+      <GlassButton label={tr('What Turtle Mode brings you')} onPress={() => router.push('/value')} />
       <TextButton label={tr('Restore purchases')} onPress={() => void onRestore()} />
       {note ? <Text accessibilityRole="alert" style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>{note}</Text> : null}
 
       <Text style={[t.caption, { color: c.textMuted }]}>
-        {tr('When Premium ends, one app of your choice keeps everything. The others open without a shield. Your agreements stay, so Premium picks up where you left off.')}
+        {tr('When Premium ends, one app of your choice keeps everything. The others open without a shield. Your agreement and your shells stay, so Premium picks up where you left off.')}
       </Text>
     </SettingsScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.xs, borderRadius: 24 },
+  card: { gap: space.xs },
 });

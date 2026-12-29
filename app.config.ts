@@ -1,31 +1,28 @@
 import type { ExpoConfig } from 'expo/config';
 
 /**
- * ScreenLimit — Expo config.
+ * Turtle Mode — Expo config.
  * The Android manifest entries the native module needs (accessibility service,
  * foreground service, overlay permission, <queries>) are added by the config
  * plugin in modules/pauseloop-native/plugin.
  */
-/** The trial app next to the real one (docs/EENVOUDIG.md); same switch as src/config/trial.ts. */
+/** The test app next to the real one (docs/TURTLE.md); same switch as src/config/trial.ts. */
 const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
 
 const config: ExpoConfig = {
-  name: PROEF ? 'ScreenLimit Test' : 'ScreenLimit',
+  name: PROEF ? 'Turtle Mode Test' : 'Turtle Mode',
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
   scheme: PROEF ? 'screenlimitproef' : 'screenlimit',
   version: '1.0.0',
   orientation: 'portrait',
   platforms: ['android'],
-  // The app is dark (Aurora) everywhere, so the system UI matches it.
-  userInterfaceStyle: 'dark',
-  backgroundColor: '#070A12',
-  icon: PROEF ? './assets/proef/icon.png' : './assets/icon.png',
-  splash: {
-    image: './assets/splash.png',
-    resizeMode: 'contain',
-    backgroundColor: '#070A12',
-  },
+  // By day or by night like the phone, or as chosen in More (src/theme).
+  userInterfaceStyle: 'automatic',
+  backgroundColor: '#FFF9EF',
+  // All pictures: tools/turtle/icons.py.
+  icon: './assets/icon.png',
+  splash: { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#FFF9EF' },
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
     package: PROEF ? 'com.getscreenlimit.app.proef' : 'com.getscreenlimit.app',
@@ -40,13 +37,18 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     // compileSdk 36 / targetSdk 36 / minSdk 28 are set by the config plugin,
     // which is where Expo expects gradle-level values to come from.
-    // The shield with a pause (assets/brand). Android 13+ themed icons use the
-    // monochrome layer.
+    splash: {
+      image: './assets/splash.png',
+      resizeMode: 'contain',
+      backgroundColor: '#FFF9EF',
+      dark: { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#0A1C30' },
+    },
+    // The turtle over his shield. Android 13+ themed icons use the monochrome layer.
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundImage: PROEF ? './assets/proef/adaptive-background.png' : './assets/adaptive-background.png',
+      backgroundImage: './assets/adaptive-background.png',
       monochromeImage: './assets/monochrome-icon.png',
-      backgroundColor: PROEF ? '#7EE8C1' : '#1A1648',
+      backgroundColor: '#FBD75A',
     },
     // No QUERY_ALL_PACKAGES, no Device Admin, no battery-optimisation request.
     permissions: [
@@ -69,11 +71,12 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     './modules/pauseloop-native/plugin/withPauseLoopNative',
-    // The widgets on the home screen (src/widgets): first the agreements, in one row (Geoff, 2026-12-27),
+    // The widgets on the home screen (src/widgets): first the turtle with what is left, in one row (Geoff, 2026-12-27),
     // then the total screen time (2026-12-13).
     [
       'react-native-android-widget',
       {
+        fonts: ['./assets/fonts/TurtleRound.ttf', './assets/fonts/TurtleText.ttf'],
         widgets: [
           {
             // The name stays: a Focus widget already on someone's home screen becomes this one.
@@ -109,7 +112,7 @@ const config: ExpoConfig = {
       'expo-notifications',
       {
         icon: './assets/notification-icon.png',
-        color: '#8B6CFF',
+        color: '#107E77',
         defaultChannel: 'pauseloop8-nudges',
       },
     ],

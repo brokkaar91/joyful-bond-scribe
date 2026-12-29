@@ -3,6 +3,8 @@
 import React from 'react';
 
 const { html, widgetTree } = require('./widget-html');
+// The letters the widgets use (assets/fonts).
+require('expo-font').loadAsync({ TurtleRound: require('../assets/fonts/TurtleRound.ttf'), TurtleText: require('../assets/fonts/TurtleText.ttf') }).catch(() => undefined);
 
 export const registerWidgetTaskHandler = () => {};
 export const requestWidgetUpdate = async () => {};

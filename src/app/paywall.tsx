@@ -28,6 +28,7 @@ import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -242,14 +243,18 @@ export default function Paywall() {
   }
 
   return (
-    <ScreenBackground>
+    <ScreenBackground high>
       <ScrollView
         style={{ marginTop: insets.top }}
-        contentContainerStyle={[styles.content, { paddingTop: space.md, paddingBottom: insets.bottom + space.xl }]}
+        contentContainerStyle={[styles.content, { paddingTop: space.md, paddingBottom: space.lg }]}
       >
         {/* The label next to the cross, not under it: that is what brings the button into view on a normal phone. */}
         <View style={styles.topBar}>
-          <Text style={[t.label, { flex: 1, color: c.accent }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
+          <View style={{ flex: 1, flexDirection: 'row' }}>
+            <View style={[styles.offer, { backgroundColor: c.goldTint, borderColor: c.goldBorder }]}>
+              <Text style={[t.button, { fontSize: 15, lineHeight: 20, color: c.goldText }]}>{featureLine || !offer ? tr('Premium') : trialLabel(offer)}</Text>
+            </View>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Close')}
@@ -257,21 +262,24 @@ export default function Paywall() {
             hitSlop={8}
             style={[styles.close, { borderColor: c.glassBorder, backgroundColor: c.glass }]}
           >
-            <Icon name="close" size={18} color={c.textPrimary} />
+            <Icon name="close" size={18} color={c.textPrimary} strokeWidth={2.6} />
           </Pressable>
         </View>
 
-        <View style={[styles.head, { marginTop: -space.base }]}>
+        <View style={styles.hero}>
+          <View style={[styles.head, { flex: 1 }]}>
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>
-            {tr('Protect all your apps?')}
+            {tr('A guard for all your apps?')}
           </Text>
-          <Text style={[t.body, { color: c.textSecondary }]}>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>
             {openDaily >= 5
               ? resting.length === 1
                 ? tr('{app} still opens without a shield. That was {time} a day.', { app: resting[0]!.label, time: formatMinutes(openDaily) })
                 : tr('Your other apps still open without a shield. Together that was {time} a day.', { time: formatMinutes(openDaily) })
-              : tr('One app is free, for good. With Premium you protect them all.')}
+              : tr('One app is free, for good. With Premium he guards them all.')}
           </Text>
+          </View>
+          <Turtle pose="guard" height={136} skin="gold" move="idle" />
         </View>
 
         <View style={styles.steps}>
@@ -283,7 +291,6 @@ export default function Paywall() {
             <Text style={[t.body, { color: c.textSecondary }]}>
               {tr('You pay nothing, now or later. Want all your apps after all? You can switch to Premium anytime.')}
             </Text>
-            <PrimaryButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
           </>
         ) : (
           <>
@@ -295,7 +302,7 @@ export default function Paywall() {
             </View>
 
             {payments.length > 0 ? (
-              <View style={[styles.pay, { borderColor: c.glassBorder }]}>
+              <View style={[styles.pay, { borderColor: c.hairline }]}>
                 <Text style={[t.bodyMedium, { color: c.textSecondary }]}>{tr('What you pay')}</Text>
                 {payments.map((x) => (
                   <View key={x.when} accessible style={styles.payRow}>
@@ -307,17 +314,6 @@ export default function Paywall() {
             ) : null}
 
             {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
-
-            <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
-            {fine ? <Text style={[t.caption, styles.center, { color: c.textMuted }]}>{fine}</Text> : null}
-            {error ? (
-              <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>
-                {error}
-              </Text>
-            ) : null}
-            {error && offerRestore ? <GlassButton label={tr('Restore purchases')} onPress={() => void onRestore()} /> : null}
-
-            <TextButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
           </>
         )}
 
@@ -338,6 +334,21 @@ export default function Paywall() {
           {tr('Payments go through Google Play. Your usage data never leaves your phone.')}
         </Text>
       </ScrollView>
+
+      {/* Outside the part that scrolls: what it starts, what it costs, and the way without paying are always in view. */}
+      <View style={[styles.footer, { backgroundColor: c.bg, borderTopColor: c.hairline, paddingBottom: insets.bottom + space.sm }]}>
+        {error ? <Text accessibilityRole="alert" style={[t.caption, styles.center, { color: c.amber }]}>{error}</Text> : null}
+        {error && offerRestore ? <GlassButton label={tr('Restore purchases')} onPress={() => void onRestore()} /> : null}
+        {asFree ? (
+          <PrimaryButton label={tr('Continue with the free version')} onPress={() => void stayFree()} />
+        ) : (
+          <>
+            <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
+            {fine ? <Text style={[t.caption, styles.center, { color: c.textSecondary }]}>{fine}</Text> : null}
+            <TextButton label={tr('Continue with the free version')} onPress={() => void stayFree()} style={styles.free} />
+          </>
+        )}
+      </View>
     </ScreenBackground>
   );
 
@@ -366,22 +377,22 @@ export default function Paywall() {
         onPress={onPress}
         style={[
           styles.plan,
-          { borderColor: selected ? c.accent : c.glassBorder, backgroundColor: selected ? c.accentTint : c.glass },
+          { borderColor: selected ? c.ink : c.glassBorder, backgroundColor: selected ? c.accentTint : c.glass },
         ]}
       >
-        <View style={[styles.radio, { borderColor: selected ? c.accent : 'rgba(255,255,255,0.3)' }]}>
-          {selected ? <View style={[styles.radioDot, { backgroundColor: c.accent }]} /> : null}
+        <View style={[styles.radio, { borderColor: selected ? c.ink : c.glassBorder, backgroundColor: selected ? c.lime : 'transparent' }]}>
+          {selected ? <Icon name="check" size={14} color={c.textOnAccent} strokeWidth={3.4} /> : null}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <View style={styles.planName}>
             <Text style={[t.heading, { color: c.textPrimary }]}>{name}</Text>
             {badge ? (
-              <View style={[styles.badge, { backgroundColor: c.accent }]}>
-                <Text style={[styles.badgeText, { color: c.textOnAccent }]}>{badge}</Text>
+              <View style={[styles.badge, { backgroundColor: c.gold }]}>
+                <Text style={[t.button, { fontSize: 13, lineHeight: 17, color: c.textOnAccent }]}>{badge}</Text>
               </View>
             ) : null}
           </View>
-          <Text style={[t.caption, { color: p.trialDays ? c.accent : c.textSecondary }]}>{sub}</Text>
+          <Text style={[t.caption, { color: p.trialDays ? c.link : c.textSecondary }]}>{sub}</Text>
         </View>
         <View style={styles.amount}>
           <Text style={[t.title, styles.price, { color: c.textPrimary }]}>{p.price}</Text>
@@ -415,7 +426,7 @@ function OnPremium(props: {
     <ScreenBackground>
       <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={[styles.content, { paddingTop: space.xl, paddingBottom: insets.bottom + space.xl }]}>
         <View style={styles.head}>
-          <Text style={[t.label, { color: c.accent }]}>{tr('Premium')}</Text>
+          <Turtle pose="trophy" height={150} skin="gold" move="hop" style={{ alignSelf: 'center' }} />
           <Text accessibilityRole="header" style={[t.display, { color: c.textPrimary }]}>{tr('You’re on Premium')}</Text>
           <Text style={[t.body, { color: c.textSecondary }]}>{tr('Your plan: {plan}', { plan: name })}</Text>
           {owned === 'lifetime' ? <Text style={[t.body, { color: c.textSecondary }]}>{tr('Paid once. Nothing renews.')}</Text> : null}
@@ -442,23 +453,25 @@ function OnPremium(props: {
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingHorizontal: space.xl, gap: space.lg },
+  content: { flexGrow: 1, paddingHorizontal: space.lg, gap: space.base },
+  footer: { borderTopWidth: 2, paddingHorizontal: space.lg, paddingTop: space.md, gap: 6 },
+  free: { minHeight: 44 },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space.md },
-  close: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  offer: { borderRadius: 16, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 5 },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: -space.sm },
+  close: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
   head: { gap: space.sm },
   steps: { gap: space.md },
   plans: { gap: space.sm },
-  plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 18, borderWidth: 1.5 },
+  plan: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingVertical: space.sm, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4 },
   amount: { alignItems: 'flex-end' },
   price: { fontSize: 22, lineHeight: 28 },
-  pay: { gap: space.sm, borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: space.md },
+  pay: { gap: space.sm, borderTopWidth: 2, borderBottomWidth: 2, paddingVertical: space.md },
   payRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: space.md },
   planName: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  radioDot: { width: 10, height: 10, borderRadius: 5 },
-  badge: { paddingHorizontal: 6, paddingVertical: 3, borderRadius: 6 },
-  badgeText: { fontSize: 10, fontWeight: '800', letterSpacing: 0.4 },
+  radio: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9 },
   center: { textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: space.lg },
-  link: { minHeight: MIN_TOUCH, textAlignVertical: 'center', paddingTop: 14, fontWeight: '600' },
+  link: { minHeight: MIN_TOUCH, textAlignVertical: 'center', paddingTop: 14 },
 });

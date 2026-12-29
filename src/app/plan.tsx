@@ -3,10 +3,10 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDim
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, Icon, KeyboardRoom, PrimaryButton, ScreenBackground, TextButton, TimeWheels, useTyping } from '@/components';
-import { SentenceEditor } from '@/deal/Sentence';
-import { useDeals } from '@/deal/useDeals';
-import { capital, planColor, planSentence, type PlanWord } from '@/deal/words';
+import { AppIcon, GlassCard, Icon, KeyboardRoom, PrimaryButton, ScreenBackground, TextButton, TimeWheels, useTyping } from '@/components';
+import { SentenceText } from '@/deal/Sentence';
+import { usePact } from '@/deal/usePact';
+import { PLAN_TONE, capital, planSentence, type PlanWord } from '@/deal/words';
 import { tr } from '@/i18n';
 import { nextWindow } from '@/lib/deepPause';
 import { formatClock, weekdayName, weekdayShort } from '@/lib/format';
@@ -14,16 +14,18 @@ import { ALL_APPS, ALL_DAYS, WEEKDAYS, WEEKEND, comingUp, freshIdea, planIdeas, 
 import { refuseLockedPlan } from '@/services/locks';
 import { deletePlan, savePlan } from '@/services/plans';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
+import { toneOf } from '@/theme/colors';
+import { Turtle } from '@/turtle';
 
 const NAME_MAX = 24;
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/plans'));
 
-/** One set time: a sentence like the one of an app, and a tap on a word changes it (docs/AFSPRAAK.md). */
+/** One set time: a sentence like the agreement, and a tap on a word changes it (docs/TURTLE.md). */
 export default function PlanScreen() {
   const { id, from } = useLocalSearchParams<{ id?: string; from?: string }>();
-  const apps = useDeals();
-  if (!apps.ready) return <ScreenBackground>{null}</ScreenBackground>;
-  return <Sentence key={id ?? 'new'} stored={apps.plans.find((p) => p.id === id) ?? null} from={from ? Number(from) : null} names={apps.names} others={apps.plans} skipped={(apps.skips[id ?? ''] ?? 0) > apps.now.getTime()} />;
+  const pact = usePact();
+  if (!pact.ready) return <ScreenBackground>{null}</ScreenBackground>;
+  return <Sentence key={id ?? 'new'} stored={pact.plans.find((p) => p.id === id) ?? null} from={from ? Number(from) : null} names={pact.names} others={pact.plans} skipped={(pact.skips[id ?? ''] ?? 0) > pact.now.getTime()} />;
 }
 
 function newPlan(from: number | null, others: Plan[]): Plan {
@@ -42,7 +44,7 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
   // A new one starts with what it is for, and that fills in the rest.
   const [word, setWord] = useState<PlanWord>(stored || from !== null ? 'hours' : 'name');
   const [ownHours, setOwnHours] = useState(stored !== null || from !== null);
-  const color = planColor(word);
+  const look = toneOf(c, PLAN_TONE[word]);
   const set = (patch: Partial<Plan>) => setPlan({ ...plan, ...patch });
   const now = new Date();
   const problem = planProblem(plan);
@@ -73,9 +75,9 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
       accessibilityRole="radio"
       accessibilityState={{ checked: on }}
       onPress={onPress}
-      style={[styles.chip, third && styles.third, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
+      style={[styles.chip, third && styles.third, { borderColor: on ? c.ink : c.glassBorder, backgroundColor: on ? look.fill : c.glass }]}
     >
-      <Text style={[t.button, { fontSize: 15, textAlign: 'center', color: on ? c.textPrimary : c.textSecondary }]}>{text}</Text>
+      <Text style={[t.button, { fontSize: 16, lineHeight: 21, textAlign: 'center', color: on ? c.textOnAccent : c.textPrimary }]}>{text}</Text>
     </Pressable>
   );
   const note = (text: string) => <Text style={[t.caption, styles.note, { fontSize: 14, color: c.textSecondary }]}>{text}</Text>;
@@ -93,16 +95,18 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
       <KeyboardRoom>
       <View style={[styles.header, { paddingTop: insets.top + space.md }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('Back')} onPress={leave} style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
-          <Icon name="back" size={20} color={c.textPrimary} />
+          <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2.6} />
         </Pressable>
-        <Text accessibilityRole="header" numberOfLines={1} style={[t.heading, { flex: 1, fontSize: 18, lineHeight: 24, color: c.textPrimary }]}>
+        <Text accessibilityRole="header" numberOfLines={1} style={[t.title, { flex: 1, fontSize: 24, lineHeight: 30, color: c.textPrimary }]}>
           {stored ? tr('Set time') : tr('A new set time')}
         </Text>
       </View>
       <ScrollView contentContainerStyle={[styles.content, small && { gap: space.md }]} keyboardShouldPersistTaps="handled">
-        <SentenceEditor lines={planSentence(plan, names)} color={planColor} open={held ? null : word} onOpen={held ? () => undefined : setWord} small={small} />
+        <GlassCard style={styles.sentence}>
+          <SentenceText lines={planSentence(plan, names)} tone={(w: PlanWord) => PLAN_TONE[w]} size={small ? 19 : 21} ownLine={(w) => w === 'lock'} {...(held ? {} : { onWord: setWord })} />
+        </GlassCard>
 
-        {held ? null : <View style={[styles.panel, { backgroundColor: c.glass, borderColor: `${color}99` }]}>
+        {held ? <Turtle pose="guard" height={120} move="idle" style={styles.turtle} /> : <View style={[styles.panel, { backgroundColor: look.tint, borderColor: look.border }]}>
           {word === 'name' ? (
             <>
               <View style={styles.chips}>
@@ -117,7 +121,7 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
                 value={planIdeas().some((idea) => idea.label === plan.label) ? '' : plan.label}
                 onChangeText={(label) => set({ label })}
                 maxLength={NAME_MAX}
-                style={[t.body, styles.input, { color: c.textPrimary, borderColor: c.glassBorder }]}
+                style={[t.bodyMedium, styles.input, { color: c.textPrimary, borderColor: c.glassBorder, backgroundColor: c.glass }]}
               />
             </>
           ) : word === 'hours' ? (
@@ -145,9 +149,9 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
                         setOwnHours(true);
                         set({ days: on ? plan.days.filter((x) => x !== d) : [...plan.days, d] });
                       }}
-                      style={[styles.day, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}33` : c.glass }]}
+                      style={[styles.day, { borderColor: on ? c.ink : c.glassBorder, backgroundColor: on ? look.fill : c.glass }]}
                     >
-                      <Text style={[t.button, { fontSize: 14, color: on ? c.textPrimary : c.textSecondary }]}>{capital(weekdayShort(d))}</Text>
+                      <Text style={[t.button, { fontSize: 14, lineHeight: 19, color: on ? c.textOnAccent : c.textSecondary }]}>{capital(weekdayShort(d))}</Text>
                     </Pressable>
                   );
                 })}
@@ -175,10 +179,10 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
                         accessibilityState={{ checked: on }}
                         accessibilityLabel={names[pkg]}
                         onPress={() => turnApp(pkg)}
-                        style={[styles.app, { borderColor: on ? color : c.glassBorder, backgroundColor: on ? `${color}22` : 'transparent', opacity: on ? 1 : 0.6 }]}
+                        style={[styles.app, { borderColor: on ? c.ink : c.glassBorder, backgroundColor: on ? look.fill : c.glass, opacity: on ? 1 : 0.65 }]}
                       >
                         <AppIcon packageName={pkg} label={names[pkg] ?? pkg} size={26} />
-                        <Text numberOfLines={1} style={[t.bodyMedium, { flexShrink: 1, fontSize: 14, color: c.textPrimary }]}>{names[pkg]}</Text>
+                        <Text numberOfLines={1} style={[t.bodyMedium, { flexShrink: 1, fontSize: 15, color: on ? c.textOnAccent : c.textPrimary }]}>{names[pkg]}</Text>
                       </Pressable>
                     );
                   })}
@@ -213,7 +217,7 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
       </ScrollView>
       {held || typing ? null : (
         <View style={[styles.footer, { paddingBottom: insets.bottom + space.base }]}>
-          <PrimaryButton label={tr('That’s the deal')} disabled={problem !== null} onPress={() => void save()} />
+          <PrimaryButton label={tr('That’s the plan')} disabled={problem !== null} onPress={() => void save()} />
           {stored ? <TextButton label={tr('Delete')} onPress={remove} /> : null}
         </View>
       )}
@@ -224,17 +228,19 @@ function Sentence({ stored, from, names, others, skipped }: Props) {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.sm },
-  back: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  back: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.lg, gap: space.base },
-  panel: { borderWidth: 1.5, borderRadius: 22, padding: space.md, gap: space.md, minHeight: 92, justifyContent: 'center' },
+  sentence: { padding: space.base },
+  turtle: { alignSelf: 'center' },
+  panel: { borderWidth: 2, borderRadius: 24, padding: space.md, gap: space.md, minHeight: 92, justifyContent: 'center' },
   note: { textAlign: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: { flexGrow: 1, flexBasis: 0, minHeight: MIN_TOUCH, borderRadius: 15, borderWidth: 1.5, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
+  chip: { flexGrow: 1, flexBasis: 0, minHeight: MIN_TOUCH, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
   third: { flexBasis: '30%' },
-  input: { minHeight: MIN_TOUCH, borderRadius: 15, borderWidth: 1, paddingHorizontal: space.md, fontSize: 16 },
+  input: { minHeight: MIN_TOUCH, borderRadius: 16, borderWidth: 2, paddingHorizontal: space.md, fontSize: 16 },
   days: { flexDirection: 'row', gap: 6 },
-  day: { flex: 1, minHeight: 44, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  day: { flex: 1, minHeight: 44, borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
   apps: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  app: { maxWidth: '100%', minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.sm, borderRadius: 15, borderWidth: 1.5, paddingLeft: 9, paddingRight: 13 },
+  app: { maxWidth: '100%', minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.sm, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, paddingLeft: 9, paddingRight: 13 },
   footer: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
 });

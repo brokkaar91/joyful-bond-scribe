@@ -13,7 +13,7 @@ import { count, daysToSettle, mergeNews, newGame, questsFor, settle, skinsFor, t
 
 /**
  * The game, kept on the phone (./rules says how it counts). Read once at the
- * start. Days that are over are counted when ScreenLimit is opened; what is kept
+ * start. Days that are over are counted when Turtle Mode is opened; what is kept
  * of them does not change any more.
  */
 type GameState = {

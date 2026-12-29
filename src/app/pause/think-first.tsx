@@ -12,10 +12,9 @@ import {
   Icon,
   IntroStage,
   PrimaryButton,
+  ProgressRing,
   Reveal,
   ScreenBackground,
-  SparkToBulb,
-  StrictShield,
   useIntro,
   type IconName,
 } from '@/components';
@@ -33,6 +32,7 @@ import { leavePause, thinkingStarted } from '@/services/foregroundWatcher';
 import { usePause, type ActivePause } from '@/store/pause';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 type Step = 1 | 2 | 3;
 type Kind = Exclude<ThinkKind, 'lookup'>;
@@ -161,7 +161,7 @@ export default function ThinkFirstScreen() {
           <Text numberOfLines={1} style={[t.bodyMedium, { flex: 1, color: c.textSecondary }]}>
             {app}
           </Text>
-          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('ScreenLimit · preview') : tr('Think first')}</Text>
+          <Text style={[t.caption, { color: c.textMuted }]}>{demo ? tr('Turtle Mode · preview') : tr('Think first')}</Text>
         </View>
 
         <Reveal play={play} delay={INTRO_MS}>
@@ -215,15 +215,11 @@ export default function ThinkFirstScreen() {
               {left > 0 ? tr('Think for 2 minutes yourself first.') : tr('Time’s up. Whatever you have is a start.')}
             </Text>
             <View style={styles.shield}>
-              <StrictShield progress={elapsed / THINK_TIMER_SEC} size={120}>
-                <Text
-                  accessibilityRole="timer"
-                  accessibilityLabel={tr('{seconds} seconds left', { seconds: left })}
-                  style={[t.display, { fontSize: 30, lineHeight: 34, color: '#F1EDFF' }]}
-                >
+              <ProgressRing size={132} stroke={14} progress={elapsed / THINK_TIMER_SEC} id="think">
+                <Text accessibilityRole="timer" accessibilityLabel={tr('{seconds} seconds left', { seconds: left })} style={[t.numeric, { fontSize: 30, lineHeight: 36, color: c.textPrimary }]}>
                   {clock}
                 </Text>
-              </StrictShield>
+              </ProgressRing>
             </View>
             <GlassCard style={styles.card}>
               <View style={styles.qHead}>
@@ -273,7 +269,7 @@ export default function ThinkFirstScreen() {
         ) : null}
       </ScrollView>
       <IntroStage play={play} hold={INTRO_MS - 250}>
-        <SparkToBulb play={play} />
+        <Turtle pose="read" height={180} move={play ? 'hop' : 'idle'} />
       </IntroStage>
     </ScreenBackground>
   );

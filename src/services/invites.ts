@@ -66,7 +66,7 @@ export async function fetchInviteStatus(send: typeof fetch = fetch): Promise<Inv
   return status;
 }
 
-/** Once, on the first start: did this phone install ScreenLimit from someone's link? */
+/** Once, on the first start: did this phone install Turtle Mode from someone's link? */
 async function readReferrer(): Promise<void> {
   if (Platform.OS !== 'android' || (await getSetting<boolean>(REFERRER_READ, false))) return;
   try {
@@ -80,7 +80,7 @@ async function readReferrer(): Promise<void> {
 
 /**
  * At every start and return to the app: note the day, and once an invited
- * friend has set up and used ScreenLimit on 3 days, count them. A server that
+ * friend has set up and used Turtle Mode on 3 days, count them. A server that
  * says "too new" or cannot be reached is asked again another day.
  */
 export async function trackInvite(send: typeof fetch = fetch): Promise<void> {

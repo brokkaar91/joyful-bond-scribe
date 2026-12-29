@@ -14,6 +14,7 @@ import { formatHour } from '@/lib/format';
 import { wheelIndex } from '@/lib/slider';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { toneOf } from '@/theme/colors';
 import { tr } from '@/i18n';
 
 /**
@@ -27,8 +28,6 @@ const VISIBLE = 5;
 /** Half hours from midnight: 45 is 22:30. */
 const SLOTS = Array.from({ length: 48 }, (_, i) => i);
 const slotOf = (hour: number) => Math.round(hour * 2) % 48;
-const VIOLET = '#C9B4FF';
-const MINT = '#6EE7B7';
 
 function tick() {
   if (!useSettings.getState().hapticsEnabled) return;
@@ -44,10 +43,11 @@ export default function TimeWheels({
   to: number;
   onChange: (from: number, to: number) => void;
 }) {
+  const { c } = useTheme();
   return (
     <View style={styles.pair}>
-      <TimeWheel label={tr('From')} value={slotOf(from)} tint={VIOLET} onChange={(slot) => onChange(slot / 2, to)} />
-      <TimeWheel label={tr('Until')} value={slotOf(to)} tint={MINT} onChange={(slot) => onChange(from, slot / 2)} />
+      <TimeWheel label={tr('From')} value={slotOf(from)} tint={toneOf(c, 'sky').fill} onChange={(slot) => onChange(slot / 2, to)} />
+      <TimeWheel label={tr('Until')} value={slotOf(to)} tint={toneOf(c, 'gold').fill} onChange={(slot) => onChange(from, slot / 2)} />
     </View>
   );
 }
@@ -103,9 +103,9 @@ function TimeWheel({ label, value, tint, onChange }: { label: string; value: num
         accessibilityValue={{ text: formatHour(value / 2) }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => step(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
-        style={[styles.wheel, { backgroundColor: 'rgba(0,0,0,0.25)' }]}
+        style={[styles.wheel, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
       >
-        <View pointerEvents="none" style={[styles.band, { borderColor: tint, backgroundColor: `${tint}26` }]} />
+        <View pointerEvents="none" style={[styles.band, { borderColor: c.ink, backgroundColor: tint }]} />
         <ScrollView
           ref={scroll}
           nestedScrollEnabled
@@ -136,7 +136,7 @@ function TimeWheel({ label, value, tint, onChange }: { label: string; value: num
                   style={[
                     on ? t.display : t.body,
                     on ? styles.on : styles.off,
-                    { color: on ? c.textPrimary : c.textMuted, opacity: on ? 1 : near ? 0.85 : 0.45 },
+                    { color: on ? c.textOnAccent : c.textMuted, opacity: on ? 1 : near ? 0.85 : 0.45 },
                   ]}
                 >
                   {formatHour(h / 2)}
@@ -154,15 +154,15 @@ const styles = StyleSheet.create({
   pair: { flexDirection: 'row', gap: space.md },
   column: { flex: 1, gap: 6 },
   label: { textAlign: 'center' },
-  wheel: { height: ITEM_H * VISIBLE, borderRadius: 18, overflow: 'hidden' },
+  wheel: { height: ITEM_H * VISIBLE, borderRadius: 20, borderWidth: 2, overflow: 'hidden' },
   band: {
     position: 'absolute',
     left: 6,
     right: 6,
     top: ITEM_H * Math.floor(VISIBLE / 2),
     height: ITEM_H,
-    borderRadius: 12,
-    borderWidth: 1,
+    borderRadius: 14,
+    borderWidth: 2,
   },
   items: { paddingVertical: ITEM_H * Math.floor(VISIBLE / 2) },
   item: { height: ITEM_H, alignItems: 'center', justifyContent: 'center' },

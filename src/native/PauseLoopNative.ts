@@ -217,7 +217,7 @@ export const PauseLoopNative = {
    * The watched app that was opened while this JavaScript was not running, if
    * any. The native side brought our UI up for it; we decide what it gets.
    */
-  /** When a watched app may bring ScreenLimit up while its JavaScript is not running (src/lib/wakeRules.ts). */
+  /** When a watched app may bring Turtle Mode up while its JavaScript is not running (src/lib/wakeRules.ts). */
   async setWakeRules(rules: string[]): Promise<void> {
     await native?.setWakeRules?.(rules);
   },
@@ -225,14 +225,14 @@ export const PauseLoopNative = {
   async setQuietUntil(packageName: string, until: Date): Promise<void> {
     await native?.setQuietUntil?.(packageName, until.getTime());
   },
-  /** Gambling and adult site rules (src/lib/siteCategories.ts), for when ScreenLimit is not running. */
+  /** Gambling and adult site rules (src/lib/siteCategories.ts), for when Turtle Mode is not running. */
   async setGuardRules(rules: string[]): Promise<void> {
     await native?.setGuardRules?.(rules);
   },
   async consumePendingPause(): Promise<string | null> {
     return (await native?.consumePendingPause()) ?? null;
   },
-  /** Android started ScreenLimit for an app that was opened, and it is waiting for its shield. */
+  /** Android started Turtle Mode for an app that was opened, and it is waiting for its shield. */
   async hasPendingPause(): Promise<boolean> {
     return (await native?.hasPendingPause?.()) ?? false;
   },

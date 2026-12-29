@@ -1,393 +1,144 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, {
-  Easing,
-  runOnJS,
-  useAnimatedProps,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withTiming,
-  type SharedValue,
-} from 'react-native-reanimated';
-import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import React, { useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 
-import { tr } from '@/i18n';
 import { formatDecimal } from '@/lib/format';
 import { useTheme } from '@/theme';
+import { tr } from '@/i18n';
+import { Thing, Turtle } from '@/turtle';
 
 import AppIcon from './AppIcon';
-import Icon from './Icon';
-import { thud, useCountUp, useMotionOn } from './Motion';
-import { OUTLINE, SHIELD } from './shieldShape';
-import StrictShield from './StrictShield';
+import { Reveal, useMotionOn } from './Motion';
 
-/**
- * The moving pictures of the onboarding (docs/DECISIONS.md, 2026-10-06; canvas
- * "Nieuwe onboarding: het hele verhaal"). Each plays once when its screen
- * opens; with "Remove animations" on it shows its last frame.
- */
+/** The pictures of the setup (docs/TURTLE.md). With "Remove animations" on they are simply finished. */
 
-const AMBER = '#F3B37A';
-const MINT = '#6EE7B7';
-const ORBIT = 300;
-const AnimatedPath = Animated.createAnimatedComponent(Path);
+// ------------------------------------------------------------------ welcome: the apps come at you, until he steps in
 
-// ------------------------------------------------------------------ NO1 · your apps pulled in, the shield pushes them back
+/** Where each app hangs around him, as angle and distance (1 is the edge of the round). */
+const AROUND = [[-152, 1.08], [-112, 1.12], [-68, 1.12], [-28, 1.08], [158, 1.06], [22, 1.06]] as const;
 
-/** `size` is its height; on a small phone it is drawn smaller, so the words and the button fit. */
-export function AppOrbit({ apps, size = ORBIT }: { apps: { pkg: string; label: string }[]; size?: number }) {
+function PushedApp({ pkg, label, size, i, play }: { pkg: string; label: string; size: number; i: number; play: boolean }) {
   const motion = useMotionOn();
-  const p = useSharedValue(motion ? 0 : 1);
+  const on = play && motion;
+  const out = useSharedValue(on ? 0 : 1);
+  const float = useSharedValue(0);
+  useEffect(() => {
+    if (!on) {
+      out.value = 1;
+      return;
+    }
+    // They crowd in the middle first; when he jumps in between, they fly off.
+    out.value = withDelay(950, withSpring(1, { damping: 9, stiffness: 110, mass: 0.8 }));
+  }, [on, out]);
   useEffect(() => {
     if (!motion) return;
-    p.value = withSequence(
-      withTiming(0.55, { duration: 1500, easing: Easing.in(Easing.quad) }),
-      withTiming(1, { duration: 900, easing: Easing.out(Easing.back(1.6)) }),
-    );
-  }, [motion, p]);
-  const shield = useAnimatedStyle(() => {
-    const k = Math.max(0, (p.value - 0.5) / 0.5);
-    return { opacity: k, transform: [{ scale: 0.4 + 0.6 * k }] };
+    float.value = withDelay(2000 + i * 260, withRepeat(withSequence(withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.sin) }), withTiming(0, { duration: 1500, easing: Easing.inOut(Easing.sin) })), -1));
+  }, [motion, i, float]);
+  const [angle, far] = AROUND[i % AROUND.length]!;
+  const icon = size * 0.19;
+  const x = Math.cos((angle * Math.PI) / 180) * (size / 2) * far;
+  const y = Math.sin((angle * Math.PI) / 180) * (size / 2) * far * 0.86;
+  const style = useAnimatedStyle(() => {
+    const k = 0.26 + 0.74 * out.value;
+    return { transform: [{ translateX: x * k }, { translateY: y * k - 5 * float.value }, { rotate: `${(i % 2 ? 7 : -7) * out.value}deg` }, { scale: 1.2 - 0.2 * out.value }] };
   });
-  const ring = useAnimatedStyle(() => {
-    const k = Math.max(0, (p.value - 0.55) / 0.45);
-    return { opacity: k < 1 ? 0.8 * (1 - k) : 0, transform: [{ scale: 0.5 + 0.7 * k }] };
-  });
-  const shown = apps.slice(0, 6);
   return (
-    <View style={{ height: size, justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.orbit, { transform: [{ scale: size / ORBIT }] }]}>
-        {shown.map((a, i) => (
-          <OrbitIcon key={a.pkg} p={p} angle={(i / shown.length) * Math.PI * 2 - Math.PI / 2} pkg={a.pkg} label={a.label} />
-        ))}
-        <Animated.View style={[styles.orbitRing, ring]} />
-        <Animated.View style={shield}>
-          <BreathShield size={104} />
-        </Animated.View>
+    <Animated.View style={[{ position: 'absolute', left: size / 2 - icon / 2, top: size / 2 - icon / 2 }, style]}>
+      <AppIcon packageName={pkg} label={label} size={icon} />
+    </Animated.View>
+  );
+}
+
+/** The promise in one picture: the apps pulled at you, and the turtle with his shield is in between now. */
+export function GuardedApps({ apps, size, play }: { apps: { pkg: string; label: string }[]; size: number; play: boolean }) {
+  const { c } = useTheme();
+  return (
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: size, height: size, alignSelf: 'center' }}>
+      <View style={[StyleSheet.absoluteFill, { borderRadius: size / 2, backgroundColor: c.halo }]} />
+      {apps.slice(0, AROUND.length).map((a, i) => <PushedApp key={a.pkg} {...a} size={size} i={i} play={play} />)}
+      <View style={[StyleSheet.absoluteFill, styles.bottom]}>
+        <View style={{ position: 'absolute', bottom: size * 0.035, width: size * 0.5, height: size * 0.07, borderRadius: size * 0.04, backgroundColor: c.shadow }} />
+        <Turtle pose="guard" height={size * 0.84} move={play ? 'hop' : 'idle'} delay={play ? 850 : 0} style={{ marginBottom: size * 0.055 }} />
       </View>
     </View>
   );
 }
 
-function OrbitIcon({ p, angle, pkg, label }: { p: SharedValue<number>; angle: number; pkg: string; label: string }) {
-  const style = useAnimatedStyle(() => {
-    // 0 → far out, 0.55 → pulled close to the middle, 1 → back on its orbit.
-    const r = p.value <= 0.55 ? 150 - (p.value / 0.55) * 105 : 45 + ((p.value - 0.55) / 0.45) * 75;
-    return { transform: [{ translateX: Math.cos(angle) * r }, { translateY: Math.sin(angle) * r }, { scale: p.value <= 0.55 ? 1 - p.value * 0.3 : 0.9 }] };
-  });
-  return (
-    <Animated.View style={[styles.orbitIcon, style]}>
-      <AppIcon packageName={pkg} label={label} size={44} />
-    </Animated.View>
-  );
-}
-
-/** The shield, gently breathing (4 s in, 4 s out). */
-export function BreathShield({ size, children }: { size: number; children?: React.ReactNode }) {
-  const motion = useMotionOn();
-  const v = useSharedValue(0);
-  useEffect(() => {
-    if (!motion) return;
-    v.value = withRepeat(withSequence(withTiming(1, { duration: 4000, easing: Easing.inOut(Easing.sin) }), withTiming(0, { duration: 4000, easing: Easing.inOut(Easing.sin) })), -1);
-  }, [motion, v]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: 0.94 + 0.08 * v.value }] }));
-  return (
-    <Animated.View style={style}>
-      <StrictShield size={size} solid>
-        {children ?? <Icon name="lock" size={size * 0.3} color="#F1EDFF" strokeWidth={2.4} />}
-      </StrictShield>
-    </Animated.View>
-  );
-}
-
-// ------------------------------------------------------------------ NO2 · a week, hidden until you allow it
+// ------------------------------------------------------------------ the week that is on the phone already
 
 const BAR_HEIGHTS = [0.62, 0.8, 0.55, 0.9, 0.7, 1, 0.76];
 
+/** The week is there, but he looks over it until they say yes. */
 export function HiddenWeek() {
   const { c, t } = useTheme();
   return (
-    <View style={[styles.hiddenWeek, { borderColor: c.glassBorder, backgroundColor: c.glass }]} accessibilityLabel={tr('Your week, hidden until you allow usage access')}>
+    <View style={[styles.hiddenWeek, { borderColor: c.accentBorder, backgroundColor: c.accentTint }]} accessible accessibilityLabel={tr('Your week, hidden until you allow usage access')}>
       <View style={styles.bars}>
         {BAR_HEIGHTS.map((h, i) => (
-          <GrowBar key={i} height={h} delay={300 + i * 90} />
+          <View key={i} style={styles.barSlot}>
+            <Reveal play kind="growY" delay={200 + i * 80} style={{ height: `${h * 100}%`, borderRadius: 10, backgroundColor: c.track }} />
+          </View>
         ))}
       </View>
-      <View style={[styles.lockPill, { backgroundColor: 'rgba(7,10,18,0.85)' }]}>
-        <Icon name="lock" size={16} color={c.accent} />
-        <Text style={[t.caption, { color: c.textPrimary }]}>{tr('Hidden until you allow it')}</Text>
+      <View style={styles.over}>
+        <Turtle pose="peek" height={112} move="idle" />
+        <View style={[styles.lockPill, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
+          <Thing name="lock" size={24} />
+          <Text style={[t.bodyMedium, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{tr('Hidden until you allow it')}</Text>
+        </View>
       </View>
     </View>
   );
 }
 
-function GrowBar({ height, delay }: { height: number; delay: number }) {
+// ------------------------------------------------------------------ a life in squares
+
+const GRID_COLUMNS = 10;
+const GRID_GAP = 6;
+
+/** One year. Only opacity and scale move: the properties Android animates on its own thread. */
+function YearCell({ size, order, share, delay }: { size: number; /** Which of the years on the phone it is; -1: none. */ order: number; share: number; delay: number }) {
+  const { c } = useTheme();
   const motion = useMotionOn();
-  const p = useSharedValue(motion ? 0.15 : 1);
+  const fill = useSharedValue(motion && order >= 0 ? 0 : 1);
   useEffect(() => {
-    if (motion) p.value = withDelay(delay, withTiming(1, { duration: 700, easing: Easing.out(Easing.cubic) }));
-  }, [motion, delay, p]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: p.value }] }));
+    if (order < 0 || !motion) return;
+    fill.value = withDelay(delay + order * 110, withSpring(1, { damping: 10, stiffness: 170 }));
+  }, [order, motion, delay, fill]);
+  const look = useAnimatedStyle(() => ({ opacity: Math.min(1, fill.value * 2), transform: [{ scale: 0.4 + 0.6 * fill.value }] }));
   return (
-    <View style={styles.barSlot}>
-      <Animated.View style={[styles.bar, { height: `${height * 100}%`, transformOrigin: 'bottom' }, style]} />
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: c.track, overflow: 'hidden' }}>
+      {share > 0 ? <Animated.View style={[{ position: 'absolute', right: 0, top: 0, bottom: 0, width: Math.round(share * size), backgroundColor: c.coral }, look]} /> : null}
     </View>
   );
 }
 
-// ------------------------------------------------------------------ NO4 / NO8 · your life in years
-
-/**
- * One square per year until 80. `amber` of them (the last ones) are the
- * phone's; `mint` of those turn back to you, from the end (bottom right) so
- * they read as one block. Fractions show as part of a square.
- */
-export function YearsGrid({ total, amber, mint = 0, delay = 400 }: { total: number; amber: number; mint?: number; delay?: number }) {
+/** One square for each year until 80; the last ones are the years on the phone, at this pace. */
+export function YearsGrid({ total, phone, delay = 400 }: { total: number; phone: number; delay?: number }) {
   const count = Math.max(1, Math.round(total));
-  const firstPhone = count - Math.min(count, Math.ceil(amber));
-  // Real pixel sizes, measured once the grid is laid out: eight squares to a
-  // row on every phone, never a percentage that Android rounds into seven.
+  const first = count - Math.min(count, Math.ceil(phone));
+  // Real sizes, measured once it is laid out: never a percentage that Android rounds into one square less.
   const [width, setWidth] = useState(0);
   const size = width > 0 ? Math.floor((width - (GRID_COLUMNS - 1) * GRID_GAP) / GRID_COLUMNS) : 0;
+  const cells = useMemo(() => Array.from({ length: count }, (_, i) => ({ order: i - first, share: i >= first ? Math.max(0, Math.min(1, phone - (count - 1 - i))) : 0 })), [count, first, phone]);
   return (
     <View
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[styles.grid, size === 0 ? { minHeight: 300 } : null]}
+      style={[styles.grid, size === 0 ? { minHeight: 240 } : null]}
       accessible
-      accessibilityLabel={tr('{years} of your {total} years until 80 on your phone, at this pace.', { years: formatDecimal(amber), total: count })}
+      accessibilityLabel={tr('{years} of your {total} years until 80 on your phone, at this pace.', { years: formatDecimal(phone), total: count })}
     >
-      {size > 0
-        ? Array.from({ length: count }, (_, i) => {
-            const k = i - firstPhone;
-            const phone = k >= 0;
-            const amberShare = phone ? Math.max(0, Math.min(1, amber - (count - 1 - i))) : 0;
-            const fromEnd = count - 1 - i;
-            const mintShare = phone ? Math.max(0, Math.min(1, mint - fromEnd)) : 0;
-            return <YearCell key={i} size={size} index={phone ? k : -1} turnIndex={fromEnd} amberShare={amberShare} mintShare={mintShare} delay={delay} />;
-          })
-        : null}
+      {size > 0 ? cells.map((cell, i) => <YearCell key={i} size={size} order={cell.order >= 0 ? cell.order : -1} share={cell.share} delay={delay} />) : null}
     </View>
   );
-}
-
-const GRID_COLUMNS = 8;
-const GRID_GAP = 6;
-
-/**
- * One year. Only opacity and scale move (the properties Android animates on
- * its own thread); the amber and mint parts have fixed widths in pixels.
- */
-function YearCell({
-  size,
-  index,
-  turnIndex,
-  amberShare,
-  mintShare,
-  delay,
-}: {
-  size: number;
-  index: number;
-  /** Position counted from the last square: the order the years turn back. */
-  turnIndex: number;
-  amberShare: number;
-  mintShare: number;
-  delay: number;
-}) {
-  const motion = useMotionOn();
-  const fill = useSharedValue(motion && index >= 0 ? 0 : 1);
-  const turn = useSharedValue(motion ? 0 : 1);
-  const minted = mintShare > 0;
-
-  useEffect(() => {
-    if (index < 0 || !motion) return;
-    fill.value = withDelay(delay + index * 110, withTiming(1, { duration: 260 }));
-  }, [index, motion, delay, fill]);
-
-  useEffect(() => {
-    if (!minted) {
-      turn.value = 0;
-      return;
-    }
-    turn.value = motion ? withDelay(turnIndex * 220, withTiming(1, { duration: 450, easing: Easing.out(Easing.cubic) })) : 1;
-  }, [minted, turnIndex, motion, turn]);
-
-  const amberStyle = useAnimatedStyle(() => ({ opacity: fill.value, transform: [{ scale: 0.6 + 0.4 * fill.value }] }));
-  const mintStyle = useAnimatedStyle(() => ({ opacity: turn.value, transform: [{ scaleX: turn.value }] }));
-
-  return (
-    <View style={[styles.cell, { width: size, height: size }]}>
-      {amberShare > 0 ? <Animated.View style={[styles.cellAmber, { width: Math.round(amberShare * size) }, amberStyle]} /> : null}
-      {minted ? <Animated.View style={[styles.cellMint, { width: Math.round(mintShare * size), transformOrigin: 'right' }, mintStyle]} /> : null}
-    </View>
-  );
-}
-
-// ------------------------------------------------------------------ NO10 · sign by holding the shield
-
-export function ShieldHold({ seconds = 3, size = 150, onSigned }: { seconds?: number; size?: number; onSigned: () => void }) {
-  const { c, t } = useTheme();
-  const motion = useMotionOn();
-  const p = useSharedValue(0);
-  const flash = useSharedValue(0);
-  const [signed, setSigned] = useState(false);
-
-  const done = () => {
-    setSigned(true);
-    thud(true);
-    onSigned();
-  };
-
-  function start() {
-    if (signed) return;
-    p.value = withTiming(1, { duration: seconds * 1000, easing: Easing.linear }, (finished) => {
-      if (!finished) return;
-      flash.value = withSequence(withTiming(1, { duration: 150 }), withTiming(0, { duration: 900 }));
-      runOnJS(done)();
-    });
-  }
-  function stop() {
-    if (signed || p.value >= 1) return;
-    p.value = withTiming(0, { duration: 300 });
-  }
-
-  const h = (size * 366) / 312;
-  const rim = useAnimatedProps(() => ({ strokeDashoffset: OUTLINE * (1 - p.value) }));
-  const glow = useAnimatedStyle(() => ({ opacity: flash.value, transform: [{ scale: 0.7 + 0.6 * (1 - flash.value) }] }));
-
-  return (
-    <View style={styles.holdWrap}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={tr('Hold the shield for {seconds} seconds to sign', { seconds })}
-        accessibilityState={{ checked: signed }}
-        onPressIn={start}
-        onPressOut={stop}
-        onLongPress={() => undefined}
-        delayLongPress={seconds * 1000 + 500}
-        style={{ width: size, height: h }}
-      >
-        {motion ? <Animated.View pointerEvents="none" style={[styles.holdGlow, { width: size * 1.6, height: size * 1.6, borderRadius: size * 0.8, left: -size * 0.3, top: h / 2 - size * 0.8 }, glow]} /> : null}
-        <Svg width={size} height={h} viewBox="-20 -20 312 366">
-          <Defs>
-            <LinearGradient id="hold-grad" x1="20" y1="20" x2="252" y2="306" gradientUnits="userSpaceOnUse">
-              <Stop offset="0" stopColor="#34D399" />
-              <Stop offset="1" stopColor="#38BDF8" />
-            </LinearGradient>
-          </Defs>
-          <Path d={SHIELD} fill="#1A1440" stroke="rgba(255,255,255,0.12)" strokeWidth={30} strokeLinejoin="round" />
-          <AnimatedPath
-            d={SHIELD}
-            fill="none"
-            stroke="url(#hold-grad)"
-            strokeWidth={30}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={`${OUTLINE} ${OUTLINE}`}
-            animatedProps={rim}
-          />
-        </Svg>
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.holdInside]}>
-          <Icon name={signed ? 'check' : 'pen'} size={signed ? 54 : 36} color={signed ? MINT : '#F1EDFF'} strokeWidth={2.6} />
-        </View>
-      </Pressable>
-      <Text accessibilityLiveRegion="polite" style={[signed ? t.heading : t.body, { textAlign: 'center', color: signed ? c.accent : c.textSecondary }]}>
-        {signed ? tr('Signed.') : tr('Hold the shield for {seconds} seconds to sign', { seconds })}
-      </Text>
-    </View>
-  );
-}
-
-// ------------------------------------------------------------------ NO12 · the shield fills up, an equal part per switch
-
-export function ShieldSegments({ done, size = 120 }: { done: boolean[]; size?: number }) {
-  const all = done.every(Boolean);
-  const h = (size * 366) / 312;
-  const part = OUTLINE / done.length;
-  return (
-    <View style={{ width: size, height: h, alignSelf: 'center' }} accessible accessibilityLabel={tr('{n} of {total} switched on', { n: done.filter(Boolean).length, total: done.length })}>
-      <Svg width={size} height={h} viewBox="-20 -20 312 366">
-        <Defs>
-          <LinearGradient id="seg-grad" x1="20" y1="20" x2="252" y2="306" gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor="#34D399" />
-            <Stop offset="1" stopColor="#38BDF8" />
-          </LinearGradient>
-        </Defs>
-        <Path d={SHIELD} fill="#1A1440" stroke="rgba(255,255,255,0.10)" strokeWidth={30} strokeLinejoin="round" />
-        {done.map((on, i) => (
-          <Segment key={i} on={on} from={i * part} length={part} />
-        ))}
-      </Svg>
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.holdInside]}>
-        <Icon name="lock" size={size * 0.32} color={all ? '#F1EDFF' : 'rgba(241,237,255,0.35)'} strokeWidth={2.4} />
-      </View>
-    </View>
-  );
-}
-
-function Segment({ on, from, length }: { on: boolean; from: number; length: number }) {
-  const motion = useMotionOn();
-  const p = useSharedValue(on ? 1 : 0);
-  useEffect(() => {
-    p.value = motion ? withTiming(on ? 1 : 0, { duration: 600, easing: Easing.out(Easing.cubic) }) : on ? 1 : 0;
-    if (on && motion) thud(false);
-  }, [on, motion, p]);
-  // Off is really nothing: a round end on a line without length still draws a dot.
-  const props = useAnimatedProps(() => ({ strokeDasharray: `${length * p.value} ${OUTLINE}`, strokeOpacity: p.value > 0.01 ? 1 : 0 }));
-  return (
-    <AnimatedPath
-      d={SHIELD}
-      fill="none"
-      stroke="url(#seg-grad)"
-      strokeWidth={30}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeDashoffset={-from}
-      animatedProps={props}
-    />
-  );
-}
-
-/** A number that counts up, as text. */
-export function CountUpText({ to, format, play, delay = 0, style }: { to: number; format: (n: number) => string; play: boolean; delay?: number; style?: object }) {
-  const n = useCountUp(to, play, delay, 1400);
-  return <Text style={style}>{format(n)}</Text>;
 }
 
 const styles = StyleSheet.create({
-  orbit: { height: ORBIT, alignItems: 'center', justifyContent: 'center' },
-  orbitIcon: { position: 'absolute' },
-  orbitRing: { position: 'absolute', width: 260, height: 260, borderRadius: 130, borderWidth: 2, borderColor: 'rgba(167,139,250,0.5)' },
-  hiddenWeek: { borderWidth: 1, borderRadius: 22, padding: 16, height: 170, justifyContent: 'center' },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 130 },
+  bottom: { alignItems: 'center', justifyContent: 'flex-end' },
+  hiddenWeek: { borderWidth: 2, borderRadius: 26, padding: 16, height: 206, justifyContent: 'flex-end', overflow: 'hidden' },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, height: 150 },
   barSlot: { flex: 1, height: '100%', justifyContent: 'flex-end' },
-  bar: { width: '100%', borderRadius: 8, backgroundColor: 'rgba(167,139,250,0.55)' },
-  lockPill: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14 },
+  over: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  lockPill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 2, borderBottomWidth: 4, paddingLeft: 8, paddingRight: 16, paddingVertical: 7, borderRadius: 18 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
-  cell: { borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.07)', overflow: 'hidden' },
-  cellAmber: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: AMBER },
-  cellMint: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: MINT },
-  moves: { gap: 12 },
-  move: { flexDirection: 'row', alignItems: 'center', gap: 16, padding: 16, borderRadius: 24 },
-  moveArt: { width: 70, height: 78, alignItems: 'center', justifyContent: 'center' },
-  pauseBars: { flexDirection: 'row', gap: 5 },
-  pauseBar: { width: 7, height: 22, borderRadius: 4, backgroundColor: '#F1EDFF' },
-  closedBadge: { position: 'absolute', right: -13, bottom: -13 },
-  holdWrap: { alignItems: 'center', gap: 12 },
-  holdGlow: { position: 'absolute', backgroundColor: 'rgba(52,211,153,0.4)' },
-  holdInside: { alignItems: 'center', justifyContent: 'center', paddingBottom: '6%' },
-  trial: { borderWidth: 1, borderRadius: 20, padding: 14, paddingTop: 30 },
-  trialTrack: { position: 'absolute', left: 21, right: 21, top: 54, height: 2, backgroundColor: 'rgba(255,255,255,0.08)' },
-  trialLine: { height: 2, backgroundColor: '#A78BFA' },
-  trialPoints: { flexDirection: 'row' },
-  trialPoint: { flex: 1, gap: 3 },
-  trialDot: { width: 14, height: 14, borderRadius: 7 },
-  bell: { height: 18, justifyContent: 'center' },
-  table: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
-  tableRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
-  tableLine: { borderTopWidth: StyleSheet.hairlineWidth },
-  tableAccess: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  tableCell: { flex: 0.8, textAlign: 'center' },
 });

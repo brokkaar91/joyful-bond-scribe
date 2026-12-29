@@ -36,8 +36,10 @@ export default function PauseLayout({ icon, name, emergency, tag, tone = 'mint',
   // A small phone, or one set to show everything bigger: no room to keep free.
   const short = useWindowDimensions().height < SHORT_SCREEN;
   const look = toneOf(c, tone);
+  // A long one ("Your 20 minutes of Instagram are used up") stays on two lines.
+  const size = (short ? 29 : 35) - (title.length > 32 ? 5 : 0);
   return (
-    <ScreenBackground>
+    <ScreenBackground high>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + space.sm, gap: short ? space.sm : space.md }]}>
         <View style={styles.top}>
           {icon}
@@ -46,7 +48,7 @@ export default function PauseLayout({ icon, name, emergency, tag, tone = 'mint',
           {emergency}
         </View>
         <View style={[styles.words, !short && { minHeight: 118 }]}>
-          <Text accessibilityRole="header" adjustsFontSizeToFit numberOfLines={2} style={[t.display, { fontSize: short ? 29 : 35, lineHeight: short ? 34 : 41, textAlign: 'center', color: c.textPrimary }]}>{title}</Text>
+          <Text accessibilityRole="header" adjustsFontSizeToFit numberOfLines={2} style={[t.display, { fontSize: size, lineHeight: Math.round(size * 1.18), textAlign: 'center', color: c.textPrimary }]}>{title}</Text>
           {tag ? (
             <View style={[styles.tag, { backgroundColor: look.tint, borderColor: look.border }]}>
               <Text style={[t.button, { fontSize: 15, lineHeight: 20, color: look.text }]}>{tag}</Text>

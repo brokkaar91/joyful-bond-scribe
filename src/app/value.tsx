@@ -29,12 +29,10 @@ import * as systemUsage from '@/services/usage';
 import { useCounted } from '@/simple/useCounted';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
+import { APP_NAME } from '@/config/brand';
 import { space, useTheme } from '@/theme';
 
 type Way = 'life' | 'money';
-
-const MINT = '#6EE7B7';
-const AMBER = '#F3B37A';
 
 /** Dollars on a phone from the US, where the plans have the same numbers in dollars; euros elsewhere. */
 function currency(): '$' | '€' {
@@ -71,7 +69,7 @@ function planName(cost: Cost): string {
 }
 
 /**
- * "What ScreenLimit brings you" (Geoff, 2026-10-04: VV1, with VW3 and VW4 up
+ * "What Turtle Mode brings you" (Geoff, 2026-10-04: VV1, with VW3 and VW4 up
  * front). The last 30 complete days since the start: the time that came back,
  * told two ways (in years by 80, and in money), what an hour of yours is worth (you choose), the scale, and
  * the day it paid for itself. Hours are measured (src/lib/usage.ts timeBack),
@@ -115,20 +113,20 @@ export default function ValueScreen() {
 
   if (needsUsage) {
     return (
-      <SettingsScreen backLabel={tr('Back')} title={tr('What ScreenLimit brings you')}>
-        <UsageAccessNotice what={tr('what ScreenLimit brings you')} />
+      <SettingsScreen backLabel={tr('Back')} title={tr('What Turtle Mode brings you')}>
+        <UsageAccessNotice what={tr('what Turtle Mode brings you')} />
       </SettingsScreen>
     );
   }
 
   if (!perDay || perDay.length === 0 || before <= 0) {
     return (
-      <SettingsScreen backLabel={tr('Back')} title={tr('What ScreenLimit brings you')}>
+      <SettingsScreen backLabel={tr('Back')} title={tr('What Turtle Mode brings you')}>
         <GlassCard style={{ gap: space.sm }}>
           <Text style={[t.heading, { color: c.textPrimary }]}>{perDay ? tr('Your first full day is still running') : tr('Reading your days…')}</Text>
           {perDay ? (
             <Text style={[t.body, { color: c.textSecondary }]}>
-              {tr('Tomorrow this screen fills with what really came back, measured against your week before ScreenLimit.')}
+              {tr('Tomorrow this screen fills with what really came back, measured against your week before Turtle Mode.')}
             </Text>
           ) : null}
         </GlassCard>
@@ -144,9 +142,9 @@ export default function ValueScreen() {
 
   function share() {
     const text = free
-      ? tr('ScreenLimit gave me {time} back in {days} days. It cost me nothing.', { time: back, days: v.days })
-      : tr('ScreenLimit gave me {time} back in {days} days, for {cost}. About {perHour} an hour.', {
-          time: back, days: v.days, cost: money(v.cost), perHour: money(v.perHour ?? 0),
+      ? tr('{app} gave me {time} back in {days} days. It cost me nothing.', { app: APP_NAME, time: back, days: v.days })
+      : tr('{app} gave me {time} back in {days} days, for {cost}. About {perHour} an hour.', {
+          app: APP_NAME, time: back, days: v.days, cost: money(v.cost), perHour: money(v.perHour ?? 0),
         });
     void Share.share({ message: text }).catch(() => undefined);
   }
@@ -154,7 +152,7 @@ export default function ValueScreen() {
   return (
     <SettingsScreen
       backLabel={tr('Back')}
-      title={tr('What ScreenLimit brings you')}
+      title={tr('What Turtle Mode brings you')}
       subtitle={`${period} · ${planName(cost)} · ${tr('measured on this phone')}`}
     >
       {/* 1 · Two ways to see it (VW3; films, sleep and books went on 2026-10-13) */}
@@ -167,7 +165,7 @@ export default function ValueScreen() {
           { value: 'money', label: tr('Money') },
         ]}
       />
-      <GlassCard style={[styles.way, { borderColor: 'rgba(167,139,250,0.4)' }]}>
+      <GlassCard style={[styles.way, { backgroundColor: c.goldTint, borderColor: c.goldBorder }]}>
         <WayCard way={way} v={v} years={years} free={free} />
       </GlassCard>
 
@@ -185,19 +183,19 @@ export default function ValueScreen() {
           onChange={changeHourValue}
         />
         <View style={styles.pair}>
-          <View style={[styles.half, { borderColor: c.glassBorder }]}>
-            <Text style={[t.label, { color: AMBER }]}>{tr('You paid')}</Text>
-            <Text style={[t.title, { color: AMBER }]}>{money(v.cost)}</Text>
+          <View style={[styles.half, { backgroundColor: c.coralTint, borderColor: c.coralBorder }]}>
+            <Text style={[t.bodyMedium, { fontSize: 15, color: c.coralText }]}>{tr('You paid')}</Text>
+            <Text style={[t.title, { color: c.textPrimary }]}>{money(v.cost)}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>{free ? planName(cost) : trCount(v.days, 'for {n} day', 'for {n} days')}</Text>
           </View>
-          <View style={[styles.half, { borderColor: 'rgba(52,211,153,0.45)' }]}>
-            <Text style={[t.label, { color: MINT }]}>{tr('You got back')}</Text>
-            <Text style={[t.title, { color: MINT }]}>{money(v.valueBack)}</Text>
+          <View style={[styles.half, { backgroundColor: c.accentTint, borderColor: c.accentBorder }]}>
+            <Text style={[t.bodyMedium, { fontSize: 15, color: c.link }]}>{tr('You got back')}</Text>
+            <Text style={[t.title, { color: c.textPrimary }]}>{money(v.valueBack)}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>{tr('{time} × {value}', { time: back, value: hourValueLabel(hourValue) })}</Text>
           </View>
         </View>
         <View style={styles.multiple}>
-          <Text style={[t.display, { fontSize: 52, lineHeight: 58, color: MINT }]}>
+          <Text style={[t.display, { fontSize: 52, lineHeight: 58, color: c.link }]}>
             {v.multiple === null ? tr('Free') : v.multiple >= 10 ? `${Math.round(v.multiple)}×` : `${formatDecimal(v.multiple)}×`}
           </Text>
           <Text style={[t.body, { textAlign: 'center', color: c.textSecondary }]}>
@@ -239,8 +237,8 @@ export default function ValueScreen() {
       <PrimaryButton label={tr('Share my month')} onPress={share} />
       <Text style={[t.caption, { textAlign: 'center', color: c.textMuted }]}>
         {testPrice
-          ? tr('Test version: priced as the yearly plan. Hours are measured on this phone and compared with your week before ScreenLimit.')
-          : tr('Hours are measured on this phone and compared with your week before ScreenLimit. The price is your plan’s; the value of an hour is the one you chose.')}
+          ? tr('Test version: priced as the yearly plan. Hours are measured on this phone and compared with your week before Turtle Mode.')
+          : tr('Hours are measured on this phone and compared with your week before Turtle Mode. The price is your plan’s; the value of an hour is the one you chose.')}
       </Text>
     </SettingsScreen>
   );
@@ -250,7 +248,7 @@ function Section({ n, title, sub }: { n: number; title: string; sub: string }) {
   const { c, t } = useTheme();
   return (
     <View style={styles.section}>
-      <Text style={[t.label, { color: MINT, marginTop: 4 }]}>{n}</Text>
+      <View style={[styles.number, { backgroundColor: c.lime, borderColor: c.ink }]}><Text style={[t.button, { fontSize: 15, lineHeight: 20, color: c.textOnAccent }]}>{n}</Text></View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text accessibilityRole="header" style={[t.title, { fontSize: 21, lineHeight: 26, color: c.textPrimary }]}>{title}</Text>
         <Text style={[t.caption, { color: c.textMuted }]}>{sub}</Text>
@@ -300,20 +298,20 @@ function WayCard({
 
 /** The balance (VW2): it tips towards whatever weighs more at your hour value. */
 function Scale({ paid, got, tilt }: { paid: string; got: string; tilt: -1 | 0 | 1 }) {
-  const { t } = useTheme();
+  const { c, t } = useTheme();
   const angle = tilt * 12;
   return (
     <Svg width={300} height={170} viewBox="0 0 346 196" accessibilityLabel={tr('A scale: {paid} against {got}', { paid, got })}>
-      <Path d="M173 40v140M120 186h106" stroke="#C9D0E0" strokeWidth={4} strokeLinecap="round" />
+      <Path d="M173 40v140M120 186h106" stroke={c.textMuted} strokeWidth={4} strokeLinecap="round" />
       <G rotation={angle} origin="173, 40">
-        <Path d="M43 40h260" stroke="#C9D0E0" strokeWidth={4} strokeLinecap="round" />
-        <Path d="M63 40l-28 58h56zM283 40l-28 58h56z" fill="none" stroke="rgba(201,208,224,0.5)" strokeWidth={2} />
-        <Rect x={14} y={98} width={98} height={40} rx={12} fill="rgba(243,179,122,0.18)" />
-        <SvgText x={63} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={AMBER}>{paid}</SvgText>
-        <Rect x={228} y={98} width={110} height={40} rx={12} fill="rgba(52,211,153,0.2)" />
-        <SvgText x={283} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={MINT}>{got}</SvgText>
+        <Path d="M43 40h260" stroke={c.textMuted} strokeWidth={4} strokeLinecap="round" />
+        <Path d="M63 40l-28 58h56zM283 40l-28 58h56z" fill="none" stroke={c.glassBorder} strokeWidth={2} />
+        <Rect x={14} y={98} width={98} height={40} rx={12} fill={c.coralTint} stroke={c.coralBorder} strokeWidth={2} />
+        <SvgText x={63} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={c.textPrimary}>{paid}</SvgText>
+        <Rect x={228} y={98} width={110} height={40} rx={12} fill={c.accentTint} stroke={c.accentBorder} strokeWidth={2} />
+        <SvgText x={283} y={124} textAnchor="middle" fontFamily={t.title?.fontFamily as string | undefined} fontWeight="800" fontSize={17} fill={c.textPrimary}>{got}</SvgText>
       </G>
-      <Circle cx={173} cy={40} r={7} fill="#C9D0E0" />
+      <Circle cx={173} cy={40} r={7} fill={c.textMuted} />
     </Svg>
   );
 }
@@ -338,20 +336,20 @@ function BreakEven({ perDay, costMinutes, breakEvenDay }: { perDay: number[]; co
     <View onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)} accessible accessibilityLabel={tr('Time back adding up, day by day')}>
       {width > 0 ? (
         <Svg width={width} height={height}>
-          <Line x1={pad.l} x2={width - pad.r} y1={y(0)} y2={y(0)} stroke="rgba(255,255,255,0.15)" />
-          {area ? <Path d={area} fill="rgba(52,211,153,0.14)" /> : null}
-          {line ? <Path d={line} stroke={MINT} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
+          <Line x1={pad.l} x2={width - pad.r} y1={y(0)} y2={y(0)} stroke={c.track} strokeWidth={2} />
+          {area ? <Path d={area} fill={c.accentTint} /> : null}
+          {line ? <Path d={line} stroke={c.bar} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
           {costMinutes > 0 ? (
-            <Line x1={pad.l} x2={width - pad.r} y1={y(costMinutes)} y2={y(costMinutes)} stroke={AMBER} strokeWidth={2} strokeDasharray="6 5" />
+            <Line x1={pad.l} x2={width - pad.r} y1={y(costMinutes)} y2={y(costMinutes)} stroke={c.coral} strokeWidth={3} strokeDasharray="6 5" />
           ) : null}
-          {mark !== null && cumulative[mark] !== undefined ? <Circle cx={x(mark)} cy={y(cumulative[mark]!)} r={6} fill="#F3F6FF" /> : null}
+          {mark !== null && cumulative[mark] !== undefined ? <Circle cx={x(mark)} cy={y(cumulative[mark]!)} r={7} fill={c.glass} stroke={c.ink} strokeWidth={3} /> : null}
         </Svg>
       ) : (
         <View style={{ height }} />
       )}
       <View style={styles.axis}>
         <Text style={[t.caption, { color: c.textMuted }]}>{trCount(perDay.length, '{n} day ago', '{n} days ago')}</Text>
-        {costMinutes > 0 ? <Text style={[t.caption, { color: AMBER }]}>{tr('Dashed: the price, in your time')}</Text> : null}
+        {costMinutes > 0 ? <Text style={[t.caption, { color: c.coralText }]}>{tr('Dashed: the price, in your time')}</Text> : null}
         <Text style={[t.caption, { color: c.textMuted }]}>{tr('Yesterday')}</Text>
       </View>
     </View>
@@ -362,7 +360,8 @@ const styles = StyleSheet.create({
   section: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start', marginTop: space.sm },
   way: { gap: space.sm },
   pair: { flexDirection: 'row', gap: space.sm },
-  half: { flex: 1, gap: 2, borderWidth: 1, borderRadius: 16, padding: space.md },
+  number: { width: 30, height: 30, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  half: { flex: 1, gap: 2, borderWidth: 2, borderRadius: 20, padding: space.md },
   multiple: { alignItems: 'center', gap: 4, paddingVertical: space.sm },
   scaleLabels: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-around' },
   axis: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },

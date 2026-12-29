@@ -50,7 +50,7 @@ export default function AppsSettings() {
       setAverage(perPackageDaily(days));
     });
   }, []);
-  // Every app: the ones ScreenLimit already knows (chosen or not) and every
+  // Every app: the ones Turtle Mode already knows (chosen or not) and every
   // other app on the phone, in one grouped list.
   const all = useMemo<PickerApp[]>(() => {
     const known = new Set(usage.apps.map((a) => a.package));
@@ -65,7 +65,7 @@ export default function AppsSettings() {
   const categories = useAppIcons((s) => s.categories);
   const ranked = useMemo(() => toRanked(all, needsUsage ? {} : average, categories), [all, needsUsage, average, categories]);
 
-  /** Switch one app on or off; an app ScreenLimit did not know yet is added, switched on. */
+  /** Switch one app on or off; an app Turtle Mode did not know yet is added, switched on. */
   async function setApp(app: PickerApp, on: boolean) {
     const row = usage.apps.find((a) => a.package === app.packageName);
     if (!row) {

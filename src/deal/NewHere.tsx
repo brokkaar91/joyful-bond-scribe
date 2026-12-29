@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { GlassCard, Icon, TextButton, type IconName } from '@/components';
+import { GlassCard, TextButton } from '@/components';
 import { PROEF } from '@/config/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
+import { Thing, Turtle, type ThingName } from '@/turtle';
 
 /** The test app these lines are about. */
-const VERSION = 19;
+const VERSION = 20;
 const KEY = 'trial.seenNew';
 const HOUR = 3_600_000;
 
@@ -28,24 +29,34 @@ export default function NewHere() {
     });
   }, [startedAt]);
   if (!show) return null;
-  const news: [IconName, string][] = [
-    ['clock', tr('You agree on minutes now, not on times. Only the time in the app counts: leave it, and it stands still.')],
-    ['plus', tr('With the + you add a rule to your agreement, like “at most 5 times a day”. The cross takes it out again.')],
-    ['lock', tr('“Used up is used up” is one of those rules now, so it is off until you add it.')],
-    ['shield', tr('Closing everything for a while is now called Shield up.')],
+  const news: [ThingName, string][] = [
+    ['shell', tr('Walk away from an app and win shells. They bring you a higher rank, and a new shell for your turtle.')],
+    ['flag', tr('Every week you race against the hare and his friends. You run by leaving your phone alone.')],
+    ['deal', tr('One agreement for all your apps together. Want a separate limit for one app? Add it with the +.')],
+    ['clock', tr('Your apps, your minutes and your old days came along.')],
   ];
   return (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)' }]}>
-      <Text accessibilityRole="header" style={[t.heading, { color: c.textPrimary }]}>{tr('New in this version')}</Text>
-      {news.map(([icon, text]) => (
-        <View key={icon} style={styles.row}>
-          <Icon name={icon} size={20} color="#C4B5FD" />
-          <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{text}</Text>
+    <GlassCard style={[styles.card, { backgroundColor: c.goldTint, borderColor: c.goldBorder }]}>
+      <View style={styles.head}>
+        <Turtle pose="hello" height={92} move="hop" />
+        <View style={{ flex: 1 }}>
+          <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Hi! I’m your turtle')}</Text>
+          <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary }]}>{tr('From now on I guard your apps.')}</Text>
+        </View>
+      </View>
+      {news.map(([thing, text]) => (
+        <View key={thing} style={styles.row}>
+          <Thing name={thing} size={34} />
+          <Text style={[t.body, { flex: 1, fontSize: 15, lineHeight: 21, color: c.textPrimary }]}>{text}</Text>
         </View>
       ))}
-      <TextButton label={tr('Got it')} onPress={() => { setShow(false); void setSetting(KEY, VERSION); }} />
+      <TextButton label={tr('Let’s go')} onPress={() => { setShow(false); void setSetting(KEY, VERSION); }} />
     </GlassCard>
   );
 }
 
-const styles = StyleSheet.create({ card: { gap: space.sm, borderRadius: 22 }, row: { flexDirection: 'row', gap: space.md } });
+const styles = StyleSheet.create({
+  card: { gap: space.md, padding: space.base },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+});

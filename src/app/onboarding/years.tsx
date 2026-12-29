@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { OnboardingStep, Reveal, YearsGrid, useIntro } from '@/components';
+import { Bubble, OnboardingStep, Reveal, YearsGrid, useIntro } from '@/components';
 import { PROJECTION_END_AGE } from '@/config/constants';
 import { formatDecimal } from '@/lib/format';
 import { STEP } from '@/lib/onboardingSteps';
@@ -11,10 +11,11 @@ import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 /**
- * NO4 — your life in years: one square per year until 80, and the ones your
- * phone gets at this pace turning amber, one by one. The key formula
+ * Your life in years: one square per year until 80, and the ones your phone gets
+ * at this pace turn coral, one by one. The key formula
  * (CLAUDE.md): hours a day × (80 − age) ÷ 16 waking hours. Never to shame:
  * to show what is worth winning back.
  */
@@ -36,18 +37,24 @@ export default function YearsStep() {
       onContinue={() => router.push('/onboarding/moves')}
       footnote={tr('How we count: {hours} h a day × (80 − {age}) ÷ 16 waking hours, from age {age} (change it in Settings). Calls, maps and messages count too — not all screen time is wasted.', { hours: formatDecimal(daily / 60), age })}
     >
-      <YearsGrid total={total} amber={years} delay={500} />
+      <YearsGrid total={total} phone={years} delay={500} />
       <View style={styles.ends}>
         <Text style={[t.caption, { color: c.textMuted }]}>{tr('You, {age}', { age })}</Text>
         <Text style={[t.caption, { color: c.textMuted }]}>80</Text>
       </View>
       <Reveal play={play} delay={500 + Math.ceil(years) * 110 + 300}>
-        <Text style={[t.body, { color: c.textSecondary }]}>{tr('Not to make you feel bad. To show what’s worth winning back.')}</Text>
+        <View style={styles.speaker}>
+          <Turtle pose="hello" height={104} move="idle" />
+          <Bubble tail="left" at={38} style={{ flex: 1 }}>
+            <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Not to make you feel bad. This is what we’re going to win back!')}</Text>
+          </Bubble>
+        </View>
       </Reveal>
     </OnboardingStep>
   );
 }
 
 const styles = StyleSheet.create({
+  speaker: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   ends: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -space.sm },
 });

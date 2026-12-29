@@ -57,7 +57,7 @@ export function usePact() {
   const rows: AppRow[] = apps
     .filter((a) => a.selected && a.category !== 'ai')
     .map((a) => ({ pkg: a.package, label: appName(a.package, a.label, labels[a.package]), counts: active.has(a.package) }))
-    // Apps that count first, then by what someone used before ScreenLimit: rows do not jump during the day.
+    // Apps that count first, then by what someone used before Turtle Mode: rows do not jump during the day.
     .sort((a, b) => Number(b.counts) - Number(a.counts) || (usual[b.pkg] ?? 0) - (usual[a.pkg] ?? 0) || a.label.localeCompare(b.label));
   const mine = rows.filter((r) => r.counts);
   const deal = dealToday(store, now);

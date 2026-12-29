@@ -6,7 +6,7 @@ import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
 import { PrimaryButton } from './Buttons';
-import Icon from './Icon';
+import { ThingTile } from './Play';
 
 /**
  * Under the week of someone with a free app and more apps that rest: Premium
@@ -16,12 +16,11 @@ export default function MoreInYourWeek({ text }: { text: string }) {
   const { c, t } = useTheme();
   return (
     <View style={[styles.card, { backgroundColor: c.glass, borderColor: c.glassBorder }]}>
-      <View style={[styles.icon, { backgroundColor: c.violetTint }]}>
-        <Icon name="bars" size={20} color={c.violetText} />
-      </View>
-      <Text style={[t.title, { fontSize: 18, lineHeight: 24, color: c.textPrimary, textAlign: 'center' }]}>{tr('All your apps in one week')}</Text>
-      <Text style={[t.body, { fontSize: 14, lineHeight: 20, color: c.textSecondary, textAlign: 'center' }]}>{text}</Text>
+      <ThingTile name="week" tone="gold" size={54} />
+      <Text style={[t.title, { fontSize: 22, lineHeight: 27, color: c.textPrimary, textAlign: 'center' }]}>{tr('All your apps in one week')}</Text>
+      <Text style={[t.body, { fontSize: 15, lineHeight: 21, color: c.textSecondary, textAlign: 'center' }]}>{text}</Text>
       <PrimaryButton
+        style={{ alignSelf: 'stretch' }}
         label={tr('See Premium')}
         onPress={() => router.push({ pathname: '/paywall', params: { source: 'feature', feature: 'apps' } })}
       />
@@ -30,6 +29,5 @@ export default function MoreInYourWeek({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { padding: space.lg, borderRadius: 20, borderWidth: 1, gap: space.md, alignItems: 'center' },
-  icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  card: { padding: space.lg, borderRadius: 24, borderWidth: 2, borderBottomWidth: 5, gap: space.md, alignItems: 'center' },
 });

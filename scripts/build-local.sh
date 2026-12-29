@@ -5,7 +5,7 @@
 #
 #   EXPO_TOKEN=… bash scripts/build-local.sh [out.aab]             the store file (about 20 minutes, Linux x64)
 #   EXPO_TOKEN=… bash scripts/build-local.sh --premium [out.apk]   to test on a phone, with Premium switched on
-#   EXPO_TOKEN=… bash scripts/build-local.sh --proef [out.apk]     the separate "ScreenLimit Test" (docs/EENVOUDIG.md)
+#   EXPO_TOKEN=… bash scripts/build-local.sh --proef [out.apk]     the separate "Turtle Mode Test" (docs/EENVOUDIG.md)
 #   bash scripts/build-local.sh --setup                            only install the tools
 #
 # Tools (JDK 17, Android SDK and NDK, about 5 GB) go to $SCREENLIMIT_ANDROID and are kept.

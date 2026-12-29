@@ -26,7 +26,7 @@ import android.util.Log
 class SettingsLauncher(private val context: Context) {
 
   companion object {
-    /** Someone sent to the switch gets this long; then ScreenLimit no longer comes back by itself. */
+    /** Someone sent to the switch gets this long; then Turtle Mode no longer comes back by itself. */
     private const val COME_BACK_MS = 5 * 60_000L
 
     @Volatile
@@ -39,7 +39,7 @@ class SettingsLauncher(private val context: Context) {
       return soon
     }
 
-    /** ScreenLimit to the front, instead of leaving someone deep in Android's settings. */
+    /** Turtle Mode to the front, instead of leaving someone deep in Android's settings. */
     fun bringBack(context: Context) {
       try {
         context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { open ->
@@ -54,7 +54,7 @@ class SettingsLauncher(private val context: Context) {
 
   /**
    * Android's list of accessibility services. Phones that understand the extra
-   * scroll to ScreenLimit in it and light it up; the others ignore it.
+   * scroll to Turtle Mode in it and light it up; the others ignore it.
    */
   fun openAccessibility(): Boolean {
     sentToSwitchAt = System.currentTimeMillis()
@@ -66,7 +66,7 @@ class SettingsLauncher(private val context: Context) {
     return open(intent)
   }
 
-  /** ScreenLimit's own page where the phone has one (Android 10 and up), otherwise the whole list. */
+  /** Turtle Mode's own page where the phone has one (Android 10 and up), otherwise the whole list. */
   fun openUsageAccess(from: Activity?): Boolean {
     comeBackWhen(AppOpsManager.OPSTR_GET_USAGE_STATS) { PermissionStatus(context).read().usageStats }
     return open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:${context.packageName}")), from) ||
@@ -187,8 +187,8 @@ class SettingsLauncher(private val context: Context) {
     (Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
   /**
-   * `from`: open the page on top of this screen, in ScreenLimit's own task, so
-   * that back leads straight to ScreenLimit and Android lets it come back.
+   * `from`: open the page on top of this screen, in Turtle Mode's own task, so
+   * that back leads straight to Turtle Mode and Android lets it come back.
    */
   private fun open(intent: Intent, from: Activity? = null): Boolean {
     if (from == null) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

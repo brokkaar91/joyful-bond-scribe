@@ -14,8 +14,8 @@ import { MAIN_WIDGET } from '@/widgets/timeLeftState';
 import { TimeLeftPicture } from '@/widgets/WidgetPicture';
 
 /**
- * NO12d — the widget gets its own step (Geoff, 2026-12-24): the real widget
- * with the agreement just made, on a home screen with the person's own apps. One
+ * The widget gets its own step (Geoff, 2026-12-24): the real widget with the
+ * agreement just made, on a home screen with the person's own apps. One
  * tap asks Android to place it, in its own dialog. "Not now" always works, and
  * the step is skipped where there is nothing to show (src/app/onboarding/shield.tsx).
  */
@@ -43,8 +43,8 @@ export default function WidgetStep() {
   return (
     <OnboardingStep
       step={STEP.widget}
-      title={tr('Put your minutes on your home screen')}
-      subtitle={tr('See at a glance how long each app is still okay today. And close them all for a while with one tap.')}
+      title={tr('He can live on your home screen')}
+      subtitle={tr('His shield empties with your minutes, so you see at a glance what is left. And one tap closes all your apps for half an hour.')}
       ctaLabel={asked ? tr('Continue') : tr('Put it on my home screen')}
       onContinue={asked ? next : place}
       skipLabel={asked ? tr('Try again') : tr('Not now')}
@@ -54,7 +54,7 @@ export default function WidgetStep() {
       <Text style={[t.caption, { textAlign: 'center', color: c.textSecondary }]}>
         {asked
           ? tr('Is it there? Hold it to move it or to make it bigger.')
-          : tr('Purple is what you have left. Gray: used up for today.')}
+          : tr('Green is what you have left today.')}
       </Text>
     </OnboardingStep>
   );

@@ -8,12 +8,12 @@ import type { Protection } from '@/lib/protection';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
 /**
- * Red only here: ScreenLimit itself is off. Geoff asked for a red light when
+ * Red only here: Turtle Mode itself is off. Geoff asked for a red light when
  * something is wrong (2026-12-25). Everything about someone's use stays amber.
  */
 const RED = '#E5484D';
 
-/** The light at the top of Today: green when ScreenLimit works, amber when it is slower, red when it is off. */
+/** The light at the top of Today: green when Turtle Mode works, amber when it is slower, red when it is off. */
 export default function StatusLight({ status }: { status: Protection }) {
   const { c, t, reducedMotion } = useTheme();
   const opacity = useSharedValue(1);
@@ -39,7 +39,7 @@ export default function StatusLight({ status }: { status: Protection }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={tr('ScreenLimit: {label}. See status', { label: look.label })}
+      accessibilityLabel={tr('Turtle Mode: {label}. See status', { label: look.label })}
       onPress={() => router.push('/health')}
       hitSlop={(MIN_TOUCH - 36) / 2}
       style={[styles.pill, { backgroundColor: look.back, borderColor: look.edge }]}

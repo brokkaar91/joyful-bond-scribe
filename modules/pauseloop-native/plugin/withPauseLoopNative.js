@@ -96,7 +96,7 @@ function withAccessibilityStrings(config) {
       [
         {
           $: { name: 'pauseloop_accessibility_label', translatable: 'false' },
-          // "ScreenLimit", or "ScreenLimit Test" for the trial app (app.config.ts).
+          // "Turtle Mode", or "Turtle Mode Test" for the trial app (app.config.ts).
           _: cfg.name,
         },
       ],

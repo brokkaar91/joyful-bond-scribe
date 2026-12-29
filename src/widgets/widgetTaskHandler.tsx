@@ -27,7 +27,7 @@ export async function widgetTaskHandler({ widgetInfo, widgetAction, renderWidget
   } catch {
     applyLanguage('system');
   }
-  // Turns are counted by ScreenLimit itself, so what it kept is right.
+  // Turns are counted by Turtle Mode itself, so what it kept is right.
   if (widgetName === MAIN_WIDGET) return renderWidget(await renderTimeLeftWidget(width, height));
   // Fresh numbers from Android's log when it can be read here; otherwise the
   // ones the app stored last time it was open.

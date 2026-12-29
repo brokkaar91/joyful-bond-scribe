@@ -21,15 +21,15 @@ export function useNeedsAccessibility(): boolean {
 export default function AccessibilityNotice({ feature }: { feature: string }) {
   const { c, t } = useTheme();
   return (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+    <GlassCard style={[styles.card, { backgroundColor: c.amberTint, borderColor: c.amberBorder }]}>
       <View style={styles.row}>
         <Icon name="alert" size={22} color={c.amber} />
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>
-          {tr('{feature} needs “Notice which app you open”', { feature })}
+          {tr('{feature} needs “See which app opens”', { feature })}
         </Text>
       </View>
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
-        {tr('Without it, ScreenLimit cannot see which screen or address is open, so this does nothing yet.')}
+        {tr('Without it, Turtle Mode cannot see which screen or address is open, so this does nothing yet.')}
       </Text>
       <PrimaryButton label={tr('Switch it on')} onPress={() => router.push('/settings/permissions')} />
     </GlassCard>
@@ -37,7 +37,7 @@ export default function AccessibilityNotice({ feature }: { feature: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.md, borderRadius: 24 },
+  card: { gap: space.md },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
 });
 
@@ -51,7 +51,7 @@ export function NotificationsNotice({ text }: { text?: string }) {
   const off = usePermissions((s) => s.nativeAvailable && s.checked && !s.notifications);
   if (!off) return null;
   return (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(243,179,122,0.45)' }]}>
+    <GlassCard style={[styles.card, { backgroundColor: c.amberTint, borderColor: c.amberBorder }]}>
       <View style={styles.row}>
         <Icon name="alert" size={22} color={c.amber} />
         <Text style={[t.heading, { flex: 1, color: c.textPrimary }]}>{tr('Notifications are off')}</Text>

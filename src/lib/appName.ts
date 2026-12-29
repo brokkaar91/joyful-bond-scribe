@@ -27,7 +27,7 @@ export function readableAppName(packageName: string): string {
 
 /**
  * The first real name among `names` (stored label, Android's label …), then
- * ScreenLimit's own list of known apps, then a readable guess.
+ * Turtle Mode's own list of known apps, then a readable guess.
  */
 export function appName(packageName: string, ...names: (string | null | undefined)[]): string {
   for (const name of names) {

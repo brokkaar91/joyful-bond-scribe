@@ -176,7 +176,7 @@ function StepButton({ sign, label, disabled, onPress }: { sign: 'minus' | 'plus'
       onPress={onPress}
       style={({ pressed }) => [
         styles.step,
-        { borderColor: c.glassBorder, opacity: disabled ? 0.4 : pressed ? 0.7 : 1 },
+        { backgroundColor: c.glass, borderColor: c.glassBorder, opacity: disabled ? 0.4 : pressed ? 0.7 : 1 },
       ]}
     >
       {sign === 'plus' ? (
@@ -210,7 +210,8 @@ const styles = StyleSheet.create({
     width: MIN_TOUCH,
     height: MIN_TOUCH,
     borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1,
+    borderWidth: 2,
+    borderBottomWidth: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },

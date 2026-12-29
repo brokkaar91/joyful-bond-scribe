@@ -163,12 +163,12 @@ describe('honest numbers (audit 2026-12-21)', () => {
     expect(s.wonBack).toBe(6 * (165 - 60) + 165);
   });
 
-  it('only full days with ScreenLimit win time back', () => {
+  it('only full days with Turtle Mode win time back', () => {
     // Started on Thursday: the days before it are the comparison, not a win.
     const s = buildWeekStory(input({ days: totals([20, 20, 20, 100, 100, 100, 100]).map((d, i) => ({ ...d, counts: i > 2 })) }));
     expect(s.wonBack).toBe(4 * (165 - 100));
     expect(s.years!.now).toBeCloseTo(buildWeekStory(input({ days: totals([100, 100, 100, 100, 100, 100, 100]) })).years!.now, 5);
-    // A week before ScreenLimit cannot have won back anything to compare with.
+    // A week before Turtle Mode cannot have won back anything to compare with.
     expect(buildWeekStory(input({ previousDays: input().previousDays.map((d) => ({ ...d, counts: false })) })).wonBackChange).toBeNull();
   });
 
@@ -200,7 +200,7 @@ describe('weekHistory', () => {
     expect(weekHistory(days, chosen, long).map((w) => w.avg)).toEqual([100, 60]);
   });
 
-  it('leaves out weeks from before ScreenLimit, and weeks with hardly any data', () => {
+  it('leaves out weeks from before Turtle Mode, and weeks with hardly any data', () => {
     const days = [...Array.from({ length: 7 }, (_, i) => day(21 - i, 100)), ...Array.from({ length: 7 }, (_, i) => day(14 - i, 60))];
     expect(weekHistory(days, chosen, new Date(2026, 9, 5 - 17).getTime()).map((w) => w.avg)).toEqual([60]);
     const thin = Array.from({ length: 7 }, (_, i) => day(7 - i, i < 3 ? 50 : 0));

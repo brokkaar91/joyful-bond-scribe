@@ -97,11 +97,11 @@ export function rivalName(id: RivalId): string {
 /** What he is up to: who keeps going wins from who sprints. */
 export function rivalLine(id: RivalId, mood: 'run' | 'sleep'): string {
   return {
-    whale: tr('Deep, calm, and never in a hurry'),
-    hare: mood === 'sleep' ? tr('Is taking a nap. Now is your chance!') : tr('Is sprinting. He’ll be tired soon'),
-    puffer: tr('Puffs up, and rests for a day'),
-    crab: tr('Two steps forward, one step sideways'),
-    snail: tr('Slow, but every single day'),
+    whale: tr('Never in a hurry'),
+    hare: mood === 'sleep' ? tr('Taking a nap. Catch him!') : tr('Sprints, then falls asleep'),
+    puffer: tr('Two breaths, then a sprint'),
+    crab: tr('Mostly goes sideways'),
+    snail: tr('Slow, but every day'),
     octopus: tr('Eight arms, eight phones'),
   }[id];
 }

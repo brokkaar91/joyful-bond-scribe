@@ -27,13 +27,20 @@ export const cfg = {
   // instead=read,walk,own:gitaar spelen: what they do instead. weeks=1: weeks behind them that went as agreed, with a few hard days.
   instead: get('instead', ''),
   weeks: get('weeks', '0') === '1',
-  // rules=1: the first app has every rule behind the +. left=3: so many minutes left of it today.
+  // agree=90: minutes a day together. rules=1: every rule behind the +. left=3: so many minutes left today.
+  agree: get('agree', '90') === 'none' ? null : Number(get('agree', '90')),
   rules: get('rules', '0') === '1',
   left: get('left', '') === '' ? null : Number(get('left', '')),
   plans: get('plans', '1'),
   quiet: Number(get('quiet', '0')),
-  // old=1: someone who had the version before, with limits and a Bedtime but no agreements yet.
+  // old=1: someone who had separate limits and a Bedtime. old=2: an agreement for each app.
   old: get('old', '0') === '1',
+  each: get('old', '0') === '2',
+  // game=0: it begins today. news=1: this morning's news is still to be seen. skin=coral, name=Flash.
+  game: get('game', '1') === '1',
+  news: get('news', '0') === '1',
+  skin: get('skin', 'classic'),
+  name: get('name', 'Turbo'),
 };
 
 export const APPS = [
@@ -92,7 +99,7 @@ const given = {};
 const came = (key) => { if (get('grant', '0') === '1') { given[key] = true; if (key === 'accessibility') given.serviceHealthy = true; if (key === 'usageStats') cfg.usage = true; } setTimeout(() => { document.dispatchEvent(new Event('visibilitychange')); }, 50); };
 export const notify = { on: () => given.notifications ?? (cfg.detect && get('notif', '1') === '1'), answer: get('asked', 'yes'), allow() { given.notifications = true; } };
 const perms = () => ({ accessibility: cfg.detect, usageStats: cfg.usage, overlay: get('overlay', cfg.detect ? '1' : '0') === '1', notifications: notify.on(), serviceHealthy: cfg.detect, ...given });
-// The phone in someone's hand: phone.open('com.instagram.android') opens an app as far as ScreenLimit can tell, so its
+// The phone in someone's hand: phone.open('com.instagram.android') opens an app as far as Turtle Mode can tell, so its
 // watcher, its rules and its screens run together (tools/preview/walk.js). Time is the page's own clock.
 const listeners = {};
 const tell = (event, payload) => { for (const f of [...(listeners[event] ?? [])]) f(payload); };

@@ -127,7 +127,7 @@ export function graceKey(packageName: string, site?: string | null): string {
   return site ? `site:${site}` : packageName;
 }
 
-/** Told to the native side too, which decides while ScreenLimit is not running. */
+/** Told to the native side too, which decides while Turtle Mode is not running. */
 function tellNative(packageName: string): void {
   const s = usePause.getState();
   const until = Math.max(s.grace[packageName] ?? 0, s.unlocked[packageName] ?? 0);

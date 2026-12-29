@@ -13,8 +13,11 @@ import {
   UsageAccessNotice,
   useNeedsUsageAccess,
 } from '@/components';
-import { WeekReportCard, WeekReportTiles } from '@/components/WeekReport';
+import { WeekReportCard, WeekReportTiles, type ShareGame } from '@/components/WeekReport';
+import { APP_NAME } from '@/config/brand';
 import { APP_DOWNLOAD_URL } from '@/config/contact';
+import { placeWord, rankName, shellsWord } from '@/game/words';
+import { usePlay } from '@/game/usePlay';
 import { shareUrl } from '@/lib/feedback';
 import { durationLabel as formatDuration } from '@/lib/slider';
 import { formatWeekRange } from '@/lib/week';
@@ -23,6 +26,7 @@ import { exampleWeekStory, loadWeekStory } from '@/services/weekStory';
 import { useAppIcons } from '@/store/icons';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
+import { Turtle } from '@/turtle';
 
 /** The shared image: 9:16, drawn at this size and saved at 1080 × 1920. */
 const CARD_W = 360;
@@ -56,6 +60,10 @@ export default function WeekReportScreen() {
   const { demo, card } = useLocalSearchParams<{ demo?: string; card?: string }>();
   const needsUsage = useNeedsUsageAccess();
   const labels = useAppIcons((s) => s.labels);
+  const play = usePlay();
+  // The race of a week that is over; in the first week there is none yet.
+  const race = play?.game.races[play.game.races.length - 1] ?? null;
+  const game: ShareGame | null = play && { rank: rankName(play.rank.id), shells: shellsWord(play.shells), place: race ? tr('{place} in the race', { place: placeWord(race.place) }) : null };
   const [story, setStory] = useState<WeekStory | null>(demo ? exampleWeekStory() : null);
   // Reading the week can fail (Android's usage log, the database); then say so
   // instead of "Reading your week…" for ever. `attempt` reads it again.
@@ -137,6 +145,7 @@ export default function WeekReportScreen() {
     return (
       <ScreenBackground>
         <View style={[styles.fill, styles.center]}>
+          <Turtle pose="read" height={150} move="idle" />
           <ActivityIndicator color={c.accent} />
           <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Reading your week…')}</Text>
         </View>
@@ -147,8 +156,8 @@ export default function WeekReportScreen() {
   // Previews only: the shared image as it will look (?demo=1&card=1).
   if (demo && card) {
     return (
-      <View style={[styles.fill, styles.center, { backgroundColor: '#03050A' }]}>
-        <WeekReportCard story={story} />
+      <View style={[styles.fill, styles.center, { backgroundColor: c.bg }]}>
+        <WeekReportCard story={story} game={game} />
       </View>
     );
   }
@@ -165,10 +174,10 @@ export default function WeekReportScreen() {
           onPress={() => router.back()}
           style={[styles.round, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
         >
-          <Icon name="back" size={20} color={c.textPrimary} />
+          <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2.6} />
         </Pressable>
         <View style={{ flex: 1 }}>
-          <Text accessibilityRole="header" style={[t.title, { fontSize: 22, lineHeight: 26, color: c.textPrimary }]}>{tr('Your week')}</Text>
+          <Text accessibilityRole="header" style={[t.title, { color: c.textPrimary }]}>{tr('Your week')}</Text>
           <Text numberOfLines={1} style={[t.caption, { color: c.textSecondary }]}>{range}</Text>
         </View>
         <Pressable
@@ -176,10 +185,10 @@ export default function WeekReportScreen() {
           accessibilityHint={tr('Only totals are shared: never which apps.')}
           disabled={making}
           onPress={() => void share()}
-          style={({ pressed }) => [styles.share, { backgroundColor: c.accent, opacity: pressed || making ? 0.8 : 1 }]}
+          style={({ pressed }) => [styles.share, { backgroundColor: c.lime, borderColor: c.ink, borderBottomColor: c.limeEdge, opacity: pressed || making ? 0.8 : 1 }]}
         >
-          <Icon name="share" size={16} color={c.textOnAccent} />
-          <Text style={[t.button, { fontSize: 14, color: c.textOnAccent }]}>{tr('Share')}</Text>
+          <Icon name="share" size={18} color={c.textOnAccent} strokeWidth={2.4} />
+          <Text style={[t.button, { fontSize: 16, lineHeight: 21, color: c.textOnAccent }]}>{tr('Share')}</Text>
         </Pressable>
       </View>
 
@@ -197,11 +206,11 @@ export default function WeekReportScreen() {
           <View style={{ transform: [{ scale }] }}>
             <View ref={cardRef} collapsable={false}>
               <ShareBoundary onError={() => (cardFailed.current = true)}>
-                <WeekReportCard story={story} />
+                <WeekReportCard story={story} game={game} />
               </ShareBoundary>
             </View>
           </View>
-          <Text style={[t.caption, { color: 'rgba(243,246,255,0.75)' }]}>{tr('Making your image…')}</Text>
+          <Text style={[t.caption, { color: '#DCE8F0' }]}>{tr('Making your image…')}</Text>
         </View>
       ) : null}
     </ScreenBackground>
@@ -216,8 +225,8 @@ async function shareText(story: WeekStory): Promise<void> {
 function summaryText(story: WeekStory): string {
   const lines = [
     story.wonBack > 0
-      ? tr('I won back {time} this week with ScreenLimit.', { time: formatDuration(story.wonBack) })
-      : tr('My week with ScreenLimit: {n} a day.', { n: formatDuration(story.avg) }),
+      ? tr('I won back {time} this week with {app}.', { time: formatDuration(story.wonBack), app: APP_NAME })
+      : tr('My week with {app}: {n} a day.', { n: formatDuration(story.avg), app: APP_NAME }),
     // The Play listing once it is linked (src/config/contact.ts), the website until then.
     APP_DOWNLOAD_URL || shareUrl(),
   ];
@@ -229,8 +238,8 @@ const styles = StyleSheet.create({
   pad: { paddingHorizontal: space.lg, gap: space.md },
   center: { alignItems: 'center', justifyContent: 'center', gap: space.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.base, paddingBottom: space.md },
-  round: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  share: { minHeight: 48, paddingHorizontal: space.base, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  round: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
+  share: { minHeight: 50, paddingHorizontal: space.base, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, flexDirection: 'row', alignItems: 'center', gap: 6 },
   content: { paddingHorizontal: space.base, gap: space.md },
-  making: { gap: space.md, backgroundColor: '#03050A' },
+  making: { gap: space.md, backgroundColor: '#0A1C30' },
 });

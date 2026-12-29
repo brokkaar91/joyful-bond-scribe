@@ -21,7 +21,7 @@ export type StoryDay = {
   total: number;
   /** The phone logged use that day. False means no data (phone off, log gone), which is not the same as 0 minutes. */
   measured?: boolean;
-  /** A full day with ScreenLimit: only those can win time back. */
+  /** A full day with Turtle Mode: only those can win time back. */
   counts?: boolean;
 };
 
@@ -34,7 +34,7 @@ export type StoryInput = {
   intervals: Interval[];
   /** Minutes used of the minutes agreed this week, for the apps with a maximum; null without any. */
   agreed: { used: number; of: number } | null;
-  /** Minutes a day in the chosen apps before ScreenLimit, 0 when unknown. */
+  /** Minutes a day in the chosen apps before Turtle Mode, 0 when unknown. */
   beforeDaily: number;
   pauses: { total: number; letGo: number };
   ai: { thoughtFirst: number; solvedAlone: number };
@@ -192,8 +192,8 @@ export function appSplit(apps: AppWeek[], max = 4): WeekStory['apps'] {
 
 /**
  * The daily average of each earlier week, counted back in blocks of seven from
- * this one, oldest first. A week with days before ScreenLimit is "before", not
- * a ScreenLimit week, and one with hardly any data says nothing.
+ * this one, oldest first. A week with days before Turtle Mode is "before", not
+ * a Turtle Mode week, and one with hardly any data says nothing.
  */
 export function weekHistory(earlier: DayUsage[], chosen: ReadonlySet<string>, startedAt: number): { week: string; avg: number }[] {
   const out: { week: string; avg: number }[] = [];
@@ -259,7 +259,7 @@ export function buildWeekStory(input: StoryInput): WeekStory {
   }
 
   const age = input.age;
-  // "Kept up" is about the days with ScreenLimit, not the ones before it.
+  // "Kept up" is about the days with Turtle Mode, not the ones before it.
   const oursAvg = mean(ours.map((d) => d.total));
   const years =
     ours.length >= MIN_PACE_DAYS && before > oursAvg && age > 0 && age < 80

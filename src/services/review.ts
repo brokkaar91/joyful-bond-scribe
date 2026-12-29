@@ -4,7 +4,7 @@ import { getSetting, setSetting } from '@/db/repositories';
 import { shouldRequestReviewAfterWeek } from '@/lib/feedback';
 
 /**
- * Google Play's own review card, a week after starting ScreenLimit, when Today
+ * Google Play's own review card, a week after starting Turtle Mode, when Today
  * opens (the rules are in src/lib/feedback.ts). Google decides whether it
  * really appears; we only remember that we asked.
  */

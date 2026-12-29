@@ -10,7 +10,7 @@ import { isPremium } from '@/store/premium';
 import type { Look } from '@/theme/ThemeProvider';
 
 /**
- * Screen time in the 7 complete days before ScreenLimit was set up, read from
+ * Screen time in the 7 complete days before Turtle Mode was set up, read from
  * Android's own log during onboarding. "Time back" is measured against this —
  * never against an estimate — and the onboarding numbers all come from it, so
  * the apps screen and the years screen can no longer disagree.
