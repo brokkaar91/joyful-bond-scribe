@@ -8,7 +8,7 @@ the pause over another app, widgets or permissions; that needs a phone.
 npm ci                                   # once
 export NODE_PATH=$(npm root -g)          # Playwright and Chromium are already installed
 python3 tools/preview/build.py           # first time ±1 min, then ±10 s; run again after every change
-WAIT=1600 node tools/preview/shot.js /tmp/shots/nl 360 "lang=nl&premium=1" /today /blocks "/settings/block-editor?id=s0"
+WAIT=1600 node tools/preview/shot.js /tmp/shots/nl 360 "lang=nl&premium=1" /today /deal /race
 ```
 
 `shot.js <folder> <width> "<query>" <route…>` saves the whole screen as one picture and prints per
@@ -16,23 +16,22 @@ route: `ok`, or errors, `CUT` (cut-off text), `OUT` (text outside the screen), `
 Routes start with a slash; `/today@@Focus@@Nacht` taps those buttons after opening. `DPR=2` gives sharp pictures for Geoff, `HEIGHT=640` a small phone (780 otherwise), `NOGROW=1` only what is on screen, `MOTION=1` with animations, `REAL=1` without the word "preview" on a pause, `SMALL=1` also lists buttons under
 48 dp. Run a few of these next to each other in one command; four at a time is fine.
 
-Query: `lang=nl|en|de|fr` · `premium=0|1` · `trial=1` (with premium=1: in the free month) · `onboarded=0` (first start) · `detect=0` (accessibility off) ·
-`usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `done=1` (first app "Done for today") · `friend=Sam` (gambling and adult sites locked, Sam has the key) · `overlay=0|1` (show on top) · `empty=1` (no use at
+Query: `lang=nl|en` · `premium=0|1` · `trial=1` (with premium=1: in the free month) · `onboarded=0` (first start) · `detect=0` (accessibility off) ·
+`usage=0` (no usage access) · `notif=0` (no notifications) · `grant=1` (a switch goes on when the app sends you to it) · `days=N` (days since install) · `apps=N` (chosen apps) · `game=0` (no game yet) · `news=1` (the morning) · `skin=coral` · `name=Sushi` · `look=dark|light` · `friend=Sam` (gambling and 18+ sites locked, Sam has the key) · `overlay=0|1` (show on top) · `empty=1` (no use at
 all) · `locale=en-US` (AM/PM and $) · `at=2026-12-21T22:45` (fixed time, UTC).
 
-**The phone pictures on the website** come from here too. Do this whenever a screen, a name or a slogan changes
-(CLAUDE.md, "One change, everywhere"), so the homepage never shows an old app:
+Two scripts use the whole app at once. Run both after a change on a screen:
 
 ```bash
-node tools/preview/site-shots.js en,nl & node tools/preview/site-shots.js de,fr & wait   # all screens, four languages
-node tools/preview/site-shots.js en,nl,de,fr sharecard,today                              # only these
+node tools/preview/walk.js "$PREVIEW_DIR/dist" 1/8        # someone using the app: 1/8 to 8/8, two at a time
+IN=en node tools/preview/fits.js "$PREVIEW_DIR/dist" /pause,/today   # three phone sizes: hidden buttons and cut-off texts
 ```
 
 - New native functions or packages need a stand-in in `shims/` (and in `metro.config.js`).
 - New stored settings can be filled in `shims/seed.js`.
 - `python3 tools/preview/sheet.py out.png a.png b.png:0:900` puts pictures side by side (needs Pillow, in a venv).
 - `node tools/preview/keys.js` lists texts without a translation and texts nobody uses.
-- `node tools/preview/widgets.js <outdir>` draws both home-screen widgets from their real code, in four languages, on
+- `node tools/preview/widgets.js <outdir>` draws both home-screen widgets from their real code, in both languages, on
   narrow and wide widgets, with normal and large system text, and lists every text that gets cut off. Run it after
   every change to `src/widgets` or to a text on a widget.
 - `adjustsFontSizeToFit` does nothing in a browser, so such a text can show as `CUT` here and fit on a phone.

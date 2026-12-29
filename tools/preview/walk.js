@@ -89,7 +89,7 @@ let bad = 0, n = 0, turn = 0;
       const first = /Ga lezen/.test(await m.text()) ? 'lezen' : 'wandelen', second = first === 'lezen' ? 'wandelen' : 'lezen';
       await m.tap(/Een ander idee/); await m.see('de pijltjes geven een ander', new RegExp(`Ga ${second}`), new RegExp(`Ga ${first}`));
       await m.p.getByRole('button', { name: new RegExp(`Ga ${second}`) }).last().click(); await m.p.waitForTimeout(120); await m.p.clock.runFor(500);
-      await m.see('de schildpad gaat mee, en je krijgt schelpen', [/Veel leesplezier!|Lekker wandelen!/, /\+5/]);
+      await m.see('de schildpad gaat mee, en je krijgt schelpen', [/Een echt boek\. Respect!|Neem de tijd!/, /\+5/]);
       await m.p.clock.runFor(1500); await m.settle(); await m.go('/race'); const after = await m.mine(); m.ok('vijf schelpen erbij in de race', after === before + 5, `${before} → ${after}`);
       await m.go('/week'); await m.see('je maand telt mee', /\d+ keer koos je voor iets anders/);
       await m.wait(3); await m.open(IG); await m.see('de volgende keer weer een ander', new RegExp(`Ga ${first}`)); await m.leave(new RegExp(`Ga ${first}`));
@@ -170,18 +170,18 @@ let bad = 0, n = 0, turn = 0;
       await m.leave(/^Klaar$/); await m.wait(60 * 3); await m.open(IG); await m.see('na 12:00 zijn de andere minuten er nog', /Nog 86 minuten vandaag/);
     }),
     walk('De avond', `${day}22:26:00+01:00`, '', async (m) => {
-      await m.open(IG); await m.wait(0.15); await m.tap(/Open voor 10 min/); await m.wait(4.2); await m.see('om 22:30 slaapt hij, ook halverwege', [/Welterusten/, /Dicht tot 07:00/, /Je apps slapen ook/]);
+      await m.open(IG); await m.wait(0.15); await m.tap(/Open voor 10 min/); await m.wait(4.2); await m.see('om 22:30 slaapt hij, ook halverwege', [/Welterusten/, /Dicht tot 07:00/, /Je apps slapen al/]);
       await m.leave(/^Klaar$/); await m.go('/today'); await m.see('Vandaag slaapt mee', [/Welterusten/, /07:00/]);
       await m.wait(60 * 8.7); await m.open(YT); await m.see('om zeven uur is alles er weer', /Nog 90 minuten vandaag/);
     }),
-    walk('Schild omhoog', `${day}14:30:00+01:00`, '&plans=0', async (m) => {
-      await m.tap(/^Schild omhoog$/); await m.see('hoelang, met de schelpen erbij', [/Hoelang\?/, /15m \| \+7/, /1u \| \+30/]); await m.tap(/^15m$/, 'radio'); await m.tap(/Schild 15m omhoog/);
-      await m.see('alles dicht', /14:4[5-6]/); await m.open(IG); await m.see('hij houdt de wacht', [/Schild omhoog/, /Al je apps zijn even dicht/, /Dicht tot 14:4/]);
-      await m.tap(/Schild omlaag/); await m.see('schild omlaag: weer de gewone vraag', /Nog 37 minuten vandaag/); await m.leave(/Iets anders doen/);
-      await m.go('/today'); await m.tap(/^Schild omhoog$/); await m.tap(/^1u$/, 'radio'); await m.tap(/Zet het op slot/, 'switch'); await m.tap(/Schild 1u omhoog/); if (/Ja, op slot/.test(await m.text())) await m.tap(/Ja, op slot/);
-      await m.open(TT); await m.see('op slot: geen weg terug', /even dicht/, /Schild omlaag/); await m.leave(/Iets anders doen/);
+    walk('In turtle mode', `${day}14:30:00+01:00`, '&plans=0', async (m) => {
+      await m.tap(/^Ga in turtle mode$/); await m.see('hoelang, met de schelpen erbij', [/Hoelang\?/, /15m \| \+7/, /1u \| \+30/]); await m.tap(/^15m$/, 'radio'); await m.tap(/15m in turtle mode/);
+      await m.see('alles dicht', /14:4[5-6]/); await m.open(IG); await m.see('hij houdt de wacht', [/Turtle mode/, /Al je apps zijn dicht\. Goede keuze/, /Dicht tot 14:4/]);
+      await m.tap(/Stop turtle mode/); await m.see('gestopt: weer de gewone vraag', /Nog 37 minuten vandaag/); await m.leave(/Iets anders doen/);
+      await m.go('/today'); await m.tap(/^Ga in turtle mode$/); await m.tap(/^1u$/, 'radio'); await m.tap(/Zet het op slot/, 'switch'); await m.tap(/1u in turtle mode/); if (/Ja, op slot/.test(await m.text())) await m.tap(/Ja, op slot/);
+      await m.open(TT); await m.see('op slot: geen weg terug', /Al je apps zijn dicht/, /Stop turtle mode/); await m.leave(/Iets anders doen/);
       await m.wait(61); await m.open(TT); await m.see('na een uur weer gewoon', /Nog 37 minuten vandaag/); await m.leave(/Iets anders doen/);
-      await m.go('/today'); await m.see('en de opdracht is gelukt', /Schild (15|30) minuten omhoog/);
+      await m.go('/today'); await m.see('en de opdracht is gelukt', /(15|30) minuten in turtle mode/);
     }),
     // The made-up phone is on these apps for two hours every day: that fits in three.
     walk('De volgende ochtend', `${day}14:30:00+01:00`, '&plans=0&instead=read&agree=180', async (m) => {
@@ -194,14 +194,7 @@ let bad = 0, n = 0, turn = 0;
       await m.wait(60 * 17.5); await m.go('/deal'); await m.go('/today'); await m.wait(0.05);
       await m.see('een reserveschild vangt het op, zonder verwijt', /Je reserveschild ving het op/); await m.tap(/^Op naar vandaag/); await m.see('en de rij blijft staan', /33 dagen/, /Je reserveschild/);
     }),
-    walk('Iemand met losse limieten', `${day}14:30:00+01:00`, '&old=1&used=0', async (m) => {
-      await m.see('ziet één keer wat er nieuw is', [/Hoi! Ik ben je schildpad/, /Nog over vandaag/]); await m.tap(/^Kom op$/); await m.see('en dan niet meer', /Nog over vandaag/, /Hoi! Ik ben je schildpad/);
-      await m.go('/plans'); await m.see('de bedtijd zit nu in de afspraak, het studeren bleef', /Studeren/, /Bedtijd/); await m.go('/deal'); await m.see('de afspraak telt de oude limieten op', [/mijn 3 apps samen 2u 30m per dag/, /22:30/]);
-    }),
-    walk('Iemand met een afspraak per app', `${day}14:30:00+01:00`, '&old=2', async (m) => {
-      await m.go('/deal'); await m.see('wordt één afspraak', /mijn 3 apps samen (\d+ minuten|\du)/);
-    }),
-    walk('Een oude dag met een getal te weinig', `${day}14:30:00+01:00`, '&old=2&broken=1', async (m) => {
+    walk('Een oude dag met een getal te weinig', `${day}14:30:00+01:00`, '&broken=1', async (m) => {
       await m.see('Vandaag blijft kloppen', /Nog over vandaag/); await m.open(IG); await m.see('en het schild ook', /Haal even adem/); await m.leave(/Iets anders doen/); await m.go('/week'); await m.see('en Week', /Tijd terug/);
     }),
     walk('Gratis', `${day}14:30:00+01:00`, '&free=1', async (m) => {
@@ -212,9 +205,9 @@ let bad = 0, n = 0, turn = 0;
     }),
     walk('Een nieuwe klant', `${day}14:30:00+01:00`, '&onboarded=0&used=0&free=1', async (m) => {
       const steps = [
-        ['welcome', /Pak je leven terug/, /Kom op/], ['reveal', /per dag op je telefoon/, /Wat is dat bij elkaar/], ['years', /Dat is \d+,\d jaar/, /Laat zien hoe/],
+        ['welcome', /Traag wint\./, /Kom maar op/], ['reveal', /per dag op je telefoon/, /Wat is dat bij elkaar/], ['years', /Dat is \d+,\d jaar/, /Laat zien hoe/],
         ['moves', /Zo speel je het/, /Mijn apps kiezen/], ['apps', /3 aan/, /Doorgaan/], ['deal', /Maak een afspraak met je schildpad/, /Afgesproken!/],
-        ['shield', /Maak zijn schild vol|Zijn schild is vol/, /Doorgaan|Kom op|Verder/], ['widget', /Hij kan op je beginscherm wonen/, /Niet nu/], ['done', /Hoe heet hij/, /We gaan beginnen/],
+        ['shield', /Maak zijn schild vol|Zijn schild is vol/, /Doorgaan|Kom op|Verder/], ['widget', /Hij kan op je beginscherm wonen/, /Niet nu/], ['done', /Dit is Nitro\. Hij is niet snel\./, /We gaan beginnen/],
       ];
       for (const [step, says, button] of steps) { m.ok(`stap ${step}`, m.where() === `/onboarding/${step}`, m.where()); await m.see(`  ${says.source}`, says); if (step === 'done') await m.tap(/^Sushi$/, 'radio'); await m.tap(button); }
       await m.see('daarna gratis of Premium, met de prijs bij de knop', [/Een bewaker voor al je apps/, /Vandaag \| Niets/, /€39,99, één keer per jaar/]); await m.tap(/Doorgaan met de gratis versie/);
@@ -240,7 +233,7 @@ let bad = 0, n = 0, turn = 0;
       await m.leave(/Iets anders doen/); await m.go('/settings/sites'); await m.tap(/reddit\.com weer openen/); await m.open('com.android.chrome'); await m.p.evaluate(() => window.phone.browse('www.reddit.com')); await m.settle(); await m.see('van de lijst: geen schild', /Een website dichtzetten/, /Haal even adem/);
     }),
     walk('Alles verwijderen', `${day}14:30:00+01:00`, '&name=Flash&skin=coral', async (m) => {
-      await m.go('/more'); await m.tap(/Alles verwijderen/); await m.settle(); const t = await m.text(); m.ok('weer bij het begin', /Pak je leven terug|Alles verwijderen/.test(t), t);
+      await m.go('/more'); await m.tap(/Alles verwijderen/); await m.settle(); const t = await m.text(); m.ok('weer bij het begin', /Traag wint\.|Alles verwijderen/.test(t), t);
     }),
   ]);
   await b.close(); srv.close(); console.log(`\n${bad ? `${bad} van de ${n} FOUT` : `alle ${n} goed`}`); process.exit(bad ? 1 : 0);

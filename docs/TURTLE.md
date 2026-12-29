@@ -1,9 +1,41 @@
-# Turtle Mode: de app opnieuw, als spel met een schildpad (proef)
+# Turtle Mode: een eigen app, voor jongeren
 
-Voor Geoff. Alleen op de branch `schildpad` en in de testapp; de echte app op `main` en de website zijn niet veranderd.
-2026-12-28: "We gaan de app herbouwen met een andere naam en logo. Neem de foto als leidraad voor de nieuwe app. Het moet helemaal gamified
-zijn met ranking en speels zijn. Met een eigen turtle als 'schild' [...] de app moet de afspraken als basis nemen. Maak de hele app zo."
-De versie hiervoor (`docs/AFSPRAAK.md`, branch `afspraak`) blijft als reservekopie staan.
+Voor Geoff. Alles van deze app staat op de branch `schildpad`. ScreenLimit staat op `main` en verandert hier niet door.
+
+- 2026-12-28: "We gaan de app herbouwen met een andere naam en logo. Neem de foto als leidraad voor de nieuwe app. Het moet helemaal gamified
+  zijn met ranking en speels zijn. Met een eigen turtle als 'schild' [...] de app moet de afspraken als basis nemen."
+- 2026-12-29: "Ja doe alles, het mag gewoon een nieuwe app worden, ik denk dat deze versie meer op de jongeren gericht zal zijn. Dus ook de
+  marketing, anders dan ScreenLimit."
+
+Wat jij zelf moet doen (naam nakijken, domein, Play Console) staat in **`docs/TURTLE-STAPPEN.md`**. Hoe we hem laten zien staat in
+**`docs/MARKETING.md`**, de winkelpagina in `store/` en de website in `site/`.
+
+## Voor wie
+
+**16 tot 25 jaar.** Scholieren, studenten en wie net werkt, die uren kwijt zijn aan TikTok, Instagram en YouTube.
+
+- Jongeren van 15 tot 35 zitten 3,9 uur per dag op sociale media. Bijna twee derde vindt dat te veel, en 39% wilde dat het nooit was
+  uitgevonden ([Emerce](https://www.emerce.nl/?p=6954819)). Ze willen dus wel, maar een app die streng doet of ze de les leest, werkt niet.
+- Niet voor kinderen. Google keurt een winkelpagina af die kinderen aantrekt als de app niet voor kinderen is
+  ([regels](https://support.google.com/googleplay/android-developer/answer/9867159?hl=en)). Beelden laten daarom studeren, werk, slapen en
+  vrienden zien.
+- Onder de 18 staat bij Premium: "Vraag het eerst aan je ouders."
+
+## Hoe hij praat
+
+De schildpad heet **Nitro**, tot jij hem anders noemt. "Dit is Nitro. Hij is niet snel." Traag, droog en trouw. Nooit boos, nooit streng.
+
+| Moment | Wat hij zegt |
+|---|---|
+| Slogan | Traag wint. / Slow wins. |
+| Alles dicht | Al je apps zijn dicht. Goede keuze. |
+| Nacht | Je apps slapen al. Nu jij nog. |
+| Een dag die misging | Gisteren won de haas. Kan iedereen gebeuren. |
+| Race | 4e. Geen haast. |
+| Pauze is om | Rond rustig af. Ik kom eraan. Langzaam. |
+
+**Turtle mode** is de knop waarmee je alles even dichtzet (eerst "Schild omhoog"), en het is de zin die mensen moeten gaan zeggen: "Ik zit in
+turtle mode."
 
 ## Het idee
 
@@ -15,7 +47,7 @@ Een schildpad bewaakt je apps. Zijn schild is het schild, en jij speelt het enig
 
 ## De naam
 
-**Turtle Mode**, in de winkel "Turtle Mode: Screen Time Guard" (precies 30 tekens). De naam zegt wat je doet: je telefoon in schildpadstand.
+**Turtle Mode.** De naam zegt wat je doet: je telefoon in schildpadstand.
 Nagekeken op 2026-12-28: geen app met die naam in Google Play, en turtlemode.app, getturtlemode.com en turtlemodeapp.com zijn vrij
 (turtlemode.com is bezet). Een zoekopdracht op internet vond op 2026-12-29 ook geen app of merk met die naam, maar dat is geen bewijs.
 **Nog niet nagekeken:** het merkenregister en de App Store. Het register laat geen automatische zoekopdrachten toe; Geoff kijkt zelf op
@@ -23,7 +55,8 @@ https://www.tmdn.org/tmview (naam intypen, klassen 9 en 42). Op de iPhone bestaa
 [schildpad](https://apps.apple.com/us/app/id6740893646) en een [slak met "Shell Mode"](https://apps.apple.com/app/id6757734582).
 Reservenamen: Turtlock en Turti.
 
-De naam staat op één plek (`src/config/brand.ts`). Anders noemen: daar veranderen, en `tools/rename.py` voor de vertaalde teksten.
+De naam staat op één plek (`src/config/brand.ts`). Anders noemen: daar veranderen, en `tools/rename.py` voor de vertaalde teksten. De naam in
+Google Play staat in `store/LISTING.md`.
 
 ## De afspraak
 
@@ -42,9 +75,8 @@ Dat heeft iedereen. Elk gekleurd woord is een knop. Met de **+** kies je regels 
 - Een eigen limiet zit altijd **binnen** het totaal. Is het totaal op, dan is alles dicht.
 - Strenger geldt meteen, ruimer pas de volgende dag. Een dag begint om 06:00.
 - Alleen de tijd die je echt in een app zit telt. Ben je binnen een minuut terug, dan komt er geen nieuw schild.
-- Los daarvan: **Schild omhoog** (alles even dicht), **vaste tijden** (Studeren op werkdagen van 9 tot 12) en **websites**.
-- De noodknop staat op elk schild, één keer per dag voor alles samen. Niet op gok- en pornosites.
-- Wie een oudere versie had, houdt zijn apps, minuten en oude dagen (`src/services/settleIn.ts`).
+- Los daarvan: **turtle mode** (alles even dicht), **vaste tijden** (Studeren op werkdagen van 9 tot 12) en **websites**.
+- De noodknop staat op elk schild, één keer per dag voor alles samen. Niet op gok- en 18+ sites.
 
 ## Wat de schildpad laat zien
 
@@ -54,7 +86,7 @@ Dat heeft iedereen. Elk gekleurd woord is een knop. Met de **+** kies je regels 
 | Zoveel minuten achter elkaar om | Hij staat ervoor met zijn schild | Lime |
 | Op voor vandaag | Hij kruipt in zijn schild, bordje "Dicht" | Goud |
 | Nacht | Hij slaapt met een slaapmuts | Blauw |
-| Schild omhoog of een vaste tijd | Hij houdt de wacht | Blauw |
+| Turtle mode of een vaste tijd | Hij houdt de wacht | Blauw |
 | Een app of site die altijd dicht blijft | Hij houdt de wacht, met een slot | Koraal |
 
 Elke situatie heeft één vast beeld, dat nooit wisselt (Geoff, 2026-12-24).
@@ -63,7 +95,7 @@ Elke situatie heeft één vast beeld, dat nooit wisselt (Geoff, 2026-12-24).
 
 Alles wordt geteld uit wat de telefoon toch al opschreef (`src/game/rules.ts`, met tests).
 
-- **Schelpen.** Dag gelukt 50, halve dag 20, minuten over tot 30, weggelopen 5 (hooguit 6 keer per dag), schild omhoog 1 per 2 minuten (tot
+- **Schelpen.** Dag gelukt 50, halve dag 20, minuten over tot 30, weggelopen 5 (hooguit 6 keer per dag), turtle mode 1 per 2 minuten (tot
   anderhalf uur per dag), een opdracht 15, alle drie nog eens 15.
 - **Dagen op rij.** Een gelukte dag telt erbij. Een halve dag laat de rij **wachten**, en breekt hem niet. Elke 7 dagen win je een reserveschild
   (hooguit 2) dat één slechte dag opvangt.
@@ -103,15 +135,14 @@ Gratis is alles, voor één app. Premium is al je apps samen (prijzen zoals op 2
 
 ## Nagekeken
 
-- **593 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
-- **29 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **ruim 60 schermen op drie telefoonmaten** met de
+- **550 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
+- **27 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **ruim 60 schermen op drie telefoonmaten** met de
   Android-knoppen (`tools/preview/fits.js`), in het Nederlands en Engels: geen knop zit erachter en geen tekst is afgekapt.
 - **Nagemaakt Android 14:** start, schild, balkje naast de klok, het schild dat na 3 minuten vanzelf komt, weglopen met +5, de race, en de
   widget op het beginscherm. Gevonden en opgelost: 's nachts stonden de klok en de Android-knoppen donker op donker, met een witte waas onderaan;
   vette letters vielen terug op de letter van Android; en stoppen bij het tweede schild leverde geen schelpen op.
-- **Over testapp 19 heen geïnstalleerd**, op datzelfde Android: het schild blijft aan, de losse afspraken worden er één, en de oude widget op het
-  beginscherm verandert vanzelf in die van de schildpad. Het spel begint die dag op nul. Gevonden: één ontbrekend getal in een oude dag maakte
-  overal "NaN" van. `wholeLog` in `src/lib/deal.ts` vult dat nu aan, en de wandelingen keuren elk scherm met een kapot getal af.
+- Gevonden: één ontbrekend getal in een oude dag maakte overal "NaN" van. `wholeLog` in `src/lib/deal.ts` vult dat nu aan, en de wandelingen
+  keuren elk scherm met een kapot getal af.
 - **Nog niet:** een echte telefoon, en Android 15 of 16.
 
 ## Waar het staat
@@ -122,17 +153,17 @@ Gratis is alles, voor één app. Premium is al je apps samen (prijzen zoals op 2
   zijn schild leeglopen.
 - `src/widgets/`: de widgets, met dezelfde tekeningen. `ClockPill.kt`: het groene balkje naast de klok.
 - `tools/turtle/`: maakt de tekeningen (`build_poses.py`, `build_things.py`), de iconen (`icons.py`) en de letters voor de widget (`fonts.py`).
-- `tools/preview/`: elk scherm in een browser bekijken (`README.md`). `&look=dark` voor de avond, `&news=1` voor de ochtend, `&old=1` voor
-  iemand die overstapt.
+- `tools/preview/`: elk scherm in een browser bekijken (`README.md`). `&look=dark` voor de avond, `&news=1` voor de ochtend.
 
-## Als dit de echte app wordt
+## Los van ScreenLimit
 
-1. **De naam eerst laten nakijken** in het merkenregister (EUIPO en BOIP), en dan het domein kopen.
-2. Duits en Frans schrijven (nu Engels waar een tekst nieuw is), en de handleiding.
-3. Website, winkelteksten en -beelden, e-mails, sociale accounts en geplande taken op de nieuwe naam en stijl.
-4. **Google Play:** de pakketnaam `com.getscreenlimit.app` kan blijven; alleen naam, icoon en beelden veranderen. In de verklaring over
-   toegankelijkheid moet de nieuwe naam staan, en de video moet opnieuw.
-5. De testknoppen eruit (`src/simple/`, `src/deal/TestCard.tsx`, `src/deal/NewHere.tsx`).
+- **Eigen app-id:** `app.turtlemode` (testapp: `app.turtlemode.test`). Ze kunnen naast elkaar op één telefoon staan.
+- **Weggehaald**, omdat deze app het niet nodig heeft: accounts, vrienden uitnodigen, studentenprijs, de handleiding, overstappen van een oude
+  versie, Duits en Frans, en alles van de website en winkelpagina van ScreenLimit.
+- **Eigen teksten, beelden en slogan.** Google staat niet toe dat één maker apps uitbrengt die te veel op elkaar lijken
+  ([regels](https://support.google.com/googleplay/android-developer/answer/9899034?hl=en)).
+- **Eigen privacytekst en voorwaarden** (`src/data/legal.json`), in de app en op de website dezelfde.
+- Vóór de echte versie gaan de testknoppen eruit (`src/simple/`, `src/deal/TestCard.tsx`).
 
 ## Later
 

@@ -1,3 +1,6 @@
+> **Dit is de geschiedenis van ScreenLimit, tot en met 2026-12-28.** Sinds 2026-12-29 is Turtle Mode een eigen app; wat daarvoor geldt staat in
+> `TURTLE.md`. Dit bestand legt alleen nog uit waarom oudere code is zoals hij is.
+
 # Product decisions
 
 Decisions Geoff made after using the first build. Where these conflict with

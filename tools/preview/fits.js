@@ -1,4 +1,4 @@
-// node tools/preview/fits.js <dist> [filter]
+// node tools/preview/fits.js <dist> [part of a route, or several with commas]
 // Opens the screens of the browser build on phones of three sizes, with a status bar at
 // the top and Android's own three buttons at the bottom, and says where the main button
 // is out of sight, anything you can tap is hidden behind those buttons, or a text is cut
@@ -15,12 +15,13 @@ const Q = `lang=${LANGUAGE}&apps=3&premium=1`;
 const FIRST = `lang=${LANGUAGE}&apps=3&onboarded=0`;
 const ROUTES = [
   ...['welcome', 'access', 'reveal', 'years', 'moves', 'apps', 'deal', 'shield', 'widget', 'done'].map((r) => [`/onboarding/${r}`, ['deal', 'shield', 'widget', 'done'].includes(r) ? `${FIRST}&chosen=1&detect=0` : FIRST]),
-  ['/today', Q], ['/deal', Q], ['/race', Q], ['/week', Q], ['/more', Q], ['/deal?rules=1', `${Q}&rules=1`], ['/plans', Q], ['/plan', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/invite', Q], ['/value', Q], ['/shields', Q],
+  ['/today', Q], ['/deal', Q], ['/race', Q], ['/week', Q], ['/more', Q], ['/deal?rules=1', `${Q}&rules=1`], ['/plans', Q], ['/plan', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/value', Q], ['/shields', Q],
   ['/today?news=1', `${Q}&news=1`], ['/paywall', `lang=${LANGUAGE}&apps=3&free=1`], ['/paywall?source=onboarding', `lang=${LANGUAGE}&apps=3&free=1`], ['/week-story', Q],
   ...['ask', 'moreFirst', 'more', 'extra', 'used', 'own', 'times', 'night', 'plan', 'quiet', 'done', 'never', 'often'].map((d) => [`/pause/deal?demo=${d}`, `${Q}&instead=read,walk`]),
+  ['/settings/legal?page=privacy', Q], ['/settings/legal?page=terms', Q],
   ['/pause/site?demo=1', Q], ['/pause/site-blocked?host=bet365.com&category=gambling', Q],
   ...['about', 'age', 'apps', 'language', 'library', 'oem', 'permissions', 'site-key', 'sites', 'subscription', 'time-back', 'widgets'].map((r) => [`/settings/${r}`, Q]),
-].filter((r) => r[0].includes(only));
+].filter((r) => only.split(',').some((part) => r[0].includes(part)));
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
