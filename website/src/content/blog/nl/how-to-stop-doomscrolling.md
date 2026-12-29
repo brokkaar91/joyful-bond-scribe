@@ -89,7 +89,7 @@ Zo doe je het: ga naar Instellingen, dan Meldingen, en zet alles uit van sociale
 
 ## 4. Leg je telefoon buiten bereik als het ertoe doet
 
-In een bekende [studie uit 2017](https://www.journals.uchicago.edu/doi/10.1086/691462) met bijna 800 studenten zagen Adrian Ward en collega's dat mensen minder denkruimte over hadden voor testen als hun telefoon op tafel lag, zelfs uitgeschakeld, dan wanneer hij in een andere kamer lag. Niet elke herhaling vond hetzelfde: [een studie uit 2021 met 302 deelnemers](https://www.bps.org.uk/research-digest/revisiting-brain-drain-effect) zag geen verschil. Toch raadden zelfs die onderzoekers af om je telefoon op je bureau te laten liggen.
+In een bekende [studie uit 2017](https://www.journals.uchicago.edu/doi/10.1086/691462) met bijna 800 studenten zagen Adrian Ward en collega's dat mensen minder denkruimte over hadden voor testen als hun telefoon op tafel lag, zelfs uitgeschakeld, dan wanneer hij in een andere kamer lag. Niet elke herhaling vond hetzelfde: [een studie uit 2021 met 302 deelnemers](https://www.bps.org.uk/research-digest/revisiting-brain-drain-effect) zag geen verschil. Toch raadden zelfs die onderzoekers af om je telefoon op je bureau te laten liggen. Je telefoon beïnvloedt ook wat je onthoudt: wat je hem laat bewaren, slaat je brein zelf minder op. Daarover gaat ons stuk over [cognitief uitbesteden](/nl/blog/cognitive-offloading).
 
 Zo doe je het: bij geconcentreerd werken, studeren en slapen gaat de telefoon naar een andere kamer, of in elk geval in een tas achter je. 's Nachts haalt een simpele wekker de belangrijkste reden weg waarom je telefoon naast je bed ligt.
 

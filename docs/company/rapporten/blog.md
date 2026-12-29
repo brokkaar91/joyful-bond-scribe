@@ -1,5 +1,5 @@
 # Blog: laatste run
 
-- Datum: 2026-12-28
-- Gedaan: "Digital detox weekend: a 48-hour plan with a checklist" / "Digitale detox: een weekendplan van 48 uur, met checklist" (/blog/digital-detox-weekend), eerste onderwerp in de wachtrij. Links naar /features/app-timers, de calculator en best-app-blockers-android; gelinkt vanuit 3 oudere artikelen per taal. Nederlandse versie leunt op UvA-onderzoek (1.674 volwassenen, 55,3% "te veel"), UvA-focusgroepen en imec.
-- Mislukt: geen `related`-lijst aangevuld (alleen block-websites heeft plek en past niet). VRT-artikel over Digimeter 2026 en de PubMed-pagina van een tweede overzicht waren niet te openen; niet gebruikt.
+- Datum: 2026-12-29
+- Gedaan: "Cognitive offloading: what the Google effect does to your memory" / "Cognitief uitbesteden: wat het Google-effect met je geheugen doet" (/blog/cognitive-offloading), eerste onderwerp in de wachtrij. Links naar /features/app-timers, /features/focus-mode, de calculator en best-app-blockers-android; gelinkt vanuit how-to-stop-doomscrolling en healthy-screen-time-adults in beide talen. Nederlandse versie met CBS-cijfers over AI-gebruik (2025 en 2026).
+- Mislukt: geen `related`-lijst aangevuld (alle passende lijsten zitten vol). Niet te openen en dus niet als bron gebruikt: het origineel van Sparrow e.a. in Science, het nieuwe MRI-onderzoek van Gilbert (Scientific Reports, beschreven via UCL), de ChatGPT-essaystudie (arXiv) en de Donders-blog in het Nederlands.

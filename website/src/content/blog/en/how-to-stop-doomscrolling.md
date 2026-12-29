@@ -85,7 +85,7 @@ How to do it: open Settings, then Notifications, and switch off everything from 
 
 ## 4. Keep the phone out of reach when it matters
 
-In a well-known [2017 study](https://www.journals.uchicago.edu/doi/10.1086/691462) with nearly 800 students, Adrian Ward and colleagues found that people had less cognitive capacity available on tests when their phone was on the desk, even switched off, than when it was in another room. Not every replication has found the same effect: [a 2021 study of 302 people](https://www.bps.org.uk/research-digest/revisiting-brain-drain-effect) saw no difference. Even those researchers advised against keeping phones on desks at work.
+In a well-known [2017 study](https://www.journals.uchicago.edu/doi/10.1086/691462) with nearly 800 students, Adrian Ward and colleagues found that people had less cognitive capacity available on tests when their phone was on the desk, even switched off, than when it was in another room. Not every replication has found the same effect: [a 2021 study of 302 people](https://www.bps.org.uk/research-digest/revisiting-brain-drain-effect) saw no difference. Even those researchers advised against keeping phones on desks at work. Your phone also shapes what you remember: whatever you let it hold for you, your brain tends to store less of, as our guide to [cognitive offloading](/blog/cognitive-offloading) explains.
 
 How to do it: for focused work, study and sleep, put the phone in another room, or at least in a bag behind you. At night, a cheap alarm clock removes the main reason the phone sleeps next to you.
 
