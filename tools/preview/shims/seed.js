@@ -50,7 +50,7 @@ export async function seed(h) {
   for (let ago = Math.min(40, cfg.days); ago >= (cfg.used ? 0 : 1); ago--) {
     const all = cfg.agree ?? 90;
     log[key(new Date(now - ago * DAY))] = Object.fromEntries(chosen.map((a, i) => {
-      const min = (minutes, more = {}) => [a[0], { spent: Math.round(minutes) * 60000, run: 0, left: 0, opens: Math.ceil(minutes / 9), passed: Math.ceil(minutes / 7), extras: 0, extra: 0, day: cfg.agree, ...more }];
+      const min = (minutes, more = {}) => [a[0], { spent: Math.round(minutes) * 60000, run: 0, left: 0, opens: Math.ceil(minutes / 9), passed: Math.ceil(minutes / 7), extras: 0, ...(cfg.broken ? {} : { extra: 0 }), day: cfg.each ? [30, 20, 60, null][i % 4] : cfg.agree, ...more }];
       if (ago > 0) return min(all * share[i] * (0.6 + rnd(ago, i) * 0.35), { emergency: i === 0 && (ago === 12 || ago === 25), did: instead.length > 0 && ago % 2 === 0 ? { [instead[(ago / 2 + i) % instead.length]]: 1 } : {} });
       const together = chosen.reduce((sum, _, k) => sum + (used[k] ?? 0), 0);
       // `&left=3`: so many minutes left today; used=all: none.

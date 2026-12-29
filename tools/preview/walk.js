@@ -37,7 +37,7 @@ let bad = 0, n = 0, turn = 0;
         return out.join(' | ');
       })).replace(/\u00a0/g, ' '),
       /** What is on screen must match all of these, and none of `not`. */
-      async see(what, yes, not = []) { const t = await me.text(), all = [t, t.replace(/ \| /g, ' ')]; const has = (r) => all.some((x) => r.test(x)); me.ok(what, [yes].flat().every(has) && ![not].flat().some(has), t); },
+      async see(what, yes, not = []) { const t = await me.text(), all = [t, t.replace(/ \| /g, ' ')]; const has = (r) => all.some((x) => r.test(x)); if (/NaN|undefined|\[object|Infinity|\bnull\b/.test(t)) me.ok(`${what}: geen kapotte getallen`, false, t); me.ok(what, [yes].flat().every(has) && ![not].flat().some(has), t); },
       async open(pkg) { await p.evaluate((x) => window.phone.open(x), pkg); await settle(); },
       async home() { await p.evaluate(() => window.phone.home()); await settle(); },
       async wait(min) { await p.clock.runFor(Math.round(min * 60000)); await settle(); },
@@ -200,6 +200,9 @@ let bad = 0, n = 0, turn = 0;
     }),
     walk('Iemand met een afspraak per app', `${day}14:30:00+01:00`, '&old=2', async (m) => {
       await m.go('/deal'); await m.see('wordt één afspraak', /mijn 3 apps samen (\d+ minuten|\du)/);
+    }),
+    walk('Een oude dag met een getal te weinig', `${day}14:30:00+01:00`, '&old=2&broken=1', async (m) => {
+      await m.see('Vandaag blijft kloppen', /Nog over vandaag/); await m.open(IG); await m.see('en het schild ook', /Haal even adem/); await m.leave(/Iets anders doen/); await m.go('/week'); await m.see('en Week', /Tijd terug/);
     }),
     walk('Gratis', `${day}14:30:00+01:00`, '&free=1', async (m) => {
       await m.see('één app telt', [/van je 90 minuten/, /Instagram is je gratis app/, /Bewaak al mijn apps/]);

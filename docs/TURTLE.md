@@ -103,12 +103,15 @@ Gratis is alles, voor één app. Premium is al je apps samen (prijzen zoals op 2
 
 ## Nagekeken
 
-- **592 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
-- **28 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **ruim 60 schermen op drie telefoonmaten** met de
+- **593 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
+- **29 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **ruim 60 schermen op drie telefoonmaten** met de
   Android-knoppen (`tools/preview/fits.js`), in het Nederlands en Engels: geen knop zit erachter en geen tekst is afgekapt.
 - **Nagemaakt Android 14:** start, schild, balkje naast de klok, het schild dat na 3 minuten vanzelf komt, weglopen met +5, de race, en de
   widget op het beginscherm. Gevonden en opgelost: 's nachts stonden de klok en de Android-knoppen donker op donker, met een witte waas onderaan;
   vette letters vielen terug op de letter van Android; en stoppen bij het tweede schild leverde geen schelpen op.
+- **Over testapp 19 heen geïnstalleerd**, op datzelfde Android: het schild blijft aan, de losse afspraken worden er één, en de oude widget op het
+  beginscherm verandert vanzelf in die van de schildpad. Het spel begint die dag op nul. Gevonden: één ontbrekend getal in een oude dag maakte
+  overal "NaN" van. `wholeLog` in `src/lib/deal.ts` vult dat nu aan, en de wandelingen keuren elk scherm met een kapot getal af.
 - **Nog niet:** een echte telefoon, en Android 15 of 16.
 
 ## Waar het staat
