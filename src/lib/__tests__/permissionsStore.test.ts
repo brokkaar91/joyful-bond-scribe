@@ -1,11 +1,11 @@
-import type { PermissionStatus } from '@/native/PauseLoopNative';
+import type { PermissionStatus } from '@/native/TurtleNative';
 
 import { usePermissions } from '@/store/permissions';
 
 let mockStatus: PermissionStatus;
 let mockTell: (s: PermissionStatus) => void = () => undefined;
-jest.mock('@/native/PauseLoopNative', () => ({
-  PauseLoopNative: {
+jest.mock('@/native/TurtleNative', () => ({
+  TurtleNative: {
     available: true,
     getPermissionStatus: () => Promise.resolve(mockStatus),
     onPermissionChange: (listener: (s: PermissionStatus) => void) => {

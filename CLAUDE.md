@@ -5,8 +5,8 @@
 > ScreenLimit lives on `main`, with its own website and store page. Never merge this branch into `main`, and never change
 > ScreenLimit from here, without Geoff's yes.
 
-**Read `docs/TURTLE.md` first**: what the app does, how it looks and why. `docs/DECISIONS.md` is ScreenLimit's history, up to
-2026-12-28. It explains older code; where it conflicts with TURTLE.md, TURTLE.md wins.
+**Read `docs/TURTLE.md` first**: what the app does, how it looks and why. The code grew out of ScreenLimit; its history (`docs/DECISIONS.md`)
+stayed in that repository.
 
 ## What we are building
 An Android app for people from 16 to 25 who lose hours to TikTok, Instagram and YouTube. A turtle guards your apps, and you
@@ -43,7 +43,7 @@ Slow, dry, loyal. Nitro is never angry, never cute on purpose, never a coach. Sh
 
 ## Tech stack
 - React Native with Expo SDK 53 (development build, not Expo Go), TypeScript strict. Navigation: Expo Router. State: Zustand.
-- Kotlin in `modules/pauseloop-native` (its old name stays: renaming a native module is risky, and users never see it).
+- Kotlin in `modules/turtle-native`.
 - SQLite on the phone. Everything stays there. RevenueCat only for buying Premium.
 - App id `app.turtlemode`; the test app is `app.turtlemode.test` ("Turtle Mode Test"), so the two can live side by side.
 - `targetSdkVersion 36`, `minSdkVersion 28`.

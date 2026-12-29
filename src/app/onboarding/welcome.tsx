@@ -7,7 +7,7 @@ import { GuardedApps, Icon, LogoLockup, PrimaryButton, Reveal, ScreenBackground,
 import { SCROLL_PACKAGES } from '@/data/apps';
 import { language, tr } from '@/i18n';
 import { LANGUAGES, languageName } from '@/i18n/detect';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { useSettings } from '@/store/settings';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
@@ -26,7 +26,7 @@ export default function Welcome() {
 
   // The apps that pull and are really on this phone, when Android lets us see them.
   useEffect(() => {
-    void PauseLoopNative.getInstalledApps()
+    void TurtleNative.getInstalledApps()
       .then((installed) => {
         const mine = installed.filter((a) => a.packageName in SCROLL_PACKAGES).map((a) => ({ pkg: a.packageName, label: a.label }));
         if (mine.length >= 3) setApps(mine.slice(0, 6));

@@ -95,10 +95,10 @@ jest.mock('expo-router', () => ({
   },
 }));
 
-jest.mock('../../native/PauseLoopNative', () => ({
+jest.mock('../../native/TurtleNative', () => ({
   SCREEN_OFF: 'screen.off',
   HOME_SCREEN: 'home.screen',
-  PauseLoopNative: {
+  TurtleNative: {
     available: true,
     start: async () => undefined,
     stop: async () => undefined,

@@ -20,7 +20,7 @@ import type { Firmness, PauseShape } from '@/lib/firmness';
 import { chooseArm, isSuccess, updateArm, type LabArmId } from '@/lib/lab';
 import { SAME_VISIT_MS } from '@/config/constants';
 import { graceUntil } from '@/lib/pauseDecision';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 import { useSettings } from './settings';
 
@@ -131,7 +131,7 @@ export function graceKey(packageName: string, site?: string | null): string {
 function tellNative(packageName: string): void {
   const s = usePause.getState();
   const until = Math.max(s.grace[packageName] ?? 0, s.unlocked[packageName] ?? 0);
-  void PauseLoopNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
+  void TurtleNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
 }
 
 export const usePause = create<PauseState>((set, get) => ({

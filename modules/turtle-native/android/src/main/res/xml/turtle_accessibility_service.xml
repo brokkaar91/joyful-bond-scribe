@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The accessibility service configuration.
+
+  isAccessibilityTool is NOT set: Turtle Mode is not an accessibility tool and
+  must not claim to be one (CLAUDE.md rule 2).
+
+  flagRetrieveInteractiveWindows and canRetrieveWindowContent are needed for two
+  things. To read the address bar of a browser, for Site block (and Browser AI):
+  the service keeps a runtime allow-list of packages whose content it may inspect;
+  that list is empty unless the user blocks a website, and window content is
+  ignored for every other package. And to see where the clock stands in the
+  phone's own status bar, so the time that is left can stand next to it: only
+  while a turn runs, and no other window is looked into (ClockPill.kt). We never request flagRequestFilterKeyEvents, never type, and
+  never perform actions inside other apps.
+
+  Scroll events are not asked for: how far someone scrolls is not measured.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+  android:canRetrieveWindowContent="true"
+  android:notificationTimeout="100"
+  android:description="@string/turtle_accessibility_description" />

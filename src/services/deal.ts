@@ -4,7 +4,7 @@ import { isSessionActive } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { closesNext, quietOf, type Closings, type Skips } from '@/lib/plan';
 import { foregroundIntervals } from '@/lib/usage';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { emergencyBack } from '@/services/emergency';
 import { hideLastMinute, showLastMinute } from '@/services/notifications';
 import { hideTurnClock, showTurnClock } from '@/services/turnClock';
@@ -54,7 +54,7 @@ export async function doneSince(packageName: string): Promise<number | undefined
 /** While Turtle Mode is not running, Android wakes it for this app only once its time is over. */
 async function tellNative(packageName: string, moment: DealMoment | null): Promise<void> {
   const until = moment?.state.kind === 'open' ? moment.state.until : 0;
-  await PauseLoopNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
+  await TurtleNative.setQuietUntil(packageName, new Date(until)).catch(() => undefined);
 }
 
 // ------------------------------------------------------------------ while they are in the app
@@ -112,7 +112,7 @@ export async function watchDeal(app: { packageName: string; label: string }, now
   // At six a new day begins, with new minutes: then this is worked out again.
   due = Math.min(first, newDayAt(now).getTime());
   await Promise.all([
-    PauseLoopNative.scheduleCheck(packageName, new Date(due)).catch(() => undefined),
+    TurtleNative.scheduleCheck(packageName, new Date(due)).catch(() => undefined),
     turnClock && moment.state.kind === 'open' ? showTurnClock(app, moment, now) : hideTurnClock(),
   ]);
 }
@@ -132,7 +132,7 @@ export async function stopDealWatch(left?: { packageName: string; at: number }):
     // Back within a minute brings up nothing, also while Turtle Mode is not running.
     await tellNative(left.packageName, await dealStateOf(left.packageName, new Date(left.at)));
   }
-  await Promise.all([PauseLoopNative.cancelCheck().catch(() => undefined), hideLastMinute(), hideTurnClock()]);
+  await Promise.all([TurtleNative.cancelCheck().catch(() => undefined), hideLastMinute(), hideTurnClock()]);
 }
 
 /**
@@ -162,7 +162,7 @@ export async function settleVisit(now = new Date()): Promise<void> {
   try {
     // From well before it: the app was open already when they passed its shield.
     const from = since - 6 * 60 * 60_000;
-    const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), now);
+    const { events, ignored } = await TurtleNative.getUsageEvents(new Date(from), now);
     const seen = foregroundIntervals(events, from, until, ignored).filter((i) => i.pkg === pkg && i.end > since);
     // Together with the times they came back since.
     if (events.length > 0) return await s.leave(pkg, Math.max(since, ...seen.map((i) => i.end)), seen.reduce((ms, i) => ms + i.end - Math.max(i.start, since), 0));

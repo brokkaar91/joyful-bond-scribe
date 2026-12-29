@@ -4,7 +4,7 @@ import { dayKey } from '@/lib/day';
 import { minutesOver, weeklyGain } from '@/lib/deal';
 import { foregroundIntervals, fullDaysSince, sumPackages, type DayUsage } from '@/lib/usage';
 import { buildWeekStory, keyStart, weekHistory, type SpentOn, type StoryDay, type StoryInput, type WeekStory } from '@/lib/weekStory';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import * as systemUsage from '@/services/usage';
 import { activeApps } from '@/lib/premium';
 import { dealToday, useDeal } from '@/store/deal';
@@ -54,7 +54,7 @@ export async function loadWeekStory(now = new Date()): Promise<WeekStory> {
   const first = thisWeek[0]?.key ?? dayKey(now);
   const end = keyStart(thisWeek[thisWeek.length - 1]?.key ?? first) + DAY_MS;
 
-  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(keyStart(first)), new Date(end));
+  const { events, ignored } = await TurtleNative.getUsageEvents(new Date(keyStart(first)), new Date(end));
   const intervals = foregroundIntervals(events, keyStart(first), end, ignored).filter((iv) => chosen.has(iv.pkg));
 
   const db = getDb();

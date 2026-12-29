@@ -1,7 +1,7 @@
 import { Alert } from 'react-native';
 
 import { tr } from '@/i18n';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 /**
  * "Put … on your home screen": Android asks the user in its own dialog.
@@ -9,7 +9,7 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
  * places a widget by itself.
  */
 export async function addWidget(name: string): Promise<void> {
-  const asked = await PauseLoopNative.requestPinWidget(name);
+  const asked = await TurtleNative.requestPinWidget(name);
   if (asked) return;
   Alert.alert(
     tr('Add a widget'),

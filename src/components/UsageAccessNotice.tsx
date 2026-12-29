@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
 import { PrimaryButton } from './Buttons';
@@ -32,7 +32,7 @@ export default function UsageAccessNotice({ what = tr('your screen time') }: { w
       <Text style={[t.body, { fontSize: 15, lineHeight: 22, color: c.textSecondary }]}>
         {tr('Your numbers come from Android’s own screen-time log on this phone. Without that switch there is nothing real to show, and we never guess.')}
       </Text>
-      <PrimaryButton label={tr('Allow usage access')} onPress={() => void PauseLoopNative.openUsageAccessSettings()} />
+      <PrimaryButton label={tr('Allow usage access')} onPress={() => void TurtleNative.openUsageAccessSettings()} />
     </GlassCard>
   );
 }

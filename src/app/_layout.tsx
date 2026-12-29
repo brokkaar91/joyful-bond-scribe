@@ -26,7 +26,7 @@ import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { Bars, ThemeProvider, useTheme } from '@/theme';
 import { useGame } from '@/game/store';
 
@@ -81,7 +81,7 @@ export default function RootLayout() {
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load(), useGame.getState().load()]);
-      const waiting = await PauseLoopNative.hasPendingPause().catch(() => false);
+      const waiting = await TurtleNative.hasPendingPause().catch(() => false);
       if (cancelled) return;
       useStart.setState({ waiting });
       setReady(true);

@@ -55,4 +55,4 @@ s = subset.Subsetter(options)
 s.populate(text='0123456789:')
 s.subset(digits)
 digits.recalcBBoxes = False
-digits.save(HERE / 'modules/pauseloop-native/android/src/main/assets/clock-digits.ttf')
+digits.save(HERE / 'modules/turtle-native/android/src/main/assets/clock-digits.ttf')

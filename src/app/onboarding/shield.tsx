@@ -18,7 +18,7 @@ import {
 } from '@/components';
 import { APP_NAME } from '@/config/brand';
 import { STEP } from '@/lib/onboardingSteps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { usePermissions } from '@/store/permissions';
 import { useUsage } from '@/store/usage';
@@ -86,7 +86,7 @@ export default function ShieldStep() {
 
   function ask(key: Row['key']) {
     if (key === 'accessibility') setSheet('why');
-    else void PauseLoopNative.openUsageAccessSettings();
+    else void TurtleNative.openUsageAccessSettings();
   }
 
   /** "Not now": without the Accessibility Service there is a slower way, when it can work at all. */
@@ -153,7 +153,7 @@ export default function ShieldStep() {
             <>
               <PrimaryButton
                 label={tr('Open settings')}
-                onPress={() => void (perms.usageStats ? PauseLoopNative.openOverlaySettings() : PauseLoopNative.openUsageAccessSettings())}
+                onPress={() => void (perms.usageStats ? TurtleNative.openOverlaySettings() : TurtleNative.openUsageAccessSettings())}
               />
               <TextButton label={tr('Later')} onPress={next} />
             </>

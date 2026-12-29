@@ -1,7 +1,7 @@
 import { calendarDaysBetween, dayKey, lastCompleteDays, lastDays } from '@/lib/day';
 import { lastNightWindow, lateNight, type LateNight } from '@/lib/lastNight';
 import { dailyUsage, foregroundIntervals, fullDaysSince, type DayUsage } from '@/lib/usage';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { storeDays, storedDays } from '@/services/dayStore';
 
 /**
@@ -37,7 +37,7 @@ async function readLog(days: DayWindow[], now: Date): Promise<{ days: DayUsage[]
   if (!first || !last) return { days: [], logStart: Infinity };
   const from = first.start.getTime() - LOOKBACK_MS;
   const to = Math.min(last.end.getTime(), now.getTime());
-  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
+  const { events, ignored } = await TurtleNative.getUsageEvents(new Date(from), new Date(to));
   const intervals = foregroundIntervals(events, from, to, ignored);
   return { days: dailyUsage(intervals, days), logStart: events.reduce((min, e) => Math.min(min, e.t), Infinity) };
 }
@@ -131,7 +131,7 @@ export async function lastNightUse(isPull: (pkg: string) => boolean, now = new D
   const night = lastNightWindow(now);
   const from = night.start - LOOKBACK_MS;
   const to = Math.min(night.end, now.getTime());
-  const { events, ignored } = await PauseLoopNative.getUsageEvents(new Date(from), new Date(to));
+  const { events, ignored } = await TurtleNative.getUsageEvents(new Date(from), new Date(to));
   return lateNight(foregroundIntervals(events, from, to, ignored), isPull, now);
 }
 

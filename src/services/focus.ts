@@ -7,7 +7,7 @@ import { tr } from '@/i18n';
 import { startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { keepShieldTime } from '@/game/facts';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { dealsChanged } from '@/services/deal';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 
@@ -21,7 +21,7 @@ import { updateFocusWidget } from '@/widgets/timeLeftState';
 export async function startFocus(minutes: number, packages: string[]): Promise<DeepPauseSession> {
   const next = startSession({ label: tr('Turtle mode'), minutes, packages, unbreakable: false, now: new Date() });
   await insertDeepPauseSession(next);
-  await PauseLoopNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
+  await TurtleNative.scheduleDeepPause(next.id, new Date(next.startedAt), new Date(next.endsAt));
   await dealsChanged(next.packages);
   void updateFocusWidget(next);
   return next;
@@ -40,7 +40,7 @@ export async function endFocus(session: DeepPauseSession): Promise<void> {
   // The minutes it did stand still count in the game.
   await keepShieldTime(session.startedAt, Date.now()).catch(() => undefined);
   await deleteDeepPauseSession(session.id);
-  await PauseLoopNative.cancelDeepPause(session.id);
+  await TurtleNative.cancelDeepPause(session.id);
   await dealsChanged(session.packages);
   void updateFocusWidget(null);
 }

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { BRAND_ICONS } from '@/data/brandIcons';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 /**
  * The real app icons, read once from the phone's own launcher list (the
@@ -30,7 +30,7 @@ export const useAppIcons = create<IconsState>((set, get) => ({
     if (get().loaded) return Promise.resolve();
     loading ??= (async () => {
       try {
-        const apps = await PauseLoopNative.getInstalledApps();
+        const apps = await TurtleNative.getInstalledApps();
         const icons: Record<string, string> = {};
         const labels: Record<string, string> = {};
         const categories: Record<string, number> = {};

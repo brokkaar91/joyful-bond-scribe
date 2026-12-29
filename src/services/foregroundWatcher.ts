@@ -21,7 +21,7 @@ import {
 } from '@/db/repositories';
 import { dayKey } from '@/lib/day';
 import { isSuccess, updateArm } from '@/lib/lab';
-import { HOME_SCREEN, PauseLoopNative, SCREEN_OFF, type ForegroundEvent } from '@/native/PauseLoopNative';
+import { HOME_SCREEN, TurtleNative, SCREEN_OFF, type ForegroundEvent } from '@/native/TurtleNative';
 import { dealStateOf, firstDeal, lastMinute, settleVisit, stopDealWatch, timerCame, timerMissed, watchDeal } from '@/services/deal';
 import { useDeal } from '@/store/deal';
 import { useInstead } from '@/store/instead';
@@ -115,7 +115,7 @@ async function showSiteBlock(packageName: string, category: SiteCategory): Promi
   pausePending = true;
   try {
     if (!(await mayComeUp())) return;
-    if (!(await PauseLoopNative.showPause(packageName, 'site-blocked')) && PauseLoopNative.available) return;
+    if (!(await TurtleNative.showPause(packageName, 'site-blocked')) && TurtleNative.available) return;
     shown({ packageName, label: '', kind: 'site', resume: inside });
     router.push({ pathname: '/pause/site-blocked', params: { package: packageName, category } });
   } finally {
@@ -135,8 +135,8 @@ function busy(): boolean {
  * as shown, and stood waiting for the next time Turtle Mode was opened.
  */
 async function mayComeUp(): Promise<boolean> {
-  if (!PauseLoopNative.available || (Platform.OS === 'android' && Number(Platform.Version) < 29)) return true;
-  const phone = await PauseLoopNative.getPermissionStatus();
+  if (!TurtleNative.available || (Platform.OS === 'android' && Number(Platform.Version) < 29)) return true;
+  const phone = await TurtleNative.getPermissionStatus();
   return phone.accessibility || phone.overlay;
 }
 
@@ -179,12 +179,12 @@ export async function startForegroundWatcher(): Promise<void> {
   await Promise.all([readPauseWindows(), useDeal.getState().load(), useInstead.getState().load()]);
   await settleVisit();
   await syncNativeWatchLists();
-  await PauseLoopNative.start();
+  await TurtleNative.start();
 
-  const foreground = PauseLoopNative.onForeground((e) => void onEvent(e));
+  const foreground = TurtleNative.onForeground((e) => void onEvent(e));
   if (foreground) subscriptions.push(foreground);
 
-  const browser = PauseLoopNative.onBrowserUrl((e) => {
+  const browser = TurtleNative.onBrowserUrl((e) => {
     // Gambling and adult sites come first: they are blocked, not paused.
     const guarded = guardCategories.length > 0 ? categoryOf(e.host, guardCategories) : null;
     if (guarded) {
@@ -215,7 +215,7 @@ export async function startForegroundWatcher(): Promise<void> {
   // A watched app was opened while this JavaScript was not running (after a
   // reboot, or once Android had closed the app). The native side brought the
   // app up for it and left the package here for us to decide on.
-  const pending = await PauseLoopNative.consumePendingPause();
+  const pending = await TurtleNative.consumePendingPause();
   // A gambling or adult site, opened while nothing was listening: "site|category|package".
   const site = pending?.startsWith('site|') ? pending.split('|') : null;
   if (site && (site[1] === 'gambling' || site[1] === 'adult') && site[2]) {
@@ -229,7 +229,7 @@ export async function startForegroundWatcher(): Promise<void> {
     });
     // Nothing to show after all (a grace window, a module switched off): step
     // back out of the way to the app the user opened.
-    if (!busy()) await PauseLoopNative.closePause();
+    if (!busy()) await TurtleNative.closePause();
   }
 }
 
@@ -240,7 +240,7 @@ function removeSubscriptions(): void {
 
 export function stopForegroundWatcher(): void {
   removeSubscriptions();
-  void PauseLoopNative.stop();
+  void TurtleNative.stop();
 }
 
 /**
@@ -281,9 +281,9 @@ export async function syncNativeWatchLists(): Promise<void> {
   // Every app of the agreement, at any hour: while they are in it, it is quiet (setQuietUntil).
   const { deals, thinkFirst } = split(apps);
   await useDeal.getState().cover(deals, () => firstDeal(deals));
-  await PauseLoopNative.setWatchedPackages([...deals, ...thinkFirst]);
+  await TurtleNative.setWatchedPackages([...deals, ...thinkFirst]);
   // While Turtle Mode is not running, the native side may bring it forward only for these.
-  await PauseLoopNative.setWakeRules([...deals, ...thinkFirst]);
+  await TurtleNative.setWakeRules([...deals, ...thinkFirst]);
 
   // Only the browsers' address bar is ever read; no other app is looked into.
   const contentPackages: string[] = [];
@@ -293,12 +293,12 @@ export async function syncNativeWatchLists(): Promise<void> {
   // Gambling and adult sites (free, src/lib/siteGuard.ts): the address bar is
   // read while at least one of the two is switched on.
   guardCategories = SITE_GUARD_ENABLED ? activeCategories(await currentSiteGuard()) : [];
-  await PauseLoopNative.setGuardRules(encodeCategoryRules(guardCategories));
+  await TurtleNative.setGuardRules(encodeCategoryRules(guardCategories));
   if (browserAiOn() || blockedSites.length > 0 || guardCategories.length > 0) {
     const { BROWSER_PACKAGES } = await import('@/data/apps');
     contentPackages.push(...BROWSER_PACKAGES);
   }
-  await PauseLoopNative.setContentReadingPackages([...new Set(contentPackages)]);
+  await TurtleNative.setContentReadingPackages([...new Set(contentPackages)]);
 }
 
 async function handleForeground(event: ForegroundEvent): Promise<void> {
@@ -502,7 +502,7 @@ async function askFirst(packageName: string, category: 'scroll' | 'ai', label: s
     isNight: settings.nightModeEnabled && isNightHour(new Date()),
   });
   const route = category === 'ai' ? 'think-first' : 'site';
-  if (!(await PauseLoopNative.showPause(packageName, route)) && PauseLoopNative.available) {
+  if (!(await TurtleNative.showPause(packageName, route)) && TurtleNative.available) {
     // We cannot show anything, so do not leave a half-finished pause recorded.
     await pause.resolve('opened');
     return letIn();
@@ -546,7 +546,7 @@ async function decideDeal(packageName: string, label: string | undefined, due: b
     const night = settings.nightModeEnabled && isNightHour(new Date());
     await pause.begin({ packageName, appLabel: about.label, category: 'scroll', shape: pauseShape(settings.firmness.scroll, 0), isNight: night });
   }
-  if (!(await PauseLoopNative.showPause(packageName, 'deal')) && PauseLoopNative.available) {
+  if (!(await TurtleNative.showPause(packageName, 'deal')) && TurtleNative.available) {
     await pause.resolve('opened', { timed: true });
     if (!due) enterApp(about);
     return;
@@ -632,8 +632,8 @@ export async function leavePause(to: 'home' | 'app'): Promise<void> {
     if (was.kind !== 'site') enterApp({ packageName: was.packageName, label: was.label });
     else if (was.resume) enterApp(was.resume);
   }
-  if (to === 'home') await PauseLoopNative.goHome();
-  else await PauseLoopNative.closePause();
+  if (to === 'home') await TurtleNative.goHome();
+  else await TurtleNative.closePause();
   closePauseRoutes();
 }
 

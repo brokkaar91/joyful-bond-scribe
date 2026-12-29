@@ -14,7 +14,7 @@ import {
   useOnShow,
 } from '@/components';
 import { tr } from '@/i18n';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { openAccessibilityWithConsent } from '@/services/accessibility';
 import { allowNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
@@ -80,7 +80,7 @@ export default function PermissionsSettings() {
         on={perms.usageStats}
       >
         {perms.usageStats ? null : (
-          <PrimaryButton label={tr('Allow usage access')} onPress={() => void PauseLoopNative.openUsageAccessSettings()} />
+          <PrimaryButton label={tr('Allow usage access')} onPress={() => void TurtleNative.openUsageAccessSettings()} />
         )}
       </Item>
 
@@ -95,9 +95,9 @@ export default function PermissionsSettings() {
         optional={accessibilityOn}
       >
         {perms.overlay ? null : accessibilityOn ? (
-          <TextButton label={tr('Switch it on anyway, so the backup is ready')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
+          <TextButton label={tr('Switch it on anyway, so the backup is ready')} onPress={() => void TurtleNative.openOverlaySettings()} />
         ) : (
-          <PrimaryButton label={tr('Allow showing on top')} onPress={() => void PauseLoopNative.openOverlaySettings()} />
+          <PrimaryButton label={tr('Allow showing on top')} onPress={() => void TurtleNative.openOverlaySettings()} />
         )}
       </Item>
 

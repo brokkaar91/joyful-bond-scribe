@@ -18,7 +18,7 @@ KEEP_FILES = {'src/simple/RealAppCard.tsx', 'tools/rename.py'}
 # Texts about the real app next to the test app: their names stay as they are.
 about_real = set(re.findall(r"tr\('((?:[^'\\]|\\.)*)'", (ROOT / 'src/simple/RealAppCard.tsx').read_text())) if (ROOT / 'src/simple/RealAppCard.tsx').exists() else set()
 
-files = [p for folder, kinds in [('src', ('.ts', '.tsx')), ('modules/pauseloop-native', ('.kt', '.xml', '.js', '.ts')), ('plugins', ('.js',)), ('tools', ('.js', '.py', '.sh'))] for p in (ROOT / folder).rglob('*') if p.suffix in kinds and 'node_modules' not in p.parts and 'build' not in p.parts]
+files = [p for folder, kinds in [('src', ('.ts', '.tsx')), ('modules/turtle-native', ('.kt', '.xml', '.js', '.ts')), ('plugins', ('.js',)), ('tools', ('.js', '.py', '.sh'))] for p in (ROOT / folder).rglob('*') if p.suffix in kinds and 'node_modules' not in p.parts and 'build' not in p.parts]
 files += [ROOT / 'app.config.ts', ROOT / 'scripts/build-local.sh']
 total = 0
 for path in files:

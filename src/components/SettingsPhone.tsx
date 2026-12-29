@@ -6,7 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { LISTED_NAME } from '@/config/trial';
 import { tr } from '@/i18n';
 import { switchSteps, type SwitchKind, type TapStep } from '@/lib/switchSteps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { space, useTheme } from '@/theme';
 
 import Icon from './Icon';
@@ -46,7 +46,7 @@ export default function SettingsPhone({ kind }: { kind: SwitchKind }) {
   const { c, t, reducedMotion } = useTheme();
   const [phone, setPhone] = useState<{ maker: string; dark: boolean } | null>(null);
   useEffect(() => {
-    void Promise.all([PauseLoopNative.getOemName().catch(() => ''), PauseLoopNative.isSystemDark().catch(() => true)]).then(([maker, dark]) => setPhone({ maker, dark }));
+    void Promise.all([TurtleNative.getOemName().catch(() => ''), TurtleNative.isSystemDark().catch(() => true)]).then(([maker, dark]) => setPhone({ maker, dark }));
   }, []);
   if (!phone) return <View style={{ height: H + 34 }} />;
   const steps = switchSteps(kind, phone.maker);

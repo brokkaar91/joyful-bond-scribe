@@ -1,0 +1,7 @@
+{
+  "name": "turtle-native",
+  "version": "0.1.0",
+  "description": "Foreground detection and the pause launcher for Turtle Mode (Android only).",
+  "main": "index.ts",
+  "private": true
+}

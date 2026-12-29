@@ -16,8 +16,8 @@ const mockAsk = jest.fn();
 const mockKept = new Map<string, DayUsage>();
 let mockBroken = false;
 
-jest.mock('@/native/PauseLoopNative', () => ({
-  PauseLoopNative: { getUsageEvents: (...args: unknown[]) => mockAsk(...args) },
+jest.mock('@/native/TurtleNative', () => ({
+  TurtleNative: { getUsageEvents: (...args: unknown[]) => mockAsk(...args) },
 }));
 jest.mock('@/services/dayStore', () => ({
   storedDays: async (first: string, last: string) => {

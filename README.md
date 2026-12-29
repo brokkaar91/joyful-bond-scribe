@@ -22,7 +22,7 @@ src/
   store/        What the app remembers (Zustand, SQLite)
   services/     The watcher, notifications, buying Premium
   data/         Known apps, legal texts
-modules/pauseloop-native/   Kotlin: sees which app opens, puts the shield on screen, the pill next to the clock
+modules/turtle-native/   Kotlin: sees which app opens, puts the shield on screen, the pill next to the clock
 site/           The website: one page, privacy and terms
 store/          The Google Play page: texts and pictures
 marketing/      Clips and the plan for young people

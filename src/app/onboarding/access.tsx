@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 
 import { BottomSheet, GlassCard, HiddenWeek, Icon, OnboardingStep, PrimaryButton, SettingsPhone, TextButton } from '@/components';
 import { STEP } from '@/lib/onboardingSteps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { useOnboarding } from '@/store/onboarding';
 import { usePermissions } from '@/store/permissions';
 import { space, useTheme } from '@/theme';
@@ -45,7 +45,7 @@ export default function Access() {
         title={tr('No problem. We’re not in a hurry.')}
         subtitle={tr('You still get your turtle. Your numbers appear as soon as you allow usage access, any time, from Today.')}
         ctaLabel={tr('Allow it after all')}
-        onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
+        onContinue={() => void TurtleNative.openUsageAccessSettings()}
         skipLabel={tr('Continue without')}
         onSkip={() => router.push('/onboarding/moves')}
       >
@@ -88,7 +88,7 @@ export default function Access() {
               label={tr('Open settings')}
               onPress={() => {
                 setHow(false);
-                void PauseLoopNative.openUsageAccessSettings();
+                void TurtleNative.openUsageAccessSettings();
               }}
             />
             <TextButton label={tr('Not now')} onPress={() => { setHow(false); setDeclined(true); }} />

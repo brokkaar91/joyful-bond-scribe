@@ -8,7 +8,7 @@ import { listApps, upsertApp } from '@/db/repositories';
 import { groupFor, PULL_GROUPS } from '@/lib/appGroups';
 import { preselect, type RankedApp } from '@/lib/appRanking';
 import { averageDaily, perPackageDaily } from '@/lib/usage';
-import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
+import { TurtleNative, type InstalledApp } from '@/native/TurtleNative';
 import * as systemUsage from '@/services/usage';
 import { useSettings, type Baseline } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -46,7 +46,7 @@ export default function Apps() {
       // half-finished today would drag every average down.
       // Whatever cannot be read comes back empty: this step must always open.
       const [installed, days, stored] = await Promise.all([
-        PauseLoopNative.getInstalledApps().catch(() => []),
+        TurtleNative.getInstalledApps().catch(() => []),
         systemUsage.completeDays(7).catch(() => []),
         listApps().catch(() => []),
       ]);

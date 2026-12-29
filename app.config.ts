@@ -4,7 +4,7 @@ import type { ExpoConfig } from 'expo/config';
  * Turtle Mode — Expo config.
  * The Android manifest entries the native module needs (accessibility service,
  * foreground service, overlay permission, <queries>) are added by the config
- * plugin in modules/pauseloop-native/plugin.
+ * plugin in modules/turtle-native/plugin.
  */
 /** The test app next to the real one; same switch and same addresses as src/config/trial.ts. */
 const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
@@ -70,7 +70,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     'expo-router',
-    './modules/pauseloop-native/plugin/withPauseLoopNative',
+    './modules/turtle-native/plugin/withTurtleNative',
     // No veil behind Android's three buttons: our own colors go on under them (SystemBars in src/app/_layout.tsx colors the buttons).
     ['react-native-edge-to-edge', { android: { parentTheme: 'Default', enforceNavigationBarContrast: false } }],
     // The widgets on the home screen (src/widgets): first the turtle with what is left, in one row (Geoff, 2026-12-27),

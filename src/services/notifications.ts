@@ -8,7 +8,7 @@ import { NEVER_ASKED, timeToAskNotifications, type NotificationsAsked } from '@/
 import { trialReminder } from '@/lib/trial';
 import { getSetting, setSetting } from '@/db/repositories';
 import { tr } from '@/i18n';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -70,7 +70,7 @@ export async function allowNotifications(): Promise<boolean> {
   const now = await Notifications.getPermissionsAsync();
   let on = now.granted;
   if (!on && now.canAskAgain) on = (await Notifications.requestPermissionsAsync()).granted;
-  else if (!on) await PauseLoopNative.openNotificationSettings();
+  else if (!on) await TurtleNative.openNotificationSettings();
   // Planned in the setup, but Android drops what it may not show.
   if (on) await scheduleWeeklyReport().catch(() => undefined);
   await usePermissions.getState().refresh();

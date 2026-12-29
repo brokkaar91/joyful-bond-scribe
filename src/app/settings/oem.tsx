@@ -3,7 +3,7 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { GlassButton, GlassCard, SettingsScreen } from '@/components';
 import { guideFor, OEM_GUIDES, type OemGuide } from '@/data/oem';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { space, useTheme } from '@/theme';
 import { tr } from '@/i18n';
 
@@ -14,7 +14,7 @@ export default function Oem() {
   const [manufacturer, setManufacturer] = useState('');
 
   useEffect(() => {
-    void PauseLoopNative.getOemName().then((name) => {
+    void TurtleNative.getOemName().then((name) => {
       setManufacturer(name);
       setGuide(guideFor(name));
     });
@@ -41,7 +41,7 @@ export default function Oem() {
             label={tr('Open the right setting')}
             onPress={() => {
               void (async () => {
-                const opened = await PauseLoopNative.openOemAutostartSettings();
+                const opened = await TurtleNative.openOemAutostartSettings();
                 // Turtle Mode's own page in Android's settings: Battery is on it.
                 if (!opened) await Linking.openSettings();
               })();

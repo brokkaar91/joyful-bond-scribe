@@ -9,7 +9,7 @@ import { upsertApp } from '@/db/repositories';
 import { appName } from '@/lib/appName';
 import type { Firmness } from '@/lib/firmness';
 import { STEP } from '@/lib/onboardingSteps';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { useMeasured } from '@/store/onboarding';
 import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
@@ -50,7 +50,7 @@ export default function AiStep() {
   // NO11 only for people with an AI app: the AI apps on this phone are the
   // ones chosen; with none, Think first stays on for later and the step is skipped.
   useEffect(() => {
-    void PauseLoopNative.getInstalledApps()
+    void TurtleNative.getInstalledApps()
       .then(async (installed) => {
         const mine = installed.map((a) => a.packageName).filter((pkg) => pkg in AI_PACKAGES);
         if (mine.length > 0) {

@@ -39,7 +39,7 @@ def sub(p, a, b):
 
 
 # The phone parts: our own native module and a database that starts filled.
-sub(W + '/src/native/PauseLoopNative.ts', "  if (Platform.OS !== 'android') return null;",
+sub(W + '/src/native/TurtleNative.ts', "  if (Platform.OS !== 'android') return null;",
     "  if (typeof window !== 'undefined') return (require('../../shims/phone') as { phone: NativeModuleShape }).phone;")
 sub(W + '/src/db/index.ts', '  await migrate(handle);\n',
     "  await migrate(handle);\n  await (require('../../shims/seed') as { seed: (h: unknown) => Promise<void> }).seed(handle);\n")

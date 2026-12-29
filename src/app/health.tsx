@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, NotificationsAsk, PrimaryButton, TextButton, useOnShow } from '@/components';
 import { APP_NAME } from '@/config/brand';
 import { protectionStatus } from '@/lib/protection';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 import { turnAccessibilityOn } from '@/services/accessibility';
 import { allowNotifications, canAskNotifications } from '@/services/notifications';
 import { usePermissions } from '@/store/permissions';
@@ -104,12 +104,12 @@ export default function Health() {
                 {status === 'off' && perms.usageStats && !perms.overlay ? (
                   <TextButton
                     label={tr('Or allow showing on top, for the slower backup')}
-                    onPress={() => void PauseLoopNative.openOverlaySettings()}
+                    onPress={() => void TurtleNative.openOverlaySettings()}
                   />
                 ) : status === 'off' ? (
                   <TextButton
                     label={tr('Use usage access instead (slower)')}
-                    onPress={() => void PauseLoopNative.openUsageAccessSettings()}
+                    onPress={() => void TurtleNative.openUsageAccessSettings()}
                   />
                 ) : null}
               </>

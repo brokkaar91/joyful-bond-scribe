@@ -8,8 +8,8 @@ import { clearUsageCache, completeDays } from '../../services/usage';
 const mockGetUsageEvents = jest.fn();
 const getUsageEvents = mockGetUsageEvents;
 
-jest.mock('@/native/PauseLoopNative', () => ({
-  PauseLoopNative: { getUsageEvents: (...args: unknown[]) => mockGetUsageEvents(...args) },
+jest.mock('@/native/TurtleNative', () => ({
+  TurtleNative: { getUsageEvents: (...args: unknown[]) => mockGetUsageEvents(...args) },
 }));
 
 // Nothing kept yet: every day comes from Android here (see keptDays.test.ts).

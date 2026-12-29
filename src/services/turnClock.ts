@@ -1,7 +1,7 @@
 import { tr } from '@/i18n';
 import { leftMs, type DealMoment } from '@/lib/deal';
 import { formatLeft } from '@/lib/format';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 /**
  * The time that is left, next to the phone's own clock, for as long as they are
@@ -13,7 +13,7 @@ export async function showTurnClock(app: { packageName: string; label: string },
   const { state } = moment;
   if (state.kind !== 'open' || state.until <= now.getTime()) return;
   const left = state.why === 'emergency' ? null : leftMs(moment, now.getTime());
-  await PauseLoopNative.showTurnClock(app.packageName, new Date(state.until), {
+  await TurtleNative.showTurnClock(app.packageName, new Date(state.until), {
     title: left === null ? app.label : tr('{app}, {time} left today', { app: app.label, time: formatLeft(Math.ceil(left / 60_000)) }),
     text: tr('Then your shield is back.'),
     unit: tr('min'),
@@ -22,5 +22,5 @@ export async function showTurnClock(app: { packageName: string; label: string },
 }
 
 export async function hideTurnClock(): Promise<void> {
-  await PauseLoopNative.hideTurnClock().catch(() => undefined);
+  await TurtleNative.hideTurnClock().catch(() => undefined);
 }

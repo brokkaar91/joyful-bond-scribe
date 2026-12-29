@@ -2,7 +2,7 @@ import * as SQLite from 'expo-sqlite';
 
 import { ALL_TABLES, MIGRATIONS, SCHEMA_VERSION } from './schema';
 
-const DB_NAME = 'pauseloop8.db';
+const DB_NAME = 'turtle.db';
 
 let db: SQLite.SQLiteDatabase | null = null;
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;

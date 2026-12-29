@@ -4,7 +4,7 @@
  * gewoon een nieuwe app worden"), next to ScreenLimit and with nothing of it.
  *
  * The name under the icon and the app's address are also in app.config.ts, and
- * the native texts are in modules/pauseloop-native (tools/rename.py does both).
+ * the native texts are in modules/turtle-native (tools/rename.py does both).
  */
 export const APP_NAME = 'Turtle Mode';
 /** The two halves of the wordmark. */

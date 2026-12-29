@@ -1,0 +1,12 @@
+<resources>
+  <string name="turtle_accessibility_description">Turtle Mode moet weten welke app je opent, zodat je schild op het juiste moment kan komen. Het ziet de naam van de app die open is, en zet de tijd die je nog hebt naast de klok van je telefoon. Alleen als je websites dichtzet (je eigen lijst, of gok- en 18+ sites), kijkt het ook naar het adres in je browser, nooit naar de pagina. Het leest nooit je berichten of wat je typt, tikt of typt nooit voor je, en er gaat niets van je telefoon af.</string>
+  <string name="turtle_service_channel">Je schild</string>
+  <string name="turtle_service_notification">Je schildpad let op je apps.</string>
+  <string name="turtle_stopped_channel">Turtle Mode staat uit</string>
+  <string name="turtle_stopped_title">Je schild staat uit</string>
+  <string name="turtle_stopped_text">Android heeft Turtle Mode uitgezet, dus je apps gaan open zonder schild. Tik om het weer aan te zetten.</string>
+  <string name="turtle_widget_timeleft">Mijn schildpad</string>
+  <string name="turtle_widget_timeleft_desc">Wat je vandaag nog hebt, in zijn schild. Met één tik zijn al je apps even dicht.</string>
+  <string name="turtle_widget_screentime">Totale schermtijd</string>
+  <string name="turtle_widget_screentime_desc">Je totale schermtijd van vandaag, alle apps samen, naast je gewone dag. Kies hoe hij eruitziet in Turtle Mode.</string>
+</resources>

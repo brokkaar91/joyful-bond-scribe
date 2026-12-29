@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 
 import { getSetting, setSetting } from '@/db/repositories';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 /**
  * Switching the accessibility service on. Google Play wants the explanation
@@ -14,11 +14,11 @@ const KEY = 'accessibilityConsentAt';
 /** The box was ticked: remember it, and open Android's page. */
 export async function openAccessibilityWithConsent(): Promise<void> {
   await setSetting(KEY, Date.now()).catch(() => undefined);
-  await PauseLoopNative.openAccessibilitySettings();
+  await TurtleNative.openAccessibilitySettings();
 }
 
 export async function turnAccessibilityOn(): Promise<void> {
   const consent = await getSetting<number>(KEY, 0).catch(() => 0);
-  if (consent > 0) await PauseLoopNative.openAccessibilitySettings();
+  if (consent > 0) await TurtleNative.openAccessibilitySettings();
   else router.push({ pathname: '/settings/permissions', params: { explain: '1' } });
 }

@@ -108,7 +108,7 @@ def vector():
     )
 
 
-drawable = HERE / 'modules/pauseloop-native/android/src/main/res/drawable'
+drawable = HERE / 'modules/turtle-native/android/src/main/res/drawable'
 drawable.mkdir(parents=True, exist_ok=True)
 (drawable / 'turtle_peek.xml').write_text(vector())
 print('drawing for the pill made')

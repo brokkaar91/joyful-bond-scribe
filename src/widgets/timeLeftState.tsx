@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requestWidgetUpdate } from 'react-native-android-widget';
 
 import { barOf, leftView, type FocusSpan, type WidgetState } from '@/lib/timeLeft';
-import { PauseLoopNative } from '@/native/PauseLoopNative';
+import { TurtleNative } from '@/native/TurtleNative';
 
 import { TimeLeftWidget } from './TimeLeftWidget';
 
@@ -69,7 +69,7 @@ export async function renderTimeLeftWidget(widthDp: number, heightDp: number): P
   const bar = barOf(s, span, Date.now());
   barShown = bar !== null;
   // While it is there, the phone's clock redraws it every minute (WidgetClock.kt).
-  if (bar) void PauseLoopNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
+  if (bar) void TurtleNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
   return <TimeLeftWidget left={s ? leftView(s) : null} streak={s?.streak ?? 0} skin={s?.skin ?? 'classic'} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
 }
 
@@ -104,6 +104,6 @@ export async function updateFocusWidget(span: FocusSpan | null): Promise<void> {
   if (Platform.OS !== 'android') return;
   focus = span && { startedAt: span.startedAt, endsAt: span.endsAt };
   await write(FOCUS_KEY, focus);
-  if (!focus) await PauseLoopNative.setWidgetClock(null).catch(() => undefined);
+  if (!focus) await TurtleNative.setWidgetClock(null).catch(() => undefined);
   await redrawTimeLeftWidget();
 }

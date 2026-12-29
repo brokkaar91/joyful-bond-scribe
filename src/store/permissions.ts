@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { PauseLoopNative, type PermissionStatus } from '@/native/PauseLoopNative';
+import { TurtleNative, type PermissionStatus } from '@/native/TurtleNative';
 import { clearUsageCache } from '@/services/usage';
 
 export type PermissionsState = PermissionStatus & {
@@ -37,7 +37,7 @@ export const usePermissions = create<PermissionsState>((set, get) => {
     set({ ...status, serviceHealthy: get().accessibility && get().serviceHealthy });
     secondLook ??= setTimeout(() => {
       secondLook = null;
-      void PauseLoopNative.getPermissionStatus().then((s) => set({ ...s, checked: true })).catch(() => undefined);
+      void TurtleNative.getPermissionStatus().then((s) => set({ ...s, checked: true })).catch(() => undefined);
     }, CONNECT_MS);
   }
 
@@ -47,15 +47,15 @@ export const usePermissions = create<PermissionsState>((set, get) => {
     overlay: false,
     notifications: false,
     serviceHealthy: false,
-    nativeAvailable: PauseLoopNative.available,
+    nativeAvailable: TurtleNative.available,
     checked: false,
 
     async refresh() {
-      take(await PauseLoopNative.getPermissionStatus());
+      take(await TurtleNative.getPermissionStatus());
     },
 
     watch() {
-      const sub = PauseLoopNative.onPermissionChange(take);
+      const sub = TurtleNative.onPermissionChange(take);
       return () => sub?.remove();
     },
 

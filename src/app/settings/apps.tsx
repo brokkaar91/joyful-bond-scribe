@@ -7,7 +7,7 @@ import { toRanked, type PickerApp } from '@/lib/appGroups';
 import { categoryFor, isNeverPaused } from '@/data/apps';
 import { appName } from '@/lib/appName';
 import { perPackageDaily } from '@/lib/usage';
-import { PauseLoopNative, type InstalledApp } from '@/native/PauseLoopNative';
+import { TurtleNative, type InstalledApp } from '@/native/TurtleNative';
 import * as systemUsage from '@/services/usage';
 import { NO_FREE_APP, activeApps } from '@/lib/premium';
 import { refuseHeldDeal } from '@/services/locks';
@@ -45,7 +45,7 @@ export default function AppsSettings() {
   const [installed, setInstalled] = useState<InstalledApp[]>([]);
   const [average, setAverage] = useState<Record<string, number>>({});
   useEffect(() => {
-    void Promise.all([PauseLoopNative.getInstalledApps(), systemUsage.completeDays(7)]).then(([apps, days]) => {
+    void Promise.all([TurtleNative.getInstalledApps(), systemUsage.completeDays(7)]).then(([apps, days]) => {
       setInstalled(apps);
       setAverage(perPackageDaily(days));
     });
