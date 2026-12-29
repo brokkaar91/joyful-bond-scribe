@@ -128,7 +128,7 @@ export default function Week() {
       <Hero tone="gold" art={<Turtle pose={won ? 'trophy' : 'read'} height={width < 350 ? 112 : 138} move="idle" style={{ marginBottom: -6 }} />}>
         <Text numberOfLines={1} adjustsFontSizeToFit style={[t.numeric, { fontSize: sizeToFit(big, 46, width - 2 * space.lg - 44 - (width < 350 ? 108 : 132)), lineHeight: 52, color: c.textPrimary }]}>{big}</Text>
         <Text style={[t.bodyMedium, { fontSize: 16, lineHeight: 21, color: c.textPrimary }]}>{won ? tr('Time back') : before > 0 ? tr('Your time back shows up tomorrow') : tr('In your apps this week')}</Text>
-        {won ? <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Before, it was {before} a day', { before: formatMinutes(before) })}</Text> : null}
+        {won ? <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Was {before} a day', { before: formatMinutes(before) })}</Text> : null}
       </Hero>
 
       {/* On the first day there is nothing to draw yet. */}

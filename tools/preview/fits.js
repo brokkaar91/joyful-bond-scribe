@@ -1,7 +1,8 @@
 // node tools/preview/fits.js <dist> [filter]
 // Opens the screens of the browser build on phones of three sizes, with a status bar at
 // the top and Android's own three buttons at the bottom, and says where the main button
-// is out of sight or anything you can tap is hidden behind those buttons. A browser has
+// is out of sight, anything you can tap is hidden behind those buttons, or a text is cut
+// off with three dots. IN=en for the English app. A browser has
 // no such bar, so ordinary pictures never show this (found on a real Android, 2026-12-27).
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -9,12 +10,13 @@ const [, , DIST, only = ''] = process.argv;
 const OUT = process.env.OUT;
 const TOP = 28, BOTTOM = 48;
 const SIZES = [[360, 640], [384, 789], [412, 915]];
-const Q = 'lang=nl&apps=3&premium=1';
-const FIRST = 'lang=nl&apps=3&onboarded=0';
+const LANGUAGE = process.env.IN || 'nl';
+const Q = `lang=${LANGUAGE}&apps=3&premium=1`;
+const FIRST = `lang=${LANGUAGE}&apps=3&onboarded=0`;
 const ROUTES = [
   ...['welcome', 'access', 'reveal', 'years', 'moves', 'apps', 'deal', 'shield', 'widget', 'done'].map((r) => [`/onboarding/${r}`, ['deal', 'shield', 'widget', 'done'].includes(r) ? `${FIRST}&chosen=1&detect=0` : FIRST]),
   ['/today', Q], ['/deal', Q], ['/race', Q], ['/week', Q], ['/more', Q], ['/deal?rules=1', `${Q}&rules=1`], ['/plans', Q], ['/plan', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/invite', Q], ['/value', Q], ['/shields', Q],
-  ['/today?news=1', `${Q}&news=1`], ['/paywall', 'lang=nl&apps=3&free=1'], ['/paywall?source=onboarding', 'lang=nl&apps=3&free=1'], ['/week-story', Q],
+  ['/today?news=1', `${Q}&news=1`], ['/paywall', `lang=${LANGUAGE}&apps=3&free=1`], ['/paywall?source=onboarding', `lang=${LANGUAGE}&apps=3&free=1`], ['/week-story', Q],
   ...['ask', 'moreFirst', 'more', 'extra', 'used', 'own', 'times', 'night', 'plan', 'quiet', 'done', 'never', 'often'].map((d) => [`/pause/deal?demo=${d}`, `${Q}&instead=read,walk`]),
   ['/pause/site?demo=1', Q], ['/pause/site-blocked?host=bet365.com&category=gambling', Q],
   ...['about', 'age', 'apps', 'language', 'library', 'oem', 'permissions', 'site-key', 'sites', 'subscription', 'time-back', 'widgets'].map((r) => [`/settings/${r}`, Q]),
@@ -54,6 +56,13 @@ const server = http.createServer((req, res) => {
         // The dark backdrop of a sheet covers the whole screen on purpose.
         for (const el of all) { const r = el.getBoundingClientRect(); if (r.height >= innerHeight - 1) continue; if (r.bottom > edge + 1 && !scrolls(el)) out.push(`achter de knoppen van Android: ${name(el)} (${Math.round(r.bottom - edge)})`); }
         for (const el of mains) { const r = el.getBoundingClientRect(); if (scrolls(el) && r.bottom > edge + 1) out.push(`hoofdknop pas na scrollen: ${name(el)} (${Math.round(r.bottom - edge)})`); }
+        // Text that is cut off with three dots.
+        for (const el of document.querySelectorAll('div,span')) {
+          const s = getComputedStyle(el);
+          if (!(s.textOverflow === 'ellipsis' || (s.webkitLineClamp && s.webkitLineClamp !== 'none'))) continue;
+          if (!el.innerText || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          if (el.scrollWidth > el.clientWidth + 1 || (s.whiteSpace !== 'nowrap' && el.scrollHeight > el.clientHeight + 6)) out.push(`afgekapt: ${el.innerText.slice(0, 60)}`);
+        }
         // And at the very end of the scrolling part, the last thing must be free.
         for (const s of new Set(all.map(scrolls).filter(Boolean))) { s.scrollTop = s.scrollHeight; }
         for (const el of all) { const r = el.getBoundingClientRect(); if (r.bottom > edge + 1 && scrolls(el)) out.push(`ook na scrollen niet vrij: ${name(el)} (${Math.round(r.bottom - edge)})`); }

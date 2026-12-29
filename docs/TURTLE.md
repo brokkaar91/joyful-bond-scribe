@@ -104,8 +104,8 @@ Gratis is alles, voor één app. Premium is al je apps samen (prijzen zoals op 2
 ## Nagekeken
 
 - **592 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
-- **28 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **190 schermen op drie telefoonmaten** met de
-  Android-knoppen (`tools/preview/fits.js`): geen knop zit erachter.
+- **28 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **ruim 60 schermen op drie telefoonmaten** met de
+  Android-knoppen (`tools/preview/fits.js`), in het Nederlands en Engels: geen knop zit erachter en geen tekst is afgekapt.
 - **Nagemaakt Android 14:** start, schild, balkje naast de klok, het schild dat na 3 minuten vanzelf komt, weglopen met +5, de race, en de
   widget op het beginscherm. Gevonden en opgelost: 's nachts stonden de klok en de Android-knoppen donker op donker, met een witte waas onderaan;
   vette letters vielen terug op de letter van Android; en stoppen bij het tweede schild leverde geen schelpen op.
