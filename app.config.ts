@@ -11,8 +11,8 @@ const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
 
 const config: ExpoConfig = {
   name: PROEF ? 'Turtle Mode Test' : 'Turtle Mode',
-  // The slug ties this app to its EAS project; it is never shown to anyone.
-  slug: 'pauseloop8',
+  // Its own EAS project (2026-12-29), apart from ScreenLimit's: own signing keys, own version numbers.
+  slug: 'turtle-mode',
   scheme: PROEF ? 'turtlemodetest' : 'turtlemode',
   version: '1.0.0',
   orientation: 'portrait',
@@ -114,7 +114,7 @@ const config: ExpoConfig = {
       {
         icon: './assets/notification-icon.png',
         color: '#107E77',
-        defaultChannel: 'pauseloop8-nudges',
+        defaultChannel: 'turtle-news',
       },
     ],
   ],
@@ -124,7 +124,7 @@ const config: ExpoConfig = {
   // the public expo.dev project URL.
   owner: 'brokkaar91',
   extra: {
-    eas: { projectId: 'fa377303-4521-4cfb-b312-c796a2a3480f' },
+    eas: { projectId: '5b0aa6be-62ef-4598-b602-e9e56ed6c6cb' },
   },
 };
 

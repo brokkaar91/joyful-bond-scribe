@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 class ForegroundPollService : Service() {
 
   companion object {
-    private const val CHANNEL_ID = "pauseloop8-watching"
+    private const val CHANNEL_ID = "turtle-watching"
     private const val NOTIFICATION_ID = 8801
     private const val POLL_INTERVAL_MS = 700L
 

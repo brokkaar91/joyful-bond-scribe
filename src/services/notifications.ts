@@ -21,7 +21,7 @@ import { useSettings } from '@/store/settings';
  * On Android the channel decides how one looks and sounds. It goes with the
  * trigger, not with the content, or Android uses a loud channel of its own.
  */
-const CHANNEL_NEWS = 'pauseloop8-nudges';
+const CHANNEL_NEWS = 'turtle-news';
 const CHANNEL_LAST_MINUTE = 'last-minute';
 
 /** The notification channels, named in the app's language. */
@@ -32,7 +32,7 @@ async function ensureChannels(): Promise<void> {
     importance: Notifications.AndroidImportance.DEFAULT,
     sound: null,
     vibrationPattern: [0, 120],
-    lightColor: '#34D399',
+    lightColor: '#107E77',
   });
   // It has to show over the app that is open, without a sound or a buzz.
   await Notifications.setNotificationChannelAsync(CHANNEL_LAST_MINUTE, {
@@ -42,8 +42,6 @@ async function ensureChannels(): Promise<void> {
     vibrationPattern: null,
     enableVibrate: false,
   });
-  // From the version with separate limits.
-  await Notifications.deleteNotificationChannelAsync('pauseloop8-quiet').catch(() => undefined);
 }
 
 /**
