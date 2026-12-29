@@ -1,6 +1,6 @@
 # Eén versie: de afspraak per app is de kern (proef)
 
-Voor Geoff. Alleen op de branch `afspraak` en in de testapp; de echte app op `main` is niet veranderd.
+Verder gebouwd in `docs/TURTLE.md`. Voor Geoff. Alleen op de branch `afspraak` en in de testapp; de echte app op `main` is niet veranderd.
 2026-12-25: "Breng de 2 test versies samen in 1 versie waar de laatste versie de binnenkant kern van de app word".
 De vorige testversie (`docs/EENVOUDIG.md`, branch `eenvoudig`) blijft als reservekopie staan.
 
