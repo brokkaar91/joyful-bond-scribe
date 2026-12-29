@@ -41,7 +41,7 @@ export const cfg = {
   game: get('game', '1') === '1',
   news: get('news', '0') === '1',
   skin: get('skin', 'classic'),
-  name: get('name', 'Turbo'),
+  name: get('name', 'Nitro'),
   // seen=1: the card about what is new was read already.
   seen: get('seen', '0') === '1',
   // look=night or look=day; as the phone (and so by day here) by default.
