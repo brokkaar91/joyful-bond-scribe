@@ -41,9 +41,9 @@ import { tickTimeLeftWidget } from '@/widgets/timeLeftState';
  * decision — whether to pause, how long, whether the budget or a hard block
  * applies — is made here in TypeScript (CLAUDE.md rule 10).
  *
- * One visit, from start to end (docs/AFSPRAAK.md):
+ * One visit, from start to end (docs/TURTLE.md):
  *
- *   an app opens → what does its sentence say now? Back within a minute: nothing.
+ *   an app opens → what does the agreement say about it now? Back within a minute: nothing.
  *   Else the shield: choose it, or it is closed (the evening, a set time, used up)
  *   in the app → the user is `inside` (enterApp) and its time counts; a message
  *            a minute before the minutes in one go are over, and then the shield is back
@@ -252,7 +252,7 @@ function pausedApps(apps: { package: string; category: string; selected: boolean
   return activeApps(apps, isPremium(), baseline?.perAppDailyMinutes ?? {}, freeApp);
 }
 
-/** The chosen apps with an agreement. AI apps have none: they have Think first, while that is on. */
+/** The chosen apps of the agreement. AI apps are not in it: they have Think first, while that is on. */
 function split(apps: { package: string; category: string; selected: boolean }[]): { deals: string[]; thinkFirst: string[] } {
   const ai = new Set(apps.filter((a) => a.category === 'ai').map((a) => a.package));
   const all = [...pausedApps(apps)];
@@ -278,9 +278,9 @@ export async function syncNativeWatchLists(): Promise<void> {
   const settings = useSettings.getState();
   const apps = useUsage.getState().apps;
 
-  // Every app with an agreement, at any hour: while they are in it, it is quiet (setQuietUntil).
+  // Every app of the agreement, at any hour: while they are in it, it is quiet (setQuietUntil).
   const { deals, thinkFirst } = split(apps);
-  await useDeal.getState().ensure(deals, firstDeal);
+  await useDeal.getState().cover(deals, () => firstDeal(deals));
   await PauseLoopNative.setWatchedPackages([...deals, ...thinkFirst]);
   // While ScreenLimit is not running, the native side may bring it forward only for these.
   await PauseLoopNative.setWakeRules([...deals, ...thinkFirst]);

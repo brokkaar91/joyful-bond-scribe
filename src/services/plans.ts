@@ -1,13 +1,12 @@
-import { deleteDeepPauseSchedule, listApps, listDeepPauseSchedules, saveDeepPauseSchedule, setSetting } from '@/db/repositories';
+import { deleteDeepPauseSchedule, listDeepPauseSchedules, saveDeepPauseSchedule, setSetting } from '@/db/repositories';
 import { nextWindow } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { isPlanOn, type Plan, type Skips } from '@/lib/plan';
-import { activeApps, followFreeApp } from '@/lib/premium';
+import { followFreeApp } from '@/lib/premium';
 import { closings, dealsChanged } from '@/services/deal';
 import { endFocus } from '@/services/focus';
 import { syncWidgets } from '@/services/widgets';
-import { isPremium } from '@/store/premium';
-import { useSettings } from '@/store/settings';
+import { useDeal } from '@/store/deal';
 
 /** Set times (src/lib/plan.ts), kept on the phone. Every change reaches the widget and Android's own copy at once. */
 
@@ -55,10 +54,8 @@ export async function movePlansToFreeApp(from: string | null, to: string): Promi
   for (const p of followFreeApp(await listDeepPauseSchedules(), from, to)) await saveDeepPauseSchedule(p);
 }
 
-/** The chosen apps with an agreement that counts: every one with Premium, one without (src/lib/premium.ts). */
+/** The apps of the agreement: every chosen one with Premium, one without (src/lib/premium.ts). */
 export async function agreedPackages(): Promise<string[]> {
-  const { baseline, freeApp } = useSettings.getState();
-  const apps = await listApps();
-  const active = activeApps(apps, isPremium(), baseline?.perAppDailyMinutes ?? {}, freeApp);
-  return apps.filter((a) => active.has(a.package) && a.category !== 'ai').map((a) => a.package);
+  await useDeal.getState().load();
+  return Object.keys(useDeal.getState().apps);
 }

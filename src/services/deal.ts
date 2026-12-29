@@ -1,5 +1,5 @@
 import { activeDeepPauseSessions, deleteDeepPauseSession, getSetting, listDeepPauseSchedules, setSetting } from '@/db/repositories';
-import { FIRST_DEAL, dealNow, newDayAt, passShield, suggestDeal, type Deal, type DealMoment } from '@/lib/deal';
+import { FIRST_DEAL, dealNow, newDayAt, passShield, suggestDeal, type AppToday, type Deal, type DealMoment } from '@/lib/deal';
 import { isSessionActive } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
 import { closesNext, quietOf, type Closings, type Skips } from '@/lib/plan';
@@ -8,40 +8,37 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { emergencyBack } from '@/services/emergency';
 import { hideLastMinute, showLastMinute } from '@/services/notifications';
 import { hideTurnClock, showTurnClock } from '@/services/turnClock';
-import { dealOf, recordOf, sinceOf, useDeal } from '@/store/deal';
+import { dealOf, othersOf, recordOf, sinceOf, useDeal } from '@/store/deal';
 import { usePause } from '@/store/pause';
 import { useSettings } from '@/store/settings';
 
 /**
- * One agreement per app, at run time. What the sentence says about this moment
- * (`dealStateOf`), the time in the app that counts, and the timer that brings
- * the shield back. When it comes up is for the foreground watcher.
+ * The agreement at run time. What the sentence says about an app at this moment
+ * (`dealStateOf`), the time in it that counts, and the timer that brings the
+ * shield back. When it comes up is for the foreground watcher.
  */
 
-/** What closes apps next to their agreements, read from disk: the widget starts "Shield up" without the app. */
+/** What closes apps next to the agreement, read from disk: the widget starts "Shield up" without the app. */
 export async function closings(now = new Date()): Promise<Closings> {
   const [sessions, plans, skips] = await Promise.all([activeDeepPauseSessions(now), listDeepPauseSchedules(), getSetting<Skips>('planSkips', {})]);
   return { sessions, plans, skips };
 }
 
-/** What holds for this app now. Null: it has no agreement. */
+/** What holds for this app now. Null: it is not in the agreement. */
 export function momentOf(packageName: string, closed: Closings, now: Date, s = useDeal.getState()): DealMoment | null {
   const deal = dealOf(s, packageName, now);
   if (!deal) return null;
-  const record = recordOf(s, packageName, now);
-  const since = sinceOf(s, packageName, now);
+  const app: AppToday = { pkg: packageName, deal, record: recordOf(s, packageName, now), others: othersOf(s, packageName, now), since: sinceOf(s, packageName, now) };
   const done = closed.sessions.find((x) => isDoneForToday(x) && x.packages.includes(packageName) && isSessionActive(x, now));
   const state = dealNow({
-    deal,
-    record,
-    since,
+    ...app,
     quiet: quietOf(packageName, closed, now),
     closesNext: closesNext(packageName, closed, now),
     doneUntil: done?.endsAt ?? null,
     unlockedUntil: usePause.getState().unlockedUntilFor(packageName)?.getTime() ?? null,
     now,
   });
-  return { deal, record, since, state };
+  return { ...app, state };
 }
 
 export async function dealStateOf(packageName: string, now = new Date()): Promise<DealMoment | null> {
@@ -145,7 +142,7 @@ export async function stopDealWatch(left?: { packageName: string; at: number }):
 export async function openFromShield(packageName: string, now = new Date()): Promise<boolean> {
   const moment = await dealStateOf(packageName, now);
   if (moment?.state.kind !== 'ask' && moment?.state.kind !== 'extra') return false;
-  await useDeal.getState().record(packageName, passShield(moment.record, moment.deal, moment.state, now), now);
+  await useDeal.getState().record(packageName, passShield(moment, moment.state, now), now);
   await tellNative(packageName, await dealStateOf(packageName, now));
   return true;
 }
@@ -176,19 +173,19 @@ export async function settleVisit(now = new Date()): Promise<void> {
 }
 
 /**
- * A sentence or a set time changed: what Android was told about these apps may
+ * The sentence or a set time changed: what Android was told about these apps may
  * not hold any more, and neither may the timer of the one that is open now
  * (next to ScreenLimit, on a split screen).
  */
-export async function dealsChanged(packages = Object.keys(useDeal.getState().deals)): Promise<void> {
+export async function dealsChanged(packages = Object.keys(useDeal.getState().apps)): Promise<void> {
   for (const p of packages) await tellNative(p, await dealStateOf(p));
   if (inFront && packages.includes(inFront.packageName)) await watchDeal(inFront);
 }
 
-/** What an app chosen later starts with: the last sentence given to all of them, or half of what they do now. */
-export function firstDeal(packageName: string): Deal {
-  const { base } = useDeal.getState();
-  return base ?? suggestDeal(useSettings.getState().baseline?.perAppDailyMinutes[packageName], FIRST_DEAL.from);
+/** What an agreement starts with for who never made one: half of what these apps take now. */
+export function firstDeal(packages: string[]): Deal {
+  const usual = useSettings.getState().baseline?.perAppDailyMinutes ?? {};
+  return suggestDeal(packages.reduce((sum, p) => sum + (usual[p] ?? 0), 0), FIRST_DEAL.from);
 }
 
 /** Only the test app ("Test: a new day"): the minutes, "Done for today" and the emergency open are back. */

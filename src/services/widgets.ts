@@ -1,43 +1,25 @@
-import { appName } from '@/lib/appName';
-import { dealDay, isUsedUp, leftMs } from '@/lib/deal';
-import { isDoneForToday } from '@/lib/doneForToday';
-import { activeApps } from '@/lib/premium';
-import { closings, momentOf } from '@/services/deal';
-import { useDeal } from '@/store/deal';
-import { useAppIcons } from '@/store/icons';
-import { isPremium, usePremium } from '@/store/premium';
+import { allToday, dealDay } from '@/lib/deal';
+import { useGame } from '@/game/store';
+import { closings } from '@/services/deal';
+import { dealToday, recordsToday, useDeal } from '@/store/deal';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
 import { redrawTimeLeftWidget, saveTimeLeft } from '@/widgets/timeLeftState';
 
 /**
- * Keeps the all-in-one widget on the home screen the same as the app: every
- * app with an agreement that counts now (one in the free version), what is
- * left of it, and the set times. The widget itself reads none of the app's stores.
+ * Keeps the widget on the home screen the same as the app: what is left of the
+ * agreement, the set times and the days in a row. The widget itself reads none of
+ * the app's stores.
  */
 export async function syncWidgets(now = new Date()): Promise<void> {
-  const rows = useUsage.getState().apps;
-  const deals = useDeal.getState();
+  const s = useDeal.getState();
+  const deal = dealToday(s, now);
   // Nothing read yet: keep what the widget shows.
-  if (rows.length === 0 || !deals.loaded) return;
-  await useAppIcons.getState().load().catch(() => undefined);
-  const closed = await closings(now);
-  const { sessions, plans, skips } = closed;
-  const { baseline, freeApp } = useSettings.getState();
-  const usual = baseline?.perAppDailyMinutes ?? {};
-  const active = activeApps(rows, isPremium(), usual, freeApp);
-  const apps = rows
-    .filter((a) => active.has(a.package) && a.category !== 'ai')
-    // What took most before ScreenLimit first, as on Today.
-    .sort((a, b) => (usual[b.package] ?? 0) - (usual[a.package] ?? 0))
-    .flatMap((a) => {
-      const moment = momentOf(a.package, closed, now, deals);
-      if (!moment) return [];
-      const { deal, state } = moment;
-      const done = sessions.find((s) => isDoneForToday(s) && s.packages.includes(a.package));
-      return [{ pkg: a.package, label: appName(a.package, a.label), deal, left: leftMs(moment, now.getTime()), up: isUsedUp(state) || state.kind === 'extra', ...(done ? { doneUntil: done.endsAt } : {}) }];
-    });
-  await saveTimeLeft({ day: dealDay(now), apps, plans, skips }, useAppIcons.getState().icons);
+  if (!s.loaded || !deal) return;
+  const { plans, skips } = await closings(now);
+  const today = allToday(deal, recordsToday(s, now), null, now.getTime());
+  const up = (today.left !== null && today.left < 30_000) || (deal.times !== null && today.opens >= deal.times);
+  await saveTimeLeft({ day: dealDay(now), deal, apps: Object.keys(s.apps), left: today.left, up, plans, skips, streak: useGame.getState().game?.streak.now ?? 0 });
   await redrawTimeLeftWidget();
 }
 
@@ -61,11 +43,11 @@ export function watchWidgets(): () => void {
   };
   void soon();
   const stops = [
-    // The numbers are read again when an app is left: also when "Done for today" was tapped.
-    useUsage.subscribe((s, p) => void ((s.today !== p.today || s.apps !== p.apps) && soon())),
+    // The numbers are read again when an app is left.
+    useUsage.subscribe((s, p) => void (s.today !== p.today && soon())),
     useSettings.subscribe((s, p) => void (s.freeApp !== p.freeApp && soon())),
-    useDeal.subscribe((s, p) => void ((s.log !== p.log || s.deals !== p.deals) && soon())),
-    usePremium.subscribe((s, p) => void (s.entitled !== p.entitled && soon())),
+    useDeal.subscribe((s, p) => void ((s.log !== p.log || s.saved !== p.saved || s.apps !== p.apps) && soon())),
+    useGame.subscribe((s, p) => void (s.game?.streak.now !== p.game?.streak.now && soon())),
   ];
   return () => stops.forEach((stop) => stop());
 }

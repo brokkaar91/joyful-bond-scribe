@@ -6,6 +6,7 @@ import {
 import { tr } from '@/i18n';
 import { startSession, type DeepPauseSession } from '@/lib/deepPause';
 import { isDoneForToday } from '@/lib/doneForToday';
+import { keepShieldTime } from '@/game/facts';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 import { dealsChanged } from '@/services/deal';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
@@ -36,6 +37,8 @@ export async function lockFocus(session: DeepPauseSession): Promise<void> {
 /** Ends it early. A locked one is not cancellable: that is what the user asked for. */
 export async function endFocus(session: DeepPauseSession): Promise<void> {
   if (session.unbreakable) return;
+  // The minutes it did stand still count in the game.
+  await keepShieldTime(session.startedAt, Date.now()).catch(() => undefined);
   await deleteDeepPauseSession(session.id);
   await PauseLoopNative.cancelDeepPause(session.id);
   await dealsChanged(session.packages);

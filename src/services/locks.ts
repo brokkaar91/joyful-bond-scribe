@@ -1,12 +1,12 @@
 import { Alert } from 'react-native';
 
 import { tr } from '@/i18n';
-import { dealDay, dealOn, isHeld, newDayAt } from '@/lib/deal';
+import { isHeld, newDayAt } from '@/lib/deal';
 import { nextWindow } from '@/lib/deepPause';
 import { formatClock } from '@/lib/format';
 import { quietOf, type Plan } from '@/lib/plan';
 import { closings } from '@/services/deal';
-import { recordOf, useDeal } from '@/store/deal';
+import { dealToday, openedToday, useDeal } from '@/store/deal';
 
 /**
  * What is agreed holds: no side door in a weak moment. Uninstalling is never
@@ -28,9 +28,9 @@ export function refuseLockedPlan(plan: Plan, now = new Date()): boolean {
  */
 export async function refuseHeldDeal(packageName: string, now = new Date()): Promise<boolean> {
   const s = useDeal.getState();
-  const saved = s.deals[packageName];
+  const { saved } = s;
   const locked = quietOf(packageName, await closings(now), now)?.strict ?? false;
-  const final = saved !== undefined && dealOn(saved, dealDay(now)).lock && isHeld(saved, recordOf(s, packageName, now), now);
+  const final = saved !== null && s.apps[packageName] !== undefined && (dealToday(s, now)?.lock ?? false) && isHeld(saved, openedToday(s, now), now);
   if (!locked && !final) return false;
   Alert.alert(
     tr('Your agreement holds today'),

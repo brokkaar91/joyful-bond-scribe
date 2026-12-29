@@ -1,44 +1,40 @@
 import { addDays, dayKey } from './day';
-import { dealDay, dealOn, type DealLog, type DealRecord, type SavedDeal } from './deal';
+import { dealDay, dealOn, usedOn, type Covered, type DealLog, type SavedDeal } from './deal';
 import { EMERGENCY_OPEN_MIN } from './emergency';
 import type { DayUsage } from './usage';
 
 /**
- * The month in little shields (Geoff, 2026-12-27: "Een vol schildje voor elke
- * dag die lukte"). A full one is a day they kept to what they agreed, half is a
- * day with the emergency button or extra minutes. There is no streak, so
- * nothing can break. Pure, so it is tested.
+ * How a day went, and the month in little shields (Geoff, 2026-12-27: "Een vol
+ * schildje voor elke dag die lukte"). A full one is a day they kept to what they
+ * agreed, half is a day with the emergency button or extra minutes. The game
+ * (./game) counts with the same marks. Pure, so it is tested.
  */
 export type DayMark = 'kept' | 'half' | 'empty';
 
-/** An app with an agreement, as Insights knows it. */
-export type AgreedApp = { pkg: string; saved: SavedDeal };
+/** The agreement, and the apps it is for. */
+export type Pact = { saved: SavedDeal; apps: Covered };
 
 /**
- * How one app went on one day. "Empty" only when Android measured far more than
- * the sentence can come to: then the shield was off, and a full one would be a lie.
+ * All apps together on one day, or null when there is nothing to say about it.
+ * "Empty" only when Android measured far more than the sentence can come to:
+ * then the shield was off, and a full one would be a lie.
  */
-export function dayMark(saved: SavedDeal, record: DealRecord | undefined, minutes: number, day: string): DayMark {
-  const deal = dealOn(saved, day);
-  const agreed = record ? record.day : deal.day;
-  if (agreed !== null) {
-    const room = agreed + (record?.extra ?? 0) / 60_000 + (record?.emergency ? EMERGENCY_OPEN_MIN : 0);
-    // Open late too: a day of Android can hold the night of two of ours, which start at 06:00.
-    if (minutes > room * (deal.from === null ? 2 : 1) * 1.25 + 10) return 'empty';
-  }
-  return record?.extras || record?.emergency ? 'half' : 'kept';
-}
-
-const WORST: DayMark[] = ['empty', 'half', 'kept'];
-
-/** All agreements of that day together, or null when there is nothing to say about it. */
-export function markOfDay(apps: AgreedApp[], log: DealLog, usage: DayUsage | undefined, day: string): DayMark | null {
-  // Not the day it was agreed on: that one had begun without it.
-  const agreed = apps.filter((a) => a.saved.started < day);
+export function markOfDay({ saved, apps }: Pact, log: DealLog, usage: DayUsage | undefined, day: string): DayMark | null {
+  if (day < saved.started) return null;
+  // The day an app came in had begun without it: only what ScreenLimit counted itself says something then.
+  const whole = Object.keys(apps).filter((p) => apps[p]! < day);
+  const records = Object.keys(apps).flatMap((p) => log[day]?.[p] ?? []);
   const measured = usage !== undefined && usage.total > 0;
-  if (agreed.length === 0 || (!measured && !agreed.some((a) => log[day]?.[a.pkg]))) return null;
-  const marks = agreed.map((a) => dayMark(a.saved, log[day]?.[a.pkg], usage?.perPackage[a.pkg] ?? 0, day));
-  return WORST.find((m) => marks.includes(m)) ?? null;
+  if (records.length === 0 && !(measured && whole.length > 0)) return null;
+  const agreed = usedOn(log, saved, apps, day)!.agreed;
+  if (agreed !== null && measured) {
+    const extra = records.reduce((sum, r) => sum + Math.max(r.extra, r.extraOwn ?? 0), 0) / 60_000;
+    const room = agreed + extra + (records.some((r) => r.emergency) ? EMERGENCY_OPEN_MIN : 0);
+    const minutes = whole.reduce((sum, p) => sum + (usage.perPackage[p] ?? 0), 0);
+    // Open late too: a day of Android can hold the night of two of ours, which start at 06:00.
+    if (minutes > room * (dealOn(saved, day).from === null ? 2 : 1) * 1.25 + 10) return 'empty';
+  }
+  return records.some((r) => r.extras > 0 || r.emergency) ? 'half' : 'kept';
 }
 
 export type MonthDay = { date: string; day: number; mark: DayMark | 'today' | 'ahead' | null };
@@ -53,8 +49,8 @@ export type Month = {
   did: { id: string; times: number }[];
 };
 
-/** `back`: 0 is this month, 1 the one before. */
-export function monthOf({ apps, log, usage, now, back = 0 }: { apps: AgreedApp[]; log: DealLog; usage: DayUsage[]; now: Date; back?: number }): Month {
+/** `back`: 0 is this month, 1 the one before. `settled`: what the game wrote down when a day was over; that no longer changes. */
+export function monthOf({ pact, log, usage, settled = {}, now, back = 0 }: { pact: Pact | null; log: DealLog; usage: DayUsage[]; settled?: Record<string, DayMark | null>; now: Date; back?: number }): Month {
   const today = dealDay(now);
   const at = new Date(`${today}T12:00:00`);
   const first = new Date(at.getFullYear(), at.getMonth() - back, 1, 12);
@@ -63,8 +59,9 @@ export function monthOf({ apps, log, usage, now, back = 0 }: { apps: AgreedApp[]
   const did: Record<string, number> = {};
   for (let d = first; d.getMonth() === first.getMonth(); d = addDays(d, 1)) {
     const key = dayKey(d);
-    days.push({ date: key, day: d.getDate(), mark: key === today ? 'today' : key > today ? 'ahead' : markOfDay(apps, log, byKey.get(key), key) });
-    for (const { pkg } of apps) for (const [what, n] of Object.entries(log[key]?.[pkg]?.did ?? {})) did[what] = (did[what] ?? 0) + n;
+    const mark = key === today ? 'today' : key > today ? 'ahead' : key in settled ? settled[key]! : pact ? markOfDay(pact, log, byKey.get(key), key) : null;
+    days.push({ date: key, day: d.getDate(), mark });
+    for (const record of Object.values(log[key] ?? {})) for (const [what, n] of Object.entries(record.did ?? {})) did[what] = (did[what] ?? 0) + n;
   }
   return {
     first,

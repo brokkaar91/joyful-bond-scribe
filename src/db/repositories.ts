@@ -144,6 +144,17 @@ export async function pauseStatsForDay(now = new Date()): Promise<PauseStats> {
   return { total: r?.total ?? 0, letGo: r?.letGo ?? 0, alternatives: r?.alt ?? 0 };
 }
 
+
+/** Every shield that was answered in this time, oldest first (src/game/facts.ts). */
+export async function answersBetween(from: Date, to: Date): Promise<{ package: string; ts: number; outcome: PauseOutcome }[]> {
+  return getDb().getAllAsync('SELECT package, ts, outcome FROM pauses WHERE ts >= ? AND ts < ? AND outcome IS NOT NULL ORDER BY ts ASC', [from.getTime(), to.getTime()]);
+}
+
+/** "Shield up" and "Done for today" that began in this time, also the ones that are over. */
+export async function sessionsBetween(from: Date, to: Date): Promise<{ id: string; startedAt: number; endsAt: number }[]> {
+  return getDb().getAllAsync('SELECT id, started_at AS startedAt, ends_at AS endsAt FROM deep_pause_sessions WHERE started_at >= ? AND started_at < ?', [from.getTime(), to.getTime()]);
+}
+
 /**
  * Today's answered pauses per app, and how many of them the user let go, for
  * the dots on Today; plus how often the user thought first before an AI app.

@@ -14,14 +14,12 @@ import { TimeLeftWidget } from './TimeLeftWidget';
  */
 export const MAIN_WIDGET = 'Focus';
 
-const STATE_KEY = 'widget.left';
+/** Another name than before: what was kept for the agreements of each app says nothing here. */
+const STATE_KEY = 'widget.total';
 const FOCUS_KEY = 'widget.focus';
 
-/** With the icons of these apps, so the widget has them while ScreenLimit is closed. */
-type Stored = WidgetState & { icons: Record<string, string> };
-
 /** In memory while this JavaScript runs; undefined until read back. */
-let state: Stored | null | undefined;
+let state: WidgetState | null | undefined;
 let focus: FocusSpan | null | undefined;
 /** The last drawing had the bar on it, so the minutes move. */
 let barShown = false;
@@ -51,9 +49,9 @@ async function write(key: string, value: unknown): Promise<void> {
   }
 }
 
-async function currentState(): Promise<Stored | null> {
+async function currentState(): Promise<WidgetState | null> {
   if (state === undefined) {
-    const stored = await read<Stored>(STATE_KEY);
+    const stored = await read<WidgetState>(STATE_KEY);
     // Something newer may have come in while reading.
     if (state === undefined) state = stored;
   }
@@ -75,7 +73,7 @@ export async function renderTimeLeftWidget(widthDp: number, heightDp: number): P
   barShown = bar !== null;
   // While it is there, the phone's clock redraws it every minute (WidgetClock.kt).
   if (bar) void PauseLoopNative.setWidgetClock(new Date(bar.endsAt)).catch(() => undefined);
-  return <TimeLeftWidget left={s ? leftView(s) : null} icons={s?.icons ?? {}} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
+  return <TimeLeftWidget left={s ? leftView(s) : null} streak={s?.streak ?? 0} bar={bar} widthDp={widthDp} heightDp={heightDp} />;
 }
 
 /** Draws the widget again from what is known. Never throws. */
@@ -99,16 +97,8 @@ export async function tickTimeLeftWidget(): Promise<void> {
 }
 
 /** What ScreenLimit knows now, kept for the next time Android asks for the widget; the caller draws it. */
-export async function saveTimeLeft(next: WidgetState, icons: Record<string, string>): Promise<void> {
-  const before = await currentState();
-  state = {
-    ...next,
-    // An icon that isn't read yet keeps the one from last time.
-    icons: Object.fromEntries(next.apps.flatMap(({ pkg }) => {
-      const icon = icons[pkg] ?? before?.icons[pkg];
-      return icon ? [[pkg, icon] as const] : [];
-    })),
-  };
+export async function saveTimeLeft(next: WidgetState): Promise<void> {
+  state = next;
   await write(STATE_KEY, state);
 }
 
