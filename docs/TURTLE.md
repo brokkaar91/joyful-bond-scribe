@@ -17,7 +17,9 @@ Een schildpad bewaakt je apps. Zijn schild is het schild, en jij speelt het enig
 
 **Turtle Mode**, in de winkel "Turtle Mode: Screen Time Guard" (precies 30 tekens). De naam zegt wat je doet: je telefoon in schildpadstand.
 Nagekeken op 2026-12-28: geen app met die naam in Google Play, en turtlemode.app, getturtlemode.com en turtlemodeapp.com zijn vrij
-(turtlemode.com is bezet). **Nog niet nagekeken:** het merkenregister en de App Store. Op de iPhone bestaan al een
+(turtlemode.com is bezet). Een zoekopdracht op internet vond op 2026-12-29 ook geen app of merk met die naam, maar dat is geen bewijs.
+**Nog niet nagekeken:** het merkenregister en de App Store. Het register laat geen automatische zoekopdrachten toe; Geoff kijkt zelf op
+https://www.tmdn.org/tmview (naam intypen, klassen 9 en 42). Op de iPhone bestaan al een
 [schildpad](https://apps.apple.com/us/app/id6740893646) en een [slak met "Shell Mode"](https://apps.apple.com/app/id6757734582).
 Reservenamen: Turtlock en Turti.
 
@@ -93,6 +95,21 @@ Alles wordt geteld uit wat de telefoon toch al opschreef (`src/game/rules.ts`, m
 Vandaag · Afspraak · Race · Week · Meer. Vanaf Week: het weekrapport (te delen als plaatje), Vandaag in cijfers, al je tijd terug.
 De start: wie is hij, je laatste 7 dagen, hoeveel jaar dat is, zo speel je het, je apps, de afspraak, zijn schild vol maken (de twee
 toestemmingen), de widget, en hem een naam geven.
+
+## Gratis en Premium
+
+Gratis is alles, voor één app. Premium is al je apps samen (prijzen zoals op 2026-12-25: € 6,99 per maand, € 39,99 per jaar met 30 dagen gratis,
+€ 59,99 voor altijd). Het hele spel zit in allebei: niemand koopt schelpen, en betalen maakt je schildpad niet sneller.
+
+## Nagekeken
+
+- **592 tests** en honderden willekeurige dagen op een nagemaakte telefoon in de tests: het schild komt op tijd en de tijd klopt.
+- **28 wandelingen** door de app (`tools/preview/walk.js`), van de start tot "Alles verwijderen", en **190 schermen op drie telefoonmaten** met de
+  Android-knoppen (`tools/preview/fits.js`): geen knop zit erachter.
+- **Nagemaakt Android 14:** start, schild, balkje naast de klok, het schild dat na 3 minuten vanzelf komt, weglopen met +5, de race, en de
+  widget op het beginscherm. Gevonden en opgelost: 's nachts stonden de klok en de Android-knoppen donker op donker, met een witte waas onderaan;
+  vette letters vielen terug op de letter van Android; en stoppen bij het tweede schild leverde geen schelpen op.
+- **Nog niet:** een echte telefoon, en Android 15 of 16.
 
 ## Waar het staat
 
