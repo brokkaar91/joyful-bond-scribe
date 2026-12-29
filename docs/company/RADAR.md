@@ -1,12 +1,12 @@
 # Onderzoeksradar
 
-Elke nacht zoekt de taak "ScreenLimit onderzoeksradar dagelijks" naar nieuw onderzoek, nieuws, techniek en
-beleid over minder of bewuster telefoongebruik, en kijkt wat ScreenLimit ermee kan (Geoff, 2026-12-29).
+Elke maandagochtend zoekt de taak "ScreenLimit onderzoeksradar wekelijks" naar nieuw onderzoek, nieuws, techniek
+en beleid over minder of bewuster telefoongebruik, en kijkt wat ScreenLimit ermee kan (Geoff, 2026-12-29).
 De radar bouwt niets: hij adviseert. Geoff beslist over nieuwe functies; de CEO-taak leest dit bestand elke
 ochtend en kan blog- en persideeën zelf via `OPDRACHTEN.md` uitzetten.
 
-- Bovenaan de ideeën en kansen, daaronder per dag wat er gevonden is (nieuwste eerst, alleen de laatste 14 dagen;
-  oudere dagen staan in `docs/research/radar/`). Wat al gemeld is: `docs/research/radar-log.json`.
+- Bovenaan de ideeën en kansen, daaronder per week wat er gevonden is (nieuwste eerst, alleen de laatste 4 edities;
+  oudere staan in `docs/research/radar/`). Wat al gemeld is: `docs/research/radar-log.json`.
 - Badges zoals in de app: **Strong** · randomized trial, **Study** · association, **Early** · small study.
 - Advies: Bouwen (alleen na Geoffs ja) · Testen · Blog/pers · Volgen · Actie nodig.
 

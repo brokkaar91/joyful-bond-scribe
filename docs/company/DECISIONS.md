@@ -1,10 +1,11 @@
 # Besluiten (nieuwste boven)
 
-## 2026-12-29 — Dagelijkse onderzoeksradar (Geoff)
+## 2026-12-29 — Wekelijkse onderzoeksradar (Geoff)
 Geoff: "Ik wil een agent elke dag het nieuwste nieuws, wetenschappelijk, onderzoek, pers, technology om ons van onze
 telefoon af te houden of onderzoek naar nieuwe technieken of testen die helpen om meer bewust telefoon te gebruiken.
-Om die technology te gebruiken bij screenlimit." Daarvoor draait nu elke nacht (04:23) de taak "ScreenLimit
-onderzoeksradar dagelijks". Hij schrijft in `RADAR.md` en meldt Geoff alleen als er iets nieuws is. Hij bouwt niets;
+Om die technology te gebruiken bij screenlimit." Daarvoor draait de taak "ScreenLimit onderzoeksradar wekelijks",
+elke maandag om 04:23. Eerst was hij dagelijks; Geoff dezelfde dag: "zet de radar 1x per week", om de gebruikslimiet
+te sparen. Hij schrijft in `RADAR.md` en meldt Geoff alleen als er iets nieuws is. Hij bouwt niets;
 nieuwe functies blijven Geoffs besluit. Het is een eigen taak, niet een van de zes onder de CEO: de CEO leest
 `RADAR.md` en kan blog- en persideeën via `OPDRACHTEN.md` uitzetten, en kan de radar daar onder het kopje
 "Onderzoeksradar" bijsturen. Rollen Wetenschapsagent en Concurrentiewacht zitten hierin.

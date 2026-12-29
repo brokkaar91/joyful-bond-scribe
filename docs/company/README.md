@@ -13,7 +13,7 @@ Gedeeld geheugen van de CEO-taak en alle agents (Geoff, 2026-12-25).
 | `DECISIONS.md` | besluiten van de CEO-taak en van Geoff over het bedrijf | CEO |
 | `SEARCH-CONSOLE.md` | cijfers uit Google Search Console (zoekwoorden, pagina's, indexering) | CEO, via het browsergesprek |
 | `LEARNINGS.md` | wat werkte en wat niet (social staat in `docs/social/LEARNINGS.md`) | CEO |
-| `RADAR.md` | nieuw onderzoek, nieuws, techniek en beleid, met wat ScreenLimit ermee kan | de taak "onderzoeksradar dagelijks" |
+| `RADAR.md` | nieuw onderzoek, nieuws, techniek en beleid, met wat ScreenLimit ermee kan | de taak "onderzoeksradar wekelijks" |
 
 **Deze repo is openbaar.** Zet hier nooit: omzet, kosten, bankgegevens, sleutels, namen of adressen van
 testers, klanten, journalisten of creators, of de inhoud van e-mails. Die horen alleen in het bericht aan Geoff.
