@@ -36,7 +36,7 @@ function English() {
       <Rect
         fill="#000"
         x="-.11"
-        y="None"
+       
         width="239.17"
         height="70.87"
         rx="8.86"

@@ -131,7 +131,8 @@ export default function Week() {
         {won ? <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Before, it was {before} a day', { before: formatMinutes(before) })}</Text> : null}
       </Hero>
 
-      {days.length > 0 ? <Days days={days} before={before} /> : null}
+      {/* On the first day there is nothing to draw yet. */}
+      {days.length > 0 && (before === 0 || ours.size > 0) ? <Days days={days} before={before} /> : null}
 
       <GlassCard padded={false} style={{ paddingHorizontal: space.md, paddingVertical: 2 }}>
         {facts.map((f, i) => (
