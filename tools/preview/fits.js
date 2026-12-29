@@ -13,10 +13,11 @@ const Q = 'lang=nl&apps=3&premium=1';
 const FIRST = 'lang=nl&apps=3&onboarded=0';
 const ROUTES = [
   ...['welcome', 'access', 'reveal', 'years', 'moves', 'apps', 'deal', 'shield', 'widget', 'done'].map((r) => [`/onboarding/${r}`, ['deal', 'shield', 'widget', 'done'].includes(r) ? `${FIRST}&chosen=1&detect=0` : FIRST]),
-  ['/today', Q], ['/week', Q], ['/more', Q], ['/deal?pkg=com.instagram.android', Q], ['/deal?pkg=com.instagram.android&rules=1', Q], ['/plans', Q], ['/plan', Q], ['/focus', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/invite', Q],
-  ['/paywall', 'lang=nl&apps=3&free=1'], ['/paywall?source=onboarding', 'lang=nl&apps=3&free=1'], ['/week-story', Q],
-  ...['ask', 'moreFirst', 'more', 'extra', 'used', 'times', 'late', 'early', 'plan', 'quiet', 'done', 'never', 'often'].map((d) => [`/pause/deal?pkg=com.instagram.android&demo=${d}`, `${Q}&instead=read,walk`]),
-  ['/settings/widgets', Q], ['/settings/blocked-sites', Q], ['/settings/permissions', Q],
+  ['/today', Q], ['/deal', Q], ['/race', Q], ['/week', Q], ['/more', Q], ['/deal?rules=1', `${Q}&rules=1`], ['/plans', Q], ['/plan', Q], ['/day', Q], ['/health', Q], ['/how', Q], ['/invite', Q], ['/value', Q], ['/shields', Q],
+  ['/today?news=1', `${Q}&news=1`], ['/paywall', 'lang=nl&apps=3&free=1'], ['/paywall?source=onboarding', 'lang=nl&apps=3&free=1'], ['/week-story', Q],
+  ...['ask', 'moreFirst', 'more', 'extra', 'used', 'own', 'times', 'night', 'plan', 'quiet', 'done', 'never', 'often'].map((d) => [`/pause/deal?demo=${d}`, `${Q}&instead=read,walk`]),
+  ['/pause/site?demo=1', Q], ['/pause/site-blocked?host=bet365.com&category=gambling', Q],
+  ...['about', 'age', 'apps', 'language', 'library', 'oem', 'permissions', 'site-key', 'sites', 'subscription', 'time-back', 'widgets'].map((r) => [`/settings/${r}`, Q]),
 ].filter((r) => r[0].includes(only));
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
@@ -50,7 +51,8 @@ const server = http.createServer((req, res) => {
         const all = [...document.querySelectorAll('[role=button],[role=tab],[role=switch],[role=radio],[role=checkbox],a')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }); });
         const inset = getComputedStyle(document.documentElement).getPropertyValue('--x');
         const mains = all.filter((el) => el.querySelector('svg linearGradient') && el.getBoundingClientRect().height >= 48 && el.getBoundingClientRect().width > innerWidth * 0.6 && !el.querySelector('[role=button]'));
-        for (const el of all) { const r = el.getBoundingClientRect(); if (r.bottom > edge + 1 && !scrolls(el)) out.push(`achter de knoppen van Android: ${name(el)} (${Math.round(r.bottom - edge)})`); }
+        // The dark backdrop of a sheet covers the whole screen on purpose.
+        for (const el of all) { const r = el.getBoundingClientRect(); if (r.height >= innerHeight - 1) continue; if (r.bottom > edge + 1 && !scrolls(el)) out.push(`achter de knoppen van Android: ${name(el)} (${Math.round(r.bottom - edge)})`); }
         for (const el of mains) { const r = el.getBoundingClientRect(); if (scrolls(el) && r.bottom > edge + 1) out.push(`hoofdknop pas na scrollen: ${name(el)} (${Math.round(r.bottom - edge)})`); }
         // And at the very end of the scrolling part, the last thing must be free.
         for (const s of new Set(all.map(scrolls).filter(Boolean))) { s.scrollTop = s.scrollHeight; }
