@@ -38,7 +38,7 @@ export function formatYears(years: number): string {
 
 /** Age ranges from O4b, with the midpoint each projection uses. */
 export const AGE_RANGES: { label: string; age: number }[] = [
-  { label: '13–17', age: 15 },
+  { label: '16–17', age: 17 },
   { label: '18–21', age: 20 },
   { label: '22–25', age: 24 },
   { label: '26–29', age: 28 },

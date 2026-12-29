@@ -16,7 +16,7 @@ import { tr } from '@/i18n';
  * An idea of ours is kept by its key, so it follows the language of the app;
  * their own words are kept as they typed them, behind OWN.
  */
-export const INSTEAD_KEYS = ['read', 'walk', 'music', 'sport', 'call', 'tea', 'tidy', 'sleep'] as const;
+export const INSTEAD_KEYS = ['study', 'friends', 'sport', 'music', 'read', 'walk', 'make', 'call', 'tea', 'tidy', 'sleep'] as const;
 type InsteadKey = (typeof INSTEAD_KEYS)[number];
 
 const OWN = 'own:';
@@ -25,7 +25,7 @@ export const OWN_MAX = 26;
 /** All of ours and a few of their own. */
 export const MOST_INSTEAD = 12;
 
-const ICONS: Record<InsteadKey, IconName> = { read: 'book', walk: 'walk', sport: 'ball', music: 'music', call: 'phone', tea: 'cup', tidy: 'home', sleep: 'moon' };
+const ICONS: Record<InsteadKey, IconName> = { study: 'bulb', friends: 'people', make: 'pen', read: 'book', walk: 'walk', sport: 'ball', music: 'music', call: 'phone', tea: 'cup', tidy: 'home', sleep: 'moon' };
 
 /** What they typed, as it goes in the sentence: no capital, no full stop, no spaces around it. Null: nothing. */
 export function ownInstead(typed: string): string | null {
@@ -41,6 +41,9 @@ export function insteadWord(id: string): string {
   const own = ownWords(id);
   if (own !== null) return own;
   return {
+    study: tr('study'),
+    friends: tr('meet a friend'),
+    make: tr('make something'),
     read: tr('read a book'),
     walk: tr('go for a walk'),
     sport: tr('work out'),
@@ -87,6 +90,7 @@ export type Seen = Record<string, { at: number; times: number }>;
 /** Nobody goes for a run or calls someone in the middle of the night, or to bed in the afternoon. */
 function suits(id: string, hour: number): boolean {
   if (id === 'walk' || id === 'sport' || id === 'call') return hour >= 6 && hour < 22;
+  if (id === 'friends') return hour >= 9 && hour < 23;
   if (id === 'sleep') return hour >= 20 || hour < 6;
   return true;
 }
@@ -111,6 +115,9 @@ export function withSeen(seen: Seen, id: string, at: number): Seen {
 export function firstStep(id: string, times: number): string | null {
   if (ownWords(id) !== null) return null;
   const steps = {
+    study: [tr('One page. Just begin.'), tr('Start with the easiest one.'), tr('Twenty-five minutes, then a break.'), tr('Reading the question counts too.')],
+    friends: [tr('Just ring the doorbell. That still works.'), tr('Phones in a pile. Who grabs first, pays.'), tr('Bring something nice to eat.'), tr('Ask who is around today.')],
+    make: [tr('Draw something ugly. That’s allowed.'), tr('It doesn’t have to be good.'), tr('That thing you started last year.'), tr('Guitar, clay, paint: anything goes.')],
     read: [tr('Three pages is enough.'), tr('To the end of your chapter.'), tr('Take your book, leave your phone here.'), tr('On the couch, with your feet up.')],
     walk: [tr('Once around the block.'), tr('Five minutes out, five minutes back.'), tr('Without earphones this time.'), tr('Through a street you never take.')],
     music: [tr('One song, with your eyes closed.'), tr('A song you haven’t heard for years.'), tr('Loud, and sing along.'), tr('A whole album, from the start.')],

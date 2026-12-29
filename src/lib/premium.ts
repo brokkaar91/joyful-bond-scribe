@@ -56,8 +56,7 @@ export const FREE_ENTITLEMENT: Entitlement = {
 export type PremiumFeature =
   | 'apps'
   | 'browserAi'
-  | 'lab'
-  | 'circle';
+  | 'lab';
 
 export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get apps() {
@@ -69,16 +68,12 @@ export const PREMIUM_FEATURE_COPY: Record<PremiumFeature, string> = {
   get lab() {
     return tr('Let the lab learn what works for you');
   },
-  get circle() {
-    return tr('Do it together with someone');
-  },
 };
 
 /** The module a paywalled feature belongs to, if any. */
 export const FEATURE_MODULE: Partial<Record<PremiumFeature, ModuleKey>> = {
   browserAi: 'browserAi',
   lab: 'lab',
-  circle: 'circle',
 };
 
 /** True when this module is available at all without Premium. */

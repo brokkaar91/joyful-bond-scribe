@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import de from '../../i18n/de.json';
-import fr from '../../i18n/fr.json';
 import nl from '../../i18n/nl.json';
 import { setLanguage, tr, trCount } from '../../i18n';
 import { FACTS } from '../../data/facts';
@@ -39,8 +37,6 @@ function keysInSource(): { key: string; file: string }[] {
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 const TABLES: [string, Record<string, string>][] = [
   ['Dutch', nl],
-  ['German', de],
-  ['French', fr],
 ];
 
 describe.each(TABLES)('%s translations', (name, dict) => {
@@ -50,10 +46,7 @@ describe.each(TABLES)('%s translations', (name, dict) => {
     expect(keys.length).toBeGreaterThan(0);
   });
 
-  // On this branch (docs/EENVOUDIG.md) the new texts are only written in English and
-  // Dutch, so German and French may miss some; the winner gets them on main.
-  const complete = name === 'Dutch' ? it : it.skip;
-  complete(`has a ${name} text for every tr() string`, () => {
+  it(`has a ${name} text for every tr() string`, () => {
     const missing = [...new Set(keys.filter((k) => !(k.key in dict)).map((k) => `${path.basename(k.file)}: ${k.key}`))];
     expect(missing).toEqual([]);
   });
@@ -63,8 +56,7 @@ describe.each(TABLES)('%s translations', (name, dict) => {
     expect(wrong).toEqual([]);
   });
 
-  // The old screens' texts stay on this branch, so it is easy to go back or to bring over to main.
-  it.skip(`has no leftover ${name} entries the app no longer uses`, () => {
+  it(`has no leftover ${name} entries the app no longer uses`, () => {
     const used = new Set(keys.map((k) => k.key));
     const unused = Object.keys(dict).filter((k) => !used.has(k) && !k.startsWith('data:'));
     expect(unused).toEqual([]);
@@ -74,8 +66,8 @@ describe.each(TABLES)('%s translations', (name, dict) => {
 describe('Translated data', () => {
   afterEach(() => setLanguage('en'));
 
-  it.each(['nl', 'de', 'fr'] as const)('has every fact in %s, with its highlight inside the sentence', (lang) => {
-    setLanguage(lang);
+  it('has every fact in Dutch, with its highlight inside the sentence', () => {
+    setLanguage('nl');
     const local = new Set<string>();
     for (const fact of FACTS) {
       expect(fact.text.length).toBeGreaterThan(0);
@@ -100,9 +92,6 @@ describe('tr', () => {
   });
 
   it('keeps a number and its short unit on one line, and leaves words alone', () => {
-    setLanguage('de');
-    expect(tr('{h}h {m}m', { h: 1, m: 12 })).toBe('1\u00a0h 12\u00a0min');
-    setLanguage('en');
     expect(tr('5 more minutes · {seconds} s', { seconds: 7 })).toBe('5 more minutes · 7\u00a0s');
     // A whole duration inside a sentence stays together; on its own a narrow tile may still break it.
     expect(tr('{limit} a day instead of {usual}', { limit: '2 h 25 min', usual: '3h 23m' })).toMatch(/2\u00a0h\u00a025\u00a0min .* 3h\u00a023m/);

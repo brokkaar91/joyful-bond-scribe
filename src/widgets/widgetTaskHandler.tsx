@@ -13,7 +13,7 @@ import { MAIN_WIDGET, renderTimeLeftWidget } from './timeLeftState';
 /**
  * Runs when Android asks for a widget: placed, resized, due for its half-hourly
  * update, or a minute passed in "Shield up" (WidgetClock.kt). It can run without
- * the app open, so it sets the language itself first. Taps open screenlimit://
+ * the app open, so it sets the language itself first. Taps open turtlemode://
  * links, which the app handles (src/app/focus.tsx).
  */
 export async function widgetTaskHandler({ widgetInfo, widgetAction, renderWidget }: WidgetTaskHandlerProps): Promise<void> {

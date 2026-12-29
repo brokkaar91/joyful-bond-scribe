@@ -109,7 +109,7 @@ it('knows an evening block of before from any other', () => {
 describe('a new set time', () => {
   it('starts with an idea that is not there yet', () => {
     expect(freshIdea([]).label).toBe('Study');
-    expect(freshIdea([{ label: 'Study' }, { label: 'Dinner' }]).label).toBe('Work');
+    expect(freshIdea([{ label: 'Study' }, { label: 'Dinner' }]).label).toBe('Exams');
     expect(freshIdea(planIdeas()).label).toBe('Study');
   });
 });

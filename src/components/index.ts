@@ -30,7 +30,6 @@ export { default as KeyboardRoom, useTyping } from './KeyboardRoom';
 export { default as EmergencyOpen } from './EmergencyOpen';
 export { SiteGuardCard, TalkSheet, guardDate } from './SiteGuard';
 export { default as MoreInYourWeek } from './MoreInYourWeek';
-export { AccountSignIn, accountErrorText } from './AccountSignIn';
 export { default as ScreenError } from './ScreenError';
 export { default as useCloseWhenLeft } from './useCloseWhenLeft';
 export { default as useOnShow } from './useOnShow';

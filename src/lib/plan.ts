@@ -138,6 +138,7 @@ export function freshIdea(plans: Pick<Plan, 'label'>[]): PlanIdea {
 export function planIdeas(): PlanIdea[] {
   return [
     { label: tr('Study'), days: WEEKDAYS, fromHour: 9, toHour: 12 },
+    { label: tr('Exams'), days: ALL_DAYS, fromHour: 9, toHour: 17 },
     { label: tr('Work'), days: WEEKDAYS, fromHour: 9, toHour: 17 },
     { label: tr('School'), days: WEEKDAYS, fromHour: 8.5, toHour: 15.5 },
     { label: tr('Dinner'), days: ALL_DAYS, fromHour: 18, toHour: 19 },

@@ -11,12 +11,11 @@ import type { Entitlement } from './premium';
  * person chose themselves.
  */
 
-/** The plan behind a store product id ("screenlimit_premium:yearly", "screenlimit_lifetime"…). */
+/** The plan behind a store product id ("turtle_premium:yearly", "turtle_lifetime"…). */
 export function planKindOf(productId: string | null | undefined): PlanKind | null {
   if (!productId) return null;
   const id = productId.toLowerCase();
   if (id.includes('lifetime')) return 'lifetime';
-  if (id.includes('student')) return 'student';
   if (id.includes('month')) return 'monthly';
   return 'yearly';
 }

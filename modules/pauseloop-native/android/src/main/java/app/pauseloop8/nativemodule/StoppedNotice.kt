@@ -19,7 +19,7 @@ import android.util.Log
  */
 object StoppedNotice {
 
-  private const val CHANNEL_ID = "screenlimit-stopped"
+  private const val CHANNEL_ID = "turtle-stopped"
   private const val NOTIFICATION_ID = 8802
 
   fun show(context: Context) {
@@ -28,13 +28,13 @@ object StoppedNotice {
       manager.createNotificationChannel(
         NotificationChannel(
           CHANNEL_ID,
-          context.getString(R.string.screenlimit_stopped_channel),
+          context.getString(R.string.turtle_stopped_channel),
           NotificationManager.IMPORTANCE_DEFAULT,
         ),
       )
-      val text = context.getString(R.string.screenlimit_stopped_text)
+      val text = context.getString(R.string.turtle_stopped_text)
       val builder = Notification.Builder(context, CHANNEL_ID)
-        .setContentTitle(context.getString(R.string.screenlimit_stopped_title))
+        .setContentTitle(context.getString(R.string.turtle_stopped_title))
         .setContentText(text)
         .setStyle(Notification.BigTextStyle().bigText(text))
         .setSmallIcon(noticeIcon(context))

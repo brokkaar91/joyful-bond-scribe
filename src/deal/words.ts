@@ -190,11 +190,11 @@ export function shieldFor(app: string, { pkg, deal, record, others, state }: Pic
     case 'quiet':
       return state.quiet.plan
         ? { pose: 'guard', tone: 'sky', thing: state.quiet.strict ? 'lock' : null, tag: until, title: state.quiet.plan.label, sub: tr('{app} is closed now. That is what you agreed with yourself.', { app }), word: null, plan: state.quiet.plan }
-        : { pose: 'guard', tone: 'sky', thing: state.quiet.strict ? 'lock' : null, tag: until, title: tr('Shield up'), sub: tr('All your apps are closed for a while. You chose that yourself.'), word: null };
+        : { pose: 'guard', tone: 'sky', thing: state.quiet.strict ? 'lock' : null, tag: until, title: tr('Turtle mode'), sub: tr('All your apps are closed. Good call.'), word: null };
     case 'done':
       return { pose: 'sleep', tone: 'gold', thing: null, tag: until, title: tr('Done for today'), sub: tr('You chose that yourself. Tomorrow you start fresh.'), word: null };
     case 'night':
-      return { pose: 'sleep', tone: 'sky', thing: 'moon', tag: until, title: tr('Good night'), sub: tr('Your apps are asleep too. That is what you agreed with yourself.'), word: 'night' };
+      return { pose: 'sleep', tone: 'sky', thing: 'moon', tag: until, title: tr('Good night'), sub: tr('Your apps are asleep. Now you.'), word: 'night' };
     case 'day':
     case 'own':
       return { pose: 'hidden', tone: 'gold', thing: null, tag: until, title: usedUp(state.why), sub: tr('Tomorrow you have your {time} again.', { time: minutesWord((state.why === 'day' ? deal.day : own) ?? 0) }), word: state.why };

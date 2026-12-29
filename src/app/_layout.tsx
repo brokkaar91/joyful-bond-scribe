@@ -15,7 +15,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { openDb } from '@/db';
 import { ownAppOpened, startForegroundWatcher, stopForegroundWatcher, syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { ensureBaseline } from '@/services/baseline';
-import { trackInvite } from '@/services/invites';
 import { dropChallenge, openNotificationTargets, prepareNotifications, syncTrialReminder } from '@/services/notifications';
 import { useAppIcons } from '@/store/icons';
 import { useDeal } from '@/store/deal';
@@ -25,7 +24,6 @@ import { useSettings } from '@/store/settings';
 import { useStart } from '@/store/start';
 import { useUsage } from '@/store/usage';
 import { runningFocus } from '@/services/focus';
-import { settleIn } from '@/services/settleIn';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
@@ -82,8 +80,6 @@ export default function RootLayout() {
       await openDb();
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
-      // What an earlier version kept becomes the agreement, before it is read.
-      await settleIn();
       await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load(), useGame.getState().load()]);
       const waiting = await PauseLoopNative.hasPendingPause().catch(() => false);
       if (cancelled) return;
@@ -152,15 +148,12 @@ export default function RootLayout() {
       void usePremium.getState().refresh();
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
-      void trackInvite().catch(() => undefined);
       void useGame.getState().refresh();
       // "Shield up" may have ended while the app was away.
       void runningFocus().then(updateFocusWidget).catch(() => undefined);
     });
     void ensureBaseline().catch(() => undefined);
     void dropChallenge().catch(() => undefined);
-    // An invited friend counts after 3 days of use; each start is a day seen.
-    void trackInvite().catch(() => undefined);
 
     return () => {
       clearTimeout(timer);
@@ -218,7 +211,6 @@ function Screens({ ready, covered, language }: { ready: boolean; covered: boolea
               by accident; every route below still has an explicit escape. */}
             <Stack.Screen name="pause" options={{ gestureEnabled: false, animation: 'fade' }} />
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-            <Stack.Screen name="invite" />
             <Stack.Screen name="week-story" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
           </Stack>
         ) : (

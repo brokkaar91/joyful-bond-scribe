@@ -17,7 +17,6 @@ import {
   LIFETIME_REGULAR,
   euro,
   OFFERING_DEFAULT,
-  OFFERING_STUDENT,
   PLAN_AMOUNTS,
   REVENUECAT_ANDROID_KEY,
   type PlanKind,
@@ -30,7 +29,7 @@ import { FREE_ENTITLEMENT, type Entitlement } from '@/lib/premium';
 
 /**
  * The only code that talks to the store (RevenueCat on top of Google Play
- * Billing). Purchases are the one network traffic besides the circle
+ * Billing). Purchases are the only network traffic
  * (CLAUDE.md rule 1): RevenueCat gets an anonymous id and what was bought —
  * never usage data. Device identifiers are not collected.
  */
@@ -105,8 +104,7 @@ function trialDays(pkg: PurchasesPackage): number | null {
   return days && days > 0 ? days : null;
 }
 
-function kindOf(pkg: PurchasesPackage, student: boolean): PlanKind | null {
-  if (student) return pkg.packageType === PACKAGE_TYPE.ANNUAL ? 'student' : null;
+function kindOf(pkg: PurchasesPackage): PlanKind | null {
   if (pkg.packageType === PACKAGE_TYPE.ANNUAL) return 'yearly';
   if (pkg.packageType === PACKAGE_TYPE.MONTHLY) return 'monthly';
   if (pkg.packageType === PACKAGE_TYPE.LIFETIME) return 'lifetime';
@@ -128,45 +126,43 @@ export function laterPrice(price: number, currency: string): string | null {
   }
 }
 
-/** What is on sale for the default or the student paywall, in paywall order. */
-export function fallbackPlans(student: boolean): Plan[] {
-  const kinds: PlanKind[] = student
-    ? ['student']
-    : ['monthly', 'yearly', 'lifetime'];
-  return kinds.map((kind) => ({
+/** What is on sale, in paywall order. */
+const ORDER: PlanKind[] = ['monthly', 'yearly', 'lifetime'];
+
+export function fallbackPlans(): Plan[] {
+  return ORDER.map((kind) => ({
     kind,
     price: FALLBACK_PRICES[kind].price,
     amount: PLAN_AMOUNTS[kind],
     perMonth: FALLBACK_PRICES[kind].perMonth ?? null,
     laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? euro(LIFETIME_REGULAR) : null,
-    trialDays: kind === 'yearly' || kind === 'student' ? TRIAL_DAYS : null,
+    trialDays: kind === 'yearly' ? TRIAL_DAYS : null,
     pkg: null,
   }));
 }
 
-export async function fetchPlans(student: boolean): Promise<Plan[] | null> {
+export async function fetchPlans(): Promise<Plan[] | null> {
   if (!configured) return null;
   try {
     const offerings = await Purchases.getOfferings();
-    const offering = offerings.all[student ? OFFERING_STUDENT : OFFERING_DEFAULT] ?? (student ? null : offerings.current);
+    const offering = offerings.all[OFFERING_DEFAULT] ?? offerings.current;
     if (!offering) return null;
-    const order: PlanKind[] = ['monthly', 'yearly', 'lifetime', 'student'];
     return offering.availablePackages
       .map((pkg): Plan | null => {
-        const kind = kindOf(pkg, student);
+        const kind = kindOf(pkg);
         if (!kind) return null;
         return {
           kind,
           price: pkg.product.priceString,
           amount: pkg.product.price,
-          perMonth: kind === 'yearly' || kind === 'student' ? pkg.product.pricePerMonthString : null,
+          perMonth: kind === 'yearly' ? pkg.product.pricePerMonthString : null,
           laterPrice: kind === 'lifetime' && LIFETIME_OFFER ? laterPrice(pkg.product.price, pkg.product.currencyCode) : null,
           trialDays: trialDays(pkg),
           pkg,
         };
       })
       .filter((p): p is Plan => p !== null)
-      .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+      .sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   } catch {
     return null;
   }

@@ -30,7 +30,8 @@ export default function WalkedAway({ instead, earns, onDone }: { /** What they c
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const words: Record<string, string> = {
-    read: tr('Enjoy your book!'), walk: tr('Enjoy your walk!'), sport: tr('Go get it!'), music: tr('Turn it up!'), call: tr('Say hi from me!'), tea: tr('Enjoy your tea!'), tidy: tr('Good going!'), sleep: tr('Sleep well!'),
+    study: tr('You’ve got this!'), friends: tr('Have fun!'), make: tr('I want to see it!'),
+    read: tr('A real book. Respect!'), walk: tr('Take your time!'), sport: tr('Go get it!'), music: tr('Turn it up!'), call: tr('Say hi from me!'), tea: tr('Enjoy your tea!'), tidy: tr('Good going!'), sleep: tr('Sleep well!'),
   };
   return (
     <ScreenBackground>

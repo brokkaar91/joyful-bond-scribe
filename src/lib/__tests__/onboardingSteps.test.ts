@@ -6,7 +6,6 @@ describe('the onboarding steps', () => {
     expect(FEATURES.ai).toBe(false);
     expect(onboardingOrder(true)).toContain('ai');
     expect(onboardingOrder(false)).toEqual(['access', 'reveal', 'years', 'moves', 'apps', 'deal', 'shield', 'widget', 'done']);
-    expect(onboardingOrder(false, true).at(-1)).toBe('account');
     expect(ONBOARDING_STEPS).toBe(9);
     expect(AFTER_DEAL).toBe('/onboarding/shield');
   });

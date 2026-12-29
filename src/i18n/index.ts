@@ -1,23 +1,21 @@
-import deStrings from './de.json';
-import frStrings from './fr.json';
 import nlStrings from './nl.json';
 
 /**
  * Translations (docs/DECISIONS.md, 2026-09-24). The English text is the key:
- * `tr('Close {app}', { app })` returns the Dutch, German or French text when
- * the app runs in that language and the English text otherwise, so a missing translation can never
- * blank a screen. src/lib/__tests__/i18n.test.ts checks that every `tr()` call
- * has a Dutch, German and French entry with the same {placeholders}.
- * German and French are written for those readers (du / tu), not translated
- * word for word (Geoff, 2026-12-13).
+ * `tr('Close {app}', { app })` returns the Dutch text when the app runs in
+ * Dutch and the English text otherwise, so a missing one can never blank a
+ * screen. src/lib/__tests__/i18n.test.ts checks that every `tr()` call has a
+ * Dutch entry with the same {placeholders}. Dutch is written for its readers,
+ * not translated word for word. Another language is added the same way: a table
+ * here, its name in detect.ts, and every text written anew.
  *
  * Pure on purpose: no React Native imports, so the logic in src/lib can use it
  * and stay unit-tested. The language is chosen at start-up (src/i18n/detect.ts).
  */
 
-export type Language = 'en' | 'nl' | 'de' | 'fr';
+export type Language = 'en' | 'nl';
 
-const TABLES: Record<Exclude<Language, 'en'>, Record<string, string>> = { nl: nlStrings, de: deStrings, fr: frStrings };
+const TABLES: Record<Exclude<Language, 'en'>, Record<string, string>> = { nl: nlStrings };
 let current: Language = 'en';
 let region: string | null = null;
 let clock24 = true;
@@ -34,7 +32,7 @@ export function language(): Language {
  * Countries that write the time with AM/PM (CLDR's 12-hour regions we expect
  * to see). Only there, and only when the phone itself is on a 12-hour clock,
  * does Turtle Mode write "9:30 PM" (Geoff, 2026-12-13: by country, not by
- * language). Dutch, German and French text keeps 24 hours everywhere.
+ * language). Dutch text keeps 24 hours everywhere.
  */
 const TWELVE_HOUR = new Set(['US', 'CA', 'AU', 'NZ', 'IN', 'PH', 'PK', 'BD', 'EG', 'SA', 'MY', 'MX', 'CO']);
 
@@ -75,21 +73,15 @@ export function trCount(count: number, one: string, many: string, vars?: Vars): 
 
 /** For toLocaleDateString / toLocaleTimeString. */
 export function dateLocale(): string {
-  return { en: region === 'US' ? 'en-US' : 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' }[current];
+  return { en: region === 'US' ? 'en-US' : 'en-GB', nl: 'nl-NL' }[current];
 }
 
-/** Dutch, German and French write 1,5 and 6,99: a comma, not a point. */
+/** Dutch writes 1,5 and 6,99: a comma, not a point. */
 export function decimalComma(): boolean {
   return current !== 'en';
 }
 
-/**
- * A website page in the app's language: '/privacy' → '/nl/privacy'. German and
- * French have the homepage, the key page and the manual (website/src/i18n/site.ts,
- * PARTIAL_PAGES); their other pages are in English.
- */
+/** A website page in the app's language: '/privacy' → '/nl/privacy'. */
 export function sitePath(path: string): string {
-  const partial = path === '/' || path.startsWith('/key') || path.startsWith('/help');
-  if (current === 'en' || ((current === 'de' || current === 'fr') && !partial)) return path;
-  return `/${current}${path}`;
+  return current === 'en' ? path : `/${current}${path}`;
 }

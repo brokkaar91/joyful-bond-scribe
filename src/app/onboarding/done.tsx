@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { OnboardingStep, Reveal, thud, useIntro } from '@/components';
-import { accountsAvailable } from '@/config/accounts';
 import { APP_NAME } from '@/config/brand';
 import { FIRST_NAME, NAME_MAX, useGame } from '@/game/store';
 import { tr } from '@/i18n';
@@ -18,7 +17,7 @@ import { space, useTheme } from '@/theme';
 import { Turtle } from '@/turtle';
 
 /** To begin with; a name is easier to choose than to think up. */
-const NAMES = [FIRST_NAME, 'Flash', 'Sushi', 'Shelly'] as const;
+const NAMES = [FIRST_NAME, 'Sushi', 'Kevin', 'Turbo'] as const;
 
 /** The last step: he gets a name, and from then on he is theirs. It only says that he is on guard when he really is. */
 export default function Done() {
@@ -39,9 +38,8 @@ export default function Done() {
     await scheduleWeeklyReport().catch(() => undefined);
     await syncNativeWatchLists().catch(() => undefined);
     await useGame.getState().refresh().catch(() => undefined);
-    // An optional account first, when this build has one. Then Premium; the free version is always a choice on that screen.
-    if (accountsAvailable()) router.replace('/onboarding/account');
-    else router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
+    // The free version is always a choice on that screen.
+    router.replace({ pathname: '/paywall', params: { source: 'onboarding' } });
   }
 
   const text = ready
@@ -50,7 +48,7 @@ export default function Done() {
       ? tr('No apps are chosen yet. Pick them on Today whenever you are ready.')
       : tr('Everything is set, but {app} can’t see yet which app opens. Switch your shield on from Today whenever you are ready.', { app: APP_NAME });
   return (
-    <OnboardingStep step={STEP.done} title={tr('This is your turtle. What’s his name?')} ctaLabel={tr('Let’s start!')} onContinue={() => void finish()}>
+    <OnboardingStep step={STEP.done} title={tr('This is {name}. He’s not fast.', { name: name.trim() || FIRST_NAME })} ctaLabel={tr('Let’s start!')} onContinue={() => void finish()}>
       <View style={styles.him}>
         <View style={[styles.round, { backgroundColor: c.halo }]} />
         <Turtle key={name ? 'named' : 'none'} pose={name ? 'joy' : 'hello'} height={220} move={play || name ? 'hop' : 'idle'} delay={play ? 250 : 0} />

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
+import { WEBSITE } from '@/config/contact';
 import { helpLinesFor } from '@/data/help';
 import { dateLocale, language, tr } from '@/i18n';
 import { phoneRegion } from '@/i18n/detect';
@@ -197,29 +198,34 @@ export function SiteGuardCard() {
             </View>
             <Icon name="chev" size={16} color={c.textMuted} />
           </Pressable>
-          <View style={[styles.divider, { backgroundColor: c.hairline }]} />
-          <Pressable accessibilityRole="button" onPress={() => router.push('/settings/site-key')} style={styles.row}>
-            <View style={[styles.tile, { backgroundColor: c.goldTint }]}>
-              <Icon name="key" size={22} color={c.goldText} strokeWidth={2.2} />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
-                {guard.key
-                  ? tr('Key with {name}', { name: guard.key.friend })
-                  : guard.pendingKey
-                    ? tr('Waiting for {name}’s lock code', { name: guard.pendingKey.friend })
-                    : tr('Ask a friend to hold your key')}
-              </Text>
-              <Text style={[t.caption, { color: c.textMuted }]}>
-                {guard.key
-                  ? tr('Since {date}. Their key ends the lock.', { date: guardDate(guard.key.since) })
-                  : guard.pendingKey
-                    ? tr('Type it in when it comes back')
-                    : tr('Their key ends the lock; you never see it')}
-              </Text>
-            </View>
-            <Icon name="chev" size={16} color={c.textMuted} />
-          </Pressable>
+          {/* The friend's key is made on a page of the website (src/config/contact.ts). */}
+          {WEBSITE ? (
+            <>
+              <View style={[styles.divider, { backgroundColor: c.hairline }]} />
+              <Pressable accessibilityRole="button" onPress={() => router.push('/settings/site-key')} style={styles.row}>
+                <View style={[styles.tile, { backgroundColor: c.goldTint }]}>
+                  <Icon name="key" size={22} color={c.goldText} strokeWidth={2.2} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={[t.bodyMedium, { color: c.textPrimary }]}>
+                    {guard.key
+                      ? tr('Key with {name}', { name: guard.key.friend })
+                      : guard.pendingKey
+                        ? tr('Waiting for {name}’s lock code', { name: guard.pendingKey.friend })
+                        : tr('Ask a friend to hold your key')}
+                  </Text>
+                  <Text style={[t.caption, { color: c.textMuted }]}>
+                    {guard.key
+                      ? tr('Since {date}. Their key ends the lock.', { date: guardDate(guard.key.since) })
+                      : guard.pendingKey
+                        ? tr('Type it in when it comes back')
+                        : tr('Their key ends the lock; you never see it')}
+                  </Text>
+                </View>
+                <Icon name="chev" size={16} color={c.textMuted} />
+              </Pressable>
+            </>
+          ) : null}
         </GlassCard>
       ) : null}
 

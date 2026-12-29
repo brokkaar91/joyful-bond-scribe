@@ -10,7 +10,7 @@ import { useSettings } from '@/store/settings';
 import { space, useTheme } from '@/theme';
 
 /**
- * screenlimit://focus?minutes=30 — a tap on the home-screen widget (W5). Starts
+ * turtlemode://focus?minutes=30 — a tap on the home-screen widget (W5). Starts
  * "Shield up" of that length and shows it on Today. No apps chosen yet, or one
  * already running, simply opens Today.
  */
@@ -39,7 +39,7 @@ export default function FocusLink() {
     <ScreenBackground>
       <View style={styles.center}>
         <ActivityIndicator color={c.accent} />
-        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Shield up.')}</Text>
+        <Text style={[t.caption, { color: c.textSecondary }]}>{tr('Turtle mode is on.')}</Text>
       </View>
     </ScreenBackground>
   );

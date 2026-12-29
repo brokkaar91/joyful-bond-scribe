@@ -1,13 +1,10 @@
 /**
- * Contact details shown in the app (Geoff, 2026-10-12). While the address is
- * empty, "Send feedback" is simply not shown. The website uses the same one.
+ * Where to find us. Empty until Geoff owns the address (docs/TURTLE-STAPPEN.md):
+ * nothing in the app may point at a domain that someone else could still buy.
+ * Everything that needs one stays out of sight until then.
  */
-export const CONTACT_EMAIL = 'hello@getscreenlimit.com';
-export const WEBSITE = 'https://getscreenlimit.com';
+export const WEBSITE = ''; // 'https://turtlemode.app'
+export const CONTACT_EMAIL = ''; // 'hello@turtlemode.app'
 
-/**
- * The Google Play listing, once Turtle Mode is live (Geoff links it later).
- * Shared week reports carry the official Play badge; the text that goes along
- * with a share links here. While empty, the website is used instead.
- */
-export const APP_DOWNLOAD_URL = '';
+/** The Google Play listing, once Turtle Mode is live: the link under everything that is shared. */
+export const APP_DOWNLOAD_URL = ''; // 'https://play.google.com/store/apps/details?id=app.turtlemode'

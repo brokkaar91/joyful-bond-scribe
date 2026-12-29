@@ -30,7 +30,7 @@ function Morning({ news, shells, onDone }: { news: News; shells: number; onDone:
   const up = rank.after > rank.before;
   const good = news.mark === 'kept';
   const title =
-    news.mark === 'kept' ? tr('Yesterday worked out!') : news.mark === 'half' ? tr('Yesterday was a hard one') : news.mark === 'empty' ? tr('Yesterday got away from you') : race ? tr('The race is over!') : tr('Good morning!');
+    news.mark === 'kept' ? tr('Yesterday worked out!') : news.mark === 'half' ? tr('Yesterday was a hard one') : news.mark === 'empty' ? tr('Yesterday, the hare won') : race ? tr('The race is over!') : tr('Good morning!');
   const line =
     news.mark === 'kept'
       ? tr('You kept to your agreement. That is worth a lot of shells.')
@@ -39,14 +39,14 @@ function Morning({ news, shells, onDone }: { news: News; shells: number; onDone:
         : news.mark === 'empty'
           ? streak.saved
             ? tr('Your spare shield caught it: your row of days goes on.')
-            : tr('It happens. Today you start with all your minutes.')
+            : tr('Happens to everyone. Today you start with all your minutes.')
           : tr('This is what you brought in.');
   const rows: [string, number][] = [
     [tr('Kept to your agreement'), news.mark === 'half' ? 0 : score.kept],
     [tr('Half a day is a day too'), news.mark === 'half' ? score.kept : 0],
     [tr('Minutes left over'), score.spare],
     [tr('Chose something else'), score.walked],
-    [tr('Shield up'), score.shield],
+    [tr('Turtle mode'), score.shield],
     [tr('Quests'), score.quests],
     [tr('Days before, and prizes'), news.shells - score.total],
   ];

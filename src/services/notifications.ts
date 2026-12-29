@@ -114,7 +114,7 @@ export async function showLastMinute(appLabel: string): Promise<void> {
     identifier: LAST_MINUTE_ID,
     content: {
       title: tr('1 more minute of {app}', { app: appLabel }),
-      body: tr('Round off in peace. Then your shield is back.'),
+      body: tr('Finish up calmly. I’m on my way. Slowly.'),
       priority: Notifications.AndroidNotificationPriority.HIGH,
     },
     trigger: Platform.OS === 'android' ? { channelId: CHANNEL_LAST_MINUTE } : null,
@@ -178,8 +178,7 @@ const TRIAL_ID = 'trial-reminder';
 export async function syncTrialReminder(e: Entitlement): Promise<void> {
   await Notifications.cancelScheduledNotificationAsync(TRIAL_ID).catch(() => undefined);
   // The price in the buyer's own currency, kept when they started the trial.
-  const plan = planKindOf(e.productId) === 'student' ? 'student' : 'yearly';
-  const r = trialReminder(e, (await getSetting('trialPrice', '')) || FALLBACK_PRICES[plan].price, Date.now());
+  const r = trialReminder(e, (await getSetting('trialPrice', '')) || FALLBACK_PRICES.yearly.price, Date.now());
   if (!r) return;
   await Notifications.scheduleNotificationAsync({
     identifier: TRIAL_ID,

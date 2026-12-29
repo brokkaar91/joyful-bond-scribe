@@ -63,7 +63,7 @@ export function questText(id: QuestId): string {
       return tr('Do one thing from your own list');
     case 'shield15':
     case 'shield30':
-      return tr('Shield up for {n} minutes', { n: id === 'shield15' ? 15 : 30 });
+      return tr('{n} minutes in turtle mode', { n: id === 'shield15' ? 15 : 30 });
     case 'morning':
       return tr('No apps before 9 in the morning');
     case 'evening':
@@ -143,7 +143,7 @@ export function badgeName(id: BadgeId): string {
     back: tr('Time back'),
     hare: tr('Faster than the hare'),
     cups: tr('Winner'),
-    shield: tr('Shield up'),
+    shield: tr('Turtle mode'),
     nights: tr('Quiet nights'),
     ideas: tr('Own ideas'),
     quests: tr('Quest hunter'),
@@ -161,7 +161,7 @@ export function badgeGoal(id: BadgeId, n: number): string {
     back: trCount(n, 'Win back {n} hour', 'Win back {n} hours'),
     hare: trCount(n, 'Beat the hare {n} week', 'Beat the hare {n} weeks'),
     cups: trCount(n, 'Come first {n} time', 'Come first {n} times'),
-    shield: trCount(n, 'Shield up for {n} hour in all', 'Shield up for {n} hours in all'),
+    shield: trCount(n, '{n} hour in turtle mode in all', '{n} hours in turtle mode in all'),
     nights: trCount(n, 'No apps after 9 on {n} evening', 'No apps after 9 on {n} evenings'),
     ideas: trCount(n, 'Do {n} thing from your own list', 'Do {n} things from your own list'),
     quests: trCount(n, 'Finish {n} quest', 'Finish {n} quests'),
@@ -175,7 +175,7 @@ export function badgeGoal(id: BadgeId, n: number): string {
 /** What he does instead, on the screen after walking away. */
 export function poseFor(instead: string | null): Pose {
   if (instead === null) return 'joy';
-  if (instead === 'read') return 'read';
+  if (instead === 'read' || instead === 'study') return 'read';
   if (instead === 'music') return 'music';
   if (instead === 'tea') return 'tea';
   if (instead === 'sleep') return 'sleep';

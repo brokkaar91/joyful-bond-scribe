@@ -77,9 +77,9 @@ export default function Welcome() {
         </View>
 
         <Reveal play={play} delay={1500} style={styles.text}>
-          <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 41, textAlign: 'center', color: c.textPrimary }]}>{tr('Take back your life.')}</Text>
+          <Text accessibilityRole="header" style={[t.display, { fontSize: 36, lineHeight: 41, textAlign: 'center', color: c.textPrimary }]}>{tr('Slow wins.')}</Text>
           <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, textAlign: 'center', color: c.textSecondary }]}>
-            {tr('A turtle guards your apps with his shield. And you play the only game you win by putting your phone away.')}
+            {tr('A turtle guards your apps. And you play the only game you win by putting your phone away.')}
           </Text>
         </Reveal>
       </ScrollView>

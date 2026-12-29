@@ -6,14 +6,14 @@ import type { ExpoConfig } from 'expo/config';
  * foreground service, overlay permission, <queries>) are added by the config
  * plugin in modules/pauseloop-native/plugin.
  */
-/** The test app next to the real one (docs/TURTLE.md); same switch as src/config/trial.ts. */
+/** The test app next to the real one; same switch and same addresses as src/config/trial.ts. */
 const PROEF = process.env.EXPO_PUBLIC_PROEF === '1';
 
 const config: ExpoConfig = {
   name: PROEF ? 'Turtle Mode Test' : 'Turtle Mode',
   // The slug ties this app to its EAS project; it is never shown to anyone.
   slug: 'pauseloop8',
-  scheme: PROEF ? 'screenlimitproef' : 'screenlimit',
+  scheme: PROEF ? 'turtlemodetest' : 'turtlemode',
   version: '1.0.0',
   orientation: 'portrait',
   platforms: ['android'],
@@ -25,7 +25,7 @@ const config: ExpoConfig = {
   splash: { image: './assets/splash.png', resizeMode: 'contain', backgroundColor: '#FFF9EF' },
   android: {
     // Permanent once published on Google Play: it can never change afterwards.
-    package: PROEF ? 'com.getscreenlimit.app.proef' : 'com.getscreenlimit.app',
+    package: PROEF ? 'app.turtlemode.test' : 'app.turtlemode',
     // Usage data never leaves the phone (CLAUDE.md rule 1), so Android's
     // automatic backup to Google Drive is off too.
     allowBackup: false,
@@ -81,11 +81,10 @@ const config: ExpoConfig = {
         fonts: ['./assets/fonts/TurtleRound.ttf', './assets/fonts/TurtleText.ttf'],
         widgets: [
           {
-            // The name stays: a Focus widget already on someone's home screen becomes this one.
-            name: 'Focus',
-            label: '@string/screenlimit_widget_timeleft',
+            name: 'Turtle',
+            label: '@string/turtle_widget_timeleft',
             // A reference, so Android shows it in the phone's language (res/values*/strings.xml).
-            description: '@string/screenlimit_widget_timeleft_desc',
+            description: '@string/turtle_widget_timeleft_desc',
             // One cell high; higher shows a second row, narrower fewer apps.
             minWidth: '180dp',
             minHeight: '40dp',
@@ -97,8 +96,8 @@ const config: ExpoConfig = {
           },
           {
             name: 'ScreenTime',
-            label: '@string/screenlimit_widget_screentime',
-            description: '@string/screenlimit_widget_screentime_desc',
+            label: '@string/turtle_widget_screentime',
+            description: '@string/turtle_widget_screentime_desc',
             minWidth: '110dp',
             minHeight: '110dp',
             targetCellWidth: 2,

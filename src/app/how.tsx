@@ -25,10 +25,10 @@ export default function How() {
     { q: tr('When do I have all my minutes again?'), a: tr('Every morning at {time}. Not at midnight, or you would get new ones in bed.', { time: formatClock(newDayAt(new Date())) }) },
     { q: tr('Can I change my agreement?'), a: tr('Always: tap a word in it. Stricter holds at once. More room starts tomorrow, if you used your apps today.') },
     { q: tr('What if I really need an app?'), a: tr('Every shield has an emergency button. Once a day it opens an app for {n} minutes.', { n: EMERGENCY_OPEN_MIN }) },
-    { q: tr('What is Shield up?'), a: tr('It closes all your apps for a while, however many minutes you have left. You keep those minutes. With a set time it goes by itself, like every weekday while you study.') },
+    { q: tr('What is turtle mode?'), a: tr('It closes all your apps for a while, however many minutes you have left. You keep those minutes. With a set time it goes by itself, like every weekday while you study.') },
   ];
   const game: Question[] = [
-    { q: tr('How do I win shells?'), a: tr('{walked} each time you do something else at your shield, {kept} for a day you keep your agreement, and more for your quests, for Shield up and for minutes you have left.', { walked: SHELLS.walked, kept: SHELLS.kept }) },
+    { q: tr('How do I win shells?'), a: tr('{walked} each time you do something else at your shield, {kept} for a day you keep your agreement, and more for your quests, for time in turtle mode and for minutes you have left.', { walked: SHELLS.walked, kept: SHELLS.kept }) },
     { q: tr('Can I lose them?'), a: tr('No. Shells only add up, and a rank stays yours. On a hard day you just win less.') },
     { q: tr('When does my row of days end?'), a: tr('Only after a day far over your agreement. Took extra minutes, or used the emergency button? Then your row waits for a day. And every {n} days you win a spare shield, which saves your row once.', { n: DAYS_A_SPARE }) },
     { q: tr('Who is in the race?'), a: tr('Animals, not people. The hare runs about as fast as you did in the weeks before, so it stays a real race. From your second week you also race yourself, one week ago.') },

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { GlassCard, SelectPill, SettingsScreen } from '@/components';
+import { FROM_AGE } from '@/config/brand';
 import { tr } from '@/i18n';
 import { AGE_RANGES } from '@/lib/years';
 import { useSettings } from '@/store/settings';
@@ -34,7 +35,7 @@ export default function AgeSettings() {
           ))}
         </View>
         <Text style={[t.caption, { color: c.textSecondary }]}>
-          {tr('Turtle Mode is for everyone aged 13 and over.')}
+          {tr('Turtle Mode is for everyone aged {age} and over.', { age: FROM_AGE })}
         </Text>
       </GlassCard>
     </SettingsScreen>

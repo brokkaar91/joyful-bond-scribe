@@ -219,12 +219,10 @@ export const HELP_LINES: HelpLine[] = [
 const COUNTRIES: Record<Language, HelpCountry[]> = {
   en: ['US', 'GB'],
   nl: ['NL', 'BE'],
-  de: ['DE', 'AT', 'CH'],
-  fr: ['FR', 'BE'],
 };
 
 /** Tele-Onthaal is for Dutch speakers in Belgium, Télé-Accueil for French speakers. */
-const LANGUAGE_ONLY: Record<string, Language[]> = { 'tele-onthaal': ['nl'], 'tele-accueil': ['fr'] };
+const LANGUAGE_ONLY: Record<string, Language[]> = { 'tele-onthaal': ['nl'], 'tele-accueil': [] };
 
 /**
  * The lines for this screen: the phone's own country when we have lines for

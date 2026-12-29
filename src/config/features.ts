@@ -8,7 +8,7 @@
  * The agreement per app, set times and "Shield up" have no flag: they are
  * Turtle Mode (docs/AFSPRAAK.md).
  */
-export type ModuleKey = 'ai' | 'facts' | 'lab' | 'browserAi' | 'websites' | 'circle';
+export type ModuleKey = 'ai' | 'facts' | 'lab' | 'browserAi' | 'websites';
 
 export const FEATURES: Record<ModuleKey, boolean> = {
   // Off (Geoff, 2026-10-12: "think first uit deze versie halen"). The code
@@ -22,9 +22,6 @@ export const FEATURES: Record<ModuleKey, boolean> = {
   // Think first on AI sites in the browser: part of Think first, so off with it.
   browserAi: false,
   websites: true,
-  // Off until accounts and invites exist (phase 4): a switch that does nothing
-  // is a dead end. The screen stays in the code for then.
-  circle: false,
 };
 
 /** The user's own switches at first launch. */
@@ -35,11 +32,10 @@ export const MODULE_DEFAULTS: Record<ModuleKey, boolean> = {
   browserAi: false,
   // Inert until the user adds a site; the address bar is read only then.
   websites: true,
-  circle: false,
 };
 
 /** Modules that need Premium as a whole. Everything else is free, whole, for one app (src/lib/premium.ts). */
-export const PREMIUM_MODULES: ModuleKey[] = ['lab', 'browserAi', 'circle'];
+export const PREMIUM_MODULES: ModuleKey[] = ['lab', 'browserAi'];
 
 /**
  * Gambling and adult sites, always blocked (docs/DECISIONS.md, 2026-10-04).

@@ -3,7 +3,6 @@ import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, T
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { StudentCheck } from '@/components/StudentCheck';
 import {
   GlassButton,
   Icon,
@@ -12,7 +11,7 @@ import {
   TextButton,
   OneOrAll,
 } from '@/components';
-import { LIFETIME_OFFER_ENDS, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW, STUDENT_PLAN } from '@/config/billing';
+import { LIFETIME_OFFER_ENDS, PLAY_SUBSCRIPTIONS_URL, PREMIUM_PREVIEW } from '@/config/billing';
 import { hasPlaySubscription, ownedPlan, type OwnedPlan } from '@/lib/billingPlans';
 import { appName } from '@/lib/appName';
 import { setSetting } from '@/db/repositories';
@@ -22,7 +21,6 @@ import { trialButton, trialLabel, welcomeToPremium } from '@/lib/trial';
 import { fallbackPlans, fetchPlans, purchase, restore, type Plan } from '@/services/billing';
 import { restoreMessage } from '@/lib/billingErrors';
 import { allowTrialReminder, notificationsAllowed } from '@/services/notifications';
-import { studentVerifiedAt } from '@/services/student';
 import { usePremium, setTryFree } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { useUsage } from '@/store/usage';
@@ -56,13 +54,7 @@ export default function Paywall() {
   const entitlement = usePremium((s) => s.entitlement);
   const owned = PREMIUM_PREVIEW ? null : ownedPlan(entitlement);
 
-  const [student, setStudent] = useState(false);
-  // The student price needs the school-email check (StudentCheck); it stays done on this phone.
-  const [verified, setVerified] = useState(false);
-  useEffect(() => {
-    void studentVerifiedAt().then((at) => setVerified(at !== null));
-  }, []);
-  const [plans, setPlans] = useState<Plan[]>(() => fallbackPlans(false));
+  const [plans, setPlans] = useState<Plan[]>(fallbackPlans);
   const [live, setLive] = useState(false);
   const [loading, setLoading] = useState(available);
   /** The Free card is chosen: no plans, no prices, just on. */
@@ -76,18 +68,18 @@ export default function Paywall() {
     let cancelled = false;
     setLoading(available);
     setError('');
-    setKind(student ? 'student' : 'yearly');
+    setKind('yearly');
     void (async () => {
-      const fetched = available ? await fetchPlans(student) : null;
+      const fetched = available ? await fetchPlans() : null;
       if (cancelled) return;
-      setPlans(fetched && fetched.length > 0 ? fetched : fallbackPlans(student));
+      setPlans(fetched && fetched.length > 0 ? fetched : fallbackPlans());
       setLive(!!fetched && fetched.length > 0);
       setLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, [student, available]);
+  }, [available]);
 
   const plan = plans.find((p) => p.kind === kind) ?? plans[0];
   const trial = plan?.trialDays ?? null;
@@ -97,6 +89,8 @@ export default function Paywall() {
 
   // Free against Premium with the person's own apps, as soon as one of them rests.
   const freeApp = useSettings((s) => s.freeApp);
+  // Someone under 18 needs their parents for a purchase (src/data/legal.json).
+  const minor = useSettings((s) => s.age) < 18;
   const own = useMemo(() => {
     const before = baseline?.perAppDailyMinutes ?? {};
     const free = activeApps(apps, false, before, freeApp);
@@ -209,7 +203,6 @@ export default function Paywall() {
   const month = plans.find((p) => p.kind === 'monthly')?.amount ?? 0;
   const year = plans.find((p) => p.kind === 'yearly')?.amount ?? 0;
   const saved = month > 0 && year > 0 ? Math.floor((1 - year / (month * 12)) * 100) : 0;
-  const needsCheck = student && !verified;
 
   /** Monthly to yearly: Google Play replaces the subscription, so there is never a second one. */
   async function switchToYearly() {
@@ -294,27 +287,15 @@ export default function Paywall() {
             </Text>
           </>
         ) : (
-          <>
-            <View accessibilityRole="radiogroup" style={styles.plans}>
-              {loading ? <ActivityIndicator color={c.accent} /> : null}
-              {plans.map((p) => (
-                <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
-              ))}
-            </View>
-
-            {needsCheck ? <StudentCheck onVerified={() => setVerified(true)} /> : null}
-          </>
+          <View accessibilityRole="radiogroup" style={styles.plans}>
+            {loading ? <ActivityIndicator color={c.accent} /> : null}
+            {plans.map((p) => (
+              <PlanRow key={p.kind} plan={p} selected={p.kind === kind} onPress={() => setKind(p.kind)} />
+            ))}
+          </View>
         )}
 
         <View style={styles.links}>
-          {STUDENT_PLAN ? (
-            <Text accessibilityRole="button" onPress={() => {
-                setAsFree(false);
-                setStudent(!student);
-              }} style={[t.caption, styles.link, { color: c.link }]}>
-              {student ? tr('Show all plans') : tr('Student? See the student price')}
-            </Text>
-          ) : null}
           <Text accessibilityRole="button" onPress={() => void onRestore()} style={[t.caption, styles.link, { color: c.link }]}>
             {tr('Restore purchases')}
           </Text>
@@ -340,7 +321,8 @@ export default function Paywall() {
                 </View>
               ))}
             </View>
-            <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy || needsCheck} onPress={() => void start()} />
+            {minor ? <Text style={[t.bodyMedium, styles.center, { fontSize: 15, lineHeight: 20, color: c.textPrimary }]}>{tr('Under 18? Ask your parents first.')}</Text> : null}
+            <PrimaryButton label={busy ? tr('One moment…') : ctaLabel} disabled={busy} onPress={() => void start()} />
             {fine ? <Text style={[t.caption, styles.center, { color: c.textSecondary }]}>{fine}</Text> : null}
             <TextButton label={tr('Continue with the free version')} onPress={() => void stayFree()} style={styles.free} />
           </>
@@ -354,7 +336,6 @@ export default function Paywall() {
       yearly: tr('Yearly'),
       monthly: tr('Monthly'),
       lifetime: tr('Lifetime'),
-      student: tr('Student, yearly'),
     }[p.kind];
     const unit = p.kind === 'lifetime' ? tr('one time') : p.kind === 'monthly' ? tr('a month') : tr('a year');
     const sub =
@@ -415,7 +396,6 @@ function OnPremium(props: {
   const name = {
     monthly: tr('Monthly'),
     yearly: tr('Yearly'),
-    student: tr('Student, yearly'),
     lifetime: tr('Premium for life'),
     other: tr('Premium'),
   }[owned];

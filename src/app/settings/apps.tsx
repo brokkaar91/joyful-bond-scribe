@@ -16,7 +16,7 @@ import { syncNativeWatchLists } from '@/services/foregroundWatcher';
 import { requirePremium, usePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
 import { FEATURES } from '@/config/features';
-import { isScreenLimit } from '@/config/trial';
+import { isOwnApp } from '@/config/trial';
 import { useAppIcons } from '@/store/icons';
 import { useUsage } from '@/store/usage';
 import { space, useTheme } from '@/theme';
@@ -57,7 +57,7 @@ export default function AppsSettings() {
     return [
       ...usage.apps.map((a) => ({ packageName: a.package, label: a.label })),
       ...installed
-        .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && !isScreenLimit(a.packageName))
+        .filter((a) => !known.has(a.packageName) && !isNeverPaused(a.packageName) && !isOwnApp(a.packageName))
         .map((a) => ({ packageName: a.packageName, label: a.label })),
     ];
   }, [usage.apps, installed]);

@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, Bar, FreeAppCard, GlassCard, Hero, Icon, Part, PrimaryButton, ScreenBackground, StatusLight, TAB_BAR_HEIGHT } from '@/components';
 import AppSheet from '@/deal/AppSheet';
-import NewHere from '@/deal/NewHere';
 import ShieldUpSheet from '@/deal/ShieldUpSheet';
 import WeekQuestionCard from '@/deal/WeekQuestionCard';
 import { usePact, type DealRow, type PactNow } from '@/deal/usePact';
@@ -20,7 +19,6 @@ import { restingApps } from '@/lib/premium';
 import { protectionStatus, type Protection } from '@/lib/protection';
 import { openAgain } from '@/services/plans';
 import { maybeRequestReviewAfterWeek } from '@/services/review';
-import RealAppCard from '@/simple/RealAppCard';
 import { usePermissions } from '@/store/permissions';
 import { requirePremium } from '@/store/premium';
 import { useSettings } from '@/store/settings';
@@ -86,7 +84,6 @@ function TodayScreen() {
           <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={[t.display, { flex: 1, fontSize: sizeToFit(hello, small ? 28 : 33, width - 2 * space.lg - 118), lineHeight: small ? 34 : 40, color: c.textPrimary }]}>{hello}</Text>
           {perms.checked ? <StatusLight status={status} /> : null}
         </View>
-        <RealAppCard />
 
         {!pact.ready ? null : pact.rows.length === 0 ? (
           <GlassCard style={{ gap: space.md, alignItems: 'center' }}>
@@ -111,15 +108,14 @@ function TodayScreen() {
                   ) : null}
                 </View>
                 {quiet && !quiet.strict ? (
-                  <PrimaryButton label={quiet.plan ? trCount(quiet.apps.length, 'Open my app again', 'Open my apps again') : tr('Shield down')} onPress={() => void open()} style={styles.main} />
+                  <PrimaryButton label={quiet.plan ? trCount(quiet.apps.length, 'Open my app again', 'Open my apps again') : tr('Stop turtle mode')} onPress={() => void open()} style={styles.main} />
                 ) : !quiet && !night ? (
-                  <PrimaryButton label={tr('Shield up')} onPress={() => setSheet(true)} style={styles.main} />
+                  <PrimaryButton label={tr('Go turtle mode')} onPress={() => setSheet(true)} style={styles.main} />
                 ) : null}
               </>
             ) : null}
             {resting.length > 0 && !(freeApp === null && free) ? <Resting rows={resting.map((r) => r.label)} /> : null}
             {!pact.entitled && freeApp === null && free && resting.length > 0 ? <FreeAppCard active={free} resting={restingApps(all, active, pact.usual)} /> : null}
-            <NewHere />
             <WeekQuestionCard />
             {play ? <QuestCard quests={play.quests} /> : null}
             {play ? <RaceStrip play={play} /> : null}
@@ -144,7 +140,7 @@ function lookOf({ deal, total, quiet, session, now, mine }: PactNow, status: Pro
     const left = quiet.until - now.getTime();
     return {
       tone: 'sky',
-      label: quiet.plan ? quiet.plan.label : tr('Shield up'),
+      label: quiet.plan ? quiet.plan.label : tr('Turtle mode'),
       big: timeText(left),
       sub: quiet.strict ? tr('Locked until {time}', { time: formatClock(new Date(quiet.until)) }) : tr('Closed until {time}', { time: formatClock(new Date(quiet.until)) }),
       pose: 'guard',

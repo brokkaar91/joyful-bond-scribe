@@ -31,16 +31,6 @@ describe('formatDuration', () => {
     expect(formatDuration(40)).toBe('40m');
     expect(formatDuration(120)).toBe('2h 0m');
   });
-
-  it('never writes minutes as "m" in German and French, where that means meters', () => {
-    setLanguage('de');
-    expect(formatDuration(40)).toBe('40\u00a0min');
-    setLanguage('fr');
-    expect(formatDuration(40)).toBe('40\u00a0min');
-    setLanguage('nl');
-    expect(formatDuration(40)).toBe('40m');
-    setLanguage('en');
-  });
 });
 
 describe('numberSize', () => {

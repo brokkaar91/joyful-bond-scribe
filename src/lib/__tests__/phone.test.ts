@@ -1279,8 +1279,8 @@ describe('a set time', () => {
   });
 });
 
-describe('"Shield up" and "Done for today"', () => {
-  it('"Shield up" closes every app at once, also halfway, and leaves the minutes as they were', async () => {
+describe('turtle mode and "Done for today"', () => {
+  it('turtle mode closes every app at once, also halfway, and leaves the minutes as they were', async () => {
     await start(clock(14));
     await user.opens(IG);
     await user.uses(IG);
@@ -1460,78 +1460,6 @@ describe('the free version', () => {
     await start(clock(14));
     await user.opens(IG);
     expect(count()).toBe(0);
-  });
-});
-
-describe('coming from the version with separate limits', () => {
-  const moveIn = () => (jest.requireActual('../../services/settleIn') as typeof import('../../services/settleIn')).settleIn();
-  const agreed = () => deals.useDeal.getState().saved?.deal;
-  /** As src/app/_layout.tsx does it: first what was there, then the agreement is read. */
-  const movesIn = async (at = clock(14)) => {
-    jest.setSystemTime(at);
-    jest.resetModules();
-    await moveIn();
-    await screenLimitStarts();
-  };
-  beforeEach(() => {
-    delete mockDb.settings.agreement;
-  });
-
-  it('makes one sentence of the App limits, the Scroll limit and the evening', async () => {
-    mockDb.settings.appTimers = { [IG]: 45, [TT]: 15, [YT]: 30 };
-    mockDb.settings.doomscroll = { afterMin: 20 };
-    mockDb.schedules = [plan({ id: 'evening', label: 'Bedtime', fromHour: 23, toHour: 7, packages: [IG, TT, YT] }), plan()];
-    await movesIn();
-    expect(agreed()).toEqual({ ...FIRST_DEAL, day: 90, stretch: 20, from: 23 });
-    // The evening is in the sentence now; the other block goes on as a set time.
-    expect(mockDb.schedules.map((p) => p.id)).toEqual(['study']);
-    expect(await state(TT)).toEqual({ kind: 'ask', left: 90 * MIN, more: false });
-  });
-
-  it('keeps one App limit as that app\'s own, when the others had none', async () => {
-    mockDb.settings.appTimers = { [IG]: 45 };
-    await movesIn();
-    expect(agreed()).toEqual({ ...FIRST_DEAL, day: null, stretch: 15, from: null, own: { [IG]: 45 } });
-    expect(await state(IG)).toEqual(ask(45));
-    expect(await state(TT)).toEqual({ kind: 'ask', left: null, more: false });
-  });
-
-  it('keeps one limit for all apps, and invents no evening', async () => {
-    mockDb.settings.budgetMin = 90;
-    await movesIn();
-    expect(agreed()).toEqual({ ...FIRST_DEAL, day: 90, stretch: 15, from: null });
-  });
-
-  it('leaves the evening alone that someone makes after "Delete everything"', async () => {
-    await start(clock(14));
-    // As src/services/reset.ts does: everything is gone, and that counts as settled.
-    Object.assign(mockDb, { settings: {}, schedules: [], apps: [] });
-    deals.useDeal.getState().forget();
-    await moveIn();
-    mockDb.apps = [app(IG, 'Instagram')];
-    mockDb.settings.onboardingDone = true;
-    mockDb.schedules = [plan({ id: 'mine', label: 'Night', fromHour: 22, toHour: 6 })];
-    await moveIn();
-    expect(mockDb.schedules.map((x) => x.id)).toEqual(['mine']);
-  });
-
-  it('happens once, and leaves an agreement that is there alone', async () => {
-    agree({ day: 20 });
-    await movesIn();
-    expect(agreed()).toMatchObject({ day: 20 });
-    mockDb.schedules = [plan({ id: 'late', fromHour: 22, toHour: 6 })];
-    await moveIn();
-    expect(mockDb.schedules).toHaveLength(1);
-  });
-
-  it('puts the agreements of each app together, with what was used today', async () => {
-    const each = { deal: { day: 30, stretch: 10, from: 22.5, early: null, times: null, longer: false, lock: false }, started: '2026-12-10', changedAt: 0 };
-    mockDb.settings.deals = { base: null, deals: { [IG]: each, [TT]: each, [YT]: { ...each, deal: { ...each.deal, day: 15 } } } };
-    mockDb.settings.dealLog = { '2026-12-14': { [IG]: { ...NOTHING_YET, spent: 12 * MIN, opens: 1, day: 30 }, [TT]: { ...NOTHING_YET, spent: 3 * MIN, opens: 1, day: 30 } } };
-    await movesIn();
-    expect(agreed()).toEqual({ ...FIRST_DEAL, day: 75 });
-    expect(await state()).toEqual(ask(60));
-    expect(deals.useDeal.getState().apps).toEqual({ [IG]: '2026-12-10', [TT]: '2026-12-10', [YT]: '2026-12-10' });
   });
 });
 

@@ -56,8 +56,6 @@ export function sizeToFit(text: string, base: number, room: number): number {
 /** "3rd time today" for the app chip on a pause. */
 export function ordinal(n: number): string {
   if (language() === 'nl') return `${n}e`;
-  if (language() === 'de') return `${n}.`;
-  if (language() === 'fr') return n === 1 ? '1re' : `${n}e`;
   const rem100 = n % 100;
   if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
   switch (n % 10) {

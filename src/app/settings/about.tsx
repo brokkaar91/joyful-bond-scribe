@@ -1,16 +1,12 @@
 import React from 'react';
-import { Linking, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { router } from 'expo-router';
 
 import { Chip, GlassCard, GlassButton, LogoLockup, SettingsScreen } from '@/components';
-import { accountsAvailable } from '@/config/accounts';
+import { FROM_AGE } from '@/config/brand';
 import { FEATURES } from '@/config/features';
 import { space, useTheme } from '@/theme';
-import { sitePath, tr } from '@/i18n';
-
-const SITE = 'https://getscreenlimit.com';
-
-/** A page of the website, in the app's language. */
-const page = (path: string) => `${SITE}${sitePath(path)}`;
+import { tr } from '@/i18n';
 
 /** About & privacy — the promises, in plain words. */
 export default function About() {
@@ -66,25 +62,15 @@ export default function About() {
       <GlassCard style={styles.card}>
         <Text style={[t.label, { color: c.textMuted }]}>{tr('The only network traffic')}</Text>
         <Text style={[t.body, { color: c.textPrimary }]}>
-          {tr('Purchases: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought, never how you use your phone. Inviting friends uses that same anonymous number, to count who joined. And your school email address, only if you ask for the student price.')}
+          {tr('Only if you buy Premium: Google Play and RevenueCat, our payment service, see an anonymous number and what you bought. Never how you use your phone.')}
         </Text>
-        {accountsAvailable() ? (
-          <Text style={[t.body, { color: c.textPrimary }]}>
-            {tr('If you sign in: your e-mail address, and whether you want our e-mails, kept by Supabase in the EU. You can delete the account any time in Settings → Account.')}
-          </Text>
-        ) : null}
         <Text style={[t.body, { color: c.textPrimary }]}>{tr('Your screen time and your apps never go through a server.')}</Text>
       </GlassCard>
 
-      <GlassButton label={tr('Privacy policy')} onPress={() => void Linking.openURL(page('/privacy'))} />
-      <GlassButton label={tr('Terms')} onPress={() => void Linking.openURL(page('/terms'))} />
-      <GlassButton
-        label={tr('How to delete your data')}
-        onPress={() => void Linking.openURL(page('/delete-account'))}
-      />
-      <GlassButton label={tr('The science')} onPress={() => void Linking.openURL(page('/science'))} />
+      <GlassButton label={tr('Privacy policy')} onPress={() => router.push('/settings/legal?page=privacy')} />
+      <GlassButton label={tr('Terms')} onPress={() => router.push('/settings/legal?page=terms')} />
 
-      <Chip label={tr('13+ · not a medical device')} tone="neutral" style={styles.centered} />
+      <Chip label={tr('{age}+ · not a medical device', { age: FROM_AGE })} tone="neutral" style={styles.centered} />
     </SettingsScreen>
   );
 }

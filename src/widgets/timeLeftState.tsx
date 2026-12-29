@@ -8,11 +8,8 @@ import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 import { TimeLeftWidget } from './TimeLeftWidget';
 
-/**
- * The all-in-one widget's name in app.config.ts. It is "Focus" because that
- * widget became this one: another name would take it off every home screen.
- */
-export const MAIN_WIDGET = 'Focus';
+/** The widget's name in app.config.ts. */
+export const MAIN_WIDGET = 'Turtle';
 
 /** Another name than before: what was kept for the agreements of each app says nothing here. */
 const STATE_KEY = 'widget.total';

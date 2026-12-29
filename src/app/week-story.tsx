@@ -15,7 +15,6 @@ import {
 } from '@/components';
 import { WeekReportCard, WeekReportTiles, type ShareGame } from '@/components/WeekReport';
 import { APP_NAME } from '@/config/brand';
-import { APP_DOWNLOAD_URL } from '@/config/contact';
 import { placeWord, rankName, shellsWord } from '@/game/words';
 import { usePlay } from '@/game/usePlay';
 import { shareUrl } from '@/lib/feedback';
@@ -227,8 +226,7 @@ function summaryText(story: WeekStory): string {
     story.wonBack > 0
       ? tr('I won back {time} this week with {app}.', { time: formatDuration(story.wonBack), app: APP_NAME })
       : tr('My week with {app}: {n} a day.', { n: formatDuration(story.avg), app: APP_NAME }),
-    // The Play listing once it is linked (src/config/contact.ts), the website until then.
-    APP_DOWNLOAD_URL || shareUrl(),
+    shareUrl(),
   ];
   return lines.filter(Boolean).join('\n');
 }

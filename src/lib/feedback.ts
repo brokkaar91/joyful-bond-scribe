@@ -1,4 +1,4 @@
-import { WEBSITE } from '@/config/contact';
+import { APP_DOWNLOAD_URL, WEBSITE } from '@/config/contact';
 import { sitePath } from '@/i18n';
 
 /**
@@ -13,12 +13,9 @@ import { sitePath } from '@/i18n';
 /** At least this long between two review requests. */
 export const REVIEW_GAP_MS = 180 * 24 * 60 * 60 * 1000;
 
-/**
- * The link under anything shared from the app: the website in the app's
- * language, marked so the waitlist can tell sign-ups came from a share.
- */
-export function shareUrl(): string {
-  return `${WEBSITE}${sitePath('/')}?src=share`;
+/** The link under anything shared from the app: Google Play, else the website in the app's language. Empty while there is neither. */
+export function shareUrl(play = APP_DOWNLOAD_URL, website = WEBSITE): string {
+  return play || (website ? `${website}${sitePath('/')}?src=share` : '');
 }
 
 /** After this many days of use, Google Play's review card is asked for once. */

@@ -23,7 +23,7 @@ export function demoName(key: DemoShield): string {
     times: tr('Opened often enough'),
     night: tr('It is night'),
     plan: tr('A set time'),
-    quiet: tr('Shield up'),
+    quiet: tr('Turtle mode'),
     done: tr('Done for today'),
     never: tr('An app that stays closed'),
     often: tr('As long as you like'),

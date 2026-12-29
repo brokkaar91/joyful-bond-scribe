@@ -42,7 +42,7 @@ export default function Access() {
     return (
       <OnboardingStep
         step={STEP.access}
-        title={tr('No problem. We start without your numbers.')}
+        title={tr('No problem. We’re not in a hurry.')}
         subtitle={tr('You still get your turtle. Your numbers appear as soon as you allow usage access, any time, from Today.')}
         ctaLabel={tr('Allow it after all')}
         onContinue={() => void PauseLoopNative.openUsageAccessSettings()}
@@ -65,8 +65,8 @@ export default function Access() {
   return (
     <OnboardingStep
       step={STEP.access}
-      title={tr('Your week is already on your phone')}
-      subtitle={tr('Android keeps track of every minute. One switch, and you see it clearly, for the first time.')}
+      title={tr('Your phone already keeps score')}
+      subtitle={tr('Android counts every minute. One switch, and you see it too. Take a deep breath first.')}
       ctaLabel={tr('Allow usage access')}
       onContinue={() => setHow(true)}
       skipLabel={tr('Not now')}

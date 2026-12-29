@@ -1,10 +1,10 @@
 import { REVIEW_GAP_MS, shareUrl, shouldRequestReviewAfterWeek } from '../feedback';
 
-const SHARE_URL = 'https://getscreenlimit.com/?src=share';
-
 describe('shareUrl', () => {
-  it('points at the website, marked as a share', () => {
-    expect(shareUrl()).toBe(SHARE_URL);
+  it('points at Google Play, else at the website, and at nothing while there is neither', () => {
+    expect(shareUrl('https://play.example/app', 'https://turtle.example')).toBe('https://play.example/app');
+    expect(shareUrl('', 'https://turtle.example')).toBe('https://turtle.example/?src=share');
+    expect(shareUrl('', '')).toBe('');
   });
 });
 

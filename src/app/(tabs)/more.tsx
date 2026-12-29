@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,12 +9,9 @@ import { allowNotifications } from '@/services/notifications';
 import { deleteEverything } from '@/services/reset';
 import { APP_NAME } from '@/config/brand';
 import { CONTACT_EMAIL } from '@/config/contact';
-import { FEATURES } from '@/config/features';
-import { INVITES_ENABLED, PREMIUM_PREVIEW } from '@/config/billing';
+import { PREMIUM_PREVIEW } from '@/config/billing';
 import { planKindOf } from '@/lib/value';
 import { AGE_RANGES } from '@/lib/years';
-import { accountsAvailable } from '@/config/accounts';
-import { useAccount } from '@/store/account';
 import { formatDay } from '@/lib/format';
 import { usePermissions } from '@/store/permissions';
 import { usePremium } from '@/store/premium';
@@ -34,11 +31,6 @@ export default function More() {
   const insets = useSafeAreaInsets();
   const play = usePlay();
   const settings = useSettings();
-  const account = useAccount();
-  useEffect(() => {
-    if (accountsAvailable() && !account.loaded) void account.load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // A switch that is on while Android shows no notifications would not be true.
   const allowed = usePermissions((s) => s.notifications);
@@ -56,7 +48,7 @@ export default function More() {
       : premium.kind === 'lifetime'
         ? tr('Premium for life')
         : premium.active
-          ? { yearly: tr('Yearly plan'), monthly: tr('Monthly plan'), student: tr('Student plan'), lifetime: tr('Premium for life') }[planKindOf(premium.productId) ?? 'yearly']
+          ? { yearly: tr('Yearly plan'), monthly: tr('Monthly plan'), lifetime: tr('Premium for life') }[planKindOf(premium.productId) ?? 'yearly']
           : tr('Everything included');
 
   const sections: {
@@ -98,7 +90,6 @@ export default function More() {
         { thing: 'shield', tone: 'mint', title: tr('About & privacy'), value: tr('What we do and do not do'), href: '/settings/about' },
         { thing: 'pearl', tone: 'sky', title: tr('Awareness library'), value: tr('Every fact, with its source'), href: '/settings/library' },
         ...(CONTACT_EMAIL ? [{ thing: 'heart' as const, tone: 'coral' as const, title: tr('Send feedback'), value: tr('Tell us what you miss'), onPress: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} feedback`)}`) }] : []),
-        ...(FEATURES.circle ? [{ thing: 'group' as const, tone: 'mint' as const, title: tr('Your circle'), value: tr('Optional, needs an account'), href: '/settings/circle' }] : []),
         { thing: 'chest', tone: 'gold', title: tr('Export my data'), value: tr('Everything {app} keeps, in one file', { app: APP_NAME }), onPress: onExport },
         { icon: 'close', title: tr('Delete everything'), danger: true, onPress: onDelete },
       ],
@@ -150,12 +141,6 @@ export default function More() {
           <Turtle pose={entitled ? 'trophy' : 'hello'} height={98} skin="gold" move="idle" style={{ marginBottom: -4 }} />
           <Icon name="chev" size={20} color={c.goldText} strokeWidth={2.4} />
         </Pressable>
-        {accountsAvailable() || INVITES_ENABLED ? (
-          <GlassCard padded={false} style={styles.card}>
-            {INVITES_ENABLED ? <ListRow first leading={<ThingTile name="gift" tone="coral" />} title={tr('Invite friends')} detail={tr('Three friends, a month of Premium')} onPress={() => router.push('/invite')} /> : null}
-            {accountsAvailable() ? <ListRow first={!INVITES_ENABLED} icon="key" title={tr('Account')} detail={account.account ? account.account.email ?? tr('Signed in') : tr('Optional')} onPress={() => router.push('/settings/account')} /> : null}
-          </GlassCard>
-        ) : null}
 
         {/* Only in the test app, never in a store file: scripts/check-premium-flag.py. */}
         {PREMIUM_PREVIEW ? <TestCard /> : null}

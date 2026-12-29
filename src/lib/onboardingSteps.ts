@@ -1,4 +1,3 @@
-import { accountsAvailable } from '@/config/accounts';
 import { FEATURES } from '@/config/features';
 
 /**
@@ -19,17 +18,16 @@ export type OnboardingStepKey =
   | 'ai'
   | 'shield'
   | 'widget'
-  | 'done'
-  | 'account';
+  | 'done';
 
-const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'deal', 'ai', 'shield', 'widget', 'done', 'account'];
+const ALL: OnboardingStepKey[] = ['access', 'reveal', 'years', 'moves', 'apps', 'deal', 'ai', 'shield', 'widget', 'done'];
 
 /** The steps this build shows, in order. */
-export function onboardingOrder(withAi: boolean, withAccount = false): OnboardingStepKey[] {
-  return ALL.filter((k) => (k !== 'ai' || withAi) && (k !== 'account' || withAccount));
+export function onboardingOrder(withAi: boolean): OnboardingStepKey[] {
+  return ALL.filter((k) => k !== 'ai' || withAi);
 }
 
-const ORDER = onboardingOrder(FEATURES.ai, accountsAvailable());
+const ORDER = onboardingOrder(FEATURES.ai);
 
 export const ONBOARDING_STEPS = ORDER.length;
 

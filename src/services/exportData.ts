@@ -14,7 +14,7 @@ import { dayKey } from '@/lib/day';
 export async function shareMyData(now = new Date()): Promise<boolean> {
   try {
     const data = { app: 'Turtle Mode', exportedAt: now.toISOString(), tables: await exportAllData() };
-    const uri = `${FileSystem.cacheDirectory}screenlimit-${dayKey(now)}.json`;
+    const uri = `${FileSystem.cacheDirectory}turtle-mode-${dayKey(now)}.json`;
     await FileSystem.writeAsStringAsync(uri, JSON.stringify(data, null, 2));
     if (!(await Sharing.isAvailableAsync())) return false;
     await Sharing.shareAsync(uri, { mimeType: 'application/json', dialogTitle: tr('Export my data') });

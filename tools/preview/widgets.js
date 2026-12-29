@@ -45,7 +45,7 @@ const quiet = (minutes) => ({ startedAt: NOW.getTime() - 6 * 60000, endsAt: NOW.
 const main = (s, widthDp, heightDp, span = null, at = NOW) => tree(TimeLeftWidget({ left: leftView(s, at), streak: s.streak, skin: s.skin, bar: barOf(s, span, at.getTime()), widthDp, heightDp }));
 for (const scale of [1, 1.3]) {
   globalThis.SCALE = scale;
-  for (const lang of ['en', 'nl', 'de', 'fr']) {
+  for (const lang of ['en', 'nl']) {
     setLanguage(lang);
     globalThis.LANG = lang;
     for (const [style, width, week] of [['number', 130, WEEK], ['number', 150, WEEK], ['number', 172, WEEK], ['number', 150, LONG], ['week', 300, WEEK], ['week', 338, WEEK]])

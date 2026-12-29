@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-29",
+ "privacy": {
+  "title": { "en": "Privacy", "nl": "Privacy" },
+  "intro": {
+   "en": "The short version: what you do on your phone stays on your phone. No account, no ads, and nobody watching along. This page says exactly what that means.",
+   "nl": "De korte versie: wat jij op je telefoon doet, blijft op je telefoon. Geen account, geen reclame, en niemand die meekijkt. Hier staat precies wat dat betekent."
+  },
+  "sections": [
+   {
+    "h": { "en": "What stays on your phone", "nl": "Wat op je telefoon blijft" },
+    "list": {
+     "en": ["The apps you chose, and how long you are in them", "Your agreement, your own rules and your set times", "What you do at a shield, and your shells, ranks and races", "The websites you closed, your turtle’s name and your age group"],
+     "nl": ["De apps die je koos, en hoelang je erin zit", "Je afspraak, je eigen regels en je vaste tijden", "Wat je bij een schild doet, en je schelpen, rangen en races", "De websites die je dichtzette, de naam van je schildpad en je leeftijdsgroep"]
+    },
+    "p": {
+     "en": "All of it is in a database on your phone. We have no copy, so there is nothing to sell, to leak or to hand over. It is not in Android’s backup to Google Drive either.",
+     "nl": "Dat staat allemaal in een database op je telefoon. Wij hebben er geen kopie van, dus er valt niets te verkopen, te lekken of af te geven. Het gaat ook niet mee in de back-up van Android naar Google Drive."
+    }
+   },
+   {
+    "h": { "en": "What the app is allowed to see", "nl": "Wat de app mag zien" },
+    "list": {
+     "en": [
+      "Usage access: Android’s own count of how long each app was open.",
+      "Accessibility: which app is in front, so that your shield can come up. Never what you read or type, and it never taps for you. Only if you close a website yourself does it also read the address in your browser’s address bar. It compares that on your phone, and does not keep it.",
+      "Show on top of other apps: only as a backup, for when accessibility is off.",
+      "The list of apps on your phone: so that you can choose from it.",
+      "Notifications: only if you say yes."
+     ],
+     "nl": [
+      "Gebruiksgegevens: de telling van Android zelf, hoelang elke app open was.",
+      "Toegankelijkheid: welke app er open is, zodat je schild op tijd komt. Nooit wat je leest of typt, en de app tikt nooit voor je. Alleen als je zelf een website dichtzet, leest hij ook het adres in de adresbalk van je browser. Dat vergelijkt hij op je telefoon, en hij bewaart het niet.",
+      "Over andere apps heen verschijnen: alleen als reserve, voor als toegankelijkheid uit staat.",
+      "De lijst met apps op je telefoon: zodat je er een paar kunt kiezen.",
+      "Meldingen: alleen als je ja zegt."
+     ]
+    }
+   },
+   {
+    "h": { "en": "What does go over the internet", "nl": "Wat er wel over internet gaat" },
+    "p": {
+     "en": "Only a purchase. If you buy Premium, Google Play and RevenueCat, our payment service, get an anonymous number and what you bought. Never how you use your phone. Share your week or your race? Then you send that picture yourself, with an app you choose.",
+     "nl": "Alleen een aankoop. Koop je Premium, dan krijgen Google Play en RevenueCat, onze betaaldienst, een anoniem nummer en wat je kocht. Nooit hoe je je telefoon gebruikt. Deel je je week of je race? Dan stuur je dat plaatje zelf, met een app die jij kiest."
+    }
+   },
+   {
+    "h": { "en": "Your age", "nl": "Je leeftijd" },
+    "p": {
+     "en": "Turtle Mode is for ages 16 and over. The app asks for your age group to work out what your screen time adds up to, and to know whether you need your parents for a purchase. That stays on your phone too.",
+     "nl": "Turtle Mode is voor iedereen vanaf 16 jaar. De app vraagt je leeftijdsgroep om uit te rekenen waar je schermtijd op uitkomt, en om te weten of je voor een aankoop je ouders nodig hebt. Ook dat blijft op je telefoon."
+    }
+   },
+   {
+    "h": { "en": "Throwing it all away", "nl": "Alles weggooien" },
+    "p": {
+     "en": "Go to More and tap “Delete everything”, and it is gone. Removing the app does the same. With “Export my data” you get everything in one file.",
+     "nl": "Ga naar Meer en tik op “Alles verwijderen”, en het is weg. De app verwijderen doet hetzelfde. Met “Mijn gegevens exporteren” krijg je alles in één bestand."
+    }
+   },
+   {
+    "h": { "en": "Your rights", "nl": "Je rechten" },
+    "p": {
+     "en": "By law you can ask us what we have about you, have it corrected or deleted, or complain to the privacy authority, in the Netherlands the Autoriteit Persoonsgegevens. About how you use your phone, our answer is always the same: nothing.",
+     "nl": "Volgens de wet mag je ons vragen wat we van je hebben, het laten aanpassen of verwijderen, of een klacht indienen bij de Autoriteit Persoonsgegevens. Over hoe jij je telefoon gebruikt is ons antwoord altijd hetzelfde: niets."
+    }
+   }
+  ]
+ },
+ "terms": {
+  "title": { "en": "Terms", "nl": "Voorwaarden" },
+  "intro": {
+   "en": "In plain words, because you should be able to read this.",
+   "nl": "In gewone taal, want dit moet je gewoon kunnen lezen."
+  },
+  "sections": [
+   {
+    "h": { "en": "What Turtle Mode is", "nl": "Wat Turtle Mode is" },
+    "p": {
+     "en": "An app that helps you spend less time in the apps you choose. You make an agreement with yourself, and a turtle keeps an eye on it. It is a game, not a treatment: no medical device, no therapy, no medical promises. Does your phone really get in the way of your life? Talk to someone you trust, or to your doctor.",
+     "nl": "Een app die je helpt minder tijd kwijt te zijn aan de apps die jij kiest. Je maakt een afspraak met jezelf, en een schildpad let erop. Het is een spel en geen behandeling: geen medisch hulpmiddel, geen therapie, geen medische beloftes. Zit je telefoon je leven echt in de weg? Praat met iemand die je vertrouwt, of met je huisarts."
+    }
+   },
+   {
+    "h": { "en": "Who it is for", "nl": "Voor wie" },
+    "p": {
+     "en": "For everyone aged 16 and over. Are you under 18? Then you need permission from your parents or guardian to buy something.",
+     "nl": "Voor iedereen vanaf 16 jaar. Ben je jonger dan 18? Dan heb je toestemming van je ouders of voogd nodig om iets te kopen."
+    }
+   },
+   {
+    "h": { "en": "What we can’t promise", "nl": "Wat we niet kunnen beloven" },
+    "p": {
+     "en": "Turtle Mode only works if Android lets it run. Some phones stop apps to save battery, and an update can switch a permission off. The app tells you when that happens, but a shield can come late, or not at all.",
+     "nl": "Turtle Mode werkt alleen als Android het laat draaien. Sommige telefoons zetten apps stil om de batterij te sparen, en een update kan een toestemming uitzetten. De app laat het je weten, maar een schild kan dan te laat komen, of niet."
+    }
+   },
+   {
+    "h": { "en": "You stay in charge", "nl": "Jij blijft de baas" },
+    "p": {
+     "en": "There is always a way out. Every shield on an app has an emergency button, once a day. You can change your agreement, take back permissions or remove the app whenever you like. Only what you put on a lock yourself takes longer: gambling and adult sites then stay closed for another 24 hours.",
+     "nl": "Je kunt er altijd uit. Op elk schild voor een app zit een noodknop, één keer per dag. Je kunt je afspraak veranderen, toestemmingen intrekken of de app verwijderen wanneer je wilt. Alleen wat je zelf op slot zet, duurt langer: gok- en pornosites blijven dan nog 24 uur dicht."
+    }
+   },
+   {
+    "h": { "en": "Free and Premium", "nl": "Gratis en Premium" },
+    "p": {
+     "en": "One app is free, with everything in it, for as long as you like. Premium is for all your apps: per month, per year, or once and for good. The price Google Play shows before you buy is the one that counts. A plan goes on until you cancel it in Google Play. Is a period free first? Then we remind you 2 days before it ends. Nothing in the game is for sale: you can’t buy shells, ranks or prizes.",
+     "nl": "Eén app is gratis, met alles erop en eraan, zo lang je wilt. Premium is voor al je apps: per maand, per jaar, of één keer voor altijd. De prijs die Google Play laat zien voordat je koopt, is de prijs die telt. Een abonnement loopt door tot je het opzegt in Google Play. Is een periode eerst gratis? Dan krijg je 2 dagen voor het einde een seintje. Niets in het spel is te koop: schelpen, rangen en prijzen kun je alleen verdienen."
+    }
+   },
+   {
+    "h": { "en": "Your money back", "nl": "Geld terug" },
+    "p": {
+     "en": "Refunds go through Google Play. The rights that the law gives you as a customer always apply.",
+     "nl": "Geld terugvragen gaat via Google Play. De rechten die de wet je als klant geeft, houd je altijd."
+    }
+   },
+   {
+    "h": { "en": "If something goes wrong", "nl": "Als er iets misgaat" },
+    "p": {
+     "en": "We are not liable for what you miss while a shield is up. So don’t choose apps that have to open at once for your safety or your health. This takes away none of your rights under the law. Dutch law applies.",
+     "nl": "We zijn niet aansprakelijk voor wat je mist terwijl er een schild staat. Kies dus geen apps die voor je veiligheid of gezondheid meteen open moeten. Dit neemt je geen rechten af die je volgens de wet hebt. Nederlands recht is van toepassing."
+    }
+   }
+  ]
+ }
+}

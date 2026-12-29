@@ -5,14 +5,12 @@ import { setLanguage, setLocaleHints, tr, type Language } from './index';
 export type LanguageChoice = 'system' | Language;
 
 /** Every language Turtle Mode speaks, in the order the pickers show them. */
-export const LANGUAGES: Language[] = ['en', 'nl', 'de', 'fr'];
+export const LANGUAGES: Language[] = ['en', 'nl'];
 
 /** How each choice is named in the language picker; a language by its own name. */
 export function languageName(choice: LanguageChoice): string {
   if (choice === 'en') return 'English';
   if (choice === 'nl') return 'Nederlands';
-  if (choice === 'de') return 'Deutsch';
-  if (choice === 'fr') return 'Français';
   return tr('Phone’s language');
 }
 
@@ -22,12 +20,12 @@ export function applyLanguage(choice: LanguageChoice): Language {
   if (choice === 'system') {
     try {
       const code = getLocales()[0]?.languageCode;
-      lang = code === 'nl' || code === 'de' || code === 'fr' ? code : 'en';
+      lang = LANGUAGES.find((l) => l === code) ?? 'en';
     } catch {
       lang = 'en';
     }
   } else {
-    lang = choice;
+    lang = LANGUAGES.includes(choice) ? choice : 'en';
   }
   setLanguage(lang);
   try {

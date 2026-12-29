@@ -42,7 +42,7 @@ function currency(): '$' | '€' {
 /** A whole amount: "€468", "$468", and "468 €" in German and French, like the prices from Google. */
 function whole(n: number): string {
   if (currency() === '$') return `$${n}`;
-  return language() === 'de' || language() === 'fr' ? `${n}\u00a0€` : `€${n}`;
+  return `€${n}`;
 }
 
 /** "€0.11", "€3.33", and whole amounts from 100 ("€468"), the way people say them. */
@@ -62,7 +62,6 @@ function planName(cost: Cost): string {
     case 'free': return tr('Free version');
     case 'trial': return tr('Free trial');
     case 'monthly': return tr('Monthly plan');
-    case 'student': return tr('Student plan');
     case 'lifetime': return tr('Premium for life');
     default: return tr('Yearly plan');
   }

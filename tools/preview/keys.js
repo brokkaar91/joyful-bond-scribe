@@ -16,5 +16,4 @@ const missing=[...new Map(out.filter(o=>!(o[0] in nl)).map(o=>[o[0],o[1]])).entr
 const unused=Object.keys(nl).filter(k=>!used.has(k)&&!k.startsWith('data:'));
 console.log('MISSING',missing.length);for(const [k,p] of missing)console.log('  '+path.basename(p)+' | '+k);
 console.log('UNUSED',unused.length);
-const de=JSON.parse(fs.readFileSync('src/i18n/de.json','utf8')),fr=JSON.parse(fs.readFileSync('src/i18n/fr.json','utf8'));
-for(const k of unused)console.log('  '+k+'\n      nl: '+nl[k]+'\n      de: '+de[k]+'\n      fr: '+fr[k]);
+for(const k of unused)console.log('  '+k+'\n      nl: '+nl[k]);

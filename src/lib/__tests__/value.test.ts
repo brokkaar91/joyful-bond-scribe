@@ -12,36 +12,34 @@ const paid = (productId: string, kind: 'subscription' | 'lifetime' = 'subscripti
 
 describe('planKindOf', () => {
   it('reads the plan from the store product id', () => {
-    expect(planKindOf('screenlimit_premium:yearly')).toBe('yearly');
-    expect(planKindOf('screenlimit_premium:monthly')).toBe('monthly');
-    expect(planKindOf('screenlimit_student:yearly')).toBe('student');
-    expect(planKindOf('screenlimit_lifetime')).toBe('lifetime');
+    expect(planKindOf('turtle_premium:yearly')).toBe('yearly');
+    expect(planKindOf('turtle_premium:monthly')).toBe('monthly');
+    expect(planKindOf('turtle_lifetime')).toBe('lifetime');
     expect(planKindOf(null)).toBeNull();
   });
 });
 
 describe('monthlyCost', () => {
   it('spreads a yearly plan over 12 months', () => {
-    expect(monthlyCost(paid('screenlimit_premium:yearly'), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(3.3325);
-    expect(monthlyCost(paid('screenlimit_student:yearly'), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(1.6658, 3);
+    expect(monthlyCost(paid('turtle_premium:yearly'), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(3.3325);
   });
 
   it('takes a monthly plan as it is', () => {
-    expect(monthlyCost(paid('screenlimit_premium:monthly'), PLAN_AMOUNTS, NOW, NOW)).toEqual({ perMonth: 6.99, plan: 'monthly' });
+    expect(monthlyCost(paid('turtle_premium:monthly'), PLAN_AMOUNTS, NOW, NOW)).toEqual({ perMonth: 6.99, plan: 'monthly' });
   });
 
   it('spreads a lifetime purchase over the months since it was bought', () => {
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 5 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99);
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', NOW - 95 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99 / 4);
+    expect(monthlyCost(paid('turtle_lifetime', 'lifetime', NOW - 5 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99);
+    expect(monthlyCost(paid('turtle_lifetime', 'lifetime', NOW - 95 * DAY), PLAN_AMOUNTS, NOW, NOW).perMonth).toBeCloseTo(59.99 / 4);
     // An entitlement saved before the purchase date was kept: count from the start.
-    expect(monthlyCost(paid('screenlimit_lifetime', 'lifetime', null), PLAN_AMOUNTS, NOW, NOW - 40 * DAY).perMonth).toBeCloseTo(59.99 / 2);
+    expect(monthlyCost(paid('turtle_lifetime', 'lifetime', null), PLAN_AMOUNTS, NOW, NOW - 40 * DAY).perMonth).toBeCloseTo(59.99 / 2);
   });
 
   it('costs nothing for free and during the free trial', () => {
     expect(monthlyCost({ active: false, kind: 'free', productId: null }, PLAN_AMOUNTS, NOW, NOW)).toEqual({ perMonth: 0, plan: 'free' });
-    expect(monthlyCost({ active: true, kind: 'trial', productId: 'screenlimit_premium:yearly' }, PLAN_AMOUNTS, NOW, NOW)).toEqual({ perMonth: 0, plan: 'trial' });
+    expect(monthlyCost({ active: true, kind: 'trial', productId: 'turtle_premium:yearly' }, PLAN_AMOUNTS, NOW, NOW)).toEqual({ perMonth: 0, plan: 'trial' });
     // An expired subscription is free again.
-    expect(monthlyCost({ ...paid('screenlimit_premium:yearly'), active: false }, PLAN_AMOUNTS, NOW, NOW).perMonth).toBe(0);
+    expect(monthlyCost({ ...paid('turtle_premium:yearly'), active: false }, PLAN_AMOUNTS, NOW, NOW).perMonth).toBe(0);
   });
 });
 

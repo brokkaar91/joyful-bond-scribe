@@ -11,7 +11,7 @@ import { SITE_CATEGORIES, type SiteCategory } from './siteCategories';
  * - asking to switch off, which happens 24 hours later and can be cancelled.
  *
  * The friend's key never passes through this phone. The app sends a link with
- * a random salt; the friend's browser (getscreenlimit.com/key) makes a 6-digit
+ * a random salt; the friend's browser (the website's /key) makes a 6-digit
  * key, shows it only to the friend, and gives them a lock code to send back:
  * the first 40 bits of SHA-256("salt:key") in Crockford base32. The app keeps
  * only the salt and that lock code, and checks a key against them.
@@ -160,6 +160,6 @@ export function newSalt(random: () => number = Math.random): string {
 }
 
 /** The link the friend opens. The salt is after "#", so it never reaches any server. */
-export function keyLink(website: string, salt: string, lang: 'en' | 'nl' | 'de' | 'fr'): string {
+export function keyLink(website: string, salt: string, lang: 'en' | 'nl'): string {
   return `${website}${lang === 'en' ? '' : `/${lang}`}/key#s=${salt}`;
 }

@@ -204,7 +204,7 @@ export default function DealShield() {
             {state.kind === 'ask' && !over && !state.more ? (
               <TextButton label={tr('Done for today')} accessibilityHint={tr('{app} stays closed until {time}', { app, time: formatClock(doneUntil(new Date())) })} onPress={() => void doneForToday()} style={{ flexShrink: 1 }} />
             ) : null}
-            {state.kind === 'closed' && state.why === 'quiet' && !state.quiet.strict ? <TextButton label={text.plan ? tr('Open my apps again') : tr('Shield down')} onPress={() => void endQuiet()} /> : null}
+            {state.kind === 'closed' && state.why === 'quiet' && !state.quiet.strict ? <TextButton label={text.plan ? tr('Open my apps again') : tr('Stop turtle mode')} onPress={() => void endQuiet()} /> : null}
             {state.kind === 'closed' && state.why === 'done' && canUndo(since) ? <TextButton label={tr('Tapped by mistake? Undo')} onPress={() => void undo()} /> : null}
           </View>
         </>

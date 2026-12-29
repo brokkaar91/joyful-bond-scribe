@@ -16,7 +16,7 @@ const moments = (app: string): Moment[] => [
   { pose: 'breathe', move: 'breathe', tone: 'mint', title: tr('You open {app}', { app }), text: tr('Your turtle steps in front of it, and you take a breath together.') },
   { pose: 'joy', move: 'hop', tone: 'lime', title: tr('You do something else'), text: tr('That wins you {n} shells. The app stays closed.', { n: SHELLS.walked }), thing: 'shell' },
   { pose: 'hidden', move: 'idle', tone: 'gold', title: tr('Your time is used up'), text: tr('He goes into his shell, and your apps close. Tomorrow you start fresh.'), high: 58 },
-  { pose: 'run', move: 'run', tone: 'sky', title: tr('Every week there’s a race'), text: tr('The more you leave your phone alone, the faster your turtle runs.') },
+  { pose: 'run', move: 'run', tone: 'sky', title: tr('Every week there’s a race'), text: tr('The more you leave your phone alone, the faster he runs. Well, for a turtle.') },
 ];
 
 /** `play`: they come up one after another, in the setup. */

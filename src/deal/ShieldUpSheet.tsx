@@ -32,7 +32,7 @@ export default function ShieldUpSheet({ visible, onClose, packages, next, onStar
   }
 
   return (
-    <BottomSheet visible={visible} onClose={onClose} footer={<PrimaryButton label={tr('Shield up for {time}', { time: durationLabel(minutes) })} disabled={busy} onPress={() => void start()} />}>
+    <BottomSheet visible={visible} onClose={onClose} footer={<PrimaryButton label={tr('{time} in turtle mode', { time: durationLabel(minutes) })} disabled={busy} onPress={() => void start()} />}>
       <View style={styles.top}>
         <Turtle pose="guard" height={118} move="hop" />
         <Text accessibilityRole="header" style={[t.title, { textAlign: 'center', color: c.textPrimary }]}>{tr('For how long?')}</Text>

@@ -1,3 +1,4 @@
+import { MASCOT } from '@/config/brand';
 import { create } from 'zustand';
 
 import { getSetting, setSetting } from '@/db/repositories';
@@ -38,7 +39,7 @@ type GameState = {
   forget: () => void;
 };
 
-export const FIRST_NAME = 'Turbo';
+export const FIRST_NAME: string = MASCOT;
 export const NAME_MAX = 14;
 
 let reading: Promise<void> | null = null;

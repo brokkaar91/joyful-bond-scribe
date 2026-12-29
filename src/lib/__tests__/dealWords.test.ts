@@ -117,7 +117,7 @@ describe('the shield', () => {
     expect(at('times').title).toBe('Je opende je apps al 8 keer');
     expect([at('night').title, at('night').tag]).toEqual(['Welterusten', 'Dicht tot 07:00']);
     expect([at('plan').title, at('plan').tag, at('plan').plan?.label]).toEqual(['Studeren', 'Dicht tot 12:00', 'Studeren']);
-    expect(at('quiet').title).toBe('Schild omhoog');
+    expect(at('quiet').title).toBe('Turtle mode');
     expect(at('never').title).toBe('Instagram blijft dicht');
   });
 

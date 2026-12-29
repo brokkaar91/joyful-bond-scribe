@@ -8,9 +8,9 @@
 #   EXPO_TOKEN=… bash scripts/build-local.sh --proef [out.apk]     the separate "Turtle Mode Test" (docs/EENVOUDIG.md)
 #   bash scripts/build-local.sh --setup                            only install the tools
 #
-# Tools (JDK 17, Android SDK and NDK, about 5 GB) go to $SCREENLIMIT_ANDROID and are kept.
+# Tools (JDK 17, Android SDK and NDK, about 5 GB) go to $TURTLE_ANDROID and are kept.
 set -euo pipefail
-A=${SCREENLIMIT_ANDROID:-$HOME/.cache/screenlimit-android}
+A=${TURTLE_ANDROID:-$HOME/.cache/turtle-android}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$A/dl" "$A/gradle/init.d"
 
@@ -61,12 +61,12 @@ OUT=${1:-$A/app.aab}
 if [ "${1:-}" = "--premium" ]; then
   PROFILE=preview-premium # no store file, so it leaves the version counter alone
   OUT=${2:-$A/app-premium.apk}
-  export ORG_GRADLE_PROJECT_reactNativeArchitectures=${SCREENLIMIT_ARCHS:-arm64-v8a,armeabi-v7a} # phones only, half the work
+  export ORG_GRADLE_PROJECT_reactNativeArchitectures=${TURTLE_ARCHS:-arm64-v8a,armeabi-v7a} # phones only, half the work
 fi
 if [ "${1:-}" = "--proef" ]; then
   PROFILE=proef
   OUT=${2:-$A/app-proef.apk}
-  export ORG_GRADLE_PROJECT_reactNativeArchitectures=${SCREENLIMIT_ARCHS:-arm64-v8a,armeabi-v7a}
+  export ORG_GRADLE_PROJECT_reactNativeArchitectures=${TURTLE_ARCHS:-arm64-v8a,armeabi-v7a}
 fi
 trap 'rm -rf "$A/work" "$A/tmp"' EXIT # work holds the signing key while it builds
 rm -rf "$A/work" "$A/tmp" && mkdir -p "$A/work" "$A/tmp"

@@ -26,7 +26,7 @@ object WidgetClock {
   private const val KEY_UNTIL = "widget_clock_until"
 
   /** The widget's name in app.config.ts; react-native-android-widget makes the receiver from it. */
-  private const val WIDGET = "Focus"
+  private const val WIDGET = "Turtle"
 
   private val main = Handler(Looper.getMainLooper())
   private var receiver: BroadcastReceiver? = null

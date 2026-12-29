@@ -49,9 +49,9 @@ describe('the screen-time widget', () => {
   });
 
   it('knows where its name fits on one line', () => {
-    // Real widths in Android's Roboto Bold at 12 dp: 93, 94, 129 and 106.
-    const widths = { en: 93, nl: 94, de: 129, fr: 106 } as const;
-    for (const lang of ['en', 'nl', 'de', 'fr'] as const) {
+    // Real widths in Android's Roboto Bold at 12 dp: 93 and 94.
+    const widths = { en: 93, nl: 94 } as const;
+    for (const lang of ['en', 'nl'] as const) {
       setLanguage(lang);
       const { label } = screenTimeView(WEEK, 142);
       expect(fits(label, 12, widths[lang] - 1)).toBe(false);
