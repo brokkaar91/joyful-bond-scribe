@@ -112,7 +112,7 @@ let bad = 0, n = 0, turn = 0;
       await m.tap(/Hoe streng\?/); await m.wait(0.02); await m.see('Op is op, met uitleg', /blijven ze dicht tot morgen/); await m.tap(/Deze regel toevoegen/); await m.see('het staat in de zin', [/tot 07:00 \. Op is op \./, /Afgesproken/]);
       await m.tap(/^Op is op/); await m.tap(/Deze regel weghalen/); await m.see('en net zo makkelijk weer weg', /mijn 3 apps/, /07:00 \. Op is op/);
       await m.tap(/90 minuten\. Tik/); await m.see('tik op een woord', /Samen per dag/); await m.tap(/^Minder$/); await m.see('een stap minder', /75 minuten/); await m.tap(/Afgesproken!/); await m.see('strenger geldt meteen', /samen 75 minuten per dag/);
-      await m.go('/today'); await m.see('en Vandaag weet het', /1u 15m/);
+      await m.go('/today'); await m.see('en Vandaag weet het', /75 min/);
     }),
     walk('Meer ruimte wacht tot morgen', `${day}14:30:00+01:00`, '&plans=0', async (m) => {
       await m.go('/deal'); await m.tap(/90 minuten\. Tik/); await m.tap(/^Meer$/); await m.see('meer begint morgen', [/2u/, /meer ruimte begint morgen/i]); await m.tap(/Afgesproken, vanaf morgen/);

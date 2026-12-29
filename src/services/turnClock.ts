@@ -1,6 +1,6 @@
 import { tr } from '@/i18n';
 import { leftMs, type DealMoment } from '@/lib/deal';
-import { formatMinutes } from '@/lib/format';
+import { formatLeft } from '@/lib/format';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
 
 /**
@@ -14,7 +14,7 @@ export async function showTurnClock(app: { packageName: string; label: string },
   if (state.kind !== 'open' || state.until <= now.getTime()) return;
   const left = state.why === 'emergency' ? null : leftMs(moment, now.getTime());
   await PauseLoopNative.showTurnClock(app.packageName, new Date(state.until), {
-    title: left === null ? app.label : tr('{app}, {time} left today', { app: app.label, time: formatMinutes(Math.ceil(left / 60_000)) }),
+    title: left === null ? app.label : tr('{app}, {time} left today', { app: app.label, time: formatLeft(Math.ceil(left / 60_000)) }),
     text: tr('Then your shield is back.'),
     unit: tr('min'),
     channel: tr('Your time next to the clock'),

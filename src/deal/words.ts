@@ -1,6 +1,6 @@
 import { tr, trCount } from '@/i18n';
 import { RULES, hasRule, ownMax, type Deal, type DealMoment, type Rule, type UsedUp } from '@/lib/deal';
-import { formatClock, formatHour, formatMinutes } from '@/lib/format';
+import { formatClock, formatHour, formatLeft, formatMinutes } from '@/lib/format';
 import { appsWord, closedNames, daysWord, type Plan } from '@/lib/plan';
 import type { Tone } from '@/theme/colors';
 import type { Pose, ThingName } from '@/turtle';
@@ -82,7 +82,7 @@ export const timesWord = (n: number): string => trCount(n, 'once', '{n} times');
 export const minutesWord = (n: number): string => (n < 100 ? trCount(n, '{n} minute', '{n} minutes') : formatMinutes(n));
 
 /** Time in words, rounded up: a minute that is not over is still there. */
-export const timeText = (ms: number): string => formatMinutes(Math.ceil(ms / 60_000));
+export const timeText = (ms: number): string => formatLeft(Math.ceil(ms / 60_000));
 
 /** The same in whole words, for a title. */
 const longTime = (ms: number): string => minutesWord(Math.ceil(ms / 60_000));

@@ -22,6 +22,12 @@ export function formatMinutes(min: number): string {
   return r ? tr('{h}h {m}m', { h, m: r }) : tr('{h}h', { h });
 }
 
+/** What is left of an agreement, in the words of the agreement: "60 min" next to "60 minutes", not "1h". */
+export function formatLeft(min: number): string {
+  const m = Math.max(0, Math.round(min));
+  return m < 100 ? tr('{m} min', { m }) : formatMinutes(m);
+}
+
 /** The long form used in headline numbers: "3h 53m", "40m". */
 export function formatDuration(min: number): string {
   const m = Math.max(0, Math.round(min));

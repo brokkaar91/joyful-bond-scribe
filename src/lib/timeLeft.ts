@@ -2,7 +2,7 @@ import { tr } from '@/i18n';
 
 import { dealDay, isNight, opensAt, type Deal } from './deal';
 import { nextWindow } from './deepPause';
-import { formatClock, formatDuration, formatMinutes } from './format';
+import { formatClock, formatDuration, formatLeft } from './format';
 import { quietOf, type Closings, type Plan, type Quiet, type Skips } from './plan';
 import type { SkinId } from '@/turtle/skins';
 
@@ -60,7 +60,7 @@ export function leftView(state: WidgetState, now = new Date()): LeftView | null 
   const minutes = deal.day === null ? null : same ? Math.ceil((state.left ?? 0) / 60_000) : deal.day;
   if ((same && state.up) || minutes === 0) return { share: 0, pose: 'hidden', total: tr('Used up'), unit: tr('more tomorrow') };
   if (minutes === null) return { share: 1, pose: 'guard', total: tr('On guard'), unit: tr('no maximum') };
-  return { share: Math.min(1, minutes / Math.max(1, deal.day!)), pose: 'guard', total: formatMinutes(minutes), unit: tr('left today') };
+  return { share: Math.min(1, minutes / Math.max(1, deal.day!)), pose: 'guard', total: formatLeft(minutes), unit: tr('left today') };
 }
 
 /** "Shield up" that runs, in ms. */
