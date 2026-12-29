@@ -11,6 +11,7 @@ export async function seed(h) {
   const set = (k, v) => h.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [k, JSON.stringify(v)]);
   await set('language', cfg.lang);
   if (cfg.look !== 'auto') await set('look', cfg.look);
+  if (cfg.seen) await set('trial.seenNew', 999);
   if (cfg.free) await set('trial.asFree', true);
   // Someone who had an earlier version still has to be moved in (src/services/settleIn.ts).
   if (!cfg.old && !cfg.each) await set('oneTotal', true);
