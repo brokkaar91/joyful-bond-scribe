@@ -73,11 +73,15 @@ let bad = 0, n = 0, turn = 0;
       await m.wait(1); await m.see('dan staat hij er vanzelf voor', [/10 minuten achter elkaar/, /Nog 24 minuten vandaag/, /Kijk even op/]);
       const gone = await m.messages(); m.ok('en het seintje is weg', !/Nog 1 minuut/.test(gone), gone);
       await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 10 min/); await m.wait(10.1); await m.wait(0.15); await m.tap(/Nog 4 min/); await m.wait(4.02);
-      m.ok('de knop wacht mee', await m.p.getByRole('button', { name: /Toch nog 5 minuten/ }).last().isDisabled(), 'al te tikken');
       await m.see('alles op: toch nog vijf, maar eerst wachten', [/Je 90 minuten zijn op/, /Toch nog 5 minuten\? Wacht dan eerst een halve minuut/]);
       await m.wait(0.6); await m.tap(/Toch nog 5 minuten/); await m.wait(5.1); await m.see('de volgende keer duurt het langer', /Wacht dan eerst 1 minuut/);
       await m.leave(/^Klaar$/); await m.open(YT); await m.see('en YouTube is ook op', /Je 90 minuten zijn op/); await m.leave(/Iets anders doen/);
       await m.go('/today'); await m.see('Vandaag klopt', /Op voor vandaag|Voor vandaag op|Klaar!/);
+    }),
+    walk('Op, en dan eerst wachten', `${day}14:30:00+01:00`, '&plans=0&left=1', async (m) => {
+      const shut = () => m.p.getByRole('button', { name: /Toch nog 5 minuten/ }).last().isDisabled();
+      await m.open(IG); await m.wait(0.15); await m.tap(/Open voor 1 min/); await m.wait(0.98); m.ok('de knop wacht mee', await shut(), 'al te tikken');
+      await m.p.clock.runFor(18000); m.ok('na twintig tellen nog', await shut(), 'al te tikken'); await m.p.clock.runFor(14000); await m.settle(); m.ok('na een halve minuut niet meer', !(await shut()), 'nog dicht');
     }),
     walk('Weglopen wint schelpen', `${day}14:30:00+01:00`, '&instead=read,walk', async (m) => {
       await m.go('/race'); const before = await m.mine();
