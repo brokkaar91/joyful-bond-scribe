@@ -1,10 +1,7 @@
 import { create } from 'zustand';
 
 import { getSetting, setSetting } from '@/db/repositories';
-import {
-  NOTHING_YET, changeDeal, dealDay, dealDayStart, dealOn, fromTomorrow, leaveApp, together, withRecord,
-  type Covered, type Deal, type DealLog, type DealRecord, type Others, type SavedDeal,
-} from '@/lib/deal';
+import { NOTHING_YET, changeDeal, dealDay, dealDayStart, dealOn, fromTomorrow, leaveApp, together, withRecord, wholeLog, type Covered, type Deal, type DealLog, type DealRecord, type Others, type SavedDeal } from '@/lib/deal';
 
 /**
  * The agreement (src/lib/deal.ts): one for all chosen apps, and the time in each
@@ -67,7 +64,7 @@ export const useDeal = create<DealState>((set, get) => {
 
     load() {
       reading ??= Promise.all([getSetting<Kept>('agreement', { saved: null, apps: {} }), getSetting<DealLog>('dealLog', {}), getSetting<Visit | null>('dealVisit', null)])
-        .then(([kept, log, visit]) => set({ loaded: true, ...kept, log, visit }))
+        .then(([kept, log, visit]) => set({ loaded: true, ...kept, log: wholeLog(log), visit }))
         .catch(() => {
           reading = null;
         });

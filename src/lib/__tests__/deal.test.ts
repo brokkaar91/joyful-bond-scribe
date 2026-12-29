@@ -1,6 +1,6 @@
 import {
   FIRST_DEAL, NOTHING_YET, NO_OTHERS, allToday, breathSeconds, changeDeal, choseInstead, closesAt, dealDay, dealDayStart, dealForGoal, dealFromLimits, dealNow, dealOn, firstOwn, fromTomorrow, hasRule, isHeld, isLooser,
-  leaveApp, leftMs, leftToday, minutesOver, nearestLateFrom, opensAt, ownMax, passShield, stepDay, stepThrough, suggestDeal, together, weeklyGain, withOwn, withRecord, withRule,
+  leaveApp, leftMs, leftToday, minutesOver, nearestLateFrom, opensAt, ownMax, passShield, stepDay, stepThrough, suggestDeal, together, weeklyGain, wholeLog, withOwn, withRecord, withRule,
   type AppToday, type Deal, type DealInput, type DealNow, type DealRecord, type Others, type SavedDeal,
 } from '../deal';
 import { oneDeal, oneLog, type OldDeals } from '../dealOld';
@@ -309,6 +309,16 @@ describe('coming from an agreement for each app', () => {
   it('keeps an app closed that was, and used up as strict as all of them were', () => {
     expect(oneDeal(old({ ig: { lock: true }, tt: { day: 0, lock: true } }), ['ig', 'tt'], at(14))!.deal).toMatchObject({ day: 30, lock: true, own: { tt: 0 } });
     expect(oneDeal(old({ ig: { lock: true }, tt: {} }), ['ig', 'tt'], at(14))!.deal.lock).toBe(false);
+  });
+
+  it('fills in what a kept day does not say, so no number becomes NaN', () => {
+    const { extra, passed, ...half } = { ...NOTHING_YET, spent: 60_000, opens: 2, day: 30 };
+    void extra;
+    void passed;
+    const log = wholeLog({ '2026-12-28': { ig: half as DealRecord, tt: { ...NOTHING_YET, spent: Number.NaN, run: null as unknown as number } } });
+    expect(log['2026-12-28']!.ig).toEqual({ ...NOTHING_YET, spent: 60_000, opens: 2, day: 30 });
+    expect(log['2026-12-28']!.tt).toEqual(NOTHING_YET);
+    expect(together(Object.values(log['2026-12-28']!))).toEqual({ spent: 60_000, extra: 0, opens: 2, extras: 0 });
   });
 
   it('knows the ones that counted turns, too', () => {

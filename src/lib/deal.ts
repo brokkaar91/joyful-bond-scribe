@@ -188,6 +188,16 @@ export type DealRecord = {
 };
 export const NOTHING_YET: DealRecord = { spent: 0, run: 0, left: 0, opens: 0, passed: 0, extras: 0, extra: 0, day: null };
 
+/** The days as they were kept, with nothing missing: one number that is not there would make "NaN" of every other. */
+export function wholeLog(kept: DealLog): DealLog {
+  const whole = (r: DealRecord): DealRecord => {
+    const w = { ...NOTHING_YET, ...r };
+    for (const k of ['spent', 'run', 'left', 'opens', 'passed', 'extras', 'extra'] as const) if (!Number.isFinite(w[k])) w[k] = 0;
+    return w;
+  };
+  return Object.fromEntries(Object.entries(kept).map(([day, apps]) => [day, Object.fromEntries(Object.entries(apps).map(([pkg, r]) => [pkg, whole(r)]))]));
+}
+
 /** The other apps of the agreement together, that same day. */
 export type Others = { spent: number; extra: number; opens: number; extras: number };
 export const NO_OTHERS: Others = { spent: 0, extra: 0, opens: 0, extras: 0 };

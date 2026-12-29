@@ -33,7 +33,7 @@ export default function NewHere() {
     ['shell', tr('Walk away from an app and win shells. They bring you a higher rank, and a new shell for your turtle.')],
     ['flag', tr('Every week you race against the hare and his friends. You run by leaving your phone alone.')],
     ['deal', tr('One agreement for all your apps together. Want a separate limit for one app? Add it with the +.')],
-    ['clock', tr('Your apps, your minutes and your old days came along.')],
+    ['clock', tr('Your apps and your minutes came along, and your old days are under Week. The game starts today.')],
   ];
   return (
     <GlassCard style={[styles.card, { backgroundColor: c.goldTint, borderColor: c.goldBorder }]}>
