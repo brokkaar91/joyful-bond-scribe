@@ -7,6 +7,7 @@ import {
   DAY_STEPS, EXTRA_MIN, FIRST_TIMES, LATE_FROM, NIGHT, OPEN_FROM, STRETCHES, TIMES, firstOwn, hasRule, isLooser, ownMax, stepDay, stepThrough, stretchFor, withOwn, withRule,
   type Deal, type Rule,
 } from '@/lib/deal';
+import { withTyped } from '@/lib/instead';
 import { formatHour } from '@/lib/format';
 import { space, useTheme } from '@/theme';
 import type { Tone } from '@/theme/colors';
@@ -70,6 +71,7 @@ function Sheet({ word, pkg, deal, today, held, apps, instead, usual, onSave, onI
     return isNew ? withRule(deal, word as Exclude<Rule, 'own'>, true) : deal;
   });
   const [list, setList] = useState(instead);
+  const [typed, setTyped] = useState('');
   const { thing, tone } = WORD_THING[word];
   const waits = held && isLooser(draft, today);
   const added = word !== 'day' && word !== 'stretch' && !isNew;
@@ -141,12 +143,12 @@ function Sheet({ word, pkg, deal, today, held, apps, instead, usual, onSave, onI
       case 'lock':
         return null;
       case 'instead':
-        return <InsteadPicker chosen={list} onChange={setList} />;
+        return <InsteadPicker chosen={list} onChange={setList} typed={typed} onType={setTyped} />;
     }
   }
 
   function save() {
-    if (word === 'instead') onInstead(list);
+    if (word === 'instead') onInstead(withTyped(list, typed));
     else onSave(draft);
   }
   function remove() {

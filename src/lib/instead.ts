@@ -52,6 +52,12 @@ export function insteadWord(id: string): string {
   }[id as InsteadKey];
 }
 
+/** The list with what is typed and not added yet: someone who types it and taps the big button means it. */
+export function withTyped(chosen: readonly string[], typed: string): string[] {
+  const id = ownInstead(typed);
+  return id && !chosen.includes(id) ? [...chosen, id].slice(-MOST_INSTEAD) : [...chosen];
+}
+
 /** On the shield: "Read a book now"; in Dutch "Ga lezen". */
 export function insteadButton(id: string): string {
   const text = tr('{plan} now', { plan: insteadWord(id) });

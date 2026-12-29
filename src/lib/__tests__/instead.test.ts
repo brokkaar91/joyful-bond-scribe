@@ -1,6 +1,6 @@
 import { setLanguage } from '@/i18n';
 
-import { INSTEAD_KEYS, OWN_MAX, firstStep, insteadButton, insteadIcon, insteadInSentence, insteadWord, nextInstead, ownInstead, ownWords, withSeen, type Seen } from '../instead';
+import { firstStep, INSTEAD_KEYS, insteadButton, insteadIcon, insteadInSentence, insteadWord, MOST_INSTEAD, nextInstead, OWN_MAX, ownInstead, ownWords, type Seen, withSeen, withTyped } from '../instead';
 
 afterEach(() => setLanguage('en'));
 const at = (hour: number, minute = 0) => new Date(2027, 0, 14, hour, minute);
@@ -90,5 +90,15 @@ describe('which one the shield shows', () => {
     });
     expect(new Set(steps.slice(0, 4)).size).toBe(4);
     expect(steps[4]).toBe(steps[0]);
+  });
+});
+
+describe('something typed and not added yet', () => {
+  it('goes along with the big button', () => {
+    expect(withTyped(['read'], ' Play the guitar. ')).toEqual(['read', ownInstead('Play the guitar.')]);
+    expect(withTyped(['read'], '   ')).toEqual(['read']);
+    // Typed twice is there once, and the list has an end.
+    expect(withTyped([ownInstead('Cook')!], 'Cook')).toEqual([ownInstead('Cook')]);
+    expect(withTyped(Array.from({ length: MOST_INSTEAD }, (_, i) => ownInstead(`Thing ${i}`)!), 'One more')).toHaveLength(MOST_INSTEAD);
   });
 });

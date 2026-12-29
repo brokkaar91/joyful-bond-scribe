@@ -44,6 +44,8 @@ export const NAME_MAX = 14;
 let reading: Promise<void> | null = null;
 /** One count at a time: two would both count yesterday. */
 let working: Promise<void> = Promise.resolve();
+/** Someone asked while it was counting: once more after that, for the latest time that was asked for. */
+let next: Date | null = null;
 
 /** Today's quests: what suits the agreement of this morning. */
 function questsOf(day: string): QuestId[] {
@@ -100,7 +102,16 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     refresh(now = new Date()) {
-      working = working.then(() => work(now)).catch((e: unknown) => console.warn('The game could not be counted', e));
+      const waits = next !== null;
+      next = now;
+      if (waits) return working;
+      working = working
+        .then(() => {
+          const at = next ?? now;
+          next = null;
+          return work(at);
+        })
+        .catch((e: unknown) => console.warn('The game could not be counted', e));
       return working;
     },
 

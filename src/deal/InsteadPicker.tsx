@@ -3,19 +3,20 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Icon, thud } from '@/components';
 import { tr } from '@/i18n';
-import { INSTEAD_KEYS, MOST_INSTEAD, OWN_MAX, insteadIcon, insteadWord, ownInstead, ownWords } from '@/lib/instead';
+import { INSTEAD_KEYS, MOST_INSTEAD, OWN_MAX, insteadIcon, insteadWord, ownWords, withTyped } from '@/lib/instead';
 import { MIN_TOUCH, space, useTheme } from '@/theme';
 
-/** What they do instead of their apps (@/lib/instead): tick a few, or add their own. */
-export default function InsteadPicker({ chosen, onChange }: { chosen: string[]; onChange: (list: string[]) => void }) {
+/**
+ * What they do instead of their apps (@/lib/instead): tick a few, or add their own.
+ * `typed` is kept by the screen, so that its big button can take it along (`withTyped`).
+ */
+export default function InsteadPicker({ chosen, onChange, typed, onType }: { chosen: string[]; onChange: (list: string[]) => void; typed: string; onType: (text: string) => void }) {
   const { c, t } = useTheme();
-  const [typed, setTyped] = useState('');
   /** Their own words that were ticked off while this is open: still there to tick on. */
   const [off, setOff] = useState<string[]>([]);
   const add = () => {
-    const id = ownInstead(typed);
-    setTyped('');
-    if (id && !chosen.includes(id)) onChange([...chosen, id].slice(-MOST_INSTEAD));
+    onChange(withTyped(chosen, typed));
+    onType('');
   };
   const all = [...chosen.filter((id) => ownWords(id) !== null), ...off.filter((id) => !chosen.includes(id)), ...INSTEAD_KEYS];
   return (
@@ -45,7 +46,7 @@ export default function InsteadPicker({ chosen, onChange }: { chosen: string[]; 
       <View style={[styles.own, { borderColor: c.glassBorder, backgroundColor: c.glass }]}>
         <TextInput
           value={typed}
-          onChangeText={setTyped}
+          onChangeText={onType}
           onSubmitEditing={add}
           maxLength={OWN_MAX}
           returnKeyType="done"

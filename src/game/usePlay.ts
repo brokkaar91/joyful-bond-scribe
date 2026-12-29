@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 
 import { useOnShow } from '@/components';
 import { dealDay } from '@/lib/deal';
@@ -22,13 +23,16 @@ export function usePlay() {
       void useGame.getState().refresh(at).then(() => setNow(at));
     }, []),
   );
-  useEffect(() => {
-    const id = setInterval(() => {
-      const at = new Date();
-      void useGame.getState().refresh(at).then(() => setNow(at));
-    }, 60_000);
-    return () => clearInterval(id);
-  }, []);
+  // Only the screen that is looked at keeps counting: the other tabs stay behind it.
+  useFocusEffect(
+    useCallback(() => {
+      const id = setInterval(() => {
+        const at = new Date();
+        void useGame.getState().refresh(at).then(() => setNow(at));
+      }, 60_000);
+      return () => clearInterval(id);
+    }, []),
+  );
   if (!game || !today) return null;
 
   const day = dealDay(now);

@@ -12,7 +12,7 @@ import { tr } from '@/i18n';
 import { appName } from '@/lib/appName';
 import { DAY_STEPS, stepDay, stretchFor, suggestDeal, weeklyGain, type Deal } from '@/lib/deal';
 import { formatMinutes } from '@/lib/format';
-import { insteadInSentence } from '@/lib/instead';
+import { insteadInSentence, withTyped } from '@/lib/instead';
 import { AFTER_DEAL, STEP } from '@/lib/onboardingSteps';
 import { useDeal } from '@/store/deal';
 import { useInstead } from '@/store/instead';
@@ -50,10 +50,11 @@ export default function DealStep() {
   const deal = edited ?? made ?? suggestDeal(before);
   const [open, setOpen] = useState<{ word: Word; pkg: string | null } | null>(null);
   const [instead, setInstead] = useState<string[]>(() => useInstead.getState().chosen);
+  const [typed, setTyped] = useState('');
   useEffect(() => void useDeal.getState().load(), []);
 
   async function save() {
-    await Promise.all([useDeal.getState().begin(deal), useInstead.getState().choose(instead)]);
+    await Promise.all([useDeal.getState().begin(deal), useInstead.getState().choose(withTyped(instead, typed))]);
     router.push(AFTER_DEAL);
   }
 
@@ -98,7 +99,7 @@ export default function DealStep() {
       <Reveal play={play} delay={500} style={{ gap: space.md }}>
         <Part title={tr('And what will you do instead?')} />
         <Text style={[t.body, { fontSize: 15, lineHeight: 21, marginTop: -space.sm, color: c.textSecondary }]}>{tr('Tick a few. Your turtle suggests one when it matters.')}</Text>
-        <InsteadPicker chosen={instead} onChange={setInstead} />
+        <InsteadPicker chosen={instead} onChange={setInstead} typed={typed} onType={setTyped} />
       </Reveal>
       <WordSheet word={open?.word ?? null} pkg={open?.pkg ?? null} deal={deal} today={deal} held={false} apps={apps} instead={instead} usual={before} onSave={(d) => { setOpen(null); setEdited(d); }} onInstead={(list) => { setOpen(null); setInstead(list); }} onClose={() => setOpen(null)} />
     </OnboardingStep>
