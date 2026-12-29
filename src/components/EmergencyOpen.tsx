@@ -43,7 +43,7 @@ export default function EmergencyOpen({
         onPress={() => setAsking(true)}
         style={({ pressed }) => [styles.chip, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: left === false ? 0.5 : pressed ? 0.8 : 1 }]}
       >
-        <Icon name="alert" size={15} color={c.amber} />
+        <Icon name="alert" size={16} color={c.amber} strokeWidth={2.4} />
         <Text style={[t.caption, { color: c.textPrimary }]}>{tr('Emergency')}</Text>
       </Pressable>
       <BottomSheet
@@ -83,5 +83,5 @@ export default function EmergencyOpen({
 }
 
 const styles = StyleSheet.create({
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 38, paddingHorizontal: space.md, borderRadius: 19, borderWidth: 1 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 38, paddingHorizontal: space.md, borderRadius: 19, borderWidth: 2 },
 });

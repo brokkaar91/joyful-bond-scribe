@@ -2,34 +2,25 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { MIN_TOUCH, space, useTheme } from '@/theme';
-import Icon, { type IconName } from './Icon';
+import { Thing, type ThingName } from '@/turtle';
 
-/** Only these routes are tabs; the others (settings, path) are reached from them. */
-const TABS: Record<string, IconName> = { today: 'home', week: 'bars' };
+const TABS: Record<string, ThingName> = { today: 'home', deal: 'deal', race: 'flag', week: 'week', more: 'more' };
 
 /** Height of the bar above the safe area, for screens to pad their content. */
-export const TAB_BAR_HEIGHT = 72;
+export const TAB_BAR_HEIGHT = 74;
 
-/** The v2 bar: Today · Insights, docked to the bottom. A tap on an app on Today is its agreement, so there is no tab with rules. */
+/** Today · Deal · Race · Week · More. Where you are stands on mint. */
 export default function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { c, t } = useTheme();
   const insets = useSafeAreaInsets();
-
   return (
-    <View
-      style={[
-        styles.bar,
-        { backgroundColor: 'rgba(7,10,18,0.98)', borderTopColor: c.hairline, paddingBottom: insets.bottom + space.sm },
-      ]}
-    >
+    <View style={[styles.bar, { backgroundColor: c.glassSoft, borderColor: c.glassBorder, paddingBottom: insets.bottom + space.xs }]}>
       {state.routes.map((route, index) => {
-        const icon = TABS[route.name];
-        if (!icon) return null;
-        const { options } = descriptors[route.key]!;
-        const label = options.title ?? route.name;
+        const thing = TABS[route.name];
+        if (!thing) return null;
+        const label = descriptors[route.key]!.options.title ?? route.name;
         const focused = state.index === index;
         return (
           <Pressable
@@ -41,30 +32,10 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
               const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
               if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
             }}
-            style={styles.tab}
+            style={[styles.tab, focused && { backgroundColor: c.accentTint }]}
           >
-            <View style={styles.pill}>
-              {focused ? (
-                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-                  <Defs>
-                    <LinearGradient id="tab-on" x1="0" y1="0" x2="1" y2="1">
-                      <Stop offset="0" stopColor={c.gradientFrom} />
-                      <Stop offset="1" stopColor={c.gradientTo} />
-                    </LinearGradient>
-                  </Defs>
-                  <Rect x="0" y="0" width="100%" height="100%" rx={15} fill="url(#tab-on)" />
-                </Svg>
-              ) : null}
-              <View>
-                <Icon name={icon} size={22} color={focused ? c.textOnAccent : c.textSecondary} />
-              </View>
-            </View>
-            <Text
-              style={[
-                t.caption,
-                { fontSize: 12, color: focused ? c.textPrimary : c.textSecondary, fontWeight: focused ? '700' : '500' },
-              ]}
-            >
+            <Thing name={thing} size={27} style={{ opacity: focused ? 1 : 0.72 }} />
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[t.caption, { fontSize: 12, lineHeight: 15, fontFamily: focused ? t.label?.fontFamily : t.caption?.fontFamily, color: focused ? c.textPrimary : c.textSecondary }]}>
               {label}
             </Text>
           </Pressable>
@@ -75,29 +46,6 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    flexDirection: 'row',
-    borderTopWidth: 1,
-    paddingTop: space.sm,
-    paddingHorizontal: space.sm,
-  },
-  tab: {
-    flex: 1,
-    minHeight: MIN_TOUCH + 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-  },
-  pill: {
-    width: 56,
-    height: 30,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', borderTopWidth: 2, borderLeftWidth: 2, borderRightWidth: 2, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingTop: 6, paddingHorizontal: 6, gap: 2 },
+  tab: { flex: 1, minHeight: MIN_TOUCH + 10, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 2 },
 });

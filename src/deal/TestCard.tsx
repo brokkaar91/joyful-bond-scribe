@@ -3,12 +3,13 @@ import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 
 import { GlassCard, ListRow } from '@/components';
+import { useExample } from '@/game/example';
 import { tr } from '@/i18n';
 import { startDayOver } from '@/services/deal';
 import { setTryFree, usePremium } from '@/store/premium';
 import { space } from '@/theme';
 
-import { useExample } from './example';
+
 
 /**
  * Only in the test app, never in a store file (scripts/check-premium-flag.py):

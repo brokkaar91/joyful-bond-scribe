@@ -7,6 +7,7 @@ import type { Firmness } from '@/lib/firmness';
 import { moduleAllowed } from '@/lib/premium';
 import { applyLanguage, type LanguageChoice } from '@/i18n/detect';
 import { isPremium } from '@/store/premium';
+import type { Look } from '@/theme/ThemeProvider';
 
 /**
  * Screen time in the 7 complete days before ScreenLimit was set up, read from
@@ -42,6 +43,8 @@ export type SettingsState = {
   turnClock: boolean;
   nightModeEnabled: boolean;
   hapticsEnabled: boolean;
+  /** Light, dark, or as the phone is. */
+  look: Look;
   /** The app's language: the phone's, or one picked in Settings. */
   language: LanguageChoice;
   startedAt: number;
@@ -57,6 +60,7 @@ export type SettingsState = {
   setTurnClock: (on: boolean) => Promise<void>;
   setNightMode: (on: boolean) => Promise<void>;
   setHaptics: (on: boolean) => Promise<void>;
+  setLook: (look: Look) => Promise<void>;
   setLanguage: (choice: LanguageChoice) => Promise<void>;
   setFreeApp: (packageName: string) => Promise<void>;
   completeOnboarding: () => Promise<void>;
@@ -79,13 +83,14 @@ export const useSettings = create<SettingsState>((set, get) => ({
   turnClock: true,
   nightModeEnabled: true,
   hapticsEnabled: true,
+  look: 'auto',
   // English first (Geoff, 2026-09-25); Dutch is one tap away on Welcome and in Settings.
   language: FIRST_LANGUAGE,
   startedAt: Date.now(),
   baseline: null,
 
   async load() {
-    const [onboardingDone, modules, firmness, reaches, age, headsUp, turnClock, night, haptics, startedAt, baseline, language, freeApp] =
+    const [onboardingDone, modules, firmness, reaches, age, headsUp, turnClock, night, haptics, look, startedAt, baseline, language, freeApp] =
       await Promise.all([
         getSetting('onboardingDone', false),
         getSetting('modules', { ...MODULE_DEFAULTS }),
@@ -96,6 +101,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
         getSetting('turnClock', true),
         getSetting('nightModeEnabled', true),
         getSetting('hapticsEnabled', true),
+        getSetting<Look>('look', 'auto'),
         getSetting('startedAt', Date.now()),
         getSetting<Baseline | null>('baseline', null),
         getSetting<LanguageChoice>('language', FIRST_LANGUAGE),
@@ -119,6 +125,7 @@ export const useSettings = create<SettingsState>((set, get) => ({
       turnClock,
       nightModeEnabled: night,
       hapticsEnabled: haptics,
+      look,
       language,
       startedAt,
       baseline,
@@ -176,6 +183,11 @@ export const useSettings = create<SettingsState>((set, get) => ({
   async setHaptics(on) {
     set({ hapticsEnabled: on });
     await setSetting('hapticsEnabled', on);
+  },
+
+  async setLook(look) {
+    set({ look });
+    await setSetting('look', look);
   },
 
   async setLanguage(choice) {

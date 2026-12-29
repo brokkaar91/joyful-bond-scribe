@@ -1876,7 +1876,10 @@ describe('whole days, at random', () => {
           await user.waits(0.1, look);
         } else if (r < 0.925) {
           // To change it, ScreenLimit has to be open.
-          if (!mockPhone.listener) await screenLimitStarts();
+          if (!mockPhone.listener) {
+            await user.goesHome();
+            await screenLimitStarts();
+          }
           const to = wanted();
           const waits = await deals.useDeal.getState().change(to);
           await service.dealsChanged();

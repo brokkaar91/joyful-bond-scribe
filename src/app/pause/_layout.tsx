@@ -6,7 +6,7 @@ import { useSettings } from '@/store/settings';
 import { isNightHour } from '@/theme/night';
 
 /**
- * The pause screens are the only place the night palette applies: a bright
+ * Late in the evening a shield is dark, also on a phone that is not: a bright
  * screen in bed is the problem we are trying to help with.
  */
 export default function PauseLayout() {
@@ -14,7 +14,7 @@ export default function PauseLayout() {
   const night = nightEnabled && isNightHour(new Date());
 
   return (
-    <ThemeProvider forceNight={night}>
+    <ThemeProvider {...(night ? { forceNight: true } : {})}>
       <Stack
         screenOptions={{
           headerShown: false,

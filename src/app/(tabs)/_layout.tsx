@@ -4,20 +4,15 @@ import { Tabs } from 'expo-router';
 import { TabBar } from '@/components';
 import { tr } from '@/i18n';
 
-/**
- * Today · Insights (docs/AFSPRAAK.md). Settings and Your path are routes in the same
- * navigator, reached from Today's gear and from Settings, not tabs of their own.
- */
+/** Today · Agreement · Race · Week · More (docs/TURTLE.md). */
 export default function TabsLayout() {
   return (
-    <Tabs
-      tabBar={(props) => <TabBar {...props} />}
-      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}
-    >
+    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}>
       <Tabs.Screen name="today" options={{ title: tr('Today') }} />
-      <Tabs.Screen name="week" options={{ title: tr('Insights') }} />
-      <Tabs.Screen name="more" options={{ title: tr('Settings') }} />
-      <Tabs.Screen name="path" options={{ title: tr('Your path') }} />
+      <Tabs.Screen name="deal" options={{ title: tr('Deal') }} />
+      <Tabs.Screen name="race" options={{ title: tr('Race') }} />
+      <Tabs.Screen name="week" options={{ title: tr('Week') }} />
+      <Tabs.Screen name="more" options={{ title: tr('More') }} />
     </Tabs>
   );
 }

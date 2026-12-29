@@ -34,8 +34,7 @@ export type DayFacts = {
   last: number | null;
 };
 
-export const SHELLS = { kept: 50, half: 20, spare: 30, walked: 5, quest: 15, allQuests: 15 } as const;
-const MOST_WALKED = 6;
+export const SHELLS = { kept: 50, half: 20, spare: 30, walked: 5, /** More than this many times a day brings nothing more. */ mostWalked: 6, quest: 15, allQuests: 15 } as const;
 /** "Shield up" brings a shell every two minutes, up to an hour and a half a day. */
 const SHIELD_MIN_A_SHELL = 2;
 const MOST_SHIELD_MIN = 90;
@@ -47,7 +46,7 @@ const NO_SCORE: Score = { kept: 0, spare: 0, walked: 0, shield: 0, quests: 0, to
 export function scoreOf(f: DayFacts, quests: readonly QuestId[], over: boolean): Score {
   const kept = !over ? 0 : f.mark === 'kept' ? SHELLS.kept : f.mark === 'half' ? SHELLS.half : 0;
   const spare = over && f.mark === 'kept' && f.agreed ? Math.round(SHELLS.spare * Math.max(0, 1 - f.used / f.agreed)) : 0;
-  const walked = SHELLS.walked * Math.min(MOST_WALKED, f.walked);
+  const walked = SHELLS.walked * Math.min(SHELLS.mostWalked, f.walked);
   const shield = Math.floor(Math.min(MOST_SHIELD_MIN, f.shield) / SHIELD_MIN_A_SHELL);
   const done = quests.filter((q) => questNow(q, f, over ? null : 0).done).length;
   const forQuests = done * SHELLS.quest + (quests.length > 0 && done === quests.length ? SHELLS.allQuests : 0);

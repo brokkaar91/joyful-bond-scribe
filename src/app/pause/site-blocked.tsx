@@ -4,16 +4,15 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import {
   AppIcon,
-  ClosedShield,
   GlassButton,
   Icon,
-  KeyToFriend,
   PauseLayout,
   PrimaryButton,
+  StandingTurtle,
   TalkSheet,
   TextButton,
+  ThingTile,
   guardDate,
-  useIntro,
 } from '@/components';
 import { tr } from '@/i18n';
 import type { SiteCategory } from '@/lib/siteCategories';
@@ -43,9 +42,6 @@ export default function SiteBlockedScreen() {
   const guard = settle(stored, Date.now());
   const lock = guard.lock;
   const friend = guard.key?.friend ?? null;
-  // When a friend holds the key, a small key flies to them from the shield, so
-  // you see who has it (BS7).
-  const play = useIntro();
 
   const leave = useCallback(async () => {
     if (params.demo) {
@@ -80,22 +76,11 @@ export default function SiteBlockedScreen() {
       <PauseLayout
         icon={<AppIcon packageName={params.package ?? ''} label="" size={40} site />}
         name={tr('Website')}
-        feature={tr('Closed')}
-        preview={!!params.demo}
+        tone="coral"
+        tag={tr('Closed')}
         title={tr('Not this site')}
         sub={sub}
-        shield={
-          <ClosedShield
-            play={play}
-            packageName={params.package ?? ''}
-            label=""
-            site
-            caption={tr('Closed')}
-            beside={lock && friend ? <KeyToFriend play={play} name={friend} /> : null}
-          >
-            {(size) => <Icon name="lock" size={size * 0.36} color="#F1EDFF" strokeWidth={2.4} />}
-          </ClosedShield>
-        }
+        turtle={<StandingTurtle pose="guard" tone="coral" thing="lock" />}
         actions={
           <>
             <PrimaryButton label={tr('Leave this site')} onPress={() => void leave()} />
@@ -113,9 +98,7 @@ export default function SiteBlockedScreen() {
           onPress={() => setTalk(true)}
           style={({ pressed }) => [styles.talk, { borderColor: c.glassBorder, backgroundColor: c.glass, opacity: pressed ? 0.85 : 1 }]}
         >
-          <View style={[styles.tile, { backgroundColor: 'rgba(52,211,153,0.16)' }]}>
-            <Icon name="msg" size={20} color={c.accent} />
-          </View>
+          <ThingTile name="heart" tone="coral" />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[t.bodyMedium, { color: c.textPrimary }]}>{tr('Talk to someone')}</Text>
             <Text style={[t.caption, { color: c.textMuted }]}>{tr('Free and anonymous, by chat or phone')}</Text>
@@ -129,6 +112,5 @@ export default function SiteBlockedScreen() {
 }
 
 const styles = StyleSheet.create({
-  talk: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 22, borderWidth: 1 },
-  tile: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  talk: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, padding: space.md, borderRadius: 22, borderWidth: 2, borderBottomWidth: 4 },
 });

@@ -1,93 +1,53 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import ButtonFill from '@/components/ButtonFill';
-import Icon from '@/components/Icon';
 import { tr } from '@/i18n';
 import type { Deal } from '@/lib/deal';
 import type { Plan } from '@/lib/plan';
 import { space, useTheme } from '@/theme';
+import { toneOf, type Tone } from '@/theme/colors';
 
-import { WORD_COLOR, lineText, planColor, planSentence, sentence, sticks, type Line, type Word } from './words';
+import { PLAN_TONE, WORD_TONE, lineText, planSentence, sentence, sticks, type Line, type Named, type Word } from './words';
 
-const DARK = '#0A1120';
-
-type EditorProps<W extends string> = {
+type Props<W extends string> = {
   lines: Line<W>[];
-  color: (word: W) => string;
-  /** The word its choices are shown for; null while nothing can be changed. */
-  open: W | null;
-  onOpen: (word: W) => void;
-  /** For a line that was added: takes it out again. Undefined for one that is always there. */
-  onRemove?: (word: W) => (() => void) | undefined;
-  small?: boolean;
+  tone: (word: W) => Tone;
+  size?: number;
+  /** A tap on a word that can be changed. Without it they are only to read. */
+  onWord?: (word: W, pkg?: string) => void;
+  /** The word it is about now: the others step back. Undefined: all of them have their color. */
+  lit?: W | null;
+  /** Its words start on a line of their own. */
+  ownLine?: (word: W) => boolean;
 };
 
-/** A sentence to change: each of its words is a button in its own color, and a line that was added can go again. */
-export function SentenceEditor<W extends string>({ lines, color, open, onOpen, onRemove, small = false }: EditorProps<W>) {
+/**
+ * A sentence that reads as one, with its words in color. Loose words, so a line
+ * breaks where a sentence would; a comma or full stop stays with the word before it.
+ */
+export function SentenceText<W extends string>({ lines, tone, size = 20, onWord, lit, ownLine }: Props<W>) {
   const { c, t } = useTheme();
-  const size = small ? { fontSize: 22, lineHeight: 28 } : { fontSize: 25, lineHeight: 32 };
-  const plain = [t.title, size, { color: c.textPrimary }];
-  return (
-    <View style={{ gap: small ? 0 : 3 }}>
-      {lines.map((parts, l) => {
-        const word = parts.find((p) => p.word)?.word;
-        const remove = word && onRemove?.(word);
-        return (
-        <View key={l} style={styles.row}>
-        <View style={[styles.line, { flex: 1 }]}>
-          {parts.map(({ text, word }, i) => {
-            if (!word) return <Text key={i} style={[plain, i > 0 && sticks(parts[i]) ? styles.tight : null]}>{text}</Text>;
-            const on = open === word;
-            return (
-              <Pressable
-                key={i}
-                accessibilityRole="button"
-                accessibilityState={{ expanded: on }}
-                accessibilityLabel={tr('{word}. Tap to change.', { word: text })}
-                hitSlop={4}
-                onPress={() => onOpen(word)}
-                style={({ pressed }) => [styles.outline, { borderColor: on ? '#FFFFFF' : 'transparent', opacity: pressed ? 0.8 : 1 }]}
-              >
-                <View style={[styles.word, word === 'instead' ? null : { backgroundColor: color(word) }]}>
-                  {word === 'instead' ? <ButtonFill radius={11} /> : null}
-                  <Text style={[t.title, size, { color: DARK }]}>{text}</Text>
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
-        {remove ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('Take out: {line}', { line: lineText([parts]).replace(/[.,]$/, '') })} onPress={remove} style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.5 : 1 }]}>
-            <Icon name="close" size={20} color={c.textMuted} strokeWidth={2.2} />
-          </Pressable>
-        ) : null}
-        </View>
-        );
-      })}
-    </View>
-  );
-}
-
-/** A sentence, small, with the words lit that it is about now; or all of them, to look back at what was agreed. */
-function SentenceSmall<W extends string>({ lines, color, lit, large = false, ownLine }: { lines: Line<W>[]; color: (word: W) => string; lit: (word: W) => boolean; large?: boolean; ownLine: (word: W) => boolean }) {
-  const { c, t } = useTheme();
-  const plain = [t.body, { fontSize: large ? 17 : 15, lineHeight: large ? 26 : 22, color: large ? c.textPrimary : c.textMuted }];
-  // Loose words, so a line breaks where a sentence would; a full stop stays with the word before it.
+  const high = Math.round(size * 1.35);
+  const plain = [t.bodyMedium, { fontSize: size, lineHeight: high, color: lit === undefined ? c.textPrimary : c.textSecondary }];
   const pieces = lines.flatMap((parts, l) => [
-    // A sentence of its own, so a line of its own.
-    ...(parts.some((p) => p.word && ownLine(p.word)) ? [<View key={`${l}new`} style={styles.newLine} />] : []),
-    ...parts.flatMap(({ text, word }, i) => {
+    ...(l > 0 && parts.some((p) => p.word && ownLine?.(p.word)) ? [<View key={`${l}new`} style={styles.newLine} />] : []),
+    ...parts.flatMap(({ text, word, pkg }, i) => {
       const next = parts[i + 1];
       const stop = sticks(next) ? next!.text.charAt(0) : '';
       if (word) {
-        const on = lit(word);
+        const on = lit === undefined || lit === word;
+        const chip = (
+          <View style={on ? [styles.word, { backgroundColor: toneOf(c, tone(word)).fill, borderRadius: size * 0.4 }] : null}>
+            <Text style={on ? [t.button, { fontSize: size, lineHeight: high, color: c.textOnAccent }] : [plain, { color: c.textPrimary }]}>{text}</Text>
+          </View>
+        );
         return [
           <View key={`${l}-${i}`} style={styles.pair}>
-            <View style={on ? [styles.lit, word === 'instead' ? null : { backgroundColor: color(word) }] : null}>
-              {on && word === 'instead' ? <ButtonFill radius={8} /> : null}
-              <Text style={on ? [t.button, { fontSize: large ? 17 : 15, lineHeight: large ? 23 : 20, color: DARK }] : [plain, { color: c.textSecondary }]}>{text}</Text>
-            </View>
+            {onWord ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('{word}. Tap to change.', { word: text })} hitSlop={6} onPress={() => onWord(word, pkg)} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
+                {chip}
+              </Pressable>
+            ) : chip}
             {stop ? <Text style={plain}>{stop}</Text> : null}
           </View>,
         ];
@@ -97,34 +57,27 @@ function SentenceSmall<W extends string>({ lines, color, lit, large = false, own
     }),
   ]);
   return (
-    <View accessible accessibilityLabel={lineText(lines)} style={[styles.why, { borderColor: c.glassBorder }]}>
+    <View {...(onWord ? {} : { accessible: true, accessibilityLabel: lineText(lines) })} style={[styles.sentence, { columnGap: size * 0.26, rowGap: size * 0.18 }]}>
       {pieces}
     </View>
   );
 }
 
-/**
- * The agreement of an app on its shield: its two lines and the rule that applies
- * now; or in the setup, whole. What they do instead always looks like the button it is.
- */
-export function SentenceWhy({ app, deal, word, instead }: { app: string; deal: Deal; word: Word | 'all'; instead?: { text: string; does: boolean } | null }) {
-  return <SentenceSmall lines={sentence(app, deal, { instead, ...(word === 'all' ? {} : { about: word }) })} color={(w) => WORD_COLOR[w]} lit={(w) => word === 'all' || w === word || w === 'instead'} large={word === 'all'} ownLine={(w) => w === 'lock' || w === 'instead'} />;
+const onItsOwn = (w: Word) => w === 'lock' || w === 'instead';
+
+/** The agreement, whole. */
+export function DealText({ apps, deal, instead, size, onWord }: { apps: Named[]; deal: Deal; instead?: { text: string; does: boolean } | null; size?: number; onWord?: (word: Word, pkg?: string) => void }) {
+  return <SentenceText lines={sentence(apps, deal, instead)} tone={(w) => WORD_TONE[w]} ownLine={onItsOwn} {...(size ? { size } : {})} {...(onWord ? { onWord } : {})} />;
 }
 
 /** The set time on the shield it brings up. */
-export function PlanWhy({ plan, labels }: { plan: Plan; labels: Record<string, string> }) {
-  return <SentenceSmall lines={planSentence(plan, labels)} color={planColor} lit={(w) => w === 'hours'} ownLine={(w) => w === 'lock'} />;
+export function PlanText({ plan, labels, size = 16 }: { plan: Plan; labels: Record<string, string>; size?: number }) {
+  return <SentenceText lines={planSentence(plan, labels)} tone={(w) => PLAN_TONE[w]} lit="hours" size={size} ownLine={(w) => w === 'lock'} />;
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
-  remove: { width: 44, height: 44, marginRight: -10, alignItems: 'center', justifyContent: 'center' },
-  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 },
-  outline: { borderWidth: 2, borderRadius: 15, padding: 2, marginLeft: -2 },
-  word: { minHeight: 40, borderRadius: 11, paddingHorizontal: 11, justifyContent: 'center' },
-  tight: { marginLeft: -8 },
-  why: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4, rowGap: 2, borderWidth: 1, borderRadius: 18, backgroundColor: 'rgba(10,15,30,0.8)', paddingHorizontal: space.base, paddingVertical: space.md },
-  newLine: { width: '100%', height: 0, marginBottom: -2 },
+  sentence: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  word: { paddingHorizontal: 8 },
+  newLine: { width: '100%', height: 0, marginBottom: -space.xs },
   pair: { flexDirection: 'row', alignItems: 'center' },
-  lit: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 1 },
 });

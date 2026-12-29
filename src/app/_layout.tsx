@@ -5,12 +5,11 @@ import { AppState, StyleSheet, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
-import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
-import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
-import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
-import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
-import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
+import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
+import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
+import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
+import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
+import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
@@ -30,7 +29,8 @@ import { settleIn } from '@/services/settleIn';
 import { watchWidgets } from '@/services/widgets';
 import { updateFocusWidget } from '@/widgets/timeLeftState';
 import { PauseLoopNative } from '@/native/PauseLoopNative';
-import { ThemeProvider } from '@/theme';
+import { ThemeProvider, useTheme } from '@/theme';
+import { useGame } from '@/game/store';
 
 /** However slow the phone: after this the screens are there, shield or not. */
 const COVER_MS = 8_000;
@@ -43,12 +43,11 @@ export default function RootLayout() {
   // Only the weights the app uses, imported one by one so the others are not
   // bundled. Fonts ship inside the app; nothing is fetched at runtime.
   const [fontsLoaded] = useFonts({
-    BricolageGrotesque_700Bold,
-    BricolageGrotesque_800ExtraBold,
-    DMSans_400Regular,
-    DMSans_500Medium,
-    DMSans_600SemiBold,
-    DMSans_700Bold,
+    Baloo2_700Bold,
+    Baloo2_800ExtraBold,
+    Nunito_600SemiBold,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
   });
   const loadSettings = useSettings((s) => s.load);
   const refreshUsage = useUsage((s) => s.refresh);
@@ -56,6 +55,7 @@ export default function RootLayout() {
   const watchPermissions = usePermissions((s) => s.watch);
   // Every text is looked up while rendering, so a new language rebuilds the screens.
   const language = useSettings((s) => s.language);
+  const look = useSettings((s) => s.look);
   const shownLanguage = useRef<string | null>(null);
 
   // After a language change the screens below are rebuilt, and Android does
@@ -82,14 +82,15 @@ export default function RootLayout() {
       await openDb();
       // Premium first: which modules are on depends on it.
       await usePremium.getState().load();
-      await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load()]);
+      // What an earlier version kept becomes the agreement, before it is read.
       await settleIn();
+      await Promise.all([loadSettings(), refreshUsage(), refreshPermissions(), useDeal.getState().load(), useGame.getState().load()]);
       const waiting = await PauseLoopNative.hasPendingPause().catch(() => false);
       if (cancelled) return;
       useStart.setState({ waiting });
       setReady(true);
     })().catch((e: unknown) => {
-      console.error('ScreenLimit failed to start', e);
+      console.error('The app failed to start', e);
       // The app must still open, even without detection, so the user can read
       // the health check and fix permissions.
       if (!cancelled) setReady(true);
@@ -123,7 +124,9 @@ export default function RootLayout() {
       });
     // App icons are read once, after start-up, so they never slow it down.
     void useAppIcons.getState().load();
-    // What is left per app, on the home-screen widget.
+    // Yesterday is over: its shells, and what there is to tell about it.
+    void useGame.getState().refresh();
+    // What is left, on the home-screen widget.
     const stopWidgets = watchWidgets();
     const stopNotifications = openNotificationTargets((url) => router.push(url as never));
     void prepareNotifications().catch(() => undefined);
@@ -150,6 +153,7 @@ export default function RootLayout() {
       // Back from Android's settings, usage access may have just been given.
       void usePermissions.getState().refresh().then(ensureBaseline).catch(() => undefined);
       void trackInvite().catch(() => undefined);
+      void useGame.getState().refresh();
       // "Shield up" may have ended while the app was away.
       void runningFocus().then(updateFocusWidget).catch(() => undefined);
     });
@@ -170,8 +174,20 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <ThemeProvider forceNight={false} fontsLoaded={fontsLoaded}>
-        <StatusBar style="light" />
+      <ThemeProvider look={look} fontsLoaded={fontsLoaded}>
+        <Screens ready={ready} covered={covered} language={language} />
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/** Inside the theme, so that what is behind and around the screens has its colors too. */
+function Screens({ ready, covered, language }: { ready: boolean; covered: boolean; language: string }) {
+  const { c, isNight } = useTheme();
+  const boot = { flex: 1, backgroundColor: c.bg };
+  return (
+      <>
+        <StatusBar style={isNight ? 'light' : 'dark'} />
         {/* No screen renders before the database is open: every screen reads it,
             and a cold start can land on any of them (a pause, a notification). */}
         {ready ? (
@@ -180,7 +196,7 @@ export default function RootLayout() {
             screenOptions={{
               headerShown: false,
               animation: 'fade',
-              contentStyle: { backgroundColor: '#070A12' },
+              contentStyle: { backgroundColor: c.bg },
             }}
           >
             <Stack.Screen name="index" />
@@ -202,14 +218,9 @@ export default function RootLayout() {
             <Stack.Screen name="week-story" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
           </Stack>
         ) : (
-          <View style={styles.boot} />
+          <View style={boot} />
         )}
-        {covered ? <View style={[StyleSheet.absoluteFill, styles.boot]} /> : null}
-      </ThemeProvider>
-    </SafeAreaProvider>
+        {covered ? <View style={[StyleSheet.absoluteFill, boot]} /> : null}
+      </>
   );
 }
-
-const styles = StyleSheet.create({
-  boot: { flex: 1, backgroundColor: '#070A12' },
-});

@@ -19,7 +19,7 @@ export type SkinId = keyof typeof SKINS;
 export const PAINT: Record<string, string> = {
   ink: '#10243E', skin: '#48E3C2', skinShade: '#30BEA4', belly: '#F9EBC8', bellyShade: '#EDCD94', blush: '#F99A84', gold: '#F8CB3A', goldShade: '#E9A72B',
   white: '#FFFFFF', mouth: '#8E2F45', tongue: '#F2707A', sky: '#7FD6FF', bar: '#30BEA4', cap: '#4F8FD9', capLight: '#9CC9F5', fur: '#F6B765', furShade: '#E0954A',
-  flame: '#FF7A3D', stone: '#A9B8BF', stoneLight: '#C6D2D6', silver: '#DCE6EA', wood: '#C98A4B', woodDark: '#A66B33',
+  flame: '#FF7A3D', stone: '#A9B8BF', stoneLight: '#C6D2D6', silver: '#DCE6EA', wood: '#C98A4B', woodDark: '#A66B33', grape: '#A47BEF', grapeShade: '#8A5CDB',
 };
 
 export function paint(name: string, skin: Skin): string {

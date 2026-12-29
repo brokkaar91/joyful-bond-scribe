@@ -2,7 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { AppIcon, BreathingShield, EmergencyOpen, GlassButton, PauseLayout, PrimaryButton, ScreenBackground } from '@/components';
+import { AppIcon, BreathingTurtle, EmergencyOpen, PauseLayout, PrimaryButton, ScreenBackground, TextButton } from '@/components';
+import WalkedAway from '@/game/WalkedAway';
+import { SHELLS } from '@/game/rules';
+import { useGame } from '@/game/store';
 import { GRACE_WINDOW_MIN } from '@/config/constants';
 import { leavePause, openInEmergency } from '@/services/foregroundWatcher';
 import { usePause } from '@/store/pause';
@@ -12,7 +15,7 @@ const DEMO = { packageName: 'com.android.chrome', appLabel: 'reddit.com', shape:
 
 /**
  * A website on the user's own list (Settings → Websites): the same shield as
- * for an app, in blue, because it is closed. "Open anyway" gives ten minutes,
+ * for an app. "Open anyway" gives ten minutes,
  * and that counts for this site only, not for the rest of the browser.
  */
 export default function SiteShield() {
@@ -21,6 +24,7 @@ export default function SiteShield() {
   const resolve = usePause((s) => s.resolve);
   const active = demo ? DEMO : stored;
   const [waited, setWaited] = useState(false);
+  const [away, setAway] = useState(false);
 
   const close = useCallback(async () => {
     if (demo) return router.back();
@@ -36,6 +40,7 @@ export default function SiteShield() {
     return () => sub.remove();
   }, [close]);
 
+  if (away) return <WalkedAway instead={null} earns={(useGame.getState().today?.walked ?? 0) < SHELLS.mostWalked} onDone={() => void close()} />;
   // Only for the moment between the choice being recorded and the screen closing.
   if (!active) return <ScreenBackground>{null}</ScreenBackground>;
   const site = active.appLabel;
@@ -54,16 +59,16 @@ export default function SiteShield() {
     <PauseLayout
       icon={<AppIcon packageName={active.packageName} label={site} size={40} site />}
       name={site}
-      feature={tr('Website')}
-      preview={demo}
       emergency={<EmergencyOpen label={site} preview={demo} onConfirm={() => void openNow()} />}
-      title={tr('{app} stays closed', { app: site })}
+      tone="sky"
+      tag={tr('This site is on your list')}
+      title={tr('Take a breath.')}
       sub={tr('That is what you agreed with yourself.')}
-      shield={<BreathingShield key={active.id} seconds={Math.max(1, active.shape.loops) * 8} onDone={() => setWaited(true)} packageName={active.packageName} label={site} site tone="blue" />}
+      turtle={<BreathingTurtle key={active.id} seconds={Math.max(1, active.shape.loops) * 8} onDone={() => setWaited(true)} pose="guard" tone="sky" />}
       actions={
         <>
-          <PrimaryButton label={tr('Do something else')} onPress={() => void close()} />
-          <GlassButton label={tr('Open anyway · {minutes} min', { minutes: GRACE_WINDOW_MIN })} disabled={!waited} onPress={() => void open()} />
+          <PrimaryButton label={tr('Do something else')} onPress={() => setAway(true)} />
+          <TextButton label={tr('Open anyway · {minutes} min', { minutes: GRACE_WINDOW_MIN })} disabled={!waited} onPress={() => void open()} style={{ opacity: waited ? 1 : 0.4 }} />
         </>
       }
     />

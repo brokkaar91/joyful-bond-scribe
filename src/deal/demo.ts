@@ -1,12 +1,12 @@
 import { tr } from '@/i18n';
-import { FIRST_DEAL, NOTHING_YET, newDayAt, opensAt, type Deal, type DealMoment, type DealNow } from '@/lib/deal';
+import { FIRST_DEAL, NOTHING_YET, NO_OTHERS, newDayAt, opensAt, type Deal, type DealMoment, type DealNow } from '@/lib/deal';
 import { ALL_APPS, planIdeas, type Plan } from '@/lib/plan';
 
 /**
  * Every shield of the agreement with made-up numbers, to look at without
  * waiting for half past ten: Settings in the test app, and the pictures.
  */
-const KEYS = ['ask', 'moreFirst', 'more', 'extra', 'used', 'times', 'late', 'early', 'plan', 'quiet', 'done', 'never', 'often'] as const;
+const KEYS = ['ask', 'moreFirst', 'more', 'extra', 'used', 'own', 'times', 'night', 'plan', 'quiet', 'done', 'never', 'often'] as const;
 export type DemoShield = (typeof KEYS)[number];
 
 /** `over`: the app was open until now. */
@@ -19,9 +19,9 @@ export function demoName(key: DemoShield): string {
     more: tr('Your minutes in one go are over'),
     extra: tr('Used up, and then a little more'),
     used: tr('Used up is used up'),
+    own: tr('One app has used its own limit'),
     times: tr('Opened often enough'),
-    late: tr('It is late'),
-    early: tr('It is early'),
+    night: tr('It is night'),
     plan: tr('A set time'),
     quiet: tr('Shield up'),
     done: tr('Done for today'),
@@ -30,28 +30,30 @@ export function demoName(key: DemoShield): string {
   }[key];
 }
 
+export const DEMO_APP = 'com.instagram.android';
+
 export function demoMoment(key: DemoShield, now: Date): DealMoment {
   const at = now.getTime();
   const plan: Plan = { ...planIdeas()[0]!, id: 'demo', packages: [ALL_APPS], unbreakable: false, enabled: true };
   const noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), plan.toHour).getTime();
-  const rule: Partial<Deal> = { used: { lock: true }, times: { times: 5, lock: true }, early: { early: 9 }, never: { day: 0 }, often: { day: null } }[key as string] ?? {};
-  const deal: Deal = { ...FIRST_DEAL, ...rule };
+  const rules: Partial<Record<DemoShield, Partial<Deal>>> = { used: { lock: true }, own: { lock: true, own: { [DEMO_APP]: 20 } }, times: { times: 8, lock: true }, never: { own: { [DEMO_APP]: 0 } }, often: { day: null } };
+  const deal: Deal = { ...FIRST_DEAL, ...rules[key] };
   const min = 60_000;
-  const spent = key === 'ask' ? 12 * min : key === 'more' || key === 'moreFirst' ? 22 * min : key === 'extra' || key === 'used' ? 30 * min : 0;
-  const state: DealNow = {
-    ask: { kind: 'ask', left: 18 * min, more: false },
-    moreFirst: { kind: 'ask', left: 8 * min, more: true },
-    more: { kind: 'ask', left: 8 * min, more: true },
+  const tomorrow = newDayAt(now).getTime();
+  const states: Record<DemoShield, DealNow> = {
+    ask: { kind: 'ask', left: 42 * min, more: false },
+    moreFirst: { kind: 'ask', left: 32 * min, more: true },
+    more: { kind: 'ask', left: 32 * min, more: true },
     extra: { kind: 'extra', of: 'day', wait: 30, more: true },
-    used: { kind: 'closed', why: 'day', until: newDayAt(now).getTime() },
-    times: { kind: 'closed', why: 'times', until: newDayAt(now).getTime() },
-    late: { kind: 'closed', why: 'late', until: opensAt(deal, now).getTime() },
-    early: { kind: 'closed', why: 'early', until: opensAt(deal, now).getTime() },
+    used: { kind: 'closed', why: 'day', until: tomorrow },
+    own: { kind: 'closed', why: 'own', until: tomorrow },
+    times: { kind: 'closed', why: 'times', until: tomorrow },
+    night: { kind: 'closed', why: 'night', until: opensAt(deal, now).getTime() },
     plan: { kind: 'closed', why: 'quiet', until: noon, quiet: { until: noon, strict: false, plan } },
     quiet: { kind: 'closed', why: 'quiet', until: at + 24 * min, quiet: { until: at + 24 * min, strict: false, plan: null } },
-    done: { kind: 'closed', why: 'done', until: newDayAt(now).getTime() },
+    done: { kind: 'closed', why: 'done', until: tomorrow },
     never: { kind: 'closed', why: 'never', until: null },
     often: { kind: 'ask', left: null, more: false },
-  }[key] as DealNow;
-  return { deal, record: { ...NOTHING_YET, spent, opens: key === 'times' ? 5 : 1, passed: 1 }, since: null, state };
+  };
+  return { pkg: DEMO_APP, deal, record: { ...NOTHING_YET, spent: 18 * min, opens: key === 'times' ? 8 : 1, passed: 1 }, others: NO_OTHERS, since: null, state: states[key] };
 }

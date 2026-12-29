@@ -2,7 +2,6 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { AccessibilityInfo, useColorScheme, type TextStyle } from 'react-native';
 
 import { day, night, type Palette } from './colors';
-import { isNightHour } from './night';
 import { typography } from './typography';
 
 type Theme = {
@@ -50,7 +49,7 @@ export function ThemeProvider({
   // A nested provider (the pause screens) inherits the fonts and the look from the root one.
   const parent = useContext(ThemeContext);
   const dark = look === 'dark' || (look === 'auto' && scheme === 'dark');
-  const isNight = forceNight ?? (parent ? parent.isNight || isNightHour(new Date()) : dark);
+  const isNight = forceNight ?? (parent ? parent.isNight : dark);
   const fonts = fontsLoaded || (parent?.fontsLoaded ?? false);
 
   const value = useMemo<Theme>(

@@ -2,12 +2,12 @@ import React, { useEffect, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { MIN_TOUCH, space, useTheme } from "@/theme";
 import { PrimaryButton, TextButton } from "./Buttons";
 import Icon from "./Icon";
 import KeyboardRoom from "./KeyboardRoom";
+import { Bar } from "./Play";
 import ScreenBackground from "./ScreenBackground";
 import { tr } from '@/i18n';
 import { ONBOARDING_STEPS } from '@/lib/onboardingSteps';
@@ -47,7 +47,7 @@ export default function OnboardingStep({
   toEnd?: number;
   /** Shown instead of the Continue button, e.g. a hold-to-sign button. */
   cta?: React.ReactNode;
-  /** Drawn behind the whole screen, e.g. the breathing aurora of the pause. */
+  /** Drawn behind the whole screen, e.g. the turtle that breathes. */
   backdrop?: React.ReactNode;
 }) {
   const { c, t } = useTheme();
@@ -89,7 +89,7 @@ export default function OnboardingStep({
                 name="back"
                 size={20}
                 color={c.textPrimary}
-                strokeWidth={2}
+                strokeWidth={2.6}
               />
             </Pressable>
           ) : null}
@@ -100,41 +100,8 @@ export default function OnboardingStep({
               accessibilityValue={{ min: 1, max: totalSteps, now: step }}
               style={[styles.track, { backgroundColor: c.track }]}
             >
-              <View
-                style={{ width: `${(step / totalSteps) * 100}%`, height: 6 }}
-              >
-                <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-                  <Defs>
-                    <LinearGradient
-                      id="onb-progress"
-                      x1="0"
-                      y1="0"
-                      x2="1"
-                      y2="0"
-                    >
-                      <Stop offset="0" stopColor={c.gradientFrom} />
-                      <Stop offset="1" stopColor={c.gradientTo} />
-                    </LinearGradient>
-                  </Defs>
-                  <Rect
-                    x="0"
-                    y="0"
-                    width="100%"
-                    height="6"
-                    rx="3"
-                    fill="url(#onb-progress)"
-                  />
-                </Svg>
-              </View>
+              <Bar share={step / totalSteps} height={14} delay={0} />
             </View>
-            <Text
-              style={[
-                t.caption,
-                { fontSize: 12, fontWeight: "600", color: c.textSecondary },
-              ]}
-            >
-              {tr("Step {step} of {total}", { step, total: totalSteps })}
-            </Text>
           </View>
         </View>
         <Text style={[t.title, { color: c.textPrimary }]}>{title}</Text>
@@ -173,12 +140,13 @@ const styles = StyleSheet.create({
     width: MIN_TOUCH,
     height: MIN_TOUCH,
     borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1,
+    borderWidth: 2,
+    borderBottomWidth: 4,
     alignItems: "center",
     justifyContent: "center",
   },
   progressWrap: { flex: 1, gap: 6 },
-  track: { height: 6, borderRadius: 3, overflow: "hidden" },
+  track: { height: 14, borderRadius: 7, overflow: "hidden" },
   content: { paddingHorizontal: space.lg, gap: space.md, flexGrow: 1 },
   body: { gap: space.base, flex: 1, marginVertical: space.sm },
   footer: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },

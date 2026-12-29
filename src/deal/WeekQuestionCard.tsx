@@ -2,19 +2,21 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { AppIcon, GlassButton, GlassCard, PrimaryButton, TextButton } from '@/components';
+import { GlassButton, GlassCard, PrimaryButton, TextButton } from '@/components';
+import { useExample } from '@/game/example';
+import { useGame } from '@/game/store';
 import { tr } from '@/i18n';
 import type { WeekQuestion } from '@/lib/checkIn';
 import { dealsChanged } from '@/services/deal';
 import { useCheckIn } from '@/store/checkIn';
 import { useDeal } from '@/store/deal';
 import { space, useTheme } from '@/theme';
+import { Turtle } from '@/turtle';
 
-import { useExample } from './example';
 import { useWeekQuestion } from './useLookBack';
 import { minutesWord } from './words';
 
-function words(q: WeekQuestion, app: string): { ask: string; yes: string; no: string; after: string } {
+function words(q: WeekQuestion): { ask: string; yes: string; no: string; after: string } {
   const now = minutesWord(q.deal.day ?? 0);
   const no = tr('No, {time} is fine', { time: now });
   switch (q.kind) {
@@ -22,65 +24,62 @@ function words(q: WeekQuestion, app: string): { ask: string; yes: string; no: st
       return {
         ask:
           q.enough === 0
-            ? tr('This past week you hardly used {app}. Shall we make it {time} a day?', { app, time: minutesWord(q.day) })
-            : tr('This past week {enough} of your {now} was enough for {app}. Shall we make it {time}?', { enough: q.enough, now, app, time: q.day }),
+            ? tr('This past week you hardly used your apps. Shall we make it {time} a day?', { time: minutesWord(q.day) })
+            : tr('This past week {enough} of your {now} was enough. Shall we make it {time}?', { enough: q.enough, now, time: q.day }),
         yes: tr('Yes, {time}', { time: minutesWord(q.day) }),
         no,
         after: tr('From tomorrow {time} a day. You were doing that already.', { time: minutesWord(q.day) }),
       };
     case 'more':
       return {
-        ask: tr('This past week {now} of {app} was tight: on {hard} days it was more. {then}', { now, app, hard: q.hard, then: q.lock ? tr('What helps you most?') : tr('Shall we make it {time}?', { time: q.day }) }),
+        ask: tr('This past week {now} was tight: on {hard} days it was more. {then}', { now, hard: q.hard, then: q.lock ? tr('What helps you most?') : tr('Shall we make it {time}?', { time: q.day }) }),
         yes: tr('Yes, {time}', { time: minutesWord(q.day) }),
         no,
         after: tr('From tomorrow {time} a day. An agreement you keep helps more than one you break.', { time: minutesWord(q.day) }),
       };
     case 'fits':
-      return {
-        ask: tr('{now} a day suits you well with {app}. Shall we keep it that way?', { now, app }),
-        yes: tr('Yes, keep it'),
-        no: tr('Change it'),
-        after: tr('Good, it stays as it is. Until next Sunday.'),
-      };
+      return { ask: tr('{now} a day suits you well. Shall we keep it that way?', { now }), yes: tr('Yes, keep it'), no: tr('Change it'), after: tr('Good, it stays as it is. Until next Sunday.') };
   }
 }
 
 /**
- * One question every Sunday (Geoff, 2026-12-27; src/lib/checkIn.ts), on Today
- * and in Insights: answered on one, it is gone on the other. What it changes
- * starts tomorrow, so an evening is never cut short by an answer.
+ * One question every Sunday (Geoff, 2026-12-27; src/lib/checkIn.ts), on Today and
+ * with the week: answered on one, it is gone on the other. What it changes starts
+ * tomorrow, so an evening is never cut short by an answer.
  */
 export default function WeekQuestionCard() {
   const { c, t } = useTheme();
-  const { question, sunday, label } = useWeekQuestion();
+  const { question, sunday } = useWeekQuestion();
   const [said, setSaid] = useState<string | null>(null);
   if (said) {
     return (
-      <GlassCard style={[styles.card, { borderColor: c.accentBorder, backgroundColor: c.accentTint }]}>
-        <Text accessibilityLiveRegion="polite" style={[t.bodyMedium, { fontSize: 16, lineHeight: 22, color: c.textPrimary }]}>{said}</Text>
+      <GlassCard style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, borderColor: c.accentBorder, backgroundColor: c.accentTint }}>
+        <Turtle pose="joy" height={66} move="hop" />
+        <Text accessibilityLiveRegion="polite" style={[t.bodyMedium, { flex: 1, color: c.textPrimary }]}>{said}</Text>
       </GlassCard>
     );
   }
   if (!question || !sunday) return null;
-  const text = words(question, label);
+  const text = words(question);
   async function answer(said: 'yes' | 'no' | 'lock') {
     if (!question || !sunday) return;
-    const { pkg, deal } = question;
-    if (question.kind === 'fits' && said === 'no') router.push({ pathname: '/deal', params: { pkg } });
+    if (question.kind === 'fits' && said === 'no') router.navigate('/deal');
     setSaid(said === 'lock' ? tr('From tomorrow used up is used up. You can always take that rule out again.') : said === 'yes' || question.kind === 'fits' ? text.after : tr('Good, it stays as it is. Until next Sunday.'));
     // Looking at made-up weeks changes nothing.
     if (useExample.getState().on) return;
     if (said !== 'no' && question.kind !== 'fits') {
-      await useDeal.getState().changeTomorrow(pkg, said === 'lock' ? { ...deal, lock: true } : { ...deal, day: question.day });
-      await dealsChanged([pkg]);
+      const { deal } = question;
+      await useDeal.getState().changeTomorrow(said === 'lock' ? { ...deal, lock: true } : { ...deal, day: question.day, stretch: Math.min(deal.stretch, question.day) });
+      await dealsChanged();
     }
     await useCheckIn.getState().answer(question, sunday, said !== 'no');
+    await useGame.getState().add('sundays');
   }
   return (
-    <GlassCard style={[styles.card, { borderColor: 'rgba(196,181,253,0.5)', backgroundColor: 'rgba(139,123,255,0.12)' }]}>
+    <GlassCard style={{ gap: space.md, borderColor: c.skyBorder, backgroundColor: c.skyTint }}>
       <View style={styles.head}>
-        <AppIcon packageName={question.pkg} label={label} size={30} />
-        <Text accessibilityRole="header" style={[t.label, { flex: 1, color: '#C4B5FD' }]}>{tr('One question about your week')}</Text>
+        <Turtle pose="tea" height={74} move="breathe" />
+        <Text accessibilityRole="header" style={[t.heading, { flex: 1, color: c.skyText }]}>{tr('One question about your week')}</Text>
       </View>
       <Text style={[t.bodyMedium, { fontSize: 17, lineHeight: 24, color: c.textPrimary }]}>{text.ask}</Text>
       <View style={styles.buttons}>
@@ -97,8 +96,7 @@ export default function WeekQuestionCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.md, borderRadius: 24 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   buttons: { flexDirection: 'row', gap: space.sm },
   button: { flex: 1, paddingHorizontal: space.sm },
 });

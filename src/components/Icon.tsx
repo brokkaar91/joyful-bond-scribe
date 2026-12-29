@@ -26,6 +26,7 @@ export type IconName =
   | 'chev'
   | 'back'
   | 'plus'
+  | 'minus'
   | 'msg'
   | 'search'
   | 'wave'
@@ -161,6 +162,8 @@ function glyph(name: IconName, p: P): React.ReactNode {
       return <Path {...p} d="m9 6 6 6-6 6" />;
     case 'back':
       return <Path {...p} d="m15 6-6 6 6 6" />;
+    case 'minus':
+      return <Path {...p} d="M5 12h14" />;
     case 'plus':
       return <Path {...p} d="M12 5v14M5 12h14" />;
     case 'share':

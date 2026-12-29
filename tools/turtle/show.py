@@ -2,7 +2,7 @@
 import json,sys,io,os,cairosvg
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); P=json.load(open(HERE+'/../../src/turtle/poses.json'))
-C={'ink':'#10243E','skin':'#48E3C2','skinShade':'#30BEA4','belly':'#F9EBC8','bellyShade':'#EDCD94','shell':'#107E77','front':'#107E77','frontLight':'#1B9A8C','shellLight':'#1B9A8C','blush':'#F99A84','lime':'#B2F21E','gold':'#F8CB3A','goldShade':'#E9A72B','white':'#FFFFFF','mouth':'#8E2F45','tongue':'#F2707A','sky':'#7FD6FF','bar':'#30BEA4','cap':'#4F8FD9','capLight':'#9CC9F5','none':'none','fur':'#F6B765','furShade':'#E0954A','flame':'#FF7A3D','stone':'#A9B8BF','stoneLight':'#C6D2D6','silver':'#DCE6EA','wood':'#C98A4B','woodDark':'#A66B33'}
+C={'ink':'#10243E','skin':'#48E3C2','skinShade':'#30BEA4','belly':'#F9EBC8','bellyShade':'#EDCD94','shell':'#107E77','front':'#107E77','frontLight':'#1B9A8C','shellLight':'#1B9A8C','blush':'#F99A84','lime':'#B2F21E','gold':'#F8CB3A','goldShade':'#E9A72B','white':'#FFFFFF','mouth':'#8E2F45','tongue':'#F2707A','sky':'#7FD6FF','bar':'#30BEA4','cap':'#4F8FD9','capLight':'#9CC9F5','none':'none','fur':'#F6B765','furShade':'#E0954A','flame':'#FF7A3D','stone':'#A9B8BF','stoneLight':'#C6D2D6','silver':'#DCE6EA','wood':'#C98A4B','woodDark':'#A66B33','grape':'#A47BEF','grapeShade':'#8A5CDB'}
 def shape(s):
     k,d,*r=s; t=''
     if len(r)==2: return f'<path d="{d}" fill="none" stroke="{C["ink"] if k=="none" else C[k]}" stroke-width="{r[0]}" stroke-linecap="round"{t}/>'

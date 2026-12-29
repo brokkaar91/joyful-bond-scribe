@@ -77,12 +77,12 @@ export default function SettingsScreen({
             onPress={unsaved ? askToSave : leave}
             style={[styles.back, { backgroundColor: c.glass, borderColor: c.glassBorder }]}
           >
-            <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2} />
+            <Icon name="back" size={20} color={c.textPrimary} strokeWidth={2.6} />
           </Pressable>
         </View>
 
         <View style={styles.titleRow}>
-          <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 30, lineHeight: 34, color: c.textPrimary }]}>
+          <Text accessibilityRole="header" style={[t.title, { flex: 1, fontSize: 28, lineHeight: 33, color: c.textPrimary }]}>
             {title}
           </Text>
           {headerRight}
@@ -105,7 +105,8 @@ const styles = StyleSheet.create({
     width: MIN_TOUCH,
     height: MIN_TOUCH,
     borderRadius: MIN_TOUCH / 2,
-    borderWidth: 1,
+    borderWidth: 2,
+    borderBottomWidth: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
