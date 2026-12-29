@@ -1,0 +1,26 @@
+{
+  "about": "Sources the daily research radar has reported (docs/company/RADAR.md). The radar never reports a URL in this list again.",
+  "reported": [
+    { "date": "2026-12-29", "url": "https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/", "title": "Meta: Strongest Standard for Teens on Instagram and Facebook (15-minute scroll break reminder)" },
+    { "date": "2026-12-29", "url": "https://ppc.land/instagram-and-facebook-now-remind-us-teens-to-take-a-break-every-15-minutes/", "title": "PPC Land: Instagram and Facebook remind US teens to take a break every 15 minutes" },
+    { "date": "2026-12-29", "url": "https://med.stanford.edu/news/insights/2026/11/rethinking-smartphone-habits-screen-time-mindfulness.html", "title": "Stanford Medicine: wordless animated videos vs fact sheet RCT (Nature Health, n=6,061)" },
+    { "date": "2026-12-29", "url": "https://mhealth.jmir.org/2026/1/e56824", "title": "Wellspent RCT, JMIR mHealth and uHealth 2026 (n=70)" },
+    { "date": "2026-12-29", "url": "https://repository.tudelft.nl/record/uuid:73274ac2-cd88-446f-9657-5eaba8e2d7bc", "title": "TU Delft repository record of the Wellspent RCT" },
+    { "date": "2026-12-29", "url": "https://brusselstimes.com/eu-affairs/2402819/european-commission-to-better-protect-consumers-from-online-scams/", "title": "Brussels Times: Commission proposes the Digital Fairness Act (11 Nov 2026)" },
+    { "date": "2026-12-29", "url": "https://www.europarl.europa.eu/legislative-train/theme-protecting-our-democracy-upholding-our-values/file-digital-fairness-act", "title": "European Parliament legislative train: Digital Fairness Act" },
+    { "date": "2026-12-29", "url": "https://aljazeera.com/news/2026/12/9/one-year-on-has-australias-social-media-ban-for-under-16s-worked", "title": "Al Jazeera: one year of Australia's under-16 social media ban" },
+    { "date": "2026-12-29", "url": "https://news.stanford.edu/stories/2026/11/school-phone-bans-research", "title": "Stanford Report: school phone bans (Yondr, 4,600+ schools)" },
+    { "date": "2026-12-29", "url": "https://www.nber.org/system/files/working_papers/w35181/w35181.pdf", "title": "NBER w35181: Youth Mental Health and School Smartphone Bans: Early Evidence" },
+    { "date": "2026-12-29", "url": "https://arxiv.org/html/2604.19424", "title": "Seeing Your Mindless Face (CHI EA 2026, n=84)" },
+    { "date": "2026-12-29", "url": "https://support.google.com/googleplay/android-developer/answer/18100766?hl=en", "title": "Google Play policy announcement: October 29, 2026" },
+    { "date": "2026-12-29", "url": "https://support.google.com/googleplay/android-developer/answer/16585319", "title": "Google Play: Permissions and APIs that Access Sensitive Information (Accessibility API)" },
+    { "date": "2026-12-29", "url": "https://support.google.com/googleplay/android-developer/answer/16550159", "title": "Google Play policy announcement: October 30, 2025" },
+    { "date": "2026-12-29", "url": "https://www.malwarebytes.com/blog/mobile/2026/03/google-cracks-down-on-android-apps-abusing-accessibility", "title": "Malwarebytes: Android 17.2 and Advanced Protection limit accessibility use" },
+    { "date": "2026-12-29", "url": "https://androidauthority.com/pause-point-expanding-3724620", "title": "Android Authority: Pause Point beyond Pixel" },
+    { "date": "2026-12-29", "url": "https://androidworld.nl/nieuws/de-google-tool-tegen-doomscrollen-is-nu-ook-buiten-pixel-toestellen-beschikbaar/", "title": "Androidworld: Pause Point buiten Pixel" },
+    { "date": "2026-12-29", "url": "https://nos.nl/artikel/2616162-onderzoek-betere-slaap-en-minder-depressie-onder-kinderen-zonder-telefoon", "title": "NOS: drie weken zonder telefoon op 600 scholen (DE, AT, CH)" },
+    { "date": "2026-12-29", "url": "https://www.tweedekamer.nl/downloads/document?id=2026D61838", "title": "Tweede Kamer: position paper rondetafel Sociale Media & Kinderrechten (9 dec 2026)" },
+    { "date": "2026-12-29", "url": "https://vu.nl/nl/nieuws/2026/jongeren-en-internet-project-onderzoekt-waarom-sommige-tieners-online-vastlopen", "title": "VU: BootStRaP-project naar problematisch internetgebruik (jan 2026, nog geen resultaten)" },
+    { "date": "2026-12-29", "url": "https://www.ru.nl/onderzoek/onderzoeksnieuws/waarom-schermtijd-alleen-te-weinig-zegt-over-je-smartphonegedrag", "title": "Radboud: waarom schermtijd alleen te weinig zegt (2021)" }
+  ]
+}

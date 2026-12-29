@@ -1,5 +1,14 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-29 — Dagelijkse onderzoeksradar (Geoff)
+Geoff: "Ik wil een agent elke dag het nieuwste nieuws, wetenschappelijk, onderzoek, pers, technology om ons van onze
+telefoon af te houden of onderzoek naar nieuwe technieken of testen die helpen om meer bewust telefoon te gebruiken.
+Om die technology te gebruiken bij screenlimit." Daarvoor draait nu elke nacht (04:23) de taak "ScreenLimit
+onderzoeksradar dagelijks". Hij schrijft in `RADAR.md` en meldt Geoff alleen als er iets nieuws is. Hij bouwt niets;
+nieuwe functies blijven Geoffs besluit. Het is een eigen taak, niet een van de zes onder de CEO: de CEO leest
+`RADAR.md` en kan blog- en persideeën via `OPDRACHTEN.md` uitzetten, en kan de radar daar onder het kopje
+"Onderzoeksradar" bijsturen. Rollen Wetenschapsagent en Concurrentiewacht zitten hierin.
+
 ## 2026-12-28 — Social media ligt stil (Geoff)
 Geoff: "Laat de social media content voor nu." De taken "dagelijks social" en "dagelijks contentpakket" staan uit.
 **De CEO zet ze niet zelf weer aan** en maakt er geen prioriteit of vraag van, tot Geoff erom vraagt. De formattest
