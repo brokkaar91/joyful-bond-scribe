@@ -3,7 +3,6 @@ import 'react-native-gesture-handler';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { router, Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useFonts } from 'expo-font';
 import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
@@ -11,6 +10,7 @@ import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
+import { SystemBars } from 'react-native-edge-to-edge';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { openDb } from '@/db';
@@ -192,7 +192,8 @@ function Screens({ ready, covered, language }: { ready: boolean; covered: boolea
   }, [c.bg]);
   return (
       <>
-        <StatusBar style={isNight ? 'light' : 'dark'} />
+        {/* The clock at the top and the buttons at the bottom: dark by day, light at night. */}
+        <SystemBars style={isNight ? 'light' : 'dark'} />
         {/* No screen renders before the database is open: every screen reads it,
             and a cold start can land on any of them (a pause, a notification). */}
         {ready ? (

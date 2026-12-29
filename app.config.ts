@@ -71,6 +71,8 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     './modules/pauseloop-native/plugin/withPauseLoopNative',
+    // No veil behind Android's three buttons: our own colors go on under them (SystemBars in src/app/_layout.tsx colors the buttons).
+    ['react-native-edge-to-edge', { android: { parentTheme: 'Default', enforceNavigationBarContrast: false } }],
     // The widgets on the home screen (src/widgets): first the turtle with what is left, in one row (Geoff, 2026-12-27),
     // then the total screen time (2026-12-13).
     [
