@@ -1,5 +1,5 @@
 # Blog: laatste run
 
-- Datum: 2026-12-29
-- Gedaan: "Cognitive offloading: what the Google effect does to your memory" / "Cognitief uitbesteden: wat het Google-effect met je geheugen doet" (/blog/cognitive-offloading), eerste onderwerp in de wachtrij. Links naar /features/app-timers, /features/focus-mode, de calculator en best-app-blockers-android; gelinkt vanuit how-to-stop-doomscrolling en healthy-screen-time-adults in beide talen. Nederlandse versie met CBS-cijfers over AI-gebruik (2025 en 2026).
-- Mislukt: geen `related`-lijst aangevuld (alle passende lijsten zitten vol). Niet te openen en dus niet als bron gebruikt: het origineel van Sparrow e.a. in Science, het nieuwe MRI-onderzoek van Gilbert (Scientific Reports, beschreven via UCL), de ChatGPT-essaystudie (arXiv) en de Donders-blog in het Nederlands.
+- Datum: 2026-12-30
+- Gedaan: "Average screen time per day in 2026: the latest figures, by age" / "Gemiddelde schermtijd per dag in 2026: de nieuwste cijfers op een rij" (/blog/average-screen-time), eerste onderwerp in de wachtrij. Eén tabel met NL-, BE-, VK-, VS- en wereldcijfers (Ofcom mei 2026, Nielsen 2026, Sciensano, Mediahuis 2026, GWI). Links naar /features/app-timers, de calculator en best-app-blockers-android; gelinkt vanuit how-many-years-on-your-phone, check-screen-time-android en healthy-screen-time-adults in beide talen.
+- Mislukt: geen `related`-lijst aangevuld (alle passende lijsten zitten vol). Niet te controleren en dus weggelaten: Statbel "3,7 uur per dag online" (alleen via Brussels Times), het UvA-onderzoek naar geschatte schermtijd (site niet te openen), Digimeter en VRT (blokkeren automatische bezoeken).

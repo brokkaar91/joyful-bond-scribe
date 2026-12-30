@@ -93,7 +93,7 @@ Now the honest part. Only a quarter of the volunteers kept the block on for at l
 
 Children get limits in hours because their days are similar and adults decide for them. Adult days are not similar. A nurse on night shifts, a remote software developer and a retired teacher who reads the news on a tablet will have totals that are hours apart, and that says little about their health.
 
-What does matter is where the time goes. Belgian figures give a sense of scale: in Sciensano's [Food Consumption Survey 2022–2023](https://sciensano.be/en/node/75639), 33% of adults aged 18 to 64 spent four hours or more a day on leisure screens on weekdays, and 41% on weekend days. That is time outside work. For most people, the hours that feel bad are not the ones spent working or calling family. They are the ones spent scrolling without having decided to.
+What does matter is where the time goes. Belgian figures give a sense of scale: in Sciensano's [Food Consumption Survey 2022–2023](https://sciensano.be/en/node/75639), 33% of adults aged 18 to 64 spent four hours or more a day on leisure screens on weekdays, and 41% on weekend days. That is time outside work. (How other countries and age groups compare is in our overview of [average screen time per day](/blog/average-screen-time).) For most people, the hours that feel bad are not the ones spent working or calling family. They are the ones spent scrolling without having decided to.
 
 ## What to measure instead: four checks
 

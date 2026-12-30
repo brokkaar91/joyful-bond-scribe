@@ -99,7 +99,7 @@ Nu de kanttekeningen. Maar een kwart van de deelnemers hield die blokkade minste
 
 Kinderen krijgen normen in uren omdat hun dagen op elkaar lijken en volwassenen voor hen beslissen. Dagen van volwassenen lijken niet op elkaar. Een verpleegkundige met nachtdiensten, een programmeur die thuiswerkt en een gepensioneerde leraar die de krant op een tablet leest, hebben totalen die uren uit elkaar liggen. Dat zegt weinig over hun gezondheid.
 
-Waar het wel om gaat, is waar de tijd heen gaat. Belgische cijfers geven een idee: in de [voedselconsumptiepeiling 2022–2023 van Sciensano](https://sciensano.be/en/node/75639) zat 33% van de volwassenen van 18 tot 64 jaar op doordeweekse dagen vier uur of meer in hun vrije tijd achter een scherm, en op weekenddagen 41%. Bij hoger opgeleiden lag dat duidelijk lager. Dat is allemaal tijd buiten het werk. De uren die als verloren voelen, zijn zelden die van je werk of van bellen met familie. Het zijn de uren waarin je scrolt zonder dat je daarvoor gekozen hebt.
+Waar het wel om gaat, is waar de tijd heen gaat. Belgische cijfers geven een idee: in de [voedselconsumptiepeiling 2022–2023 van Sciensano](https://sciensano.be/en/node/75639) zat 33% van de volwassenen van 18 tot 64 jaar op doordeweekse dagen vier uur of meer in hun vrije tijd achter een scherm, en op weekenddagen 41%. Bij hoger opgeleiden lag dat duidelijk lager. Dat is allemaal tijd buiten het werk. (Hoe andere landen en leeftijden ervoor staan, lees je in ons overzicht van de [gemiddelde schermtijd per dag](/nl/blog/average-screen-time).) De uren die als verloren voelen, zijn zelden die van je werk of van bellen met familie. Het zijn de uren waarin je scrolt zonder dat je daarvoor gekozen hebt.
 
 ## Waar je beter op let: vier vragen
 

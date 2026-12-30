@@ -107,7 +107,7 @@ De meeste mensen kijken naar het totaal aantal uren, schrikken even en sluiten h
 
 > Je telefoon weet allang hoe je hem gebruikt. Jij bent de enige die het nog moet ontdekken.
 
-Dat kijken loont, want ons eigen gevoel over ons telefoongebruik klopt slecht. In een [meta-analyse uit 2021 in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) vergeleek een team onder leiding van Douglas Parry (Stellenbosch University) wat mensen zelf zeiden over hun mediagebruik met wat hun apparaten registreerden. Ze vonden 47 studies die allebei maten. In een [toelichting](https://communities.springernature.com/posts/do-self-reports-accurately-capture-media-use) schrijft Parry dat de schattingen maar in ongeveer 5% van de studies klopten, zonder vast patroon: de een schat te hoog, de ander te laag. Schrik je van je getal, dan ben je dus in goed gezelschap.
+Dat kijken loont, want ons eigen gevoel over ons telefoongebruik klopt slecht. In een [meta-analyse uit 2021 in Nature Human Behaviour](https://www.nature.com/articles/s41562-021-01117-5) vergeleek een team onder leiding van Douglas Parry (Stellenbosch University) wat mensen zelf zeiden over hun mediagebruik met wat hun apparaten registreerden. Ze vonden 47 studies die allebei maten. In een [toelichting](https://communities.springernature.com/posts/do-self-reports-accurately-capture-media-use) schrijft Parry dat de schattingen maar in ongeveer 5% van de studies klopten, zonder vast patroon: de een schat te hoog, de ander te laag. Schrik je van je getal, dan ben je dus in goed gezelschap. Heb je het eenmaal, dan kun je het naast de [gemiddelde schermtijd per dag](/nl/blog/average-screen-time) voor jouw leeftijd leggen.
 
 ## In twee minuten per week je getal lezen
 
