@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import ShareButtons from './ShareButtons.astro';
 import YearsCalculator from './YearsCalculator.astro';
+import HabitCheck from './HabitCheck.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { SITE_URL, localPath, type FullLang } from '../../i18n/site';
 import {
@@ -59,6 +60,7 @@ const copy = {
     more: 'Read next',
     note: 'This article is general information, not medical advice.',
     calcJump: 'Work out how many years of your life go to your phone',
+    checkJump: 'Answer the nine questions for yourself',
   },
   nl: {
     blog: 'Blog',
@@ -78,6 +80,7 @@ const copy = {
     more: 'Lees ook',
     note: 'Dit artikel is algemene informatie, geen medisch advies.',
     calcJump: 'Reken uit hoeveel jaar van je leven naar je telefoon gaat',
+    checkJump: 'Vul de negen vragen voor jezelf in',
   },
 }[lang];
 
@@ -169,6 +172,14 @@ if (d.faq?.length) {
       }
 
       {
+        d.check === 'habits' ? (
+          <a class="jump" href="#check-title">
+            {copy.checkJump} ↓
+          </a>
+        ) : null
+      }
+
+      {
         toc.length >= 3 ? (
           <details class="toc">
             <summary>{copy.inThis}</summary>
@@ -186,6 +197,8 @@ if (d.faq?.length) {
       <div class="body">
         <Content />
       </div>
+
+      {d.check === 'habits' ? <HabitCheck lang={lang} /> : null}
 
       {d.calculator === 'years' ? <YearsCalculator lang={lang} url={url} /> : null}
 

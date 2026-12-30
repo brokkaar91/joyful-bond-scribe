@@ -1,0 +1,238 @@
+---
+/**
+ * The nine questions of the phone addiction article as a list to tick
+ * (frontmatter `check: habits`). The same criteria, in our own words, as in the
+ * article text (Social Media Disorder Scale, Van den Eijnden et al., 2016).
+ *
+ * Not a diagnosis and no score bar: the reader gets a calm next step. The
+ * answers live only in this page: nothing is sent, stored or put in the URL.
+ */
+import type { FullLang } from '../../i18n/site';
+
+interface Props {
+  lang: FullLang;
+}
+
+const { lang } = Astro.props;
+const blog = lang === 'nl' ? '/nl/blog' : '/blog';
+const copy = {
+  en: {
+    eyebrow: 'Answer for yourself',
+    title: 'The nine questions, one by one',
+    intro: 'Think of the past year. Your answers stay in this browser: nothing is saved or sent. This is not a diagnosis.',
+    yes: 'Yes',
+    no: 'No',
+    left: '{n} of 9 answered',
+    done: 'You said yes to {n} of 9.',
+    again: 'Start again',
+    q: [
+      'Have you regularly been unable to think of anything else but the moment you can use your phone again?',
+      'Have you regularly felt dissatisfied because you wanted to spend even more time on it?',
+      'Have you often felt bad when you couldn’t use it?',
+      'Have you tried to spend less time on it and failed?',
+      'Have you regularly neglected other things, such as sports, hobbies or sleep, because you wanted to be on your phone?',
+      'Have you regularly had arguments with others because of your phone use?',
+      'Have you regularly lied to your family or friends about how much time you spend on it?',
+      'Have you often used your phone to escape from negative feelings?',
+      'Have you had serious conflict with your parents, partner or family because of it?',
+    ],
+    none: 'None of these fit you. Would you still like to spend less time on your phone? Then a few settings are a good start.',
+    few: 'That is very common. For most people this is a habit, and a better setup usually helps.',
+    some: 'It is worth making real changes now. Start with one app and one moment of the day.',
+    many: 'Is this also harming your sleep, work, school or relationships? Then talking to your doctor or a mental health professional is a good step. You don’t need to wait until it gets worse.',
+    cut: 'Cutting down keeps failing: that is mostly about how your phone is set up.',
+    cutLink: 'Change your setup',
+    escape: 'You use your phone to get away from difficult feelings. Your phone may then not be the real problem. Talk about it with someone you trust, or with your doctor.',
+  },
+  nl: {
+    eyebrow: 'Vul het voor jezelf in',
+    title: 'De negen vragen, één voor één',
+    intro: 'Denk aan het afgelopen jaar. Je antwoorden blijven in je browser: er wordt niets bewaard of verstuurd. Dit is geen diagnose.',
+    yes: 'Ja',
+    no: 'Nee',
+    left: '{n} van de 9 ingevuld',
+    done: 'Je zei {n} van de 9 keer ja.',
+    again: 'Opnieuw',
+    q: [
+      'Kon je regelmatig aan niets anders denken dan aan het moment dat je weer op je telefoon kon?',
+      'Was je regelmatig ontevreden omdat je er nog meer tijd aan wilde besteden?',
+      'Voelde je je vaak slecht als je je telefoon niet kon gebruiken?',
+      'Heb je geprobeerd er minder tijd op te zitten, zonder dat het lukte?',
+      'Liet je regelmatig sport, hobby’s of slaap schieten omdat je op je telefoon wilde?',
+      'Had je regelmatig onenigheid met anderen over je telefoongebruik?',
+      'Loog je regelmatig tegen je ouders, partner of vrienden over hoeveel tijd je erop zit?',
+      'Gebruikte je je telefoon vaak om nare gevoelens niet te voelen?',
+      'Had je ernstige ruzie met je ouders, partner of familie door je telefoon?',
+    ],
+    none: 'Je herkent je in geen van de vragen. Wil je toch minder op je telefoon zitten? Dan zijn een paar instellingen een goed begin.',
+    few: 'Dat is heel gewoon. Bij de meeste mensen is het een gewoonte, en een betere inrichting helpt meestal.',
+    some: 'Het is de moeite waard om nu echt iets te veranderen. Begin met één app en één moment van de dag.',
+    many: 'Heb je er ook last van in je slaap, werk, studie of relaties? Dan is een gesprek met je huisarts of een psycholoog een goede stap. Je hoeft niet te wachten tot het erger wordt.',
+    cut: 'Minderen lukt steeds niet: dat ligt vooral aan hoe je telefoon is ingericht.',
+    cutLink: 'Pak je inrichting aan',
+    escape: 'Je gebruikt je telefoon om nare gevoelens niet te voelen. Dan is je telefoon misschien niet het echte probleem. Praat erover met iemand die je vertrouwt of met je huisarts.',
+  },
+}[lang];
+---
+
+<section class="check card" aria-labelledby="check-title" data-left={copy.left} data-done={copy.done}>
+  <span class="eyebrow">{copy.eyebrow}</span>
+  <h2 id="check-title">{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <form class="check__form" autocomplete="off">
+    {
+      copy.q.map((q, i) => (
+        <fieldset>
+          <legend>
+            {i + 1}. {q}
+          </legend>
+          <div class="check__choices">
+            <label>
+              <input type="radio" name={`q${i + 1}`} value="yes" />
+              <span>{copy.yes}</span>
+            </label>
+            <label>
+              <input type="radio" name={`q${i + 1}`} value="no" />
+              <span>{copy.no}</span>
+            </label>
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+  <div class="check__result" aria-live="polite">
+    <p class="check__count muted">{copy.left.replace('{n}', '0')}</p>
+    <div class="check__advice" hidden>
+      <p data-when="none" hidden>{copy.none}</p>
+      <p data-when="few" hidden>{copy.few}</p>
+      <p data-when="some" hidden>{copy.some}</p>
+      <p data-when="many" hidden>{copy.many}</p>
+      <p data-when="escape" hidden>{copy.escape}</p>
+      <p data-when="cut" hidden>{copy.cut}</p>
+      <a class="link-arrow" href={`${blog}/reduce-screen-time-android`}>{copy.cutLink} →</a>
+      <button type="button" class="btn btn--small btn--ghost check__again">{copy.again}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.check')) {
+    const form = box.querySelector<HTMLFormElement>('.check__form')!;
+    const count = box.querySelector<HTMLElement>('.check__count')!;
+    const advice = box.querySelector<HTMLElement>('.check__advice')!;
+    const update = () => {
+      const answers = new FormData(form);
+      const filled = [...answers.values()];
+      const yes = filled.filter((v) => v === 'yes').length;
+      const done = filled.length === 9;
+      count.textContent = done ? box.dataset.done!.replace('{n}', String(yes)) : box.dataset.left!.replace('{n}', String(filled.length));
+      count.classList.toggle('muted', !done);
+      advice.hidden = !done;
+      const show = new Set([yes === 0 ? 'none' : yes <= 2 ? 'few' : yes <= 4 ? 'some' : 'many']);
+      if (answers.get('q8') === 'yes') show.add('escape');
+      if (answers.get('q4') === 'yes') show.add('cut');
+      for (const p of advice.querySelectorAll<HTMLElement>('[data-when]')) p.hidden = !show.has(p.dataset.when!);
+    };
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    box.querySelector('.check__again')!.addEventListener('click', () => {
+      form.reset();
+      update();
+      form.querySelector<HTMLInputElement>('input')?.focus();
+    });
+    update();
+  }
+</script>
+
+<style>
+  .check {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-color: rgba(52, 211, 153, 0.35);
+    scroll-margin-top: 90px;
+  }
+
+  .check h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+    scroll-margin-top: 90px;
+  }
+
+  .check p {
+    margin: 0;
+  }
+
+  .check__form {
+    display: grid;
+  }
+
+  fieldset {
+    border: 0;
+    border-top: 1px solid var(--hairline);
+    margin: 0;
+    padding: 14px 0;
+    min-width: 0;
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    padding: 0 0 10px;
+    color: var(--text);
+  }
+
+  .check__choices {
+    clear: both;
+    display: flex;
+    gap: 10px;
+  }
+
+  .check__choices label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 92px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.13));
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .check__choices label:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(52, 211, 153, 0.14);
+  }
+
+  .check__choices label:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .check__choices input {
+    accent-color: var(--accent);
+  }
+
+  .check__count:not(.muted) {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .check__advice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 10px;
+    color: var(--text);
+  }
+
+  .check__advice[hidden] {
+    display: none;
+  }
+</style>
