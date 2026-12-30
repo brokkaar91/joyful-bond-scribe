@@ -1,5 +1,5 @@
 {
-  "_readme": "Daily blog task: first 'todo' in topics (src/content/blog). Weekly comparison task: first 'todo' in comparisons, written as an SEO page at src/content/pages/{en,nl}/<path>.md. Set status to 'published' (with \"published\": date) or 'skipped' (with \"reason\"). Order is priority. See BLOG.md. Todo order follows search volume in the Netherlands and Belgium (Google Ads Keyword Planner, 14 Dec 2026: docs/seo/zoekvolumes-2026-12.csv); 'also' lists extra keywords the article should cover.",
+  "_readme": "Daily blog task: first 'todo' in topics (src/content/blog). Weekly comparison task: first 'todo' in comparisons, written as an SEO page at src/content/pages/{en,nl}/<path>.md. Set status to 'published' (with \"published\": date) or 'skipped' (with \"reason\"). Order is priority. See BLOG.md. Todo order follows search volume in the Netherlands and Belgium (Google Ads Keyword Planner, 14 Dec 2026: docs/seo/zoekvolumes-2026-12.csv); 'also' lists extra keywords the article should cover. 30 Dec 2026 (Geoff): Dutch phrases with proven searches first.",
   "topics": [
     {
       "slug": "how-to-stop-doomscrolling",
@@ -225,6 +225,62 @@
       "published": "2026-12-30"
     },
     {
+      "slug": "healthy-screen-time-adults",
+      "cluster": "wellbeing",
+      "keyword": {
+        "en": "how much screen time is healthy for adults",
+        "nl": "hoeveel schermtijd is gezond voor volwassenen"
+      },
+      "angle": "Why there is no magic number, and what to measure instead",
+      "status": "published",
+      "published": "2026-12-26",
+      "reason": "Picked ahead of the queue on the CEO's Search Console instruction (OPDRACHTEN.md): matches the high-impression query 'screen time limit'."
+    },
+    {
+      "slug": "screen-time-challenge",
+      "cluster": "doomscrolling",
+      "keyword": {
+        "en": "7 day screen time challenge",
+        "nl": "schermtijd challenge 7 dagen"
+      },
+      "angle": "A day-by-day plan",
+      "status": "skipped",
+      "reason": "Geoff, 2026-12-24: no 7-day plan or challenge anymore, in the app or on the site"
+    },
+    {
+      "slug": "block-apps-temporarily",
+      "cluster": "apps",
+      "keyword": {
+        "en": "block apps temporarily android",
+        "nl": "app tijdelijk blokkeren"
+      },
+      "also": [
+        "apps blokkeren bepaalde tijd"
+      ],
+      "angle": "How to close an app for a few hours or at fixed times: Focus mode, app timers, a scheduled App block. Steps per method, checked against Google's and Samsung's own help pages. Link to best-app-blockers-android; do not repeat its comparison",
+      "status": "todo"
+    },
+    {
+      "slug": "social-media-age-limit",
+      "cluster": "parents",
+      "keyword": {
+        "en": "social media age limit europe",
+        "nl": "leeftijdsgrens sociale media"
+      },
+      "angle": "The EU and Dutch debate explained",
+      "status": "todo"
+    },
+    {
+      "slug": "social-media-addiction-teens",
+      "cluster": "parents",
+      "keyword": {
+        "en": "teen social media addiction",
+        "nl": "social media verslaving jongeren"
+      },
+      "angle": "Dutch and Flemish figures on teens (HBSC, Trimbos, NJi), what parents can look for and say. For parents; social-media-addiction covers adults, so link to it and do not repeat it. Not an official diagnosis",
+      "status": "todo"
+    },
+    {
       "slug": "brain-rot-meaning",
       "cluster": "doomscrolling",
       "keyword": {
@@ -245,6 +301,16 @@
       "status": "todo"
     },
     {
+      "slug": "grayscale-phone",
+      "cluster": "apps",
+      "keyword": {
+        "en": "does grayscale phone help",
+        "nl": "telefoon zwart-wit scherm"
+      },
+      "angle": "What studies show and how to switch it on in Android",
+      "status": "todo"
+    },
+    {
       "slug": "does-ai-make-us-dumber",
       "cluster": "ai",
       "keyword": {
@@ -252,6 +318,16 @@
         "nl": "maakt ai ons dommer"
       },
       "angle": "Cognitive offloading research, balanced",
+      "status": "todo"
+    },
+    {
+      "slug": "pomodoro-technique",
+      "cluster": "study",
+      "keyword": {
+        "en": "pomodoro technique how to",
+        "nl": "pomodoro techniek uitleg"
+      },
+      "angle": "How to do it well, with a focus mode on your phone",
       "status": "todo"
     },
     {
@@ -305,16 +381,6 @@
       "status": "todo"
     },
     {
-      "slug": "grayscale-phone",
-      "cluster": "apps",
-      "keyword": {
-        "en": "does grayscale phone help",
-        "nl": "telefoon zwart-wit scherm"
-      },
-      "angle": "What studies show and how to switch it on in Android",
-      "status": "todo"
-    },
-    {
       "slug": "how-long-to-break-a-habit",
       "cluster": "doomscrolling",
       "keyword": {
@@ -352,16 +418,6 @@
         "nl": "kosten van taakwisselen"
       },
       "angle": "Checking the famous 23-minutes claim",
-      "status": "todo"
-    },
-    {
-      "slug": "pomodoro-technique",
-      "cluster": "study",
-      "keyword": {
-        "en": "pomodoro technique how to",
-        "nl": "pomodoro techniek uitleg"
-      },
-      "angle": "How to do it well, with a focus mode on your phone",
       "status": "todo"
     },
     {
@@ -405,18 +461,6 @@
       "status": "todo"
     },
     {
-      "slug": "healthy-screen-time-adults",
-      "cluster": "wellbeing",
-      "keyword": {
-        "en": "how much screen time is healthy for adults",
-        "nl": "hoeveel schermtijd is gezond voor volwassenen"
-      },
-      "angle": "Why there is no magic number, and what to measure instead",
-      "status": "published",
-      "published": "2026-12-26",
-      "reason": "Picked ahead of the queue on the CEO's Search Console instruction (OPDRACHTEN.md): matches the high-impression query 'screen time limit'."
-    },
-    {
       "slug": "alarm-clock-instead-of-phone",
       "cluster": "sleep",
       "keyword": {
@@ -457,16 +501,6 @@
       "status": "todo"
     },
     {
-      "slug": "social-media-age-limit",
-      "cluster": "parents",
-      "keyword": {
-        "en": "social media age limit europe",
-        "nl": "leeftijdsgrens sociale media"
-      },
-      "angle": "The EU and Dutch debate explained",
-      "status": "todo"
-    },
-    {
       "slug": "screen-time-and-eyes",
       "cluster": "wellbeing",
       "keyword": {
@@ -495,17 +529,6 @@
       },
       "angle": "The one sec study (57% less) and the 20-second rule",
       "status": "todo"
-    },
-    {
-      "slug": "screen-time-challenge",
-      "cluster": "doomscrolling",
-      "keyword": {
-        "en": "7 day screen time challenge",
-        "nl": "schermtijd challenge 7 dagen"
-      },
-      "angle": "A day-by-day plan",
-      "status": "skipped",
-      "reason": "Geoff, 2026-12-24: no 7-day plan or challenge anymore, in the app or on the site"
     },
     {
       "slug": "phone-in-another-room",

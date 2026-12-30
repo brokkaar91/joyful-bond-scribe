@@ -185,4 +185,4 @@ Print deze pagina of maak een screenshot van de tabel.
 
 **Bereikbaarheidsdienst of zzp'er.** Houd bellen en één manier om je te bereiken aan, en haal alles met een feed weg. Een detox hoeft niet totaal te zijn om iets op te leveren.
 
-**Als het veel zwaarder is dan je dacht.** Een dag onrustig zijn is normaal. "Telefoonverslaving" is geen officiële diagnose; de meeste mensen hebben gewoon gewoontes die apps met opzet versterken. Maar voel je je wekenlang gespannen of somber, lukt stoppen niet of zit je telefoon je school, werk of slaap in de weg, praat dan met je huisarts. Dat is een verstandige stap, geen overdreven reactie.
+**Als het veel zwaarder is dan je dacht.** Een dag onrustig zijn is normaal. "[Telefoonverslaving](/nl/blog/phone-addiction-signs)" is geen officiële diagnose; de meeste mensen hebben gewoon gewoontes die apps met opzet versterken. Maar voel je je wekenlang gespannen of somber, lukt stoppen niet of zit je telefoon je school, werk of slaap in de weg, praat dan met je huisarts. Dat is een verstandige stap, geen overdreven reactie.
