@@ -53,6 +53,10 @@ Alleen de CEO-taak en Geoff passen dit bestand aan.
   tegen je eigen samenvatting.
 
 ## Blog (dagelijks) en vergelijkingen (wekelijks)
+- **30 dec (Geoff):** de wachtrij in `blog-plan.json` is omgezet: eerst Nederlandse woorden waar echt op gezocht wordt.
+  Houd die volgorde aan. Controleer eerst of er al een artikel over hetzelfde zoekwoord is (veld `keyword` in
+  `src/content/blog/nl`); zo ja, verbeter dat artikel in plaats van een tweede te schrijven.
+- Link waar het de lezer helpt ook naar /nl/blog/phone-addiction-signs (scoort volgens Geoff op "telefoonverslaving").
 - Lees `docs/company/SEARCH-CONSOLE.md` ("Kansen"). Kies onderwerpen en titels die aansluiten op zoekwoorden met
   veel vertoningen en weinig klikken (nu: "screen time limit", "app timer", "best app blocker android"), en link
   vanuit elk nieuw artikel naar /features/app-timers/, de schermtijdcalculator en best-app-blockers-android. De lifetime-regel hierboven geldt voor alles wat je nieuw schrijft of bijwerkt.

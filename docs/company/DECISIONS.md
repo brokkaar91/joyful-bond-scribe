@@ -1,5 +1,10 @@
 # Besluiten (nieuwste boven)
 
+## 2026-12-30 — Meer bezoekers uit Google (Geoff: "doe alles")
+Live: nieuwe titels voor de App limit-pagina en de schermtijdcalculator (branch `ceo/2026-12-26`), extra links naar het
+artikel over telefoonverslaving, blogwachtrij met Nederlandse zoekwoorden vooraan. Op branch `ceo/2026-12-30`, wacht op
+Geoffs akkoord: de 9 vragen als invullijst, en de calculator met deelplaatje en insluitcode.
+
 ## 2026-12-29 — Wekelijkse onderzoeksradar (Geoff)
 Geoff: "Ik wil een agent elke dag het nieuwste nieuws, wetenschappelijk, onderzoek, pers, technology om ons van onze
 telefoon af te houden of onderzoek naar nieuwe technieken of testen die helpen om meer bewust telefoon te gebruiken.
