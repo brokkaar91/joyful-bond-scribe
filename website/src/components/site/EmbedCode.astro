@@ -1,0 +1,94 @@
+---
+/**
+ * "Put the calculator on your own site": a ready-made iframe for schools,
+ * blogs and newspapers. The credit is a plain, visible link with our name, never
+ * keyword text (Google counts keyword-rich widget links as link spam).
+ */
+import { SITE_URL, type FullLang } from '../../i18n/site';
+
+interface Props {
+  lang: FullLang;
+  url: string;
+}
+
+const { lang, url } = Astro.props;
+const copy = {
+  en: {
+    title: 'Use this calculator on your own site',
+    body: 'For schools, blogs and newsrooms. Free, no account, no ads, and nothing people fill in is sent anywhere. Copy the code and paste it into your page.',
+    label: 'Embed code',
+    frame: 'Screen time calculator',
+    by: 'Calculator by',
+    copy: 'Copy the code',
+    copied: 'Copied',
+  },
+  nl: {
+    title: 'Zet deze rekentool op je eigen site',
+    body: 'Voor scholen, blogs en redacties. Gratis, zonder account of advertenties, en niets wat iemand invult wordt verstuurd. Kopieer de code en plak hem in je pagina.',
+    label: 'Insluitcode',
+    frame: 'Schermtijd berekenen',
+    by: 'Rekentool van',
+    copy: 'Kopieer de code',
+    copied: 'Gekopieerd',
+  },
+}[lang];
+const src = `${SITE_URL}${lang === 'nl' ? '/nl' : ''}/embed/screen-time-calculator/`;
+const code = `<iframe src="${src}" title="${copy.frame}" width="100%" height="660" style="border:0;border-radius:20px;max-width:640px" loading="lazy"></iframe>
+<p>${copy.by} <a href="${url}">ScreenLimit</a></p>`;
+---
+
+<details class="embed">
+  <summary>{copy.title}</summary>
+  <p>{copy.body}</p>
+  <textarea readonly rows="5" aria-label={copy.label} set:text={code} />
+  <button type="button" class="btn btn--small embed__copy" data-done={copy.copied} hidden>{copy.copy}</button>
+</details>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.embed')) {
+    const area = box.querySelector('textarea')!;
+    const btn = box.querySelector<HTMLButtonElement>('.embed__copy')!;
+    area.addEventListener('focus', () => area.select());
+    if (!navigator.clipboard) continue;
+    btn.hidden = false;
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(area.value).catch(() => area.select());
+      btn.textContent = btn.dataset.done ?? label;
+      setTimeout(() => (btn.textContent = label), 2000);
+    });
+  }
+</script>
+
+<style>
+  .embed {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    font: 13px/1.5 ui-monospace, monospace;
+  }
+
+  button {
+    margin-bottom: 14px;
+  }
+</style>

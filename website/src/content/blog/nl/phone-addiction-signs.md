@@ -2,7 +2,9 @@
 title: "Telefoonverslaving herkennen: gewoonte of probleem? 9 vragen"
 description: "Telefoonverslaving is geen officiële diagnose, maar probleemgebruik bestaat wel. Waar onderzoekers op letten, 9 vragen voor jezelf en wanneer je hulp zoekt."
 published: 2026-12-20
+updated: 2026-12-30
 cluster: wellbeing
+check: habits
 keyword: telefoonverslaving
 takeaways:
   - "Het gaat niet om het aantal uren, maar om controle en schade: minderen lukt steeds niet, je telefoon verdringt slaap, mensen of hobby's, en je gaat door terwijl je ziet wat het kost."

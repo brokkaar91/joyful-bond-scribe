@@ -30,6 +30,8 @@ type Frontmatter = {
   takeaways: string[];
   stat?: { value: string; label: string; source: string; url: string };
   calculator?: 'years';
+  /** The nine questions as a list to tick (HabitCheck.astro). */
+  check?: 'habits';
   faq?: { q: string; a: string }[];
   sources: Source[];
   draft?: boolean;

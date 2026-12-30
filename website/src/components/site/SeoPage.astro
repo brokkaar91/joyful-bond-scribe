@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import YearsCalculator from './YearsCalculator.astro';
+import EmbedCode from './EmbedCode.astro';
 import ShareButtons from './ShareButtons.astro';
 import { SITE_URL, localPath, type FullLang } from '../../i18n/site';
 import { findPage, pagePath, type SeoPage } from '../../lib/pages';
@@ -148,6 +149,8 @@ if (d.faq?.length) {
       }
 
       <p class="muted">{d.checked ? copy.checked(fmt(d.checked)) : copy.updated(fmt(d.updated))}</p>
+
+      {d.tool === 'years' ? <EmbedCode lang={lang} url={url} /> : null}
 
       {d.kind === 'tool' ? <ShareButtons lang={lang} url={url} title={d.h1} /> : null}
 

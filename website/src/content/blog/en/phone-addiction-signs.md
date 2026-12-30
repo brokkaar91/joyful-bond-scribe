@@ -2,7 +2,9 @@
 title: "Signs of phone addiction: 9 questions to tell a habit from a problem"
 description: "Phone addiction isn't an official diagnosis, but problem use is real. The signs researchers look for, a 9-question self-check, and when to get help."
 published: 2026-12-20
+updated: 2026-12-30
 cluster: wellbeing
+check: habits
 keyword: signs of phone addiction
 takeaways:
   - "The signs that matter are about control and harm, not hours: you keep failing to cut down, your phone crowds out sleep, people or hobbies, and you keep going even though it costs you."

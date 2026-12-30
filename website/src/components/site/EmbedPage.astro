@@ -1,0 +1,63 @@
+---
+/**
+ * The calculator alone, for an iframe on someone else's site (EmbedCode.astro).
+ * No header, footer, cookies or sharing. public/_headers lets only /embed/ be
+ * framed; every other page still refuses it. noindex: the real page is the one
+ * for Google.
+ */
+import '../../styles/theme.css';
+import Logo from './Logo.astro';
+import YearsCalculator from './YearsCalculator.astro';
+import { SITE_URL, type FullLang } from '../../i18n/site';
+
+interface Props {
+  lang: FullLang;
+}
+
+const { lang } = Astro.props;
+const page = `${SITE_URL}${lang === 'nl' ? '/nl' : ''}/screen-time-calculator`;
+const title = lang === 'nl' ? 'Schermtijd berekenen — ScreenLimit' : 'Screen time calculator — ScreenLimit';
+const description =
+  lang === 'nl'
+    ? 'Reken uit hoeveel jaar van je wakkere leven naar je telefoon gaat bij je huidige schermtijd, en wat één uur per dag minder je teruggeeft.'
+    : 'Work out how many years of your waking life go to your phone at your current screen time, and what one hour less a day would give you back.';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={page} />
+    <meta name="color-scheme" content="dark" />
+  </head>
+  <body>
+    <main>
+      <YearsCalculator lang={lang} url={page} embed />
+      <a class="credit" href={page} target="_blank" rel="noopener"><Logo size={18} /> ScreenLimit</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    align-self: flex-end;
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--text);
+  }
+</style>

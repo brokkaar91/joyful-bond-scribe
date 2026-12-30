@@ -3,16 +3,18 @@
  * "How many years of your life go to your phone?" — the same formula as the
  * app (CLAUDE.md, Key formulas): daily hours × (80 − age) ÷ 16 waking hours.
  * Works out the answer in the browser; nothing is sent anywhere. The result
- * can be shared as a sentence with a link back to the article.
+ * can be shared as a sentence with a link back to the article, or as a picture
+ * drawn on the phone itself. `embed` is the bare version for other sites.
  */
 import type { FullLang } from '../../i18n/site';
 
 interface Props {
   lang: FullLang;
   url: string;
+  embed?: boolean;
 }
 
-const { lang, url } = Astro.props;
+const { lang, url, embed = false } = Astro.props;
 const copy = {
   en: {
     eyebrow: 'Work it out',
@@ -24,6 +26,14 @@ const copy = {
     gainUnit: 'years back',
     how: 'Daily hours × (80 − your age) ÷ 16 waking hours a day. A rough picture, not a prediction.',
     share: 'Share my result',
+    picture: 'Share as a picture',
+    pic1: 'of my waking life go to my phone,',
+    pic2: 'if nothing changes.',
+    pic3: 'One hour less a day gives me back {gain} years.',
+    unit: 'years',
+    pic4: 'And you? Work it out:',
+    path: 'getscreenlimit.com/screen-time-calculator',
+    file: 'my-screen-time.png',
     shareText: 'At my current screen time, about {years} years of my waking life go to my phone. Work out yours:',
   },
   nl: {
@@ -36,6 +46,14 @@ const copy = {
     gainUnit: 'jaar terug',
     how: 'Uren per dag × (80 − je leeftijd) ÷ 16 wakkere uren per dag. Een ruw beeld, geen voorspelling.',
     share: 'Deel mijn uitkomst',
+    picture: 'Deel als plaatje',
+    pic1: 'van mijn wakkere leven gaat naar mijn',
+    pic2: 'telefoon, als er niets verandert.',
+    pic3: 'Eén uur per dag minder geeft me {gain} jaar terug.',
+    unit: 'jaar',
+    pic4: 'En jij? Reken het uit:',
+    path: 'getscreenlimit.com/nl/screen-time-calculator',
+    file: 'mijn-schermtijd.png',
     shareText: 'Met mijn huidige schermtijd gaat zo’n {years} jaar van mijn wakkere leven naar mijn telefoon. Reken het zelf uit:',
   },
 }[lang];
@@ -45,7 +63,8 @@ const initial = { hours: 4, age: 25 };
 const fmt = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: 1 });
 ---
 
-<section class="calc card" aria-labelledby="calc-title" data-lang={lang} data-url={url} data-share={copy.shareText}>
+<section class="calc card" aria-labelledby="calc-title" data-lang={lang} data-url={url} data-share={copy.shareText}
+  data-pic={JSON.stringify({ unit: copy.unit, l1: copy.pic1, l2: copy.pic2, gain: copy.pic3, ask: copy.pic4, path: copy.path, file: copy.file })}>
   <span class="eyebrow">{copy.eyebrow}</span>
   <h2 id="calc-title" class="calc__title">{copy.title}</h2>
   <div class="calc__inputs">
@@ -64,17 +83,25 @@ const fmt = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', {
   </p>
   <p class="calc__gain">{copy.gain} <strong class="calc__gain-out">{fmt(years(1, initial.age))}</strong> {copy.gainUnit}.</p>
   <p class="muted">{copy.how}</p>
-  <a class="btn btn--small calc__share" href={`https://wa.me/?text=${encodeURIComponent(copy.shareText.replace('{years}', fmt(years(initial.hours, initial.age))) + ' ' + url)}`} target="_blank" rel="noopener noreferrer">{copy.share}</a>
+  {embed ? null : (
+    <div class="calc__actions">
+      <a class="btn btn--small calc__share" href={`https://wa.me/?text=${encodeURIComponent(copy.shareText.replace('{years}', fmt(years(initial.hours, initial.age))) + ' ' + url)}`} target="_blank" rel="noopener noreferrer">{copy.share}</a>
+      <button type="button" class="btn btn--small btn--ghost calc__picture" hidden>{copy.picture}</button>
+    </div>
+  )}
 </section>
 
 <script>
+  import { drawResult, type PictureText } from '../../lib/resultPicture';
+
   for (const box of document.querySelectorAll<HTMLElement>('.calc')) {
     const lang = box.dataset.lang === 'nl' ? 'nl-NL' : 'en-GB';
     const fmt = (n: number) => n.toLocaleString(lang, { maximumFractionDigits: 1 });
     const q = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
     const hours = q<HTMLInputElement>('.calc__hours');
     const age = q<HTMLInputElement>('.calc__age');
-    const share = q<HTMLAnchorElement>('.calc__share');
+    const share = box.querySelector<HTMLAnchorElement>('.calc__share');
+    const picture = box.querySelector<HTMLButtonElement>('.calc__picture');
     const update = () => {
       const h = Number(hours.value);
       const a = Number(age.value);
@@ -83,17 +110,39 @@ const fmt = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', {
       q('.calc__age-out').textContent = String(a);
       q('.calc__years').textContent = fmt(y);
       q('.calc__gain-out').textContent = fmt(Math.max(0, 80 - a) / 16);
+      if (!share) return;
       const text = `${(box.dataset.share ?? '').replace('{years}', fmt(y))} ${box.dataset.url ?? location.href}`;
       share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
       share.dataset.text = text;
     };
     hours.addEventListener('input', update);
     age.addEventListener('input', update);
-    share.addEventListener('click', (e) => {
+    share?.addEventListener('click', (e) => {
       if (typeof navigator.share !== 'function') return;
       e.preventDefault();
       navigator.share({ text: share.dataset.text ?? share.href }).catch(() => {});
     });
+    if (picture) {
+      picture.hidden = false;
+      picture.addEventListener('click', async () => {
+        const text = JSON.parse(box.dataset.pic ?? '{}') as PictureText;
+        const h = Number(hours.value);
+        const left = Math.max(0, 80 - Number(age.value));
+        const blob = await drawResult(text, fmt((h * left) / 16), h >= 1 ? fmt(left / 16) : null);
+        if (!blob) return;
+        const file = new File([blob], text.file, { type: 'image/png' });
+        // Phones open the share sheet; a computer saves the picture.
+        if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+          await navigator.share({ files: [file] }).catch(() => {});
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = text.file;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      });
+    }
     update();
   }
 </script>
@@ -153,8 +202,10 @@ const fmt = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', {
     color: var(--text);
   }
 
-  .calc__share {
-    align-self: flex-start;
+  .calc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   @media (forced-colors: active) {

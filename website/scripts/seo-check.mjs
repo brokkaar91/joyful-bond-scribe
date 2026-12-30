@@ -43,7 +43,8 @@ const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 const metas = (html, key, val) => [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]).filter((t) => attr(t, key) === val);
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
-const pages = walk(DIST).filter((f) => !/\/(404|dev)\b/.test(f) && !f.includes(`${path.sep}dev${path.sep}`));
+// /embed/ is a bare widget for other sites' iframes: noindex, no heading, no share image.
+const pages = walk(DIST).filter((f) => !f.includes(`${path.sep}embed${path.sep}`) && !/\/(404|dev)\b/.test(f) && !f.includes(`${path.sep}dev${path.sep}`));
 const titles = new Map();
 const descriptions = new Map();
 const indexable = new Set();
