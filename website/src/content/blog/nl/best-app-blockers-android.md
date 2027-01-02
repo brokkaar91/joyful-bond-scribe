@@ -166,7 +166,7 @@ Hiervoor heb je geen app nodig. Met Focusmodus:
 
 ## Een app tijdelijk blokkeren
 
-Wil je een app maar even dicht, bijvoorbeeld tijdens het leren voor een tentamen of een avond met vrienden? Tik in Focusmodus op **Nu aanzetten** en zet hem uit als je klaar bent. Wil je geen vaste tijden maar een maximum per dag, gebruik dan **App-timers > Timer instellen**: na dat aantal minuten gaat de app dicht tot middernacht.
+Wil je een app maar even dicht, bijvoorbeeld tijdens het leren voor een tentamen of een avond met vrienden? Tik in Focusmodus op **Nu aanzetten** en zet hem uit als je klaar bent. Wil je geen vaste tijden maar een maximum per dag, gebruik dan **App-timers > Timer instellen**: na dat aantal minuten gaat de app dicht tot middernacht. Alle manieren op een rij, ook voor een Samsung, staan in [een app tijdelijk blokkeren op Android](/nl/blog/block-apps-temporarily).
 
 ## Kiezen: vijf vragen
 

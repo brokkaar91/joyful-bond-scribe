@@ -258,7 +258,8 @@
         "apps blokkeren bepaalde tijd"
       ],
       "angle": "How to close an app for a few hours or at fixed times: Focus mode, app timers, a scheduled App block. Steps per method, checked against Google's and Samsung's own help pages. Link to best-app-blockers-android; do not repeat its comparison",
-      "status": "todo"
+      "status": "published",
+      "published": "2027-01-02"
     },
     {
       "slug": "social-media-age-limit",

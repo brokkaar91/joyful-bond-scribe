@@ -146,7 +146,7 @@ You don't need all of this. Pick the two or three steps that match when Instagra
 1. **Check your real number.** Instagram's Time spent screen shows your daily average; Android's Digital Wellbeing shows it next to your other apps. Our guide to [finding your screen time on Android](/blog/check-screen-time-android) has the paths per brand. Curious what that average adds up to? The [screen time calculator](/screen-time-calculator) turns it into years.
 2. **Keep Instagram's own limit as an early warning.** Set it a little below your average. You will tap it away sometimes, but it tells you when you've reached your number.
 3. **Add an Android app timer.** In **Settings > Digital Wellbeing > App timers**, give Instagram a daily amount. When it runs out, the app closes for the rest of the day. Protect the timer with a PIN so it isn't gone in two taps; the steps are in our guide to [reducing screen time on Android](/blog/reduce-screen-time-android).
-4. **Close it at the hours that matter.** For most people that's the evening and bed. Schedule Focus mode in Digital Wellbeing, or a block in an app blocker, so Instagram simply can't be opened after, say, 22:00.
+4. **Close it at the hours that matter.** For most people that's the evening and bed. [Schedule Focus mode](/blog/block-apps-temporarily) in Digital Wellbeing, or a block in an app blocker, so Instagram simply can't be opened after, say, 22:00.
 5. **Move it off your home screen.** Put it in a folder on the last page. Your thumb knows where the icon lives; moving it breaks the automatic tap.
 6. **Watch the browser.** If you notice yourself opening instagram.com when the app is closed, that loophole needs closing too, with a website block.
 

@@ -78,7 +78,7 @@ sources:
     url: "https://www.iculture.nl/tips/instagram-beperken-meer-privacy/"
 ---
 
-Instagram blokkeren kan op twee manieren, en het verschil is groter dan je denkt. Instagram heeft zelf een dagelijkse tijdslimiet: profiel, de drie streepjes, **Je activiteit > Bestede tijd > Dagelijkse tijdslimiet instellen**. Maar dat is een herinnering, geen slot. Is je tijd op, dan tik je op OK en scrol je gewoon verder. Wil je dat Instagram echt dichtgaat, dan heb je je telefoon nodig: een app-timer, de focusmodus van Android of een appblokker.
+Instagram blokkeren kan op twee manieren, en het verschil is groter dan je denkt. Instagram heeft zelf een dagelijkse tijdslimiet: profiel, de drie streepjes, **Je activiteit > Bestede tijd > Dagelijkse tijdslimiet instellen**. Maar dat is een herinnering, geen slot. Is je tijd op, dan tik je op OK en scrol je gewoon verder. Wil je dat Instagram echt dichtgaat, dan heb je je telefoon nodig: een app-timer, de [focusmodus van Android](/nl/blog/block-apps-temporarily) of een appblokker.
 
 Hieronder lees je hoe je beide instelt, waarom een limiet die je zelf wegtikt zelden werkt (daar is nieuw onderzoek over) en wat je kunt doen als je het gevoel hebt dat je verslaafd bent aan Instagram. Zoek je hoe je iemand blokkeert op Instagram? Dat staat onderaan bij de veelgestelde vragen.
 

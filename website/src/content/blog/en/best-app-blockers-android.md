@@ -164,7 +164,7 @@ You don't need an app for this. With Focus mode:
 3. Tap **Set a schedule**, choose the start and end time and the days, and save.
 4. During those hours the apps won't open and won't send notifications. If you really need one, **Take a break** opens them for a short time.
 
-To block an app temporarily instead, tap **Turn on now** and turn Focus mode off again when you are done. For a daily limit instead of fixed hours, use **App timers > Set timer**.
+To [block an app temporarily](/blog/block-apps-temporarily) instead, tap **Turn on now** and turn Focus mode off again when you are done. For a daily limit instead of fixed hours, use **App timers > Set timer**.
 
 ## How to choose: five questions
 
